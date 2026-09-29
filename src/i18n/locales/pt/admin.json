@@ -3,6 +3,15 @@
     "title": "Console de Administração",
     "backToDashboard": "Dashboard"
   },
+  "credentials": {
+    "error": "Erro",
+    "toastApprovedTitle": "Credencial aprovada",
+    "toastApprovedDescription": "O terapeuta foi verificado e notificado por e-mail.",
+    "toastApproveFailedDescription": "Falha ao aprovar a credencial.",
+    "toastRejectedTitle": "Credencial rejeitada",
+    "toastRejectedDescription": "O terapeuta foi notificado por e-mail com o motivo da rejeição.",
+    "toastRejectFailedDescription": "Falha ao rejeitar a credencial."
+  },
   "tabs": {
     "users": "Usuários",
     "circles": "Círculos",

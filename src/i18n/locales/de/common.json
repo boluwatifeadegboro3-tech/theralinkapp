@@ -45,7 +45,9 @@
   "errors": {
     "generic": "Etwas ist schiefgelaufen",
     "networkError": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung.",
-    "unauthorized": "Sie sind nicht berechtigt, diese Aktion durchzuführen."
+    "unauthorized": "Sie sind nicht berechtigt, diese Aktion durchzuführen.",
+    "completionNotSaved": "Das wurde nicht in deinem Wohlbefindensverlauf gespeichert — dein Fortschritt bei dieser Aktion ist trotzdem erfasst.",
+    "feedbackNotSaved": "Dieses Feedback wurde nicht gespeichert — bitte versuche es erneut."
   },
   "time": {
     "today": "Heute",
@@ -296,7 +298,9 @@
     "couldNotCompleteAssignment": "Aufgabe konnte nicht abgeschlossen werden.",
     "couldNotSubmitRequest": "Anfrage konnte nicht übermittelt werden.",
     "genericError": "Fehler",
-    "messageTherapist": "Nachricht an deinen Therapeuten senden"
+    "messageTherapist": "Nachricht an deinen Therapeuten senden",
+    "acceptFailedDescription": "Einladung konnte nicht angenommen werden.",
+    "declineFailedDescription": "Einladung konnte nicht abgelehnt werden."
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",

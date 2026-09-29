@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Gagal menambahkan item",
+    "toastRecordFailedTitle": "Gagal mencatat percobaan",
+    "toastDeleteFailedTitle": "Gagal menghapus"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Gagal menyimpan"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Blok fokus disimpan",
+    "toastSaveFailedTitle": "Tidak dapat menyimpan"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Disalin!",
+    "toastCopiedDescription": "Skrip disalin ke clipboard."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Rencana keselamatan terstruktur berdasarkan model Stanley-Brown. Selesaikan ini bersama terapis Anda atau sendiri.",
+    "supportContactsTitle": "5. Orang yang bisa saya hubungi untuk meminta bantuan",
+    "supportContactsSubtitle": "Orang yang bisa Anda hubungi saat membutuhkan dukungan",
+    "professionalsTitle": "6. Profesional & hotline krisis",
+    "professionalsSubtitle": "Terapis, dokter, hotline krisis (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Membuat lingkungan aman",
+    "reasonsForLivingTitle": "8. Alasan saya untuk hidup",
+    "saveSafetyPlanBtn": "Simpan rencana keselamatan",
+    "toastSavedTitle": "Rencana keselamatan disimpan",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Tanda peringatan",
+        "subtitle": "Pikiran, perasaan, atau situasi apa yang memberi tahu Anda bahwa krisis mungkin sedang berkembang?",
+        "placeholder": "mis., kesulitan tidur, menarik diri dari teman..."
+      },
+      "internalCoping": {
+        "title": "2. Strategi mengatasi internal",
+        "subtitle": "Hal yang bisa Anda lakukan sendiri untuk mengalihkan pikiran dari masalah",
+        "placeholder": "mis., jalan-jalan, mendengarkan musik, mandi..."
+      },
+      "distractionPeople": {
+        "title": "3. Orang yang bisa mengalihkan perhatian",
+        "subtitle": "Orang dan lingkungan sosial yang memberikan pengalihan",
+        "placeholder": "mis., menelepon kakak, mengunjungi kedai kopi..."
+      },
+      "distractionPlaces": {
+        "title": "4. Tempat aman",
+        "subtitle": "Tempat yang bisa Anda tuju agar merasa lebih aman",
+        "placeholder": "mis., perpustakaan, rumah teman..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Ringkasan Pra-Sesi",
+    "digestSubheading": "Bersiaplah untuk sesi terapi Anda. terapis Anda dapat melihat catatan ini",
+    "lastSaved": "Terakhir disimpan {{time}}",
+    "weekEventsLabel": "Apa yang terjadi minggu ini?",
+    "howFeltLabel": "Bagaimana perasaan Anda secara keseluruhan?",
+    "bringToSessionLabel": "Apa yang ingin Anda bawa ke sesi Anda?",
+    "questionsForTherapistLabel": "Pertanyaan untuk terapis Anda",
+    "savingBtn": "Menyimpan…",
+    "saveNotesBtn": "Simpan catatan persiapan",
+    "hidePreviousNotes": "Sembunyikan catatan sebelumnya ({{count}} tersimpan)",
+    "showPreviousNotes": "Tampilkan catatan sebelumnya ({{count}} tersimpan)",
+    "nothingSavedYet": "Belum ada yang disimpan.",
+    "fillInPrompt": "Isi apa yang ada di pikiran Anda sebelum sesi berikutnya.",
+    "toastSavedTitle": "Persiapan sesi disimpan",
+    "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Tiga pertanyaan untuk mengakhiri minggu dengan niat",
+    "lastReflection": "Refleksi terakhir {{time}}",
+    "wentWellLabel": "✅ Apa yang berjalan baik minggu ini?",
+    "challengedLabel": "🌊 Apa yang menantang Anda?",
+    "doOverLabel": "🔄 Satu hal yang akan Anda lakukan berbeda",
+    "savingBtn": "Menyimpan…",
+    "saveReflectionBtn": "Simpan refleksi",
+    "noReflectionsYet": "Belum ada refleksi.",
+    "habitHint": "Kebiasaan mingguan 5 menit yang cepat terakumulasi.",
+    "toastSavedTitle": "Refleksi disimpan",
+    "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Tantangan ditambahkan",
+    "toastAddFailedTitle": "Tidak dapat menyimpan tantangan",
+    "toastRemovedTitle": "Tantangan dihapus"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Lembar kerja disimpan",
+    "toastSaveFailedTitle": "Tidak dapat menyimpan"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "Hal-hal yang Anda latih lebih dari sekali. Ini membutuhkan pengulangan, bukan sekali percobaan, dan menjadi lebih mudah setiap kali Anda kembali.",
     "mainAriaLabel": "Perangkat",
     "skillMeta": "{{duration}} mnt · latih lagi"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Dicatat",
+    "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Tidak dapat menyimpan ini — tetap dihitung, tetapi kami tidak dapat mencatatnya",
+    "oneWordPlaceholder": "Satu kata"
   }
 }

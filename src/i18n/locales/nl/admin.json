@@ -3,6 +3,15 @@
     "title": "Admin Console",
     "backToDashboard": "Dashboard"
   },
+  "credentials": {
+    "error": "Fout",
+    "toastApprovedTitle": "Referentie goedgekeurd",
+    "toastApprovedDescription": "De therapeut is geverifieerd en per e-mail op de hoogte gebracht.",
+    "toastApproveFailedDescription": "Goedkeuren van referentie mislukt.",
+    "toastRejectedTitle": "Referentie afgewezen",
+    "toastRejectedDescription": "De therapeut is per e-mail op de hoogte gebracht met de reden voor afwijzing.",
+    "toastRejectFailedDescription": "Afwijzen van referentie mislukt."
+  },
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Beheerder",

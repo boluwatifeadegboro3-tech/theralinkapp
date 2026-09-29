@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "항목 추가에 실패했습니다",
+    "toastRecordFailedTitle": "시도 기록에 실패했습니다",
+    "toastDeleteFailedTitle": "삭제에 실패했습니다"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "저장에 실패했습니다"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "집중 블록이 저장되었습니다",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "복사되었습니다!",
+    "toastCopiedDescription": "스크립트가 클립보드에 복사되었습니다."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "스탠리-브라운 모델을 기반으로 한 구조화된 안전 계획입니다. 치료사와 함께 또는 혼자서 작성하세요.",
+    "supportContactsTitle": "5. 도움을 요청할 수 있는 사람들",
+    "supportContactsSubtitle": "지지가 필요할 때 연락할 수 있는 사람들",
+    "professionalsTitle": "6. 전문가 및 위기 상담 전화",
+    "professionalsSubtitle": "치료사, 의사, 위기 상담 전화 (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. 환경을 안전하게 만들기",
+    "reasonsForLivingTitle": "8. 내가 살아야 할 이유",
+    "saveSafetyPlanBtn": "안전 계획 저장",
+    "toastSavedTitle": "안전 계획이 저장되었습니다",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 경고 신호",
+        "subtitle": "어떤 생각, 감정, 상황이 위기가 발생하고 있음을 알려주나요?",
+        "placeholder": "예: 잠들기 어려움, 친구들로부터 멀어짐..."
+      },
+      "internalCoping": {
+        "title": "2. 내적 대처 전략",
+        "subtitle": "혼자서 문제에서 마음을 돌릴 수 있는 방법",
+        "placeholder": "예: 산책하기, 음악 듣기, 샤워하기..."
+      },
+      "distractionPeople": {
+        "title": "3. 주의를 돌려줄 수 있는 사람들",
+        "subtitle": "주의를 분산시켜주는 사람과 사회적 환경",
+        "placeholder": "예: 언니에게 전화하기, 카페 가기..."
+      },
+      "distractionPlaces": {
+        "title": "4. 안전한 장소",
+        "subtitle": "더 안전하다고 느낄 수 있는 장소",
+        "placeholder": "예: 도서관, 친구 집..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "세션 전 요약",
+    "digestSubheading": "치료 세션을 준비하세요. 치료사가 이 메모를 볼 수 있습니다",
+    "lastSaved": "마지막 저장 {{time}}",
+    "weekEventsLabel": "이번 주 무슨 일이 있었나요?",
+    "howFeltLabel": "전반적으로 기분이 어땠나요?",
+    "bringToSessionLabel": "세션에서 무엇을 다루고 싶나요?",
+    "questionsForTherapistLabel": "치료사에게 할 질문",
+    "savingBtn": "저장 중…",
+    "saveNotesBtn": "준비 메모 저장",
+    "hidePreviousNotes": "이전 메모 숨기기 ({{count}}개 저장됨)",
+    "showPreviousNotes": "이전 메모 보기 ({{count}}개 저장됨)",
+    "nothingSavedYet": "아직 저장된 것이 없습니다.",
+    "fillInPrompt": "다음 세션 전에 마음에 있는 것을 적어보세요.",
+    "toastSavedTitle": "세션 준비가 저장되었습니다",
+    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "의도를 가지고 한 주를 마무리하는 세 가지 질문",
+    "lastReflection": "마지막 성찰 {{time}}",
+    "wentWellLabel": "✅ 이번 주에 잘된 것은?",
+    "challengedLabel": "🌊 무엇이 당신에게 도전이 되었나요?",
+    "doOverLabel": "🔄 다르게 했을 한 가지",
+    "savingBtn": "저장 중…",
+    "saveReflectionBtn": "성찰 저장",
+    "noReflectionsYet": "아직 성찰이 없습니다.",
+    "habitHint": "빠르게 쌓이는 5분짜리 주간 습관입니다.",
+    "toastSavedTitle": "성찰이 저장되었습니다",
+    "toastSavedDescription": "이번 주를 돌아본 좋은 작업이었습니다."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "챌린지가 추가되었습니다",
+    "toastAddFailedTitle": "챌린지를 저장할 수 없습니다",
+    "toastRemovedTitle": "챌린지가 제거되었습니다"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "워크시트가 저장되었습니다",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "한 번이 아니라 반복해서 연습하는 것들이에요. 한 번에 끝나지 않고 반복이 필요하며, 다시 돌아올수록 더 쉬워져요.",
     "mainAriaLabel": "도구함",
     "skillMeta": "{{duration}}분 · 다시 연습하기"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "기록되었습니다",
+    "toastLogFailedTitle": "이것을 기록할 수 없습니다 — 리셋은 여전히 집계되지만 저장할 수 없었습니다"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "이것을 저장할 수 없습니다 — 여전히 집계되지만 기록할 수 없었습니다",
+    "oneWordPlaceholder": "한 단어"
   }
 }

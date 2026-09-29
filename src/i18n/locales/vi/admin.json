@@ -3,6 +3,15 @@
     "title": "Bảng điều khiển quản trị",
     "backToDashboard": "Bảng điều khiển"
   },
+  "credentials": {
+    "error": "Lỗi",
+    "toastApprovedTitle": "Chứng chỉ đã được phê duyệt",
+    "toastApprovedDescription": "Nhà trị liệu đã được xác minh và thông báo qua email.",
+    "toastApproveFailedDescription": "Không thể phê duyệt chứng chỉ.",
+    "toastRejectedTitle": "Chứng chỉ bị từ chối",
+    "toastRejectedDescription": "Nhà trị liệu đã được thông báo qua email kèm lý do từ chối.",
+    "toastRejectFailedDescription": "Không thể từ chối chứng chỉ."
+  },
   "tabs": {
     "users": "Người dùng",
     "circles": "Vòng tròn",

@@ -3,6 +3,15 @@
     "title": "Yönetici Konsolu",
     "backToDashboard": "Kontrol Paneli"
   },
+  "credentials": {
+    "error": "Hata",
+    "toastApprovedTitle": "Kimlik bilgisi onaylandı",
+    "toastApprovedDescription": "Terapist doğrulandı ve e-posta ile bilgilendirildi.",
+    "toastApproveFailedDescription": "Kimlik bilgisi onaylanamadı.",
+    "toastRejectedTitle": "Kimlik bilgisi reddedildi",
+    "toastRejectedDescription": "Terapist, ret nedeniyle birlikte e-posta ile bilgilendirildi.",
+    "toastRejectFailedDescription": "Kimlik bilgisi reddedilemedi."
+  },
   "tabs": {
     "users": "Kullanıcılar",
     "circles": "Daireler",

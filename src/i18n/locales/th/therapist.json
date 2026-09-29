@@ -477,7 +477,11 @@
       "mindfulness": "การรู้ตัว",
       "sleepIssues": "ปัญหาการนอนหลับ",
       "workStress": "ความเครียดจากงาน"
-    }
+    },
+    "aiSharingDeclinedFallback": "ลูกค้ารายนี้ได้ปิดการแชร์ AI กับนักบำบัดแล้ว",
+    "soapDraftReady": "ร่าง SOAP พร้อมแล้ว แก้ไขตามต้องการ",
+    "aiDraftReady": "ร่าง AI พร้อมแล้ว แก้ไขตามต้องการ",
+    "draftFailedFallback": "ไม่สามารถสร้างร่างได้"
   },
   "sessionPrep": {
     "title": "เตรียมเซสชันด้วย AI",
@@ -631,7 +635,12 @@
       "confirmed": "ยืนยันแล้ว",
       "declined": "ปฏิเสธแล้ว",
       "pending": "รอดำเนินการ"
-    }
+    },
+    "invalidTimeTitle": "เวลาไม่ถูกต้อง",
+    "invalidTimeDescription": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น",
+    "error": "ข้อผิดพลาด",
+    "couldNotSaveSlot": "ไม่สามารถบันทึกช่วงเวลาได้",
+    "clientFallback": "ลูกค้า"
   },
   "moderation": {
     "loading": "กำลังโหลดงานกลั่นกรองที่ได้รับมอบหมาย…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "เปิดพอร์ทัลไม่สำเร็จ"
   },
   "common": {
-    "error": "ข้อผิดพลาด"
+    "error": "ข้อผิดพลาด",
+    "couldNotMarkReviewed": "ไม่สามารถทำเครื่องหมายว่าตรวจสอบแล้ว",
+    "couldNotSaveWorkspace": "บันทึกพื้นที่ทำงานไม่สำเร็จ"
   },
   "scheduleVideoModal": {
     "title": "จัดตารางเซสชันวิดีโอ",

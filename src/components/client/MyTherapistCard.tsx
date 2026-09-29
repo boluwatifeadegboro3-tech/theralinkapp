@@ -98,7 +98,7 @@ export function MyTherapistCard() {
     });
 
     if (error) {
-      toast({ title: t('errors.generic'), description: 'Failed to accept invitation.', variant: 'destructive' });
+      toast({ title: t('errors.generic'), description: t('myTherapist.acceptFailedDescription'), variant: 'destructive' });
     } else {
       await supabase.functions.invoke('send-connection-notification', {
         body: { therapistId: therapist.therapistUserId, type: 'accepted' },
@@ -118,7 +118,7 @@ export function MyTherapistCard() {
     });
 
     if (error) {
-      toast({ title: t('errors.generic'), description: 'Failed to decline invitation.', variant: 'destructive' });
+      toast({ title: t('errors.generic'), description: t('myTherapist.declineFailedDescription'), variant: 'destructive' });
     } else {
       toast({ title: t('myTherapist.inviteDeclined') });
       await supabase.functions.invoke('send-connection-notification', {

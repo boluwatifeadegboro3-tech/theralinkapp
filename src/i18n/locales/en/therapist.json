@@ -456,6 +456,10 @@
     "more": "more",
     "deleteNote": "Delete note",
     "noteDeleted": "Note deleted",
+    "aiSharingDeclinedFallback": "This client has turned off AI sharing with their therapist.",
+    "soapDraftReady": "SOAP draft ready. Edit as needed.",
+    "aiDraftReady": "AI draft ready. Edit as needed.",
+    "draftFailedFallback": "Could not generate draft",
     "deleteNoteFailed": "Failed to delete note",
     "deleteConfirmTitle": "Delete Session Note?",
     "deleteConfirmDesc": "This cannot be undone. The session note will be permanently removed.",
@@ -620,6 +624,11 @@
     },
     "saving": "Saving…",
     "saved": "Availability updated.",
+    "invalidTimeTitle": "Invalid time",
+    "invalidTimeDescription": "End time must be after start time.",
+    "error": "Error",
+    "couldNotSaveSlot": "Could not save slot.",
+    "clientFallback": "Client",
     "requests": {
       "title": "Session Requests",
       "noRequests": "No pending session requests.",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Failed to open portal"
   },
   "common": {
-    "error": "Error"
+    "error": "Error",
+    "couldNotMarkReviewed": "Could not mark as reviewed.",
+    "couldNotSaveWorkspace": "Failed to save workspace."
   },
   "scheduleVideoModal": {
     "title": "Schedule Video Session",

@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Element konnte nicht hinzugefügt werden",
+    "toastRecordFailedTitle": "Versuch konnte nicht erfasst werden",
+    "toastDeleteFailedTitle": "Löschen fehlgeschlagen"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Speichern fehlgeschlagen"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Fokusblock gespeichert",
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Kopiert!",
+    "toastCopiedDescription": "Skript in die Zwischenablage kopiert."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Ein strukturierter Sicherheitsplan basierend auf dem Stanley-Brown-Modell. Fülle ihn mit deinem Therapeuten oder allein aus.",
+    "supportContactsTitle": "5. Personen, die ich um Hilfe kontaktieren kann",
+    "supportContactsSubtitle": "Personen, an die du dich wenden kannst, wenn du Unterstützung brauchst",
+    "professionalsTitle": "6. Fachleute und Krisenhotlines",
+    "professionalsSubtitle": "Therapeuten, Ärzte, Krisenhotlines (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Die Umgebung sicher machen",
+    "reasonsForLivingTitle": "8. Meine Gründe zu leben",
+    "saveSafetyPlanBtn": "Sicherheitsplan speichern",
+    "toastSavedTitle": "Sicherheitsplan gespeichert",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Warnzeichen",
+        "subtitle": "Welche Gedanken, Gefühle oder Situationen zeigen dir, dass sich eine Krise entwickeln könnte?",
+        "placeholder": "z. B. Schlafprobleme, sich von Freunden zurückziehen..."
+      },
+      "internalCoping": {
+        "title": "2. Innere Bewältigungsstrategien",
+        "subtitle": "Dinge, die du allein tun kannst, um dich von Problemen abzulenken",
+        "placeholder": "z. B. spazieren gehen, Musik hören, duschen..."
+      },
+      "distractionPeople": {
+        "title": "3. Menschen, die ablenken können",
+        "subtitle": "Menschen und soziale Umgebungen, die Ablenkung bieten",
+        "placeholder": "z. B. meine Schwester anrufen, ein Café besuchen..."
+      },
+      "distractionPlaces": {
+        "title": "4. Sichere Orte",
+        "subtitle": "Orte, an die du gehen kannst, um dich sicherer zu fühlen",
+        "placeholder": "z. B. die Bibliothek, das Haus eines Freundes..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Sitzungsvorbereitung",
+    "digestSubheading": "Bereite dich auf deine Therapiesitzung vor. dein Therapeut kann diese Notizen sehen",
+    "lastSaved": "Zuletzt gespeichert {{time}}",
+    "weekEventsLabel": "Was ist diese Woche passiert?",
+    "howFeltLabel": "Wie hast du dich insgesamt gefühlt?",
+    "bringToSessionLabel": "Was möchtest du in deine Sitzung mitbringen?",
+    "questionsForTherapistLabel": "Fragen an deinen Therapeuten",
+    "savingBtn": "Wird gespeichert…",
+    "saveNotesBtn": "Vorbereitungsnotizen speichern",
+    "hidePreviousNotes": "Frühere Notizen ausblenden ({{count}} gespeichert)",
+    "showPreviousNotes": "Frühere Notizen anzeigen ({{count}} gespeichert)",
+    "nothingSavedYet": "Noch nichts gespeichert.",
+    "fillInPrompt": "Schreibe auf, was dich vor deiner nächsten Sitzung beschäftigt.",
+    "toastSavedTitle": "Sitzungsvorbereitung gespeichert",
+    "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Drei Fragen, um die Woche bewusst abzuschließen",
+    "lastReflection": "Letzte Reflexion {{time}}",
+    "wentWellLabel": "✅ Was ist diese Woche gut gelaufen?",
+    "challengedLabel": "🌊 Was hat dich herausgefordert?",
+    "doOverLabel": "🔄 Eine Sache, die du anders machen würdest",
+    "savingBtn": "Wird gespeichert…",
+    "saveReflectionBtn": "Reflexion speichern",
+    "noReflectionsYet": "Noch keine Reflexionen.",
+    "habitHint": "Eine 5-minütige wöchentliche Gewohnheit, die sich schnell auszahlt.",
+    "toastSavedTitle": "Reflexion gespeichert",
+    "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Herausforderung hinzugefügt",
+    "toastAddFailedTitle": "Herausforderung konnte nicht gespeichert werden",
+    "toastRemovedTitle": "Herausforderung entfernt"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Arbeitsblatt gespeichert",
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "Dinge, die Sie mehr als einmal üben. Sie brauchen Wiederholung statt eines einzelnen Versuchs und werden jedes Mal leichter, wenn Sie zurückkehren.",
     "mainAriaLabel": "Werkzeugkasten",
     "skillMeta": "{{duration}} Min. · erneut üben"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Protokolliert",
+    "toastLogFailedTitle": "Konnte dies nicht protokollieren — dein Reset zählt trotzdem, aber wir konnten es nicht speichern"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Konnte dies nicht speichern — es zählt trotzdem, aber wir konnten es nicht erfassen",
+    "oneWordPlaceholder": "Ein Wort"
   }
 }

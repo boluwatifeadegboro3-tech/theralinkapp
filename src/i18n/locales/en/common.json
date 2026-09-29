@@ -41,6 +41,8 @@
     "acceptInvite": "Accept Invite",
     "connectionAccepted": "Therapist connection accepted!",
     "inviteDeclined": "Invitation declined",
+    "acceptFailedDescription": "Failed to accept invitation.",
+    "declineFailedDescription": "Failed to decline invitation.",
     "inviteReceived": "Therapist invite received",
     "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
     "viewDashboard": "View Therapist Dashboard",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Something went wrong",
     "networkError": "Network error. Please check your connection.",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "That didn't save to your wellbeing history — your progress on this action is still recorded.",
+    "feedbackNotSaved": "That feedback didn't save — please try again."
   },
   "time": {
     "today": "Today",

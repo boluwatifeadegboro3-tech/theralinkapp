@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Öğe eklenemedi",
+    "toastRecordFailedTitle": "Deneme kaydedilemedi",
+    "toastDeleteFailedTitle": "Silme başarısız"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Kaydetme başarısız"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Odaklanma bloğu kaydedildi",
+    "toastSaveFailedTitle": "Kaydedilemedi"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Kopyalandı!",
+    "toastCopiedDescription": "Senaryo panoya kopyalandı."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Stanley-Brown modeline dayanan yapılandırılmış bir güvenlik planı. Bunu terapistinle veya kendi başına tamamla.",
+    "supportContactsTitle": "5. Yardım için ulaşabileceğim kişiler",
+    "supportContactsSubtitle": "Desteğe ihtiyacın olduğunda ulaşabileceğin kişiler",
+    "professionalsTitle": "6. Uzmanlar ve kriz hatları",
+    "professionalsSubtitle": "Terapistler, doktorlar, kriz hatları (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Ortamı güvenli hale getirmek",
+    "reasonsForLivingTitle": "8. Yaşama nedenlerim",
+    "saveSafetyPlanBtn": "Güvenlik planını kaydet",
+    "toastSavedTitle": "Güvenlik planı kaydedildi",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Uyarı işaretleri",
+        "subtitle": "Hangi düşünceler, duygular veya durumlar bir krizin gelişebileceğini gösteriyor?",
+        "placeholder": "örn., uyumakta zorluk, arkadaşlardan uzaklaşma..."
+      },
+      "internalCoping": {
+        "title": "2. İçsel başa çıkma stratejileri",
+        "subtitle": "Sorunlardan zihnini uzaklaştırmak için tek başına yapabileceğin şeyler",
+        "placeholder": "örn., yürüyüşe çıkmak, müzik dinlemek, duş almak..."
+      },
+      "distractionPeople": {
+        "title": "3. Dikkatini dağıtabilecek kişiler",
+        "subtitle": "Dikkat dağıtıcı olan insanlar ve sosyal ortamlar",
+        "placeholder": "örn., kız kardeşimi aramak, bir kafeye gitmek..."
+      },
+      "distractionPlaces": {
+        "title": "4. Güvenli yerler",
+        "subtitle": "Daha güvende hissetmek için gidebileceğin yerler",
+        "placeholder": "örn., kütüphane, bir arkadaşın evi..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Seans Öncesi Özet",
+    "digestSubheading": "Terapi seansın için hazırlan. terapistin bu notları görebilir",
+    "lastSaved": "Son kaydedilme {{time}}",
+    "weekEventsLabel": "Bu hafta ne oldu?",
+    "howFeltLabel": "Genel olarak nasıl hissettin?",
+    "bringToSessionLabel": "Seansına ne getirmek istiyorsun?",
+    "questionsForTherapistLabel": "Terapistin için sorular",
+    "savingBtn": "Kaydediliyor…",
+    "saveNotesBtn": "Hazırlık notlarını kaydet",
+    "hidePreviousNotes": "Önceki notları gizle ({{count}} kaydedildi)",
+    "showPreviousNotes": "Önceki notları göster ({{count}} kaydedildi)",
+    "nothingSavedYet": "Henüz bir şey kaydedilmedi.",
+    "fillInPrompt": "Bir sonraki seansından önce aklındakileri yaz.",
+    "toastSavedTitle": "Seans hazırlığı kaydedildi",
+    "toastSavedDescription": "Notların bir sonraki seansın için hazır."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Haftayı niyetle kapatmak için üç soru",
+    "lastReflection": "Son yansıma {{time}}",
+    "wentWellLabel": "✅ Bu hafta ne iyi gitti?",
+    "challengedLabel": "🌊 Seni ne zorladı?",
+    "doOverLabel": "🔄 Farklı yapacağın bir şey",
+    "savingBtn": "Kaydediliyor…",
+    "saveReflectionBtn": "Yansımayı kaydet",
+    "noReflectionsYet": "Henüz yansıma yok.",
+    "habitHint": "Hızla birikim sağlayan 5 dakikalık haftalık bir alışkanlık.",
+    "toastSavedTitle": "Yansıma kaydedildi",
+    "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Meydan okuma eklendi",
+    "toastAddFailedTitle": "Meydan okuma kaydedilemedi",
+    "toastRemovedTitle": "Meydan okuma kaldırıldı"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Çalışma sayfası kaydedildi",
+    "toastSaveFailedTitle": "Kaydedilemedi"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "exercisesHeading": "Egzersizler",
     "skillsHeading": "Beceriler",
     "skillMeta": "{{duration}} dk · tekrar uygula"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Kaydedildi",
+    "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Bu kaydedilemedi — yine de sayılır, ancak kaydedemedik",
+    "oneWordPlaceholder": "Tek kelime"
   }
 }

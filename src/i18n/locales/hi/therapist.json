@@ -268,7 +268,11 @@
       "mindfulness": "माइंडफुलनेस",
       "sleepIssues": "नींद की समस्याएँ",
       "workStress": "कार्य तनाव"
-    }
+    },
+    "aiSharingDeclinedFallback": "इस क्लाइंट ने अपने थेरेपिस्ट के साथ AI शेयरिंग बंद कर दी है।",
+    "soapDraftReady": "SOAP ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
+    "aiDraftReady": "AI ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
+    "draftFailedFallback": "ड्राफ्ट बनाने में विफल"
   },
   "sessionPrep": {
     "title": "AI सेशन की तैयारी",
@@ -422,7 +426,12 @@
       "confirmed": "पुष्टि की गई",
       "declined": "अस्वीकृत",
       "pending": "लंबित"
-    }
+    },
+    "invalidTimeTitle": "अमान्य समय",
+    "invalidTimeDescription": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
+    "error": "त्रुटि",
+    "couldNotSaveSlot": "स्लॉट सहेजा नहीं जा सका।",
+    "clientFallback": "क्लाइंट"
   },
   "moderation": {
     "loading": "मॉडरेशन असाइनमेंट लोड किए जा रहे हैं…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "पोर्टल खोलने में विफल"
   },
   "common": {
-    "error": "त्रुटि"
+    "error": "त्रुटि",
+    "couldNotMarkReviewed": "समीक्षित के रूप में चिह्नित नहीं किया जा सका।",
+    "couldNotSaveWorkspace": "कार्यक्षेत्र सहेजने में विफल।"
   },
   "scheduleVideoModal": {
     "title": "वीडियो सेशन शेड्यूल करें",

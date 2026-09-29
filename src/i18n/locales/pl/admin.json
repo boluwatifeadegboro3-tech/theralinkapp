@@ -3,6 +3,15 @@
     "title": "Panel administratora",
     "backToDashboard": "Panel"
   },
+  "credentials": {
+    "error": "Błąd",
+    "toastApprovedTitle": "Poświadczenie zatwierdzone",
+    "toastApprovedDescription": "Terapeuta został zweryfikowany i powiadomiony e-mailem.",
+    "toastApproveFailedDescription": "Nie udało się zatwierdzić poświadczenia.",
+    "toastRejectedTitle": "Poświadczenie odrzucone",
+    "toastRejectedDescription": "Terapeuta został powiadomiony e-mailem o powodzie odrzucenia.",
+    "toastRejectFailedDescription": "Nie udało się odrzucić poświadczenia."
+  },
   "tabs": {
     "users": "Użytkownicy",
     "circles": "Kręgi",

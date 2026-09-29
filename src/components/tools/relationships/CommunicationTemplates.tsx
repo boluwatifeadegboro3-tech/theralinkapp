@@ -158,7 +158,7 @@ export function CommunicationTemplates() {
   const handleCopy = async (text: string, id: string) => {
     await navigator.clipboard.writeText(text);
     setCopiedId(id);
-    toast({ title: 'Copied!', description: 'Script copied to clipboard.' });
+    toast({ title: t('communicationTemplates.toastCopiedTitle'), description: t('communicationTemplates.toastCopiedDescription') });
     setTimeout(() => setCopiedId(null), 2000);
   };
 

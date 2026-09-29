@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "添加项目失败",
+    "toastRecordFailedTitle": "记录尝试失败",
+    "toastDeleteFailedTitle": "删除失败"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "保存失败"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "专注时段已保存",
+    "toastSaveFailedTitle": "无法保存"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "已复制！",
+    "toastCopiedDescription": "脚本已复制到剪贴板。"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "基于斯坦利-布朗模型的结构化安全计划。请与你的治疗师一起完成，或自行完成。",
+    "supportContactsTitle": "5. 我可以联系求助的人",
+    "supportContactsSubtitle": "在需要支持时可以联系的人",
+    "professionalsTitle": "6. 专业人士与危机热线",
+    "professionalsSubtitle": "治疗师、医生、危机热线（Samaritans：116 123）",
+    "environmentSafetyTitle": "7. 让环境更安全",
+    "reasonsForLivingTitle": "8. 我活下去的理由",
+    "saveSafetyPlanBtn": "保存安全计划",
+    "toastSavedTitle": "安全计划已保存",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 预警信号",
+        "subtitle": "什么想法、感受或情境提示你危机可能正在发展？",
+        "placeholder": "例如：难以入睡、远离朋友……"
+      },
+      "internalCoping": {
+        "title": "2. 内在应对策略",
+        "subtitle": "你可以独自做的、让自己不去想问题的事情",
+        "placeholder": "例如：散步、听音乐、洗澡……"
+      },
+      "distractionPeople": {
+        "title": "3. 可以帮你分散注意力的人",
+        "subtitle": "能提供分散注意力机会的人和社交场合",
+        "placeholder": "例如：给姐姐打电话、去咖啡馆……"
+      },
+      "distractionPlaces": {
+        "title": "4. 安全的地方",
+        "subtitle": "能让你感觉更安全的地方",
+        "placeholder": "例如：图书馆、朋友家……"
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "会前摘要",
+    "digestSubheading": "为你的治疗会话做好准备。你的治疗师可以看到这些笔记",
+    "lastSaved": "上次保存于 {{time}}",
+    "weekEventsLabel": "这周发生了什么？",
+    "howFeltLabel": "你总体感觉如何？",
+    "bringToSessionLabel": "你想在会话中讨论什么？",
+    "questionsForTherapistLabel": "给治疗师的问题",
+    "savingBtn": "保存中…",
+    "saveNotesBtn": "保存预备笔记",
+    "hidePreviousNotes": "隐藏以往笔记（已保存 {{count}} 条）",
+    "showPreviousNotes": "显示以往笔记（已保存 {{count}} 条）",
+    "nothingSavedYet": "尚未保存任何内容。",
+    "fillInPrompt": "在下次会话前，写下你心中所想。",
+    "toastSavedTitle": "会前准备已保存",
+    "toastSavedDescription": "你的笔记已为下次会话做好准备。"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "三个问题，带着意图结束这一周",
+    "lastReflection": "上次反思于 {{time}}",
+    "wentWellLabel": "✅ 这周什么进展顺利？",
+    "challengedLabel": "🌊 什么让你感到挑战？",
+    "doOverLabel": "🔄 一件你会做得不同的事",
+    "savingBtn": "保存中…",
+    "saveReflectionBtn": "保存反思",
+    "noReflectionsYet": "尚无反思记录。",
+    "habitHint": "一个每周5分钟的习惯，效果会迅速累积。",
+    "toastSavedTitle": "反思已保存",
+    "toastSavedDescription": "很棒，你反思了这一周。"
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "挑战已添加",
+    "toastAddFailedTitle": "无法保存挑战",
+    "toastRemovedTitle": "挑战已移除"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "工作表已保存",
+    "toastSaveFailedTitle": "无法保存"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "需要反复练习的内容，它们不是一次就能掌握的，而是每次回顾都会变得更容易。",
     "mainAriaLabel": "工具箱",
     "skillMeta": "{{duration}} 分钟 · 可反复练习"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "已记录",
+    "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "无法保存此内容——仍然计数，但我们无法记录它",
+    "oneWordPlaceholder": "一个词"
   }
 }

@@ -477,7 +477,11 @@
       "mindfulness": "Kesadaran",
       "sleepIssues": "Masalah tidur",
       "workStress": "Stres kerja"
-    }
+    },
+    "aiSharingDeclinedFallback": "Klien ini telah menonaktifkan berbagi AI dengan terapisnya.",
+    "soapDraftReady": "Draf SOAP siap. Edit sesuai kebutuhan.",
+    "aiDraftReady": "Draf AI siap. Edit sesuai kebutuhan.",
+    "draftFailedFallback": "Gagal membuat draf"
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -631,7 +635,12 @@
       "confirmed": "Dikonfirmasi",
       "declined": "Ditolak",
       "pending": "Menunggu"
-    }
+    },
+    "invalidTimeTitle": "Waktu tidak valid",
+    "invalidTimeDescription": "Waktu selesai harus setelah waktu mulai.",
+    "error": "Kesalahan",
+    "couldNotSaveSlot": "Tidak dapat menyimpan slot.",
+    "clientFallback": "Klien"
   },
   "moderation": {
     "loading": "Memuat tugas moderasi…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Gagal membuka portal"
   },
   "common": {
-    "error": "Kesalahan"
+    "error": "Kesalahan",
+    "couldNotMarkReviewed": "Tidak dapat menandai sebagai ditinjau.",
+    "couldNotSaveWorkspace": "Gagal menyimpan ruang kerja."
   },
   "scheduleVideoModal": {
     "title": "Jadwalkan Sesi Video",

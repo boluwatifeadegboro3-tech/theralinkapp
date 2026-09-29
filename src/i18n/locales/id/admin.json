@@ -3,6 +3,15 @@
     "title": "Konsol Admin",
     "backToDashboard": "Dasbor"
   },
+  "credentials": {
+    "error": "Kesalahan",
+    "toastApprovedTitle": "Kredensial disetujui",
+    "toastApprovedDescription": "Terapis telah diverifikasi dan diberi tahu melalui email.",
+    "toastApproveFailedDescription": "Gagal menyetujui kredensial.",
+    "toastRejectedTitle": "Kredensial ditolak",
+    "toastRejectedDescription": "Terapis telah diberi tahu melalui email dengan alasan penolakan.",
+    "toastRejectFailedDescription": "Gagal menolak kredensial."
+  },
   "tabs": {
     "users": "Pengguna",
     "circles": "Lingkaran",

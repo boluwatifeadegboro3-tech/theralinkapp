@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "과제를 완료하지 못했습니다.",
     "couldNotSubmitRequest": "요청을 제출하지 못했습니다.",
     "genericError": "오류",
-    "messageTherapist": "치료사에게 메시지 보내기"
+    "messageTherapist": "치료사에게 메시지 보내기",
+    "acceptFailedDescription": "초대 수락에 실패했습니다.",
+    "declineFailedDescription": "초대 거절에 실패했습니다."
   },
   "actions": {
     "save": "저장",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "오류가 발생했습니다",
     "networkError": "네트워크 오류입니다. 연결을 확인하십시오.",
-    "unauthorized": "이 작업을 수행할 권한이 없습니다."
+    "unauthorized": "이 작업을 수행할 권한이 없습니다.",
+    "completionNotSaved": "웰빙 기록에 저장되지 않았습니다 — 이 작업에 대한 진행 상황은 계속 기록됩니다.",
+    "feedbackNotSaved": "해당 피드백이 저장되지 않았습니다 — 다시 시도해 주세요."
   },
   "time": {
     "today": "오늘",

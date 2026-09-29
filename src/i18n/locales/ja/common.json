@@ -45,7 +45,9 @@
   "errors": {
     "generic": "問題が発生しました",
     "networkError": "ネットワークエラー。接続を確認してください。",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "ウェルビーイング履歴に保存されませんでした — このアクションの進捗は引き続き記録されています。",
+    "feedbackNotSaved": "そのフィードバックは保存されませんでした — もう一度お試しください。"
   },
   "disclaimer": {
     "title": "重要なお知らせ",
@@ -289,7 +291,9 @@
     "couldNotCompleteAssignment": "課題を完了できませんでした。",
     "couldNotSubmitRequest": "リクエストを送信できませんでした。",
     "genericError": "エラー",
-    "messageTherapist": "セラピストにメッセージを送る"
+    "messageTherapist": "セラピストにメッセージを送る",
+    "acceptFailedDescription": "招待の承認に失敗しました。",
+    "declineFailedDescription": "招待の辞退に失敗しました。"
   },
   "time": {
     "today": "Today",

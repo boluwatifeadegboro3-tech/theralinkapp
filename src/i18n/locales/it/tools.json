@@ -43,7 +43,10 @@
     "added": "Aggiunto alla tua scala",
     "greatProgress": "Ottimo progresso! 🎉",
     "everyAttempt": "Ogni tentativo costruisce forza",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "toastAddFailedTitle": "Impossibile aggiungere l'elemento",
+    "toastRecordFailedTitle": "Impossibile registrare il tentativo",
+    "toastDeleteFailedTitle": "Eliminazione non riuscita"
   },
   "thoughtChallenger": {
     "title": "Sfida i pensieri",
@@ -59,7 +62,8 @@
     "saved": "Sfida al pensiero salvata!",
     "newChallenge": "Nuova sfida",
     "saveComplete": "Salva e completa",
-    "howItWorks": "Come funziona"
+    "howItWorks": "Come funziona",
+    "toastSaveFailedTitle": "Salvataggio non riuscito"
   },
   "worryTimeScheduler": {
     "title": "Pianificatore del tempo per le preoccupazioni",
@@ -114,7 +118,9 @@
     "reset": "Reimposta",
     "focusTime": "Tempo di concentrazione",
     "breakTime": "Tempo di pausa",
-    "distractions": "Distrazioni"
+    "distractions": "Distrazioni",
+    "toastSavedTitle": "Blocco di concentrazione salvato",
+    "toastSaveFailedTitle": "Impossibile salvare"
   },
   "ruminationTimer": {
     "title": "Timer per la ruminazione",
@@ -313,7 +319,9 @@
         "title": "Avviare una conversazione difficile",
         "script": "C'è una cosa di cui volevo parlarti. Mi sono sentito/a [emozione] perché ho bisogno di più [bisogno]. Saresti disposto/a a [richiesta specifica]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Copiato!",
+    "toastCopiedDescription": "Script copiato negli appunti."
   },
   "crisisCopingPlan": {
     "title": "Piano di gestione della crisi",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Passi che puoi compiere per rendere il tuo ambiente più sicuro...",
     "reasonsPlaceholder": "Cosa conta di più per te: persone, obiettivi, valori...",
     "saved": "Piano salvato!",
-    "savedDesc": "Il tuo piano di gestione della crisi è stato aggiornato."
+    "savedDesc": "Il tuo piano di gestione della crisi è stato aggiornato.",
+    "introText": "Un piano di sicurezza strutturato basato sul modello Stanley-Brown. Completalo con il tuo terapeuta o da solo.",
+    "supportContactsTitle": "5. Persone che posso contattare per aiuto",
+    "supportContactsSubtitle": "Persone a cui puoi rivolgerti quando hai bisogno di supporto",
+    "professionalsTitle": "6. Professionisti e linee di crisi",
+    "professionalsSubtitle": "Terapeuti, medici, linee di crisi (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Rendere sicuro l'ambiente",
+    "reasonsForLivingTitle": "8. Le mie ragioni per vivere",
+    "saveSafetyPlanBtn": "Salva piano di sicurezza",
+    "toastSavedTitle": "Piano di sicurezza salvato",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Segnali di allarme",
+        "subtitle": "Quali pensieri, sentimenti o situazioni ti indicano che potrebbe svilupparsi una crisi?",
+        "placeholder": "es. difficoltà a dormire, allontanarsi dagli amici..."
+      },
+      "internalCoping": {
+        "title": "2. Strategie di coping interne",
+        "subtitle": "Cose che puoi fare da solo per distogliere la mente dai problemi",
+        "placeholder": "es. fare una passeggiata, ascoltare musica, farsi una doccia..."
+      },
+      "distractionPeople": {
+        "title": "3. Persone che possono distrarti",
+        "subtitle": "Persone e contesti sociali che offrono distrazione",
+        "placeholder": "es. chiamare mia sorella, andare in un bar..."
+      },
+      "distractionPlaces": {
+        "title": "4. Luoghi sicuri",
+        "subtitle": "Luoghi dove puoi andare per sentirti più al sicuro",
+        "placeholder": "es. la biblioteca, casa di un amico..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Traduttore del critico interiore",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Domande per il terapeuta",
     "questionsPlaceholder": "Qualsiasi cosa ti sia chiesto/a o che vuoi chiedere…",
     "save": "Salva",
-    "saved": "Preparazione alla seduta salvata!"
+    "saved": "Preparazione alla seduta salvata!",
+    "digestHeading": "Riepilogo pre-sessione",
+    "digestSubheading": "Preparati per la tua sessione di terapia. il tuo terapeuta può vedere queste note",
+    "lastSaved": "Ultimo salvataggio {{time}}",
+    "weekEventsLabel": "Cosa è successo questa settimana?",
+    "howFeltLabel": "Come ti sei sentito in generale?",
+    "bringToSessionLabel": "Cosa vuoi portare alla tua sessione?",
+    "questionsForTherapistLabel": "Domande per il tuo terapeuta",
+    "savingBtn": "Salvataggio…",
+    "saveNotesBtn": "Salva note di preparazione",
+    "hidePreviousNotes": "Nascondi note precedenti ({{count}} salvate)",
+    "showPreviousNotes": "Mostra note precedenti ({{count}} salvate)",
+    "nothingSavedYet": "Ancora nulla salvato.",
+    "fillInPrompt": "Scrivi cosa hai in mente prima della tua prossima sessione.",
+    "toastSavedTitle": "Preparazione sessione salvata",
+    "toastSavedDescription": "Le tue note sono pronte per la tua prossima sessione."
   },
   "triggerTracker": {
     "title": "Tracciamento dei trigger",
@@ -407,7 +461,18 @@
     "learningLabel": "Insegnamento chiave",
     "learningPlaceholder": "Non un'autocritica, solo un insegnamento onesto…",
     "save": "Salva",
-    "saved": "Riflessione salvata!"
+    "saved": "Riflessione salvata!",
+    "subheading": "Tre domande per chiudere la settimana con intenzione",
+    "lastReflection": "Ultima riflessione {{time}}",
+    "wentWellLabel": "✅ Cosa è andato bene questa settimana?",
+    "challengedLabel": "🌊 Cosa ti ha messo alla prova?",
+    "doOverLabel": "🔄 Una cosa che faresti diversamente",
+    "savingBtn": "Salvataggio…",
+    "saveReflectionBtn": "Salva riflessione",
+    "noReflectionsYet": "Ancora nessuna riflessione.",
+    "habitHint": "Un'abitudine settimanale di 5 minuti che si accumula rapidamente.",
+    "toastSavedTitle": "Riflessione salvata",
+    "toastSavedDescription": "Ottimo lavoro nel riflettere sulla tua settimana."
   },
   "socialConfidence": {
     "title": "Monitoraggio della sicurezza sociale",
@@ -418,7 +483,10 @@
     "completed": "Completata",
     "skipped": "Saltata",
     "pending": "In sospeso",
-    "emptyState": "Nessuna sfida ancora registrata"
+    "emptyState": "Nessuna sfida ancora registrata",
+    "toastAddedTitle": "Sfida aggiunta",
+    "toastAddFailedTitle": "Impossibile salvare la sfida",
+    "toastRemovedTitle": "Sfida rimossa"
   },
   "changeReadiness": {
     "title": "Scheda di prontezza al cambiamento",
@@ -447,7 +515,9 @@
     },
     "save": "Salva",
     "saved": "Scheda salvata!",
-    "history": "Cronologia"
+    "history": "Cronologia",
+    "toastSavedTitle": "Foglio di lavoro salvato",
+    "toastSaveFailedTitle": "Impossibile salvare"
   },
   "common": {
     "cancel": "Annulla",
@@ -933,5 +1003,13 @@
     "skillsIntro": "Cose che pratichi più di una volta. Richiedono ripetizione piuttosto che un solo tentativo, e diventano più facili ogni volta che ci torni.",
     "mainAriaLabel": "Kit di Strumenti",
     "skillMeta": "{{duration}} min · pratica di nuovo"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Registrato",
+    "toastLogFailedTitle": "Impossibile registrarlo — il tuo reset conta comunque, ma non siamo riusciti a salvarlo"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Impossibile salvarlo — conta comunque, ma non siamo riusciti a registrarlo",
+    "oneWordPlaceholder": "Una parola"
   }
 }

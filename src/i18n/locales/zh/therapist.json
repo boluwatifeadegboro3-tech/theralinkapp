@@ -268,7 +268,11 @@
       "mindfulness": "正念",
       "sleepIssues": "睡眠问题",
       "workStress": "工作压力"
-    }
+    },
+    "aiSharingDeclinedFallback": "该来访者已关闭与治疗师的AI共享。",
+    "soapDraftReady": "SOAP草稿已就绪，请按需编辑。",
+    "aiDraftReady": "AI草稿已就绪，请按需编辑。",
+    "draftFailedFallback": "无法生成草稿"
   },
   "sessionPrep": {
     "title": "AI 会话准备",
@@ -422,7 +426,12 @@
       "confirmed": "已确认",
       "declined": "已拒绝",
       "pending": "待处理"
-    }
+    },
+    "invalidTimeTitle": "时间无效",
+    "invalidTimeDescription": "结束时间必须晚于开始时间。",
+    "error": "错误",
+    "couldNotSaveSlot": "无法保存时间段。",
+    "clientFallback": "来访者"
   },
   "moderation": {
     "loading": "正在加载审核作业…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "打开门户失败"
   },
   "common": {
-    "error": "错误"
+    "error": "错误",
+    "couldNotMarkReviewed": "无法标记为已审核。",
+    "couldNotSaveWorkspace": "保存工作区失败。"
   },
   "scheduleVideoModal": {
     "title": "安排视频会话",

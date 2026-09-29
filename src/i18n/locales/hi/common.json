@@ -45,7 +45,9 @@
   "errors": {
     "generic": "कुछ गलत हो गया",
     "networkError": "नेटवर्क त्रुटि। अपना कनेक्शन जांचें।",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "यह आपके कल्याण इतिहास में सहेजा नहीं गया — इस कार्रवाई पर आपकी प्रगति अभी भी दर्ज है।",
+    "feedbackNotSaved": "वह फीडबैक सहेजा नहीं गया — कृपया पुनः प्रयास करें।"
   },
   "disclaimer": {
     "title": "महत्वपूर्ण सूचना",
@@ -289,7 +291,9 @@
     "start": "शुरू करें",
     "useAvailabilityTab": "सत्र का अनुरोध करने के लिए उपलब्धता टैब का उपयोग करें।",
     "yourPendingRequests": "आपके लंबित अनुरोध",
-    "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें"
+    "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें",
+    "acceptFailedDescription": "आमंत्रण स्वीकार करने में विफल।",
+    "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।"
   },
   "time": {
     "today": "Today",

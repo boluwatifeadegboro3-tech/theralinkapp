@@ -268,7 +268,11 @@
       "mindfulness": "Осознанность",
       "sleepIssues": "Проблемы со сном",
       "workStress": "Рабочий стресс"
-    }
+    },
+    "aiSharingDeclinedFallback": "Этот клиент отключил обмен данными ИИ со своим терапевтом.",
+    "soapDraftReady": "Черновик SOAP готов. Отредактируйте при необходимости.",
+    "aiDraftReady": "Черновик ИИ готов. Отредактируйте при необходимости.",
+    "draftFailedFallback": "Не удалось создать черновик"
   },
   "sessionPrep": {
     "title": "Подготовка к сессии с помощью ИИ",
@@ -422,7 +426,12 @@
       "confirmed": "Подтверждено",
       "declined": "Отклонено",
       "pending": "В ожидании"
-    }
+    },
+    "invalidTimeTitle": "Недопустимое время",
+    "invalidTimeDescription": "Время окончания должно быть позже времени начала.",
+    "error": "Ошибка",
+    "couldNotSaveSlot": "Не удалось сохранить временной слот.",
+    "clientFallback": "Клиент"
   },
   "moderation": {
     "loading": "Загрузка заданий модерации…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Не удалось открыть портал"
   },
   "common": {
-    "error": "Ошибка"
+    "error": "Ошибка",
+    "couldNotMarkReviewed": "Не удалось отметить как проверенное.",
+    "couldNotSaveWorkspace": "Не удалось сохранить рабочее пространство."
   },
   "scheduleVideoModal": {
     "title": "Запланировать видеосессию",

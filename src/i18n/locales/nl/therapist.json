@@ -268,7 +268,11 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Slaapproblemen",
       "workStress": "Werkstress"
-    }
+    },
+    "aiSharingDeclinedFallback": "Deze cliënt heeft AI-delen met de therapeut uitgeschakeld.",
+    "soapDraftReady": "SOAP-concept klaar. Bewerk indien nodig.",
+    "aiDraftReady": "AI-concept klaar. Bewerk indien nodig.",
+    "draftFailedFallback": "Kan concept niet genereren"
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -422,7 +426,12 @@
       "confirmed": "Bevestigd",
       "declined": "Afgewezen",
       "pending": "In Afwachting"
-    }
+    },
+    "invalidTimeTitle": "Ongeldige tijd",
+    "invalidTimeDescription": "Eindtijd moet na de starttijd liggen.",
+    "error": "Fout",
+    "couldNotSaveSlot": "Kan tijdslot niet opslaan.",
+    "clientFallback": "Cliënt"
   },
   "moderation": {
     "loading": "Moderatie opdrachten laden…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Portaal kon niet worden geopend"
   },
   "common": {
-    "error": "Fout"
+    "error": "Fout",
+    "couldNotMarkReviewed": "Kan niet als beoordeeld markeren.",
+    "couldNotSaveWorkspace": "Werkruimte opslaan mislukt."
   },
   "scheduleVideoModal": {
     "title": "Videosessie plannen",

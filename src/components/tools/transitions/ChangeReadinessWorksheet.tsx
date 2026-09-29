@@ -156,12 +156,12 @@ export function ChangeReadinessWorksheet() {
         }, ...prev]);
       }
       triggerIntelligenceUpdate();
-      toast.success('Worksheet saved');
+      toast.success(t('changeReadiness.toastSavedTitle'));
       setTransition('');
       setStage(null);
       setResponses(['', '', '']);
     } catch {
-      toast.error('Could not save');
+      toast.error(t('changeReadiness.toastSaveFailedTitle'));
     } finally {
       setSaving(false);
     }

@@ -130,7 +130,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
       .eq('id', selectedTCId)
       .eq('therapist_user_id', user.id);
     if (error) {
-      toast({ title: 'Error', description: 'Failed to save workspace.', variant: 'destructive' });
+      toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
     }
     setSaving(false);
   };

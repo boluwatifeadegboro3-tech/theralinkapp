@@ -268,7 +268,11 @@
       "mindfulness": "마음챙김",
       "sleepIssues": "수면 문제",
       "workStress": "직장 스트레스"
-    }
+    },
+    "aiSharingDeclinedFallback": "이 내담자는 치료사와의 AI 공유를 껐습니다.",
+    "soapDraftReady": "SOAP 초안이 준비되었습니다. 필요에 따라 편집하세요.",
+    "aiDraftReady": "AI 초안이 준비되었습니다. 필요에 따라 편집하세요.",
+    "draftFailedFallback": "초안을 생성할 수 없습니다"
   },
   "sessionPrep": {
     "title": "AI 세션 준비",
@@ -422,7 +426,12 @@
       "confirmed": "확인됨",
       "declined": "거절됨",
       "pending": "대기 중"
-    }
+    },
+    "invalidTimeTitle": "잘못된 시간",
+    "invalidTimeDescription": "종료 시간은 시작 시간 이후여야 합니다.",
+    "error": "오류",
+    "couldNotSaveSlot": "슬롯을 저장할 수 없습니다.",
+    "clientFallback": "내담자"
   },
   "moderation": {
     "loading": "중재 과제 불러오는 중…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "포털을 열지 못했습니다"
   },
   "common": {
-    "error": "오류"
+    "error": "오류",
+    "couldNotMarkReviewed": "검토됨으로 표시할 수 없습니다.",
+    "couldNotSaveWorkspace": "작업 공간 저장에 실패했습니다."
   },
   "scheduleVideoModal": {
     "title": "화상 세션 예약",

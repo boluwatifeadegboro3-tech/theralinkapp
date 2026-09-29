@@ -92,7 +92,9 @@
     "request": "Talep Et",
     "requestSession": "Seans Talep Et",
     "genericError": "Hata",
-    "messageTherapist": "Terapistine mesaj gönder"
+    "messageTherapist": "Terapistine mesaj gönder",
+    "acceptFailedDescription": "Davet kabul edilemedi.",
+    "declineFailedDescription": "Davet reddedilemedi."
   },
   "actions": {
     "save": "Kaydet",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Bir şeyler ters gitti",
     "networkError": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
-    "unauthorized": "Bu işlemi gerçekleştirmek için yetkiniz yok."
+    "unauthorized": "Bu işlemi gerçekleştirmek için yetkiniz yok.",
+    "completionNotSaved": "Bu, refah geçmişine kaydedilmedi — bu eylemdeki ilerlemen yine de kaydedildi.",
+    "feedbackNotSaved": "Bu geri bildirim kaydedilmedi — lütfen tekrar deneyin."
   },
   "time": {
     "today": "Bugün",

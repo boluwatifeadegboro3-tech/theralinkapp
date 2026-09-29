@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Impossibile completare il compito.",
     "couldNotSubmitRequest": "Impossibile inviare la richiesta.",
     "genericError": "Errore",
-    "messageTherapist": "Invia un messaggio al tuo terapeuta"
+    "messageTherapist": "Invia un messaggio al tuo terapeuta",
+    "acceptFailedDescription": "Impossibile accettare l'invito.",
+    "declineFailedDescription": "Impossibile rifiutare l'invito."
   },
   "actions": {
     "save": "Salva",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Qualcosa è andato storto",
     "networkError": "Errore di rete. Controlla la tua connessione.",
-    "unauthorized": "Non sei autorizzato a eseguire questa azione."
+    "unauthorized": "Non sei autorizzato a eseguire questa azione.",
+    "completionNotSaved": "Non è stato salvato nella tua cronologia del benessere — i tuoi progressi su questa azione sono comunque registrati.",
+    "feedbackNotSaved": "Quel feedback non è stato salvato — riprova."
   },
   "time": {
     "today": "Oggi",

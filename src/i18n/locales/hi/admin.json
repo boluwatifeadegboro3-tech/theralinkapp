@@ -3,6 +3,15 @@
     "title": "एडमिन कंसोल",
     "backToDashboard": "डैशबोर्ड"
   },
+  "credentials": {
+    "error": "त्रुटि",
+    "toastApprovedTitle": "प्रमाण-पत्र स्वीकृत",
+    "toastApprovedDescription": "थेरेपिस्ट सत्यापित हो गया है और ईमेल द्वारा सूचित कर दिया गया है।",
+    "toastApproveFailedDescription": "प्रमाण-पत्र स्वीकृत करने में विफल।",
+    "toastRejectedTitle": "प्रमाण-पत्र अस्वीकृत",
+    "toastRejectedDescription": "थेरेपिस्ट को अस्वीकृति कारण के साथ ईमेल द्वारा सूचित कर दिया गया है।",
+    "toastRejectFailedDescription": "प्रमाण-पत्र अस्वीकृत करने में विफल।"
+  },
   "tabs": {
     "users": "उपयोगकर्ता",
     "circles": "सर्कल",

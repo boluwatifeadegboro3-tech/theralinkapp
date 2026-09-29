@@ -45,7 +45,9 @@
   "errors": {
     "generic": "出现问题",
     "networkError": "网络错误。请检查您的连接。",
-    "unauthorized": "您无权执行此操作。"
+    "unauthorized": "您无权执行此操作。",
+    "completionNotSaved": "未能保存到你的健康记录——但此操作的进度仍已记录。",
+    "feedbackNotSaved": "该反馈未能保存——请重试。"
   },
   "time": {
     "today": "今天",
@@ -296,7 +298,9 @@
     "couldNotCompleteAssignment": "无法完成任务。",
     "couldNotSubmitRequest": "无法提交申请。",
     "genericError": "出错了",
-    "messageTherapist": "给你的治疗师发消息"
+    "messageTherapist": "给你的治疗师发消息",
+    "acceptFailedDescription": "接受邀请失败。",
+    "declineFailedDescription": "拒绝邀请失败。"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",

@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Не вдалося виконати завдання.",
     "couldNotSubmitRequest": "Не вдалося надіслати запит.",
     "genericError": "Помилка",
-    "messageTherapist": "Написати своєму терапевту"
+    "messageTherapist": "Написати своєму терапевту",
+    "acceptFailedDescription": "Не вдалося прийняти запрошення.",
+    "declineFailedDescription": "Не вдалося відхилити запрошення."
   },
   "actions": {
     "save": "Зберегти",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Щось пішло не так",
     "networkError": "Помилка мережі. Перевір своє з'єднання.",
-    "unauthorized": "У тебе немає прав для виконання цієї дії."
+    "unauthorized": "У тебе немає прав для виконання цієї дії.",
+    "completionNotSaved": "Це не збереглося в історії твого благополуччя — твій прогрес у цій дії все одно зафіксовано.",
+    "feedbackNotSaved": "Цей відгук не зберігся — спробуй ще раз."
   },
   "time": {
     "today": "Сьогодні",

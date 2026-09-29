@@ -268,7 +268,11 @@
       "mindfulness": "Achtsamkeit",
       "sleepIssues": "Schlafprobleme",
       "workStress": "Arbeitsstress"
-    }
+    },
+    "aiSharingDeclinedFallback": "Dieser Klient hat die KI-Freigabe für seinen Therapeuten deaktiviert.",
+    "soapDraftReady": "SOAP-Entwurf bereit. Bei Bedarf bearbeiten.",
+    "aiDraftReady": "KI-Entwurf bereit. Bei Bedarf bearbeiten.",
+    "draftFailedFallback": "Entwurf konnte nicht erstellt werden"
   },
   "sessionPrep": {
     "title": "KI-Sitzungsvorbereitung",
@@ -422,7 +426,12 @@
       "confirmed": "Bestätigt",
       "declined": "Abgelehnt",
       "pending": "Ausstehend"
-    }
+    },
+    "invalidTimeTitle": "Ungültige Uhrzeit",
+    "invalidTimeDescription": "Die Endzeit muss nach der Startzeit liegen.",
+    "error": "Fehler",
+    "couldNotSaveSlot": "Zeitfenster konnte nicht gespeichert werden.",
+    "clientFallback": "Klient"
   },
   "moderation": {
     "loading": "Moderationsaufgaben werden geladen…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Portal konnte nicht geöffnet werden"
   },
   "common": {
-    "error": "Fehler"
+    "error": "Fehler",
+    "couldNotMarkReviewed": "Konnte nicht als überprüft markiert werden.",
+    "couldNotSaveWorkspace": "Arbeitsbereich konnte nicht gespeichert werden."
   },
   "scheduleVideoModal": {
     "title": "Videositzung planen",

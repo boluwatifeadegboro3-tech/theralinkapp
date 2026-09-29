@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Kon de opdracht niet voltooien.",
     "couldNotSubmitRequest": "Kon het verzoek niet indienen.",
     "genericError": "Fout",
-    "messageTherapist": "Stuur een bericht naar je therapeut"
+    "messageTherapist": "Stuur een bericht naar je therapeut",
+    "acceptFailedDescription": "Kan uitnodiging niet accepteren.",
+    "declineFailedDescription": "Kan uitnodiging niet afwijzen."
   },
   "actions": {
     "save": "Opslaan",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Er ging iets mis",
     "networkError": "Netwerkfout. Controleer je verbinding.",
-    "unauthorized": "Je bent niet gemachtigd om deze actie uit te voeren."
+    "unauthorized": "Je bent niet gemachtigd om deze actie uit te voeren.",
+    "completionNotSaved": "Dat is niet opgeslagen in je welzijnsgeschiedenis — je voortgang op deze actie is nog steeds geregistreerd.",
+    "feedbackNotSaved": "Die feedback is niet opgeslagen — probeer het opnieuw."
   },
   "time": {
     "today": "Vandaag",

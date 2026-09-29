@@ -177,7 +177,11 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Sleep issues",
       "workStress": "Work stress"
-    }
+    },
+    "aiSharingDeclinedFallback": "قام هذا العميل بإيقاف مشاركة الذكاء الاصطناعي مع معالجه.",
+    "soapDraftReady": "مسودة SOAP جاهزة. عدّل حسب الحاجة.",
+    "aiDraftReady": "مسودة الذكاء الاصطناعي جاهزة. عدّل حسب الحاجة.",
+    "draftFailedFallback": "تعذر إنشاء المسودة"
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -331,7 +335,12 @@
       "confirmed": "مؤكد",
       "declined": "مرفوض",
       "pending": "معلق"
-    }
+    },
+    "invalidTimeTitle": "وقت غير صالح",
+    "invalidTimeDescription": "يجب أن يكون وقت الانتهاء بعد وقت البدء.",
+    "error": "خطأ",
+    "couldNotSaveSlot": "تعذر حفظ الفترة الزمنية.",
+    "clientFallback": "العميل"
   },
   "engagement": {
     "title": "درجة المشاركة",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "فشل فتح البوابة"
   },
   "common": {
-    "error": "خطأ"
+    "error": "خطأ",
+    "couldNotMarkReviewed": "تعذر التمييز كمُراجَع.",
+    "couldNotSaveWorkspace": "فشل حفظ مساحة العمل."
   },
   "scheduleVideoModal": {
     "title": "جدولة جلسة فيديو",

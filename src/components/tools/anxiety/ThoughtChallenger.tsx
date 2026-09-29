@@ -96,7 +96,7 @@ export function ThoughtChallenger() {
       });
 
     if (error) {
-      toast.error('Failed to save');
+      toast.error(t('thoughtChallenger.toastSaveFailedTitle'));
     } else {
       toast.success(t('thoughtChallenger.saved'));
       resetForm();

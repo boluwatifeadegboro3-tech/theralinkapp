@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "فشل في إضافة العنصر",
+    "toastRecordFailedTitle": "فشل في تسجيل المحاولة",
+    "toastDeleteFailedTitle": "فشل الحذف"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "فشل الحفظ"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "تم حفظ فترة التركيز",
+    "toastSaveFailedTitle": "تعذر الحفظ"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "تم النسخ!",
+    "toastCopiedDescription": "تم نسخ النص إلى الحافظة."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "خطة أمان منظمة تستند إلى نموذج ستانلي-براون. أكملها مع معالجك أو بمفردك.",
+    "supportContactsTitle": "5. الأشخاص الذين يمكنني الاتصال بهم للحصول على المساعدة",
+    "supportContactsSubtitle": "الأشخاص الذين يمكنك التواصل معهم عند الحاجة للدعم",
+    "professionalsTitle": "6. المختصون وخطوط الأزمات",
+    "professionalsSubtitle": "المعالجون، الأطباء، خطوط الأزمات (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. جعل البيئة آمنة",
+    "reasonsForLivingTitle": "8. أسبابي للعيش",
+    "saveSafetyPlanBtn": "حفظ خطة الأمان",
+    "toastSavedTitle": "تم حفظ خطة الأمان",
+    "sections": {
+      "warningSignals": {
+        "title": "1. علامات التحذير",
+        "subtitle": "ما الأفكار أو المشاعر أو المواقف التي تخبرك بأن أزمة قد تتطور؟",
+        "placeholder": "مثال: صعوبة النوم، الانسحاب من الأصدقاء..."
+      },
+      "internalCoping": {
+        "title": "2. استراتيجيات التأقلم الداخلية",
+        "subtitle": "أشياء يمكنك فعلها بمفردك لصرف انتباهك عن المشاكل",
+        "placeholder": "مثال: الذهاب في نزهة، الاستماع للموسيقى، الاستحمام..."
+      },
+      "distractionPeople": {
+        "title": "3. أشخاص يمكنهم إلهاؤك",
+        "subtitle": "أشخاص وأماكن اجتماعية توفر التشتيت",
+        "placeholder": "مثال: الاتصال بأختي، زيارة مقهى..."
+      },
+      "distractionPlaces": {
+        "title": "4. أماكن آمنة",
+        "subtitle": "أماكن يمكنك الذهاب إليها لتشعر بأمان أكبر",
+        "placeholder": "مثال: المكتبة، منزل صديق..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "ملخص ما قبل الجلسة",
+    "digestSubheading": "استعد لجلسة العلاج الخاصة بك. يمكن لمعالجك رؤية هذه الملاحظات",
+    "lastSaved": "آخر حفظ {{time}}",
+    "weekEventsLabel": "ماذا حدث هذا الأسبوع؟",
+    "howFeltLabel": "كيف شعرت بشكل عام؟",
+    "bringToSessionLabel": "ماذا تريد أن تطرح في جلستك؟",
+    "questionsForTherapistLabel": "أسئلة لمعالجك",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveNotesBtn": "حفظ ملاحظات التحضير",
+    "hidePreviousNotes": "إخفاء الملاحظات السابقة ({{count}} محفوظة)",
+    "showPreviousNotes": "إظهار الملاحظات السابقة ({{count}} محفوظة)",
+    "nothingSavedYet": "لا شيء محفوظ بعد.",
+    "fillInPrompt": "اكتب ما يدور في ذهنك قبل جلستك القادمة.",
+    "toastSavedTitle": "تم حفظ تحضير الجلسة",
+    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "ثلاثة أسئلة لإنهاء الأسبوع بقصد",
+    "lastReflection": "آخر تأمل {{time}}",
+    "wentWellLabel": "✅ ما الذي سار بشكل جيد هذا الأسبوع؟",
+    "challengedLabel": "🌊 ما الذي تحدّاك؟",
+    "doOverLabel": "🔄 شيء واحد كنت ستفعله بشكل مختلف",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveReflectionBtn": "حفظ التأمل",
+    "noReflectionsYet": "لا توجد تأملات بعد.",
+    "habitHint": "عادة أسبوعية مدتها 5 دقائق تتراكم بسرعة.",
+    "toastSavedTitle": "تم حفظ التأمل",
+    "toastSavedDescription": "عمل رائع في التأمل بأسبوعك."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "تمت إضافة التحدي",
+    "toastAddFailedTitle": "تعذر حفظ التحدي",
+    "toastRemovedTitle": "تمت إزالة التحدي"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "تم حفظ ورقة العمل",
+    "toastSaveFailedTitle": "تعذر الحفظ"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "أشياء تمارسها أكثر من مرة. تحتاج إلى تكرار بدلاً من محاولة واحدة، وتصبح أسهل في كل مرة تعود إليها.",
     "mainAriaLabel": "العدّة",
     "skillMeta": "{{duration}} دقيقة · تدرّب مجدداً"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "تم التسجيل",
+    "toastLogFailedTitle": "تعذر تسجيل هذا — لا تزال إعادة الضبط محسوبة، لكن تعذر حفظها"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "تعذر حفظ هذا — لا يزال محسوبًا، لكن تعذر تسجيله",
+    "oneWordPlaceholder": "كلمة واحدة"
   }
 }

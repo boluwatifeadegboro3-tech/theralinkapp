@@ -3,6 +3,15 @@
     "title": "Console d'Administration",
     "backToDashboard": "Tableau de bord"
   },
+  "credentials": {
+    "error": "Erreur",
+    "toastApprovedTitle": "Certification approuvée",
+    "toastApprovedDescription": "Le thérapeute a été vérifié et notifié par e-mail.",
+    "toastApproveFailedDescription": "Échec de l'approbation de la certification.",
+    "toastRejectedTitle": "Certification rejetée",
+    "toastRejectedDescription": "Le thérapeute a été notifié par e-mail avec le motif du rejet.",
+    "toastRejectFailedDescription": "Échec du rejet de la certification."
+  },
   "tabs": {
     "users": "Utilisateurs",
     "circles": "Cercles",

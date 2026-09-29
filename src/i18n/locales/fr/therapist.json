@@ -268,7 +268,11 @@
       "mindfulness": "Pleine conscience",
       "sleepIssues": "Problèmes de sommeil",
       "workStress": "Stress professionnel"
-    }
+    },
+    "aiSharingDeclinedFallback": "Ce client a désactivé le partage IA avec son thérapeute.",
+    "soapDraftReady": "Brouillon SOAP prêt. Modifie si nécessaire.",
+    "aiDraftReady": "Brouillon IA prêt. Modifie si nécessaire.",
+    "draftFailedFallback": "Impossible de générer le brouillon"
   },
   "sessionPrep": {
     "title": "Prép. de Séance IA",
@@ -422,7 +426,12 @@
       "confirmed": "Confirmé",
       "declined": "Refusé",
       "pending": "En Attente"
-    }
+    },
+    "invalidTimeTitle": "Heure invalide",
+    "invalidTimeDescription": "L'heure de fin doit être postérieure à l'heure de début.",
+    "error": "Erreur",
+    "couldNotSaveSlot": "Impossible d'enregistrer le créneau.",
+    "clientFallback": "Client"
   },
   "moderation": {
     "loading": "Chargement des assignations de modération…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Impossible d'ouvrir le portail"
   },
   "common": {
-    "error": "Erreur"
+    "error": "Erreur",
+    "couldNotMarkReviewed": "Impossible de marquer comme examiné.",
+    "couldNotSaveWorkspace": "Échec de l'enregistrement de l'espace de travail."
   },
   "scheduleVideoModal": {
     "title": "Planifier une séance vidéo",

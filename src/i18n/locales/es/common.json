@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "No se pudo completar la tarea.",
     "couldNotSubmitRequest": "No se pudo enviar la solicitud.",
     "genericError": "Error",
-    "messageTherapist": "Enviar mensaje a tu terapeuta"
+    "messageTherapist": "Enviar mensaje a tu terapeuta",
+    "acceptFailedDescription": "No se pudo aceptar la invitación.",
+    "declineFailedDescription": "No se pudo rechazar la invitación."
   },
   "actions": {
     "save": "Guardar",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Algo salió mal",
     "networkError": "Error de red. Por favor verifica tu conexión.",
-    "unauthorized": "No estás autorizado para realizar esta acción."
+    "unauthorized": "No estás autorizado para realizar esta acción.",
+    "completionNotSaved": "Eso no se guardó en tu historial de bienestar — tu progreso en esta acción sigue registrado.",
+    "feedbackNotSaved": "Ese comentario no se guardó — inténtalo de nuevo."
   },
   "time": {
     "today": "Hoy",

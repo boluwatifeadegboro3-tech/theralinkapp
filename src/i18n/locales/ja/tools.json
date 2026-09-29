@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "項目の追加に失敗しました",
+    "toastRecordFailedTitle": "試行の記録に失敗しました",
+    "toastDeleteFailedTitle": "削除に失敗しました"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "保存に失敗しました"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "フォーカスブロックを保存しました",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "コピーしました！",
+    "toastCopiedDescription": "スクリプトをクリップボードにコピーしました。"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "スタンリー・ブラウンモデルに基づく構造化された安全計画です。セラピストと一緒に、または一人で完成させてください。",
+    "supportContactsTitle": "5. 助けを求めて連絡できる人",
+    "supportContactsSubtitle": "サポートが必要なときに頼れる人たち",
+    "professionalsTitle": "6. 専門家と危機ホットライン",
+    "professionalsSubtitle": "セラピスト、医師、危機ホットライン（Samaritans: 116 123）",
+    "environmentSafetyTitle": "7. 環境を安全にする",
+    "reasonsForLivingTitle": "8. 生きる理由",
+    "saveSafetyPlanBtn": "安全計画を保存",
+    "toastSavedTitle": "安全計画を保存しました",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 警告サイン",
+        "subtitle": "どんな考え、感情、状況が危機の発生を示していますか？",
+        "placeholder": "例：眠れない、友人から離れる…"
+      },
+      "internalCoping": {
+        "title": "2. 内的対処戦略",
+        "subtitle": "問題から気をそらすために一人でできること",
+        "placeholder": "例：散歩する、音楽を聴く、シャワーを浴びる…"
+      },
+      "distractionPeople": {
+        "title": "3. 気を紛らわせてくれる人",
+        "subtitle": "気晴らしになる人や社交の場",
+        "placeholder": "例：姉に電話する、カフェに行く…"
+      },
+      "distractionPlaces": {
+        "title": "4. 安全な場所",
+        "subtitle": "より安全に感じられる場所",
+        "placeholder": "例：図書館、友人の家…"
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "セッション前ダイジェスト",
+    "digestSubheading": "セラピーセッションの準備をしましょう。セラピストはこのメモを見ることができます",
+    "lastSaved": "最終保存 {{time}}",
+    "weekEventsLabel": "今週何がありましたか？",
+    "howFeltLabel": "全体的にどう感じましたか？",
+    "bringToSessionLabel": "セッションで話したいことは？",
+    "questionsForTherapistLabel": "セラピストへの質問",
+    "savingBtn": "保存中…",
+    "saveNotesBtn": "準備メモを保存",
+    "hidePreviousNotes": "過去のメモを非表示（{{count}}件保存済み）",
+    "showPreviousNotes": "過去のメモを表示（{{count}}件保存済み）",
+    "nothingSavedYet": "まだ何も保存されていません。",
+    "fillInPrompt": "次のセッションの前に、気になっていることを書いてください。",
+    "toastSavedTitle": "セッション準備を保存しました",
+    "toastSavedDescription": "次のセッションに向けてメモの準備ができました。"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "意図を持って一週間を締めくくる3つの質問",
+    "lastReflection": "最終振り返り {{time}}",
+    "wentWellLabel": "✅ 今週うまくいったことは？",
+    "challengedLabel": "🌊 何があなたに挑戦を与えましたか？",
+    "doOverLabel": "🔄 違うやり方をするとしたら一つ",
+    "savingBtn": "保存中…",
+    "saveReflectionBtn": "振り返りを保存",
+    "noReflectionsYet": "まだ振り返りがありません。",
+    "habitHint": "5分の週習慣が早く積み重なります。",
+    "toastSavedTitle": "振り返りを保存しました",
+    "toastSavedDescription": "今週を振り返る良い取り組みでした。"
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "チャレンジを追加しました",
+    "toastAddFailedTitle": "チャレンジを保存できませんでした",
+    "toastRemovedTitle": "チャレンジを削除しました"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "ワークシートを保存しました",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "何度も繰り返し練習するものです。一度きりではなく、繰り返しが必要で、戻ってくるたびに少しずつ楽になります。",
     "mainAriaLabel": "ツールキット",
     "skillMeta": "{{duration}}分 · また練習する"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "記録しました",
+    "toastLogFailedTitle": "これを記録できませんでした — リセットはカウントされますが、保存できませんでした"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "これを保存できませんでした — カウントはされますが、記録できませんでした",
+    "oneWordPlaceholder": "一言で"
   }
 }

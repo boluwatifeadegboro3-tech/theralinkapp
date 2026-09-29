@@ -45,7 +45,9 @@
   "errors": {
     "generic": "Algo deu errado",
     "networkError": "Erro de rede. Verifique sua conexão.",
-    "unauthorized": "Você não está autorizado a realizar esta ação."
+    "unauthorized": "Você não está autorizado a realizar esta ação.",
+    "completionNotSaved": "Isso não foi salvo no seu histórico de bem-estar — seu progresso nesta ação ainda está registrado.",
+    "feedbackNotSaved": "Esse feedback não foi salvo — tente novamente."
   },
   "time": {
     "today": "Hoje",
@@ -296,7 +298,9 @@
     "couldNotCompleteAssignment": "Não foi possível concluir a tarefa.",
     "couldNotSubmitRequest": "Não foi possível enviar a solicitação.",
     "genericError": "Erro",
-    "messageTherapist": "Enviar mensagem ao seu terapeuta"
+    "messageTherapist": "Enviar mensagem ao seu terapeuta",
+    "acceptFailedDescription": "Falha ao aceitar o convite.",
+    "declineFailedDescription": "Falha ao recusar o convite."
   },
   "footer": {
     "brandTagline": "Apoio entre as sessões",

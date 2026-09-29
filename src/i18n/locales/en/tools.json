@@ -43,11 +43,15 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Failed to add item",
+    "toastRecordFailedTitle": "Failed to record attempt",
+    "toastDeleteFailedTitle": "Failed to delete"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
     "description": "Challenge unhelpful thought patterns using CBT techniques.",
+    "toastSaveFailedTitle": "Failed to save",
     "emotionPlaceholder": "Or type your own emotion...",
     "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
     "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Focus block saved",
+    "toastSaveFailedTitle": "Could not save"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -292,6 +298,8 @@
     "customizePlaceholder": "Customize your script...",
     "copied": "Copied to clipboard!",
     "customize": "Customize",
+    "toastCopiedTitle": "Copied!",
+    "toastCopiedDescription": "Script copied to clipboard.",
     "templates": {
       "sayingNo": {
         "title": "Saying No Gracefully",
@@ -318,6 +326,7 @@
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
     "description": "Create a personalized safety plan for difficult moments.",
+    "introText": "A structured safety plan based on the Stanley-Brown model. Complete this with your therapist or on your own.",
     "warningSigns": "Warning Signs",
     "copingStrategies": "Coping Strategies",
     "trustedContacts": "Trusted Contacts",
@@ -330,7 +339,21 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "sections": {
+      "warningSignals": { "title": "1. Warning signs", "subtitle": "What thoughts, feelings, or situations tell you a crisis may be developing?", "placeholder": "e.g., Difficulty sleeping, withdrawing from friends..." },
+      "internalCoping": { "title": "2. Internal coping strategies", "subtitle": "Things you can do on your own to take your mind off problems", "placeholder": "e.g., Go for a walk, listen to music, take a shower..." },
+      "distractionPeople": { "title": "3. People who can distract", "subtitle": "People and social settings that provide distraction", "placeholder": "e.g., Call my sister, visit a coffee shop..." },
+      "distractionPlaces": { "title": "4. Safe places", "subtitle": "Places you can go to feel safer", "placeholder": "e.g., The library, a friend's house..." }
+    },
+    "supportContactsTitle": "5. People I can contact for help",
+    "supportContactsSubtitle": "People you can reach out to when you need support",
+    "professionalsTitle": "6. Professionals & crisis lines",
+    "professionalsSubtitle": "Therapists, GPs, crisis lines (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Making the environment safe",
+    "reasonsForLivingTitle": "8. My reasons for living",
+    "saveSafetyPlanBtn": "Save safety plan",
+    "toastSavedTitle": "Safety plan saved"
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +407,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Pre-Session Digest",
+    "digestSubheading": "Prepare for your therapy session. your therapist can see these notes",
+    "lastSaved": "Last saved {{time}}",
+    "weekEventsLabel": "What happened this week?",
+    "howFeltLabel": "How did you feel overall?",
+    "bringToSessionLabel": "What do you want to bring to your session?",
+    "questionsForTherapistLabel": "Questions for your therapist",
+    "savingBtn": "Saving…",
+    "saveNotesBtn": "Save prep notes",
+    "hidePreviousNotes": "Hide previous notes ({{count}} saved)",
+    "showPreviousNotes": "Show previous notes ({{count}} saved)",
+    "nothingSavedYet": "Nothing saved yet.",
+    "fillInPrompt": "Fill in what's on your mind before your next session.",
+    "toastSavedTitle": "Session prep saved",
+    "toastSavedDescription": "Your notes are ready for your next session."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +445,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Three prompts to close the week with intention",
+    "lastReflection": "Last reflection {{time}}",
+    "wentWellLabel": "✅ What went well this week?",
+    "challengedLabel": "🌊 What challenged you?",
+    "doOverLabel": "🔄 One thing you'd do differently",
+    "savingBtn": "Saving…",
+    "saveReflectionBtn": "Save reflection",
+    "noReflectionsYet": "No reflections yet.",
+    "habitHint": "A 5-minute weekly habit that compounds fast.",
+    "toastSavedTitle": "Reflection saved",
+    "toastSavedDescription": "Great work reflecting on your week."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,11 +467,24 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Challenge added",
+    "toastAddFailedTitle": "Could not save challenge",
+    "toastRemovedTitle": "Challenge removed"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Logged",
+    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Could not save this — it still counts, but we could not record it",
+    "oneWordPlaceholder": "One word"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
     "description": "Assess where you are in the change process.",
+    "toastSavedTitle": "Worksheet saved",
+    "toastSaveFailedTitle": "Could not save",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",

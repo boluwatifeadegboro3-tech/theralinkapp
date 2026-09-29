@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 export interface TherapistCredential {
   id: string;
@@ -26,6 +27,7 @@ export interface TherapistCredential {
 
 // Admin hook for managing all credentials
 export function useAdminCredentials() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [credentials, setCredentials] = useState<(TherapistCredential & { therapist?: { nickname: string | null; email: string } })[]>([]);
   const [loading, setLoading] = useState(true);
@@ -137,15 +139,15 @@ export function useAdminCredentials() {
 
       await fetchAllCredentials();
       toast({
-        title: 'Credential approved',
-        description: 'The therapist has been verified and notified via email.',
+        title: t('credentials.toastApprovedTitle'),
+        description: t('credentials.toastApprovedDescription'),
       });
       return { success: true };
     } catch (err: any) {
       console.error('Error approving credential:', err);
       toast({
-        title: 'Error',
-        description: err.message || 'Failed to approve credential.',
+        title: t('credentials.error'),
+        description: err.message || t('credentials.toastApproveFailedDescription'),
         variant: 'destructive',
       });
       return { success: false };
@@ -186,15 +188,15 @@ export function useAdminCredentials() {
 
       await fetchAllCredentials();
       toast({
-        title: 'Credential rejected',
-        description: 'The therapist has been notified via email with the rejection reason.',
+        title: t('credentials.toastRejectedTitle'),
+        description: t('credentials.toastRejectedDescription'),
       });
       return { success: true };
     } catch (err: any) {
       console.error('Error rejecting credential:', err);
       toast({
-        title: 'Error',
-        description: err.message || 'Failed to reject credential.',
+        title: t('credentials.error'),
+        description: err.message || t('credentials.toastRejectFailedDescription'),
         variant: 'destructive',
       });
       return { success: false };

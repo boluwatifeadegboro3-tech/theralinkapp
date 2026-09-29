@@ -3,6 +3,15 @@
     "title": "وحدة تحكم المسؤول",
     "backToDashboard": "لوحة التحكم"
   },
+  "credentials": {
+    "error": "خطأ",
+    "toastApprovedTitle": "تمت الموافقة على الاعتماد",
+    "toastApprovedDescription": "تم التحقق من المعالج وإخطاره عبر البريد الإلكتروني.",
+    "toastApproveFailedDescription": "فشل في الموافقة على الاعتماد.",
+    "toastRejectedTitle": "تم رفض الاعتماد",
+    "toastRejectedDescription": "تم إخطار المعالج عبر البريد الإلكتروني بسبب الرفض.",
+    "toastRejectFailedDescription": "فشل في رفض الاعتماد."
+  },
   "tabs": {
     "users": "المستخدمون",
     "circles": "الدوائر",

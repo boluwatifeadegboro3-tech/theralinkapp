@@ -3,6 +3,15 @@
     "title": "管理コンソール",
     "backToDashboard": "ダッシュボード"
   },
+  "credentials": {
+    "error": "エラー",
+    "toastApprovedTitle": "資格が承認されました",
+    "toastApprovedDescription": "セラピストの認証が完了し、メールで通知されました。",
+    "toastApproveFailedDescription": "資格の承認に失敗しました。",
+    "toastRejectedTitle": "資格が却下されました",
+    "toastRejectedDescription": "セラピストに却下理由がメールで通知されました。",
+    "toastRejectFailedDescription": "資格の却下に失敗しました。"
+  },
   "tabs": {
     "users": "ユーザー",
     "circles": "サークル",

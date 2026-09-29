@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "आइटम जोड़ने में विफल",
+    "toastRecordFailedTitle": "प्रयास दर्ज करने में विफल",
+    "toastDeleteFailedTitle": "हटाने में विफल"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "सहेजने में विफल"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "फोकस ब्लॉक सहेजा गया",
+    "toastSaveFailedTitle": "सहेजा नहीं जा सका"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "कॉपी हो गया!",
+    "toastCopiedDescription": "स्क्रिप्ट क्लिपबोर्ड पर कॉपी की गई।"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "स्टेनली-ब्राउन मॉडल पर आधारित एक संरचित सुरक्षा योजना। इसे अपने थेरेपिस्ट के साथ या स्वयं पूरा करें।",
+    "supportContactsTitle": "5. मदद के लिए संपर्क कर सकने वाले लोग",
+    "supportContactsSubtitle": "जब आपको सहायता चाहिए तो जिनसे आप संपर्क कर सकते हैं",
+    "professionalsTitle": "6. पेशेवर और संकट हेल्पलाइन",
+    "professionalsSubtitle": "थेरेपिस्ट, डॉक्टर, संकट हेल्पलाइन (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. वातावरण को सुरक्षित बनाना",
+    "reasonsForLivingTitle": "8. जीने के मेरे कारण",
+    "saveSafetyPlanBtn": "सुरक्षा योजना सहेजें",
+    "toastSavedTitle": "सुरक्षा योजना सहेजी गई",
+    "sections": {
+      "warningSignals": {
+        "title": "1. चेतावनी संकेत",
+        "subtitle": "कौन से विचार, भावनाएं या स्थितियां बताती हैं कि संकट विकसित हो सकता है?",
+        "placeholder": "जैसे, सोने में कठिनाई, दोस्तों से दूरी बनाना..."
+      },
+      "internalCoping": {
+        "title": "2. आंतरिक मुकाबला रणनीतियां",
+        "subtitle": "वे चीज़ें जो आप अकेले करके समस्याओं से ध्यान हटा सकते हैं",
+        "placeholder": "जैसे, टहलने जाना, संगीत सुनना, स्नान करना..."
+      },
+      "distractionPeople": {
+        "title": "3. वे लोग जो ध्यान भटका सकते हैं",
+        "subtitle": "वे लोग और सामाजिक परिवेश जो ध्यान भटकाने में मदद करते हैं",
+        "placeholder": "जैसे, अपनी बहन को कॉल करना, कॉफी शॉप जाना..."
+      },
+      "distractionPlaces": {
+        "title": "4. सुरक्षित स्थान",
+        "subtitle": "वे स्थान जहां आप अधिक सुरक्षित महसूस करने के लिए जा सकते हैं",
+        "placeholder": "जैसे, लाइब्रेरी, किसी दोस्त का घर..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "सत्र-पूर्व सारांश",
+    "digestSubheading": "अपने थेरेपी सत्र के लिए तैयारी करें। आपका थेरेपिस्ट इन नोट्स को देख सकता है",
+    "lastSaved": "आखिरी बार सहेजा गया {{time}}",
+    "weekEventsLabel": "इस सप्ताह क्या हुआ?",
+    "howFeltLabel": "आप कुल मिलाकर कैसा महसूस कर रहे थे?",
+    "bringToSessionLabel": "आप अपने सत्र में क्या लाना चाहते हैं?",
+    "questionsForTherapistLabel": "अपने थेरेपिस्ट के लिए प्रश्न",
+    "savingBtn": "सहेजा जा रहा है…",
+    "saveNotesBtn": "तैयारी नोट्स सहेजें",
+    "hidePreviousNotes": "पिछले नोट्स छिपाएं ({{count}} सहेजे गए)",
+    "showPreviousNotes": "पिछले नोट्स दिखाएं ({{count}} सहेजे गए)",
+    "nothingSavedYet": "अभी तक कुछ भी सहेजा नहीं गया।",
+    "fillInPrompt": "अपने अगले सत्र से पहले जो आपके मन में है उसे भरें।",
+    "toastSavedTitle": "सत्र की तैयारी सहेजी गई",
+    "toastSavedDescription": "आपके नोट्स आपके अगले सत्र के लिए तैयार हैं।"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "इरादे के साथ सप्ताह समाप्त करने के लिए तीन प्रश्न",
+    "lastReflection": "आखिरी चिंतन {{time}}",
+    "wentWellLabel": "✅ इस सप्ताह क्या अच्छा रहा?",
+    "challengedLabel": "🌊 आपको किस चीज़ ने चुनौती दी?",
+    "doOverLabel": "🔄 एक चीज़ जो आप अलग तरीके से करेंगे",
+    "savingBtn": "सहेजा जा रहा है…",
+    "saveReflectionBtn": "चिंतन सहेजें",
+    "noReflectionsYet": "अभी तक कोई चिंतन नहीं।",
+    "habitHint": "5 मिनट की साप्ताहिक आदत जो तेज़ी से बढ़ती है।",
+    "toastSavedTitle": "चिंतन सहेजा गया",
+    "toastSavedDescription": "अपने सप्ताह पर चिंतन करने के लिए बढ़िया काम।"
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "चुनौती जोड़ी गई",
+    "toastAddFailedTitle": "चुनौती सहेजी नहीं जा सकी",
+    "toastRemovedTitle": "चुनौती हटाई गई"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "वर्कशीट सहेजी गई",
+    "toastSaveFailedTitle": "सहेजा नहीं जा सका"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
         ]
       }
     }
+  },
+  "coldReset": {
+    "toastLoggedTitle": "लॉग किया गया",
+    "toastLogFailedTitle": "इसे लॉग नहीं किया जा सका — आपका रीसेट अभी भी गिना जाता है, लेकिन हम इसे सहेज नहीं सके"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "इसे सहेजा नहीं जा सका — यह अभी भी गिना जाता है, लेकिन हम इसे दर्ज नहीं कर सके",
+    "oneWordPlaceholder": "एक शब्द"
   }
 }

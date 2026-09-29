@@ -3,6 +3,15 @@
     "title": "Консоль адміністратора",
     "backToDashboard": "Панель"
   },
+  "credentials": {
+    "error": "Помилка",
+    "toastApprovedTitle": "Кваліфікацію затверджено",
+    "toastApprovedDescription": "Терапевта верифіковано та повідомлено електронною поштою.",
+    "toastApproveFailedDescription": "Не вдалося затвердити кваліфікацію.",
+    "toastRejectedTitle": "Кваліфікацію відхилено",
+    "toastRejectedDescription": "Терапевта повідомлено електронною поштою з причиною відхилення.",
+    "toastRejectFailedDescription": "Не вдалося відхилити кваліфікацію."
+  },
   "tabs": {
     "users": "Користувачі",
     "circles": "Кола",

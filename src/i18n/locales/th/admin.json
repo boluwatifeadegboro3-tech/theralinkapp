@@ -3,6 +3,15 @@
     "title": "คอนโซลผู้ดูแลระบบ",
     "backToDashboard": "แดชบอร์ด"
   },
+  "credentials": {
+    "error": "ข้อผิดพลาด",
+    "toastApprovedTitle": "อนุมัติข้อมูลประจำตัวแล้ว",
+    "toastApprovedDescription": "นักบำบัดได้รับการยืนยันและแจ้งเตือนทางอีเมลแล้ว",
+    "toastApproveFailedDescription": "ไม่สามารถอนุมัติข้อมูลประจำตัวได้",
+    "toastRejectedTitle": "ปฏิเสธข้อมูลประจำตัวแล้ว",
+    "toastRejectedDescription": "นักบำบัดได้รับการแจ้งเตือนทางอีเมลพร้อมเหตุผลการปฏิเสธแล้ว",
+    "toastRejectFailedDescription": "ไม่สามารถปฏิเสธข้อมูลประจำตัวได้"
+  },
   "tabs": {
     "users": "ผู้ใช้",
     "circles": "กลุ่ม",

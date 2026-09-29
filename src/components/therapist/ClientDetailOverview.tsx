@@ -163,7 +163,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       setRiskFlags(prev => prev.filter(f => f.id !== flagId));
       toast({ title: t('insights.markReviewed') });
     } catch {
-      toast({ title: 'Error', description: 'Could not mark as reviewed.', variant: 'destructive' });
+      toast({ title: t('common.error'), description: t('common.couldNotMarkReviewed'), variant: 'destructive' });
     } finally {
       setMarkingFlagId(null);
     }

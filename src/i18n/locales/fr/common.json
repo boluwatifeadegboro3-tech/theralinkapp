@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Impossible de terminer l'exercice.",
     "couldNotSubmitRequest": "Impossible d'envoyer la demande.",
     "genericError": "Erreur",
-    "messageTherapist": "Envoyer un message à ton thérapeute"
+    "messageTherapist": "Envoyer un message à ton thérapeute",
+    "acceptFailedDescription": "Échec de l'acceptation de l'invitation.",
+    "declineFailedDescription": "Échec du refus de l'invitation."
   },
   "actions": {
     "save": "Enregistrer",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Une erreur s'est produite",
     "networkError": "Erreur réseau. Veuillez vérifier votre connexion.",
-    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action."
+    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "completionNotSaved": "Cela ne s'est pas enregistré dans ton historique de bien-être — ta progression sur cette action est toujours enregistrée.",
+    "feedbackNotSaved": "Ce retour ne s'est pas enregistré — réessaie."
   },
   "time": {
     "today": "Aujourd'hui",

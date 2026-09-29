@@ -3,6 +3,15 @@
     "title": "관리자 콘솔",
     "backToDashboard": "대시보드"
   },
+  "credentials": {
+    "error": "오류",
+    "toastApprovedTitle": "자격 증명이 승인되었습니다",
+    "toastApprovedDescription": "치료사가 확인되었으며 이메일로 통보되었습니다.",
+    "toastApproveFailedDescription": "자격 증명 승인에 실패했습니다.",
+    "toastRejectedTitle": "자격 증명이 거부되었습니다",
+    "toastRejectedDescription": "치료사에게 거부 사유가 이메일로 통보되었습니다.",
+    "toastRejectFailedDescription": "자격 증명 거부에 실패했습니다."
+  },
   "tabs": {
     "users": "사용자",
     "circles": "서클",

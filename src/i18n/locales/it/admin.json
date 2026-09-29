@@ -3,6 +3,15 @@
     "title": "Console Admin",
     "backToDashboard": "Dashboard"
   },
+  "credentials": {
+    "error": "Errore",
+    "toastApprovedTitle": "Credenziale approvata",
+    "toastApprovedDescription": "Il terapeuta è stato verificato e notificato via e-mail.",
+    "toastApproveFailedDescription": "Impossibile approvare la credenziale.",
+    "toastRejectedTitle": "Credenziale rifiutata",
+    "toastRejectedDescription": "Il terapeuta è stato notificato via e-mail con il motivo del rifiuto.",
+    "toastRejectFailedDescription": "Impossibile rifiutare la credenziale."
+  },
   "tabs": {
     "users": "Utenti",
     "circles": "Cerchie",

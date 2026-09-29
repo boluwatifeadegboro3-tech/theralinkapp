@@ -268,7 +268,11 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Problemas de sono",
       "workStress": "Stress no trabalho"
-    }
+    },
+    "aiSharingDeclinedFallback": "Este cliente desativou o compartilhamento de IA com o terapeuta.",
+    "soapDraftReady": "Rascunho SOAP pronto. Edite conforme necessário.",
+    "aiDraftReady": "Rascunho de IA pronto. Edite conforme necessário.",
+    "draftFailedFallback": "Não foi possível gerar o rascunho"
   },
   "sessionPrep": {
     "title": "Preparação da Sessão com IA",
@@ -422,7 +426,12 @@
       "confirmed": "Confirmado",
       "declined": "Recusado",
       "pending": "Pendente"
-    }
+    },
+    "invalidTimeTitle": "Horário inválido",
+    "invalidTimeDescription": "O horário de término deve ser posterior ao de início.",
+    "error": "Erro",
+    "couldNotSaveSlot": "Não foi possível salvar o horário.",
+    "clientFallback": "Cliente"
   },
   "moderation": {
     "loading": "A carregar atribuições de moderação…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Falha ao abrir o portal"
   },
   "common": {
-    "error": "Erro"
+    "error": "Erro",
+    "couldNotMarkReviewed": "Não foi possível marcar como revisado.",
+    "couldNotSaveWorkspace": "Falha ao salvar o espaço de trabalho."
   },
   "scheduleVideoModal": {
     "title": "Agendar sessão de vídeo",

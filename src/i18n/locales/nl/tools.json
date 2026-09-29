@@ -43,7 +43,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Item toevoegen mislukt",
+    "toastRecordFailedTitle": "Poging registreren mislukt",
+    "toastDeleteFailedTitle": "Verwijderen mislukt"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +62,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Opslaan mislukt"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -114,7 +118,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Focusblok opgeslagen",
+    "toastSaveFailedTitle": "Kan niet opslaan"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -313,7 +319,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Gekopieerd!",
+    "toastCopiedDescription": "Script gekopieerd naar klembord."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Een gestructureerd veiligheidsplan gebaseerd op het Stanley-Brown-model. Vul dit in met je therapeut of alleen.",
+    "supportContactsTitle": "5. Mensen die ik kan contacteren voor hulp",
+    "supportContactsSubtitle": "Mensen naar wie je toe kunt gaan als je steun nodig hebt",
+    "professionalsTitle": "6. Professionals en crisislijnen",
+    "professionalsSubtitle": "Therapeuten, huisartsen, crisislijnen (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. De omgeving veilig maken",
+    "reasonsForLivingTitle": "8. Mijn redenen om te leven",
+    "saveSafetyPlanBtn": "Veiligheidsplan opslaan",
+    "toastSavedTitle": "Veiligheidsplan opgeslagen",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Waarschuwingssignalen",
+        "subtitle": "Welke gedachten, gevoelens of situaties vertellen je dat er een crisis kan ontstaan?",
+        "placeholder": "bijv. moeite met slapen, terugtrekken van vrienden..."
+      },
+      "internalCoping": {
+        "title": "2. Interne copingstrategieën",
+        "subtitle": "Dingen die je alleen kunt doen om je gedachten van problemen af te leiden",
+        "placeholder": "bijv. een wandeling maken, muziek luisteren, douchen..."
+      },
+      "distractionPeople": {
+        "title": "3. Mensen die kunnen afleiden",
+        "subtitle": "Mensen en sociale settings die afleiding bieden",
+        "placeholder": "bijv. mijn zus bellen, een koffietentje bezoeken..."
+      },
+      "distractionPlaces": {
+        "title": "4. Veilige plekken",
+        "subtitle": "Plekken waar je heen kunt gaan om je veiliger te voelen",
+        "placeholder": "bijv. de bibliotheek, het huis van een vriend..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Voorbereiding samenvatting",
+    "digestSubheading": "Bereid je voor op je therapiesessie. je therapeut kan deze notities zien",
+    "lastSaved": "Laatst opgeslagen {{time}}",
+    "weekEventsLabel": "Wat is er deze week gebeurd?",
+    "howFeltLabel": "Hoe voelde je je over het algemeen?",
+    "bringToSessionLabel": "Wat wil je bespreken in je sessie?",
+    "questionsForTherapistLabel": "Vragen voor je therapeut",
+    "savingBtn": "Opslaan…",
+    "saveNotesBtn": "Voorbereidingsnotities opslaan",
+    "hidePreviousNotes": "Vorige notities verbergen ({{count}} opgeslagen)",
+    "showPreviousNotes": "Vorige notities tonen ({{count}} opgeslagen)",
+    "nothingSavedYet": "Nog niets opgeslagen.",
+    "fillInPrompt": "Schrijf op wat je bezighoudt vóór je volgende sessie.",
+    "toastSavedTitle": "Sessievoorbereiding opgeslagen",
+    "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -407,7 +461,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Drie vragen om de week met intentie af te sluiten",
+    "lastReflection": "Laatste reflectie {{time}}",
+    "wentWellLabel": "✅ Wat ging deze week goed?",
+    "challengedLabel": "🌊 Wat daagde je uit?",
+    "doOverLabel": "🔄 Eén ding dat je anders zou doen",
+    "savingBtn": "Opslaan…",
+    "saveReflectionBtn": "Reflectie opslaan",
+    "noReflectionsYet": "Nog geen reflecties.",
+    "habitHint": "Een wekelijkse gewoonte van 5 minuten die snel effect heeft.",
+    "toastSavedTitle": "Reflectie opgeslagen",
+    "toastSavedDescription": "Goed gedaan met het reflecteren op je week."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -418,7 +483,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Uitdaging toegevoegd",
+    "toastAddFailedTitle": "Kan uitdaging niet opslaan",
+    "toastRemovedTitle": "Uitdaging verwijderd"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -447,7 +515,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Werkblad opgeslagen",
+    "toastSaveFailedTitle": "Kan niet opslaan"
   },
   "common": {
     "cancel": "Cancel",
@@ -933,5 +1003,13 @@
     "skillsIntro": "Dingen die je vaker dan één keer oefent. Ze vragen om herhaling in plaats van één poging, en worden makkelijker elke keer dat je terugkomt.",
     "mainAriaLabel": "Gereedschapskist",
     "skillMeta": "{{duration}} min · opnieuw oefenen"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Geregistreerd",
+    "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Kon dit niet opslaan — het telt nog steeds, maar we konden het niet registreren",
+    "oneWordPlaceholder": "Eén woord"
   }
 }

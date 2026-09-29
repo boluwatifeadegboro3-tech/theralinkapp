@@ -268,7 +268,11 @@
       "mindfulness": "マインドフルネス",
       "sleepIssues": "睡眠の問題",
       "workStress": "仕事のストレス"
-    }
+    },
+    "aiSharingDeclinedFallback": "このクライアントはセラピストとのAI共有をオフにしています。",
+    "soapDraftReady": "SOAP下書きの準備ができました。必要に応じて編集してください。",
+    "aiDraftReady": "AI下書きの準備ができました。必要に応じて編集してください。",
+    "draftFailedFallback": "下書きを生成できませんでした"
   },
   "sessionPrep": {
     "title": "AIセッション準備",
@@ -422,7 +426,12 @@
       "confirmed": "確認済み",
       "declined": "辞退済み",
       "pending": "保留中"
-    }
+    },
+    "invalidTimeTitle": "無効な時間",
+    "invalidTimeDescription": "終了時刻は開始時刻より後である必要があります。",
+    "error": "エラー",
+    "couldNotSaveSlot": "スロットを保存できませんでした。",
+    "clientFallback": "クライアント"
   },
   "moderation": {
     "loading": "モデレーション課題を読み込み中…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "ポータルを開けませんでした"
   },
   "common": {
-    "error": "エラー"
+    "error": "エラー",
+    "couldNotMarkReviewed": "確認済みとしてマークできませんでした。",
+    "couldNotSaveWorkspace": "ワークスペースの保存に失敗しました。"
   },
   "scheduleVideoModal": {
     "title": "ビデオセッションを予約",

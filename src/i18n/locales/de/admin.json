@@ -3,6 +3,15 @@
     "title": "Admin-Konsole",
     "backToDashboard": "Dashboard"
   },
+  "credentials": {
+    "error": "Fehler",
+    "toastApprovedTitle": "Zertifikat genehmigt",
+    "toastApprovedDescription": "Der Therapeut wurde verifiziert und per E-Mail benachrichtigt.",
+    "toastApproveFailedDescription": "Genehmigung des Zertifikats fehlgeschlagen.",
+    "toastRejectedTitle": "Zertifikat abgelehnt",
+    "toastRejectedDescription": "Der Therapeut wurde per E-Mail mit dem Ablehnungsgrund benachrichtigt.",
+    "toastRejectFailedDescription": "Ablehnung des Zertifikats fehlgeschlagen."
+  },
   "tabs": {
     "users": "Benutzer",
     "circles": "Kreise",

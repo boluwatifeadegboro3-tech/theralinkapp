@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "تعذّر إكمال الواجب.",
     "couldNotSubmitRequest": "تعذّر إرسال الطلب.",
     "genericError": "خطأ",
-    "messageTherapist": "راسل معالجك"
+    "messageTherapist": "راسل معالجك",
+    "acceptFailedDescription": "فشل قبول الدعوة.",
+    "declineFailedDescription": "فشل رفض الدعوة."
   },
   "actions": {
     "save": "حفظ",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "حدث خطأ ما",
     "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك.",
-    "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء."
+    "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء.",
+    "completionNotSaved": "لم يتم حفظ ذلك في سجل رفاهيتك — لا يزال تقدمك في هذا الإجراء مسجلاً.",
+    "feedbackNotSaved": "لم يتم حفظ هذا التعليق — يرجى المحاولة مرة أخرى."
   },
   "time": {
     "today": "اليوم",

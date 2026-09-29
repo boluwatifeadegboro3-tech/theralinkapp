@@ -3,6 +3,15 @@
     "title": "Панель администратора",
     "backToDashboard": "Панель управления"
   },
+  "credentials": {
+    "error": "Ошибка",
+    "toastApprovedTitle": "Квалификация одобрена",
+    "toastApprovedDescription": "Терапевт верифицирован и уведомлён по электронной почте.",
+    "toastApproveFailedDescription": "Не удалось одобрить квалификацию.",
+    "toastRejectedTitle": "Квалификация отклонена",
+    "toastRejectedDescription": "Терапевт уведомлён по электронной почте с причиной отклонения.",
+    "toastRejectFailedDescription": "Не удалось отклонить квалификацию."
+  },
   "tabs": {
     "users": "Пользователи",
     "circles": "Круги",

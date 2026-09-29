@@ -67,7 +67,7 @@ export function ExposureLadder() {
       });
 
     if (error) {
-      toast.error('Failed to add item');
+      toast.error(t('exposureLadder.toastAddFailedTitle'));
     } else {
       toast.success(t('exposureLadder.added'));
       setNewFear('');
@@ -91,7 +91,7 @@ export function ExposureLadder() {
       .eq('id', itemId);
 
     if (error) {
-      toast.error('Failed to record attempt');
+      toast.error(t('exposureLadder.toastRecordFailedTitle'));
     } else {
       toast.success(successful ? t('exposureLadder.greatProgress') : t('exposureLadder.everyAttempt'));
       fetchItems();
@@ -105,7 +105,7 @@ export function ExposureLadder() {
       .eq('id', itemId);
 
     if (error) {
-      toast.error('Failed to delete');
+      toast.error(t('exposureLadder.toastDeleteFailedTitle'));
     } else {
       fetchItems();
     }

@@ -3,6 +3,15 @@
     "title": "管理控制台",
     "backToDashboard": "仪表盘"
   },
+  "credentials": {
+    "error": "错误",
+    "toastApprovedTitle": "资质已批准",
+    "toastApprovedDescription": "治疗师已通过验证并通过电子邮件收到通知。",
+    "toastApproveFailedDescription": "批准资质失败。",
+    "toastRejectedTitle": "资质已拒绝",
+    "toastRejectedDescription": "治疗师已通过电子邮件收到拒绝原因的通知。",
+    "toastRejectFailedDescription": "拒绝资质失败。"
+  },
   "tabs": {
     "users": "用户",
     "circles": "圈子",

@@ -299,7 +299,11 @@
       "mindfulness": "Chánh niệm",
       "sleepIssues": "Vấn đề giấc ngủ",
       "workStress": "Căng thẳng công việc"
-    }
+    },
+    "aiSharingDeclinedFallback": "Khách hàng này đã tắt chia sẻ AI với nhà trị liệu của họ.",
+    "soapDraftReady": "Bản nháp SOAP đã sẵn sàng. Chỉnh sửa nếu cần.",
+    "aiDraftReady": "Bản nháp AI đã sẵn sàng. Chỉnh sửa nếu cần.",
+    "draftFailedFallback": "Không thể tạo bản nháp"
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -453,7 +457,12 @@
       "confirmed": "Đã xác nhận",
       "declined": "Đã từ chối",
       "pending": "Đang chờ"
-    }
+    },
+    "invalidTimeTitle": "Thời gian không hợp lệ",
+    "invalidTimeDescription": "Giờ kết thúc phải sau giờ bắt đầu.",
+    "error": "Lỗi",
+    "couldNotSaveSlot": "Không thể lưu khung giờ.",
+    "clientFallback": "Khách hàng"
   },
   "moderation": {
     "loading": "Đang tải các phân công kiểm duyệt…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Không thể mở cổng thông tin"
   },
   "common": {
-    "error": "Lỗi"
+    "error": "Lỗi",
+    "couldNotMarkReviewed": "Không thể đánh dấu là đã xem xét.",
+    "couldNotSaveWorkspace": "Không thể lưu không gian làm việc."
   },
   "scheduleVideoModal": {
     "title": "Lên lịch phiên video",

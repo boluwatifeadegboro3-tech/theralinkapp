@@ -43,7 +43,10 @@
     "added": "Đã thêm vào thang của bạn",
     "greatProgress": "Tiến bộ tuyệt vời! 🎉",
     "everyAttempt": "Mỗi lần thử đều xây dựng sức mạnh",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "toastAddFailedTitle": "Không thể thêm mục",
+    "toastRecordFailedTitle": "Không thể ghi lại lần thử",
+    "toastDeleteFailedTitle": "Xóa thất bại"
   },
   "thoughtChallenger": {
     "title": "Thử thách suy nghĩ",
@@ -59,7 +62,8 @@
     "saved": "Đã lưu thử thách suy nghĩ!",
     "newChallenge": "Thử thách mới",
     "saveComplete": "Lưu & Hoàn thành",
-    "howItWorks": "Cách hoạt động"
+    "howItWorks": "Cách hoạt động",
+    "toastSaveFailedTitle": "Lưu thất bại"
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",
@@ -114,7 +118,9 @@
     "reset": "Đặt lại",
     "focusTime": "Thời gian tập trung",
     "breakTime": "Thời gian nghỉ",
-    "distractions": "Yếu tố gây xao nhãng"
+    "distractions": "Yếu tố gây xao nhãng",
+    "toastSavedTitle": "Đã lưu khối tập trung",
+    "toastSaveFailedTitle": "Không thể lưu"
   },
   "ruminationTimer": {
     "title": "Bộ đếm giờ suy nghĩ lặp lại",
@@ -313,7 +319,9 @@
         "title": "Bắt đầu một cuộc trò chuyện khó khăn",
         "script": "Có một điều tôi đã muốn nói ra. Tôi cảm thấy [cảm xúc] vì tôi cần thêm [nhu cầu]. Bạn có sẵn lòng [yêu cầu cụ thể] không?"
       }
-    }
+    },
+    "toastCopiedTitle": "Đã sao chép!",
+    "toastCopiedDescription": "Đã sao chép kịch bản vào bộ nhớ tạm."
   },
   "crisisCopingPlan": {
     "title": "Kế hoạch ứng phó khủng hoảng",
@@ -330,7 +338,38 @@
     "safeEnvironmentPlaceholder": "Các bước bạn có thể thực hiện để làm cho môi trường của mình an toàn hơn...",
     "reasonsPlaceholder": "Điều gì quan trọng nhất với bạn — con người, mục tiêu, giá trị...",
     "saved": "Đã lưu kế hoạch!",
-    "savedDesc": "Kế hoạch ứng phó khủng hoảng của bạn đã được cập nhật."
+    "savedDesc": "Kế hoạch ứng phó khủng hoảng của bạn đã được cập nhật.",
+    "introText": "Một kế hoạch an toàn có cấu trúc dựa trên mô hình Stanley-Brown. Hoàn thành nó cùng nhà trị liệu của bạn hoặc tự mình.",
+    "supportContactsTitle": "5. Những người tôi có thể liên hệ để được giúp đỡ",
+    "supportContactsSubtitle": "Những người bạn có thể liên hệ khi cần hỗ trợ",
+    "professionalsTitle": "6. Chuyên gia & đường dây nóng khủng hoảng",
+    "professionalsSubtitle": "Nhà trị liệu, bác sĩ, đường dây nóng khủng hoảng (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Làm cho môi trường an toàn",
+    "reasonsForLivingTitle": "8. Lý do tôi sống",
+    "saveSafetyPlanBtn": "Lưu kế hoạch an toàn",
+    "toastSavedTitle": "Đã lưu kế hoạch an toàn",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Dấu hiệu cảnh báo",
+        "subtitle": "Những suy nghĩ, cảm xúc hoặc tình huống nào cho bạn biết khủng hoảng có thể đang phát triển?",
+        "placeholder": "vd: khó ngủ, rút lui khỏi bạn bè..."
+      },
+      "internalCoping": {
+        "title": "2. Chiến lược đối phó nội tại",
+        "subtitle": "Những điều bạn có thể tự làm để xao lãng khỏi vấn đề",
+        "placeholder": "vd: đi dạo, nghe nhạc, tắm..."
+      },
+      "distractionPeople": {
+        "title": "3. Những người có thể giúp bạn xao lãng",
+        "subtitle": "Những người và bối cảnh xã hội mang lại sự xao lãng",
+        "placeholder": "vd: gọi cho chị gái, ghé quán cà phê..."
+      },
+      "distractionPlaces": {
+        "title": "4. Nơi an toàn",
+        "subtitle": "Những nơi bạn có thể đến để cảm thấy an toàn hơn",
+        "placeholder": "vd: thư viện, nhà bạn bè..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Bộ chuyển đổi lời tự phê phán",
@@ -384,7 +423,22 @@
     "questionsForTherapist": "Câu hỏi cho nhà trị liệu",
     "questionsPlaceholder": "Bất cứ điều gì bạn đang thắc mắc hoặc muốn hỏi…",
     "save": "Lưu",
-    "saved": "Đã lưu bản chuẩn bị buổi trị liệu!"
+    "saved": "Đã lưu bản chuẩn bị buổi trị liệu!",
+    "digestHeading": "Tóm tắt trước phiên",
+    "digestSubheading": "Chuẩn bị cho phiên trị liệu của bạn. nhà trị liệu của bạn có thể xem những ghi chú này",
+    "lastSaved": "Lần lưu cuối {{time}}",
+    "weekEventsLabel": "Tuần này đã xảy ra chuyện gì?",
+    "howFeltLabel": "Nhìn chung bạn cảm thấy thế nào?",
+    "bringToSessionLabel": "Bạn muốn mang gì vào phiên của mình?",
+    "questionsForTherapistLabel": "Câu hỏi cho nhà trị liệu của bạn",
+    "savingBtn": "Đang lưu…",
+    "saveNotesBtn": "Lưu ghi chú chuẩn bị",
+    "hidePreviousNotes": "Ẩn ghi chú trước đó ({{count}} đã lưu)",
+    "showPreviousNotes": "Hiện ghi chú trước đó ({{count}} đã lưu)",
+    "nothingSavedYet": "Chưa có gì được lưu.",
+    "fillInPrompt": "Điền vào những gì đang trong tâm trí bạn trước phiên tiếp theo.",
+    "toastSavedTitle": "Đã lưu chuẩn bị phiên",
+    "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo."
   },
   "triggerTracker": {
     "title": "Theo dõi yếu tố kích hoạt",
@@ -407,7 +461,18 @@
     "learningLabel": "Bài học chính",
     "learningPlaceholder": "Không phải tự phê phán — chỉ là một bài học chân thật…",
     "save": "Lưu",
-    "saved": "Đã lưu chiêm nghiệm!"
+    "saved": "Đã lưu chiêm nghiệm!",
+    "subheading": "Ba câu hỏi để kết thúc tuần một cách có chủ đích",
+    "lastReflection": "Suy ngẫm cuối {{time}}",
+    "wentWellLabel": "✅ Điều gì diễn ra tốt tuần này?",
+    "challengedLabel": "🌊 Điều gì đã thách thức bạn?",
+    "doOverLabel": "🔄 Một điều bạn sẽ làm khác đi",
+    "savingBtn": "Đang lưu…",
+    "saveReflectionBtn": "Lưu suy ngẫm",
+    "noReflectionsYet": "Chưa có suy ngẫm nào.",
+    "habitHint": "Một thói quen hàng tuần 5 phút tích lũy nhanh chóng.",
+    "toastSavedTitle": "Đã lưu suy ngẫm",
+    "toastSavedDescription": "Làm tốt lắm khi suy ngẫm về tuần của bạn."
   },
   "socialConfidence": {
     "title": "Theo dõi sự tự tin xã hội",
@@ -418,7 +483,10 @@
     "completed": "Đã hoàn thành",
     "skipped": "Đã bỏ qua",
     "pending": "Đang chờ",
-    "emptyState": "Chưa có thử thách nào được theo dõi"
+    "emptyState": "Chưa có thử thách nào được theo dõi",
+    "toastAddedTitle": "Đã thêm thử thách",
+    "toastAddFailedTitle": "Không thể lưu thử thách",
+    "toastRemovedTitle": "Đã xóa thử thách"
   },
   "changeReadiness": {
     "title": "Bảng đánh giá sự sẵn sàng thay đổi",
@@ -447,7 +515,9 @@
     },
     "save": "Lưu",
     "saved": "Đã lưu bảng đánh giá!",
-    "history": "Lịch sử"
+    "history": "Lịch sử",
+    "toastSavedTitle": "Đã lưu bảng tính",
+    "toastSaveFailedTitle": "Không thể lưu"
   },
   "common": {
     "cancel": "Hủy",
@@ -933,5 +1003,13 @@
     "skillsIntro": "Những điều bạn luyện tập nhiều hơn một lần. Chúng cần sự lặp lại thay vì chỉ một lần thực hiện, và sẽ dễ dàng hơn mỗi khi bạn quay lại.",
     "mainAriaLabel": "Bộ công cụ",
     "skillMeta": "{{duration}} phút · luyện tập lại"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Đã ghi lại",
+    "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Không thể lưu điều này — vẫn được tính, nhưng chúng tôi không thể ghi lại nó",
+    "oneWordPlaceholder": "Một từ"
   }
 }

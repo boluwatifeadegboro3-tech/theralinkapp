@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Tidak dapat menyelesaikan tugas.",
     "couldNotSubmitRequest": "Tidak dapat mengirimkan permintaan.",
     "genericError": "Kesalahan",
-    "messageTherapist": "Kirim pesan ke terapismu"
+    "messageTherapist": "Kirim pesan ke terapismu",
+    "acceptFailedDescription": "Gagal menerima undangan.",
+    "declineFailedDescription": "Gagal menolak undangan."
   },
   "actions": {
     "save": "Simpan",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Terjadi kesalahan",
     "networkError": "Kesalahan jaringan. Periksa koneksi Anda.",
-    "unauthorized": "Anda tidak berwenang untuk melakukan tindakan ini."
+    "unauthorized": "Anda tidak berwenang untuk melakukan tindakan ini.",
+    "completionNotSaved": "Itu tidak tersimpan ke riwayat kesejahteraan Anda — kemajuan Anda pada tindakan ini tetap tercatat.",
+    "feedbackNotSaved": "Umpan balik itu tidak tersimpan — silakan coba lagi."
   },
   "time": {
     "today": "Hari ini",

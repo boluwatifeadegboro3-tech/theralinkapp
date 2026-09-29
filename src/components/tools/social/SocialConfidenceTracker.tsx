@@ -111,9 +111,9 @@ export function SocialConfidenceTracker() {
       setNewDifficulty(5);
       setAddingNew(false);
       triggerIntelligenceUpdate();
-      toast.success('Challenge added');
+      toast.success(t('socialConfidence.toastAddedTitle'));
     } else {
-      toast.error('Could not save challenge');
+      toast.error(t('socialConfidence.toastAddFailedTitle'));
     }
     setSaving(false);
   };
@@ -141,7 +141,7 @@ export function SocialConfidenceTracker() {
   const deleteChallenge = async (id: string) => {
     await supabase.from('user_tool_entries').delete().eq('id', id);
     setChallenges(prev => prev.filter(c => c.id !== id));
-    toast.success('Challenge removed');
+    toast.success(t('socialConfidence.toastRemovedTitle'));
   };
 
   const doneCount = challenges.filter(c => c.outcome === 'done').length;

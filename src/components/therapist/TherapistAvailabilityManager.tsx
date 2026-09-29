@@ -39,8 +39,6 @@ interface TherapistAvailabilityManagerProps {
   onNavigate?: (view: TherapistView) => void;
 }
 
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
 const TIME_OPTIONS: string[] = [];
 for (let h = 6; h <= 21; h++) {
   TIME_OPTIONS.push(`${String(h).padStart(2, '0')}:00`);
@@ -51,6 +49,8 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
+  const daysObj = t('availability.days', { returnObjects: true }) as unknown as Record<string, string>;
+  const DAYS = ['0', '1', '2', '3', '4', '5', '6'].map((k) => daysObj[k]);
 
   const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
   const [requests, setRequests] = useState<SessionRequest[]>([]);
@@ -99,7 +99,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
       // Attach client names
       const enriched = (data as SessionRequest[]).map(r => {
         const client = activeClients.find(c => c.therapistClientId === r.therapist_client_id);
-        return { ...r, clientName: client?.profile.nickname || 'Client' };
+        return { ...r, clientName: client?.profile.nickname || t('availability.clientFallback') };
       });
       setRequests(enriched);
     }
@@ -109,7 +109,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   const addSlot = async () => {
     if (!user) return;
     if (newStart >= newEnd) {
-      toast({ title: 'Invalid time', description: 'End time must be after start time.', variant: 'destructive' });
+      toast({ title: t('availability.invalidTimeTitle'), description: t('availability.invalidTimeDescription'), variant: 'destructive' });
       return;
     }
     setSavingSlot(true);
@@ -123,7 +123,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
         is_active: true,
       });
     if (error) {
-      toast({ title: 'Error', description: 'Could not save slot.', variant: 'destructive' });
+      toast({ title: t('availability.error'), description: t('availability.couldNotSaveSlot'), variant: 'destructive' });
     } else {
       toast({ title: t('availability.saved'), description: '' });
       fetchSlots();

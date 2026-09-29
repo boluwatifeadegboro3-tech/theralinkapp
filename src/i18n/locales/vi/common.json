@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Không thể hoàn thành bài tập.",
     "couldNotSubmitRequest": "Không thể gửi yêu cầu.",
     "genericError": "Lỗi",
-    "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn"
+    "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn",
+    "acceptFailedDescription": "Không thể chấp nhận lời mời.",
+    "declineFailedDescription": "Không thể từ chối lời mời."
   },
   "actions": {
     "save": "Lưu",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Đã có lỗi xảy ra",
     "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
-    "unauthorized": "Bạn không có quyền thực hiện hành động này."
+    "unauthorized": "Bạn không có quyền thực hiện hành động này.",
+    "completionNotSaved": "Điều đó không được lưu vào lịch sử sức khỏe của bạn — tiến trình của bạn trong hành động này vẫn được ghi lại.",
+    "feedbackNotSaved": "Phản hồi đó không được lưu — vui lòng thử lại."
   },
   "time": {
     "today": "Hôm nay",

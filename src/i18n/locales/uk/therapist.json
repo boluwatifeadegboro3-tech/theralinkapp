@@ -299,7 +299,11 @@
       "mindfulness": "Усвідомленість",
       "sleepIssues": "Проблеми зі сном",
       "workStress": "Робочий стрес"
-    }
+    },
+    "aiSharingDeclinedFallback": "Цей клієнт вимкнув спільний доступ ШІ зі своїм терапевтом.",
+    "soapDraftReady": "Чернетку SOAP готово. Редагуй за потреби.",
+    "aiDraftReady": "Чернетку ШІ готово. Редагуй за потреби.",
+    "draftFailedFallback": "Не вдалося створити чернетку"
   },
   "sessionPrep": {
     "title": "AI-підготовка до сесії",
@@ -453,7 +457,12 @@
       "confirmed": "Підтверджено",
       "declined": "Відхилено",
       "pending": "Очікує"
-    }
+    },
+    "invalidTimeTitle": "Недійсний час",
+    "invalidTimeDescription": "Час завершення має бути пізніше часу початку.",
+    "error": "Помилка",
+    "couldNotSaveSlot": "Не вдалося зберегти часовий проміжок.",
+    "clientFallback": "Клієнт"
   },
   "moderation": {
     "loading": "Завантаження завдань модерації…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Не вдалося відкрити портал"
   },
   "common": {
-    "error": "Помилка"
+    "error": "Помилка",
+    "couldNotMarkReviewed": "Не вдалося позначити як переглянуте.",
+    "couldNotSaveWorkspace": "Не вдалося зберегти робочий простір."
   },
   "scheduleVideoModal": {
     "title": "Запланувати відеосесію",

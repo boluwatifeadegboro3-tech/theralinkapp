@@ -92,7 +92,9 @@
     "couldNotCompleteAssignment": "Nie udało się zakończyć zadania.",
     "couldNotSubmitRequest": "Nie udało się wysłać prośby.",
     "genericError": "Błąd",
-    "messageTherapist": "Wyślij wiadomość do swojego terapeuty"
+    "messageTherapist": "Wyślij wiadomość do swojego terapeuty",
+    "acceptFailedDescription": "Nie udało się zaakceptować zaproszenia.",
+    "declineFailedDescription": "Nie udało się odrzucić zaproszenia."
   },
   "actions": {
     "save": "Zapisz",
@@ -110,7 +112,9 @@
   "errors": {
     "generic": "Coś poszło nie tak",
     "networkError": "Błąd sieci. Sprawdź swoje połączenie.",
-    "unauthorized": "Nie masz uprawnień do wykonania tej czynności."
+    "unauthorized": "Nie masz uprawnień do wykonania tej czynności.",
+    "completionNotSaved": "To nie zostało zapisane w Twojej historii dobrego samopoczucia — Twój postęp w tej czynności nadal jest odnotowany.",
+    "feedbackNotSaved": "Ta opinia nie została zapisana — spróbuj ponownie."
   },
   "time": {
     "today": "Dzisiaj",

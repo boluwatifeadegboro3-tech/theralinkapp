@@ -268,7 +268,11 @@
       "mindfulness": "Farkındalık",
       "sleepIssues": "Uyku sorunları",
       "workStress": "İş stresi"
-    }
+    },
+    "aiSharingDeclinedFallback": "Bu danışan, terapistiyle AI paylaşımını kapattı.",
+    "soapDraftReady": "SOAP taslağı hazır. Gerekirse düzenle.",
+    "aiDraftReady": "AI taslağı hazır. Gerekirse düzenle.",
+    "draftFailedFallback": "Taslak oluşturulamadı"
   },
   "sessionPrep": {
     "title": "Yapay Zeka Seans Hazırlığı",
@@ -422,7 +426,12 @@
       "confirmed": "Onaylandı",
       "declined": "Reddedildi",
       "pending": "Beklemede"
-    }
+    },
+    "invalidTimeTitle": "Geçersiz saat",
+    "invalidTimeDescription": "Bitiş saati başlangıç saatinden sonra olmalıdır.",
+    "error": "Hata",
+    "couldNotSaveSlot": "Zaman dilimi kaydedilemedi.",
+    "clientFallback": "Danışan"
   },
   "moderation": {
     "loading": "Moderatörlük atamaları yükleniyor…",
@@ -2539,7 +2548,9 @@
     "portalFailedDefault": "Portal açılamadı"
   },
   "common": {
-    "error": "Hata"
+    "error": "Hata",
+    "couldNotMarkReviewed": "İncelendi olarak işaretlenemedi.",
+    "couldNotSaveWorkspace": "Çalışma alanı kaydedilemedi."
   },
   "scheduleVideoModal": {
     "title": "Görüntülü Seans Planla",
