@@ -103,7 +103,16 @@
     "sourceLine": "Source: {{source}} · Last verified {{lastVerified}} · Next review {{nextReview}}",
     "verifiedElsewhere": "Verified helplines for {{country}} are listed in our partner directory.",
     "contactLocalEmergency": "Contact your local emergency number if you may be in immediate danger, or open the directory below for helplines in {{country}}.",
-    "openDirectory": "Open {{name}} (leaves Theralink)"
+    "openDirectory": "Open {{name}} (leaves Theralink)",
+    "directoryDescription": "A free directory of verified helplines in over 130 countries.",
+    "emergencyLabel": "Emergency services",
+    "hours24_7": "24 hours, every day",
+    "lines": {
+      "lifeline988": { "description": "Free, confidential support for people in distress." },
+      "samaritans": { "description": "Someone to talk to, whatever you are going through." },
+      "shout": { "description": "Text-based support if talking out loud feels like too much." },
+      "nhs111": { "description": "Urgent medical and mental health help that is not life-threatening." }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Need urgent help?",

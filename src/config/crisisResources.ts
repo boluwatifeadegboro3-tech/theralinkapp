@@ -7,8 +7,10 @@
 // - Theralink is not an emergency service: emergency guidance always comes first.
 
 export interface CrisisLine {
+  /** Stable id used to look up the translated description/hours. */
+  id: string;
   name: string;
-  /** What the line is for, in plain language. */
+  /** What the line is for, in plain language. English fallback; translated via i18n using `id`. */
   description: string;
   call?: string;
   text?: string;
@@ -44,6 +46,7 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
     emergencyLabel: 'Emergency services',
     lines: [
       {
+        id: 'lifeline988',
         name: '988 Suicide & Crisis Lifeline',
         description: 'Free, confidential support for people in distress.',
         call: '988',
@@ -63,18 +66,21 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
     emergencyLabel: 'Emergency services',
     lines: [
       {
+        id: 'samaritans',
         name: 'Samaritans',
         description: 'Someone to talk to, whatever you are going through.',
         call: '116123',
         hours: '24 hours, every day',
       },
       {
+        id: 'shout',
         name: 'Shout',
         description: 'Text-based support if talking out loud feels like too much.',
         text: '85258',
         hours: '24 hours, every day',
       },
       {
+        id: 'nhs111',
         name: 'NHS 111',
         description: 'Urgent medical and mental health help that is not life-threatening.',
         call: '111',

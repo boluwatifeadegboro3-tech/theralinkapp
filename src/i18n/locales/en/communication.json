@@ -27,7 +27,9 @@
     "billingLockedTitle": "Locked while billing is paused",
     "billingLockedDescription": "This client is locked until billing is updated. Existing chat history is still visible.",
     "sendErrorTitle": "Error",
-    "sendErrorDescription": "Failed to send message"
+    "sendErrorDescription": "Failed to send message",
+    "hours24_7": "24 hours, every day",
+    "emergencyLabel": "Emergency services"
   },
   "videoSessionCard": {
     "cancelled": "Cancelled",

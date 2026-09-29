@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
-import { SITUATION_PROTOCOLS, type SituationType } from './types';
+import { PROTOCOL_STAGE_DURATIONS, type SituationType, type ProtocolStage } from './types';
 
 interface SituationProtocolProps {
   situationType: SituationType;
@@ -12,7 +12,12 @@ interface SituationProtocolProps {
 
 export function SituationProtocol({ situationType, onComplete }: SituationProtocolProps) {
   const { t } = useTranslation('emergency');
-  const protocol = SITUATION_PROTOCOLS[situationType];
+  const durations = PROTOCOL_STAGE_DURATIONS[situationType];
+  const translatedStages = t(`situationProtocols.${situationType}.stages`, { returnObjects: true }) as unknown as { title: string; instruction: string }[];
+  const protocol = {
+    name: t(`situationProtocols.${situationType}.name`),
+    stages: translatedStages.map((s, i) => ({ ...s, durationSeconds: durations[i] })) as ProtocolStage[],
+  };
   const [stageIndex, setStageIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(protocol.stages[0].durationSeconds);
   const intervalRef = useRef<ReturnType<typeof setInterval>>();

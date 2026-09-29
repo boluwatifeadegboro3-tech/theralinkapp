@@ -1,15 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { haptics } from '@/utils/haptics';
-import { NEXT_ACTIONS } from './types';
+import { NEXT_ACTION_IDS, NEXT_ACTION_EMOJI } from './types';
 import { useTranslation } from 'react-i18next';
-
-const ACTION_AFFIRMATIONS: Record<string, string> = {
-  walk: "Fresh air is a great reset. Even 2 minutes can shift your perspective.",
-  water: "Hydrating is a small act of caring for yourself. You deserve that.",
-  pause: "Giving yourself permission to pause takes real strength.",
-  message: "Reaching out to someone is one of the bravest things you can do.",
-};
 
 interface TimeHorizonPhaseProps {
   onSelect: (action: string) => void;
@@ -18,6 +11,13 @@ interface TimeHorizonPhaseProps {
 export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
   const { t } = useTranslation('emergency');
   const [selected, setSelected] = useState<string | null>(null);
+
+  const NEXT_ACTIONS = NEXT_ACTION_IDS.map((id) => ({
+    id,
+    emoji: NEXT_ACTION_EMOJI[id],
+    label: t(`nextActions.${id}.label`),
+    affirmation: t(`nextActions.${id}.affirmation`),
+  }));
 
   const handleSelect = (actionId: string) => {
     haptics.tap();
@@ -41,7 +41,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
               animate={{ opacity: 1 }}
               className="text-2xl text-foreground font-light mb-2"
             >
-              The next 10 minutes.
+              {t('timeHorizonPhase.next10Minutes')}
             </motion.p>
 
             <motion.p
@@ -50,7 +50,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
               transition={{ delay: 0.3 }}
               className="text-sm text-muted-foreground mb-10"
             >
-              What is one thing you can do right now?
+              {t('timeHorizonPhase.whatCanYouDo')}
             </motion.p>
 
             <div className="grid grid-cols-2 gap-3 w-full max-w-xs">
@@ -80,7 +80,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
               {NEXT_ACTIONS.find(a => a.id === selected)?.emoji}
             </span>
             <p className="text-lg text-foreground font-light leading-relaxed max-w-xs">
-              {ACTION_AFFIRMATIONS[selected] || "That's a great choice. You've got this."}
+              {NEXT_ACTIONS.find(a => a.id === selected)?.affirmation || t('timeHorizonPhase.defaultAffirmation')}
             </p>
             <motion.div
               initial={{ width: '100%' }}
