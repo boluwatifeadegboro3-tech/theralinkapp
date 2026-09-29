@@ -2669,5 +2669,28 @@
       "slowDown": "放慢脚步",
       "reachOut": "寻求帮助"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "本周频繁使用接地练习",
+      "twoGroundingSessions": "本周进行了两次接地练习",
+      "moodTrendingLower": "情绪呈下降趋势",
+      "stressTrendingUp": "压力呈上升趋势",
+      "sleepLighter": "睡眠比以前浅了",
+      "lastCheckInTender": "上次打卡时状态比较脆弱",
+      "stressHighLastCheckIn": "上次打卡时压力较高",
+      "harderWindow": "这通常是你比较难熬的时段"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera注意到了一个模式",
+      "elevatedBody": "{{reasons}}。现在做一个简短的调整通常能让今天剩下的时间更轻松。",
+      "watchTitle": "温柔地问候一下",
+      "watchBodyWithReason": "Thera注意到{{reason}}。没有压力，只是在这里陪着你。",
+      "watchBodyDefault": "如果你想静一分钟，Thera就在这里。",
+      "ctaBreathing": "两分钟呼吸练习",
+      "ctaCalm": "打开一个平静时刻",
+      "ctaWrite": "写一句话",
+      "ctaCheckIn": "快速打卡"
+    }
   }
 }

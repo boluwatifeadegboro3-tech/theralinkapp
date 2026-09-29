@@ -2669,5 +2669,28 @@
       "slowDown": "desacelerar",
       "reachOut": "pedir ajuda"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "sessões de ancoragem frequentes esta semana",
+      "twoGroundingSessions": "duas sessões de ancoragem esta semana",
+      "moodTrendingLower": "humor em queda",
+      "stressTrendingUp": "estresse em alta",
+      "sleepLighter": "o sono tem sido mais leve",
+      "lastCheckInTender": "o último check-in foi delicado",
+      "stressHighLastCheckIn": "o estresse estava alto no último check-in",
+      "harderWindow": "este costuma ser um momento mais difícil para você"
+    },
+    "suggestion": {
+      "elevatedTitle": "A Thera percebeu um padrão",
+      "elevatedBody": "{{reasons}}. Uma pausa curta agora tende a deixar o resto do dia mais leve.",
+      "watchTitle": "Verificando com gentileza",
+      "watchBodyWithReason": "A Thera percebeu {{reason}}. Sem pressão, só está aqui.",
+      "watchBodyDefault": "A Thera está aqui se você quiser se acalmar por um minuto.",
+      "ctaBreathing": "Dois minutos de respiração",
+      "ctaCalm": "Abrir um momento de calma",
+      "ctaWrite": "Escreva uma linha",
+      "ctaCheckIn": "Check-in rápido"
+    }
   }
 }

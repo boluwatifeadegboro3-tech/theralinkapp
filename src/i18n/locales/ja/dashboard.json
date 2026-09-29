@@ -2669,5 +2669,28 @@
       "slowDown": "ペースを落とすこと",
       "reachOut": "助けを求めること"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "今週グラウンディングセッションが頻繁にあった",
+      "twoGroundingSessions": "今週2回のグラウンディングセッションがあった",
+      "moodTrendingLower": "気分が低下傾向にある",
+      "stressTrendingUp": "ストレスが上昇傾向にある",
+      "sleepLighter": "睡眠が浅くなっている",
+      "lastCheckInTender": "前回のチェックインは繊細な状態だった",
+      "stressHighLastCheckIn": "前回のチェックインでストレスが高かった",
+      "harderWindow": "これはあなたにとって通常つらい時間帯です"
+    },
+    "suggestion": {
+      "elevatedTitle": "Theraがパターンに気づきました",
+      "elevatedBody": "{{reasons}}。今ここで少しリセットすると、その日の残りが穏やかになりやすいです。",
+      "watchTitle": "そっと様子を伺っています",
+      "watchBodyWithReason": "Theraは{{reason}}に気づきました。プレッシャーはありません、ただそばにいます。",
+      "watchBodyDefault": "少し落ち着きたいときは、Theraがここにいます。",
+      "ctaBreathing": "2分間の呼吸",
+      "ctaCalm": "落ち着きの時間を開く",
+      "ctaWrite": "一行書く",
+      "ctaCheckIn": "クイックチェックイン"
+    }
   }
 }

@@ -41,12 +41,11 @@ export function DailyQuote() {
   const gradientClass = CATEGORY_COLORS[category];
   const emoji = CATEGORY_ICONS[category];
 
-  // Mark quote as read after 3 seconds and notify useDailyGoals to refetch
+  // Mark quote as read after 3 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
       const today = new Date().toISOString().split('T')[0];
       localStorage.setItem(`quote_read_${today}`, 'true');
-      window.dispatchEvent(new CustomEvent('daily-goals-refresh'));
     }, 3000);
     return () => clearTimeout(timer);
   }, []);

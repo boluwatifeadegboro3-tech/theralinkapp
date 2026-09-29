@@ -2668,5 +2668,28 @@
       "slowDown": "ralentir",
       "reachOut": "demander de l'aide"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "des séances d’ancrage fréquentes cette semaine",
+      "twoGroundingSessions": "deux séances d’ancrage cette semaine",
+      "moodTrendingLower": "une humeur en baisse",
+      "stressTrendingUp": "un stress en hausse",
+      "sleepLighter": "un sommeil plus léger",
+      "lastCheckInTender": "le dernier point était délicat",
+      "stressHighLastCheckIn": "le stress était élevé lors du dernier point",
+      "harderWindow": "c’est généralement un moment plus difficile pour vous"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera a remarqué un schéma",
+      "elevatedBody": "{{reasons}}. Une courte pause maintenant tend à rendre le reste de la journée plus douce.",
+      "watchTitle": "Un point en douceur",
+      "watchBodyWithReason": "Thera a remarqué {{reason}}. Sans pression, juste présent.",
+      "watchBodyDefault": "Thera est là si vous voulez souffler une minute.",
+      "ctaBreathing": "Deux minutes de respiration",
+      "ctaCalm": "Ouvrir un moment de calme",
+      "ctaWrite": "Écrire une ligne",
+      "ctaCheckIn": "Point rapide"
+    }
   }
 }

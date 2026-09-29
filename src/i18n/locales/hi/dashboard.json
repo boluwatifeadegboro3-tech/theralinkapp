@@ -2669,5 +2669,28 @@
       "slowDown": "धीमा करना",
       "reachOut": "मदद माँगना"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "इस हफ़्ते बार-बार ग्राउंडिंग सेशन",
+      "twoGroundingSessions": "इस हफ़्ते दो ग्राउंडिंग सेशन",
+      "moodTrendingLower": "मूड में गिरावट का रुझान",
+      "stressTrendingUp": "तनाव बढ़ने का रुझान",
+      "sleepLighter": "नींद हल्की रही है",
+      "lastCheckInTender": "पिछला चेक-इन नाज़ुक था",
+      "stressHighLastCheckIn": "पिछले चेक-इन में तनाव अधिक था",
+      "harderWindow": "यह आमतौर पर आपके लिए एक कठिन समय होता है"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera ने एक पैटर्न देखा",
+      "elevatedBody": "{{reasons}}। अभी एक छोटा रीसेट बाकी दिन को अक्सर आसान बना देता है।",
+      "watchTitle": "धीरे से हालचाल पूछना",
+      "watchBodyWithReason": "Thera ने {{reason}} देखा। कोई दबाव नहीं, बस यहाँ है।",
+      "watchBodyDefault": "अगर आप एक मिनट के लिए शांत होना चाहें तो Thera यहाँ है।",
+      "ctaBreathing": "दो मिनट की सांस",
+      "ctaCalm": "शांति का एक पल खोलें",
+      "ctaWrite": "एक पंक्ति लिखें",
+      "ctaCheckIn": "त्वरित चेक-इन"
+    }
   }
 }

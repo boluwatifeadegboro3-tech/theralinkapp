@@ -2666,5 +2666,28 @@
       "slowDown": "chậm lại",
       "reachOut": "tìm kiếm sự giúp đỡ"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "các buổi tiếp đất thường xuyên tuần này",
+      "twoGroundingSessions": "hai buổi tiếp đất tuần này",
+      "moodTrendingLower": "tâm trạng có xu hướng giảm",
+      "stressTrendingUp": "căng thẳng có xu hướng tăng",
+      "sleepLighter": "giấc ngủ đã nhẹ hơn",
+      "lastCheckInTender": "lần check-in gần nhất khá nhạy cảm",
+      "stressHighLastCheckIn": "căng thẳng cao ở lần check-in gần nhất",
+      "harderWindow": "đây thường là khoảng thời gian khó khăn hơn với bạn"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera nhận thấy một khuôn mẫu",
+      "elevatedBody": "{{reasons}}. Một lần đặt lại ngắn ngay bây giờ thường giúp phần còn lại của ngày nhẹ nhàng hơn.",
+      "watchTitle": "Hỏi thăm nhẹ nhàng",
+      "watchBodyWithReason": "Thera nhận thấy {{reason}}. Không áp lực, chỉ ở đây thôi.",
+      "watchBodyDefault": "Thera ở đây nếu bạn muốn lắng lại một phút.",
+      "ctaBreathing": "Hai phút hít thở",
+      "ctaCalm": "Mở một khoảnh khắc bình yên",
+      "ctaWrite": "Viết một dòng",
+      "ctaCheckIn": "Check-in nhanh"
+    }
   }
 }

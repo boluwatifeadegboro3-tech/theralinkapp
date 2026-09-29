@@ -2668,5 +2668,28 @@
       "slowDown": "vertragen",
       "reachOut": "hulp zoeken"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "vaak grondingssessies deze week",
+      "twoGroundingSessions": "twee grondingssessies deze week",
+      "moodTrendingLower": "dalende stemming",
+      "stressTrendingUp": "stijgende stress",
+      "sleepLighter": "de slaap is lichter geweest",
+      "lastCheckInTender": "de laatste check-in was kwetsbaar",
+      "stressHighLastCheckIn": "de stress was hoog bij de laatste check-in",
+      "harderWindow": "dit is meestal een moeilijker moment voor jou"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera heeft een patroon opgemerkt",
+      "elevatedBody": "{{reasons}}. Een korte reset nu maakt de rest van de dag vaak zachter.",
+      "watchTitle": "Een zachte check-in",
+      "watchBodyWithReason": "Thera merkte {{reason}} op. Geen druk, gewoon hier.",
+      "watchBodyDefault": "Thera is er als je even tot rust wilt komen.",
+      "ctaBreathing": "Twee minuten ademhalen",
+      "ctaCalm": "Open een rustig moment",
+      "ctaWrite": "Schrijf één regel",
+      "ctaCheckIn": "Snelle check-in"
+    }
   }
 }

@@ -2666,5 +2666,28 @@
       "slowDown": "การชะลอลง",
       "reachOut": "การขอความช่วยเหลือ"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "มีเซสชันการตั้งสติบ่อยครั้งในสัปดาห์นี้",
+      "twoGroundingSessions": "มีเซสชันการตั้งสติสองครั้งในสัปดาห์นี้",
+      "moodTrendingLower": "อารมณ์มีแนวโน้มลดลง",
+      "stressTrendingUp": "ความเครียดมีแนวโน้มเพิ่มขึ้น",
+      "sleepLighter": "การนอนหลับเบาลง",
+      "lastCheckInTender": "การเช็คอินครั้งล่าสุดค่อนข้างเปราะบาง",
+      "stressHighLastCheckIn": "ความเครียดสูงในการเช็คอินครั้งล่าสุด",
+      "harderWindow": "นี่มักจะเป็นช่วงเวลาที่ยากกว่าสำหรับคุณ"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera สังเกตเห็นรูปแบบหนึ่ง",
+      "elevatedBody": "{{reasons}} การรีเซ็ตสั้น ๆ ตอนนี้มักจะทำให้ช่วงที่เหลือของวันนุ่มนวลขึ้น",
+      "watchTitle": "ทักทายเบา ๆ",
+      "watchBodyWithReason": "Thera สังเกตเห็น{{reason}} ไม่มีแรงกดดัน แค่อยู่ตรงนี้",
+      "watchBodyDefault": "Thera อยู่ตรงนี้หากคุณอยากสงบสติสักครู่",
+      "ctaBreathing": "หายใจสองนาที",
+      "ctaCalm": "เปิดช่วงเวลาแห่งความสงบ",
+      "ctaWrite": "เขียนสักหนึ่งบรรทัด",
+      "ctaCheckIn": "เช็คอินด่วน"
+    }
   }
 }

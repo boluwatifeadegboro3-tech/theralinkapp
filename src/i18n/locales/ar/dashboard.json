@@ -2668,5 +2668,28 @@
       "slowDown": "التمهل",
       "reachOut": "طلب المساعدة"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "جلسات تأريض متكررة هذا الأسبوع",
+      "twoGroundingSessions": "جلستا تأريض هذا الأسبوع",
+      "moodTrendingLower": "المزاج يميل إلى الانخفاض",
+      "stressTrendingUp": "التوتر يميل إلى الارتفاع",
+      "sleepLighter": "أصبح النوم أخف",
+      "lastCheckInTender": "كان آخر تسجيل حساسًا",
+      "stressHighLastCheckIn": "كان التوتر مرتفعًا في آخر تسجيل",
+      "harderWindow": "عادةً ما يكون هذا وقتًا أصعب بالنسبة لك"
+    },
+    "suggestion": {
+      "elevatedTitle": "لاحظت ثيرا نمطًا",
+      "elevatedBody": "{{reasons}}. إعادة ضبط قصيرة الآن غالبًا ما تجعل بقية يومك أهدأ.",
+      "watchTitle": "اطمئنان لطيف",
+      "watchBodyWithReason": "لاحظت ثيرا {{reason}}. لا ضغط، فقط هنا معك.",
+      "watchBodyDefault": "ثيرا هنا إذا أردت أن تهدأ للحظة.",
+      "ctaBreathing": "دقيقتان من التنفس",
+      "ctaCalm": "افتح لحظة هدوء",
+      "ctaWrite": "اكتب سطرًا واحدًا",
+      "ctaCheckIn": "تسجيل سريع"
+    }
   }
 }

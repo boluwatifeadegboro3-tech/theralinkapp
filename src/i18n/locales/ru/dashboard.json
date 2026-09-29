@@ -2668,5 +2668,28 @@
       "slowDown": "замедлиться",
       "reachOut": "обратиться за помощью"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "частые сессии заземления на этой неделе",
+      "twoGroundingSessions": "две сессии заземления на этой неделе",
+      "moodTrendingLower": "настроение имеет тенденцию к снижению",
+      "stressTrendingUp": "стресс имеет тенденцию к росту",
+      "sleepLighter": "сон стал более поверхностным",
+      "lastCheckInTender": "последняя отметка была уязвимой",
+      "stressHighLastCheckIn": "стресс был высоким при последней отметке",
+      "harderWindow": "обычно это более трудное время для тебя"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera заметила закономерность",
+      "elevatedBody": "{{reasons}}. Короткая перезагрузка сейчас обычно делает остаток дня мягче.",
+      "watchTitle": "Мягко интересуется, как дела",
+      "watchBodyWithReason": "Thera заметила {{reason}}. Без давления, просто рядом.",
+      "watchBodyDefault": "Thera здесь, если хочешь успокоиться на минутку.",
+      "ctaBreathing": "Две минуты дыхания",
+      "ctaCalm": "Открыть момент спокойствия",
+      "ctaWrite": "Напиши одну строку",
+      "ctaCheckIn": "Быстрая отметка"
+    }
   }
 }

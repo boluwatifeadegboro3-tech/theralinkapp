@@ -2668,5 +2668,28 @@
       "slowDown": "rallentare",
       "reachOut": "chiedere aiuto"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "sessioni di radicamento frequenti questa settimana",
+      "twoGroundingSessions": "due sessioni di radicamento questa settimana",
+      "moodTrendingLower": "umore in calo",
+      "stressTrendingUp": "stress in aumento",
+      "sleepLighter": "il sonno è stato più leggero",
+      "lastCheckInTender": "l'ultimo check-in è stato delicato",
+      "stressHighLastCheckIn": "lo stress era alto nell'ultimo check-in",
+      "harderWindow": "questo di solito è un momento più difficile per te"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera ha notato uno schema",
+      "elevatedBody": "{{reasons}}. Un breve reset ora tende a rendere il resto della giornata più leggero.",
+      "watchTitle": "Un check gentile",
+      "watchBodyWithReason": "Thera ha notato {{reason}}. Nessuna pressione, sono solo qui.",
+      "watchBodyDefault": "Thera è qui se vuoi fermarti un minuto.",
+      "ctaBreathing": "Due minuti di respirazione",
+      "ctaCalm": "Apri un momento di calma",
+      "ctaWrite": "Scrivi una riga",
+      "ctaCheckIn": "Check-in rapido"
+    }
   }
 }

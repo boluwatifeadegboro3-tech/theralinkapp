@@ -2668,5 +2668,28 @@
       "slowDown": "속도를 늦추는 것",
       "reachOut": "도움을 요청하는 것"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "이번 주 그라운딩 세션이 잦았음",
+      "twoGroundingSessions": "이번 주 그라운딩 세션 두 번",
+      "moodTrendingLower": "기분이 하락 추세",
+      "stressTrendingUp": "스트레스가 상승 추세",
+      "sleepLighter": "수면이 얕아짐",
+      "lastCheckInTender": "지난 체크인이 예민한 상태였음",
+      "stressHighLastCheckIn": "지난 체크인에서 스트레스가 높았음",
+      "harderWindow": "이 시간대는 보통 당신에게 더 힘든 시간이에요"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera가 패턴을 발견했어요",
+      "elevatedBody": "{{reasons}}. 지금 짧게 리셋하면 남은 하루가 좀 더 편안해지는 경향이 있어요.",
+      "watchTitle": "가만히 안부를 묻습니다",
+      "watchBodyWithReason": "Thera가 {{reason}}을(를) 알아챘어요. 부담 갖지 마세요, 그냥 곁에 있을게요.",
+      "watchBodyDefault": "잠시 마음을 가라앉히고 싶다면 Thera가 곁에 있어요.",
+      "ctaBreathing": "2분간 호흡하기",
+      "ctaCalm": "차분한 순간 열기",
+      "ctaWrite": "한 줄 쓰기",
+      "ctaCheckIn": "빠른 체크인"
+    }
   }
 }

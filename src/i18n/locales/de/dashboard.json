@@ -2669,5 +2669,28 @@
       "slowDown": "langsamer zu machen",
       "reachOut": "Hilfe zu suchen"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "häufige Erdungssitzungen diese Woche",
+      "twoGroundingSessions": "zwei Erdungssitzungen diese Woche",
+      "moodTrendingLower": "sinkende Stimmung",
+      "stressTrendingUp": "steigender Stress",
+      "sleepLighter": "der Schlaf war leichter",
+      "lastCheckInTender": "der letzte Check-in war empfindlich",
+      "stressHighLastCheckIn": "der Stress war beim letzten Check-in hoch",
+      "harderWindow": "das ist normalerweise eine schwierigere Zeit für dich"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera hat ein Muster bemerkt",
+      "elevatedBody": "{{reasons}}. Eine kurze Pause jetzt macht den Rest des Tages oft leichter.",
+      "watchTitle": "Sanft nachfragen",
+      "watchBodyWithReason": "Thera hat {{reason}} bemerkt. Kein Druck, einfach da.",
+      "watchBodyDefault": "Thera ist da, falls du eine Minute zur Ruhe kommen möchtest.",
+      "ctaBreathing": "Zwei Minuten atmen",
+      "ctaCalm": "Einen ruhigen Moment öffnen",
+      "ctaWrite": "Eine Zeile schreiben",
+      "ctaCheckIn": "Schneller Check-in"
+    }
   }
 }

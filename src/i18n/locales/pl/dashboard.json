@@ -2678,5 +2678,28 @@
       "slowDown": "zwolnienie tempa",
       "reachOut": "poproszenie o pomoc"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "częste sesje uziemiające w tym tygodniu",
+      "twoGroundingSessions": "dwie sesje uziemiające w tym tygodniu",
+      "moodTrendingLower": "nastrój ma tendencję spadkową",
+      "stressTrendingUp": "stres ma tendencję wzrostową",
+      "sleepLighter": "sen był lżejszy",
+      "lastCheckInTender": "ostatnia odprawa była delikatna",
+      "stressHighLastCheckIn": "stres był wysoki podczas ostatniej odprawy",
+      "harderWindow": "to zwykle trudniejszy moment dla Ciebie"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera zauważyła wzorzec",
+      "elevatedBody": "{{reasons}}. Krótki reset teraz zwykle sprawia, że reszta dnia jest łagodniejsza.",
+      "watchTitle": "Delikatne sprawdzenie",
+      "watchBodyWithReason": "Thera zauważyła {{reason}}. Bez presji, po prostu jest tutaj.",
+      "watchBodyDefault": "Thera jest tutaj, jeśli chcesz się na chwilę wyciszyć.",
+      "ctaBreathing": "Dwie minuty oddychania",
+      "ctaCalm": "Otwórz chwilę spokoju",
+      "ctaWrite": "Napisz jedną linijkę",
+      "ctaCheckIn": "Szybka odprawa"
+    }
   }
 }

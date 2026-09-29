@@ -2666,5 +2666,28 @@
       "slowDown": "memperlambat",
       "reachOut": "meminta bantuan"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "sesi grounding yang sering minggu ini",
+      "twoGroundingSessions": "dua sesi grounding minggu ini",
+      "moodTrendingLower": "suasana hati cenderung menurun",
+      "stressTrendingUp": "stres cenderung meningkat",
+      "sleepLighter": "tidur menjadi lebih ringan",
+      "lastCheckInTender": "check-in terakhir terasa rapuh",
+      "stressHighLastCheckIn": "stres tinggi pada check-in terakhir",
+      "harderWindow": "ini biasanya waktu yang lebih berat untukmu"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera memperhatikan sebuah pola",
+      "elevatedBody": "{{reasons}}. Reset singkat sekarang cenderung membuat sisa harimu lebih ringan.",
+      "watchTitle": "Menyapa dengan lembut",
+      "watchBodyWithReason": "Thera memperhatikan {{reason}}. Tidak ada tekanan, hanya di sini.",
+      "watchBodyDefault": "Thera di sini jika kamu ingin tenang sejenak.",
+      "ctaBreathing": "Dua menit bernapas",
+      "ctaCalm": "Buka momen ketenangan",
+      "ctaWrite": "Tulis satu baris",
+      "ctaCheckIn": "Check-in cepat"
+    }
   }
 }

@@ -2666,5 +2666,28 @@
       "slowDown": "slowing down",
       "reachOut": "reaching out"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "frequent grounding sessions this week",
+      "twoGroundingSessions": "two grounding sessions this week",
+      "moodTrendingLower": "mood trending lower",
+      "stressTrendingUp": "stress trending up",
+      "sleepLighter": "sleep has been lighter",
+      "lastCheckInTender": "last check in was tender",
+      "stressHighLastCheckIn": "stress was high at last check in",
+      "harderWindow": "this is usually a harder window for you"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera noticed a pattern",
+      "elevatedBody": "{{reasons}}. A short reset now tends to keep the rest of the day softer.",
+      "watchTitle": "Checking in gently",
+      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. just here.",
+      "watchBodyDefault": "Thera is here if you want to land for a minute.",
+      "ctaBreathing": "Two minutes of breathing",
+      "ctaCalm": "Open a moment of calm",
+      "ctaWrite": "Write one line",
+      "ctaCheckIn": "Quick check in"
+    }
   }
 }

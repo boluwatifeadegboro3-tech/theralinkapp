@@ -2668,5 +2668,28 @@
       "slowDown": "yavaşlamak",
       "reachOut": "yardım istemek"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "bu hafta sık topraklanma seansları",
+      "twoGroundingSessions": "bu hafta iki topraklanma seansı",
+      "moodTrendingLower": "ruh hali düşüş eğiliminde",
+      "stressTrendingUp": "stres yükseliş eğiliminde",
+      "sleepLighter": "uyku daha hafif oldu",
+      "lastCheckInTender": "son giriş hassastı",
+      "stressHighLastCheckIn": "son girişte stres yüksekti",
+      "harderWindow": "bu senin için genellikle daha zor bir zaman dilimi"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera bir örüntü fark etti",
+      "elevatedBody": "{{reasons}}. Şimdi kısa bir sıfırlama günün geri kalanını genellikle daha yumuşak kılar.",
+      "watchTitle": "Nazikçe hâl hatır soruyor",
+      "watchBodyWithReason": "Thera {{reason}} fark etti. Baskı yok, sadece burada.",
+      "watchBodyDefault": "Bir dakika sakinleşmek istersen Thera burada.",
+      "ctaBreathing": "İki dakika nefes",
+      "ctaCalm": "Bir sakinlik anı aç",
+      "ctaWrite": "Bir satır yaz",
+      "ctaCheckIn": "Hızlı giriş"
+    }
   }
 }

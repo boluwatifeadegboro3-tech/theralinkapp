@@ -2678,5 +2678,28 @@
       "slowDown": "уповільнитися",
       "reachOut": "звернутися по допомогу"
     }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "часті сесії заземлення цього тижня",
+      "twoGroundingSessions": "дві сесії заземлення цього тижня",
+      "moodTrendingLower": "настрій має тенденцію до зниження",
+      "stressTrendingUp": "стрес має тенденцію до зростання",
+      "sleepLighter": "сон став легшим",
+      "lastCheckInTender": "останній чекін був вразливим",
+      "stressHighLastCheckIn": "стрес був високим під час останнього чекіну",
+      "harderWindow": "зазвичай це складніший час для тебе"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera помітила закономірність",
+      "elevatedBody": "{{reasons}}. Короткий перезапуск зараз зазвичай робить решту дня м’якшою.",
+      "watchTitle": "Ніжно цікавиться, як ти",
+      "watchBodyWithReason": "Thera помітила {{reason}}. Без тиску, просто поруч.",
+      "watchBodyDefault": "Thera тут, якщо хочеш на хвилинку заспокоїтися.",
+      "ctaBreathing": "Дві хвилини дихання",
+      "ctaCalm": "Відкрити момент спокою",
+      "ctaWrite": "Напиши один рядок",
+      "ctaCheckIn": "Швидкий чекін"
+    }
   }
 }
