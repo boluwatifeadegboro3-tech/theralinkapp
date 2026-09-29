@@ -246,9 +246,9 @@ export function useProgressStory(range: StoryRange) {
         const why = signal === 'early'
           ? `Mentioned ${timesText} so far${when ? `, ${when}` : ''}. Not enough yet to call a pattern — Theralink will keep watching.`
           : signal === 'notice' && hardRatio >= 0.6
-          ? `Mentioned in ${count} of your ${current.length} entries this period — and ${corr!.hardDay} of those were also marked a harder day. Often an early sign a day is turning.`
+          ? `You've mentioned this in ${count} of your ${current.length} entries this period, and ${corr!.hardDay} of those days you also reported a harder day. This describes what you logged, not a cause.`
           : signal === 'notice'
-          ? `Mentioned ${timesText}, most often alongside your highest stress ratings.`
+          ? `You've often reported higher stress on the days you mentioned this (${timesText}). This describes what you logged, not a cause.`
           : `Mentioned ${timesText} this period${when ? `, mostly ${when}` : ''}.`;
 
         const seenIso = new Set<string>();
