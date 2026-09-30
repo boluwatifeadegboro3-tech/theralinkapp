@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "保存失败"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "忧虑时间安排器",
+    "description": "把你的担忧记在这里，留到安排好的担忧时间再处理。",
+    "worryPlaceholder": "什么让你担忧？",
+    "processPlaceholder": "这个担忧是可以采取行动解决的吗？你能做些什么？",
+    "worryParked": "担忧已搁置！",
+    "worryParkedDesc": "你可以在安排好的担忧时间处理它。",
+    "worryProcessed": "担忧已处理！",
+    "worryProcessedDesc": "很棒，你认真面对了它。",
+    "parkedWorries": "已搁置的担忧",
+    "scheduleTime": "安排担忧时间",
+    "process": "处理",
+    "park": "搁置这个担忧",
+    "addWorry": "添加一个担忧，稍后处理",
+    "processTitle": "处理这个担忧",
+    "whatDecided": "你决定了什么/意识到了什么？",
+    "markProcessed": "标记为已处理",
     "cancel": "取消",
     "parkWorryBtn": "先搁置",
     "pendingCount": "待处理（{{count}}）",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "行为激活记录",
+    "description": "安排并追踪能提升情绪的活动，对抗抑郁。",
+    "activityPlaceholder": "或添加你自己的活动…",
+    "activityAdded": "活动已添加！",
+    "activityAddedDesc": "完成它，并评价一下感觉如何。",
+    "niceWork": "做得好！",
+    "activityLogged": "活动已记录。",
+    "pleasureRating": "愉悦度",
+    "masteryRating": "成就感",
+    "suggested": "推荐活动",
     "cardTitle": "行为激活",
     "cardDescription": "安排有意义的活动，并追踪它们如何影响你的情绪。",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "焦虑循环",
     "description": "焦虑通过一个循环自我维持。理解这个循环是打破它的第一步。",
     "steps": {
       "trigger": {
@@ -506,8 +506,8 @@
         "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "打破这个循环",
+    "tryTool": "尝试一个工具",
     "cycleRepeatsNote": "↻ 这个循环会随着时间不断重复并加剧",
     "keyTakeawayLabel": "关键要点",
     "keyTakeawayText": "回避带来的是短期缓解，却会造成长期伤害。打破这个循环意味着逐步面对恐惧，而不是回避它。这正是暴露疗法的基础。",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "边界构建器",
+    "description": "在关系中定义并练习健康的边界。",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "工作",
+        "boundary": "晚上7点后不处理工作邮件",
+        "response": "我明天一早会回复你。"
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "家庭",
+        "boundary": "来访前需要提前通知",
+        "response": "我很想见你！我们可以约在下周吗？"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "自我照顾",
+        "boundary": "保护好早晨的固定安排",
+        "response": "我要忙到早上9点。我们能之后再见面吗？"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "你要设定什么界限？",
+    "responsePlaceholder": "当这个边界受到挑战时，你会怎么说？",
+    "boundaryAdded": "边界已添加！",
+    "boundaryAddedDesc": "你正在建立更健康的界限。",
+    "enforced": "做得好！",
+    "enforcedDesc": "边界已执行。",
+    "area": "领域",
+    "addBoundary": "添加边界",
     "subtitle": "定义你的边界，并准备好用来沟通它们的话术。",
     "myBoundaryLabel": "我的边界",
     "responseScriptLabel": "回应话术",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "你的笔记已为下次会话做好准备。"
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "触发因素追踪器",
+    "description": "找出引发强烈情绪的规律。",
+    "emotionPlaceholder": "或输入你自己的情绪…",
+    "addTrigger": "添加触发因素",
+    "situation": "情境",
+    "emotion": "情绪",
+    "intensity": "强度",
+    "copingUsed": "使用的应对方式",
+    "emptyState": "还没有记录任何触发因素",
     "subtitle": "记录引发困难情绪的情境，有助于随时间发现规律",
     "logTriggerBtn": "记录一个触发因素",
     "situationLabel": "发生了什么？（情境）",
