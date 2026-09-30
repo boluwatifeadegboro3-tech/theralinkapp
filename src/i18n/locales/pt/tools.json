@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "Falha ao salvar"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "Agendador de Tempo de Preocupação",
+    "description": "Guarde suas preocupações aqui e processe-as durante seu tempo de preocupação agendado.",
+    "worryPlaceholder": "O que está te preocupando?",
+    "processPlaceholder": "Essa preocupação é algo sobre o qual você pode agir? O que você pode fazer a respeito?",
+    "worryParked": "Preocupação guardada!",
+    "worryParkedDesc": "Você pode processá-la durante seu tempo de preocupação agendado.",
+    "worryProcessed": "Preocupação processada!",
+    "worryProcessedDesc": "Ótimo trabalho ao superá-la.",
+    "parkedWorries": "Preocupações Guardadas",
+    "scheduleTime": "Agendar Tempo de Preocupação",
+    "process": "Processar",
+    "park": "Guardar esta preocupação",
+    "addWorry": "Adicionar uma Preocupação para Processar Depois",
+    "processTitle": "Processar Esta Preocupação",
+    "whatDecided": "O que você decidiu/percebeu?",
+    "markProcessed": "Marcar como Processada",
     "cancel": "Cancelar",
     "parkWorryBtn": "Guardar Preocupação",
     "pendingCount": "Pendentes ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "Registro de Ativação Comportamental",
+    "description": "Agende e acompanhe atividades que melhoram o humor para combater a depressão.",
+    "activityPlaceholder": "Ou adicione a sua...",
+    "activityAdded": "Atividade adicionada!",
+    "activityAddedDesc": "Complete-a e avalie como você se sentiu.",
+    "niceWork": "Bom trabalho!",
+    "activityLogged": "Atividade registrada.",
+    "pleasureRating": "Prazer",
+    "masteryRating": "Realização",
+    "suggested": "Atividades Sugeridas",
     "cardTitle": "Ativação Comportamental",
     "cardDescription": "Programe atividades significativas e acompanhe como elas afetam seu humor.",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "O Ciclo da Ansiedade",
     "description": "A ansiedade se alimenta em um ciclo. Entender esse ciclo é o primeiro passo para rompê-lo.",
     "steps": {
       "trigger": {
@@ -506,8 +506,8 @@
         "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "Quebrar o ciclo",
+    "tryTool": "Experimentar uma ferramenta",
     "cycleRepeatsNote": "↻ O ciclo se repete e se intensifica com o tempo",
     "keyTakeawayLabel": "Ponto-chave",
     "keyTakeawayText": "A evitação traz alívio a curto prazo, mas prejudica a longo prazo. Romper o ciclo significa enfrentar gradualmente os medos em vez de evitá-los. essa é a base da terapia de exposição.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Construtor de Limites",
+    "description": "Defina e pratique limites saudáveis em seus relacionamentos.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "Trabalho",
+        "boundary": "Sem e-mails de trabalho após as 19h",
+        "response": "Eu retorno a você assim que possível amanhã."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Família",
+        "boundary": "Preciso de aviso prévio para visitas",
+        "response": "Adoraria ver você! Podemos combinar para a próxima semana?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Autocuidado",
+        "boundary": "Rotina matinal protegida",
+        "response": "Tenho um compromisso até as 9h. Podemos nos encontrar depois?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "Que limite você está estabelecendo?",
+    "responsePlaceholder": "O que você dirá quando esse limite for testado?",
+    "boundaryAdded": "Limite adicionado!",
+    "boundaryAddedDesc": "Você está construindo limites mais saudáveis.",
+    "enforced": "Ótimo trabalho!",
+    "enforcedDesc": "Limite aplicado.",
+    "area": "Área",
+    "addBoundary": "Adicionar Limite",
     "subtitle": "Defina seus limites e prepare roteiros para comunicá-los.",
     "myBoundaryLabel": "Meu Limite",
     "responseScriptLabel": "Roteiro de Resposta",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "Suas notas estão prontas para sua próxima sessão."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "Rastreador de Gatilhos",
+    "description": "Identifique padrões no que desencadeia emoções fortes.",
+    "emotionPlaceholder": "Ou digite sua própria emoção...",
+    "addTrigger": "Adicionar Gatilho",
+    "situation": "Situação",
+    "emotion": "Emoção",
+    "intensity": "Intensidade",
+    "copingUsed": "Estratégia de Enfrentamento Usada",
+    "emptyState": "Nenhum gatilho registrado ainda",
     "subtitle": "Registre situações que desencadeiam emoções difíceis. ajuda a identificar padrões ao longo do tempo",
     "logTriggerBtn": "Registrar um gatilho",
     "situationLabel": "O que aconteceu? (a situação)",
