@@ -95,7 +95,7 @@ function humanLabel(key: string) {
  * Catch-all so admins see every answer a therapist submitted, including newer
  * application questions that have no dedicated section yet.
  */
-function AllSubmittedAnswers({ application }: { application: Application }) {
+function AllSubmittedAnswers({ application, t }: { application: Application; t: (key: string) => string }) {
   const entries = Object.entries(application as unknown as Record<string, unknown>).filter(([key, value]) => {
     if (RENDERED_FIELDS.has(key)) return false;
     if (value === null || value === undefined || value === '') return false;
@@ -107,7 +107,7 @@ function AllSubmittedAnswers({ application }: { application: Application }) {
 
   return (
     <div className="bg-muted/50 rounded-lg p-4">
-      <h4 className="text-sm font-semibold text-foreground mb-3">All submitted answers</h4>
+      <h4 className="text-sm font-semibold text-foreground mb-3">{t('therapistApplications.allSubmittedAnswers')}</h4>
       <div className="grid sm:grid-cols-2 gap-3 text-sm">
         {entries.map(([key, value]) => (
           <div key={key} className="min-w-0">
@@ -118,7 +118,7 @@ function AllSubmittedAnswers({ application }: { application: Application }) {
                 : typeof value === 'object'
                   ? JSON.stringify(value)
                   : typeof value === 'boolean'
-                    ? (value ? 'Yes' : 'No')
+                    ? (value ? t('therapistApplications.booleanYes') : t('therapistApplications.booleanNo'))
                     : String(value)}
             </span>
           </div>
@@ -128,7 +128,7 @@ function AllSubmittedAnswers({ application }: { application: Application }) {
   );
 }
 
-function ApplicationDetails({ application }: { application: Application }) {
+function ApplicationDetails({ application, t }: { application: Application; t: (key: string) => string }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const hasDetails =
@@ -142,7 +142,7 @@ function ApplicationDetails({ application }: { application: Application }) {
   if (!hasDetails) {
     return (
       <p className="text-xs text-muted-foreground italic">
-        No detailed information submitted (legacy application)
+        {t('therapistApplications.noDetailedInfo')}
       </p>
     );
   }
@@ -153,11 +153,11 @@ function ApplicationDetails({ application }: { application: Application }) {
         <Button variant="ghost" size="sm" className="p-0 h-auto text-primary hover:text-primary/80">
           {isOpen ? (
             <>
-              Hide Details <ChevronUp className="ml-1 h-3 w-3" />
+              {t('therapistApplications.hideDetails')} <ChevronUp className="ml-1 h-3 w-3" />
             </>
           ) : (
             <>
-              View Details <ChevronDown className="ml-1 h-3 w-3" />
+              {t('therapistApplications.viewDetails')} <ChevronDown className="ml-1 h-3 w-3" />
             </>
           )}
         </Button>
@@ -167,18 +167,18 @@ function ApplicationDetails({ application }: { application: Application }) {
         <div className="bg-muted/50 rounded-lg p-4">
           <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
             <User className="h-4 w-4" />
-            Personal Information
+            {t('therapistApplications.personalInformation')}
           </h4>
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
             {application.full_name && (
               <div>
-                <span className="text-muted-foreground">Full Name:</span>
+                <span className="text-muted-foreground">{t('therapistApplications.fullNameLabel')}</span>
                 <span className="ml-2 text-foreground font-medium">{application.full_name}</span>
               </div>
             )}
             {application.professional_title && (
               <div>
-                <span className="text-muted-foreground">Title:</span>
+                <span className="text-muted-foreground">{t('therapistApplications.titleLabel')}</span>
                 <span className="ml-2 text-foreground">{application.professional_title}</span>
               </div>
             )}
@@ -209,30 +209,30 @@ function ApplicationDetails({ application }: { application: Application }) {
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <FileText className="h-4 w-4" />
-              Professional License
+              {t('therapistApplications.professionalLicense')}
             </h4>
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
               {application.license_type && (
                 <div className="sm:col-span-2">
-                  <span className="text-muted-foreground">License Type:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.licenseTypeLabel')}</span>
                   <span className="ml-2 text-foreground">{application.license_type}</span>
                 </div>
               )}
               {application.license_number && (
                 <div>
-                  <span className="text-muted-foreground">License #:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.licenseNumberLabel')}</span>
                   <span className="ml-2 text-foreground font-mono">{application.license_number}</span>
                 </div>
               )}
               {application.license_state && (
                 <div>
-                  <span className="text-muted-foreground">State:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.stateLabel')}</span>
                   <span className="ml-2 text-foreground">{application.license_state}</span>
                 </div>
               )}
               {application.license_expiry && (
                 <div>
-                  <span className="text-muted-foreground">Expires:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.expiresLabel')}</span>
                   <span className="ml-2 text-foreground">
                     {format(new Date(application.license_expiry), 'MMM d, yyyy')}
                   </span>
@@ -240,8 +240,8 @@ function ApplicationDetails({ application }: { application: Application }) {
               )}
               {application.years_experience !== null && (
                 <div>
-                  <span className="text-muted-foreground">Experience:</span>
-                  <span className="ml-2 text-foreground">{application.years_experience} years</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.experienceLabel')}</span>
+                  <span className="ml-2 text-foreground">{application.years_experience} {t('therapistApplications.yearsSuffix')}</span>
                 </div>
               )}
             </div>
@@ -253,24 +253,24 @@ function ApplicationDetails({ application }: { application: Application }) {
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <GraduationCap className="h-4 w-4" />
-              Education
+              {t('therapistApplications.education')}
             </h4>
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
               {application.degree && (
                 <div className="sm:col-span-2">
-                  <span className="text-muted-foreground">Degree:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.degreeLabel')}</span>
                   <span className="ml-2 text-foreground">{application.degree}</span>
                 </div>
               )}
               {application.institution && (
                 <div>
-                  <span className="text-muted-foreground">Institution:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.institutionLabel')}</span>
                   <span className="ml-2 text-foreground">{application.institution}</span>
                 </div>
               )}
               {application.graduation_year && (
                 <div>
-                  <span className="text-muted-foreground">Year:</span>
+                  <span className="text-muted-foreground">{t('therapistApplications.yearLabel')}</span>
                   <span className="ml-2 text-foreground">{application.graduation_year}</span>
                 </div>
               )}
@@ -283,7 +283,7 @@ function ApplicationDetails({ application }: { application: Application }) {
           <div className="bg-muted/50 rounded-lg p-4">
             <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <Award className="h-4 w-4" />
-              Specialties
+              {t('therapistApplications.specialties')}
             </h4>
             <div className="flex flex-wrap gap-2">
               {application.specialties.map((specialty) => (
@@ -298,13 +298,13 @@ function ApplicationDetails({ application }: { application: Application }) {
         {/* Bio & Rate */}
         {(application.bio || application.hourly_rate) && (
           <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-semibold text-foreground mb-3">Profile</h4>
+            <h4 className="text-sm font-semibold text-foreground mb-3">{t('therapistApplications.profileSection')}</h4>
             {application.bio && (
               <p className="text-sm text-foreground mb-3">{application.bio}</p>
             )}
             {application.hourly_rate && (
               <div className="text-sm">
-                <span className="text-muted-foreground">Hourly Rate:</span>
+                <span className="text-muted-foreground">{t('therapistApplications.hourlyRateLabel')}</span>
                 <span className="ml-2 text-foreground font-medium">
                   {application.currency ? (CURRENCY_SYMBOLS[application.currency] ?? application.currency) : '$'}{application.hourly_rate}
                 </span>
@@ -315,7 +315,7 @@ function ApplicationDetails({ application }: { application: Application }) {
 
         <ApplicationFullDetail extras={application.extras} credential={application.credential} />
 
-        <AllSubmittedAnswers application={application} />
+        <AllSubmittedAnswers application={application} t={t} />
 
       </CollapsibleContent>
     </Collapsible>
@@ -542,21 +542,21 @@ export function TherapistApplicationsTab() {
           <CardContent className="pt-4 text-center">
             <Clock className="h-6 w-6 mx-auto text-amber-500 mb-2" />
             <div className="text-2xl font-bold text-foreground">{pendingCount}</div>
-            <div className="text-sm text-muted-foreground">Pending</div>
+            <div className="text-sm text-muted-foreground">{t('therapistApplications.pending')}</div>
           </CardContent>
         </Card>
         <Card className="border-green-500/30 bg-green-50/50 dark:bg-green-950/20">
           <CardContent className="pt-4 text-center">
             <CheckCircle2 className="h-6 w-6 mx-auto text-green-500 mb-2" />
             <div className="text-2xl font-bold text-foreground">{approvedCount}</div>
-            <div className="text-sm text-muted-foreground">Approved</div>
+            <div className="text-sm text-muted-foreground">{t('therapistApplications.approved')}</div>
           </CardContent>
         </Card>
         <Card className="border-red-500/30 bg-red-50/50 dark:bg-red-950/20">
           <CardContent className="pt-4 text-center">
             <XCircle className="h-6 w-6 mx-auto text-red-500 mb-2" />
             <div className="text-2xl font-bold text-foreground">{rejectedCount}</div>
-            <div className="text-sm text-muted-foreground">Rejected</div>
+            <div className="text-sm text-muted-foreground">{t('therapistApplications.rejected')}</div>
           </CardContent>
         </Card>
       </div>
@@ -565,14 +565,14 @@ export function TherapistApplicationsTab() {
       <div className="flex justify-end">
         <Button variant="outline" size="sm" onClick={fetchApplications} disabled={loading}>
           <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
+          {t('therapistApplications.refresh')}
         </Button>
       </div>
 
       {/* Applications List */}
       <Card>
         <CardHeader>
-          <CardTitle>Therapist Applications</CardTitle>
+          <CardTitle>{t('therapistApplications.cardTitle')}</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -581,7 +581,7 @@ export function TherapistApplicationsTab() {
             </div>
           ) : applications.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              No applications yet.
+              {t('therapistApplications.noApplicationsYet')}
             </div>
           ) : (
             <div className="space-y-4">
@@ -597,14 +597,14 @@ export function TherapistApplicationsTab() {
                       </div>
                       <div className="min-w-0">
                         <div className="font-medium text-foreground truncate">
-                          {application.full_name || application.profile?.nickname || 'No name'}
+                          {application.full_name || application.profile?.nickname || t('therapistApplications.noName')}
                         </div>
                         <div className="flex items-center gap-1 text-sm text-muted-foreground min-w-0">
                           <Mail className="h-3 w-3 shrink-0" />
-                          <span className="truncate">{application.profile?.email || 'Unknown email'}</span>
+                          <span className="truncate">{application.profile?.email || t('therapistApplications.unknownEmail')}</span>
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">
-                          Applied: {format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm')}
+                          {t('therapistApplications.appliedLabel', { date: format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm') })}
                         </div>
                       </div>
                     </div>
@@ -617,7 +617,7 @@ export function TherapistApplicationsTab() {
                         }
                         className="shrink-0"
                       >
-                        {application.status}
+                        {t(`therapistApplications.${application.status}`)}
                       </Badge>
 
                       {application.status === 'pending' && (
@@ -634,7 +634,7 @@ export function TherapistApplicationsTab() {
                             ) : (
                               <>
                                 <CheckCircle2 className="h-4 w-4 mr-1" />
-                                Approve
+                                {t('therapistApplications.approve')}
                               </>
                             )}
                           </Button>
@@ -646,7 +646,7 @@ export function TherapistApplicationsTab() {
                             disabled={processingId === application.id}
                           >
                             <XCircle className="h-4 w-4 mr-1" />
-                            Reject
+                            {t('therapistApplications.reject')}
                           </Button>
                         </div>
                       )}
@@ -654,7 +654,7 @@ export function TherapistApplicationsTab() {
                   </div>
 
                   {/* Application Details */}
-                  <ApplicationDetails application={application} />
+                  <ApplicationDetails application={application} t={t} />
                 </div>
               ))}
             </div>
@@ -667,26 +667,26 @@ export function TherapistApplicationsTab() {
       <Dialog open={rejectDialogOpen} onOpenChange={setRejectDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reject Application</DialogTitle>
+            <DialogTitle>{t('therapistApplications.rejectDialogTitle')}</DialogTitle>
             <DialogDescription>
-              Optionally provide a reason for rejection. This will be visible to the applicant.
+              {t('therapistApplications.rejectDialogDescription')}
             </DialogDescription>
           </DialogHeader>
           <Textarea
-            placeholder="Reason for rejection (optional)"
+            placeholder={t('therapistApplications.rejectReasonPlaceholder')}
             value={rejectionReason}
             onChange={(e) => setRejectionReason(e.target.value)}
             rows={3}
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setRejectDialogOpen(false)}>
-              Cancel
+              {t('therapistApplications.cancel')}
             </Button>
             <Button variant="destructive" onClick={handleReject} disabled={processingId !== null}>
               {processingId !== null ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                'Reject Application'
+                t('therapistApplications.rejectApplicationBtn')
               )}
             </Button>
           </DialogFooter>

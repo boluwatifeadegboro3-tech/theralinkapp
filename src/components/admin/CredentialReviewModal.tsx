@@ -83,11 +83,17 @@ export function CredentialReviewModal({
 
   const { t } = useTranslation('admin');
 
+  const statusLabel = credential.status === 'approved'
+    ? t('credentialReview.statusApproved')
+    : credential.status === 'rejected'
+      ? t('credentialReview.statusRejected')
+      : t('credentialReview.statusPending');
+
   return (
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Review Credential Application</DialogTitle>
+          <DialogTitle>{t('credentialReview.dialogTitle')}</DialogTitle>
           <DialogDescription>
             {credential.therapist?.nickname || credential.therapist?.email}
           </DialogDescription>
@@ -96,13 +102,13 @@ export function CredentialReviewModal({
         <div className="space-y-6 py-4">
           {/* Status */}
           <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Current Status:</span>
+            <span className="text-sm text-muted-foreground">{t('credentialReview.currentStatus')}</span>
             <Badge variant={
               credential.status === 'approved' ? 'default' :
               credential.status === 'rejected' ? 'destructive' :
               'outline'
             }>
-              {credential.status.charAt(0).toUpperCase() + credential.status.slice(1)}
+              {statusLabel}
             </Badge>
           </div>
 
@@ -110,26 +116,26 @@ export function CredentialReviewModal({
 
           {/* Professional License */}
           <div>
-            <h4 className="font-medium mb-3">Professional License</h4>
+            <h4 className="font-medium mb-3">{t('credentialReview.professionalLicense')}</h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
-                <span className="text-muted-foreground">Type</span>
+                <span className="text-muted-foreground">{t('credentialReview.type')}</span>
                 <p className="font-medium">{credential.license_type}</p>
               </div>
               <div>
-                <span className="text-muted-foreground">Number</span>
+                <span className="text-muted-foreground">{t('credentialReview.number')}</span>
                 <p className="font-medium">{credential.license_number}</p>
               </div>
               <div>
-                <span className="text-muted-foreground">State/Region</span>
+                <span className="text-muted-foreground">{t('credentialReview.stateRegion')}</span>
                 <p className="font-medium">{credential.license_state}</p>
               </div>
               <div>
-                <span className="text-muted-foreground">Expiry</span>
+                <span className="text-muted-foreground">{t('credentialReview.expiry')}</span>
                 <p className="font-medium">
-                  {credential.license_expiry 
+                  {credential.license_expiry
                     ? format(new Date(credential.license_expiry), 'MMM d, yyyy')
-                    : 'Not provided'}
+                    : t('credentialReview.notProvided')}
                 </p>
               </div>
             </div>
@@ -139,19 +145,19 @@ export function CredentialReviewModal({
 
           {/* Education */}
           <div>
-            <h4 className="font-medium mb-3">Education</h4>
+            <h4 className="font-medium mb-3">{t('credentialReview.education')}</h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
-                <span className="text-muted-foreground">Degree</span>
-                <p className="font-medium">{credential.degree || 'Not provided'}</p>
+                <span className="text-muted-foreground">{t('credentialReview.degree')}</span>
+                <p className="font-medium">{credential.degree || t('credentialReview.notProvided')}</p>
               </div>
               <div>
-                <span className="text-muted-foreground">Institution</span>
-                <p className="font-medium">{credential.institution || 'Not provided'}</p>
+                <span className="text-muted-foreground">{t('credentialReview.institution')}</span>
+                <p className="font-medium">{credential.institution || t('credentialReview.notProvided')}</p>
               </div>
               <div>
-                <span className="text-muted-foreground">Graduation Year</span>
-                <p className="font-medium">{credential.graduation_year || 'Not provided'}</p>
+                <span className="text-muted-foreground">{t('credentialReview.graduationYear')}</span>
+                <p className="font-medium">{credential.graduation_year || t('credentialReview.notProvided')}</p>
               </div>
             </div>
           </div>
@@ -160,9 +166,9 @@ export function CredentialReviewModal({
 
           {/* Insurance */}
           <div>
-            <h4 className="font-medium mb-3">Malpractice Insurance</h4>
+            <h4 className="font-medium mb-3">{t('credentialReview.malpracticeInsurance')}</h4>
             <p className="text-sm">
-              {credential.insurance_provider || 'Not provided'}
+              {credential.insurance_provider || t('credentialReview.notProvided')}
             </p>
           </div>
 
@@ -171,7 +177,7 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-3">Additional Certifications</h4>
+                <h4 className="font-medium mb-3">{t('credentialReview.additionalCertifications')}</h4>
                 <div className="flex flex-wrap gap-2">
                   {credential.additional_certifications.map((cert, idx) => (
                     <Badge key={idx} variant="secondary">{cert}</Badge>
@@ -187,16 +193,16 @@ export function CredentialReviewModal({
               <Separator />
               <div>
                 <h4 className="font-medium mb-3 flex items-center gap-2">
-                  Uploaded Documents
+                  {t('credentialReview.uploadedDocuments')}
                   <span className="text-xs text-muted-foreground flex items-center gap-1">
                     <Lock className="h-3 w-3" />
-                    Secured with time-limited access
+                    {t('credentialReview.securedAccess')}
                   </span>
                 </h4>
                 {loadingUrls ? (
                   <div className="flex items-center gap-2 p-3 text-muted-foreground">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span className="text-sm">Loading secure document links...</span>
+                    <span className="text-sm">{t('credentialReview.loadingDocumentLinks')}</span>
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -221,7 +227,7 @@ export function CredentialReviewModal({
                         >
                           <FileText className="h-4 w-4" />
                           <span className="text-sm flex-1 truncate">{filePath.split('/').pop()}</span>
-                          <span className="text-xs">Access unavailable</span>
+                          <span className="text-xs">{t('credentialReview.accessUnavailable')}</span>
                         </div>
                       );
                     })}
@@ -234,17 +240,17 @@ export function CredentialReviewModal({
           {/* Timeline */}
           <Separator />
           <div>
-            <h4 className="font-medium mb-3">Timeline</h4>
+            <h4 className="font-medium mb-3">{t('credentialReview.timeline')}</h4>
             <div className="text-sm space-y-1">
               <p>
-                <span className="text-muted-foreground">Submitted:</span>{' '}
-                {credential.submitted_at 
+                <span className="text-muted-foreground">{t('credentialReview.submitted')}</span>{' '}
+                {credential.submitted_at
                   ? format(new Date(credential.submitted_at), 'MMM d, yyyy h:mm a')
-                  : 'Not submitted'}
+                  : t('credentialReview.notSubmitted')}
               </p>
               {credential.reviewed_at && (
                 <p>
-                  <span className="text-muted-foreground">Reviewed:</span>{' '}
+                  <span className="text-muted-foreground">{t('credentialReview.reviewed')}</span>{' '}
                   {format(new Date(credential.reviewed_at), 'MMM d, yyyy h:mm a')}
                 </p>
               )}
@@ -256,7 +262,7 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-2 text-destructive">Rejection Reason</h4>
+                <h4 className="font-medium mb-2 text-destructive">{t('credentialReview.rejectionReasonTitle')}</h4>
                 <p className="text-sm bg-destructive/10 p-3 rounded-lg">
                   {credential.rejection_reason}
                 </p>
@@ -267,10 +273,10 @@ export function CredentialReviewModal({
           {/* Rejection Form */}
           {showRejectForm && (
             <div className="space-y-3">
-              <Label htmlFor="rejection-reason">Reason for Rejection</Label>
+              <Label htmlFor="rejection-reason">{t('credentialReview.rejectionReasonLabel')}</Label>
               <Textarea
                 id="rejection-reason"
-                placeholder="Explain why this application is being rejected..."
+                placeholder={t('credentialReview.rejectionReasonPlaceholder')}
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
                 rows={3}
@@ -283,14 +289,14 @@ export function CredentialReviewModal({
           {isPending && !showRejectForm && (
             <>
               <Button variant="outline" onClick={onClose}>
-                Cancel
+                {t('credentialReview.cancel')}
               </Button>
               <Button
                 variant="destructive"
                 onClick={() => setShowRejectForm(true)}
               >
                 <XCircle className="h-4 w-4 mr-2" />
-                Reject
+                {t('credentialReview.reject')}
               </Button>
               <Button
                 onClick={handleApprove}
@@ -302,15 +308,15 @@ export function CredentialReviewModal({
                 ) : (
                   <CheckCircle2 className="h-4 w-4 mr-2" />
                 )}
-                Approve
+                {t('credentialReview.approve')}
               </Button>
             </>
           )}
-          
+
           {showRejectForm && (
             <>
               <Button variant="outline" onClick={() => setShowRejectForm(false)}>
-                Back
+                {t('credentialReview.back')}
               </Button>
               <Button
                 variant="destructive"
@@ -322,14 +328,14 @@ export function CredentialReviewModal({
                 ) : (
                   <XCircle className="h-4 w-4 mr-2" />
                 )}
-                Confirm Rejection
+                {t('credentialReview.confirmRejection')}
               </Button>
             </>
           )}
 
           {!isPending && (
             <Button variant="outline" onClick={onClose}>
-              Close
+              {t('credentialReview.close')}
             </Button>
           )}
         </DialogFooter>
