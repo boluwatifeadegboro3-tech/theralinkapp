@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Back",
+    "allExercises": "All exercises",
+    "fromYourTherapist": "From your therapist",
+    "evidenceBasedSubtitle": "Evidence-based exercises used between sessions",
+    "sections": {
+      "thinking": {
+        "label": "Thinking",
+        "subtitle": "CBT-based thought work",
+        "info": "CBT-based tools to identify and reframe unhelpful thoughts, core beliefs, and worry patterns.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Thought challenge",
+            "description": "Identify and reframe negative thinking patterns",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Belief examination",
+            "description": "Challenge harsh inner criticism and core beliefs",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Worry tree",
+            "description": "Decide if a worry is actionable or needs letting go",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Exposure ladder",
+            "description": "Gradually face fears step by step with tracking",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emotions",
+        "subtitle": "Regulation and stabilisation",
+        "info": "DBT and somatic-based tools to regulate intense emotions, reduce distress, and calm the nervous system.",
+        "tools": {
+          "breathing": {
+            "title": "Breathing regulation",
+            "description": "Guided breathing to calm the nervous system",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Grounding exercise",
+            "description": "5-4-3-2-1 sensory grounding method",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "TIPP skill",
+            "description": "DBT physiological technique. reduce intense emotions fast",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Urge surfing",
+            "description": "Ride out cravings without acting on them",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Safe place visualization",
+            "description": "Build a mental safe place for moments of overwhelm",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Self-soothing kit",
+            "description": "Personalised 5-senses coping menu for distress",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Patterns",
+        "subtitle": "Behavioural awareness",
+        "info": "Track triggers, behaviours, and daily patterns to understand what drives your emotional responses.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Behaviour log",
+            "description": "Schedule activities that bring pleasure and mastery",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Rumination timer",
+            "description": "Contain overthinking to a focused window, then redirect",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Trigger tracker",
+            "description": "Log triggers, emotions and responses. spot patterns over time",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Energy audit",
+            "description": "Map what drains and restores your energy each day",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Boundary builder",
+            "description": "Define, practise, and track your personal boundaries",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoeducation",
+        "subtitle": "Understanding your mind and body",
+        "info": "Visual explainers to help you understand anxiety cycles, cognitive distortions, stress responses, attachment styles, and the window of tolerance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "The anxiety cycle",
+            "description": "Understand the trigger → avoidance → reinforcement loop",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Cognitive distortions",
+            "description": "10 common thinking traps with examples and fixes",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "The stress response",
+            "description": "Fight, flight, freeze, and fawn explained",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Attachment styles",
+            "description": "Secure, anxious, avoidant, and disorganised patterns",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Window of tolerance",
+            "description": "Hyper/hypoarousal zones and how to stay regulated",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Behaviour change",
+        "subtitle": "Build habits and track goals",
+        "info": "Tools to build daily habits, set micro-goals, and track your progress toward meaningful behaviour change.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Habit tracker",
+            "description": "Track daily habits with a weekly completion grid",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Micro-task goals",
+            "description": "Break goals into small steps. track your progress",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Safety planning",
+        "subtitle": "Crisis support and prevention",
+        "info": "Structured safety plans for crisis moments and relapse prevention. ideally completed with your therapist.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Crisis coping plan",
+            "description": "Stanley-Brown safety plan. structured crisis support",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Relapse prevention plan",
+            "description": "Identify triggers, warning signs, and coping strategies",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Preparation",
+        "subtitle": "Between-session awareness",
+        "info": "Prepare for your therapy sessions and reflect on your week. your therapist can see your session prep notes.",
+        "tools": {
+          "session-prep": {
+            "title": "Session preparation",
+            "description": "Prepare notes for your next therapy session. therapist can see these",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Weekly reflection",
+            "description": "Three prompts to close the week with intention",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Worry time scheduler",
+            "description": "Contain worry to a set window so it doesn't take over",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Change readiness",
+            "description": "Identify your stage of change and what moves you forward",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Communication scripts",
+            "description": "Ready-made scripts for difficult conversations",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Social confidence tracker",
+            "description": "Set and track small social exposure challenges",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Quick support",
+        "subtitle": "Under 5 minutes",
+        "info": "Fast-access tools for moments when you need immediate support. breathing resets, focus timers, and burnout checks.",
+        "tools": {
+          "reset": {
+            "title": "2-minute reset",
+            "description": "Quick calm. breathing and grounding combined",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Focus block",
+            "description": "Pomodoro-style deep work with a distraction log",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Burnout diagnostic",
+            "description": "Measure burnout across 3 clinical dimensions",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Clinical assessments",
+        "subtitle": "Validated mental health screenings",
+        "info": "Standardised, clinically validated assessments (PHQ-9, GAD-7, CORE-10 and more) to measure your mental health over time.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depression",
+            "description": "Gold-standard 9-item depression severity screening",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Anxiety",
+            "description": "Validated 7-item anxiety severity measure",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Wellbeing",
+            "description": "Positive wellbeing index. higher scores = better",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depression, Anxiety & Stress",
+            "description": "Three subscales in one comprehensive assessment",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Psychological distress",
+            "description": "BACP-aligned distress measure widely used in UK therapy",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "Quick 4-item session outcome measure (start of session)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "Quick 4-item therapeutic alliance measure (end of session)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "View assessment history",
+            "description": "Review past scores and track your progress over time",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -341,10 +606,26 @@
     "saved": "Plan saved!",
     "savedDesc": "Your crisis coping plan has been updated.",
     "sections": {
-      "warningSignals": { "title": "1. Warning signs", "subtitle": "What thoughts, feelings, or situations tell you a crisis may be developing?", "placeholder": "e.g., Difficulty sleeping, withdrawing from friends..." },
-      "internalCoping": { "title": "2. Internal coping strategies", "subtitle": "Things you can do on your own to take your mind off problems", "placeholder": "e.g., Go for a walk, listen to music, take a shower..." },
-      "distractionPeople": { "title": "3. People who can distract", "subtitle": "People and social settings that provide distraction", "placeholder": "e.g., Call my sister, visit a coffee shop..." },
-      "distractionPlaces": { "title": "4. Safe places", "subtitle": "Places you can go to feel safer", "placeholder": "e.g., The library, a friend's house..." }
+      "warningSignals": {
+        "title": "1. Warning signs",
+        "subtitle": "What thoughts, feelings, or situations tell you a crisis may be developing?",
+        "placeholder": "e.g., Difficulty sleeping, withdrawing from friends..."
+      },
+      "internalCoping": {
+        "title": "2. Internal coping strategies",
+        "subtitle": "Things you can do on your own to take your mind off problems",
+        "placeholder": "e.g., Go for a walk, listen to music, take a shower..."
+      },
+      "distractionPeople": {
+        "title": "3. People who can distract",
+        "subtitle": "People and social settings that provide distraction",
+        "placeholder": "e.g., Call my sister, visit a coffee shop..."
+      },
+      "distractionPlaces": {
+        "title": "4. Safe places",
+        "subtitle": "Places you can go to feel safer",
+        "placeholder": "e.g., The library, a friend's house..."
+      }
     },
     "supportContactsTitle": "5. People I can contact for help",
     "supportContactsSubtitle": "People you can reach out to when you need support",
