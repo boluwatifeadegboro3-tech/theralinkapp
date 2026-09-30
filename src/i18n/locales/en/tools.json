@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Cancel",
+    "parkWorryBtn": "Park Worry",
+    "pendingCount": "Pending ({{count}})",
+    "addedOn": "Added {{date}}",
+    "processedCount": "Processed ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Behavioral Activation",
+    "cardDescription": "Schedule meaningful activities and track how they affect your mood.",
+    "suggestedActivitiesList": [
+      "Take a short walk",
+      "Call a friend",
+      "Cook a meal",
+      "Read for 10 min",
+      "Listen to music",
+      "Stretch/yoga",
+      "Tidy one area",
+      "Take a shower",
+      "Sit outside",
+      "Write in journal"
+    ],
+    "quickPicksLabel": "Quick picks:",
+    "addBtn": "Add",
+    "planActivityBtn": "Plan an Activity",
+    "plannedActivitiesHeading": "Planned Activities",
+    "addedOn": "Added {{date}}",
+    "doneBtn": "Done",
+    "completedCount": "Completed ({{count}})",
+    "pleasureScore": "Pleasure: {{score}}/10",
+    "masteryScore": "Mastery: {{score}}/10",
+    "rateActivityHeading": "Rate: {{activity}}",
+    "howDidItGo": "How did it go?",
+    "pleasureHint": "How enjoyable was it?",
+    "masteryHint": "How accomplished do you feel?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Anxiety feeds itself through a loop. Understanding this cycle is the first step to breaking it.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Something happens. an event, thought, or memory"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Heart racing, sweating, tight chest, shallow breathing"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Escape the situation to feel temporary relief"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
+    "keyTakeawayLabel": "Key takeaway",
+    "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.",
+    "tryThoughtChallengerBtn": "Try the Thought Challenger →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Define your limits and prepare scripts to communicate them.",
+    "myBoundaryLabel": "My Boundary",
+    "responseScriptLabel": "Response Script",
+    "saveBoundaryBtn": "Save Boundary",
+    "examplesLabel": "Examples:",
+    "defineNewBoundaryBtn": "Define a New Boundary",
+    "yourBoundariesHeading": "Your Boundaries",
+    "usedCount": "Used {{count}}x",
+    "usedBtn": "Used",
+    "emptyTitle": "No boundaries defined yet.",
+    "emptySubtitle": "Start by identifying one limit you want to set.",
+    "areas": {
+      "work": "Work",
+      "family": "Family",
+      "friends": "Friends",
+      "partner": "Partner",
+      "selfCare": "Self-care",
+      "time": "Time",
+      "money": "Money",
+      "emotional": "Emotional",
+      "physical": "Physical",
+      "digital": "Digital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Log situations that trigger difficult emotions. helps identify patterns over time",
+    "logTriggerBtn": "Log a trigger",
+    "situationLabel": "What happened? (the situation)",
+    "situationPlaceholder": "e.g. My manager gave critical feedback in front of the team",
+    "feelingLabel": "How did you feel?",
+    "emotionOptions": [
+      "Anxious",
+      "Angry",
+      "Sad",
+      "Overwhelmed",
+      "Frustrated",
+      "Fearful",
+      "Lonely",
+      "Ashamed",
+      "Irritable",
+      "Numb"
+    ],
+    "intensityLow": "Low",
+    "intensityModerate": "Moderate",
+    "intensityVeryHigh": "Very high",
+    "responseLabel": "How did you respond? (optional)",
+    "responsePlaceholder": "e.g. I went quiet and avoided eye contact, then worried about it all evening",
+    "savingBtn": "Saving…",
+    "saveEntryBtn": "Save entry",
+    "recentTriggersHeading": "Recent triggers",
+    "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
+    "emptyTitle": "No triggers logged yet.",
+    "emptySubtitle": "Tracking patterns helps you and your therapist."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

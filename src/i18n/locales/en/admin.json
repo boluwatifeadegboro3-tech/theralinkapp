@@ -196,6 +196,12 @@
     "joined": "Joined",
     "role": "Role"
   },
+  "usersTab": {
+    "description": "Manage user roles, subscriptions, and strikes.",
+    "searchPlaceholder": "Search by email or nickname...",
+    "showingCount": "Showing {{filtered}} of {{total}} users",
+    "noUsersFound": "No users found matching your search."
+  },
   "roles": {
     "user": "User",
     "therapist": "Therapist",
@@ -211,6 +217,16 @@
     "assignModerator": "Assign Moderator",
     "viewMembers": "View Members"
   },
+  "circlesTab": {
+    "title": "Circle Management",
+    "description": "Assign agenda templates and moderators to peer circles.",
+    "agendaTemplateLabel": "Agenda Template",
+    "selectAgendaPlaceholder": "Select agenda",
+    "noAgenda": "No agenda",
+    "moderatorLabel": "Moderator",
+    "noModerator": "No moderator",
+    "noCirclesFound": "No circles found."
+  },
   "tracks": {
     "title": "Track Management",
     "create": "Create Track",
@@ -218,6 +234,15 @@
     "publish": "Publish",
     "unpublish": "Unpublish",
     "modules": "Modules"
+  },
+  "tracksTab": {
+    "title": "Track Assignments",
+    "description": "Assign moderators to guided tracks for oversight.",
+    "noDescription": "No description",
+    "unknown": "Unknown",
+    "addModeratorLabel": "Add Moderator",
+    "selectModeratorPlaceholder": "Select moderator to add",
+    "noTracksFound": "No tracks found."
   },
   "riskFlags": {
     "title": "Risk Flag Management",
@@ -237,6 +262,23 @@
     "review": "Review Credentials",
     "approve": "Approve",
     "reject": "Reject"
+  },
+  "verificationRequestsTab": {
+    "loading": "Loading verification requests...",
+    "title": "Therapist Verification Requests",
+    "description": "Review and approve therapist credentials before they appear in the marketplace",
+    "searchPlaceholder": "Search by email or license number...",
+    "allCount": "All ({{count}})",
+    "pendingCount": "Pending ({{count}})",
+    "approvedCount": "Approved ({{count}})",
+    "rejectedCount": "Rejected ({{count}})",
+    "showingCount": "Showing {{count}} request(s)",
+    "unknown": "Unknown",
+    "licenseLabel": "License:",
+    "numberLabel": "Number:",
+    "stateLabel": "State:",
+    "reviewBtn": "Review",
+    "noRequestsFound": "No verification requests found."
   },
   "analytics": {
     "title": "Platform Analytics",

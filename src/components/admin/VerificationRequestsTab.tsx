@@ -41,11 +41,11 @@ export function VerificationRequestsTab() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
+        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30"><Clock className="h-3 w-3 mr-1" />{t('credentialReview.statusPending')}</Badge>;
       case 'approved':
-        return <Badge variant="default" className="bg-success text-success-foreground"><CheckCircle2 className="h-3 w-3 mr-1" />Approved</Badge>;
+        return <Badge variant="default" className="bg-success text-success-foreground"><CheckCircle2 className="h-3 w-3 mr-1" />{t('credentialReview.statusApproved')}</Badge>;
       case 'rejected':
-        return <Badge variant="destructive"><XCircle className="h-3 w-3 mr-1" />Rejected</Badge>;
+        return <Badge variant="destructive"><XCircle className="h-3 w-3 mr-1" />{t('credentialReview.statusRejected')}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -55,7 +55,7 @@ export function VerificationRequestsTab() {
     return (
       <Card>
         <CardContent className="py-8 text-center">
-          <div className="animate-pulse text-muted-foreground">Loading verification requests...</div>
+          <div className="animate-pulse text-muted-foreground">{t('verificationRequestsTab.loading')}</div>
         </CardContent>
       </Card>
     );
@@ -65,9 +65,9 @@ export function VerificationRequestsTab() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Therapist Verification Requests</CardTitle>
+          <CardTitle>{t('verificationRequestsTab.title')}</CardTitle>
           <CardDescription>
-            Review and approve therapist credentials before they appear in the marketplace
+            {t('verificationRequestsTab.description')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -76,7 +76,7 @@ export function VerificationRequestsTab() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search by email or license number..."
+                placeholder={t('verificationRequestsTab.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-9"
@@ -88,7 +88,7 @@ export function VerificationRequestsTab() {
                 size="sm"
                 onClick={() => setStatusFilter('all')}
               >
-                All ({counts.all})
+                {t('verificationRequestsTab.allCount', { count: counts.all })}
               </Button>
               <Button
                 variant={statusFilter === 'pending' ? 'default' : 'outline'}
@@ -96,7 +96,7 @@ export function VerificationRequestsTab() {
                 onClick={() => setStatusFilter('pending')}
                 className={statusFilter === 'pending' ? 'bg-warning hover:bg-warning/90' : ''}
               >
-                Pending ({counts.pending})
+                {t('verificationRequestsTab.pendingCount', { count: counts.pending })}
               </Button>
               <Button
                 variant={statusFilter === 'approved' ? 'default' : 'outline'}
@@ -104,7 +104,7 @@ export function VerificationRequestsTab() {
                 onClick={() => setStatusFilter('approved')}
                 className={statusFilter === 'approved' ? 'bg-success hover:bg-success/90' : ''}
               >
-                Approved ({counts.approved})
+                {t('verificationRequestsTab.approvedCount', { count: counts.approved })}
               </Button>
               <Button
                 variant={statusFilter === 'rejected' ? 'default' : 'outline'}
@@ -112,14 +112,14 @@ export function VerificationRequestsTab() {
                 onClick={() => setStatusFilter('rejected')}
                 className={statusFilter === 'rejected' ? 'bg-destructive hover:bg-destructive/90' : ''}
               >
-                Rejected ({counts.rejected})
+                {t('verificationRequestsTab.rejectedCount', { count: counts.rejected })}
               </Button>
             </div>
           </div>
 
           {/* Results */}
           <p className="text-sm text-muted-foreground">
-            Showing {filteredCredentials.length} request(s)
+            {t('verificationRequestsTab.showingCount', { count: filteredCredentials.length })}
           </p>
 
           {/* Request List */}
@@ -133,19 +133,19 @@ export function VerificationRequestsTab() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       <span className="font-medium">
-                        {cred.therapist?.nickname || cred.therapist?.email || 'Unknown'}
+                        {cred.therapist?.nickname || cred.therapist?.email || t('verificationRequestsTab.unknown')}
                       </span>
                       {getStatusBadge(cred.status)}
                     </div>
                     <p className="text-sm text-muted-foreground">{cred.therapist?.email}</p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm">
-                      <span><strong>License:</strong> {cred.license_type}</span>
-                      <span><strong>Number:</strong> {cred.license_number}</span>
-                      <span><strong>State:</strong> {cred.license_state}</span>
+                      <span><strong>{t('verificationRequestsTab.licenseLabel')}</strong> {cred.license_type}</span>
+                      <span><strong>{t('verificationRequestsTab.numberLabel')}</strong> {cred.license_number}</span>
+                      <span><strong>{t('verificationRequestsTab.stateLabel')}</strong> {cred.license_state}</span>
                     </div>
                     {cred.submitted_at && (
                       <p className="text-xs text-muted-foreground mt-2">
-                        Submitted: {format(new Date(cred.submitted_at), 'MMM d, yyyy h:mm a')}
+                        {t('credentialReview.submitted')} {format(new Date(cred.submitted_at), 'MMM d, yyyy h:mm a')}
                       </p>
                     )}
                   </div>
@@ -155,7 +155,7 @@ export function VerificationRequestsTab() {
                     onClick={() => setSelectedCredential(cred)}
                   >
                     <Eye className="h-4 w-4 mr-1" />
-                    Review
+                    {t('verificationRequestsTab.reviewBtn')}
                   </Button>
                 </div>
               </div>
@@ -163,7 +163,7 @@ export function VerificationRequestsTab() {
 
             {filteredCredentials.length === 0 && (
               <div className="text-center py-8 text-muted-foreground">
-                No verification requests found.
+                {t('verificationRequestsTab.noRequestsFound')}
               </div>
             )}
           </div>
