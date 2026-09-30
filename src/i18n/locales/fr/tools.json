@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "Échec de l'enregistrement"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "Planificateur d'inquiétude",
+    "description": "Dépose tes inquiétudes ici et traite-les pendant ton temps d'inquiétude programmé.",
+    "worryPlaceholder": "Qu'est-ce qui t'inquiète ?",
+    "processPlaceholder": "Cette inquiétude est-elle actionnable ? Que peux-tu faire à ce sujet ?",
+    "worryParked": "Inquiétude mise de côté !",
+    "worryParkedDesc": "Tu pourras la traiter pendant ton temps d'inquiétude programmé.",
+    "worryProcessed": "Inquiétude traitée !",
+    "worryProcessedDesc": "Bravo de l'avoir surmontée.",
+    "parkedWorries": "Inquiétudes en attente",
+    "scheduleTime": "Planifier le temps d'inquiétude",
+    "process": "Traiter",
+    "park": "Mettre cette inquiétude de côté",
+    "addWorry": "Ajouter une inquiétude à traiter plus tard",
+    "processTitle": "Traiter cette inquiétude",
+    "whatDecided": "Qu'as-tu décidé/réalisé ?",
+    "markProcessed": "Marquer comme traitée",
     "cancel": "Annuler",
     "parkWorryBtn": "Mettre de côté",
     "pendingCount": "En attente ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "Journal d'activation comportementale",
+    "description": "Planifie et suis des activités qui améliorent l'humeur pour lutter contre la dépression.",
+    "activityPlaceholder": "Ou ajoute la tienne...",
+    "activityAdded": "Activité ajoutée !",
+    "activityAddedDesc": "Termine-la et évalue comment tu t'es senti(e).",
+    "niceWork": "Beau travail !",
+    "activityLogged": "Activité enregistrée.",
+    "pleasureRating": "Plaisir",
+    "masteryRating": "Maîtrise",
+    "suggested": "Activités suggérées",
     "cardTitle": "Activation comportementale",
     "cardDescription": "Planifie des activités qui ont du sens et suis comment elles influencent ton humeur.",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "Le cycle de l'anxiété",
     "description": "L'anxiété s'alimente à travers une boucle. Comprendre ce cycle est la première étape pour le briser.",
     "steps": {
       "trigger": {
@@ -506,8 +506,8 @@
         "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "Briser le cycle",
+    "tryTool": "Essayer un outil",
     "cycleRepeatsNote": "↻ Le cycle se répète et s'intensifie avec le temps",
     "keyTakeawayLabel": "Point clé",
     "keyTakeawayText": "L'évitement apporte un soulagement à court terme mais nuit à long terme. Briser le cycle signifie affronter progressivement ses peurs plutôt que de les éviter. c'est la base de la thérapie d'exposition.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Constructeur de limites",
+    "description": "Définis et pratique des limites saines dans tes relations.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "Travail",
+        "boundary": "Pas d'e-mails professionnels après 19h",
+        "response": "Je te répondrai dès demain matin."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Famille",
+        "boundary": "Prévenir avant les visites",
+        "response": "J'aimerais beaucoup te voir ! On peut prévoir ça pour la semaine prochaine ?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Bien-être personnel",
+        "boundary": "Routine matinale protégée",
+        "response": "J'ai un engagement jusqu'à 9h. On peut se voir après ?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "Quelle limite poses-tu ?",
+    "responsePlaceholder": "Que diras-tu quand cette limite sera testée ?",
+    "boundaryAdded": "Limite ajoutée !",
+    "boundaryAddedDesc": "Tu construis des limites plus saines.",
+    "enforced": "Bravo !",
+    "enforcedDesc": "Limite appliquée.",
+    "area": "Domaine",
+    "addBoundary": "Ajouter une limite",
     "subtitle": "Définis tes limites et prépare des phrases pour les communiquer.",
     "myBoundaryLabel": "Ma limite",
     "responseScriptLabel": "Phrase de réponse",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "Tes notes sont prêtes pour ta prochaine séance."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
+    "title": "Suivi des déclencheurs",
+    "description": "Identifie les schémas dans ce qui déclenche des émotions fortes.",
+    "emotionPlaceholder": "Ou saisis ta propre émotion...",
+    "addTrigger": "Ajouter un déclencheur",
     "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "emotion": "Émotion",
+    "intensity": "Intensité",
+    "copingUsed": "Stratégie d'adaptation utilisée",
+    "emptyState": "Aucun déclencheur enregistré pour l'instant",
     "subtitle": "Note les situations qui déclenchent des émotions difficiles. aide à identifier des schémas au fil du temps",
     "logTriggerBtn": "Noter un déclencheur",
     "situationLabel": "Que s'est-il passé ? (la situation)",
