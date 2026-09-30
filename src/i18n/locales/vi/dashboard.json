@@ -1573,7 +1573,8 @@
     "savedFromTool": "Được lưu từ một công cụ Theralink",
     "momentYouChose": "Một khoảnh khắc bạn chọn giữ lại",
     "reflectionDefaultTitle": "Suy ngẫm",
-    "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này."
+    "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này.",
+    "conversationAriaLabel": "Cuộc trò chuyện check-in"
   },
   "reflectionsPage": {
     "writeReflection": "Viết suy ngẫm",
@@ -2285,7 +2286,8 @@
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
-    "doItNow": "Làm ngay"
+    "doItNow": "Làm ngay",
+    "timeRangeAriaLabel": "Khoảng thời gian"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -3019,5 +3021,59 @@
     "reframedPrefix": "Ban đầu: {{original}} → Được điều chỉnh lại: {{reframed}}",
     "triggersPrefix": "Yếu tố kích hoạt: {{triggers}}",
     "criticCompassionPrefix": "Chỉ trích: {{critic}} → Trắc ẩn: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Ghi lại điều này cần rất nhiều can đảm. Hôm nay hãy nhẹ nhàng với bản thân nhé.",
+        "Gọi tên điều bạn đang cảm thấy là bước đầu tiên. Tôi ở đây.",
+        "Những ngày khó khăn cũng là một phần của hành trình. Bạn đã có mặt — điều đó thực sự quan trọng."
+      ],
+      "high_stress_checkin": [
+        "Bạn đang gánh rất nhiều thứ lúc này. Hãy thử bài tập hít thở để reset — nó thực sự hữu ích.",
+        "Đã ghi nhận mức độ căng thẳng. Chỉ một hơi thở chậm cũng có thể thay đổi mọi thứ. Bạn làm được mà.",
+        "Cảm ơn bạn đã check-in thật lòng. Hãy nghỉ ngơi khi có thể."
+      ],
+      "good_checkin": [
+        "Thích thú khi thấy điều này. Những khoảnh khắc như vậy đáng để trân trọng.",
+        "Bạn đang thực sự cố gắng — và điều đó thể hiện rõ.",
+        "Một ngày tốt đã được ghi lại. Hãy tiếp tục phát huy nhé."
+      ],
+      "module_completed": [
+        "Bạn vẫn tiếp tục có mặt. Điều đó có ý nghĩa hơn bạn nghĩ.",
+        "Thêm một mô-đun nữa hoàn thành. Sự tiến bộ này là thật, dù đôi khi khó nhận ra.",
+        "Làm tốt lắm hôm nay. Học những thứ này thực sự không dễ — làm tốt lắm."
+      ],
+      "streak_3": [
+        "3 ngày liên tiếp. Một thói quen đang dần hình thành.",
+        "Sự kiên trì là siêu năng lực thầm lặng nhất."
+      ],
+      "streak_7": [
+        "Trọn một tuần. Không phải vì bắt buộc — mà vì bạn đã chọn như vậy.",
+        "Bảy ngày. Đó là sự cam kết thực sự. Hãy tự hào về điều đó."
+      ],
+      "streak_14": [
+        "Hai tuần liền có mặt vì chính mình. Đó là điều đáng kể.",
+        "14 ngày. Giờ đây thói quen này đã thuộc về bạn."
+      ],
+      "streak_30": [
+        "30 ngày. Dù điều gì đưa bạn đến đây — bạn đã ở lại. Đó là tất cả.",
+        "Một tháng chọn lựa bản thân. Đây không chỉ là chuỗi ngày, đó là sự thay đổi cả cuộc đời."
+      ],
+      "challenge_completed": [
+        "Hoàn thành thử thách. Những chiến thắng nhỏ cộng lại thành thay đổi lớn.",
+        "Xong rồi. Bạn đã có mặt ở từng bước đi."
+      ],
+      "first_checkin": [
+        "Lần check-in đầu tiên của bạn. Chào mừng. Tôi rất vui vì bạn đã ở đây.",
+        "Bước đầu tiên thường là bước khó nhất. Và bạn đã làm được."
+      ],
+      "trauma_checkin": [
+        "Bạn đang an toàn ngay bây giờ. Từng hơi thở một.",
+        "Gọi tên điều đó ra thật dũng cảm. Bạn không cần phải gánh hết mọi thứ hôm nay.",
+        "Gọi tên những điều khó khăn cần sự can đảm thực sự. Tôi ở đây cùng bạn.",
+        "Bạn vẫn có mặt dù đang mang gánh nặng này. Điều đó thực sự có ý nghĩa."
+      ]
+    }
   }
 }

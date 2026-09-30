@@ -449,7 +449,12 @@
       "past": "Buổi đã qua",
       "markComplete": "Đánh dấu hoàn thành",
       "completeAndNotes": "Hoàn thành & thêm ghi chú"
-    }
+    },
+    "sessionPrep": "Chuẩn bị buổi trị liệu",
+    "videoCall": "Cuộc gọi video",
+    "joinVideoRoom": "Tham gia phòng video",
+    "availableTenMinBefore": "Khả dụng 10 phút trước buổi trị liệu đã lên lịch",
+    "showMoreOptionsAriaLabel": "Hiện thêm tùy chọn không gian làm việc"
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",

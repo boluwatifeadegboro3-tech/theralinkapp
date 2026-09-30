@@ -249,6 +249,8 @@
       "international": "🌍 Internasional: kunjungi /get-help",
       "viewAllResources": "Lihat Semua Sumber Daya Krisis",
       "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
-    }
+    },
+    "startNewChatAriaLabel": "Mulai obrolan baru",
+    "openHistoryAriaLabel": "Buka riwayat percakapan"
   }
 }

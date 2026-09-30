@@ -249,6 +249,8 @@
       "international": "🌍 Международно: посетите /get-help",
       "viewAllResources": "Посмотреть все кризисные ресурсы",
       "continueAnyway": "Всё равно продолжить общение с Thera"
-    }
+    },
+    "startNewChatAriaLabel": "Начать новый чат",
+    "openHistoryAriaLabel": "Открыть историю переписки"
   }
 }

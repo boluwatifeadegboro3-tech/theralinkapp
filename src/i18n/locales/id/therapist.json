@@ -627,7 +627,12 @@
       "past": "Sesi Lampau",
       "markComplete": "Tandai Selesai",
       "completeAndNotes": "Selesaikan & Tambahkan Catatan"
-    }
+    },
+    "sessionPrep": "Persiapan sesi",
+    "videoCall": "Panggilan video",
+    "joinVideoRoom": "Gabung ke ruang video",
+    "availableTenMinBefore": "Tersedia 10 menit sebelum sesi terjadwal",
+    "showMoreOptionsAriaLabel": "Tampilkan opsi ruang kerja lainnya"
   },
   "availability": {
     "title": "Ketersediaan Mingguan",

@@ -449,7 +449,12 @@
       "past": "Минулі сесії",
       "markComplete": "Позначити виконаною",
       "completeAndNotes": "Завершити та додати нотатки"
-    }
+    },
+    "sessionPrep": "Підготовка до сесії",
+    "videoCall": "Відеодзвінок",
+    "joinVideoRoom": "Приєднатися до відеокімнати",
+    "availableTenMinBefore": "Доступно за 10 хвилин до запланованої сесії",
+    "showMoreOptionsAriaLabel": "Показати більше опцій робочого простору"
   },
   "availability": {
     "title": "Щотижнева доступність",

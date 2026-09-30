@@ -94,7 +94,8 @@
     "genericError": "Błąd",
     "messageTherapist": "Wyślij wiadomość do swojego terapeuty",
     "acceptFailedDescription": "Nie udało się zaakceptować zaproszenia.",
-    "declineFailedDescription": "Nie udało się odrzucić zaproszenia."
+    "declineFailedDescription": "Nie udało się odrzucić zaproszenia.",
+    "toggleDetailsAriaLabel": "Przełącz szczegóły terapeuty"
   },
   "actions": {
     "save": "Zapisz",
@@ -703,5 +704,22 @@
     "previous": "Poprzednia",
     "next": "Następna",
     "morePages": "Więcej stron"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Nie czujesz się dobrze teraz?",
+    "therapistConsoleAriaLabel": "Panel terapeuty",
+    "adminConsoleAriaLabel": "Panel administratora",
+    "openMenuAriaLabel": "Otwórz menu",
+    "settings": "Ustawienia",
+    "signOut": "Wyloguj się"
+  },
+  "installPrompt": {
+    "inlineTitle": "Zainstaluj aplikację na telefonie",
+    "iosInstructions": "Stuknij <1>Udostępnij</1>, a następnie <2>„Dodaj do ekranu głównego”</2>, aby mieć szybki dostęp, nawet offline.",
+    "androidInstruction": "Zainstaluj aplikację na swoim urządzeniu, aby mieć szybki dostęp. Działa też offline.",
+    "floatingTitle": "Dodaj Theralink do telefonu",
+    "floatingDescription": "Zainstaluj aplikację na ekranie głównym, aby mieć szybki dostęp. Działa też offline.",
+    "install": "Zainstaluj",
+    "notNow": "Nie teraz"
   }
 }

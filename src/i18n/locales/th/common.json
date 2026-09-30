@@ -94,7 +94,8 @@
     "genericError": "เกิดข้อผิดพลาด",
     "messageTherapist": "ส่งข้อความถึงนักบำบัดของคุณ",
     "acceptFailedDescription": "ยอมรับคำเชิญไม่สำเร็จ",
-    "declineFailedDescription": "ปฏิเสธคำเชิญไม่สำเร็จ"
+    "declineFailedDescription": "ปฏิเสธคำเชิญไม่สำเร็จ",
+    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด"
   },
   "actions": {
     "save": "บันทึก",
@@ -703,5 +704,22 @@
     "previous": "ก่อนหน้า",
     "next": "ถัดไป",
     "morePages": "หน้าเพิ่มเติม"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "ตอนนี้รู้สึกไม่โอเคใช่ไหม?",
+    "therapistConsoleAriaLabel": "คอนโซลนักบำบัด",
+    "adminConsoleAriaLabel": "คอนโซลผู้ดูแลระบบ",
+    "openMenuAriaLabel": "เปิดเมนู",
+    "settings": "การตั้งค่า",
+    "signOut": "ออกจากระบบ"
+  },
+  "installPrompt": {
+    "inlineTitle": "ติดตั้งแอปบนโทรศัพท์ของคุณ",
+    "iosInstructions": "แตะ <1>แชร์</1> จากนั้นแตะ <2>\"เพิ่มไปยังหน้าจอโฮม\"</2> เพื่อเข้าถึงได้รวดเร็ว แม้ในโหมดออฟไลน์",
+    "androidInstruction": "ติดตั้งแอปบนอุปกรณ์ของคุณเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "floatingTitle": "เพิ่ม Theralink ลงในโทรศัพท์ของคุณ",
+    "floatingDescription": "ติดตั้งแอปบนหน้าจอโฮมเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "install": "ติดตั้ง",
+    "notNow": "ไว้ทีหลัง"
   }
 }

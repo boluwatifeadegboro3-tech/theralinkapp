@@ -94,7 +94,8 @@
     "genericError": "Помилка",
     "messageTherapist": "Написати своєму терапевту",
     "acceptFailedDescription": "Не вдалося прийняти запрошення.",
-    "declineFailedDescription": "Не вдалося відхилити запрошення."
+    "declineFailedDescription": "Не вдалося відхилити запрошення.",
+    "toggleDetailsAriaLabel": "Перемкнути деталі терапевта"
   },
   "actions": {
     "save": "Зберегти",
@@ -703,5 +704,22 @@
     "previous": "Попередня",
     "next": "Наступна",
     "morePages": "Більше сторінок"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Зараз не все добре?",
+    "therapistConsoleAriaLabel": "Консоль терапевта",
+    "adminConsoleAriaLabel": "Консоль адміністратора",
+    "openMenuAriaLabel": "Відкрити меню",
+    "settings": "Налаштування",
+    "signOut": "Вийти"
+  },
+  "installPrompt": {
+    "inlineTitle": "Встановіть застосунок на телефон",
+    "iosInstructions": "Натисніть <1>Поділитися</1>, а потім <2>«Додати на головний екран»</2> для швидкого доступу навіть офлайн.",
+    "androidInstruction": "Встановіть застосунок на свій пристрій для швидкого доступу. Працює і офлайн.",
+    "floatingTitle": "Додайте Theralink на свій телефон",
+    "floatingDescription": "Встановіть застосунок на головний екран для швидкого доступу. Працює і офлайн.",
+    "install": "Встановити",
+    "notNow": "Не зараз"
   }
 }

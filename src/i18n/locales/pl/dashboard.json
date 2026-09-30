@@ -1585,7 +1585,8 @@
     "savedFromTool": "Zapisano z narzędzia Theralink",
     "momentYouChose": "Chwila, którą postanowiłeś/aś zachować",
     "reflectionDefaultTitle": "Refleksja",
-    "nothingWrittenReflection": "W tej refleksji nic nie napisano."
+    "nothingWrittenReflection": "W tej refleksji nic nie napisano.",
+    "conversationAriaLabel": "Rozmowa w ramach check-inu"
   },
   "reflectionsPage": {
     "writeReflection": "Napisz refleksję",
@@ -2297,7 +2298,8 @@
       "patterns": "Powtarzające się motywy pojawią się, gdy to samo wystąpi więcej niż raz.",
       "helps": "Ukończ działanie i powiedz, jak się z nim czułeś/aś. Theralink nazwie coś pomocnym tylko wtedy, gdy potwierdzi to Twoja opinia."
     },
-    "doItNow": "Zrób to teraz"
+    "doItNow": "Zrób to teraz",
+    "timeRangeAriaLabel": "Zakres czasu"
   },
   "historyPage": {
     "eyebrow": "Historia",
@@ -3032,5 +3034,59 @@
     "reframedPrefix": "Pierwotnie: {{original}} → Przeformułowane: {{reframed}}",
     "triggersPrefix": "Wyzwalacze: {{triggers}}",
     "criticCompassionPrefix": "Krytyk: {{critic}} → Współczucie: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "To wymagało odwagi, żeby to zapisać. Potraktuj się dziś łagodnie.",
+        "Nazwanie tego, co czujesz, to pierwszy krok. Jestem tutaj.",
+        "Trudne dni też są częścią tej drogi. Jesteś tutaj — a to się liczy."
+      ],
+      "high_stress_checkin": [
+        "Dźwigasz teraz naprawdę dużo. Spróbuj resetu oddechowego — to pomaga.",
+        "Stres odnotowany. Nawet jeden powolny oddech może wszystko zmienić. Dasz radę.",
+        "Dziękuję, że szczerze się zgłosiłeś/aś. Odpocznij, kiedy tylko możesz."
+      ],
+      "good_checkin": [
+        "Miło to widzieć. Takie chwile warto celebrować.",
+        "Robisz to, co trzeba — i widać efekty.",
+        "Dobry dzień zapisany. Buduj na nim dalej."
+      ],
+      "module_completed": [
+        "Wciąż się pojawiasz. To znaczy więcej, niż myślisz.",
+        "Kolejny moduł ukończony. Ten postęp jest prawdziwy, nawet gdy jest subtelny.",
+        "Dobra robota dzisiaj. Nauka tych rzeczy jest naprawdę trudna — brawo."
+      ],
+      "streak_3": [
+        "3 dni z rzędu. To zaczyna być wzorzec.",
+        "Konsekwencja to najcichsza supermoc."
+      ],
+      "streak_7": [
+        "Cały tydzień. Nie z obowiązku — a z wyboru.",
+        "Siedem dni. To prawdziwe zaangażowanie. Bądź z tego dumny/a."
+      ],
+      "streak_14": [
+        "Dwa tygodnie pojawiania się dla samego siebie. To już coś.",
+        "14 dni. Ten nawyk jest teraz Twój."
+      ],
+      "streak_30": [
+        "30 dni. Cokolwiek Cię tu przywiodło — zostałeś/aś. To wszystko, co się liczy.",
+        "Miesiąc wybierania samego siebie. To nie jest seria — to zmiana życia."
+      ],
+      "challenge_completed": [
+        "Wyzwanie ukończone. Małe zwycięstwa sumują się w wielkie zmiany.",
+        "Zrobione. Przeszedłeś/aś przez to krok po kroku."
+      ],
+      "first_checkin": [
+        "Twój pierwszy check-in. Witaj. Cieszę się, że tu jesteś.",
+        "Ten pierwszy krok jest często najtrudniejszy. Udało Ci się."
+      ],
+      "trauma_checkin": [
+        "Jesteś teraz bezpieczny/a. Oddech po oddechu.",
+        "To było odważne, że to nazwałeś/aś. Nie musisz dziś dźwigać tego wszystkiego.",
+        "Nazywanie trudnych rzeczy wymaga prawdziwej odwagi. Jestem tu z Tobą.",
+        "Pojawiłeś/aś się mimo tego ciężaru. To się liczy."
+      ]
+    }
   }
 }

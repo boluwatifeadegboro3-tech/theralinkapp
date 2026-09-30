@@ -94,7 +94,8 @@
     "genericError": "Lỗi",
     "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn",
     "acceptFailedDescription": "Không thể chấp nhận lời mời.",
-    "declineFailedDescription": "Không thể từ chối lời mời."
+    "declineFailedDescription": "Không thể từ chối lời mời.",
+    "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu"
   },
   "actions": {
     "save": "Lưu",
@@ -703,5 +704,22 @@
     "previous": "Trước",
     "next": "Tiếp theo",
     "morePages": "Thêm trang"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Đang không ổn phải không?",
+    "therapistConsoleAriaLabel": "Bảng điều khiển nhà trị liệu",
+    "adminConsoleAriaLabel": "Bảng điều khiển quản trị",
+    "openMenuAriaLabel": "Mở menu",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất"
+  },
+  "installPrompt": {
+    "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
+    "iosInstructions": "Nhấn <1>Chia sẻ</1> rồi chọn <2>\"Thêm vào Màn hình chính\"</2> để truy cập nhanh, kể cả khi không có mạng.",
+    "androidInstruction": "Cài đặt ứng dụng trên thiết bị của bạn để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "floatingTitle": "Thêm Theralink vào điện thoại của bạn",
+    "floatingDescription": "Cài đặt ứng dụng lên màn hình chính để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "install": "Cài đặt",
+    "notNow": "Để sau"
   }
 }
