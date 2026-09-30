@@ -176,7 +176,8 @@
     "pagination": "phân trang",
     "previousPage": "Đến trang trước",
     "nextPage": "Đến trang sau",
-    "breadcrumb": "đường dẫn điều hướng"
+    "breadcrumb": "đường dẫn điều hướng",
+    "closeNotification": "Đóng thông báo"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "Tay",
       "legs": "Chân"
     }
+  },
+  "pagination": {
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "morePages": "Thêm trang"
   }
 }

@@ -94,7 +94,8 @@
     "genericError": "Fout",
     "messageTherapist": "Stuur een bericht naar je therapeut",
     "acceptFailedDescription": "Kan uitnodiging niet accepteren.",
-    "declineFailedDescription": "Kan uitnodiging niet afwijzen."
+    "declineFailedDescription": "Kan uitnodiging niet afwijzen.",
+    "toggleDetailsAriaLabel": "Therapeutgegevens tonen of verbergen"
   },
   "actions": {
     "save": "Opslaan",
@@ -159,7 +160,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Melding sluiten"
   },
   "seo": {
     "landing": {
@@ -697,5 +699,27 @@
       "hands": "Handen",
       "legs": "Benen / voeten"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Gaat het nu niet zo goed?",
+    "therapistConsoleAriaLabel": "Therapeutenconsole",
+    "adminConsoleAriaLabel": "Beheerdersconsole",
+    "openMenuAriaLabel": "Menu openen",
+    "settings": "Instellingen",
+    "signOut": "Uitloggen"
+  },
+  "installPrompt": {
+    "inlineTitle": "Installeer de app op je telefoon",
+    "iosInstructions": "Tik op <1>Delen</1> en dan op <2>\"Zet op beginscherm\"</2> voor snelle toegang, ook offline.",
+    "androidInstruction": "Installeer de app op je apparaat voor snelle toegang. Werkt ook offline.",
+    "floatingTitle": "Voeg Theralink toe aan je telefoon",
+    "floatingDescription": "Installeer de app op je beginscherm voor snelle toegang. Werkt ook offline.",
+    "install": "Installeren",
+    "notNow": "Niet nu"
+  },
+  "pagination": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "morePages": "Meer pagina's"
   }
 }

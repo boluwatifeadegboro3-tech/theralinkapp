@@ -1575,7 +1575,8 @@
     "savedFromTool": "Opgeslagen vanuit een Theralink-tool",
     "momentYouChose": "Een moment dat je koos om te bewaren",
     "reflectionDefaultTitle": "Reflectie",
-    "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie."
+    "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie.",
+    "conversationAriaLabel": "Check-in gesprek"
   },
   "reflectionsPage": {
     "writeReflection": "Reflectie schrijven",
@@ -2287,7 +2288,8 @@
       "patterns": "Terugkerende thema's verschijnen zodra hetzelfde meer dan één keer voorkomt.",
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
     },
-    "doItNow": "Doe het nu"
+    "doItNow": "Doe het nu",
+    "timeRangeAriaLabel": "Periode"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",
@@ -3023,5 +3025,59 @@
     "reframedPrefix": "Origineel: {{original}} → Herkaderd: {{reframed}}",
     "triggersPrefix": "Triggers: {{triggers}}",
     "criticCompassionPrefix": "Criticus: {{critic}} → Compassie: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Dat kostte moed om vast te leggen. Wees vandaag lief voor jezelf.",
+        "Benoemen hoe je je voelt is de eerste stap. Ik ben er.",
+        "Zware dagen horen bij de weg. Je liet je zien. dat telt."
+      ],
+      "high_stress_checkin": [
+        "Je draagt nu veel. Probeer de ademhalingsreset. het helpt.",
+        "Stress genoteerd. Zelfs één rustige ademhaling kan iets veranderen. Je kunt dit.",
+        "Bedankt dat je eerlijk hebt ingecheckt. Rust uit wanneer je kunt."
+      ],
+      "good_checkin": [
+        "Fijn om te zien. Momenten zoals dit zijn het waard om van te genieten.",
+        "Je doet het werk. en dat is te zien.",
+        "Een goede dag vastgelegd. Bouw hier verder op voort."
+      ],
+      "module_completed": [
+        "Je blijft jezelf laten zien. Dat betekent meer dan je denkt.",
+        "Weer een module afgerond. De vooruitgang is echt, ook al is die subtiel.",
+        "Goed gedaan vandaag. Dit leren is echt moeilijk. goed zo."
+      ],
+      "streak_3": [
+        "3 dagen op rij. Dat wordt een patroon.",
+        "Consistentie is de stilste superkracht."
+      ],
+      "streak_7": [
+        "Een hele week. Niet omdat het moest. maar omdat je het koos.",
+        "Zeven dagen. Dat is echte toewijding. Wees daar trots op."
+      ],
+      "streak_14": [
+        "Twee weken waarin je er voor jezelf was. Dat is iets.",
+        "14 dagen. De gewoonte is nu van jou."
+      ],
+      "streak_30": [
+        "30 dagen. Wat je hier ook bracht. je bleef. Dat is alles.",
+        "Een maand waarin je voor jezelf koos. Dat is geen reeks, dat is een levensverandering."
+      ],
+      "challenge_completed": [
+        "Challenge voltooid. Kleine overwinningen tellen op tot grote veranderingen.",
+        "Klaar. Je was er bij elke stap."
+      ],
+      "first_checkin": [
+        "Je eerste check-in. Welkom. Fijn dat je er bent.",
+        "Die eerste stap is vaak het moeilijkst. Je hebt het gedaan."
+      ],
+      "trauma_checkin": [
+        "Je bent nu veilig. Adem voor adem.",
+        "Dat was moedig om te benoemen. Je hoeft vandaag niet alles te dragen.",
+        "Moeilijke dingen benoemen vraagt echte moed. Ik ben hier bij je.",
+        "Je liet je zien, zelfs met dit gewicht op je schouders. Dat telt."
+      ]
+    }
   }
 }

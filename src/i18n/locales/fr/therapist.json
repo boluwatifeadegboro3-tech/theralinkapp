@@ -418,7 +418,12 @@
       "past": "Séances Passées",
       "markComplete": "Marquer Terminé",
       "completeAndNotes": "Terminer et Ajouter Notes"
-    }
+    },
+    "sessionPrep": "Préparation de séance",
+    "videoCall": "Appel vidéo",
+    "joinVideoRoom": "Rejoindre la salle vidéo",
+    "availableTenMinBefore": "Disponible 10 minutes avant une séance programmée",
+    "showMoreOptionsAriaLabel": "Afficher plus d'options d'espace de travail"
   },
   "availability": {
     "title": "Disponibilité Hebdomadaire",

@@ -1575,7 +1575,8 @@
     "savedFromTool": "Enregistré depuis un outil Theralink",
     "momentYouChose": "Un moment que vous avez choisi de garder",
     "reflectionDefaultTitle": "Réflexion",
-    "nothingWrittenReflection": "Rien n'a été écrit dans cette réflexion."
+    "nothingWrittenReflection": "Rien n'a été écrit dans cette réflexion.",
+    "conversationAriaLabel": "Conversation du check-in"
   },
   "reflectionsPage": {
     "writeReflection": "Écrire une réflexion",
@@ -2287,7 +2288,8 @@
       "patterns": "Les thèmes récurrents apparaîtront après que la même chose se soit manifestée plus d'une fois.",
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
-    "doItNow": "Le faire maintenant"
+    "doItNow": "Le faire maintenant",
+    "timeRangeAriaLabel": "Période"
   },
   "historyPage": {
     "eyebrow": "Historique",
@@ -3023,5 +3025,59 @@
     "reframedPrefix": "Original : {{original}} → Reformulé : {{reframed}}",
     "triggersPrefix": "Déclencheurs : {{triggers}}",
     "criticCompassionPrefix": "Critique : {{critic}} → Compassion : {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Il en a fallu du courage pour noter ça. Sois indulgent·e avec toi-même aujourd'hui.",
+        "Nommer ce que tu ressens, c'est déjà le premier pas. Je suis là.",
+        "Les jours difficiles font partie du chemin. Tu t'es montré·e présent·e. et ça compte."
+      ],
+      "high_stress_checkin": [
+        "Tu portes beaucoup de choses en ce moment. Essaie l'exercice de respiration. ça aide.",
+        "Stress noté. Même une respiration lente peut changer les choses. Tu peux y arriver.",
+        "Merci d'avoir été honnête en te connectant. Repose-toi quand tu le peux."
+      ],
+      "good_checkin": [
+        "J'adore voir ça. Des moments comme celui-ci méritent d'être savourés.",
+        "Tu fais le travail. et ça se voit.",
+        "Une bonne journée enregistrée. Continue à construire là-dessus."
+      ],
+      "module_completed": [
+        "Tu continues à te montrer présent·e. Ça compte plus que tu ne le penses.",
+        "Un module de plus terminé. Les progrès sont réels, même quand ils sont discrets.",
+        "Beau travail aujourd'hui. Apprendre tout ça est vraiment difficile. bravo."
+      ],
+      "streak_3": [
+        "3 jours d'affilée. C'est le début d'une habitude.",
+        "La régularité est le super-pouvoir le plus discret."
+      ],
+      "streak_7": [
+        "Une semaine complète. Pas parce qu'il le fallait. parce que tu l'as choisi.",
+        "Sept jours. C'est un vrai engagement. Sois fier·ère de ça."
+      ],
+      "streak_14": [
+        "Deux semaines à prendre soin de toi. C'est quelque chose.",
+        "14 jours. L'habitude est désormais la tienne."
+      ],
+      "streak_30": [
+        "30 jours. Quoi qui t'ait amené·e ici. tu es resté·e. C'est tout ce qui compte.",
+        "Un mois à te choisir toi-même. Ce n'est pas juste une série, c'est un changement de vie."
+      ],
+      "challenge_completed": [
+        "Défi terminé. Les petites victoires s'additionnent en grands changements.",
+        "Terminé. Tu as été présent·e à chaque étape."
+      ],
+      "first_checkin": [
+        "Ton premier check-in. Bienvenue. Je suis content·e que tu sois là.",
+        "Ce premier pas est souvent le plus difficile. Tu l'as fait."
+      ],
+      "trauma_checkin": [
+        "Tu es en sécurité en ce moment. Une respiration à la fois.",
+        "C'était courageux de nommer ça. Tu n'as pas à tout porter aujourd'hui.",
+        "Nommer les choses difficiles demande un vrai courage. Je suis là avec toi.",
+        "Tu t'es montré·e présent·e même avec ce poids sur les épaules. Ça compte."
+      ]
+    }
   }
 }

@@ -159,7 +159,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "알림 닫기"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "손",
       "legs": "다리 / 발"
     }
+  },
+  "pagination": {
+    "previous": "이전",
+    "next": "다음",
+    "morePages": "추가 페이지"
   }
 }

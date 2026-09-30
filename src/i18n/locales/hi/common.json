@@ -85,7 +85,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "सूचना बंद करें"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "हाथ",
       "legs": "पैर"
     }
+  },
+  "pagination": {
+    "previous": "पिछला",
+    "next": "अगला",
+    "morePages": "और पेज"
   }
 }

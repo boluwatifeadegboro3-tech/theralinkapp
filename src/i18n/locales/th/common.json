@@ -176,7 +176,8 @@
     "pagination": "การแบ่งหน้า",
     "previousPage": "ไปยังหน้าก่อนหน้า",
     "nextPage": "ไปยังหน้าถัดไป",
-    "breadcrumb": "เส้นทางหน้า"
+    "breadcrumb": "เส้นทางหน้า",
+    "closeNotification": "ปิดการแจ้งเตือน"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "มือ",
       "legs": "ขา / เท้า"
     }
+  },
+  "pagination": {
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "morePages": "หน้าเพิ่มเติม"
   }
 }

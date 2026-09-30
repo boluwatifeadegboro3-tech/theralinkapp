@@ -176,7 +176,8 @@
     "pagination": "paginacja",
     "previousPage": "Przejdź do poprzedniej strony",
     "nextPage": "Przejdź do następnej strony",
-    "breadcrumb": "ścieżka nawigacji"
+    "breadcrumb": "ścieżka nawigacji",
+    "closeNotification": "Zamknij powiadomienie"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "Dłonie",
       "legs": "Nogi / stopy"
     }
+  },
+  "pagination": {
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "morePages": "Więcej stron"
   }
 }

@@ -85,7 +85,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "通知を閉じる"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "手",
       "legs": "脚 / 足"
     }
+  },
+  "pagination": {
+    "previous": "前へ",
+    "next": "次へ",
+    "morePages": "さらにページ"
   }
 }

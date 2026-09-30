@@ -92,7 +92,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "关闭通知"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "手部",
       "legs": "腿部 / 脚部"
     }
+  },
+  "pagination": {
+    "previous": "上一页",
+    "next": "下一页",
+    "morePages": "更多页面"
   }
 }

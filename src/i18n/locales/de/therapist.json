@@ -418,7 +418,12 @@
       "past": "Vergangene Sitzungen",
       "markComplete": "Als erledigt markieren",
       "completeAndNotes": "Abschließen & Notizen hinzufügen"
-    }
+    },
+    "sessionPrep": "Sitzungsvorbereitung",
+    "videoCall": "Videoanruf",
+    "joinVideoRoom": "Dem Videoraum beitreten",
+    "availableTenMinBefore": "10 Minuten vor einer geplanten Sitzung verfügbar",
+    "showMoreOptionsAriaLabel": "Weitere Workspace-Optionen anzeigen"
   },
   "availability": {
     "title": "Wöchentliche Verfügbarkeit",

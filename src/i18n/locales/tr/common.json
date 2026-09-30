@@ -159,7 +159,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Bildirimi kapat"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "Eller",
       "legs": "Bacaklar / ayaklar"
     }
+  },
+  "pagination": {
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "morePages": "Daha fazla sayfa"
   }
 }

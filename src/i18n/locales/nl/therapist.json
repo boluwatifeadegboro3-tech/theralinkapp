@@ -418,7 +418,12 @@
       "past": "Verleden Sessies",
       "markComplete": "Markeren als voltooid",
       "completeAndNotes": "Voltooien & Notities Toevoegen"
-    }
+    },
+    "sessionPrep": "Sessievoorbereiding",
+    "videoCall": "Videogesprek",
+    "joinVideoRoom": "Deelnemen aan de videoruimte",
+    "availableTenMinBefore": "Beschikbaar 10 minuten voor een geplande sessie",
+    "showMoreOptionsAriaLabel": "Meer werkruimte-opties tonen"
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",

@@ -94,7 +94,8 @@
     "genericError": "Error",
     "messageTherapist": "Enviar mensaje a tu terapeuta",
     "acceptFailedDescription": "No se pudo aceptar la invitación.",
-    "declineFailedDescription": "No se pudo rechazar la invitación."
+    "declineFailedDescription": "No se pudo rechazar la invitación.",
+    "toggleDetailsAriaLabel": "Mostrar u ocultar detalles del terapeuta"
   },
   "actions": {
     "save": "Guardar",
@@ -159,7 +160,8 @@
     "pagination": "paginación",
     "previousPage": "Ir a la página anterior",
     "nextPage": "Ir a la página siguiente",
-    "breadcrumb": "ruta de navegación"
+    "breadcrumb": "ruta de navegación",
+    "closeNotification": "Cerrar notificación"
   },
   "seo": {
     "landing": {
@@ -697,5 +699,27 @@
       "hands": "Manos",
       "legs": "Piernas / pies"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "¿No te sientes bien ahora mismo?",
+    "therapistConsoleAriaLabel": "Consola de terapeuta",
+    "adminConsoleAriaLabel": "Consola de administrador",
+    "openMenuAriaLabel": "Abrir menú",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión"
+  },
+  "installPrompt": {
+    "inlineTitle": "Instala la app en tu teléfono",
+    "iosInstructions": "Toca <1>Compartir</1> y luego <2>\"Añadir a pantalla de inicio\"</2> para un acceso rápido, incluso sin conexión.",
+    "androidInstruction": "Instala la app en tu dispositivo para un acceso rápido. También funciona sin conexión.",
+    "floatingTitle": "Añade Theralink a tu teléfono",
+    "floatingDescription": "Instala la app en tu pantalla de inicio para un acceso rápido. También funciona sin conexión.",
+    "install": "Instalar",
+    "notNow": "Ahora no"
+  },
+  "pagination": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "morePages": "Más páginas"
   }
 }

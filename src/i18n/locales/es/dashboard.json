@@ -1575,7 +1575,8 @@
     "savedFromTool": "Guardado desde una herramienta de Theralink",
     "momentYouChose": "Un momento que elegiste conservar",
     "reflectionDefaultTitle": "Reflexión",
-    "nothingWrittenReflection": "No se escribió nada en esta reflexión."
+    "nothingWrittenReflection": "No se escribió nada en esta reflexión.",
+    "conversationAriaLabel": "Conversación del check-in"
   },
   "reflectionsPage": {
     "writeReflection": "Escribir reflexión",
@@ -2287,7 +2288,8 @@
       "patterns": "Los temas recurrentes aparecerán después de que lo mismo aparezca más de una vez.",
       "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
     },
-    "doItNow": "Hazlo ahora"
+    "doItNow": "Hazlo ahora",
+    "timeRangeAriaLabel": "Intervalo de tiempo"
   },
   "historyPage": {
     "eyebrow": "Historial",
@@ -3023,5 +3025,59 @@
     "reframedPrefix": "Original: {{original}} → Reformulado: {{reframed}}",
     "triggersPrefix": "Disparadores: {{triggers}}",
     "criticCompassionPrefix": "Crítico: {{critic}} → Compasión: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Hizo falta valentía para registrar esto. Sé amable contigo mismo/a hoy.",
+        "Nombrar cómo te sientes es el primer paso. Estoy aquí.",
+        "Los días difíciles son parte del camino. Diste el paso. eso importa."
+      ],
+      "high_stress_checkin": [
+        "Estás cargando mucho ahora mismo. Prueba el ejercicio de respiración. ayuda.",
+        "Estrés registrado. Incluso una respiración lenta puede cambiar las cosas. Tú puedes.",
+        "Gracias por ser honesto/a al registrarte. Descansa cuando puedas."
+      ],
+      "good_checkin": [
+        "Me encanta ver esto. Momentos así merecen saborearse.",
+        "Estás haciendo el trabajo. y se nota.",
+        "Un buen día registrado. Sigue construyendo sobre esto."
+      ],
+      "module_completed": [
+        "Sigues presentándote. Eso importa más de lo que crees.",
+        "Un módulo más completado. El progreso es real, aunque sea sutil.",
+        "Buen trabajo hoy. Aprender esto es realmente difícil. bien hecho."
+      ],
+      "streak_3": [
+        "3 días seguidos. Eso es un patrón que se está formando.",
+        "La constancia es el superpoder más silencioso."
+      ],
+      "streak_7": [
+        "Una semana completa. No porque tuvieras que hacerlo. porque lo elegiste.",
+        "Siete días. Eso es compromiso real. Siéntete orgulloso/a de eso."
+      ],
+      "streak_14": [
+        "Dos semanas presentándote para ti mismo/a. Eso es algo.",
+        "14 días. El hábito ya es tuyo."
+      ],
+      "streak_30": [
+        "30 días. Sea lo que te trajo aquí. te quedaste. Eso lo es todo.",
+        "Un mes eligiéndote a ti mismo/a. Eso no es una racha, es un cambio de vida."
+      ],
+      "challenge_completed": [
+        "Desafío completado. Las pequeñas victorias se suman a grandes cambios.",
+        "Hecho. Estuviste presente en cada paso del camino."
+      ],
+      "first_checkin": [
+        "Tu primer registro. Bienvenido/a. Me alegra que estés aquí.",
+        "Ese primer paso suele ser el más difícil. Lo lograste."
+      ],
+      "trauma_checkin": [
+        "Estás a salvo ahora mismo. Una respiración a la vez.",
+        "Fue valiente nombrar eso. No tienes que cargar con todo hoy.",
+        "Nombrar cosas difíciles requiere verdadero valor. Estoy aquí contigo.",
+        "Diste el paso incluso con este peso encima. Eso importa."
+      ]
+    }
   }
 }

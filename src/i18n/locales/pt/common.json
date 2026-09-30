@@ -92,7 +92,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Fechar notificação"
   },
   "seo": {
     "landing": {
@@ -300,7 +301,8 @@
     "genericError": "Erro",
     "messageTherapist": "Enviar mensagem ao seu terapeuta",
     "acceptFailedDescription": "Falha ao aceitar o convite.",
-    "declineFailedDescription": "Falha ao recusar o convite."
+    "declineFailedDescription": "Falha ao recusar o convite.",
+    "toggleDetailsAriaLabel": "Mostrar ou ocultar detalhes do terapeuta"
   },
   "footer": {
     "brandTagline": "Apoio entre as sessões",
@@ -697,5 +699,27 @@
       "hands": "Mãos",
       "legs": "Pernas / pés"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Não está bem agora?",
+    "therapistConsoleAriaLabel": "Consola do terapeuta",
+    "adminConsoleAriaLabel": "Consola de administração",
+    "openMenuAriaLabel": "Abrir menu",
+    "settings": "Definições",
+    "signOut": "Terminar sessão"
+  },
+  "installPrompt": {
+    "inlineTitle": "Instale a aplicação no seu telemóvel",
+    "iosInstructions": "Toque em <1>Partilhar</1> e depois em <2>\"Adicionar ao ecrã principal\"</2> para acesso rápido, mesmo offline.",
+    "androidInstruction": "Instale a aplicação no seu dispositivo para acesso rápido. Também funciona offline.",
+    "floatingTitle": "Adicione o Theralink ao seu telemóvel",
+    "floatingDescription": "Instale a aplicação no ecrã principal para acesso rápido. Também funciona offline.",
+    "install": "Instalar",
+    "notNow": "Agora não"
+  },
+  "pagination": {
+    "previous": "Anterior",
+    "next": "Próximo",
+    "morePages": "Mais páginas"
   }
 }

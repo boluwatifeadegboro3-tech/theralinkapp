@@ -176,7 +176,8 @@
     "pagination": "пагінація",
     "previousPage": "Перейти на попередню сторінку",
     "nextPage": "Перейти на наступну сторінку",
-    "breadcrumb": "хлібні крихти"
+    "breadcrumb": "хлібні крихти",
+    "closeNotification": "Закрити сповіщення"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "Руки",
       "legs": "Ноги / стопи"
     }
+  },
+  "pagination": {
+    "previous": "Попередня",
+    "next": "Наступна",
+    "morePages": "Більше сторінок"
   }
 }

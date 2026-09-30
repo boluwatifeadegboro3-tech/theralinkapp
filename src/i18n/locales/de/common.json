@@ -92,7 +92,8 @@
     "pagination": "Seitennummerierung",
     "previousPage": "Zur vorherigen Seite",
     "nextPage": "Zur nächsten Seite",
-    "breadcrumb": "Brotkrümel"
+    "breadcrumb": "Brotkrümel",
+    "closeNotification": "Benachrichtigung schließen"
   },
   "seo": {
     "landing": {
@@ -300,7 +301,8 @@
     "genericError": "Fehler",
     "messageTherapist": "Nachricht an deinen Therapeuten senden",
     "acceptFailedDescription": "Einladung konnte nicht angenommen werden.",
-    "declineFailedDescription": "Einladung konnte nicht abgelehnt werden."
+    "declineFailedDescription": "Einladung konnte nicht abgelehnt werden.",
+    "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden"
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",
@@ -697,5 +699,27 @@
       "hands": "Hände",
       "legs": "Beine / Füße"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Geht es dir gerade nicht gut?",
+    "therapistConsoleAriaLabel": "Therapeuten-Konsole",
+    "adminConsoleAriaLabel": "Admin-Konsole",
+    "openMenuAriaLabel": "Menü öffnen",
+    "settings": "Einstellungen",
+    "signOut": "Abmelden"
+  },
+  "installPrompt": {
+    "inlineTitle": "Installiere die App auf deinem Handy",
+    "iosInstructions": "Tippe auf <1>Teilen</1> und dann auf <2>„Zum Home-Bildschirm“</2> für schnellen Zugriff, auch offline.",
+    "androidInstruction": "Installiere die App auf deinem Gerät für schnellen Zugriff. Funktioniert auch offline.",
+    "floatingTitle": "Theralink zu deinem Handy hinzufügen",
+    "floatingDescription": "Installiere die App auf deinem Home-Bildschirm für schnellen Zugriff. Funktioniert auch offline.",
+    "install": "Installieren",
+    "notNow": "Nicht jetzt"
+  },
+  "pagination": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "morePages": "Weitere Seiten"
   }
 }

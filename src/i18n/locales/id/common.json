@@ -176,7 +176,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Tutup notifikasi"
   },
   "seo": {
     "landing": {
@@ -697,5 +698,10 @@
       "hands": "Tangan",
       "legs": "Kaki"
     }
+  },
+  "pagination": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "morePages": "Halaman lainnya"
   }
 }

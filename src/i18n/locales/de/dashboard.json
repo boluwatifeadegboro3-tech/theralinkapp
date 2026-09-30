@@ -1576,7 +1576,8 @@
     "savedFromTool": "Aus einem Theralink-Werkzeug gespeichert",
     "momentYouChose": "Ein Moment, den Sie festhalten wollten",
     "reflectionDefaultTitle": "Reflexion",
-    "nothingWrittenReflection": "In dieser Reflexion wurde nichts geschrieben."
+    "nothingWrittenReflection": "In dieser Reflexion wurde nichts geschrieben.",
+    "conversationAriaLabel": "Check-in-Gespräch"
   },
   "reflectionsPage": {
     "writeReflection": "Reflexion schreiben",
@@ -2288,7 +2289,8 @@
       "patterns": "Wiederkehrende Themen erscheinen, sobald dieselbe Sache mehr als einmal auftaucht.",
       "helps": "Schließen Sie eine Aktion ab und sagen Sie, wie sie sich angefühlt hat. Theralink nennt etwas nur dann hilfreich, wenn Ihr Feedback das bestätigt."
     },
-    "doItNow": "Jetzt machen"
+    "doItNow": "Jetzt machen",
+    "timeRangeAriaLabel": "Zeitraum"
   },
   "historyPage": {
     "eyebrow": "Verlauf",
@@ -3024,5 +3026,59 @@
     "reframedPrefix": "Original: {{original}} → Umformuliert: {{reframed}}",
     "triggersPrefix": "Auslöser: {{triggers}}",
     "criticCompassionPrefix": "Kritiker: {{critic}} → Mitgefühl: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Das hat Mut gekostet, das festzuhalten. Sei heute sanft zu dir selbst.",
+        "Zu benennen, wie du dich fühlst, ist der erste Schritt. Ich bin da.",
+        "Schwere Tage gehören zum Weg dazu. Du bist dran geblieben. das zählt."
+      ],
+      "high_stress_checkin": [
+        "Du trägst gerade viel. Probier das Atem-Reset aus. es hilft.",
+        "Stress notiert. Schon ein langsamer Atemzug kann etwas verändern. Du schaffst das.",
+        "Danke, dass du ehrlich eingecheckt hast. Ruh dich aus, wenn du kannst."
+      ],
+      "good_checkin": [
+        "Schön, das zu sehen. Solche Momente sind es wert, ausgekostet zu werden.",
+        "Du machst die Arbeit. und man sieht es.",
+        "Ein guter Tag festgehalten. Bau weiter darauf auf."
+      ],
+      "module_completed": [
+        "Du bleibst dran. Das zählt mehr, als du denkst.",
+        "Noch ein Modul geschafft. Der Fortschritt ist echt, auch wenn er subtil ist.",
+        "Gute Arbeit heute. Das zu lernen ist wirklich schwer. gut gemacht."
+      ],
+      "streak_3": [
+        "3 Tage in Folge. Da bildet sich ein Muster.",
+        "Beständigkeit ist die leiseste Superkraft."
+      ],
+      "streak_7": [
+        "Eine ganze Woche. Nicht weil du musstest. sondern weil du es gewählt hast.",
+        "Sieben Tage. Das ist echtes Engagement. Sei stolz darauf."
+      ],
+      "streak_14": [
+        "Zwei Wochen, in denen du für dich selbst da warst. Das ist etwas.",
+        "14 Tage. Die Gewohnheit gehört jetzt dir."
+      ],
+      "streak_30": [
+        "30 Tage. Was auch immer dich hierher gebracht hat. du bist geblieben. Das ist alles.",
+        "Ein Monat, in dem du dich selbst gewählt hast. Das ist keine Serie, das ist eine Lebensveränderung."
+      ],
+      "challenge_completed": [
+        "Challenge abgeschlossen. Kleine Erfolge summieren sich zu großen Veränderungen.",
+        "Geschafft. Du warst bei jedem Schritt dabei."
+      ],
+      "first_checkin": [
+        "Dein erster Check-in. Willkommen. Schön, dass du hier bist.",
+        "Dieser erste Schritt ist oft der schwerste. Du hast es geschafft."
+      ],
+      "trauma_checkin": [
+        "Du bist gerade sicher. Ein Atemzug nach dem anderen.",
+        "Es war mutig, das zu benennen. Du musst heute nicht alles allein tragen.",
+        "Schwierige Dinge zu benennen braucht echten Mut. Ich bin bei dir.",
+        "Du bist trotz dieser Last dran geblieben. Das zählt."
+      ]
+    }
   }
 }

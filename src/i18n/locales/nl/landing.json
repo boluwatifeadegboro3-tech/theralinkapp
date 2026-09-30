@@ -437,5 +437,22 @@
     },
     "questionsPrefix": "Vragen over privacy of beveiliging? Mail naar",
     "disclaimer": "Deze pagina wordt beheerd door het Theralink-team om veelgestelde vragen over beveiliging en privacy van het platform te beantwoorden. Ze beschrijft onze eigen werkwijzen en is geen onafhankelijke certificering of audit."
+  },
+  "editorialHero": {
+    "sectionHeading": "Wat brengt je naar Theralink?",
+    "audienceAriaLabel": "Kies je doelgroep. tik op een tab om te wisselen",
+    "audienceTherapist": "Ik ben therapeut",
+    "audienceClient": "Ik wil mijn welzijn verbeteren",
+    "headlineClient": "Begrijp je mentale <1>welzijn</1>.",
+    "headlineTherapist": "<1>Ondersteun</1> je cliënten. <2>Vereenvoudig</2> je praktijk. <3>Vergroot</3> je bereik.",
+    "sublineClient": "Houd bij hoe je je voelt, begrijp wat je welzijn beïnvloedt en zet betekenisvolle stappen om je beter te voelen.",
+    "sublineTherapist": "Blijf tussen sessies in contact met je cliënten, verminder administratie en maak het nieuwe cliënten makkelijker om je te vinden.",
+    "ctaTherapist": "Maak je therapeutaccount aan →",
+    "ctaClient": "Start mijn welzijnsreis →",
+    "findProfessionalSupport": "Vind professionele ondersteuning",
+    "signInToAccount": "Log in op je account",
+    "trustPrivate": "Privé en veilig",
+    "trustFree": "Gratis, geen creditcard nodig",
+    "trustAvailable": "Wereldwijd beschikbaar"
   }
 }
