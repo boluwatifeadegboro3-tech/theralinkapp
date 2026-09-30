@@ -40,7 +40,7 @@ export function ClientSidebar() {
   return (
     <aside
       className="hidden lg:flex w-[220px] shrink-0 flex-col gap-6 border-r border-card-border bg-background/40 px-4 py-6 sticky top-0 self-start h-[100dvh] overflow-y-auto"
-      aria-label="Primary navigation"
+      aria-label={t('aria.mainNavigation')}
     >
       <NavLink
         to="/dashboard"

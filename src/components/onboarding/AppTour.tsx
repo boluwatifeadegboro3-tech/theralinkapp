@@ -425,6 +425,7 @@ function SpotlightStep({
   onDismiss: () => void;
   children: ReactNode;
 }) {
+  const { t } = useTranslation('dashboard');
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [cardHeight, setCardHeight] = useState(CARD_ESTIMATED_HEIGHT);
   const [viewport, setViewport] = useState(() => ({
@@ -470,7 +471,7 @@ function SpotlightStep({
     <>
       <button
         type="button"
-        aria-label="Close tour"
+        aria-label={t('appTour.chrome.closeTour')}
         onClick={onDismiss}
         className="fixed inset-0 z-[60] cursor-default bg-transparent"
       />

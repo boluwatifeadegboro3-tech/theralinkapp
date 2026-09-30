@@ -60,7 +60,7 @@ export const CircleCard = memo(function CircleCard({
   onReportNotesChange,
   onSubmitReport,
 }: CircleCardProps) {
-  const { t } = useTranslation('circles');
+  const { t } = useTranslation(['circles', 'common']);
   const isFull = memberCount >= circle.max_size;
   const spotsLeft = circle.max_size - memberCount;
 
@@ -97,7 +97,7 @@ export const CircleCard = memo(function CircleCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2" role="group" aria-label="Circle actions">
+          <div className="flex items-center gap-2" role="group" aria-label={t('common:aria.circleActions')}>
             {memberStatus === 'active' ? (
               <>
                 <Badge variant="default" className="mr-2">{t('circleCard.member')}</Badge>
@@ -129,7 +129,7 @@ export const CircleCard = memo(function CircleCard({
                   onOpenChange={onReportDialogChange}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="sm" aria-label="Report an issue with this circle">
+                    <Button variant="ghost" size="sm" aria-label={t('common:aria.reportCircle')}>
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </DialogTrigger>

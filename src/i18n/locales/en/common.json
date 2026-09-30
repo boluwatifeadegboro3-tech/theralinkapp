@@ -30,6 +30,7 @@
     "history": "History"
   },
   "myTherapist": {
+    "toggleDetailsAriaLabel": "Toggle therapist details",
     "title": "My Therapist",
     "connected": "Connected",
     "invitePending": "Invite Pending",
@@ -177,6 +178,23 @@
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
     "breadcrumb": "breadcrumb"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Not okay right now?",
+    "therapistConsoleAriaLabel": "Therapist console",
+    "adminConsoleAriaLabel": "Admin console",
+    "openMenuAriaLabel": "Open menu",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "installPrompt": {
+    "inlineTitle": "Install the app on your phone",
+    "iosInstructions": "Tap <1>Share</1> then <2>\"Add to Home Screen\"</2> for quick access, even offline.",
+    "androidInstruction": "Install the app on your device for quick access. Works offline too.",
+    "floatingTitle": "Add Theralink to your phone",
+    "floatingDescription": "Install the app on your home screen for quick access. Works offline too.",
+    "install": "Install",
+    "notNow": "Not now"
   },
   "seo": {
     "landing": {

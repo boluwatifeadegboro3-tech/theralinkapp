@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Lock, Check } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -30,7 +30,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up text-center md:text-left"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            What brings you to Theralink?
+            {t('editorialHero.sectionHeading')}
           </p>
 
 
@@ -43,7 +43,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               animationDelay: '0.15s',
             }}
             role="tablist"
-            aria-label="Choose audience. tap a tab to switch"
+            aria-label={t('editorialHero.audienceAriaLabel')}
           >
             <button
               onClick={() => onAudienceChange('therapist')}
@@ -57,7 +57,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              I'm a therapist
+              {t('editorialHero.audienceTherapist')}
             </button>
             <button
               onClick={() => onAudienceChange('client')}
@@ -71,7 +71,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              I want to improve my wellbeing
+              {t('editorialHero.audienceClient')}
             </button>
           </div>
 
@@ -81,17 +81,26 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              Understand your mental{' '}
-              <span style={{ color: 'var(--ll-sage)' }}>wellbeing</span>.
+              <Trans
+                t={t}
+                i18nKey="editorialHero.headlineClient"
+                components={{ 1: <span style={{ color: 'var(--ll-sage)' }} /> }}
+              />
             </h1>
           ) : (
             <h1
               className="font-display text-[36px] md:text-[50px] lg:text-[56px] leading-[1.1] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              <span style={{ color: 'var(--ll-sage)' }}>Support</span> your clients.{' '}
-              <span style={{ color: 'var(--ll-sage)' }}>Simplify</span> your practice.{' '}
-              <span style={{ color: 'var(--ll-sage)' }}>Grow</span> your reach.
+              <Trans
+                t={t}
+                i18nKey="editorialHero.headlineTherapist"
+                components={{
+                  1: <span style={{ color: 'var(--ll-sage)' }} />,
+                  2: <span style={{ color: 'var(--ll-sage)' }} />,
+                  3: <span style={{ color: 'var(--ll-sage)' }} />,
+                }}
+              />
             </h1>
           )}
 
@@ -101,8 +110,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? "Track how you're feeling, understand what affects your wellbeing, and take meaningful steps towards feeling better."
-              : 'Stay connected with your clients between sessions, reduce admin, and make it easier for new clients to find you.'}
+              ? t('editorialHero.sublineClient')
+              : t('editorialHero.sublineTherapist')}
           </p>
 
 
@@ -126,7 +135,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch { /* Role intent is optional when storage is unavailable. */ }
                 }}
               >
-                {audience === 'therapist' ? 'Create your therapist account →' : 'Start my wellbeing journey →'}
+                {audience === 'therapist' ? t('editorialHero.ctaTherapist') : t('editorialHero.ctaClient')}
               </Link>
             </Button>
           </div>
@@ -138,17 +147,17 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
               {audience === 'client' && (
                 <Link to="/therapists" className="font-medium underline-offset-4 hover:underline" style={{ color: 'var(--ll-sage)' }}>
-                  Find professional support
+                  {t('editorialHero.findProfessionalSupport')}
                 </Link>
               )}
               <Link to="/auth?mode=signin" className="underline-offset-4 hover:underline">
-                Sign in to your account
+                {t('editorialHero.signInToAccount')}
               </Link>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px]" style={{ color: 'var(--ll-ink-muted)' }}>
-              <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" aria-hidden="true" />Private and secure</span>
-              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />Free, no credit card</span>
-              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />Available worldwide</span>
+              <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" aria-hidden="true" />{t('editorialHero.trustPrivate')}</span>
+              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />{t('editorialHero.trustFree')}</span>
+              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />{t('editorialHero.trustAvailable')}</span>
             </div>
           </div>
 

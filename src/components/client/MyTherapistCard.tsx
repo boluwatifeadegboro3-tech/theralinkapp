@@ -152,7 +152,7 @@ export function MyTherapistCard() {
         onOpenChange={(v) => { try { localStorage.setItem(OPEN_KEY, v ? '1' : '0'); } catch {} }}
       >
         <CollapsibleTrigger asChild>
-          <button type="button" className="w-full text-left" aria-label="Toggle therapist details">
+          <button type="button" className="w-full text-left" aria-label={t('myTherapist.toggleDetailsAriaLabel')}>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-3 text-base">
                 <Avatar className="h-9 w-9 shrink-0">

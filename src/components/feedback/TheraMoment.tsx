@@ -1,4 +1,4 @@
-import { useEffect, useState, createContext, useContext, useCallback, ReactNode } from 'react';
+import { useEffect, useState, createContext, useContext, useCallback, useMemo, ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -18,65 +18,19 @@ export type TheraMomentTrigger =
   | 'first_checkin'
   | 'trauma_checkin';
 
-// ─── Messages ─────────────────────────────────────────────────────────────────
-
-const MESSAGES: Record<TheraMomentTrigger, string[]> = {
-  low_mood_checkin: [
-    "That took courage to log. Be gentle with yourself today.",
-    "Naming how you feel is the first step. I'm here.",
-    "Hard days are part of the journey. You showed up. that matters.",
-  ],
-  high_stress_checkin: [
-    "You're carrying a lot right now. Try the breathing reset. it helps.",
-    "Stress noted. Even one slow breath can shift things. You've got this.",
-    "Thank you for checking in honestly. Rest when you can.",
-  ],
-  good_checkin: [
-    "Love to see it. Moments like this are worth savouring.",
-    "You're doing the work. and it shows.",
-    "A good day logged. Keep building on it.",
-  ],
-  module_completed: [
-    "You keep showing up. That matters more than you know.",
-    "One more module down. The progress is real, even when it's subtle.",
-    "Nice work today. Learning this stuff is genuinely hard. well done.",
-  ],
-  streak_3: [
-    "3 days in a row. That's a pattern forming.",
-    "Consistency is the quietest superpower.",
-  ],
-  streak_7: [
-    "A full week. Not because you had to. because you chose to.",
-    "Seven days. That's real commitment. Be proud of that.",
-  ],
-  streak_14: [
-    "Two weeks of showing up for yourself. That's something.",
-    "14 days. The habit is yours now.",
-  ],
-  streak_30: [
-    "30 days. Whatever brought you here. you stayed. That's everything.",
-    "A month of choosing yourself. That's not a streak, that's a life change.",
-  ],
-  challenge_completed: [
-    "Challenge complete. Small wins add up to big shifts.",
-    "Done. You showed up every step of the way.",
-  ],
-  first_checkin: [
-    "Your first check in. Welcome. I'm glad you're here.",
-    "That first step is often the hardest. You did it.",
-  ],
-  trauma_checkin: [
-    "You're safe right now. One breath at a time.",
-    "That was brave to name. You don't have to carry it all today.",
-    "Naming hard things takes real courage. I'm here with you.",
-    "You showed up even with this weight on you. That matters.",
-  ],
-};
-
-function getMessage(trigger: TheraMomentTrigger): string {
-  const options = MESSAGES[trigger];
-  return options[Math.floor(Math.random() * options.length)];
-}
+const TRIGGERS: TheraMomentTrigger[] = [
+  'low_mood_checkin',
+  'high_stress_checkin',
+  'good_checkin',
+  'module_completed',
+  'streak_3',
+  'streak_7',
+  'streak_14',
+  'streak_30',
+  'challenge_completed',
+  'first_checkin',
+  'trauma_checkin',
+];
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
@@ -98,9 +52,22 @@ interface ActiveMoment {
 }
 
 export function TheraMomentProvider({ children }: { children: ReactNode }) {
-  const { t } = useTranslation('dashboard');
+  const { t } = useTranslation(['dashboard', 'common']);
   const [moments, setMoments] = useState<ActiveMoment[]>([]);
   const [counter, setCounter] = useState(0);
+
+  const messagesByTrigger = useMemo(() => {
+    const record = {} as Record<TheraMomentTrigger, string[]>;
+    for (const trigger of TRIGGERS) {
+      record[trigger] = t(`theraMoment.messages.${trigger}`, { returnObjects: true }) as string[];
+    }
+    return record;
+  }, [t]);
+
+  const getMessage = useCallback((event: TheraMomentTrigger) => {
+    const options = messagesByTrigger[event];
+    return options[Math.floor(Math.random() * options.length)];
+  }, [messagesByTrigger]);
 
   const trigger = useCallback((event: TheraMomentTrigger) => {
     const message = getMessage(event);
@@ -112,7 +79,7 @@ export function TheraMomentProvider({ children }: { children: ReactNode }) {
     setTimeout(() => {
       setMoments(prev => prev.filter(m => m.id !== id));
     }, 5500);
-  }, [counter]);
+  }, [counter, getMessage]);
 
   const dismiss = useCallback((id: number) => {
     setMoments(prev => prev.filter(m => m.id !== id));
@@ -146,7 +113,7 @@ export function TheraMomentProvider({ children }: { children: ReactNode }) {
               <button
                 onClick={() => dismiss(moment.id)}
                 className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
-                aria-label="Dismiss"
+                aria-label={t('common:aria.dismiss')}
               >
                 <X className="h-4 w-4" />
               </button>

@@ -215,6 +215,8 @@
   "chatContainer": {
     "brandName": "Thera",
     "subtitle": "Private to you",
+    "startNewChatAriaLabel": "Start new chat",
+    "openHistoryAriaLabel": "Open conversation history",
     "history": {
       "subtitle": "Here for you, always."
     },

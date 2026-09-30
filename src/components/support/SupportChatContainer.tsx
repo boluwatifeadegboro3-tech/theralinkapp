@@ -270,7 +270,7 @@ export function SupportChatContainer() {
                 size="sm"
                 onClick={handleNewChat}
                 className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label="Start new chat"
+                aria-label={t('support:chatContainer.startNewChatAriaLabel')}
               >
                 <PenSquare className="w-4 h-4" />
               </Button>
@@ -279,7 +279,7 @@ export function SupportChatContainer() {
                 size="sm"
                 onClick={() => setHistoryOpen(true)}
                 className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label="Open conversation history"
+                aria-label={t('support:chatContainer.openHistoryAriaLabel')}
               >
                 <History className="w-4 h-4" />
               </Button>

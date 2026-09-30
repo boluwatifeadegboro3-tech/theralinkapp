@@ -195,7 +195,7 @@ function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[];
       : t('journalEntryPage.aLittleHelpfulOutcome');
   return <article className="mt-4 space-y-9">
     <div><h1 className="font-display text-3xl">{t('journalEntryPage.yourCheckIn')}</h1><p className="mt-2 text-sm text-muted-foreground">{t('journalEntryPage.conversationAsItHappened')}</p></div>
-    {merged.length > 0 ? <section className="space-y-7" aria-label="Check-in conversation">{merged.map((item, index) => <div key={`${index}-${item.question}`}>
+    {merged.length > 0 ? <section className="space-y-7" aria-label={t('journalEntryPage.conversationAriaLabel')}>{merged.map((item, index) => <div key={`${index}-${item.question}`}>
       <p className="text-[19px] font-semibold leading-7 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
       {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
     </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}

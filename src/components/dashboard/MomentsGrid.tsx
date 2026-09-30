@@ -82,7 +82,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
 
 
   return (
-    <section aria-label="Right now">
+    <section aria-label={t('grid.eyebrow')}>
       {!hideHeader && (
         <div className="mb-3 flex items-baseline justify-between">
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('grid.eyebrow')}</p>

@@ -1,4 +1,21 @@
 {
+  "editorialHero": {
+    "sectionHeading": "What brings you to Theralink?",
+    "audienceAriaLabel": "Choose audience. tap a tab to switch",
+    "audienceTherapist": "I'm a therapist",
+    "audienceClient": "I want to improve my wellbeing",
+    "headlineClient": "Understand your mental <1>wellbeing</1>.",
+    "headlineTherapist": "<1>Support</1> your clients. <2>Simplify</2> your practice. <3>Grow</3> your reach.",
+    "sublineClient": "Track how you're feeling, understand what affects your wellbeing, and take meaningful steps towards feeling better.",
+    "sublineTherapist": "Stay connected with your clients between sessions, reduce admin, and make it easier for new clients to find you.",
+    "ctaTherapist": "Create your therapist account →",
+    "ctaClient": "Start my wellbeing journey →",
+    "findProfessionalSupport": "Find professional support",
+    "signInToAccount": "Sign in to your account",
+    "trustPrivate": "Private and secure",
+    "trustFree": "Free, no credit card",
+    "trustAvailable": "Available worldwide"
+  },
   "nav": {
     "howItWorks": "How it works",
     "features": "Features",
