@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "Kaydetme başarısız"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "Endişe Zamanı Planlayıcısı",
+    "description": "Endişelerini burada beklet ve planlanmış endişe zamanında onları işle.",
+    "worryPlaceholder": "Seni ne endişelendiriyor?",
+    "processPlaceholder": "Bu endişe eyleme geçirilebilir mi? Bu konuda ne yapabilirsin?",
+    "worryParked": "Endişe bekletildi!",
+    "worryParkedDesc": "Onu planlanmış endişe zamanında işleyebilirsin.",
+    "worryProcessed": "Endişe işlendi!",
+    "worryProcessedDesc": "Bunu çözdüğün için harika iş çıkardın.",
+    "parkedWorries": "Bekletilen Endişeler",
+    "scheduleTime": "Endişe Zamanı Planla",
+    "process": "İşle",
+    "park": "Bu endişeyi beklet",
+    "addWorry": "Daha Sonra İşlemek Üzere Bir Endişe Ekle",
+    "processTitle": "Bu Endişeyi İşle",
+    "whatDecided": "Neye karar verdin/ne fark ettin?",
+    "markProcessed": "İşlendi Olarak İşaretle",
     "cancel": "İptal",
     "parkWorryBtn": "Endişeyi Beklet",
     "pendingCount": "Bekleyen ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "Davranışsal Aktivasyon Günlüğü",
+    "description": "Depresyonla mücadele etmek için ruh halini yükselten etkinlikleri planla ve takip et.",
+    "activityPlaceholder": "Ya da kendi etkinliğini ekle...",
+    "activityAdded": "Etkinlik eklendi!",
+    "activityAddedDesc": "Onu tamamla ve nasıl hissettirdiğini değerlendir.",
+    "niceWork": "Aferin!",
+    "activityLogged": "Etkinlik kaydedildi.",
+    "pleasureRating": "Keyif",
+    "masteryRating": "Başarı",
+    "suggested": "Önerilen Etkinlikler",
     "cardTitle": "Davranışsal Aktivasyon",
     "cardDescription": "Anlamlı etkinlikler planla ve bunların ruh halini nasıl etkilediğini takip et.",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "Kaygı Döngüsü",
     "description": "Kaygı, bir döngü aracılığıyla kendini besler. Bu döngüyü anlamak, onu kırmanın ilk adımıdır.",
     "steps": {
       "trigger": {
@@ -506,8 +506,8 @@
         "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "Döngüyü kır",
+    "tryTool": "Bir araç dene",
     "cycleRepeatsNote": "↻ Bu döngü zamanla tekrarlanır ve yoğunlaşır",
     "keyTakeawayLabel": "Önemli çıkarım",
     "keyTakeawayText": "Kaçınma kısa vadede rahatlama sağlar ama uzun vadede zarar verir. Döngüyü kırmak, korkulardan kaçınmak yerine onlarla yavaş yavaş yüzleşmek anlamına gelir. bu, maruz bırakma terapisinin temelidir.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Sınır Oluşturucu",
+    "description": "İlişkilerde sağlıklı sınırları tanımla ve uygula.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "İş",
+        "boundary": "Akşam 7'den sonra iş e-postası yok",
+        "response": "Sana yarın ilk iş olarak dönüş yapacağım."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Aile",
+        "boundary": "Ziyaretler için önceden haber verilmesi gerekiyor",
+        "response": "Seni görmek isterim! Gelecek hafta için planlayabilir miyiz?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Öz bakım",
+        "boundary": "Korunan sabah rutini",
+        "response": "Saat 9'a kadar bir taahhüdüm var. Ondan sonra buluşabilir miyiz?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "Hangi sınırı koyuyorsun?",
+    "responsePlaceholder": "Bu sınır zorlandığında ne söyleyeceksin?",
+    "boundaryAdded": "Sınır eklendi!",
+    "boundaryAddedDesc": "Daha sağlıklı sınırlar oluşturuyorsun.",
+    "enforced": "Harika iş!",
+    "enforcedDesc": "Sınır uygulandı.",
+    "area": "Alan",
+    "addBoundary": "Sınır Ekle",
     "subtitle": "Sınırlarını tanımla ve bunları iletmek için senaryolar hazırla.",
     "myBoundaryLabel": "Sınırım",
     "responseScriptLabel": "Yanıt Senaryosu",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "Notların bir sonraki seansın için hazır."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "Tetikleyici Takipçisi",
+    "description": "Güçlü duyguları tetikleyen kalıpları belirle.",
+    "emotionPlaceholder": "Ya da kendi duygunu yaz...",
+    "addTrigger": "Tetikleyici Ekle",
+    "situation": "Durum",
+    "emotion": "Duygu",
+    "intensity": "Yoğunluk",
+    "copingUsed": "Kullanılan Başa Çıkma Yöntemi",
+    "emptyState": "Henüz tetikleyici kaydedilmedi",
     "subtitle": "Zorlayıcı duygulara neden olan durumları kaydet. bu, zamanla kalıpları fark etmene yardımcı olur",
     "logTriggerBtn": "Bir tetikleyici kaydet",
     "situationLabel": "Ne oldu? (durum)",
