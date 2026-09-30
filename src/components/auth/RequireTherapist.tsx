@@ -9,8 +9,6 @@ export function RequireTherapist({ children }: { children: ReactNode }) {
   if (loading) return <SplashScreen />;
   if (!user) return <Navigate to="/auth" replace />;
   if (userRole !== 'therapist' && userRole !== 'admin') {
-    const intent = (useAuth as any) && null;
-    void intent;
     return <Navigate to="/dashboard" replace />;
   }
   return <>{children}</>;
