@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "뒤로",
+    "allExercises": "모든 연습",
+    "fromYourTherapist": "치료사가 추천한 항목",
+    "evidenceBasedSubtitle": "세션 사이에 활용하는 근거 기반 연습들입니다",
+    "sections": {
+      "thinking": {
+        "label": "생각",
+        "subtitle": "CBT 기반 사고 작업",
+        "info": "도움이 되지 않는 생각, 핵심 신념, 걱정 패턴을 파악하고 재구성하는 CBT 기반 도구입니다.",
+        "tools": {
+          "thought-challenge": {
+            "title": "생각 재구성",
+            "description": "부정적인 사고 패턴을 파악하고 재구성합니다",
+            "time": "3~5분"
+          },
+          "belief-examination": {
+            "title": "신념 점검",
+            "description": "가혹한 자기비판과 핵심 신념에 도전합니다",
+            "time": "5분"
+          },
+          "worry-tree": {
+            "title": "걱정 나무",
+            "description": "걱정이 해결 가능한 것인지, 내려놓아야 할 것인지 판단합니다",
+            "time": "3분"
+          },
+          "exposure-ladder": {
+            "title": "노출 사다리",
+            "description": "기록하며 두려움에 단계적으로 조금씩 맞서봅니다",
+            "time": "10분"
+          }
+        }
+      },
+      "emotions": {
+        "label": "감정",
+        "subtitle": "조절과 안정화",
+        "info": "강한 감정을 조절하고, 고통을 줄이고, 신경계를 진정시키는 DBT 및 신체 감각 기반 도구입니다.",
+        "tools": {
+          "breathing": {
+            "title": "호흡 조절",
+            "description": "신경계를 진정시키는 안내된 호흡법입니다",
+            "time": "2~5분"
+          },
+          "grounding": {
+            "title": "그라운딩 연습",
+            "description": "5-4-3-2-1 감각 그라운딩 기법입니다",
+            "time": "3분"
+          },
+          "tipp": {
+            "title": "TIPP 기술",
+            "description": "DBT의 생리적 기법으로, 강렬한 감정을 빠르게 낮춥니다",
+            "time": "5분"
+          },
+          "urge-surfing": {
+            "title": "충동 서핑",
+            "description": "충동에 행동으로 반응하지 않고 파도처럼 흘려보냅니다",
+            "time": "15분"
+          },
+          "safe-place": {
+            "title": "안전한 장소 시각화",
+            "description": "압도되는 순간을 위한 마음속 안전한 장소를 만듭니다",
+            "time": "5분"
+          },
+          "self-soothing": {
+            "title": "자기 진정 키트",
+            "description": "고통을 위한 나만의 오감 대처 메뉴입니다",
+            "time": "5분"
+          }
+        }
+      },
+      "patterns": {
+        "label": "패턴",
+        "subtitle": "행동 인식",
+        "info": "감정 반응을 유발하는 요인을 이해하기 위해 트리거, 행동, 일상 패턴을 기록합니다.",
+        "tools": {
+          "behaviour-log": {
+            "title": "행동 기록",
+            "description": "즐거움과 성취감을 주는 활동을 계획합니다",
+            "time": "5분"
+          },
+          "rumination-timer": {
+            "title": "반추 타이머",
+            "description": "과도한 생각을 정해진 시간 안에 담아두고, 이후 주의를 전환합니다",
+            "time": "10분"
+          },
+          "trigger-tracker": {
+            "title": "트리거 트래커",
+            "description": "트리거, 감정, 반응을 기록해 시간이 지나며 패턴을 발견합니다",
+            "time": "3분"
+          },
+          "energy-audit": {
+            "title": "에너지 점검",
+            "description": "매일 무엇이 에너지를 소모시키고 회복시키는지 파악합니다",
+            "time": "5분"
+          },
+          "boundary-builder": {
+            "title": "경계 설정 도구",
+            "description": "나만의 경계를 정하고, 연습하고, 기록합니다",
+            "time": "8분"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "심리교육",
+        "subtitle": "몸과 마음 이해하기",
+        "info": "불안 사이클, 인지 왜곡, 스트레스 반응, 애착 유형, 인내의 창을 이해하는 데 도움을 주는 시각 자료입니다.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "불안 사이클",
+            "description": "트리거 → 회피 → 강화로 이어지는 순환을 이해합니다",
+            "time": "3분"
+          },
+          "cognitive-distortions": {
+            "title": "인지 왜곡",
+            "description": "흔한 사고 함정 10가지를 예시와 해결법과 함께 소개합니다",
+            "time": "5분"
+          },
+          "stress-response": {
+            "title": "스트레스 반응",
+            "description": "투쟁, 도피, 경직, 순응 반응을 설명합니다",
+            "time": "3분"
+          },
+          "attachment-styles": {
+            "title": "애착 유형",
+            "description": "안정형, 불안형, 회피형, 혼란형 패턴입니다",
+            "time": "4분"
+          },
+          "window-of-tolerance": {
+            "title": "인내의 창",
+            "description": "과각성·저각성 영역과 안정을 유지하는 방법입니다",
+            "time": "3분"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "행동 변화",
+        "subtitle": "습관 만들기와 목표 추적",
+        "info": "일상 습관을 만들고, 작은 목표를 세우고, 의미 있는 행동 변화를 향한 진행 상황을 추적하는 도구입니다.",
+        "tools": {
+          "habit-tracker": {
+            "title": "습관 트래커",
+            "description": "주간 완료 그리드로 일상 습관을 추적합니다",
+            "time": "2분"
+          },
+          "micro-goals": {
+            "title": "마이크로 목표",
+            "description": "목표를 작은 단계로 나누고 진행 상황을 추적합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "safety": {
+        "label": "안전 계획",
+        "subtitle": "위기 지원과 예방",
+        "info": "위기 순간과 재발 예방을 위한 구조화된 안전 계획입니다. 가능하면 치료사와 함께 작성하세요.",
+        "tools": {
+          "crisis-plan": {
+            "title": "위기 대처 계획",
+            "description": "스탠리-브라운 안전 계획을 기반으로 한 구조화된 위기 지원입니다",
+            "time": "15분"
+          },
+          "relapse-prevention": {
+            "title": "재발 방지 계획",
+            "description": "트리거, 경고 신호, 대처 전략을 파악합니다",
+            "time": "10분"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "준비",
+        "subtitle": "세션 사이의 인식",
+        "info": "치료 세션을 준비하고 한 주를 돌아봅니다. 치료사는 세션 준비 메모를 확인할 수 있습니다.",
+        "tools": {
+          "session-prep": {
+            "title": "세션 준비",
+            "description": "다음 치료 세션을 위한 메모를 준비합니다. 치료사가 확인할 수 있습니다",
+            "time": "5분"
+          },
+          "weekly-reflection": {
+            "title": "주간 회고",
+            "description": "의도를 가지고 한 주를 마무리하는 세 가지 질문입니다",
+            "time": "5분"
+          },
+          "worry-time": {
+            "title": "걱정 시간 스케줄러",
+            "description": "걱정을 정해진 시간 안에 담아 삶을 잠식하지 않도록 합니다",
+            "time": "5분"
+          },
+          "change-readiness": {
+            "title": "변화 준비도",
+            "description": "자신의 변화 단계와 앞으로 나아가게 하는 것을 파악합니다",
+            "time": "10분"
+          },
+          "communication-templates": {
+            "title": "커뮤니케이션 스크립트",
+            "description": "어려운 대화를 위한 바로 쓸 수 있는 대본입니다",
+            "time": "5분"
+          },
+          "social-confidence": {
+            "title": "사회적 자신감 트래커",
+            "description": "작은 사회적 도전 과제를 설정하고 추적합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "quick": {
+        "label": "빠른 지원",
+        "subtitle": "5분 이내",
+        "info": "즉각적인 도움이 필요한 순간을 위한 빠른 접근 도구입니다. 호흡 리셋, 집중 타이머, 번아웃 점검 등을 포함합니다.",
+        "tools": {
+          "reset": {
+            "title": "2분 리셋",
+            "description": "호흡과 그라운딩을 결합한 빠른 진정 연습입니다",
+            "time": "2분"
+          },
+          "focus-block": {
+            "title": "포커스 블록",
+            "description": "방해 요소를 기록하는 뽀모도로 방식의 몰입 작업입니다",
+            "time": "뽀모도로"
+          },
+          "burnout-check": {
+            "title": "번아웃 진단",
+            "description": "3가지 임상적 차원에서 번아웃을 측정합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "assessments": {
+        "label": "임상 평가",
+        "subtitle": "검증된 정신 건강 검진",
+        "info": "표준화되고 임상적으로 검증된 평가(PHQ-9, GAD-7, CORE-10 등)로 시간에 따른 정신 건강 변화를 측정합니다.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. 우울증",
+            "description": "9문항으로 구성된, 우울 증상 심각도를 측정하는 표준 검진입니다",
+            "time": "2~3분"
+          },
+          "gad7": {
+            "title": "GAD-7. 불안",
+            "description": "검증된 7문항 불안 심각도 측정 도구입니다",
+            "time": "2분"
+          },
+          "who5": {
+            "title": "WHO-5. 웰빙",
+            "description": "긍정적 웰빙 지수로, 점수가 높을수록 좋은 상태를 의미합니다",
+            "time": "2분"
+          },
+          "dass21": {
+            "title": "DASS-21. 우울, 불안 및 스트레스",
+            "description": "하나의 종합 평가 안에 세 가지 하위 척도를 포함합니다",
+            "time": "5분"
+          },
+          "core10": {
+            "title": "CORE-10. 심리적 고통",
+            "description": "영국 치료 현장에서 널리 쓰이는 BACP 정합 고통 측정 도구입니다",
+            "time": "3분"
+          },
+          "ors": {
+            "title": "ORS. 성과 평정 척도",
+            "description": "세션 시작 시 진행하는 빠른 4문항 성과 측정입니다",
+            "time": "1분"
+          },
+          "srs": {
+            "title": "SRS. 세션 평정 척도",
+            "description": "세션 종료 시 진행하는 빠른 4문항 치료 동맹 측정입니다",
+            "time": "1분"
+          },
+          "assessment-history": {
+            "title": "평가 기록 보기",
+            "description": "지난 점수를 확인하고 시간에 따른 변화를 추적합니다",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

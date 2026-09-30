@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "戻る",
+    "allExercises": "すべてのエクササイズ",
+    "fromYourTherapist": "セラピストからのおすすめ",
+    "evidenceBasedSubtitle": "セッションの合間に取り組む、科学的根拠に基づいたエクササイズです",
+    "sections": {
+      "thinking": {
+        "label": "思考",
+        "subtitle": "CBTに基づく思考のワーク",
+        "info": "役に立たない考え方や中核的な信念、心配のパターンに気づき、見直すためのCBTベースのツールです。",
+        "tools": {
+          "thought-challenge": {
+            "title": "思考の検証",
+            "description": "ネガティブな思考パターンに気づき、見直します",
+            "time": "3〜5分"
+          },
+          "belief-examination": {
+            "title": "信念の検証",
+            "description": "厳しい自己批判と中核的な信念を見直します",
+            "time": "5分"
+          },
+          "worry-tree": {
+            "title": "ワリー・ツリー",
+            "description": "心配事が対処できるものか、手放すべきものかを見極めます",
+            "time": "3分"
+          },
+          "exposure-ladder": {
+            "title": "エクスポージャー・ラダー",
+            "description": "記録を取りながら、少しずつ段階的に恐れに向き合います",
+            "time": "10分"
+          }
+        }
+      },
+      "emotions": {
+        "label": "感情",
+        "subtitle": "調整と安定化",
+        "info": "強い感情を落ち着かせ、苦痛を和らげ、神経系を鎮めるためのDBTおよび身体感覚に基づくツールです。",
+        "tools": {
+          "breathing": {
+            "title": "呼吸調整",
+            "description": "神経系を落ち着かせるガイド付き呼吸法です",
+            "time": "2〜5分"
+          },
+          "grounding": {
+            "title": "グラウンディング",
+            "description": "5-4-3-2-1感覚グラウンディング法です",
+            "time": "3分"
+          },
+          "tipp": {
+            "title": "TIPPスキル",
+            "description": "DBTの身体的テクニックです。強い感情を素早く和らげます",
+            "time": "5分"
+          },
+          "urge-surfing": {
+            "title": "アージ・サーフィン",
+            "description": "衝動に行動を起こさず、波が過ぎるのを待ちます",
+            "time": "15分"
+          },
+          "safe-place": {
+            "title": "安全な場所のイメージ法",
+            "description": "圧倒されそうな瞬間のために、心の中の安全な場所を作ります",
+            "time": "5分"
+          },
+          "self-soothing": {
+            "title": "セルフ・ソージングキット",
+            "description": "苦痛に対応する、自分だけの5感覚コーピングメニューです",
+            "time": "5分"
+          }
+        }
+      },
+      "patterns": {
+        "label": "パターン",
+        "subtitle": "行動への気づき",
+        "info": "感情的な反応を引き起こす要因を理解するために、トリガー、行動、日々のパターンを記録します。",
+        "tools": {
+          "behaviour-log": {
+            "title": "行動記録",
+            "description": "喜びや達成感をもたらす活動を計画します",
+            "time": "5分"
+          },
+          "rumination-timer": {
+            "title": "反すうタイマー",
+            "description": "考えすぎを決まった時間内に収め、その後気持ちを切り替えます",
+            "time": "10分"
+          },
+          "trigger-tracker": {
+            "title": "トリガー・トラッカー",
+            "description": "トリガー、感情、反応を記録し、時間をかけてパターンに気づきます",
+            "time": "3分"
+          },
+          "energy-audit": {
+            "title": "エネルギー・オーディット",
+            "description": "毎日、何がエネルギーを消耗させ、何が回復させるかを把握します",
+            "time": "5分"
+          },
+          "boundary-builder": {
+            "title": "バウンダリー・ビルダー",
+            "description": "自分の境界線を定義し、練習し、記録します",
+            "time": "8分"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "心理教育",
+        "subtitle": "心と体を理解する",
+        "info": "不安のサイクル、認知のゆがみ、ストレス反応、愛着スタイル、耐性の窓について理解を深める、図解による解説です。",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "不安のサイクル",
+            "description": "トリガー → 回避 → 強化というループを理解します",
+            "time": "3分"
+          },
+          "cognitive-distortions": {
+            "title": "認知のゆがみ",
+            "description": "よくある10種類の思考の罠を例と対処法つきで紹介します",
+            "time": "5分"
+          },
+          "stress-response": {
+            "title": "ストレス反応",
+            "description": "闘争、逃走、凍りつき、迎合反応について解説します",
+            "time": "3分"
+          },
+          "attachment-styles": {
+            "title": "愛着スタイル",
+            "description": "安定型、不安型、回避型、混乱型のパターンです",
+            "time": "4分"
+          },
+          "window-of-tolerance": {
+            "title": "耐性の窓",
+            "description": "過覚醒・低覚醒のゾーンと、安定を保つ方法です",
+            "time": "3分"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "行動変容",
+        "subtitle": "習慣を作り、目標を記録する",
+        "info": "日々の習慣を作り、小さな目標を設定し、意味のある行動変容に向けた進捗を記録するためのツールです。",
+        "tools": {
+          "habit-tracker": {
+            "title": "習慣トラッカー",
+            "description": "週間の達成グリッドで日々の習慣を記録します",
+            "time": "2分"
+          },
+          "micro-goals": {
+            "title": "マイクロタスク目標",
+            "description": "目標を小さなステップに分け、進捗を記録します",
+            "time": "5分"
+          }
+        }
+      },
+      "safety": {
+        "label": "安全プラン",
+        "subtitle": "危機時のサポートと予防",
+        "info": "危機的な瞬間や再発予防のための構造化された安全プランです。理想的にはセラピストと一緒に作成してください。",
+        "tools": {
+          "crisis-plan": {
+            "title": "危機対処プラン",
+            "description": "スタンレー・ブラウン式の安全プランです。構造化された危機支援を提供します",
+            "time": "15分"
+          },
+          "relapse-prevention": {
+            "title": "再発予防プラン",
+            "description": "トリガー、警告サイン、対処法を明らかにします",
+            "time": "10分"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "準備",
+        "subtitle": "セッション間の気づき",
+        "info": "セラピーセッションの準備をし、その週を振り返ります。セラピストはあなたのセッション準備メモを見ることができます。",
+        "tools": {
+          "session-prep": {
+            "title": "セッション準備",
+            "description": "次のセラピーセッションに向けてメモを準備します。セラピストが閲覧できます",
+            "time": "5分"
+          },
+          "weekly-reflection": {
+            "title": "週間振り返り",
+            "description": "意図を持って一週間を締めくくるための3つの問いです",
+            "time": "5分"
+          },
+          "worry-time": {
+            "title": "心配タイム・スケジューラー",
+            "description": "心配事を決まった時間内に収め、生活を支配させないようにします",
+            "time": "5分"
+          },
+          "change-readiness": {
+            "title": "変化への準備度",
+            "description": "自分の変化の段階と、前に進むために必要なものを見極めます",
+            "time": "10分"
+          },
+          "communication-templates": {
+            "title": "コミュニケーション・スクリプト",
+            "description": "難しい会話のための、すぐに使える台本です",
+            "time": "5分"
+          },
+          "social-confidence": {
+            "title": "社交自信トラッカー",
+            "description": "小さな社交的チャレンジを設定し、記録します",
+            "time": "5分"
+          }
+        }
+      },
+      "quick": {
+        "label": "クイックサポート",
+        "subtitle": "5分以内",
+        "info": "すぐに助けが必要な瞬間のための、素早くアクセスできるツールです。呼吸リセット、集中タイマー、燃え尽き度チェックなど。",
+        "tools": {
+          "reset": {
+            "title": "2分間リセット",
+            "description": "呼吸とグラウンディングを組み合わせた、素早い落ち着きの実践です",
+            "time": "2分"
+          },
+          "focus-block": {
+            "title": "フォーカス・ブロック",
+            "description": "気が散った記録も取れる、ポモドーロ式の集中作業です",
+            "time": "ポモドーロ"
+          },
+          "burnout-check": {
+            "title": "燃え尽き度診断",
+            "description": "3つの臨床的な側面から燃え尽き度を測定します",
+            "time": "5分"
+          }
+        }
+      },
+      "assessments": {
+        "label": "臨床アセスメント",
+        "subtitle": "検証済みのメンタルヘルス・スクリーニング",
+        "info": "標準化され、臨床的に検証されたアセスメント（PHQ-9、GAD-7、CORE-10など）で、メンタルヘルスの経過を時間をかけて測定します。",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9。うつ病",
+            "description": "9項目からなる、うつ症状の重症度を測るゴールドスタンダードのスクリーニングです",
+            "time": "2〜3分"
+          },
+          "gad7": {
+            "title": "GAD-7。不安",
+            "description": "検証済みの7項目からなる不安の重症度測定です",
+            "time": "2分"
+          },
+          "who5": {
+            "title": "WHO-5。ウェルビーイング",
+            "description": "ポジティブなウェルビーイング指数です。スコアが高いほど良好を示します",
+            "time": "2分"
+          },
+          "dass21": {
+            "title": "DASS-21。うつ・不安・ストレス",
+            "description": "3つのサブスケールを含む総合的なアセスメントです",
+            "time": "5分"
+          },
+          "core10": {
+            "title": "CORE-10。心理的苦痛",
+            "description": "英国のセラピーで広く使われる、BACP準拠の苦痛測定です",
+            "time": "3分"
+          },
+          "ors": {
+            "title": "ORS。アウトカム評価尺度",
+            "description": "セッション開始時に行う、素早い4項目のアウトカム測定です",
+            "time": "1分"
+          },
+          "srs": {
+            "title": "SRS。セッション評価尺度",
+            "description": "セッション終了時に行う、素早い4項目の治療同盟測定です",
+            "time": "1分"
+          },
+          "assessment-history": {
+            "title": "アセスメント履歴を見る",
+            "description": "過去のスコアを確認し、時間をかけて進捗を記録します",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "Tutti gli strumenti",
-    "subtitle": "Strumenti terapeutici basati sull'evidenza",
-    "search": "Cerca strumenti...",
-    "categories": "Categorie",
-    "favorites": "Preferiti",
-    "noFavorites": "Nessun preferito ancora",
-    "noResults": "Nessuno strumento corrisponde alla tua ricerca",
-    "recentlyUsed": "Usati di recente",
-    "back": "Indietro"
+    "back": "Indietro",
+    "allExercises": "Tutti gli esercizi",
+    "fromYourTherapist": "Dal tuo terapeuta",
+    "evidenceBasedSubtitle": "Esercizi basati sull'evidenza da usare tra una seduta e l'altra",
+    "sections": {
+      "thinking": {
+        "label": "Pensieri",
+        "subtitle": "Lavoro sui pensieri basato sulla TCC",
+        "info": "Strumenti basati sulla terapia cognitivo-comportamentale per individuare e riformulare pensieri disfunzionali, credenze fondamentali e schemi di preoccupazione.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Sfida i pensieri",
+            "description": "Individua e riformula gli schemi di pensiero negativi",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Esame delle credenze",
+            "description": "Metti in discussione l'autocritica severa e le credenze fondamentali",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Albero delle preoccupazioni",
+            "description": "Stabilisci se una preoccupazione richiede un'azione o va lasciata andare",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Scala dell'esposizione",
+            "description": "Affronta gradualmente le paure, passo dopo passo, con un registro dei progressi",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emozioni",
+        "subtitle": "Regolazione e stabilizzazione",
+        "info": "Strumenti basati sulla DBT e sul corpo per regolare le emozioni intense, ridurre il disagio e calmare il sistema nervoso.",
+        "tools": {
+          "breathing": {
+            "title": "Regolazione del respiro",
+            "description": "Respirazione guidata per calmare il sistema nervoso",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Esercizio di grounding",
+            "description": "Metodo di grounding sensoriale 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Abilità TIPP",
+            "description": "Tecnica fisiologica della DBT. riduce rapidamente le emozioni intense",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surf sull'impulso",
+            "description": "Lascia passare i desideri impulsivi senza agire",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualizzazione del luogo sicuro",
+            "description": "Crea un luogo sicuro mentale per i momenti di sopraffazione",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Kit di auto-conforto",
+            "description": "Menu personalizzato di coping sensoriale per il disagio",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Schemi",
+        "subtitle": "Consapevolezza comportamentale",
+        "info": "Monitora fattori scatenanti, comportamenti e schemi quotidiani per capire cosa guida le tue reazioni emotive.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Registro dei comportamenti",
+            "description": "Pianifica attività che portano piacere e senso di padronanza",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Timer per il rimuginio",
+            "description": "Contieni il rimuginio in una finestra di tempo definita, poi reindirizza l'attenzione",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Monitoraggio dei fattori scatenanti",
+            "description": "Registra fattori scatenanti, emozioni e reazioni. individua schemi nel tempo",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Bilancio energetico",
+            "description": "Mappa cosa consuma e cosa ripristina la tua energia ogni giorno",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Costruttore di confini",
+            "description": "Definisci, pratica e monitora i tuoi confini personali",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psicoeducazione",
+        "subtitle": "Capire la tua mente e il tuo corpo",
+        "info": "Guide visive per aiutarti a capire il ciclo dell'ansia, le distorsioni cognitive, le risposte allo stress, gli stili di attaccamento e la finestra di tolleranza.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Il ciclo dell'ansia",
+            "description": "Comprendi il ciclo trigger → evitamento → rinforzo",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Distorsioni cognitive",
+            "description": "10 trappole di pensiero comuni con esempi e soluzioni",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "La risposta allo stress",
+            "description": "Attacco, fuga, blocco e sottomissione spiegati",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Stili di attaccamento",
+            "description": "Schemi sicuro, ansioso, evitante e disorganizzato",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Finestra di tolleranza",
+            "description": "Zone di iper/ipo-attivazione e come restare regolati",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Cambiamento comportamentale",
+        "subtitle": "Costruisci abitudini e monitora gli obiettivi",
+        "info": "Strumenti per costruire abitudini quotidiane, definire micro-obiettivi e monitorare i tuoi progressi verso un cambiamento comportamentale significativo.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Monitoraggio abitudini",
+            "description": "Monitora le abitudini quotidiane con una griglia settimanale",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Obiettivi in micro-attività",
+            "description": "Suddividi gli obiettivi in piccoli passi. monitora i tuoi progressi",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Piano di sicurezza",
+        "subtitle": "Supporto e prevenzione della crisi",
+        "info": "Piani di sicurezza strutturati per i momenti di crisi e la prevenzione delle ricadute. idealmente da completare con il tuo terapeuta.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Piano di gestione della crisi",
+            "description": "Piano di sicurezza Stanley-Brown. supporto strutturato per la crisi",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Piano di prevenzione delle ricadute",
+            "description": "Individua fattori scatenanti, segnali d'allarme e strategie di coping",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Preparazione",
+        "subtitle": "Consapevolezza tra le sedute",
+        "info": "Preparati per le tue sedute di terapia e rifletti sulla settimana. il tuo terapeuta può vedere le tue note di preparazione.",
+        "tools": {
+          "session-prep": {
+            "title": "Preparazione alla seduta",
+            "description": "Prepara appunti per la tua prossima seduta di terapia. il terapeuta può vederli",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Riflessione settimanale",
+            "description": "Tre domande per chiudere la settimana con intenzione",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Pianificatore del tempo per le preoccupazioni",
+            "description": "Contieni le preoccupazioni in una finestra definita perché non prendano il sopravvento",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Prontezza al cambiamento",
+            "description": "Individua la tua fase di cambiamento e cosa ti fa andare avanti",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Script di comunicazione",
+            "description": "Script pronti per le conversazioni difficili",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Monitoraggio della fiducia sociale",
+            "description": "Definisci e monitora piccole sfide di esposizione sociale",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Supporto rapido",
+        "subtitle": "Meno di 5 minuti",
+        "info": "Strumenti ad accesso rapido per i momenti in cui hai bisogno di supporto immediato. reset con il respiro, timer di concentrazione e controlli del burnout.",
+        "tools": {
+          "reset": {
+            "title": "Reset di 2 minuti",
+            "description": "Calma rapida. respiro e grounding combinati",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Blocco di concentrazione",
+            "description": "Lavoro profondo in stile Pomodoro con registro delle distrazioni",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostica del burnout",
+            "description": "Misura il burnout su 3 dimensioni cliniche",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Valutazioni cliniche",
+        "subtitle": "Screening di salute mentale validati",
+        "info": "Valutazioni standardizzate e clinicamente validate (PHQ-9, GAD-7, CORE-10 e altre) per misurare la tua salute mentale nel tempo.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depressione",
+            "description": "Screening di riferimento a 9 item per la gravità della depressione",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Ansia",
+            "description": "Misura validata a 7 item per la gravità dell'ansia",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Benessere",
+            "description": "Indice di benessere positivo. punteggi più alti = migliore",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depressione, ansia e stress",
+            "description": "Tre sottoscale in un'unica valutazione completa",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Disagio psicologico",
+            "description": "Misura del disagio allineata al BACP, ampiamente usata nella terapia nel Regno Unito",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Scala di valutazione dell'esito",
+            "description": "Misura rapida a 4 item dell'esito della seduta (a inizio seduta)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Scala di valutazione della seduta",
+            "description": "Misura rapida a 4 item dell'alleanza terapeutica (a fine seduta)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Visualizza lo storico delle valutazioni",
+            "description": "Rivedi i punteggi passati e monitora i tuoi progressi nel tempo",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Monitoraggio abitudini",

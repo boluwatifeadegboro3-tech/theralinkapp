@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Terug",
+    "allExercises": "Alle oefeningen",
+    "fromYourTherapist": "Van je therapeut",
+    "evidenceBasedSubtitle": "Evidence-based oefeningen om tussen sessies te gebruiken",
+    "sections": {
+      "thinking": {
+        "label": "Denken",
+        "subtitle": "Gedachtewerk op basis van CGT",
+        "info": "Op CGT gebaseerde tools om onbehulpzame gedachten, kernovertuigingen en piekerpatronen te herkennen en te herformuleren.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Gedachte uitdagen",
+            "description": "Herken en herformuleer negatieve denkpatronen",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Overtuigingen onderzoeken",
+            "description": "Daag harde innerlijke kritiek en kernovertuigingen uit",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Zorgenboom",
+            "description": "Bepaal of een zorg iets is om aan te pakken of los te laten",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Exposureladder",
+            "description": "Doorloop je angsten stap voor stap, met voortgangsregistratie",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emoties",
+        "subtitle": "Regulatie en stabilisatie",
+        "info": "Op DBT en het lichaam gebaseerde tools om intense emoties te reguleren, spanning te verminderen en het zenuwstelsel te kalmeren.",
+        "tools": {
+          "breathing": {
+            "title": "Ademhalingsregulatie",
+            "description": "Begeleide ademhaling om het zenuwstelsel te kalmeren",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Groundingoefening",
+            "description": "5-4-3-2-1 zintuiglijke groundingmethode",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "TIPP-vaardigheid",
+            "description": "Fysiologische DBT-techniek. vermindert intense emoties snel",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Urge surfing",
+            "description": "Laat hunkeringen voorbijgaan zonder ernaar te handelen",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Veilige plek visualisatie",
+            "description": "Creëer een mentale veilige plek voor overweldigende momenten",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Zelfkalmerende kit",
+            "description": "Persoonlijk 5-zintuigen coping-menu voor spanning",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Patronen",
+        "subtitle": "Bewustwording van gedrag",
+        "info": "Volg triggers, gedrag en dagelijkse patronen om te begrijpen wat je emotionele reacties aandrijft.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Gedragslogboek",
+            "description": "Plan activiteiten die plezier en een gevoel van beheersing geven",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Piekertimer",
+            "description": "Beperk overdenken tot een vast tijdsblok en richt je aandacht daarna om",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Triggertracker",
+            "description": "Registreer triggers, emoties en reacties. herken patronen na verloop van tijd",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Energie-audit",
+            "description": "Breng in kaart wat je energie elke dag kost en wat het herstelt",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Grenzenbouwer",
+            "description": "Bepaal, oefen en volg je persoonlijke grenzen",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psycho-educatie",
+        "subtitle": "Je lichaam en geest begrijpen",
+        "info": "Visuele uitleg om de angstcyclus, cognitieve vertekeningen, stressreacties, hechtingsstijlen en het tolerantievenster beter te begrijpen.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "De angstcyclus",
+            "description": "Begrijp de lus van trigger → vermijding → versterking",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Cognitieve vertekeningen",
+            "description": "10 veelvoorkomende denkvalkuilen met voorbeelden en oplossingen",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "De stressreactie",
+            "description": "Vecht, vlucht, bevries en vlei uitgelegd",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Hechtingsstijlen",
+            "description": "Veilige, angstige, vermijdende en gedesorganiseerde patronen",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Tolerantievenster",
+            "description": "Hyper-/hypo-arousalzones en hoe je gereguleerd blijft",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Gedragsverandering",
+        "subtitle": "Bouw gewoontes op en volg doelen",
+        "info": "Tools om dagelijkse gewoontes op te bouwen, kleine doelen te stellen en je voortgang richting betekenisvolle gedragsverandering te volgen.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Gewoontetracker",
+            "description": "Volg dagelijkse gewoontes met een wekelijks voltooiingsoverzicht",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Micro-taakdoelen",
+            "description": "Verdeel doelen in kleine stappen. volg je voortgang",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Veiligheidsplan",
+        "subtitle": "Crisisondersteuning en preventie",
+        "info": "Gestructureerde veiligheidsplannen voor crisismomenten en terugvalpreventie. idealiter samen met je therapeut ingevuld.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Crisis-copingplan",
+            "description": "Stanley-Brown veiligheidsplan. gestructureerde crisisondersteuning",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Terugvalpreventieplan",
+            "description": "Herken triggers, waarschuwingssignalen en copingstrategieën",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Voorbereiding",
+        "subtitle": "Bewustwording tussen sessies",
+        "info": "Bereid je therapiesessies voor en reflecteer op je week. je therapeut kan je sessievoorbereidingsnotities zien.",
+        "tools": {
+          "session-prep": {
+            "title": "Sessievoorbereiding",
+            "description": "Bereid notities voor voor je volgende therapiesessie. je therapeut kan deze zien",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Wekelijkse reflectie",
+            "description": "Drie vragen om de week bewust af te sluiten",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Piekertijd planner",
+            "description": "Beperk piekeren tot een vast tijdsblok zodat het niet overheerst",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Veranderbereidheid",
+            "description": "Bepaal je veranderfase en wat je verder helpt",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Communicatiescripts",
+            "description": "Kant-en-klare scripts voor moeilijke gesprekken",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Sociale zelfvertrouwentracker",
+            "description": "Stel kleine sociale exposure-uitdagingen in en volg ze",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Snelle ondersteuning",
+        "subtitle": "Minder dan 5 minuten",
+        "info": "Snel toegankelijke tools voor momenten waarop je direct steun nodig hebt. ademhalingsresets, focustimers en burn-outchecks.",
+        "tools": {
+          "reset": {
+            "title": "2-minuten reset",
+            "description": "Snelle rust. ademhaling en grounding gecombineerd",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Focusblok",
+            "description": "Diepgaand werk in Pomodoro-stijl met een afleidingslogboek",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Burn-outdiagnose",
+            "description": "Meet burn-out op 3 klinische dimensies",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Klinische beoordelingen",
+        "subtitle": "Gevalideerde screenings voor geestelijke gezondheid",
+        "info": "Gestandaardiseerde, klinisch gevalideerde beoordelingen (PHQ-9, GAD-7, CORE-10 en meer) om je geestelijke gezondheid in de loop van de tijd te meten.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depressie",
+            "description": "Gouden standaard screening van 9 items voor de ernst van depressie",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Angst",
+            "description": "Gevalideerde meting van 7 items voor de ernst van angst",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Welzijn",
+            "description": "Index voor positief welzijn. hogere scores = beter",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depressie, angst en stress",
+            "description": "Drie subschalen in één uitgebreide beoordeling",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Psychologische spanning",
+            "description": "BACP-conforme spanningsmeting, veelgebruikt in de Britse therapiepraktijk",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "Snelle meting van 4 items over het resultaat van de sessie (aan het begin)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "Snelle meting van 4 items over de therapeutische werkrelatie (aan het einde)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Beoordelingsgeschiedenis bekijken",
+            "description": "Bekijk eerdere scores en volg je voortgang in de loop van de tijd",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
