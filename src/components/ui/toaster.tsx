@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useToast } from "@/hooks/use-toast";
 import { Toast, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "@/components/ui/toast";
 
@@ -6,6 +7,7 @@ import { Toast, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastVi
 // "function components cannot be given refs" warning.
 export const Toaster = React.forwardRef<HTMLDivElement>((_props, _ref) => {
   const { toasts } = useToast();
+  const { t } = useTranslation('common');
 
   return (
     <ToastProvider duration={3000}>
@@ -17,7 +19,7 @@ export const Toaster = React.forwardRef<HTMLDivElement>((_props, _ref) => {
               {description && <ToastDescription>{description}</ToastDescription>}
             </div>
             {action}
-            <ToastClose aria-label="Close notification" />
+            <ToastClose aria-label={t('aria.closeNotification')} />
           </Toast>
         );
       })}
