@@ -91,7 +91,8 @@
     "assignmentCompleted": "Đã hoàn thành bài tập!",
     "couldNotCompleteAssignment": "Không thể hoàn thành bài tập.",
     "couldNotSubmitRequest": "Không thể gửi yêu cầu.",
-    "genericError": "Lỗi"
+    "genericError": "Lỗi",
+    "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu"
   },
   "actions": {
     "save": "Lưu",
@@ -665,5 +666,22 @@
       "pendingSync_other": "{{count}} check-in đang chờ đồng bộ",
       "syncNow": "Đồng bộ ngay"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Đang không ổn phải không?",
+    "therapistConsoleAriaLabel": "Bảng điều khiển nhà trị liệu",
+    "adminConsoleAriaLabel": "Bảng điều khiển quản trị",
+    "openMenuAriaLabel": "Mở menu",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất"
+  },
+  "installPrompt": {
+    "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
+    "iosInstructions": "Nhấn <1>Chia sẻ</1> rồi chọn <2>\"Thêm vào Màn hình chính\"</2> để truy cập nhanh, kể cả khi không có mạng.",
+    "androidInstruction": "Cài đặt ứng dụng trên thiết bị của bạn để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "floatingTitle": "Thêm Theralink vào điện thoại của bạn",
+    "floatingDescription": "Cài đặt ứng dụng lên màn hình chính để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "install": "Cài đặt",
+    "notNow": "Để sau"
   }
 }

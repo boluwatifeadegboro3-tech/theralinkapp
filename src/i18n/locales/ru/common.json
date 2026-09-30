@@ -91,7 +91,8 @@
     "assignmentCompleted": "Задание выполнено!",
     "couldNotCompleteAssignment": "Не удалось отметить задание выполненным.",
     "couldNotSubmitRequest": "Не удалось отправить запрос.",
-    "genericError": "Ошибка"
+    "genericError": "Ошибка",
+    "toggleDetailsAriaLabel": "Переключить сведения о терапевте"
   },
   "actions": {
     "save": "Сохранить",
@@ -665,5 +666,22 @@
       "pendingSync_other": "{{count}} отметок ожидает синхронизации",
       "syncNow": "Синхронизировать сейчас"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Сейчас не всё в порядке?",
+    "therapistConsoleAriaLabel": "Консоль терапевта",
+    "adminConsoleAriaLabel": "Консоль администратора",
+    "openMenuAriaLabel": "Открыть меню",
+    "settings": "Настройки",
+    "signOut": "Выйти"
+  },
+  "installPrompt": {
+    "inlineTitle": "Установите приложение на телефон",
+    "iosInstructions": "Нажмите <1>Поделиться</1>, затем <2>«На экран «Домой»»</2> для быстрого доступа, даже офлайн.",
+    "androidInstruction": "Установите приложение на устройство для быстрого доступа. Работает и офлайн.",
+    "floatingTitle": "Добавьте Theralink на телефон",
+    "floatingDescription": "Установите приложение на главный экран для быстрого доступа. Работает и офлайн.",
+    "install": "Установить",
+    "notNow": "Не сейчас"
   }
 }

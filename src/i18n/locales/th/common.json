@@ -91,7 +91,8 @@
     "assignmentCompleted": "ทำงานที่มอบหมายเสร็จสมบูรณ์แล้ว!",
     "couldNotCompleteAssignment": "ทำงานที่มอบหมายให้เสร็จสมบูรณ์ไม่สำเร็จ",
     "couldNotSubmitRequest": "ส่งคำขอไม่สำเร็จ",
-    "genericError": "เกิดข้อผิดพลาด"
+    "genericError": "เกิดข้อผิดพลาด",
+    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด"
   },
   "actions": {
     "save": "บันทึก",
@@ -665,5 +666,22 @@
       "pendingSync_other": "มีการเช็กอิน {{count}} รายการรอการซิงค์",
       "syncNow": "ซิงค์ตอนนี้"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "ตอนนี้รู้สึกไม่โอเคใช่ไหม?",
+    "therapistConsoleAriaLabel": "คอนโซลนักบำบัด",
+    "adminConsoleAriaLabel": "คอนโซลผู้ดูแลระบบ",
+    "openMenuAriaLabel": "เปิดเมนู",
+    "settings": "การตั้งค่า",
+    "signOut": "ออกจากระบบ"
+  },
+  "installPrompt": {
+    "inlineTitle": "ติดตั้งแอปบนโทรศัพท์ของคุณ",
+    "iosInstructions": "แตะ <1>แชร์</1> จากนั้นแตะ <2>\"เพิ่มไปยังหน้าจอโฮม\"</2> เพื่อเข้าถึงได้รวดเร็ว แม้ในโหมดออฟไลน์",
+    "androidInstruction": "ติดตั้งแอปบนอุปกรณ์ของคุณเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "floatingTitle": "เพิ่ม Theralink ลงในโทรศัพท์ของคุณ",
+    "floatingDescription": "ติดตั้งแอปบนหน้าจอโฮมเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "install": "ติดตั้ง",
+    "notNow": "ไว้ทีหลัง"
   }
 }

@@ -91,7 +91,8 @@
     "assignmentCompleted": "Zadanie ukończone!",
     "couldNotCompleteAssignment": "Nie udało się zakończyć zadania.",
     "couldNotSubmitRequest": "Nie udało się wysłać prośby.",
-    "genericError": "Błąd"
+    "genericError": "Błąd",
+    "toggleDetailsAriaLabel": "Przełącz szczegóły terapeuty"
   },
   "actions": {
     "save": "Zapisz",
@@ -665,5 +666,22 @@
       "pendingSync_other": "{{count}} check-inów czeka na synchronizację",
       "syncNow": "Synchronizuj teraz"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Nie czujesz się dobrze teraz?",
+    "therapistConsoleAriaLabel": "Panel terapeuty",
+    "adminConsoleAriaLabel": "Panel administratora",
+    "openMenuAriaLabel": "Otwórz menu",
+    "settings": "Ustawienia",
+    "signOut": "Wyloguj się"
+  },
+  "installPrompt": {
+    "inlineTitle": "Zainstaluj aplikację na telefonie",
+    "iosInstructions": "Stuknij <1>Udostępnij</1>, a następnie <2>„Dodaj do ekranu głównego”</2>, aby mieć szybki dostęp, nawet offline.",
+    "androidInstruction": "Zainstaluj aplikację na swoim urządzeniu, aby mieć szybki dostęp. Działa też offline.",
+    "floatingTitle": "Dodaj Theralink do telefonu",
+    "floatingDescription": "Zainstaluj aplikację na ekranie głównym, aby mieć szybki dostęp. Działa też offline.",
+    "install": "Zainstaluj",
+    "notNow": "Nie teraz"
   }
 }

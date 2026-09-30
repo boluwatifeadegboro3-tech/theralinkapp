@@ -91,7 +91,8 @@
     "assignmentCompleted": "Tugas selesai!",
     "couldNotCompleteAssignment": "Tidak dapat menyelesaikan tugas.",
     "couldNotSubmitRequest": "Tidak dapat mengirimkan permintaan.",
-    "genericError": "Kesalahan"
+    "genericError": "Kesalahan",
+    "toggleDetailsAriaLabel": "Tampilkan/sembunyikan detail terapis"
   },
   "actions": {
     "save": "Simpan",
@@ -665,5 +666,22 @@
       "pendingSync_other": "{{count}} check-in menunggu untuk disinkronkan",
       "syncNow": "Sinkronkan sekarang"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Sedang tidak baik-baik saja?",
+    "therapistConsoleAriaLabel": "Konsol terapis",
+    "adminConsoleAriaLabel": "Konsol admin",
+    "openMenuAriaLabel": "Buka menu",
+    "settings": "Pengaturan",
+    "signOut": "Keluar"
+  },
+  "installPrompt": {
+    "inlineTitle": "Pasang aplikasi di ponsel Anda",
+    "iosInstructions": "Ketuk <1>Bagikan</1> lalu <2>\"Tambahkan ke Layar Utama\"</2> untuk akses cepat, bahkan saat offline.",
+    "androidInstruction": "Pasang aplikasi di perangkat Anda untuk akses cepat. Juga berfungsi saat offline.",
+    "floatingTitle": "Tambahkan Theralink ke ponsel Anda",
+    "floatingDescription": "Pasang aplikasi di layar utama Anda untuk akses cepat. Juga berfungsi saat offline.",
+    "install": "Pasang",
+    "notNow": "Nanti saja"
   }
 }

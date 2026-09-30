@@ -580,7 +580,12 @@
       "past": "เซสชันที่ผ่านมา",
       "markComplete": "ทำเครื่องหมายว่าเสร็จสิ้น",
       "completeAndNotes": "เสร็จสิ้นและเพิ่มบันทึก"
-    }
+    },
+    "sessionPrep": "เตรียมเซสชัน",
+    "videoCall": "วิดีโอคอล",
+    "joinVideoRoom": "เข้าร่วมห้องวิดีโอ",
+    "availableTenMinBefore": "ใช้งานได้ 10 นาทีก่อนเซสชันที่นัดหมาย",
+    "showMoreOptionsAriaLabel": "แสดงตัวเลือกพื้นที่ทำงานเพิ่มเติม"
   },
   "availability": {
     "title": "เวลาว่างรายสัปดาห์",

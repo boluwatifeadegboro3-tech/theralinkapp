@@ -402,7 +402,12 @@
       "past": "Poprzednie sesje",
       "markComplete": "Oznacz jako ukończone",
       "completeAndNotes": "Zakończ i dodaj notatki"
-    }
+    },
+    "sessionPrep": "Przygotowanie do sesji",
+    "videoCall": "Rozmowa wideo",
+    "joinVideoRoom": "Dołącz do pokoju wideo",
+    "availableTenMinBefore": "Dostępne 10 minut przed zaplanowaną sesją",
+    "showMoreOptionsAriaLabel": "Pokaż więcej opcji przestrzeni roboczej"
   },
   "availability": {
     "title": "Dostępność tygodniowa",
