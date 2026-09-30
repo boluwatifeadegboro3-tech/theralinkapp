@@ -10,22 +10,22 @@
     "description": "आज आप कैसा महसूस कर रहे हैं?",
     "button": "अभी चेक-इन करें",
     "buttonAgain": "अभी चेक-इन करें",
-    "complete": "Complete Check-in",
+    "complete": "चेक-इन पूरा करें",
     "saving": "Saving...",
-    "moodQuestion": "How is your mood?",
-    "stressQuestion": "How stressed are you?",
-    "feelingsQuestion": "What feelings are present?",
+    "moodQuestion": "आपका मूड कैसा है?",
+    "stressQuestion": "आप कितने तनावग्रस्त हैं?",
+    "feelingsQuestion": "कौन सी भावनाएं मौजूद हैं?",
     "feelingsOptional": "(optional)",
-    "reflectionPlaceholder": "Take a moment to reflect...",
-    "characters": "{{current}}/{{max}} characters",
-    "privacyNotice": "Please do not include names, addresses, or identifying details.",
-    "alreadyCheckedIn": "You've already checked in today",
+    "reflectionPlaceholder": "चिंतन करने के लिए एक पल लें...",
+    "characters": "{{current}}/{{max}} अक्षर",
+    "privacyNotice": "कृपया नाम, पते, या पहचान संबंधी विवरण शामिल न करें।",
+    "alreadyCheckedIn": "आपने आज पहले ही चेक-इन कर लिया है",
     "alreadyCheckedInDesc": "Great job taking time for yourself! Come back tomorrow for your next check-in.",
     "nextCheckIn": "Next check-in available in {{time}}",
-    "checkInComplete": "Check-in Complete!",
-    "checkInCompleteDesc": "Great job taking time to reflect today. Consistency builds self-awareness.",
-    "toastComplete": "Check-in complete",
-    "toastCompleteDesc": "Great job taking time to reflect today."
+    "checkInComplete": "चेक-इन पूरा हुआ!",
+    "checkInCompleteDesc": "आज चिंतन के लिए समय निकालने के लिए बहुत बढ़िया। निरंतरता आत्म-जागरूकता बनाती है।",
+    "toastComplete": "चेक-इन पूरा हुआ",
+    "toastCompleteDesc": "आज चिंतन के लिए समय निकालने के लिए बहुत बढ़िया।"
   },
   "suggestions": {
     "title": "आपकी भावनाओं के आधार पर",
@@ -33,45 +33,45 @@
       "title": "थेरा से बात करें",
       "description": "कभी-कभी किसी ऐसे व्यक्ति के साथ साझा करना मदद करता है जो बिना निर्णय के सुनता है।",
       "action": "बातचीत शुरू करें",
-      "whyHelps": "Expressing emotions reduces their intensity."
+      "whyHelps": "भावनाओं को व्यक्त करने से उनकी तीव्रता कम होती है।"
     },
     "exploreTracks": "गाइडेड ट्रैक्स एक्सप्लोर करें",
     "continueDashboard": "डैशबोर्ड पर जारी रखें",
     "breathing": {
-      "title": "Quick Breathing Exercise",
-      "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
-      "whyHelps": "Slow breathing activates your parasympathetic nervous system.",
-      "action": "Try Now"
+      "title": "त्वरित श्वास अभ्यास",
+      "description": "आपका तनाव बढ़ा हुआ है। एक 60-सेकंड की सांस रीसेट आपकी शांति प्रतिक्रिया को सक्रिय करने में मदद कर सकती है।",
+      "whyHelps": "धीमी सांस लेना आपके पैरासिम्पेथेटिक तंत्रिका तंत्र को सक्रिय करता है।",
+      "action": "अभी आज़माएं"
     },
     "bodyScan": {
-      "title": "Gentle Body Scan",
-      "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
-      "whyHelps": "Body awareness interrupts rumination loops.",
-      "action": "Start Scan"
+      "title": "सौम्य बॉडी स्कैन",
+      "description": "जब मूड कम हो, तो अपने शरीर से दोबारा जुड़ना मदद कर सकता है। इसमें 2 मिनट से भी कम समय लगता है।",
+      "whyHelps": "शारीरिक जागरूकता रुमिनेशन चक्र को बाधित करती है।",
+      "action": "स्कैन शुरू करें"
     },
     "grounding": {
-      "title": "5-4-3-2-1 Grounding",
-      "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
-      "whyHelps": "Engaging your senses pulls focus away from worry.",
-      "action": "Ground Yourself"
+      "title": "5-4-3-2-1 ग्राउंडिंग",
+      "description": "आपका मन व्यस्त लग रहा है। यह संवेदी अभ्यास चिंताजनक विचार पैटर्न को बाधित करता है।",
+      "whyHelps": "अपनी इंद्रियों को शामिल करने से ध्यान चिंता से हट जाता है।",
+      "action": "खुद को ग्राउंड करें"
     },
     "thoughtReset": {
-      "title": "Thought Reset",
-      "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
-      "whyHelps": "Creating space between thoughts reduces overwhelm.",
+      "title": "विचार रीसेट",
+      "description": "जब विचार बिगड़ने लगें, तो एक संरचित श्वास अभ्यास मानसिक स्थान बनाने में मदद कर सकता है।",
+      "whyHelps": "विचारों के बीच जगह बनाने से अभिभूत होने का एहसास कम होता है।",
       "action": "Reset"
     },
     "peerCircle": {
-      "title": "Connect with Others",
-      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
-      "whyHelps": "Social connection is a powerful buffer against loneliness.",
-      "action": "View Circles"
+      "title": "दूसरों से जुड़ें",
+      "description": "आपको इससे अकेले गुजरने की जरूरत नहीं है। समझने वाले अन्य लोगों के साथ एक संचालित समूह में शामिल हों।",
+      "whyHelps": "सामाजिक जुड़ाव अकेलेपन के खिलाफ एक शक्तिशाली सुरक्षा है।",
+      "action": "सर्कल देखें"
     },
     "guidedTrack": {
-      "title": "Start a Guided Track",
-      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
-      "whyHelps": "Consistent practice builds emotional resilience over time.",
-      "action": "Browse Tracks"
+      "title": "एक निर्देशित ट्रैक शुरू करें",
+      "description": "अपनी गति से संरचित, विशेषज्ञ-डिज़ाइन किए गए मॉड्यूल के साथ स्थायी कौशल बनाएं।",
+      "whyHelps": "निरंतर अभ्यास समय के साथ भावनात्मक लचीलापन बनाता है।",
+      "action": "ट्रैक्स ब्राउज़ करें"
     }
   },
   "todaysPractice": {
@@ -219,30 +219,30 @@
   "feedback.thankYou": "धन्यवाद!",
   "continueTrack": {
     "info": "Pick up where you left off in your current learning track.",
-    "title": "Continue Your Journey",
-    "progress": "{{percent}}% complete",
-    "nextModule": "Next: {{title}}",
+    "title": "अपनी यात्रा जारी रखें",
+    "progress": "{{percent}}% पूर्ण",
+    "nextModule": "अगला: {{title}}",
     "button": "Continue"
   },
   "featureInfo": {
-    "checkIn": "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience.",
-    "thera": "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it.",
-    "tracks": "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace.",
-    "circles": "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space.",
+    "checkIn": "अपनी भावनाओं को लॉग करने के लिए 30 सेकंड लें। यह समय के साथ पैटर्न ट्रैक करने और आपके अनुभव को व्यक्तिगत बनाने में मदद करता है।",
+    "thera": "कभी भी अपने AI साथी से बात करें। थेरा बिना किसी निर्णय के सुनती है और जब आपको जरूरत हो तो सौम्य मार्गदर्शन देती है।",
+    "tracks": "मानसिक स्वास्थ्य विशेषज्ञों द्वारा डिज़ाइन किए गए संरचित लर्निंग पथ। चिंता, बर्नआउट, या रिश्तों जैसे विषयों पर अपनी गति से काम करें।",
+    "circles": "समान चुनौतियों का सामना कर रहे अन्य लोगों के साथ संचालित समूह सत्रों में शामिल हों। एक सुरक्षित स्थान में अनुभव साझा करें और एक-दूसरे से सीखें।",
     "assessments": "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time.",
-    "skillPractice": "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit.",
+    "skillPractice": "सांस लेने की तकनीक और ग्राउंडिंग जैसे छोटे अभ्यास। अभ्यास आपकी मानसिक स्वास्थ्य टूलकिट बनाता है।",
     "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
-    "dailyQuote": "Personalized motivational content based on what you're working through.",
-    "favorites": "Quick access to skills, modules, or tools you've marked as favorites.",
-    "upcomingSession": "Your next scheduled peer circle session. Join live for group support.",
-    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
-    "continueTrack": "Pick up where you left off in your current learning track.",
-    "referral": "Share your referral code with friends. Both of you get free premium days.",
-    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "dailyQuote": "आप जिससे गुजर रहे हैं उसके आधार पर व्यक्तिगत प्रेरक सामग्री।",
+    "favorites": "आपके द्वारा पसंदीदा के रूप में चिह्नित कौशल, मॉड्यूल, या टूल तक त्वरित पहुंच।",
+    "upcomingSession": "आपका अगला निर्धारित पीयर सर्कल सत्र। समूह सहायता के लिए लाइव जुड़ें।",
+    "weeklyProgress": "आपके सप्ताह का एक स्नैपशॉट: मूड औसत, तनाव स्तर, और पिछले सप्ताह की तुलना में पूर्ण किए गए मॉड्यूल।",
+    "continueTrack": "अपने वर्तमान लर्निंग ट्रैक में जहां आपने छोड़ा था वहीं से शुरू करें।",
+    "referral": "अपने दोस्तों के साथ अपना रेफरल कोड साझा करें। आप दोनों को मुफ्त प्रीमियम दिन मिलते हैं।",
+    "therapistConnection": "अपनी सेल्फ-हेल्प यात्रा के साथ-साथ पेशेवर मार्गदर्शन के लिए एक लाइसेंस प्राप्त थेरेपिस्ट से जुड़ें।",
     "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
-    "therapistChat": "Send secure messages to your connected therapist.",
-    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "therapistChat": "अपने जुड़े हुए थेरेपिस्ट को सुरक्षित संदेश भेजें।",
+    "spiral": "तत्काल संकट सहायता टूल। 7 मिनट से कम समय में सांस लेने, विचारों को नियंत्रित करने और ग्राउंडिंग के माध्यम से आपका मार्गदर्शन करता है।",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
   },
   "status": {
@@ -250,34 +250,34 @@
     "notCheckedIn": "Start your day with a quick check-in."
   },
   "riskWarning": {
-    "title": "We Care About You",
-    "message": "Based on your recent responses, we want to make sure you have support. Please check our resources or talk to someone you trust."
+    "title": "हम आपकी परवाह करते हैं",
+    "message": "आपकी हाल की प्रतिक्रियाओं के आधार पर, हम सुनिश्चित करना चाहते हैं कि आपके पास सहायता है। कृपया हमारे संसाधन देखें या किसी भरोसेमंद व्यक्ति से बात करें।"
   },
   "prompts": {
-    "morning": "How are you feeling as you start your day?",
-    "evening": "How was your day overall?",
-    "default": "How are you feeling right now?",
-    "sunday": "What's one thing you'd like to let go of before the new week?",
-    "monday": "What's one small thing you'd like to accomplish this week?",
-    "tuesday": "What's been on your mind lately?",
-    "wednesday": "What's something that brought you a moment of peace recently?",
-    "thursday": "How are you feeling about the week so far?",
-    "friday": "What's one thing you're looking forward to?",
-    "saturday": "How did you take care of yourself this week?"
+    "morning": "जैसे ही आप अपना दिन शुरू करते हैं, आप कैसा महसूस कर रहे हैं?",
+    "evening": "आज आपका दिन कुल मिलाकर कैसा रहा?",
+    "default": "अभी आप कैसा महसूस कर रहे हैं?",
+    "sunday": "नए सप्ताह से पहले आप किस एक चीज़ को छोड़ना चाहेंगे?",
+    "monday": "इस सप्ताह आप कौन सी एक छोटी चीज़ हासिल करना चाहेंगे?",
+    "tuesday": "हाल ही में आपके मन में क्या चल रहा है?",
+    "wednesday": "हाल ही में किस चीज़ ने आपको शांति का एक पल दिया?",
+    "thursday": "अब तक सप्ताह को लेकर आप कैसा महसूस कर रहे हैं?",
+    "friday": "आप किस एक चीज़ का इंतजार कर रहे हैं?",
+    "saturday": "इस सप्ताह आपने अपना ख्याल कैसे रखा?"
   },
   "mood": {
-    "veryLow": "Very low",
+    "veryLow": "बहुत कम",
     "low": "Low",
     "neutral": "Neutral",
     "good": "Good",
     "great": "Great"
   },
   "stress": {
-    "veryCalm": "Very calm",
+    "veryCalm": "बहुत शांत",
     "calm": "Calm",
     "neutral": "Neutral",
     "stressed": "Stressed",
-    "veryStressed": "Very stressed"
+    "veryStressed": "बहुत तनावग्रस्त"
   },
   "feelings": {
     "anxious": "Anxious",
@@ -292,132 +292,132 @@
     "focused": "Focused"
   },
   "quickActions": {
-    "title": "What do you need right now?",
-    "anxious": "I'm anxious",
-    "anxiousDesc": "Grounding & calming",
-    "stressed": "I'm stressed",
-    "stressedDesc": "Breathing reset",
-    "sad": "I'm sad",
-    "sadDesc": "Talk to Thera",
-    "spiraling": "I'm spiraling",
-    "spiralingDesc": "Immediate support",
-    "exploreAll": "Explore all features",
-    "dismiss": "I'm okay"
+    "title": "अभी आपको क्या चाहिए?",
+    "anxious": "मैं चिंतित हूं",
+    "anxiousDesc": "ग्राउंडिंग और शांति",
+    "stressed": "मैं तनावग्रस्त हूं",
+    "stressedDesc": "सांस रीसेट",
+    "sad": "मैं उदास हूं",
+    "sadDesc": "थेरा से बात करें",
+    "spiraling": "मैं बिगड़ रहा हूं",
+    "spiralingDesc": "तत्काल सहायता",
+    "exploreAll": "सभी फीचर्स एक्सप्लोर करें",
+    "dismiss": "मैं ठीक हूं"
   },
   "walkthrough": {
     "step1Title": "Start with a Check-In",
-    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
-    "step2Title": "Get Support Anytime",
-    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
-    "step3Title": "Go Deeper with Tracks",
-    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
+    "step1Desc": "अपनी भावनाओं को लॉग करने के लिए 30 सेकंड लें। यह पैटर्न ट्रैक करने और आपके अनुभव को व्यक्तिगत बनाने में मदद करता है।",
+    "step2Title": "कभी भी सहायता प्राप्त करें",
+    "step2Desc": "तत्काल मार्गदर्शन के लिए थेरा से चैट करें, या जब आपको त्वरित रीसेट की जरूरत हो तो लाइब्रेरी से एक कौशल आज़माएं।",
+    "step3Title": "ट्रैक्स के साथ गहराई में जाएं",
+    "step3Desc": "स्थायी कौशल बनाने के लिए एक निर्देशित ट्रैक शुरू करें। प्रत्येक ट्रैक में छोटे, विशेषज्ञ-डिज़ाइन किए गए मॉड्यूल हैं जिन्हें आप अपनी गति से कर सकते हैं।",
     "next": "Next",
-    "getStarted": "Get Started"
+    "getStarted": "शुरू करें"
   },
   "supportModal": {
-    "title": "We noticed you're going through a tough time",
-    "description": "High stress and low mood are signals worth paying attention to. Here are some ways we can help:",
-    "talkToThera": "Talk to Thera",
-    "talkToTheraDesc": "Share what you're feeling with someone who listens without judgment",
-    "exploreTracks": "Explore Guided Tracks",
-    "exploreTracksDesc": "Learn practical skills for managing stress and mood",
-    "talkToSomeone": "Talk to Someone, Get Help",
-    "talkToSomeoneDesc": "Connect with crisis support if you need it",
-    "continueDashboard": "Continue to Dashboard"
+    "title": "हमने देखा कि आप एक कठिन समय से गुजर रहे हैं",
+    "description": "उच्च तनाव और कम मूड ध्यान देने योग्य संकेत हैं। यहां कुछ तरीके हैं जिनसे हम मदद कर सकते हैं:",
+    "talkToThera": "थेरा से बात करें",
+    "talkToTheraDesc": "जो आप महसूस कर रहे हैं उसे किसी ऐसे व्यक्ति के साथ साझा करें जो बिना निर्णय के सुनता है",
+    "exploreTracks": "निर्देशित ट्रैक्स एक्सप्लोर करें",
+    "exploreTracksDesc": "तनाव और मूड को संभालने के लिए व्यावहारिक कौशल सीखें",
+    "talkToSomeone": "किसी से बात करें, मदद पाएं",
+    "talkToSomeoneDesc": "यदि आपको जरूरत हो तो संकट सहायता से जुड़ें",
+    "continueDashboard": "डैशबोर्ड पर जारी रखें"
   },
   "crisisModal": {
-    "title": "We're Here for You",
-    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
-    "recommendation": "We encourage you to reach out to someone who can help right now:",
-    "crisisResources": "Crisis Resources",
-    "close": "I understand"
+    "title": "हम आपके लिए यहां हैं",
+    "description": "हमने देखा कि आपने जो कुछ साझा किया वह वाकई कठिन लगता है। आपकी सुरक्षा सबसे महत्वपूर्ण है।",
+    "recommendation": "हम आपको प्रोत्साहित करते हैं कि आप अभी किसी ऐसे व्यक्ति से संपर्क करें जो मदद कर सके:",
+    "crisisResources": "संकट संसाधन",
+    "close": "मैं समझता हूं"
   },
   "aiSupport": {
-    "title": "Chat with Thera",
-    "description": "Get personalized guidance anytime",
-    "button": "Chat Now"
+    "title": "थेरा से चैट करें",
+    "description": "कभी भी व्यक्तिगत मार्गदर्शन प्राप्त करें",
+    "button": "अभी चैट करें"
   },
   "weeklyProgress": {
-    "title": "Weekly Progress",
+    "title": "साप्ताहिक प्रगति",
     "checkIns": "Check-ins",
     "modules": "Modules",
     "skills": "Skills"
   },
   "trends": {
-    "title": "Your Trends",
+    "title": "आपके रुझान",
     "mood": "Mood",
     "stress": "Stress",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
-    "title": "Guided Tracks",
-    "viewAll": "View All",
-    "recommended": "Recommended for you"
+    "title": "निर्देशित ट्रैक्स",
+    "viewAll": "सभी देखें",
+    "recommended": "आपके लिए अनुशंसित"
   },
   "circles": {
-    "title": "Peer Circles",
-    "description": "Connect with supportive communities",
-    "viewAll": "View Circles"
+    "title": "पीयर सर्कल",
+    "description": "सहायक समुदायों से जुड़ें",
+    "viewAll": "सर्कल देखें"
   },
   "achievements": {
-    "title": "Your Achievements",
-    "viewAll": "View All"
+    "title": "आपकी उपलब्धियां",
+    "viewAll": "सभी देखें"
   },
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
-  "moodGoal.raiseGoal": "Raise it to {{value}}",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.hitDescription": "इस सप्ताह आपका औसत <strong>{{avgMood}}</strong> था। यह आपके {{goalTarget}} के लक्ष्य के बराबर या उससे अधिक है।",
+  "moodGoal.raiseGoal": "इसे {{value}} तक बढ़ाएं",
+  "moodGoal.progressSubtitle": "और यह ठीक है। हर सप्ताह अलग होता है।",
+  "moodGoal.averaged": "आपका औसत <strong>{{avgMood}}</strong> रहा",
+  "moodGoal.awayFromTarget": ", आपके {{goalTarget}} के लक्ष्य से बस <strong>{{gap}}</strong> दूर",
   "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
-  "moodGoal.startBreaths": "Start 3 breaths",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.startBreaths": "3 सांसें शुरू करें",
+  "moodGoal.breathOf": "सांस {{current}} / {{total}}",
+  "moodGoal.whatFeltHard": "इस सप्ताह क्या कठिन लगा?",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "moodGoal.removeGoal": "Remove goal for now",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "moodGoal.noJudgment": "कोई निर्णय नहीं। बस ध्यान दें...",
+  "moodGoal.whatHelped": "कौन सी एक छोटी चीज़ ने मदद की?",
+  "moodGoal.smallestThing": "सबसे छोटी चीज़ भी मायने रखती है...",
+  "moodGoal.adjustTo": "{{value}} पर समायोजित करें",
+  "moodGoal.removeGoal": "अभी के लिए लक्ष्य हटाएं",
+  "reflection.description": "अपने दिन पर चिंतन करने के लिए एक पल लें। आपके मन में क्या है?",
   "reflection.loading": "Loading...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.chatThera": "Chat with Thera",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteFriend": "Invite a Friend",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
-  "therapistBanner.openConsole": "Open Therapist Console",
+  "reflection.placeholder": "आप कैसा महसूस कर रहे हैं? आज क्या हुआ? आप किस चीज़ के लिए आभारी हैं?",
+  "reflection.words": "{{count}} शब्द",
+  "reflection.startWriting": "लिखना शुरू करें...",
+  "reflection.saved": "चिंतन सहेजा गया",
+  "reflection.viewAll": "सभी देखें",
+  "reflection.saveFailed": "चिंतन सहेजने में विफल",
+  "promo.premiumDescription": "निर्देशित ट्रैक्स, पीयर सर्कल, AI इनसाइट्स और भी बहुत कुछ एक्सेस करें।",
+  "promo.viewPlans": "प्लान देखें",
+  "promo.chatThera": "थेरा से चैट करें",
+  "promo.theraDescription": "आपका AI सहायता साथी कभी भी सुनने के लिए तैयार है।",
+  "promo.startChat": "चैट शुरू करें",
+  "promo.inviteFriend": "एक दोस्त को आमंत्रित करें",
+  "promo.inviteDescription": "Theralink साझा करें और साथ में मुफ्त प्रीमियम दिन कमाएं।",
+  "promo.shareLink": "लिंक साझा करें",
+  "therapistBanner.description": "क्लाइंट्स को प्रबंधित करें, सत्र तैयार करें, और प्रगति ट्रैक करें। सब कुछ एक ही जगह।",
+  "therapistBanner.openConsole": "थेरेपिस्ट कंसोल खोलें",
   "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.avgMood": "Avg mood",
-  "weekly.avgStress": "Avg stress",
-  "weekly.bestDay": "Best day",
-  "weekly.highestMood": "highest mood",
-  "weekly.vsLastWeek": "vs last week",
-  "insights.premiumFeature": "Premium Feature",
+  "weekly.avgMood": "औसत मूड",
+  "weekly.avgStress": "औसत तनाव",
+  "weekly.bestDay": "सबसे अच्छा दिन",
+  "weekly.highestMood": "उच्चतम मूड",
+  "weekly.vsLastWeek": "पिछले सप्ताह की तुलना में",
+  "insights.premiumFeature": "प्रीमियम फीचर",
   "insights.upgrade": "Upgrade",
-  "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.helpImprove": "Theralink को बेहतर बनाने में हमारी मदद करें",
+  "feedback.bugReport": "🐛 बग रिपोर्ट",
+  "feedback.featureSuggestion": "💡 फीचर सुझाव",
+  "feedback.other": "💬 अन्य",
+  "feedback.yourMessage": "आपका संदेश",
+  "feedback.placeholder": "हमें बताएं कि आपके मन में क्या है...",
   "feedback.submitting": "Submitting...",
-  "feedback.submitFeedback": "Submit Feedback",
-  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.submitFeedback": "फीडबैक सबमिट करें",
+  "feedback.submitted": "आपका फीडबैक सबमिट कर दिया गया है।",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback",
+  "feedback.errorDescription": "फीडबैक सबमिट नहीं किया जा सका।",
+  "feedback.shareFeedback": "अपना फीडबैक साझा करें",
   "todaysFocus": {
     "carrying": {
       "eyebrow": "Theralink में आपका स्वागत है",
@@ -1375,22 +1375,22 @@
       "quickCheckIn": {
         "title": "क्विक चेक-इन",
         "body": "बस कुछ सेकंड: आप कैसा महसूस कर रहे हैं, और वैकल्पिक रूप से आपके मन में क्या चल रहा है। आप अपने खुद के विषय जोड़ सकते हैं। TheraLink में बाकी सब कुछ इन्हीं से सीखता है।",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "चेक-इन खोलें"
       },
       "todaysFocus": {
         "title": "आज का फ़ोकस",
         "body": "आपने जो बताया है उससे बनी एक छोटी सी योजना — आमतौर पर ऐप में कुछ और असल ज़िंदगी में कुछ। चीज़ों को टिक करें; यह आपके दिन, आपके मूड और समय के हिसाब से ढल जाती है।",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "मेरा फोकस दिखाएं"
       },
       "toolkit": {
         "title": "टूलकिट",
         "body": "उनके उद्देश्य के अनुसार समूहबद्ध व्यावहारिक अभ्यास: ग्राउंडिंग, विचारों को चुनौती देना, TIPP, कोल्ड रीसेट, नींद, वरी टाइम, सेल्फ़-कम्पैशन और अधिक। हर एक आपको क़दम-दर-क़दम मार्गदर्शन देता है।",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "टूलकिट खोलें"
       },
       "progress": {
         "title": "प्रोग्रेस",
         "body": "\"क्या मैं बेहतर हो रहा हूं?\" का एक सीधा जवाब, फिर आपकी कहानी: 7, 30 या 90 दिनों में मूड और तनाव, पहले-और-अब की तुलना, रिकवरी का समय, जीत और ट्रैक की प्रगति।",
-        "actionLabel": "See my progress"
+        "actionLabel": "मेरी प्रगति देखें"
       },
       "youreReady": {
         "title": "आप तैयार हैं",
@@ -1413,17 +1413,17 @@
       "clients": {
         "title": "क्लाइंट",
         "body": "सभी जुड़े हुए क्लाइंट एक सूची में, इस आधार पर क्रमबद्ध कि किसे आपकी सबसे ज़्यादा ज़रूरत है। किसी क्लाइंट को खोलें और उनकी टाइमलाइन, चेक-इन, साझा किए गए रिफ्लेक्शन, आकलन, नोट्स और असाइनमेंट देखें।",
-        "actionLabel": "Open my clients"
+        "actionLabel": "मेरे क्लाइंट्स खोलें"
       },
       "requests": {
         "title": "अनुरोध",
         "body": "क्लाइंट के कनेक्शन अनुरोध और सत्र अनुरोध दोनों अनुरोध सेक्शन में आते हैं। स्वीकार करें या अस्वीकार करें; किसी सत्र को स्वीकार करने से वह सीधे आपके शेड्यूल में आ जाता है और क्लाइंट को स्वतः बता दिया जाता है कि यह मंज़ूर है।",
-        "actionLabel": "Open requests"
+        "actionLabel": "अनुरोध खोलें"
       },
       "sessions": {
         "title": "सत्र",
         "body": "आज, आगामी और पिछले सभी एक ही जगह पर। सत्र शेड्यूल करें, TheraLink के भीतर से सुरक्षित वीडियो द्वारा उन्हें चलाएं, और क्लाइंट को स्वतः सूचित करते हुए पुनर्निर्धारित या रद्द करें।",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "मेरे सत्र खोलें"
       },
       "publicProfile": {
         "title": "सार्वजनिक प्रोफ़ाइल",

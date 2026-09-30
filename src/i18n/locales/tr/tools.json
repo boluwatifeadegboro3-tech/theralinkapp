@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "Alışkanlık Takipçisi",
+    "description": "Tutarlı günlük alışkanlıklar oluşturun. Haftalık ilerlemenizi görmek için her günü işaretleyin.",
+    "addPlaceholder": "örn. İlaç alma, 15 dk yürüyüş...",
+    "emptyState": "Takibe başlamak için yukarıya ilk alışkanlığınızı ekleyin",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "Alışkanlık eklendi",
+    "habitRemoved": "Alışkanlık kaldırıldı"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "Mikro Görev Hedefleri",
+    "description": "Bir hedef belirleyin, onu küçük adımlara bölün. Küçük kazanımlar ivme kazandırır.",
+    "goalPlaceholder": "örn. Uyku düzenini iyileştirmek",
+    "taskPlaceholder": "Bir mikro görev ekleyin...",
+    "emptyState": "Başlamak için ilk hedefinizi oluşturun",
+    "goalCompleted": "🎉 Hedef tamamlandı!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "Maruz Kalma Merdiveni",
+    "description": "En az kaygı verenden en çok kaygı verene doğru, korkulan durumlarla kademeli olarak yüzleşin.",
+    "addStep": "Adım Ekle",
+    "placeholder": "Korkulan durumu tanımlayın...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "Başarılı deneme olarak işaretle",
+    "recordAttempt": "Denemeyi kaydet",
+    "emptyState": "Henüz öğe yok. Başlamak için ilk korkunuzu ekleyin.",
+    "overallProgress": "Genel İlerleme",
+    "leastScary": "En az korkutucu",
+    "mostScary": "En çok korkutucu",
+    "howToUse": "Nasıl kullanılır:",
+    "added": "Merdiveninize eklendi",
+    "greatProgress": "Harika ilerleme! 🎉",
+    "everyAttempt": "Her deneme güç katar",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Öğe eklenemedi",
     "toastRecordFailedTitle": "Deneme kaydedilemedi",
     "toastDeleteFailedTitle": "Silme başarısız"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "Düşünce Sorgulayıcı",
+    "description": "BDT tekniklerini kullanarak yararsız düşünce örüntülerini sorgulayın.",
+    "emotionPlaceholder": "Ya da kendi duygunuzu yazın...",
+    "evidenceForPlaceholder": "Bu düşünceyi hangi gerçekler veya deneyimler destekliyor? Dürüst olun...",
+    "evidenceAgainstPlaceholder": "Bu düşünceyle hangi kanıtlar çelişiyor? Şunu düşünün...",
+    "balancedPlaceholder": "Düşüncenin daha dengeli, gerçekçi bir versiyonunu yazın...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "Önceki Sorgulamalar",
+    "guidingQuestions": "Yönlendirici Sorular",
+    "saved": "Düşünce sorgulaması kaydedildi!",
+    "newChallenge": "Yeni Sorgulama",
+    "saveComplete": "Kaydet ve Tamamla",
+    "howItWorks": "Nasıl çalışır",
     "toastSaveFailedTitle": "Kaydetme başarısız"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "İşlenen ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "Enerji Denetimi",
+    "description": "Gün boyunca enerjinizi neyin tükettiğini ve neyin yenilediğini takip edin.",
+    "drains": "Enerji Tüketenler",
+    "gains": "Enerji Kazançları",
+    "customDrainPlaceholder": "Özel tüketici...",
+    "customGainPlaceholder": "Özel kazanç...",
+    "saved": "Enerji denetimi kaydedildi!",
+    "savedDesc": "Örüntülerinizi zaman içinde kontrol edin.",
+    "cognitiveLoad": "Bilişsel Yük",
+    "decisions": "Alınan Kararlar"
   },
   "behavioralActivation": {
     "title": "Davranışsal Aktivasyon Günlüğü",
@@ -405,43 +405,43 @@
     "masteryHint": "Kendini ne kadar başarılı hissediyorsun?"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "Odak Bloğu Planlayıcısı",
+    "description": "Dikkati yönetmek için yerleşik molalarla odak seanslarını yapılandırın.",
+    "completedPlaceholder": "Tamamladığınız şeyi tanımlayın…",
+    "distractionPlaceholder": "Dikkatinizi dağıtan şey nedir?",
+    "start": "Odaklanmayı Başlat",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "Odak Süresi",
+    "breakTime": "Mola Süresi",
     "distractions": "Distractions",
     "toastSavedTitle": "Odaklanma bloğu kaydedildi",
     "toastSaveFailedTitle": "Kaydedilemedi"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "Geviş Getirme Zamanlayıcısı",
+    "description": "Endişe için bir zaman sınırı belirleyin, ardından bırakmayı pratik edin.",
+    "timesUp": "Süre doldu!",
+    "timesUpDesc": "Size ayrılan endişe süresi sona erdi.",
+    "addTopic": "Bir konu ekle",
+    "addTopicDesc": "Bu süre boyunca ne hakkında düşünmek istiyorsunuz?",
+    "sessionSaved": "Seans kaydedildi!",
+    "sessionSavedDesc": "Daha sağlıklı düşünce örüntüleri oluşturuyorsunuz.",
+    "insightPlaceholder": "Herhangi bir içgörü edindiniz mi? Bu endişe üzerinde harekete geçilebilir mi?",
+    "thoughtPlaceholder": "Aklınızdakileri yazın..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "Kaygı Ağacı",
+    "description": "Kaygılarınızı etkili bir şekilde işlemenize yardımcı olacak bir karar ağacı.",
+    "worryPlaceholder": "Şu konuda endişeliyim...",
+    "actionableMessage": "Bir plan yaptınız. Şimdi o ilk küçük adımı atın.",
+    "releaseMessage": "Kontrol edemediğiniz şeyi bırakmayı seçtiniz. Bu güç ister.",
+    "isActionable": "Bu, harekete geçilebilir bir şey mi?",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "Bu konuda ne yapabilirsiniz?",
+    "startOver": "Yeniden Başla",
     "identifyHeading": "Aklında ne var?",
     "identifySubheading": "Zihinsel alanını kaplayan endişeyi yaz",
     "continueBtn": "Devam et",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "Bilişsel Çarpıtmalar Rehberi",
+    "description": "Yaygın düşünce tuzaklarını tanımayı öğrenin.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "Ya hep ya hiç düşüncesi",
+        "example": "\"Mükemmel değilsem tam bir başarısızım.\"",
+        "fix": "Orta zemini arayın. Çoğu şey bir spektrum üzerinde var olur."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"İşte bir hata yaptım. Kesinlikle kovulacağım.\"",
+        "fix": "Sorun: \"En olası sonuç ne?\" En kötüsü değil."
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "Zihin okuma",
+        "example": "\"Sıkıcı ve tuhaf olduğumu düşünüyorlar.\"",
+        "fix": "Zihin okuyamazsınız. Kanıtları kontrol edin."
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "Falcılık",
+        "example": "\"Bu kesinlikle kötü gidecek.\"",
+        "fix": "Tahminler gerçek değildir. Benzer durumlarda daha önce ne oldu?"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "Duygusal akıl yürütme",
+        "example": "\"Kaygılıyım, o yüzden tehlikeli bir şey olmalı.\"",
+        "fix": "Duygular gerçek değildir. Kaygı gerçek bir tehlike olmadan da tetiklenebilir."
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "\"Yapmalıyım\" ifadeleri",
+        "example": "\"Şimdiye kadar bunu atlatmış olmalıydım.\"",
+        "fix": "\"Yapmalıyım\"ı \"yapmak isterim\" ile değiştirin. Daha nazik ve daha gerçekçidir."
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"Ne kadar da aptalım.\"",
+        "fix": "Kişiyi değil, davranışı tanımlayın: \"Bir hata yaptım.\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "Olumluyu göz ardı etme",
+        "example": "\"O iltifat sayılmaz. Sadece kibarlık ediyorlardı.\"",
+        "fix": "Bir arkadaşınızın başarısını da aynı şekilde göz ardı eder miydiniz?"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"Arkadaşım randevuyu iptal etti. Benim yüzümden olmalı.\"",
+        "fix": "Sadece kendini suçlamak yerine tüm olası açıklamaları düşünün."
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "İletişim Şablonları",
+    "description": "Zor konuşmalar için kullanıma hazır metinler.",
+    "customizePlaceholder": "Metninizi özelleştirin...",
+    "copied": "Panoya kopyalandı!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "Nazikçe Hayır Demek",
+        "script": "Beni düşündüğünüz için teşekkür ederim. Şu anda [talep] yapamıyorum. Anlayışınız için minnettarım."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "Yardım İstemek",
+        "script": "[Durum] konusunda zorlanıyorum ve gerçekten desteğe ihtiyacım var. [Belirli talep] konusunda bana yardımcı olabilir misiniz? Benim için çok şey ifade eder."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "Yapıcı Geri Bildirim Vermek",
+        "script": "[Belirli davranışı] fark ettim ve bakış açımı paylaşmak istedim. Sanırım [gözlem/etki]. Bu konuda ne düşünüyorsunuz? Sizin bakış açınızı duymaya açığım."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "İçtenlikle Özür Dilemek",
+        "script": "[Belirli eylem] için özür dilemek istiyorum. Bunun sizi nasıl etkilediğini görebiliyorum ve kendi payıma düşen sorumluluğu alıyorum. [Belirli değişikliğe] kendimi adamış durumdayım. İlerlemek için nasıl konuşabiliriz?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "Zor Bir Konuşma Başlatmak",
+        "script": "Gündeme getirmek istediğim bir şey var. Daha fazla [ihtiyaca] ihtiyacım olduğu için [duygu] hissediyorum. [Belirli talebe] açık olur musunuz?"
       }
     },
     "toastCopiedTitle": "Kopyalandı!",
     "toastCopiedDescription": "Senaryo panoya kopyalandı."
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "Kriz Başa Çıkma Planı",
+    "description": "Zor anlar için kişiselleştirilmiş bir güvenlik planı oluşturun.",
+    "warningSigns": "Uyarı İşaretleri",
+    "copingStrategies": "Başa Çıkma Stratejileri",
+    "trustedContacts": "Güvenilir Kişiler",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "Güvenli Ortam",
+    "reasonsToLive": "Yaşama Nedenleri",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "İsim / Hizmet",
+    "safeEnvironmentPlaceholder": "Ortamınızı daha güvenli hale getirmek için atabileceğiniz adımlar...",
+    "reasonsPlaceholder": "Sizin için en önemli olan şey. insanlar, hedefler, değerler...",
+    "saved": "Plan kaydedildi!",
+    "savedDesc": "Kriz başa çıkma planınız güncellendi.",
     "introText": "Stanley-Brown modeline dayanan yapılandırılmış bir güvenlik planı. Bunu terapistinle veya kendi başına tamamla.",
     "supportContactsTitle": "5. Yardım için ulaşabileceğim kişiler",
     "supportContactsSubtitle": "Desteğe ihtiyacın olduğunda ulaşabileceğin kişiler",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "İç Eleştirmen Çevirmeni",
+    "description": "Sert iç konuşmayı şefkatli bir dile dönüştürün.",
+    "criticPlaceholder": "Kendinize söylediğiniz sert şeyi yazın...",
+    "compassionatePlaceholder": "Nezaket ve anlayışla yeniden yazın...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "Bu durumda bir arkadaşınıza ne söylerdiniz?",
+      "Bu eleştirinin ardındaki korku veya ihtiyaç nedir?",
+      "Bağlam ekleyebilir veya zorluğu kabul edebilir misiniz?"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "Çok tembelsiniz.",
+        "compassionate": "Yorgun hissediyorsunuz ve motivasyonla mücadele ediyorsunuz. Bu normal, herkesin düşük enerjili günleri olur."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "Bir başarısızsınız.",
+        "compassionate": "Şu anda zorluklarla karşı karşıyasınız. Mücadele etmek değerinizi tanımlamaz."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "Kimse sizi sevmiyor.",
+        "compassionate": "Yalnız ve kopuk hissediyorsunuz. Başkalarına ulaşmak cesaret ister."
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "Çeviri kaydedildi!",
     "journal": "Journal",
     "innerCriticSays": "İç eleştirmen diyor ki:",
     "compassionateTranslationLabel": "Şefkatli çeviri:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "Çeviri kaldırıldı."
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "Seans Hazırlığı",
+    "description": "Rehberli sorularla terapi seansınıza hazırlanın.",
+    "weekHighlights": "Haftanın Öne Çıkanları",
+    "weekHighlightsPlaceholder": "Öne çıkan önemli olaylar, durumlar veya anlar…",
+    "emotionalTone": "Duygusal Ton",
+    "emotionalTonePlaceholder": "Haftanın duygusal tonu. örn. kaygılı, daha umutlu, tükenmiş…",
+    "topicToExplore": "Keşfedilecek Konu",
+    "topicToExplorePlaceholder": "En çok keşfetmek istediğiniz konu, tema veya duygu…",
+    "questionsForTherapist": "Terapist İçin Sorular",
+    "questionsPlaceholder": "Merak ettiğiniz veya sormak istediğiniz herhangi bir şey…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "Seans hazırlığı kaydedildi!",
     "digestHeading": "Seans Öncesi Özet",
     "digestSubheading": "Terapi seansın için hazırlan. terapistin bu notları görebilir",
     "lastSaved": "Son kaydedilme {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur."
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "Haftalık Yansıma",
+    "description": "Öz farkındalık geliştirmek için haftanız üzerine düşünün.",
+    "winsLabel": "Kazanımlar ve İlerleme",
+    "winsPlaceholder": "Küçük kazanımlar bile önemlidir. iyi bir sohbet, bir alışkanlığı sürdürmek, gurur duymak…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "Zor olan durumlar, duygular veya örüntüler…",
+    "learningLabel": "Temel Öğrenim",
+    "learningPlaceholder": "Öz eleştiri değil. sadece dürüst bir öğrenim…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "Yansıma kaydedildi!",
     "subheading": "Haftayı niyetle kapatmak için üç soru",
     "lastReflection": "Son yansıma {{time}}",
     "wentWellLabel": "✅ Bu hafta ne iyi gitti?",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş."
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "Sosyal Özgüven Takipçisi",
+    "description": "Sosyal durumlarda özgüveni takip edin ve geliştirin.",
+    "challengePlaceholder": "Sosyal zorluğunuzu tanımlayın…",
+    "reflectionPlaceholder": "Ne oldu? Neyi fark ettiniz?",
+    "addChallenge": "Zorluk Ekle",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "Henüz takip edilen zorluk yok",
     "toastAddedTitle": "Meydan okuma eklendi",
     "toastAddFailedTitle": "Meydan okuma kaydedilemedi",
     "toastRemovedTitle": "Meydan okuma kaldırıldı"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "Değişime Hazır Olma Çalışma Sayfası",
+    "description": "Değişim sürecinde nerede olduğunuzu değerlendirin.",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "Henüz değişmeyi düşünmüyorsunuz. ya da değişimin mümkün olmadığını hissediyorsunuz."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "Değişimin gerekli olabileceğinin farkındasınız. ama kararsızsınız ya da henüz kararlı değilsiniz."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "Hazırlanıyorsunuz. motivasyon oluşturuyor ve ilk adımları planlıyorsunuz."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "Aktif olarak değişiklikler yapıyorsunuz. çaba yüksek, destek kritik önemde."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "İlerlemeyi sürdürüyorsunuz. aksaklıkları yönetiyor ve yeni örüntüleri pekiştiriyorsunuz."
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "Çalışma sayfası kaydedildi!",
     "history": "History",
     "toastSavedTitle": "Çalışma sayfası kaydedildi",
     "toastSaveFailedTitle": "Kaydedilemedi"

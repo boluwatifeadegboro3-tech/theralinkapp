@@ -1841,50 +1841,50 @@
     },
     "eyebrow": "Chào mừng đến với Theralink",
     "heading": "Bảng điều khiển của bạn đã sẵn sàng.",
-    "body": "Take a moment when you're ready. Everything is set up for you.",
-    "openConsole": "Open my console"
+    "body": "Hãy dành một chút thời gian khi bạn sẵn sàng. Mọi thứ đã được chuẩn bị sẵn cho bạn.",
+    "openConsole": "Mở bảng điều khiển của tôi"
   },
   "marketplace": {
     "therapistFallback": "Therapist",
     "therapistFallbackLabel": "Therapist",
-    "acceptingClients": "Accepting new clients",
-    "currentlyFull": "Currently full",
-    "requested": "Requested ✓",
-    "cancelRequest": "Cancel request",
-    "connected": "Connected ✓",
-    "requestSession": "Request session",
+    "acceptingClients": "Đang nhận khách hàng mới",
+    "currentlyFull": "Hiện đã kín lịch",
+    "requested": "Đã yêu cầu ✓",
+    "cancelRequest": "Hủy yêu cầu",
+    "connected": "Đã kết nối ✓",
+    "requestSession": "Yêu cầu buổi trị liệu",
     "back": "Back",
-    "badge": "Find a Therapist",
-    "heading": "Find Support",
-    "subtitle": "Browse vetted therapists and request a session.",
-    "viewPendingRequests": "View pending requests"
+    "badge": "Tìm nhà trị liệu",
+    "heading": "Tìm sự hỗ trợ",
+    "subtitle": "Duyệt qua danh sách nhà trị liệu đã được xác minh và yêu cầu một buổi trị liệu.",
+    "viewPendingRequests": "Xem yêu cầu đang chờ"
   },
   "pending": {
-    "signOut": "Sign out",
-    "reviewTitle": "Application under review",
-    "reviewDescription": "Thanks for applying to join Theralink as a clinician. Our team is reviewing your credentials.",
+    "signOut": "Đăng xuất",
+    "reviewTitle": "Hồ sơ đang được xem xét",
+    "reviewDescription": "Cảm ơn bạn đã đăng ký tham gia Theralink với tư cách chuyên gia lâm sàng. Đội ngũ của chúng tôi đang xem xét chứng chỉ của bạn.",
     "received": {
-      "title": "Application received",
-      "signedInAsPrefix": "Signed in as"
+      "title": "Đã nhận hồ sơ đăng ký",
+      "signedInAsPrefix": "Đã đăng nhập với"
     },
     "reviewTime": {
-      "title": "Typical review time",
-      "body": "usually within minutes, up to 24 hours. We'll email you when a decision is made."
+      "title": "Thời gian xem xét thông thường",
+      "body": "thường trong vài phút, tối đa 24 giờ. Chúng tôi sẽ gửi email khi có quyết định."
     },
     "consoleUnlock": {
-      "title": "Your console unlocks once approved",
-      "body": "You'll automatically be routed to the Therapist Console at next sign-in."
+      "title": "Bảng điều khiển của bạn sẽ mở khóa khi được duyệt",
+      "body": "Bạn sẽ tự động được chuyển đến Bảng điều khiển nhà trị liệu vào lần đăng nhập tiếp theo."
     },
     "exploreWhileWait": {
-      "title": "Want to use the app while you wait?",
-      "body": "Try Theralink the way clients do. Check-ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.",
-      "cta": "Explore Theralink while you wait"
+      "title": "Muốn dùng thử ứng dụng trong lúc chờ đợi?",
+      "body": "Hãy trải nghiệm Theralink theo cách khách hàng trải nghiệm. Kiểm tra cảm xúc, Khoảnh khắc, người bạn đồng hành AI. Đây là cách nhanh nhất để hiểu trải nghiệm mà khách hàng của bạn sẽ có.",
+      "cta": "Khám phá Theralink trong lúc chờ đợi"
     },
-    "contactSupport": "Contact support",
-    "emailPrompt": "Or email",
+    "contactSupport": "Liên hệ hỗ trợ",
+    "emailPrompt": "Hoặc gửi email tới",
     "rejected": {
-      "title": "Application not approved",
-      "description": "We were unable to approve your application at this time.",
+      "title": "Hồ sơ chưa được duyệt",
+      "description": "Chúng tôi chưa thể duyệt hồ sơ đăng ký của bạn vào lúc này.",
       "reasonLabel": "Reason",
       "reapply": "Re-apply"
     }
@@ -1892,13 +1892,13 @@
   "profilePage": {
     "back": "Back",
     "therapistFallback": "Therapist",
-    "notFound": "Therapist not found.",
-    "backToSearch": "Back to Search",
+    "notFound": "Không tìm thấy nhà trị liệu.",
+    "backToSearch": "Quay lại tìm kiếm",
     "responseTime": {
-      "fewHours": "Usually replies within a few hours",
-      "sameDay": "Usually replies the same day",
-      "within24h": "Usually replies within 24 hours",
-      "withinHours": "Usually replies within {{hours}} hours"
+      "fewHours": "Thường trả lời trong vài giờ",
+      "sameDay": "Thường trả lời trong ngày",
+      "within24h": "Thường trả lời trong vòng 24 giờ",
+      "withinHours": "Thường trả lời trong vòng {{hours}} giờ"
     },
     "dayLabels": {
       "mon": "Mon",
@@ -1915,67 +1915,67 @@
       "evening": "Eve"
     },
     "sessionFormat": {
-      "inPerson": "In person",
+      "inPerson": "Trực tiếp",
       "online": "Online",
-      "both": "Online & In person"
+      "both": "Trực tuyến & Trực tiếp"
     },
     "request": {
-      "connectedWith": "You're connected with {{name}}",
-      "openChat": "Open chat",
-      "pending": "Connection request pending",
+      "connectedWith": "Bạn đã kết nối với {{name}}",
+      "openChat": "Mở trò chuyện",
+      "pending": "Yêu cầu kết nối đang chờ xử lý",
       "cancelling": "Cancelling…",
-      "cancelRequest": "Cancel request",
-      "title": "Request a connection",
-      "description": "Introduce yourself and share what you're hoping to work on.",
-      "placeholder": "Hi, I'd like to talk about…",
+      "cancelRequest": "Hủy yêu cầu",
+      "title": "Yêu cầu kết nối",
+      "description": "Giới thiệu bản thân và chia sẻ điều bạn mong muốn được hỗ trợ.",
+      "placeholder": "Xin chào, tôi muốn trao đổi về…",
       "sending": "Sending…",
-      "requestConnection": "Request connection",
-      "notAccepting": "Not accepting new clients right now."
+      "requestConnection": "Yêu cầu kết nối",
+      "notAccepting": "Hiện không nhận khách hàng mới."
     },
     "toasts": {
-      "requestSentTitle": "Request sent",
-      "requestSentDesc": "The therapist will review your request. You can track it under Connections.",
+      "requestSentTitle": "Đã gửi yêu cầu",
+      "requestSentDesc": "Nhà trị liệu sẽ xem xét yêu cầu của bạn. Bạn có thể theo dõi trong mục Kết nối.",
       "errorTitle": "Error",
-      "sendFailed": "Failed to send request.",
-      "cancelledTitle": "Request cancelled",
-      "cancelledDesc": "You can send a new request whenever you like.",
-      "cancelFailed": "Failed to cancel request."
+      "sendFailed": "Gửi yêu cầu không thành công.",
+      "cancelledTitle": "Đã hủy yêu cầu",
+      "cancelledDesc": "Bạn có thể gửi yêu cầu mới bất cứ lúc nào bạn muốn.",
+      "cancelFailed": "Hủy yêu cầu không thành công."
     },
     "verifiedBadge": "Verified",
-    "yearsExperience": "{{years}}+ yrs experience",
-    "worksWithClientsIn": "Works with clients in {{list}}",
-    "accepting": "Accepting new clients",
-    "notCurrentlyAccepting": "Not currently accepting",
-    "aboutName": "About {{firstName}}",
-    "shortIntroduction": "Short introduction",
-    "areasICanHelpWith": "Areas I can help with",
-    "whoIWorkWith": "Who I work with",
-    "goodFitIf": "You may be a good fit if…",
-    "howIWork": "How I work",
-    "approachesIDrawOn": "Approaches I draw on",
-    "myStyle": "My style",
-    "whatToExpect": "What to expect",
+    "yearsExperience": "{{years}}+ năm kinh nghiệm",
+    "worksWithClientsIn": "Làm việc với khách hàng tại {{list}}",
+    "accepting": "Đang nhận khách hàng mới",
+    "notCurrentlyAccepting": "Hiện không nhận thêm",
+    "aboutName": "Giới thiệu về {{firstName}}",
+    "shortIntroduction": "Giới thiệu ngắn",
+    "areasICanHelpWith": "Các lĩnh vực tôi có thể hỗ trợ",
+    "whoIWorkWith": "Tôi làm việc với ai",
+    "goodFitIf": "Bạn có thể phù hợp nếu…",
+    "howIWork": "Cách tôi làm việc",
+    "approachesIDrawOn": "Các phương pháp tôi áp dụng",
+    "myStyle": "Phong cách của tôi",
+    "whatToExpect": "Những điều cần mong đợi",
     "experience": "Experience",
-    "yearsOfPractice": "{{years}}+ years of practice",
-    "verifiedByTheralink": "Verified by Theralink",
-    "practicalInformation": "Practical information",
+    "yearsOfPractice": "{{years}}+ năm hành nghề",
+    "verifiedByTheralink": "Được Theralink xác minh",
+    "practicalInformation": "Thông tin thực tế",
     "fee": "Fee",
-    "perSession": "per session",
-    "sessionLength": "Session length",
-    "minutesValue": "{{minutes}} minutes",
+    "perSession": "mỗi buổi",
+    "sessionLength": "Thời lượng buổi trị liệu",
+    "minutesValue": "{{minutes}} phút",
     "formats": "Formats",
-    "timeZone": "Time zone",
-    "responseTimeLabel": "Response time",
-    "slidingScale": "Sliding scale",
-    "availableOnRequest": "Available on request",
+    "timeZone": "Múi giờ",
+    "responseTimeLabel": "Thời gian phản hồi",
+    "slidingScale": "Mức phí linh hoạt",
+    "availableOnRequest": "Có sẵn khi được yêu cầu",
     "languages": "Languages",
     "accessibilityLabel": "Accessibility:",
-    "clientLocationsAccepted": "Client locations accepted",
-    "weeklyAvailability": "Weekly availability",
-    "inclusivitySpecialisms": "Inclusivity & specialisms",
-    "worksInLanguages": "Works in {{count}} languages",
-    "clientReviews": "Client reviews",
-    "introVideoTitle": "Therapist introduction"
+    "clientLocationsAccepted": "Khu vực khách hàng được chấp nhận",
+    "weeklyAvailability": "Lịch rảnh trong tuần",
+    "inclusivitySpecialisms": "Tính hòa nhập & chuyên môn",
+    "worksInLanguages": "Làm việc bằng {{count}} ngôn ngữ",
+    "clientReviews": "Đánh giá từ khách hàng",
+    "introVideoTitle": "Video giới thiệu nhà trị liệu"
   },
   "onboarding": {
     "meta": {
