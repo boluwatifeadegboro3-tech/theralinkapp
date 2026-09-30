@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "متتبّع العادات",
+    "description": "ابنِ عادات يومية ثابتة. ضع علامة عند كل يوم لرؤية تقدمك الأسبوعي.",
+    "addPlaceholder": "مثال: تناول الدواء، المشي 15 دقيقة...",
+    "emptyState": "أضف عادتك الأولى أعلاه لبدء التتبع",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "تمت إضافة العادة",
+    "habitRemoved": "تمت إزالة العادة"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "أهداف المهام الصغيرة",
+    "description": "حدد هدفًا، وقسّمه إلى خطوات صغيرة. الانتصارات الصغيرة تبني الزخم.",
+    "goalPlaceholder": "مثال: تحسين روتين النوم",
+    "taskPlaceholder": "أضف مهمة صغيرة...",
+    "emptyState": "أنشئ هدفك الأول للبدء",
+    "goalCompleted": "🎉 تم إنجاز الهدف!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "سلّم التعرض",
+    "description": "واجه المواقف المخيفة تدريجيًا، بدءًا من الأقل إلى الأكثر إثارة للقلق.",
+    "addStep": "أضف خطوة",
+    "placeholder": "صف الموقف المخيف...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "ضع علامة كمحاولة ناجحة",
+    "recordAttempt": "سجّل المحاولة",
+    "emptyState": "لا توجد عناصر بعد. أضف أول مخاوفك للبدء.",
+    "overallProgress": "التقدم الكلي",
+    "leastScary": "الأقل إخافة",
+    "mostScary": "الأكثر إخافة",
+    "howToUse": "كيفية الاستخدام:",
+    "added": "تمت الإضافة إلى سلّمك",
+    "greatProgress": "تقدم رائع! 🎉",
+    "everyAttempt": "كل محاولة تبني القوة",
     "cancel": "Cancel",
     "toastAddFailedTitle": "فشل في إضافة العنصر",
     "toastRecordFailedTitle": "فشل في تسجيل المحاولة",
     "toastDeleteFailedTitle": "فشل الحذف"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "محدّي الأفكار",
+    "description": "تحدَّ أنماط التفكير غير المفيدة باستخدام تقنيات العلاج المعرفي السلوكي.",
+    "emotionPlaceholder": "أو اكتب شعورك الخاص...",
+    "evidenceForPlaceholder": "ما الحقائق أو التجارب التي تدعم هذه الفكرة؟ كن صادقًا...",
+    "evidenceAgainstPlaceholder": "ما الأدلة التي تناقض هذه الفكرة؟ فكّر في...",
+    "balancedPlaceholder": "اكتب نسخة أكثر توازنًا وواقعية من الفكرة...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "التحديات السابقة",
+    "guidingQuestions": "أسئلة إرشادية",
+    "saved": "تم حفظ تحدي الفكرة!",
+    "newChallenge": "تحدٍ جديد",
+    "saveComplete": "احفظ وأكمل",
+    "howItWorks": "كيف يعمل",
     "toastSaveFailedTitle": "فشل الحفظ"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "تمت معالجته ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "تدقيق الطاقة",
+    "description": "تتبّع ما يستنزف طاقتك وما يجددها خلال اليوم.",
+    "drains": "مستنزفات الطاقة",
+    "gains": "مكاسب الطاقة",
+    "customDrainPlaceholder": "مستنزف مخصص...",
+    "customGainPlaceholder": "مكسب مخصص...",
+    "saved": "تم حفظ تدقيق الطاقة!",
+    "savedDesc": "راجع أنماطك بمرور الوقت.",
+    "cognitiveLoad": "الحمل المعرفي",
+    "decisions": "القرارات المتخذة"
   },
   "behavioralActivation": {
     "title": "سجل التنشيط السلوكي",
@@ -405,43 +405,43 @@
     "masteryHint": "ما مدى شعورك بالإنجاز؟"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "مجدول فترات التركيز",
+    "description": "نظّم جلسات التركيز مع فترات راحة مدمجة لإدارة انتباهك.",
+    "completedPlaceholder": "صف ما أنجزته…",
+    "distractionPlaceholder": "ما الذي يشتت انتباهك؟",
+    "start": "ابدأ التركيز",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "وقت التركيز",
+    "breakTime": "وقت الراحة",
     "distractions": "Distractions",
     "toastSavedTitle": "تم حفظ فترة التركيز",
     "toastSaveFailedTitle": "تعذر الحفظ"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "مؤقت الاجترار الفكري",
+    "description": "حدد وقتًا محددًا للقلق، ثم تدرّب على تركه.",
+    "timesUp": "انتهى الوقت!",
+    "timesUpDesc": "انتهى وقت القلق المخصص لك.",
+    "addTopic": "أضف موضوعًا",
+    "addTopicDesc": "فيمَ تريد أن تفكر خلال هذا الوقت؟",
+    "sessionSaved": "تم حفظ الجلسة!",
+    "sessionSavedDesc": "أنت تبني أنماط تفكير أكثر صحة.",
+    "insightPlaceholder": "هل اكتسبت أي رؤى؟ هل هذا القلق قابل للتصرف حياله؟",
+    "thoughtPlaceholder": "اكتب ما يدور في ذهنك..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "شجرة القلق",
+    "description": "شجرة قرار لمساعدتك على معالجة مخاوفك بفعالية.",
+    "worryPlaceholder": "أنا قلق بشأن...",
+    "actionableMessage": "لقد وضعت خطة. الآن اتخذ تلك الخطوة الصغيرة الأولى.",
+    "releaseMessage": "لقد اخترت التخلي عما لا يمكنك التحكم فيه. هذا يتطلب قوة.",
+    "isActionable": "هل هذا قابل للتصرف حياله؟",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "ماذا يمكنك أن تفعل حيال ذلك؟",
+    "startOver": "ابدأ من جديد",
     "identifyHeading": "بم تفكر؟",
     "identifySubheading": "اكتب القلق الذي يشغل مساحة في ذهنك",
     "continueBtn": "متابعة",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "جرّب أداة تحدي الأفكار ←"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "دليل التشوهات المعرفية",
+    "description": "تعلّم التعرف على فخاخ التفكير الشائعة.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "التفكير بالكل أو لا شيء",
+        "example": "\"إذا لم أكن مثاليًا، فأنا فاشل تمامًا.\"",
+        "fix": "ابحث عن الأرضية الوسطى. معظم الأشياء موجودة على طيف."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"ارتكبت خطأ في العمل. سأُطرد بالتأكيد.\"",
+        "fix": "اسأل: \"ما هي النتيجة الأكثر احتمالًا؟\" وليس الأسوأ."
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "قراءة الأفكار",
+        "example": "\"يعتقدون أنني مملّ وغريب.\"",
+        "fix": "لا يمكنك قراءة الأفكار. تحقق من الأدلة."
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "التنبؤ بالمستقبل",
+        "example": "\"سيسوء هذا بالتأكيد.\"",
+        "fix": "التوقعات ليست حقائق. ماذا حدث في مواقف مماثلة من قبل؟"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "الاستدلال العاطفي",
+        "example": "\"أشعر بالقلق، إذن لا بد أن هناك شيئًا خطيرًا.\"",
+        "fix": "المشاعر ليست حقائق. يمكن أن يثور القلق دون خطر حقيقي."
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "عبارات \"يجب\"",
+        "example": "\"يجب أن أكون قد تجاوزت هذا الآن.\"",
+        "fix": "استبدل \"يجب\" بـ \"أود أن\". إنها أكثر لطفًا وواقعية."
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"أنا غبي جدًا.\"",
+        "fix": "صف السلوك، لا الشخص: \"لقد ارتكبت خطأ.\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "تجاهل الإيجابي",
+        "example": "\"هذا الإطراء لا يُحتسب. كانوا يتصرفون بلطف فقط.\"",
+        "fix": "هل كنت ستتجاهل إنجاز صديق بالطريقة نفسها؟"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"ألغى صديقي الموعد. لا بد أن السبب أنا.\"",
+        "fix": "فكّر في كل التفسيرات الممكنة، وليس فقط لوم النفس."
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "قوالب التواصل",
+    "description": "نصوص جاهزة للاستخدام في المحادثات الصعبة.",
+    "customizePlaceholder": "خصّص نصّك...",
+    "copied": "تم النسخ إلى الحافظة!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "قول لا بلباقة",
+        "script": "شكرًا لتفكيرك بي. لا أستطيع [الطلب] الآن. أقدّر تفهمك."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "طلب المساعدة",
+        "script": "أنا أواجه صعوبة مع [الموقف] وأحتاج حقًا إلى بعض الدعم. هل يمكنك مساعدتي في [طلب محدد]؟ سيعني هذا الكثير بالنسبة لي."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "تقديم ملاحظات بنّاءة",
+        "script": "لاحظت [سلوك محدد] وأردت مشاركة وجهة نظري. أعتقد [الملاحظة/الأثر]. ما رأيك في هذا؟ أنا منفتح على سماع وجهة نظرك."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "الاعتذار بصدق",
+        "script": "أريد أن أعتذر عن [فعل محدد]. أستطيع أن أرى كيف أثّر ذلك عليك، وأتحمل مسؤولية دوري في ذلك. أنا ملتزم بـ [تغيير محدد]. هل يمكننا التحدث عن كيفية المضي قدمًا؟"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "بدء محادثة صعبة",
+        "script": "هناك شيء كنت أنوي طرحه. لقد كنت أشعر بـ [شعور] لأنني بحاجة إلى المزيد من [حاجة]. هل ستكون منفتحًا على [طلب محدد]؟"
       }
     },
     "toastCopiedTitle": "تم النسخ!",
     "toastCopiedDescription": "تم نسخ النص إلى الحافظة."
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "خطة التعامل مع الأزمات",
+    "description": "أنشئ خطة سلامة مخصصة للحظات الصعبة.",
+    "warningSigns": "علامات التحذير",
+    "copingStrategies": "استراتيجيات المواجهة",
+    "trustedContacts": "جهات اتصال موثوقة",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "بيئة آمنة",
+    "reasonsToLive": "أسباب للحياة",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "الاسم / الخدمة",
+    "safeEnvironmentPlaceholder": "خطوات يمكنك اتخاذها لجعل بيئتك أكثر أمانًا...",
+    "reasonsPlaceholder": "ما الأهم بالنسبة لك. أشخاص، أهداف، قيم...",
+    "saved": "تم حفظ الخطة!",
+    "savedDesc": "تم تحديث خطة التعامل مع الأزمات الخاصة بك.",
     "introText": "خطة أمان منظمة تستند إلى نموذج ستانلي-براون. أكملها مع معالجك أو بمفردك.",
     "supportContactsTitle": "5. الأشخاص الذين يمكنني الاتصال بهم للحصول على المساعدة",
     "supportContactsSubtitle": "الأشخاص الذين يمكنك التواصل معهم عند الحاجة للدعم",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "مترجم الناقد الداخلي",
+    "description": "حوّل الحديث الذاتي القاسي إلى لغة متعاطفة.",
+    "criticPlaceholder": "اكتب الشيء القاسي الذي تقوله لنفسك...",
+    "compassionatePlaceholder": "أعد الكتابة بلطف وتفهم...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "ماذا كنت ستقول لصديق في هذا الموقف؟",
+      "ما الخوف أو الحاجة وراء هذا النقد؟",
+      "هل يمكنك إضافة سياق أو الاعتراف بالصعوبة؟"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "أنت كسول جدًا.",
+        "compassionate": "أنت تشعر بالتعب وتواجه صعوبة في الدافعية. لا بأس بذلك. الجميع لديهم أيام قليلة الطاقة."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "أنت فاشل.",
+        "compassionate": "أنت تواجه تحديات الآن. المعاناة لا تحدد قيمتك."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "لا أحد يحبك.",
+        "compassionate": "أنت تشعر بالوحدة والانفصال. التواصل يتطلب شجاعة."
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "تم حفظ الترجمة!",
     "journal": "Journal",
     "innerCriticSays": "الناقد الداخلي يقول:",
     "compassionateTranslationLabel": "الترجمة الرحيمة:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "تمت إزالة الترجمة."
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "التحضير للجلسة",
+    "description": "استعد لجلستك العلاجية باستخدام محفزات إرشادية.",
+    "weekHighlights": "أبرز أحداث الأسبوع",
+    "weekHighlightsPlaceholder": "الأحداث أو المواقف أو اللحظات الرئيسية التي برزت…",
+    "emotionalTone": "النبرة العاطفية",
+    "emotionalTonePlaceholder": "النبرة العاطفية للأسبوع. مثال: قلق، أكثر تفاؤلًا، منهك…",
+    "topicToExplore": "موضوع لاستكشافه",
+    "topicToExplorePlaceholder": "الموضوع أو الفكرة أو الشعور الذي تريد استكشافه أكثر…",
+    "questionsForTherapist": "أسئلة للمعالج",
+    "questionsPlaceholder": "أي شيء كنت تتساءل عنه أو تريد سؤاله…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "تم حفظ التحضير للجلسة!",
     "digestHeading": "ملخص ما قبل الجلسة",
     "digestSubheading": "استعد لجلسة العلاج الخاصة بك. يمكن لمعالجك رؤية هذه الملاحظات",
     "lastSaved": "آخر حفظ {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "تتبّع الأنماط يساعدك أنت ومعالجك."
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "التأمل الأسبوعي",
+    "description": "تأمل في أسبوعك لبناء وعيك الذاتي.",
+    "winsLabel": "الانتصارات والتقدم",
+    "winsPlaceholder": "حتى الانتصارات الصغيرة مهمة. محادثة جيدة، الحفاظ على عادة، الشعور بالفخر…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "المواقف أو المشاعر أو الأنماط التي كانت صعبة…",
+    "learningLabel": "الدرس الرئيسي",
+    "learningPlaceholder": "ليس نقدًا ذاتيًا. مجرد درس واحد صادق…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "تم حفظ التأمل!",
     "subheading": "ثلاثة أسئلة لإنهاء الأسبوع بقصد",
     "lastReflection": "آخر تأمل {{time}}",
     "wentWellLabel": "✅ ما الذي سار بشكل جيد هذا الأسبوع؟",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "عمل رائع في التأمل بأسبوعك."
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "متتبّع الثقة الاجتماعية",
+    "description": "تتبّع وابنِ الثقة في المواقف الاجتماعية.",
+    "challengePlaceholder": "صف تحديك الاجتماعي…",
+    "reflectionPlaceholder": "ماذا حدث؟ ماذا لاحظت؟",
+    "addChallenge": "أضف تحديًا",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "لا توجد تحديات متتبَّعة بعد",
     "toastAddedTitle": "تمت إضافة التحدي",
     "toastAddFailedTitle": "تعذر حفظ التحدي",
     "toastRemovedTitle": "تمت إزالة التحدي"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "ورقة عمل الاستعداد للتغيير",
+    "description": "قيّم أين أنت في عملية التغيير.",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "لا تفكر بعد في التغيير. أو تشعر أن التغيير غير ممكن."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "تدرك أن التغيير قد يكون ضروريًا. لكنك متردد أو لم تلتزم بعد."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "تستعد. تبني الدافعية وتخطط للخطوات الأولى."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "تقوم بإجراء تغييرات فعلية. الجهد عالٍ، والدعم بالغ الأهمية."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "تحافظ على التقدم. تدير الانتكاسات وتعزز الأنماط الجديدة."
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "تم حفظ ورقة العمل!",
     "history": "History",
     "toastSavedTitle": "تم حفظ ورقة العمل",
     "toastSaveFailedTitle": "تعذر الحفظ"
