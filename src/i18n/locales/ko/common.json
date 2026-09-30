@@ -129,179 +129,179 @@
     "text": "Theralink는 전문적인 정신 건강 치료를 대체할 수 없습니다. 위기 상황에 처해 있다면 즉시 도움을 구하십시오."
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "기타...",
+    "tellUsMore": "더 알려주세요...",
+    "selectAllThatApply": "해당하는 모든 것을 선택하세요",
+    "continueToSignUp": "가입 계속하기",
+    "applyAsTherapist": "테라피스트로 지원하기",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{total}}개 중 {{current}}번째",
+    "professionalPath": "🌿 전문가 경로를 선택하셨네요. 테라피스트로 설정해 드릴게요",
+    "alreadyHaveAccount": "이미 계정이 있으신가요? 로그인",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "피드백 보내기",
+    "dismissInstallPrompt": "설치 안내 닫기",
+    "mainNavigation": "메인 내비게이션",
+    "circleActions": "서클 작업",
+    "reportCircle": "이 서클의 문제 신고하기",
+    "theralinkHome": "Theralink 홈",
+    "userActions": "사용자 작업",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "대시보드 인사이트",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "배너 닫기",
+    "notificationList": "알림 목록",
+    "toggleMenu": "메뉴 전환",
+    "featureInfo": "기능 정보",
+    "toggleSidebar": "사이드바 전환",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "이전 페이지로 이동",
+    "nextPage": "다음 페이지로 이동",
     "breadcrumb": "breadcrumb",
     "closeNotification": "알림 닫기"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - 현대 심리치료를 위한 운영체제",
+      "description": "개인을 위한 사적인 안식처이자 테라피스트를 위한 고성능 내담자 관리 시스템이 하나의 강력한 플랫폼으로 통합되어 있어요."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "로그인 또는 계정 만들기",
+      "description": "감정 조절과 정신적 명료함을 향한 여정을 시작하기 위해 Theralink 계정에 로그인하거나 새 계정을 만드세요."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "당신의 대시보드",
+      "description": "진행 상황을 추적하고, 가이드 트랙에 접근하며, 맞춤형 추천으로 감정적 웰빙 여정을 관리하세요."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "지금 기분이 어떤지 돌아보는 데 60초만 투자하세요. 기분과 스트레스 수준을 추적하고 시간이 지나면서 자기 인식을 키워보세요."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "가이드 트랙",
+      "description": "불안, 우울, 번아웃, 대인관계, 감정 조절을 다루는 12개의 체계적인 자조 트랙을 살펴보세요."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "피어 서포트 서클",
+      "description": "비슷한 여정을 겪고 있는 다른 사람들과 연결되기 위해 관리되는 또래 지원 그룹에 참여하세요. 안전하고 체계적이며 지지적이에요."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "스킬 라이브러리",
+      "description": "호흡, 그라운딩, 감정 조절, 인지 재구성을 위한 대처 기술을 둘러보고 연습해보세요."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "지금 도움 받기",
+      "description": "즉시 지원이 필요할 때 위기 자원, 긴급 연락처, 즉각적인 그라운딩 기법에 접근하세요."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "긴급 진정",
+      "description": "고통스러운 순간에 스스로를 조절하도록 돕는 가이드 호흡, 그라운딩, 바디 스캔 연습이에요."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "AI 지원 채팅",
+      "description": "지지적인 AI 동반자와 마음속 이야기를 나눠보세요. 맞춤형 안내와 대처 전략을 받아보세요."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "프로필 및 설정",
+      "description": "계정 설정, 환경설정, 목표, 개인정보 옵션을 관리하세요."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "당신을 알아가기",
+      "description": "몇 가지 질문에 답해 Theralink 경험을 맞춤화하는 데 도움을 주세요."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Theralink에 오신 것을 환영합니다",
+      "description": "맞춤형 감정 웰빙 여정을 시작하기 위해 설정을 완료하세요."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "당신의 저널",
+      "description": "개인 메모, 기분 추적 기록, 시간에 따른 인사이트로 당신의 여정을 되돌아보세요."
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "내 성찰",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "활동 및 연속 기록",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "페이지를 찾을 수 없음",
+      "description": "찾으시는 페이지가 존재하지 않아요. 계속하려면 홈페이지로 돌아가세요."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "데이터 처리 계약",
+      "description": "Theralink가 UK GDPR 및 Data Protection Act 2018을 준수하여 테라피스트를 대신해 개인 데이터를 처리하는 방법이에요."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "보호 정책",
+      "description": "위기 감지, 에스컬레이션 절차, 주의 의무를 포함하여 위험에 처한 사용자를 보호하기 위한 Theralink의 접근 방식이에요."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "테라피스트 계약",
+      "description": "테라피스트와 Theralink 플랫폼 간의 전문적 관계를 규율하는 약관이에요."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "수용 가능한 사용 정책",
+      "description": "금지된 행위 및 시행을 포함하여 모든 Theralink 사용자를 위한 플랫폼 규칙과 기대 사항이에요."
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "진행 상황 및 인사이트",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "당신을 가장 잘 나타내는 것은 무엇인가요?",
+      "therapist": "저는 테라피스트 또는 임상가예요",
+      "counsellor": "저는 상담사 또는 심리학자예요",
+      "coach": "저는 코치 또는 웰니스 전문가예요",
+      "client": "저는 도움을 찾는 내담자예요",
+      "organisation": "저는 클리닉 또는 기관을 대표해요",
+      "exploring": "그냥 Theralink를 둘러보는 중이에요"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Theralink에 오신 이유가 무엇인가요?",
+      "anxiety": "불안과 걱정",
+      "stress": "스트레스와 번아웃",
+      "depression": "저조한 기분 또는 우울",
+      "relationships": "대인관계 어려움",
+      "self_worth": "자존감과 자신감",
+      "trauma": "트라우마와 과거의 일",
+      "life_change": "인생의 전환과 변화",
+      "general": "전반적인 정신 건강"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "어떤 종류의 지원을 찾고 계신가요?",
+      "therapist": "테라피스트 또는 상담사와 함께하기",
+      "self_guided": "셀프 가이드 도구 및 연습",
+      "peer_support": "또래 지원 및 그룹 서클",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "아직 잘 모르겠어요. 둘러보는 중이에요"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "Theralink가 어떤 부분에서 도움이 되기를 바라시나요?",
+      "client_engagement": "내담자 참여도와 성과 개선",
+      "session_prep": "더 빠른 세션 준비 및 노트 작성",
+      "emotional_support": "내담자를 위한 감정 조절 도구 제공",
+      "between_sessions": "세션 사이 내담자 지원",
+      "group_work": "그룹 테라피 또는 서클 운영",
+      "marketplace": "마켓플레이스를 통해 새로운 내담자 확보"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "주로 어떻게 일하시나요?",
+      "solo": "단독 개인 개업",
+      "clinic": "클리닉 또는 그룹 개업",
+      "organisation": "기관 또는 직원 웰니스",
+      "remote": "완전 원격 / 텔레헬스"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "시작하기 전에 저희가 알았으면 하는 것이 있나요?",
+      "placeholder": "선택 사항이에요. 경험을 맞춤화하는 데 도움이 될 만한 내용을 자유롭게 공유해주세요.",
+      "therapistPlaceholder": "선택 사항이에요. 당신의 업무, 내담자층, 또는 목표에 대해 알려주세요."
     }
   },
   "footer": {
