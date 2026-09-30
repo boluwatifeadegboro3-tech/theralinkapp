@@ -362,61 +362,61 @@
   "insights.aiInsights": "Approfondimenti IA",
   "feedback.sendFeedback": "Invia Feedback",
   "feedback.thankYou": "Grazie!",
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
-  "moodGoal.raiseGoal": "Raise it to {{value}}",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
-  "moodGoal.checkInsThisWeek": "{{count}} check in(s) this week",
-  "moodGoal.startBreaths": "Start 3 breaths",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.hitDescription": "La tua media questa settimana era <strong>{{avgMood}}</strong>, pari o superiore al tuo obiettivo di {{goalTarget}}.",
+  "moodGoal.raiseGoal": "Alzalo a {{value}}",
+  "moodGoal.progressSubtitle": "E va bene così. Ogni settimana è diversa.",
+  "moodGoal.averaged": "La tua media è stata <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", a soli <strong>{{gap}}</strong> dal tuo obiettivo di {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} check-in questa settimana",
+  "moodGoal.startBreaths": "Inizia 3 respiri",
+  "moodGoal.breathOf": "Respiro {{current}} di {{total}}",
+  "moodGoal.whatFeltHard": "Cosa ti è sembrato difficile questa settimana?",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "moodGoal.removeGoal": "Remove goal for now",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "moodGoal.noJudgment": "Senza giudizio. limitati a osservare...",
+  "moodGoal.whatHelped": "Qual è una piccola cosa che ti ha aiutato?",
+  "moodGoal.smallestThing": "Anche la cosa più piccola conta...",
+  "moodGoal.adjustTo": "Regola a {{value}}",
+  "moodGoal.removeGoal": "Rimuovi l'obiettivo per ora",
+  "reflection.description": "Prenditi un momento per riflettere sulla tua giornata. Cosa hai in mente?",
   "reflection.loading": "Loading...",
-  "reflection.needCheckIn": "You need to complete a check in before writing a reflection.",
+  "reflection.needCheckIn": "Devi completare un check-in prima di scrivere una riflessione.",
   "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.chatThera": "Chat with Thera",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteFriend": "Invite a Friend",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
-  "therapistBanner.openConsole": "Open Therapist Console",
+  "reflection.placeholder": "Come ti senti? Cosa è successo oggi? Per cosa sei grato?",
+  "reflection.words": "{{count}} parole",
+  "reflection.startWriting": "Inizia a scrivere...",
+  "reflection.saved": "Riflessione salvata",
+  "reflection.viewAll": "Vedi tutte",
+  "reflection.saveFailed": "Salvataggio della riflessione non riuscito",
+  "promo.premiumDescription": "Accedi a percorsi guidati, gruppi tra pari, approfondimenti IA e altro.",
+  "promo.viewPlans": "Vedi i Piani",
+  "promo.chatThera": "Chatta con Thera",
+  "promo.theraDescription": "Il tuo compagno di supporto IA è pronto ad ascoltarti in qualsiasi momento.",
+  "promo.startChat": "Inizia Chat",
+  "promo.inviteFriend": "Invita un Amico",
+  "promo.inviteDescription": "Condividi Theralink e ottenete insieme giorni Premium gratuiti.",
+  "promo.shareLink": "Condividi Link",
+  "therapistBanner.description": "Gestisci i clienti, prepara le sessioni e monitora i progressi. tutto in un unico posto.",
+  "therapistBanner.openConsole": "Apri Console Terapeuta",
   "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.avgMood": "Avg mood",
-  "weekly.avgStress": "Avg stress",
-  "weekly.bestDay": "Best day",
-  "weekly.highestMood": "highest mood",
-  "weekly.vsLastWeek": "vs last week",
-  "insights.premiumFeature": "Premium Feature",
+  "weekly.avgMood": "Umore medio",
+  "weekly.avgStress": "Stress medio",
+  "weekly.bestDay": "Miglior giorno",
+  "weekly.highestMood": "umore più alto",
+  "weekly.vsLastWeek": "rispetto alla settimana scorsa",
+  "insights.premiumFeature": "Funzione Premium",
   "insights.upgrade": "Upgrade",
-  "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.helpImprove": "Aiutaci a migliorare Theralink",
+  "feedback.bugReport": "🐛 Segnalazione Bug",
+  "feedback.featureSuggestion": "💡 Suggerimento Funzione",
+  "feedback.other": "💬 Altro",
+  "feedback.yourMessage": "Il tuo messaggio",
+  "feedback.placeholder": "Raccontaci cosa hai in mente...",
   "feedback.submitting": "Submitting...",
-  "feedback.submitFeedback": "Submit Feedback",
-  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.submitFeedback": "Invia Feedback",
+  "feedback.submitted": "Il tuo feedback è stato inviato.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback",
+  "feedback.errorDescription": "Impossibile inviare il feedback.",
+  "feedback.shareFeedback": "Condividi il tuo feedback",
   "todaysFocus": {
     "carrying": {
       "eyebrow": "Benvenuto su Theralink",
@@ -621,35 +621,35 @@
       "heading": "Un paio di domande veloci",
       "overallLabel": "In generale, come stai andando oggi?",
       "overallOptions": [
-        "Really struggling",
-        "Struggling",
-        "Okay",
-        "Pretty good",
-        "Good"
+        "Sto davvero lottando",
+        "In difficoltà",
+        "Ok",
+        "Abbastanza bene",
+        "Bene"
       ],
       "energyLabel": "Energia in questo momento",
       "energyOptions": [
-        "Very low",
-        "Low",
-        "Medium",
-        "High",
-        "Very high"
+        "Molto bassa",
+        "Bassa",
+        "Media",
+        "Alta",
+        "Molto alta"
       ],
       "stressLabel": "Quanto ti senti stressato?",
       "stressOptions": [
-        "Not at all",
-        "A little",
-        "Moderate",
-        "High",
-        "Very high"
+        "Per niente",
+        "Un po'",
+        "Moderato",
+        "Alto",
+        "Molto alto"
       ],
       "sleepLabel": "Come hai dormito?",
       "sleepOptions": [
-        "Very poorly",
-        "Poorly",
-        "Okay",
-        "Well",
-        "Very well"
+        "Molto male",
+        "Male",
+        "Ok",
+        "Bene",
+        "Molto bene"
       ],
       "needOverall": "Scegli come stai per continuare."
     },
@@ -665,11 +665,11 @@
     },
     "functioning": {
       "scale": [
-        "Not at all",
-        "A little",
-        "Somewhat",
-        "A lot",
-        "Severely"
+        "Per niente",
+        "Un po'",
+        "Abbastanza",
+        "Molto",
+        "Gravemente"
       ],
       "heading": "Quanto ti sta ostacolando questo?",
       "helper": "Non se ti senti bene — solo quanto questo sta influenzando questi ambiti, se lo fa."
@@ -753,18 +753,18 @@
       "sleepWell": "Bene"
     },
     "wellbeingScale": [
-      "Really struggling",
-      "Struggling",
-      "Okay",
-      "Pretty good",
-      "Good"
+      "Sto davvero lottando",
+      "In difficoltà",
+      "Ok",
+      "Abbastanza bene",
+      "Bene"
     ],
     "stressScale": [
-      "Not at all",
-      "A little",
-      "Moderate",
-      "High",
-      "Very high"
+      "Per niente",
+      "Un po'",
+      "Moderato",
+      "Alto",
+      "Molto alto"
     ],
     "header": {
       "closeCheckIn": "Chiudi check-in",
@@ -1374,22 +1374,22 @@
       "quickCheckIn": {
         "title": "Check-in veloce",
         "body": "Dura pochi secondi: come ti senti e, facoltativamente, cosa hai in mente. Puoi aggiungere i tuoi argomenti. Tutto il resto di TheraLink impara da questi dati.",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "Apri il check-in"
       },
       "todaysFocus": {
         "title": "Focus di oggi",
         "body": "Un piano breve costruito su ciò che ci hai raccontato — di solito qualcosa nell'app e qualcosa nella vita reale. Spunta le cose fatte; si adatta alla tua giornata, al tuo umore e all'orario.",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "Mostrami il mio focus"
       },
       "toolkit": {
         "title": "Il toolkit",
         "body": "Esercizi pratici raggruppati per scopo: grounding, mettere in discussione i pensieri, TIPP, cold reset, sonno, tempo per le preoccupazioni, autocompassione e altro. Ognuno ti guida passo dopo passo.",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "Apri il toolkit"
       },
       "progress": {
         "title": "Progressi",
         "body": "Una risposta chiara a \"sto migliorando?\", poi la tua storia: umore e stress su 7, 30 o 90 giorni, confronti tra prima e ora, tempi di recupero, successi e avanzamento dei percorsi.",
-        "actionLabel": "See my progress"
+        "actionLabel": "Vedi i miei progressi"
       },
       "youreReady": {
         "title": "Sei pronto/a",
@@ -1412,17 +1412,17 @@
       "clients": {
         "title": "Clienti",
         "body": "Tutti i clienti collegati in un'unica lista, ordinati in base a chi ha più bisogno di te. Apri un cliente per vedere la sua cronologia, i check-in, le riflessioni condivise, le valutazioni, le note e i compiti.",
-        "actionLabel": "Open my clients"
+        "actionLabel": "Apri i miei clienti"
       },
       "requests": {
         "title": "Richieste",
         "body": "Le richieste di collegamento dei clienti e le richieste di sessione arrivano entrambe in Richieste. Accetta o rifiuta; accettare una sessione la inserisce direttamente nel tuo calendario e avvisa automaticamente il cliente che è approvata.",
-        "actionLabel": "Open requests"
+        "actionLabel": "Apri le richieste"
       },
       "sessions": {
         "title": "Sessioni",
         "body": "Oggi, In arrivo e Passate in un unico posto. Pianifica sessioni, svolgile tramite video sicuro direttamente da TheraLink e riprogramma o annulla con notifica automatica al cliente.",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "Apri le mie sessioni"
       },
       "publicProfile": {
         "title": "Profilo pubblico",
@@ -1981,11 +1981,11 @@
     "sleepQuestion": "Come hai dormito?",
     "sleepHint": "Più alto = sonno migliore",
     "sleepOptions": [
-      "Very poor",
-      "Poor",
-      "Okay",
-      "Good",
-      "Great"
+      "Molto scarso",
+      "Scarso",
+      "Ok",
+      "Buono",
+      "Ottimo"
     ],
     "energyQuestion": "Energia in questo momento",
     "energyHint": "Più alto = più energia",
@@ -2313,9 +2313,9 @@
     "defaultTitle": "Una riflessione",
     "defaultWhy": "Questa riflessione è stata aperta da un'osservazione di Theralink.",
     "defaultQuestions": [
-      "What is coming up for you as you read this?",
-      "When did you first notice this pattern in yourself?",
-      "What would feel supportive to try next?"
+      "Cosa emerge per te leggendo questo?",
+      "Quando hai notato per la prima volta questo schema in te stesso?",
+      "Cosa ti sembrerebbe utile provare la prossima volta?"
     ],
     "emotional": {
       "title": "Cosa pesa in questo",
