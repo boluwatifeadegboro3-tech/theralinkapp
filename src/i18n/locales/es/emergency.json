@@ -225,5 +225,376 @@
   "analysis.fallbackReply1": "Eso suena muy pesado. Cuando estés listo/a, me gustaría escuchar más sobre eso.",
   "analysis.fallbackReply2": "¿Qué parte de eso se siente más difícil ahora mismo?",
   "analysis.fallbackReply3": "Gracias por compartir eso. ¿Qué te resultaría más útil ahora? solo que te escuchen, o algunas ideas?",
-  "analysis.fallbackReply4": "¿Qué se te está quedando más presente ahora mismo?"
+  "analysis.fallbackReply4": "¿Qué se te está quedando más presente ahora mismo?",
+  "situations": {
+    "panic": {
+      "label": "Ataque de pánico"
+    },
+    "relationship": {
+      "label": "Ansiedad de pareja"
+    },
+    "work": {
+      "label": "Estrés laboral"
+    },
+    "overthinking": {
+      "label": "Darle demasiadas vueltas"
+    },
+    "shame": {
+      "label": "Vergüenza"
+    },
+    "anger": {
+      "label": "Ira"
+    },
+    "loneliness": {
+      "label": "Soledad / Aislamiento"
+    },
+    "grief": {
+      "label": "Duelo / Pérdida"
+    },
+    "health": {
+      "label": "Ansiedad por la salud"
+    },
+    "financial": {
+      "label": "Estrés financiero"
+    },
+    "suicidal": {
+      "label": "Pensamientos suicidas"
+    },
+    "custom": {
+      "label": "Algo más..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Fracaso",
+    "rejection": "Rechazo",
+    "control": "Control",
+    "uncertainty": "Incertidumbre",
+    "shame": "Vergüenza",
+    "other": "Otro"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Caminar",
+      "affirmation": "El aire fresco es un gran reinicio. Incluso 2 minutos pueden cambiar tu perspectiva."
+    },
+    "water": {
+      "label": "Agua",
+      "affirmation": "Hidratarte es un pequeño acto de cuidado hacia ti mismo. Te lo mereces."
+    },
+    "pause": {
+      "label": "Pausa",
+      "affirmation": "Darte permiso para detenerte requiere verdadera fortaleza."
+    },
+    "message": {
+      "label": "Enviar mensaje",
+      "affirmation": "Contactar a alguien es una de las cosas más valientes que puedes hacer."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Los próximos 10 minutos.",
+    "whatCanYouDo": "¿Qué es una cosa que puedes hacer ahora mismo?",
+    "defaultAffirmation": "Es una gran elección. Tú puedes con esto."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocolo de Anclaje",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Pon ambas manos bajo agua fría o sostén algo frío. Concéntrate en la temperatura sobre tu piel."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "Dite a ti mismo: \"Estoy teniendo un ataque de pánico. Pasará. Mi cuerpo está a salvo.\""
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "5-4-3-2-1: Nombra 5 cosas que ves, 4 que oyes, 3 que puedes tocar, 2 que hueles, 1 que saboreas."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Bebe un vaso de agua fría lentamente. Siente cada sorbo."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Lo lograste. Tu cuerpo se está calmando. Programa un momento para verificar cómo estás más tarde."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Revisión del Relato",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Pon una mano en tu pecho. Respira lentamente. Siente cómo se calma tu corazón."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Qué historia te está contando tu mente? Nómbrala: \"La historia que me estoy contando es...\""
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "¿Qué diría un amigo sobre esta situación? ¿Hay otra forma de interpretar lo que pasó?"
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Escribe una frase sobre lo que realmente sabes frente a lo que estás suponiendo."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Separaste el hecho del miedo. Eso requiere valentía. Revisa cómo estás más tarde."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reinicio de Límites",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Baja los hombros lejos de las orejas. Afloja la mandíbula. Relaja las manos."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Qué es exactamente lo que te está abrumando? Nombra solo una cosa. no todo."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "¿Qué está en tu control ahora mismo? ¿Qué no lo está? Suelta lo que no lo está."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Elige el paso más pequeño posible. Solo uno. Escríbelo o dilo en voz alta."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "No tienes que resolverlo todo. Un paso es suficiente. Revisa cómo estás más tarde."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Apoyo en Crisis",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Estás aquí. Estás respirando. Pon ambos pies firmes en el suelo y siente el contacto."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "Lo que sientes es real e importa. No tienes que enfrentar esto solo."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "Este momento de dolor no es permanente. Has sobrevivido momentos difíciles antes."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Por favor, busca ayuda ahora. llama a Samaritans (116 123), envía SHOUT por mensaje al 85258, o llama al 999."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Importas. Pedir ayuda es fortaleza, no debilidad."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Desactivación del Pensamiento",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Cierra los ojos. Respira profundamente tres veces. Siente el peso de tu cuerpo en la silla."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "Nota el bucle de pensamiento. Nómbralo: \"Estoy teniendo el pensamiento de que...\" No luches contra él."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "Imagina colocar cada pensamiento en una hoja que flota río abajo. Obsérvalos alejarse."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Pon un temporizador de 10 minutos. Date permiso de pensarlo más tarde. no ahora."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Rompiste el bucle. Eso es poderoso. Revisa cómo estás en un par de horas."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Autocompasión",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Abrázate a ti mismo con suavidad. Esto se llama \"autoabrazo.\" Respira."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿De quién es la voz que te avergüenza? ¿Es la tuya, o la de alguien más? Nómbrala."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "¿Le dirías esto a alguien que amas? Háblate como le hablarías a esa persona."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Escribe algo que hiciste bien hoy. por pequeño que sea. Reconócelo."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "La vergüenza pierde poder cuando la nombras. Acabas de hacer algo valiente."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Liberación Somática",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Tensa todos los músculos de tu cuerpo durante 5 segundos. Luego suéltalos por completo. Repite dos veces."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Qué hay debajo del enojo? ¿Dolor? ¿Miedo? ¿Frustración? Nombra lo que realmente está ahí."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "Cuenta hacia atrás desde 10. Con cada número, imagina que la intensidad baja un 10%."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Mueve tu cuerpo. camina, estírate o sacude las manos. Libera la energía físicamente."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Elegiste pausar en lugar de reaccionar. Eso es verdadera fortaleza. Revisa cómo estás más tarde."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocolo de Conexión",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Pon una mano sobre tu corazón. Siente su calidez. Estás aquí, e importas."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "Dilo: \"Me siento solo/a ahora mismo.\" Nombrarlo le quita algo de poder."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "La soledad es un sentimiento, no un hecho. Piensa en una persona a la que le alegraría saber de ti."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Envía un mensaje sencillo a alguien. aunque sea \"Hola, pensando en ti.\" La conexión empieza pequeña."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Te acercaste. Eso requiere valentía. Revisa cómo estás más tarde."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Acompañando el Duelo",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Deja que tu cuerpo esté quieto. Pon ambas manos sobre tu regazo. No hay prisa aquí."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Qué estás llorando en este momento? Nómbralo con suavidad. una persona, una época, una versión de ti mismo."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "El duelo es amor sin lugar adonde ir. Significa que algo te importó profundamente."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Haz algo amable por ti mismo ahora. una bebida caliente, una manta, un momento de quietud."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Honraste lo que sientes. Eso es suficiente por ahora. Sé amable contigo mismo hoy."
+        }
+      ]
+    },
+    "health": {
+      "name": "Confianza en el Cuerpo",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Pon los pies firmes en el suelo. Siente la solidez bajo de ti. Tu cuerpo está aquí, ahora mismo."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿En qué síntoma o miedo se está fijando tu mente? Nombra la preocupación, no el diagnóstico."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "La ansiedad amplifica la sensación. Pregúntate: \"¿Qué sé realmente ahora mismo frente a lo que estoy imaginando?\""
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Escribe un hecho sobre tu salud que sea cierto ahora mismo. Aterrízate en lo que es real."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Separaste el miedo del hecho. Esa claridad es poderosa. Revisa cómo estás más tarde."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Auditoría de Control",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Afloja las manos. Baja los hombros. Respira profundamente tres veces. El estrés por dinero también vive en el cuerpo."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Cuál es exactamente el miedo? Nombra la preocupación específica. no \"todo,\" solo una cosa."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "¿Qué está en tu control hoy? ¿Qué no lo está? Enfócate solo en lo que puedes influir ahora mismo."
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Identifica el paso más pequeño siguiente. revisa un saldo, haz una llamada, anota un número."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Lo enfrentaste en lugar de evitarlo. Eso es progreso real. Un paso a la vez."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Apoyo General",
+      "stages": [
+        {
+          "title": "Calma el cuerpo",
+          "instruction": "Pausa. Pon ambos pies en el suelo. Respira profundamente tres veces. por la nariz, saca por la boca."
+        },
+        {
+          "title": "Nombra la emoción",
+          "instruction": "¿Qué estás sintiendo ahora mismo? Intenta nombrarlo en una palabra. No hay respuesta incorrecta."
+        },
+        {
+          "title": "Reencuadre cognitivo",
+          "instruction": "Este sentimiento es temporal. ¿Qué le dirías a un amigo cercano que pasa por lo mismo?"
+        },
+        {
+          "title": "Acción inmediata",
+          "instruction": "Elige una pequeña cosa que puedas hacer ahora mismo para cuidarte. muévete, bebe agua, sal afuera."
+        },
+        {
+          "title": "Seguimiento",
+          "instruction": "Te detuviste y te elegiste a ti mismo. Eso importa. Revisa cómo estás en un par de horas."
+        }
+      ]
+    }
+  }
 }

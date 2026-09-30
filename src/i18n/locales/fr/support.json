@@ -90,7 +90,24 @@
     "sourceLine": "Source : {{source}} · Dernière vérification {{lastVerified}} · Prochaine révision {{nextReview}}",
     "verifiedElsewhere": "Les lignes d'assistance vérifiées pour {{country}} sont répertoriées dans notre annuaire partenaire.",
     "contactLocalEmergency": "Contactez le numéro d'urgence de votre région si vous pensez être en danger immédiat, ou ouvrez l'annuaire ci-dessous pour les lignes d'assistance en {{country}}.",
-    "openDirectory": "Ouvrir {{name}} (quitte Theralink)"
+    "openDirectory": "Ouvrir {{name}} (quitte Theralink)",
+    "directoryDescription": "Un annuaire gratuit de lignes d'aide vérifiées dans plus de 130 pays.",
+    "emergencyLabel": "Services d'urgence",
+    "hours24_7": "24h/24, tous les jours",
+    "lines": {
+      "lifeline988": {
+        "description": "Soutien gratuit et confidentiel pour les personnes en détresse."
+      },
+      "samaritans": {
+        "description": "Quelqu'un à qui parler, quoi que tu traverses."
+      },
+      "shout": {
+        "description": "Soutien par SMS si parler à voix haute semble trop difficile."
+      },
+      "nhs111": {
+        "description": "Aide médicale et de santé mentale urgente qui ne met pas la vie en danger."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Besoin d'aide urgente ?",

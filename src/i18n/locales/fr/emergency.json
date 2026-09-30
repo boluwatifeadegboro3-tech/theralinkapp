@@ -225,5 +225,376 @@
   "analysis.fallbackReply1": "Ça a l'air vraiment lourd. Quand tu seras prêt(e), j'aimerais en savoir plus.",
   "analysis.fallbackReply2": "Quelle partie de tout ça te semble la plus difficile en ce moment ?",
   "analysis.fallbackReply3": "Merci de partager ça. Qu’est-ce qui t’aiderait le plus. juste être écouté(e), ou quelques idées ?",
-  "analysis.fallbackReply4": "Il en faut du courage pour dire ça à voix haute. Qu'est-ce qui pèse le plus sur toi en ce moment ?"
+  "analysis.fallbackReply4": "Il en faut du courage pour dire ça à voix haute. Qu'est-ce qui pèse le plus sur toi en ce moment ?",
+  "situations": {
+    "panic": {
+      "label": "Crise de panique"
+    },
+    "relationship": {
+      "label": "Anxiété relationnelle"
+    },
+    "work": {
+      "label": "Stress au travail"
+    },
+    "overthinking": {
+      "label": "Ruminer"
+    },
+    "shame": {
+      "label": "Honte"
+    },
+    "anger": {
+      "label": "Colère"
+    },
+    "loneliness": {
+      "label": "Solitude / Isolement"
+    },
+    "grief": {
+      "label": "Deuil / Perte"
+    },
+    "health": {
+      "label": "Anxiété liée à la santé"
+    },
+    "financial": {
+      "label": "Stress financier"
+    },
+    "suicidal": {
+      "label": "Pensées suicidaires"
+    },
+    "custom": {
+      "label": "Autre chose..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Échec",
+    "rejection": "Rejet",
+    "control": "Contrôle",
+    "uncertainty": "Incertitude",
+    "shame": "Honte",
+    "other": "Autre"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Marcher",
+      "affirmation": "L'air frais est une excellente façon de se réinitialiser. Même 2 minutes peuvent changer ta perspective."
+    },
+    "water": {
+      "label": "Boire de l'eau",
+      "affirmation": "T'hydrater est un petit geste d'attention envers toi-même. Tu le mérites."
+    },
+    "pause": {
+      "label": "Faire une pause",
+      "affirmation": "Se donner la permission de s'arrêter demande une vraie force."
+    },
+    "message": {
+      "label": "Envoyer un message",
+      "affirmation": "Tendre la main à quelqu'un est l'une des choses les plus courageuses que tu puisses faire."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Les 10 prochaines minutes.",
+    "whatCanYouDo": "Quelle est une chose que tu peux faire là, maintenant ?",
+    "defaultAffirmation": "C'est un excellent choix. Tu vas y arriver."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocole d'ancrage",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Mets les deux mains sous l'eau froide ou tiens quelque chose de froid. Concentre-toi sur la température contre ta peau."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Dis-toi : \"Je fais une crise de panique. Ça va passer. Mon corps est en sécurité.\""
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "5-4-3-2-1 : Nomme 5 choses que tu vois, 4 que tu entends, 3 que tu peux toucher, 2 que tu sens, 1 que tu goûtes."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Bois lentement un verre d'eau froide. Ressens chaque gorgée."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as tenu bon. Ton corps se calme. Prévois un moment pour faire le point plus tard."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Vérification du récit",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Pose une main sur ta poitrine. Respire lentement. Sens ton cœur se calmer."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Quelle histoire ton esprit te raconte-t-il ? Nomme-la : \"L'histoire que je me raconte est...\""
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Que dirait un ami de cette situation ? Y a-t-il une autre façon d'interpréter ce qui s'est passé ?"
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Écris une phrase sur ce que tu sais réellement par rapport à ce que tu supposes."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as séparé le fait de la peur. Cela demande du courage. Fais le point plus tard."
+        }
+      ]
+    },
+    "work": {
+      "name": "Réinitialisation des limites",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Éloigne tes épaules de tes oreilles. Desserre ta mâchoire. Détends tes mains."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Qu'est-ce qui t'accable précisément ? Nomme une seule chose. pas tout."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Qu'est-ce qui est sous ton contrôle en ce moment ? Qu'est-ce qui ne l'est pas ? Lâche ce qui ne l'est pas."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Choisis la plus petite étape possible. Une seule. Écris-la ou dis-la à voix haute."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu n'as pas à tout résoudre. Une étape suffit. Fais le point plus tard."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Soutien de crise",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Tu es ici. Tu respires. Pose les deux pieds à plat sur le sol et ressens le contact."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Ce que tu ressens est réel et compte. Tu n'as pas à affronter cela seul."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Ce moment de douleur n'est pas permanent. Tu as déjà survécu à des moments difficiles."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Cherche de l'aide maintenant. appelle Samaritans (116 123), envoie SHOUT par SMS au 85258, ou appelle le 999."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu comptes. Demander de l'aide est une force, pas une faiblesse."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Défusion des pensées",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Ferme les yeux. Prends trois respirations lentes. Ressens le poids de ton corps sur la chaise."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Remarque la boucle de pensée. Nomme-la : \"J'ai la pensée que...\" Ne lutte pas contre elle."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Imagine poser chaque pensée sur une feuille qui flotte sur un ruisseau. Regarde-les s'éloigner."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Mets un minuteur de 10 minutes. Autorise-toi à y penser plus tard. pas maintenant."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as brisé la boucle. C'est puissant. Fais le point avec toi-même dans quelques heures."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Autocompassion",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Enlace-toi doucement toi-même. On appelle ça une \"auto-étreinte.\" Respire."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "À qui appartient la voix qui te fait honte ? Est-ce la tienne, ou celle de quelqu'un d'autre ? Nomme-la."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Dirais-tu cela à quelqu'un que tu aimes ? Parle-toi comme tu leur parlerais."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Écris une chose que tu as bien faite aujourd'hui. même minime. Reconnais-la."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "La honte perd son pouvoir quand tu la nommes. Tu viens de faire quelque chose de courageux."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Libération somatique",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Contracte tous les muscles de ton corps pendant 5 secondes. Puis relâche complètement. Répète deux fois."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Qu'y a-t-il sous la colère ? De la peine ? De la peur ? De la frustration ? Nomme ce qui est vraiment là."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Compte à rebours à partir de 10. À chaque chiffre, imagine l'intensité diminuer de 10 %."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Bouge ton corps. marche, étire-toi, ou secoue tes mains. Libère l'énergie physiquement."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as choisi de faire une pause plutôt que de réagir. C'est une vraie force. Fais le point plus tard."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocole de connexion",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Pose une main sur ton cœur. Ressens sa chaleur. Tu es ici, et tu comptes."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Dis-le : \"Je me sens seul(e) en ce moment.\" Le nommer lui enlève une partie de son pouvoir."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "La solitude est un sentiment, pas un fait. Pense à une personne qui serait contente d'avoir de tes nouvelles."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Envoie un simple message à quelqu'un. même juste \"Coucou, je pense à toi.\" La connexion commence petit."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as tendu la main. Cela demande du courage. Fais le point plus tard."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Accompagner le deuil",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Laisse ton corps être immobile. Pose les deux mains sur tes genoux. Il n'y a pas de précipitation ici."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Que pleures-tu en ce moment ? Nomme-le doucement. une personne, une époque, une version de toi-même."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Le deuil est de l'amour qui n'a nulle part où aller. Cela signifie que quelque chose t'importait profondément."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Fais une chose douce pour toi maintenant. une boisson chaude, une couverture, un moment de calme."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as honoré ce que tu ressens. C'est suffisant pour l'instant. Sois doux avec toi-même aujourd'hui."
+        }
+      ]
+    },
+    "health": {
+      "name": "Confiance dans le corps",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Pose tes pieds à plat sur le sol. Ressens la solidité sous toi. Ton corps est ici, maintenant."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Sur quel symptôme ou quelle peur ton esprit se fixe-t-il ? Nomme l'inquiétude, pas le diagnostic."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "L'anxiété amplifie les sensations. Demande-toi : \"Que sais-je vraiment maintenant, par rapport à ce que j'imagine ?\""
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Écris un fait sur ta santé qui est vrai en ce moment. Ancre-toi dans ce qui est réel."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as séparé la peur du fait. Cette clarté est puissante. Fais le point plus tard."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Audit du contrôle",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Desserre les mains. Baisse les épaules. Prends trois respirations lentes. Le stress financier vit aussi dans le corps."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Quelle est exactement la peur ? Nomme l'inquiétude précise. pas \"tout,\" une seule chose."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Qu'est-ce qui est sous ton contrôle aujourd'hui ? Qu'est-ce qui ne l'est pas ? Concentre-toi seulement sur ce que tu peux influencer maintenant."
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Identifie la plus petite étape suivante. vérifie un solde, fais un appel, note un chiffre."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu y as fait face au lieu de l'éviter. C'est un vrai progrès. Une étape à la fois."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Soutien général",
+      "stages": [
+        {
+          "title": "Calmer le corps",
+          "instruction": "Fais une pause. Pose les deux pieds sur le sol. Prends trois respirations profondes. par le nez, souffle par la bouche."
+        },
+        {
+          "title": "Nommer l'émotion",
+          "instruction": "Que ressens-tu en ce moment ? Essaie de le nommer en un mot. Il n'y a pas de mauvaise réponse."
+        },
+        {
+          "title": "Recadrage cognitif",
+          "instruction": "Ce sentiment est temporaire. Que dirais-tu à un ami proche qui vit la même chose ?"
+        },
+        {
+          "title": "Action immédiate",
+          "instruction": "Choisis une petite chose que tu peux faire maintenant pour prendre soin de toi. bouge, bois de l'eau, sors."
+        },
+        {
+          "title": "Suivi",
+          "instruction": "Tu as fait une pause et tu t'es choisi. Cela compte. Fais le point avec toi-même dans quelques heures."
+        }
+      ]
+    }
+  }
 }

@@ -27,7 +27,9 @@
     "billingLockedTitle": "Verrouillé pendant la pause de facturation",
     "billingLockedDescription": "Ce client est verrouillé jusqu'à la mise à jour de la facturation. L'historique de discussion existant reste visible.",
     "sendErrorTitle": "Erreur",
-    "sendErrorDescription": "Échec de l'envoi du message"
+    "sendErrorDescription": "Échec de l'envoi du message",
+    "hours24_7": "24h/24, tous les jours",
+    "emergencyLabel": "Services d'urgence"
   },
   "videoSessionCard": {
     "cancelled": "Annulée",

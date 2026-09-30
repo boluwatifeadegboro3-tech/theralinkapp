@@ -27,7 +27,9 @@
     "billingLockedTitle": "Gesperrt, während die Abrechnung pausiert ist",
     "billingLockedDescription": "Dieser Klient ist gesperrt, bis die Abrechnung aktualisiert wird. Der bestehende Chatverlauf bleibt sichtbar.",
     "sendErrorTitle": "Fehler",
-    "sendErrorDescription": "Nachricht konnte nicht gesendet werden"
+    "sendErrorDescription": "Nachricht konnte nicht gesendet werden",
+    "hours24_7": "24 Stunden, jeden Tag",
+    "emergencyLabel": "Notdienste"
   },
   "videoSessionCard": {
     "cancelled": "Abgesagt",

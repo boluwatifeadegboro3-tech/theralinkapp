@@ -90,7 +90,24 @@
     "sourceLine": "Quelle: {{source}} · Zuletzt geprüft {{lastVerified}} · Nächste Prüfung {{nextReview}}",
     "verifiedElsewhere": "Verifizierte Hilfetelefone für {{country}} finden Sie in unserem Partnerverzeichnis.",
     "contactLocalEmergency": "Kontaktieren Sie Ihren örtlichen Notruf, wenn Sie sich in unmittelbarer Gefahr befinden könnten, oder öffnen Sie das Verzeichnis unten für Hilfetelefone in {{country}}.",
-    "openDirectory": "{{name}} öffnen (verlässt Theralink)"
+    "openDirectory": "{{name}} öffnen (verlässt Theralink)",
+    "directoryDescription": "Ein kostenloses Verzeichnis geprüfter Hilfetelefone in über 130 Ländern.",
+    "emergencyLabel": "Notdienste",
+    "hours24_7": "24 Stunden, jeden Tag",
+    "lines": {
+      "lifeline988": {
+        "description": "Kostenlose, vertrauliche Unterstützung für Menschen in Not."
+      },
+      "samaritans": {
+        "description": "Jemand zum Reden, egal was du durchmachst."
+      },
+      "shout": {
+        "description": "Unterstützung per SMS, wenn Sprechen sich zu viel anfühlt."
+      },
+      "nhs111": {
+        "description": "Dringende medizinische und psychische Hilfe, die nicht lebensbedrohlich ist."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Brauchen Sie dringend Hilfe?",
