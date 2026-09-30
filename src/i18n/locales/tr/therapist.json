@@ -418,7 +418,12 @@
       "past": "Geçmiş Seanslar",
       "markComplete": "Tamamlandı Olarak İşaretle",
       "completeAndNotes": "Tamamla ve Not Ekle"
-    }
+    },
+    "sessionPrep": "Seans hazırlığı",
+    "videoCall": "Görüntülü görüşme",
+    "joinVideoRoom": "Görüntülü görüşme odasına katıl",
+    "availableTenMinBefore": "Planlanmış bir seanstan 10 dakika önce kullanılabilir",
+    "showMoreOptionsAriaLabel": "Daha fazla çalışma alanı seçeneği göster"
   },
   "availability": {
     "title": "Haftalık Uygunluk",

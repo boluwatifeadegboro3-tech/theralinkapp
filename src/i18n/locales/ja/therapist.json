@@ -418,7 +418,12 @@
       "past": "過去のセッション",
       "markComplete": "完了としてマーク",
       "completeAndNotes": "完了＆ノートを追加"
-    }
+    },
+    "sessionPrep": "セッションの準備",
+    "videoCall": "ビデオ通話",
+    "joinVideoRoom": "ビデオルームに参加",
+    "availableTenMinBefore": "予定されたセッションの10分前から利用可能",
+    "showMoreOptionsAriaLabel": "ワークスペースのその他のオプションを表示"
   },
   "availability": {
     "title": " साप्ताहिकの空き状況",

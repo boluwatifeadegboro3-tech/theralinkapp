@@ -294,7 +294,8 @@
     "genericError": "エラー",
     "messageTherapist": "セラピストにメッセージを送る",
     "acceptFailedDescription": "招待の承認に失敗しました。",
-    "declineFailedDescription": "招待の辞退に失敗しました。"
+    "declineFailedDescription": "招待の辞退に失敗しました。",
+    "toggleDetailsAriaLabel": "セラピストの詳細を切り替え"
   },
   "time": {
     "today": "Today",
@@ -703,5 +704,22 @@
     "previous": "前へ",
     "next": "次へ",
     "morePages": "さらにページ"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "今、つらいですか？",
+    "therapistConsoleAriaLabel": "セラピストコンソール",
+    "adminConsoleAriaLabel": "管理者コンソール",
+    "openMenuAriaLabel": "メニューを開く",
+    "settings": "設定",
+    "signOut": "サインアウト"
+  },
+  "installPrompt": {
+    "inlineTitle": "スマートフォンにアプリをインストール",
+    "iosInstructions": "<1>共有</1>をタップし、<2>「ホーム画面に追加」</2>を選ぶと、オフラインでもすぐにアクセスできます。",
+    "androidInstruction": "端末にアプリをインストールすると、すぐにアクセスできます。オフラインでも使えます。",
+    "floatingTitle": "Theralinkをホーム画面に追加",
+    "floatingDescription": "ホーム画面にアプリをインストールすると、すぐにアクセスできます。オフラインでも使えます。",
+    "install": "インストール",
+    "notNow": "後で"
   }
 }

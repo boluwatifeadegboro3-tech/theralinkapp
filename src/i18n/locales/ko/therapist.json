@@ -418,7 +418,12 @@
       "past": "지난 세션",
       "markComplete": "완료로 표시",
       "completeAndNotes": "완료 및 노트 추가"
-    }
+    },
+    "sessionPrep": "세션 준비",
+    "videoCall": "화상 통화",
+    "joinVideoRoom": "화상 회의실 참가",
+    "availableTenMinBefore": "예정된 세션 10분 전부터 이용 가능",
+    "showMoreOptionsAriaLabel": "워크스페이스 옵션 더 보기"
   },
   "availability": {
     "title": "주간 이용 가능 시간",

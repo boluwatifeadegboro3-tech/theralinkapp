@@ -94,7 +94,8 @@
     "genericError": "Hata",
     "messageTherapist": "Terapistine mesaj gönder",
     "acceptFailedDescription": "Davet kabul edilemedi.",
-    "declineFailedDescription": "Davet reddedilemedi."
+    "declineFailedDescription": "Davet reddedilemedi.",
+    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle"
   },
   "actions": {
     "save": "Kaydet",
@@ -703,5 +704,22 @@
     "previous": "Önceki",
     "next": "Sonraki",
     "morePages": "Daha fazla sayfa"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Şu anda iyi değil misin?",
+    "therapistConsoleAriaLabel": "Terapist konsolu",
+    "adminConsoleAriaLabel": "Yönetici konsolu",
+    "openMenuAriaLabel": "Menüyü aç",
+    "settings": "Ayarlar",
+    "signOut": "Çıkış yap"
+  },
+  "installPrompt": {
+    "inlineTitle": "Uygulamayı telefonuna yükle",
+    "iosInstructions": "Çevrimdışıyken bile hızlıca erişmek için <1>Paylaş</1>'a, ardından <2>\"Ana Ekrana Ekle\"</2>'ye dokun.",
+    "androidInstruction": "Hızlı erişim için uygulamayı cihazına yükle. Çevrimdışı da çalışır.",
+    "floatingTitle": "Theralink'i telefonuna ekle",
+    "floatingDescription": "Hızlı erişim için uygulamayı ana ekranına yükle. Çevrimdışı da çalışır.",
+    "install": "Yükle",
+    "notNow": "Şimdi değil"
   }
 }

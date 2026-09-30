@@ -327,7 +327,12 @@
     "pdfExported": "PDF exported",
     "pdfExportedDesc": "Summary for {{name}} downloaded.",
     "exportFailed": "Export failed",
-    "exportFailedDesc": "Could not generate PDF."
+    "exportFailedDesc": "Could not generate PDF.",
+    "sessionPrep": "التحضير للجلسة",
+    "videoCall": "مكالمة فيديو",
+    "joinVideoRoom": "انضم إلى غرفة الفيديو",
+    "availableTenMinBefore": "متاح قبل 10 دقائق من الجلسة المجدولة",
+    "showMoreOptionsAriaLabel": "إظهار المزيد من خيارات مساحة العمل"
   },
   "availability": {
     "title": "التوفر الأسبوعي",

@@ -94,7 +94,8 @@
     "genericError": "خطأ",
     "messageTherapist": "راسل معالجك",
     "acceptFailedDescription": "فشل قبول الدعوة.",
-    "declineFailedDescription": "فشل رفض الدعوة."
+    "declineFailedDescription": "فشل رفض الدعوة.",
+    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج"
   },
   "actions": {
     "save": "حفظ",
@@ -703,5 +704,22 @@
     "previous": "السابق",
     "next": "التالي",
     "morePages": "المزيد من الصفحات"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "لست بخير الآن؟",
+    "therapistConsoleAriaLabel": "لوحة تحكم المعالج",
+    "adminConsoleAriaLabel": "لوحة تحكم المسؤول",
+    "openMenuAriaLabel": "فتح القائمة",
+    "settings": "الإعدادات",
+    "signOut": "تسجيل الخروج"
+  },
+  "installPrompt": {
+    "inlineTitle": "ثبّت التطبيق على هاتفك",
+    "iosInstructions": "اضغط على <1>مشاركة</1> ثم اختر <2>\"إضافة إلى الشاشة الرئيسية\"</2> للوصول السريع، حتى بدون اتصال بالإنترنت.",
+    "androidInstruction": "ثبّت التطبيق على جهازك للوصول السريع. يعمل أيضًا بدون اتصال بالإنترنت.",
+    "floatingTitle": "أضف Theralink إلى هاتفك",
+    "floatingDescription": "ثبّت التطبيق على شاشتك الرئيسية للوصول السريع. يعمل أيضًا بدون اتصال بالإنترنت.",
+    "install": "تثبيت",
+    "notNow": "ليس الآن"
   }
 }

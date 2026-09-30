@@ -1575,7 +1575,8 @@
     "stress": "Stres",
     "moodSteady": "sabit",
     "stressNoticeable": "belirgin",
-    "notDifferentOutcome": "fark etmedi"
+    "notDifferentOutcome": "fark etmedi",
+    "conversationAriaLabel": "Check-in sohbeti"
   },
   "reflectionsPage": {
     "writeReflection": "Yansıma yaz",
@@ -2287,7 +2288,8 @@
     },
     "doItNow": "Şimdi yap",
     "lastPeriod": "Son {{range}}",
-    "timesCount": "{{count}} kez"
+    "timesCount": "{{count}} kez",
+    "timeRangeAriaLabel": "Zaman aralığı"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -3021,5 +3023,59 @@
     "reframedPrefix": "Orijinal: {{original}} → Yeniden çerçevelenmiş: {{reframed}}",
     "triggersPrefix": "Tetikleyiciler: {{triggers}}",
     "criticCompassionPrefix": "Eleştirmen: {{critic}} → Şefkat: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Bunu kaydetmek cesaret istedi. Bugün kendine nazik davran.",
+        "Hissettiğine bir isim vermek ilk adım. Buradayım.",
+        "Zor günler de bu yolculuğun bir parçası. Yine de burada oldun, bu önemli."
+      ],
+      "high_stress_checkin": [
+        "Şu anda çok şey taşıyorsun. Nefes sıfırlama egzersizini dene, yardımcı olur.",
+        "Stres kaydedildi. Tek bir yavaş nefes bile bir şeyleri değiştirebilir. Başarabilirsin.",
+        "Dürüstçe check-in yaptığın için teşekkürler. Fırsat bulduğunda dinlen."
+      ],
+      "good_checkin": [
+        "Bunu görmek çok güzel. Böyle anların tadını çıkarmaya değer.",
+        "Emek veriyorsun ve bu belli oluyor.",
+        "Güzel bir gün kaydedildi. Bunun üzerine inşa etmeye devam et."
+      ],
+      "module_completed": [
+        "Gelmeye devam ediyorsun. Bu bildiğinden çok daha önemli.",
+        "Bir modül daha tamamlandı. Fark edilmese de bu ilerleme gerçek.",
+        "Bugün güzel iş çıkardın. Bunları öğrenmek gerçekten zor. Tebrikler."
+      ],
+      "streak_3": [
+        "Arka arkaya 3 gün. Bir düzen oluşuyor.",
+        "İstikrar, en sessiz süper güçtür."
+      ],
+      "streak_7": [
+        "Tam bir hafta. Zorunda olduğun için değil, seçtiğin için.",
+        "Yedi gün. Bu gerçek bir bağlılık. Bununla gurur duy."
+      ],
+      "streak_14": [
+        "Kendin için iki hafta boyunca burada oldun. Bu bir şey ifade ediyor.",
+        "14 gün. Bu alışkanlık artık senin."
+      ],
+      "streak_30": [
+        "30 gün. Seni buraya ne getirmiş olursa olsun, kaldın. Asıl önemli olan bu.",
+        "Kendini seçtiğin bir ay. Bu sadece bir seri değil, bir yaşam değişikliği."
+      ],
+      "challenge_completed": [
+        "Meydan okuma tamamlandı. Küçük zaferler büyük değişimlere dönüşür.",
+        "Tamamlandı. Her adımda burada oldun."
+      ],
+      "first_checkin": [
+        "İlk check-in'in. Hoş geldin. Burada olmana sevindim.",
+        "İlk adım genellikle en zorudur. Sen bunu başardın."
+      ],
+      "trauma_checkin": [
+        "Şu anda güvendesin. Nefes nefes, adım adım.",
+        "Bunu dile getirmek cesaret istedi. Bugün her şeyi tek başına taşımak zorunda değilsin.",
+        "Zor şeyleri dile getirmek gerçek cesaret ister. Yanındayım.",
+        "Bu ağırlıkla bile burada oldun. Bu önemli."
+      ]
+    }
   }
 }

@@ -294,7 +294,8 @@
     "yourPendingRequests": "आपके लंबित अनुरोध",
     "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें",
     "acceptFailedDescription": "आमंत्रण स्वीकार करने में विफल।",
-    "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।"
+    "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।",
+    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं"
   },
   "time": {
     "today": "Today",
@@ -703,5 +704,22 @@
     "previous": "पिछला",
     "next": "अगला",
     "morePages": "और पेज"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "अभी ठीक महसूस नहीं कर रहे?",
+    "therapistConsoleAriaLabel": "थेरेपिस्ट कंसोल",
+    "adminConsoleAriaLabel": "एडमिन कंसोल",
+    "openMenuAriaLabel": "मेनू खोलें",
+    "settings": "सेटिंग्स",
+    "signOut": "साइन आउट करें"
+  },
+  "installPrompt": {
+    "inlineTitle": "अपने फ़ोन पर ऐप इंस्टॉल करें",
+    "iosInstructions": "<1>शेयर</1> पर टैप करें, फिर <2>\"होम स्क्रीन पर जोड़ें\"</2> चुनें, ताकि आप बिना इंटरनेट के भी तुरंत ऐप्प इस्तेमाल कर सकें।",
+    "androidInstruction": "जल्दी एक्सेस के लिए ऐप को अपने डिवाइस पर इंस्टॉल करें। यह ऑफ़लाइन भी काम करता है।",
+    "floatingTitle": "Theralink को अपने फ़ोन में जोड़ें",
+    "floatingDescription": "जल्दी एक्सेस के लिए ऐप को अपनी होम स्क्रीन पर इंस्टॉल करें। यह ऑफ़लाइन भी काम करता है।",
+    "install": "इंस्टॉल करें",
+    "notNow": "अभी नहीं"
   }
 }
