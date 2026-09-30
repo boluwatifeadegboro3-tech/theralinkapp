@@ -146,5 +146,30 @@
     "joinSession": "Deelnemen aan sessie",
     "noLinkYet": "Nog geen link",
     "leave": "Verlaten"
+  },
+  "circleCard": {
+    "full": "Vol",
+    "spotsLeft_one": "{{count}} plek vrij",
+    "spotsLeft_other": "{{count}} plekken vrij",
+    "moderatorLed": "Onder leiding van moderator",
+    "member": "Lid",
+    "joinMeeting": "Deelnemen aan Meeting",
+    "leave": "Verlaten",
+    "reportDialogTitle": "Een Probleem Melden",
+    "reportDialogDescription": "Help ons de community veilig te houden door zorgen te melden.",
+    "issueTypeLabel": "Type Probleem",
+    "selectIssueTypePlaceholder": "Selecteer type probleem",
+    "issueHarassment": "Intimidatie",
+    "issueInappropriateContent": "Ongepaste Inhoud",
+    "issueCrisisBehavior": "Crisisgedrag",
+    "issueRuleViolation": "Regelovertreding",
+    "issueOther": "Anders",
+    "additionalNotesLabel": "Aanvullende Notities (Optioneel)",
+    "additionalNotesPlaceholder": "Geef extra context...",
+    "submitReport": "Melding Versturen",
+    "onWaitlist": "Op Wachtlijst",
+    "fullTryAnother": "Vol. probeer een andere sessie",
+    "joinWaitlist": "Aanmelden voor Wachtlijst",
+    "join": "Deelnemen"
   }
 }

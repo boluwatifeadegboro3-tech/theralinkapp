@@ -776,5 +776,47 @@
     "back": "Geri",
     "confirmRejection": "Reddi Onayla",
     "close": "Kapat"
+  },
+  "usersTab": {
+    "description": "Kullanıcı rollerini, aboneliklerini ve ihtarlarını yönet.",
+    "searchPlaceholder": "E-posta veya takma ada göre ara...",
+    "showingCount": "{{total}} kullanıcıdan {{filtered}} tanesi gösteriliyor",
+    "noUsersFound": "Aramanla eşleşen kullanıcı bulunamadı."
+  },
+  "circlesTab": {
+    "title": "Çevre Yönetimi",
+    "description": "Akran çevrelerine gündem şablonları ve moderatörler ata.",
+    "agendaTemplateLabel": "Gündem Şablonu",
+    "selectAgendaPlaceholder": "Gündem seç",
+    "noAgenda": "Gündem yok",
+    "moderatorLabel": "Moderatör",
+    "noModerator": "Moderatör yok",
+    "noCirclesFound": "Çevre bulunamadı."
+  },
+  "tracksTab": {
+    "title": "Rota Atamaları",
+    "description": "Gözetim için rehberli rotalara moderatör ata.",
+    "noDescription": "Açıklama yok",
+    "unknown": "Bilinmiyor",
+    "addModeratorLabel": "Moderatör Ekle",
+    "selectModeratorPlaceholder": "Eklenecek moderatörü seç",
+    "noTracksFound": "Rota bulunamadı."
+  },
+  "verificationRequestsTab": {
+    "loading": "Doğrulama talepleri yükleniyor...",
+    "title": "Terapist Doğrulama Talepleri",
+    "description": "Pazar yerinde görünmeden önce terapist niteliklerini incele ve onayla",
+    "searchPlaceholder": "E-posta veya lisans numarasına göre ara...",
+    "allCount": "Tümü ({{count}})",
+    "pendingCount": "Bekleyen ({{count}})",
+    "approvedCount": "Onaylanan ({{count}})",
+    "rejectedCount": "Reddedilen ({{count}})",
+    "showingCount": "{{count}} talep gösteriliyor",
+    "unknown": "Bilinmiyor",
+    "licenseLabel": "Lisans:",
+    "numberLabel": "Numara:",
+    "stateLabel": "Eyalet:",
+    "reviewBtn": "İncele",
+    "noRequestsFound": "Doğrulama talebi bulunamadı."
   }
 }

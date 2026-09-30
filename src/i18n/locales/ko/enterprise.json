@@ -387,5 +387,61 @@
     "toastMemberAssignedDescription": "구성원이 부서에 할당되었습니다",
     "toastMemberUnassignedDescription": "구성원이 할당 해제되었습니다",
     "toastAssignFailedDescription": "구성원 할당에 실패했습니다"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "팀 인사이트를 제공하기에 아직 회원 수가 충분하지 않습니다",
+    "insufficientDataBody": "개인정보 보호를 위해, 체크인 데이터가 있는 활성 회원이 5명 이상이 되면 분석을 이용할 수 있습니다.",
+    "memberCountBadge": "{{count}} / 5명",
+    "reportEyebrow": "웰니스 인텔리전스 리포트",
+    "basedOnMembers": "회원 {{count}}명 기준 · 이번 주 업데이트",
+    "engagementBadge": "참여도: {{label}}",
+    "engagementLevels": {
+      "excellent": "매우 우수",
+      "good": "우수",
+      "moderate": "보통",
+      "needsAttention": "주의 필요"
+    },
+    "metrics": {
+      "avgMoodLabel": "평균 기분 점수",
+      "avgMoodSub": "높을수록 좋음",
+      "avgStressLabel": "평균 스트레스 수준",
+      "avgStressSub": "낮을수록 좋음",
+      "weeklyActiveLabel": "주간 활성 사용자",
+      "weeklyActiveSub": "체크인 {{count}}건",
+      "modulesDoneLabel": "완료한 모듈",
+      "modulesDoneSub": "이번 주"
+    },
+    "moodTrend": {
+      "title": "팀 기분 추이",
+      "description": "4주 이동 평균",
+      "tooltipLabel": "기분"
+    },
+    "wellbeingDistribution": {
+      "title": "웰빙 분포",
+      "description": "WHO-5 지수 · 회원 비율",
+      "tooltipLabel": "회원 수",
+      "thriving": "양호",
+      "moderate": "보통",
+      "atRisk": "위험군"
+    },
+    "platformAdoption": {
+      "title": "플랫폼 활용도",
+      "description": "팀이 Theralink 기능을 어떻게 활용하고 있는지",
+      "checkinRateLabel": "주간 체크인 비율",
+      "checkinRateSub": "지난 7일 동안 체크인을 기록한 회원",
+      "assessmentCompletionLabel": "평가 완료율",
+      "assessmentCompletionSub": "임상 평가를 하나 이상 완료한 회원"
+    },
+    "riskSignal": {
+      "concernTitle": "웰니스 우려 사항 발견",
+      "healthyTitle": "팀 건강 상태가 양호합니다",
+      "concernBody": "평가된 회원의 {{percent}}%가 WHO-5 기준치 이하입니다. 선제적인 지원 방안을 고려해 보세요.",
+      "healthyBody": "대부분의 회원이 WHO-5 웰빙 기준치를 상회하고 있습니다. 이 흐름을 계속 유지해 보세요."
+    },
+    "roiSummary": {
+      "title": "ROI 요약",
+      "body": "이번 주 체크인 {{checkIns}}건, 모듈 완료 {{modules}}건을 기록했습니다. 직원들이 정신 건강에 적극적으로 투자하고 있음을 보여줍니다."
+    },
+    "footerDisclaimer": "모든 데이터는 집계 및 익명화됩니다. 개인 기록은 절대 공유되지 않습니다."
   }
 }

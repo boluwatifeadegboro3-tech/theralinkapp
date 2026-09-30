@@ -14,7 +14,9 @@
       "checkIns": "Lần điểm danh",
       "modules": "Bài học",
       "circles": "Vòng tròn"
-    }
+    },
+    "nicknameLabel": "Biệt danh (không bắt buộc)",
+    "unknownDate": "Không rõ"
   },
   "subscription": {
     "title": "Gói đăng ký",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Vị trí & Múi giờ",
     "country": "Quốc gia",
-    "timezone": "Múi giờ"
+    "timezone": "Múi giờ",
+    "cardTitle": "Vị trí",
+    "cardDescription": "Được dùng để hiển thị các nguồn hỗ trợ khủng hoảng và giờ diễn ra buổi trò chuyện phù hợp.",
+    "countryPlaceholder": "Chọn quốc gia của bạn",
+    "timezonePlaceholder": "Chọn múi giờ của bạn",
+    "timezoneHint": "Giờ diễn ra buổi vòng tròn đồng đẳng sẽ được hiển thị theo múi giờ của bạn."
   },
   "notifications": {
     "title": "Thông báo",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Đã cập nhật mật khẩu",
     "toastPasswordUpdatedDescription": "Mật khẩu của bạn đã được thay đổi thành công.",
     "toastUpdateFailedDescription": "Không thể cập nhật mật khẩu. Vui lòng thử lại."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Giao diện",
+    "themeCardDescription": "Sáng, tối, hoặc theo cài đặt thiết bị của bạn.",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Hệ thống",
+    "voiceCardTitle": "Giọng nói",
+    "voiceCardDescription": "Chọn một giọng đọc cho nội dung đọc to.",
+    "voiceSamplePhrase": "Đây là mẫu giọng nói của tôi. Tôi ở đây để đồng hành cùng bạn trên hành trình chăm sóc sức khỏe tinh thần.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Giọng nữ ấm áp, điềm tĩnh",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Giọng nam nhẹ nhàng",
+    "loading": "Đang tải...",
+    "stop": "Dừng",
+    "preview": "Nghe thử",
+    "voiceDisclaimer": "Giọng nói AI được cung cấp bởi ElevenLabs. Sẽ chuyển về giọng đọc của trình duyệt nếu không khả dụng."
   }
 }

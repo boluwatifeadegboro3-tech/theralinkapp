@@ -14,7 +14,9 @@
       "checkIns": "Check-ins",
       "modules": "Modules",
       "circles": "Cirkels"
-    }
+    },
+    "nicknameLabel": "Bijnaam (optioneel)",
+    "unknownDate": "Onbekend"
   },
   "subscription": {
     "title": "Abonnement",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Locatie & Tijdzone",
     "country": "Land",
-    "timezone": "Tijdzone"
+    "timezone": "Tijdzone",
+    "cardTitle": "Locatie",
+    "cardDescription": "Wordt gebruikt om relevante crisishulpbronnen en sessietijden te tonen.",
+    "countryPlaceholder": "Selecteer uw land",
+    "timezonePlaceholder": "Selecteer uw tijdzone",
+    "timezoneHint": "Sessietijden van peer-kringen worden weergegeven in uw tijdzone."
   },
   "notifications": {
     "title": "Meldingen",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Wachtwoord bijgewerkt",
     "toastPasswordUpdatedDescription": "Je wachtwoord is succesvol gewijzigd.",
     "toastUpdateFailedDescription": "Kan wachtwoord niet bijwerken. Probeer het opnieuw."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Thema",
+    "themeCardDescription": "Licht, donker, of volg de instelling van uw apparaat.",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
+    "themeSystem": "Systeem",
+    "voiceCardTitle": "Stem",
+    "voiceCardDescription": "Kies een stem voor voorleesinhoud.",
+    "voiceSamplePhrase": "Dit is een voorbeeld van hoe ik klink. Ik help u graag op weg tijdens uw wellnessreis.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warme, kalme vrouwenstem",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Zachte mannenstem",
+    "loading": "Bezig met laden...",
+    "stop": "Stoppen",
+    "preview": "Voorbeeld beluisteren",
+    "voiceDisclaimer": "AI-stemmen worden aangedreven door ElevenLabs. Valt terug op de browserstem indien niet beschikbaar."
   }
 }

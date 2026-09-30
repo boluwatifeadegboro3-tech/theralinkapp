@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "रद्द करें",
+    "parkWorryBtn": "चिंता को पार्क करें",
+    "pendingCount": "लंबित ({{count}})",
+    "addedOn": "{{date}} को जोड़ा गया",
+    "processedCount": "संसाधित ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "व्यावहारिक सक्रियण",
+    "cardDescription": "सार्थक गतिविधियों की योजना बनाएं और देखें कि वे आपके मूड को कैसे प्रभावित करती हैं।",
+    "suggestedActivitiesList": [
+      "थोड़ी देर टहलें",
+      "किसी दोस्त को कॉल करें",
+      "खाना बनाएं",
+      "10 मिनट पढ़ें",
+      "संगीत सुनें",
+      "स्ट्रेच/योग करें",
+      "एक जगह साफ करें",
+      "नहाएं",
+      "बाहर बैठें",
+      "जर्नल में लिखें"
+    ],
+    "quickPicksLabel": "त्वरित विकल्प:",
+    "addBtn": "जोड़ें",
+    "planActivityBtn": "एक गतिविधि की योजना बनाएं",
+    "plannedActivitiesHeading": "योजनाबद्ध गतिविधियां",
+    "addedOn": "{{date}} को जोड़ा गया",
+    "doneBtn": "पूर्ण",
+    "completedCount": "पूर्ण ({{count}})",
+    "pleasureScore": "आनंद: {{score}}/10",
+    "masteryScore": "निपुणता: {{score}}/10",
+    "rateActivityHeading": "रेट करें: {{activity}}",
+    "howDidItGo": "यह कैसा रहा?",
+    "pleasureHint": "यह कितना आनंददायक था?",
+    "masteryHint": "आप कितना सक्षम महसूस करते हैं?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "चिंता एक चक्र के ज़रिए खुद को बनाए रखती है। इस चक्र को समझना इसे तोड़ने का पहला कदम है।",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "कुछ होता है। एक घटना, विचार, या याद"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "दिल की धड़कन तेज़ होना, पसीना आना, सीने में जकड़न, सांस उथली होना"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "अस्थायी राहत महसूस करने के लिए परिस्थिति से बचना"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ यह चक्र समय के साथ दोहराता और तीव्र होता जाता है",
+    "keyTakeawayLabel": "मुख्य बात",
+    "keyTakeawayText": "बचाव अल्पकालिक राहत देता है लेकिन दीर्घकालिक नुकसान पहुंचाता है। चक्र को तोड़ने का मतलब है डरों से बचने के बजाय धीरे-धीरे उनका सामना करना। यही एक्सपोज़र थेरेपी का आधार है।",
+    "tryThoughtChallengerBtn": "थॉट चैलेंजर आज़माएं →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "अपनी सीमाएं तय करें और उन्हें बताने के लिए स्क्रिप्ट तैयार करें।",
+    "myBoundaryLabel": "मेरी सीमा",
+    "responseScriptLabel": "प्रतिक्रिया स्क्रिप्ट",
+    "saveBoundaryBtn": "सीमा सहेजें",
+    "examplesLabel": "उदाहरण:",
+    "defineNewBoundaryBtn": "एक नई सीमा तय करें",
+    "yourBoundariesHeading": "आपकी सीमाएं",
+    "usedCount": "{{count}} बार इस्तेमाल हुई",
+    "usedBtn": "इस्तेमाल की गई",
+    "emptyTitle": "अभी तक कोई सीमा तय नहीं की गई है।",
+    "emptySubtitle": "उस एक सीमा को पहचानने से शुरुआत करें जिसे आप तय करना चाहते हैं।",
+    "areas": {
+      "work": "काम",
+      "family": "परिवार",
+      "friends": "दोस्त",
+      "partner": "साथी",
+      "selfCare": "सेल्फ-केयर",
+      "time": "समय",
+      "money": "पैसा",
+      "emotional": "भावनात्मक",
+      "physical": "शारीरिक",
+      "digital": "डिजिटल"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "उन परिस्थितियों को दर्ज करें जो कठिन भावनाओं को ट्रिगर करती हैं। इससे समय के साथ पैटर्न पहचानने में मदद मिलती है",
+    "logTriggerBtn": "एक ट्रिगर दर्ज करें",
+    "situationLabel": "क्या हुआ? (परिस्थिति)",
+    "situationPlaceholder": "जैसे मेरे मैनेजर ने टीम के सामने आलोचनात्मक फीडबैक दिया",
+    "feelingLabel": "आपको कैसा महसूस हुआ?",
+    "emotionOptions": [
+      "चिंतित",
+      "गुस्सा",
+      "उदास",
+      "अभिभूत",
+      "निराश",
+      "डरा हुआ",
+      "अकेला",
+      "शर्मिंदा",
+      "चिड़चिड़ा",
+      "सुन्न"
+    ],
+    "intensityLow": "कम",
+    "intensityModerate": "मध्यम",
+    "intensityVeryHigh": "बहुत अधिक",
+    "responseLabel": "आपने कैसे प्रतिक्रिया दी? (वैकल्पिक)",
+    "responsePlaceholder": "जैसे मैं चुप हो गया/गई और नज़रें मिलाने से बचा/बची, फिर पूरी शाम इसके बारे में चिंतित रहा/रही",
+    "savingBtn": "सहेजा जा रहा है…",
+    "saveEntryBtn": "एंट्री सहेजें",
+    "recentTriggersHeading": "हाल के ट्रिगर",
+    "entryIntensity": "{{emotion}} · तीव्रता {{intensity}}/10",
+    "emptyTitle": "अभी तक कोई ट्रिगर दर्ज नहीं किया गया है।",
+    "emptySubtitle": "पैटर्न ट्रैक करना आपकी और आपके थेरेपिस्ट की मदद करता है।"
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

@@ -776,5 +776,47 @@
     "back": "Kembali",
     "confirmRejection": "Konfirmasi Penolakan",
     "close": "Tutup"
+  },
+  "usersTab": {
+    "description": "Kelola peran pengguna, langganan, dan peringatan.",
+    "searchPlaceholder": "Cari berdasarkan email atau nama panggilan...",
+    "showingCount": "Menampilkan {{filtered}} dari {{total}} pengguna",
+    "noUsersFound": "Tidak ada pengguna yang cocok dengan pencarian Anda."
+  },
+  "circlesTab": {
+    "title": "Manajemen Lingkaran",
+    "description": "Tetapkan templat agenda dan moderator untuk lingkaran sebaya.",
+    "agendaTemplateLabel": "Templat Agenda",
+    "selectAgendaPlaceholder": "Pilih agenda",
+    "noAgenda": "Tidak ada agenda",
+    "moderatorLabel": "Moderator",
+    "noModerator": "Tidak ada moderator",
+    "noCirclesFound": "Tidak ada lingkaran ditemukan."
+  },
+  "tracksTab": {
+    "title": "Penugasan Jalur",
+    "description": "Tetapkan moderator ke jalur terpandu untuk pengawasan.",
+    "noDescription": "Tidak ada deskripsi",
+    "unknown": "Tidak diketahui",
+    "addModeratorLabel": "Tambah Moderator",
+    "selectModeratorPlaceholder": "Pilih moderator untuk ditambahkan",
+    "noTracksFound": "Tidak ada jalur ditemukan."
+  },
+  "verificationRequestsTab": {
+    "loading": "Memuat permintaan verifikasi...",
+    "title": "Permintaan Verifikasi Terapis",
+    "description": "Tinjau dan setujui kredensial terapis sebelum muncul di marketplace",
+    "searchPlaceholder": "Cari berdasarkan email atau nomor lisensi...",
+    "allCount": "Semua ({{count}})",
+    "pendingCount": "Tertunda ({{count}})",
+    "approvedCount": "Disetujui ({{count}})",
+    "rejectedCount": "Ditolak ({{count}})",
+    "showingCount": "Menampilkan {{count}} permintaan",
+    "unknown": "Tidak diketahui",
+    "licenseLabel": "Lisensi:",
+    "numberLabel": "Nomor:",
+    "stateLabel": "Negara Bagian:",
+    "reviewBtn": "Tinjau",
+    "noRequestsFound": "Tidak ada permintaan verifikasi ditemukan."
   }
 }

@@ -77,7 +77,10 @@
     "engagementTitle": "Etkileşim puanı",
     "engagementHigh": "Yüksek",
     "engagementMedium": "Orta",
-    "engagementLow": "Düşük"
+    "engagementLow": "Düşük",
+    "clientFallback": "Danışan",
+    "external": "Harici",
+    "assignExercise": "Egzersiz ata"
   },
   "clientDetail": {
     "openWorkspace": "Çalışma Alanı",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Geçersiz saat",
     "toastInvalidTimeDescription": "Lütfen gelecekte bir tarih ve saat seçin",
     "toastScheduleFailedDescription": "Görüntülü seans planlanamadı"
+  },
+  "taskManager": {
+    "title": "Görevler",
+    "subtitle": "Uygulamandaki takip işlerini ve yapılacakları takip et.",
+    "addPlaceholder": "Görev ekle...",
+    "add": "Ekle",
+    "suggested": "Önerilen",
+    "suggestionRiskFlag": "{{name}} adlı danışanı kontrol et. risk işareti",
+    "suggestionMoodDeclining": "{{name}} adlı danışanı gözden geçir. ruh hali düşüşte",
+    "suggestionReply": "{{name}} adlı danışana yanıt ver",
+    "completedCount": "Tamamlanan ({{count}})",
+    "empty": "Henüz görev yok. Yukarıdan ekle ya da bir öneriye tıkla."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "Yanıt bekleyen {{count}} davet",
+    "pendingInvitationsCount_other": "Yanıt bekleyen {{count}} davet",
+    "emptyTitle": "Danışan çalışma alanın",
+    "emptyBody": "Bağlı danışanın olmasa bile Theralink'i uygulamanı düzenlemek için kullanabilirsin. Notlar, görevler ve müsaitlik durumu bağımsız olarak çalışır. Hazır olduğunda danışan davet edebilirsin.",
+    "headerTitle": "Danışanlar",
+    "inviteButton": "Danışan davet et",
+    "needsAttentionTitle": "Dikkat gerektiriyor",
+    "needsAttentionCount_one": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan",
+    "needsAttentionCount_other": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan"
   }
 }

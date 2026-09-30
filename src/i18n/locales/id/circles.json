@@ -146,5 +146,30 @@
     "joinSession": "Gabung Sesi",
     "noLinkYet": "Belum ada tautan",
     "leave": "Keluar"
+  },
+  "circleCard": {
+    "full": "Penuh",
+    "spotsLeft_one": "{{count}} tempat tersisa",
+    "spotsLeft_other": "{{count}} tempat tersisa",
+    "moderatorLed": "Dipandu moderator",
+    "member": "Anggota",
+    "joinMeeting": "Gabung Pertemuan",
+    "leave": "Keluar",
+    "reportDialogTitle": "Laporkan Masalah",
+    "reportDialogDescription": "Bantu kami menjaga komunitas tetap aman dengan melaporkan kekhawatiran apa pun.",
+    "issueTypeLabel": "Jenis Masalah",
+    "selectIssueTypePlaceholder": "Pilih jenis masalah",
+    "issueHarassment": "Pelecehan",
+    "issueInappropriateContent": "Konten Tidak Pantas",
+    "issueCrisisBehavior": "Perilaku Krisis",
+    "issueRuleViolation": "Pelanggaran Aturan",
+    "issueOther": "Lainnya",
+    "additionalNotesLabel": "Catatan Tambahan (Opsional)",
+    "additionalNotesPlaceholder": "Berikan konteks tambahan...",
+    "submitReport": "Kirim Laporan",
+    "onWaitlist": "Di Daftar Tunggu",
+    "fullTryAnother": "Penuh. coba sesi lain",
+    "joinWaitlist": "Gabung Daftar Tunggu",
+    "join": "Gabung"
   }
 }

@@ -27,7 +27,16 @@
     "escalate": "Escaleren naar Beheerder",
     "user": "Gebruiker",
     "reason": "Reden",
-    "createdAt": "Gemarkeerd op"
+    "createdAt": "Gemarkeerd op",
+    "cardLabel": "Risicovenster",
+    "active": "Actief",
+    "userMeta": "Gebruiker: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Risicovenster Oplossen",
+    "resolveDialogDescription": "Voeg notities toe over hoe dit venster is opgelost.",
+    "notesPlaceholder": "Oplossingsnotities (optioneel)...",
+    "cancel": "Annuleren",
+    "resolving": "Bezig met oplossen...",
+    "markResolved": "Markeren als Opgelost"
   },
   "circles": {
     "title": "Toegewezen Cirkels",

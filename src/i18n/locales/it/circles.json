@@ -146,5 +146,30 @@
     "joinSession": "Partecipa alla Sessione",
     "noLinkYet": "Nessun link ancora",
     "leave": "Lascia"
+  },
+  "circleCard": {
+    "full": "Completo",
+    "spotsLeft_one": "{{count}} posto rimasto",
+    "spotsLeft_other": "{{count}} posti rimasti",
+    "moderatorLed": "Guidato da un moderatore",
+    "member": "Membro",
+    "joinMeeting": "Partecipa alla Riunione",
+    "leave": "Esci",
+    "reportDialogTitle": "Segnala un Problema",
+    "reportDialogDescription": "Aiutaci a mantenere la comunità sicura segnalando qualsiasi preoccupazione.",
+    "issueTypeLabel": "Tipo di Problema",
+    "selectIssueTypePlaceholder": "Seleziona il tipo di problema",
+    "issueHarassment": "Molestie",
+    "issueInappropriateContent": "Contenuto Inappropriato",
+    "issueCrisisBehavior": "Comportamento di Crisi",
+    "issueRuleViolation": "Violazione delle Regole",
+    "issueOther": "Altro",
+    "additionalNotesLabel": "Note Aggiuntive (Facoltativo)",
+    "additionalNotesPlaceholder": "Fornisci un contesto aggiuntivo...",
+    "submitReport": "Invia Segnalazione",
+    "onWaitlist": "In Lista d'Attesa",
+    "fullTryAnother": "Completo. prova un'altra sessione",
+    "joinWaitlist": "Iscriviti alla Lista d'Attesa",
+    "join": "Partecipa"
   }
 }

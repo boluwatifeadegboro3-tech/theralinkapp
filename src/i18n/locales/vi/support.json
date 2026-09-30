@@ -12,7 +12,8 @@
     "conversations": "Cuộc trò chuyện",
     "noConversations": "Chưa có cuộc trò chuyện nào",
     "startChat": "Bắt đầu một cuộc trò chuyện",
-    "welcomeTitle": "Tôi có thể giúp gì cho bạn hôm nay?"
+    "welcomeTitle": "Tôi có thể giúp gì cho bạn hôm nay?",
+    "defaultGreeting": "Chào bạn. Bạn đang nghĩ về điều gì?"
   },
   "messages": {
     "welcome": "Chào bạn! Tôi là Thera, và tôi ở đây vì bạn. Hôm nay bạn cảm thấy thế nào?",
@@ -227,5 +228,27 @@
     "transcribing": "Đang phiên âm...",
     "listeningSpeakNow": "Đang lắng nghe... hãy nói ngay bây giờ",
     "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Riêng tư dành cho bạn",
+    "history": {
+      "subtitle": "Luôn ở đây vì bạn."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Hãy chia sẻ nhé. Tôi sẽ lắng nghe.",
+      "adjustTone": "Điều chỉnh giọng điệu và đại từ"
+    },
+    "crisisDialog": {
+      "title": "An toàn của bạn là quan trọng nhất",
+      "description": "Có vẻ như bạn đang trải qua điều gì đó nghiêm trọng. Thera không được trang bị để hỗ trợ khủng hoảng. Vui lòng tìm đến sự trợ giúp chuyên nghiệp ngay lập tức.",
+      "resourcesLabel": "Nguồn hỗ trợ khủng hoảng:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (miễn phí, 24/7)",
+      "shout": "📱 Shout: Nhắn tin HELLO đến 85258",
+      "international": "🌍 Quốc tế: truy cập /get-help",
+      "viewAllResources": "Xem tất cả nguồn hỗ trợ khủng hoảng",
+      "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera"
+    }
   }
 }

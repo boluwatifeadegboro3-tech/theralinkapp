@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "キャンセル",
+    "parkWorryBtn": "心配事を保留にする",
+    "pendingCount": "保留中（{{count}}）",
+    "addedOn": "{{date}}に追加",
+    "processedCount": "処理済み（{{count}}）"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "行動活性化",
+    "cardDescription": "意味のある活動を計画し、それが気分にどう影響するかを記録しましょう。",
+    "suggestedActivitiesList": [
+      "少し散歩する",
+      "友人に電話する",
+      "料理をする",
+      "10分間読書する",
+      "音楽を聴く",
+      "ストレッチ・ヨガをする",
+      "一か所を片付ける",
+      "シャワーを浴びる",
+      "外で座る",
+      "日記を書く"
+    ],
+    "quickPicksLabel": "クイック選択：",
+    "addBtn": "追加",
+    "planActivityBtn": "活動を計画する",
+    "plannedActivitiesHeading": "計画した活動",
+    "addedOn": "{{date}}に追加",
+    "doneBtn": "完了",
+    "completedCount": "完了（{{count}}）",
+    "pleasureScore": "楽しさ：{{score}}/10",
+    "masteryScore": "達成感：{{score}}/10",
+    "rateActivityHeading": "評価する：{{activity}}",
+    "howDidItGo": "どうでしたか？",
+    "pleasureHint": "どのくらい楽しめましたか？",
+    "masteryHint": "どのくらい達成感を感じましたか？"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "不安はループを通じて自分自身を維持し続けます。このサイクルを理解することが、それを断ち切る第一歩です。",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "何かが起こる。出来事、考え、または記憶"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "動悸、発汗、胸の締め付け、浅い呼吸"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "一時的に安心するために、その状況を避ける"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ このサイクルは時間とともに繰り返され、強くなっていきます",
+    "keyTakeawayLabel": "重要なポイント",
+    "keyTakeawayText": "回避は短期的には安心をもたらしますが、長期的には悪影響を及ぼします。サイクルを断ち切るとは、恐れを避けるのではなく、少しずつ向き合っていくことです。これがエクスポージャー療法の基本です。",
+    "tryThoughtChallengerBtn": "思考チャレンジャーを試す →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "自分の限界を定義し、それを伝えるためのスクリプトを準備しましょう。",
+    "myBoundaryLabel": "自分の境界線",
+    "responseScriptLabel": "返答スクリプト",
+    "saveBoundaryBtn": "境界線を保存",
+    "examplesLabel": "例：",
+    "defineNewBoundaryBtn": "新しい境界線を定義する",
+    "yourBoundariesHeading": "あなたの境界線",
+    "usedCount": "{{count}}回使用",
+    "usedBtn": "使用済み",
+    "emptyTitle": "まだ境界線が定義されていません。",
+    "emptySubtitle": "設定したい制限を1つ見つけることから始めましょう。",
+    "areas": {
+      "work": "仕事",
+      "family": "家族",
+      "friends": "友人",
+      "partner": "パートナー",
+      "selfCare": "セルフケア",
+      "time": "時間",
+      "money": "お金",
+      "emotional": "感情",
+      "physical": "身体",
+      "digital": "デジタル"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "つらい感情を引き起こす状況を記録しましょう。時間の経過とともにパターンを把握するのに役立ちます",
+    "logTriggerBtn": "トリガーを記録する",
+    "situationLabel": "何がありましたか？（状況）",
+    "situationPlaceholder": "例：上司にチームの前で厳しいフィードバックをされた",
+    "feelingLabel": "どのように感じましたか？",
+    "emotionOptions": [
+      "不安",
+      "怒り",
+      "悲しみ",
+      "圧倒された",
+      "苛立ち",
+      "恐怖",
+      "孤独",
+      "恥",
+      "イライラ",
+      "無感覚"
+    ],
+    "intensityLow": "低い",
+    "intensityModerate": "中程度",
+    "intensityVeryHigh": "非常に高い",
+    "responseLabel": "どのように対応しましたか？（任意）",
+    "responsePlaceholder": "例：黙り込んで目を合わせず、その後一晩中そのことを心配していた",
+    "savingBtn": "保存しています…",
+    "saveEntryBtn": "記録を保存",
+    "recentTriggersHeading": "最近のトリガー",
+    "entryIntensity": "{{emotion}}・強度{{intensity}}/10",
+    "emptyTitle": "まだトリガーが記録されていません。",
+    "emptySubtitle": "パターンを記録することは、あなたとセラピストの助けになります。"
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

@@ -146,5 +146,30 @@
     "noLinkYet": "Henüz bağlantı yok",
     "leave": "Ayrıl",
     "scheduleTBC": "Program belirlenecek"
+  },
+  "circleCard": {
+    "full": "Dolu",
+    "spotsLeft_one": "{{count}} yer kaldı",
+    "spotsLeft_other": "{{count}} yer kaldı",
+    "moderatorLed": "Moderatör eşliğinde",
+    "member": "Üye",
+    "joinMeeting": "Toplantıya Katıl",
+    "leave": "Ayrıl",
+    "reportDialogTitle": "Bir Sorunu Bildir",
+    "reportDialogDescription": "Herhangi bir endişeni bildirerek topluluğu güvenli tutmamıza yardımcı ol.",
+    "issueTypeLabel": "Sorun Türü",
+    "selectIssueTypePlaceholder": "Sorun türünü seç",
+    "issueHarassment": "Taciz",
+    "issueInappropriateContent": "Uygunsuz İçerik",
+    "issueCrisisBehavior": "Kriz Davranışı",
+    "issueRuleViolation": "Kural İhlali",
+    "issueOther": "Diğer",
+    "additionalNotesLabel": "Ek Notlar (İsteğe Bağlı)",
+    "additionalNotesPlaceholder": "Ek bir bağlam varsa belirt...",
+    "submitReport": "Bildirimi Gönder",
+    "onWaitlist": "Bekleme Listesinde",
+    "fullTryAnother": "Dolu. başka bir seans dene",
+    "joinWaitlist": "Bekleme Listesine Katıl",
+    "join": "Katıl"
   }
 }

@@ -776,5 +776,47 @@
     "back": "Terug",
     "confirmRejection": "Afwijzing bevestigen",
     "close": "Sluiten"
+  },
+  "usersTab": {
+    "description": "Beheer gebruikersrollen, abonnementen en waarschuwingen.",
+    "searchPlaceholder": "Zoeken op e-mail of bijnaam...",
+    "showingCount": "{{filtered}} van {{total}} gebruikers weergegeven",
+    "noUsersFound": "Geen gebruikers gevonden die overeenkomen met uw zoekopdracht."
+  },
+  "circlesTab": {
+    "title": "Cirkelbeheer",
+    "description": "Wijs agendasjablonen en moderatoren toe aan peer-cirkels.",
+    "agendaTemplateLabel": "Agendasjabloon",
+    "selectAgendaPlaceholder": "Selecteer agenda",
+    "noAgenda": "Geen agenda",
+    "moderatorLabel": "Moderator",
+    "noModerator": "Geen moderator",
+    "noCirclesFound": "Geen cirkels gevonden."
+  },
+  "tracksTab": {
+    "title": "Trackopdrachten",
+    "description": "Wijs moderatoren toe aan begeleide tracks voor toezicht.",
+    "noDescription": "Geen beschrijving",
+    "unknown": "Onbekend",
+    "addModeratorLabel": "Moderator Toevoegen",
+    "selectModeratorPlaceholder": "Selecteer toe te voegen moderator",
+    "noTracksFound": "Geen tracks gevonden."
+  },
+  "verificationRequestsTab": {
+    "loading": "Verificatieverzoeken laden...",
+    "title": "Therapeut Verificatieverzoeken",
+    "description": "Beoordeel en keur therapeutcredentials goed voordat ze in de marktplaats verschijnen",
+    "searchPlaceholder": "Zoeken op e-mail of licentienummer...",
+    "allCount": "Alle ({{count}})",
+    "pendingCount": "In afwachting ({{count}})",
+    "approvedCount": "Goedgekeurd ({{count}})",
+    "rejectedCount": "Afgewezen ({{count}})",
+    "showingCount": "{{count}} verzoek(en) weergegeven",
+    "unknown": "Onbekend",
+    "licenseLabel": "Licentie:",
+    "numberLabel": "Nummer:",
+    "stateLabel": "Staat:",
+    "reviewBtn": "Beoordelen",
+    "noRequestsFound": "Geen verificatieverzoeken gevonden."
   }
 }

@@ -14,7 +14,9 @@
       "checkIns": "การเช็กอิน",
       "modules": "โมดูล",
       "circles": "กลุ่ม"
-    }
+    },
+    "nicknameLabel": "ชื่อเล่น (ไม่บังคับ)",
+    "unknownDate": "ไม่ทราบ"
   },
   "profilePage": {
     "title": "โปรไฟล์",
@@ -48,7 +50,12 @@
   "location": {
     "title": "สถานที่และเขตเวลา",
     "country": "ประเทศ",
-    "timezone": "เขตเวลา"
+    "timezone": "เขตเวลา",
+    "cardTitle": "ตำแหน่งที่ตั้ง",
+    "cardDescription": "ใช้เพื่อแสดงแหล่งช่วยเหลือในภาวะวิกฤตและเวลาของเซสชันที่เกี่ยวข้อง",
+    "countryPlaceholder": "เลือกประเทศของคุณ",
+    "timezonePlaceholder": "เลือกเขตเวลาของคุณ",
+    "timezoneHint": "เวลาของเซสชันกลุ่มเพื่อนจะแสดงตามเขตเวลาของคุณ"
   },
   "notifications": {
     "title": "การแจ้งเตือน",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "อัปเดตรหัสผ่านแล้ว",
     "toastPasswordUpdatedDescription": "รหัสผ่านของคุณถูกเปลี่ยนเรียบร้อยแล้ว",
     "toastUpdateFailedDescription": "ไม่สามารถอัปเดตรหัสผ่านได้ โปรดลองอีกครั้ง"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "ธีม",
+    "themeCardDescription": "สว่าง มืด หรือตามการตั้งค่าอุปกรณ์ของคุณ",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด",
+    "themeSystem": "ระบบ",
+    "voiceCardTitle": "เสียง",
+    "voiceCardDescription": "เลือกเสียงสำหรับเนื้อหาที่อ่านออกเสียง",
+    "voiceSamplePhrase": "นี่คือตัวอย่างเสียงของฉัน ฉันอยู่ที่นี่เพื่อนำทางคุณตลอดเส้นทางสุขภาวะของคุณ",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "เสียงผู้หญิงที่อบอุ่นและสงบ",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "เสียงผู้ชายที่นุ่มนวล",
+    "loading": "กำลังโหลด...",
+    "stop": "หยุด",
+    "preview": "ฟังตัวอย่าง",
+    "voiceDisclaimer": "เสียง AI ขับเคลื่อนโดย ElevenLabs หากใช้งานไม่ได้จะเปลี่ยนไปใช้เสียงของเบราว์เซอร์แทน"
   }
 }

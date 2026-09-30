@@ -2923,5 +2923,104 @@
   "offlineSync": {
     "dataSyncedTitle": "データを同期しました",
     "dataSyncedDescription": "{{count}}件のチェックインを同期しました。"
+  },
+  "focusAreasCard": {
+    "title": "あなたのフォーカスエリア",
+    "edit": "編集",
+    "emptyMessage": "まだ何に取り組んでいるかがわかりません。目標を設定すると、あなたに合った提案が受けられます。",
+    "setGoals": "目標を設定する",
+    "weeklyCheckIns": "週間チェックイン",
+    "daysProgress": "{{count}}/7日",
+    "streakDays": "{{count}}日連続",
+    "practices": "{{count}}回の実践",
+    "modules": "{{count}}件のモジュール",
+    "upFromLastWeek": "先週より向上",
+    "trendImproving": "気分が改善中",
+    "trendDeclining": "要注意",
+    "trendStable": "気分は安定",
+    "topSkillWorking": "<1>{{skillName}}</1>があなたに合っているようです（{{count}}回実践）",
+    "personalizedInsights": "パーソナライズされたインサイト",
+    "suggestedFocus": "おすすめのフォーカス",
+    "explore": "見てみる",
+    "insights": {
+      "streakObservation": "{{count}}日連続でチェックインしています！勢いがついてきましたね。",
+      "streakSuggestion": "継続はあなたの強みです。この調子で自分のために続けていきましょう。",
+      "skillWorksWell": "{{skillName}}はあなたに合っているようです。",
+      "moreCheckInsObservation": "今週は{{count}}回チェックインしました。先週より増えています！",
+      "engagementSuggestion": "取り組みが増えてきています。日課にスキルの実践を1つ加えてみましょう。",
+      "practiceMoreSuggestion": "{{skillName}}をもう少し実践してみることを検討してください。",
+      "moodImprovingObservation": "最近、気分が上向いてきています。",
+      "keepJournalingSuggestion": "うまくいっていることを続けましょう。効果を感じたことをジャーナルに書いてみるのもおすすめです。",
+      "mightBeContributing": "{{skillName}}がこれに役立っているかもしれません。",
+      "moodDippedObservation": "最近気分が落ち込んでいます。今は特にセルフケアを大切にする時です。",
+      "tryRegulationSuggestion": "簡単な調整エクササイズを試すか、サポートに連絡してみましょう。",
+      "hasHelpedBefore": "{{skillName}}は以前あなたの助けになりました。",
+      "practicedSkillsObservation": "今週は{{count}}回スキルを実践しました。",
+      "commitmentSuggestion": "素晴らしい取り組みです！繰り返すことでスキルはより強くなります。",
+      "mostImprovement": "{{skillName}}に最も大きな改善が見られます。",
+      "focusedOnObservation": "あなたは{{goal}}に取り組んでいます。",
+      "smallActionsSuggestion": "毎日の小さな行動が積み重なります。今日できることは何でしょうか？",
+      "buildingAwarenessObservation": "定期的なチェックインを通じて気づきを育てています。",
+      "setGoalSuggestion": "実践により明確な方向性を持たせるために、目標を設定しましょう。"
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "{{day}}日目",
+    "intensityLow": "低",
+    "intensityMedium": "中",
+    "intensityHigh": "高",
+    "day1": {
+      "instructions": "今、本当にストレスを感じていることを最大3つ挙げてください。それぞれに強度のタグをつけましょう。",
+      "placeholder": "何がストレスになっていますか？",
+      "add": "追加"
+    },
+    "day2": {
+      "instructions": "4-7-8呼吸法を実践しましょう：4秒吸って、7秒止めて、8秒かけて吐きます。これを4サイクル行います。",
+      "startBreathing": "呼吸を始める",
+      "continue": "続ける",
+      "completedCycles": "✓ 素晴らしい、4サイクルすべて完了しました！"
+    },
+    "day3": {
+      "instructions": "繰り返し浮かんでくるネガティブな考えは何ですか？何度も繰り返される自動的な考えを書いてください。",
+      "placeholder": "例：「自分はダメだ」「何をやってもうまくいかない」",
+      "followUp": "明日またこの考えに取り組みます。"
+    },
+    "day4": {
+      "instructions": "昨日見つけたネガティブな考えをもとに、バランスの取れた代わりの考えを作りましょう。",
+      "originalThoughtLabel": "元の考え",
+      "originalThoughtPlaceholder": "その自動的なネガティブな考え...",
+      "balancedAlternativeLabel": "バランスの取れた代替案",
+      "balancedAlternativePlaceholder": "より現実的でバランスの取れた見方..."
+    },
+    "day5": {
+      "instructions": "自分のトリガーを特定しましょう。どんな状況、人、出来事があなたのストレス反応を引き起こしますか？",
+      "placeholder": "トリガーを追加...",
+      "add": "追加"
+    },
+    "day6": {
+      "instructions": "自分の中の批判的な声が何を言っているか書き出し、それを思いやりを持って書き直してみましょう。",
+      "innerCriticLabel": "内なる批判者はこう言う...",
+      "innerCriticPlaceholder": "例：「あなたはいつも台無しにする」",
+      "compassionateRewriteLabel": "思いやりのある書き直し",
+      "compassionateRewritePlaceholder": "例：「あなたは困難な状況の中で精一杯やっている」"
+    },
+    "day7": {
+      "instructions": "1週間やり遂げましたね！何が変わったか振り返ってみましょう。",
+      "questions": [
+        "今週、何に驚きましたか？",
+        "どのエクササイズが一番役に立ちましたか？",
+        "これからも続けたいことは何ですか？"
+      ]
+    },
+    "finalReflectionLabel": "最後の振り返り",
+    "optionalThoughtsLabel": "何か思うことはありますか？（任意）",
+    "reflectionPlaceholder": "覚えておきたいことを何でも書いてください...",
+    "saving": "保存しています...",
+    "completeSprint": "スプリントを完了する 🎉",
+    "completeDay": "この日を完了する",
+    "thoughtPrefix": "考え：{{thought}}",
+    "reframedPrefix": "元の考え：{{original}} → 書き直した考え：{{reframed}}",
+    "triggersPrefix": "トリガー：{{triggers}}",
+    "criticCompassionPrefix": "批判：{{critic}} → 思いやり：{{compassion}}"
   }
 }

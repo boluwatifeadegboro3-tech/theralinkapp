@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "취소",
+    "parkWorryBtn": "걱정 보류하기",
+    "pendingCount": "대기 중 ({{count}})",
+    "addedOn": "{{date}}에 추가됨",
+    "processedCount": "처리됨 ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "행동 활성화",
+    "cardDescription": "의미 있는 활동을 계획하고 이것이 기분에 미치는 영향을 추적해 보세요.",
+    "suggestedActivitiesList": [
+      "짧게 산책하기",
+      "친구에게 전화하기",
+      "요리하기",
+      "10분 독서하기",
+      "음악 듣기",
+      "스트레칭/요가 하기",
+      "한 공간 정리하기",
+      "샤워하기",
+      "밖에 앉아 있기",
+      "일기 쓰기"
+    ],
+    "quickPicksLabel": "빠른 선택:",
+    "addBtn": "추가",
+    "planActivityBtn": "활동 계획하기",
+    "plannedActivitiesHeading": "계획된 활동",
+    "addedOn": "{{date}}에 추가됨",
+    "doneBtn": "완료",
+    "completedCount": "완료됨 ({{count}})",
+    "pleasureScore": "즐거움: {{score}}/10",
+    "masteryScore": "성취감: {{score}}/10",
+    "rateActivityHeading": "평가하기: {{activity}}",
+    "howDidItGo": "어땠나요?",
+    "pleasureHint": "얼마나 즐거웠나요?",
+    "masteryHint": "얼마나 성취감을 느꼈나요?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "불안은 순환을 통해 스스로를 유지합니다. 이 사이클을 이해하는 것이 그것을 끊어내는 첫걸음입니다.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "무언가가 일어납니다. 사건, 생각, 또는 기억"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "심장 두근거림, 땀, 가슴 답답함, 얕은 호흡"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "일시적인 안도감을 느끼기 위해 상황을 피하는 것"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ 이 사이클은 시간이 지날수록 반복되고 강해집니다",
+    "keyTakeawayLabel": "핵심 요점",
+    "keyTakeawayText": "회피는 단기적으로는 안도감을 주지만 장기적으로는 해가 됩니다. 사이클을 끊는다는 것은 두려움을 피하지 않고 조금씩 마주하는 것을 의미합니다. 이것이 노출 치료의 기본 원리입니다.",
+    "tryThoughtChallengerBtn": "생각 도전자 사용해보기 →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "나의 한계를 정하고 이를 전달할 스크립트를 준비해 보세요.",
+    "myBoundaryLabel": "나의 경계",
+    "responseScriptLabel": "응답 스크립트",
+    "saveBoundaryBtn": "경계 저장",
+    "examplesLabel": "예시:",
+    "defineNewBoundaryBtn": "새 경계 정하기",
+    "yourBoundariesHeading": "나의 경계",
+    "usedCount": "{{count}}회 사용",
+    "usedBtn": "사용함",
+    "emptyTitle": "아직 정해진 경계가 없어요.",
+    "emptySubtitle": "설정하고 싶은 한계를 하나 정하는 것부터 시작해 보세요.",
+    "areas": {
+      "work": "직장",
+      "family": "가족",
+      "friends": "친구",
+      "partner": "연인/배우자",
+      "selfCare": "셀프케어",
+      "time": "시간",
+      "money": "돈",
+      "emotional": "감정",
+      "physical": "신체",
+      "digital": "디지털"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "힘든 감정을 일으키는 상황을 기록해 보세요. 시간이 지나면서 패턴을 파악하는 데 도움이 됩니다",
+    "logTriggerBtn": "트리거 기록하기",
+    "situationLabel": "무슨 일이 있었나요? (상황)",
+    "situationPlaceholder": "예: 팀원들 앞에서 상사에게 비판적인 피드백을 받았다",
+    "feelingLabel": "어떤 기분이 들었나요?",
+    "emotionOptions": [
+      "불안함",
+      "화남",
+      "슬픔",
+      "압도됨",
+      "좌절감",
+      "두려움",
+      "외로움",
+      "수치심",
+      "짜증남",
+      "무감각함"
+    ],
+    "intensityLow": "낮음",
+    "intensityModerate": "보통",
+    "intensityVeryHigh": "매우 높음",
+    "responseLabel": "어떻게 반응했나요? (선택 사항)",
+    "responsePlaceholder": "예: 아무 말도 못 하고 눈을 피했고, 그 후 저녁 내내 그 일을 걱정했다",
+    "savingBtn": "저장 중…",
+    "saveEntryBtn": "기록 저장",
+    "recentTriggersHeading": "최근 트리거",
+    "entryIntensity": "{{emotion}} · 강도 {{intensity}}/10",
+    "emptyTitle": "아직 기록된 트리거가 없어요.",
+    "emptySubtitle": "패턴을 추적하면 회원님과 치료사에게 도움이 됩니다."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

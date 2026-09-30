@@ -12,7 +12,8 @@
     "conversations": "Gesprekken",
     "noConversations": "Nog geen gesprekken",
     "startChat": "Start een gesprek",
-    "welcomeTitle": "Hoe kan ik u vandaag helpen?"
+    "welcomeTitle": "Hoe kan ik u vandaag helpen?",
+    "defaultGreeting": "Hoi. Wat houdt je bezig?"
   },
   "messages": {
     "welcome": "Hoi! Ik ben Thera en ik ben er voor je. Hoe voel je je vandaag?",
@@ -227,5 +228,27 @@
     "transcribing": "Transcriberen...",
     "listeningSpeakNow": "Luistert... spreek nu",
     "aiDisclaimer": "Theralink kan fouten maken. Geen vervanging voor professionele zorg."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privé voor jou",
+    "history": {
+      "subtitle": "Er voor je, altijd."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Praat het van je af. Ik luister.",
+      "adjustTone": "Toon en voornaamwoorden aanpassen"
+    },
+    "crisisDialog": {
+      "title": "Jouw veiligheid staat voorop",
+      "description": "Het klinkt alsof je iets serieus doormaakt. Thera is niet uitgerust voor crisisondersteuning. zoek alsjeblieft direct professionele hulp.",
+      "resourcesLabel": "Crisishulp:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
+      "shout": "📱 Shout: sms HELLO naar 85258",
+      "international": "🌍 Internationaal: bezoek /get-help",
+      "viewAllResources": "Bekijk Alle Crisishulpbronnen",
+      "continueAnyway": "Toch verdergaan met chatten met Thera"
+    }
   }
 }

@@ -387,5 +387,61 @@
     "toastMemberAssignedDescription": "Anggota telah ditugaskan ke departemen",
     "toastMemberUnassignedDescription": "Penugasan anggota telah dibatalkan",
     "toastAssignFailedDescription": "Gagal menugaskan anggota"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Anggota belum cukup untuk wawasan tim",
+    "insufficientDataBody": "Analitik akan tersedia setelah tim Anda mencapai 5 anggota aktif dengan data check-in untuk menjaga privasi.",
+    "memberCountBadge": "{{count}} / 5 anggota",
+    "reportEyebrow": "Laporan Intelijen Kesejahteraan",
+    "basedOnMembers": "Berdasarkan {{count}} anggota · Diperbarui minggu ini",
+    "engagementBadge": "Keterlibatan {{label}}",
+    "engagementLevels": {
+      "excellent": "Sangat Baik",
+      "good": "Baik",
+      "moderate": "Sedang",
+      "needsAttention": "Perlu Perhatian"
+    },
+    "metrics": {
+      "avgMoodLabel": "Skor Suasana Hati Rata-rata",
+      "avgMoodSub": "Semakin tinggi semakin baik",
+      "avgStressLabel": "Tingkat Stres Rata-rata",
+      "avgStressSub": "Semakin rendah semakin baik",
+      "weeklyActiveLabel": "Aktif Mingguan",
+      "weeklyActiveSub": "{{count}} check-in",
+      "modulesDoneLabel": "Modul Selesai",
+      "modulesDoneSub": "Minggu ini"
+    },
+    "moodTrend": {
+      "title": "Tren Suasana Hati Tim",
+      "description": "Rata-rata bergulir 4 minggu",
+      "tooltipLabel": "Suasana Hati"
+    },
+    "wellbeingDistribution": {
+      "title": "Distribusi Kesejahteraan",
+      "description": "Indeks WHO-5 · % anggota",
+      "tooltipLabel": "Anggota",
+      "thriving": "Berkembang Baik",
+      "moderate": "Sedang",
+      "atRisk": "Berisiko"
+    },
+    "platformAdoption": {
+      "title": "Adopsi Platform",
+      "description": "Bagaimana tim Anda menggunakan fitur Theralink",
+      "checkinRateLabel": "Tingkat Check-in Mingguan",
+      "checkinRateSub": "Anggota yang mencatat check-in dalam 7 hari terakhir",
+      "assessmentCompletionLabel": "Penyelesaian Asesmen",
+      "assessmentCompletionSub": "Anggota yang telah menyelesaikan setidaknya satu asesmen klinis"
+    },
+    "riskSignal": {
+      "concernTitle": "Kekhawatiran Kesejahteraan Terdeteksi",
+      "healthyTitle": "Kesehatan Tim Terlihat Baik",
+      "concernBody": "{{percent}}% anggota yang dinilai memiliki skor di bawah ambang batas WHO-5. Pertimbangkan inisiatif dukungan proaktif.",
+      "healthyBody": "Sebagian besar anggota memiliki skor di atas ambang batas kesejahteraan WHO-5. Pertahankan momentum ini."
+    },
+    "roiSummary": {
+      "title": "Ringkasan ROI",
+      "body": "{{checkIns}} check-in dan {{modules}} penyelesaian modul minggu ini, menunjukkan investasi aktif karyawan dalam kesejahteraan mental."
+    },
+    "footerDisclaimer": "Semua data digabungkan dan dianonimkan. Data individu tidak pernah dibagikan."
   }
 }

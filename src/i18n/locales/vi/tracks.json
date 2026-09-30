@@ -402,5 +402,18 @@
         "Nhịp độ cá nhân hóa"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Hãy ổn định trước khi tiếp tục tiến lên.",
+    "slowMessage": "Chúng ta đang đi chậm lại. Điều đó không sao cả.",
+    "lowDaysCount": "Những ngày khó khăn cũng có giá trị. Như vậy là đủ cho hôm nay."
+  },
+  "trackDetailView": {
+    "backToTracks": "Quay lại Lộ trình",
+    "importantSafetyNoteTitle": "Lưu ý an toàn quan trọng",
+    "crisisNoteBody": "Nếu bạn đang trong tình trạng khủng hoảng hoặc có ý nghĩ tự làm hại bản thân, vui lòng sử dụng trang <1>Nhận trợ giúp ngay</1> để được hỗ trợ ngay lập tức.",
+    "importantNoteTitle": "Lưu ý quan trọng",
+    "addictionNoteBody": "Lộ trình này hỗ trợ việc tự giúp đỡ song song với quá trình hồi phục, không thay thế cho điều trị chuyên môn. Một số dạng nghiện cần được giám sát y tế để cai nghiện an toàn. Nếu bạn cần hỗ trợ chuyên biệt, vui lòng tìm sự giúp đỡ từ một nhà cung cấp dịch vụ có chuyên môn hoặc truy cập trang <1>Nhận trợ giúp</1>.",
+    "timeAnchorSuffix": "mốc {{anchor}}"
   }
 }

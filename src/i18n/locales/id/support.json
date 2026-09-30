@@ -29,7 +29,8 @@
     "conversations": "Percakapan",
     "noConversations": "Belum ada percakapan",
     "startChat": "Mulai percakapan",
-    "welcomeTitle": "Ada yang bisa saya bantu hari ini?"
+    "welcomeTitle": "Ada yang bisa saya bantu hari ini?",
+    "defaultGreeting": "Hai. Apa yang sedang Anda pikirkan?"
   },
   "messages": {
     "welcome": "Hai! Saya Thera, dan saya di sini untuk Anda. Bagaimana perasaan Anda hari ini?",
@@ -227,5 +228,27 @@
     "transcribing": "Mentranskripsi...",
     "listeningSpeakNow": "Mendengarkan... bicara sekarang",
     "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Pribadi untuk Anda",
+    "history": {
+      "subtitle": "Selalu di sini untuk Anda."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Ceritakan saja. Saya akan mendengarkan.",
+      "adjustTone": "Sesuaikan nada bicara dan kata ganti"
+    },
+    "crisisDialog": {
+      "title": "Keselamatan Anda adalah yang terpenting",
+      "description": "Sepertinya Anda sedang mengalami sesuatu yang serius. Thera tidak dilengkapi untuk dukungan krisis. Mohon segera hubungi bantuan profesional.",
+      "resourcesLabel": "Sumber daya krisis:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
+      "shout": "📱 Shout: Kirim SMS HELLO ke 85258",
+      "international": "🌍 Internasional: kunjungi /get-help",
+      "viewAllResources": "Lihat Semua Sumber Daya Krisis",
+      "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
+    }
   }
 }

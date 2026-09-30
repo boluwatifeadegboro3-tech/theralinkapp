@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Batal",
+    "parkWorryBtn": "Simpan Kekhawatiran",
+    "pendingCount": "Tertunda ({{count}})",
+    "addedOn": "Ditambahkan {{date}}",
+    "processedCount": "Diproses ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Aktivasi Perilaku",
+    "cardDescription": "Jadwalkan aktivitas yang bermakna dan lacak bagaimana pengaruhnya terhadap suasana hati Anda.",
+    "suggestedActivitiesList": [
+      "Jalan-jalan sebentar",
+      "Menelepon teman",
+      "Memasak makanan",
+      "Membaca selama 10 menit",
+      "Mendengarkan musik",
+      "Peregangan/yoga",
+      "Merapikan satu area",
+      "Mandi",
+      "Duduk di luar",
+      "Menulis jurnal"
+    ],
+    "quickPicksLabel": "Pilihan cepat:",
+    "addBtn": "Tambah",
+    "planActivityBtn": "Rencanakan Aktivitas",
+    "plannedActivitiesHeading": "Aktivitas yang Direncanakan",
+    "addedOn": "Ditambahkan {{date}}",
+    "doneBtn": "Selesai",
+    "completedCount": "Selesai ({{count}})",
+    "pleasureScore": "Kesenangan: {{score}}/10",
+    "masteryScore": "Penguasaan: {{score}}/10",
+    "rateActivityHeading": "Nilai: {{activity}}",
+    "howDidItGo": "Bagaimana hasilnya?",
+    "pleasureHint": "Seberapa menyenangkan itu?",
+    "masteryHint": "Seberapa berhasil Anda merasakannya?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Kecemasan memberi makan dirinya sendiri melalui sebuah putaran. Memahami siklus ini adalah langkah pertama untuk memutusnya.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Sesuatu terjadi. peristiwa, pikiran, atau kenangan"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Jantung berdebar, berkeringat, dada sesak, napas pendek"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Melarikan diri dari situasi untuk merasa lega sementara"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Siklus ini berulang dan semakin intensif seiring waktu",
+    "keyTakeawayLabel": "Poin penting",
+    "keyTakeawayText": "Penghindaran memberikan kelegaan jangka pendek tetapi merugikan dalam jangka panjang. Memutus siklus ini berarti secara bertahap menghadapi rasa takut alih-alih menghindarinya. inilah dasar dari terapi eksposur.",
+    "tryThoughtChallengerBtn": "Coba Thought Challenger →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Tentukan batasan Anda dan siapkan skrip untuk mengomunikasikannya.",
+    "myBoundaryLabel": "Batasan Saya",
+    "responseScriptLabel": "Skrip Respons",
+    "saveBoundaryBtn": "Simpan Batasan",
+    "examplesLabel": "Contoh:",
+    "defineNewBoundaryBtn": "Tentukan Batasan Baru",
+    "yourBoundariesHeading": "Batasan Anda",
+    "usedCount": "Digunakan {{count}}x",
+    "usedBtn": "Digunakan",
+    "emptyTitle": "Belum ada batasan yang ditentukan.",
+    "emptySubtitle": "Mulailah dengan mengidentifikasi satu batasan yang ingin Anda tetapkan.",
+    "areas": {
+      "work": "Pekerjaan",
+      "family": "Keluarga",
+      "friends": "Teman",
+      "partner": "Pasangan",
+      "selfCare": "Perawatan Diri",
+      "time": "Waktu",
+      "money": "Uang",
+      "emotional": "Emosional",
+      "physical": "Fisik",
+      "digital": "Digital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Catat situasi yang memicu emosi sulit. membantu mengenali pola dari waktu ke waktu",
+    "logTriggerBtn": "Catat pemicu",
+    "situationLabel": "Apa yang terjadi? (situasinya)",
+    "situationPlaceholder": "mis. Manajer saya memberikan kritik di depan tim",
+    "feelingLabel": "Bagaimana perasaan Anda?",
+    "emotionOptions": [
+      "Cemas",
+      "Marah",
+      "Sedih",
+      "Kewalahan",
+      "Frustrasi",
+      "Takut",
+      "Kesepian",
+      "Malu",
+      "Mudah Tersinggung",
+      "Mati Rasa"
+    ],
+    "intensityLow": "Rendah",
+    "intensityModerate": "Sedang",
+    "intensityVeryHigh": "Sangat tinggi",
+    "responseLabel": "Bagaimana Anda merespons? (opsional)",
+    "responsePlaceholder": "mis. Saya menjadi diam dan menghindari kontak mata, lalu mengkhawatirkannya sepanjang malam",
+    "savingBtn": "Menyimpan…",
+    "saveEntryBtn": "Simpan entri",
+    "recentTriggersHeading": "Pemicu terbaru",
+    "entryIntensity": "{{emotion}} · Intensitas {{intensity}}/10",
+    "emptyTitle": "Belum ada pemicu yang dicatat.",
+    "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

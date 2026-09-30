@@ -14,7 +14,9 @@
       "checkIns": "Girişler",
       "modules": "Modüller",
       "circles": "Çevreler"
-    }
+    },
+    "nicknameLabel": "Takma Ad (isteğe bağlı)",
+    "unknownDate": "Bilinmiyor"
   },
   "subscription": {
     "title": "Abonelik",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Konum ve Saat Dilimi",
     "country": "Ülke",
-    "timezone": "Saat Dilimi"
+    "timezone": "Saat Dilimi",
+    "cardTitle": "Konum",
+    "cardDescription": "İlgili kriz kaynaklarını ve seans saatlerini gösterme amacıyla kullanılır.",
+    "countryPlaceholder": "Ülkeni seç",
+    "timezonePlaceholder": "Saat dilimini seç",
+    "timezoneHint": "Akran çevresi seans saatleri senin saat dilimine göre gösterilir."
   },
   "notifications": {
     "title": "Bildirimler",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Şifre güncellendi",
     "toastPasswordUpdatedDescription": "Şifren başarıyla değiştirildi.",
     "toastUpdateFailedDescription": "Şifre güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Açık, koyu veya cihaz ayarını takip et.",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "voiceCardTitle": "Ses",
+    "voiceCardDescription": "Sesli okuma içerikleri için bir ses seç.",
+    "voiceSamplePhrase": "Bu, sesimin nasıl olduğuna dair bir örnek. Wellness yolculuğunda sana rehberlik etmek için buradayım.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Sıcak, sakin kadın sesi",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Yumuşak erkek sesi",
+    "loading": "Yükleniyor...",
+    "stop": "Durdur",
+    "preview": "Önizle",
+    "voiceDisclaimer": "AI sesler ElevenLabs tarafından sağlanır. Kullanılamadığında tarayıcı sesine geri döner."
   }
 }

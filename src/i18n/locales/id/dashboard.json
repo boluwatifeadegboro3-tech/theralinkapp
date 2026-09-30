@@ -2920,5 +2920,104 @@
   "offlineSync": {
     "dataSyncedTitle": "Data disinkronkan",
     "dataSyncedDescription": "{{count}} check-in berhasil disinkronkan."
+  },
+  "focusAreasCard": {
+    "title": "Area Fokus Anda",
+    "edit": "Edit",
+    "emptyMessage": "Kami belum tahu apa yang sedang Anda kerjakan. Tetapkan tujuan Anda untuk mendapatkan rekomendasi yang dipersonalisasi.",
+    "setGoals": "Tetapkan Tujuan Anda",
+    "weeklyCheckIns": "Check-in mingguan",
+    "daysProgress": "{{count}}/7 hari",
+    "streakDays": "Rentetan {{count}} hari",
+    "practices": "{{count}} latihan",
+    "modules": "{{count}} modul",
+    "upFromLastWeek": "Meningkat dari minggu lalu",
+    "trendImproving": "Suasana hati membaik",
+    "trendDeclining": "Perlu perhatian",
+    "trendStable": "Suasana hati stabil",
+    "topSkillWorking": "<1>{{skillName}}</1> bekerja dengan baik untuk Anda ({{count}} latihan)",
+    "personalizedInsights": "Wawasan yang dipersonalisasi",
+    "suggestedFocus": "Fokus yang disarankan",
+    "explore": "Jelajahi",
+    "insights": {
+      "streakObservation": "Rentetan check-in {{count}} hari! Anda sedang membangun momentum.",
+      "streakSuggestion": "Konsistensi adalah kekuatan super Anda. Teruslah hadir untuk diri Anda sendiri.",
+      "skillWorksWell": "{{skillName}} tampaknya bekerja dengan baik untuk Anda.",
+      "moreCheckInsObservation": "Anda sudah check-in {{count}} kali minggu ini. Lebih banyak dari minggu lalu!",
+      "engagementSuggestion": "Keterlibatan Anda semakin berkembang. Coba tambahkan latihan keterampilan ke rutinitas Anda.",
+      "practiceMoreSuggestion": "Pertimbangkan untuk lebih banyak berlatih {{skillName}}.",
+      "moodImprovingObservation": "Suasana hati Anda cenderung membaik akhir-akhir ini.",
+      "keepJournalingSuggestion": "Teruskan apa yang sudah berhasil. Pertimbangkan untuk menulis jurnal tentang apa yang membantu.",
+      "mightBeContributing": "{{skillName}} mungkin berkontribusi pada hal ini.",
+      "moodDippedObservation": "Suasana hati Anda menurun akhir-akhir ini. Ini saat yang tepat untuk perawatan diri ekstra.",
+      "tryRegulationSuggestion": "Coba latihan regulasi singkat atau hubungi dukungan.",
+      "hasHelpedBefore": "{{skillName}} pernah membantu Anda sebelumnya.",
+      "practicedSkillsObservation": "Anda telah berlatih keterampilan {{count}} kali minggu ini.",
+      "commitmentSuggestion": "Komitmen yang luar biasa! Keterampilan menjadi lebih kuat dengan pengulangan.",
+      "mostImprovement": "{{skillName}} menunjukkan peningkatan paling besar.",
+      "focusedOnObservation": "Anda sedang fokus pada {{goal}}.",
+      "smallActionsSuggestion": "Tindakan kecil setiap hari akan bertambah. Apa satu hal yang bisa Anda lakukan hari ini?",
+      "buildingAwarenessObservation": "Anda sedang membangun kesadaran melalui check-in rutin.",
+      "setGoalSuggestion": "Tetapkan tujuan untuk memberi arah lebih jelas pada latihan Anda."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Hari {{day}}",
+    "intensityLow": "Rendah",
+    "intensityMedium": "Sedang",
+    "intensityHigh": "Tinggi",
+    "day1": {
+      "instructions": "Sebutkan hingga 3 hal yang benar-benar membuat Anda stres saat ini. Tandai masing-masing dengan tingkat intensitasnya.",
+      "placeholder": "Apa yang membuat Anda stres?",
+      "add": "Tambah"
+    },
+    "day2": {
+      "instructions": "Praktikkan pernapasan 4-7-8: Tarik napas selama 4 detik, tahan selama 7 detik, embuskan selama 8 detik. Selesaikan 4 siklus.",
+      "startBreathing": "Mulai Bernapas",
+      "continue": "Lanjutkan",
+      "completedCycles": "✓ Kerja bagus, Anda telah menyelesaikan 4 siklus!"
+    },
+    "day3": {
+      "instructions": "Pikiran negatif apa yang terus muncul kembali? Tuliskan pikiran otomatis yang terus berputar.",
+      "placeholder": "mis. 'Aku tidak cukup baik' atau 'Semuanya tidak pernah berhasil'",
+      "followUp": "Anda akan mengerjakan pikiran ini lagi besok."
+    },
+    "day4": {
+      "instructions": "Ambil pikiran negatif yang Anda kenali kemarin dan bangun alternatif yang lebih seimbang.",
+      "originalThoughtLabel": "Pikiran asli",
+      "originalThoughtPlaceholder": "Pikiran negatif otomatis...",
+      "balancedAlternativeLabel": "Alternatif yang seimbang",
+      "balancedAlternativePlaceholder": "Cara yang lebih realistis dan seimbang untuk melihat ini..."
+    },
+    "day5": {
+      "instructions": "Kenali pemicu pribadi Anda. Situasi, orang, atau peristiwa apa yang memicu respons stres Anda?",
+      "placeholder": "Tambahkan pemicu...",
+      "add": "Tambah"
+    },
+    "day6": {
+      "instructions": "Tuliskan apa yang dikatakan kritikus batin Anda, lalu tulis ulang dengan welas asih.",
+      "innerCriticLabel": "Kritikus batin berkata...",
+      "innerCriticPlaceholder": "mis. 'Kamu selalu mengacaukan segalanya'",
+      "compassionateRewriteLabel": "Tulisan ulang dengan welas asih",
+      "compassionateRewritePlaceholder": "mis. 'Kamu sudah berusaha sebaik mungkin dalam situasi yang sulit'"
+    },
+    "day7": {
+      "instructions": "Anda telah melewati satu minggu penuh! Mari renungkan apa yang berubah.",
+      "questions": [
+        "Apa yang mengejutkan Anda minggu ini?",
+        "Latihan mana yang paling membantu?",
+        "Apa yang akan Anda terus lakukan?"
+      ]
+    },
+    "finalReflectionLabel": "Refleksi akhir",
+    "optionalThoughtsLabel": "Ada pemikiran lain? (opsional)",
+    "reflectionPlaceholder": "Tuliskan apa pun yang ingin Anda ingat...",
+    "saving": "Menyimpan...",
+    "completeSprint": "Selesaikan Sprint 🎉",
+    "completeDay": "Selesaikan Hari Ini",
+    "thoughtPrefix": "Pikiran: {{thought}}",
+    "reframedPrefix": "Asli: {{original}} → Dibingkai ulang: {{reframed}}",
+    "triggersPrefix": "Pemicu: {{triggers}}",
+    "criticCompassionPrefix": "Kritik: {{critic}} → Welas asih: {{compassion}}"
   }
 }

@@ -77,7 +77,10 @@
     "engagementTitle": "Betrokkenheidsscore",
     "engagementHigh": "Hoog",
     "engagementMedium": "Medium",
-    "engagementLow": "Laag"
+    "engagementLow": "Laag",
+    "clientFallback": "Cliënt",
+    "external": "Extern",
+    "assignExercise": "Oefening toewijzen"
   },
   "clientDetail": {
     "openWorkspace": "Werkruimte",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Ongeldige tijd",
     "toastInvalidTimeDescription": "Selecteer een toekomstige datum en tijd",
     "toastScheduleFailedDescription": "Videosessie plannen mislukt"
+  },
+  "taskManager": {
+    "title": "Taken",
+    "subtitle": "Houd follow-ups en to-do's voor uw praktijk bij.",
+    "addPlaceholder": "Taak toevoegen...",
+    "add": "Toevoegen",
+    "suggested": "Voorgesteld",
+    "suggestionRiskFlag": "Kijk bij {{name}}. risicovenster",
+    "suggestionMoodDeclining": "Bekijk {{name}}. stemming daalt",
+    "suggestionReply": "Reageer op {{name}}",
+    "completedCount": "Voltooid ({{count}})",
+    "empty": "Nog geen taken. Voeg er hierboven een toe of klik op een suggestie."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} uitnodiging wacht op een reactie",
+    "pendingInvitationsCount_other": "{{count}} uitnodigingen wachten op een reactie",
+    "emptyTitle": "Uw cliëntwerkruimte",
+    "emptyBody": "U kunt Theralink gebruiken om uw praktijk te organiseren, ook zonder gekoppelde cliënten. Notities, taken en beschikbaarheid werken allemaal ook zelfstandig. Nodig cliënten uit wanneer u er klaar voor bent.",
+    "headerTitle": "Cliënten",
+    "inviteButton": "Cliënt uitnodigen",
+    "needsAttentionTitle": "Vraagt aandacht",
+    "needsAttentionCount_one": "{{count}} cliënt met een actueel veiligheidssignaal om te beoordelen",
+    "needsAttentionCount_other": "{{count}} cliënten met een actueel veiligheidssignaal om te beoordelen"
   }
 }

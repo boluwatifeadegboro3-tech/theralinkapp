@@ -2920,5 +2920,104 @@
   "offlineSync": {
     "dataSyncedTitle": "ซิงค์ข้อมูลแล้ว",
     "dataSyncedDescription": "ซิงค์ {{count}} รายการเช็คอินสำเร็จแล้ว"
+  },
+  "focusAreasCard": {
+    "title": "จุดโฟกัสของคุณ",
+    "edit": "แก้ไข",
+    "emptyMessage": "เรายังไม่ทราบว่าคุณกำลังโฟกัสเรื่องอะไรอยู่ ตั้งเป้าหมายของคุณเพื่อรับคำแนะนำที่ปรับให้เหมาะกับคุณ",
+    "setGoals": "ตั้งเป้าหมายของคุณ",
+    "weeklyCheckIns": "การเช็กอินรายสัปดาห์",
+    "daysProgress": "{{count}}/7 วัน",
+    "streakDays": "ต่อเนื่อง {{count}} วัน",
+    "practices": "{{count}} ครั้งของการฝึกฝน",
+    "modules": "{{count}} โมดูล",
+    "upFromLastWeek": "เพิ่มขึ้นจากสัปดาห์ที่แล้ว",
+    "trendImproving": "อารมณ์กำลังดีขึ้น",
+    "trendDeclining": "ต้องการความสนใจ",
+    "trendStable": "อารมณ์คงที่",
+    "topSkillWorking": "<1>{{skillName}}</1> ได้ผลดีสำหรับคุณ ({{count}} ครั้งของการฝึกฝน)",
+    "personalizedInsights": "ข้อมูลเชิงลึกที่ปรับให้เหมาะกับคุณ",
+    "suggestedFocus": "จุดโฟกัสที่แนะนำ",
+    "explore": "สำรวจ",
+    "insights": {
+      "streakObservation": "เช็กอินต่อเนื่อง {{count}} วันแล้ว! คุณกำลังสร้างโมเมนตัม",
+      "streakSuggestion": "ความสม่ำเสมอคือพลังพิเศษของคุณ จงปรากฏตัวเพื่อตัวเองต่อไป",
+      "skillWorksWell": "{{skillName}} ดูเหมือนจะได้ผลดีสำหรับคุณ",
+      "moreCheckInsObservation": "คุณเช็กอินไปแล้ว {{count}} ครั้งในสัปดาห์นี้ มากกว่าสัปดาห์ที่แล้ว!",
+      "engagementSuggestion": "การมีส่วนร่วมของคุณกำลังเพิ่มขึ้น ลองเพิ่มการฝึกทักษะเข้าไปในกิจวัตรของคุณ",
+      "practiceMoreSuggestion": "ลองพิจารณาฝึก {{skillName}} ให้มากขึ้น",
+      "moodImprovingObservation": "อารมณ์ของคุณมีแนวโน้มดีขึ้นในช่วงนี้",
+      "keepJournalingSuggestion": "ทำสิ่งที่ได้ผลต่อไป ลองจดบันทึกสิ่งที่ช่วยคุณได้",
+      "mightBeContributing": "{{skillName}} อาจมีส่วนช่วยในเรื่องนี้",
+      "moodDippedObservation": "อารมณ์ของคุณลดลงในช่วงนี้ นี่เป็นเวลาที่เหมาะสมสำหรับการดูแลตัวเองเพิ่มเติม",
+      "tryRegulationSuggestion": "ลองทำแบบฝึกหัดควบคุมอารมณ์สั้น ๆ หรือขอความช่วยเหลือ",
+      "hasHelpedBefore": "{{skillName}} เคยช่วยคุณมาก่อน",
+      "practicedSkillsObservation": "คุณได้ฝึกทักษะไปแล้ว {{count}} ครั้งในสัปดาห์นี้",
+      "commitmentSuggestion": "ความมุ่งมั่นที่ยอดเยี่ยม! ทักษะจะแข็งแกร่งขึ้นเมื่อฝึกซ้ำ ๆ",
+      "mostImprovement": "{{skillName}} แสดงให้เห็นถึงการพัฒนามากที่สุด",
+      "focusedOnObservation": "คุณกำลังโฟกัสที่ {{goal}}",
+      "smallActionsSuggestion": "การกระทำเล็ก ๆ ในแต่ละวันจะสะสมเพิ่มขึ้น วันนี้คุณจะทำสิ่งใดได้บ้าง?",
+      "buildingAwarenessObservation": "คุณกำลังสร้างความตระหนักรู้ผ่านการเช็กอินอย่างสม่ำเสมอ",
+      "setGoalSuggestion": "ตั้งเป้าหมายเพื่อให้การฝึกฝนของคุณมีทิศทางที่ชัดเจนขึ้น"
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "วันที่ {{day}}",
+    "intensityLow": "ต่ำ",
+    "intensityMedium": "ปานกลาง",
+    "intensityHigh": "สูง",
+    "day1": {
+      "instructions": "ระบุสิ่งที่ทำให้คุณเครียดจริง ๆ ในตอนนี้สูงสุด 3 อย่าง พร้อมระบุระดับความรุนแรงของแต่ละอย่าง",
+      "placeholder": "อะไรที่ทำให้คุณเครียด?",
+      "add": "เพิ่ม"
+    },
+    "day2": {
+      "instructions": "ฝึกการหายใจแบบ 4-7-8: หายใจเข้า 4 วินาที กลั้นไว้ 7 วินาที หายใจออก 8 วินาที ทำให้ครบ 4 รอบ",
+      "startBreathing": "เริ่มหายใจ",
+      "continue": "ดำเนินการต่อ",
+      "completedCycles": "✓ เยี่ยมมาก คุณทำครบทั้ง 4 รอบแล้ว!"
+    },
+    "day3": {
+      "instructions": "ความคิดในแง่ลบใดที่วนกลับมาซ้ำ ๆ? เขียนความคิดอัตโนมัติที่เล่นซ้ำในหัวของคุณ",
+      "placeholder": "เช่น 'ฉันไม่ดีพอ' หรือ 'ไม่มีอะไรเป็นไปด้วยดีเลย'",
+      "followUp": "คุณจะได้ทำงานกับความคิดนี้อีกครั้งในวันพรุ่งนี้"
+    },
+    "day4": {
+      "instructions": "นำความคิดในแง่ลบที่คุณระบุไว้เมื่อวานมาสร้างทางเลือกที่สมดุลมากขึ้น",
+      "originalThoughtLabel": "ความคิดเดิม",
+      "originalThoughtPlaceholder": "ความคิดในแง่ลบอัตโนมัติ...",
+      "balancedAlternativeLabel": "ทางเลือกที่สมดุล",
+      "balancedAlternativePlaceholder": "มุมมองที่สมจริงและสมดุลมากขึ้นต่อเรื่องนี้..."
+    },
+    "day5": {
+      "instructions": "ระบุสิ่งกระตุ้นส่วนตัวของคุณ สถานการณ์ ผู้คน หรือเหตุการณ์ใดที่กระตุ้นการตอบสนองต่อความเครียดของคุณ?",
+      "placeholder": "เพิ่มสิ่งกระตุ้น...",
+      "add": "เพิ่ม"
+    },
+    "day6": {
+      "instructions": "เขียนสิ่งที่นักวิจารณ์ภายในของคุณพูด จากนั้นเขียนใหม่ด้วยความเมตตา",
+      "innerCriticLabel": "นักวิจารณ์ภายในพูดว่า...",
+      "innerCriticPlaceholder": "เช่น 'คุณทำพังทุกครั้ง'",
+      "compassionateRewriteLabel": "เขียนใหม่ด้วยความเมตตา",
+      "compassionateRewritePlaceholder": "เช่น 'คุณกำลังพยายามอย่างเต็มที่แล้วในสถานการณ์ที่ยากลำบาก'"
+    },
+    "day7": {
+      "instructions": "คุณผ่านมาได้ตลอดทั้งสัปดาห์แล้ว! มาทบทวนกันว่าอะไรเปลี่ยนไปบ้าง",
+      "questions": [
+        "อะไรที่ทำให้คุณประหลาดใจในสัปดาห์นี้?",
+        "แบบฝึกหัดใดที่ช่วยได้มากที่สุด?",
+        "คุณจะทำอะไรต่อไป?"
+      ]
+    },
+    "finalReflectionLabel": "การทบทวนขั้นสุดท้าย",
+    "optionalThoughtsLabel": "มีความคิดอะไรไหม? (ไม่บังคับ)",
+    "reflectionPlaceholder": "เขียนสิ่งที่คุณอยากจดจำ...",
+    "saving": "กำลังบันทึก...",
+    "completeSprint": "ทำสปรินต์เสร็จสมบูรณ์ 🎉",
+    "completeDay": "ทำวันนี้เสร็จสมบูรณ์",
+    "thoughtPrefix": "ความคิด: {{thought}}",
+    "reframedPrefix": "เดิม: {{original}} → ปรับใหม่: {{reframed}}",
+    "triggersPrefix": "สิ่งกระตุ้น: {{triggers}}",
+    "criticCompassionPrefix": "คำวิจารณ์: {{critic}} → ความเมตตา: {{compassion}}"
   }
 }

@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "Il membro è stato assegnato al reparto",
     "toastMemberUnassignedDescription": "L'assegnazione del membro è stata rimossa",
     "toastAssignFailedDescription": "Impossibile assegnare il membro"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Non ci sono ancora abbastanza membri per gli insight del team",
+    "insufficientDataBody": "Le analisi diventano disponibili quando il tuo team raggiunge 5 membri attivi con dati di check-in, per garantire la privacy.",
+    "memberCountBadge": "{{count}} / 5 membri",
+    "reportEyebrow": "Report di Intelligenza sul Benessere",
+    "basedOnMembers": "Basato su {{count}} membri · Aggiornato questa settimana",
+    "engagementBadge": "Coinvolgimento {{label}}",
+    "engagementLevels": {
+      "excellent": "Eccellente",
+      "good": "Buono",
+      "moderate": "Moderato",
+      "needsAttention": "Richiede Attenzione"
+    },
+    "metrics": {
+      "avgMoodLabel": "Punteggio Umore Medio",
+      "avgMoodSub": "Più alto è meglio",
+      "avgStressLabel": "Livello di Stress Medio",
+      "avgStressSub": "Più basso è meglio",
+      "weeklyActiveLabel": "Attivi Settimanalmente",
+      "weeklyActiveSub": "{{count}} check-in",
+      "modulesDoneLabel": "Moduli Completati",
+      "modulesDoneSub": "Questa settimana"
+    },
+    "moodTrend": {
+      "title": "Andamento dell'Umore del Team",
+      "description": "Media mobile a 4 settimane",
+      "tooltipLabel": "Umore"
+    },
+    "wellbeingDistribution": {
+      "title": "Distribuzione del Benessere",
+      "description": "Indice WHO-5 · % dei membri",
+      "tooltipLabel": "Membri",
+      "thriving": "In crescita",
+      "moderate": "Moderato",
+      "atRisk": "A Rischio"
+    },
+    "platformAdoption": {
+      "title": "Adozione della Piattaforma",
+      "description": "Come il tuo team utilizza le funzionalità di Theralink",
+      "checkinRateLabel": "Tasso di Check-in Settimanale",
+      "checkinRateSub": "Membri che hanno registrato un check-in negli ultimi 7 giorni",
+      "assessmentCompletionLabel": "Completamento delle Valutazioni",
+      "assessmentCompletionSub": "Membri che hanno completato almeno una valutazione clinica"
+    },
+    "riskSignal": {
+      "concernTitle": "Rilevata una Criticità sul Benessere",
+      "healthyTitle": "La Salute del Team Sembra Buona",
+      "concernBody": "Il {{percent}}% dei membri valutati ha un punteggio inferiore alla soglia WHO-5. Valuta iniziative di supporto proattive.",
+      "healthyBody": "La maggior parte dei membri ha un punteggio superiore alla soglia di benessere WHO-5. Continua così."
+    },
+    "roiSummary": {
+      "title": "Riepilogo ROI",
+      "body": "Questa settimana: {{checkIns}} check-in e {{modules}} moduli completati. a dimostrazione dell'investimento attivo dei dipendenti nel benessere mentale."
+    },
+    "footerDisclaimer": "Tutti i dati sono aggregati e anonimizzati. I record individuali non vengono mai condivisi."
   }
 }

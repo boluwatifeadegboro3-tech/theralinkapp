@@ -108,7 +108,10 @@
     "engagementTitle": "Điểm gắn kết",
     "engagementHigh": "Cao",
     "engagementMedium": "Trung bình",
-    "engagementLow": "Thấp"
+    "engagementLow": "Thấp",
+    "clientFallback": "Khách hàng",
+    "external": "Bên ngoài",
+    "assignExercise": "Giao bài tập"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Thời gian không hợp lệ",
     "toastInvalidTimeDescription": "Vui lòng chọn ngày và giờ trong tương lai",
     "toastScheduleFailedDescription": "Không thể lên lịch phiên video"
+  },
+  "taskManager": {
+    "title": "Nhiệm vụ",
+    "subtitle": "Theo dõi các việc cần theo sát và danh sách việc cần làm cho hoạt động của bạn.",
+    "addPlaceholder": "Thêm nhiệm vụ...",
+    "add": "Thêm",
+    "suggested": "Gợi ý",
+    "suggestionRiskFlag": "Kiểm tra {{name}}. cờ cảnh báo rủi ro",
+    "suggestionMoodDeclining": "Xem xét {{name}}. tâm trạng đang giảm sút",
+    "suggestionReply": "Trả lời {{name}}",
+    "completedCount": "Đã hoàn thành ({{count}})",
+    "empty": "Chưa có nhiệm vụ nào. Thêm một nhiệm vụ ở trên hoặc nhấp vào một gợi ý."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} lời mời đang chờ phản hồi",
+    "pendingInvitationsCount_other": "{{count}} lời mời đang chờ phản hồi",
+    "emptyTitle": "Không gian làm việc khách hàng của bạn",
+    "emptyBody": "Bạn có thể dùng Theralink để tổ chức hoạt động của mình ngay cả khi chưa có khách hàng kết nối. Ghi chú, nhiệm vụ và lịch rảnh đều hoạt động độc lập. Hãy mời khách hàng khi bạn sẵn sàng.",
+    "headerTitle": "Khách hàng",
+    "inviteButton": "Mời khách hàng",
+    "needsAttentionTitle": "Cần chú ý",
+    "needsAttentionCount_one": "{{count}} khách hàng có tín hiệu an toàn cần xem xét",
+    "needsAttentionCount_other": "{{count}} khách hàng có tín hiệu an toàn cần xem xét"
   }
 }

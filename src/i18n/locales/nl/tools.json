@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Annuleren",
+    "parkWorryBtn": "Zorg Parkeren",
+    "pendingCount": "In afwachting ({{count}})",
+    "addedOn": "Toegevoegd op {{date}}",
+    "processedCount": "Verwerkt ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Gedragsactivatie",
+    "cardDescription": "Plan betekenisvolle activiteiten en houd bij hoe ze je stemming beïnvloeden.",
+    "suggestedActivitiesList": [
+      "Maak een korte wandeling",
+      "Bel een vriend(in)",
+      "Kook een maaltijd",
+      "Lees 10 minuten",
+      "Luister naar muziek",
+      "Stretchen/yoga doen",
+      "Ruim één plek op",
+      "Douchen",
+      "Buiten zitten",
+      "Schrijf in je dagboek"
+    ],
+    "quickPicksLabel": "Snelle keuzes:",
+    "addBtn": "Toevoegen",
+    "planActivityBtn": "Plan een Activiteit",
+    "plannedActivitiesHeading": "Geplande Activiteiten",
+    "addedOn": "Toegevoegd op {{date}}",
+    "doneBtn": "Klaar",
+    "completedCount": "Voltooid ({{count}})",
+    "pleasureScore": "Plezier: {{score}}/10",
+    "masteryScore": "Voldoening: {{score}}/10",
+    "rateActivityHeading": "Beoordeel: {{activity}}",
+    "howDidItGo": "Hoe ging het?",
+    "pleasureHint": "Hoe leuk was het?",
+    "masteryHint": "Hoeveel voldoening voel je?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Angst houdt zichzelf in stand via een kringloop. Deze kringloop begrijpen is de eerste stap om hem te doorbreken.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Er gebeurt iets. een gebeurtenis, gedachte of herinnering"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Hartkloppingen, zweten, strakke borst, oppervlakkige ademhaling"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "De situatie ontvluchten om je tijdelijk opgelucht te voelen"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ De kringloop herhaalt zich en wordt sterker na verloop van tijd",
+    "keyTakeawayLabel": "Belangrijkste inzicht",
+    "keyTakeawayText": "Vermijding geeft kortetermijnverlichting maar langetermijnschade. De kringloop doorbreken betekent geleidelijk je angsten onder ogen zien in plaats van ze te vermijden. dit is de basis van exposuretherapie.",
+    "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Bepaal je grenzen en bereid scripts voor om ze te communiceren.",
+    "myBoundaryLabel": "Mijn Grens",
+    "responseScriptLabel": "Antwoordscript",
+    "saveBoundaryBtn": "Grens Opslaan",
+    "examplesLabel": "Voorbeelden:",
+    "defineNewBoundaryBtn": "Definieer een Nieuwe Grens",
+    "yourBoundariesHeading": "Jouw Grenzen",
+    "usedCount": "{{count}}x gebruikt",
+    "usedBtn": "Gebruikt",
+    "emptyTitle": "Nog geen grenzen gedefinieerd.",
+    "emptySubtitle": "Begin met het identificeren van één grens die je wilt stellen.",
+    "areas": {
+      "work": "Werk",
+      "family": "Familie",
+      "friends": "Vrienden",
+      "partner": "Partner",
+      "selfCare": "Zelfzorg",
+      "time": "Tijd",
+      "money": "Geld",
+      "emotional": "Emotioneel",
+      "physical": "Fysiek",
+      "digital": "Digitaal"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Leg situaties vast die moeilijke emoties triggeren. dit helpt je patronen te herkennen na verloop van tijd",
+    "logTriggerBtn": "Trigger vastleggen",
+    "situationLabel": "Wat gebeurde er? (de situatie)",
+    "situationPlaceholder": "bijv. Mijn manager gaf kritische feedback waar het hele team bij was",
+    "feelingLabel": "Hoe voelde je je?",
+    "emotionOptions": [
+      "Angstig",
+      "Boos",
+      "Verdrietig",
+      "Overweldigd",
+      "Gefrustreerd",
+      "Bang",
+      "Eenzaam",
+      "Beschaamd",
+      "Prikkelbaar",
+      "Verdoofd"
+    ],
+    "intensityLow": "Laag",
+    "intensityModerate": "Matig",
+    "intensityVeryHigh": "Erg hoog",
+    "responseLabel": "Hoe reageerde je? (optioneel)",
+    "responsePlaceholder": "bijv. Ik werd stil en vermeed oogcontact, en maakte me de hele avond zorgen",
+    "savingBtn": "Bezig met opslaan…",
+    "saveEntryBtn": "Invoer Opslaan",
+    "recentTriggersHeading": "Recente Triggers",
+    "entryIntensity": "{{emotion}} · Intensiteit {{intensity}}/10",
+    "emptyTitle": "Nog geen triggers vastgelegd.",
+    "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

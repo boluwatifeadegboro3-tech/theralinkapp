@@ -2922,5 +2922,104 @@
   "offlineSync": {
     "dataSyncedTitle": "Veriler senkronize edildi",
     "dataSyncedDescription": "{{count}} check-in başarıyla senkronize edildi."
+  },
+  "focusAreasCard": {
+    "title": "Odak Alanların",
+    "edit": "Düzenle",
+    "emptyMessage": "Üzerinde ne çalıştığını henüz bilmiyoruz. Kişiselleştirilmiş öneriler almak için hedeflerini belirle.",
+    "setGoals": "Hedeflerini Belirle",
+    "weeklyCheckIns": "Haftalık check-in'ler",
+    "daysProgress": "{{count}}/7 gün",
+    "streakDays": "{{count}} günlük seri",
+    "practices": "{{count}} uygulama",
+    "modules": "{{count}} modül",
+    "upFromLastWeek": "Geçen haftaya göre arttı",
+    "trendImproving": "Ruh hali iyileşiyor",
+    "trendDeclining": "Dikkat gerekiyor",
+    "trendStable": "Ruh hali sabit",
+    "topSkillWorking": "<1>{{skillName}}</1> senin için iyi çalışıyor ({{count}} uygulama)",
+    "personalizedInsights": "Kişiselleştirilmiş içgörüler",
+    "suggestedFocus": "Önerilen odak",
+    "explore": "Keşfet",
+    "insights": {
+      "streakObservation": "{{count}} günlük check-in serisi! İvme kazanıyorsun.",
+      "streakSuggestion": "Süreklilik senin süper gücün. Kendin için böyle devam et.",
+      "skillWorksWell": "{{skillName}} senin için iyi işliyor gibi görünüyor.",
+      "moreCheckInsObservation": "Bu hafta {{count}} kez check-in yaptın. Geçen haftadan daha fazla!",
+      "engagementSuggestion": "Katılımın artıyor. Rutinine bir beceri uygulaması eklemeyi dene.",
+      "practiceMoreSuggestion": "{{skillName}} becerisini daha fazla uygulamayı düşün.",
+      "moodImprovingObservation": "Son zamanlarda ruh halin yükseliş eğiliminde.",
+      "keepJournalingSuggestion": "İşe yarayanı yapmaya devam et. Sana yardımcı olanı günlüğe yazmayı düşünebilirsin.",
+      "mightBeContributing": "{{skillName}} buna katkıda bulunuyor olabilir.",
+      "moodDippedObservation": "Son zamanlarda ruh halin düştü. Bu, fazladan öz bakım için iyi bir zaman.",
+      "tryRegulationSuggestion": "Hızlı bir düzenleme egzersizi dene ya da destek için ulaş.",
+      "hasHelpedBefore": "{{skillName}} sana daha önce yardımcı oldu.",
+      "practicedSkillsObservation": "Bu hafta {{count}} kez beceri uyguladın.",
+      "commitmentSuggestion": "Harika bir bağlılık! Beceriler tekrarla güçlenir.",
+      "mostImprovement": "En büyük gelişme {{skillName}} alanında görülüyor.",
+      "focusedOnObservation": "{{goal}} üzerine odaklanıyorsun.",
+      "smallActionsSuggestion": "Küçük günlük adımlar birikir. Bugün yapabileceğin bir şey ne olabilir?",
+      "buildingAwarenessObservation": "Düzenli check-in'lerle farkındalık geliştiriyorsun.",
+      "setGoalSuggestion": "Uygulamana daha fazla yön vermek için bir hedef belirle."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "{{day}}. Gün",
+    "intensityLow": "Düşük",
+    "intensityMedium": "Orta",
+    "intensityHigh": "Yüksek",
+    "day1": {
+      "instructions": "Şu anda seni gerçekten strese sokan en fazla 3 şeyi listele. Her birini yoğunluğuyla etiketle.",
+      "placeholder": "Seni ne strese sokuyor?",
+      "add": "Ekle"
+    },
+    "day2": {
+      "instructions": "4-7-8 nefes egzersizini uygula: 4 saniye nefes al, 7 saniye tut, 8 saniyede ver. 4 döngü tamamla.",
+      "startBreathing": "Nefes Almaya Başla",
+      "continue": "Devam Et",
+      "completedCycles": "✓ Harika, 4 döngünün tamamını tamamladın!"
+    },
+    "day3": {
+      "instructions": "Hangi olumsuz düşünce sürekli geri geliyor? Tekrar tekrar aklına gelen otomatik düşünceyi yaz.",
+      "placeholder": "örn. 'Yeterince iyi değilim' ya da 'Hiçbir şey yolunda gitmiyor'",
+      "followUp": "Bu düşünce üzerinde yarın tekrar çalışacaksın."
+    },
+    "day4": {
+      "instructions": "Dün belirlediğin olumsuz düşünceyi al ve dengeli bir alternatif oluştur.",
+      "originalThoughtLabel": "Orijinal düşünce",
+      "originalThoughtPlaceholder": "O otomatik olumsuz düşünce...",
+      "balancedAlternativeLabel": "Dengeli alternatif",
+      "balancedAlternativePlaceholder": "Buna bakmanın daha gerçekçi, dengeli bir yolu..."
+    },
+    "day5": {
+      "instructions": "Kişisel tetikleyicilerini belirle. Hangi durumlar, kişiler veya olaylar stres tepkini harekete geçiriyor?",
+      "placeholder": "Bir tetikleyici ekle...",
+      "add": "Ekle"
+    },
+    "day6": {
+      "instructions": "İç eleştirmenin ne söylediğini yaz, sonra bunu şefkatle yeniden yaz.",
+      "innerCriticLabel": "İç eleştirmen diyor ki...",
+      "innerCriticPlaceholder": "örn. 'Sen her zaman işleri berbat ediyorsun'",
+      "compassionateRewriteLabel": "Şefkatli yeniden yazım",
+      "compassionateRewritePlaceholder": "örn. 'Zor bir durumda elinden geleni yapıyorsun'"
+    },
+    "day7": {
+      "instructions": "Haftayı başardın! Neyin değiştiğini birlikte değerlendirelim.",
+      "questions": [
+        "Bu hafta seni ne şaşırttı?",
+        "Hangi egzersiz en çok yardımcı oldu?",
+        "Neye devam edeceksin?"
+      ]
+    },
+    "finalReflectionLabel": "Son değerlendirme",
+    "optionalThoughtsLabel": "Aklında bir şey var mı? (isteğe bağlı)",
+    "reflectionPlaceholder": "Hatırlamak istediğin her şeyi yaz...",
+    "saving": "Kaydediliyor...",
+    "completeSprint": "Sprinti Tamamla 🎉",
+    "completeDay": "Günü Tamamla",
+    "thoughtPrefix": "Düşünce: {{thought}}",
+    "reframedPrefix": "Orijinal: {{original}} → Yeniden çerçevelenmiş: {{reframed}}",
+    "triggersPrefix": "Tetikleyiciler: {{triggers}}",
+    "criticCompassionPrefix": "Eleştirmen: {{critic}} → Şefkat: {{compassion}}"
   }
 }

@@ -776,5 +776,47 @@
     "back": "Quay lại",
     "confirmRejection": "Xác Nhận Từ Chối",
     "close": "Đóng"
+  },
+  "usersTab": {
+    "description": "Quản lý vai trò người dùng, gói đăng ký và các lượt cảnh cáo.",
+    "searchPlaceholder": "Tìm theo email hoặc biệt danh...",
+    "showingCount": "Đang hiển thị {{filtered}} trên {{total}} người dùng",
+    "noUsersFound": "Không tìm thấy người dùng nào khớp với tìm kiếm của bạn."
+  },
+  "circlesTab": {
+    "title": "Quản lý vòng tròn",
+    "description": "Phân công mẫu chương trình nghị sự và kiểm duyệt viên cho các vòng tròn đồng đẳng.",
+    "agendaTemplateLabel": "Mẫu chương trình nghị sự",
+    "selectAgendaPlaceholder": "Chọn chương trình nghị sự",
+    "noAgenda": "Không có chương trình nghị sự",
+    "moderatorLabel": "Kiểm duyệt viên",
+    "noModerator": "Không có kiểm duyệt viên",
+    "noCirclesFound": "Không tìm thấy vòng tròn nào."
+  },
+  "tracksTab": {
+    "title": "Phân công lộ trình",
+    "description": "Phân công kiểm duyệt viên cho các lộ trình hướng dẫn để giám sát.",
+    "noDescription": "Không có mô tả",
+    "unknown": "Không xác định",
+    "addModeratorLabel": "Thêm kiểm duyệt viên",
+    "selectModeratorPlaceholder": "Chọn kiểm duyệt viên để thêm",
+    "noTracksFound": "Không tìm thấy lộ trình nào."
+  },
+  "verificationRequestsTab": {
+    "loading": "Đang tải các yêu cầu xác minh...",
+    "title": "Yêu cầu xác minh nhà trị liệu",
+    "description": "Xem xét và phê duyệt chứng chỉ chuyên môn của nhà trị liệu trước khi họ xuất hiện trên thị trường dịch vụ",
+    "searchPlaceholder": "Tìm theo email hoặc số giấy phép hành nghề...",
+    "allCount": "Tất cả ({{count}})",
+    "pendingCount": "Đang chờ ({{count}})",
+    "approvedCount": "Đã duyệt ({{count}})",
+    "rejectedCount": "Đã từ chối ({{count}})",
+    "showingCount": "Đang hiển thị {{count}} yêu cầu",
+    "unknown": "Không xác định",
+    "licenseLabel": "Giấy phép:",
+    "numberLabel": "Số:",
+    "stateLabel": "Bang/Tỉnh:",
+    "reviewBtn": "Xem xét",
+    "noRequestsFound": "Không tìm thấy yêu cầu xác minh nào."
   }
 }

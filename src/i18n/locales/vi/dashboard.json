@@ -2920,5 +2920,104 @@
   "offlineSync": {
     "dataSyncedTitle": "Đã đồng bộ dữ liệu",
     "dataSyncedDescription": "Đã đồng bộ thành công {{count}} lượt check-in."
+  },
+  "focusAreasCard": {
+    "title": "Lĩnh vực tập trung của bạn",
+    "edit": "Chỉnh sửa",
+    "emptyMessage": "Chúng tôi chưa biết bạn đang tập trung vào điều gì. Hãy đặt mục tiêu để nhận đề xuất được cá nhân hóa.",
+    "setGoals": "Đặt mục tiêu của bạn",
+    "weeklyCheckIns": "Check-in hàng tuần",
+    "daysProgress": "{{count}}/7 ngày",
+    "streakDays": "Chuỗi {{count}} ngày liên tiếp",
+    "practices": "{{count}} lần luyện tập",
+    "modules": "{{count}} học phần",
+    "upFromLastWeek": "Tăng so với tuần trước",
+    "trendImproving": "Tâm trạng đang cải thiện",
+    "trendDeclining": "Cần chú ý",
+    "trendStable": "Tâm trạng ổn định",
+    "topSkillWorking": "<1>{{skillName}}</1> đang hiệu quả với bạn ({{count}} lần luyện tập)",
+    "personalizedInsights": "Thông tin chi tiết được cá nhân hóa",
+    "suggestedFocus": "Trọng tâm được đề xuất",
+    "explore": "Khám phá",
+    "insights": {
+      "streakObservation": "Chuỗi check-in {{count}} ngày! Bạn đang xây dựng đà tiến bộ.",
+      "streakSuggestion": "Sự kiên trì là siêu năng lực của bạn. Hãy tiếp tục xuất hiện vì chính mình.",
+      "skillWorksWell": "{{skillName}} có vẻ đang hiệu quả với bạn.",
+      "moreCheckInsObservation": "Bạn đã check-in {{count}} lần trong tuần này. Nhiều hơn tuần trước!",
+      "engagementSuggestion": "Mức độ gắn kết của bạn đang tăng lên. Hãy thử thêm một lần luyện tập kỹ năng vào thói quen của bạn.",
+      "practiceMoreSuggestion": "Hãy cân nhắc luyện tập {{skillName}} nhiều hơn.",
+      "moodImprovingObservation": "Tâm trạng của bạn gần đây có xu hướng đi lên.",
+      "keepJournalingSuggestion": "Hãy tiếp tục làm những gì đang hiệu quả. Cân nhắc viết nhật ký về những điều đang giúp ích cho bạn.",
+      "mightBeContributing": "{{skillName}} có thể đang góp phần vào điều này.",
+      "moodDippedObservation": "Tâm trạng của bạn gần đây có phần đi xuống. Đây là lúc thích hợp để chăm sóc bản thân nhiều hơn.",
+      "tryRegulationSuggestion": "Hãy thử một bài tập điều hòa cảm xúc nhanh hoặc tìm đến sự hỗ trợ.",
+      "hasHelpedBefore": "{{skillName}} từng giúp ích cho bạn trước đây.",
+      "practicedSkillsObservation": "Bạn đã luyện tập các kỹ năng {{count}} lần trong tuần này.",
+      "commitmentSuggestion": "Sự cam kết tuyệt vời! Kỹ năng sẽ mạnh hơn khi được lặp lại.",
+      "mostImprovement": "{{skillName}} cho thấy sự cải thiện rõ rệt nhất.",
+      "focusedOnObservation": "Bạn đang tập trung vào {{goal}}.",
+      "smallActionsSuggestion": "Những hành động nhỏ mỗi ngày sẽ tích lũy dần. Hôm nay bạn có thể làm một điều gì đó là gì?",
+      "buildingAwarenessObservation": "Bạn đang xây dựng nhận thức thông qua việc check-in đều đặn.",
+      "setGoalSuggestion": "Hãy đặt một mục tiêu để định hướng rõ ràng hơn cho quá trình luyện tập của bạn."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Ngày {{day}}",
+    "intensityLow": "Thấp",
+    "intensityMedium": "Trung bình",
+    "intensityHigh": "Cao",
+    "day1": {
+      "instructions": "Liệt kê tối đa 3 điều thực sự đang khiến bạn căng thẳng ngay lúc này. Gắn nhãn mức độ căng thẳng cho từng điều.",
+      "placeholder": "Điều gì đang khiến bạn căng thẳng?",
+      "add": "Thêm"
+    },
+    "day2": {
+      "instructions": "Thực hành thở 4-7-8: Hít vào trong 4 giây, giữ hơi trong 7 giây, thở ra trong 8 giây. Hoàn thành 4 chu kỳ.",
+      "startBreathing": "Bắt đầu thở",
+      "continue": "Tiếp tục",
+      "completedCycles": "✓ Làm tốt lắm, bạn đã hoàn thành cả 4 chu kỳ!"
+    },
+    "day3": {
+      "instructions": "Suy nghĩ tiêu cực nào cứ quay trở lại? Hãy viết ra suy nghĩ tự động cứ lặp đi lặp lại.",
+      "placeholder": "vd. 'Tôi không đủ tốt' hoặc 'Chẳng có gì thành công cả'",
+      "followUp": "Bạn sẽ tiếp tục làm việc với suy nghĩ này vào ngày mai."
+    },
+    "day4": {
+      "instructions": "Lấy suy nghĩ tiêu cực bạn đã xác định hôm qua và xây dựng một phương án thay thế cân bằng hơn.",
+      "originalThoughtLabel": "Suy nghĩ ban đầu",
+      "originalThoughtPlaceholder": "Suy nghĩ tiêu cực tự động...",
+      "balancedAlternativeLabel": "Phương án thay thế cân bằng",
+      "balancedAlternativePlaceholder": "Một cách nhìn thực tế và cân bằng hơn về điều này..."
+    },
+    "day5": {
+      "instructions": "Xác định các yếu tố kích hoạt cá nhân của bạn. Những tình huống, con người hay sự kiện nào kích hoạt phản ứng căng thẳng của bạn?",
+      "placeholder": "Thêm một yếu tố kích hoạt...",
+      "add": "Thêm"
+    },
+    "day6": {
+      "instructions": "Viết ra những gì tiếng nói chỉ trích nội tâm của bạn nói, sau đó viết lại bằng sự trắc ẩn.",
+      "innerCriticLabel": "Tiếng nói chỉ trích nội tâm nói rằng...",
+      "innerCriticPlaceholder": "vd. 'Bạn luôn làm hỏng mọi thứ'",
+      "compassionateRewriteLabel": "Viết lại bằng sự trắc ẩn",
+      "compassionateRewritePlaceholder": "vd. 'Bạn đang cố gắng hết sức trong một tình huống khó khăn'"
+    },
+    "day7": {
+      "instructions": "Bạn đã vượt qua cả tuần! Hãy cùng nhìn lại những gì đã thay đổi.",
+      "questions": [
+        "Điều gì khiến bạn bất ngờ trong tuần này?",
+        "Bài tập nào giúp ích nhiều nhất?",
+        "Bạn sẽ tiếp tục làm gì?"
+      ]
+    },
+    "finalReflectionLabel": "Suy ngẫm cuối cùng",
+    "optionalThoughtsLabel": "Bạn có suy nghĩ gì không? (không bắt buộc)",
+    "reflectionPlaceholder": "Viết ra bất cứ điều gì bạn muốn ghi nhớ...",
+    "saving": "Đang lưu...",
+    "completeSprint": "Hoàn thành Sprint 🎉",
+    "completeDay": "Hoàn thành ngày",
+    "thoughtPrefix": "Suy nghĩ: {{thought}}",
+    "reframedPrefix": "Ban đầu: {{original}} → Được điều chỉnh lại: {{reframed}}",
+    "triggersPrefix": "Yếu tố kích hoạt: {{triggers}}",
+    "criticCompassionPrefix": "Chỉ trích: {{critic}} → Trắc ẩn: {{compassion}}"
   }
 }

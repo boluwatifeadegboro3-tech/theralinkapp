@@ -402,5 +402,18 @@
         "パーソナライズされたペース配分"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "先に進む前に、まず落ち着きましょう。",
+    "slowMessage": "少しペースを落としています。それで大丈夫です。",
+    "lowDaysCount": "つらい日も大切な記録です。今日はこれで十分です。"
+  },
+  "trackDetailView": {
+    "backToTracks": "トラック一覧に戻る",
+    "importantSafetyNoteTitle": "重要な安全に関する注意",
+    "crisisNoteBody": "危機的な状況にある、または自傷について考えている場合は、すぐに<1>今すぐ助けを求める</1>ページをご利用ください。",
+    "importantNoteTitle": "重要な注意事項",
+    "addictionNoteBody": "このトラックは回復と並行したセルフヘルプを支援するもので、専門的な治療の代わりにはなりません。依存症の中には、安全な離脱のために医療的な管理が必要なものもあります。専門的なサポートが必要な場合は、資格のある専門家に相談するか、<1>助けを求める</1>ページをご覧ください。",
+    "timeAnchorSuffix": "{{anchor}}の目安"
   }
 }

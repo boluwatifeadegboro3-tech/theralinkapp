@@ -776,5 +776,47 @@
     "back": "Indietro",
     "confirmRejection": "Confermare il rifiuto",
     "close": "Chiudi"
+  },
+  "usersTab": {
+    "description": "Gestisci ruoli utente, abbonamenti e richiami.",
+    "searchPlaceholder": "Cerca per email o nickname...",
+    "showingCount": "Visualizzazione di {{filtered}} su {{total}} utenti",
+    "noUsersFound": "Nessun utente trovato corrispondente alla tua ricerca."
+  },
+  "circlesTab": {
+    "title": "Gestione Circoli",
+    "description": "Assegna modelli di agenda e moderatori ai circoli tra pari.",
+    "agendaTemplateLabel": "Modello di Agenda",
+    "selectAgendaPlaceholder": "Seleziona agenda",
+    "noAgenda": "Nessuna agenda",
+    "moderatorLabel": "Moderatore",
+    "noModerator": "Nessun moderatore",
+    "noCirclesFound": "Nessun circolo trovato."
+  },
+  "tracksTab": {
+    "title": "Assegnazione Percorsi",
+    "description": "Assegna moderatori ai percorsi guidati per la supervisione.",
+    "noDescription": "Nessuna descrizione",
+    "unknown": "Sconosciuto",
+    "addModeratorLabel": "Aggiungi Moderatore",
+    "selectModeratorPlaceholder": "Seleziona il moderatore da aggiungere",
+    "noTracksFound": "Nessun percorso trovato."
+  },
+  "verificationRequestsTab": {
+    "loading": "Caricamento richieste di verifica...",
+    "title": "Richieste di Verifica Terapeuta",
+    "description": "Rivedi e approva le credenziali dei terapeuti prima che appaiano nel marketplace",
+    "searchPlaceholder": "Cerca per email o numero di licenza...",
+    "allCount": "Tutte ({{count}})",
+    "pendingCount": "In sospeso ({{count}})",
+    "approvedCount": "Approvate ({{count}})",
+    "rejectedCount": "Rifiutate ({{count}})",
+    "showingCount": "Visualizzazione di {{count}} richieste",
+    "unknown": "Sconosciuto",
+    "licenseLabel": "Licenza:",
+    "numberLabel": "Numero:",
+    "stateLabel": "Stato:",
+    "reviewBtn": "Rivedi",
+    "noRequestsFound": "Nessuna richiesta di verifica trovata."
   }
 }

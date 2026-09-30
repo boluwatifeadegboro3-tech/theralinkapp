@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "Het lid is toegewezen aan de afdeling",
     "toastMemberUnassignedDescription": "De toewijzing van het lid is ongedaan gemaakt",
     "toastAssignFailedDescription": "Lid toewijzen mislukt"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Nog niet genoeg leden voor teaminzichten",
+    "insufficientDataBody": "Analyses worden beschikbaar zodra uw team 5 actieve leden met check-in gegevens heeft bereikt, om privacy te waarborgen.",
+    "memberCountBadge": "{{count}} / 5 leden",
+    "reportEyebrow": "Wellness Intelligence Rapport",
+    "basedOnMembers": "Gebaseerd op {{count}} leden · Deze week bijgewerkt",
+    "engagementBadge": "{{label}} Betrokkenheid",
+    "engagementLevels": {
+      "excellent": "Uitstekend",
+      "good": "Goed",
+      "moderate": "Matig",
+      "needsAttention": "Vraagt Aandacht"
+    },
+    "metrics": {
+      "avgMoodLabel": "Gem. Stemmingsscore",
+      "avgMoodSub": "Hoger is beter",
+      "avgStressLabel": "Gem. Stressniveau",
+      "avgStressSub": "Lager is beter",
+      "weeklyActiveLabel": "Wekelijks Actief",
+      "weeklyActiveSub": "{{count}} check-ins",
+      "modulesDoneLabel": "Voltooide Modules",
+      "modulesDoneSub": "Deze week"
+    },
+    "moodTrend": {
+      "title": "Stemmingstrend van het Team",
+      "description": "Voortschrijdend gemiddelde over 4 weken",
+      "tooltipLabel": "Stemming"
+    },
+    "wellbeingDistribution": {
+      "title": "Welzijnsverdeling",
+      "description": "WHO-5 Index · % van de leden",
+      "tooltipLabel": "Leden",
+      "thriving": "Floreert",
+      "moderate": "Matig",
+      "atRisk": "Risicogroep"
+    },
+    "platformAdoption": {
+      "title": "Platformgebruik",
+      "description": "Hoe uw team de functies van Theralink gebruikt",
+      "checkinRateLabel": "Wekelijks Check-in Percentage",
+      "checkinRateSub": "Leden die de afgelopen 7 dagen een check-in hebben gelogd",
+      "assessmentCompletionLabel": "Afgeronde Beoordelingen",
+      "assessmentCompletionSub": "Leden die minstens één klinische beoordeling hebben voltooid"
+    },
+    "riskSignal": {
+      "concernTitle": "Welzijnsprobleem Gedetecteerd",
+      "healthyTitle": "Teamgezondheid Ziet Er Goed Uit",
+      "concernBody": "{{percent}}% van de beoordeelde leden scoort onder de WHO-5-drempel. Overweeg proactieve ondersteuningsinitiatieven.",
+      "healthyBody": "De meeste leden scoren boven de WHO-5-welzijnsdrempel. Houd dit momentum vast."
+    },
+    "roiSummary": {
+      "title": "ROI-samenvatting",
+      "body": "{{checkIns}} check-ins en {{modules}} voltooide modules deze week. een bewijs van de actieve investering van medewerkers in mentaal welzijn."
+    },
+    "footerDisclaimer": "Alle gegevens zijn geaggregeerd en geanonimiseerd. Individuele gegevens worden nooit gedeeld."
   }
 }

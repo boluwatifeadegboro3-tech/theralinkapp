@@ -776,5 +776,47 @@
     "back": "वापस",
     "confirmRejection": "अस्वीकृति की पुष्टि करें",
     "close": "बंद करें"
+  },
+  "usersTab": {
+    "description": "उपयोगकर्ता भूमिकाएं, सदस्यताएं और स्ट्राइक प्रबंधित करें।",
+    "searchPlaceholder": "ईमेल या उपनाम से खोजें...",
+    "showingCount": "{{total}} में से {{filtered}} उपयोगकर्ता दिखाए जा रहे हैं",
+    "noUsersFound": "आपकी खोज से मेल खाने वाला कोई उपयोगकर्ता नहीं मिला।"
+  },
+  "circlesTab": {
+    "title": "सर्कल प्रबंधन",
+    "description": "पीयर सर्कल्स को एजेंडा टेम्पलेट और मॉडरेटर असाइन करें।",
+    "agendaTemplateLabel": "एजेंडा टेम्पलेट",
+    "selectAgendaPlaceholder": "एजेंडा चुनें",
+    "noAgenda": "कोई एजेंडा नहीं",
+    "moderatorLabel": "मॉडरेटर",
+    "noModerator": "कोई मॉडरेटर नहीं",
+    "noCirclesFound": "कोई सर्कल नहीं मिला।"
+  },
+  "tracksTab": {
+    "title": "ट्रैक असाइनमेंट",
+    "description": "निगरानी के लिए गाइडेड ट्रैक्स में मॉडरेटर असाइन करें।",
+    "noDescription": "कोई विवरण नहीं",
+    "unknown": "अज्ञात",
+    "addModeratorLabel": "मॉडरेटर जोड़ें",
+    "selectModeratorPlaceholder": "जोड़ने के लिए मॉडरेटर चुनें",
+    "noTracksFound": "कोई ट्रैक नहीं मिला।"
+  },
+  "verificationRequestsTab": {
+    "loading": "सत्यापन अनुरोध लोड हो रहे हैं...",
+    "title": "थेरेपिस्ट सत्यापन अनुरोध",
+    "description": "मार्केटप्लेस में दिखने से पहले थेरेपिस्ट की योग्यताओं की समीक्षा और स्वीकृति करें",
+    "searchPlaceholder": "ईमेल या लाइसेंस नंबर से खोजें...",
+    "allCount": "सभी ({{count}})",
+    "pendingCount": "लंबित ({{count}})",
+    "approvedCount": "स्वीकृत ({{count}})",
+    "rejectedCount": "अस्वीकृत ({{count}})",
+    "showingCount": "{{count}} अनुरोध दिखाए जा रहे हैं",
+    "unknown": "अज्ञात",
+    "licenseLabel": "लाइसेंस:",
+    "numberLabel": "नंबर:",
+    "stateLabel": "राज्य:",
+    "reviewBtn": "समीक्षा करें",
+    "noRequestsFound": "कोई सत्यापन अनुरोध नहीं मिला।"
   }
 }

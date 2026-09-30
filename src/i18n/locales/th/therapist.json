@@ -194,7 +194,10 @@
     "engagementTitle": "คะแนนการมีส่วนร่วม",
     "engagementHigh": "สูง",
     "engagementMedium": "ปานกลาง",
-    "engagementLow": "ต่ำ"
+    "engagementLow": "ต่ำ",
+    "clientFallback": "ผู้รับบริการ",
+    "external": "ภายนอก",
+    "assignExercise": "มอบหมายแบบฝึกหัด"
   },
   "clientDetail": {
     "openWorkspace": "พื้นที่ทำงาน",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "เวลาไม่ถูกต้อง",
     "toastInvalidTimeDescription": "โปรดเลือกวันที่และเวลาในอนาคต",
     "toastScheduleFailedDescription": "ไม่สามารถจัดตารางเซสชันวิดีโอได้"
+  },
+  "taskManager": {
+    "title": "งาน",
+    "subtitle": "ติดตามการติดตามผลและสิ่งที่ต้องทำสำหรับการดูแลของคุณ",
+    "addPlaceholder": "เพิ่มงาน...",
+    "add": "เพิ่ม",
+    "suggested": "คำแนะนำ",
+    "suggestionRiskFlag": "ตรวจสอบ {{name}}. สัญญาณความเสี่ยง",
+    "suggestionMoodDeclining": "ทบทวน {{name}}. อารมณ์กำลังแย่ลง",
+    "suggestionReply": "ตอบกลับ {{name}}",
+    "completedCount": "เสร็จสิ้น ({{count}})",
+    "empty": "ยังไม่มีงาน เพิ่มด้านบนหรือคลิกคำแนะนำ"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "คำเชิญ {{count}} รายการรอการตอบกลับ",
+    "pendingInvitationsCount_other": "คำเชิญ {{count}} รายการรอการตอบกลับ",
+    "emptyTitle": "พื้นที่ทำงานผู้รับบริการของคุณ",
+    "emptyBody": "คุณสามารถใช้ Theralink เพื่อจัดระเบียบการดูแลของคุณได้แม้จะยังไม่มีผู้รับบริการเชื่อมต่อ บันทึก งาน และตารางว่างทั้งหมดทำงานได้อย่างอิสระ เชิญผู้รับบริการเมื่อคุณพร้อม",
+    "headerTitle": "ผู้รับบริการ",
+    "inviteButton": "เชิญผู้รับบริการ",
+    "needsAttentionTitle": "ต้องการความสนใจ",
+    "needsAttentionCount_one": "ผู้รับบริการ {{count}} รายมีสัญญาณความปลอดภัยที่ต้องตรวจสอบ",
+    "needsAttentionCount_other": "ผู้รับบริการ {{count}} รายมีสัญญาณความปลอดภัยที่ต้องตรวจสอบ"
   }
 }

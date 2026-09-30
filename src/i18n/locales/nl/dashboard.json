@@ -2924,5 +2924,104 @@
     "dataSyncedTitle": "Gegevens gesynchroniseerd",
     "dataSyncedDescription": "{{count}} check-in succesvol gesynchroniseerd.",
     "dataSyncedDescription_plural": "{{count}} check-ins succesvol gesynchroniseerd."
+  },
+  "focusAreasCard": {
+    "title": "Jouw Focusgebieden",
+    "edit": "Bewerken",
+    "emptyMessage": "We weten nog niet waar je aan werkt. Stel je doelen in voor persoonlijke aanbevelingen.",
+    "setGoals": "Stel Je Doelen In",
+    "weeklyCheckIns": "Wekelijkse check-ins",
+    "daysProgress": "{{count}}/7 dagen",
+    "streakDays": "{{count}}-daagse reeks",
+    "practices": "{{count}} oefeningen",
+    "modules": "{{count}} modules",
+    "upFromLastWeek": "Hoger dan vorige week",
+    "trendImproving": "Stemming verbetert",
+    "trendDeclining": "Vraagt aandacht",
+    "trendStable": "Stemming stabiel",
+    "topSkillWorking": "<1>{{skillName}}</1> werkt goed voor je ({{count}} oefeningen)",
+    "personalizedInsights": "Persoonlijke inzichten",
+    "suggestedFocus": "Voorgestelde focus",
+    "explore": "Verkennen",
+    "insights": {
+      "streakObservation": "{{count}} dagen op rij ingecheckt! Je bouwt momentum op.",
+      "streakSuggestion": "Consistentie is je superkracht. Blijf er zo voor jezelf zijn.",
+      "skillWorksWell": "{{skillName}} lijkt goed voor je te werken.",
+      "moreCheckInsObservation": "Je hebt deze week {{count}} keer ingecheckt. Meer dan vorige week!",
+      "engagementSuggestion": "Je betrokkenheid groeit. Probeer een skill-oefening aan je routine toe te voegen.",
+      "practiceMoreSuggestion": "Overweeg {{skillName}} vaker te oefenen.",
+      "moodImprovingObservation": "Je stemming vertoont de laatste tijd een opwaartse trend.",
+      "keepJournalingSuggestion": "Blijf doen wat werkt. Overweeg om op te schrijven wat je helpt.",
+      "mightBeContributing": "{{skillName}} draagt hier mogelijk aan bij.",
+      "moodDippedObservation": "Je stemming is recent gedaald. Dit is een goed moment voor extra zelfzorg.",
+      "tryRegulationSuggestion": "Probeer een korte regulatie-oefening of zoek steun.",
+      "hasHelpedBefore": "{{skillName}} heeft je eerder geholpen.",
+      "practicedSkillsObservation": "Je hebt deze week {{count}} keer skills geoefend.",
+      "commitmentSuggestion": "Geweldige inzet! Skills worden sterker door herhaling.",
+      "mostImprovement": "{{skillName}} laat de meeste verbetering zien.",
+      "focusedOnObservation": "Je richt je op {{goal}}.",
+      "smallActionsSuggestion": "Kleine dagelijkse acties tellen op. Wat is één ding dat je vandaag kunt doen?",
+      "buildingAwarenessObservation": "Je bouwt bewustzijn op door regelmatig in te checken.",
+      "setGoalSuggestion": "Stel een doel in om je oefening meer richting te geven."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Dag {{day}}",
+    "intensityLow": "Laag",
+    "intensityMedium": "Gemiddeld",
+    "intensityHigh": "Hoog",
+    "day1": {
+      "instructions": "Noem tot 3 dingen die je op dit moment echt stress bezorgen. Geef elk een intensiteitslabel.",
+      "placeholder": "Wat stresst je?",
+      "add": "Toevoegen"
+    },
+    "day2": {
+      "instructions": "Oefen de 4-7-8 ademhaling: Adem 4 seconden in, houd 7 seconden vast, adem 8 seconden uit. Voltooi 4 cycli.",
+      "startBreathing": "Begin met Ademhalen",
+      "continue": "Doorgaan",
+      "completedCycles": "✓ Goed gedaan, je hebt alle 4 cycli voltooid!"
+    },
+    "day3": {
+      "instructions": "Welke negatieve gedachte blijft terugkomen? Schrijf de automatische gedachte op die steeds terugkeert.",
+      "placeholder": "bijv. 'Ik ben niet goed genoeg' of 'Niets lukt ooit'",
+      "followUp": "Morgen ga je weer met deze gedachte aan de slag."
+    },
+    "day4": {
+      "instructions": "Neem de negatieve gedachte die je gisteren hebt vastgesteld en bouw een evenwichtig alternatief.",
+      "originalThoughtLabel": "Oorspronkelijke gedachte",
+      "originalThoughtPlaceholder": "De automatische negatieve gedachte...",
+      "balancedAlternativeLabel": "Evenwichtig alternatief",
+      "balancedAlternativePlaceholder": "Een realistischere, evenwichtigere manier om dit te zien..."
+    },
+    "day5": {
+      "instructions": "Identificeer je persoonlijke triggers. Welke situaties, mensen of gebeurtenissen activeren je stressreactie?",
+      "placeholder": "Voeg een trigger toe...",
+      "add": "Toevoegen"
+    },
+    "day6": {
+      "instructions": "Schrijf op wat je innerlijke criticus zegt, herschrijf het dan met compassie.",
+      "innerCriticLabel": "Innerlijke criticus zegt...",
+      "innerCriticPlaceholder": "bijv. 'Je verpest altijd alles'",
+      "compassionateRewriteLabel": "Compassievolle herschrijving",
+      "compassionateRewritePlaceholder": "bijv. 'Je doet je best in een moeilijke situatie'"
+    },
+    "day7": {
+      "instructions": "Je hebt de week gehaald! Laten we terugblikken op wat er is veranderd.",
+      "questions": [
+        "Wat verraste je deze week?",
+        "Welke oefening hielp het meest?",
+        "Wat blijf je doen?"
+      ]
+    },
+    "finalReflectionLabel": "Laatste reflectie",
+    "optionalThoughtsLabel": "Nog gedachten? (optioneel)",
+    "reflectionPlaceholder": "Schrijf op wat je wilt onthouden...",
+    "saving": "Bezig met opslaan...",
+    "completeSprint": "Sprint Voltooien 🎉",
+    "completeDay": "Dag Voltooien",
+    "thoughtPrefix": "Gedachte: {{thought}}",
+    "reframedPrefix": "Origineel: {{original}} → Herkaderd: {{reframed}}",
+    "triggersPrefix": "Triggers: {{triggers}}",
+    "criticCompassionPrefix": "Criticus: {{critic}} → Compassie: {{compassion}}"
   }
 }

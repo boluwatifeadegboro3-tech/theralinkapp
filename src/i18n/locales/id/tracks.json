@@ -402,5 +402,18 @@
         "Kecepatan personal"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Mari stabilkan dulu sebelum melangkah maju.",
+    "slowMessage": "Kita sedang memperlambat langkah. Itu tidak apa-apa.",
+    "lowDaysCount": "Hari-hari yang berat itu penting. Ini sudah cukup untuk hari ini."
+  },
+  "trackDetailView": {
+    "backToTracks": "Kembali ke Program",
+    "importantSafetyNoteTitle": "Catatan Keselamatan Penting",
+    "crisisNoteBody": "Jika Anda sedang dalam krisis atau berpikir untuk menyakiti diri sendiri, silakan gunakan halaman <1>Dapatkan Bantuan Sekarang</1> untuk dukungan segera.",
+    "importantNoteTitle": "Catatan Penting",
+    "addictionNoteBody": "Program ini mendukung upaya mandiri di samping pemulihan, bukan sebagai pengganti perawatan profesional. Beberapa kecanduan memerlukan pengawasan medis untuk penghentian yang aman. Jika Anda memerlukan dukungan khusus, silakan cari bantuan dari penyedia layanan yang berkualifikasi atau kunjungi halaman <1>Dapatkan Bantuan</1>.",
+    "timeAnchorSuffix": "jangkar {{anchor}}"
   }
 }

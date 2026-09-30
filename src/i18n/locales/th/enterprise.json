@@ -387,5 +387,61 @@
     "toastMemberAssignedDescription": "สมาชิกถูกกำหนดให้กับแผนกแล้ว",
     "toastMemberUnassignedDescription": "ยกเลิกการกำหนดสมาชิกแล้ว",
     "toastAssignFailedDescription": "ไม่สามารถกำหนดสมาชิกได้"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "ยังมีสมาชิกไม่เพียงพอสำหรับข้อมูลเชิงลึกของทีม",
+    "insufficientDataBody": "การวิเคราะห์ข้อมูลจะพร้อมใช้งานเมื่อทีมของคุณมีสมาชิกที่ใช้งานอยู่ถึง 5 คนและมีข้อมูลเช็กอิน เพื่อรักษาความเป็นส่วนตัว",
+    "memberCountBadge": "{{count}} / 5 สมาชิก",
+    "reportEyebrow": "รายงานข้อมูลเชิงลึกด้านสุขภาวะ",
+    "basedOnMembers": "อ้างอิงจากสมาชิก {{count}} คน · อัปเดตสัปดาห์นี้",
+    "engagementBadge": "การมีส่วนร่วมระดับ {{label}}",
+    "engagementLevels": {
+      "excellent": "ดีเยี่ยม",
+      "good": "ดี",
+      "moderate": "ปานกลาง",
+      "needsAttention": "ต้องการความสนใจ"
+    },
+    "metrics": {
+      "avgMoodLabel": "คะแนนอารมณ์เฉลี่ย",
+      "avgMoodSub": "ยิ่งสูงยิ่งดี",
+      "avgStressLabel": "ระดับความเครียดเฉลี่ย",
+      "avgStressSub": "ยิ่งต่ำยิ่งดี",
+      "weeklyActiveLabel": "ใช้งานรายสัปดาห์",
+      "weeklyActiveSub": "{{count}} ครั้งของการเช็กอิน",
+      "modulesDoneLabel": "โมดูลที่ทำเสร็จ",
+      "modulesDoneSub": "สัปดาห์นี้"
+    },
+    "moodTrend": {
+      "title": "แนวโน้มอารมณ์ของทีม",
+      "description": "ค่าเฉลี่ยเคลื่อนที่ 4 สัปดาห์",
+      "tooltipLabel": "อารมณ์"
+    },
+    "wellbeingDistribution": {
+      "title": "การกระจายตัวของสุขภาวะ",
+      "description": "ดัชนี WHO-5 · % ของสมาชิก",
+      "tooltipLabel": "สมาชิก",
+      "thriving": "เติบโตได้ดี",
+      "moderate": "ปานกลาง",
+      "atRisk": "มีความเสี่ยง"
+    },
+    "platformAdoption": {
+      "title": "การใช้งานแพลตฟอร์ม",
+      "description": "ทีมของคุณใช้ฟีเจอร์ของ Theralink อย่างไร",
+      "checkinRateLabel": "อัตราการเช็กอินรายสัปดาห์",
+      "checkinRateSub": "สมาชิกที่บันทึกการเช็กอินในช่วง 7 วันที่ผ่านมา",
+      "assessmentCompletionLabel": "การทำแบบประเมินสำเร็จ",
+      "assessmentCompletionSub": "สมาชิกที่ทำแบบประเมินทางคลินิกอย่างน้อยหนึ่งครั้ง"
+    },
+    "riskSignal": {
+      "concernTitle": "ตรวจพบข้อกังวลด้านสุขภาวะ",
+      "healthyTitle": "สุขภาพของทีมดูดี",
+      "concernBody": "{{percent}}% ของสมาชิกที่ได้รับการประเมินมีคะแนนต่ำกว่าเกณฑ์ WHO-5 ควรพิจารณาแนวทางสนับสนุนเชิงรุก",
+      "healthyBody": "สมาชิกส่วนใหญ่มีคะแนนสูงกว่าเกณฑ์สุขภาวะ WHO-5 รักษาโมเมนตัมนี้ไว้ต่อไป"
+    },
+    "roiSummary": {
+      "title": "สรุปผลตอบแทนการลงทุน",
+      "body": "การเช็กอิน {{checkIns}} ครั้งและการทำโมดูลสำเร็จ {{modules}} ครั้งในสัปดาห์นี้ แสดงให้เห็นถึงการลงทุนอย่างต่อเนื่องของพนักงานในด้านสุขภาพจิต"
+    },
+    "footerDisclaimer": "ข้อมูลทั้งหมดถูกรวบรวมและไม่ระบุตัวตน ข้อมูลรายบุคคลจะไม่ถูกเปิดเผยเด็ดขาด"
   }
 }

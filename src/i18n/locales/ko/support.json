@@ -12,7 +12,8 @@
     "conversations": "대화",
     "noConversations": "아직 대화가 없습니다",
     "startChat": "대화 시작",
-    "welcomeTitle": "어떻게 도와드릴까요?"
+    "welcomeTitle": "어떻게 도와드릴까요?",
+    "defaultGreeting": "안녕하세요. 무슨 생각을 하고 계신가요?"
   },
   "messages": {
     "welcome": "안녕하세요! 저는 Thera입니다. 당신을 위해 여기 있습니다. 오늘 기분은 어떠세요?",
@@ -227,5 +228,27 @@
     "transcribing": "받아쓰는 중...",
     "listeningSpeakNow": "듣고 있어요... 지금 말씀하세요",
     "aiDisclaimer": "Theralink는 실수를 할 수 있습니다. 전문적인 치료를 대체하지 않습니다."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "나만을 위한 공간",
+    "history": {
+      "subtitle": "언제나 당신 곁에 있어요."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "편하게 이야기해 보세요. 제가 들어드릴게요.",
+      "adjustTone": "말투와 호칭 조정"
+    },
+    "crisisDialog": {
+      "title": "당신의 안전이 가장 중요합니다",
+      "description": "심각한 상황을 겪고 계신 것 같습니다. Thera는 위기 상황 지원을 위한 도구가 아닙니다. 즉시 전문가의 도움을 받으세요.",
+      "resourcesLabel": "위기 지원 정보:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (무료, 24시간)",
+      "shout": "📱 Shout: 85258로 HELLO 문자 보내기",
+      "international": "🌍 해외: /get-help 방문",
+      "viewAllResources": "모든 위기 지원 정보 보기",
+      "continueAnyway": "그래도 Thera와 계속 대화하기"
+    }
   }
 }

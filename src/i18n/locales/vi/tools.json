@@ -346,7 +346,12 @@
     "addWorry": "Thêm một lo lắng để xử lý sau",
     "processTitle": "Xử lý lo lắng này",
     "whatDecided": "Bạn đã quyết định/nhận ra điều gì?",
-    "markProcessed": "Đánh dấu là đã xử lý"
+    "markProcessed": "Đánh dấu là đã xử lý",
+    "cancel": "Hủy",
+    "parkWorryBtn": "Gác lại lo lắng",
+    "pendingCount": "Đang chờ ({{count}})",
+    "addedOn": "Đã thêm {{date}}",
+    "processedCount": "Đã xử lý ({{count}})"
   },
   "energyAudit": {
     "title": "Kiểm tra năng lượng",
@@ -370,7 +375,34 @@
     "activityLogged": "Đã ghi lại hoạt động.",
     "pleasureRating": "Niềm vui",
     "masteryRating": "Sự thành thạo",
-    "suggested": "Hoạt động được đề xuất"
+    "suggested": "Hoạt động được đề xuất",
+    "cardTitle": "Kích hoạt hành vi",
+    "cardDescription": "Lên lịch cho các hoạt động ý nghĩa và theo dõi chúng ảnh hưởng đến tâm trạng của bạn như thế nào.",
+    "suggestedActivitiesList": [
+      "Đi bộ một chút",
+      "Gọi điện cho bạn bè",
+      "Nấu một bữa ăn",
+      "Đọc sách trong 10 phút",
+      "Nghe nhạc",
+      "Giãn cơ/yoga",
+      "Dọn dẹp một khu vực",
+      "Tắm rửa",
+      "Ngồi ngoài trời",
+      "Viết nhật ký"
+    ],
+    "quickPicksLabel": "Lựa chọn nhanh:",
+    "addBtn": "Thêm",
+    "planActivityBtn": "Lên kế hoạch hoạt động",
+    "plannedActivitiesHeading": "Các hoạt động đã lên kế hoạch",
+    "addedOn": "Đã thêm {{date}}",
+    "doneBtn": "Xong",
+    "completedCount": "Đã hoàn thành ({{count}})",
+    "pleasureScore": "Mức hài lòng: {{score}}/10",
+    "masteryScore": "Mức làm chủ: {{score}}/10",
+    "rateActivityHeading": "Đánh giá: {{activity}}",
+    "howDidItGo": "Nó diễn ra thế nào?",
+    "pleasureHint": "Bạn thấy nó thú vị đến mức nào?",
+    "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?"
   },
   "focusBlock": {
     "title": "Lên lịch khối tập trung",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "Vòng lặp lo âu",
-    "description": "Hiểu cách lo âu tự duy trì thông qua sự né tránh.",
+    "description": "Lo âu tự nuôi dưỡng chính nó qua một vòng lặp. Hiểu được vòng lặp này là bước đầu tiên để phá vỡ nó.",
     "steps": {
       "trigger": {
         "label": "Yếu tố kích hoạt",
-        "description": "Một sự kiện hoặc tình huống — có thật hoặc tưởng tượng"
+        "description": "Điều gì đó xảy ra. một sự kiện, suy nghĩ hoặc ký ức"
       },
       "anxiousThought": {
         "label": "Suy nghĩ lo âu",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Phản ứng thể chất",
-        "description": "Tim đập nhanh, đổ mồ hôi, căng thẳng — hệ thống báo động của cơ thể"
+        "description": "Tim đập nhanh, đổ mồ hôi, ngực căng thẳng, thở nông"
       },
       "avoidance": {
         "label": "Né tránh",
-        "description": "Trốn tránh hoặc né tránh tình huống đáng sợ"
+        "description": "Trốn tránh tình huống để cảm thấy nhẹ nhõm tạm thời"
       },
       "reinforcement": {
         "label": "Củng cố",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Phá vỡ vòng lặp",
-    "tryTool": "Thử một công cụ"
+    "tryTool": "Thử một công cụ",
+    "cycleRepeatsNote": "↻ Vòng lặp này lặp lại và tăng dần cường độ theo thời gian",
+    "keyTakeawayLabel": "Điểm chính cần nhớ",
+    "keyTakeawayText": "Sự trốn tránh mang lại cảm giác nhẹ nhõm trong ngắn hạn nhưng gây hại về lâu dài. Phá vỡ vòng lặp này nghĩa là dần dần đối mặt với nỗi sợ thay vì trốn tránh nó. đây chính là nền tảng của liệu pháp phơi nhiễm.",
+    "tryThoughtChallengerBtn": "Thử công cụ Thử thách suy nghĩ →"
   },
   "cognitiveDistortions": {
     "title": "Hướng dẫn về các bóp méo nhận thức",
@@ -555,7 +591,30 @@
     "enforced": "Làm tốt lắm!",
     "enforcedDesc": "Đã thực thi ranh giới.",
     "area": "Lĩnh vực",
-    "addBoundary": "Thêm ranh giới"
+    "addBoundary": "Thêm ranh giới",
+    "subtitle": "Xác định các giới hạn của bạn và chuẩn bị các câu nói mẫu để truyền đạt chúng.",
+    "myBoundaryLabel": "Giới hạn của tôi",
+    "responseScriptLabel": "Câu trả lời mẫu",
+    "saveBoundaryBtn": "Lưu giới hạn",
+    "examplesLabel": "Ví dụ:",
+    "defineNewBoundaryBtn": "Xác định một giới hạn mới",
+    "yourBoundariesHeading": "Các giới hạn của bạn",
+    "usedCount": "Đã dùng {{count}} lần",
+    "usedBtn": "Đã dùng",
+    "emptyTitle": "Chưa có giới hạn nào được xác định.",
+    "emptySubtitle": "Hãy bắt đầu bằng cách xác định một giới hạn bạn muốn thiết lập.",
+    "areas": {
+      "work": "Công việc",
+      "family": "Gia đình",
+      "friends": "Bạn bè",
+      "partner": "Bạn đời",
+      "selfCare": "Chăm sóc bản thân",
+      "time": "Thời gian",
+      "money": "Tiền bạc",
+      "emotional": "Cảm xúc",
+      "physical": "Thể chất",
+      "digital": "Kỹ thuật số"
+    }
   },
   "communicationTemplates": {
     "title": "Mẫu giao tiếp",
@@ -714,7 +773,35 @@
     "emotion": "Cảm xúc",
     "intensity": "Cường độ",
     "copingUsed": "Cách ứng phó đã dùng",
-    "emptyState": "Chưa có yếu tố kích hoạt nào được theo dõi"
+    "emptyState": "Chưa có yếu tố kích hoạt nào được theo dõi",
+    "subtitle": "Ghi lại những tình huống kích hoạt cảm xúc khó khăn. giúp nhận diện các khuôn mẫu theo thời gian",
+    "logTriggerBtn": "Ghi lại một yếu tố kích hoạt",
+    "situationLabel": "Điều gì đã xảy ra? (tình huống)",
+    "situationPlaceholder": "vd. Quản lý của tôi đưa ra phản hồi gay gắt trước mặt cả nhóm",
+    "feelingLabel": "Bạn đã cảm thấy thế nào?",
+    "emotionOptions": [
+      "Lo lắng",
+      "Tức giận",
+      "Buồn bã",
+      "Choáng ngợp",
+      "Bực bội",
+      "Sợ hãi",
+      "Cô đơn",
+      "Xấu hổ",
+      "Dễ cáu gắt",
+      "Tê liệt cảm xúc"
+    ],
+    "intensityLow": "Thấp",
+    "intensityModerate": "Trung bình",
+    "intensityVeryHigh": "Rất cao",
+    "responseLabel": "Bạn đã phản ứng thế nào? (không bắt buộc)",
+    "responsePlaceholder": "vd. Tôi im lặng và tránh giao tiếp bằng mắt, rồi lo lắng về việc đó suốt cả buổi tối",
+    "savingBtn": "Đang lưu…",
+    "saveEntryBtn": "Lưu mục nhập",
+    "recentTriggersHeading": "Các yếu tố kích hoạt gần đây",
+    "entryIntensity": "{{emotion}} · Cường độ {{intensity}}/10",
+    "emptyTitle": "Chưa có yếu tố kích hoạt nào được ghi lại.",
+    "emptySubtitle": "Theo dõi các khuôn mẫu giúp ích cho bạn và nhà trị liệu của bạn."
   },
   "weeklyReflection": {
     "title": "Chiêm nghiệm hằng tuần",

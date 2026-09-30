@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "İptal",
+    "parkWorryBtn": "Endişeyi Beklet",
+    "pendingCount": "Bekleyen ({{count}})",
+    "addedOn": "{{date}} tarihinde eklendi",
+    "processedCount": "İşlenen ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Davranışsal Aktivasyon",
+    "cardDescription": "Anlamlı etkinlikler planla ve bunların ruh halini nasıl etkilediğini takip et.",
+    "suggestedActivitiesList": [
+      "Kısa bir yürüyüşe çık",
+      "Bir arkadaşını ara",
+      "Yemek pişir",
+      "10 dakika kitap oku",
+      "Müzik dinle",
+      "Esneme/yoga yap",
+      "Bir alanı düzenle",
+      "Duş al",
+      "Dışarıda otur",
+      "Günlüğüne yaz"
+    ],
+    "quickPicksLabel": "Hızlı seçimler:",
+    "addBtn": "Ekle",
+    "planActivityBtn": "Bir Etkinlik Planla",
+    "plannedActivitiesHeading": "Planlanan Etkinlikler",
+    "addedOn": "{{date}} tarihinde eklendi",
+    "doneBtn": "Tamamlandı",
+    "completedCount": "Tamamlanan ({{count}})",
+    "pleasureScore": "Keyif: {{score}}/10",
+    "masteryScore": "Yetkinlik: {{score}}/10",
+    "rateActivityHeading": "Değerlendir: {{activity}}",
+    "howDidItGo": "Nasıl geçti?",
+    "pleasureHint": "Ne kadar keyif aldın?",
+    "masteryHint": "Kendini ne kadar başarılı hissediyorsun?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Kaygı, bir döngü aracılığıyla kendini besler. Bu döngüyü anlamak, onu kırmanın ilk adımıdır.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Bir şey olur. bir olay, düşünce ya da anı"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Kalp çarpıntısı, terleme, göğüste sıkışma, sığ nefes alma"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Geçici rahatlama hissetmek için durumdan kaçmak"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Bu döngü zamanla tekrarlanır ve yoğunlaşır",
+    "keyTakeawayLabel": "Önemli çıkarım",
+    "keyTakeawayText": "Kaçınma kısa vadede rahatlama sağlar ama uzun vadede zarar verir. Döngüyü kırmak, korkulardan kaçınmak yerine onlarla yavaş yavaş yüzleşmek anlamına gelir. bu, maruz bırakma terapisinin temelidir.",
+    "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Sınırlarını tanımla ve bunları iletmek için senaryolar hazırla.",
+    "myBoundaryLabel": "Sınırım",
+    "responseScriptLabel": "Yanıt Senaryosu",
+    "saveBoundaryBtn": "Sınırı Kaydet",
+    "examplesLabel": "Örnekler:",
+    "defineNewBoundaryBtn": "Yeni Bir Sınır Tanımla",
+    "yourBoundariesHeading": "Sınırların",
+    "usedCount": "{{count}} kez kullanıldı",
+    "usedBtn": "Kullanıldı",
+    "emptyTitle": "Henüz tanımlanmış bir sınır yok.",
+    "emptySubtitle": "Belirlemek istediğin bir sınırı belirleyerek başla.",
+    "areas": {
+      "work": "İş",
+      "family": "Aile",
+      "friends": "Arkadaşlar",
+      "partner": "Partner",
+      "selfCare": "Öz bakım",
+      "time": "Zaman",
+      "money": "Para",
+      "emotional": "Duygusal",
+      "physical": "Fiziksel",
+      "digital": "Dijital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Zorlayıcı duygulara neden olan durumları kaydet. bu, zamanla kalıpları fark etmene yardımcı olur",
+    "logTriggerBtn": "Bir tetikleyici kaydet",
+    "situationLabel": "Ne oldu? (durum)",
+    "situationPlaceholder": "örn. Yöneticim ekibin önünde eleştirel geri bildirim verdi",
+    "feelingLabel": "Nasıl hissettin?",
+    "emotionOptions": [
+      "Kaygılı",
+      "Öfkeli",
+      "Üzgün",
+      "Bunalmış",
+      "Hayal kırıklığına uğramış",
+      "Korkmuş",
+      "Yalnız",
+      "Utanmış",
+      "Sinirli",
+      "Hissizleşmiş"
+    ],
+    "intensityLow": "Düşük",
+    "intensityModerate": "Orta",
+    "intensityVeryHigh": "Çok yüksek",
+    "responseLabel": "Nasıl tepki verdin? (isteğe bağlı)",
+    "responsePlaceholder": "örn. Sessizleştim ve göz temasından kaçındım, sonra bütün akşam bunu düşündüm",
+    "savingBtn": "Kaydediliyor…",
+    "saveEntryBtn": "Kaydı Sakla",
+    "recentTriggersHeading": "Son tetikleyiciler",
+    "entryIntensity": "{{emotion}} · Yoğunluk {{intensity}}/10",
+    "emptyTitle": "Henüz kaydedilmiş bir tetikleyici yok.",
+    "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

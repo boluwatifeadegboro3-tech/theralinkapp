@@ -776,5 +776,47 @@
     "back": "กลับ",
     "confirmRejection": "ยืนยันการปฏิเสธ",
     "close": "ปิด"
+  },
+  "usersTab": {
+    "description": "จัดการบทบาทผู้ใช้ การสมัครสมาชิก และการตักเตือน",
+    "searchPlaceholder": "ค้นหาด้วยอีเมลหรือชื่อเล่น...",
+    "showingCount": "แสดง {{filtered}} จาก {{total}} ผู้ใช้",
+    "noUsersFound": "ไม่พบผู้ใช้ที่ตรงกับการค้นหาของคุณ"
+  },
+  "circlesTab": {
+    "title": "การจัดการกลุ่ม",
+    "description": "มอบหมายเทมเพลตวาระการประชุมและผู้ดูแลให้กับกลุ่มเพื่อน",
+    "agendaTemplateLabel": "เทมเพลตวาระการประชุม",
+    "selectAgendaPlaceholder": "เลือกวาระการประชุม",
+    "noAgenda": "ไม่มีวาระการประชุม",
+    "moderatorLabel": "ผู้ดูแล",
+    "noModerator": "ไม่มีผู้ดูแล",
+    "noCirclesFound": "ไม่พบกลุ่ม"
+  },
+  "tracksTab": {
+    "title": "การมอบหมายคอร์สฝึก",
+    "description": "มอบหมายผู้ดูแลให้กับคอร์สฝึกแบบมีไกด์เพื่อกำกับดูแล",
+    "noDescription": "ไม่มีคำอธิบาย",
+    "unknown": "ไม่ทราบ",
+    "addModeratorLabel": "เพิ่มผู้ดูแล",
+    "selectModeratorPlaceholder": "เลือกผู้ดูแลที่จะเพิ่ม",
+    "noTracksFound": "ไม่พบคอร์สฝึก"
+  },
+  "verificationRequestsTab": {
+    "loading": "กำลังโหลดคำขอยืนยันตัวตน...",
+    "title": "คำขอยืนยันตัวตนนักบำบัด",
+    "description": "ตรวจสอบและอนุมัติเอกสารรับรองของนักบำบัดก่อนที่จะปรากฏในมาร์เก็ตเพลส",
+    "searchPlaceholder": "ค้นหาด้วยอีเมลหรือหมายเลขใบอนุญาต...",
+    "allCount": "ทั้งหมด ({{count}})",
+    "pendingCount": "รอดำเนินการ ({{count}})",
+    "approvedCount": "อนุมัติแล้ว ({{count}})",
+    "rejectedCount": "ถูกปฏิเสธ ({{count}})",
+    "showingCount": "แสดง {{count}} คำขอ",
+    "unknown": "ไม่ทราบ",
+    "licenseLabel": "ใบอนุญาต:",
+    "numberLabel": "หมายเลข:",
+    "stateLabel": "รัฐ/จังหวัด:",
+    "reviewBtn": "ตรวจสอบ",
+    "noRequestsFound": "ไม่พบคำขอยืนยันตัวตน"
   }
 }

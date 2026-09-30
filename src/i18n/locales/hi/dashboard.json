@@ -2925,5 +2925,104 @@
     "dataSyncedTitle": "डेटा सिंक हो गया",
     "dataSyncedDescription": "{{count}} चेक-इन सफलतापूर्वक सिंक हुआ।",
     "dataSyncedDescription_plural": "{{count}} चेक-इन सफलतापूर्वक सिंक हुए।"
+  },
+  "focusAreasCard": {
+    "title": "आपके फोकस क्षेत्र",
+    "edit": "बदलें",
+    "emptyMessage": "हमें अभी नहीं पता कि आप किस पर काम कर रहे हैं। व्यक्तिगत सुझाव पाने के लिए अपने लक्ष्य सेट करें।",
+    "setGoals": "अपने लक्ष्य सेट करें",
+    "weeklyCheckIns": "साप्ताहिक चेक-इन",
+    "daysProgress": "{{count}}/7 दिन",
+    "streakDays": "{{count}}-दिन की लगातार सिलसिला",
+    "practices": "{{count}} अभ्यास",
+    "modules": "{{count}} मॉड्यूल",
+    "upFromLastWeek": "पिछले हफ्ते से बेहतर",
+    "trendImproving": "मूड में सुधार",
+    "trendDeclining": "ध्यान देने की जरूरत",
+    "trendStable": "मूड स्थिर",
+    "topSkillWorking": "<1>{{skillName}}</1> आपके लिए अच्छा काम कर रहा है ({{count}} अभ्यास)",
+    "personalizedInsights": "व्यक्तिगत जानकारियां",
+    "suggestedFocus": "सुझाया गया फोकस",
+    "explore": "देखें",
+    "insights": {
+      "streakObservation": "{{count}}-दिन की चेक-इन सिलसिला! आप गति बना रहे हैं।",
+      "streakSuggestion": "निरंतरता आपकी ताकत है। खुद के लिए ऐसे ही आगे आते रहें।",
+      "skillWorksWell": "{{skillName}} आपके लिए अच्छा काम कर रहा लगता है।",
+      "moreCheckInsObservation": "आपने इस हफ्ते {{count}} बार चेक-इन किया है। पिछले हफ्ते से ज़्यादा!",
+      "engagementSuggestion": "आपकी सक्रियता बढ़ रही है। अपनी दिनचर्या में एक स्किल अभ्यास जोड़ने की कोशिश करें।",
+      "practiceMoreSuggestion": "{{skillName}} का और अभ्यास करने पर विचार करें।",
+      "moodImprovingObservation": "हाल ही में आपका मूड ऊपर की ओर बढ़ रहा है।",
+      "keepJournalingSuggestion": "जो काम कर रहा है उसे करते रहें। जो मदद कर रहा है उसे जर्नल में लिखने पर विचार करें।",
+      "mightBeContributing": "{{skillName}} इसमें योगदान दे रहा हो सकता है।",
+      "moodDippedObservation": "हाल ही में आपका मूड नीचे गया है। यह अतिरिक्त सेल्फ-केयर के लिए अच्छा समय है।",
+      "tryRegulationSuggestion": "एक त्वरित रेगुलेशन एक्सरसाइज़ आज़माएं या सहायता के लिए संपर्क करें।",
+      "hasHelpedBefore": "{{skillName}} पहले आपकी मदद कर चुका है।",
+      "practicedSkillsObservation": "आपने इस हफ्ते {{count}} बार स्किल्स का अभ्यास किया है।",
+      "commitmentSuggestion": "बहुत बढ़िया प्रतिबद्धता! दोहराने से स्किल्स और मजबूत होती हैं।",
+      "mostImprovement": "{{skillName}} में सबसे ज़्यादा सुधार दिख रहा है।",
+      "focusedOnObservation": "आप {{goal}} पर फोकस कर रहे हैं।",
+      "smallActionsSuggestion": "छोटे रोज़ाना कदम मिलकर बड़ा असर डालते हैं। आज आप कौन सा एक काम कर सकते हैं?",
+      "buildingAwarenessObservation": "नियमित चेक-इन के ज़रिए आप जागरूकता बना रहे हैं।",
+      "setGoalSuggestion": "अपने अभ्यास को और दिशा देने के लिए एक लक्ष्य सेट करें।"
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "दिन {{day}}",
+    "intensityLow": "कम",
+    "intensityMedium": "मध्यम",
+    "intensityHigh": "अधिक",
+    "day1": {
+      "instructions": "उन 3 चीज़ों तक की सूची बनाएं जो अभी वाकई आपको तनाव दे रही हैं। हर एक को उसकी तीव्रता के साथ टैग करें।",
+      "placeholder": "आपको क्या तनाव दे रहा है?",
+      "add": "जोड़ें"
+    },
+    "day2": {
+      "instructions": "4-7-8 सांस लेने का अभ्यास करें: 4 सेकंड सांस लें, 7 सेकंड रोकें, 8 सेकंड में छोड़ें। 4 चक्र पूरे करें।",
+      "startBreathing": "सांस लेना शुरू करें",
+      "continue": "जारी रखें",
+      "completedCycles": "✓ बढ़िया, आपने सभी 4 चक्र पूरे कर लिए!"
+    },
+    "day3": {
+      "instructions": "कौन सा नकारात्मक विचार बार-बार आता है? वह स्वचालित विचार लिखें जो बार-बार दोहराता है।",
+      "placeholder": "जैसे 'मैं काफी अच्छा/अच्छी नहीं हूं' या 'कुछ भी सही नहीं होता'",
+      "followUp": "आप कल फिर से इस विचार पर काम करेंगे।"
+    },
+    "day4": {
+      "instructions": "कल आपने जो नकारात्मक विचार पहचाना था, उसके लिए एक संतुलित विकल्प बनाएं।",
+      "originalThoughtLabel": "मूल विचार",
+      "originalThoughtPlaceholder": "वह स्वचालित नकारात्मक विचार...",
+      "balancedAlternativeLabel": "संतुलित विकल्प",
+      "balancedAlternativePlaceholder": "इसे देखने का एक अधिक यथार्थवादी, संतुलित तरीका..."
+    },
+    "day5": {
+      "instructions": "अपने व्यक्तिगत ट्रिगर पहचानें। कौन सी परिस्थितियां, लोग या घटनाएं आपकी तनाव प्रतिक्रिया को सक्रिय करती हैं?",
+      "placeholder": "एक ट्रिगर जोड़ें...",
+      "add": "जोड़ें"
+    },
+    "day6": {
+      "instructions": "लिखें कि आपका आंतरिक आलोचक क्या कहता है, फिर उसे करुणा के साथ फिर से लिखें।",
+      "innerCriticLabel": "आंतरिक आलोचक कहता है...",
+      "innerCriticPlaceholder": "जैसे 'तुम हमेशा गड़बड़ कर देते/देती हो'",
+      "compassionateRewriteLabel": "करुणामय पुनर्लेखन",
+      "compassionateRewritePlaceholder": "जैसे 'तुम एक कठिन परिस्थिति में अपना सर्वश्रेष्ठ कर रहे/रही हो'"
+    },
+    "day7": {
+      "instructions": "आपने हफ्ता पूरा कर लिया! आइए विचार करें कि क्या बदला।",
+      "questions": [
+        "इस हफ्ते आपको किस बात ने चौंकाया?",
+        "किस अभ्यास ने सबसे ज़्यादा मदद की?",
+        "आप क्या करना जारी रखेंगे?"
+      ]
+    },
+    "finalReflectionLabel": "अंतिम विचार",
+    "optionalThoughtsLabel": "कोई विचार? (वैकल्पिक)",
+    "reflectionPlaceholder": "जो भी आप याद रखना चाहें, लिखें...",
+    "saving": "सहेजा जा रहा है...",
+    "completeSprint": "स्प्रिंट पूरा करें 🎉",
+    "completeDay": "दिन पूरा करें",
+    "thoughtPrefix": "विचार: {{thought}}",
+    "reframedPrefix": "मूल: {{original}} → पुनर्रचित: {{reframed}}",
+    "triggersPrefix": "ट्रिगर: {{triggers}}",
+    "criticCompassionPrefix": "आलोचक: {{critic}} → करुणा: {{compassion}}"
   }
 }

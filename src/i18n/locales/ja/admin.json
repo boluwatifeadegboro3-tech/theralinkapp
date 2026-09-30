@@ -776,5 +776,47 @@
     "back": "戻る",
     "confirmRejection": "却下を確定する",
     "close": "閉じる"
+  },
+  "usersTab": {
+    "description": "ユーザーの役割、サブスクリプション、ストライクを管理します。",
+    "searchPlaceholder": "メールアドレスまたはニックネームで検索...",
+    "showingCount": "{{total}}人中{{filtered}}人のユーザーを表示中",
+    "noUsersFound": "検索条件に一致するユーザーが見つかりません。"
+  },
+  "circlesTab": {
+    "title": "サークル管理",
+    "description": "ピアサークルにアジェンダテンプレートとモデレーターを割り当てます。",
+    "agendaTemplateLabel": "アジェンダテンプレート",
+    "selectAgendaPlaceholder": "アジェンダを選択",
+    "noAgenda": "アジェンダなし",
+    "moderatorLabel": "モデレーター",
+    "noModerator": "モデレーターなし",
+    "noCirclesFound": "サークルが見つかりません。"
+  },
+  "tracksTab": {
+    "title": "トラック割り当て",
+    "description": "監督のためにガイド付きトラックにモデレーターを割り当てます。",
+    "noDescription": "説明なし",
+    "unknown": "不明",
+    "addModeratorLabel": "モデレーターを追加",
+    "selectModeratorPlaceholder": "追加するモデレーターを選択",
+    "noTracksFound": "トラックが見つかりません。"
+  },
+  "verificationRequestsTab": {
+    "loading": "認証リクエストを読み込んでいます...",
+    "title": "セラピスト認証リクエスト",
+    "description": "マーケットプレイスに表示される前にセラピストの資格を確認・承認します",
+    "searchPlaceholder": "メールアドレスまたは免許番号で検索...",
+    "allCount": "すべて（{{count}}）",
+    "pendingCount": "保留中（{{count}}）",
+    "approvedCount": "承認済み（{{count}}）",
+    "rejectedCount": "却下済み（{{count}}）",
+    "showingCount": "{{count}}件のリクエストを表示中",
+    "unknown": "不明",
+    "licenseLabel": "免許：",
+    "numberLabel": "番号：",
+    "stateLabel": "州：",
+    "reviewBtn": "確認する",
+    "noRequestsFound": "認証リクエストが見つかりません。"
   }
 }

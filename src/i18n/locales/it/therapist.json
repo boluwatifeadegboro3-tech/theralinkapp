@@ -77,7 +77,10 @@
     "engagementTitle": "Punteggio di coinvolgimento",
     "engagementHigh": "Alto",
     "engagementMedium": "Medio",
-    "engagementLow": "Basso"
+    "engagementLow": "Basso",
+    "clientFallback": "Cliente",
+    "external": "Esterno",
+    "assignExercise": "Assegna esercizio"
   },
   "clientDetail": {
     "openWorkspace": "Area di Lavoro",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Orario non valido",
     "toastInvalidTimeDescription": "Seleziona una data e un'ora future",
     "toastScheduleFailedDescription": "Impossibile pianificare la sessione video"
+  },
+  "taskManager": {
+    "title": "Attività",
+    "subtitle": "Tieni traccia dei follow-up e delle cose da fare per la tua pratica.",
+    "addPlaceholder": "Aggiungi un'attività...",
+    "add": "Aggiungi",
+    "suggested": "Suggerite",
+    "suggestionRiskFlag": "Controlla {{name}}. flag di rischio",
+    "suggestionMoodDeclining": "Rivedi {{name}}. umore in calo",
+    "suggestionReply": "Rispondi a {{name}}",
+    "completedCount": "Completate ({{count}})",
+    "empty": "Nessuna attività ancora. Aggiungine una sopra o clicca su un suggerimento."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invito in attesa di risposta",
+    "pendingInvitationsCount_other": "{{count}} inviti in attesa di risposta",
+    "emptyTitle": "Il tuo spazio di lavoro clienti",
+    "emptyBody": "Puoi usare Theralink per organizzare la tua pratica anche senza clienti connessi. Note, attività e disponibilità funzionano comunque. Invita i clienti quando sei pronto.",
+    "headerTitle": "Clienti",
+    "inviteButton": "Invita un cliente",
+    "needsAttentionTitle": "Richiede attenzione",
+    "needsAttentionCount_one": "{{count}} cliente con un segnale di sicurezza attuale da rivedere",
+    "needsAttentionCount_other": "{{count}} clienti con un segnale di sicurezza attuale da rivedere"
   }
 }

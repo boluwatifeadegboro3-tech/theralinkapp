@@ -2922,5 +2922,104 @@
   "offlineSync": {
     "dataSyncedTitle": "데이터 동기화 완료",
     "dataSyncedDescription": "체크인 {{count}}건이 동기화되었습니다."
+  },
+  "focusAreasCard": {
+    "title": "나의 집중 영역",
+    "edit": "편집",
+    "emptyMessage": "아직 무엇에 집중하고 계신지 알 수 없어요. 맞춤 추천을 받으려면 목표를 설정해 보세요.",
+    "setGoals": "목표 설정하기",
+    "weeklyCheckIns": "주간 체크인",
+    "daysProgress": "{{count}}/7일",
+    "streakDays": "{{count}}일 연속",
+    "practices": "{{count}}회 연습",
+    "modules": "{{count}}개 모듈",
+    "upFromLastWeek": "지난주보다 향상됨",
+    "trendImproving": "기분이 좋아지고 있어요",
+    "trendDeclining": "주의가 필요해요",
+    "trendStable": "기분이 안정적이에요",
+    "topSkillWorking": "<1>{{skillName}}</1>이(가) 회원님께 잘 맞는 것 같아요 ({{count}}회 연습)",
+    "personalizedInsights": "맞춤 인사이트",
+    "suggestedFocus": "추천 집중 영역",
+    "explore": "살펴보기",
+    "insights": {
+      "streakObservation": "{{count}}일 연속 체크인했어요! 좋은 흐름을 만들고 있어요.",
+      "streakSuggestion": "꾸준함이 당신의 강점이에요. 계속 이렇게 자신을 위해 노력해 보세요.",
+      "skillWorksWell": "{{skillName}}이(가) 회원님께 잘 맞는 것 같아요.",
+      "moreCheckInsObservation": "이번 주에 {{count}}번 체크인했어요. 지난주보다 늘었어요!",
+      "engagementSuggestion": "참여도가 높아지고 있어요. 일상에 스킬 연습을 하나 더 추가해 보세요.",
+      "practiceMoreSuggestion": "{{skillName}}을(를) 좀 더 연습해 보는 건 어떨까요.",
+      "moodImprovingObservation": "최근 기분이 점점 좋아지고 있어요.",
+      "keepJournalingSuggestion": "지금 잘하고 계신 걸 계속 유지해 보세요. 도움이 되는 것을 일기에 적어보는 것도 좋아요.",
+      "mightBeContributing": "{{skillName}}이(가) 도움이 되고 있는 것 같아요.",
+      "moodDippedObservation": "최근 기분이 가라앉았어요. 지금은 셀프케어에 더 신경 쓸 때예요.",
+      "tryRegulationSuggestion": "짧은 조절 연습을 해보거나 도움을 요청해 보세요.",
+      "hasHelpedBefore": "{{skillName}}이(가) 예전에 도움이 되었어요.",
+      "practicedSkillsObservation": "이번 주에 {{count}}번 스킬을 연습했어요.",
+      "commitmentSuggestion": "정말 잘하고 있어요! 반복할수록 스킬이 더 단단해져요.",
+      "mostImprovement": "{{skillName}}에서 가장 큰 개선이 보여요.",
+      "focusedOnObservation": "회원님은 {{goal}}에 집중하고 계세요.",
+      "smallActionsSuggestion": "매일의 작은 행동이 쌓여 큰 변화를 만들어요. 오늘 할 수 있는 일은 무엇일까요?",
+      "buildingAwarenessObservation": "꾸준한 체크인을 통해 자기 인식을 키워가고 있어요.",
+      "setGoalSuggestion": "연습에 더 뚜렷한 방향을 주기 위해 목표를 설정해 보세요."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "{{day}}일차",
+    "intensityLow": "낮음",
+    "intensityMedium": "중간",
+    "intensityHigh": "높음",
+    "day1": {
+      "instructions": "지금 진짜로 스트레스를 주는 것들을 최대 3가지까지 적어보세요. 각각에 강도를 표시해 보세요.",
+      "placeholder": "무엇이 스트레스를 주나요?",
+      "add": "추가"
+    },
+    "day2": {
+      "instructions": "4-7-8 호흡법을 연습해 보세요: 4초 들이쉬고, 7초 멈추고, 8초 동안 내쉽니다. 4회 반복하세요.",
+      "startBreathing": "호흡 시작하기",
+      "continue": "계속하기",
+      "completedCycles": "✓ 훌륭해요, 4회 모두 완료했어요!"
+    },
+    "day3": {
+      "instructions": "계속 떠오르는 부정적인 생각은 무엇인가요? 반복해서 떠오르는 자동적인 생각을 적어보세요.",
+      "placeholder": "예: '나는 부족해' 또는 '아무것도 잘 안 풀려'",
+      "followUp": "내일 이 생각을 다시 다뤄볼 거예요."
+    },
+    "day4": {
+      "instructions": "어제 발견한 부정적인 생각을 가지고 균형 잡힌 대안을 만들어 보세요.",
+      "originalThoughtLabel": "원래 생각",
+      "originalThoughtPlaceholder": "그 자동적인 부정적 생각...",
+      "balancedAlternativeLabel": "균형 잡힌 대안",
+      "balancedAlternativePlaceholder": "좀 더 현실적이고 균형 잡힌 시각..."
+    },
+    "day5": {
+      "instructions": "나만의 트리거를 찾아보세요. 어떤 상황, 사람, 사건이 스트레스 반응을 일으키나요?",
+      "placeholder": "트리거 추가...",
+      "add": "추가"
+    },
+    "day6": {
+      "instructions": "내 안의 비판자가 하는 말을 적어보고, 이를 연민을 담아 다시 써보세요.",
+      "innerCriticLabel": "내면의 비판자가 말하길...",
+      "innerCriticPlaceholder": "예: '넌 항상 망쳐버려'",
+      "compassionateRewriteLabel": "연민 어린 재작성",
+      "compassionateRewritePlaceholder": "예: '넌 힘든 상황에서도 최선을 다하고 있어'"
+    },
+    "day7": {
+      "instructions": "한 주를 잘 해냈어요! 무엇이 달라졌는지 돌아봐요.",
+      "questions": [
+        "이번 주에 무엇이 놀라웠나요?",
+        "어떤 연습이 가장 도움이 되었나요?",
+        "앞으로 계속하고 싶은 것은 무엇인가요?"
+      ]
+    },
+    "finalReflectionLabel": "마지막 회고",
+    "optionalThoughtsLabel": "하고 싶은 말이 있나요? (선택 사항)",
+    "reflectionPlaceholder": "기억하고 싶은 것을 무엇이든 적어보세요...",
+    "saving": "저장 중...",
+    "completeSprint": "스프린트 완료하기 🎉",
+    "completeDay": "오늘 완료하기",
+    "thoughtPrefix": "생각: {{thought}}",
+    "reframedPrefix": "원래: {{original}} → 재구성: {{reframed}}",
+    "triggersPrefix": "트리거: {{triggers}}",
+    "criticCompassionPrefix": "비판: {{critic}} → 연민: {{compassion}}"
   }
 }

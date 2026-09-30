@@ -27,7 +27,16 @@
     "escalate": "Yöneticiye Yükselt",
     "user": "Kullanıcı",
     "reason": "Neden",
-    "createdAt": "İşaretlenme Zamanı"
+    "createdAt": "İşaretlenme Zamanı",
+    "cardLabel": "Risk İşareti",
+    "active": "Aktif",
+    "userMeta": "Kullanıcı: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Risk İşaretini Çöz",
+    "resolveDialogDescription": "Bu işaretin nasıl çözüldüğüne dair notlar ekle.",
+    "notesPlaceholder": "Çözüm notları (isteğe bağlı)...",
+    "cancel": "İptal",
+    "resolving": "Çözülüyor...",
+    "markResolved": "Çözüldü Olarak İşaretle"
   },
   "circles": {
     "title": "Atanan Çemberler",

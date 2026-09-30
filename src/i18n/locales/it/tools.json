@@ -346,7 +346,12 @@
     "addWorry": "Aggiungi una preoccupazione da elaborare più tardi",
     "processTitle": "Elabora questa preoccupazione",
     "whatDecided": "Cosa hai deciso/capito?",
-    "markProcessed": "Segna come elaborata"
+    "markProcessed": "Segna come elaborata",
+    "cancel": "Annulla",
+    "parkWorryBtn": "Metti da Parte la Preoccupazione",
+    "pendingCount": "In sospeso ({{count}})",
+    "addedOn": "Aggiunta il {{date}}",
+    "processedCount": "Elaborate ({{count}})"
   },
   "energyAudit": {
     "title": "Bilancio energetico",
@@ -370,7 +375,34 @@
     "activityLogged": "Attività registrata.",
     "pleasureRating": "Piacere",
     "masteryRating": "Padronanza",
-    "suggested": "Attività suggerite"
+    "suggested": "Attività suggerite",
+    "cardTitle": "Attivazione Comportamentale",
+    "cardDescription": "Pianifica attività significative e monitora come influenzano il tuo umore.",
+    "suggestedActivitiesList": [
+      "Fai una breve passeggiata",
+      "Chiama un amico",
+      "Cucina un pasto",
+      "Leggi per 10 minuti",
+      "Ascolta musica",
+      "Fai stretching/yoga",
+      "Riordina uno spazio",
+      "Fai una doccia",
+      "Siediti all'aperto",
+      "Scrivi nel diario"
+    ],
+    "quickPicksLabel": "Scelte rapide:",
+    "addBtn": "Aggiungi",
+    "planActivityBtn": "Pianifica un'Attività",
+    "plannedActivitiesHeading": "Attività Pianificate",
+    "addedOn": "Aggiunta il {{date}}",
+    "doneBtn": "Fatto",
+    "completedCount": "Completate ({{count}})",
+    "pleasureScore": "Piacere: {{score}}/10",
+    "masteryScore": "Padronanza: {{score}}/10",
+    "rateActivityHeading": "Valuta: {{activity}}",
+    "howDidItGo": "Com'è andata?",
+    "pleasureHint": "Quanto è stato piacevole?",
+    "masteryHint": "Quanto ti senti realizzato/a?"
   },
   "focusBlock": {
     "title": "Pianificatore di blocchi di concentrazione",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "Il ciclo dell'ansia",
-    "description": "Capisci come l'ansia si autoalimenta attraverso l'evitamento.",
+    "description": "L'ansia si autoalimenta attraverso un ciclo. Capire questo ciclo è il primo passo per interromperlo.",
     "steps": {
       "trigger": {
         "label": "Innesco",
-        "description": "Un evento o una situazione, reale o immaginata"
+        "description": "Succede qualcosa. un evento, un pensiero o un ricordo"
       },
       "anxiousThought": {
         "label": "Pensiero ansioso",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Risposta fisica",
-        "description": "Cuore che batte forte, sudorazione, tensione: il sistema di allarme del corpo"
+        "description": "Cuore che batte forte, sudorazione, torace contratto, respiro corto"
       },
       "avoidance": {
         "label": "Evitamento",
-        "description": "Fuggire o evitare la situazione temuta"
+        "description": "Fuggire dalla situazione per provare un sollievo temporaneo"
       },
       "reinforcement": {
         "label": "Rinforzo",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Interrompi il ciclo",
-    "tryTool": "Prova uno strumento"
+    "tryTool": "Prova uno strumento",
+    "cycleRepeatsNote": "↻ Il ciclo si ripete e si intensifica nel tempo",
+    "keyTakeawayLabel": "Punto chiave",
+    "keyTakeawayText": "L'evitamento offre sollievo a breve termine ma danno a lungo termine. Interrompere il ciclo significa affrontare gradualmente le paure invece di evitarle. questa è la base della terapia dell'esposizione.",
+    "tryThoughtChallengerBtn": "Prova il Confuta-pensieri →"
   },
   "cognitiveDistortions": {
     "title": "Guida alle distorsioni cognitive",
@@ -555,7 +591,30 @@
     "enforced": "Ottimo lavoro!",
     "enforcedDesc": "Confine fatto rispettare.",
     "area": "Ambito",
-    "addBoundary": "Aggiungi confine"
+    "addBoundary": "Aggiungi confine",
+    "subtitle": "Definisci i tuoi limiti e prepara delle frasi per comunicarli.",
+    "myBoundaryLabel": "Il Mio Confine",
+    "responseScriptLabel": "Frase di Risposta",
+    "saveBoundaryBtn": "Salva Confine",
+    "examplesLabel": "Esempi:",
+    "defineNewBoundaryBtn": "Definisci un Nuovo Confine",
+    "yourBoundariesHeading": "I Tuoi Confini",
+    "usedCount": "Usato {{count}} volte",
+    "usedBtn": "Usato",
+    "emptyTitle": "Nessun confine ancora definito.",
+    "emptySubtitle": "Inizia identificando un limite che vuoi stabilire.",
+    "areas": {
+      "work": "Lavoro",
+      "family": "Famiglia",
+      "friends": "Amici",
+      "partner": "Partner",
+      "selfCare": "Cura di sé",
+      "time": "Tempo",
+      "money": "Denaro",
+      "emotional": "Emotivo",
+      "physical": "Fisico",
+      "digital": "Digitale"
+    }
   },
   "communicationTemplates": {
     "title": "Modelli di comunicazione",
@@ -714,7 +773,35 @@
     "emotion": "Emozione",
     "intensity": "Intensità",
     "copingUsed": "Strategia usata",
-    "emptyState": "Nessun trigger ancora registrato"
+    "emptyState": "Nessun trigger ancora registrato",
+    "subtitle": "Registra le situazioni che scatenano emozioni difficili. aiuta a individuare schemi nel tempo",
+    "logTriggerBtn": "Registra un trigger",
+    "situationLabel": "Cosa è successo? (la situazione)",
+    "situationPlaceholder": "es. Il mio responsabile mi ha dato un feedback critico davanti al team",
+    "feelingLabel": "Come ti sei sentito/a?",
+    "emotionOptions": [
+      "Ansioso/a",
+      "Arrabbiato/a",
+      "Triste",
+      "Sopraffatto/a",
+      "Frustrato/a",
+      "Impaurito/a",
+      "Solo/a",
+      "In imbarazzo",
+      "Irritabile",
+      "Intorpidito/a"
+    ],
+    "intensityLow": "Bassa",
+    "intensityModerate": "Moderata",
+    "intensityVeryHigh": "Molto alta",
+    "responseLabel": "Come hai reagito? (facoltativo)",
+    "responsePlaceholder": "es. Sono rimasto/a in silenzio ed ho evitato il contatto visivo, poi mi sono preoccupato/a per tutta la sera",
+    "savingBtn": "Salvataggio in corso…",
+    "saveEntryBtn": "Salva la Voce",
+    "recentTriggersHeading": "Trigger Recenti",
+    "entryIntensity": "{{emotion}} · Intensità {{intensity}}/10",
+    "emptyTitle": "Nessun trigger ancora registrato.",
+    "emptySubtitle": "Tracciare gli schemi aiuta te e il tuo terapeuta."
   },
   "weeklyReflection": {
     "title": "Riflessione settimanale",

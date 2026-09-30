@@ -77,7 +77,10 @@
     "engagementTitle": "エンゲージメントスコア",
     "engagementHigh": "高",
     "engagementMedium": "中",
-    "engagementLow": "低"
+    "engagementLow": "低",
+    "clientFallback": "クライアント",
+    "external": "外部",
+    "assignExercise": "エクササイズを割り当てる"
   },
   "clientDetail": {
     "openWorkspace": "ワークスペース",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "無効な時間",
     "toastInvalidTimeDescription": "未来の日付と時間を選択してください",
     "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました"
+  },
+  "taskManager": {
+    "title": "タスク",
+    "subtitle": "実践のフォローアップとやることを管理しましょう。",
+    "addPlaceholder": "タスクを追加...",
+    "add": "追加",
+    "suggested": "おすすめ",
+    "suggestionRiskFlag": "{{name}}さんの状況を確認。リスクフラグ",
+    "suggestionMoodDeclining": "{{name}}さんの状況を確認。気分が低下傾向",
+    "suggestionReply": "{{name}}さんに返信する",
+    "completedCount": "完了 ({{count}})",
+    "empty": "まだタスクはありません。上に追加するか、おすすめをクリックしてください。"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}}件の招待が返信待ちです",
+    "pendingInvitationsCount_other": "{{count}}件の招待が返信待ちです",
+    "emptyTitle": "あなたのクライアントワークスペース",
+    "emptyBody": "Theralinkは、クライアントと接続していなくても実践の管理に使えます。メモ、タスク、空き状況はすべて単独で機能します。準備ができたらクライアントを招待しましょう。",
+    "headerTitle": "クライアント",
+    "inviteButton": "クライアントを招待",
+    "needsAttentionTitle": "要確認",
+    "needsAttentionCount_one": "確認が必要な安全シグナルのあるクライアントが{{count}}人います",
+    "needsAttentionCount_other": "確認が必要な安全シグナルのあるクライアントが{{count}}人います"
   }
 }

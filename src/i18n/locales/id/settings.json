@@ -14,7 +14,9 @@
       "checkIns": "Check-in",
       "modules": "Modul",
       "circles": "Lingkaran"
-    }
+    },
+    "nicknameLabel": "Nama panggilan (opsional)",
+    "unknownDate": "Tidak diketahui"
   },
   "profilePage": {
     "title": "Profil",
@@ -48,7 +50,12 @@
   "location": {
     "title": "Lokasi & Zona Waktu",
     "country": "Negara",
-    "timezone": "Zona Waktu"
+    "timezone": "Zona Waktu",
+    "cardTitle": "Lokasi",
+    "cardDescription": "Digunakan untuk menampilkan sumber daya krisis dan waktu sesi yang relevan.",
+    "countryPlaceholder": "Pilih negara Anda",
+    "timezonePlaceholder": "Pilih zona waktu Anda",
+    "timezoneHint": "Waktu sesi circle sebaya akan ditampilkan dalam zona waktu Anda."
   },
   "notifications": {
     "title": "Notifikasi",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Kata sandi diperbarui",
     "toastPasswordUpdatedDescription": "Kata sandi Anda telah berhasil diubah.",
     "toastUpdateFailedDescription": "Tidak dapat memperbarui kata sandi. Silakan coba lagi."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Terang, gelap, atau mengikuti pengaturan perangkat Anda.",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "voiceCardTitle": "Suara",
+    "voiceCardDescription": "Pilih suara untuk konten yang dibacakan.",
+    "voiceSamplePhrase": "Ini adalah contoh suara saya. Saya di sini untuk membimbing Anda dalam perjalanan kesejahteraan Anda.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Suara wanita yang hangat dan tenang",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Suara pria yang lembut",
+    "loading": "Memuat...",
+    "stop": "Berhenti",
+    "preview": "Pratinjau",
+    "voiceDisclaimer": "Suara AI didukung oleh ElevenLabs. Akan beralih ke suara peramban jika tidak tersedia."
   }
 }

@@ -194,7 +194,10 @@
     "engagementTitle": "Skor Keterlibatan",
     "engagementHigh": "Tinggi",
     "engagementMedium": "Sedang",
-    "engagementLow": "Rendah"
+    "engagementLow": "Rendah",
+    "clientFallback": "Klien",
+    "external": "Eksternal",
+    "assignExercise": "Tetapkan latihan"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Waktu tidak valid",
     "toastInvalidTimeDescription": "Silakan pilih tanggal dan waktu di masa depan",
     "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video"
+  },
+  "taskManager": {
+    "title": "Tugas",
+    "subtitle": "Lacak tindak lanjut dan daftar tugas untuk praktik Anda.",
+    "addPlaceholder": "Tambahkan tugas...",
+    "add": "Tambah",
+    "suggested": "Disarankan",
+    "suggestionRiskFlag": "Periksa {{name}}. bendera risiko",
+    "suggestionMoodDeclining": "Tinjau {{name}}. suasana hati menurun",
+    "suggestionReply": "Balas {{name}}",
+    "completedCount": "Selesai ({{count}})",
+    "empty": "Belum ada tugas. Tambahkan di atas atau klik saran."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} undangan menunggu tanggapan",
+    "pendingInvitationsCount_other": "{{count}} undangan menunggu tanggapan",
+    "emptyTitle": "Ruang kerja klien Anda",
+    "emptyBody": "Anda dapat menggunakan Theralink untuk mengatur praktik Anda bahkan tanpa klien yang terhubung. Catatan, tugas, dan ketersediaan semuanya berfungsi secara mandiri. Undang klien saat Anda siap.",
+    "headerTitle": "Klien",
+    "inviteButton": "Undang klien",
+    "needsAttentionTitle": "Perlu perhatian",
+    "needsAttentionCount_one": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau",
+    "needsAttentionCount_other": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau"
   }
 }

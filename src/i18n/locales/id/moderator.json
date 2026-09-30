@@ -58,7 +58,16 @@
     "escalate": "Eskalasi ke Admin",
     "user": "Pengguna",
     "reason": "Alasan",
-    "createdAt": "Ditandai Pada"
+    "createdAt": "Ditandai Pada",
+    "cardLabel": "Bendera Risiko",
+    "active": "Aktif",
+    "userMeta": "Pengguna: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Selesaikan Bendera Risiko",
+    "resolveDialogDescription": "Tambahkan catatan tentang bagaimana bendera ini diselesaikan.",
+    "notesPlaceholder": "Catatan penyelesaian (opsional)...",
+    "cancel": "Batal",
+    "resolving": "Menyelesaikan...",
+    "markResolved": "Tandai Selesai"
   },
   "circles": {
     "title": "Lingkaran yang Ditugaskan",

@@ -14,7 +14,9 @@
       "checkIns": "チェックイン",
       "modules": "モジュール",
       "circles": "サークル"
-    }
+    },
+    "nicknameLabel": "ニックネーム（任意）",
+    "unknownDate": "不明"
   },
   "subscription": {
     "title": "サブスクリプション",
@@ -27,7 +29,12 @@
   "location": {
     "title": "場所とタイムゾーン",
     "country": "国",
-    "timezone": "タイムゾーン"
+    "timezone": "タイムゾーン",
+    "cardTitle": "所在地",
+    "cardDescription": "関連する緊急支援情報とセッション時間の表示に使用されます。",
+    "countryPlaceholder": "国を選択",
+    "timezonePlaceholder": "タイムゾーンを選択",
+    "timezoneHint": "ピアサークルのセッション時間はあなたのタイムゾーンで表示されます。"
   },
   "notifications": {
     "title": "通知",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "パスワードを更新しました",
     "toastPasswordUpdatedDescription": "パスワードが正常に変更されました。",
     "toastUpdateFailedDescription": "パスワードを更新できませんでした。もう一度お試しください。"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "テーマ",
+    "themeCardDescription": "ライト、ダーク、またはデバイスの設定に従う。",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeSystem": "システム",
+    "voiceCardTitle": "音声",
+    "voiceCardDescription": "読み上げコンテンツの音声を選択してください。",
+    "voiceSamplePhrase": "これは私の声のサンプルです。あなたのウェルネスの旅をお手伝いします。",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "温かく落ち着いた女性の声",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "穏やかな男性の声",
+    "loading": "読み込み中...",
+    "stop": "停止",
+    "preview": "プレビュー",
+    "voiceDisclaimer": "AI音声はElevenLabsによって提供されています。利用できない場合はブラウザの音声にフォールバックします。"
   }
 }

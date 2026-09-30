@@ -77,7 +77,10 @@
     "engagementTitle": "참여도 점수",
     "engagementHigh": "높음",
     "engagementMedium": "중간",
-    "engagementLow": "낮음"
+    "engagementLow": "낮음",
+    "clientFallback": "내담자",
+    "external": "외부",
+    "assignExercise": "연습 과제 할당"
   },
   "clientDetail": {
     "openWorkspace": "워크스페이스",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "잘못된 시간",
     "toastInvalidTimeDescription": "미래의 날짜와 시간을 선택해 주세요",
     "toastScheduleFailedDescription": "화상 세션 예약에 실패했습니다"
+  },
+  "taskManager": {
+    "title": "작업",
+    "subtitle": "진료 관련 후속 조치와 할 일을 관리하세요.",
+    "addPlaceholder": "작업 추가...",
+    "add": "추가",
+    "suggested": "추천",
+    "suggestionRiskFlag": "{{name}}님 확인하기. 위험 플래그",
+    "suggestionMoodDeclining": "{{name}}님 확인하기. 기분 저하",
+    "suggestionReply": "{{name}}님에게 답장하기",
+    "completedCount": "완료됨 ({{count}})",
+    "empty": "아직 작업이 없습니다. 위에서 추가하거나 추천 항목을 클릭하세요."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "응답 대기 중인 초대 {{count}}건",
+    "pendingInvitationsCount_other": "응답 대기 중인 초대 {{count}}건",
+    "emptyTitle": "내담자 워크스페이스",
+    "emptyBody": "연결된 내담자가 없어도 Theralink로 진료를 관리할 수 있습니다. 메모, 작업, 일정 관리 기능은 모두 독립적으로 사용할 수 있습니다. 준비가 되면 내담자를 초대하세요.",
+    "headerTitle": "내담자",
+    "inviteButton": "내담자 초대",
+    "needsAttentionTitle": "주의 필요",
+    "needsAttentionCount_one": "안전 신호 확인이 필요한 내담자 {{count}}명",
+    "needsAttentionCount_other": "안전 신호 확인이 필요한 내담자 {{count}}명"
   }
 }

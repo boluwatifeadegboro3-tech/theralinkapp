@@ -387,5 +387,61 @@
     "toastMemberAssignedDescription": "Thành viên đã được chỉ định vào phòng ban",
     "toastMemberUnassignedDescription": "Thành viên đã được hủy chỉ định",
     "toastAssignFailedDescription": "Không thể chỉ định thành viên"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Chưa đủ thành viên để có thông tin chi tiết về nhóm",
+    "insufficientDataBody": "Dữ liệu phân tích sẽ khả dụng khi nhóm của bạn đạt 5 thành viên đang hoạt động có dữ liệu check-in, để đảm bảo quyền riêng tư.",
+    "memberCountBadge": "{{count}} / 5 thành viên",
+    "reportEyebrow": "Báo cáo thông tin sức khỏe tinh thần",
+    "basedOnMembers": "Dựa trên {{count}} thành viên · Cập nhật tuần này",
+    "engagementBadge": "Mức độ gắn kết {{label}}",
+    "engagementLevels": {
+      "excellent": "Xuất sắc",
+      "good": "Tốt",
+      "moderate": "Trung bình",
+      "needsAttention": "Cần chú ý"
+    },
+    "metrics": {
+      "avgMoodLabel": "Điểm tâm trạng trung bình",
+      "avgMoodSub": "Càng cao càng tốt",
+      "avgStressLabel": "Mức độ căng thẳng trung bình",
+      "avgStressSub": "Càng thấp càng tốt",
+      "weeklyActiveLabel": "Hoạt động trong tuần",
+      "weeklyActiveSub": "{{count}} lượt check-in",
+      "modulesDoneLabel": "Số học phần đã hoàn thành",
+      "modulesDoneSub": "Tuần này"
+    },
+    "moodTrend": {
+      "title": "Xu hướng tâm trạng của nhóm",
+      "description": "Trung bình trượt 4 tuần",
+      "tooltipLabel": "Tâm trạng"
+    },
+    "wellbeingDistribution": {
+      "title": "Phân bố mức độ hạnh phúc",
+      "description": "Chỉ số WHO-5 · % thành viên",
+      "tooltipLabel": "Thành viên",
+      "thriving": "Phát triển tốt",
+      "moderate": "Trung bình",
+      "atRisk": "Có nguy cơ"
+    },
+    "platformAdoption": {
+      "title": "Mức độ sử dụng nền tảng",
+      "description": "Cách nhóm của bạn đang sử dụng các tính năng của Theralink",
+      "checkinRateLabel": "Tỷ lệ check-in hàng tuần",
+      "checkinRateSub": "Thành viên đã ghi nhận check-in trong 7 ngày qua",
+      "assessmentCompletionLabel": "Hoàn thành đánh giá",
+      "assessmentCompletionSub": "Thành viên đã hoàn thành ít nhất một đánh giá lâm sàng"
+    },
+    "riskSignal": {
+      "concernTitle": "Phát hiện mối lo ngại về sức khỏe tinh thần",
+      "healthyTitle": "Sức khỏe của nhóm trông ổn",
+      "concernBody": "{{percent}}% thành viên được đánh giá có điểm số dưới ngưỡng WHO-5. Hãy cân nhắc các sáng kiến hỗ trợ chủ động.",
+      "healthyBody": "Hầu hết thành viên có điểm số trên ngưỡng hạnh phúc WHO-5. Hãy tiếp tục duy trì đà này."
+    },
+    "roiSummary": {
+      "title": "Tóm tắt lợi tức đầu tư",
+      "body": "{{checkIns}} lượt check-in và {{modules}} lượt hoàn thành học phần trong tuần này, cho thấy sự đầu tư tích cực của nhân viên vào sức khỏe tinh thần."
+    },
+    "footerDisclaimer": "Tất cả dữ liệu đều được tổng hợp và ẩn danh. Hồ sơ cá nhân không bao giờ được chia sẻ."
   }
 }
