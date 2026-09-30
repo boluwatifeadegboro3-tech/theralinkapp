@@ -745,7 +745,158 @@
       "footerLine": "Theralink. Data Processing Agreement. Page {{page}} of {{total}}"
     }
   },
-  "therapistAgreement": {},
+  "therapistAgreement": {
+    "downloadPdf": "Download PDF",
+    "title": "Therapist Agreement",
+    "effectiveDate": "Effective Date: {{date}}",
+    "section1": {
+      "title": "1. Introduction",
+      "body": "This Therapist Agreement (\"Agreement\") governs the relationship between Theralink and therapists (\"you\", \"Therapist\") who use the platform to manage client relationships and deliver therapeutic support."
+    },
+    "section2": {
+      "title": "2. Eligibility and Credentials",
+      "intro": "By registering as a Therapist on Theralink, you confirm that:",
+      "bullet1": "You hold a recognised qualification in counselling, psychotherapy, or clinical psychology",
+      "bullet2": "You are a member of a relevant professional body (e.g. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "You maintain professional indemnity insurance",
+      "bullet4": "You adhere to the ethical framework of your professional body",
+      "bullet5": "You are legally permitted to practise in your jurisdiction",
+      "closing": "Theralink reserves the right to request evidence of credentials and to suspend accounts pending verification."
+    },
+    "section3": {
+      "title": "3. Professional Conduct",
+      "intro": "You agree to:",
+      "bullet1": "Maintain appropriate professional boundaries with clients at all times",
+      "bullet2": "Provide services within your scope of competence",
+      "bullet3": "Respond to risk flags and safeguarding concerns promptly",
+      "bullet4": "Maintain confidentiality in accordance with your professional code and UK GDPR",
+      "bullet5": "Not use Theralink to solicit clients for services outside the platform in breach of these terms",
+      "bullet6": "Comply with Theralink's Safeguarding Policy and Acceptable Use Policy"
+    },
+    "section4": {
+      "title": "4. Data Responsibilities",
+      "intro": "As a Data Controller for your client data (per the <1>Data Processing Agreement</1>):",
+      "bullet1": "You are responsible for obtaining appropriate consent from clients",
+      "bullet2": "You must maintain your own records as required by your professional body",
+      "bullet3": "You must not export or store client data in unsecured locations",
+      "bullet4": "You must notify Theralink if you become aware of a data breach affecting your clients"
+    },
+    "section5": {
+      "title": "5. Clinical Responsibility",
+      "intro": "Theralink is a practice management and client support tool. <1>Clinical responsibility for client care rests entirely with you.</1> Theralink does not:",
+      "bullet1": "Provide clinical supervision",
+      "bullet2": "Make clinical decisions on your behalf",
+      "bullet3": "Guarantee the accuracy of AI-generated session preparation content",
+      "bullet4": "Accept liability for clinical outcomes"
+    },
+    "section6": {
+      "title": "6. AI-Assisted Features",
+      "intro": "Theralink offers AI-assisted session preparation and insights. You acknowledge that:",
+      "bullet1": "AI outputs are suggestions only and must be reviewed with professional judgment",
+      "bullet2": "AI-generated content does not constitute clinical advice",
+      "bullet3": "You are responsible for any clinical decisions made using AI-assisted information"
+    },
+    "section7": {
+      "title": "7. Peer Circle Moderation",
+      "intro": "If you moderate Peer Support Circles, you agree to:",
+      "bullet1": "Complete required safeguarding training",
+      "bullet2": "Follow the Circle moderation guidelines",
+      "bullet3": "Report safeguarding incidents via the moderation log",
+      "bullet4": "Maintain professional boundaries within group settings"
+    },
+    "section8": {
+      "title": "8. Fees and Payments",
+      "body": "Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days' notice."
+    },
+    "section9": {
+      "title": "9. Termination",
+      "intro": "Either party may terminate this Agreement with 30 days' written notice. Upon termination:",
+      "bullet1": "Client relationships will be wound down in an orderly manner",
+      "bullet2": "Client data will be retained for 90 days then deleted (unless legal obligations require otherwise)",
+      "bullet3": "You must inform your clients of the transition"
+    },
+    "section10": {
+      "title": "10. Limitation of Liability",
+      "intro": "Theralink provides the platform \"as is\" and to the maximum extent permitted by law excludes liability for:",
+      "bullet1": "Clinical outcomes resulting from your use of the platform",
+      "bullet2": "Loss of data beyond reasonable technical safeguards",
+      "bullet3": "Actions or omissions of clients",
+      "bullet4": "Third-party service interruptions"
+    },
+    "section11": {
+      "title": "11. Governing Law",
+      "body": "This Agreement is governed by the laws of England and Wales."
+    },
+    "section12": {
+      "title": "12. Contact",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Location: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Therapist Agreement",
+      "effectiveDateLine": "Effective Date: {{date}}",
+      "section1Title": "1. Introduction",
+      "section1Body": "This Therapist Agreement (\"Agreement\") governs the relationship between Theralink and therapists (\"you\", \"Therapist\") who use the platform to manage client relationships and deliver therapeutic support.",
+      "section2Title": "2. Eligibility and Credentials",
+      "section2Intro": "By registering as a Therapist on Theralink, you confirm that:",
+      "section2Bullet1": "• You hold a recognised qualification in counselling, psychotherapy, or clinical psychology",
+      "section2Bullet2": "• You are a member of a relevant professional body (e.g. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• You maintain professional indemnity insurance",
+      "section2Bullet4": "• You adhere to the ethical framework of your professional body",
+      "section2Bullet5": "• You are legally permitted to practise in your jurisdiction",
+      "section2Closing": "Theralink reserves the right to request evidence of credentials and to suspend accounts pending verification.",
+      "section3Title": "3. Professional Conduct",
+      "section3Intro": "You agree to:",
+      "section3Bullet1": "• Maintain appropriate professional boundaries with clients at all times",
+      "section3Bullet2": "• Provide services within your scope of competence",
+      "section3Bullet3": "• Respond to risk flags and safeguarding concerns promptly",
+      "section3Bullet4": "• Maintain confidentiality in accordance with your professional code and UK GDPR",
+      "section3Bullet5": "• Not use Theralink to solicit clients for services outside the platform in breach of these terms",
+      "section3Bullet6": "• Comply with Theralink's Safeguarding Policy and Acceptable Use Policy",
+      "section4Title": "4. Data Responsibilities",
+      "section4Intro": "As a Data Controller for your client data (per the Data Processing Agreement):",
+      "section4Bullet1": "• You are responsible for obtaining appropriate consent from clients",
+      "section4Bullet2": "• You must maintain your own records as required by your professional body",
+      "section4Bullet3": "• You must not export or store client data in unsecured locations",
+      "section4Bullet4": "• You must notify Theralink if you become aware of a data breach affecting your clients",
+      "section5Title": "5. Clinical Responsibility",
+      "section5Intro": "Theralink is a practice management and client support tool. Clinical responsibility for client care rests entirely with you. Theralink does not:",
+      "section5Bullet1": "• Provide clinical supervision",
+      "section5Bullet2": "• Make clinical decisions on your behalf",
+      "section5Bullet3": "• Guarantee the accuracy of AI-generated session preparation content",
+      "section5Bullet4": "• Accept liability for clinical outcomes",
+      "section6Title": "6. AI-Assisted Features",
+      "section6Intro": "Theralink offers AI-assisted session preparation and insights. You acknowledge that:",
+      "section6Bullet1": "• AI outputs are suggestions only and must be reviewed with professional judgment",
+      "section6Bullet2": "• AI-generated content does not constitute clinical advice",
+      "section6Bullet3": "• You are responsible for any clinical decisions made using AI-assisted information",
+      "section7Title": "7. Peer Circle Moderation",
+      "section7Intro": "If you moderate Peer Support Circles, you agree to:",
+      "section7Bullet1": "• Complete required safeguarding training",
+      "section7Bullet2": "• Follow the Circle moderation guidelines",
+      "section7Bullet3": "• Report safeguarding incidents via the moderation log",
+      "section7Bullet4": "• Maintain professional boundaries within group settings",
+      "section8Title": "8. Fees and Payments",
+      "section8Body": "Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days' notice.",
+      "section9Title": "9. Termination",
+      "section9Intro": "Either party may terminate this Agreement with 30 days' written notice. Upon termination:",
+      "section9Bullet1": "• Client relationships will be wound down in an orderly manner",
+      "section9Bullet2": "• Client data will be retained for 90 days then deleted (unless legal obligations require otherwise)",
+      "section9Bullet3": "• You must inform your clients of the transition",
+      "section10Title": "10. Limitation of Liability",
+      "section10Intro": "Theralink provides the platform \"as is\" and to the maximum extent permitted by law excludes liability for:",
+      "section10Bullet1": "• Clinical outcomes resulting from your use of the platform",
+      "section10Bullet2": "• Loss of data beyond reasonable technical safeguards",
+      "section10Bullet3": "• Actions or omissions of clients",
+      "section10Bullet4": "• Third-party service interruptions",
+      "section11Title": "11. Governing Law",
+      "section11Body": "This Agreement is governed by the laws of England and Wales.",
+      "section12Title": "12. Contact",
+      "section12Body": "Therapist support: info@theralinkapp.me",
+      "footerLine": "Theralink. Therapist Agreement. Page {{page}} of {{total}}"
+    }
+  },
   "securityFAQ": {},
   "aiTransparency": {},
   "securityPrivacy": {}
