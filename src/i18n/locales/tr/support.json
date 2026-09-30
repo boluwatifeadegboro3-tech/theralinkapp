@@ -12,14 +12,29 @@
     "conversations": "Konuşmalar",
     "noConversations": "Henüz sohbet yok",
     "startChat": "Sohbeti Başlat",
-    "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?"
+    "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+    "defaultGreeting": "Selam. Aklından neler geçiyor?"
   },
   "messages": {
     "welcome": "Merhaba! Ben Thera ve sizin için buradayım. Bugün nasıl hissediyorsunuz?",
     "error": "Üzgünüm, bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "limit": "Günlük mesaj limitinize ulaştınız.",
     "limitReached": "Günlük limit aşıldı",
-    "upgradePrompt": "Benimle sınırsız sohbet için Premium'a yükseltin."
+    "upgradePrompt": "Benimle sınırsız sohbet için Premium'a yükseltin.",
+    "loadError": "Konuşma yüklenirken hata oluştu",
+    "tryAgain": "Lütfen tekrar deneyin",
+    "signInRequired": "Thera ile sohbet etmek için giriş yap",
+    "signInRequiredDesc": "Sohbetlerin yalnızca senin hesabına özeldir.",
+    "rateLimited": "Çok fazla istek. Lütfen biraz bekleyip tekrar deneyin.",
+    "paymentRequired": "Hizmet geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "serviceUnavailable": "Thera geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin.",
+    "connectionFailed": "Bağlanılamadı",
+    "emptyResponse": "Thera biraz zaman alıyor. Lütfen tekrar göndermeyi deneyin.",
+    "timeoutTitle": "Thera biraz zaman alıyor",
+    "timeoutDesc": "Henüz yanıt yok. Lütfen tekrar deneyin.",
+    "retryHint": "O mesaj gönderilemedi. Lütfen tekrar deneyin.",
+    "connectionIssue": "Bağlantı sorunu",
+    "deleteError": "Konuşma silinirken hata oluştu"
   },
   "suggestions": {
     "title": "Önerilen Konular",
@@ -76,7 +91,24 @@
     "verifiedElsewhere": "{{country}} için doğrulanmış yardım hatları, ortak dizinimizde listelenmiştir.",
     "contactLocalEmergency": "Yakın bir tehlike içinde olabileceğinizi düşünüyorsanız yerel acil durum numaranızı arayın veya {{country}} için yardım hatlarını görmek üzere aşağıdaki dizini açın.",
     "openDirectory": "{{name}} adresini açın (Theralink'ten ayrılır)",
-    "useCountry": "{{country}} kullan"
+    "useCountry": "{{country}} kullan",
+    "directoryDescription": "130'dan fazla ülkede doğrulanmış yardım hatlarını içeren ücretsiz bir dizin.",
+    "emergencyLabel": "Acil servisler",
+    "hours24_7": "Her gün, 24 saat",
+    "lines": {
+      "lifeline988": {
+        "description": "Sıkıntı içindeki insanlar için ücretsiz, gizli destek."
+      },
+      "samaritans": {
+        "description": "Ne yaşıyor olursan ol, konuşabileceğin biri."
+      },
+      "shout": {
+        "description": "Sesli konuşmak fazla geliyorsa, yazarak alabileceğin destek."
+      },
+      "nhs111": {
+        "description": "Hayati tehlike oluşturmayan ama acil olan tıbbi ve ruh sağlığı yardımı."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Acil yardıma mı ihtiyacınız var?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "Theralink ekibiyle iletişime geçin"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Taşıdığın şeyi güncellediğini fark ettim. Neler olduğunu biraz daha anlat.",
+      "chips": [
+        "Nereden başlasam?",
+        "Bir şey değişti",
+        "Yanımda kal"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Bugünün odağını açtın. Şu anda içinde en canlı olan şey nedir?",
+      "chips": [
+        "Bunu konuşalım",
+        "Takılmış gibi hissediyorum",
+        "Başlamama yardım et"
+      ]
+    },
+    "rightNow": {
+      "content": "Buraya Şu An'dan geldin. Şu anda bedeninde ya da zihninde neler oluyor?",
+      "chips": [
+        "Sakinleşmem gerek",
+        "Bunalmış hissediyorum",
+        "Yavaşlayalım"
+      ]
+    },
+    "laterToday": {
+      "content": "Bugün Daha Sonra'yı açtın. Günün geri kalanının nasıl hissettirmesini istersin?",
+      "chips": [
+        "Bir plana ihtiyacım var",
+        "Sonrası için endişeliyim",
+        "Hızımı ayarlamama yardım et"
+      ]
+    },
+    "tonight": {
+      "content": "Bu geceki adımı açtın. Bugün en ağır gelen neydi?",
+      "chips": [
+        "Sakinleşmeme yardım et",
+        "Uyuyamıyorum",
+        "Benimle birlikte düşün"
+      ]
+    },
+    "reflection": {
+      "content": "Değerlendirmeye yöneliyorsun. Ne daha çok yardımcı olur, bir şeyi çözmek mi yoksa sadece dinlenmek mi?",
+      "chips": [
+        "Sadece dinle",
+        "Çözmeme yardım et",
+        "Hissettiğime bir isim ver"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Bir günlük ipucundan geldin. Yazmadan önce aklına geleni konuşmak ister misin?",
+      "chips": [
+        "Bunu konuşalım",
+        "Kelime bulmama yardım et",
+        "Atla ve yaz"
+      ]
+    },
+    "notification": {
+      "content": "Buraya bir bildirimden geldin. Seni buraya ne getirdi?",
+      "chips": [
+        "Bir his",
+        "Bir şey oldu",
+        "Sadece bakıyorum"
+      ]
+    },
+    "moodInsight": {
+      "content": "Bunu bir ruh hali içgörüsünden açtın. Son check-in'inden bu yana bir şey değişti mi?",
+      "chips": [
+        "Evet, çok şey",
+        "Biraz",
+        "Pek değil"
+      ]
+    },
+    "moment": {
+      "content": "Az önce \"{{label}}\"'den geldin. Bununla mı kalmak istersin, yoksa altında yatana mı geçmek istersin?",
+      "chips": [
+        "Bununla kal",
+        "Altında ne var?",
+        "Beni topla"
+      ]
+    },
+    "focusComplete": {
+      "content": "Bugünün planı üzerinde çalıştın. Bittiğine göre gerçekten nasıl hissediyorsun?",
+      "chips": [
+        "Daha hafif",
+        "Hâlâ ağır",
+        "İkisinin arasında bir yerde"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Tam buradayım. {{topic}} hakkında paylaştıklarını zaten biliyorum, yeniden anlatmana gerek yok. İstediğin kadar konuş — dinliyorum.",
+    "noTopic": "Tam buradayım. Paylaştıklarını zaten biliyorum, yeniden anlatmana gerek yok. İstediğin kadar konuş — dinliyorum.",
+    "chips": [
+      "Bunun arkasında daha fazlası var",
+      "Sadece içimi dökmem gerek",
+      "Biraz yanımda kal"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Ses girişi hatası",
+    "voiceErrors": {
+      "notAllowed": "Mikrofon erişimi reddedildi. Lütfen tarayıcı ayarlarınızdan etkinleştirin.",
+      "noSpeech": "Konuşma algılanmadı. Lütfen tekrar deneyin.",
+      "audioCapture": "Mikrofon bulunamadı. Lütfen cihazınızı kontrol edin.",
+      "network": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
+      "default": "Sesli giriş başarısız oldu. Lütfen tekrar deneyin."
+    },
+    "transcribing": "Yazıya dökülüyor...",
+    "listeningSpeakNow": "Dinleniyor... şimdi konuş",
+    "aiDisclaimer": "Theralink hata yapabilir. Profesyonel bakımın yerini tutmaz."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Sadece sana özel",
+    "history": {
+      "subtitle": "Her zaman senin için buradayım."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "İçini dök. Seni dinliyorum.",
+      "adjustTone": "Ton ve hitap şeklini ayarla"
+    },
+    "crisisDialog": {
+      "title": "Senin güvenliğin en önemlisi",
+      "description": "Ciddi bir şey yaşıyor gibisin. Thera kriz desteği için tasarlanmadı. Lütfen acil profesyonel yardım almak için harekete geç.",
+      "resourcesLabel": "Kriz kaynakları:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (ücretsiz, 7/24)",
+      "shout": "📱 Shout: 85258'e HELLO yaz",
+      "international": "🌍 Uluslararası: /get-help adresini ziyaret et",
+      "viewAllResources": "Tüm Kriz Kaynaklarını Gör",
+      "continueAnyway": "Yine de Thera ile sohbete devam et"
+    },
+    "startNewChatAriaLabel": "Yeni sohbet başlat",
+    "openHistoryAriaLabel": "Sohbet geçmişini aç"
   }
 }

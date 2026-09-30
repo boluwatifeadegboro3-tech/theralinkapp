@@ -341,7 +341,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                                   </span>
                                   {triggerCi.feeling_tags && triggerCi.feeling_tags.length > 0 && (
                                     <span className="text-muted-foreground truncate">
-                                      {triggerCi.feeling_tags.slice(0, 3).map(formatFeelingTagWithEmoji).join(', ')}
+                                      {triggerCi.feeling_tags.slice(0, 3).map((tag) => formatFeelingTagWithEmoji(t, tag)).join(', ')}
                                     </span>
                                   )}
                                 </div>
@@ -390,7 +390,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                           </div>
                           {ci.feeling_tags && ci.feeling_tags.length > 0 && (
                             <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                              {formatFeelingTagWithEmoji(ci.feeling_tags[0])}
+                              {formatFeelingTagWithEmoji(t, ci.feeling_tags[0])}
                             </Badge>
                           )}
                         </div>

@@ -122,7 +122,7 @@ export function FocusBlockScheduler() {
         entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
       });
       if (error) throw error;
-      toast.success('Focus block saved');
+      toast.success(t('focusBlock.toastSavedTitle'));
       // Reset
       setPhase('setup');
       setTask('');
@@ -130,7 +130,7 @@ export function FocusBlockScheduler() {
       setFocusRating(7);
       setCompleted('');
     } catch {
-      toast.error('Could not save');
+      toast.error(t('focusBlock.toastSaveFailedTitle'));
     } finally {
       setSaving(false);
     }

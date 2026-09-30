@@ -146,5 +146,32 @@
     "joinSession": "Dołącz do sesji",
     "noLinkYet": "Brak linku",
     "leave": "Opuść"
+  },
+  "circleCard": {
+    "full": "Komplet",
+    "spotsLeft_one": "{{count}} wolne miejsce",
+    "spotsLeft_few": "{{count}} wolne miejsca",
+    "spotsLeft_many": "{{count}} wolnych miejsc",
+    "spotsLeft_other": "{{count}} wolnego miejsca",
+    "moderatorLed": "Prowadzone przez moderatora",
+    "member": "Członek",
+    "joinMeeting": "Dołącz do spotkania",
+    "leave": "Opuść",
+    "reportDialogTitle": "Zgłoś problem",
+    "reportDialogDescription": "Pomóż nam dbać o bezpieczeństwo społeczności, zgłaszając wszelkie wątpliwości.",
+    "issueTypeLabel": "Rodzaj problemu",
+    "selectIssueTypePlaceholder": "Wybierz rodzaj problemu",
+    "issueHarassment": "Nękanie",
+    "issueInappropriateContent": "Niestosowne treści",
+    "issueCrisisBehavior": "Zachowanie kryzysowe",
+    "issueRuleViolation": "Naruszenie zasad",
+    "issueOther": "Inne",
+    "additionalNotesLabel": "Dodatkowe uwagi (opcjonalnie)",
+    "additionalNotesPlaceholder": "Podaj dodatkowy kontekst...",
+    "submitReport": "Wyślij zgłoszenie",
+    "onWaitlist": "Na liście oczekujących",
+    "fullTryAnother": "Komplet. spróbuj innego terminu",
+    "joinWaitlist": "Dołącz do listy oczekujących",
+    "join": "Dołącz"
   }
 }

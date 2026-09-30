@@ -402,5 +402,18 @@
         "Kişiselleştirilmiş tempo"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "İlerlemeden önce dengeye gelelim.",
+    "slowMessage": "Biraz daha yavaş ilerliyoruz. Bu sorun değil.",
+    "lowDaysCount": "Zor günler de sayılır. Bugünlük bu kadarı yeterli."
+  },
+  "trackDetailView": {
+    "backToTracks": "Rotalara Geri Dön",
+    "importantSafetyNoteTitle": "Önemli Güvenlik Notu",
+    "crisisNoteBody": "Eğer bir kriz içindeysen veya kendine zarar vermeyi düşünüyorsan, lütfen acil destek için <1>Şimdi Yardım Al</1> sayfasını kullan.",
+    "importantNoteTitle": "Önemli Not",
+    "addictionNoteBody": "Bu rota, profesyonel tedavinin yerine geçmeden, iyileşme sürecinin yanında kendine yardım desteği sunar. Bazı bağımlılıklarda güvenli bırakma için tıbbi gözetim gerekir. Özel destek gerekiyorsa lütfen yetkin bir uzmandan yardım al ya da <1>Yardım Al</1> sayfasını ziyaret et.",
+    "timeAnchorSuffix": "{{anchor}} referansı"
   }
 }

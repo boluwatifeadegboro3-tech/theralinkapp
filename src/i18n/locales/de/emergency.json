@@ -220,5 +220,381 @@
     "tryAnotherExercise": "Eine andere Übung ausprobieren",
     "feelingBetter": "Mir geht es besser",
     "stillStrugglingTalk": "Fällt es Ihnen noch schwer? Sprechen Sie darüber"
+  },
+  "analysis.fallbackOpening": "Ich höre dich. Es braucht Mut, das zu teilen, was in dir vorgeht. Lass uns das gemeinsam angehen. was fühlt sich gerade am überwältigendsten an?",
+  "analysis.fallbackReply1": "Das klingt wirklich schwer. Wenn du bereit bist, würde ich gerne mehr darüber hören.",
+  "analysis.fallbackReply2": "Welcher Teil davon fühlt sich gerade am schwersten an?",
+  "analysis.fallbackReply3": "Danke, dass du das geteilt hast. Was würde dir jetzt am meisten helfen. einfach gehört zu werden, oder ein paar Ideen?",
+  "analysis.fallbackReply4": "Es braucht Mut, das laut auszusprechen. Was beschäftigt dich gerade am meisten?",
+  "situations": {
+    "panic": {
+      "label": "Panikattacke"
+    },
+    "relationship": {
+      "label": "Beziehungsangst"
+    },
+    "work": {
+      "label": "Arbeitsstress"
+    },
+    "overthinking": {
+      "label": "Zu viel Nachdenken"
+    },
+    "shame": {
+      "label": "Scham"
+    },
+    "anger": {
+      "label": "Wut"
+    },
+    "loneliness": {
+      "label": "Einsamkeit / Isolation"
+    },
+    "grief": {
+      "label": "Trauer / Verlust"
+    },
+    "health": {
+      "label": "Gesundheitsangst"
+    },
+    "financial": {
+      "label": "Finanzieller Stress"
+    },
+    "suicidal": {
+      "label": "Suizidgedanken"
+    },
+    "custom": {
+      "label": "Etwas anderes..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Versagen",
+    "rejection": "Zurückweisung",
+    "control": "Kontrolle",
+    "uncertainty": "Ungewissheit",
+    "shame": "Scham",
+    "other": "Anderes"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Spazieren gehen",
+      "affirmation": "Frische Luft ist ein toller Neustart. Schon 2 Minuten können deine Perspektive verändern."
+    },
+    "water": {
+      "label": "Wasser trinken",
+      "affirmation": "Sich zu hydrieren ist ein kleiner Akt der Selbstfürsorge. Das hast du dir verdient."
+    },
+    "pause": {
+      "label": "Pause machen",
+      "affirmation": "Sich selbst die Erlaubnis zu einer Pause zu geben, erfordert echte Stärke."
+    },
+    "message": {
+      "label": "Jemandem schreiben",
+      "affirmation": "Sich an jemanden zu wenden, ist eine der mutigsten Dinge, die du tun kannst."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Die nächsten 10 Minuten.",
+    "whatCanYouDo": "Was ist eine Sache, die du jetzt tun kannst?",
+    "defaultAffirmation": "Das ist eine großartige Wahl. Du schaffst das."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Erdungs-Protokoll",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Halte beide Hände unter kaltes Wasser oder halte etwas Kaltes. Konzentriere dich auf die Temperatur auf deiner Haut."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Sag zu dir selbst: \"Ich habe eine Panikattacke. Sie wird vorübergehen. Mein Körper ist sicher.\""
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "5-4-3-2-1: Benenne 5 Dinge, die du siehst, 4, die du hörst, 3, die du berühren kannst, 2, die du riechst, 1, das du schmeckst."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Trink langsam ein Glas kaltes Wasser. Spüre jeden Schluck."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast es geschafft. Dein Körper beruhigt sich. Plane später einen Moment zum Nachfühlen ein."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Geschichten-Check",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Lege eine Hand auf deine Brust. Atme langsam. Fühle, wie sich dein Herzschlag beruhigt."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Welche Geschichte erzählt dir dein Kopf gerade? Benenne sie: \"Die Geschichte, die ich mir erzähle, ist...\""
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Was würde eine Freundin oder ein Freund zu dieser Situation sagen? Gibt es eine andere Art, das Geschehene zu deuten?"
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Schreib einen Satz darüber, was du tatsächlich weißt, im Gegensatz zu dem, was du vermutest."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast Tatsache von Angst getrennt. Das erfordert Mut. Schau später nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "work": {
+      "name": "Grenzen-Reset",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Lass deine Schultern von den Ohren weg sinken. Löse deinen Kiefer. Entspanne deine Hände."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Was genau überwältigt dich? Benenne nur eine Sache. nicht alles."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Was liegt gerade in deiner Kontrolle? Was nicht? Lass los, was nicht in deiner Kontrolle liegt."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Wähle den kleinstmöglichen nächsten Schritt. Nur einen. Schreib ihn auf oder sag ihn laut."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du musst nicht alles lösen. Ein Schritt reicht. Schau später nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Krisen-Unterstützung",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Du bist hier. Du atmest. Stelle beide Füße flach auf den Boden und spüre den Kontakt."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Was du fühlst, ist real und zählt. Du musst das nicht allein durchstehen."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Dieser schmerzhafte Moment ist nicht dauerhaft. Du hast schon schwere Momente überstanden."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Bitte hol dir jetzt Hilfe. ruf Samaritans an (116 123), schreib SHOUT per SMS an 85258, oder ruf 999 an."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du bist wichtig. Sich Hilfe zu holen ist Stärke, keine Schwäche."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Gedanken-Defusion",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Schließe die Augen. Atme dreimal langsam. Fühle das Gewicht deines Körpers auf dem Stuhl."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Bemerke die Gedankenschleife. Benenne sie: \"Ich habe den Gedanken, dass...\" Kämpfe nicht dagegen an."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Stell dir vor, jeden Gedanken auf ein Blatt zu legen, das auf einem Bach dahintreibt. Sieh zu, wie sie davonschwimmen."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Stelle einen 10-Minuten-Timer. Erlaube dir, später darüber nachzudenken. jetzt nicht."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast die Schleife durchbrochen. Das ist stark. Schau in ein paar Stunden nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Selbstmitgefühl",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Umarme dich selbst sanft. Das nennt man \"Selbstumarmung.\" Atme."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Wessen Stimme beschämt dich? Ist es deine eigene, oder die von jemand anderem? Benenne sie."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Würdest du das jemandem sagen, den du liebst? Sprich mit dir selbst, wie du mit dieser Person sprechen würdest."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Schreib eine Sache auf, die du heute gut gemacht hast. auch wenn sie klein ist. Erkenne sie an."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Scham verliert ihre Macht, wenn du sie benennst. Du hast gerade etwas Mutiges getan."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Somatische Entladung",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Spanne alle Muskeln deines Körpers für 5 Sekunden an. Dann lass komplett los. Wiederhole zweimal."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Was steckt unter der Wut? Verletzung? Angst? Frustration? Benenne, was wirklich da ist."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Zähle von 10 rückwärts. Stell dir bei jeder Zahl vor, wie die Intensität um 10% sinkt."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Bewege deinen Körper. geh, streck dich, oder schüttle deine Hände aus. Lass die Energie körperlich raus."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast dich entschieden, eine Pause zu machen, statt zu reagieren. Das ist echte Stärke. Schau später nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Verbindungs-Protokoll",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Lege eine Hand auf dein Herz. Fühle seine Wärme. Du bist hier, und du zählst."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Sag es: \"Ich fühle mich gerade einsam.\" Es zu benennen, nimmt ihm etwas von seiner Macht."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Einsamkeit ist ein Gefühl, keine Tatsache. Denk an eine Person, die sich freuen würde, von dir zu hören."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Schreib jemandem eine einfache Nachricht. auch nur \"Hey, ich denk an dich.\" Verbindung beginnt klein."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast dich gemeldet. Das erfordert Mut. Schau später nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Trauer halten",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Lass deinen Körper still sein. Lege beide Hände in deinen Schoß. Hier gibt es keine Eile."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Worum trauerst du gerade? Benenne es sanft. eine Person, eine Zeit, eine Version von dir selbst."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Trauer ist Liebe, die nirgendwo hin kann. Sie bedeutet, dass dir etwas zutiefst wichtig war."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Tu jetzt etwas Sanftes für dich. ein warmes Getränk, eine Decke, einen Moment der Ruhe."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast geehrt, was du fühlst. Das ist für jetzt genug. Sei heute sanft mit dir selbst."
+        }
+      ]
+    },
+    "health": {
+      "name": "Vertrauen in den Körper",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Stell deine Füße flach auf den Boden. Fühle die Festigkeit unter dir. Dein Körper ist hier, jetzt."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Auf welches Symptom oder welche Angst fixiert sich dein Kopf? Benenne die Sorge, nicht die Diagnose."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Angst verstärkt Empfindungen. Frag dich: \"Was weiß ich gerade wirklich, im Gegensatz zu dem, was ich mir vorstelle?\""
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Schreib eine Tatsache über deine Gesundheit auf, die gerade wahr ist. Erde dich in dem, was real ist."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast Angst von Tatsache getrennt. Diese Klarheit ist stark. Schau später nochmal bei dir vorbei."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Kontroll-Check",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Öffne deine Hände. Lass die Schultern sinken. Atme dreimal langsam. Geldsorgen sitzen auch im Körper."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Was genau ist die Angst? Benenne die konkrete Sorge. nicht \"alles,\" nur eine Sache."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Was liegt heute in deiner Kontrolle? Was nicht? Konzentriere dich nur darauf, was du gerade beeinflussen kannst."
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Identifiziere den kleinsten nächsten Schritt. schau einen Kontostand nach, mach einen Anruf, schreib eine Zahl auf."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast dich dem gestellt, statt es zu vermeiden. Das ist echter Fortschritt. Ein Schritt nach dem anderen."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Allgemeine Unterstützung",
+      "stages": [
+        {
+          "title": "Körper beruhigen",
+          "instruction": "Halte inne. Stell beide Füße auf den Boden. Atme dreimal tief. durch die Nase ein, durch den Mund aus."
+        },
+        {
+          "title": "Emotion benennen",
+          "instruction": "Was fühlst du gerade? Versuch es in einem Wort zu benennen. Es gibt keine falsche Antwort."
+        },
+        {
+          "title": "Kognitive Umdeutung",
+          "instruction": "Dieses Gefühl ist vorübergehend. Was würdest du einem engen Freund sagen, der das Gleiche durchmacht?"
+        },
+        {
+          "title": "Sofortmaßnahme",
+          "instruction": "Wähle eine kleine Sache, die du jetzt für dich tun kannst. beweg dich, trink Wasser, geh raus."
+        },
+        {
+          "title": "Nachbereitung",
+          "instruction": "Du hast innegehalten und dich selbst gewählt. Das zählt. Schau in ein paar Stunden nochmal bei dir vorbei."
+        }
+      ]
+    }
   }
 }

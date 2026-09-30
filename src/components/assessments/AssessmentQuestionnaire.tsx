@@ -7,12 +7,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
-import { 
-  AssessmentType, 
+import {
+  AssessmentType,
   getAssessmentInfo,
-  useClinicalAssessments 
+  useClinicalAssessments
 } from '@/hooks/useClinicalAssessments';
 import { toast } from '@/hooks/use-toast';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 
 interface AssessmentQuestionnaireProps {
   type: AssessmentType;
@@ -22,7 +23,7 @@ interface AssessmentQuestionnaireProps {
 
 export function AssessmentQuestionnaire({ type, onComplete, onCancel }: AssessmentQuestionnaireProps) {
   const { t } = useTranslation(['assessments', 'common']);
-  const info = getAssessmentInfo(type);
+  const info = getAssessmentInfo(t, type);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [responses, setResponses] = useState<(number | null)[]>(
     new Array(info.questions.length).fill(null)
@@ -139,6 +140,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                       <p className="text-amber-700 dark:text-amber-300 mt-1">
                         {t('questionnaire.selfHarmNotice')}
                       </p>
+                      <CrisisSupportLink className="mt-2" />
                     </div>
                   </div>
                 )}

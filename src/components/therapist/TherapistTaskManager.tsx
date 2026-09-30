@@ -48,9 +48,10 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
   // Auto-generated suggestions
   const suggestions: string[] = [];
   clients.forEach(c => {
-    if (c.hasRiskFlag) suggestions.push(`Check on ${c.profile.nickname || 'Client'}. risk flag`);
-    if (c.moodTrend === 'down') suggestions.push(`Review ${c.profile.nickname || 'Client'}. mood declining`);
-    if ((c.unreadMessages ?? 0) > 0) suggestions.push(`Reply to ${c.profile.nickname || 'Client'}`);
+    const name = c.profile.nickname || t('clients.clientFallback');
+    if (c.hasRiskFlag) suggestions.push(t('taskManager.suggestionRiskFlag', { name }));
+    if (c.moodTrend === 'down') suggestions.push(t('taskManager.suggestionMoodDeclining', { name }));
+    if ((c.unreadMessages ?? 0) > 0) suggestions.push(t('taskManager.suggestionReply', { name }));
   });
 
   const addTask = (text: string) => {
@@ -73,8 +74,8 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Tasks</h2>
-        <p className="text-sm text-muted-foreground mt-1">Track follow-ups and to-dos for your practice.</p>
+        <h2 className="text-lg font-semibold text-foreground">{t('taskManager.title')}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{t('taskManager.subtitle')}</p>
       </div>
 
       {/* Add task */}
@@ -83,18 +84,18 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
           value={newTask}
           onChange={e => setNewTask(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && addTask(newTask)}
-          placeholder="Add a task..."
+          placeholder={t('taskManager.addPlaceholder')}
           className="flex-1"
         />
         <Button size="sm" onClick={() => addTask(newTask)} disabled={!newTask.trim()}>
-          <Plus className="h-4 w-4 mr-1" /> Add
+          <Plus className="h-4 w-4 mr-1" /> {t('taskManager.add')}
         </Button>
       </div>
 
       {/* Suggestions */}
       {suggestions.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Suggested</p>
+          <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{t('taskManager.suggested')}</p>
           {suggestions.slice(0, 5).map((s, i) => (
             <button
               key={i}
@@ -120,7 +121,7 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
         ))}
         {done.length > 0 && (
           <>
-            <p className="text-[11px] text-muted-foreground pt-3">Completed ({done.length})</p>
+            <p className="text-[11px] text-muted-foreground pt-3">{t('taskManager.completedCount', { count: done.length })}</p>
             {done.map(t => (
               <div key={t.id} className="flex items-center gap-3 px-3 py-2 rounded-xl opacity-50">
                 <input type="checkbox" checked onChange={() => toggleTask(t.id)} className="accent-primary" />
@@ -133,7 +134,7 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
           </>
         )}
         {pending.length === 0 && done.length === 0 && (
-          <p className="text-sm text-muted-foreground text-center py-8">No tasks yet. Add one above or click a suggestion.</p>
+          <p className="text-sm text-muted-foreground text-center py-8">{t('taskManager.empty')}</p>
         )}
       </div>
     </div>

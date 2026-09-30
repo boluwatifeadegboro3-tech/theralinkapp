@@ -21,7 +21,15 @@
     "textNumber": "Kirim SMS ke {{number}}",
     "chooseCountryPrompt": "Pilih negara Anda di halaman dukungan untuk melihat saluran krisis terverifikasi di tempat Anda.",
     "moreSupportOptions": "Opsi dukungan lainnya",
-    "close": "Tutup"
+    "close": "Tutup",
+    "loadErrorTitle": "Kesalahan",
+    "loadErrorDescription": "Gagal memuat pesan",
+    "billingLockedTitle": "Terkunci saat penagihan dijeda",
+    "billingLockedDescription": "Klien ini terkunci hingga penagihan diperbarui. Riwayat obrolan yang ada tetap terlihat.",
+    "sendErrorTitle": "Kesalahan",
+    "sendErrorDescription": "Gagal mengirim pesan",
+    "hours24_7": "24 jam, setiap hari",
+    "emergencyLabel": "Layanan darurat"
   },
   "videoSessionCard": {
     "cancelled": "Dibatalkan",
@@ -39,7 +47,11 @@
     "cancelSessionTitle": "Batalkan sesi?",
     "cancelSessionDescription": "Apakah Anda yakin ingin membatalkan sesi video ini? Tindakan ini tidak dapat dibatalkan.",
     "keepSession": "Pertahankan sesi",
-    "cancelSession": "Batalkan sesi"
+    "cancelSession": "Batalkan sesi",
+    "scheduledToastTitle": "Sesi dijadwalkan",
+    "scheduledToastDescription": "Sesi video telah berhasil dijadwalkan",
+    "cancelledToastTitle": "Sesi dibatalkan",
+    "cancelledToastDescription": "Sesi video telah dibatalkan"
   },
   "typingIndicator": {
     "avatarAlt": "Asisten Thera"

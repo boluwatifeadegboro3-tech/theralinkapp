@@ -220,5 +220,381 @@
     "tryAnotherExercise": "Probeer een andere oefening",
     "feelingBetter": "Ik voel me beter",
     "stillStrugglingTalk": "Nog steeds moeite? Praat het door"
+  },
+  "analysis.fallbackOpening": "Ik hoor je. Het vraagt moed om te delen wat er vanbinnen speelt. Laten we hier samen aan werken. wat voelt nu het meest overweldigend?",
+  "analysis.fallbackReply1": "Dat klinkt echt zwaar. Als je er klaar voor bent, hoor ik er graag meer over.",
+  "analysis.fallbackReply2": "Welk deel daarvan voelt nu het moeilijkst?",
+  "analysis.fallbackReply3": "Bedankt dat je dat deelt. Wat zou nu het meest helpen. gewoon gehoord worden, of een paar ideeën?",
+  "analysis.fallbackReply4": "Het vraagt moed om dat hardop te zeggen. Wat weegt nu het zwaarst voor je?",
+  "situations": {
+    "panic": {
+      "label": "Paniekaanval"
+    },
+    "relationship": {
+      "label": "Relatieangst"
+    },
+    "work": {
+      "label": "Werkstress"
+    },
+    "overthinking": {
+      "label": "Overdenken"
+    },
+    "shame": {
+      "label": "Schaamte"
+    },
+    "anger": {
+      "label": "Woede"
+    },
+    "loneliness": {
+      "label": "Eenzaamheid / Isolatie"
+    },
+    "grief": {
+      "label": "Verdriet / Verlies"
+    },
+    "health": {
+      "label": "Gezondheidsangst"
+    },
+    "financial": {
+      "label": "Financiële stress"
+    },
+    "suicidal": {
+      "label": "Suïcidale gedachten"
+    },
+    "custom": {
+      "label": "Iets anders..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Falen",
+    "rejection": "Afwijzing",
+    "control": "Controle",
+    "uncertainty": "Onzekerheid",
+    "shame": "Schaamte",
+    "other": "Anders"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Wandelen",
+      "affirmation": "Frisse lucht is een geweldige reset. Al 2 minuten kan je perspectief veranderen."
+    },
+    "water": {
+      "label": "Water",
+      "affirmation": "Water drinken is een kleine manier om voor jezelf te zorgen. Dat verdien je."
+    },
+    "pause": {
+      "label": "Pauzeren",
+      "affirmation": "Jezelf toestemming geven om te pauzeren vraagt echte kracht."
+    },
+    "message": {
+      "label": "Stuur Iemand een Berichtje",
+      "affirmation": "Contact zoeken met iemand is een van de moedigste dingen die je kunt doen."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "De komende 10 minuten.",
+    "whatCanYouDo": "Wat is één ding dat je nu kunt doen?",
+    "defaultAffirmation": "Goede keuze. Dit kun je."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Groundingprotocol",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Houd beide handen onder koud water of pak iets kouds vast. Focus op de temperatuur op je huid."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Zeg tegen jezelf: \"Ik heb een paniekaanval. Het gaat voorbij. Mijn lichaam is veilig.\""
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "5-4-3-2-1: Noem 5 dingen die je ziet, 4 die je hoort, 3 die je kunt aanraken, 2 die je ruikt, 1 die je smaakt."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Drink langzaam een glas koud water. Voel elke slok."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt het gered. Je lichaam kalmeert. Plan een moment om later bij jezelf te checken."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Verhaalcheck",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Leg een hand op je borst. Adem langzaam. Voel je hartslag rustiger worden."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Welk verhaal vertelt je geest je? Benoem het: \"Het verhaal dat ik mezelf vertel is...\""
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Wat zou een vriend over deze situatie zeggen? Is er een andere manier om te kijken naar wat er is gebeurd?"
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Schrijf één zin over wat je écht weet versus wat je aanneemt."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt feiten van angst gescheiden. Dat vraagt moed. Check later bij jezelf."
+        }
+      ]
+    },
+    "work": {
+      "name": "Grenzen Herstellen",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Laat je schouders zakken, weg van je oren. Ontspan je kaak. Laat je handen los."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Wat overweldigt je precies? Benoem maar één ding. niet alles."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Wat heb je nu onder controle? Wat niet? Laat los wat je niet in de hand hebt."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Kies de kleinst mogelijke volgende stap. Slechts één. Schrijf het op of zeg het luid."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hoeft het niet allemaal op te lossen. Één stap is genoeg. Check later bij jezelf."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Crisisondersteuning",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Je bent hier. Je ademt. Zet beide voeten plat op de grond en voel de vloer."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Wat je voelt is echt en het telt. Je hoeft dit niet alleen aan te gaan."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Dit pijnlijke moment is niet blijvend. Je hebt eerder al moeilijke momenten doorstaan."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Neem nu contact op met iemand. bel Samaritans (116 123), stuur SHOUT naar 85258, of bel 999."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Jij bent belangrijk. Hulp zoeken is kracht, geen zwakte."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Gedachten Loslaten",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Sluit je ogen. Neem drie langzame ademhalingen. Voel het gewicht van je lichaam in de stoel."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Merk de gedachtenlus op. Benoem het: \"Ik heb de gedachte dat...\" Vecht er niet tegen."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Stel je voor dat je elke gedachte op een blaadje legt dat wegdrijft op een beekje. Kijk hoe ze wegdrijven."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Zet een timer van 10 minuten. Geef jezelf toestemming om er later over te denken. niet nu."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt de lus doorbroken. Dat is krachtig. Check bij jezelf over een paar uur."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Zelfcompassie",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Sla je armen zachtjes om jezelf heen. Dit heet een \"zelf-omhelzing.\" Ademen."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Van wie is de stem die je beschaamt? Is het jouw stem, of die van iemand anders? Benoem het."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Zou je dit zeggen tegen iemand van wie je houdt? Spreek tegen jezelf zoals je tegen hen zou spreken."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Schrijf één ding op dat je vandaag goed hebt gedaan. hoe klein ook. Erken het."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Schaamte verliest kracht als je het benoemt. Je deed net iets moedigs."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Lichamelijke Ontlading",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Span elke spier in je lichaam 5 seconden aan. Laat dan volledig los. Herhaal twee keer."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Wat ligt onder de woede? Verdriet? Angst? Frustratie? Benoem wat er echt is."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Tel terug vanaf 10. Stel je bij elk getal voor dat de intensiteit met 10% daalt."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Beweeg je lichaam. wandel, rek je uit, of schud je handen los. Laat de energie fysiek los."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je koos ervoor te pauzeren in plaats van te reageren. Dat is echte kracht. Check later bij jezelf."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Verbindingsprotocol",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Leg een hand op je hart. Voel de warmte. Je bent hier, en je telt."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Zeg het: \"Ik voel me nu eenzaam.\" Het benoemen neemt een deel van de kracht weg."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Eenzaamheid is een gevoel, geen feit. Denk aan één persoon die het leuk zou vinden van je te horen."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Stuur iemand een simpel berichtje. al is het maar \"Hé, ik dacht aan je.\" Verbinding begint klein."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt contact gezocht. Dat vraagt moed. Check later bij jezelf."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Ruimte voor Rouw",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Laat je lichaam stil zijn. Leg beide handen in je schoot. Er is hier geen haast."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Waar rouw je nu om? Benoem het zachtjes. een persoon, een tijd, of een versie van jezelf."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Rouw is liefde die geen plek meer heeft om naartoe te gaan. Het betekent dat iets diep belangrijk voor je was."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Doe nu iets liefdevols voor jezelf. een warm drankje, een deken, een moment van stilte."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt geëerd wat je voelt. Dat is voor nu genoeg. Wees vandaag zacht voor jezelf."
+        }
+      ]
+    },
+    "health": {
+      "name": "Vertrouwen in je Lichaam",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Zet je voeten plat op de grond. Voel de stevigheid onder je. Je lichaam is hier, nu."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Op welk symptoom of welke angst richt je geest zich? Benoem de zorg, niet de diagnose."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Angst versterkt gevoelens. Vraag jezelf: \"Wat weet ik nu echt, versus wat verbeeld ik me?\""
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Schrijf één feit op over je gezondheid dat nu waar is. Verank jezelf in wat echt is."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt angst van feiten gescheiden. Die helderheid is krachtig. Check later bij jezelf."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Controle-check",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Laat je handen los. Laat je schouders zakken. Neem drie langzame ademhalingen. Geldstress leeft ook in je lichaam."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Wat is precies de angst? Benoem de specifieke zorg. niet \"alles,\" maar één ding."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Wat heb je vandaag onder controle? Wat niet? Focus alleen op wat je nu kunt beïnvloeden."
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Bepaal de kleinste volgende stap. check een saldo, maak één telefoontje, schrijf één getal op."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je hebt het onder ogen gezien in plaats van te vermijden. Dat is echte vooruitgang. Stap voor stap."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Algemene Ondersteuning",
+      "stages": [
+        {
+          "title": "Kalmeer je Lichaam",
+          "instruction": "Pauzeer. Zet beide voeten op de grond. Neem drie diepe ademhalingen. in door je neus, uit door je mond."
+        },
+        {
+          "title": "Benoem de Emotie",
+          "instruction": "Wat voel je nu? Proberen het in één woord te benoemen. Er is geen fout antwoord."
+        },
+        {
+          "title": "Cognitieve Herkadering",
+          "instruction": "Dit gevoel is tijdelijk. Wat zou je tegen een goede vriend zeggen die hetzelfde doormaakt?"
+        },
+        {
+          "title": "Directe Actie",
+          "instruction": "Kies één kleine stap die je nu kunt zetten om voor jezelf te zorgen. beweeg, drink water, ga even naar buiten."
+        },
+        {
+          "title": "Opvolging",
+          "instruction": "Je pauzeerde en koos voor jezelf. Dat telt. Check bij jezelf over een paar uur."
+        }
+      ]
+    }
   }
 }

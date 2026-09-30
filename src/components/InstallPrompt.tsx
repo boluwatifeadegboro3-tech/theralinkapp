@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, X, Smartphone, Share } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 // ─── Inline nudge (shown once inside the dashboard, iOS-aware) ───────────────
 
@@ -19,6 +19,7 @@ function isStandaloneMode() {
 const NUDGE_KEY = 'pwa-nudge-dismissed';
 
 export function InlinePWANudge() {
+  const { t } = useTranslation('common');
   const [dismissed, setDismissed] = useState(() =>
     localStorage.getItem(NUDGE_KEY) === 'true'
   );
@@ -48,23 +49,29 @@ export function InlinePWANudge() {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground leading-snug">
-          Install the app on your phone
+          {t('installPrompt.inlineTitle')}
         </p>
         {ios ? (
           <p className="text-xs text-muted-foreground mt-0.5">
-            Tap <span className="font-medium text-foreground">Share</span> then{' '}
-            <span className="font-medium text-foreground">"Add to Home Screen"</span> for quick access, even offline.
+            <Trans
+              t={t}
+              i18nKey="installPrompt.iosInstructions"
+              components={{
+                1: <span className="font-medium text-foreground" />,
+                2: <span className="font-medium text-foreground" />,
+              }}
+            />
           </p>
         ) : (
           <p className="text-xs text-muted-foreground mt-0.5">
-            Install the app on your device for quick access. works offline too.
+            {t('installPrompt.androidInstruction')}
           </p>
         )}
       </div>
       <button
         onClick={handleDismiss}
         className="text-muted-foreground hover:text-foreground p-1 shrink-0"
-        aria-label="Dismiss install prompt"
+        aria-label={t('aria.dismissInstallPrompt')}
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -131,24 +138,24 @@ export function InstallPrompt() {
             <Smartphone className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-sm text-foreground mb-0.5">Add Theralink to your phone</p>
+            <p className="font-semibold text-sm text-foreground mb-0.5">{t('installPrompt.floatingTitle')}</p>
             <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-              Install the app on your home screen for quick access. works offline too.
+              {t('installPrompt.floatingDescription')}
             </p>
             <div className="flex gap-2">
               <Button size="sm" variant="hero" onClick={handleInstall} className="gap-1.5">
                 <Download className="h-3.5 w-3.5" />
-                Install
+                {t('installPrompt.install')}
               </Button>
               <Button size="sm" variant="ghost" onClick={handleDismiss}>
-                Not now
+                {t('installPrompt.notNow')}
               </Button>
             </div>
           </div>
           <button
             onClick={handleDismiss}
             className="text-muted-foreground hover:text-foreground p-1 shrink-0"
-            aria-label="Dismiss install prompt"
+            aria-label={t('aria.dismissInstallPrompt')}
           >
             <X className="h-4 w-4" />
           </button>

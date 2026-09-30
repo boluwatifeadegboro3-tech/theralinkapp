@@ -48,9 +48,9 @@ export function UsersTab({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>User Management</CardTitle>
+        <CardTitle>{t('users.title')}</CardTitle>
         <CardDescription>
-          Manage user roles, subscriptions, and strikes.
+          {t('usersTab.description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -59,7 +59,7 @@ export function UsersTab({
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search by email or nickname..."
+              placeholder={t('usersTab.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
               className="pl-9"
@@ -74,7 +74,7 @@ export function UsersTab({
 
         {/* User count */}
         <p className="text-sm text-muted-foreground">
-          Showing {filteredProfiles.length} of {profiles.length} users
+          {t('usersTab.showingCount', { filtered: filteredProfiles.length, total: profiles.length })}
         </p>
 
         {/* User list */}
@@ -96,7 +96,7 @@ export function UsersTab({
           ))}
           {filteredProfiles.length === 0 && (
             <p className="text-center text-muted-foreground py-8">
-              No users found matching your search.
+              {t('usersTab.noUsersFound')}
             </p>
           )}
         </div>

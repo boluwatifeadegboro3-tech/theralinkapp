@@ -594,7 +594,8 @@
       "saveFailedTitle": "Kaydedilemedi",
       "saveFailedDesc": "Lütfen tekrar deneyin.",
       "continueFailedTitle": "Devam edilemedi",
-      "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin."
+      "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin.",
+      "savedToHistory": "Geçmişine kaydedildi"
     },
     "step1": {
       "placeholder": "İstediğin kadar az ya da çok yaz."
@@ -649,7 +650,8 @@
         "İyi",
         "İyi",
         "Çok iyi"
-      ]
+      ],
+      "needOverall": "Devam etmek için nasıl olduğunu seç."
     },
     "adaptiveFollowUp": {
       "thinking": "Seninle birlikte düşünüyorum…",
@@ -715,7 +717,23 @@
       "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
       "doneForTodayButton": "Bugünlük tamamlandı",
       "durationMin": "{{minutes}} dk",
-      "exitWithoutActionButton": "Şimdilik atla"
+      "exitWithoutActionButton": "Şimdilik atla",
+      "whatIHeard": "Duyduğum şey",
+      "chosenForWhatYouShared": "Paylaştıklarına göre seçildi",
+      "forConcern": "{{concern}} için",
+      "whyThisFits": "Bu neden uyuyor: {{concern}} ile ilgili kısmı destekliyor.",
+      "talkWithTherapist": "Bir terapistle konuş",
+      "when": {
+        "rightNow": "Şimdi",
+        "today": "Bugün",
+        "tonight": "Bu gece",
+        "whenReady": "Hazır olduğunda"
+      },
+      "differentThemeFallback": "Denemek için birkaç farklı şey",
+      "whatNext": "Şimdi ne yapmak istersin?",
+      "continueWithFocus": "Odağımla devam et",
+      "getOtherRecommendation": "Başka öneri al",
+      "comeBackTomorrow": "Yarın tekrar gel"
     },
     "noticedLabels": {
       "overall": "Genel",
@@ -781,6 +799,92 @@
       "chooseOne": "Birini seç",
       "noneOfThese": "Bunlardan hiçbiri",
       "twoQuickOnesLeft": "İki hızlı soru daha kaldı, sonra şu anda neyin yardımcı olabileceğini önereceğim."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Senin için bir an",
+        "settleBody": "Önce bedeni sakinleştir",
+        "stepOutOfLoop": "Döngüden çık",
+        "letHeatMove": "Öfkenin geçmesine izin ver",
+        "holdingWeight": "Ağırlığı nazikçe taşımak",
+        "comeBackHere": "Buraya geri dön",
+        "softerPace": "Bugün daha yumuşak bir tempo",
+        "restoringCapacity": "Biraz kapasite kazanmak",
+        "holdingOnToWorking": "İşe yarayana tutunmak"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "İki dakikalık yavaş nefes",
+          "detail": "Bedenin gerginlik taşıyor. Kısa bir sıfırlama sonraki saati yumuşatabilir.",
+          "cta": "Nefes almaya başla"
+        },
+        "spiral_tool": {
+          "title": "Sarmaldan çık",
+          "detail": "Döngüyü adlandır, sonra onu kırmak için küçük bir adım at.",
+          "cta": "Aracı aç"
+        },
+        "cold_reset": {
+          "title": "Soğuk sıfırlama",
+          "detail": "30 saniyelik soğuk su, harekete geçmeden önce keskinliği alabilir.",
+          "cta": "Soğuk sıfırlamayı dene"
+        },
+        "grief_moment": {
+          "title": "Bir yas anı",
+          "detail": "Taşıdığın şey için sakin bir ritüel. onarmaya gerek yok.",
+          "cta": "Yas anını aç"
+        },
+        "far_away": {
+          "title": "Buraya geri dön",
+          "detail": "Seni tekrar odaya getirecek kısa bir topraklama dizisi.",
+          "cta": "Topraklamayı aç"
+        },
+        "ground_now": {
+          "title": "Bir topraklama anı",
+          "detail": "Ağırlığı hafifletmek için üç yavaş nefes ve nazik bir duyusal çapa.",
+          "detailPrefersCalm": "Seni sakinleştirecek bir şeyin yardımcı olacağını söylemiştin — birkaç yavaş nefes iyi bir başlangıç.",
+          "detailNotManageable": "Bunu yönetmek zor olmuştur — kısa bir topraklama anı başlanacak bir yer.",
+          "cta": "Bir dakika topraklan"
+        },
+        "journal_heavy": {
+          "title": "En ağır olanı yaz",
+          "detail": "Onu kelimelere dök. Birkaç satır bile baskıyı biraz azaltabilir.",
+          "titlePrefersThinking": "Kağıda dökerek düşün",
+          "detailPrefersThinking": "Düşünmene yardım istediğini söylemiştin — yazmak onu çözebilir.",
+          "cta": "Günlüğü aç"
+        },
+        "evening_ritual": {
+          "title": "Kısa bir akşam ritüeli",
+          "detail": "Günü yumuşakça kapat ki yarının inecek bir yeri olsun.",
+          "titlePrefersRest": "Kendine dinlenme izni ver",
+          "detailPrefersRest": "Dinlenmek de bir şey yapmak sayılır — günün yumuşak bir kapanışı.",
+          "cta": "Akşam ritüelini aç"
+        },
+        "capture_win": {
+          "title": "İşe yarayanı kaydet",
+          "detail": "Bugün neyin yardımcı olduğunu not al, zor günlerde ona dönebilirsin.",
+          "cta": "Kısa bir not yaz"
+        },
+        "talk_to_thera": {
+          "title": "Thera'yla konuş",
+          "detail": "Az önce paylaştığın her şeye sahibim. Buradan devam edebiliriz.",
+          "cta": "Thera'yı aç"
+        },
+        "ground_fallback": {
+          "title": "Sakinleşmek için bir dakika",
+          "detail": "Kısa bir topraklama anı iyi bir başlangıç noktası.",
+          "cta": "Bir dakika topraklan"
+        },
+        "journal_fallback": {
+          "title": "Kısa bir günlük notu",
+          "detail": "Aklında olanı birkaç kelimeyle yaz.",
+          "cta": "Günlüğü aç"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Bir saniye…",
+      "placeholder": "İstediğin kadar konuş…",
+      "finish": "Şimdilik bu kadar"
     }
   },
   "progress": {
@@ -1471,7 +1575,8 @@
     "stress": "Stres",
     "moodSteady": "sabit",
     "stressNoticeable": "belirgin",
-    "notDifferentOutcome": "fark etmedi"
+    "notDifferentOutcome": "fark etmedi",
+    "conversationAriaLabel": "Check-in sohbeti"
   },
   "reflectionsPage": {
     "writeReflection": "Yansıma yaz",
@@ -1552,7 +1657,113 @@
     "nothingNewTitle": "Bildirilecek yeni bir şey yok",
     "nothingNewDescription": "Bu sefer dikkat çeken bir şey olmadı, bu da iyi bir sonuç. Bir şey uydurmaktansa hiçbir şey söylememeyi tercih ederiz.",
     "earlyDays": "Henüz erken — bunlar örüntüden çok basit tanımlamalar. Örüntüler yaklaşık yedi check-in'den sonra görünmeye başlar.",
-    "seeChanges": "Zaman içinde nasıl değiştiğini gör"
+    "seeChanges": "Zaman içinde nasıl değiştiğini gör",
+    "confidence": {
+      "early": "Erken örüntü",
+      "emerging": "Ortaya çıkan örüntü",
+      "consistent": "Tutarlı örüntü",
+      "description": "Açıklama"
+    },
+    "weekdays": {
+      "0": "Pazar",
+      "1": "Pazartesi",
+      "2": "Salı",
+      "3": "Çarşamba",
+      "4": "Perşembe",
+      "5": "Cuma",
+      "6": "Cumartesi"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Temel seviyen",
+        "blurb": "Senin için işlerin genellikle nerede olduğu."
+      },
+      "change": {
+        "label": "Neler değişti",
+        "blurb": "Fark edilmeye değer büyüklükte bir hareket."
+      },
+      "pattern": {
+        "label": "Örüntüler",
+        "blurb": "Birlikte ortaya çıkma eğiliminde olan şeyler."
+      },
+      "context": {
+        "label": "Sık sık ortaya çıkan",
+        "blurb": "Giriş kayıtlarında tekrar eden temalar."
+      },
+      "helps": {
+        "label": "Neyin yardımcı olduğu",
+        "blurb": "Daha sonra bize söylediklerinden öğrenildi."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Olağan ruh halin",
+        "body": "Girişlerin genelinde ruh halin genellikle 10 üzerinden {{value}} civarında oluyor.",
+        "evidence": "Kaydettiğin {{count}} ruh hali değerlendirmesinin ortalaması."
+      },
+      "baselineStress": {
+        "title": "Olağan stres seviyen",
+        "body": "Stresin genellikle 10 üzerinden {{value}} civarında oluyor.",
+        "evidence": "Kaydettiğin {{count}} stres değerlendirmesinin ortalaması."
+      },
+      "baselineSleep": {
+        "title": "Olağan uykun",
+        "body": "Uykunu genellikle 5 üzerinden {{value}} civarında değerlendiriyorsun.",
+        "evidence": "Kaydettiğin {{count}} uyku yanıtının ortalaması."
+      },
+      "change": {
+        "evidence": "Son {{recentCount}} girişini, ondan önceki {{earlierCount}} girişle karşılaştırarak.",
+        "mood": {
+          "title": "Ruh hali değişti",
+          "better": "Son zamanlarda ruh halin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda ruh halin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "stress": {
+          "title": "Stres değişti",
+          "better": "Son zamanlarda stresin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda stresin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "sleep": {
+          "title": "Uyku değişti",
+          "better": "Son zamanlarda uykun öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda uykun öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "energy": {
+          "title": "Enerji değişti",
+          "better": "Son zamanlarda enerjin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda enerjin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} günleri daha ağır geçme eğiliminde",
+        "weekdayBody": "Stresin tipik bir güne (yaklaşık {{base}}) göre {{day}} günleri daha yüksek (yaklaşık {{value}}) olma eğiliminde.",
+        "weekdayEvidence": "Genel ortalamanla karşılaştırılan {{count}} {{day}} girişine dayanıyor.",
+        "sleepMoodTitle": "Daha iyi uyku, daha iyi günlerle birlikte ortaya çıkıyor",
+        "sleepMoodBody": "Uykunu daha yüksek değerlendirdiğin günlerde ruh halin de daha yüksek olma eğiliminde.",
+        "sleepMoodEvidence": "Hem uykuyu hem ruh halini kaydettiğin {{count}} girişe dayanıyor.",
+        "stressEnergyTitle": "Daha yüksek stres, daha düşük enerjiyle birlikte ortaya çıkıyor",
+        "stressEnergyBody": "Stresin daha yüksek olduğunda, aynı gün enerjin daha düşük olma eğiliminde.",
+        "stressEnergyEvidence": "Hem stresi hem enerjiyi kaydettiğin {{count}} girişe dayanıyor."
+      },
+      "context": {
+        "feelingsTitle": "En sık ortaya çıkan şey",
+        "feelingsBodySingle": "Girişlerinde en çok bu ortaya çıkıyor: {{list}}.",
+        "feelingsBodyMultiple": "Girişlerinde en çok bunlar ortaya çıkıyor: {{list}}.",
+        "feelingsEvidenceItem": "{{total}} girişten {{count}} tanesinde {{tag}}",
+        "askTitle": "En sık istediğin şey",
+        "askBody": "Giriş yaptığında, en çok neyin yardımcı olacağını şöyle söylüyorsun: {{answer}}.",
+        "askEvidence": "Bunu girişlerinin {{count}} tanesinde seçtin."
+      },
+      "helps": {
+        "feedbackTitle": "Önerilen adımlar nasıl karşılık buluyor",
+        "feedbackBodyPositive": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen bir adımın yardımcı olduğunu söyledin.",
+        "feedbackBodyMixed": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen adımlar yardımcı oldu — farklı adımlar denemeye değer.",
+        "feedbackEvidence": "Girişten sonra \"şu anda nasıl hissediyorsun?\" sorusuna verdiğin yanıtlara dayanıyor.",
+        "categoryTitle": "Gerçekten tamamladığın adım türü",
+        "categoryBody": "En çok {{category}} adımlarını sonuna kadar tamamlama eğilimindesin.",
+        "categoryEvidence": "Günlük odağında {{total}} {{category}} adımından {{done}} tanesini tamamladın."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "suggestedForYou": "bunu sana önerdi",
@@ -1673,7 +1884,25 @@
     "hideSteps": "Adımları gizle",
     "showSteps": "Adımları göster",
     "dismiss": "Kapat",
-    "continueWithLabel": "Devam et: {{label}}"
+    "continueWithLabel": "Devam et: {{label}}",
+    "checklist": {
+      "focusToday": {
+        "label": "Bugünün odağını belirle",
+        "description": "Bize anlattığın şeyi çözmek için pratik adımlar. Yukarıdan başlayıp aşağı doğru ilerle."
+      },
+      "tone": {
+        "label": "Thera'nın seninle konuşma biçimini ayarla",
+        "description": "Sana uygun olan tonu seç — nazik, doğrudan ya da ikisi arası."
+      },
+      "checkIn": {
+        "label": "İlk check-in’ini yap",
+        "description": "Bugününün nasıl geçtiği hakkında bir dakika. Takip ve ilerlemen tam olarak burada başlıyor."
+      },
+      "everyday": {
+        "label": "Günlük desteğe göz at",
+        "description": "Check-in’ler arasındaki anlar için kısa, rehberli içerikler."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {
@@ -1807,7 +2036,49 @@
     "talkToThera": "Thera ile konuş",
     "talkToTheraCopy": "Bunu konuşarak çözmek ister misin?",
     "thanksToastTitle": "Teşekkürler — not edildi.",
-    "thanksToastDescription": "Bu, bugünün resmine dahil ediliyor."
+    "thanksToastDescription": "Bu, bugünün resmine dahil ediliyor.",
+    "templates": {
+      "mood_now": {
+        "text": "Şu an ruh halin nasıl?",
+        "low": "Düşük",
+        "high": "Parlak"
+      },
+      "stress_now": {
+        "text": "Şu an stres ne kadar yoğun hissediliyor?",
+        "low": "Sakin",
+        "high": "Bunaltıcı"
+      },
+      "energy_now": {
+        "text": "Şu anda enerjin nasıl?",
+        "low": "Tükenmiş",
+        "high": "Enerjik"
+      },
+      "sleep_last": {
+        "text": "Dün gece ne kadar dinlendirici geçti?",
+        "low": "Huzursuz",
+        "high": "Derin"
+      },
+      "connection_today": {
+        "text": "Bugün insanlarla ne kadar bağlantılı hissediyorsun?",
+        "low": "İzole",
+        "high": "Bağlı"
+      },
+      "focus_now": {
+        "text": "Şu anda ne kadar odaklısın?",
+        "low": "Dağınık",
+        "high": "Keskin"
+      },
+      "breath_now": {
+        "text": "Şu anda nefesin nasıl hissettiriyor?",
+        "low": "Sıkışık",
+        "high": "Açık"
+      },
+      "self_kindness": {
+        "text": "Şu anda kendine ne kadar nazik davranıyorsun?",
+        "low": "Sert",
+        "high": "Nazik"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink gözlemi",
@@ -2017,7 +2288,8 @@
     },
     "doItNow": "Şimdi yap",
     "lastPeriod": "Son {{range}}",
-    "timesCount": "{{count}} kez"
+    "timesCount": "{{count}} kez",
+    "timeRangeAriaLabel": "Zaman aralığı"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -2257,18 +2529,57 @@
     "heading": "Destek"
   },
   "savedWork": {
-    "meta": {
-      "title": "Kaydettiğin işler | TheraLink",
-      "description": "Başladığın her şeyi kaldığın yerden devam ettir: araçlar, parkurlar ve günlük taslakları, hepsi tek bir yerde."
+    "categoryPrefix": "Terapötik araçlar",
+    "categories": {
+      "patterns": "Örüntüler",
+      "behaviourChange": "Davranış değişikliği",
+      "emotions": "Duygular",
+      "thinking": "Düşünme",
+      "safetyPlanning": "Güvenlik planı",
+      "transitions": "Geçişler",
+      "relationships": "İlişkiler",
+      "social": "Sosyal",
+      "focus": "Odak",
+      "burnout": "Tükenmişlik"
     },
-    "backToDashboard": "Kontrol paneline dön",
-    "heading": "Kaydettiğin işler",
-    "subtitle": "Başladığın ve geri dönebileceğin şeyler. Tamamlanan öğeler bu listeden çıkar.",
-    "loading": "Yükleniyor…",
-    "emptyState": "Şu anda seni bekleyen bir şey yok. Başlayıp bitirmediğin her şey burada görünecek.",
-    "removeAriaLabel": "{{label}} öğesini kaydedilen işlerden kaldır",
-    "removeTitle": "Kaydedilen işlerden kaldır",
-    "done": "Bitti"
+    "sections": {
+      "moments": "Anlar",
+      "home": "Ana sayfa",
+      "toolkit": "Araç setin"
+    },
+    "items": {
+      "momentGround": "Topraklama egzersizi",
+      "momentOverwhelmed": "Bunalma sıfırlaması",
+      "momentSpiralling": "Sarmal sıfırlaması",
+      "momentGrief": "Yas anı",
+      "momentFaraway": "Uzaklaşmış hissetme",
+      "safePlace": "Güvenli yer",
+      "selfSoothing": "Kendini yatıştırma kiti",
+      "beliefExamination": "İnanç incelemesi",
+      "focusPath": "Bugünün odağı",
+      "savedRecommendation": "Kaydedilmiş öneri",
+      "exercise": "Egzersiz"
+    },
+    "preview": {
+      "moodBetter": "Sonrasında biraz daha iyi hissetti",
+      "moodSame": "Sonrasında hemen hemen aynı hissetti",
+      "moodWorse": "Sonrasında hâlâ ağır hissetti",
+      "chosenFor": "Şunun için seçildi: {{need}}",
+      "savedToTryLater": "Sonra denemek üzere kaydedildi",
+      "completedGrounding": "Topraklama dizisi tamamlandı",
+      "activityLogged": "Aktivite kaydedildi",
+      "noGoalsYet": "Henüz hedef yok",
+      "goalCountOne": "{{count}} hedef",
+      "goalCountOther": "{{count}} hedef",
+      "savedEntry": "Kaydedilmiş giriş"
+    },
+    "continueModule": "Devam et: {{module}}",
+    "continueWhereLeftOff": "Kaldığın yerden devam et",
+    "fromSection": "Kaynak: {{section}}",
+    "fromTracks": "Kaynak: Programlar",
+    "fromJournal": "Kaynak: Günlük",
+    "journalDraft": "Günlük taslağı",
+    "trackFallback": "Program"
   },
   "timeline": {
     "kindLabels": {
@@ -2322,5 +2633,449 @@
     "themePrompt": "Son zamanlarda {{theme}} etrafında dönüp duruyorsun. altında ne var?",
     "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?",
     "hide": "Gizle"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Ruh hali",
+      "stress": "Stres",
+      "sleep": "Uyku",
+      "energy": "Enerji"
+    },
+    "period": {
+      "7d": "önceki hafta",
+      "30d": "önceki ay",
+      "90d": "önceki üç ay",
+      "1y": "önceki yıl"
+    },
+    "summary": {
+      "savedEntry": "Burada {{count}} kayıtlı girişin var. Check-in yapmaya devam ettikçe daha net bir tablo oluşacak.",
+      "savedEntries": "Burada {{count}} kayıtlı girişin var. Check-in yapmaya devam ettikçe daha net bir tablo oluşacak.",
+      "nothingSaved": "Bu dönemde henüz bir şey kaydedilmedi.",
+      "moodUnknown": "Bu dönemde {{count}} an kaydettin.",
+      "openerSteady": "Günlerin büyük ölçüde istikrarlı geçti",
+      "openerMixed": "Günlerin daha hafif ve daha zor anlar arasında gidip geldi",
+      "openerHeavy": "Bu daha ağır bir dönem oldu",
+      "closerNone": ".",
+      "closerEasing": ", öncekine göre biraz hafifleyerek.",
+      "closerHeavier": ", ve öncekinden daha ağır hissettirdi.",
+      "closerSimilar": ", genel olarak öncekine benzer şekilde."
+    },
+    "change": {
+      "phraseFlat": "ile benzer kaldı",
+      "phraseEasing": "ile karşılaştırıldığında hafifledi",
+      "phraseHarder": "ile karşılaştırıldığında daha zor hissettirdi",
+      "sentence": "{{measure}} {{period}} {{phrase}}.",
+      "topicGone": "{{topic}} daha önce {{count}} kez bahsedilmişti ama bu dönemde kaydettiklerinde hiç geçmedi — bunun hafiflediğini fark etmeye değer.",
+      "topicLess": "{{topic}} öncekinden daha az geçti — bu dönemden önce {{prevCount}} kez, şimdi {{curCount}} kez.",
+      "topicMore": "{{topic}} öncekinden daha fazla geçti — bu dönemde {{count}} kez, fark etmeye değer."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "sabahlar",
+        "afternoons": "öğleden sonralar",
+        "evenings": "akşamlar",
+        "lateAtNight": "gece geç saatler"
+      },
+      "whyEarly": "Şimdiye kadar {{count}} kez bahsedildi. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyPlural": "Şimdiye kadar {{count}} kez bahsedildi. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyWhen": "Şimdiye kadar {{count}} kez bahsedildi, {{when}}. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyWhenPlural": "Şimdiye kadar {{count}} kez bahsedildi, {{when}}. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyNoticeHardDay": "Bu dönemdeki {{total}} girişinden {{count}} tanesinde bahsedildi — ve bunlardan {{hardDay}} tanesi de zor bir gün olarak işaretlendi. Genellikle bir günün zorlaşmasının erken bir işareti.",
+      "whyNoticeStress": "{{count}} kez bahsedildi, çoğunlukla en yüksek stres seviyelerinle birlikte.",
+      "whyNoticeStressPlural": "{{count}} kez bahsedildi, çoğunlukla en yüksek stres seviyelerinle birlikte.",
+      "whySteady": "Bu dönemde {{count}} kez bahsedildi.",
+      "whySteadyPlural": "Bu dönemde {{count}} kez bahsedildi.",
+      "whySteadyWhen": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
+      "whySteadyWhenPlural": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Bir eylem",
+      "helpedBefore": "Son {{total}} denemenin {{helpful}} tanesinde yardımcı oldu.",
+      "worthTrying": "{{label}} en az bir kez yardımcı oldu.",
+      "notEnoughEvidence": "{{label}} denedin; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
+    },
+    "action": {
+      "markedHelpful": "Yardımcı olarak işaretlendi",
+      "notDifferent": "Bir fark hissedilmedi",
+      "completed": "Tamamlandı"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Günlük",
+      "reflection": "Düşünme",
+      "eveningRitual": "Akşam ritüeli"
+    }
+  },
+  "notices": {
+    "themeWeighing": "Son zamanlarda {{tag}} konusundan sıkça bahsettin.",
+    "weekHeavier": "Bu hafta geçen haftaya göre daha ağır geçti.",
+    "nightShift": "Son zamanlarda daha sık geç saatlerde giriş yapıyorsun.",
+    "calmerAfterJournaling": "Yazı yazdığın günlerde genellikle daha sakin hissediyorsun.",
+    "consistencyUptick": "Bu hafta çok daha düzenli giriş yaptın.",
+    "lighterLanguage": "Son zamanlarda olayları anlatış biçimin daha hafif hissettiriyor.",
+    "themeFading": "{{tag}} konusundan eskisinden daha az bahsediyorsun.",
+    "memoryPerson": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "memoryPlace": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "memoryOther": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "tagPhrases": {
+      "beHeard": "duyulmak",
+      "beSeen": "görülmek",
+      "letGo": "bırakmak",
+      "slowDown": "yavaşlamak",
+      "reachOut": "yardım istemek"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "bu hafta sık topraklanma seansları",
+      "twoGroundingSessions": "bu hafta iki topraklanma seansı",
+      "moodTrendingLower": "ruh hali düşüş eğiliminde",
+      "stressTrendingUp": "stres yükseliş eğiliminde",
+      "sleepLighter": "uyku daha hafif oldu",
+      "lastCheckInTender": "son giriş hassastı",
+      "stressHighLastCheckIn": "son girişte stres yüksekti",
+      "harderWindow": "bu senin için genellikle daha zor bir zaman dilimi"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera bir örüntü fark etti",
+      "elevatedBody": "{{reasons}}. Şimdi kısa bir sıfırlama günün geri kalanını genellikle daha yumuşak kılar.",
+      "watchTitle": "Nazikçe hâl hatır soruyor",
+      "watchBodyWithReason": "Thera {{reason}} fark etti. Baskı yok, sadece burada.",
+      "watchBodyDefault": "Bir dakika sakinleşmek istersen Thera burada.",
+      "ctaBreathing": "İki dakika nefes",
+      "ctaCalm": "Bir sakinlik anı aç",
+      "ctaWrite": "Bir satır yaz",
+      "ctaCheckIn": "Hızlı giriş"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Günün İlhamı",
+    "quotes": {
+      "anxiety": [
+        "Kaygı, özgürlüğün baş dönmesidir.",
+        "Düşüncelerini kontrol etmene gerek yok. Sadece onların seni kontrol etmesine izin vermeyi bırakman gerekiyor.",
+        "Hiçbir şey kaygıyı eylemden daha hızlı azaltmaz.",
+        "Endişe bir sallanan sandalye gibidir: sana yapacak bir şey verir ama seni hiçbir yere götürmez.",
+        "Strese karşı en büyük silahımız, bir düşünceyi diğerine tercih etme yeteneğimizdir.",
+        "Sen kaygın değilsin. Sen kaygıyı fark eden farkındalıksın.",
+        "Nefes al. Bu sadece kötü bir gün, kötü bir hayat değil.",
+        "Bu duygu geçecek. Korku gerçek ama tehlike değil."
+      ],
+      "low_mood": [
+        "En karanlık gece bile sona erecek ve güneş doğacak.",
+        "Yıldızlar karanlık olmadan parlayamaz.",
+        "Çıkış yolu, içinden geçmektir.",
+        "Aynı anda hem bir başyapıt hem de devam eden bir çalışma olmana izin var.",
+        "Zihnin sana olmadığını söylese bile umut var.",
+        "Bazen en cesur şey sadece devam etmektir.",
+        "İyileşme doğrusal değildir. Her küçük adım önemlidir.",
+        "En kötü günlerinin %100'ünden sağ çıktın. Düşündüğünden daha iyi gidiyorsun."
+      ],
+      "burnout": [
+        "Dinlenmek tembellik değildir... bazen devam edebilmek için gereklidir.",
+        "Boş bir bardaktan dökemezsin. Önce kendine bak.",
+        "Sen dahil, neredeyse her şey birkaç dakika fişten çekilince yeniden çalışır.",
+        "Ara vermek sorun değil. Sen bir makine değilsin.",
+        "Kendine bakmak bencillik değildir. Boş bir kaptan veremezsin.",
+        "Tükenmişlik, doğanın sana sadece rutin hareketlerle devam ettiğini söylemesinin yoludur.",
+        "Rahatlama zamanı, buna vaktin olmadığı zamandır.",
+        "Değerin, üretkenliğinle ölçülmez."
+      ],
+      "relationships": [
+        "Öğreneceğin en büyük şey, sevmek ve karşılığında sevilmektir.",
+        "En canlı olduğumuz anlar, aşık olduğumuz anlardır.",
+        "Hayatının kalitesi, ilişkilerinin kalitesidir.",
+        "Bağlantı, burada olmamızın nedenidir; hayatlarımıza amaç ve anlam katar.",
+        "İnsanların her zaman tavsiyeye ihtiyacı olmaz. Bazen sadece tutunacak bir ele ihtiyaçları vardır.",
+        "Sağlıklı sınırlar duvar değildir. Onlar kapılardır.",
+        "En iyi ilişkiler, kendin olabildiğin ilişkilerdir.",
+        "Her fırtına hayatını bozmaya gelmez, bazıları yolunu açmaya gelir."
+      ],
+      "self_worth": [
+        "Olduğun gibi yeterlisin.",
+        "İçimizde olanla karşılaştırıldığında, arkamızda ve önümüzde olanlar önemsiz kalır.",
+        "Sen de, evrendeki herkes kadar, kendi sevgini ve şefkatini hak ediyorsun.",
+        "Seni sürekli başka bir şeye dönüştürmeye çalışan bir dünyada kendin olmak, en büyük başarıdır.",
+        "Sen okyanusta bir damla değilsin. Sen bir damladaki tüm okyanussun.",
+        "Kendi hikayemize sahip çıkmak ve bu süreçte kendimizi sevmek, yapacağımız en cesur şeydir.",
+        "Değerin, birinin değerini görememesiyle azalmaz.",
+        "Sevilmek ve ait olmak için mükemmel olmana gerek yok."
+      ],
+      "clarity": [
+        "Zihin her şeydir. Ne düşünürsen o olursun.",
+        "Netlik, düşünmekten değil, katılımdan gelir.",
+        "Zorluğun tam ortasında fırsat yatar.",
+        "Ne kadar net olursan, oraya o kadar hızlı varırsın.",
+        "Bazen açıkça görmek için bırakman gerekir.",
+        "Anlamak, kabullenmeye giden ilk adımdır.",
+        "Olanları kontrol edemediğinde, nasıl tepki verdiğini kontrol et.",
+        "Aradığın cevaplar, zihin meşgulken asla gelmez."
+      ],
+      "general": [
+        "Her gün yeni bir başlangıçtır. Derin bir nefes al ve yeniden başla.",
+        "Kendine karşı nazik ol. Elinden geleni yapıyorsun.",
+        "Mükemmellik değil, ilerleme.",
+        "Her gün atılan küçük adımlar büyük değişimlere yol açar.",
+        "İnandığından daha cesur, göründüğünden daha güçlü ve sandığından daha akıllısın.",
+        "Bin millik yolculuk tek bir adımla başlar.",
+        "Durmadığın sürece ne kadar yavaş gittiğin önemli değil.",
+        "Şu anki koşulların nereye gidebileceğini değil, sadece nereden başladığını belirler."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "taşıdığın şey",
+    "back": "Geri",
+    "loading": "Yükleniyor…",
+    "continue": "Devam et",
+    "toasts": {
+      "buildFailedTitle": "Yolun oluşturulamadı",
+      "buildFailedDescription": "Sana genel bir yol göstereceğiz.",
+      "gladShiftedTitle": "Bir şeylerin değişmesine sevindim.",
+      "gladShiftedDescription": "İhtiyacın olduğunda yolun burada.",
+      "savedTitle": "Panonuza kaydedildi",
+      "savedDescription": "Geri döndüğünde yolun orada olacak."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Bunu dile getirdiğin için teşekkürler.",
+      "insight": "Taşıdığın şeye isim vermek, onu hafifleten ilk şeydir.",
+      "resetTitle": "5-4-3-2-1 topraklanma",
+      "resetWhy": "Kısa, bedenden başlayan bir sıfırlama.",
+      "journalPrompt": "Şu anda en çok ne hissediliyor ve bu sana ne söylemek istiyor?",
+      "gentleNextStep": "Yarın bunun nasıl değiştiğine dair tek bir cümleyle geri dön."
+    },
+    "emptyState": {
+      "message": "Henüz bir şey seçilmedi. Önce Theralink'e neyi taşıdığını söyle.",
+      "openFocusAreas": "Odak Alanlarını Aç"
+    },
+    "theraSeedMessage": "\"{{label}}\"i en yüksek sesli olan şey olarak belirttim. Bunu konuşmak istiyorum.",
+    "acknowledge": {
+      "messages": [
+        "Bunu dile getirdiğin için teşekkürler.",
+        "Bunu adlandırmak bir şeyler gerektirdi.",
+        "Adlandırmak ilk adımdır."
+      ],
+      "oneMoment": "Bir dakika…"
+    },
+    "stepLoudest": {
+      "heading": "Şu anda hangisi en yüksek sesli hissettiriyor?",
+      "subheading": "Bugün vücudunda en canlı olanı seç.",
+      "skip": "Bu adımı atla"
+    },
+    "stepIntensityNeed": {
+      "heading": "Ne kadar ağır hissettiriyor?",
+      "subheading": "Yanlış cevap yok. Bu, sonrasını şekillendirir.",
+      "justNoticing": "Yeni fark ediyorum",
+      "cantCarryIt": "Artık taşıyamıyorum",
+      "whatWouldHelp": "Şu anda en çok ne yardımcı olur?",
+      "buildMyPath": "Yolumu oluştur",
+      "needs": {
+        "calmBody": {
+          "label": "Bedenimi sakinleştir",
+          "sub": "Önce sesi kıs."
+        },
+        "makeSense": {
+          "label": "Anlamlandır",
+          "sub": "Neler olduğunu anlamama yardım et."
+        },
+        "beHeard": {
+          "label": "Sadece duyulmak istiyorum",
+          "sub": "Bunu kafamdan çıkarmam gerekiyor."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Belirttiğin şey için özel bir şey oluşturuluyor…",
+      "resetEyebrow": "2 dakikalık sıfırlama",
+      "journalEyebrow": "Günlük istemi",
+      "circleEyebrow": "Bunun için bir alan",
+      "circleTitle": "Bu konuda buluşan bir akran çemberi var",
+      "circleBody": "Benzer şeyler yaşayan gerçek insanlar. Konuşmak zorunda değilsin.",
+      "findACircle": "Bir çember bul",
+      "theraEyebrow": "Konuş",
+      "theraTitle": "Thera ile konuş",
+      "theraBody": "Bunu bir konuşmaya taşı. Belirttiğin şeyle önceden doldurulmuş.",
+      "openThera": "Thera'yı aç",
+      "start": "Başla",
+      "write": "Yaz",
+      "unsafeNotice": "Şu anda güvende değilsen, kriz desteği için buraya dokun.",
+      "heading": "Önümüzdeki birkaç dakika için yolun",
+      "youChose": "\"{{label}}\"i seçtin. Adım adım ilerleyeceğiz — ihtiyacın olduğunda duraklat.",
+      "insight": "İçgörü",
+      "attemptCount": "Deneme {{count}}/3",
+      "triedSoFar": "Şimdiye kadar {{count}} şey denedin.",
+      "saveForLater": "Yolumu sonra için kaydet"
+    },
+    "escalation": {
+      "heavy": "Birkaç şey denedik ve hâlâ ağır. Bu, tutabileceğimden daha fazlasını hak ediyor.",
+      "reachOut": "Lütfen benim yapamayacağım bir şekilde seninle oturabilecek birine ulaş.",
+      "talkToTherapist": "Terapistinle konuş",
+      "findSupport": "Destek bul",
+      "getCrisisHelp": "Şimdi kriz yardımı al"
+    },
+    "feelCheck": {
+      "heading": "Şu anda nasıl hissediyorsun?",
+      "subheading": "Doğru cevap yok. İhtiyacın olursa devam edeceğiz.",
+      "better": "Daha iyi",
+      "same": "Aynı",
+      "worse": "Daha kötü"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Veriler senkronize edildi",
+    "dataSyncedDescription": "{{count}} check-in başarıyla senkronize edildi."
+  },
+  "focusAreasCard": {
+    "title": "Odak Alanların",
+    "edit": "Düzenle",
+    "emptyMessage": "Üzerinde ne çalıştığını henüz bilmiyoruz. Kişiselleştirilmiş öneriler almak için hedeflerini belirle.",
+    "setGoals": "Hedeflerini Belirle",
+    "weeklyCheckIns": "Haftalık check-in'ler",
+    "daysProgress": "{{count}}/7 gün",
+    "streakDays": "{{count}} günlük seri",
+    "practices": "{{count}} uygulama",
+    "modules": "{{count}} modül",
+    "upFromLastWeek": "Geçen haftaya göre arttı",
+    "trendImproving": "Ruh hali iyileşiyor",
+    "trendDeclining": "Dikkat gerekiyor",
+    "trendStable": "Ruh hali sabit",
+    "topSkillWorking": "<1>{{skillName}}</1> senin için iyi çalışıyor ({{count}} uygulama)",
+    "personalizedInsights": "Kişiselleştirilmiş içgörüler",
+    "suggestedFocus": "Önerilen odak",
+    "explore": "Keşfet",
+    "insights": {
+      "streakObservation": "{{count}} günlük check-in serisi! İvme kazanıyorsun.",
+      "streakSuggestion": "Süreklilik senin süper gücün. Kendin için böyle devam et.",
+      "skillWorksWell": "{{skillName}} senin için iyi işliyor gibi görünüyor.",
+      "moreCheckInsObservation": "Bu hafta {{count}} kez check-in yaptın. Geçen haftadan daha fazla!",
+      "engagementSuggestion": "Katılımın artıyor. Rutinine bir beceri uygulaması eklemeyi dene.",
+      "practiceMoreSuggestion": "{{skillName}} becerisini daha fazla uygulamayı düşün.",
+      "moodImprovingObservation": "Son zamanlarda ruh halin yükseliş eğiliminde.",
+      "keepJournalingSuggestion": "İşe yarayanı yapmaya devam et. Sana yardımcı olanı günlüğe yazmayı düşünebilirsin.",
+      "mightBeContributing": "{{skillName}} buna katkıda bulunuyor olabilir.",
+      "moodDippedObservation": "Son zamanlarda ruh halin düştü. Bu, fazladan öz bakım için iyi bir zaman.",
+      "tryRegulationSuggestion": "Hızlı bir düzenleme egzersizi dene ya da destek için ulaş.",
+      "hasHelpedBefore": "{{skillName}} sana daha önce yardımcı oldu.",
+      "practicedSkillsObservation": "Bu hafta {{count}} kez beceri uyguladın.",
+      "commitmentSuggestion": "Harika bir bağlılık! Beceriler tekrarla güçlenir.",
+      "mostImprovement": "En büyük gelişme {{skillName}} alanında görülüyor.",
+      "focusedOnObservation": "{{goal}} üzerine odaklanıyorsun.",
+      "smallActionsSuggestion": "Küçük günlük adımlar birikir. Bugün yapabileceğin bir şey ne olabilir?",
+      "buildingAwarenessObservation": "Düzenli check-in'lerle farkındalık geliştiriyorsun.",
+      "setGoalSuggestion": "Uygulamana daha fazla yön vermek için bir hedef belirle."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "{{day}}. Gün",
+    "intensityLow": "Düşük",
+    "intensityMedium": "Orta",
+    "intensityHigh": "Yüksek",
+    "day1": {
+      "instructions": "Şu anda seni gerçekten strese sokan en fazla 3 şeyi listele. Her birini yoğunluğuyla etiketle.",
+      "placeholder": "Seni ne strese sokuyor?",
+      "add": "Ekle"
+    },
+    "day2": {
+      "instructions": "4-7-8 nefes egzersizini uygula: 4 saniye nefes al, 7 saniye tut, 8 saniyede ver. 4 döngü tamamla.",
+      "startBreathing": "Nefes Almaya Başla",
+      "continue": "Devam Et",
+      "completedCycles": "✓ Harika, 4 döngünün tamamını tamamladın!"
+    },
+    "day3": {
+      "instructions": "Hangi olumsuz düşünce sürekli geri geliyor? Tekrar tekrar aklına gelen otomatik düşünceyi yaz.",
+      "placeholder": "örn. 'Yeterince iyi değilim' ya da 'Hiçbir şey yolunda gitmiyor'",
+      "followUp": "Bu düşünce üzerinde yarın tekrar çalışacaksın."
+    },
+    "day4": {
+      "instructions": "Dün belirlediğin olumsuz düşünceyi al ve dengeli bir alternatif oluştur.",
+      "originalThoughtLabel": "Orijinal düşünce",
+      "originalThoughtPlaceholder": "O otomatik olumsuz düşünce...",
+      "balancedAlternativeLabel": "Dengeli alternatif",
+      "balancedAlternativePlaceholder": "Buna bakmanın daha gerçekçi, dengeli bir yolu..."
+    },
+    "day5": {
+      "instructions": "Kişisel tetikleyicilerini belirle. Hangi durumlar, kişiler veya olaylar stres tepkini harekete geçiriyor?",
+      "placeholder": "Bir tetikleyici ekle...",
+      "add": "Ekle"
+    },
+    "day6": {
+      "instructions": "İç eleştirmenin ne söylediğini yaz, sonra bunu şefkatle yeniden yaz.",
+      "innerCriticLabel": "İç eleştirmen diyor ki...",
+      "innerCriticPlaceholder": "örn. 'Sen her zaman işleri berbat ediyorsun'",
+      "compassionateRewriteLabel": "Şefkatli yeniden yazım",
+      "compassionateRewritePlaceholder": "örn. 'Zor bir durumda elinden geleni yapıyorsun'"
+    },
+    "day7": {
+      "instructions": "Haftayı başardın! Neyin değiştiğini birlikte değerlendirelim.",
+      "questions": [
+        "Bu hafta seni ne şaşırttı?",
+        "Hangi egzersiz en çok yardımcı oldu?",
+        "Neye devam edeceksin?"
+      ]
+    },
+    "finalReflectionLabel": "Son değerlendirme",
+    "optionalThoughtsLabel": "Aklında bir şey var mı? (isteğe bağlı)",
+    "reflectionPlaceholder": "Hatırlamak istediğin her şeyi yaz...",
+    "saving": "Kaydediliyor...",
+    "completeSprint": "Sprinti Tamamla 🎉",
+    "completeDay": "Günü Tamamla",
+    "thoughtPrefix": "Düşünce: {{thought}}",
+    "reframedPrefix": "Orijinal: {{original}} → Yeniden çerçevelenmiş: {{reframed}}",
+    "triggersPrefix": "Tetikleyiciler: {{triggers}}",
+    "criticCompassionPrefix": "Eleştirmen: {{critic}} → Şefkat: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Bunu kaydetmek cesaret istedi. Bugün kendine nazik davran.",
+        "Hissettiğine bir isim vermek ilk adım. Buradayım.",
+        "Zor günler de bu yolculuğun bir parçası. Yine de burada oldun, bu önemli."
+      ],
+      "high_stress_checkin": [
+        "Şu anda çok şey taşıyorsun. Nefes sıfırlama egzersizini dene, yardımcı olur.",
+        "Stres kaydedildi. Tek bir yavaş nefes bile bir şeyleri değiştirebilir. Başarabilirsin.",
+        "Dürüstçe check-in yaptığın için teşekkürler. Fırsat bulduğunda dinlen."
+      ],
+      "good_checkin": [
+        "Bunu görmek çok güzel. Böyle anların tadını çıkarmaya değer.",
+        "Emek veriyorsun ve bu belli oluyor.",
+        "Güzel bir gün kaydedildi. Bunun üzerine inşa etmeye devam et."
+      ],
+      "module_completed": [
+        "Gelmeye devam ediyorsun. Bu bildiğinden çok daha önemli.",
+        "Bir modül daha tamamlandı. Fark edilmese de bu ilerleme gerçek.",
+        "Bugün güzel iş çıkardın. Bunları öğrenmek gerçekten zor. Tebrikler."
+      ],
+      "streak_3": [
+        "Arka arkaya 3 gün. Bir düzen oluşuyor.",
+        "İstikrar, en sessiz süper güçtür."
+      ],
+      "streak_7": [
+        "Tam bir hafta. Zorunda olduğun için değil, seçtiğin için.",
+        "Yedi gün. Bu gerçek bir bağlılık. Bununla gurur duy."
+      ],
+      "streak_14": [
+        "Kendin için iki hafta boyunca burada oldun. Bu bir şey ifade ediyor.",
+        "14 gün. Bu alışkanlık artık senin."
+      ],
+      "streak_30": [
+        "30 gün. Seni buraya ne getirmiş olursa olsun, kaldın. Asıl önemli olan bu.",
+        "Kendini seçtiğin bir ay. Bu sadece bir seri değil, bir yaşam değişikliği."
+      ],
+      "challenge_completed": [
+        "Meydan okuma tamamlandı. Küçük zaferler büyük değişimlere dönüşür.",
+        "Tamamlandı. Her adımda burada oldun."
+      ],
+      "first_checkin": [
+        "İlk check-in'in. Hoş geldin. Burada olmana sevindim.",
+        "İlk adım genellikle en zorudur. Sen bunu başardın."
+      ],
+      "trauma_checkin": [
+        "Şu anda güvendesin. Nefes nefes, adım adım.",
+        "Bunu dile getirmek cesaret istedi. Bugün her şeyi tek başına taşımak zorunda değilsin.",
+        "Zor şeyleri dile getirmek gerçek cesaret ister. Yanındayım.",
+        "Bu ağırlıkla bile burada oldun. Bu önemli."
+      ]
+    }
   }
 }

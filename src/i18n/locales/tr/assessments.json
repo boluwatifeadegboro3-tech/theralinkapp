@@ -38,7 +38,21 @@
     "trends": "Zaman İçindeki Eğilim",
     "improvement": "İyileşme",
     "decline": "Düşüş",
-    "noChange": "Değişiklik Yok"
+    "noChange": "Değişiklik Yok",
+    "yourScore": "Puanınız",
+    "zoneHealthy": "Sağlıklı",
+    "trendImproving": "İyileşiyor",
+    "trendNeedsAttention": "Dikkat gerektiriyor",
+    "trendStable": "Stabil",
+    "subscaleScores": "Alt Ölçek Puanları",
+    "dass21Norm": "Puanlar DASS-42 normuyla eşleşmesi için ikiye katlanır (×2 çarpanı uygulanmıştır)",
+    "subscaleDepression": "Depresyon",
+    "subscaleAnxiety": "Anksiyete",
+    "subscaleStress": "Stres",
+    "yourResponses": "Yanıtlarınız",
+    "notAvailable": "Yok",
+    "disclaimerLabel": "Sorumluluk Reddi:",
+    "disclaimerText": "Bu tarama aracı tanı koyucu bir araç değildir. Sonuçlar, uygun değerlendirme ve tedavi önerileri için kalifiye bir sağlık uzmanıyla görüşülmelidir."
   },
   "reminder": {
     "title": "Değerlendirme Hatırlatıcısı",
@@ -64,7 +78,7 @@
     "introCore10": "Geçen hafta, aşağıdakiler sizin için ne kadar doğruydu?",
     "introDefault": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz:",
     "importantQuestion": "Önemli Soru",
-    "selfHarmNotice": "Kendinize zarar verme düşünceleriniz varsa lütfen destek için birine ulaşın. 988'i (ABD) arayarak veya mesaj göndererek bir kriz danışmanıyla konuşabilir ya da yerel acil servislerinizle iletişime geçebilirsiniz.",
+    "selfHarmNotice": "Kendinize zarar verme düşünceleriniz varsa, lütfen hemen destek isteyin. Ülkenize özgü kriz kaynaklarını bulmak için aşağıya dokunun veya yerel acil durum hizmetlerinizle iletişime geçin.",
     "submitting": "Gönderiliyor...",
     "completeAssessment": "Değerlendirmeyi Tamamla",
     "saveErrorTitle": "Yanıtlarınız kaydedilemedi",
@@ -123,5 +137,177 @@
     },
     "lastScore": "Son puan:",
     "questionsCount": "{{count}} soru"
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Hasta Sağlığı Anketi-9",
+      "description": "Depresyon şiddeti için doğrulanmış bir tarama aracı"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Yaygın Anksiyete Bozukluğu-7",
+      "description": "Anksiyete şiddeti için doğrulanmış bir tarama aracı"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "DSÖ İyi Oluş Endeksi",
+      "description": "Pozitif psikolojik iyi oluşun doğrulanmış bir ölçüsü"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depresyon Anksiyete Stres Ölçekleri (21 madde)",
+      "description": "Üç doğrulanmış alt ölçek aracılığıyla depresyon, anksiyete ve stresi ölçer"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Rutin Değerlendirmede Klinik Sonuçlar (10 madde)",
+      "description": "İngiltere terapisinde yaygın olarak kullanılan, BACP ile uyumlu genel psikolojik sıkıntı ölçüsü"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Sonuç Değerlendirme Ölçeği",
+      "description": "Danışan işlevselliğinin kısa 4 maddelik görsel analog ölçüsü. her seansın başlangıcı için tasarlanmıştır"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Seans Değerlendirme Ölçeği",
+      "description": "Terapötik ittifakın kısa 4 maddelik görsel analog ölçüsü. her seansın sonu için tasarlanmıştır"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Bir şeyler yapmaya karşı az ilgi veya zevk duyma",
+      "2": "Kendini çökkün, depresif veya umutsuz hissetme",
+      "3": "Uykuya dalmada veya uykuyu sürdürmede güçlük, ya da çok fazla uyuma",
+      "4": "Yorgun hissetme veya enerjinin az olması",
+      "5": "İştahsızlık veya aşırı yeme",
+      "6": "Kendisi hakkında kötü hissetme. ya da başarısız olduğunu veya kendisini/ailesini hayal kırıklığına uğrattığını düşünme",
+      "7": "Gazete okumak veya televizyon izlemek gibi şeylere odaklanmada güçlük",
+      "8": "Diğer insanların fark edebileceği kadar yavaş hareket etme veya konuşma? Ya da tam tersi. her zamankinden çok daha fazla hareket edecek kadar huzursuz veya yerinde duramama",
+      "9": "Ölmüş olmanın daha iyi olacağı ya da kendinize bir şekilde zarar verme düşünceleri"
+    },
+    "gad7": {
+      "1": "Sinirli, endişeli veya gergin hissetme",
+      "2": "Endişelenmeyi durduramama veya kontrol edememe",
+      "3": "Farklı şeyler hakkında aşırı endişelenme",
+      "4": "Rahatlamada güçlük",
+      "5": "Yerinde duramayacak kadar huzursuz olma",
+      "6": "Kolayca sinirlenme veya öfkelenme",
+      "7": "Korkunç bir şey olacakmış gibi korku hissetme"
+    },
+    "who5": {
+      "1": "Neşeli ve keyifli hissettim",
+      "2": "Sakin ve rahat hissettim",
+      "3": "Aktif ve dinç hissettim",
+      "4": "Dinlenmiş ve tazelenmiş hissederek uyandım",
+      "5": "Günlük hayatım ilgimi çeken şeylerle doluydu"
+    },
+    "dass21": {
+      "1": "Sakinleşmeyi zor buldum",
+      "2": "Ağzımın kuruduğunun farkına vardım",
+      "3": "Hiçbir olumlu duygu hissedemedim",
+      "4": "Nefes darlığı yaşadım (örn. aşırı hızlı nefes alma, fiziksel çaba olmadan nefes darlığı)",
+      "5": "Bir şeyler yapmak için harekete geçmeyi zor buldum",
+      "6": "Durumlara aşırı tepki verme eğilimindeydim",
+      "7": "Titreme yaşadım (örn. ellerde)",
+      "8": "Çok fazla sinirli enerji kullandığımı hissettim",
+      "9": "Panik yapıp kendimi mahcup edebileceğim durumlar hakkında endişeliydim",
+      "10": "Dört gözle bekleyecek hiçbir şeyim olmadığını hissettim",
+      "11": "Kendimi tedirgin hissettim",
+      "12": "Rahatlamayı zor buldum",
+      "13": "Kendimi kederli ve hüzünlü hissettim",
+      "14": "Yaptığım işe devam etmemi engelleyen her şeye karşı tahammülsüzdüm",
+      "15": "Paniğe yakın hissettim",
+      "16": "Hiçbir şey için heveslenemedim",
+      "17": "Bir insan olarak pek değerli olmadığımı hissettim",
+      "18": "Oldukça alıngan olduğumu hissettim",
+      "19": "Fiziksel çaba olmadan kalbimin atışlarının farkına vardım (örn. kalp atış hızının artması, çarpıntı hissi)",
+      "20": "İyi bir neden olmadan korktum",
+      "21": "Hayatın anlamsız olduğunu hissettim"
+    },
+    "core10": {
+      "1": "Kendim hakkında iyi hissettim",
+      "2": "Üzücü duyguları durduramadığımı hissettim",
+      "3": "Fiziksel ağrı ve sızılardan rahatsız oldum",
+      "4": "Korkmuş veya dehşet dolu hissettim",
+      "5": "İşler ters gittiğinde başa çıkabildiğimi hissettim",
+      "6": "İstenmeyen düşünce, duygu veya anılardan rahatsız oldum",
+      "7": "Kimse tarafından istenmediğimi hissettim",
+      "8": "Kendime zarar verme düşüncelerim oldu",
+      "9": "Çığlık atmak veya ağlamak istercesine hissettim",
+      "10": "Her şeyin umutsuz olduğunu hissettim"
+    },
+    "ors": {
+      "1": "Bireysel olarak. Kişisel iyi oluş",
+      "2": "Kişilerarası olarak. Yakın ilişkilerin ne kadar iyi gittiği",
+      "3": "Sosyal olarak. İş, okul, arkadaşlıklardan memnuniyet",
+      "4": "Genel olarak. Genel iyi oluş hissi"
+    },
+    "srs": {
+      "1": "İlişki. Duyulduğumu, anlaşıldığımı ve saygı gördüğümü hissettim",
+      "2": "Hedefler ve konular. İstediğim şeyler üzerinde çalıştık ve konuştuk",
+      "3": "Yaklaşım veya yöntem. Terapistin yaklaşımı bana iyi uyuyor",
+      "4": "Genel olarak. Genel olarak, bugünkü seans benim için doğruydu"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Hiçbir zaman",
+      "someOfTime": "Zamanın bir kısmında",
+      "lessThanHalf": "Zamanın yarısından azında",
+      "moreThanHalf": "Zamanın yarısından fazlasında",
+      "mostOfTime": "Zamanın çoğunda",
+      "allOfTime": "Her zaman"
+    },
+    "dass21": {
+      "didNotApply": "Bana hiç uygulanmadı",
+      "someDegree": "Bana bir dereceye kadar, ya da bazen uygulandı",
+      "considerableDegree": "Bana önemli ölçüde, ya da zamanın büyük bir kısmında uygulandı",
+      "veryMuch": "Bana çok fazla, ya da zamanın çoğunda uygulandı"
+    },
+    "core10": {
+      "notAtAll": "Hiç",
+      "onlyOccasionally": "Sadece ara sıra",
+      "sometimes": "Bazen",
+      "often": "Sık sık",
+      "mostOrAll": "Çoğu zaman veya her zaman"
+    },
+    "vasMin": "Hiç",
+    "vasMax": "Çok fazla"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "İyi",
+      "mild": "Orta",
+      "moderate": "Düşük",
+      "moderately_severe": "Düşük",
+      "severe": "Çok düşük"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Değerlendirme tamamlandı",
+    "assessmentCompletedDescription": "{{name}} puanınız {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "İyi oluşunuz iyi! Olumlu alışkanlıklarınızı ve öz bakım pratiklerinizi sürdürün.",
+    "who5ModerateA": "Size neşe ve tatmin getiren daha fazla aktivite eklemeyi düşünün.",
+    "who5ModerateB": "Uyku kalitesine odaklanın ve sosyal bağlantılarınızı sürdürün.",
+    "who5LowA": "Düşük iyi oluş tespit edildi. PHQ-9 depresyon taramasını yapmayı düşünün.",
+    "who5LowB": "Bir ruh sağlığı uzmanıyla konuşmak faydalı olabilir.",
+    "dass21DepressionElevated": "Depresyon alt ölçeği {{severity}} düzeyinde. Bunu terapistiniz veya bir uzmanla konuşmayı düşünün.",
+    "dass21AnxietyElevated": "Anksiyete alt ölçeği {{severity}} düzeyinde. Nefes ve topraklama araçları semptomları yönetmeye yardımcı olabilir.",
+    "dass21StressElevated": "Stres alt ölçeği {{severity}} düzeyinde. Enerji denetimi ve sınır belirleme araçlarını deneyin.",
+    "dass21AllNormal": "Üç alt ölçek de normal aralıkta. Zaman içinde izlemeye devam edin.",
+    "core10Healthy": "Sıkıntınız sağlıklı aralıkta. Öz bakımınızı ve mevcut desteğinizi sürdürün.",
+    "core10Moderate": "Orta düzeyde sıkıntı tespit edildi. Terapötik araçlar ve düzenli kontroller yardımcı olabilir.",
+    "core10SevereA": "Puanınız önemli düzeyde sıkıntıyı işaret ediyor. Bir terapistle konuşmanızı şiddetle öneririz.",
+    "crisisLineNotice": "Kendinize zarar verme düşünceleriniz varsa, lütfen hemen bir kriz hattıyla iletişime geçin.",
+    "phqGadMinimal": "Semptomlarınız minimal düzeyde. Mevcut öz bakım pratiklerinizi sürdürün.",
+    "phqGadMildA": "Günlük farkındalık veya rahatlama tekniklerini uygulamayı düşünün.",
+    "phqGadMildB": "Düzenli egzersiz ve uyku hijyeni semptomları yönetmeye yardımcı olabilir.",
+    "phqGadModerateA": "Bir ruh sağlığı uzmanıyla konuşmayı düşünün.",
+    "phqGadModerateB": "Terapötik programlara ve akran destek çevrelerine devam edin.",
+    "phqGadSevereA": "Bir ruh sağlığı uzmanına danışmanızı şiddetle öneririz."
   }
 }

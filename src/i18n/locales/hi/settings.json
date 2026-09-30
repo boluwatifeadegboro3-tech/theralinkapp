@@ -14,7 +14,9 @@
       "checkIns": "चेक-इन",
       "modules": "मॉड्यूल",
       "circles": "मंडलियां"
-    }
+    },
+    "nicknameLabel": "उपयोगकर्ता नाम (वैकल्पिक)",
+    "unknownDate": "अज्ञात"
   },
   "subscription": {
     "title": "सदस्यता",
@@ -27,7 +29,12 @@
   "location": {
     "title": "स्थान और समय क्षेत्र",
     "country": "देश",
-    "timezone": "समय क्षेत्र"
+    "timezone": "समय क्षेत्र",
+    "cardTitle": "स्थान",
+    "cardDescription": "संबंधित संकट संसाधन और सत्र समय दिखाने के लिए उपयोग किया जाता है।",
+    "countryPlaceholder": "अपना देश चुनें",
+    "timezonePlaceholder": "अपना समय क्षेत्र चुनें",
+    "timezoneHint": "पीयर सर्कल सत्र समय आपके समय क्षेत्र में दिखाए जाएंगे।"
   },
   "notifications": {
     "title": "सूचनाएं",
@@ -127,7 +134,8 @@
         "label": "जरूरत पड़ने पर कड़वी सच्चाई भी ठीक है",
         "hint": "जब किसी पैटर्न को स्पष्ट रूप से बताना सांत्वना से ज़्यादा मददगार हो, तो Thera सीधी, यहां तक कि कठोर भी हो सकती है। सुरक्षा से जुड़ी किसी भी बातचीत में कभी नहीं।"
       }
-    }
+    },
+    "saveFailedTitle": "सहेजना विफल"
   },
   "aiConsentSettings": {
     "intro": "आप चुनते हैं कि Theralink का AI क्या कर सकता है। ये सेटिंग्स हमारे सर्वर पर लागू होती हैं, न कि केवल ऐप में। आपकी सामग्री का उपयोग कभी भी AI मॉडल को प्रशिक्षित करने के लिए नहीं किया जाता।",
@@ -480,5 +488,54 @@
     },
     "turnOff": "बंद करें",
     "verifyAndEnable": "सत्यापित करें और सक्षम करें"
+  },
+  "securitySettings": {
+    "title": "सुरक्षा",
+    "description": "अपने खाते की सुरक्षा सेटिंग्स प्रबंधित करें।",
+    "otherDevices": "अन्य डिवाइस",
+    "otherDevicesDescription": "इसके अलावा हर जगह से साइन आउट करें",
+    "signingOut": "साइन आउट हो रहा है…",
+    "signOutOthers": "अन्य को साइन आउट करें",
+    "password": "पासवर्ड",
+    "passwordDescription": "अपने खाते का पासवर्ड बदलें",
+    "change": "बदलें",
+    "changePasswordTitle": "पासवर्ड बदलें",
+    "changePasswordDescription": "अपने खाते के लिए एक नया पासवर्ड दर्ज करें।",
+    "newPassword": "नया पासवर्ड",
+    "newPasswordPlaceholder": "नया पासवर्ड दर्ज करें",
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "confirmPasswordPlaceholder": "नए पासवर्ड की पुष्टि करें",
+    "cancel": "रद्द करें",
+    "updating": "अपडेट हो रहा है...",
+    "updatePassword": "पासवर्ड अपडेट करें",
+    "error": "त्रुटि",
+    "toastSignedOutOthersTitle": "अन्य डिवाइस साइन आउट हो गए",
+    "toastSignedOutOthersDescription": "अन्य सभी सत्र समाप्त कर दिए गए हैं। यह डिवाइस साइन इन रहता है।",
+    "toastSignOutFailedDescription": "अन्य डिवाइस साइन आउट नहीं हो सके। कृपया पुनः प्रयास करें।",
+    "toastPasswordTooShortTitle": "पासवर्ड बहुत छोटा है",
+    "toastPasswordTooShortDescription": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+    "toastPasswordsDontMatchTitle": "पासवर्ड मेल नहीं खाते",
+    "toastPasswordsDontMatchDescription": "कृपया सुनिश्चित करें कि दोनों पासवर्ड मेल खाते हैं।",
+    "toastPasswordUpdatedTitle": "पासवर्ड अपडेट हुआ",
+    "toastPasswordUpdatedDescription": "आपका पासवर्ड सफलतापूर्वक बदल दिया गया है।",
+    "toastUpdateFailedDescription": "पासवर्ड अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "थीम",
+    "themeCardDescription": "प्रकाश, गहरा, या अपने डिवाइस की सेटिंग के अनुसार।",
+    "themeLight": "प्रकाश",
+    "themeDark": "गहरा",
+    "themeSystem": "सिस्टम",
+    "voiceCardTitle": "आवाज़",
+    "voiceCardDescription": "जोर से पढ़ी जाने वाली सामग्री के लिए एक आवाज़ चुनें।",
+    "voiceSamplePhrase": "यह मेरी आवाज़ का एक नमूना है। मैं आपकी वेलनेस यात्रा में आपका मार्गदर्शन करने के लिए यहाँ हूँ।",
+    "voiceLaura": "लॉरा",
+    "voiceLauraDescription": "गर्मजोशी भरी, शांत महिला आवाज़",
+    "voiceBrian": "ब्रायन",
+    "voiceBrianDescription": "कोमल पुरुष आवाज़",
+    "loading": "लोड हो रहा है...",
+    "stop": "रोकें",
+    "preview": "पूर्वावलोकन",
+    "voiceDisclaimer": "AI आवाज़ें ElevenLabs द्वारा संचालित हैं। उपलब्ध न होने पर ब्राउज़र की आवाज़ का उपयोग किया जाएगा।"
   }
 }

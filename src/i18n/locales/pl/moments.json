@@ -498,7 +498,15 @@
     "okayStartThere": "Dobrze, zacznę od tego",
     "somethingElseWrite": "Coś innego zamiast tego. napisz o tym",
     "backToList": "Powrót do listy",
-    "parkedBody": "Nie musisz dziś wieczorem do tego wracać."
+    "parkedBody": "Nie musisz dziś wieczorem do tego wracać.",
+    "pageMeta": {
+      "title": "Odłóż na chwilę kilka rzeczy. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Poświęć pięć minut na pierwszą małą część „{{pick}}”. Nic więcej na dziś.",
+      "stepDefault": "Wypij szklankę wody, a potem zrób tę jedną rzecz, która już jest przed tobą.",
+      "why": "Na razie wystarczy zacząć od małego."
+    }
   },
   "spiralling": {
     "heading": "Spowolnijmy to razem",

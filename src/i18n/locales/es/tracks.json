@@ -402,5 +402,18 @@
         "Ritmo personalizado"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Vamos a estabilizarnos antes de seguir adelante.",
+    "slowMessage": "Estamos yendo más despacio. Está bien.",
+    "lowDaysCount": "Los días bajos cuentan. Esto es suficiente por hoy."
+  },
+  "trackDetailView": {
+    "backToTracks": "Volver a Rutas",
+    "importantSafetyNoteTitle": "Nota de Seguridad Importante",
+    "crisisNoteBody": "Si estás en crisis o pensando en hacerte daño, usa la página de <1>Obtener Ayuda Ahora</1> para recibir apoyo inmediato.",
+    "importantNoteTitle": "Nota Importante",
+    "addictionNoteBody": "Esta ruta apoya la autoayuda junto con la recuperación, no como reemplazo del tratamiento profesional. Algunas adicciones requieren supervisión médica para una retirada segura. Si necesitas apoyo especializado, busca ayuda de un profesional cualificado o visita la página de <1>Obtener Ayuda</1>.",
+    "timeAnchorSuffix": "ancla de {{anchor}}"
   }
 }

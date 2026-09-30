@@ -12,14 +12,29 @@
     "conversations": "Conversazioni",
     "noConversations": "Nessuna conversazione ancora",
     "startChat": "Inizia una conversazione",
-    "welcomeTitle": "Come posso aiutarti oggi?"
+    "welcomeTitle": "Come posso aiutarti oggi?",
+    "defaultGreeting": "Ciao. Cosa hai in mente?"
   },
   "messages": {
     "welcome": "Ciao! Sono Thera e sono qui per te. Come ti senti oggi?",
     "error": "Spiacente, qualcosa è andato storto. Riprova.",
     "limit": "Hai raggiunto il tuo limite di messaggi giornaliero.",
     "limitReached": "Limite giornaliero raggiunto",
-    "upgradePrompt": "Passa a Premium per conversazioni illimitate con me."
+    "upgradePrompt": "Passa a Premium per conversazioni illimitate con me.",
+    "loadError": "Errore nel caricamento della conversazione",
+    "tryAgain": "Riprova",
+    "signInRequired": "Accedi per chattare con Thera",
+    "signInRequiredDesc": "Le tue conversazioni sono private e legate al tuo account.",
+    "rateLimited": "Troppe richieste. Attendi un momento e riprova.",
+    "paymentRequired": "Servizio temporaneamente non disponibile. Riprova più tardi.",
+    "serviceUnavailable": "Thera non è temporaneamente disponibile. Riprova tra un momento.",
+    "connectionFailed": "Connessione non riuscita",
+    "emptyResponse": "Thera ci sta mettendo un momento. Prova a inviarlo di nuovo.",
+    "timeoutTitle": "Thera ci sta mettendo un momento",
+    "timeoutDesc": "Ancora nessuna risposta. Riprova.",
+    "retryHint": "Quel messaggio non è stato inviato. Riprova.",
+    "connectionIssue": "Problema di connessione",
+    "deleteError": "Errore nell'eliminazione della conversazione"
   },
   "suggestions": {
     "title": "Argomenti suggeriti",
@@ -76,7 +91,24 @@
     "sourceLine": "Fonte: {{source}} · Ultima verifica {{lastVerified}} · Prossima revisione {{nextReview}}",
     "verifiedElsewhere": "Le linee di assistenza verificate per {{country}} sono elencate nella nostra directory dei partner.",
     "contactLocalEmergency": "Contatta il numero di emergenza locale se potresti essere in pericolo immediato, oppure apri la directory qui sotto per le linee di assistenza in {{country}}.",
-    "openDirectory": "Apri {{name}} (esce da Theralink)"
+    "openDirectory": "Apri {{name}} (esce da Theralink)",
+    "directoryDescription": "Un elenco gratuito di linee di ascolto verificate in oltre 130 paesi.",
+    "emergencyLabel": "Servizi di emergenza",
+    "hours24_7": "24 ore su 24, ogni giorno",
+    "lines": {
+      "lifeline988": {
+        "description": "Supporto gratuito e confidenziale per le persone in difficoltà."
+      },
+      "samaritans": {
+        "description": "Qualcuno con cui parlare, qualunque cosa tu stia affrontando."
+      },
+      "shout": {
+        "description": "Supporto via messaggio, se parlare ad alta voce sembra troppo."
+      },
+      "nhs111": {
+        "description": "Aiuto medico e per la salute mentale urgente, ma non a rischio di vita."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Hai bisogno di aiuto urgente?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "contatta il team di Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Ho notato che hai aggiornato ciò che stai portando. Dimmi di più su cosa sta succedendo.",
+      "chips": [
+        "Da dove comincio?",
+        "Qualcosa è cambiato",
+        "Resta con me"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Hai aperto il focus di oggi. Cosa senti più vivo in questo momento?",
+      "chips": [
+        "Parliamone",
+        "Mi sento bloccato",
+        "Aiutami a iniziare"
+      ]
+    },
+    "rightNow": {
+      "content": "Sei arrivato qui da Adesso. Cosa sta succedendo nel tuo corpo o nella tua mente in questo momento?",
+      "chips": [
+        "Ho bisogno di calmarmi",
+        "Mi sento sopraffatto",
+        "Rallentiamo"
+      ]
+    },
+    "laterToday": {
+      "content": "Hai aperto Più tardi oggi. Come vuoi che si senta il resto della giornata?",
+      "chips": [
+        "Ho bisogno di un piano",
+        "Sono ansioso per dopo",
+        "Aiutami a gestire il ritmo"
+      ]
+    },
+    "tonight": {
+      "content": "Hai aperto il passo di stasera. Cosa è sembrato più pesante oggi?",
+      "chips": [
+        "Aiutami a rilassarmi",
+        "Non riesco a dormire",
+        "Rifletti con me"
+      ]
+    },
+    "reflection": {
+      "content": "Ti stai dirigendo verso la riflessione. Cosa aiuterebbe di più, analizzare qualcosa o semplicemente essere ascoltato?",
+      "chips": [
+        "Ascoltami e basta",
+        "Aiutami ad analizzarlo",
+        "Dai un nome a quello che provo"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Vieni da uno spunto per il diario. Vuoi parlare di cosa ti sta venendo in mente prima di scrivere?",
+      "chips": [
+        "Parliamone",
+        "Aiutami a trovare le parole",
+        "Salta e scrivi"
+      ]
+    },
+    "notification": {
+      "content": "Sei arrivato qui da una notifica. Cosa ti ha fatto entrare?",
+      "chips": [
+        "Una sensazione",
+        "È successo qualcosa",
+        "Sto solo dando un'occhiata"
+      ]
+    },
+    "moodInsight": {
+      "content": "Hai aperto questo da un insight sull'umore. È cambiato qualcosa dal tuo ultimo check-in?",
+      "chips": [
+        "Sì, molto",
+        "Un po'",
+        "Non proprio"
+      ]
+    },
+    "moment": {
+      "content": "Sei appena arrivato da: “{{label}}”. Vuoi restare con questa sensazione, o esplorare cosa c’è sotto?",
+      "chips": [
+        "Resta con questo",
+        "Cosa c'è sotto?",
+        "Aiutami a radicarmi"
+      ]
+    },
+    "focusComplete": {
+      "content": "Hai portato avanti il piano di oggi. Come ti senti davvero ora che è finito?",
+      "chips": [
+        "Più leggero",
+        "Ancora pesante",
+        "Da qualche parte nel mezzo"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Sono qui con te. Ho già quello che hai condiviso su {{topic}}, quindi non serve rispiegarlo. Dì tanto o poco quanto vuoi — ti ascolto.",
+    "noTopic": "Sono qui con te. Ho già quello che hai condiviso, quindi non serve rispiegarlo. Dì tanto o poco quanto vuoi — ti ascolto.",
+    "chips": [
+      "C'è dell'altro dietro a questo",
+      "Ho solo bisogno di sfogarmi",
+      "Resta con me un momento"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Errore di input vocale",
+    "voiceErrors": {
+      "notAllowed": "Accesso al microfono negato. Abilitalo nelle impostazioni del browser.",
+      "noSpeech": "Nessun parlato rilevato. Riprova.",
+      "audioCapture": "Nessun microfono trovato. Controlla il tuo dispositivo.",
+      "network": "Errore di rete. Controlla la tua connessione.",
+      "default": "Input vocale non riuscito. Riprova."
+    },
+    "transcribing": "Trascrizione in corso...",
+    "listeningSpeakNow": "In ascolto... parla ora",
+    "aiDisclaimer": "Theralink può commettere errori. Non sostituisce un'assistenza professionale."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Solo per te",
+    "history": {
+      "subtitle": "Qui per te, sempre."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Parlane. Ti ascolto.",
+      "adjustTone": "Regola tono e pronomi"
+    },
+    "crisisDialog": {
+      "title": "La tua sicurezza viene prima di tutto",
+      "description": "Sembra che tu stia attraversando qualcosa di serio. Thera non è attrezzata per il supporto in situazioni di crisi. ti preghiamo di rivolgerti subito a un aiuto professionale.",
+      "resourcesLabel": "Risorse per le crisi:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratuito, 24/7)",
+      "shout": "📱 Shout: invia HELLO al numero 85258",
+      "international": "🌍 Internazionale: visita /get-help",
+      "viewAllResources": "Vedi Tutte le Risorse per le Crisi",
+      "continueAnyway": "Continua comunque a chattare con Thera"
+    },
+    "startNewChatAriaLabel": "Avvia nuova chat",
+    "openHistoryAriaLabel": "Apri cronologia conversazioni"
   }
 }

@@ -594,7 +594,8 @@
       "saveFailedTitle": "Không thể lưu",
       "saveFailedDesc": "Vui lòng thử lại.",
       "continueFailedTitle": "Không thể tiếp tục",
-      "continueFailedDesc": "Câu trả lời của bạn vẫn còn ở đây. Vui lòng thử lại."
+      "continueFailedDesc": "Câu trả lời của bạn vẫn còn ở đây. Vui lòng thử lại.",
+      "savedToHistory": "Đã lưu vào lịch sử của bạn"
     },
     "step1": {
       "placeholder": "Viết nhiều hoặc ít tùy ý bạn."
@@ -649,7 +650,8 @@
         "Ổn",
         "Tốt",
         "Rất tốt"
-      ]
+      ],
+      "needOverall": "Chọn tình trạng của bạn để tiếp tục."
     },
     "adaptiveFollowUp": {
       "thinking": "Đang suy nghĩ cùng bạn…",
@@ -716,7 +718,23 @@
       "talkToTheraAboutThis": "Nói chuyện với Thera về điều này",
       "viewMyWellbeing": "Đây là điểm khởi đầu của bạn → Xem sức khỏe tinh thần của tôi",
       "doneForTodayButton": "Xong cho hôm nay",
-      "exitWithoutActionButton": "Bỏ qua lúc này"
+      "exitWithoutActionButton": "Bỏ qua lúc này",
+      "whatIHeard": "Điều mình đã nghe",
+      "chosenForWhatYouShared": "Được chọn dựa trên những gì bạn đã chia sẻ",
+      "forConcern": "Dành cho {{concern}}",
+      "whyThisFits": "Tại sao điều này phù hợp: nó hỗ trợ phần liên quan đến {{concern}}.",
+      "talkWithTherapist": "Nói chuyện với nhà trị liệu",
+      "when": {
+        "rightNow": "Ngay bây giờ",
+        "today": "Hôm nay",
+        "tonight": "Tối nay",
+        "whenReady": "Khi bạn sẵn sàng"
+      },
+      "differentThemeFallback": "Một vài điều khác để thử",
+      "whatNext": "Bạn muốn làm gì tiếp theo?",
+      "continueWithFocus": "Tiếp tục với trọng tâm của tôi",
+      "getOtherRecommendation": "Nhận đề xuất khác",
+      "comeBackTomorrow": "Quay lại vào ngày mai"
     },
     "noticedLabels": {
       "overall": "Nhìn chung",
@@ -781,6 +799,92 @@
       "chooseOne": "Chọn một",
       "noneOfThese": "Không phải điều nào trong số này",
       "twoQuickOnesLeft": "Còn hai câu nhanh nữa, sau đó tôi sẽ gợi ý điều có thể giúp ích ngay bây giờ."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Một khoảnh khắc cho bạn",
+        "settleBody": "Ổn định cơ thể trước",
+        "stepOutOfLoop": "Thoát khỏi vòng lặp",
+        "letHeatMove": "Để cơn nóng giận lắng xuống",
+        "holdingWeight": "Ôm lấy gánh nặng một cách nhẹ nhàng",
+        "comeBackHere": "Quay trở lại đây",
+        "softerPace": "Một nhịp độ nhẹ nhàng hơn hôm nay",
+        "restoringCapacity": "Khôi phục lại một chút năng lượng",
+        "holdingOnToWorking": "Giữ lấy những gì đang hiệu quả"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Hai phút thở chậm",
+          "detail": "Cơ thể bạn đang giữ căng thẳng. Một sự đặt lại ngắn có thể làm dịu giờ tiếp theo.",
+          "cta": "Bắt đầu thở"
+        },
+        "spiral_tool": {
+          "title": "Thoát khỏi vòng xoáy",
+          "detail": "Gọi tên vòng lặp, sau đó thực hiện một hành động nhỏ để phá vỡ nó.",
+          "cta": "Mở công cụ"
+        },
+        "cold_reset": {
+          "title": "Một sự đặt lại lạnh",
+          "detail": "30 giây nước lạnh có thể làm dịu bớt trước khi bạn hành động.",
+          "cta": "Thử đặt lại bằng nước lạnh"
+        },
+        "grief_moment": {
+          "title": "Một khoảnh khắc đau buồn",
+          "detail": "Một nghi thức yên tĩnh cho những gì bạn đang mang. không cần phải sửa chữa gì cả.",
+          "cta": "Mở khoảnh khắc đau buồn"
+        },
+        "far_away": {
+          "title": "Quay trở lại đây",
+          "detail": "Một chuỗi neo giữ ngắn để đưa bạn trở lại căn phòng.",
+          "cta": "Mở bài neo giữ"
+        },
+        "ground_now": {
+          "title": "Một khoảnh khắc neo giữ",
+          "detail": "Ba hơi thở chậm và một điểm neo cảm giác nhẹ nhàng để làm dịu gánh nặng.",
+          "detailPrefersCalm": "Bạn đã nói điều gì đó giúp bạn bình tĩnh sẽ hữu ích — vài hơi thở chậm là một khởi đầu tốt.",
+          "detailNotManageable": "Điều này đã khó kiểm soát — một khoảnh khắc neo giữ ngắn là nơi để bắt đầu.",
+          "cta": "Neo giữ trong một phút"
+        },
+        "journal_heavy": {
+          "title": "Viết ra điều nặng nề nhất",
+          "detail": "Đặt nó vào lời văn. Chỉ vài dòng cũng có thể giảm bớt áp lực.",
+          "titlePrefersThinking": "Suy nghĩ qua việc viết",
+          "detailPrefersThinking": "Bạn đã nói muốn được giúp suy nghĩ thấu đáo — viết ra có thể gỡ rối nó.",
+          "cta": "Mở nhật ký"
+        },
+        "evening_ritual": {
+          "title": "Một nghi thức buổi tối ngắn",
+          "detail": "Khép lại ngày một cách nhẹ nhàng để ngày mai có nơi để hạ cánh.",
+          "titlePrefersRest": "Cho phép bản thân nghỉ ngơi",
+          "detailPrefersRest": "Nghỉ ngơi cũng được tính là làm điều gì đó về việc này — một sự khép lại nhẹ nhàng cho ngày hôm nay.",
+          "cta": "Mở nghi thức buổi tối"
+        },
+        "capture_win": {
+          "title": "Ghi lại điều đang hiệu quả",
+          "detail": "Ghi chú điều gì đã giúp ích hôm nay để bạn có thể quay lại vào những ngày khó khăn hơn.",
+          "cta": "Viết một ghi chú ngắn"
+        },
+        "talk_to_thera": {
+          "title": "Nói chuyện với Thera về điều này",
+          "detail": "Mình đã có tất cả những gì bạn vừa chia sẻ. Chúng ta có thể tiếp tục từ đây.",
+          "cta": "Mở Thera"
+        },
+        "ground_fallback": {
+          "title": "Một phút để ổn định lại",
+          "detail": "Một khoảnh khắc neo giữ ngắn là một điểm khởi đầu tốt.",
+          "cta": "Neo giữ trong một phút"
+        },
+        "journal_fallback": {
+          "title": "Một ghi chú nhật ký ngắn",
+          "detail": "Viết ra vài từ về điều đang ở trong tâm trí bạn.",
+          "cta": "Mở nhật ký"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Một chút…",
+      "placeholder": "Nói bao nhiêu tùy bạn…",
+      "finish": "Vậy là đủ cho bây giờ"
     }
   },
   "progress": {
@@ -1469,7 +1573,8 @@
     "savedFromTool": "Được lưu từ một công cụ Theralink",
     "momentYouChose": "Một khoảnh khắc bạn chọn giữ lại",
     "reflectionDefaultTitle": "Suy ngẫm",
-    "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này."
+    "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này.",
+    "conversationAriaLabel": "Cuộc trò chuyện check-in"
   },
   "reflectionsPage": {
     "writeReflection": "Viết suy ngẫm",
@@ -1550,7 +1655,113 @@
     "nothingNewTitle": "Không có gì mới để báo cáo",
     "nothingNewDescription": "Không có gì nổi bật lần này, và đó là một kết quả tốt. Chúng tôi thà không nói gì còn hơn là bịa ra điều gì đó.",
     "earlyDays": "Những ngày đầu — đây là những mô tả đơn giản hơn là khuôn mẫu. Khuôn mẫu bắt đầu xuất hiện sau khoảng bảy lượt điểm danh.",
-    "seeChanges": "Xem cách bạn đang thay đổi theo thời gian"
+    "seeChanges": "Xem cách bạn đang thay đổi theo thời gian",
+    "confidence": {
+      "early": "Mẫu hình ban đầu",
+      "emerging": "Mẫu hình đang hình thành",
+      "consistent": "Mẫu hình nhất quán",
+      "description": "Mô tả"
+    },
+    "weekdays": {
+      "0": "Chủ nhật",
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Mức nền của bạn",
+        "blurb": "Nơi mọi thứ thường ở mức nào đối với bạn."
+      },
+      "change": {
+        "label": "Những gì đã thay đổi",
+        "blurb": "Sự thay đổi đủ lớn để đáng chú ý."
+      },
+      "pattern": {
+        "label": "Mẫu hình",
+        "blurb": "Những điều có xu hướng xuất hiện cùng nhau."
+      },
+      "context": {
+        "label": "Điều thường xuất hiện",
+        "blurb": "Các chủ đề xuyên suốt các lần check-in của bạn."
+      },
+      "helps": {
+        "label": "Điều gì hữu ích",
+        "blurb": "Học được từ những gì bạn đã chia sẻ với chúng tôi sau đó."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Tâm trạng thường ngày của bạn",
+        "body": "Qua các lần check-in, tâm trạng của bạn thường ở khoảng {{value}} trên 10.",
+        "evidence": "Trung bình của {{count}} lần đánh giá tâm trạng mà bạn đã ghi lại."
+      },
+      "baselineStress": {
+        "title": "Mức căng thẳng thường ngày của bạn",
+        "body": "Căng thẳng của bạn thường ở khoảng {{value}} trên 10.",
+        "evidence": "Trung bình của {{count}} lần đánh giá căng thẳng mà bạn đã ghi lại."
+      },
+      "baselineSleep": {
+        "title": "Giấc ngủ thường ngày của bạn",
+        "body": "Bạn thường đánh giá giấc ngủ của mình khoảng {{value}} trên 5.",
+        "evidence": "Trung bình của {{count}} câu trả lời về giấc ngủ mà bạn đã ghi lại."
+      },
+      "change": {
+        "evidence": "So sánh {{recentCount}} lần check-in gần nhất của bạn với {{earlierCount}} lần trước đó.",
+        "mood": {
+          "title": "Tâm trạng đã thay đổi",
+          "better": "Tâm trạng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Tâm trạng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "stress": {
+          "title": "Căng thẳng đã thay đổi",
+          "better": "Căng thẳng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Căng thẳng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "sleep": {
+          "title": "Giấc ngủ đã thay đổi",
+          "better": "Giấc ngủ của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Giấc ngủ của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "energy": {
+          "title": "Năng lượng đã thay đổi",
+          "better": "Năng lượng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Năng lượng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} thường có xu hướng nặng nề hơn",
+        "weekdayBody": "Căng thẳng của bạn thường cao hơn vào {{day}} (khoảng {{value}}) so với một ngày bình thường (khoảng {{base}}).",
+        "weekdayEvidence": "Dựa trên {{count}} lần check-in vào {{day}} so với mức trung bình chung của bạn.",
+        "sleepMoodTitle": "Giấc ngủ tốt hơn xuất hiện cùng những ngày tốt hơn",
+        "sleepMoodBody": "Vào những ngày bạn đánh giá giấc ngủ cao hơn, tâm trạng của bạn cũng có xu hướng cao hơn.",
+        "sleepMoodEvidence": "Dựa trên {{count}} lần check-in mà bạn đã ghi lại cả giấc ngủ và tâm trạng.",
+        "stressEnergyTitle": "Căng thẳng cao hơn xuất hiện cùng năng lượng thấp hơn",
+        "stressEnergyBody": "Khi căng thẳng của bạn cao hơn, năng lượng của bạn có xu hướng thấp hơn trong cùng ngày.",
+        "stressEnergyEvidence": "Dựa trên {{count}} lần check-in mà bạn đã ghi lại cả căng thẳng và năng lượng."
+      },
+      "context": {
+        "feelingsTitle": "Điều xuất hiện thường xuyên nhất",
+        "feelingsBodySingle": "Đây là điều xuất hiện nhiều nhất trong các lần check-in của bạn: {{list}}.",
+        "feelingsBodyMultiple": "Đây là những điều xuất hiện nhiều nhất trong các lần check-in của bạn: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} trong {{count}} trên {{total}} lần check-in",
+        "askTitle": "Điều bạn thường yêu cầu nhất",
+        "askBody": "Khi check-in, bạn thường nói rằng điều sẽ giúp ích là: {{answer}}.",
+        "askEvidence": "Bạn đã chọn điều này trong {{count}} lần check-in của mình."
+      },
+      "helps": {
+        "feedbackTitle": "Các bước được đề xuất hiệu quả như thế nào",
+        "feedbackBodyPositive": "Bạn đã nói rằng một bước được đề xuất đã giúp ích {{helpful}} trong số {{answered}} lần bạn cho chúng tôi biết.",
+        "feedbackBodyMixed": "Các bước được đề xuất đã giúp ích {{helpful}} trong số {{answered}} lần bạn cho chúng tôi biết — đáng để thử các bước khác.",
+        "feedbackEvidence": "Dựa trên câu trả lời của bạn cho câu hỏi \"bây giờ bạn cảm thấy thế nào?\" sau một lần check-in.",
+        "categoryTitle": "Loại bước mà bạn thực sự hoàn thành",
+        "categoryBody": "Bạn có xu hướng hoàn thành nhiều nhất các bước thuộc {{category}}.",
+        "categoryEvidence": "Bạn đã hoàn thành {{done}} trong số {{total}} bước {{category}} trong trọng tâm hằng ngày của mình."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Chuyên gia trị liệu của bạn",
@@ -1671,7 +1882,25 @@
     "continueWithLabel": "Tiếp tục: {{label}}",
     "continueJourney": "Tiếp tục hành trình",
     "hideSteps": "Ẩn các bước",
-    "showSteps": "Hiện các bước"
+    "showSteps": "Hiện các bước",
+    "checklist": {
+      "focusToday": {
+        "label": "Đặt trọng tâm cho hôm nay",
+        "description": "Các bước thực tế để giải quyết điều bạn đã chia sẻ với chúng tôi. Bắt đầu từ trên xuống dưới."
+      },
+      "tone": {
+        "label": "Đặt cách Thera trò chuyện với bạn",
+        "description": "Chọn giọng điệu phù hợp — nhẹ nhàng, thẳng thắn, hoặc trung hòa."
+      },
+      "checkIn": {
+        "label": "Thực hiện check-in đầu tiên của bạn",
+        "description": "Một phút để ghi lại cảm giác hôm nay của bạn. Đây là nơi việc theo dõi và tiến trình của bạn bắt đầu."
+      },
+      "everyday": {
+        "label": "Khám phá hỗ trợ hằng ngày",
+        "description": "Nội dung ngắn, có hướng dẫn cho những khoảnh khắc giữa các lần check-in."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {
@@ -1805,7 +2034,49 @@
     "talkToThera": "Trò chuyện với Thera",
     "talkToTheraCopy": "Bạn muốn trò chuyện về điều này?",
     "thanksToastTitle": "Cảm ơn — đã ghi nhận.",
-    "thanksToastDescription": "Điều này sẽ được đưa vào bức tranh hôm nay."
+    "thanksToastDescription": "Điều này sẽ được đưa vào bức tranh hôm nay.",
+    "templates": {
+      "mood_now": {
+        "text": "Tâm trạng của bạn lúc này thế nào?",
+        "low": "Thấp",
+        "high": "Tươi sáng"
+      },
+      "stress_now": {
+        "text": "Mức độ căng thẳng bạn cảm nhận lúc này ra sao?",
+        "low": "Bình tĩnh",
+        "high": "Choáng ngợp"
+      },
+      "energy_now": {
+        "text": "Năng lượng của bạn lúc này thế nào?",
+        "low": "Cạn kiệt",
+        "high": "Tràn đầy"
+      },
+      "sleep_last": {
+        "text": "Đêm qua giấc ngủ của bạn phục hồi được bao nhiêu?",
+        "low": "Chập chờn",
+        "high": "Sâu"
+      },
+      "connection_today": {
+        "text": "Hôm nay bạn cảm thấy kết nối với mọi người ra sao?",
+        "low": "Cô lập",
+        "high": "Kết nối"
+      },
+      "focus_now": {
+        "text": "Mức độ tập trung của bạn lúc này thế nào?",
+        "low": "Phân tán",
+        "high": "Sắc bén"
+      },
+      "breath_now": {
+        "text": "Hơi thở của bạn lúc này cảm giác thế nào?",
+        "low": "Gò bó",
+        "high": "Thông thoáng"
+      },
+      "self_kindness": {
+        "text": "Lúc này bạn đang tử tế với bản thân đến mức nào?",
+        "low": "Khắc nghiệt",
+        "high": "Dịu dàng"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Quan sát của Theralink",
@@ -2015,7 +2286,8 @@
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
-    "doItNow": "Làm ngay"
+    "doItNow": "Làm ngay",
+    "timeRangeAriaLabel": "Khoảng thời gian"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -2255,18 +2527,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Công việc đã lưu của bạn | TheraLink",
-      "description": "Tiếp tục bất cứ điều gì bạn đã bắt đầu: công cụ, hành trình và bản nháp nhật ký, tất cả ở cùng một nơi."
+    "categoryPrefix": "Công cụ trị liệu",
+    "categories": {
+      "patterns": "Khuôn mẫu",
+      "behaviourChange": "Thay đổi hành vi",
+      "emotions": "Cảm xúc",
+      "thinking": "Suy nghĩ",
+      "safetyPlanning": "Kế hoạch an toàn",
+      "transitions": "Chuyển tiếp",
+      "relationships": "Các mối quan hệ",
+      "social": "Xã hội",
+      "focus": "Tập trung",
+      "burnout": "Kiệt sức"
     },
-    "backToDashboard": "Quay lại bảng điều khiển",
-    "heading": "Công việc đã lưu của bạn",
-    "subtitle": "Những điều bạn đã bắt đầu và có thể quay lại. Các mục đã hoàn thành sẽ rời khỏi danh sách này.",
-    "loading": "Đang tải…",
-    "emptyState": "Không có gì đang chờ bạn ngay bây giờ. Bất cứ điều gì bạn bắt đầu mà chưa hoàn thành sẽ xuất hiện ở đây.",
-    "done": "Xong",
-    "removeAriaLabel": "Xóa {{label}} khỏi công việc đã lưu",
-    "removeTitle": "Xóa khỏi công việc đã lưu"
+    "sections": {
+      "moments": "Khoảnh khắc",
+      "home": "Trang chủ",
+      "toolkit": "Bộ công cụ của bạn"
+    },
+    "items": {
+      "momentGround": "Bài tập tiếp đất",
+      "momentOverwhelmed": "Đặt lại khi choáng ngợp",
+      "momentSpiralling": "Đặt lại vòng xoáy suy nghĩ",
+      "momentGrief": "Khoảnh khắc đau buồn",
+      "momentFaraway": "Cảm giác xa cách",
+      "safePlace": "Nơi an toàn",
+      "selfSoothing": "Bộ công cụ tự xoa dịu",
+      "beliefExamination": "Xem xét niềm tin",
+      "focusPath": "Trọng tâm hôm nay",
+      "savedRecommendation": "Đề xuất đã lưu",
+      "exercise": "Bài tập"
+    },
+    "preview": {
+      "moodBetter": "Cảm thấy khá hơn một chút sau đó",
+      "moodSame": "Cảm thấy gần như tương tự sau đó",
+      "moodWorse": "Vẫn cảm thấy nặng nề sau đó",
+      "chosenFor": "Được chọn cho: {{need}}",
+      "savedToTryLater": "Đã lưu để thử sau",
+      "completedGrounding": "Đã hoàn thành chuỗi bài tập tiếp đất",
+      "activityLogged": "Hoạt động đã được ghi lại",
+      "noGoalsYet": "Chưa có mục tiêu nào",
+      "goalCountOne": "{{count}} mục tiêu",
+      "goalCountOther": "{{count}} mục tiêu",
+      "savedEntry": "Mục đã lưu"
+    },
+    "continueModule": "Tiếp tục: {{module}}",
+    "continueWhereLeftOff": "Tiếp tục từ nơi bạn đã dừng lại",
+    "fromSection": "Từ: {{section}}",
+    "fromTracks": "Từ: Lộ trình",
+    "fromJournal": "Từ: Nhật ký",
+    "journalDraft": "Bản nháp nhật ký",
+    "trackFallback": "Lộ trình"
   },
   "timeline": {
     "kindLabels": {
@@ -2320,5 +2631,449 @@
     "dismissAria": "Bỏ qua gợi ý",
     "themePrompt": "Gần đây bạn cứ quay lại với {{theme}}. Điều gì ẩn bên dưới nó?",
     "factPrompt": "Điều gì đang sống động trong bạn quanh {{subject}} hôm nay?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Tâm trạng",
+      "stress": "Căng thẳng",
+      "sleep": "Giấc ngủ",
+      "energy": "Năng lượng"
+    },
+    "period": {
+      "7d": "tuần trước đó",
+      "30d": "tháng trước đó",
+      "90d": "ba tháng trước đó",
+      "1y": "năm trước đó"
+    },
+    "summary": {
+      "savedEntry": "Bạn có {{count}} mục đã lưu ở đây. Bức tranh sẽ rõ ràng hơn khi bạn tiếp tục check-in.",
+      "savedEntries": "Bạn có {{count}} mục đã lưu ở đây. Bức tranh sẽ rõ ràng hơn khi bạn tiếp tục check-in.",
+      "nothingSaved": "Chưa có gì được lưu trong khoảng thời gian này.",
+      "moodUnknown": "Bạn đã lưu {{count}} khoảnh khắc trong khoảng thời gian này.",
+      "openerSteady": "Mọi thứ phần lớn cảm thấy ổn định",
+      "openerMixed": "Những ngày của bạn đã dao động giữa những khoảnh khắc nhẹ nhàng và khó khăn hơn",
+      "openerHeavy": "Đây là một giai đoạn nặng nề hơn",
+      "closerNone": ".",
+      "closerEasing": ", với một số cải thiện so với trước đó.",
+      "closerHeavier": ", và cảm thấy nặng nề hơn trước đó.",
+      "closerSimilar": ", nhìn chung tương tự như trước đó."
+    },
+    "change": {
+      "phraseFlat": "vẫn giữ mức tương tự so với",
+      "phraseEasing": "đã cải thiện so với",
+      "phraseHarder": "cảm thấy khó khăn hơn so với",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} không xuất hiện trong những gì bạn đã lưu trong khoảng thời gian này, sau khi được nhắc đến {{count}} lần trước đó — đáng chú ý xem điều đó có đang giảm bớt không.",
+      "topicLess": "{{topic}} xuất hiện ít hơn trước — {{prevCount}} lần được nhắc trước khoảng thời gian này, giờ là {{curCount}} lần.",
+      "topicMore": "{{topic}} xuất hiện nhiều hơn trước — {{count}} lần trong khoảng thời gian này, đáng chú ý."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "buổi sáng",
+        "afternoons": "buổi chiều",
+        "evenings": "buổi tối",
+        "lateAtNight": "đêm khuya"
+      },
+      "whyEarly": "Đã được nhắc đến {{count}} lần cho đến nay. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyPlural": "Đã được nhắc đến {{count}} lần cho đến nay. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyWhen": "Đã được nhắc đến {{count}} lần cho đến nay, {{when}}. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyWhenPlural": "Đã được nhắc đến {{count}} lần cho đến nay, {{when}}. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyNoticeHardDay": "Được nhắc đến trong {{count}} trên tổng số {{total}} mục của bạn trong khoảng thời gian này — và {{hardDay}} trong số đó cũng được đánh dấu là một ngày khó khăn. Thường là dấu hiệu sớm cho thấy một ngày đang trở nên tồi tệ hơn.",
+      "whyNoticeStress": "Được nhắc đến {{count}} lần, thường xuất hiện cùng lúc với mức độ căng thẳng cao nhất của bạn.",
+      "whyNoticeStressPlural": "Được nhắc đến {{count}} lần, thường xuất hiện cùng lúc với mức độ căng thẳng cao nhất của bạn.",
+      "whySteady": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
+      "whySteadyPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
+      "whySteadyWhen": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
+      "whySteadyWhenPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Một hành động",
+      "helpedBefore": "Đã hữu ích {{helpful}} trong số {{total}} lần gần nhất bạn thử.",
+      "worthTrying": "{{label}} đã hữu ích ít nhất một lần.",
+      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
+    },
+    "action": {
+      "markedHelpful": "Đánh dấu là hữu ích",
+      "notDifferent": "Không cảm thấy khác biệt",
+      "completed": "Đã hoàn thành"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Nhật ký",
+      "reflection": "Suy ngẫm",
+      "eveningRitual": "Nghi thức buổi tối"
+    }
+  },
+  "notices": {
+    "themeWeighing": "Gần đây bạn đã nhắc nhiều đến {{tag}}.",
+    "weekHeavier": "Tuần này có vẻ nặng nề hơn tuần trước.",
+    "nightShift": "Gần đây bạn check-in muộn vào ban đêm thường xuyên hơn.",
+    "calmerAfterJournaling": "Bạn thường cảm thấy bình tĩnh hơn vào những ngày bạn viết.",
+    "consistencyUptick": "Tuần này bạn đã check-in đều đặn hơn nhiều.",
+    "lighterLanguage": "Cách bạn miêu tả mọi việc gần đây có vẻ nhẹ nhàng hơn.",
+    "themeFading": "Bạn nhắc đến {{tag}} ít hơn trước.",
+    "memoryPerson": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "memoryPlace": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "memoryOther": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "tagPhrases": {
+      "beHeard": "được lắng nghe",
+      "beSeen": "được nhìn thấy",
+      "letGo": "buông bỏ",
+      "slowDown": "chậm lại",
+      "reachOut": "tìm kiếm sự giúp đỡ"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "các buổi tiếp đất thường xuyên tuần này",
+      "twoGroundingSessions": "hai buổi tiếp đất tuần này",
+      "moodTrendingLower": "tâm trạng có xu hướng giảm",
+      "stressTrendingUp": "căng thẳng có xu hướng tăng",
+      "sleepLighter": "giấc ngủ đã nhẹ hơn",
+      "lastCheckInTender": "lần check-in gần nhất khá nhạy cảm",
+      "stressHighLastCheckIn": "căng thẳng cao ở lần check-in gần nhất",
+      "harderWindow": "đây thường là khoảng thời gian khó khăn hơn với bạn"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera nhận thấy một khuôn mẫu",
+      "elevatedBody": "{{reasons}}. Một lần đặt lại ngắn ngay bây giờ thường giúp phần còn lại của ngày nhẹ nhàng hơn.",
+      "watchTitle": "Hỏi thăm nhẹ nhàng",
+      "watchBodyWithReason": "Thera nhận thấy {{reason}}. Không áp lực, chỉ ở đây thôi.",
+      "watchBodyDefault": "Thera ở đây nếu bạn muốn lắng lại một phút.",
+      "ctaBreathing": "Hai phút hít thở",
+      "ctaCalm": "Mở một khoảnh khắc bình yên",
+      "ctaWrite": "Viết một dòng",
+      "ctaCheckIn": "Check-in nhanh"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Cảm Hứng Hằng Ngày",
+    "quotes": {
+      "anxiety": [
+        "Lo âu là cơn chóng mặt của tự do.",
+        "Bạn không cần kiểm soát suy nghĩ của mình. Bạn chỉ cần ngừng để chúng kiểm soát bạn.",
+        "Không gì làm giảm lo âu nhanh hơn hành động.",
+        "Lo lắng giống như một chiếc ghế bập bênh: nó cho bạn việc để làm nhưng chẳng bao giờ đưa bạn đến đâu.",
+        "Vũ khí lớn nhất chống lại căng thẳng là khả năng chọn một suy nghĩ này thay vì suy nghĩ khác.",
+        "Bạn không phải là sự lo âu của mình. Bạn là nhận thức đang nhận ra sự lo âu đó.",
+        "Hãy hít thở. Đây chỉ là một ngày tồi tệ, không phải một cuộc đời tồi tệ.",
+        "Cảm giác này rồi sẽ qua. Nỗi sợ là có thật nhưng nguy hiểm thì không."
+      ],
+      "low_mood": [
+        "Ngay cả đêm tối nhất rồi cũng sẽ kết thúc và mặt trời sẽ mọc.",
+        "Những vì sao không thể tỏa sáng nếu thiếu bóng tối.",
+        "Cách duy nhất để thoát ra là đi xuyên qua nó.",
+        "Bạn được phép vừa là một kiệt tác vừa là một công trình đang dang dở.",
+        "Vẫn còn hy vọng, ngay cả khi tâm trí bạn nói rằng không có.",
+        "Đôi khi điều dũng cảm nhất bạn có thể làm chỉ là tiếp tục bước đi.",
+        "Việc chữa lành không diễn ra theo đường thẳng. Mỗi bước nhỏ đều quan trọng.",
+        "Bạn đã sống sót qua 100% những ngày tồi tệ nhất của mình. Bạn đang làm tốt hơn bạn nghĩ."
+      ],
+      "burnout": [
+        "Nghỉ ngơi không phải là lười biếng... đôi khi nó cần thiết để tiếp tục tiến bước.",
+        "Bạn không thể rót từ một chiếc cốc rỗng. Hãy chăm sóc bản thân trước.",
+        "Hầu như mọi thứ sẽ hoạt động lại nếu bạn rút phích cắm vài phút, kể cả bạn.",
+        "Nghỉ ngơi một chút cũng không sao. Bạn không phải là một cái máy.",
+        "Chăm sóc bản thân không phải là ích kỷ. Bạn không thể cho đi từ một chiếc bình rỗng.",
+        "Kiệt sức là cách tự nhiên báo cho bạn biết rằng bạn đang chỉ làm theo quán tính.",
+        "Thời điểm để thư giãn là khi bạn không có thời gian cho nó.",
+        "Giá trị của bạn không được đo bằng năng suất của bạn."
+      ],
+      "relationships": [
+        "Điều lớn lao nhất bạn sẽ học được là yêu và được yêu lại.",
+        "Chúng ta sống động nhất khi đang yêu.",
+        "Chất lượng cuộc sống của bạn chính là chất lượng các mối quan hệ của bạn.",
+        "Sự kết nối là lý do chúng ta ở đây; nó mang lại mục đích và ý nghĩa cho cuộc sống của chúng ta.",
+        "Mọi người không phải lúc nào cũng cần lời khuyên. Đôi khi họ chỉ cần một bàn tay để nắm lấy.",
+        "Ranh giới lành mạnh không phải là bức tường. Chúng là những cánh cổng.",
+        "Những mối quan hệ tốt nhất là những mối quan hệ mà bạn có thể là chính mình.",
+        "Không phải cơn bão nào cũng đến để phá vỡ cuộc sống của bạn, có những cơn bão đến để dọn đường cho bạn."
+      ],
+      "self_worth": [
+        "Bạn đã đủ tốt, đúng như con người bạn hiện tại.",
+        "Những gì ở phía sau và phía trước chúng ta chỉ là chuyện nhỏ so với những gì bên trong chúng ta.",
+        "Chính bạn, cũng như bất kỳ ai khác trong toàn vũ trụ, xứng đáng nhận được tình yêu và sự trân trọng từ chính mình.",
+        "Là chính mình trong một thế giới luôn cố biến bạn thành người khác chính là thành tựu vĩ đại nhất.",
+        "Bạn không phải là một giọt nước trong đại dương. Bạn là cả đại dương trong một giọt nước.",
+        "Chấp nhận câu chuyện của mình và yêu thương bản thân trong quá trình đó là điều dũng cảm nhất chúng ta từng làm.",
+        "Giá trị của bạn không giảm đi chỉ vì ai đó không thể nhận ra giá trị ấy.",
+        "Bạn không cần phải hoàn hảo để xứng đáng được yêu thương và thuộc về."
+      ],
+      "clarity": [
+        "Tâm trí là tất cả. Bạn nghĩ gì, bạn sẽ trở thành điều đó.",
+        "Sự rõ ràng đến từ việc dấn thân, không phải từ suy nghĩ.",
+        "Giữa khó khăn luôn ẩn chứa cơ hội.",
+        "Bạn càng rõ ràng, bạn càng đến đích nhanh hơn.",
+        "Đôi khi bạn phải buông bỏ để nhìn nhận rõ ràng hơn.",
+        "Thấu hiểu là bước đầu tiên để chấp nhận.",
+        "Khi không thể kiểm soát điều đang xảy ra, hãy kiểm soát cách bạn phản ứng.",
+        "Những câu trả lời bạn tìm kiếm không bao giờ đến khi tâm trí đang bận rộn."
+      ],
+      "general": [
+        "Mỗi ngày là một khởi đầu mới. Hãy hít thở sâu và bắt đầu lại.",
+        "Hãy dịu dàng với chính mình. Bạn đang cố gắng hết sức.",
+        "Tiến bộ, không phải hoàn hảo.",
+        "Những bước nhỏ mỗi ngày sẽ dẫn đến những thay đổi lớn.",
+        "Bạn dũng cảm hơn bạn nghĩ, mạnh mẽ hơn vẻ ngoài, và thông minh hơn bạn tưởng.",
+        "Hành trình ngàn dặm bắt đầu bằng một bước chân.",
+        "Không quan trọng bạn đi chậm thế nào, miễn là bạn không dừng lại.",
+        "Hoàn cảnh hiện tại của bạn không quyết định bạn có thể đi được bao xa; nó chỉ quyết định bạn bắt đầu từ đâu."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "điều bạn đang mang theo",
+    "back": "Quay lại",
+    "loading": "Đang tải…",
+    "continue": "Tiếp tục",
+    "toasts": {
+      "buildFailedTitle": "Không thể tạo lộ trình của bạn",
+      "buildFailedDescription": "Chúng tôi sẽ hiển thị một lộ trình chung.",
+      "gladShiftedTitle": "Rất vui vì có điều gì đó đã thay đổi.",
+      "gladShiftedDescription": "Lộ trình của bạn luôn ở đây khi bạn cần.",
+      "savedTitle": "Đã lưu vào trang tổng quan của bạn",
+      "savedDescription": "Lộ trình của bạn sẽ ở đó khi bạn quay lại."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Cảm ơn bạn đã gọi tên điều này.",
+      "insight": "Gọi tên điều bạn đang mang theo là điều đầu tiên giúp nó nhẹ đi.",
+      "resetTitle": "Tiếp đất 5-4-3-2-1",
+      "resetWhy": "Một khoảng nghỉ ngắn bắt đầu từ cơ thể.",
+      "journalPrompt": "Điều gì đang cảm thấy mạnh nhất lúc này, và nó muốn bạn biết điều gì?",
+      "gentleNextStep": "Hãy quay lại vào ngày mai với một câu về việc điều này đã thay đổi thế nào."
+    },
+    "emptyState": {
+      "message": "Chưa có gì được chọn. Hãy cho Theralink biết bạn đang mang theo điều gì trước.",
+      "openFocusAreas": "Mở Khu Vực Tập Trung"
+    },
+    "theraSeedMessage": "Tôi vừa gọi tên \"{{label}}\" là điều mạnh nhất. Tôi muốn nói về điều đó.",
+    "acknowledge": {
+      "messages": [
+        "Cảm ơn bạn đã gọi tên điều này.",
+        "Việc gọi tên điều đó cần một chút can đảm.",
+        "Gọi tên nó là bước đầu tiên."
+      ],
+      "oneMoment": "Chờ một chút…"
+    },
+    "stepLoudest": {
+      "heading": "Điều nào cảm thấy mạnh nhất ngay lúc này?",
+      "subheading": "Chọn điều sống động nhất trong cơ thể bạn hôm nay.",
+      "skip": "Bỏ qua bước này"
+    },
+    "stepIntensityNeed": {
+      "heading": "Nó nặng nề đến mức nào?",
+      "subheading": "Không có câu trả lời sai. Điều này định hình những gì tiếp theo.",
+      "justNoticing": "Vừa nhận ra",
+      "cantCarryIt": "Không thể mang nổi nữa",
+      "whatWouldHelp": "Điều gì sẽ giúp ích nhất lúc này?",
+      "buildMyPath": "Tạo lộ trình của tôi",
+      "needs": {
+        "calmBody": {
+          "label": "Làm dịu cơ thể tôi",
+          "sub": "Giảm cường độ trước."
+        },
+        "makeSense": {
+          "label": "Hiểu rõ điều đó",
+          "sub": "Giúp tôi hiểu chuyện gì đang xảy ra."
+        },
+        "beHeard": {
+          "label": "Chỉ cần được lắng nghe",
+          "sub": "Tôi cần nói nó ra khỏi đầu."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Đang tạo điều gì đó riêng cho những gì bạn đã nêu…",
+      "resetEyebrow": "Nghỉ ngơi 2 phút",
+      "journalEyebrow": "Gợi ý viết nhật ký",
+      "circleEyebrow": "Một không gian cho điều này",
+      "circleTitle": "Có một vòng tròn đồng đẳng đang gặp nhau về điều này",
+      "circleBody": "Những người thật, đang trải qua những điều tương tự. Bạn không cần phải nói.",
+      "findACircle": "Tìm một vòng tròn",
+      "theraEyebrow": "Nói về điều đó",
+      "theraTitle": "Nói về điều đó với Thera",
+      "theraBody": "Đưa điều này vào một cuộc trò chuyện. Đã được điền sẵn với những gì bạn đã nêu.",
+      "openThera": "Mở Thera",
+      "start": "Bắt đầu",
+      "write": "Viết",
+      "unsafeNotice": "Nếu điều này không an toàn ngay bây giờ, hãy nhấn vào đây để được hỗ trợ khủng hoảng.",
+      "heading": "Lộ trình của bạn cho vài phút tới",
+      "youChose": "Bạn đã chọn \"{{label}}\". Chúng ta sẽ đi từng bước một — tạm dừng bất cứ khi nào bạn cần.",
+      "insight": "Nhận thức",
+      "attemptCount": "Lần thử {{count}}/3",
+      "triedSoFar": "Cho đến nay bạn đã thử {{count}} điều.",
+      "saveForLater": "Lưu lộ trình của tôi để dùng sau"
+    },
+    "escalation": {
+      "heavy": "Chúng ta đã thử vài điều và nó vẫn còn nặng nề. Điều đó xứng đáng nhận được nhiều hơn những gì tôi có thể gánh vác.",
+      "reachOut": "Vui lòng liên hệ với ai đó có thể ở bên bạn theo cách mà tôi không thể.",
+      "talkToTherapist": "Nói chuyện với nhà trị liệu của bạn",
+      "findSupport": "Tìm kiếm sự hỗ trợ",
+      "getCrisisHelp": "Nhận trợ giúp khủng hoảng ngay bây giờ"
+    },
+    "feelCheck": {
+      "heading": "Bây giờ bạn cảm thấy thế nào?",
+      "subheading": "Không có câu trả lời đúng. Chúng ta sẽ tiếp tục nếu bạn cần.",
+      "better": "Tốt hơn",
+      "same": "Vẫn vậy",
+      "worse": "Tệ hơn"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Đã đồng bộ dữ liệu",
+    "dataSyncedDescription": "Đã đồng bộ thành công {{count}} lượt check-in."
+  },
+  "focusAreasCard": {
+    "title": "Lĩnh vực tập trung của bạn",
+    "edit": "Chỉnh sửa",
+    "emptyMessage": "Chúng tôi chưa biết bạn đang tập trung vào điều gì. Hãy đặt mục tiêu để nhận đề xuất được cá nhân hóa.",
+    "setGoals": "Đặt mục tiêu của bạn",
+    "weeklyCheckIns": "Check-in hàng tuần",
+    "daysProgress": "{{count}}/7 ngày",
+    "streakDays": "Chuỗi {{count}} ngày liên tiếp",
+    "practices": "{{count}} lần luyện tập",
+    "modules": "{{count}} học phần",
+    "upFromLastWeek": "Tăng so với tuần trước",
+    "trendImproving": "Tâm trạng đang cải thiện",
+    "trendDeclining": "Cần chú ý",
+    "trendStable": "Tâm trạng ổn định",
+    "topSkillWorking": "<1>{{skillName}}</1> đang hiệu quả với bạn ({{count}} lần luyện tập)",
+    "personalizedInsights": "Thông tin chi tiết được cá nhân hóa",
+    "suggestedFocus": "Trọng tâm được đề xuất",
+    "explore": "Khám phá",
+    "insights": {
+      "streakObservation": "Chuỗi check-in {{count}} ngày! Bạn đang xây dựng đà tiến bộ.",
+      "streakSuggestion": "Sự kiên trì là siêu năng lực của bạn. Hãy tiếp tục xuất hiện vì chính mình.",
+      "skillWorksWell": "{{skillName}} có vẻ đang hiệu quả với bạn.",
+      "moreCheckInsObservation": "Bạn đã check-in {{count}} lần trong tuần này. Nhiều hơn tuần trước!",
+      "engagementSuggestion": "Mức độ gắn kết của bạn đang tăng lên. Hãy thử thêm một lần luyện tập kỹ năng vào thói quen của bạn.",
+      "practiceMoreSuggestion": "Hãy cân nhắc luyện tập {{skillName}} nhiều hơn.",
+      "moodImprovingObservation": "Tâm trạng của bạn gần đây có xu hướng đi lên.",
+      "keepJournalingSuggestion": "Hãy tiếp tục làm những gì đang hiệu quả. Cân nhắc viết nhật ký về những điều đang giúp ích cho bạn.",
+      "mightBeContributing": "{{skillName}} có thể đang góp phần vào điều này.",
+      "moodDippedObservation": "Tâm trạng của bạn gần đây có phần đi xuống. Đây là lúc thích hợp để chăm sóc bản thân nhiều hơn.",
+      "tryRegulationSuggestion": "Hãy thử một bài tập điều hòa cảm xúc nhanh hoặc tìm đến sự hỗ trợ.",
+      "hasHelpedBefore": "{{skillName}} từng giúp ích cho bạn trước đây.",
+      "practicedSkillsObservation": "Bạn đã luyện tập các kỹ năng {{count}} lần trong tuần này.",
+      "commitmentSuggestion": "Sự cam kết tuyệt vời! Kỹ năng sẽ mạnh hơn khi được lặp lại.",
+      "mostImprovement": "{{skillName}} cho thấy sự cải thiện rõ rệt nhất.",
+      "focusedOnObservation": "Bạn đang tập trung vào {{goal}}.",
+      "smallActionsSuggestion": "Những hành động nhỏ mỗi ngày sẽ tích lũy dần. Hôm nay bạn có thể làm một điều gì đó là gì?",
+      "buildingAwarenessObservation": "Bạn đang xây dựng nhận thức thông qua việc check-in đều đặn.",
+      "setGoalSuggestion": "Hãy đặt một mục tiêu để định hướng rõ ràng hơn cho quá trình luyện tập của bạn."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Ngày {{day}}",
+    "intensityLow": "Thấp",
+    "intensityMedium": "Trung bình",
+    "intensityHigh": "Cao",
+    "day1": {
+      "instructions": "Liệt kê tối đa 3 điều thực sự đang khiến bạn căng thẳng ngay lúc này. Gắn nhãn mức độ căng thẳng cho từng điều.",
+      "placeholder": "Điều gì đang khiến bạn căng thẳng?",
+      "add": "Thêm"
+    },
+    "day2": {
+      "instructions": "Thực hành thở 4-7-8: Hít vào trong 4 giây, giữ hơi trong 7 giây, thở ra trong 8 giây. Hoàn thành 4 chu kỳ.",
+      "startBreathing": "Bắt đầu thở",
+      "continue": "Tiếp tục",
+      "completedCycles": "✓ Làm tốt lắm, bạn đã hoàn thành cả 4 chu kỳ!"
+    },
+    "day3": {
+      "instructions": "Suy nghĩ tiêu cực nào cứ quay trở lại? Hãy viết ra suy nghĩ tự động cứ lặp đi lặp lại.",
+      "placeholder": "vd. 'Tôi không đủ tốt' hoặc 'Chẳng có gì thành công cả'",
+      "followUp": "Bạn sẽ tiếp tục làm việc với suy nghĩ này vào ngày mai."
+    },
+    "day4": {
+      "instructions": "Lấy suy nghĩ tiêu cực bạn đã xác định hôm qua và xây dựng một phương án thay thế cân bằng hơn.",
+      "originalThoughtLabel": "Suy nghĩ ban đầu",
+      "originalThoughtPlaceholder": "Suy nghĩ tiêu cực tự động...",
+      "balancedAlternativeLabel": "Phương án thay thế cân bằng",
+      "balancedAlternativePlaceholder": "Một cách nhìn thực tế và cân bằng hơn về điều này..."
+    },
+    "day5": {
+      "instructions": "Xác định các yếu tố kích hoạt cá nhân của bạn. Những tình huống, con người hay sự kiện nào kích hoạt phản ứng căng thẳng của bạn?",
+      "placeholder": "Thêm một yếu tố kích hoạt...",
+      "add": "Thêm"
+    },
+    "day6": {
+      "instructions": "Viết ra những gì tiếng nói chỉ trích nội tâm của bạn nói, sau đó viết lại bằng sự trắc ẩn.",
+      "innerCriticLabel": "Tiếng nói chỉ trích nội tâm nói rằng...",
+      "innerCriticPlaceholder": "vd. 'Bạn luôn làm hỏng mọi thứ'",
+      "compassionateRewriteLabel": "Viết lại bằng sự trắc ẩn",
+      "compassionateRewritePlaceholder": "vd. 'Bạn đang cố gắng hết sức trong một tình huống khó khăn'"
+    },
+    "day7": {
+      "instructions": "Bạn đã vượt qua cả tuần! Hãy cùng nhìn lại những gì đã thay đổi.",
+      "questions": [
+        "Điều gì khiến bạn bất ngờ trong tuần này?",
+        "Bài tập nào giúp ích nhiều nhất?",
+        "Bạn sẽ tiếp tục làm gì?"
+      ]
+    },
+    "finalReflectionLabel": "Suy ngẫm cuối cùng",
+    "optionalThoughtsLabel": "Bạn có suy nghĩ gì không? (không bắt buộc)",
+    "reflectionPlaceholder": "Viết ra bất cứ điều gì bạn muốn ghi nhớ...",
+    "saving": "Đang lưu...",
+    "completeSprint": "Hoàn thành Sprint 🎉",
+    "completeDay": "Hoàn thành ngày",
+    "thoughtPrefix": "Suy nghĩ: {{thought}}",
+    "reframedPrefix": "Ban đầu: {{original}} → Được điều chỉnh lại: {{reframed}}",
+    "triggersPrefix": "Yếu tố kích hoạt: {{triggers}}",
+    "criticCompassionPrefix": "Chỉ trích: {{critic}} → Trắc ẩn: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Ghi lại điều này cần rất nhiều can đảm. Hôm nay hãy nhẹ nhàng với bản thân nhé.",
+        "Gọi tên điều bạn đang cảm thấy là bước đầu tiên. Tôi ở đây.",
+        "Những ngày khó khăn cũng là một phần của hành trình. Bạn đã có mặt — điều đó thực sự quan trọng."
+      ],
+      "high_stress_checkin": [
+        "Bạn đang gánh rất nhiều thứ lúc này. Hãy thử bài tập hít thở để reset — nó thực sự hữu ích.",
+        "Đã ghi nhận mức độ căng thẳng. Chỉ một hơi thở chậm cũng có thể thay đổi mọi thứ. Bạn làm được mà.",
+        "Cảm ơn bạn đã check-in thật lòng. Hãy nghỉ ngơi khi có thể."
+      ],
+      "good_checkin": [
+        "Thích thú khi thấy điều này. Những khoảnh khắc như vậy đáng để trân trọng.",
+        "Bạn đang thực sự cố gắng — và điều đó thể hiện rõ.",
+        "Một ngày tốt đã được ghi lại. Hãy tiếp tục phát huy nhé."
+      ],
+      "module_completed": [
+        "Bạn vẫn tiếp tục có mặt. Điều đó có ý nghĩa hơn bạn nghĩ.",
+        "Thêm một mô-đun nữa hoàn thành. Sự tiến bộ này là thật, dù đôi khi khó nhận ra.",
+        "Làm tốt lắm hôm nay. Học những thứ này thực sự không dễ — làm tốt lắm."
+      ],
+      "streak_3": [
+        "3 ngày liên tiếp. Một thói quen đang dần hình thành.",
+        "Sự kiên trì là siêu năng lực thầm lặng nhất."
+      ],
+      "streak_7": [
+        "Trọn một tuần. Không phải vì bắt buộc — mà vì bạn đã chọn như vậy.",
+        "Bảy ngày. Đó là sự cam kết thực sự. Hãy tự hào về điều đó."
+      ],
+      "streak_14": [
+        "Hai tuần liền có mặt vì chính mình. Đó là điều đáng kể.",
+        "14 ngày. Giờ đây thói quen này đã thuộc về bạn."
+      ],
+      "streak_30": [
+        "30 ngày. Dù điều gì đưa bạn đến đây — bạn đã ở lại. Đó là tất cả.",
+        "Một tháng chọn lựa bản thân. Đây không chỉ là chuỗi ngày, đó là sự thay đổi cả cuộc đời."
+      ],
+      "challenge_completed": [
+        "Hoàn thành thử thách. Những chiến thắng nhỏ cộng lại thành thay đổi lớn.",
+        "Xong rồi. Bạn đã có mặt ở từng bước đi."
+      ],
+      "first_checkin": [
+        "Lần check-in đầu tiên của bạn. Chào mừng. Tôi rất vui vì bạn đã ở đây.",
+        "Bước đầu tiên thường là bước khó nhất. Và bạn đã làm được."
+      ],
+      "trauma_checkin": [
+        "Bạn đang an toàn ngay bây giờ. Từng hơi thở một.",
+        "Gọi tên điều đó ra thật dũng cảm. Bạn không cần phải gánh hết mọi thứ hôm nay.",
+        "Gọi tên những điều khó khăn cần sự can đảm thực sự. Tôi ở đây cùng bạn.",
+        "Bạn vẫn có mặt dù đang mang gánh nặng này. Điều đó thực sự có ý nghĩa."
+      ]
+    }
   }
 }

@@ -14,7 +14,9 @@
       "checkIns": "Check-iny",
       "modules": "Moduły",
       "circles": "Kręgi"
-    }
+    },
+    "nicknameLabel": "Pseudonim (opcjonalnie)",
+    "unknownDate": "Nieznana"
   },
   "subscription": {
     "title": "Subskrypcja",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Lokalizacja i strefa czasowa",
     "country": "Kraj",
-    "timezone": "Strefa czasowa"
+    "timezone": "Strefa czasowa",
+    "cardTitle": "Lokalizacja",
+    "cardDescription": "Używane do wyświetlania odpowiednich zasobów kryzysowych i godzin sesji.",
+    "countryPlaceholder": "Wybierz swój kraj",
+    "timezonePlaceholder": "Wybierz swoją strefę czasową",
+    "timezoneHint": "Godziny sesji kręgów rówieśniczych będą wyświetlane w Twojej strefie czasowej."
   },
   "notifications": {
     "title": "Powiadomienia",
@@ -95,7 +102,8 @@
         "label": "Może być twardo, dam radę",
         "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie."
       }
-    }
+    },
+    "saveFailedTitle": "Zapis nie powiódł się"
   },
   "circles": {
     "title": "Moje kręgi",
@@ -480,5 +488,54 @@
       "disabledTitle": "Weryfikacja dwuetapowa wyłączona"
     },
     "codePlaceholder": "123456"
+  },
+  "securitySettings": {
+    "title": "Bezpieczeństwo",
+    "description": "Zarządzaj ustawieniami bezpieczeństwa konta.",
+    "otherDevices": "Inne urządzenia",
+    "otherDevicesDescription": "Wyloguj się wszędzie oprócz tego urządzenia",
+    "signingOut": "Wylogowywanie…",
+    "signOutOthers": "Wyloguj inne",
+    "password": "Hasło",
+    "passwordDescription": "Zmień hasło do konta",
+    "change": "Zmień",
+    "changePasswordTitle": "Zmień hasło",
+    "changePasswordDescription": "Wprowadź nowe hasło dla swojego konta.",
+    "newPassword": "Nowe hasło",
+    "newPasswordPlaceholder": "Wprowadź nowe hasło",
+    "confirmPassword": "Potwierdź hasło",
+    "confirmPasswordPlaceholder": "Potwierdź nowe hasło",
+    "cancel": "Anuluj",
+    "updating": "Aktualizowanie...",
+    "updatePassword": "Zaktualizuj hasło",
+    "error": "Błąd",
+    "toastSignedOutOthersTitle": "Wylogowano inne urządzenia",
+    "toastSignedOutOthersDescription": "Wszystkie inne sesje zostały zakończone. To urządzenie pozostaje zalogowane.",
+    "toastSignOutFailedDescription": "Nie udało się wylogować innych urządzeń. Spróbuj ponownie.",
+    "toastPasswordTooShortTitle": "Hasło za krótkie",
+    "toastPasswordTooShortDescription": "Hasło musi mieć co najmniej 6 znaków.",
+    "toastPasswordsDontMatchTitle": "Hasła się nie zgadzają",
+    "toastPasswordsDontMatchDescription": "Upewnij się, że oba hasła są identyczne.",
+    "toastPasswordUpdatedTitle": "Hasło zaktualizowane",
+    "toastPasswordUpdatedDescription": "Twoje hasło zostało pomyślnie zmienione.",
+    "toastUpdateFailedDescription": "Nie udało się zaktualizować hasła. Spróbuj ponownie."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Motyw",
+    "themeCardDescription": "Jasny, ciemny lub zgodny z ustawieniami Twojego urządzenia.",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "themeSystem": "Systemowy",
+    "voiceCardTitle": "Głos",
+    "voiceCardDescription": "Wybierz głos do treści czytanych na głos.",
+    "voiceSamplePhrase": "To przykład tego, jak brzmię. Jestem tu, aby prowadzić Cię przez Twoją drogę do dobrostanu.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Ciepły, spokojny głos kobiecy",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Łagodny głos męski",
+    "loading": "Wczytywanie...",
+    "stop": "Zatrzymaj",
+    "preview": "Odsłuchaj",
+    "voiceDisclaimer": "Głosy AI dostarczane przez ElevenLabs. W razie niedostępności następuje przełączenie na głos przeglądarki."
   }
 }

@@ -118,15 +118,15 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
               className="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline underline-offset-2"
             >
               <Phone className="h-4 w-4" aria-hidden />
-              {t('crisisSupport.callNumber', { number: resolved.emergencyNumber, label: resolved.emergencyLabel })}
+              {t('crisisSupport.callNumber', { number: resolved.emergencyNumber, label: t('crisisSupport.emergencyLabel', resolved.emergencyLabel) })}
             </a>
           </div>
 
           {resolved.lines.map((line) => (
             <div key={line.name} className="rounded-lg border border-border p-3">
               <p className="text-sm font-medium text-foreground">{line.name}</p>
-              <p className="text-xs text-muted-foreground mt-0.5">{line.description}</p>
-              <p className="text-xs text-muted-foreground">{line.hours}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t(`crisisSupport.lines.${line.id}.description`, line.description)}</p>
+              <p className="text-xs text-muted-foreground">{t('crisisSupport.hours24_7', line.hours)}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {line.call && (
                   <Button asChild size="sm" variant="outline">

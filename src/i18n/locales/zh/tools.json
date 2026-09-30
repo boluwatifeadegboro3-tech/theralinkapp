@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "返回",
+    "allExercises": "所有练习",
+    "fromYourTherapist": "来自你的治疗师",
+    "evidenceBasedSubtitle": "基于循证的练习，供两次咨询之间使用",
+    "sections": {
+      "thinking": {
+        "label": "思维",
+        "subtitle": "基于CBT的思维练习",
+        "info": "基于认知行为疗法（CBT）的工具，帮助你识别并重新构建无益的想法、核心信念和担忧模式。",
+        "tools": {
+          "thought-challenge": {
+            "title": "思维挑战",
+            "description": "识别并重新构建消极思维模式",
+            "time": "3–5分钟"
+          },
+          "belief-examination": {
+            "title": "信念审视",
+            "description": "质疑苛刻的自我批评和核心信念",
+            "time": "5分钟"
+          },
+          "worry-tree": {
+            "title": "担忧决策树",
+            "description": "判断某个担忧是否需要行动，还是应该放下",
+            "time": "3分钟"
+          },
+          "exposure-ladder": {
+            "title": "暴露阶梯",
+            "description": "循序渐进地面对恐惧，并追踪进展",
+            "time": "10分钟"
+          }
+        }
+      },
+      "emotions": {
+        "label": "情绪",
+        "subtitle": "调节与稳定",
+        "info": "基于DBT和身体感受的工具，帮助你调节强烈情绪、减轻痛苦并安抚神经系统。",
+        "tools": {
+          "breathing": {
+            "title": "呼吸调节",
+            "description": "引导式呼吸，安抚神经系统",
+            "time": "2–5分钟"
+          },
+          "grounding": {
+            "title": "着陆练习",
+            "description": "5-4-3-2-1感官着陆法",
+            "time": "3分钟"
+          },
+          "tipp": {
+            "title": "TIPP技巧",
+            "description": "DBT生理调节技术，快速缓解强烈情绪",
+            "time": "5分钟"
+          },
+          "urge-surfing": {
+            "title": "冲动冲浪",
+            "description": "顺其自然地度过渴望，而不付诸行动",
+            "time": "15分钟"
+          },
+          "safe-place": {
+            "title": "安全空间想象",
+            "description": "为不堪重负的时刻构建一个心理上的安全空间",
+            "time": "5分钟"
+          },
+          "self-soothing": {
+            "title": "自我安抚工具包",
+            "description": "个性化的五感应对清单，用于缓解痛苦",
+            "time": "5分钟"
+          }
+        }
+      },
+      "patterns": {
+        "label": "模式",
+        "subtitle": "行为觉察",
+        "info": "追踪触发因素、行为和日常模式，了解是什么驱动了你的情绪反应。",
+        "tools": {
+          "behaviour-log": {
+            "title": "行为日志",
+            "description": "安排能带来愉悦感和成就感的活动",
+            "time": "5分钟"
+          },
+          "rumination-timer": {
+            "title": "反刍思维计时器",
+            "description": "将过度思考限制在一个固定时段内，之后转移注意力",
+            "time": "10分钟"
+          },
+          "trigger-tracker": {
+            "title": "触发因素追踪器",
+            "description": "记录触发因素、情绪和反应，发现长期的规律",
+            "time": "3分钟"
+          },
+          "energy-audit": {
+            "title": "精力审查",
+            "description": "找出每天消耗和恢复你精力的因素",
+            "time": "5分钟"
+          },
+          "boundary-builder": {
+            "title": "边界建立",
+            "description": "定义、练习并追踪你的个人边界",
+            "time": "8分钟"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "心理教育",
+        "subtitle": "了解你的身心",
+        "info": "通过可视化讲解帮助你理解焦虑循环、认知扭曲、压力反应、依恋类型和耐受窗口。",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "焦虑循环",
+            "description": "理解触发→回避→强化的循环",
+            "time": "3分钟"
+          },
+          "cognitive-distortions": {
+            "title": "认知扭曲",
+            "description": "10种常见思维陷阱，附举例和纠正方法",
+            "time": "5分钟"
+          },
+          "stress-response": {
+            "title": "压力反应",
+            "description": "战斗、逃跑、僵住与讨好反应解析",
+            "time": "3分钟"
+          },
+          "attachment-styles": {
+            "title": "依恋类型",
+            "description": "安全型、焦虑型、回避型与混乱型模式",
+            "time": "4分钟"
+          },
+          "window-of-tolerance": {
+            "title": "耐受窗口",
+            "description": "过度和低度唤起区域，以及如何保持调节状态",
+            "time": "3分钟"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "行为改变",
+        "subtitle": "养成习惯并追踪目标",
+        "info": "帮助你养成日常习惯、设定微目标，并追踪你在有意义的行为改变上的进展。",
+        "tools": {
+          "habit-tracker": {
+            "title": "习惯追踪器",
+            "description": "用每周完成情况表追踪日常习惯",
+            "time": "2分钟"
+          },
+          "micro-goals": {
+            "title": "微任务目标",
+            "description": "将目标拆解为小步骤，追踪你的进展",
+            "time": "5分钟"
+          }
+        }
+      },
+      "safety": {
+        "label": "安全计划",
+        "subtitle": "危机支持与预防",
+        "info": "为危机时刻和复发预防制定的结构化安全计划，最好与你的治疗师一起完成。",
+        "tools": {
+          "crisis-plan": {
+            "title": "危机应对计划",
+            "description": "Stanley-Brown安全计划，提供结构化的危机支持",
+            "time": "15分钟"
+          },
+          "relapse-prevention": {
+            "title": "复发预防计划",
+            "description": "识别触发因素、预警信号和应对策略",
+            "time": "10分钟"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "准备",
+        "subtitle": "咨询之间的觉察",
+        "info": "为你的心理咨询做准备，反思你的一周。你的治疗师可以看到你的咨询准备笔记。",
+        "tools": {
+          "session-prep": {
+            "title": "咨询准备",
+            "description": "为下一次咨询准备笔记，治疗师可以看到这些内容",
+            "time": "5分钟"
+          },
+          "weekly-reflection": {
+            "title": "每周反思",
+            "description": "三个问题，带着意图结束这一周",
+            "time": "5分钟"
+          },
+          "worry-time": {
+            "title": "担忧时间安排",
+            "description": "将担忧限制在一个固定时段内，避免它占据你的一天",
+            "time": "5分钟"
+          },
+          "change-readiness": {
+            "title": "改变准备度",
+            "description": "识别你所处的改变阶段，以及推动你前进的因素",
+            "time": "10分钟"
+          },
+          "communication-templates": {
+            "title": "沟通话术模板",
+            "description": "现成的话术模板，用于应对困难对话",
+            "time": "5分钟"
+          },
+          "social-confidence": {
+            "title": "社交自信追踪器",
+            "description": "设定并追踪小型社交暴露挑战",
+            "time": "5分钟"
+          }
+        }
+      },
+      "quick": {
+        "label": "快速支持",
+        "subtitle": "5分钟以内",
+        "info": "在你需要即时支持的时刻，快速获取的工具，包括呼吸重置、专注计时器和倦怠自查。",
+        "tools": {
+          "reset": {
+            "title": "2分钟重置",
+            "description": "快速平静，呼吸与着陆相结合",
+            "time": "2分钟"
+          },
+          "focus-block": {
+            "title": "专注时段",
+            "description": "番茄工作法式的深度工作，并记录分心情况",
+            "time": "番茄钟"
+          },
+          "burnout-check": {
+            "title": "倦怠自评",
+            "description": "从3个临床维度衡量职业倦怠程度",
+            "time": "5分钟"
+          }
+        }
+      },
+      "assessments": {
+        "label": "临床评估",
+        "subtitle": "经验证的心理健康筛查",
+        "info": "标准化、经临床验证的评估工具（PHQ-9、GAD-7、CORE-10等），帮助你长期追踪心理健康状况。",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9。抑郁症",
+            "description": "9项黄金标准抑郁严重程度筛查量表",
+            "time": "2–3分钟"
+          },
+          "gad7": {
+            "title": "GAD-7。焦虑症",
+            "description": "经验证的7项焦虑严重程度测量量表",
+            "time": "2分钟"
+          },
+          "who5": {
+            "title": "WHO-5。幸福感",
+            "description": "积极幸福感指数，分数越高越好",
+            "time": "2分钟"
+          },
+          "dass21": {
+            "title": "DASS-21。抑郁、焦虑与压力",
+            "description": "一份综合评估中包含三个子量表",
+            "time": "5分钟"
+          },
+          "core10": {
+            "title": "CORE-10。心理困扰",
+            "description": "与BACP标准接轨的困扰测量量表，在英国心理治疗中广泛使用",
+            "time": "3分钟"
+          },
+          "ors": {
+            "title": "ORS。结果评定量表",
+            "description": "快速的4项咨询效果测量（咨询开始时使用）",
+            "time": "1分钟"
+          },
+          "srs": {
+            "title": "SRS。咨询评定量表",
+            "description": "快速的4项治疗联盟测量（咨询结束时使用）",
+            "time": "1分钟"
+          },
+          "assessment-history": {
+            "title": "查看评估历史",
+            "description": "回顾过往分数，长期追踪你的进展",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "添加项目失败",
+    "toastRecordFailedTitle": "记录尝试失败",
+    "toastDeleteFailedTitle": "删除失败"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "保存失败"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "取消",
+    "parkWorryBtn": "先搁置",
+    "pendingCount": "待处理（{{count}}）",
+    "addedOn": "添加于 {{date}}",
+    "processedCount": "已处理（{{count}}）"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "行为激活",
+    "cardDescription": "安排有意义的活动，并追踪它们如何影响你的情绪。",
+    "suggestedActivitiesList": [
+      "散个短步",
+      "给朋友打电话",
+      "做一顿饭",
+      "阅读10分钟",
+      "听音乐",
+      "拉伸/瑜伽",
+      "整理一个区域",
+      "洗个澡",
+      "坐在户外",
+      "写日记"
+    ],
+    "quickPicksLabel": "快速选择：",
+    "addBtn": "添加",
+    "planActivityBtn": "计划一项活动",
+    "plannedActivitiesHeading": "已计划的活动",
+    "addedOn": "添加于 {{date}}",
+    "doneBtn": "完成",
+    "completedCount": "已完成（{{count}}）",
+    "pleasureScore": "愉悦度：{{score}}/10",
+    "masteryScore": "成就感：{{score}}/10",
+    "rateActivityHeading": "评价：{{activity}}",
+    "howDidItGo": "感觉怎么样？",
+    "pleasureHint": "这件事有多让你感到愉悦？",
+    "masteryHint": "你觉得自己有多大的成就感？"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "专注时段已保存",
+    "toastSaveFailedTitle": "无法保存"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "你在想什么？",
+    "identifySubheading": "写下占据你心思的那个担忧",
+    "continueBtn": "继续",
+    "actionableHeading": "你能为此做些什么吗？",
+    "actionableSubheading": "有没有你能控制的行动？",
+    "yesICanAct": "是的，我能采取行动",
+    "planConcreteSteps": "制定具体步骤",
+    "noICant": "不，我不能",
+    "practiceLettingGo": "练习放手",
+    "back": "返回",
+    "actionPlanHeading": "你能做什么？",
+    "actionPlanSubheading": "写下你可以采取的具体行动，以及时间",
+    "actionPlanPlaceholder": "1. 我会...\n2. 截止时间：\n3. 第一步：",
+    "complete": "完成",
+    "letGoHeading": "选择一个放手的策略",
+    "letGoSubheading": "既然你无法控制这件事，你将如何释怀？",
+    "wellDone": "做得好！",
+    "workThroughAnother": "处理另一个担忧",
+    "toastSavedTitle": "已保存记录",
+    "toastSavedDescription": "你的担忧树反思已保存。",
+    "letGoStrategies": {
+      "accept": {
+        "label": "接受不确定性",
+        "description": "承认有些事情超出你的控制范围"
+      },
+      "distract": {
+        "label": "健康的分心",
+        "description": "把注意力转向有吸引力的事物"
+      },
+      "ground": {
+        "label": "回到当下",
+        "description": "用扎根练习回到此时此刻"
+      },
+      "schedule": {
+        "label": "安排担忧时间",
+        "description": "设定一个特定时间来重新面对这个担忧"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "焦虑通过一个循环自我维持。理解这个循环是打破它的第一步。",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "某件事发生了。一个事件、想法或记忆"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "心跳加速、出汗、胸口发紧、呼吸变浅"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "逃离情境以获得暂时的缓解"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ 这个循环会随着时间不断重复并加剧",
+    "keyTakeawayLabel": "关键要点",
+    "keyTakeawayText": "回避带来的是短期缓解，却会造成长期伤害。打破这个循环意味着逐步面对恐惧，而不是回避它。这正是暴露疗法的基础。",
+    "tryThoughtChallengerBtn": "试试思维挑战工具 →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "定义你的边界，并准备好用来沟通它们的话术。",
+    "myBoundaryLabel": "我的边界",
+    "responseScriptLabel": "回应话术",
+    "saveBoundaryBtn": "保存边界",
+    "examplesLabel": "示例：",
+    "defineNewBoundaryBtn": "定义一个新边界",
+    "yourBoundariesHeading": "你的边界",
+    "usedCount": "已使用 {{count}} 次",
+    "usedBtn": "已使用",
+    "emptyTitle": "还没有设定任何边界。",
+    "emptySubtitle": "从识别一个你想设定的边界开始。",
+    "areas": {
+      "work": "工作",
+      "family": "家庭",
+      "friends": "朋友",
+      "partner": "伴侣",
+      "selfCare": "自我照顾",
+      "time": "时间",
+      "money": "金钱",
+      "emotional": "情感",
+      "physical": "身体",
+      "digital": "数字生活"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "已复制！",
+    "toastCopiedDescription": "脚本已复制到剪贴板。"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "基于斯坦利-布朗模型的结构化安全计划。请与你的治疗师一起完成，或自行完成。",
+    "supportContactsTitle": "5. 我可以联系求助的人",
+    "supportContactsSubtitle": "在需要支持时可以联系的人",
+    "professionalsTitle": "6. 专业人士与危机热线",
+    "professionalsSubtitle": "治疗师、医生、危机热线（Samaritans：116 123）",
+    "environmentSafetyTitle": "7. 让环境更安全",
+    "reasonsForLivingTitle": "8. 我活下去的理由",
+    "saveSafetyPlanBtn": "保存安全计划",
+    "toastSavedTitle": "安全计划已保存",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 预警信号",
+        "subtitle": "什么想法、感受或情境提示你危机可能正在发展？",
+        "placeholder": "例如：难以入睡、远离朋友……"
+      },
+      "internalCoping": {
+        "title": "2. 内在应对策略",
+        "subtitle": "你可以独自做的、让自己不去想问题的事情",
+        "placeholder": "例如：散步、听音乐、洗澡……"
+      },
+      "distractionPeople": {
+        "title": "3. 可以帮你分散注意力的人",
+        "subtitle": "能提供分散注意力机会的人和社交场合",
+        "placeholder": "例如：给姐姐打电话、去咖啡馆……"
+      },
+      "distractionPlaces": {
+        "title": "4. 安全的地方",
+        "subtitle": "能让你感觉更安全的地方",
+        "placeholder": "例如：图书馆、朋友家……"
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "内在批评者说：",
+    "compassionateTranslationLabel": "慈悲的转译：",
+    "tryThis": "试试这个：",
+    "nextTip": "下一个提示",
+    "saveToLibrary": "保存到词库",
+    "needInspiration": "需要灵感？试试一个例子：",
+    "yourKinderVocabulary": "你的温柔词汇库",
+    "noTranslationsSaved": "尚未保存任何转译",
+    "startTranslating": "开始转译",
+    "toastSavedTitle": "转译已保存",
+    "toastSavedDescription": "已添加到你的温柔词汇库。",
+    "toastDeletedTitle": "已删除",
+    "toastDeletedDescription": "转译已移除。"
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "会前摘要",
+    "digestSubheading": "为你的治疗会话做好准备。你的治疗师可以看到这些笔记",
+    "lastSaved": "上次保存于 {{time}}",
+    "weekEventsLabel": "这周发生了什么？",
+    "howFeltLabel": "你总体感觉如何？",
+    "bringToSessionLabel": "你想在会话中讨论什么？",
+    "questionsForTherapistLabel": "给治疗师的问题",
+    "savingBtn": "保存中…",
+    "saveNotesBtn": "保存预备笔记",
+    "hidePreviousNotes": "隐藏以往笔记（已保存 {{count}} 条）",
+    "showPreviousNotes": "显示以往笔记（已保存 {{count}} 条）",
+    "nothingSavedYet": "尚未保存任何内容。",
+    "fillInPrompt": "在下次会话前，写下你心中所想。",
+    "toastSavedTitle": "会前准备已保存",
+    "toastSavedDescription": "你的笔记已为下次会话做好准备。"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "记录引发困难情绪的情境，有助于随时间发现规律",
+    "logTriggerBtn": "记录一个触发因素",
+    "situationLabel": "发生了什么？（情境）",
+    "situationPlaceholder": "例如：我的经理在团队面前给了我批评性的反馈",
+    "feelingLabel": "你感觉怎么样？",
+    "emotionOptions": [
+      "焦虑",
+      "愤怒",
+      "悲伤",
+      "不堪重负",
+      "沮丧",
+      "害怕",
+      "孤独",
+      "羞愧",
+      "易怒",
+      "麻木"
+    ],
+    "intensityLow": "低",
+    "intensityModerate": "中等",
+    "intensityVeryHigh": "非常高",
+    "responseLabel": "你是如何回应的？（可选）",
+    "responsePlaceholder": "例如：我沉默了下来，避免眼神接触，然后整晚都在担心这件事",
+    "savingBtn": "正在保存…",
+    "saveEntryBtn": "保存记录",
+    "recentTriggersHeading": "最近的触发因素",
+    "entryIntensity": "{{emotion}} · 强度 {{intensity}}/10",
+    "emptyTitle": "还没有记录任何触发因素。",
+    "emptySubtitle": "追踪规律有助于你和你的治疗师。"
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "三个问题，带着意图结束这一周",
+    "lastReflection": "上次反思于 {{time}}",
+    "wentWellLabel": "✅ 这周什么进展顺利？",
+    "challengedLabel": "🌊 什么让你感到挑战？",
+    "doOverLabel": "🔄 一件你会做得不同的事",
+    "savingBtn": "保存中…",
+    "saveReflectionBtn": "保存反思",
+    "noReflectionsYet": "尚无反思记录。",
+    "habitHint": "一个每周5分钟的习惯，效果会迅速累积。",
+    "toastSavedTitle": "反思已保存",
+    "toastSavedDescription": "很棒，你反思了这一周。"
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "挑战已添加",
+    "toastAddFailedTitle": "无法保存挑战",
+    "toastRemovedTitle": "挑战已移除"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "工作表已保存",
+    "toastSaveFailedTitle": "无法保存"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,6 +1298,36 @@
       "sprintCompleteDesc": "你做到了！前往成长页面查看你的进展。",
       "dayCompleteTitle": "第 {{day}} 天已完成！",
       "dayCompleteDesc": "明天回来完成第 {{day}} 天。"
+    },
+    "days": {
+      "1": {
+        "title": "到底是什么在困扰你？",
+        "subtitle": "列出你最大的3个压力源并标记其强度"
+      },
+      "2": {
+        "title": "压力下的呼吸控制",
+        "subtitle": "带计时器的引导式4-7-8呼吸法"
+      },
+      "3": {
+        "title": "捕捉想法",
+        "subtitle": "识别自动出现的消极想法"
+      },
+      "4": {
+        "title": "重新构建",
+        "subtitle": "建立一个平衡的替代想法"
+      },
+      "5": {
+        "title": "触发因素觉察",
+        "subtitle": "将触发因素与身体感觉对应起来"
+      },
+      "6": {
+        "title": "重写内心对话",
+        "subtitle": "用自我关怀取代内心的批评者"
+      },
+      "7": {
+        "title": "进展反思",
+        "subtitle": "回顾这一周并庆祝成果"
+      }
     }
   },
   "toolkitPage": {
@@ -852,5 +1355,13 @@
     "skillsIntro": "需要反复练习的内容，它们不是一次就能掌握的，而是每次回顾都会变得更容易。",
     "mainAriaLabel": "工具箱",
     "skillMeta": "{{duration}} 分钟 · 可反复练习"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "已记录",
+    "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "无法保存此内容——仍然计数，但我们无法记录它",
+    "oneWordPlaceholder": "一个词"
   }
 }

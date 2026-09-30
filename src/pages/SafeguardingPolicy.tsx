@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Shield, Download } from 'lucide-react';
 import { BackToHomeLink } from '@/components/layout/BackToHomeLink';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,7 +11,7 @@ import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 const EFFECTIVE_DATE = 'April 12, 2026';
 
-async function generatePDF() {
+async function generatePDF(t: TFunction) {
   const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
@@ -36,94 +38,95 @@ async function generatePDF() {
 
   doc.setFillColor(100, 80, 200); doc.rect(0, 0, pageW, 28, 'F');
   doc.setFontSize(18); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
-  doc.text('Theralink', margin, 12);
+  doc.text(t('safeguardingPolicy.pdf.brandName'), margin, 12);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-  doc.text('Safeguarding Policy', margin, 20);
+  doc.text(t('safeguardingPolicy.pdf.docSubtitle'), margin, 20);
   doc.setTextColor(0, 0, 0); y = 36;
-  write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
+  write(t('safeguardingPolicy.pdf.effectiveDateLine', { date: EFFECTIVE_DATE }), 9); y += 6;
 
-  heading('1. Purpose');
-  write('This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. not a crisis service. but we take our duty of care seriously.', 9);
+  heading(t('safeguardingPolicy.pdf.section1Title'));
+  write(t('safeguardingPolicy.pdf.section1Body'), 9);
   y += 4;
 
-  heading('2. Scope');
-  write('This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.', 9);
+  heading(t('safeguardingPolicy.pdf.section2Title'));
+  write(t('safeguardingPolicy.pdf.section2Body'), 9);
   y += 4;
 
-  heading('3. Automated Crisis Detection');
-  write('Theralink implements automated monitoring to detect indicators of crisis:', 9);
-  write('• Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries', 9);
-  write('• Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)', 9);
-  write('• Explicit crisis-related feeling tags selected during check ins', 9);
-  write('When detected, the platform immediately:', 9);
-  write('• Surfaces crisis resources for the country the user selects, or an international helpline directory', 9);
-  write('• Raises a risk flag visible to the connected therapist (best effort, not real-time monitoring)', 9);
-  write('• Offers access to the Emergency Calm grounding tools', 9);
+  heading(t('safeguardingPolicy.pdf.section3Title'));
+  write(t('safeguardingPolicy.pdf.section3Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section3Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section3Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section3Bullet3'), 9);
+  write(t('safeguardingPolicy.pdf.section3WhenDetected'), 9);
+  write(t('safeguardingPolicy.pdf.section3DetectedBullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section3DetectedBullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section3DetectedBullet3'), 9);
   y += 4;
 
-  heading('4. Therapist Responsibilities');
-  write('Therapists using Theralink retain full clinical responsibility for their clients. Specifically:', 9);
-  write('• Review risk flags promptly when notified', 9);
-  write('• Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise', 9);
-  write('• Escalate concerns through their own clinical governance framework', 9);
-  write('• Document safeguarding actions within their own professional records', 9);
+  heading(t('safeguardingPolicy.pdf.section4Title'));
+  write(t('safeguardingPolicy.pdf.section4Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section4Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section4Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section4Bullet3'), 9);
+  write(t('safeguardingPolicy.pdf.section4Bullet4'), 9);
   y += 4;
 
-  heading('5. Moderator Responsibilities');
-  write('Peer Circle moderators must:', 9);
-  write('• Complete safeguarding awareness training before moderating', 9);
-  write('• Intervene if a participant discloses risk of harm during a session', 9);
-  write('• Redirect participants to crisis resources and report incidents via the moderation log', 9);
-  write('• Never attempt to provide therapy or clinical advice within circles', 9);
+  heading(t('safeguardingPolicy.pdf.section5Title'));
+  write(t('safeguardingPolicy.pdf.section5Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section5Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section5Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section5Bullet3'), 9);
+  write(t('safeguardingPolicy.pdf.section5Bullet4'), 9);
   y += 4;
 
-  heading('6. Platform Limitations');
-  write('Theralink is not a crisis service. The platform:', 9);
-  write('• Cannot guarantee in real time monitoring of all user content', 9);
-  write('• Does not replace professional clinical judgment', 9);
-  write('• Cannot make emergency service referrals on behalf of users', 9);
-  write('• Relies on automated detection which may not capture all situations', 9);
+  heading(t('safeguardingPolicy.pdf.section6Title'));
+  write(t('safeguardingPolicy.pdf.section6Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section6Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section6Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section6Bullet3'), 9);
+  write(t('safeguardingPolicy.pdf.section6Bullet4'), 9);
   y += 4;
 
-  heading('7. Data and Confidentiality');
-  write('Safeguarding concerns are handled with strict confidentiality. Information is shared only:', 9);
-  write('• With the user\'s connected therapist', 9);
-  write('• With emergency services if there is an immediate threat to life (as required by law)', 9);
-  write('• As required by legal or regulatory obligations', 9);
+  heading(t('safeguardingPolicy.pdf.section7Title'));
+  write(t('safeguardingPolicy.pdf.section7Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section7Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section7Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section7Bullet3'), 9);
   y += 4;
 
-  heading('8. Children and Young People');
-  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user\'s country.', 9);
+  heading(t('safeguardingPolicy.pdf.section8Title'));
+  write(t('safeguardingPolicy.pdf.section8Body'), 9);
   y += 4;
 
-  heading('9. United Kingdom');
-  write('This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.', 9);
-  write('• Emergency services: 999. NHS non-emergency medical help: 111.', 9);
-  write('• Samaritans: call 116 123, free, 24 hours a day, every day.', 9);
-  write('• Shout: text SHOUT to 85258 for free, 24-hour text support.', 9);
-  write('• UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.', 9);
-  write('• UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.', 9);
-  write('• Data protection concerns in the UK can be raised with the Information Commissioner\'s Office (ICO).', 9);
+  heading(t('safeguardingPolicy.pdf.section9Title'));
+  write(t('safeguardingPolicy.pdf.section9Intro'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet1'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet2'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet3'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet4'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet5'), 9);
+  write(t('safeguardingPolicy.pdf.section9Bullet6'), 9);
   y += 4;
 
-  heading('10. Review');
-  write('This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies.', 9);
+  heading(t('safeguardingPolicy.pdf.section10Title'));
+  write(t('safeguardingPolicy.pdf.section10Body'), 9);
   y += 4;
 
-  heading('11. Contact');
-  write('Safeguarding concerns: info@theralinkapp.me', 9);
-  write('Location: United Kingdom', 9);
+  heading(t('safeguardingPolicy.pdf.section11Title'));
+  write(t('safeguardingPolicy.pdf.section11Line1'), 9);
+  write(t('safeguardingPolicy.pdf.section11Line2'), 9);
 
   const totalPages = (doc.internal as unknown as { getNumberOfPages: () => number }).getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink. Safeguarding Policy. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(t('safeguardingPolicy.pdf.footerLine', { page: i, total: totalPages }), pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
   doc.save('Theralink_Safeguarding_Policy.pdf');
 }
 
 export default function SafeguardingPolicy() {
+  const { t } = useTranslation('legal');
   usePageMeta(PAGE_META.safeguarding);
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -132,8 +135,8 @@ export default function SafeguardingPolicy() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6 flex items-center justify-between">
           <BackToHomeLink />
-          <Button variant="outline" size="sm" onClick={generatePDF}>
-            <Download className="h-4 w-4 mr-1" />Download PDF
+          <Button variant="outline" size="sm" onClick={() => generatePDF(t)}>
+            <Download className="h-4 w-4 mr-1" />{t('safeguardingPolicy.downloadPdf')}
           </Button>
         </div>
 
@@ -142,118 +145,125 @@ export default function SafeguardingPolicy() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Shield className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Safeguarding Policy</h1>
+                <h1 className="text-3xl font-bold text-foreground">{t('safeguardingPolicy.title')}</h1>
               </div>
-              <p className="text-sm text-muted-foreground">Effective Date: {EFFECTIVE_DATE}</p>
+              <p className="text-sm text-muted-foreground">{t('safeguardingPolicy.effectiveDate', { date: EFFECTIVE_DATE })}</p>
             </div>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. <strong>not a crisis service</strong>. but we take our duty of care seriously.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section1.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                <Trans t={t} i18nKey="safeguardingPolicy.section1.body" components={{ 1: <strong /> }} />
+              </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">Crisis resources for your country</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.crisisResources.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Pick your country to see the crisis lines that apply to you. Theralink never collects your precise
-                location; the selection is manual and you can change it at any time.
+                {t('safeguardingPolicy.crisisResources.body')}
               </p>
               <CrisisSupport />
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">2. Scope</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section2.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section2.body')}</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">3. Automated Crisis Detection</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink implements automated monitoring to detect indicators of crisis:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section3.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section3.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries</li>
-                <li>Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)</li>
-                <li>Explicit crisis-related feeling tags selected during check ins</li>
+                <li>{t('safeguardingPolicy.section3.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section3.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section3.bullet3')}</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mt-3">When detected, the platform immediately:</p>
+              <p className="text-muted-foreground leading-relaxed mt-3">{t('safeguardingPolicy.section3.whenDetected')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Surfaces crisis resources for the country the user selects (Theralink never collects precise location). Verified national lines are shown where we have them, and a link to an international helpline directory everywhere else</li>
-                <li>Raises a risk flag visible to the user's connected therapist, if they have one. This is a best-effort prompt for the therapist to review, not real-time monitoring, and may be seen hours or days later</li>
-                <li>Offers access to the Emergency Calm grounding tools</li>
-              </ul>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">4. Therapist Responsibilities</h2>
-              <p className="text-muted-foreground leading-relaxed">Therapists using Theralink retain <strong>full clinical responsibility</strong> for their clients:</p>
-              <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Review risk flags promptly when notified</li>
-                <li>Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise</li>
-                <li>Escalate concerns through their own clinical governance framework</li>
-                <li>Document safeguarding actions within their own professional records</li>
+                <li>{t('safeguardingPolicy.section3.detectedBullet1')}</li>
+                <li>{t('safeguardingPolicy.section3.detectedBullet2')}</li>
+                <li>{t('safeguardingPolicy.section3.detectedBullet3')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">5. Moderator Responsibilities</h2>
-              <p className="text-muted-foreground leading-relaxed">Peer Circle moderators must:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section4.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                <Trans t={t} i18nKey="safeguardingPolicy.section4.intro" components={{ 1: <strong /> }} />
+              </p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Complete safeguarding awareness training before moderating</li>
-                <li>Intervene if a participant discloses risk of harm during a session</li>
-                <li>Redirect participants to crisis resources and report incidents via the moderation log</li>
-                <li>Never attempt to provide therapy or clinical advice within circles</li>
+                <li>{t('safeguardingPolicy.section4.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section4.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section4.bullet3')}</li>
+                <li>{t('safeguardingPolicy.section4.bullet4')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">6. Platform Limitations</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink is <strong>not a crisis service</strong>. The platform:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section5.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section5.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Does not monitor user content in real time. Risk flags are reviewed by therapists when they next work, not immediately</li>
-                <li>Does not replace professional clinical judgment</li>
-                <li>Cannot make emergency service referrals on behalf of users</li>
-                <li>Relies on automated detection which may not capture all situations</li>
+                <li>{t('safeguardingPolicy.section5.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section5.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section5.bullet3')}</li>
+                <li>{t('safeguardingPolicy.section5.bullet4')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">7. Data and Confidentiality</h2>
-              <p className="text-muted-foreground leading-relaxed">Safeguarding concerns are handled with strict confidentiality. Information is shared only:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section6.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                <Trans t={t} i18nKey="safeguardingPolicy.section6.intro" components={{ 1: <strong /> }} />
+              </p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>With the user's connected therapist</li>
-                <li>With emergency services if there is an immediate threat to life (as required by law)</li>
-                <li>As required by legal or regulatory obligations</li>
+                <li>{t('safeguardingPolicy.section6.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section6.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section6.bullet3')}</li>
+                <li>{t('safeguardingPolicy.section6.bullet4')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">8. Children and Young People</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user's country.</p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">9. United Kingdom</h2>
-              <p className="text-muted-foreground leading-relaxed">This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section7.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section7.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Emergency services: 999. NHS non-emergency medical help: 111.</li>
-                <li>Samaritans: call 116 123, free, 24 hours a day, every day.</li>
-                <li>Shout: text SHOUT to 85258 for free, 24-hour text support.</li>
-                <li>UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.</li>
-                <li>UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.</li>
-                <li>Data protection concerns in the UK can be raised with the Information Commissioner's Office (ICO).</li>
+                <li>{t('safeguardingPolicy.section7.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section7.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section7.bullet3')}</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed">If you are outside the UK, use the country selector above to see the crisis lines that apply where you are.</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Review</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section8.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section8.body')}</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">11. Contact</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section9.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section9.body')}</p>
+              <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
+                <li>{t('safeguardingPolicy.section9.bullet1')}</li>
+                <li>{t('safeguardingPolicy.section9.bullet2')}</li>
+                <li>{t('safeguardingPolicy.section9.bullet3')}</li>
+                <li>{t('safeguardingPolicy.section9.bullet4')}</li>
+                <li>{t('safeguardingPolicy.section9.bullet5')}</li>
+                <li>{t('safeguardingPolicy.section9.bullet6')}</li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section9.outsideUk')}</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section10.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('safeguardingPolicy.section10.body')}</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">{t('safeguardingPolicy.section11.title')}</h2>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
-                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
-                <li>Location: United Kingdom</li>
+                <li>
+                  <Trans t={t} i18nKey="safeguardingPolicy.section11.email" components={{ 1: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline" /> }} />
+                </li>
+                <li>{t('safeguardingPolicy.section11.location')}</li>
               </ul>
             </section>
           </CardContent>

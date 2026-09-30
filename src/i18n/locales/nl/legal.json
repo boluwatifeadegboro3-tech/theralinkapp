@@ -1,0 +1,1116 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Privacybeleid",
+    "pageDescription": "Lees hoe Theralink uw persoonsgegevens verzamelt, gebruikt en beschermt in overeenstemming met de UK GDPR en de Data Protection Act 2018.",
+    "backToHome": "Terug naar home",
+    "title": "Privacybeleid",
+    "effectiveDate": "Ingangsdatum: {{date}}",
+    "lastUpdated": "Laatst bijgewerkt: {{date}}",
+    "introWelcome": "Welkom bij Theralink (\"wij\", \"ons\", \"onze\").",
+    "introNotMedical": "Theralink is een platform voor zelfregulatie en emotionele ondersteuning. <1>Het is geen medische of therapeutische dienst.</1>",
+    "introExplains": "Dit Privacybeleid legt uit hoe wij uw persoonsgegevens verzamelen, gebruiken, opslaan en beschermen in overeenstemming met de <1>UK GDPR</1> en de <3>Data Protection Act 2018</3>.",
+    "section1Title": "1. Wie wij zijn",
+    "section1Intro": "Theralink wordt beheerd door:",
+    "section1Email": "E-mail: <1>info@theralinkapp.me</1>",
+    "section1Location": "Locatie: Verenigd Koninkrijk",
+    "section1Controller": "Wij zijn de <1>verwerkingsverantwoordelijke</1> voor uw persoonsgegevens.",
+    "section2Title": "2. Welke gegevens wij verzamelen",
+    "section2Intro": "Wij kunnen de volgende gegevens verzamelen en verwerken:",
+    "section2AccountTitle": "A. Accountinformatie",
+    "section2AccountName": "Naam (indien opgegeven)",
+    "section2AccountEmail": "E-mailadres",
+    "section2AccountPassword": "Wachtwoord (versleuteld)",
+    "section2ContentTitle": "B. Door gebruikers gegenereerde inhoud",
+    "section2ContentReflections": "Reflecties",
+    "section2ContentRatings": "Emotionele beoordelingen",
+    "section2ContentJournals": "Dagboeken",
+    "section2ContentCheckIns": "Check-inantwoorden",
+    "section2UsageTitle": "C. Gebruiksgegevens",
+    "section2UsageTimestamps": "Sessietijdstempels",
+    "section2UsageFeature": "Functiegebruik",
+    "section2UsageDevice": "Apparaat-/browsertype",
+    "section2UsageIp": "IP-adres (voor beveiliging)",
+    "section2CommunicationTitle": "D. Communicatiegegevens",
+    "section2CommunicationSupport": "Berichten die naar de klantenservice zijn gestuurd",
+    "section3Title": "3. Hoe wij uw gegevens gebruiken",
+    "section3Intro": "Wij gebruiken uw gegevens om:",
+    "section3Provide": "het Theralink-platform te leveren en te onderhouden",
+    "section3Enable": "hulpmiddelen voor emotionele regulatie mogelijk te maken",
+    "section3Improve": "de gebruikerservaring te verbeteren",
+    "section3Monitor": "prestaties en beveiliging te bewaken",
+    "section3Respond": "te reageren op ondersteuningsverzoeken",
+    "section3Prevent": "misbruik van het platform te voorkomen",
+    "section3NoSell": "Wij verkopen uw gegevens niet.",
+    "section4Title": "4. Rechtsgrondslag voor verwerking (UK GDPR)",
+    "section4Intro": "Wij verwerken uw gegevens op basis van:",
+    "section4Consent": "<1>Toestemming</1>, wanneer u een account aanmaakt en het platform gebruikt",
+    "section4LegitimateInterest": "<1>Gerechtvaardigd belang</1>, om de functionaliteit te verbeteren en de beveiliging te waarborgen",
+    "section4LegalObligation": "<1>Wettelijke verplichting</1>, indien wettelijk vereist",
+    "section4Withdraw": "U kunt uw toestemming op elk moment intrekken door uw account te verwijderen.",
+    "section5Title": "5. Gegevensopslag en beveiliging",
+    "section5Intro": "Wij nemen redelijke technische en organisatorische maatregelen om uw gegevens te beschermen.",
+    "section5Encrypted": "Alle gegevens worden verzonden via versleutelde verbindingen (HTTPS).",
+    "section5Stored": "Gegevens worden opgeslagen in beveiligde, beheerde infrastructuuromgevingen.",
+    "section5Restricted": "De toegang tot administratieve systemen is beperkt.",
+    "section5Safeguards": "Wij implementeren waarborgen tegen ongeautoriseerde toegang.",
+    "section5NoSystem": "Hoewel wij sterke beveiligingsmaatregelen implementeren, is geen enkel systeem 100% veilig.",
+    "section6Title": "6. Bewaartermijn van gegevens",
+    "section6Intro": "Wij bewaren uw gegevens:",
+    "section6Active": "zolang uw account actief blijft",
+    "section6Deletion": "totdat u om verwijdering verzoekt",
+    "section6Legal": "of zoals vereist door wettelijke verplichtingen",
+    "section6Inactive": "Inactieve accounts kunnen na een periode van inactiviteit worden verwijderd.",
+    "section7Title": "7. Uw rechten (UK GDPR)",
+    "section7Intro": "U heeft het recht om:",
+    "section7Access": "toegang te krijgen tot uw persoonsgegevens",
+    "section7Correct": "onjuiste gegevens te corrigeren",
+    "section7Deletion": "verwijdering te verzoeken (recht op vergetelheid)",
+    "section7Restrict": "de verwerking te beperken",
+    "section7Portability": "gegevensoverdraagbaarheid te verzoeken",
+    "section7Object": "bezwaar te maken tegen verwerking",
+    "section7ExerciseContact": "Om uw rechten uit te oefenen, neemt u contact op met:",
+    "section7RespondWithin": "Wij reageren binnen een maand.",
+    "section8Title": "8. Delen van gegevens",
+    "section8NoSellRent": "Wij verkopen of verhuren uw gegevens niet.",
+    "section8Intro": "Wij delen gegevens uitsluitend met:",
+    "section8Hosting": "Aanbieders van infrastructuurhosting",
+    "section8Analytics": "Analyseaanbieders (indien van toepassing)",
+    "section8Legal": "Wettelijke autoriteiten indien wettelijk vereist",
+    "section8ThirdParties": "Alle derde partijen zijn verplicht om gegevensbeveiligingsnormen te handhaven.",
+    "section9Title": "9. Internationale overdrachten",
+    "section9Body": "Als gegevens buiten het Verenigd Koninkrijk worden opgeslagen, zorgen wij ervoor dat passende waarborgen aanwezig zijn, zoals standaardcontractbepalingen.",
+    "section10Title": "10. Privacy van kinderen",
+    "section10Body": "Theralink is niet bedoeld voor gebruikers jonger dan 18 jaar. Wij verzamelen niet bewust gegevens van minderjarigen.",
+    "section11Title": "11. Medische disclaimer",
+    "section11NotMedical": "Theralink is <1>geen medische dienst</1> en biedt geen therapie, diagnose of behandeling.",
+    "section11Crisis": "Als u zich in een geestelijke gezondheidscrisis bevindt, neem dan contact op met de hulpdiensten of een erkende professional.",
+    "section12Title": "12. Wijzigingen in dit beleid",
+    "section12Body": "Wij kunnen dit Privacybeleid periodiek bijwerken. Wijzigingen worden op deze pagina gepubliceerd met een bijgewerkte ingangsdatum.",
+    "section13Title": "13. Contact",
+    "section13Intro": "Als u vragen heeft over dit beleid of uw gegevens:",
+    "section13Email": "E-mail: <1>info@theralinkapp.me</1>",
+    "section13Location": "Locatie: Verenigd Koninkrijk"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Servicevoorwaarden",
+    "pageTitle": "Servicevoorwaarden",
+    "effectiveBadge": "Met onmiddellijke ingang van kracht",
+    "lastUpdatedLine": "Laatst bijgewerkt: <1>26 maart 2026</1> · Deze Voorwaarden regelen uw gebruik van Theralink, beheerd door Theralink Ltd.",
+    "disclaimerBanner": "Theralink is een ondersteuningsmiddel, <1>GEEN</1> crisisdienst of klinische behandeling. Als u zich in onmiddellijk gevaar bevindt, bel dan nu de hulpdiensten.",
+    "contentsLabel": "Inhoud",
+    "introParagraph": "Deze Servicevoorwaarden (\"Voorwaarden\") regelen uw gebruik van het Theralink-platform. Door een account aan te maken of gebruik te maken van onze diensten, stemt u ermee in gebonden te zijn aan deze Voorwaarden. Lees ze zorgvuldig door.",
+    "contactHeading": "Vragen over deze Voorwaarden?",
+    "contactSubheading": "Onze juridische en privacyteams helpen u graag verder.",
+    "contactLegalLabel": "Juridische vragen:",
+    "contactDataLabel": "Gegevensverzoeken:",
+    "contactGeneralLabel": "Algemeen:",
+    "footerPrivacyPolicy": "Privacybeleid",
+    "footerCrisisResources": "Crisisbronnen",
+    "footerBackToApp": "Terug naar de app",
+    "section1": {
+      "title": "1. Reikwijdte van het platform",
+      "intro": "Theralink is een digitaal welzijnsondersteuningsmiddel dat is ontworpen om personen te helpen met emotionele regulatie, reflectie en begeleide zelfhulpoefeningen tussen therapiesessies door. Theralink is GEEN therapiedienst, klinische behandeling, medische dienst of platform voor crisisinterventie.",
+      "para1": "Door Theralink te gebruiken, erkent u dat:",
+      "bullet1": "het platform professionele therapie, counseling of psychiatrische zorg aanvult, maar niet vervangt.",
+      "bullet2": "Theralink bedoeld is voor personen met milde tot matige emotionele of psychologische moeilijkheden.",
+      "bullet3": "u professionele hulp van een gekwalificeerde deskundige moet zoeken als u ernstige of complexe geestelijke gezondheidsproblemen ervaart."
+    },
+    "section2": {
+      "title": "2. Klinische verantwoordelijkheid en crisisdisclaimer",
+      "intro": "Theralink draagt geen klinische verantwoordelijkheid voor enige gebruiker. Het platform biedt geen diagnoses, voorschriften of klinische beoordelingen.",
+      "sub1Heading": "In een noodsituatie of crisis op het gebied van geestelijke gezondheid:",
+      "sub1Bullet1": "Bel de hulpdiensten (bijv. 999 in het Verenigd Koninkrijk, 911 in de VS, 112 in Nederland en België).",
+      "sub1Bullet2": "Neem contact op met een crisislijn zoals de Samaritans (116 123, VK) of een plaatselijk equivalent.",
+      "sub1Bullet3": "Ga naar de dichtstbijzijnde spoedeisende hulp.",
+      "sub2Heading": "Belangrijke beperkingen:",
+      "sub2Bullet1": "Als u suïcidale gedachten, zelfbeschadiging of een dreigend risico voor uzelf of anderen onthult, verwijst Theralink u naar crisisbronnen. Dit is een veiligheidsfunctie, geen klinische interventie.",
+      "sub2Bullet2": "Theralink kan namens u geen contact opnemen met de hulpdiensten.",
+      "sub2Bullet3": "Therapeuten op het platform zijn onafhankelijke professionals. Theralink stelt geen therapeuten in dienst en aanvaardt geen aansprakelijkheid voor het advies, het gedrag of de professionele beslissingen van een therapeut die het platform gebruikt."
+    },
+    "section3": {
+      "title": "3. Gegevensbescherming en vertrouwelijkheid",
+      "intro": "Uw privacy en vertrouwelijkheid worden serieus genomen. Gegevens over geestelijke gezondheid worden onder de UK GDPR geclassificeerd als bijzondere categorie gegevens.",
+      "sub1Heading": "Hoe wij uw gegevens beschermen:",
+      "sub1Bullet1": "Alle gegevens zijn versleuteld in rust (AES-256) en tijdens verzending (TLS 1.3).",
+      "sub1Bullet2": "Strikte rijniveaubeveiliging (Row-Level Security, RLS) zorgt ervoor dat alleen u en uw gekoppelde therapeut toegang hebben tot uw gegevens.",
+      "sub1Bullet3": "Wij verkopen, verhuren of delen uw persoonsgegevens niet met derden voor marketingdoeleinden.",
+      "sub1Bullet4": "Auditlogboeken registreren alle toegang tot gevoelige gegevens ten behoeve van verantwoording.",
+      "sub2Heading": "Bewaring van gegevens:",
+      "sub2Bullet1": "U kunt op elk moment via de Profielinstellingen verzoeken om verwijdering van uw account en gegevens.",
+      "sub2Bullet2": "Bepaalde geanonimiseerde analytische gegevens kunnen worden bewaard ten behoeve van platformverbetering.",
+      "sub2Bullet3": "Voor volledige details, zie ons Privacybeleid op theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Verantwoordelijkheden van de gebruiker",
+      "intro": "Door Theralink te gebruiken, stemt u ermee in om:",
+      "bullet1": "het platform alleen te gebruiken voor persoonlijke ondersteuning op het gebied van geestelijke gezondheid en niet voor onwettige doeleinden.",
+      "bullet2": "nauwkeurige informatie te verstrekken tijdens onboarding en accountinstelling.",
+      "bullet3": "uw inloggegevens niet met anderen te delen.",
+      "bullet4": "niet te proberen toegang te krijgen tot de gegevens van andere gebruikers.",
+      "bullet5": "professionele noodhulp te zoeken als uw veiligheid in gevaar is.",
+      "bullet6": "andere communityleden met respect te behandelen in Peer Circles.",
+      "bullet7": "het platform niet te gebruiken om anderen lastig te vallen, te bedreigen of te schaden.",
+      "para1": "Schending van deze voorwaarden kan leiden tot opschorting of beëindiging van het account."
+    },
+    "section5": {
+      "title": "5. Gevoeligheid van gegevens over geestelijke gezondheid",
+      "intro": "U begrijpt en gaat ermee akkoord dat:",
+      "bullet1": "de informatie die u deelt op Theralink (check-ins, dagboekvermeldingen, chatgesprekken, beoordelingen) gevoelige gegevens over geestelijke gezondheid zijn.",
+      "bullet2": "deze gegevens worden verwerkt om gepersonaliseerde ondersteuningsfuncties te bieden.",
+      "bullet3": "uw gekoppelde therapeut (indien aanwezig) toegang heeft tot de gegevens die u met hem/haar deelt als onderdeel van uw therapeutische relatie.",
+      "bullet4": "door AI gegenereerde inzichten geen klinische beoordelingen zijn en niet als zodanig mogen worden beschouwd.",
+      "bullet5": "Theralink privacyvriendelijke AI-modellen gebruikt. Uw gesprekken met Thera (de AI-metgezel) worden uitsluitend gebruikt om antwoorden binnen de betreffende sessie te geven."
+    },
+    "section6": {
+      "title": "6. Beperking van aansprakelijkheid",
+      "intro": "Voor zover maximaal toegestaan door de wet:",
+      "bullet1": "levert Theralink het platform \"as is\" zonder enige vorm van garantie.",
+      "bullet2": "is Theralink niet aansprakelijk voor emotioneel leed, schade of nadelige gevolgen die voortvloeien uit het gebruik van het platform.",
+      "bullet3": "is Theralink niet verantwoordelijk voor het gedrag of het advies van onafhankelijke therapeuten op het platform.",
+      "bullet4": "overschrijdt de totale aansprakelijkheid van Theralink jegens u voor claims niet het bedrag dat u in de voorgaande 12 maanden voor de dienst heeft betaald.",
+      "para1": "Deze beperkingen zijn niet van toepassing waar dit verboden is door de toepasselijke wetgeving (bijv. in geval van grove nalatigheid of fraude)."
+    },
+    "section7": {
+      "title": "7. Toepasselijk recht",
+      "intro": "Deze Voorwaarden worden beheerst door de wetten van Engeland en Wales. Eventuele geschillen die voortvloeien uit of verband houden met deze Voorwaarden vallen onder de exclusieve bevoegdheid van de rechtbanken van Engeland en Wales.",
+      "bullet1": "Als een bepaling van deze Voorwaarden niet-afdwingbaar wordt bevonden, blijven de overige bepalingen volledig van kracht.",
+      "bullet2": "Ons verzuim om een recht of bepaling van deze Voorwaarden af te dwingen, wordt niet beschouwd als een afstand van dat recht.",
+      "bullet3": "Deze Voorwaarden vormen de volledige overeenkomst tussen u en Theralink met betrekking tot uw gebruik van het platform."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Gegevensbeschermingseffectbeoordeling",
+    "pageDescription": "Theralink DPIA. Gegevensinventaris, rechtsgrondslag, risico's en mitigaties voor de verwerking van gegevens ter ondersteuning van geestelijke gezondheid onder de UK GDPR.",
+    "backToTrust": "Terug naar Vertrouwen & Beveiliging",
+    "title": "Gegevensbeschermingseffectbeoordeling",
+    "lastReviewed": "Laatst beoordeeld: {{date}}",
+    "intro": "Omdat Theralink informatie verwerkt die verband houdt met ondersteuning op het gebied van geestelijke gezondheid, onderhouden wij een Gegevensbeschermingseffectbeoordeling in lijn met de richtlijnen van de ICO over artikel 35 van de UK GDPR. Deze pagina is een publiek toegankelijke samenvatting; het volledige interne document wordt ten minste jaarlijks beoordeeld.",
+    "section1": {
+      "title": "1. Omvang van de verwerking",
+      "body": "Theralink is een gestructureerd platform voor zelfregulatie en ondersteuning tussen sessies, gebruikt door cliënten naast, en met toestemming van, hun therapeut. Het is geen medische dienst. De klinische verantwoordelijkheid blijft bij de erkende therapeut."
+    },
+    "section2": {
+      "title": "2. Gegevensinventaris",
+      "headerCategory": "Gegevenscategorie",
+      "headerPurpose": "Doel",
+      "headerRetention": "Bewaartermijn",
+      "row1Category": "Account (e-mail, bijnaam)",
+      "row1Purpose": "Authenticatie",
+      "row1Retention": "Tot verwijdering van account",
+      "row2Category": "Stemmings-/stress-check-ins",
+      "row2Purpose": "Zelfregulatie bijhouden",
+      "row2Retention": "Tot verwijdering van account",
+      "row3Category": "Reflecties, dagboeken",
+      "row3Purpose": "Door de gebruiker beheerde inhoud",
+      "row3Retention": "Tot verwijdering van account",
+      "row4Category": "Berichten tussen therapeut en cliënt",
+      "row4Purpose": "Communicatie tussen sessies",
+      "row4Retention": "Totdat een van beide partijen verwijdert",
+      "row5Category": "Klinische beoordelingen (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Uitkomstmeting met toestemming",
+      "row5Retention": "Tot verwijdering van account",
+      "row6Category": "Auditlogboeken van therapeuttoegang",
+      "row6Purpose": "Verantwoording",
+      "row6Retention": "24 maanden",
+      "row7Category": "Facturering (alleen therapeuten)",
+      "row7Purpose": "Abonnementsbeheer",
+      "row7Retention": "Zoals vereist door belastingwetgeving"
+    },
+    "section3": {
+      "title": "3. Rechtsgrondslag",
+      "bullet1": "<1>Toestemming (Art. 6(1)(a) en Art. 9(2)(a)):</1> Voor het aanmaken van een account, inhoud met betrekking tot geestelijke gezondheid en het delen van gegevens met een therapeut.",
+      "bullet2": "<1>Overeenkomst (Art. 6(1)(b)):</1> Om de dienst te leveren waarvoor de gebruiker zich heeft aangemeld.",
+      "bullet3": "<1>Gerechtvaardigd belang (Art. 6(1)(f)):</1> Platformbeveiliging, misbruikpreventie en auditlogboeken.",
+      "bullet4": "<1>Wettelijke verplichting (Art. 6(1)(c)):</1> Reageren op rechtmatige verzoeken en inbreukmeldingen."
+    },
+    "section4": {
+      "title": "4. Risicoregister en mitigaties",
+      "likelihoodImpactLine": "Waarschijnlijkheid: {{likelihood}} · Impact: {{impact}}",
+      "risk1": {
+        "risk": "Ongeautoriseerde toegang tot een cliëntaccount of -inhoud",
+        "likelihood": "Laag",
+        "impact": "Hoog",
+        "mitigation1": "Row-Level Security voor elke gebruikersgegevenstabel",
+        "mitigation2": "Bescherming tegen gelekte wachtwoorden (HIBP) afgedwongen",
+        "mitigation3": "Tweestapsverificatie beschikbaar voor therapeutaccounts",
+        "mitigation4": "Geen anonieme aanmeldingen; expliciete validatie van sessietokens"
+      },
+      "risk2": {
+        "risk": "Therapeut bekijkt de gegevens van de verkeerde cliënt",
+        "likelihood": "Zeer laag",
+        "impact": "Hoog",
+        "mitigation1": "Toegang van de therapeut wordt bemiddeld via de relatietabel `therapist_clients`",
+        "mitigation2": "Server-side `SECURITY DEFINER`-functies dwingen toegangscontroles af",
+        "mitigation3": "Elke gevoelige leesbewerking wordt geschreven naar een onveranderlijk auditlogboek"
+      },
+      "risk3": {
+        "risk": "Datalek bij de leverancier",
+        "likelihood": "Laag",
+        "impact": "Hoog",
+        "mitigation1": "Beperkte, gescreende lijst van subverwerkers met standaardcontractbepalingen waar van toepassing",
+        "mitigation2": "AES-256 in rust, TLS 1.3 tijdens verzending",
+        "mitigation3": "Gedocumenteerde incidentrespons met melding aan de ICO binnen 72 uur"
+      },
+      "risk4": {
+        "risk": "AI-verwerking van gevoelige inhoud",
+        "likelihood": "Gemiddeld",
+        "impact": "Gemiddeld",
+        "mitigation1": "Geen training op gebruikersgegevens",
+        "mitigation2": "Verzoeken worden gerouteerd via de Lovable AI Gateway onder standaardcontractbepalingen",
+        "mitigation3": "AI-functies zijn opt-in en worden in eenvoudige taal beschreven"
+      },
+      "risk5": {
+        "risk": "Misbruik van het platform voor crisisondersteuning",
+        "likelihood": "Gemiddeld",
+        "impact": "Hoog",
+        "mitigation1": "Permanente disclaimer dat Theralink geen crisisdienst is",
+        "mitigation2": "Trefwoorddetectie verwijst gebruikers naar lokale noodhulpbronnen op /get-help",
+        "mitigation3": "Verplichte veiligheidstoestemmingspoort tijdens onboarding"
+      }
+    },
+    "section5": {
+      "title": "5. Restrisico",
+      "body": "Na bovenstaande mitigaties wordt het restrisico beoordeeld als <1>laag</1>. Het grootste resterende hiaat is het ontbreken van een onafhankelijk penetratietestrapport; het aanpakken hiervan staat op onze beveiligingsroutekaart."
+    },
+    "section6": {
+      "title": "6. Beoordeling",
+      "body": "Deze DPIA wordt ten minste jaarlijks beoordeeld, en telkens wanneer een materiële wijziging wordt aangebracht in de verwerking (bijv. een nieuwe subverwerker, een nieuwe gegevenscategorie, een nieuwe functie die de rechtsgrondslag wijzigt)."
+    },
+    "section7": {
+      "title": "7. Contact",
+      "contactLabel": "Contactpersoon gegevensbescherming:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Incidentresponsbeleid",
+    "pageDescription": "Hoe Theralink beveiligings- of gegevensincidenten detecteert, erop reageert en gebruikers informeert, in lijn met de 72-uursmeldingsplicht van de UK GDPR.",
+    "backToTrust": "Terug naar Vertrouwen & Beveiliging",
+    "title": "Incidentresponsbeleid",
+    "lastReviewed": "Laatst beoordeeld: {{date}}",
+    "section1": {
+      "title": "1. Doel",
+      "body": "Dit beleid beschrijft hoe Theralink beveiligings- of persoonsgegevensincidenten detecteert, beperkt, onderzoekt en belanghebbenden hierover informeert. Het bestaat zodat therapeuten en cliënten precies weten wat ze kunnen verwachten als er iets misgaat."
+    },
+    "section2": {
+      "title": "2. Wat als incident wordt beschouwd",
+      "bullet1": "Ongeautoriseerde toegang, openbaarmaking, wijziging of verlies van persoonsgegevens.",
+      "bullet2": "Compromittering van authenticatiesystemen of therapeutaccounts.",
+      "bullet3": "Service-onderbrekende storingen van meer dan 30 minuten.",
+      "bullet4": "Ontdekking van een softwarekwetsbaarheid die tot een van bovenstaande kan leiden."
+    },
+    "section3": {
+      "title": "3. Detectie",
+      "intro": "Incidenten worden gedetecteerd via:",
+      "bullet1": "Geautomatiseerde platformmonitoring en foutopsporing.",
+      "bullet2": "Periodieke beveiligingsscans en databaselinting.",
+      "bullet3": "Auditlogboekbeoordeling voor gevoelige handelingen (toegang tot therapeutgegevens, accountverwijdering, rolwijzigingen).",
+      "bullet4": "Meldingen van gebruikers of externe onderzoekers via <1>info@theralinkapp.me</1> of <2>onze pagina voor verantwoorde openbaarmaking</2>."
+    },
+    "section4": {
+      "title": "4. Responstijdlijn",
+      "bullet1": "<1>Binnen 1 uur na detectie:</1> Beoordeling van de melding, classificatie van de ernst en start van de inperking.",
+      "bullet2": "<1>Binnen 24 uur:</1> Vaststelling van de omvang, betrokken gebruikers en de hoofdoorzaak.",
+      "bullet3": "<1>Binnen 72 uur nadat men kennis heeft gekregen van een meldingsplichtige inbreuk op persoonsgegevens:</1> Melding aan het Britse Information Commissioner's Office (ICO) waar vereist onder artikel 33 van de UK GDPR.",
+      "bullet4": "<1>Zonder onnodige vertraging:</1> Rechtstreekse melding aan getroffen gebruikers (via e-mail en in-app) wanneer het incident waarschijnlijk een hoog risico oplevert voor hun rechten en vrijheden (artikel 34)."
+    },
+    "section5": {
+      "title": "5. Inperking en herstel",
+      "bullet1": "Intrekking van gecompromitteerde inloggegevens en rotatie van eventuele getroffen sleutels of tokens.",
+      "bullet2": "Verhelpen van de onderliggende kwetsbaarheid en verificatie door middel van een hertest.",
+      "bullet3": "Herstel van de dienst vanaf schone back-ups als de gegevensintegriteit in twijfel wordt getrokken. Dagelijkse back-ups worden bewaard met point-in-time herstel op beheerde infrastructuur.",
+      "bullet4": "Bewaring van bewijsmateriaal voor beoordeling na het incident."
+    },
+    "section6": {
+      "title": "6. Communicatie",
+      "body": "Communicatie richting gebruikers zal in eenvoudige taal aangeven: wat er is gebeurd, welke gegevens erbij betrokken waren, wat wij hebben gedaan, wat wij de gebruiker vragen te doen, en hoe contact met ons op te nemen bij vragen. Wij zullen niets bagatelliseren. Wij zullen de openbaarmaking niet vertragen om de reputatie te beschermen."
+    },
+    "section7": {
+      "title": "7. Beoordeling na het incident",
+      "body": "Binnen 14 dagen na oplossing voeren wij een blaamvrije beoordeling uit en werken wij controles, code, monitoring of dit beleid bij om herhaling te voorkomen. Een geanonimiseerde samenvatting wordt toegevoegd aan ons interne incidentregister."
+    },
+    "section8": {
+      "title": "8. Contact",
+      "body": "Beveiligings- of privacykwesties: <1>info@theralinkapp.me</1>. Details over verantwoorde openbaarmaking op <2>onze pagina voor verantwoorde openbaarmaking</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "PDF downloaden",
+    "title": "Beleid inzake bescherming en veiligheid",
+    "effectiveDate": "Ingangsdatum: {{date}}",
+    "section1": {
+      "title": "1. Doel",
+      "body": "Dit beleid beschrijft de aanpak van Theralink met betrekking tot de bescherming van gebruikers die mogelijk risico op schade lopen. Theralink is een gestructureerd ondersteuningsmiddel. <1>geen crisisdienst</1>. maar wij nemen onze zorgplicht serieus."
+    },
+    "crisisResources": {
+      "title": "Crisisbronnen voor uw land",
+      "body": "Selecteer uw land om de crisislijnen te zien die op u van toepassing zijn. Theralink verzamelt nooit uw precieze locatie; de selectie gebeurt handmatig en u kunt deze op elk moment wijzigen."
+    },
+    "section2": {
+      "title": "2. Reikwijdte",
+      "body": "Dit beleid is van toepassing op alle gebruikers, therapeuten, moderatoren en personeel die interactie hebben met het Theralink-platform."
+    },
+    "section3": {
+      "title": "3. Geautomatiseerde crisisdetectie",
+      "intro": "Theralink implementeert geautomatiseerde monitoring om indicatoren van een crisis te detecteren:",
+      "bullet1": "Trefwoorden en zinsdelen die verband houden met zelfbeschadiging of suïcidale gedachten in check-ins en dagboekvermeldingen",
+      "bullet2": "Aanhoudend lage stemmingsscores (stemming ≤ 2 gedurende 3 of meer opeenvolgende dagen)",
+      "bullet3": "Expliciete crisisgerelateerde gevoelstags geselecteerd tijdens check-ins",
+      "whenDetected": "Bij detectie doet het platform onmiddellijk het volgende:",
+      "detectedBullet1": "Toont crisisbronnen voor het door de gebruiker geselecteerde land (Theralink verzamelt nooit de precieze locatie). Geverifieerde nationale lijnen worden getoond waar beschikbaar, en elders een link naar een internationale hulplijnendirectory",
+      "detectedBullet2": "Plaatst een risicomarkering die zichtbaar is voor de gekoppelde therapeut van de gebruiker, indien aanwezig. Dit is een naar beste vermogen ingezette prompt voor de therapeut om te beoordelen, geen realtime monitoring, en kan pas uren of dagen later worden gezien",
+      "detectedBullet3": "Biedt toegang tot de Emergency Calm gronding-tools"
+    },
+    "section4": {
+      "title": "4. Verantwoordelijkheden van therapeuten",
+      "intro": "Therapeuten die Theralink gebruiken, behouden de <1>volledige klinische verantwoordelijkheid</1> voor hun cliënten:",
+      "bullet1": "risicomarkeringen onmiddellijk beoordelen wanneer zij hierover worden geïnformeerd",
+      "bullet2": "hun eigen beschermingsprocedures onderhouden in overeenstemming met de beroepsorganisatie en toezichthouder die van toepassing zijn op de plaats waar zij praktiseren",
+      "bullet3": "zorgen escaleren via hun eigen klinische governancekader",
+      "bullet4": "beschermingsacties documenteren in hun eigen professionele dossiers"
+    },
+    "section5": {
+      "title": "5. Verantwoordelijkheden van moderatoren",
+      "intro": "Moderatoren van Peer Circles moeten:",
+      "bullet1": "voorafgaand aan het modereren een training over bewustwording van bescherming voltooien",
+      "bullet2": "ingrijpen als een deelnemer tijdens een sessie een risico op schade onthult",
+      "bullet3": "deelnemers doorverwijzen naar crisisbronnen en incidenten melden via het moderatielogboek",
+      "bullet4": "nooit proberen therapie of klinisch advies te geven binnen circles"
+    },
+    "section6": {
+      "title": "6. Beperkingen van het platform",
+      "intro": "Theralink is <1>geen crisisdienst</1>. Het platform:",
+      "bullet1": "monitort gebruikersinhoud niet in realtime. Risicomarkeringen worden door therapeuten beoordeeld wanneer zij eerstvolgend werken, niet onmiddellijk",
+      "bullet2": "vervangt geen professioneel klinisch oordeel",
+      "bullet3": "kan geen doorverwijzingen naar hulpdiensten namens gebruikers doen",
+      "bullet4": "vertrouwt op geautomatiseerde detectie die mogelijk niet alle situaties vastlegt"
+    },
+    "section7": {
+      "title": "7. Gegevens en vertrouwelijkheid",
+      "intro": "Beschermingskwesties worden met strikte vertrouwelijkheid behandeld. Informatie wordt alleen gedeeld:",
+      "bullet1": "met de gekoppelde therapeut van de gebruiker",
+      "bullet2": "met hulpdiensten bij een onmiddellijke levensbedreiging (zoals wettelijk vereist)",
+      "bullet3": "zoals vereist door wettelijke of regelgevende verplichtingen"
+    },
+    "section8": {
+      "title": "8. Kinderen en jongeren",
+      "body": "Theralink is niet bedoeld voor gebruikers jonger dan 18 jaar. Als wij ontdekken dat een gebruiker jonger dan 18 jaar is, wordt het account opgeschort en worden passende stappen ondernomen in overeenstemming met de beschermingswetgeving die van toepassing is in het land van de gebruiker."
+    },
+    "section9": {
+      "title": "9. Verenigd Koninkrijk",
+      "body": "Dit gedeelte is van toepassing op gebruikers en therapeuten in het Verenigd Koninkrijk. Overal elders zijn de algemene secties hierboven van toepassing en nemen de eigen nationale diensten, toezichthouders en wetgeving hun plaats in.",
+      "bullet1": "Hulpdiensten: 999. Niet-spoedeisende medische hulp van de NHS: 111.",
+      "bullet2": "Samaritans: bel 116 123, gratis, 24 uur per dag, elke dag.",
+      "bullet3": "Shout: stuur SHOUT naar 85258 voor gratis, 24-uurs tekstondersteuning.",
+      "bullet4": "Van therapeuten in het Verenigd Koninkrijk wordt verwacht dat zij de beschermingsvereisten van hun beroepsorganisatie naleven, zoals de BACP, UKCP of BPS.",
+      "bullet5": "Britse beschermingswetgeving, waaronder de Children Act 1989 en 2004 en de Care Act 2014, is van toepassing op zorgen die worden geuit over gebruikers in het VK.",
+      "bullet6": "Zorgen over gegevensbescherming in het VK kunnen worden voorgelegd aan het Information Commissioner's Office (ICO).",
+      "outsideUk": "Als u zich buiten het Verenigd Koninkrijk bevindt, gebruikt u de landkiezer hierboven om de crisislijnen te zien die op uw locatie van toepassing zijn."
+    },
+    "section10": {
+      "title": "10. Beoordeling",
+      "body": "Dit beleid wordt jaarlijks beoordeeld en indien nodig bijgewerkt om wijzigingen in wetgeving, platformmogelijkheden of best practice-richtlijnen van de relevante toezichthouders en beroepsorganisaties te weerspiegelen."
+    },
+    "section11": {
+      "title": "11. Contact",
+      "email": "E-mail: <1>info@theralinkapp.me</1>",
+      "location": "Locatie: Verenigd Koninkrijk"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Beleid inzake bescherming en veiligheid",
+      "effectiveDateLine": "Ingangsdatum: {{date}}",
+      "section1Title": "1. Doel",
+      "section1Body": "Dit beleid beschrijft de aanpak van Theralink met betrekking tot de bescherming van gebruikers die mogelijk risico op schade lopen. Theralink is een gestructureerd ondersteuningsmiddel. geen crisisdienst. maar wij nemen onze zorgplicht serieus.",
+      "section2Title": "2. Reikwijdte",
+      "section2Body": "Dit beleid is van toepassing op alle gebruikers, therapeuten, moderatoren en personeel die interactie hebben met het Theralink-platform.",
+      "section3Title": "3. Geautomatiseerde crisisdetectie",
+      "section3Intro": "Theralink implementeert geautomatiseerde monitoring om indicatoren van een crisis te detecteren:",
+      "section3Bullet1": "• Trefwoorden en zinsdelen die verband houden met zelfbeschadiging of suïcidale gedachten in check-ins en dagboekvermeldingen",
+      "section3Bullet2": "• Aanhoudend lage stemmingsscores (stemming ≤ 2 gedurende 3 of meer opeenvolgende dagen)",
+      "section3Bullet3": "• Expliciete crisisgerelateerde gevoelstags geselecteerd tijdens check-ins",
+      "section3WhenDetected": "Bij detectie doet het platform onmiddellijk het volgende:",
+      "section3DetectedBullet1": "• Toont crisisbronnen voor het door de gebruiker geselecteerde land, of een internationale hulplijnendirectory",
+      "section3DetectedBullet2": "• Plaatst een risicomarkering die zichtbaar is voor de gekoppelde therapeut (naar beste vermogen, geen realtime monitoring)",
+      "section3DetectedBullet3": "• Biedt toegang tot de Emergency Calm gronding-tools",
+      "section4Title": "4. Verantwoordelijkheden van therapeuten",
+      "section4Intro": "Therapeuten die Theralink gebruiken, behouden de volledige klinische verantwoordelijkheid voor hun cliënten. Specifiek:",
+      "section4Bullet1": "• risicomarkeringen onmiddellijk beoordelen wanneer zij hierover worden geïnformeerd",
+      "section4Bullet2": "• hun eigen beschermingsprocedures onderhouden in overeenstemming met de beroepsorganisatie en toezichthouder die van toepassing zijn op de plaats waar zij praktiseren",
+      "section4Bullet3": "• zorgen escaleren via hun eigen klinische governancekader",
+      "section4Bullet4": "• beschermingsacties documenteren in hun eigen professionele dossiers",
+      "section5Title": "5. Verantwoordelijkheden van moderatoren",
+      "section5Intro": "Moderatoren van Peer Circles moeten:",
+      "section5Bullet1": "• voorafgaand aan het modereren een training over bewustwording van bescherming voltooien",
+      "section5Bullet2": "• ingrijpen als een deelnemer tijdens een sessie een risico op schade onthult",
+      "section5Bullet3": "• deelnemers doorverwijzen naar crisisbronnen en incidenten melden via het moderatielogboek",
+      "section5Bullet4": "• nooit proberen therapie of klinisch advies te geven binnen circles",
+      "section6Title": "6. Beperkingen van het platform",
+      "section6Intro": "Theralink is geen crisisdienst. Het platform:",
+      "section6Bullet1": "• kan geen realtime monitoring van alle gebruikersinhoud garanderen",
+      "section6Bullet2": "• vervangt geen professioneel klinisch oordeel",
+      "section6Bullet3": "• kan geen doorverwijzingen naar hulpdiensten namens gebruikers doen",
+      "section6Bullet4": "• vertrouwt op geautomatiseerde detectie die mogelijk niet alle situaties vastlegt",
+      "section7Title": "7. Gegevens en vertrouwelijkheid",
+      "section7Intro": "Beschermingskwesties worden met strikte vertrouwelijkheid behandeld. Informatie wordt alleen gedeeld:",
+      "section7Bullet1": "• met de gekoppelde therapeut van de gebruiker",
+      "section7Bullet2": "• met hulpdiensten bij een onmiddellijke levensbedreiging (zoals wettelijk vereist)",
+      "section7Bullet3": "• zoals vereist door wettelijke of regelgevende verplichtingen",
+      "section8Title": "8. Kinderen en jongeren",
+      "section8Body": "Theralink is niet bedoeld voor gebruikers jonger dan 18 jaar. Als wij ontdekken dat een gebruiker jonger dan 18 jaar is, wordt het account opgeschort en worden passende stappen ondernomen in overeenstemming met de beschermingswetgeving die van toepassing is in het land van de gebruiker.",
+      "section9Title": "9. Verenigd Koninkrijk",
+      "section9Intro": "Dit gedeelte is van toepassing op gebruikers en therapeuten in het Verenigd Koninkrijk. Overal elders zijn de algemene secties hierboven van toepassing en nemen de eigen nationale diensten, toezichthouders en wetgeving hun plaats in.",
+      "section9Bullet1": "• Hulpdiensten: 999. Niet-spoedeisende medische hulp van de NHS: 111.",
+      "section9Bullet2": "• Samaritans: bel 116 123, gratis, 24 uur per dag, elke dag.",
+      "section9Bullet3": "• Shout: stuur SHOUT naar 85258 voor gratis, 24-uurs tekstondersteuning.",
+      "section9Bullet4": "• Van therapeuten in het Verenigd Koninkrijk wordt verwacht dat zij de beschermingsvereisten van hun beroepsorganisatie naleven, zoals de BACP, UKCP of BPS.",
+      "section9Bullet5": "• Britse beschermingswetgeving, waaronder de Children Act 1989 en 2004 en de Care Act 2014, is van toepassing op zorgen die worden geuit over gebruikers in het VK.",
+      "section9Bullet6": "• Zorgen over gegevensbescherming in het VK kunnen worden voorgelegd aan het Information Commissioner's Office (ICO).",
+      "section10Title": "10. Beoordeling",
+      "section10Body": "Dit beleid wordt jaarlijks beoordeeld en indien nodig bijgewerkt om wijzigingen in wetgeving, platformmogelijkheden of best practice-richtlijnen van de relevante toezichthouders en beroepsorganisaties te weerspiegelen.",
+      "section11Title": "11. Contact",
+      "section11Line1": "Beschermingskwesties: info@theralinkapp.me",
+      "section11Line2": "Locatie: Verenigd Koninkrijk",
+      "footerLine": "Theralink. Beleid inzake bescherming en veiligheid. Pagina {{page}} van {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Verantwoorde openbaarmaking",
+    "pageDescription": "Hoe u een beveiligingskwetsbaarheid in Theralink meldt, wat u kunt verwachten, en onze safe-harbour testregels.",
+    "backToTrust": "Terug naar Vertrouwen & Beveiliging",
+    "title": "Verantwoorde openbaarmaking",
+    "lastReviewed": "Laatst beoordeeld: {{date}}",
+    "section1": {
+      "title": "Hoe u kunt melden",
+      "body": "Stuur een e-mail naar <1>info@theralinkapp.me</1> met de details van elke beveiligingskwetsbaarheid die u vindt. Vermeld de betrokken URL of het eindpunt, de stappen om het te reproduceren en de impact die u denkt dat het heeft. Screenshots of een korte opname zijn nuttig."
+    },
+    "section2": {
+      "title": "Wat u kunt verwachten",
+      "bullet1": "Wij bevestigen de ontvangst van elke melding binnen 72 uur.",
+      "bullet2": "Wij onderzoeken te goeder trouw en houden u op de hoogte terwijl wij aan een oplossing werken.",
+      "bullet3": "Wij zullen u publiekelijk erkennen als u dat wenst, zodra het probleem is opgelost."
+    },
+    "section3": {
+      "title": "Testregels",
+      "body": "Theralink beheert gevoelige gegevens over geestelijke gezondheid, dus voer geen tests uit die de dienst voor echte gebruikers kunnen verstoren. Dat betekent: geen geautomatiseerde scanning van geauthenticeerde eindpunten, geen denial-of-service-tests, geen social engineering van personeel of therapeuten, en geen toegang tot, wijziging van of bewaring van gegevens van een ander persoon. Gebruik waar mogelijk uw eigen testaccount."
+    },
+    "section4": {
+      "title": "Machinaal leesbaar beleid",
+      "body": "Dezelfde contactgegevens worden gepubliceerd in ons machinaal leesbare beveiligingsbestand op <1>/.well-known/security.txt</1>. Ons volledige incidentafhandelingsproces staat beschreven in het <2>Incidentresponsbeleid</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "PDF downloaden",
+    "title": "Beleid voor aanvaardbaar gebruik",
+    "effectiveDate": "Ingangsdatum: {{date}}",
+    "section1": {
+      "title": "1. Doel",
+      "body": "Dit Beleid voor aanvaardbaar gebruik (\"AUP\") definieert de regels en verwachtingen voor alle gebruikers van het Theralink-platform. Het bestaat om een veilige, ondersteunende en professionele omgeving voor iedereen te behouden."
+    },
+    "section2": {
+      "title": "2. Reikwijdte",
+      "body": "Dit beleid is van toepassing op alle gebruikers, waaronder particulieren, therapeuten, moderatoren en organisatiebeheerders."
+    },
+    "section3": {
+      "title": "3. Aanvaardbaar gebruik",
+      "intro": "U mag Theralink gebruiken om:",
+      "bullet1": "check-ins, reflecties en dagboekvermeldingen in te vullen voor persoonlijke emotionele regulatie",
+      "bullet2": "op respectvolle wijze deel te nemen aan Peer Support Circles",
+      "bullet3": "begeleide trajecten en bronnen uit de vaardighedenbibliotheek te gebruiken voor zelfontwikkeling",
+      "bullet4": "via het platform te communiceren met uw therapeut",
+      "bullet5": "uw therapiepraktijk te beheren (therapeuten)"
+    },
+    "section4": {
+      "title": "4. Verboden gedrag",
+      "intro": "U mag niet:",
+      "bullet1": "het platform gebruiken om andere gebruikers lastig te vallen, te pesten, te bedreigen of te intimideren",
+      "bullet2": "persoonlijke informatie van een andere gebruiker delen zonder toestemming",
+      "bullet3": "inhoud plaatsen die zelfbeschadiging, geweld of illegale activiteiten bevordert",
+      "bullet4": "uw identiteit of professionele kwalificaties verkeerd voorstellen",
+      "bullet5": "het platform gebruiken voor commerciële werving die geen verband houdt met therapeutische diensten",
+      "bullet6": "proberen toegang te krijgen tot gegevens van andere gebruikers of beveiligingsmaatregelen te omzeilen",
+      "bullet7": "geautomatiseerde scripts, bots of scrapers gebruiken op het platform",
+      "bullet8": "schadelijke bestanden of code uploaden",
+      "bullet9": "AI-functies gebruiken om schadelijke, misleidende of klinisch gevaarlijke inhoud te genereren"
+    },
+    "section5": {
+      "title": "5. Gedrag in Peer Circles",
+      "intro": "Binnen Peer Support Circles gelden aanvullende regels:",
+      "bullet1": "respecteer vertrouwelijkheid. deel buiten de circle niet wat anderen onthullen",
+      "bullet2": "bied geen klinisch advies aan als u geen gekwalificeerde professional bent",
+      "bullet3": "volg de instructies van de moderator",
+      "bullet4": "gebruik \"ik\"-uitspraken en vermijd confronterende taal"
+    },
+    "section6": {
+      "title": "6. Inhoudsnormen",
+      "intro": "Alle inhoud die u creëert mag het volgende niet bevatten:",
+      "bullet1": "Haatzaaiende of discriminerende inhoud",
+      "bullet2": "Expliciete seksuele inhoud",
+      "bullet3": "Inhoud die inbreuk maakt op intellectuele-eigendomsrechten",
+      "bullet4": "Spam of herhaaldelijk verstorende inhoud"
+    },
+    "section7": {
+      "title": "7. Handhaving",
+      "intro": "Overtredingen van dit beleid kunnen leiden tot:",
+      "bullet1": "een formele waarschuwing",
+      "bullet2": "tijdelijke opschorting van accountfuncties",
+      "bullet3": "verwijdering uit Peer Support Circles",
+      "bullet4": "permanente beëindiging van het account",
+      "bullet5": "melding aan relevante autoriteiten indien wettelijk vereist",
+      "closing": "Theralink hanteert een <1>drie-strikensysteem</1> voor niet-kritieke overtredingen. Ernstige overtredingen (bijv. bedreigingen met geweld, fraude met kwalificaties) kunnen leiden tot onmiddellijke beëindiging."
+    },
+    "section8": {
+      "title": "8. Overtredingen melden",
+      "body": "Als u getuige bent van een overtreding, meld dit dan bij <1>info@theralinkapp.me</1> of via het in-app moderatiemeldingssysteem. Alle meldingen worden vertrouwelijk beoordeeld."
+    },
+    "section9": {
+      "title": "9. Wijzigingen in dit beleid",
+      "body": "Wij kunnen deze AUP periodiek bijwerken. Materiële wijzigingen worden via het platform gecommuniceerd. Voortgezet gebruik geldt als aanvaarding van het bijgewerkte beleid."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "email": "E-mail: <1>info@theralinkapp.me</1>",
+      "location": "Locatie: Verenigd Koninkrijk"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Beleid voor aanvaardbaar gebruik",
+      "effectiveDateLine": "Ingangsdatum: {{date}}",
+      "section1Title": "1. Doel",
+      "section1Body": "Dit Beleid voor aanvaardbaar gebruik (\"AUP\") definieert de regels en verwachtingen voor alle gebruikers van het Theralink-platform. Het bestaat om een veilige, ondersteunende en professionele omgeving voor iedereen te behouden.",
+      "section2Title": "2. Reikwijdte",
+      "section2Body": "Dit beleid is van toepassing op alle gebruikers, waaronder particulieren, therapeuten, moderatoren en organisatiebeheerders.",
+      "section3Title": "3. Aanvaardbaar gebruik",
+      "section3Intro": "U mag Theralink gebruiken om:",
+      "section3Bullet1": "• check-ins, reflecties en dagboekvermeldingen in te vullen voor persoonlijke emotionele regulatie",
+      "section3Bullet2": "• op respectvolle wijze deel te nemen aan Peer Support Circles",
+      "section3Bullet3": "• begeleide trajecten en bronnen uit de vaardighedenbibliotheek te gebruiken voor zelfontwikkeling",
+      "section3Bullet4": "• via het platform te communiceren met uw therapeut",
+      "section3Bullet5": "• uw therapiepraktijk te beheren (therapeuten)",
+      "section4Title": "4. Verboden gedrag",
+      "section4Intro": "U mag niet:",
+      "section4Bullet1": "• het platform gebruiken om andere gebruikers lastig te vallen, te pesten, te bedreigen of te intimideren",
+      "section4Bullet2": "• persoonlijke informatie van een andere gebruiker delen zonder toestemming",
+      "section4Bullet3": "• inhoud plaatsen die zelfbeschadiging, geweld of illegale activiteiten bevordert",
+      "section4Bullet4": "• uw identiteit of professionele kwalificaties verkeerd voorstellen",
+      "section4Bullet5": "• het platform gebruiken voor commerciële werving die geen verband houdt met therapeutische diensten",
+      "section4Bullet6": "• proberen toegang te krijgen tot gegevens van andere gebruikers of beveiligingsmaatregelen te omzeilen",
+      "section4Bullet7": "• geautomatiseerde scripts, bots of scrapers gebruiken op het platform",
+      "section4Bullet8": "• schadelijke bestanden of code uploaden",
+      "section4Bullet9": "• AI-functies gebruiken om schadelijke, misleidende of klinisch gevaarlijke inhoud te genereren",
+      "section5Title": "5. Gedrag in Peer Circles",
+      "section5Intro": "Binnen Peer Support Circles gelden aanvullende regels:",
+      "section5Bullet1": "• respecteer vertrouwelijkheid. deel buiten de circle niet wat anderen onthullen",
+      "section5Bullet2": "• bied geen klinisch advies aan als u geen gekwalificeerde professional bent",
+      "section5Bullet3": "• volg de instructies van de moderator",
+      "section5Bullet4": "• gebruik \"ik\"-uitspraken en vermijd confronterende taal",
+      "section6Title": "6. Inhoudsnormen",
+      "section6Intro": "Alle inhoud die u creëert (dagboekvermeldingen, reflecties, circleberichten) mag het volgende niet bevatten:",
+      "section6Bullet1": "• Haatzaaiende of discriminerende inhoud",
+      "section6Bullet2": "• Expliciete seksuele inhoud",
+      "section6Bullet3": "• Inhoud die inbreuk maakt op intellectuele-eigendomsrechten",
+      "section6Bullet4": "• Spam of herhaaldelijk verstorende inhoud",
+      "section7Title": "7. Handhaving",
+      "section7Intro": "Overtredingen van dit beleid kunnen leiden tot:",
+      "section7Bullet1": "• een formele waarschuwing",
+      "section7Bullet2": "• tijdelijke opschorting van accountfuncties",
+      "section7Bullet3": "• verwijdering uit Peer Support Circles",
+      "section7Bullet4": "• permanente beëindiging van het account",
+      "section7Bullet5": "• melding aan relevante autoriteiten indien wettelijk vereist",
+      "section7Closing": "Theralink hanteert een drie-strikensysteem voor niet-kritieke overtredingen. Ernstige overtredingen (bijv. bedreigingen met geweld, fraude met kwalificaties) kunnen leiden tot onmiddellijke beëindiging.",
+      "section8Title": "8. Overtredingen melden",
+      "section8Body": "Als u getuige bent van een overtreding van dit beleid, meld dit dan bij info@theralinkapp.me of via het in-app moderatiemeldingssysteem. Alle meldingen worden vertrouwelijk beoordeeld.",
+      "section9Title": "9. Wijzigingen in dit beleid",
+      "section9Body": "Wij kunnen deze AUP periodiek bijwerken. Materiële wijzigingen worden via het platform gecommuniceerd. Voortgezet gebruik geldt als aanvaarding van het bijgewerkte beleid.",
+      "section10Title": "10. Contact",
+      "section10Line1": "E-mail: info@theralinkapp.me",
+      "section10Line2": "Locatie: Verenigd Koninkrijk",
+      "footerLine": "Theralink. Beleid voor aanvaardbaar gebruik. Pagina {{page}} van {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "PDF downloaden",
+    "title": "Verwerkersovereenkomst",
+    "effectiveDate": "Ingangsdatum: {{date}}",
+    "section1": {
+      "title": "1. Partijen",
+      "intro": "Deze Verwerkersovereenkomst (\"DPA\") wordt aangegaan tussen:",
+      "bullet1": "<1>De Therapeut</1> (\"Verwerkingsverantwoordelijke\"). de geregistreerde professional die Theralink gebruikt om cliëntrelaties te beheren.",
+      "bullet2": "<1>Theralink</1> (\"Verwerker\"). het vanuit het Verenigd Koninkrijk beheerde platform dat persoonsgegevens verwerkt namens de Verwerkingsverantwoordelijke."
+    },
+    "section2": {
+      "title": "2. Definities",
+      "body": "\"Persoonsgegevens\", \"Verwerking\", \"Betrokkene\", \"Subverwerker\" en \"Toezichthoudende autoriteit\" hebben de betekenis die daaraan wordt gegeven in de <1>UK GDPR</1> en de <3>Data Protection Act 2018</3>."
+    },
+    "section3": {
+      "title": "3. Omvang en doel",
+      "body1": "Theralink verwerkt persoonsgegevens uitsluitend met het doel het therapeutenportaal te leveren, waaronder: beheer van cliëntrelaties, sessienotities, planning, uitkomstmeting en AI-ondersteunde sessievoorbereiding.",
+      "body2": "<1>Betrokkenen:</1> cliënten van de therapeut die geregistreerd zijn op het Theralink-platform.",
+      "body3": "<1>Categorieën gegevens:</1> naam, e-mail, gegevens over stemmings-check-ins, dagboekvermeldingen, sessienotities, beoordelingsscores en communicatie tussen therapeut en cliënt."
+    },
+    "section4": {
+      "title": "4. Verplichtingen van de Verwerker",
+      "intro": "Theralink zal:",
+      "bullet1": "persoonsgegevens alleen verwerken op gedocumenteerde instructies van de Verwerkingsverantwoordelijke.",
+      "bullet2": "ervoor zorgen dat personen die bevoegd zijn om persoonsgegevens te verwerken, gebonden zijn aan geheimhoudingsverplichtingen.",
+      "bullet3Intro": "passende technische en organisatorische maatregelen implementeren conform artikel 32 UK GDPR:",
+      "bullet3Sub1": "AES-256-versleuteling in rust en TLS 1.3 tijdens verzending",
+      "bullet3Sub2": "Row-Level Security die gegevensisolatie tussen therapeuten en cliënten waarborgt",
+      "bullet3Sub3": "regelmatige beveiligingsbeoordelingen en toegangsaudits",
+      "bullet4": "geen andere verwerker inschakelen zonder voorafgaande schriftelijke toestemming.",
+      "bullet5": "de Verwerkingsverantwoordelijke bijstaan bij het beantwoorden van verzoeken van betrokkenen (inzage, rectificatie, verwijdering, overdraagbaarheid).",
+      "bullet6": "bij beëindiging alle persoonsgegevens verwijderen of teruggeven, tenzij bewaring wettelijk vereist is.",
+      "bullet7": "alle informatie beschikbaar stellen die nodig is om naleving aan te tonen en audits mogelijk te maken."
+    },
+    "section5": {
+      "title": "5. Subverwerkers",
+      "intro": "Theralink maakt gebruik van de volgende categorieën subverwerkers:",
+      "bullet1": "Cloudhostinginfrastructuur (gegevensopslag en rekenkracht)",
+      "bullet2": "Authenticatiediensten (identiteitsverificatie)",
+      "bullet3": "Aanbieders van AI-modellen (sessievoorbereiding. geen gegevens bewaard door de aanbieder)",
+      "notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van <1>30 dagen</1>."
+    },
+    "section6": {
+      "title": "6. Melding van datalekken",
+      "intro": "Theralink zal de Verwerkingsverantwoordelijke <1>zonder onnodige vertraging</1> (en binnen 72 uur) op de hoogte stellen nadat men kennis heeft gekregen van een inbreuk op persoonsgegevens, met vermelding van:",
+      "bullet1": "de aard van de inbreuk, inclusief categorieën en het geschatte aantal betrokken personen",
+      "bullet2": "contactgegevens van het aanspreekpunt voor gegevensbescherming",
+      "bullet3": "de waarschijnlijke gevolgen van de inbreuk",
+      "bullet4": "genomen of voorgestelde maatregelen om de inbreuk aan te pakken"
+    },
+    "section7": {
+      "title": "7. Internationale overdrachten",
+      "body": "Wanneer persoonsgegevens buiten het Verenigd Koninkrijk worden overgedragen, zorgt Theralink ervoor dat passende waarborgen aanwezig zijn, waaronder UK International Data Transfer Agreements of standaardcontractbepalingen, naargelang van toepassing."
+    },
+    "section8": {
+      "title": "8. Bewaring van gegevens",
+      "body": "Persoonsgegevens worden bewaard voor de duur van het actieve account van de therapeut. Na sluiting van het account of ontkoppeling van de cliënt worden gegevens binnen <1>90 dagen</1> verwijderd, tenzij wettelijke bewaarverplichtingen van toepassing zijn."
+    },
+    "section9": {
+      "title": "9. Toepasselijk recht",
+      "body": "Deze DPA wordt beheerst door de wetten van Engeland en Wales. Eventuele geschillen vallen onder de exclusieve bevoegdheid van de rechtbanken van Engeland en Wales."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "email": "E-mail: <1>info@theralinkapp.me</1>",
+      "location": "Locatie: Verenigd Koninkrijk"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Verwerkersovereenkomst. VERTROUWELIJK",
+      "effectiveDateLine": "Ingangsdatum: {{date}}",
+      "section1Title": "1. Partijen",
+      "section1Intro": "Deze Verwerkersovereenkomst (\"DPA\") wordt aangegaan tussen:",
+      "section1Bullet1": "• De Therapeut (\"Verwerkingsverantwoordelijke\"). de geregistreerde professional die Theralink gebruikt om cliëntrelaties te beheren.",
+      "section1Bullet2": "• Theralink (\"Verwerker\"). het vanuit het Verenigd Koninkrijk beheerde platform dat persoonsgegevens verwerkt namens de Verwerkingsverantwoordelijke.",
+      "section2Title": "2. Definities",
+      "section2Body": "\"Persoonsgegevens\", \"Verwerking\", \"Betrokkene\", \"Subverwerker\" en \"Toezichthoudende autoriteit\" hebben de betekenis die daaraan wordt gegeven in de UK GDPR en de Data Protection Act 2018.",
+      "section3Title": "3. Omvang en doel",
+      "section3Body1": "Theralink verwerkt persoonsgegevens uitsluitend met het doel het therapeutenportaal te leveren, waaronder: beheer van cliëntrelaties, sessienotities, planning, uitkomstmeting en AI-ondersteunde sessievoorbereiding.",
+      "section3Body2": "Tot de betrokkenen behoren: cliënten van de therapeut die geregistreerd zijn op het Theralink-platform.",
+      "section3Body3": "Verwerkte gegevenscategorieën: naam, e-mail, gegevens over stemmings-check-ins, dagboekvermeldingen, sessienotities, beoordelingsscores en communicatie tussen therapeut en cliënt.",
+      "section4Title": "4. Verplichtingen van de Verwerker",
+      "section4Intro": "Theralink zal:",
+      "section4A": "a) persoonsgegevens alleen verwerken op gedocumenteerde instructies van de Verwerkingsverantwoordelijke, inclusief overdrachten naar derde landen.",
+      "section4B": "b) ervoor zorgen dat personen die bevoegd zijn om persoonsgegevens te verwerken, gebonden zijn aan geheimhoudingsverplichtingen.",
+      "section4C": "c) passende technische en organisatorische maatregelen implementeren conform artikel 32 UK GDPR, waaronder:",
+      "section4CBullet1": "   • AES-256-versleuteling in rust en TLS 1.3 tijdens verzending",
+      "section4CBullet2": "   • Row-Level Security die gegevensisolatie tussen therapeuten en cliënten waarborgt",
+      "section4CBullet3": "   • regelmatige beveiligingsbeoordelingen en toegangsaudits",
+      "section4D": "d) geen andere verwerker inschakelen zonder voorafgaande schriftelijke toestemming van de Verwerkingsverantwoordelijke.",
+      "section4E": "e) de Verwerkingsverantwoordelijke bijstaan bij het beantwoorden van verzoeken van betrokkenen (inzage, rectificatie, verwijdering, overdraagbaarheid).",
+      "section4F": "f) bij beëindiging alle persoonsgegevens verwijderen of teruggeven, tenzij bewaring wettelijk vereist is.",
+      "section4G": "g) alle informatie beschikbaar stellen die nodig is om naleving aan te tonen en audits mogelijk te maken.",
+      "section5Title": "5. Subverwerkers",
+      "section5Intro": "Theralink maakt gebruik van de volgende categorieën subverwerkers:",
+      "section5Bullet1": "• Cloudhostinginfrastructuur (gegevensopslag en rekenkracht)",
+      "section5Bullet2": "• Authenticatiediensten (identiteitsverificatie)",
+      "section5Bullet3": "• Aanbieders van AI-modellen (sessievoorbereiding. geen gegevens bewaard door de aanbieder)",
+      "section5Notice": "De Verwerkingsverantwoordelijke wordt op de hoogte gesteld van eventuele wijzigingen in subverwerkers met een opzegtermijn van 30 dagen.",
+      "section6Title": "6. Melding van datalekken",
+      "section6Intro": "Theralink zal de Verwerkingsverantwoordelijke zonder onnodige vertraging (en in ieder geval binnen 72 uur) op de hoogte stellen nadat men kennis heeft gekregen van een inbreuk op persoonsgegevens, met vermelding van:",
+      "section6Bullet1": "• de aard van de inbreuk, inclusief categorieën en het geschatte aantal betrokken personen",
+      "section6Bullet2": "• naam en contactgegevens van het aanspreekpunt voor gegevensbescherming",
+      "section6Bullet3": "• de waarschijnlijke gevolgen van de inbreuk",
+      "section6Bullet4": "• genomen of voorgestelde maatregelen om de inbreuk aan te pakken",
+      "section7Title": "7. Internationale overdrachten",
+      "section7Body": "Wanneer persoonsgegevens buiten het Verenigd Koninkrijk worden overgedragen, zorgt Theralink ervoor dat passende waarborgen aanwezig zijn, waaronder UK International Data Transfer Agreements of standaardcontractbepalingen, naargelang van toepassing.",
+      "section8Title": "8. Bewaring van gegevens",
+      "section8Body": "Persoonsgegevens worden bewaard voor de duur van het actieve account van de therapeut. Na sluiting van het account of ontkoppeling van de cliënt worden gegevens binnen 90 dagen verwijderd, tenzij wettelijke bewaarverplichtingen van toepassing zijn.",
+      "section9Title": "9. Toepasselijk recht",
+      "section9Body": "Deze DPA wordt beheerst door de wetten van Engeland en Wales. Eventuele geschillen vallen onder de exclusieve bevoegdheid van de rechtbanken van Engeland en Wales.",
+      "section10Title": "10. Contact",
+      "section10Line1": "Vragen over gegevensbescherming: info@theralinkapp.me",
+      "section10Line2": "Locatie: Verenigd Koninkrijk",
+      "footerLine": "Theralink. Verwerkersovereenkomst. Pagina {{page}} van {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "PDF downloaden",
+    "title": "Therapeutenovereenkomst",
+    "effectiveDate": "Ingangsdatum: {{date}}",
+    "section1": {
+      "title": "1. Inleiding",
+      "body": "Deze Therapeutenovereenkomst (\"Overeenkomst\") regelt de relatie tussen Theralink en therapeuten (\"u\", \"Therapeut\") die het platform gebruiken om cliëntrelaties te beheren en therapeutische ondersteuning te bieden."
+    },
+    "section2": {
+      "title": "2. Geschiktheid en kwalificaties",
+      "intro": "Door u als Therapeut te registreren op Theralink bevestigt u dat:",
+      "bullet1": "u een erkende kwalificatie heeft in counseling, psychotherapie of klinische psychologie",
+      "bullet2": "u lid bent van een relevante beroepsorganisatie (bijv. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "u een beroepsaansprakelijkheidsverzekering aanhoudt",
+      "bullet4": "u zich houdt aan het ethisch kader van uw beroepsorganisatie",
+      "bullet5": "u wettelijk bevoegd bent om te praktiseren in uw rechtsgebied",
+      "closing": "Theralink behoudt zich het recht voor om bewijs van kwalificaties te vragen en accounts op te schorten in afwachting van verificatie."
+    },
+    "section3": {
+      "title": "3. Professioneel gedrag",
+      "intro": "U stemt ermee in om:",
+      "bullet1": "te allen tijde passende professionele grenzen met cliënten te handhaven",
+      "bullet2": "diensten te verlenen binnen uw bevoegdheidsgebied",
+      "bullet3": "onmiddellijk te reageren op risicomarkeringen en beschermingskwesties",
+      "bullet4": "vertrouwelijkheid te handhaven in overeenstemming met uw beroepscode en de UK GDPR",
+      "bullet5": "Theralink niet te gebruiken om cliënten te werven voor diensten buiten het platform in strijd met deze voorwaarden",
+      "bullet6": "het Beleid inzake bescherming en veiligheid en het Beleid voor aanvaardbaar gebruik van Theralink na te leven"
+    },
+    "section4": {
+      "title": "4. Verantwoordelijkheden met betrekking tot gegevens",
+      "intro": "Als Verwerkingsverantwoordelijke voor uw cliëntgegevens (conform de <1>Verwerkersovereenkomst</1>):",
+      "bullet1": "bent u verantwoordelijk voor het verkrijgen van passende toestemming van cliënten",
+      "bullet2": "moet u uw eigen dossiers bijhouden zoals vereist door uw beroepsorganisatie",
+      "bullet3": "mag u cliëntgegevens niet exporteren of opslaan op onbeveiligde locaties",
+      "bullet4": "moet u Theralink op de hoogte stellen als u zich bewust wordt van een datalek dat uw cliënten treft"
+    },
+    "section5": {
+      "title": "5. Klinische verantwoordelijkheid",
+      "intro": "Theralink is een praktijkbeheer- en cliëntondersteuningsmiddel. <1>De klinische verantwoordelijkheid voor cliëntenzorg berust volledig bij u.</1> Theralink:",
+      "bullet1": "biedt geen klinische supervisie",
+      "bullet2": "neemt geen klinische beslissingen namens u",
+      "bullet3": "garandeert niet de nauwkeurigheid van door AI gegenereerde inhoud voor sessievoorbereiding",
+      "bullet4": "aanvaardt geen aansprakelijkheid voor klinische uitkomsten"
+    },
+    "section6": {
+      "title": "6. AI-ondersteunde functies",
+      "intro": "Theralink biedt AI-ondersteunde sessievoorbereiding en inzichten. U erkent dat:",
+      "bullet1": "AI-uitvoer slechts suggesties zijn en met professioneel oordeel moeten worden beoordeeld",
+      "bullet2": "door AI gegenereerde inhoud geen klinisch advies vormt",
+      "bullet3": "u verantwoordelijk bent voor elke klinische beslissing die wordt genomen met behulp van AI-ondersteunde informatie"
+    },
+    "section7": {
+      "title": "7. Moderatie van Peer Circles",
+      "intro": "Als u Peer Support Circles modereert, stemt u ermee in om:",
+      "bullet1": "vereiste beschermingstraining te voltooien",
+      "bullet2": "de moderatierichtlijnen voor Circles te volgen",
+      "bullet3": "beschermingsincidenten te melden via het moderatielogboek",
+      "bullet4": "professionele grenzen binnen groepssessies te handhaven"
+    },
+    "section8": {
+      "title": "8. Vergoedingen en betalingen",
+      "body": "Therapeutfuncties op Theralink kunnen onderworpen zijn aan abonnementskosten of kosten per cliënt zoals uiteengezet in het huidige prijsschema. Theralink behoudt zich het recht voor om de prijzen te wijzigen met een opzegtermijn van 30 dagen."
+    },
+    "section9": {
+      "title": "9. Beëindiging",
+      "intro": "Elke partij kan deze Overeenkomst beëindigen met een schriftelijke opzegtermijn van 30 dagen. Bij beëindiging:",
+      "bullet1": "worden cliëntrelaties op ordelijke wijze afgebouwd",
+      "bullet2": "worden cliëntgegevens 90 dagen bewaard en vervolgens verwijderd (tenzij wettelijke verplichtingen anders vereisen)",
+      "bullet3": "moet u uw cliënten informeren over de overgang"
+    },
+    "section10": {
+      "title": "10. Beperking van aansprakelijkheid",
+      "intro": "Theralink levert het platform \"as is\" en sluit, voor zover maximaal toegestaan door de wet, aansprakelijkheid uit voor:",
+      "bullet1": "klinische uitkomsten die voortvloeien uit uw gebruik van het platform",
+      "bullet2": "gegevensverlies dat verder gaat dan redelijke technische waarborgen",
+      "bullet3": "handelingen of nalatigheden van cliënten",
+      "bullet4": "onderbrekingen van diensten van derden"
+    },
+    "section11": {
+      "title": "11. Toepasselijk recht",
+      "body": "Deze Overeenkomst wordt beheerst door de wetten van Engeland en Wales."
+    },
+    "section12": {
+      "title": "12. Contact",
+      "email": "E-mail: <1>info@theralinkapp.me</1>",
+      "location": "Locatie: Verenigd Koninkrijk"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Therapeutenovereenkomst",
+      "effectiveDateLine": "Ingangsdatum: {{date}}",
+      "section1Title": "1. Inleiding",
+      "section1Body": "Deze Therapeutenovereenkomst (\"Overeenkomst\") regelt de relatie tussen Theralink en therapeuten (\"u\", \"Therapeut\") die het platform gebruiken om cliëntrelaties te beheren en therapeutische ondersteuning te bieden.",
+      "section2Title": "2. Geschiktheid en kwalificaties",
+      "section2Intro": "Door u als Therapeut te registreren op Theralink bevestigt u dat:",
+      "section2Bullet1": "• u een erkende kwalificatie heeft in counseling, psychotherapie of klinische psychologie",
+      "section2Bullet2": "• u lid bent van een relevante beroepsorganisatie (bijv. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• u een beroepsaansprakelijkheidsverzekering aanhoudt",
+      "section2Bullet4": "• u zich houdt aan het ethisch kader van uw beroepsorganisatie",
+      "section2Bullet5": "• u wettelijk bevoegd bent om te praktiseren in uw rechtsgebied",
+      "section2Closing": "Theralink behoudt zich het recht voor om bewijs van kwalificaties te vragen en accounts op te schorten in afwachting van verificatie.",
+      "section3Title": "3. Professioneel gedrag",
+      "section3Intro": "U stemt ermee in om:",
+      "section3Bullet1": "• te allen tijde passende professionele grenzen met cliënten te handhaven",
+      "section3Bullet2": "• diensten te verlenen binnen uw bevoegdheidsgebied",
+      "section3Bullet3": "• onmiddellijk te reageren op risicomarkeringen en beschermingskwesties",
+      "section3Bullet4": "• vertrouwelijkheid te handhaven in overeenstemming met uw beroepscode en de UK GDPR",
+      "section3Bullet5": "• Theralink niet te gebruiken om cliënten te werven voor diensten buiten het platform in strijd met deze voorwaarden",
+      "section3Bullet6": "• het Beleid inzake bescherming en veiligheid en het Beleid voor aanvaardbaar gebruik van Theralink na te leven",
+      "section4Title": "4. Verantwoordelijkheden met betrekking tot gegevens",
+      "section4Intro": "Als Verwerkingsverantwoordelijke voor uw cliëntgegevens (conform de Verwerkersovereenkomst):",
+      "section4Bullet1": "• bent u verantwoordelijk voor het verkrijgen van passende toestemming van cliënten",
+      "section4Bullet2": "• moet u uw eigen dossiers bijhouden zoals vereist door uw beroepsorganisatie",
+      "section4Bullet3": "• mag u cliëntgegevens niet exporteren of opslaan op onbeveiligde locaties",
+      "section4Bullet4": "• moet u Theralink op de hoogte stellen als u zich bewust wordt van een datalek dat uw cliënten treft",
+      "section5Title": "5. Klinische verantwoordelijkheid",
+      "section5Intro": "Theralink is een praktijkbeheer- en cliëntondersteuningsmiddel. De klinische verantwoordelijkheid voor cliëntenzorg berust volledig bij u. Theralink:",
+      "section5Bullet1": "• biedt geen klinische supervisie",
+      "section5Bullet2": "• neemt geen klinische beslissingen namens u",
+      "section5Bullet3": "• garandeert niet de nauwkeurigheid van door AI gegenereerde inhoud voor sessievoorbereiding",
+      "section5Bullet4": "• aanvaardt geen aansprakelijkheid voor klinische uitkomsten",
+      "section6Title": "6. AI-ondersteunde functies",
+      "section6Intro": "Theralink biedt AI-ondersteunde sessievoorbereiding en inzichten. U erkent dat:",
+      "section6Bullet1": "• AI-uitvoer slechts suggesties zijn en met professioneel oordeel moeten worden beoordeeld",
+      "section6Bullet2": "• door AI gegenereerde inhoud geen klinisch advies vormt",
+      "section6Bullet3": "• u verantwoordelijk bent voor elke klinische beslissing die wordt genomen met behulp van AI-ondersteunde informatie",
+      "section7Title": "7. Moderatie van Peer Circles",
+      "section7Intro": "Als u Peer Support Circles modereert, stemt u ermee in om:",
+      "section7Bullet1": "• vereiste beschermingstraining te voltooien",
+      "section7Bullet2": "• de moderatierichtlijnen voor Circles te volgen",
+      "section7Bullet3": "• beschermingsincidenten te melden via het moderatielogboek",
+      "section7Bullet4": "• professionele grenzen binnen groepssessies te handhaven",
+      "section8Title": "8. Vergoedingen en betalingen",
+      "section8Body": "Therapeutfuncties op Theralink kunnen onderworpen zijn aan abonnementskosten of kosten per cliënt zoals uiteengezet in het huidige prijsschema. Theralink behoudt zich het recht voor om de prijzen te wijzigen met een opzegtermijn van 30 dagen.",
+      "section9Title": "9. Beëindiging",
+      "section9Intro": "Elke partij kan deze Overeenkomst beëindigen met een schriftelijke opzegtermijn van 30 dagen. Bij beëindiging:",
+      "section9Bullet1": "• worden cliëntrelaties op ordelijke wijze afgebouwd",
+      "section9Bullet2": "• worden cliëntgegevens 90 dagen bewaard en vervolgens verwijderd (tenzij wettelijke verplichtingen anders vereisen)",
+      "section9Bullet3": "• moet u uw cliënten informeren over de overgang",
+      "section10Title": "10. Beperking van aansprakelijkheid",
+      "section10Intro": "Theralink levert het platform \"as is\" en sluit, voor zover maximaal toegestaan door de wet, aansprakelijkheid uit voor:",
+      "section10Bullet1": "• klinische uitkomsten die voortvloeien uit uw gebruik van het platform",
+      "section10Bullet2": "• gegevensverlies dat verder gaat dan redelijke technische waarborgen",
+      "section10Bullet3": "• handelingen of nalatigheden van cliënten",
+      "section10Bullet4": "• onderbrekingen van diensten van derden",
+      "section11Title": "11. Toepasselijk recht",
+      "section11Body": "Deze Overeenkomst wordt beheerst door de wetten van Engeland en Wales.",
+      "section12Title": "12. Contact",
+      "section12Body": "Ondersteuning voor therapeuten: info@theralinkapp.me",
+      "footerLine": "Theralink. Therapeutenovereenkomst. Pagina {{page}} van {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Veelgestelde vragen over beveiliging",
+    "pageDescription": "Antwoorden op veelgestelde vragen over hoe Theralink uw informatie opslaat, versleutelt en beschermt.",
+    "backToTrust": "Terug naar Trust Centre",
+    "title": "Veelgestelde vragen over beveiliging",
+    "subtitle": "Directe antwoorden op de vragen die cliënten, therapeuten en organisaties het vaakst stellen.",
+    "faq1": {
+      "q": "Waar worden mijn gegevens opgeslagen?",
+      "a": "Uw informatie wordt opgeslagen op beheerde cloudinfrastructuur (Supabase, geleverd via Lovable Cloud), waarbij primaire gegevens worden bewaard in het VK en de EU. Wanneer een subverwerker buiten het VK opereert, vertrouwen wij op standaardcontractbepalingen."
+    },
+    "faq2": {
+      "q": "Is mijn informatie versleuteld?",
+      "a": "Ja. Al het verkeer wordt tijdens verzending versleuteld met TLS, en gegevens worden in rust versleuteld op beheerde infrastructuur. Back-ups erven dezelfde versleuteling. Wij gebruiken geen end-to-end-versleuteling, omdat dit de deel- en ondersteuningsfuncties zou verhinderen die u kiest te gebruiken."
+    },
+    "faq3": {
+      "q": "Wie heeft toegang tot mijn informatie?",
+      "a": "Alleen u en elke therapeut met wie u expliciet kiest te delen. Toegangsregels worden op databaseniveau afgedwongen, zodat de ene therapeut de cliënten van een andere therapeut niet kan zien. Gevoelige acties van therapeuten worden vastgelegd in een auditlogboek."
+    },
+    "faq4": {
+      "q": "Verkoopt Theralink gebruikersgegevens?",
+      "a": "Nee. Wij verkopen of verhuren nooit persoonlijke informatie, en wij delen geen gegevens met adverteerders of profileringsaanbieders."
+    },
+    "faq5": {
+      "q": "Kan AI mijn informatie lezen?",
+      "a": "AI-functies verwerken alleen de inhoud die nodig is om te genereren wat u heeft gevraagd, zoals een reflectie of een samenvatting. Uw inhoud over geestelijke gezondheid wordt nooit gebruikt om AI-modellen te trainen, en modelaanbieders bewaren deze niet voor trainingsdoeleinden."
+    },
+    "faq6": {
+      "q": "Hoe wordt mijn account beschermd?",
+      "a": "Accounts maken gebruik van veilige authenticatie met controle op gelekte wachtwoorden, optionele tweestapsverificatie en de mogelijkheid om op elk moment uit te loggen op andere apparaten."
+    },
+    "faq7": {
+      "q": "Kunnen therapeuten hun gegevens exporteren?",
+      "a": "Ja. Therapeuten kunnen voortgangsrapporten van cliënten en sessiedocumentatie exporteren als PDF, en kunnen een volledige export van hun accountgegevens aanvragen door ons te e-mailen."
+    },
+    "faq8": {
+      "q": "Wat gebeurt er bij een beveiligingsincident?",
+      "a": "Wij volgen een gedocumenteerd incidentresponsproces. Wanneer een inbreuk op persoonsgegevens gebruikers treft, melden wij dit binnen 72 uur aan de Britse ICO indien vereist en informeren wij getroffen gebruikers rechtstreeks."
+    },
+    "faq9": {
+      "q": "Hoe kan ik het team over privacy contacteren?",
+      "a": "Stuur een e-mail naar info@theralinkapp.me. Wij beantwoorden verzoeken over gegevensbescherming binnen een maand."
+    },
+    "footerLine": "Heeft u nog een vraag? Mail naar <1>info@theralinkapp.me</1> of lees de pagina <2>Beveiliging & Privacy</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Terug",
+    "headerTitle": "Hoe Theralink AI gebruikt",
+    "introBanner": "Samenvatting in eenvoudige taal van waar AI wordt ingezet binnen Theralink, wat het wel en niet doet, en waar cliëntteksten daadwerkelijk naartoe gaan.",
+    "section1": {
+      "title": "Wat de AI doet",
+      "item1": "<1>Digest voor uw sessie voor therapeuten.</1> Alleen als u de AI-samenvattingen voor therapeuten ingeschakeld laat in Instellingen. Ongeveer 24 uur voor elke geplande sessie synthetiseert een geautomatiseerd proces de afgelopen 14 dagen aan check-ins van de cliënt (stemming, stress, slaap, energie, gevoelstags, vrije-tekstreflecties), terugkerende thema's, levenservaringstags en eventuele beschermingsmarkeringen tot een verhaal van 4-7 zinnen voor de therapeut.",
+      "item2": "<1>Optionele in-app-hulpmiddelen.</1> Reflecties na check-in, regulatiesuggesties, focus-inzichten, de \"Thera\"-metgezelchat, en een hulpmiddel voor het opstellen van sessienotities voor therapeuten. Elk van deze wordt alleen uitgevoerd wanneer de gebruiker dit expliciet activeert."
+    },
+    "section2": {
+      "title": "Risicoscreening gebeurt niet door AI",
+      "para1": "Detectie van crisistaal is een deterministische trefwoordscan die lokaal in de browser wordt uitgevoerd (bijv. \"wil dood\", \"mezelf iets aandoen\", \"mezelf pijn doen\"). Er wordt nooit inhoud naar een AI-model gestuurd om dit oordeel te vellen. Bij een treffer toont Theralink de cliënt crisisbronnen voor zijn/haar land. Als de cliënt een gekoppelde therapeut heeft, creëert de treffer ook een risicomarkering die aan die therapeut wordt getoond in diens console.",
+      "para2": "<1>Wat een risicomarkering wel en niet is.</1> Een markering wordt geplaatst wanneer de trefwoordscan een treffer vindt, wanneer een check-in meerdere dagen achtereen een zeer lage stemming registreert, of wanneer een cliënt een expliciete crisisgevoelstag selecteert. De markering verschijnt in de therapeutconsole en, als de therapeut e-mailwaarschuwingen heeft ingeschakeld, in een meldings-e-mail. Het is een naar beste vermogen ingezette prompt om te kijken, geen realtime monitoring: niemand kijkt naar uw vermeldingen terwijl u ze schrijft, markeringen kunnen pas uren of dagen later worden gezien, afhankelijk van wanneer de therapeut eerstvolgend werkt, en Theralink neemt nooit namens u contact op met hulpdiensten.",
+      "para3": "De klinische verantwoordelijkheid voor risico blijft altijd bij de therapeut. Theralink is geen nood- of crisisdienst. Als u zich mogelijk in onmiddellijk gevaar bevindt, gebruik dan uw lokale alarmnummer of een crisislijn voor uw land."
+    },
+    "section3": {
+      "title": "Waar cliëntteksten naartoe gaan",
+      "item1": "AI-verzoeken worden gerouteerd via de <1>Lovable AI Gateway</1>, een server-side proxy. Van daaruit worden verzoeken verzonden naar <3>Google Gemini</3> (Gemini-modellen). Inhoud wordt naar geen enkele andere AI-aanbieder gestuurd.",
+      "item2": "Wij gebruiken uw inhoud niet om enig model te trainen, en wij staan onze AI-aanbieder dit ook niet toe onder de enterprise API-voorwaarden waarop wij vertrouwen. Wij publiceren de huidige leveranciersvoorwaarden op verzoek.",
+      "item3": "De oorspronkelijke check-in-, dagboek- en reflectie-inhoud wordt opgeslagen in de database van Theralink, versleuteld in rust, met beveiliging op rijniveau, zodat alleen de gebruiker (en diens therapeut, indien expliciet gekoppeld) deze kan lezen.",
+      "item4": "<1>Directe berichten</1> tussen cliënt en therapeut worden <3>niet naar de AI verzonden</3>. Ze worden opgeslagen, lokaal gescand op crisistrefwoorden en aan de therapeut getoond.",
+      "item5": "<1>Dagboekvermeldingen en privéreflecties</1> worden alleen naar de AI verzonden wanneer de gebruiker hier actief een AI-functie op activeert. Ze worden nooit stilzwijgend voor analyse verzonden."
+    },
+    "section4": {
+      "title": "Wat AI niet doet"
+    },
+    "doesNotDo": {
+      "item1": "psychische aandoeningen diagnosticeren",
+      "item2": "therapeuten vervangen",
+      "item3": "klinische beslissingen nemen",
+      "item4": "behandelingen voorschrijven",
+      "item5": "hulpdiensten vervangen",
+      "item6": "privé-informatie delen met andere gebruikers",
+      "item7": "suïcide- of zelfbeschadigingsrisico beoordelen of inschatten",
+      "item8": "namens een therapeut berichten sturen naar cliënten",
+      "item9": "in de loop van de tijd leren van uw gegevens — elk verzoek is stateless"
+    },
+    "section5": {
+      "title": "Menselijk toezicht",
+      "body": "Therapeuten blijven verantwoordelijk voor elke klinische beslissing. AI ontwerpt conceptteksten, vat samen en doet suggesties; een persoon beoordeelt, bewerkt en beslist. Niets dat door AI wordt gegenereerd, wordt naar een cliënt gestuurd of aan een klinisch dossier toegevoegd zonder dat een therapeut daarvoor kiest. AI is een assistent, geen clinicus."
+    },
+    "section6": {
+      "title": "Principes voor verantwoorde AI"
+    },
+    "principles": {
+      "transparencyTitle": "Transparantie",
+      "transparencyBody": "Wij geven duidelijk aan waar AI wordt gebruikt en wat het ziet.",
+      "privacyTitle": "Privacy",
+      "privacyBody": "Wij gebruiken geen inhoud over geestelijke gezondheid om modellen te trainen, en u kunt AI-functies volledig uitschakelen in Instellingen.",
+      "oversightTitle": "Menselijk toezicht",
+      "oversightBody": "Klinisch oordeel blijft altijd bij de therapeut.",
+      "fairnessTitle": "Eerlijkheid",
+      "fairnessBody": "Taal en suggesties worden beoordeeld om stereotypering of uitsluiting te voorkomen.",
+      "improvementTitle": "Continue verbetering",
+      "improvementBody": "Uitvoer wordt beoordeeld en prompts worden verfijnd naarmate wij leren.",
+      "safetyTitle": "Veiligheid",
+      "safetyBody": "Risicodetectie is deterministisch, en crisisbronnen zijn altijd op één tik bereikbaar."
+    },
+    "footerLine": "Vragen hierover? Mail naar info@theralinkapp.me. Volledige gegevensvoorwaarden staan in ons Privacybeleid en de DPA. Zie ook het <1>Trust Centre</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Terug naar Trust Centre",
+    "pageTitle": "Beveiliging & privacy",
+    "pageDescription": "Hoe Theralink informatie over geestelijke gezondheid opslaat, versleutelt en beschermt, wie er toegang toe heeft, en hoe AI verantwoord wordt ingezet.",
+    "title": "Beveiliging & privacy",
+    "lastReviewed": "Laatst beoordeeld: {{date}}",
+    "intro": "Informatie over geestelijke gezondheid verdient het hoogste niveau van bescherming. Theralink is ontworpen met beveiliging en privacy als kernprincipes, zodat de informatie die mensen ons toevertrouwen privé, gecontroleerd en veilig blijft. Deze pagina wordt onderhouden door het Theralink-team en beschrijft de controlemaatregelen die wij vandaag toepassen.",
+    "section1": {
+      "title": "Hoe uw gegevens worden opgeslagen",
+      "body": "Cliëntinformatie wordt opgeslagen op beheerde cloudinfrastructuur (Supabase, via Lovable Cloud), beschermd door versleuteling tijdens verzending, versleuteling in rust, veilige authenticatie, toegangsregels op databaseniveau en operationele praktijken volgens de industrienorm."
+    },
+    "section2": {
+      "title": "Uw informatie",
+      "bullet1": "Wij verkopen nooit persoonlijke informatie.",
+      "bullet2": "Uw informatie wordt alleen gebruikt om de Theralink-dienst te leveren.",
+      "bullet3": "Alleen geautoriseerde gebruikers hebben toegang tot hun eigen informatie.",
+      "bullet4": "U behoudt de controle over uw persoonsgegevens, inclusief verwijdering."
+    },
+    "section3": {
+      "title": "AI en uw gegevens",
+      "body": "AI helpt bij gepersonaliseerde reflecties, welzijnsoefeningen, administratieve ondersteuning en de productiviteit van therapeuten. AI diagnosticeert nooit psychische aandoeningen, vervangt geen therapeut, neemt geen klinische beslissingen, schrijft geen behandelingen voor en werkt niet zonder menselijk toezicht. Klinisch oordeel blijft altijd bij de therapeut.",
+      "readMore": "Lees de volledige pagina <1>AI-transparantie</1>."
+    },
+    "section4": {
+      "title": "Versleuteling",
+      "transit": "<1>Tijdens verzending:</1> Al het verkeer wordt geleverd via HTTPS met HSTS ingeschakeld. Er zijn geen onversleutelde eindpunten.",
+      "atRest": "<1>In rust:</1> Gegevens worden versleuteld met AES-256 op beheerde infrastructuur. Back-ups erven dezelfde versleuteling.",
+      "e2eeNote": "<1>Een opmerking over end-to-end-versleuteling:</1> Wij gebruiken geen echte end-to-end-versleuteling, omdat dit uw therapeut zou verhinderen te lezen wat u ervoor kiest met hem/haar te delen, en de AI-functies zou verstoren die u helpen te reguleren tussen sessies door. In plaats daarvan houden wij platformleesbare gegevens onder strikte toegangscontrole (zie hieronder)."
+    },
+    "section5": {
+      "title": "Toegangscontrole",
+      "bullet1": "Row-Level Security wordt op databaseniveau afgedwongen voor elke tabel die gebruikersgegevens bevat. Een therapeut kan letterlijk niet de cliënten van een andere therapeut opvragen, zelfs niet als er een bug in onze applicatiecode zou zitten.",
+      "bullet2": "Rollen bevinden zich in een aparte tabel, gescheiden van gebruikersprofielen, om de meest voorkomende patronen van bevoegdheidsescalatie te voorkomen.",
+      "bullet3": "Gevoelige acties van therapeuten (het bekijken van de check-ins van een cliënt, het openen van een digest voor de sessie) schrijven een vermelding naar een auditlogboek.",
+      "bullet4": "Edge-functies valideren sessietokens expliciet. Geen impliciet vertrouwen in door de gebruiker verstrekte identificatoren.",
+      "bullet5": "Referenties van therapeuten en geüploade documenten bevinden zich in privéopslagbuckets met expliciete uploadbeleidsregels die zijn gekoppeld aan de verificatieketen."
+    },
+    "section6": {
+      "title": "Accountbeveiliging",
+      "bullet1": "<1>Bescherming tegen gelekte wachtwoorden:</1> Nieuwe wachtwoorden worden gecontroleerd aan de hand van de Have I Been Pwned-database. Hergebruikte of gecompromitteerde wachtwoorden worden geweigerd bij registratie en bij wachtwoordwijziging.",
+      "bullet2": "<1>Tweestapsverificatie (TOTP):</1> Beschikbaar voor elk account vanuit de beveiligingssectie van de Profielpagina. Sterk aanbevolen voor elk account dat cliëntgegevens bevat.",
+      "bullet3": "<1>Geen anonieme registraties.</1> E-mail en wachtwoord, of aanmelden met Google.",
+      "bullet4": "<1>Sessiecontrole:</1> U kunt zich op elk moment afmelden bij alle andere apparaten vanuit de beveiligingssectie van uw Profielpagina.",
+      "bullet5": "<1>Delen met een therapeut:</1> Alles wat u schrijft is privé voor u totdat u een therapeut koppelt. Wanneer u een therapeut accepteert, worden uw check-ins zichtbaar voor die therapeut, zodat deze vanaf het begin over context beschikt. Dagboekvermeldingen en reflecties blijven privé tenzij u ze afzonderlijk deelt, en het beëindigen van de koppeling stopt het delen.",
+      "bullet6": "<1>Bewaring van inactieve accounts:</1> Accounts die 24 maanden inactief zijn, worden soft-deleted, met een respijtperiode van 30 dagen voorafgaand aan permanente verwijdering. Cliënten ontvangen voorafgaand aan beide stappen een e-mail."
+    },
+    "section7": {
+      "title": "Locatie van gegevens",
+      "body": "Theralink is internationaal beschikbaar. Onze infrastructuuraanbieder host de primaire database en bestandsopslag in de Europese Unie / het Verenigd Koninkrijk, en ondersteuning kan vanuit andere locaties worden geboden. Wanneer een subverwerker gegevens buiten die regio verwerkt, vertrouwen wij op standaardcontractbepalingen. Als u schriftelijke bevestiging nodig heeft van de huidige hostingregio voor een specifieke implementatie, neem dan contact met ons op en wij zullen deze verstrekken."
+    },
+    "section8": {
+      "title": "Wat wij nooit doen",
+      "bullet1": "Wij verkopen of verhuren geen persoonsgegevens.",
+      "bullet2": "Wij gebruiken geen inhoud over geestelijke gezondheid (reflecties, dagboeken, chats) om AI-modellen te trainen. Gesprekken die naar de AI-metgezel worden gestuurd, worden niet door de modelaanbieder bewaard voor trainingsdoeleinden.",
+      "bullet3": "Wij delen geen gegevens met adverteerders of analyseaanbieders die gebruikersprofielen opbouwen."
+    },
+    "section9": {
+      "title": "Uw rechten",
+      "intro": "Waar u ook woont, u kunt ons vragen om (deze rechten zijn gegarandeerd onder de UK/EU-AVG en wij passen ze toe op alle gebruikers):",
+      "bullet1": "toegang tot een kopie van uw gegevens.",
+      "bullet2": "correctie van alles wat onjuist is.",
+      "bullet3": "verwijdering van uw account. dit leidt in cascade tot verwijdering van uw check-ins, reflecties, berichten, toewijzingen en auditgeschiedenis op het gehele platform.",
+      "bullet4": "beperking van of bezwaar tegen verwerking.",
+      "bullet5": "overdracht van uw gegevens naar een andere dienst.",
+      "contactLine": "Neem contact op met <1>info@theralinkapp.me</1>. Wij reageren binnen een maand."
+    },
+    "section10": {
+      "title": "Subverwerkers",
+      "intro": "Dit zijn de enige derde partijen die ooit in aanraking komen met gebruikersgegevens, en alleen voor de hieronder vermelde beperkte doeleinden."
+    },
+    "subprocessors": {
+      "headerProvider": "Aanbieder",
+      "headerPurpose": "Doel",
+      "headerRegion": "Regio",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Database, authenticatie, bestandsopslag, edge-functies",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Levering van transactionele en authenticatie-e-mail",
+      "row2Region": "EU / VS (SCC's van toepassing)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Abonnementsfacturering voor therapeuten (geen cliëntgegevens)",
+      "row3Region": "EU / VS (SCC's van toepassing)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Antwoorden van de AI-metgezel. Geen training op gebruikersgegevens.",
+      "row4Region": "EU / VS (SCC's van toepassing)"
+    },
+    "section11": {
+      "title": "Als er iets misgaat",
+      "body": "Wij volgen een gedocumenteerd incidentresponsproces. In het geval van een inbreuk op persoonsgegevens die gebruikers treft, zullen wij de relevante toezichthoudende autoriteit (de Britse ICO voor onze Britse registratie, en elke andere toepasselijke toezichthouder) binnen 72 uur op de hoogte stellen indien vereist en getroffen gebruikers rechtstreeks informeren.",
+      "linksLine": "Lees het volledige <1>incidentresponsbeleid</1>. Om een kwetsbaarheid te melden, zie <2>onze pagina voor verantwoorde openbaarmaking</2>."
+    },
+    "section12": {
+      "title": "Naleving en documentatie",
+      "linkPrivacyPolicy": "Privacybeleid",
+      "linkDpa": "Verwerkersovereenkomst",
+      "linkDpia": "Gegevensbeschermingseffectbeoordeling (DPIA)",
+      "linkSafeguarding": "Beleid inzake bescherming en veiligheid",
+      "linkAcceptableUse": "Beleid voor aanvaardbaar gebruik",
+      "linkTerms": "Gebruiksvoorwaarden",
+      "icoLine": "Registratie als verwerkingsverantwoordelijke bij de Britse ICO: <1>{{number}}</1>",
+      "contactLabel": "Contactpersoon gegevensbescherming:"
+    },
+    "section13": {
+      "title": "Eerlijke beperkingen",
+      "body": "Wij beschikken momenteel niet over SOC 2- of ISO 27001-certificering, en wij hebben nog geen onafhankelijke penetratietest laten uitvoeren. Wij vertrouwen op de nalevingspositie van onze beheerde infrastructuuraanbieder en de op deze pagina beschreven beveiligingsmaatregelen. Naarmate wij groeien, zullen wij deze externe attesten toevoegen en hier publiceren."
+    },
+    "section14": {
+      "title": "Hulp nodig?",
+      "body": "Vragen over privacy of beveiliging? Neem contact met ons op via <1>info@theralinkapp.me</1>. U kunt ook de <2>Veelgestelde vragen over beveiliging</2> lezen."
+    }
+  }
+}

@@ -44,7 +44,7 @@ export function AssessmentResults({
   showDetails = true,
 }: AssessmentResultsProps) {
   const { t } = useTranslation('assessments');
-  const info = getAssessmentInfo(assessment.assessment_type);
+  const info = getAssessmentInfo(t, assessment.assessment_type);
   const isWho5 = assessment.assessment_type === 'who5';
   const isDASS21 = assessment.assessment_type === 'dass21';
   const isCORE10 = assessment.assessment_type === 'core10';
@@ -69,8 +69,8 @@ export function AssessmentResults({
   const trendText = trend === null
     ? ''
     : isWho5
-      ? trend > 0 ? 'Improving' : trend < 0 ? 'Needs attention' : 'Stable'
-      : trend < 0 ? 'Improving' : trend > 0 ? 'Needs attention' : 'Stable';
+      ? trend > 0 ? t('results.trendImproving') : trend < 0 ? t('results.trendNeedsAttention') : t('results.trendStable')
+      : trend < 0 ? t('results.trendImproving') : trend > 0 ? t('results.trendNeedsAttention') : t('results.trendStable');
 
   // DASS-21 subscores
   const dass21Subscores = isDASS21 ? getDASS21Subscores(assessment.responses) : null;
@@ -79,13 +79,13 @@ export function AssessmentResults({
     const recommendations = [];
     if (isWho5) {
       if (assessment.severity === 'minimal') {
-        recommendations.push({ icon: CheckCircle, text: 'Your wellbeing is good! Keep up your positive habits and self care practices.', color: 'text-green-600' });
+        recommendations.push({ icon: CheckCircle, text: t('recommendations.who5Good'), color: 'text-green-600' });
       } else if (assessment.severity === 'mild') {
-        recommendations.push({ icon: Info, text: 'Consider adding more activities that bring you joy and fulfilment.', color: 'text-yellow-600' });
-        recommendations.push({ icon: Info, text: 'Focus on sleep quality and maintaining social connections.', color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.who5ModerateA'), color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.who5ModerateB'), color: 'text-yellow-600' });
       } else {
-        recommendations.push({ icon: AlertCircle, text: 'Low wellbeing detected. Consider taking the PHQ-9 depression screening.', color: 'text-orange-600' });
-        recommendations.push({ icon: Info, text: 'Speaking with a mental health professional may be beneficial.', color: 'text-orange-600' });
+        recommendations.push({ icon: AlertCircle, text: t('recommendations.who5LowA'), color: 'text-orange-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.who5LowB'), color: 'text-orange-600' });
       }
       return recommendations;
     }
@@ -95,43 +95,43 @@ export function AssessmentResults({
       const anxSev = getDASS21SubscoreSeverity('anxiety', s.anxiety);
       const strSev = getDASS21SubscoreSeverity('stress', s.stress);
       if (['moderate', 'moderately_severe', 'severe'].includes(depSev)) {
-        recommendations.push({ icon: AlertCircle, text: `Depression subscale is ${depSev.replace('_', ' ')}. Consider discussing this with your therapist or a professional.`, color: 'text-orange-600' });
+        recommendations.push({ icon: AlertCircle, text: t('recommendations.dass21DepressionElevated', { severity: getSeverityLabel(t, depSev) }), color: 'text-orange-600' });
       }
       if (['moderate', 'moderately_severe', 'severe'].includes(anxSev)) {
-        recommendations.push({ icon: AlertCircle, text: `Anxiety subscale is ${anxSev.replace('_', ' ')}. Breathing and grounding tools may help manage symptoms.`, color: 'text-orange-600' });
+        recommendations.push({ icon: AlertCircle, text: t('recommendations.dass21AnxietyElevated', { severity: getSeverityLabel(t, anxSev) }), color: 'text-orange-600' });
       }
       if (['moderate', 'moderately_severe', 'severe'].includes(strSev)) {
-        recommendations.push({ icon: Info, text: `Stress subscale is ${strSev.replace('_', ' ')}. Try the energy audit and boundary builder tools.`, color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.dass21StressElevated', { severity: getSeverityLabel(t, strSev) }), color: 'text-yellow-600' });
       }
       if (recommendations.length === 0) {
-        recommendations.push({ icon: CheckCircle, text: 'All three subscales are in the normal range. Keep monitoring over time.', color: 'text-green-600' });
+        recommendations.push({ icon: CheckCircle, text: t('recommendations.dass21AllNormal'), color: 'text-green-600' });
       }
       return recommendations;
     }
     if (isCORE10) {
       const mean = assessment.total_score / 10;
       if (mean <= 1.0) {
-        recommendations.push({ icon: CheckCircle, text: 'Your distress is within the healthy range. Continue with self care and your current support.', color: 'text-green-600' });
+        recommendations.push({ icon: CheckCircle, text: t('recommendations.core10Healthy'), color: 'text-green-600' });
       } else if (mean <= 1.9) {
-        recommendations.push({ icon: Info, text: 'Moderate distress detected. Therapeutic tools and regular check ins can help.', color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: t('recommendations.core10Moderate'), color: 'text-yellow-600' });
       } else {
-        recommendations.push({ icon: AlertCircle, text: 'Your score suggests significant distress. We strongly recommend speaking with a therapist.', color: 'text-red-600' });
-        recommendations.push({ icon: AlertCircle, text: 'If you have thoughts of self-harm, please reach out to a crisis line immediately.', color: 'text-red-600' });
+        recommendations.push({ icon: AlertCircle, text: t('recommendations.core10SevereA'), color: 'text-red-600' });
+        recommendations.push({ icon: AlertCircle, text: t('recommendations.crisisLineNotice'), color: 'text-red-600' });
       }
       return recommendations;
     }
     // PHQ-9 / GAD-7
     if (assessment.severity === 'minimal') {
-      recommendations.push({ icon: CheckCircle, text: 'Your symptoms are minimal. Continue with your current self care practices.', color: 'text-green-600' });
+      recommendations.push({ icon: CheckCircle, text: t('recommendations.phqGadMinimal'), color: 'text-green-600' });
     } else if (assessment.severity === 'mild') {
-      recommendations.push({ icon: Info, text: 'Consider practising daily mindfulness or relaxation techniques.', color: 'text-yellow-600' });
-      recommendations.push({ icon: Info, text: 'Regular exercise and sleep hygiene may help manage symptoms.', color: 'text-yellow-600' });
+      recommendations.push({ icon: Info, text: t('recommendations.phqGadMildA'), color: 'text-yellow-600' });
+      recommendations.push({ icon: Info, text: t('recommendations.phqGadMildB'), color: 'text-yellow-600' });
     } else if (assessment.severity === 'moderate') {
-      recommendations.push({ icon: AlertCircle, text: 'Consider speaking with a mental health professional.', color: 'text-orange-600' });
-      recommendations.push({ icon: Info, text: 'Continue with the therapeutic tracks and peer support circles.', color: 'text-orange-600' });
+      recommendations.push({ icon: AlertCircle, text: t('recommendations.phqGadModerateA'), color: 'text-orange-600' });
+      recommendations.push({ icon: Info, text: t('recommendations.phqGadModerateB'), color: 'text-orange-600' });
     } else {
-      recommendations.push({ icon: AlertCircle, text: 'We strongly recommend consulting a mental health professional.', color: 'text-red-600' });
-      recommendations.push({ icon: AlertCircle, text: 'If you have thoughts of self-harm, please reach out to a crisis line immediately.', color: 'text-red-600' });
+      recommendations.push({ icon: AlertCircle, text: t('recommendations.phqGadSevereA'), color: 'text-red-600' });
+      recommendations.push({ icon: AlertCircle, text: t('recommendations.crisisLineNotice'), color: 'text-red-600' });
     }
     return recommendations;
   };
@@ -144,7 +144,7 @@ export function AssessmentResults({
             <CardTitle className="flex items-center gap-2 text-base font-bold">
               {t('results.resultsTitle', { name: info.name })}
               <Badge className={getSeverityBgColor(assessment.severity, isWho5)}>
-                {getSeverityLabel(assessment.severity, isWho5)}
+                {getSeverityLabel(t, assessment.severity, isWho5)}
               </Badge>
             </CardTitle>
             <CardDescription>
@@ -163,7 +163,7 @@ export function AssessmentResults({
         {/* Score display */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Your Score</span>
+            <span className="text-sm font-medium">{t('results.yourScore')}</span>
             <div className="flex items-center gap-2">
               <span className="text-2xl font-bold">{assessment.total_score}</span>
               <span className="text-muted-foreground">/ {info.maxScore}</span>
@@ -188,11 +188,11 @@ export function AssessmentResults({
           <Progress value={scorePercentage} className="h-2" />
           <div className="flex justify-between text-xs text-muted-foreground">
             {isWho5 ? (
-              <><span>Low</span><span>Moderate</span><span>Good</span></>
+              <><span>{t('trend.zoneLow')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneGood')}</span></>
             ) : isCORE10 ? (
-              <><span>Healthy</span><span>Mild</span><span>Moderate</span><span>Severe</span></>
+              <><span>{t('results.zoneHealthy')}</span><span>{t('trend.zoneMild')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneSevere')}</span></>
             ) : (
-              <><span>Minimal</span><span>Mild</span><span>Moderate</span><span>Severe</span></>
+              <><span>{t('trend.zoneMinimal')}</span><span>{t('trend.zoneMild')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneSevere')}</span></>
             )}
           </div>
         </div>
@@ -200,14 +200,14 @@ export function AssessmentResults({
         {/* DASS-21 subscores */}
         {isDASS21 && dass21Subscores && (
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-primary">Subscale Scores</h4>
-            <p className="text-xs text-muted-foreground">Scores are doubled to match the DASS-42 norm (×2 multiplier applied)</p>
+            <h4 className="text-sm font-bold text-primary">{t('results.subscaleScores')}</h4>
+            <p className="text-xs text-muted-foreground">{t('results.dass21Norm')}</p>
             <div className="grid grid-cols-3 gap-3">
               {(
                 [
-                  { key: 'depression', label: 'Depression', score: dass21Subscores.depression },
-                  { key: 'anxiety', label: 'Anxiety', score: dass21Subscores.anxiety },
-                  { key: 'stress', label: 'Stress', score: dass21Subscores.stress },
+                  { key: 'depression', label: t('results.subscaleDepression'), score: dass21Subscores.depression },
+                  { key: 'anxiety', label: t('results.subscaleAnxiety'), score: dass21Subscores.anxiety },
+                  { key: 'stress', label: t('results.subscaleStress'), score: dass21Subscores.stress },
                 ] as const
               ).map(({ key, label, score }) => {
                 const sev = getDASS21SubscoreSeverity(key, score);
@@ -215,7 +215,7 @@ export function AssessmentResults({
                   <div key={key} className="bg-muted/40 rounded-xl p-3 text-center">
                     <p className="text-xs text-muted-foreground font-medium">{label}</p>
                     <p className="text-xl font-bold mt-1">{score}</p>
-                    <SeverityChip label={sev.replace('_', ' ')} severity={sev} />
+                    <SeverityChip label={getSeverityLabel(t, sev)} severity={sev} />
                   </div>
                 );
               })}
@@ -225,7 +225,7 @@ export function AssessmentResults({
 
         {/* Recommendations */}
         <div className="space-y-3">
-          <h4 className="text-sm font-bold text-foreground">Recommendations</h4>
+          <h4 className="text-sm font-bold text-foreground">{t('results.recommendations')}</h4>
           <div className="space-y-2">
             {getRecommendations().map((rec, i) => (
               <div key={i} className="flex items-start gap-2 text-sm">
@@ -239,7 +239,7 @@ export function AssessmentResults({
         {/* Detailed responses */}
         {showDetails && (
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-foreground">Your Responses</h4>
+            <h4 className="text-sm font-bold text-foreground">{t('results.yourResponses')}</h4>
             <div className="space-y-2">
               {info.questions.map((q, i) => (
                 <div
@@ -248,7 +248,7 @@ export function AssessmentResults({
                 >
                   <span className="text-sm text-muted-foreground flex-1">{q.text}</span>
                   <Badge variant="outline" className="shrink-0 text-xs">
-                    {info.responseOptions[assessment.responses[i]]?.label || 'N/A'}
+                    {info.responseOptions[assessment.responses[i]]?.label || t('results.notAvailable')}
                   </Badge>
                 </div>
               ))}
@@ -258,8 +258,7 @@ export function AssessmentResults({
 
         {/* Disclaimer */}
         <div className="text-xs text-muted-foreground bg-muted/50 p-3 rounded-xl">
-          <strong>Disclaimer:</strong> This screening tool is not a diagnostic instrument.
-          Results should be discussed with a qualified healthcare provider for proper evaluation and treatment recommendations.
+          <strong>{t('results.disclaimerLabel')}</strong> {t('results.disclaimerText')}
         </div>
       </CardContent>
     </Card>

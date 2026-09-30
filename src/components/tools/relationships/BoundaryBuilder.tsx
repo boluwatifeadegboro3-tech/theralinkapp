@@ -22,19 +22,29 @@ type Boundary = {
   created_at: string;
 };
 
+// Canonical (English) area identifiers used for data storage/matching; do not translate these values.
 const BOUNDARY_AREAS = [
-  'Work', 'Family', 'Friends', 'Partner', 'Self-care', 
+  'Work', 'Family', 'Friends', 'Partner', 'Self-care',
   'Time', 'Money', 'Emotional', 'Physical', 'Digital'
 ];
 
-const EXAMPLE_BOUNDARIES = [
-  { area: 'Work', boundary: 'No work emails after 7pm', response: "I'll get back to you first thing tomorrow." },
-  { area: 'Family', boundary: 'Need notice for visits', response: "I'd love to see you! Can we schedule for next week?" },
-  { area: 'Self-care', boundary: 'Protected morning routine', response: "I have a commitment until 9am. Can we meet after?" },
-];
+const AREA_LABEL_KEYS: Record<string, string> = {
+  'Work': 'work',
+  'Family': 'family',
+  'Friends': 'friends',
+  'Partner': 'partner',
+  'Self-care': 'selfCare',
+  'Time': 'time',
+  'Money': 'money',
+  'Emotional': 'emotional',
+  'Physical': 'physical',
+  'Digital': 'digital',
+};
 
 export function BoundaryBuilder() {
   const { t } = useTranslation('tools');
+  const areaLabel = (area: string) => t(`boundaryBuilder.areas.${AREA_LABEL_KEYS[area] ?? area}`, { defaultValue: area });
+  const EXAMPLE_BOUNDARIES = t('boundaryBuilder.examples', { returnObjects: true }) as { area: string; boundary: string; response: string }[];
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [isAdding, setIsAdding] = useState(false);
@@ -127,10 +137,10 @@ export function BoundaryBuilder() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Shield className="w-5 h-5" />
-          Boundary Builder
+          {t('boundaryBuilder.title')}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Define your limits and prepare scripts to communicate them.
+          {t('boundaryBuilder.subtitle')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -138,7 +148,7 @@ export function BoundaryBuilder() {
         {isAdding ? (
           <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
             <div>
-              <label className="text-sm font-medium mb-2 block">Area</label>
+              <label className="text-sm font-medium mb-2 block">{t('boundaryBuilder.area')}</label>
               <div className="flex flex-wrap gap-1.5">
                 {BOUNDARY_AREAS.map(area => (
                   <Badge
@@ -147,14 +157,14 @@ export function BoundaryBuilder() {
                     className="cursor-pointer"
                     onClick={() => setSelectedArea(area)}
                   >
-                    {area}
+                    {areaLabel(area)}
                   </Badge>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">My Boundary</label>
+              <label className="text-sm font-medium mb-2 block">{t('boundaryBuilder.myBoundaryLabel')}</label>
               <Input
                 value={boundary}
                 onChange={(e) => setBoundary(e.target.value)}
@@ -163,7 +173,7 @@ export function BoundaryBuilder() {
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">Response Script</label>
+              <label className="text-sm font-medium mb-2 block">{t('boundaryBuilder.responseScriptLabel')}</label>
               <Textarea
                 value={responseScript}
                 onChange={(e) => setResponseScript(e.target.value)}
@@ -177,9 +187,9 @@ export function BoundaryBuilder() {
                 onClick={() => addBoundary.mutate()}
                 disabled={!selectedArea || !boundary.trim() || addBoundary.isPending}
               >
-                Save Boundary
+                {t('boundaryBuilder.saveBoundaryBtn')}
               </Button>
-              <Button 
+              <Button
                 variant="ghost"
                 onClick={() => {
                   setIsAdding(false);
@@ -188,16 +198,16 @@ export function BoundaryBuilder() {
                   setResponseScript('');
                 }}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
             </div>
 
             {/* Examples */}
             <div className="pt-2 border-t border-border">
-              <p className="text-xs text-muted-foreground mb-2">Examples:</p>
+              <p className="text-xs text-muted-foreground mb-2">{t('boundaryBuilder.examplesLabel')}</p>
               <div className="space-y-2">
                 {EXAMPLE_BOUNDARIES.map((ex, i) => (
-                  <div 
+                  <div
                     key={i}
                     className="text-xs p-2 rounded bg-background cursor-pointer hover:bg-muted"
                     onClick={() => {
@@ -219,14 +229,14 @@ export function BoundaryBuilder() {
             onClick={() => setIsAdding(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
-            Define a New Boundary
+            {t('boundaryBuilder.defineNewBoundaryBtn')}
           </Button>
         )}
 
         {/* Existing boundaries */}
         {boundaries.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-medium">Your Boundaries</h4>
+            <h4 className="text-sm font-medium">{t('boundaryBuilder.yourBoundariesHeading')}</h4>
             {boundaries.map((b) => (
               <motion.div
                 key={b.id}
@@ -237,10 +247,10 @@ export function BoundaryBuilder() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <Badge variant="outline" className="text-xs">{b.area}</Badge>
+                      <Badge variant="outline" className="text-xs">{areaLabel(b.area)}</Badge>
                       {b.times_used > 0 && (
                         <span className="text-xs text-green-600">
-                          Used {b.times_used}x
+                          {t('boundaryBuilder.usedCount', { count: b.times_used })}
                         </span>
                       )}
                     </div>
@@ -257,7 +267,7 @@ export function BoundaryBuilder() {
                     onClick={() => trackUsage.mutate(b)}
                   >
                     <Check className="w-4 h-4 mr-1" />
-                    Used
+                    {t('boundaryBuilder.usedBtn')}
                   </Button>
                 </div>
               </motion.div>
@@ -268,8 +278,8 @@ export function BoundaryBuilder() {
         {boundaries.length === 0 && !isAdding && (
           <div className="text-center py-6 text-muted-foreground text-sm">
             <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-50" />
-            <p>No boundaries defined yet.</p>
-            <p className="text-xs">Start by identifying one limit you want to set.</p>
+            <p>{t('boundaryBuilder.emptyTitle')}</p>
+            <p className="text-xs">{t('boundaryBuilder.emptySubtitle')}</p>
           </div>
         )}
       </CardContent>

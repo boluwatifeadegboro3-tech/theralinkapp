@@ -30,6 +30,7 @@
     "history": "History"
   },
   "myTherapist": {
+    "toggleDetailsAriaLabel": "Toggle therapist details",
     "title": "My Therapist",
     "connected": "Connected",
     "invitePending": "Invite Pending",
@@ -41,6 +42,8 @@
     "acceptInvite": "Accept Invite",
     "connectionAccepted": "Therapist connection accepted!",
     "inviteDeclined": "Invitation declined",
+    "acceptFailedDescription": "Failed to accept invitation.",
+    "declineFailedDescription": "Failed to decline invitation.",
     "inviteReceived": "Therapist invite received",
     "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
     "viewDashboard": "View Therapist Dashboard",
@@ -91,7 +94,8 @@
     "assignmentCompleted": "Assignment completed!",
     "couldNotCompleteAssignment": "Could not complete assignment.",
     "couldNotSubmitRequest": "Could not submit request.",
-    "genericError": "Error"
+    "genericError": "Error",
+    "messageTherapist": "Message your therapist"
   },
   "actions": {
     "save": "Save",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "Something went wrong",
     "networkError": "Network error. Please check your connection.",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "That didn't save to your wellbeing history — your progress on this action is still recorded.",
+    "feedbackNotSaved": "That feedback didn't save — please try again."
   },
   "time": {
     "today": "Today",
@@ -171,7 +177,30 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Close notification"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "morePages": "More pages"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Not okay right now?",
+    "therapistConsoleAriaLabel": "Therapist console",
+    "adminConsoleAriaLabel": "Admin console",
+    "openMenuAriaLabel": "Open menu",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "installPrompt": {
+    "inlineTitle": "Install the app on your phone",
+    "iosInstructions": "Tap <1>Share</1> then <2>\"Add to Home Screen\"</2> for quick access, even offline.",
+    "androidInstruction": "Install the app on your device for quick access. Works offline too.",
+    "floatingTitle": "Add Theralink to your phone",
+    "floatingDescription": "Install the app on your home screen for quick access. Works offline too.",
+    "install": "Install",
+    "notNow": "Not now"
   },
   "seo": {
     "landing": {
@@ -664,6 +693,33 @@
       "pendingSync_one": "{{count}} check in waiting to sync",
       "pendingSync_other": "{{count}} check ins waiting to sync",
       "syncNow": "Sync now"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Reducing physical symptoms of stress",
+      "calm_body": "Calming my body",
+      "make_sense": "Making sense of my thoughts",
+      "be_heard": "Wanting to be heard",
+      "overwhelmed": "Feeling overwhelmed",
+      "relationships": "Relationship stress",
+      "self_worth": "Self-worth",
+      "work": "Work stress",
+      "sleep": "Sleep struggles",
+      "anxious": "Anxiety",
+      "anger": "Anger",
+      "grief": "Grief & loss",
+      "hopeful": "Hopeful",
+      "grateful": "Grateful",
+      "lonely": "Lonely",
+      "numb": "Numb / disconnected",
+      "evening_ritual": "Evening ritual",
+      "head": "Head",
+      "throat_chest": "Throat / chest",
+      "stomach": "Stomach",
+      "shoulders": "Shoulders / upper back",
+      "hands": "Hands",
+      "legs": "Legs / feet"
     }
   }
 }

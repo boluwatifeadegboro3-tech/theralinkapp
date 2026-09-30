@@ -49,36 +49,36 @@ export function DashboardHeader({
             to="/get-help"
             className="hidden sm:inline text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline transition-colors"
           >
-            Not okay right now?
+            {t('dashboardHeader.notOkayRightNow')}
           </Link>
           <NotificationBell />
 
           {userRole === 'therapist' && (
             <Link
               to="/therapist"
-              aria-label="Therapist console"
+              aria-label={t('dashboardHeader.therapistConsoleAriaLabel')}
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors"
             >
               <Stethoscope className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Console</span>
+              <span className="hidden sm:inline">{t('nav.console')}</span>
             </Link>
           )}
 
           {userRole === 'admin' && (
             <Link
               to="/admin"
-              aria-label="Admin console"
+              aria-label={t('dashboardHeader.adminConsoleAriaLabel')}
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors"
             >
               <Shield className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Admin</span>
+              <span className="hidden sm:inline">{t('nav.admin')}</span>
             </Link>
           )}
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                aria-label="Open menu"
+                aria-label={t('dashboardHeader.openMenuAriaLabel')}
                 className="w-9 h-9 rounded-full flex items-center justify-center bg-muted border border-card-border text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Menu className="h-4 w-4" />
@@ -88,7 +88,7 @@ export function DashboardHeader({
               <DropdownMenuItem asChild>
                 <Link to="/become-therapist" className="cursor-pointer">
                   <UserPlus className="mr-2 h-4 w-4" />
-                  Apply as a therapist
+                  {t('nav.applyTherapist')}
                 </Link>
               </DropdownMenuItem>
 
@@ -96,13 +96,13 @@ export function DashboardHeader({
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                    Console
+                    {t('nav.console')}
                   </DropdownMenuLabel>
                   {(userRole === 'therapist' || userRole === 'admin') && (
                     <DropdownMenuItem asChild>
                       <Link to="/therapist" className="cursor-pointer">
                         <Stethoscope className="mr-2 h-4 w-4" />
-                        Therapist portal
+                        {t('nav.therapistPortal')}
                       </Link>
                     </DropdownMenuItem>
                   )}
@@ -110,7 +110,7 @@ export function DashboardHeader({
                     <DropdownMenuItem asChild>
                       <Link to="/moderator" className="cursor-pointer">
                         <Shield className="mr-2 h-4 w-4" />
-                        Moderation
+                        {t('nav.moderation')}
                       </Link>
                     </DropdownMenuItem>
                   )}
@@ -118,7 +118,7 @@ export function DashboardHeader({
                     <DropdownMenuItem asChild>
                       <Link to="/admin" className="cursor-pointer">
                         <Shield className="mr-2 h-4 w-4" />
-                        Admin
+                        {t('nav.admin')}
                       </Link>
                     </DropdownMenuItem>
                   )}
@@ -129,19 +129,19 @@ export function DashboardHeader({
               <DropdownMenuItem asChild>
                 <Link to="/profile" className="cursor-pointer">
                   <UserIcon className="mr-2 h-4 w-4" />
-                  Profile
+                  {t('nav.profile')}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/settings" className="cursor-pointer">
                   <Settings className="mr-2 h-4 w-4" />
-                  Settings
+                  {t('dashboardHeader.settings')}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={onSignOut} className="cursor-pointer">
                 <LogOut className="mr-2 h-4 w-4" />
-                Sign out
+                {t('dashboardHeader.signOut')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

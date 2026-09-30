@@ -220,5 +220,381 @@
     "tryAnotherExercise": "Wypróbuj inne ćwiczenie",
     "feelingBetter": "Czuję się lepiej",
     "stillStrugglingTalk": "Nadal Ci trudno? Porozmawiaj o tym"
+  },
+  "analysis.fallbackOpening": "Słyszę cię. Podzielenie się tym, co dzieje się w środku, wymaga odwagi. Zajmijmy się tym razem. co teraz wydaje się najbardziej przytłaczające?",
+  "analysis.fallbackReply1": "To brzmi naprawdę ciężko. Kiedy będziesz gotowy/a, chętnie usłyszę o tym więcej.",
+  "analysis.fallbackReply2": "Która część tego wydaje się teraz najtrudniejsza?",
+  "analysis.fallbackReply3": "Dziękuję, że się tym podzieliłeś/aś. Co pomogłoby najbardziej teraz. po prostu bycie wysłuchanym, czy kilka pomysłów?",
+  "analysis.fallbackReply4": "Powiedzenie tego na głos wymaga odwagi. Co ciąży ci najbardziej w tej chwili?",
+  "situations": {
+    "panic": {
+      "label": "Atak paniki"
+    },
+    "relationship": {
+      "label": "Niepokój związany z relacją"
+    },
+    "work": {
+      "label": "Stres w pracy"
+    },
+    "overthinking": {
+      "label": "Nadmierne rozmyślanie"
+    },
+    "shame": {
+      "label": "Wstyd"
+    },
+    "anger": {
+      "label": "Gniew"
+    },
+    "loneliness": {
+      "label": "Samotność / Izolacja"
+    },
+    "grief": {
+      "label": "Żal / Strata"
+    },
+    "health": {
+      "label": "Lęk o zdrowie"
+    },
+    "financial": {
+      "label": "Stres finansowy"
+    },
+    "suicidal": {
+      "label": "Myśli samobójcze"
+    },
+    "custom": {
+      "label": "Coś innego..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Porażka",
+    "rejection": "Odrzucenie",
+    "control": "Kontrola",
+    "uncertainty": "Niepewność",
+    "shame": "Wstyd",
+    "other": "Inne"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Przejdź się",
+      "affirmation": "Świeże powietrze to świetny reset. Nawet 2 minuty mogą zmienić Twoją perspektywę."
+    },
+    "water": {
+      "label": "Wypij wodę",
+      "affirmation": "Nawadnianie się to mały akt troski o siebie. Zasługujesz na to."
+    },
+    "pause": {
+      "label": "Zrób przerwę",
+      "affirmation": "Danie sobie pozwolenia na przerwę wymaga prawdziwej siły."
+    },
+    "message": {
+      "label": "Napisz do kogoś",
+      "affirmation": "Sięgnięcie po kontakt z kimś to jedna z najodważniejszych rzeczy, jakie możesz zrobić."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Najbliższe 10 minut.",
+    "whatCanYouDo": "Jaka jedna rzecz możesz zrobić właśnie teraz?",
+    "defaultAffirmation": "To świetny wybór. Poradzisz sobie."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protokół Uziemienia",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Włóż obie ręce pod chłodną wodę lub chwyć coś zimnego. Skoncentruj się na temperaturze na skórze."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Powiedz sobie: \"Mam atak paniki. To przeminie. Moje ciało jest bezpieczne.\""
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "5-4-3-2-1: Nazwij 5 rzeczy, które widzisz, 4, które słyszysz, 3, których możesz dotknąć, 2, które czujesz węchem, i 1, którą czujesz w smaku."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Wypij szklankę chłodnej wody powoli. Poczuj każdy łyk."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Udało Ci się przez to przejść. Twoje ciało się wycisza. Zaplanuj sprawdzenie, jak się czujesz, na później."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Sprawdzenie Narracji",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Połóż jedną rękę na klatce piersiowej. Oddychaj powoli. Poczuj, jak Twoje serce się uspokaja."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Jaką historię opowiada Ci Twój umysł? Nazwij ją: \"Historia, którą sobie opowiadam, to...\""
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Co powiedziałby o tej sytuacji przyjaciel? Czy jest inny sposób odczytania tego, co się wydarzyło?"
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Napisz jedno zdanie o tym, co naprawdę wiesz, w porównaniu z tym, co zakładasz."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Oddzieliłeś/aś fakty od strachu. To wymaga odwagi. Sprawdź, jak się czujesz, później."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reset Granic",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Opuść ramiona, oddal je od uszu. Rozluźnij szczękę. Rozluźnij ręce."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Co konkretnie Cię przytłacza? Nazwij tylko jedną rzecz. nie wszystko."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Co jest teraz w Twojej kontroli? Co nie jest? Odpuść to, czego nie kontrolujesz."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Wybierz najmniejszy możliwy następny krok. Tylko jeden. Zapisz go lub powiedz na głos."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Nie musisz rozwiązać wszystkiego. Jeden krok wystarczy. Sprawdź, jak się czujesz, później."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Wsparcie Kryzysowe",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Jesteś tu. Oddychasz. Postaw obie stopy płasko na podłodze i poczuj podłoże."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "To, co czujesz, jest prawdziwe i ma znaczenie. Nie musisz stawiać temu czoła sam/a."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Ten moment bólu nie jest wieczny. Przetrwałeś/aś już wcześniej trudne chwile."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Proszę, poszukaj teraz pomocy. zadzwoń do Samaritans (116 123), wyślij SMS z SHOUT na 85258 lub zadzwoń pod 999."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Jesteś ważny/a. Sięgnięcie po pomoc to siła, nie słabość."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Uwolnienie od Myśli",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Zamknij oczy. Weź trzy powolne wdechy. Poczuj ciężar swojego ciała na krześle."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Zauważ pętlę myśli. Nazwij ją: \"Mam myśl, że...\" Nie walcz z nią."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Wyobraź sobie, że umieszczasz każdą myśl na liściu płynącym po strumieniu. Obserwuj, jak odpływają."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Ustaw minutnik na 10 minut. Daj sobie pozwolenie, aby pomyśleć o tym później. nie teraz."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Przerwałeś/aś tę pętlę. To ogromna siła. Sprawdź, jak się czujesz, za kilka godzin."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Współczucie dla Siebie",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Delikatnie obejmij się ramionami. Nazywa się to \"self-hold\". Oddychaj."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Czyj głos wzbudza w Tobie wstyd? Twój, czy kogoś innego? Nazwij go."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Powiedziałbyś/abyś to komuś, kogo kochasz? Mów do siebie tak, jak mówiłbyś/abyś do nich."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Napisz jedną rzecz, którą zrobiłeś/aś dobrze dzisiaj. nieważne, jak małą. Uznaj ją za swoją."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Wstyd traci siłę, kiedy go nazwiesz. Właśnie zrobiłeś/aś coś odważnego."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Uwolnienie Somatyczne",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Napnij każdy mięsień w swoim ciele na 5 sekund. Potem całkowicie się rozluźnij. Powtórz dwa razy."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Co jest pod gniewem? Ból? Strach? Frustracja? Nazwij to, co tam naprawdę jest."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Odlicz w tył od 10. Z każdą liczbą wyobraź sobie, że intensywność spada o 10%."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Poruszaj ciałem. przejdź się, rozciągnij się lub potrząśnij rękami. Uwolnij tę energię fizycznie."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Wybrałeś/aś przerwę, zamiast reagować. To prawdziwa siła. Sprawdź, jak się czujesz, później."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protokół Połączenia",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Połóż rękę na sercu. Poczuj jego ciepło. Jesteś tu i masz znaczenie."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Powiedz to: \"Teraz czuję się samotny/a.\" Nazwanie tego odbiera części jego siły."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Samotność to uczucie, nie fakt. Pomyśl o jednej osobie, która ucieszyłaby się, słysząc od Ciebie."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Wyślij prostą wiadomość do kogoś. choćby tylko \"Hej, myślę o Tobie.\" Kontakt zaczyna się od małych kroków."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Sięgnąłeś/aś po kontakt. To wymaga odwagi. Sprawdź, jak się czujesz, później."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Obejmowanie Żalu",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Pozwól ciału być nieruchomym. Połóż obie ręce na kolanach. Nie ma tu pośpiechu."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Za czym teraz tęsknisz w żalu? Nazwij to delikatnie. osobę, czas, wersję samego/samej siebie."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Żal to miłość, która nie ma dokąd pójść. Znaczy to, że coś było dla Ciebie naprawdę ważne."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Zrób teraz dla siebie jedną delikatną rzecz. ciepły napój, koc, moment spokoju."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Uhonorowałeś/aś to, co czujesz. To wystarczy na teraz. Bądź dla siebie dziś delikatny/a."
+        }
+      ]
+    },
+    "health": {
+      "name": "Zaufanie do Ciała",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Postaw stopy płasko na ziemi. Poczuj stabilność pod sobą. Twoje ciało jest tu, teraz."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Na jakim symptomie lub strachu skupia się Twój umysł? Nazwij zmartwienie, nie diagnozę."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Lęk wzmacnia odczucia. Zapytaj: \"Co naprawdę wiem teraz, a co sobie wyobrażam?\""
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Zapisz jeden fakt o swoim zdrowiu, który jest prawdziwy teraz. Zakotwicz się w tym, co jest realne."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Oddzieliłeś/aś strach od faktów. Ta jasność jest niezwykle silna. Sprawdź, jak się czujesz, później."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Przegląd Kontroli",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Rozluźnij zaciśnięte ręce. Opuść ramiona. Weź trzy powolne wdechy. Stres finansowy też mieszka w ciele."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Czego dokładnie się boisz? Nazwij konkretne zmartwienie. nie \"wszystkiego\", tylko jednej rzeczy."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "Co jest dziś w Twojej kontroli? Co nie jest? Skoncentruj się tylko na tym, na co możesz wpłynąć teraz."
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Zidentyfikuj najmniejszy następny krok. sprawdź saldo, wykonaj jeden telefon, zapisz jedną liczbę."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Zmierzyłeś/aś się z tym, zamiast tego unikać. To prawdziwy postęp. Krok po kroku."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Wsparcie Ogólne",
+      "stages": [
+        {
+          "title": "Zwolnij Ciało",
+          "instruction": "Zatrzymaj się. Postaw obie stopy na podłodze. Weź trzy głębokie wdechy. wdech przez nos, wydech przez usta."
+        },
+        {
+          "title": "Nazwij Emocję",
+          "instruction": "Co teraz czujesz? Spróbuj nazwać to jednym słowem. Nie ma złej odpowiedzi."
+        },
+        {
+          "title": "Przeformułowanie Myśli",
+          "instruction": "To uczucie jest tymczasowe. Co powiedziałbyś/abyś bliskiemu przyjacielowi, który przechodzi przez to samo?"
+        },
+        {
+          "title": "Natychmiastowe Działanie",
+          "instruction": "Wybierz jedną małą rzecz, którą możesz teraz zrobić, aby zadbać o siebie. poruszaj się, wypij wodę, wyjdź na chwilę na zewnątrz."
+        },
+        {
+          "title": "Podsumowanie",
+          "instruction": "Zatrzymałeś/aś się i wybrałeś/aś siebie. To ma znaczenie. Sprawdź, jak się czujesz, za kilka godzin."
+        }
+      ]
+    }
   }
 }

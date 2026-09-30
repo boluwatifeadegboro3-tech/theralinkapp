@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+
 export type HistoryEntryKind = 'check_in' | 'journal' | 'reflection' | 'evening_ritual';
 
 export interface HistoryEntryIdentity {
@@ -16,9 +18,7 @@ export function historyEntryKind(entry: HistoryEntryIdentity): HistoryEntryKind 
   return 'check_in';
 }
 
-export const HISTORY_KIND_LABEL: Record<HistoryEntryKind, string> = {
-  check_in: 'Check-in',
-  journal: 'Journal',
-  reflection: 'Reflection',
-  evening_ritual: 'Evening ritual',
-};
+export function historyKindLabel(t: TFunction, kind: HistoryEntryKind): string {
+  const key = kind === 'evening_ritual' ? 'eveningRitual' : kind === 'check_in' ? 'checkIn' : kind;
+  return t(`dashboard:progressStory.historyKind.${key}`);
+}

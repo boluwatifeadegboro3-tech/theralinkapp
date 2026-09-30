@@ -436,5 +436,22 @@
     },
     "questionsPrefix": "Pertanyaan tentang privasi atau keamanan? Kirim email ke",
     "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen."
+  },
+  "editorialHero": {
+    "sectionHeading": "Apa yang membawa Anda ke Theralink?",
+    "audienceAriaLabel": "Pilih audiens. ketuk salah satu tab untuk beralih",
+    "audienceTherapist": "Saya terapis",
+    "audienceClient": "Saya ingin meningkatkan kesejahteraan saya",
+    "headlineClient": "Pahami <1>kesejahteraan</1> mental Anda.",
+    "headlineTherapist": "<1>Dukung</1> klien Anda. <2>Sederhanakan</2> praktik Anda. <3>Perluas</3> jangkauan Anda.",
+    "sublineClient": "Lacak perasaan Anda, pahami apa yang memengaruhi kesejahteraan Anda, dan ambil langkah-langkah berarti untuk merasa lebih baik.",
+    "sublineTherapist": "Tetap terhubung dengan klien Anda di antara sesi, kurangi pekerjaan administratif, dan permudah klien baru menemukan Anda.",
+    "ctaTherapist": "Buat akun terapis Anda →",
+    "ctaClient": "Mulai perjalanan kesejahteraan saya →",
+    "findProfessionalSupport": "Temukan dukungan profesional",
+    "signInToAccount": "Masuk ke akun Anda",
+    "trustPrivate": "Privat dan aman",
+    "trustFree": "Gratis, tanpa kartu kredit",
+    "trustAvailable": "Tersedia di seluruh dunia"
   }
 }

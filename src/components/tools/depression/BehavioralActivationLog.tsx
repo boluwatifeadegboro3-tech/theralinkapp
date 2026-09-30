@@ -23,14 +23,9 @@ type ActivityEntry = {
   created_at: string;
 };
 
-const SUGGESTED_ACTIVITIES = [
-  'Take a short walk', 'Call a friend', 'Cook a meal', 'Read for 10 min',
-  'Listen to music', 'Stretch/yoga', 'Tidy one area', 'Take a shower',
-  'Sit outside', 'Write in journal'
-];
-
 export function BehavioralActivationLog() {
   const { t } = useTranslation('tools');
+  const SUGGESTED_ACTIVITIES = t('behavioralActivation.suggestedActivitiesList', { returnObjects: true }) as string[];
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [newActivity, setNewActivity] = useState('');
@@ -127,17 +122,17 @@ export function BehavioralActivationLog() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Activity className="w-5 h-5" />
-          Behavioral Activation
+          {t('behavioralActivation.cardTitle')}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Schedule meaningful activities and track how they affect your mood.
+          {t('behavioralActivation.cardDescription')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Add activity */}
         {isAdding ? (
           <div className="space-y-3 p-3 bg-muted/30 rounded-lg">
-            <p className="text-xs text-muted-foreground mb-2">Quick picks:</p>
+            <p className="text-xs text-muted-foreground mb-2">{t('behavioralActivation.quickPicksLabel')}</p>
             <div className="flex flex-wrap gap-1.5">
               {SUGGESTED_ACTIVITIES.map(activity => (
                 <Badge
@@ -162,16 +157,16 @@ export function BehavioralActivationLog() {
                 disabled={!newActivity.trim() || addActivity.isPending}
                 onClick={() => addActivity.mutate(newActivity)}
               >
-                Add
+                {t('behavioralActivation.addBtn')}
               </Button>
             </div>
-            <Button 
-              size="sm" 
-              variant="ghost" 
+            <Button
+              size="sm"
+              variant="ghost"
               className="w-full"
               onClick={() => setIsAdding(false)}
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
           </div>
         ) : (
@@ -181,14 +176,14 @@ export function BehavioralActivationLog() {
             onClick={() => setIsAdding(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
-            Plan an Activity
+            {t('behavioralActivation.planActivityBtn')}
           </Button>
         )}
 
         {/* Pending activities */}
         {pendingActivities.length > 0 && (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium">Planned Activities</h4>
+            <h4 className="text-sm font-medium">{t('behavioralActivation.plannedActivitiesHeading')}</h4>
             {pendingActivities.map((activity) => (
               <motion.div
                 key={activity.id}
@@ -199,7 +194,7 @@ export function BehavioralActivationLog() {
                 <div>
                   <p className="text-sm font-medium">{activity.activity}</p>
                   <p className="text-xs text-muted-foreground">
-                    Added {format(new Date(activity.created_at), 'MMM d')}
+                    {t('behavioralActivation.addedOn', { date: format(new Date(activity.created_at), 'MMM d') })}
                   </p>
                 </div>
                 <Button
@@ -211,7 +206,7 @@ export function BehavioralActivationLog() {
                   }}
                 >
                   <Check className="w-4 h-4 mr-1" />
-                  Done
+                  {t('behavioralActivation.doneBtn')}
                 </Button>
               </motion.div>
             ))}
@@ -223,7 +218,7 @@ export function BehavioralActivationLog() {
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-green-600 flex items-center gap-2">
               <Check className="w-4 h-4" />
-              Completed ({completedActivities.length})
+              {t('behavioralActivation.completedCount', { count: completedActivities.length })}
             </h4>
             {completedActivities.slice(0, 5).map((activity) => (
               <div
@@ -232,8 +227,8 @@ export function BehavioralActivationLog() {
               >
                 <p className="text-sm">{activity.activity}</p>
                 <div className="flex gap-4 mt-1 text-xs text-muted-foreground">
-                  <span>Pleasure: {activity.pleasure}/10</span>
-                  <span>Mastery: {activity.mastery}/10</span>
+                  <span>{t('behavioralActivation.pleasureScore', { score: activity.pleasure })}</span>
+                  <span>{t('behavioralActivation.masteryScore', { score: activity.mastery })}</span>
                 </div>
               </div>
             ))}
@@ -255,14 +250,14 @@ export function BehavioralActivationLog() {
               onClick={(e) => e.stopPropagation()}
             >
               <div>
-                <h3 className="font-medium">Rate: {ratingActivity.activity}</h3>
-                <p className="text-sm text-muted-foreground">How did it go?</p>
+                <h3 className="font-medium">{t('behavioralActivation.rateActivityHeading', { activity: ratingActivity.activity })}</h3>
+                <p className="text-sm text-muted-foreground">{t('behavioralActivation.howDidItGo')}</p>
               </div>
 
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-sm mb-2">
-                    <span>Pleasure</span>
+                    <span>{t('behavioralActivation.pleasureRating')}</span>
                     <span className="text-muted-foreground">{pleasure}/10</span>
                   </div>
                   <Slider
@@ -272,12 +267,12 @@ export function BehavioralActivationLog() {
                     step={1}
                     onValueChange={([v]) => setPleasure(v)}
                   />
-                  <p className="text-xs text-muted-foreground mt-1">How enjoyable was it?</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t('behavioralActivation.pleasureHint')}</p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-sm mb-2">
-                    <span>Mastery</span>
+                    <span>{t('behavioralActivation.masteryRating')}</span>
                     <span className="text-muted-foreground">{mastery}/10</span>
                   </div>
                   <Slider
@@ -287,7 +282,7 @@ export function BehavioralActivationLog() {
                     step={1}
                     onValueChange={([v]) => setMastery(v)}
                   />
-                  <p className="text-xs text-muted-foreground mt-1">How accomplished do you feel?</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t('behavioralActivation.masteryHint')}</p>
                 </div>
               </div>
 
@@ -300,7 +295,7 @@ export function BehavioralActivationLog() {
                 })}
                 disabled={completeActivity.isPending}
               >
-                Save
+                {t('common.save')}
               </Button>
             </motion.div>
           </motion.div>

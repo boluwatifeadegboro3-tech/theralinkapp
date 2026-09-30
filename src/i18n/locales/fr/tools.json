@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Retour",
+    "allExercises": "Tous les exercices",
+    "fromYourTherapist": "De la part de ton thérapeute",
+    "evidenceBasedSubtitle": "Exercices fondés sur des données probantes, à utiliser entre les séances",
+    "sections": {
+      "thinking": {
+        "label": "Pensées",
+        "subtitle": "Travail cognitif basé sur la TCC",
+        "info": "Outils issus de la TCC pour identifier et reformuler les pensées inutiles, les croyances profondes et les schémas d'inquiétude.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Remise en question des pensées",
+            "description": "Identifie et reformule les schémas de pensée négatifs",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Examen des croyances",
+            "description": "Remets en question l'autocritique sévère et les croyances profondes",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Arbre des inquiétudes",
+            "description": "Détermine si une inquiétude appelle une action ou doit être lâchée",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Échelle d'exposition",
+            "description": "Affronte tes peurs progressivement, étape par étape, avec un suivi",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Émotions",
+        "subtitle": "Régulation et stabilisation",
+        "info": "Outils issus de la TCD et de l'approche somatique pour réguler les émotions intenses, réduire la détresse et apaiser le système nerveux.",
+        "tools": {
+          "breathing": {
+            "title": "Régulation par la respiration",
+            "description": "Respiration guidée pour apaiser le système nerveux",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Exercice d'ancrage",
+            "description": "Méthode d'ancrage sensoriel 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Technique TIPP",
+            "description": "Technique physiologique de TCD pour réduire rapidement les émotions intenses",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surf sur l'envie",
+            "description": "Laisse passer les envies sans agir en fonction d'elles",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualisation d'un lieu sûr",
+            "description": "Construis un lieu sûr mental pour les moments de submersion",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Trousse d'apaisement",
+            "description": "Menu personnalisé d'apaisement par les 5 sens en cas de détresse",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Schémas",
+        "subtitle": "Conscience comportementale",
+        "info": "Note tes déclencheurs, tes comportements et tes schémas quotidiens pour comprendre ce qui alimente tes réactions émotionnelles.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Journal des comportements",
+            "description": "Planifie des activités qui procurent plaisir et sentiment d'accomplissement",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Minuteur de ruminations",
+            "description": "Contiens les ruminations dans une plage définie, puis redirige ton attention",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Suivi des déclencheurs",
+            "description": "Note déclencheurs, émotions et réactions. repère les schémas au fil du temps",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Bilan d'énergie",
+            "description": "Identifie ce qui épuise et ce qui restaure ton énergie chaque jour",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Constructeur de limites",
+            "description": "Définis, pratique et suis tes limites personnelles",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoéducation",
+        "subtitle": "Comprendre ton esprit et ton corps",
+        "info": "Des explications visuelles pour t'aider à comprendre les cycles d'anxiété, les distorsions cognitives, les réponses au stress, les styles d'attachement et la fenêtre de tolérance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Le cycle de l'anxiété",
+            "description": "Comprends la boucle déclencheur → évitement → renforcement",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Distorsions cognitives",
+            "description": "10 pièges de pensée courants, avec exemples et solutions",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "La réponse au stress",
+            "description": "Combat, fuite, sidération et soumission expliqués",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Styles d'attachement",
+            "description": "Schémas sécurisant, anxieux, évitant et désorganisé",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Fenêtre de tolérance",
+            "description": "Zones d'hyper et d'hypoactivation, et comment rester régulé",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Changement de comportement",
+        "subtitle": "Construis des habitudes et suis tes objectifs",
+        "info": "Des outils pour construire des habitudes quotidiennes, fixer des micro-objectifs et suivre ta progression vers un changement de comportement durable.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Suivi des habitudes",
+            "description": "Suis tes habitudes quotidiennes avec une grille de suivi hebdomadaire",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Objectifs en micro-tâches",
+            "description": "Décompose tes objectifs en petites étapes. suis ta progression",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Plan de sécurité",
+        "subtitle": "Soutien de crise et prévention",
+        "info": "Des plans de sécurité structurés pour les moments de crise et la prévention des rechutes. idéalement à compléter avec ton thérapeute.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plan de gestion de crise",
+            "description": "Plan de sécurité Stanley-Brown. soutien structuré en cas de crise",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plan de prévention des rechutes",
+            "description": "Identifie déclencheurs, signes avant-coureurs et stratégies d'adaptation",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Préparation",
+        "subtitle": "Conscience entre les séances",
+        "info": "Prépare tes séances de thérapie et prends du recul sur ta semaine. ton thérapeute peut voir tes notes de préparation.",
+        "tools": {
+          "session-prep": {
+            "title": "Préparation de séance",
+            "description": "Prépare des notes pour ta prochaine séance de thérapie. ton thérapeute peut les voir",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Bilan hebdomadaire",
+            "description": "Trois questions pour clore la semaine avec intention",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Plage horaire pour les inquiétudes",
+            "description": "Contiens tes inquiétudes dans une plage définie pour qu'elles n'envahissent pas ta journée",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Disposition au changement",
+            "description": "Identifie ton étape de changement et ce qui te fait avancer",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Scripts de communication",
+            "description": "Des scripts prêts à l'emploi pour les conversations difficiles",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Suivi de confiance sociale",
+            "description": "Fixe et suis de petits défis d'exposition sociale",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Soutien rapide",
+        "subtitle": "Moins de 5 minutes",
+        "info": "Des outils d'accès rapide pour les moments où tu as besoin d'un soutien immédiat. réinitialisations respiratoires, minuteurs de concentration et bilans d'épuisement.",
+        "tools": {
+          "reset": {
+            "title": "Réinitialisation en 2 minutes",
+            "description": "Calme rapide. respiration et ancrage combinés",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Bloc de concentration",
+            "description": "Travail profond façon Pomodoro avec journal des distractions",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostic d'épuisement professionnel",
+            "description": "Mesure l'épuisement selon 3 dimensions cliniques",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Évaluations cliniques",
+        "subtitle": "Dépistages de santé mentale validés",
+        "info": "Des évaluations standardisées et validées cliniquement (PHQ-9, GAD-7, CORE-10 et plus) pour mesurer ta santé mentale au fil du temps.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Dépression",
+            "description": "Dépistage de référence en 9 items de la sévérité de la dépression",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Anxiété",
+            "description": "Mesure validée en 7 items de la sévérité de l'anxiété",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Bien-être",
+            "description": "Indice de bien-être positif. plus le score est élevé, mieux c'est",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Dépression, anxiété et stress",
+            "description": "Trois sous-échelles réunies dans une évaluation complète",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Détresse psychologique",
+            "description": "Mesure de détresse alignée sur le BACP, largement utilisée en thérapie au Royaume-Uni",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Échelle d'évaluation des résultats",
+            "description": "Mesure rapide en 4 items du résultat de la séance (en début de séance)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Échelle d'évaluation de la séance",
+            "description": "Mesure rapide en 4 items de l'alliance thérapeutique (en fin de séance)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Voir l'historique des évaluations",
+            "description": "Consulte tes scores passés et suis ta progression dans le temps",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Échec de l'ajout de l'élément",
+    "toastRecordFailedTitle": "Échec de l'enregistrement de la tentative",
+    "toastDeleteFailedTitle": "Échec de la suppression"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Échec de l'enregistrement"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Annuler",
+    "parkWorryBtn": "Mettre de côté",
+    "pendingCount": "En attente ({{count}})",
+    "addedOn": "Ajouté le {{date}}",
+    "processedCount": "Traitées ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Activation comportementale",
+    "cardDescription": "Planifie des activités qui ont du sens et suis comment elles influencent ton humeur.",
+    "suggestedActivitiesList": [
+      "Faire une courte promenade",
+      "Appeler un ami",
+      "Cuisiner un repas",
+      "Lire pendant 10 min",
+      "Écouter de la musique",
+      "Étirements/yoga",
+      "Ranger un espace",
+      "Prendre une douche",
+      "S'asseoir dehors",
+      "Écrire dans un journal"
+    ],
+    "quickPicksLabel": "Choix rapides :",
+    "addBtn": "Ajouter",
+    "planActivityBtn": "Planifier une activité",
+    "plannedActivitiesHeading": "Activités planifiées",
+    "addedOn": "Ajouté le {{date}}",
+    "doneBtn": "Terminé",
+    "completedCount": "Terminées ({{count}})",
+    "pleasureScore": "Plaisir : {{score}}/10",
+    "masteryScore": "Maîtrise : {{score}}/10",
+    "rateActivityHeading": "Évalue : {{activity}}",
+    "howDidItGo": "Comment ça s'est passé ?",
+    "pleasureHint": "À quel point c'était agréable ?",
+    "masteryHint": "À quel point te sens-tu accompli(e) ?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Bloc de concentration enregistré",
+    "toastSaveFailedTitle": "Impossible d'enregistrer"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Qu'est-ce qui te préoccupe ?",
+    "identifySubheading": "Note l'inquiétude qui occupe ton esprit",
+    "continueBtn": "Continuer",
+    "actionableHeading": "Peux-tu faire quelque chose ?",
+    "actionableSubheading": "Y a-t-il une action à ta portée ?",
+    "yesICanAct": "Oui, je peux agir",
+    "planConcreteSteps": "Planifier des étapes concrètes",
+    "noICant": "Non, je ne peux pas",
+    "practiceLettingGo": "Pratiquer le lâcher-prise",
+    "back": "Retour",
+    "actionPlanHeading": "Que peux-tu faire ?",
+    "actionPlanSubheading": "Note des actions précises que tu peux entreprendre, et quand",
+    "actionPlanPlaceholder": "1. Je vais...\n2. D'ici quand :\n3. Premier petit pas :",
+    "complete": "Terminer",
+    "letGoHeading": "Choisis une stratégie de lâcher-prise",
+    "letGoSubheading": "Puisque tu ne peux pas contrôler cela, comment vas-tu le relâcher ?",
+    "wellDone": "Bien joué !",
+    "workThroughAnother": "Traiter une autre inquiétude",
+    "toastSavedTitle": "Séance enregistrée",
+    "toastSavedDescription": "Ta réflexion sur l'arbre des inquiétudes a été enregistrée.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Accepter l'incertitude",
+        "description": "Reconnais que certaines choses échappent à ton contrôle"
+      },
+      "distract": {
+        "label": "Distraction saine",
+        "description": "Redirige ton attention vers quelque chose d'engageant"
+      },
+      "ground": {
+        "label": "Revenir au présent",
+        "description": "Utilise l'ancrage pour revenir à maintenant"
+      },
+      "schedule": {
+        "label": "Programmer un moment d'inquiétude",
+        "description": "Fixe un moment précis pour revenir sur cette inquiétude"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "L'anxiété s'alimente à travers une boucle. Comprendre ce cycle est la première étape pour le briser.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Quelque chose se produit. un événement, une pensée ou un souvenir"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Cœur qui s'emballe, transpiration, poitrine serrée, respiration superficielle"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Fuir la situation pour ressentir un soulagement temporaire"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Le cycle se répète et s'intensifie avec le temps",
+    "keyTakeawayLabel": "Point clé",
+    "keyTakeawayText": "L'évitement apporte un soulagement à court terme mais nuit à long terme. Briser le cycle signifie affronter progressivement ses peurs plutôt que de les éviter. c'est la base de la thérapie d'exposition.",
+    "tryThoughtChallengerBtn": "Essaie le Défieur de Pensées →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Définis tes limites et prépare des phrases pour les communiquer.",
+    "myBoundaryLabel": "Ma limite",
+    "responseScriptLabel": "Phrase de réponse",
+    "saveBoundaryBtn": "Enregistrer la limite",
+    "examplesLabel": "Exemples :",
+    "defineNewBoundaryBtn": "Définir une nouvelle limite",
+    "yourBoundariesHeading": "Tes limites",
+    "usedCount": "Utilisée {{count}} fois",
+    "usedBtn": "Utilisée",
+    "emptyTitle": "Aucune limite définie pour l'instant.",
+    "emptySubtitle": "Commence par identifier une limite que tu veux poser.",
+    "areas": {
+      "work": "Travail",
+      "family": "Famille",
+      "friends": "Amis",
+      "partner": "Partenaire",
+      "selfCare": "Bien-être personnel",
+      "time": "Temps",
+      "money": "Argent",
+      "emotional": "Émotionnel",
+      "physical": "Physique",
+      "digital": "Numérique"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Copié !",
+    "toastCopiedDescription": "Script copié dans le presse-papiers."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Un plan de sécurité structuré basé sur le modèle Stanley-Brown. Complète-le avec ton thérapeute ou seul.",
+    "supportContactsTitle": "5. Personnes que je peux contacter pour de l'aide",
+    "supportContactsSubtitle": "Personnes vers qui te tourner quand tu as besoin de soutien",
+    "professionalsTitle": "6. Professionnels et lignes de crise",
+    "professionalsSubtitle": "Thérapeutes, médecins, lignes de crise (Samaritans : 116 123)",
+    "environmentSafetyTitle": "7. Sécuriser l'environnement",
+    "reasonsForLivingTitle": "8. Mes raisons de vivre",
+    "saveSafetyPlanBtn": "Enregistrer le plan de sécurité",
+    "toastSavedTitle": "Plan de sécurité enregistré",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Signes avant-coureurs",
+        "subtitle": "Quelles pensées, sentiments ou situations t'indiquent qu'une crise pourrait se développer ?",
+        "placeholder": "ex. : difficultés à dormir, s'isoler des amis..."
+      },
+      "internalCoping": {
+        "title": "2. Stratégies d'adaptation internes",
+        "subtitle": "Choses que tu peux faire seul pour te changer les idées",
+        "placeholder": "ex. : aller marcher, écouter de la musique, prendre une douche..."
+      },
+      "distractionPeople": {
+        "title": "3. Personnes qui peuvent te distraire",
+        "subtitle": "Personnes et environnements sociaux qui offrent une distraction",
+        "placeholder": "ex. : appeler ma sœur, aller dans un café..."
+      },
+      "distractionPlaces": {
+        "title": "4. Lieux sûrs",
+        "subtitle": "Endroits où tu peux aller pour te sentir plus en sécurité",
+        "placeholder": "ex. : la bibliothèque, chez un ami..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "Le critique intérieur dit :",
+    "compassionateTranslationLabel": "Traduction bienveillante :",
+    "tryThis": "Essaie ceci :",
+    "nextTip": "Astuce suivante",
+    "saveToLibrary": "Enregistrer dans la bibliothèque",
+    "needInspiration": "Besoin d'inspiration ? Essaie un exemple :",
+    "yourKinderVocabulary": "Ton vocabulaire plus doux",
+    "noTranslationsSaved": "Aucune traduction enregistrée pour l'instant",
+    "startTranslating": "Commencer à traduire",
+    "toastSavedTitle": "Traduction enregistrée",
+    "toastSavedDescription": "Ajoutée à ta bibliothèque de vocabulaire bienveillant.",
+    "toastDeletedTitle": "Supprimé",
+    "toastDeletedDescription": "Traduction supprimée."
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Résumé pré-séance",
+    "digestSubheading": "Prépare-toi pour ta séance de thérapie. ton thérapeute peut voir ces notes",
+    "lastSaved": "Dernier enregistrement {{time}}",
+    "weekEventsLabel": "Que s'est-il passé cette semaine ?",
+    "howFeltLabel": "Comment t'es-tu senti dans l'ensemble ?",
+    "bringToSessionLabel": "Que veux-tu aborder pendant ta séance ?",
+    "questionsForTherapistLabel": "Questions pour ton thérapeute",
+    "savingBtn": "Enregistrement…",
+    "saveNotesBtn": "Enregistrer les notes de préparation",
+    "hidePreviousNotes": "Masquer les notes précédentes ({{count}} enregistrées)",
+    "showPreviousNotes": "Afficher les notes précédentes ({{count}} enregistrées)",
+    "nothingSavedYet": "Rien d'enregistré pour l'instant.",
+    "fillInPrompt": "Note ce qui te préoccupe avant ta prochaine séance.",
+    "toastSavedTitle": "Préparation de séance enregistrée",
+    "toastSavedDescription": "Tes notes sont prêtes pour ta prochaine séance."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Note les situations qui déclenchent des émotions difficiles. aide à identifier des schémas au fil du temps",
+    "logTriggerBtn": "Noter un déclencheur",
+    "situationLabel": "Que s'est-il passé ? (la situation)",
+    "situationPlaceholder": "ex. Mon manager m'a fait des critiques devant toute l'équipe",
+    "feelingLabel": "Comment t'es-tu senti(e) ?",
+    "emotionOptions": [
+      "Anxieux(se)",
+      "En colère",
+      "Triste",
+      "Dépassé(e)",
+      "Frustré(e)",
+      "Effrayé(e)",
+      "Seul(e)",
+      "Honteux(se)",
+      "Irritable",
+      "Engourdi(e)"
+    ],
+    "intensityLow": "Faible",
+    "intensityModerate": "Modérée",
+    "intensityVeryHigh": "Très élevée",
+    "responseLabel": "Comment as-tu réagi ? (facultatif)",
+    "responsePlaceholder": "ex. Je me suis tu(e) et j'ai évité le regard, puis je m'en suis inquiété(e) toute la soirée",
+    "savingBtn": "Enregistrement…",
+    "saveEntryBtn": "Enregistrer l'entrée",
+    "recentTriggersHeading": "Déclencheurs récents",
+    "entryIntensity": "{{emotion}} · Intensité {{intensity}}/10",
+    "emptyTitle": "Aucun déclencheur enregistré pour l'instant.",
+    "emptySubtitle": "Suivre les schémas t'aide, toi et ton thérapeute."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Trois questions pour clôturer la semaine avec intention",
+    "lastReflection": "Dernière réflexion {{time}}",
+    "wentWellLabel": "✅ Qu'est-ce qui s'est bien passé cette semaine ?",
+    "challengedLabel": "🌊 Qu'est-ce qui t'a mis au défi ?",
+    "doOverLabel": "🔄 Une chose que tu ferais différemment",
+    "savingBtn": "Enregistrement…",
+    "saveReflectionBtn": "Enregistrer la réflexion",
+    "noReflectionsYet": "Pas encore de réflexions.",
+    "habitHint": "Une habitude hebdomadaire de 5 minutes qui porte vite ses fruits.",
+    "toastSavedTitle": "Réflexion enregistrée",
+    "toastSavedDescription": "Bon travail pour avoir réfléchi à ta semaine."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Défi ajouté",
+    "toastAddFailedTitle": "Impossible d'enregistrer le défi",
+    "toastRemovedTitle": "Défi supprimé"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Feuille de travail enregistrée",
+    "toastSaveFailedTitle": "Impossible d'enregistrer"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,6 +1298,36 @@
       "sprintCompleteDesc": "Vous l'avez fait ! Consultez votre page Progrès pour voir votre avancement.",
       "dayCompleteTitle": "Jour {{day}} terminé !",
       "dayCompleteDesc": "Revenez demain pour le Jour {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Qu'est-ce qui vous stresse réellement ?",
+        "subtitle": "Listez vos 3 principaux facteurs de stress et notez leur intensité"
+      },
+      "2": {
+        "title": "Contrôle de la respiration sous pression",
+        "subtitle": "Respiration guidée 4-7-8 avec minuteur"
+      },
+      "3": {
+        "title": "Attraper la pensée",
+        "subtitle": "Identifier les pensées négatives automatiques"
+      },
+      "4": {
+        "title": "Reformulez-la",
+        "subtitle": "Construire une pensée alternative équilibrée"
+      },
+      "5": {
+        "title": "Conscience des déclencheurs",
+        "subtitle": "Associer les déclencheurs aux sensations corporelles"
+      },
+      "6": {
+        "title": "Réécrire son dialogue intérieur",
+        "subtitle": "Remplacer le critique intérieur par la compassion"
+      },
+      "7": {
+        "title": "Réflexion sur les progrès",
+        "subtitle": "Passez en revue votre semaine et célébrez"
+      }
     }
   },
   "toolkitPage": {
@@ -852,5 +1355,13 @@
     "skillsIntro": "Des choses que vous pratiquez plus d'une fois. Elles demandent de la répétition plutôt qu'un seul essai, et elles deviennent plus faciles à chaque fois que vous y revenez.",
     "mainAriaLabel": "Boîte à Outils",
     "skillMeta": "{{duration}} min · à pratiquer encore"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Enregistré",
+    "toastLogFailedTitle": "Impossible d'enregistrer cela — ta réinitialisation compte toujours, mais nous n'avons pas pu la sauvegarder"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Impossible d'enregistrer cela — cela compte toujours, mais nous n'avons pas pu l'enregistrer",
+    "oneWordPlaceholder": "Un mot"
   }
 }

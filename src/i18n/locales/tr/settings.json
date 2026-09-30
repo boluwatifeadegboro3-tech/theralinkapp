@@ -14,7 +14,9 @@
       "checkIns": "Girişler",
       "modules": "Modüller",
       "circles": "Çevreler"
-    }
+    },
+    "nicknameLabel": "Takma Ad (isteğe bağlı)",
+    "unknownDate": "Bilinmiyor"
   },
   "subscription": {
     "title": "Abonelik",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Konum ve Saat Dilimi",
     "country": "Ülke",
-    "timezone": "Saat Dilimi"
+    "timezone": "Saat Dilimi",
+    "cardTitle": "Konum",
+    "cardDescription": "İlgili kriz kaynaklarını ve seans saatlerini gösterme amacıyla kullanılır.",
+    "countryPlaceholder": "Ülkeni seç",
+    "timezonePlaceholder": "Saat dilimini seç",
+    "timezoneHint": "Akran çevresi seans saatleri senin saat dilimine göre gösterilir."
   },
   "notifications": {
     "title": "Bildirimler",
@@ -127,7 +134,8 @@
         "label": "Gerektiğinde sert dürüstlüğe açığım",
         "hint": "Bir örüntüyü adlandırmak tesellinden daha yardımcı olacaksa Thera doğrudan, hatta sert olabilir. Güvenlikle ilgili bir konuşmada asla."
       }
-    }
+    },
+    "saveFailedTitle": "Kaydetme başarısız"
   },
   "profilePage": {
     "description": "Theralink kimliğiniz ve ilerlemeniz.",
@@ -480,5 +488,54 @@
     "setUp": "Kur",
     "codeLabel": "6 haneli kod",
     "codePlaceholder": "123456"
+  },
+  "securitySettings": {
+    "title": "Güvenlik",
+    "description": "Hesabının güvenlik ayarlarını yönet.",
+    "otherDevices": "Diğer cihazlar",
+    "otherDevicesDescription": "Bunun dışındaki tüm oturumlardan çıkış yap",
+    "signingOut": "Çıkış yapılıyor…",
+    "signOutOthers": "Diğerlerini çıkış yaptır",
+    "password": "Şifre",
+    "passwordDescription": "Hesap şifreni değiştir",
+    "change": "Değiştir",
+    "changePasswordTitle": "Şifreyi Değiştir",
+    "changePasswordDescription": "Hesabın için yeni bir şifre gir.",
+    "newPassword": "Yeni Şifre",
+    "newPasswordPlaceholder": "Yeni şifreyi gir",
+    "confirmPassword": "Şifreyi Onayla",
+    "confirmPasswordPlaceholder": "Yeni şifreyi onayla",
+    "cancel": "İptal",
+    "updating": "Güncelleniyor...",
+    "updatePassword": "Şifreyi Güncelle",
+    "error": "Hata",
+    "toastSignedOutOthersTitle": "Diğer cihazlar çıkış yaptırıldı",
+    "toastSignedOutOthersDescription": "Diğer tüm oturumlar sonlandırıldı. Bu cihaz oturum açık kalır.",
+    "toastSignOutFailedDescription": "Diğer cihazlar çıkış yaptırılamadı. Lütfen tekrar deneyin.",
+    "toastPasswordTooShortTitle": "Şifre çok kısa",
+    "toastPasswordTooShortDescription": "Şifre en az 6 karakter olmalıdır.",
+    "toastPasswordsDontMatchTitle": "Şifreler eşleşmiyor",
+    "toastPasswordsDontMatchDescription": "Lütfen her iki şifrenin de eşleştiğinden emin ol.",
+    "toastPasswordUpdatedTitle": "Şifre güncellendi",
+    "toastPasswordUpdatedDescription": "Şifren başarıyla değiştirildi.",
+    "toastUpdateFailedDescription": "Şifre güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Açık, koyu veya cihaz ayarını takip et.",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "voiceCardTitle": "Ses",
+    "voiceCardDescription": "Sesli okuma içerikleri için bir ses seç.",
+    "voiceSamplePhrase": "Bu, sesimin nasıl olduğuna dair bir örnek. Wellness yolculuğunda sana rehberlik etmek için buradayım.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Sıcak, sakin kadın sesi",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Yumuşak erkek sesi",
+    "loading": "Yükleniyor...",
+    "stop": "Durdur",
+    "preview": "Önizle",
+    "voiceDisclaimer": "AI sesler ElevenLabs tarafından sağlanır. Kullanılamadığında tarayıcı sesine geri döner."
   }
 }

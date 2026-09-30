@@ -58,7 +58,7 @@ export const ClientCard = memo(function ClientCard({
   const [displayName, setDisplayName] = useState<string | null>(null);
 
 
-  const clientName = displayName ?? client.profile.nickname ?? 'Client';
+  const clientName = displayName ?? client.profile.nickname ?? t('clients.clientFallback');
   const therapistClientId = client.therapistClientId || client.id;
   const isExternal = !!client.is_external;
 
@@ -185,7 +185,7 @@ export const ClientCard = memo(function ClientCard({
 <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
                   {isExternal && (
-                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">External</Badge>
+                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.external')}</Badge>
                   )}
                 </div>
                 <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
@@ -240,7 +240,7 @@ export const ClientCard = memo(function ClientCard({
                   {onAssignExercise && !isExternal && (
                     <DropdownMenuItem onClick={() => onAssignExercise(client.client_user_id)}>
                       <ClipboardList className="h-4 w-4 mr-2" />
-                      Assign exercise
+                      {t('clients.assignExercise')}
                     </DropdownMenuItem>
                   )}
                   {onRemoveClient && (

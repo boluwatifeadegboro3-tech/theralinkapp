@@ -94,5 +94,11 @@
     },
     "noMatch": "لا توجد مهارة مطابقة حتى الآن.",
     "clearSearch": "مسح البحث"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "تم تسجيل التمرين!",
+    "practiceLoggedDescription": "واصل هذا العمل الرائع.",
+    "logErrorTitle": "خطأ",
+    "logErrorDescription": "فشل تسجيل التمرين. يرجى المحاولة مرة أخرى."
   }
 }

@@ -146,5 +146,30 @@
     "joinSession": "Tham gia buổi họp",
     "noLinkYet": "Chưa có liên kết",
     "leave": "Rời khỏi"
+  },
+  "circleCard": {
+    "full": "Đã đầy",
+    "spotsLeft_one": "Còn {{count}} chỗ trống",
+    "spotsLeft_other": "Còn {{count}} chỗ trống",
+    "moderatorLed": "Có người điều phối dẫn dắt",
+    "member": "Thành viên",
+    "joinMeeting": "Tham gia buổi họp",
+    "leave": "Rời đi",
+    "reportDialogTitle": "Báo cáo vấn đề",
+    "reportDialogDescription": "Giúp chúng tôi giữ an toàn cho cộng đồng bằng cách báo cáo bất kỳ mối lo ngại nào.",
+    "issueTypeLabel": "Loại vấn đề",
+    "selectIssueTypePlaceholder": "Chọn loại vấn đề",
+    "issueHarassment": "Quấy rối",
+    "issueInappropriateContent": "Nội dung không phù hợp",
+    "issueCrisisBehavior": "Hành vi khủng hoảng",
+    "issueRuleViolation": "Vi phạm quy tắc",
+    "issueOther": "Khác",
+    "additionalNotesLabel": "Ghi chú bổ sung (Không bắt buộc)",
+    "additionalNotesPlaceholder": "Cung cấp thêm bối cảnh...",
+    "submitReport": "Gửi báo cáo",
+    "onWaitlist": "Trong danh sách chờ",
+    "fullTryAnother": "Đã đầy. hãy thử buổi khác",
+    "joinWaitlist": "Tham gia danh sách chờ",
+    "join": "Tham gia"
   }
 }

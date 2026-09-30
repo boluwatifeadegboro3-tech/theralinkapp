@@ -402,5 +402,18 @@
         "Ritmo personalizado"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Vamos nos estabilizar antes de seguir em frente.",
+    "slowMessage": "Estamos indo mais devagar. Tudo bem.",
+    "lowDaysCount": "Dias difíceis contam. Isso é suficiente por hoje."
+  },
+  "trackDetailView": {
+    "backToTracks": "Voltar às Trilhas",
+    "importantSafetyNoteTitle": "Nota de Segurança Importante",
+    "crisisNoteBody": "Se você está em crise ou pensando em se machucar, use a página <1>Buscar Ajuda Agora</1> para suporte imediato.",
+    "importantNoteTitle": "Nota Importante",
+    "addictionNoteBody": "Esta trilha apoia a autoajuda em conjunto com a recuperação, não como substituto do tratamento profissional. Algumas dependências exigem supervisão médica para uma retirada segura. Se você precisar de apoio especializado, procure ajuda de um profissional qualificado ou visite a página <1>Buscar Ajuda</1>.",
+    "timeAnchorSuffix": "âncora de {{anchor}}"
   }
 }

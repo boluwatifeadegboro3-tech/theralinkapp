@@ -94,5 +94,11 @@
     },
     "noMatch": "Поки що немає навичок, які відповідають запиту.",
     "clearSearch": "Очистити пошук"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Практику зафіксовано!",
+    "practiceLoggedDescription": "Продовжуй у тому ж дусі, чудова робота.",
+    "logErrorTitle": "Помилка",
+    "logErrorDescription": "Не вдалося зафіксувати практику. Спробуй ще раз."
   }
 }

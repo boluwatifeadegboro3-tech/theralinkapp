@@ -14,7 +14,9 @@
       "checkIns": "การเช็กอิน",
       "modules": "โมดูล",
       "circles": "กลุ่ม"
-    }
+    },
+    "nicknameLabel": "ชื่อเล่น (ไม่บังคับ)",
+    "unknownDate": "ไม่ทราบ"
   },
   "profilePage": {
     "title": "โปรไฟล์",
@@ -48,7 +50,12 @@
   "location": {
     "title": "สถานที่และเขตเวลา",
     "country": "ประเทศ",
-    "timezone": "เขตเวลา"
+    "timezone": "เขตเวลา",
+    "cardTitle": "ตำแหน่งที่ตั้ง",
+    "cardDescription": "ใช้เพื่อแสดงแหล่งช่วยเหลือในภาวะวิกฤตและเวลาของเซสชันที่เกี่ยวข้อง",
+    "countryPlaceholder": "เลือกประเทศของคุณ",
+    "timezonePlaceholder": "เลือกเขตเวลาของคุณ",
+    "timezoneHint": "เวลาของเซสชันกลุ่มเพื่อนจะแสดงตามเขตเวลาของคุณ"
   },
   "notifications": {
     "title": "การแจ้งเตือน",
@@ -123,7 +130,8 @@
         "label": "ฉันรับได้กับความตรงไปตรงมา",
         "hint": "Thera สามารถพูดตรงๆ ได้เมื่อการชี้ให้เห็นรูปแบบบางอย่างจะช่วยได้มากกว่าคำปลอบใจ ยกเว้นระหว่างบทสนทนาเรื่องความปลอดภัย"
       }
-    }
+    },
+    "saveFailedTitle": "บันทึกไม่สำเร็จ"
   },
   "circles": {
     "title": "กลุ่มของฉัน",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "ปิดใช้งานไม่สำเร็จ",
       "disabledTitle": "ปิดการยืนยันสองขั้นตอนแล้ว"
     }
+  },
+  "securitySettings": {
+    "title": "ความปลอดภัย",
+    "description": "จัดการการตั้งค่าความปลอดภัยบัญชีของคุณ",
+    "otherDevices": "อุปกรณ์อื่น",
+    "otherDevicesDescription": "ออกจากระบบทุกที่ยกเว้นอุปกรณ์นี้",
+    "signingOut": "กำลังออกจากระบบ…",
+    "signOutOthers": "ออกจากระบบอุปกรณ์อื่น",
+    "password": "รหัสผ่าน",
+    "passwordDescription": "เปลี่ยนรหัสผ่านบัญชีของคุณ",
+    "change": "เปลี่ยน",
+    "changePasswordTitle": "เปลี่ยนรหัสผ่าน",
+    "changePasswordDescription": "ป้อนรหัสผ่านใหม่สำหรับบัญชีของคุณ",
+    "newPassword": "รหัสผ่านใหม่",
+    "newPasswordPlaceholder": "ป้อนรหัสผ่านใหม่",
+    "confirmPassword": "ยืนยันรหัสผ่าน",
+    "confirmPasswordPlaceholder": "ยืนยันรหัสผ่านใหม่",
+    "cancel": "ยกเลิก",
+    "updating": "กำลังอัปเดต...",
+    "updatePassword": "อัปเดตรหัสผ่าน",
+    "error": "ข้อผิดพลาด",
+    "toastSignedOutOthersTitle": "ออกจากระบบอุปกรณ์อื่นแล้ว",
+    "toastSignedOutOthersDescription": "เซสชันอื่นทั้งหมดถูกยุติแล้ว อุปกรณ์นี้ยังคงลงชื่อเข้าใช้อยู่",
+    "toastSignOutFailedDescription": "ไม่สามารถออกจากระบบอุปกรณ์อื่นได้ โปรดลองอีกครั้ง",
+    "toastPasswordTooShortTitle": "รหัสผ่านสั้นเกินไป",
+    "toastPasswordTooShortDescription": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",
+    "toastPasswordsDontMatchTitle": "รหัสผ่านไม่ตรงกัน",
+    "toastPasswordsDontMatchDescription": "โปรดตรวจสอบให้แน่ใจว่ารหัสผ่านทั้งสองตรงกัน",
+    "toastPasswordUpdatedTitle": "อัปเดตรหัสผ่านแล้ว",
+    "toastPasswordUpdatedDescription": "รหัสผ่านของคุณถูกเปลี่ยนเรียบร้อยแล้ว",
+    "toastUpdateFailedDescription": "ไม่สามารถอัปเดตรหัสผ่านได้ โปรดลองอีกครั้ง"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "ธีม",
+    "themeCardDescription": "สว่าง มืด หรือตามการตั้งค่าอุปกรณ์ของคุณ",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด",
+    "themeSystem": "ระบบ",
+    "voiceCardTitle": "เสียง",
+    "voiceCardDescription": "เลือกเสียงสำหรับเนื้อหาที่อ่านออกเสียง",
+    "voiceSamplePhrase": "นี่คือตัวอย่างเสียงของฉัน ฉันอยู่ที่นี่เพื่อนำทางคุณตลอดเส้นทางสุขภาวะของคุณ",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "เสียงผู้หญิงที่อบอุ่นและสงบ",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "เสียงผู้ชายที่นุ่มนวล",
+    "loading": "กำลังโหลด...",
+    "stop": "หยุด",
+    "preview": "ฟังตัวอย่าง",
+    "voiceDisclaimer": "เสียง AI ขับเคลื่อนโดย ElevenLabs หากใช้งานไม่ได้จะเปลี่ยนไปใช้เสียงของเบราว์เซอร์แทน"
   }
 }

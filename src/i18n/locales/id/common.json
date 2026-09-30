@@ -91,7 +91,11 @@
     "assignmentCompleted": "Tugas selesai!",
     "couldNotCompleteAssignment": "Tidak dapat menyelesaikan tugas.",
     "couldNotSubmitRequest": "Tidak dapat mengirimkan permintaan.",
-    "genericError": "Kesalahan"
+    "genericError": "Kesalahan",
+    "messageTherapist": "Kirim pesan ke terapismu",
+    "acceptFailedDescription": "Gagal menerima undangan.",
+    "declineFailedDescription": "Gagal menolak undangan.",
+    "toggleDetailsAriaLabel": "Tampilkan/sembunyikan detail terapis"
   },
   "actions": {
     "save": "Simpan",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "Terjadi kesalahan",
     "networkError": "Kesalahan jaringan. Periksa koneksi Anda.",
-    "unauthorized": "Anda tidak berwenang untuk melakukan tindakan ini."
+    "unauthorized": "Anda tidak berwenang untuk melakukan tindakan ini.",
+    "completionNotSaved": "Itu tidak tersimpan ke riwayat kesejahteraan Anda — kemajuan Anda pada tindakan ini tetap tercatat.",
+    "feedbackNotSaved": "Umpan balik itu tidak tersimpan — silakan coba lagi."
   },
   "time": {
     "today": "Hari ini",
@@ -171,7 +177,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Tutup notifikasi"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "{{count}} check-in menunggu untuk disinkronkan",
       "syncNow": "Sinkronkan sekarang"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Mengurangi gejala fisik stres",
+      "calm_body": "Menenangkan tubuh saya",
+      "make_sense": "Memahami pikiran saya",
+      "be_heard": "Ingin didengar",
+      "overwhelmed": "Merasa kewalahan",
+      "relationships": "Stres hubungan",
+      "self_worth": "Harga diri",
+      "work": "Stres kerja",
+      "sleep": "Masalah tidur",
+      "anxious": "Kecemasan",
+      "anger": "Kemarahan",
+      "grief": "Duka dan kehilangan",
+      "hopeful": "Penuh harapan",
+      "grateful": "Bersyukur",
+      "lonely": "Kesepian",
+      "numb": "Mati rasa / terputus",
+      "evening_ritual": "Ritual malam",
+      "head": "Kepala",
+      "throat_chest": "Tenggorokan / dada",
+      "stomach": "Perut",
+      "shoulders": "Bahu / punggung atas",
+      "hands": "Tangan",
+      "legs": "Kaki"
+    }
+  },
+  "pagination": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "morePages": "Halaman lainnya"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Sedang tidak baik-baik saja?",
+    "therapistConsoleAriaLabel": "Konsol terapis",
+    "adminConsoleAriaLabel": "Konsol admin",
+    "openMenuAriaLabel": "Buka menu",
+    "settings": "Pengaturan",
+    "signOut": "Keluar"
+  },
+  "installPrompt": {
+    "inlineTitle": "Pasang aplikasi di ponsel Anda",
+    "iosInstructions": "Ketuk <1>Bagikan</1> lalu <2>\"Tambahkan ke Layar Utama\"</2> untuk akses cepat, bahkan saat offline.",
+    "androidInstruction": "Pasang aplikasi di perangkat Anda untuk akses cepat. Juga berfungsi saat offline.",
+    "floatingTitle": "Tambahkan Theralink ke ponsel Anda",
+    "floatingDescription": "Pasang aplikasi di layar utama Anda untuk akses cepat. Juga berfungsi saat offline.",
+    "install": "Pasang",
+    "notNow": "Nanti saja"
   }
 }

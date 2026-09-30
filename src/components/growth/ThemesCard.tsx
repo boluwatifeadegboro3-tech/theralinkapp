@@ -141,7 +141,7 @@ export function ThemesCard() {
         {themes.map((theme) => (
           <div key={theme.theme} className="space-y-1">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-foreground">{formatFeelingTagWithEmoji(theme.theme)}</span>
+              <span className="text-foreground">{formatFeelingTagWithEmoji(t, theme.theme)}</span>
               <span className="text-xs text-muted-foreground">
                 {theme.count === 1 ? t('progress.themes.time', { count: theme.count }) : t('progress.themes.times', { count: theme.count })}
                 {theme.recent > 0 && ` · ${t('progress.themes.recently', { count: theme.recent })}`}

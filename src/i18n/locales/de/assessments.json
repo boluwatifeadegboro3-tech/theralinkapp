@@ -38,7 +38,21 @@
     "trends": "Trend im Zeitverlauf",
     "improvement": "Verbesserung",
     "decline": "Rückgang",
-    "noChange": "Keine Veränderung"
+    "noChange": "Keine Veränderung",
+    "yourScore": "Dein Wert",
+    "zoneHealthy": "Gesund",
+    "trendImproving": "Verbessert sich",
+    "trendNeedsAttention": "Braucht Aufmerksamkeit",
+    "trendStable": "Stabil",
+    "subscaleScores": "Subskalen-Werte",
+    "dass21Norm": "Werte werden verdoppelt, um der DASS-42-Norm zu entsprechen (×2-Multiplikator angewendet)",
+    "subscaleDepression": "Depression",
+    "subscaleAnxiety": "Angst",
+    "subscaleStress": "Stress",
+    "yourResponses": "Deine Antworten",
+    "notAvailable": "N/V",
+    "disclaimerLabel": "Haftungsausschluss:",
+    "disclaimerText": "Dieses Screening-Instrument ist kein diagnostisches Instrument. Ergebnisse sollten mit einer qualifizierten medizinischen Fachkraft für eine ordnungsgemäße Bewertung und Behandlungsempfehlungen besprochen werden."
   },
   "reminder": {
     "title": "Bewertungserinnerung",
@@ -64,7 +78,7 @@
     "introCore10": "Wie sehr traf Folgendes in der letzten Woche auf Sie zu?",
     "introDefault": "Wie oft haben Sie sich in den letzten 2 Wochen an Folgendem gestört:",
     "importantQuestion": "Wichtige Frage",
-    "selfHarmNotice": "Wenn Sie Gedanken an Selbstverletzung haben, wenden Sie sich bitte an eine Hilfsstelle. Sie können sich telefonisch oder per SMS an die Nummer gegen Kummer (116 111) wenden oder Ihren örtlichen Notdienst kontaktieren.",
+    "selfHarmNotice": "Wenn du Gedanken an Selbstverletzung hast, suche bitte jetzt Unterstützung. Tippe unten, um Krisenressourcen für dein Land zu finden, oder wende dich an deinen örtlichen Notdienst.",
     "point_one": "{{count}} Punkt",
     "point_other": "{{count}} Punkte",
     "submitting": "Wird übermittelt...",
@@ -123,5 +137,177 @@
       "ors": "ORS. Kurzes 4-Punkte-Ergebnismaß für den Beginn jeder Sitzung",
       "srs": "SRS. Kurzes 4-Punkte-Allianzmaß für das Ende jeder Sitzung"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Fragebogen zur Gesundheit des Patienten-9",
+      "description": "Ein validiertes Screening-Instrument für den Schweregrad einer Depression"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalisierte Angststörung-7",
+      "description": "Ein validiertes Screening-Instrument für den Schweregrad von Angst"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO-Wohlbefindens-Index",
+      "description": "Ein validiertes Maß für positives psychologisches Wohlbefinden"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depressions-, Angst- und Stressskalen (21 Items)",
+      "description": "Misst Depression, Angst und Stress anhand drei validierter Subskalen"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10 Items)",
+      "description": "Ein an BACP angelehntes Maß für allgemeine psychische Belastung, weit verbreitet in britischer Therapie"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Eine kurze visuelle Analogskala mit 4 Items zur Klientenfunktion. für den Beginn jeder Sitzung konzipiert"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Eine kurze visuelle Analogskala mit 4 Items zur therapeutischen Allianz. für das Ende jeder Sitzung konzipiert"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Wenig Interesse oder Freude an Tätigkeiten",
+      "2": "Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit",
+      "3": "Schwierigkeiten, ein- oder durchzuschlafen, oder übermäßig schlafen",
+      "4": "Müdigkeit oder Gefühl, keine Energie zu haben",
+      "5": "Verminderter Appetit oder übermäßiges Bedürfnis zu essen",
+      "6": "Schlechte Meinung von sich selbst. oder das Gefühl, ein Versager zu sein oder die Familie enttäuscht zu haben",
+      "7": "Schwierigkeiten, sich auf etwas zu konzentrieren, z. B. beim Zeitunglesen oder Fernsehen",
+      "8": "So langsam bewegt oder gesprochen, dass es anderen aufgefallen sein könnte? Oder das Gegenteil. so unruhig oder zappelig, dass Sie sich mehr als sonst bewegt haben",
+      "9": "Gedanken, dass Sie besser tot wären oder sich in irgendeiner Weise Schaden zufügen möchten"
+    },
+    "gad7": {
+      "1": "Nervosität, Ängstlichkeit oder Anspannung",
+      "2": "Unfähigkeit, Sorgen zu stoppen oder zu kontrollieren",
+      "3": "Übermäßige Sorgen über verschiedene Dinge",
+      "4": "Schwierigkeiten zu entspannen",
+      "5": "So unruhig, dass Stillsitzen schwerfällt",
+      "6": "Leichte Reizbarkeit oder Verärgerung",
+      "7": "Angst, dass etwas Schreckliches passieren könnte"
+    },
+    "who5": {
+      "1": "Ich war froh und guter Laune",
+      "2": "Ich habe mich ruhig und entspannt gefühlt",
+      "3": "Ich habe mich aktiv und energiegeladen gefühlt",
+      "4": "Ich bin frisch und ausgeruht aufgewacht",
+      "5": "Mein Alltag war voller Dinge, die mich interessieren"
+    },
+    "dass21": {
+      "1": "Ich fand es schwer, zur Ruhe zu kommen",
+      "2": "Ich bemerkte, dass mein Mund trocken war",
+      "3": "Ich konnte überhaupt kein positives Gefühl empfinden",
+      "4": "Ich hatte Atembeschwerden (z. B. übermäßig schnelle Atmung, Atemnot ohne körperliche Anstrengung)",
+      "5": "Es fiel mir schwer, die Initiative zu ergreifen, um Dinge zu tun",
+      "6": "Ich neigte dazu, auf Situationen überzureagieren",
+      "7": "Ich hatte Zittern (z. B. in den Händen)",
+      "8": "Ich hatte das Gefühl, viel nervöse Energie zu verbrauchen",
+      "9": "Ich hatte Angst, in Situationen zu geraten, in denen ich in Panik geraten und mich blamieren könnte",
+      "10": "Ich hatte das Gefühl, mich auf nichts freuen zu können",
+      "11": "Ich wurde unruhig",
+      "12": "Es fiel mir schwer, mich zu entspannen",
+      "13": "Ich fühlte mich niedergeschlagen und traurig",
+      "14": "Ich war intolerant gegenüber allem, was mich davon abhielt, mit meiner Tätigkeit fortzufahren",
+      "15": "Ich fühlte mich der Panik nahe",
+      "16": "Ich konnte mich für nichts begeistern",
+      "17": "Ich hatte das Gefühl, als Person nicht viel wert zu sein",
+      "18": "Ich fühlte mich ziemlich empfindlich",
+      "19": "Ich spürte meinen Herzschlag ohne körperliche Anstrengung (z. B. Herzrasen, Aussetzer)",
+      "20": "Ich hatte ohne guten Grund Angst",
+      "21": "Ich hatte das Gefühl, dass das Leben sinnlos ist"
+    },
+    "core10": {
+      "1": "Ich habe mich mit mir selbst wohlgefühlt",
+      "2": "Ich konnte traurige Gefühle nicht stoppen",
+      "3": "Ich wurde von körperlichen Schmerzen geplagt",
+      "4": "Ich habe mich ängstlich oder voller Angst gefühlt",
+      "5": "Ich konnte damit umgehen, wenn etwas schiefging",
+      "6": "Ich wurde von unerwünschten Gedanken, Gefühlen oder Erinnerungen geplagt",
+      "7": "Ich habe mich von niemandem gewollt gefühlt",
+      "8": "Ich hatte Gedanken, mir selbst zu schaden",
+      "9": "Ich hatte das Gefühl, schreien oder weinen zu wollen",
+      "10": "Ich hatte das Gefühl, dass alles aussichtslos ist"
+    },
+    "ors": {
+      "1": "Individuell. Persönliches Wohlbefinden",
+      "2": "Zwischenmenschlich. Wie gut es in engen Beziehungen läuft",
+      "3": "Sozial. Zufriedenheit mit Arbeit, Schule, Freundschaften",
+      "4": "Insgesamt. Allgemeines Wohlbefinden"
+    },
+    "srs": {
+      "1": "Beziehung. Ich fühlte mich gehört, verstanden und respektiert",
+      "2": "Ziele und Themen. Wir haben an dem gearbeitet, was ich wollte",
+      "3": "Ansatz oder Methode. Der Ansatz des Therapeuten passt gut zu mir",
+      "4": "Insgesamt. Insgesamt war die heutige Sitzung richtig für mich"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Zu keiner Zeit",
+      "someOfTime": "Einen Teil der Zeit",
+      "lessThanHalf": "Weniger als die Hälfte der Zeit",
+      "moreThanHalf": "Mehr als die Hälfte der Zeit",
+      "mostOfTime": "Die meiste Zeit",
+      "allOfTime": "Die ganze Zeit"
+    },
+    "dass21": {
+      "didNotApply": "Traf überhaupt nicht auf mich zu",
+      "someDegree": "Traf in gewissem Maße auf mich zu, oder manchmal",
+      "considerableDegree": "Traf in erheblichem Maße auf mich zu, oder einen guten Teil der Zeit",
+      "veryMuch": "Traf sehr stark auf mich zu, oder die meiste Zeit"
+    },
+    "core10": {
+      "notAtAll": "Überhaupt nicht",
+      "onlyOccasionally": "Nur gelegentlich",
+      "sometimes": "Manchmal",
+      "often": "Oft",
+      "mostOrAll": "Die meiste oder gesamte Zeit"
+    },
+    "vasMin": "Überhaupt nicht",
+    "vasMax": "Sehr stark"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Gut",
+      "mild": "Mittel",
+      "moderate": "Niedrig",
+      "moderately_severe": "Niedrig",
+      "severe": "Sehr niedrig"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Bewertung abgeschlossen",
+    "assessmentCompletedDescription": "Dein {{name}}-Wert ist {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Dein Wohlbefinden ist gut! Halte an deinen positiven Gewohnheiten und Selbstfürsorge-Praktiken fest.",
+    "who5ModerateA": "Erwäge, mehr Aktivitäten hinzuzufügen, die dir Freude und Erfüllung bringen.",
+    "who5ModerateB": "Achte auf Schlafqualität und pflege soziale Verbindungen.",
+    "who5LowA": "Geringes Wohlbefinden erkannt. Erwäge, das PHQ-9-Depressions-Screening zu machen.",
+    "who5LowB": "Ein Gespräch mit einer Fachkraft für psychische Gesundheit könnte hilfreich sein.",
+    "dass21DepressionElevated": "Die Depressions-Subskala ist {{severity}}. Erwäge, dies mit deinem Therapeuten oder einer Fachkraft zu besprechen.",
+    "dass21AnxietyElevated": "Die Angst-Subskala ist {{severity}}. Atem- und Erdungstechniken können helfen, Symptome zu bewältigen.",
+    "dass21StressElevated": "Die Stress-Subskala ist {{severity}}. Probiere die Energie-Check und Grenzen-Werkzeuge aus.",
+    "dass21AllNormal": "Alle drei Subskalen liegen im normalen Bereich. Beobachte weiter im Zeitverlauf.",
+    "core10Healthy": "Deine Belastung liegt im gesunden Bereich. Setze deine Selbstfürsorge und aktuelle Unterstützung fort.",
+    "core10Moderate": "Mäßige Belastung erkannt. Therapeutische Werkzeuge und regelmäßige Check-ins können helfen.",
+    "core10SevereA": "Dein Wert deutet auf erhebliche Belastung hin. Wir empfehlen dringend, mit einem Therapeuten zu sprechen.",
+    "crisisLineNotice": "Wenn du Gedanken an Selbstverletzung hast, wende dich bitte sofort an eine Krisenhotline.",
+    "phqGadMinimal": "Deine Symptome sind minimal. Setze deine aktuellen Selbstfürsorge-Praktiken fort.",
+    "phqGadMildA": "Erwäge, tägliche Achtsamkeit oder Entspannungstechniken zu üben.",
+    "phqGadMildB": "Regelmäßige Bewegung und Schlafhygiene können helfen, Symptome zu bewältigen.",
+    "phqGadModerateA": "Erwäge, mit einer Fachkraft für psychische Gesundheit zu sprechen.",
+    "phqGadModerateB": "Setze die therapeutischen Programme und Peer-Support-Kreise fort.",
+    "phqGadSevereA": "Wir empfehlen dringend, eine Fachkraft für psychische Gesundheit zu konsultieren."
   }
 }

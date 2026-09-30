@@ -1,0 +1,1116 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Gizlilik Politikası",
+    "pageDescription": "Theralink'in kişisel verilerinizi UK GDPR ve 2018 Veri Koruma Yasası'na uygun olarak nasıl topladığını, kullandığını ve koruduğunu öğrenin.",
+    "backToHome": "Ana Sayfaya Dön",
+    "title": "Gizlilik Politikası",
+    "effectiveDate": "Yürürlük Tarihi: {{date}}",
+    "lastUpdated": "Son Güncelleme: {{date}}",
+    "introWelcome": "Theralink'e (\"biz\", \"bizim\", \"bize\") hoş geldiniz.",
+    "introNotMedical": "Theralink bir öz-düzenleme ve duygusal destek platformudur. <1>Tıbbi veya terapötik bir hizmet değildir.</1>",
+    "introExplains": "Bu Gizlilik Politikası, kişisel verilerinizi <1>UK GDPR</1> ve <3>2018 Veri Koruma Yasası</3>'na uygun olarak nasıl topladığımızı, kullandığımızı, sakladığımızı ve koruduğumuzu açıklar.",
+    "section1Title": "1. Biz Kimiz",
+    "section1Intro": "Theralink şu şirket tarafından işletilmektedir:",
+    "section1Email": "E-posta: <1>info@theralinkapp.me</1>",
+    "section1Location": "Konum: Birleşik Krallık",
+    "section1Controller": "Kişisel verileriniz için <1>veri sorumlusuyuz</1>.",
+    "section2Title": "2. Hangi Verileri Topluyoruz",
+    "section2Intro": "Aşağıdaki verileri toplayabilir ve işleyebiliriz:",
+    "section2AccountTitle": "A. Hesap Bilgileri",
+    "section2AccountName": "Ad (belirtilmişse)",
+    "section2AccountEmail": "E-posta adresi",
+    "section2AccountPassword": "Şifre (şifrelenmiş)",
+    "section2ContentTitle": "B. Kullanıcı Tarafından Oluşturulan İçerik",
+    "section2ContentReflections": "Yansımalar",
+    "section2ContentRatings": "Duygusal değerlendirmeler",
+    "section2ContentJournals": "Günlükler",
+    "section2ContentCheckIns": "Check-in yanıtları",
+    "section2UsageTitle": "C. Kullanım Verileri",
+    "section2UsageTimestamps": "Oturum zaman damgaları",
+    "section2UsageFeature": "Özellik kullanımı",
+    "section2UsageDevice": "Cihaz/tarayıcı türü",
+    "section2UsageIp": "IP adresi (güvenlik amacıyla)",
+    "section2CommunicationTitle": "D. İletişim Verileri",
+    "section2CommunicationSupport": "Destek ekibine gönderilen mesajlar",
+    "section3Title": "3. Verilerinizi Nasıl Kullanıyoruz",
+    "section3Intro": "Verilerinizi şu amaçlarla kullanıyoruz:",
+    "section3Provide": "Theralink platformunu sağlamak ve sürdürmek",
+    "section3Enable": "Duygusal düzenleme araçlarını etkinleştirmek",
+    "section3Improve": "Kullanıcı deneyimini iyileştirmek",
+    "section3Monitor": "Performansı ve güvenliği izlemek",
+    "section3Respond": "Destek taleplerine yanıt vermek",
+    "section3Prevent": "Platformun kötüye kullanımını veya istismarını önlemek",
+    "section3NoSell": "Verilerinizi satmıyoruz.",
+    "section4Title": "4. İşleme İçin Hukuki Dayanak (UK GDPR)",
+    "section4Intro": "Verilerinizi şu dayanaklar altında işliyoruz:",
+    "section4Consent": "<1>Rıza</1> , Hesap oluşturduğunuzda ve platformu kullandığınızda",
+    "section4LegitimateInterest": "<1>Meşru Menfaat</1> , İşlevselliği geliştirmek ve güvenliği sağlamak için",
+    "section4LegalObligation": "<1>Hukuki Yükümlülük</1> , Yasaların gerektirdiği durumlarda",
+    "section4Withdraw": "Hesabınızı silerek istediğiniz zaman rızanızı geri çekebilirsiniz.",
+    "section5Title": "5. Veri Depolama ve Güvenliği",
+    "section5Intro": "Verilerinizi korumak için makul teknik ve organizasyonel önlemler alıyoruz.",
+    "section5Encrypted": "Tüm veriler şifrelenmiş bağlantılar (HTTPS) kullanılarak iletilir.",
+    "section5Stored": "Veriler güvenli, yönetilen altyapı ortamlarında saklanır.",
+    "section5Restricted": "Yönetimsel sistemlere erişim kısıtlanmıştır.",
+    "section5Safeguards": "Yetkisiz erişime karşı önlemler uyguluyoruz.",
+    "section5NoSystem": "Güçlü güvenlik önlemleri uygulasak da hiçbir sistem %100 güvenli değildir.",
+    "section6Title": "6. Veri Saklama",
+    "section6Intro": "Verilerinizi şu süre boyunca saklarız:",
+    "section6Active": "Hesabınız aktif olduğu sürece",
+    "section6Deletion": "Silme talebinde bulunana kadar",
+    "section6Legal": "Veya hukuki yükümlülüklerin gerektirdiği süre boyunca",
+    "section6Inactive": "Etkin olmayan hesaplar, bir süre işlem görmedikten sonra silinebilir.",
+    "section7Title": "7. Haklarınız (UK GDPR)",
+    "section7Intro": "Şu haklara sahipsiniz:",
+    "section7Access": "Kişisel verilerinize erişme",
+    "section7Correct": "Hatalı verileri düzeltme",
+    "section7Deletion": "Silme talep etme (Silme Hakkı)",
+    "section7Restrict": "İşlemeyi kısıtlama",
+    "section7Portability": "Veri taşınabilirliği talep etme",
+    "section7Object": "İşlemeye itiraz etme",
+    "section7ExerciseContact": "Haklarınızı kullanmak için iletişime geçin:",
+    "section7RespondWithin": "Bir ay içinde yanıt vereceğiz.",
+    "section8Title": "8. Veri Paylaşımı",
+    "section8NoSellRent": "Verilerinizi satmıyor veya kiralamıyoruz.",
+    "section8Intro": "Verileri yalnızca şunlarla paylaşabiliriz:",
+    "section8Hosting": "Altyapı barındırma sağlayıcıları",
+    "section8Analytics": "Analitik sağlayıcıları (varsa)",
+    "section8Legal": "Yasaların gerektirmesi halinde yasal makamlar",
+    "section8ThirdParties": "Tüm üçüncü taraflar veri güvenliği standartlarını korumakla yükümlüdür.",
+    "section9Title": "9. Uluslararası Aktarımlar",
+    "section9Body": "Veriler Birleşik Krallık dışında saklanıyorsa, Standart Sözleşme Hükümleri gibi uygun güvencelerin mevcut olmasını sağlarız.",
+    "section10Title": "10. Çocukların Gizliliği",
+    "section10Body": "Theralink, 18 yaşın altındaki kullanıcılar için tasarlanmamıştır. Reşit olmayanlardan bilerek veri toplamıyoruz.",
+    "section11Title": "11. Tıbbi Sorumluluk Reddi",
+    "section11NotMedical": "Theralink <1>tıbbi bir hizmet değildir</1> ve terapi, tanı veya tedavi sağlamaz.",
+    "section11Crisis": "Bir ruh sağlığı krizi yaşıyorsanız, acil servislerle veya lisanslı bir uzmanla iletişime geçin.",
+    "section12Title": "12. Bu Politikadaki Değişiklikler",
+    "section12Body": "Bu Gizlilik Politikasını periyodik olarak güncelleyebiliriz. Değişiklikler, güncellenmiş bir yürürlük tarihiyle birlikte bu sayfada yayınlanacaktır.",
+    "section13Title": "13. İletişim",
+    "section13Intro": "Bu politika veya verileriniz hakkında sorularınız varsa:",
+    "section13Email": "E-posta: <1>info@theralinkapp.me</1>",
+    "section13Location": "Konum: Birleşik Krallık"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Kullanım Şartları",
+    "pageTitle": "Kullanım Şartları",
+    "effectiveBadge": "Derhal yürürlüğe girer",
+    "lastUpdatedLine": "Son güncelleme: <1>26 Mart 2026</1> · Bu Şartlar, Theralink Ltd. tarafından işletilen Theralink'i kullanımınızı düzenler.",
+    "disclaimerBanner": "Theralink bir destek aracıdır, kriz hizmeti veya klinik tedavi <1>DEĞİLDİR</1>. Acil bir tehlike içindeyseniz, hemen acil servisleri arayın.",
+    "contentsLabel": "İçindekiler",
+    "introParagraph": "Bu Kullanım Şartları (\"Şartlar\"), Theralink platformunu kullanımınızı düzenler. Bir hesap oluşturarak veya hizmetlerimizi kullanarak, bu Şartlara bağlı kalmayı kabul edersiniz. Lütfen dikkatlice okuyun.",
+    "contactHeading": "Bu Şartlar hakkında sorularınız mı var?",
+    "contactSubheading": "Hukuk ve gizlilik ekiplerimiz yardımcı olmaktan memnuniyet duyar.",
+    "contactLegalLabel": "Hukuki sorular:",
+    "contactDataLabel": "Veri talepleri:",
+    "contactGeneralLabel": "Genel:",
+    "footerPrivacyPolicy": "Gizlilik Politikası",
+    "footerCrisisResources": "Kriz Kaynakları",
+    "footerBackToApp": "Uygulamaya Dön",
+    "section1": {
+      "title": "1. Platform Kapsamı",
+      "intro": "Theralink, terapi seansları arasında bireylerin duygusal düzenleme, öz-yansıma ve rehberli öz-yardım egzersizlerine yardımcı olmak için tasarlanmış dijital bir refah destek aracıdır. Theralink bir terapi hizmeti, klinik tedavi, tıbbi hizmet veya kriz müdahale platformu DEĞİLDİR.",
+      "para1": "Theralink'i kullanarak şunları kabul edersiniz:",
+      "bullet1": "Platform, profesyonel terapiyi, danışmanlığı veya psikiyatrik bakımı tamamlar ancak yerini almaz.",
+      "bullet2": "Theralink, hafif ile orta düzeyde duygusal veya psikolojik zorluklar yaşayan bireyler için tasarlanmıştır.",
+      "bullet3": "Ciddi veya karmaşık ruh sağlığı sorunları yaşıyorsanız, nitelikli profesyonel destek almalısınız."
+    },
+    "section2": {
+      "title": "2. Klinik Sorumluluk ve Kriz Feragatnamesi",
+      "intro": "Theralink hiçbir kullanıcı için klinik sorumluluk taşımaz. Platform tanı, reçete veya klinik değerlendirme sağlamaz.",
+      "sub1Heading": "Bir ruh sağlığı acil durumunda veya kriz durumunda:",
+      "sub1Bullet1": "Acil servisleri arayın (örn. Birleşik Krallık'ta 999, ABD'de 911).",
+      "sub1Bullet2": "Samaritans (116 123, Birleşik Krallık) gibi bir kriz hattıyla veya yerel bir eşdeğeriyle iletişime geçin.",
+      "sub1Bullet3": "En yakın acil servise / acil bölümüne gidin.",
+      "sub2Heading": "Önemli sınırlamalar:",
+      "sub2Bullet1": "İntihar düşünceleri, kendine zarar verme veya kendinize ya da başkalarına yönelik yakın bir risk açıklarsanız, Theralink sizi kriz kaynaklarına yönlendirecektir. Bu bir güvenlik özelliğidir, klinik müdahale değildir.",
+      "sub2Bullet2": "Theralink sizin adınıza acil servislerle iletişime geçemez.",
+      "sub2Bullet3": "Platformdaki terapistler bağımsız profesyonellerdir. Theralink terapist istihdam etmez ve platformu kullanan herhangi bir terapistin tavsiyesi, davranışı veya profesyonel kararları için hiçbir sorumluluk kabul etmez."
+    },
+    "section3": {
+      "title": "3. Veri Koruma ve Gizlilik",
+      "intro": "Gizliliğiniz ve mahremiyetiniz ciddiye alınır. Ruh sağlığı verileri, UK GDPR kapsamında Özel Kategori veri olarak sınıflandırılır.",
+      "sub1Heading": "Verilerinizi nasıl koruyoruz:",
+      "sub1Bullet1": "Tüm veriler bekleme durumunda (AES-256) ve aktarım sırasında (TLS 1.3) şifrelenir.",
+      "sub1Bullet2": "Sıkı Satır Düzeyinde Güvenlik (RLS), yalnızca sizin ve bağlı terapistinizin verilerinize erişebilmesini sağlar.",
+      "sub1Bullet3": "Kişisel verilerinizi pazarlama amacıyla üçüncü taraflarla satmıyor, kiralamıyor veya paylaşmıyoruz.",
+      "sub1Bullet4": "Denetim günlükleri, hesap verilebilirliği için hassas verilere yapılan tüm erişimleri kaydeder.",
+      "sub2Heading": "Veri saklama:",
+      "sub2Bullet1": "Profil Ayarları üzerinden istediğiniz zaman hesabınızın ve verilerinizin silinmesini talep edebilirsiniz.",
+      "sub2Bullet2": "Platform iyileştirmesi için belirli anonimleştirilmiş analitik veriler saklanabilir.",
+      "sub2Bullet3": "Ayrıntılı bilgi için theralinkapp.me/privacy-policy adresindeki Gizlilik Politikamıza bakın."
+    },
+    "section4": {
+      "title": "4. Kullanıcı Sorumlulukları",
+      "intro": "Theralink'i kullanarak şunları kabul edersiniz:",
+      "bullet1": "Platformu yalnızca kişisel ruh sağlığı desteği için kullanmak ve hiçbir yasa dışı amaç için kullanmamak.",
+      "bullet2": "Katılım ve hesap kurulumu sırasında doğru bilgi vermek.",
+      "bullet3": "Giriş bilgilerinizi başkalarıyla paylaşmamak.",
+      "bullet4": "Diğer kullanıcıların verilerine erişmeye çalışmamak.",
+      "bullet5": "Güvenliğiniz risk altındaysa acil profesyonel destek aramak.",
+      "bullet6": "Peer Circles'ta diğer topluluk üyelerine saygılı davranmak.",
+      "bullet7": "Platformu başkalarını taciz etmek, tehdit etmek veya zarar vermek için kullanmamak.",
+      "para1": "Bu şartların ihlali, hesabın askıya alınmasına veya feshedilmesine neden olabilir."
+    },
+    "section5": {
+      "title": "5. Ruh Sağlığı Verilerinin Hassasiyeti",
+      "intro": "Şunları anlar ve kabul edersiniz:",
+      "bullet1": "Theralink'te paylaştığınız bilgiler (check-in'ler, günlük girişleri, sohbet konuşmaları, değerlendirmeler) hassas ruh sağlığı verileridir.",
+      "bullet2": "Bu veriler, kişiselleştirilmiş destek özellikleri sağlamak için işlenir.",
+      "bullet3": "Bağlı terapistiniz (varsa), terapötik ilişkinizin bir parçası olarak onunla paylaştığınız verilere erişebilir.",
+      "bullet4": "Yapay zeka tarafından üretilen içgörüler klinik değerlendirmeler değildir ve bu şekilde güvenilmemelidir.",
+      "bullet5": "Theralink, gizliliği koruyan yapay zeka modelleri kullanır. Thera (yapay zeka yardımcısı) ile yaptığınız konuşmalar yalnızca oturum içi yanıtlar sağlamak için kullanılır."
+    },
+    "section6": {
+      "title": "6. Sorumluluğun Sınırlandırılması",
+      "intro": "Yasaların izin verdiği azami ölçüde:",
+      "bullet1": "Theralink platformu herhangi bir garanti olmaksızın \"olduğu gibi\" sağlar.",
+      "bullet2": "Theralink, platformun kullanımından kaynaklanan herhangi bir duygusal sıkıntı, zarar veya olumsuz sonuçtan sorumlu değildir.",
+      "bullet3": "Theralink, platformdaki bağımsız terapistlerin davranışlarından veya tavsiyelerinden sorumlu değildir.",
+      "bullet4": "Theralink'in herhangi bir talep için size karşı toplam sorumluluğu, önceki 12 ay içinde hizmet için ödediğiniz tutarı aşmayacaktır.",
+      "para1": "Bu sınırlamalar, geçerli yasaların yasakladığı durumlarda uygulanmaz (örn. ağır ihmal veya dolandırıcılık durumlarında)."
+    },
+    "section7": {
+      "title": "7. Geçerli Hukuk",
+      "intro": "Bu Şartlar, İngiltere ve Galler yasalarına tabidir. Bu Şartlardan doğan veya bunlarla bağlantılı her türlü anlaşmazlık, İngiltere ve Galler mahkemelerinin münhasır yargı yetkisine tabi olacaktır.",
+      "bullet1": "Bu Şartların herhangi bir hükmünün uygulanamaz bulunması halinde, geri kalan hükümler tam olarak yürürlükte kalmaya devam edecektir.",
+      "bullet2": "Bu Şartlardaki herhangi bir hakkı veya hükmü uygulamamamız, bu haklardan feragat olarak değerlendirilmeyecektir.",
+      "bullet3": "Bu Şartlar, platformu kullanımınızla ilgili olarak sizinle Theralink arasındaki eksiksiz anlaşmayı oluşturur."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Veri Koruma Etki Değerlendirmesi",
+    "pageDescription": "Theralink DPIA. UK GDPR kapsamında ruh sağlığı desteği verilerinin işlenmesine ilişkin veri envanteri, hukuki dayanak, riskler ve azaltım önlemleri.",
+    "backToTrust": "Güven ve Güvenliğe Dön",
+    "title": "Veri Koruma Etki Değerlendirmesi",
+    "lastReviewed": "Son gözden geçirme: {{date}}",
+    "intro": "Theralink, ruh sağlığı desteğiyle ilgili bilgileri işlediğinden, ICO'nun UK GDPR Madde 35 rehberliğine uygun olarak bir Veri Koruma Etki Değerlendirmesi yürütmektedir. Bu sayfa kamuya açık bir özettir; tam iç belge en az yılda bir kez gözden geçirilir.",
+    "section1": {
+      "title": "1. İşlemenin Kapsamı",
+      "body": "Theralink, danışanlar tarafından terapistlerinin rızasıyla ve terapistleri yanında kullanılan, yapılandırılmış bir öz-düzenleme ve seanslar arası destek platformudur. Tıbbi bir hizmet değildir. Klinik sorumluluk lisanslı terapistte kalır."
+    },
+    "section2": {
+      "title": "2. Veri Envanteri",
+      "headerCategory": "Veri kategorisi",
+      "headerPurpose": "Amaç",
+      "headerRetention": "Saklama süresi",
+      "row1Category": "Hesap (e-posta, takma ad)",
+      "row1Purpose": "Kimlik doğrulama",
+      "row1Retention": "Hesap silinene kadar",
+      "row2Category": "Ruh hali / stres check-in'leri",
+      "row2Purpose": "Öz-düzenleme takibi",
+      "row2Retention": "Hesap silinene kadar",
+      "row3Category": "Yansımalar, günlükler",
+      "row3Purpose": "Kullanıcıya ait içerik",
+      "row3Retention": "Hesap silinene kadar",
+      "row4Category": "Terapist, danışan mesajları",
+      "row4Purpose": "Seanslar arası iletişim",
+      "row4Retention": "Taraflardan biri silene kadar",
+      "row5Category": "Klinik değerlendirmeler (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Rızaya dayalı sonuç takibi",
+      "row5Retention": "Hesap silinene kadar",
+      "row6Category": "Terapist erişimi denetim günlükleri",
+      "row6Purpose": "Hesap verilebilirliği",
+      "row6Retention": "24 ay",
+      "row7Category": "Faturalandırma (yalnızca terapistler)",
+      "row7Purpose": "Abonelik yönetimi",
+      "row7Retention": "Vergi mevzuatının gerektirdiği süre boyunca"
+    },
+    "section3": {
+      "title": "3. Hukuki Dayanak",
+      "bullet1": "<1>Rıza (Madde 6(1)(a) ve Madde 9(2)(a)):</1> Hesap oluşturma, ruh sağlığıyla ilgili içerik ve bir terapistle veri paylaşımı için.",
+      "bullet2": "<1>Sözleşme (Madde 6(1)(b)):</1> Kullanıcının kaydolduğu hizmeti sağlamak için.",
+      "bullet3": "<1>Meşru menfaat (Madde 6(1)(f)):</1> Platform güvenliği, istismarın önlenmesi ve denetim kaydı için.",
+      "bullet4": "<1>Hukuki yükümlülük (Madde 6(1)(c)):</1> Yasal taleplere ve ihlal bildirimlerine yanıt vermek için."
+    },
+    "section4": {
+      "title": "4. Risk Kaydı ve Azaltım Önlemleri",
+      "likelihoodImpactLine": "Olasılık: {{likelihood}} · Etki: {{impact}}",
+      "risk1": {
+        "risk": "Bir danışan hesabına veya içeriğine yetkisiz erişim",
+        "likelihood": "Düşük",
+        "impact": "Yüksek",
+        "mitigation1": "Her kullanıcı verisi tablosunda Satır Düzeyinde Güvenlik",
+        "mitigation2": "Sızdırılmış şifre koruması (HIBP) zorunlu kılınmıştır",
+        "mitigation3": "Terapist hesapları için iki adımlı doğrulama mevcuttur",
+        "mitigation4": "Anonim kayıt yoktur; açık oturum belirteci doğrulaması yapılır"
+      },
+      "risk2": {
+        "risk": "Terapistin yanlış danışanın verilerini görüntülemesi",
+        "likelihood": "Çok düşük",
+        "impact": "Yüksek",
+        "mitigation1": "Terapist erişimi `therapist_clients` ilişki tablosu aracılığıyla aracılık edilir",
+        "mitigation2": "Sunucu tarafı `SECURITY DEFINER` fonksiyonları erişim kontrollerini zorunlu kılar",
+        "mitigation3": "Her hassas okuma işlemi değiştirilemez bir denetim günlüğüne yazılır"
+      },
+      "risk3": {
+        "risk": "Sağlayıcı veri ihlali",
+        "likelihood": "Düşük",
+        "impact": "Yüksek",
+        "mitigation1": "Uygun olduğunda SCC'lerle sınırlı, incelenmiş alt işlemci listesi",
+        "mitigation2": "Bekleme durumunda AES-256, aktarımda TLS 1.3",
+        "mitigation3": "72 saatlik ICO bildirimi içeren belgelenmiş olay müdahale süreci"
+      },
+      "risk4": {
+        "risk": "Hassas içeriğin yapay zeka tarafından işlenmesi",
+        "likelihood": "Orta",
+        "impact": "Orta",
+        "mitigation1": "Kullanıcı verileri üzerinde eğitim yapılmaz",
+        "mitigation2": "Talepler SCC'ler kapsamında Lovable AI Gateway üzerinden yönlendirilir",
+        "mitigation3": "Yapay zeka özellikleri isteğe bağlıdır ve sade bir dille açıklanır"
+      },
+      "risk5": {
+        "risk": "Platformun kriz desteği için kötüye kullanımı",
+        "likelihood": "Orta",
+        "impact": "Yüksek",
+        "mitigation1": "Theralink'in bir kriz hizmeti olmadığına dair kalıcı feragatname",
+        "mitigation2": "Anahtar kelime tespiti kullanıcıları /get-help adresindeki yerel acil durum kaynaklarına yönlendirir",
+        "mitigation3": "Katılım sırasında zorunlu güvenlik-rıza kontrolü"
+      }
+    },
+    "section5": {
+      "title": "5. Kalan Risk",
+      "body": "Yukarıdaki azaltım önlemlerinden sonra, kalan risk <1>düşük</1> olarak değerlendirilmiştir. Kalan en büyük boşluk, bağımsız bir sızma testi raporunun bulunmamasıdır; bu konu güvenlik yol haritamızda ele alınmaktadır."
+    },
+    "section6": {
+      "title": "6. Gözden Geçirme",
+      "body": "Bu DPIA en az yılda bir kez ve işleme yönelik önemli bir değişiklik yapıldığında (örn. yeni bir alt işlemci, yeni bir veri kategorisi, hukuki dayanağı değiştiren yeni bir özellik) gözden geçirilir."
+    },
+    "section7": {
+      "title": "7. İletişim",
+      "contactLabel": "Veri Koruma iletişimi:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Olay Müdahale Politikası",
+    "pageDescription": "Theralink'in UK GDPR 72 saatlik bildirim yükümlülüğüne uygun olarak güvenlik veya veri olaylarını nasıl tespit ettiği, bunlara nasıl müdahale ettiği ve kullanıcıları nasıl bilgilendirdiği.",
+    "backToTrust": "Güven ve Güvenliğe Dön",
+    "title": "Olay Müdahale Politikası",
+    "lastReviewed": "Son gözden geçirme: {{date}}",
+    "section1": {
+      "title": "1. Amaç",
+      "body": "Bu politika, Theralink'in güvenlik veya kişisel veri olaylarını nasıl tespit ettiğini, sınırladığını, araştırdığını ve paydaşlara nasıl bildirdiğini açıklar. Bir şeyler ters giderse terapistlerin ve danışanların tam olarak ne bekleyeceklerini bilmeleri için mevcuttur."
+    },
+    "section2": {
+      "title": "2. Olay Olarak Kabul Edilen Durumlar",
+      "bullet1": "Kişisel verilere yetkisiz erişim, ifşa, değişiklik veya kayıp.",
+      "bullet2": "Kimlik doğrulama sistemlerinin veya terapist hesaplarının ele geçirilmesi.",
+      "bullet3": "30 dakikadan uzun süren hizmeti etkileyen kesintiler.",
+      "bullet4": "Yukarıdakilerden herhangi birine yol açabilecek bir yazılım güvenlik açığının keşfedilmesi."
+    },
+    "section3": {
+      "title": "3. Tespit",
+      "intro": "Olaylar şu şekilde tespit edilir:",
+      "bullet1": "Otomatik platform izleme ve hata takibi.",
+      "bullet2": "Periyodik güvenlik taramaları ve veritabanı denetimi.",
+      "bullet3": "Hassas işlemler için denetim günlüğü incelemesi (terapist veri erişimi, hesap silme, rol değişiklikleri).",
+      "bullet4": "Kullanıcılardan veya harici araştırmacılardan <1>info@theralinkapp.me</1> veya <2>sorumlu ifşa sayfamız</2> aracılığıyla gelen raporlar."
+    },
+    "section4": {
+      "title": "4. Müdahale Zaman Çizelgesi",
+      "bullet1": "<1>Tespitten sonraki 1 saat içinde:</1> Raporu önceliklendirme, ciddiyeti sınıflandırma ve sınırlama işlemlerine başlama.",
+      "bullet2": "<1>24 saat içinde:</1> Kapsamı, etkilenen kullanıcıları ve kök nedeni belirleme.",
+      "bullet3": "<1>Nitelikli bir kişisel veri ihlalinden haberdar olunmasından itibaren 72 saat içinde:</1> UK GDPR Madde 33 uyarınca gerektiğinde Birleşik Krallık Bilgi Komiserliği Ofisi'ni (ICO) bilgilendirme.",
+      "bullet4": "<1>Gecikmeksizin:</1> Olayın kullanıcıların hak ve özgürlükleri için yüksek risk oluşturması muhtemel olduğunda, etkilenen kullanıcıları doğrudan (e-posta ve uygulama içi) bilgilendirme (Madde 34)."
+    },
+    "section5": {
+      "title": "5. Sınırlama ve Kurtarma",
+      "bullet1": "Ele geçirilmiş kimlik bilgilerini iptal etmek ve etkilenen anahtarları veya jetonları değiştirmek.",
+      "bullet2": "Altta yatan güvenlik açığını yamalamak ve yeniden testle doğrulamak.",
+      "bullet3": "Veri bütünlüğü şüpheliyse hizmeti temiz yedeklerden geri yüklemek. Günlük yedekler, yönetilen altyapıda belirli bir zamana dönebilme özelliğiyle saklanır.",
+      "bullet4": "Olay sonrası inceleme için kanıtları korumak."
+    },
+    "section6": {
+      "title": "6. İletişim",
+      "body": "Kullanıcıya yönelik iletişimler sade bir dille şunları belirtecektir: ne olduğu, hangi verilerin dahil olduğu, ne yaptığımız, kullanıcıdan ne yapmasını istediğimiz ve sorularla nasıl iletişime geçileceği. Durumu küçümsemeyeceğiz. İtibarı yönetmek için ifşayı geciktirmeyeceğiz."
+    },
+    "section7": {
+      "title": "7. Olay Sonrası İnceleme",
+      "body": "Çözümden sonraki 14 gün içinde, suçlayıcı olmayan bir inceleme yapar ve tekrarı önlemek için kontrolleri, kodu, izlemeyi veya bu politikayı güncelleriz. Sansürlenmiş bir özet, iç olay kaydımıza eklenir."
+    },
+    "section8": {
+      "title": "8. İletişim",
+      "body": "Güvenlik veya gizlilik endişeleri: <1>info@theralinkapp.me</1>. Sorumlu ifşa ayrıntıları <2>sorumlu ifşa sayfamızda</2> bulunur."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "PDF İndir",
+    "title": "Koruma Politikası",
+    "effectiveDate": "Yürürlük Tarihi: {{date}}",
+    "section1": {
+      "title": "1. Amaç",
+      "body": "Bu politika, Theralink'in zarar görme riski taşıyabilecek kullanıcıları koruma yaklaşımını belirler. Theralink yapılandırılmış bir destek aracıdır. <1>bir kriz hizmeti değildir</1>. ancak özen yükümlülüğümüzü ciddiye alıyoruz."
+    },
+    "crisisResources": {
+      "title": "Ülkenize özel kriz kaynakları",
+      "body": "Size uygun kriz hatlarını görmek için ülkenizi seçin. Theralink kesin konumunuzu asla toplamaz; seçim manueldir ve istediğiniz zaman değiştirebilirsiniz."
+    },
+    "section2": {
+      "title": "2. Kapsam",
+      "body": "Bu politika, Theralink platformuyla etkileşimde bulunan tüm kullanıcılar, terapistler, moderatörler ve personel için geçerlidir."
+    },
+    "section3": {
+      "title": "3. Otomatik Kriz Tespiti",
+      "intro": "Theralink, kriz göstergelerini tespit etmek için otomatik izleme uygular:",
+      "bullet1": "Check-in'lerde ve günlük girişlerinde kendine zarar verme veya intihar düşüncesiyle ilişkili anahtar kelimeler ve ifadeler",
+      "bullet2": "Sürekli düşük ruh hali puanları (3+ ardışık gün boyunca ruh hali ≤ 2)",
+      "bullet3": "Check-in'ler sırasında seçilen açık kriz ile ilgili duygu etiketleri",
+      "whenDetected": "Tespit edildiğinde, platform derhal:",
+      "detectedBullet1": "Kullanıcının seçtiği ülkeye özel kriz kaynaklarını gösterir (Theralink kesin konumu asla toplamaz). Elimizde bulunduğunda doğrulanmış ulusal hatlar gösterilir, diğer her yerde uluslararası bir yardım hattı dizinine bağlantı sunulur",
+      "detectedBullet2": "Varsa kullanıcının bağlı terapistine görünür bir risk bayrağı yükseltir. Bu, terapistin incelemesi için en iyi çabayla yapılan bir uyarıdır, gerçek zamanlı izleme değildir ve saatler veya günler sonra görülebilir",
+      "detectedBullet3": "Acil Sakinleştirme topraklama araçlarına erişim sunar"
+    },
+    "section4": {
+      "title": "4. Terapist Sorumlulukları",
+      "intro": "Theralink'i kullanan terapistler, danışanları için <1>tam klinik sorumluluğu</1> korur:",
+      "bullet1": "Bildirim aldıklarında risk bayraklarını derhal inceleme",
+      "bullet2": "Uygulama yaptıkları yerde geçerli olan meslek kuruluşu ve düzenleyici kurumun gerekliliklerine uygun olarak kendi koruma prosedürlerini sürdürme",
+      "bullet3": "Endişeleri kendi klinik yönetişim çerçeveleri aracılığıyla yükseltme",
+      "bullet4": "Koruma eylemlerini kendi profesyonel kayıtlarında belgeleme"
+    },
+    "section5": {
+      "title": "5. Moderatör Sorumlulukları",
+      "intro": "Peer Circle moderatörleri şunları yapmalıdır:",
+      "bullet1": "Moderatörlük yapmadan önce koruma farkındalık eğitimini tamamlama",
+      "bullet2": "Bir katılımcı oturum sırasında zarar riski açıklarsa müdahale etme",
+      "bullet3": "Katılımcıları kriz kaynaklarına yönlendirme ve olayları moderasyon günlüğü aracılığıyla bildirme",
+      "bullet4": "Çemberler içinde asla terapi veya klinik tavsiye sağlamaya çalışmama"
+    },
+    "section6": {
+      "title": "6. Platform Sınırlamaları",
+      "intro": "Theralink <1>bir kriz hizmeti değildir</1>. Platform:",
+      "bullet1": "Kullanıcı içeriğini gerçek zamanlı olarak izlemez. Risk bayrakları, terapistler bir sonraki çalışmalarında incelenir, hemen değil",
+      "bullet2": "Profesyonel klinik yargının yerini almaz",
+      "bullet3": "Kullanıcılar adına acil servis yönlendirmeleri yapamaz",
+      "bullet4": "Tüm durumları yakalayamayabilecek otomatik tespite dayanır"
+    },
+    "section7": {
+      "title": "7. Veri ve Gizlilik",
+      "intro": "Koruma endişeleri sıkı gizlilikle ele alınır. Bilgiler yalnızca şu durumlarda paylaşılır:",
+      "bullet1": "Kullanıcının bağlı terapistiyle",
+      "bullet2": "Yaşama yönelik acil bir tehdit varsa acil servislerle (yasanın gerektirdiği şekilde)",
+      "bullet3": "Hukuki veya düzenleyici yükümlülüklerin gerektirdiği şekilde"
+    },
+    "section8": {
+      "title": "8. Çocuklar ve Gençler",
+      "body": "Theralink, 18 yaşın altındaki kullanıcılar için tasarlanmamıştır. Bir kullanıcının 18 yaşın altında olduğunu fark edersek, hesabı askıya alınacak ve kullanıcının ülkesinde geçerli olan koruma mevzuatına uygun uygun adımlar atılacaktır."
+    },
+    "section9": {
+      "title": "9. Birleşik Krallık",
+      "body": "Bu bölüm, Birleşik Krallık'taki kullanıcılar ve terapistler için geçerlidir. Başka her yerde, yukarıdaki genel bölümler geçerlidir ve kendi ulusal hizmetleriniz, düzenleyicileriniz ve mevzuatınız onların yerini alır.",
+      "bullet1": "Acil servisler: 999. NHS acil olmayan tıbbi yardım: 111.",
+      "bullet2": "Samaritans: günün her saati, ücretsiz olarak 116 123'ü arayın.",
+      "bullet3": "Shout: ücretsiz, 24 saat metin desteği için SHOUT yazıp 85258'e gönderin.",
+      "bullet4": "Birleşik Krallık'taki terapistlerin, BACP, UKCP veya BPS gibi kendi meslek kuruluşlarının koruma gerekliliklerine uymaları beklenir.",
+      "bullet5": "1989 ve 2004 Çocuk Yasası ve 2014 Bakım Yasası dahil olmak üzere Birleşik Krallık koruma mevzuatı, Birleşik Krallık'taki kullanıcılarla ilgili gündeme getirilen endişeler için geçerlidir.",
+      "bullet6": "Birleşik Krallık'taki veri koruma endişeleri Bilgi Komiserliği Ofisi'ne (ICO) iletilebilir.",
+      "outsideUk": "Birleşik Krallık dışındaysanız, bulunduğunuz yerde geçerli olan kriz hatlarını görmek için yukarıdaki ülke seçiciyi kullanın."
+    },
+    "section10": {
+      "title": "10. Gözden Geçirme",
+      "body": "Bu politika yıllık olarak gözden geçirilir ve mevzuattaki, platform yeteneklerindeki veya ilgili düzenleyiciler ve meslek kuruluşlarından gelen en iyi uygulama rehberliğindeki değişiklikleri yansıtacak şekilde gerektiğinde güncellenir."
+    },
+    "section11": {
+      "title": "11. İletişim",
+      "email": "E-posta: <1>info@theralinkapp.me</1>",
+      "location": "Konum: Birleşik Krallık"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Koruma Politikası",
+      "effectiveDateLine": "Yürürlük Tarihi: {{date}}",
+      "section1Title": "1. Amaç",
+      "section1Body": "Bu politika, Theralink'in zarar görme riski taşıyabilecek kullanıcıları koruma yaklaşımını belirler. Theralink yapılandırılmış bir destek aracıdır. bir kriz hizmeti değildir. ancak özen yükümlülüğümüzü ciddiye alıyoruz.",
+      "section2Title": "2. Kapsam",
+      "section2Body": "Bu politika, Theralink platformuyla etkileşimde bulunan tüm kullanıcılar, terapistler, moderatörler ve personel için geçerlidir.",
+      "section3Title": "3. Otomatik Kriz Tespiti",
+      "section3Intro": "Theralink, kriz göstergelerini tespit etmek için otomatik izleme uygular:",
+      "section3Bullet1": "• Check-in'lerde ve günlük girişlerinde kendine zarar verme veya intihar düşüncesiyle ilişkili anahtar kelimeler ve ifadeler",
+      "section3Bullet2": "• Sürekli düşük ruh hali puanları (3+ ardışık gün boyunca ruh hali ≤ 2)",
+      "section3Bullet3": "• Check-in'ler sırasında seçilen açık kriz ile ilgili duygu etiketleri",
+      "section3WhenDetected": "Tespit edildiğinde, platform derhal:",
+      "section3DetectedBullet1": "• Kullanıcının seçtiği ülkeye özel kriz kaynaklarını veya uluslararası bir yardım hattı dizinini gösterir",
+      "section3DetectedBullet2": "• Bağlı terapiste görünür bir risk bayrağı yükseltir (en iyi çaba, gerçek zamanlı izleme değil)",
+      "section3DetectedBullet3": "• Acil Sakinleştirme topraklama araçlarına erişim sunar",
+      "section4Title": "4. Terapist Sorumlulukları",
+      "section4Intro": "Theralink'i kullanan terapistler, danışanları için tam klinik sorumluluğu korur. Özellikle:",
+      "section4Bullet1": "• Bildirim aldıklarında risk bayraklarını derhal inceleme",
+      "section4Bullet2": "• Uygulama yaptıkları yerde geçerli olan meslek kuruluşu ve düzenleyici kurumun gerekliliklerine uygun olarak kendi koruma prosedürlerini sürdürme",
+      "section4Bullet3": "• Endişeleri kendi klinik yönetişim çerçeveleri aracılığıyla yükseltme",
+      "section4Bullet4": "• Koruma eylemlerini kendi profesyonel kayıtlarında belgeleme",
+      "section5Title": "5. Moderatör Sorumlulukları",
+      "section5Intro": "Peer Circle moderatörleri şunları yapmalıdır:",
+      "section5Bullet1": "• Moderatörlük yapmadan önce koruma farkındalık eğitimini tamamlama",
+      "section5Bullet2": "• Bir katılımcı oturum sırasında zarar riski açıklarsa müdahale etme",
+      "section5Bullet3": "• Katılımcıları kriz kaynaklarına yönlendirme ve olayları moderasyon günlüğü aracılığıyla bildirme",
+      "section5Bullet4": "• Çemberler içinde asla terapi veya klinik tavsiye sağlamaya çalışmama",
+      "section6Title": "6. Platform Sınırlamaları",
+      "section6Intro": "Theralink bir kriz hizmeti değildir. Platform:",
+      "section6Bullet1": "• Tüm kullanıcı içeriğinin gerçek zamanlı izlenmesini garanti edemez",
+      "section6Bullet2": "• Profesyonel klinik yargının yerini almaz",
+      "section6Bullet3": "• Kullanıcılar adına acil servis yönlendirmeleri yapamaz",
+      "section6Bullet4": "• Tüm durumları yakalayamayabilecek otomatik tespite dayanır",
+      "section7Title": "7. Veri ve Gizlilik",
+      "section7Intro": "Koruma endişeleri sıkı gizlilikle ele alınır. Bilgiler yalnızca şu durumlarda paylaşılır:",
+      "section7Bullet1": "• Kullanıcının bağlı terapistiyle",
+      "section7Bullet2": "• Yaşama yönelik acil bir tehdit varsa acil servislerle (yasanın gerektirdiği şekilde)",
+      "section7Bullet3": "• Hukuki veya düzenleyici yükümlülüklerin gerektirdiği şekilde",
+      "section8Title": "8. Çocuklar ve Gençler",
+      "section8Body": "Theralink, 18 yaşın altındaki kullanıcılar için tasarlanmamıştır. Bir kullanıcının 18 yaşın altında olduğunu fark edersek, hesabı askıya alınacak ve kullanıcının ülkesinde geçerli olan koruma mevzuatına uygun uygun adımlar atılacaktır.",
+      "section9Title": "9. Birleşik Krallık",
+      "section9Intro": "Bu bölüm, Birleşik Krallık'taki kullanıcılar ve terapistler için geçerlidir. Başka her yerde, yukarıdaki genel bölümler geçerlidir ve kendi ulusal hizmetleriniz, düzenleyicileriniz ve mevzuatınız onların yerini alır.",
+      "section9Bullet1": "• Acil servisler: 999. NHS acil olmayan tıbbi yardım: 111.",
+      "section9Bullet2": "• Samaritans: günün her saati, ücretsiz olarak 116 123'ü arayın.",
+      "section9Bullet3": "• Shout: ücretsiz, 24 saat metin desteği için SHOUT yazıp 85258'e gönderin.",
+      "section9Bullet4": "• Birleşik Krallık'taki terapistlerin, BACP, UKCP veya BPS gibi kendi meslek kuruluşlarının koruma gerekliliklerine uymaları beklenir.",
+      "section9Bullet5": "• 1989 ve 2004 Çocuk Yasası ve 2014 Bakım Yasası dahil olmak üzere Birleşik Krallık koruma mevzuatı, Birleşik Krallık'taki kullanıcılarla ilgili gündeme getirilen endişeler için geçerlidir.",
+      "section9Bullet6": "• Birleşik Krallık'taki veri koruma endişeleri Bilgi Komiserliği Ofisi'ne (ICO) iletilebilir.",
+      "section10Title": "10. Gözden Geçirme",
+      "section10Body": "Bu politika yıllık olarak gözden geçirilir ve mevzuattaki, platform yeteneklerindeki veya ilgili düzenleyiciler ve meslek kuruluşlarından gelen en iyi uygulama rehberliğindeki değişiklikleri yansıtacak şekilde gerektiğinde güncellenir.",
+      "section11Title": "11. İletişim",
+      "section11Line1": "Koruma endişeleri: info@theralinkapp.me",
+      "section11Line2": "Konum: Birleşik Krallık",
+      "footerLine": "Theralink. Koruma Politikası. Sayfa {{page}} / {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Sorumlu İfşa",
+    "pageDescription": "Theralink'te bir güvenlik açığını nasıl bildireceğiniz, ne bekleyeceğiniz ve güvenli liman test kurallarımız.",
+    "backToTrust": "Güven ve Güvenliğe Dön",
+    "title": "Sorumlu İfşa",
+    "lastReviewed": "Son gözden geçirme: {{date}}",
+    "section1": {
+      "title": "Nasıl bildirilir",
+      "body": "Bulduğunuz herhangi bir güvenlik açığının ayrıntılarıyla <1>info@theralinkapp.me</1> adresine e-posta gönderin. Etkilenen URL veya uç noktayı, yeniden oluşturma adımlarını ve etkisinin ne olduğunu düşündüğünüzü ekleyin. Ekran görüntüleri veya kısa bir kayıt yardımcı olur."
+    },
+    "section2": {
+      "title": "Ne beklemeli",
+      "bullet1": "Her raporu 72 saat içinde onaylarız.",
+      "bullet2": "İyi niyetle araştırır ve bir çözüm üzerinde çalışırken sizi bilgilendiririz.",
+      "bullet3": "İsterseniz, sorun çözüldükten sonra sizi kamuya açık olarak takdir edeceğiz."
+    },
+    "section3": {
+      "title": "Test kuralları",
+      "body": "Theralink hassas ruh sağlığı verileri tuttuğundan, lütfen gerçek kullanıcılar için hizmeti bozabilecek testler çalıştırmayın. Bu, kimliği doğrulanmış uç noktaların otomatik taranmaması, hizmet reddi testi yapılmaması, personel veya terapistlere yönelik sosyal mühendislik yapılmaması ve başka bir kişinin verilerine erişilmemesi, değiştirilmemesi veya saklanmaması anlamına gelir. Mümkün olduğunda kendi test hesabınızı kullanın."
+    },
+    "section4": {
+      "title": "Makine tarafından okunabilir politika",
+      "body": "Aynı iletişim bilgileri, makine tarafından okunabilir güvenlik dosyamızda <1>/.well-known/security.txt</1> adresinde yayınlanmaktadır. Tam olay yönetim sürecimiz <2>Olay Müdahale Politikası</2>'nda yer almaktadır."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "PDF İndir",
+    "title": "Kabul Edilebilir Kullanım Politikası",
+    "effectiveDate": "Yürürlük Tarihi: {{date}}",
+    "section1": {
+      "title": "1. Amaç",
+      "body": "Bu Kabul Edilebilir Kullanım Politikası (\"AUP\"), Theralink platformunun tüm kullanıcıları için kuralları ve beklentileri tanımlar. Herkes için güvenli, destekleyici ve profesyonel bir ortam sürdürmek amacıyla mevcuttur."
+    },
+    "section2": {
+      "title": "2. Kapsam",
+      "body": "Bu politika, bireyler, terapistler, moderatörler ve kuruluş yöneticileri dahil tüm kullanıcılar için geçerlidir."
+    },
+    "section3": {
+      "title": "3. Kabul Edilebilir Kullanım",
+      "intro": "Theralink'i şu amaçlarla kullanabilirsiniz:",
+      "bullet1": "Kişisel duygusal düzenleme için check-in'leri, yansımaları ve günlük girişlerini tamamlamak",
+      "bullet2": "Peer Support Circles'a saygılı bir şekilde katılmak",
+      "bullet3": "Öz-gelişim için rehberli patikaları ve beceri kütüphanesi kaynaklarını kullanmak",
+      "bullet4": "Platform üzerinden terapistinizle iletişim kurmak",
+      "bullet5": "Terapi uygulamanızı yönetmek (terapistler)"
+    },
+    "section4": {
+      "title": "4. Yasaklı Davranışlar",
+      "intro": "Şunları yapmamalısınız:",
+      "bullet1": "Platformu diğer kullanıcıları taciz etmek, zorbalık yapmak, tehdit etmek veya yıldırmak için kullanmak",
+      "bullet2": "Rızası olmadan başka bir kullanıcının kişisel bilgilerini paylaşmak",
+      "bullet3": "Kendine zarar vermeyi, şiddeti veya yasa dışı faaliyetleri teşvik eden içerik paylaşmak",
+      "bullet4": "Kimliğinizi veya profesyonel kimlik bilgilerinizi yanlış beyan etmek",
+      "bullet5": "Platformu terapötik hizmetlerle ilgisi olmayan ticari teklifler için kullanmak",
+      "bullet6": "Diğer kullanıcıların verilerine erişmeye veya güvenlik önlemlerini atlatmaya çalışmak",
+      "bullet7": "Platformda otomatik betikler, botlar veya kazıyıcılar kullanmak",
+      "bullet8": "Kötü amaçlı dosyalar veya kod yüklemek",
+      "bullet9": "Yapay zeka özelliklerini zararlı, yanıltıcı veya klinik açıdan tehlikeli içerik üretmek için kullanmak"
+    },
+    "section5": {
+      "title": "5. Peer Circle Davranış Kuralları",
+      "intro": "Peer Support Circles içinde ek kurallar geçerlidir:",
+      "bullet1": "Gizliliğe saygı gösterin. başkalarının açıkladıklarını çemberin dışında paylaşmayın",
+      "bullet2": "Nitelikli bir profesyonel değilseniz klinik tavsiye vermeyin",
+      "bullet3": "Moderatör talimatlarını izleyin",
+      "bullet4": "\"Ben\" ifadeleri kullanın ve çatışmacı bir dilden kaçının"
+    },
+    "section6": {
+      "title": "6. İçerik Standartları",
+      "intro": "Oluşturduğunuz tüm içerik şunları içermemelidir:",
+      "bullet1": "Nefret söylemi veya ayrımcı içerik",
+      "bullet2": "Açık cinsel içerik",
+      "bullet3": "Fikri mülkiyet haklarını ihlal eden içerik",
+      "bullet4": "Spam veya tekrarlayan rahatsız edici içerik"
+    },
+    "section7": {
+      "title": "7. Yaptırım",
+      "intro": "Bu politikanın ihlali şunlarla sonuçlanabilir:",
+      "bullet1": "Resmi bir uyarı",
+      "bullet2": "Hesap özelliklerinin geçici olarak askıya alınması",
+      "bullet3": "Peer Support Circles'tan çıkarılma",
+      "bullet4": "Hesabın kalıcı olarak feshedilmesi",
+      "bullet5": "Yasal olarak gerektiğinde ilgili makamlara bildirim",
+      "closing": "Theralink, kritik olmayan ihlaller için <1>üç ihlal sistemi</1> uygular. Ciddi ihlaller (örn. şiddet tehditleri, kimlik bilgisi sahtekarlığı) derhal fesihle sonuçlanabilir."
+    },
+    "section8": {
+      "title": "8. İhlalleri Bildirme",
+      "body": "Bir ihlale tanık olursanız, <1>info@theralinkapp.me</1> adresine veya uygulama içi moderasyon bildirim sistemi aracılığıyla bildirin. Tüm raporlar gizli olarak incelenir."
+    },
+    "section9": {
+      "title": "9. Bu Politikadaki Değişiklikler",
+      "body": "Bu AUP'yi periyodik olarak güncelleyebiliriz. Önemli değişiklikler platform üzerinden iletilecektir. Kullanıma devam etmek, güncellenmiş politikanın kabulü anlamına gelir."
+    },
+    "section10": {
+      "title": "10. İletişim",
+      "email": "E-posta: <1>info@theralinkapp.me</1>",
+      "location": "Konum: Birleşik Krallık"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Kabul Edilebilir Kullanım Politikası",
+      "effectiveDateLine": "Yürürlük Tarihi: {{date}}",
+      "section1Title": "1. Amaç",
+      "section1Body": "Bu Kabul Edilebilir Kullanım Politikası (\"AUP\"), Theralink platformunun tüm kullanıcıları için kuralları ve beklentileri tanımlar. Herkes için güvenli, destekleyici ve profesyonel bir ortam sürdürmek amacıyla mevcuttur.",
+      "section2Title": "2. Kapsam",
+      "section2Body": "Bu politika, bireyler, terapistler, moderatörler ve kuruluş yöneticileri dahil tüm kullanıcılar için geçerlidir.",
+      "section3Title": "3. Kabul Edilebilir Kullanım",
+      "section3Intro": "Theralink'i şu amaçlarla kullanabilirsiniz:",
+      "section3Bullet1": "• Kişisel duygusal düzenleme için check-in'leri, yansımaları ve günlük girişlerini tamamlamak",
+      "section3Bullet2": "• Peer Support Circles'a saygılı bir şekilde katılmak",
+      "section3Bullet3": "• Öz-gelişim için rehberli patikaları ve beceri kütüphanesi kaynaklarını kullanmak",
+      "section3Bullet4": "• Platform üzerinden terapistinizle iletişim kurmak",
+      "section3Bullet5": "• Terapi uygulamanızı yönetmek (terapistler)",
+      "section4Title": "4. Yasaklı Davranışlar",
+      "section4Intro": "Şunları yapmamalısınız:",
+      "section4Bullet1": "• Platformu diğer kullanıcıları taciz etmek, zorbalık yapmak, tehdit etmek veya yıldırmak için kullanmak",
+      "section4Bullet2": "• Rızası olmadan başka bir kullanıcının kişisel bilgilerini paylaşmak",
+      "section4Bullet3": "• Kendine zarar vermeyi, şiddeti veya yasa dışı faaliyetleri teşvik eden içerik paylaşmak",
+      "section4Bullet4": "• Kimliğinizi veya profesyonel kimlik bilgilerinizi yanlış beyan etmek",
+      "section4Bullet5": "• Platformu terapötik hizmetlerle ilgisi olmayan ticari teklifler için kullanmak",
+      "section4Bullet6": "• Diğer kullanıcıların verilerine erişmeye veya güvenlik önlemlerini atlatmaya çalışmak",
+      "section4Bullet7": "• Platformda otomatik betikler, botlar veya kazıyıcılar kullanmak",
+      "section4Bullet8": "• Kötü amaçlı dosyalar veya kod yüklemek",
+      "section4Bullet9": "• Yapay zeka özelliklerini zararlı, yanıltıcı veya klinik açıdan tehlikeli içerik üretmek için kullanmak",
+      "section5Title": "5. Peer Circle Davranış Kuralları",
+      "section5Intro": "Peer Support Circles içinde ek kurallar geçerlidir:",
+      "section5Bullet1": "• Gizliliğe saygı gösterin. başkalarının açıkladıklarını çemberin dışında paylaşmayın",
+      "section5Bullet2": "• Nitelikli bir profesyonel değilseniz klinik tavsiye vermeyin",
+      "section5Bullet3": "• Moderatör talimatlarını izleyin",
+      "section5Bullet4": "• \"Ben\" ifadeleri kullanın ve çatışmacı bir dilden kaçının",
+      "section6Title": "6. İçerik Standartları",
+      "section6Intro": "Oluşturduğunuz tüm içerik (günlük girişleri, yansımalar, çember mesajları) şunları içermemelidir:",
+      "section6Bullet1": "• Nefret söylemi veya ayrımcı içerik",
+      "section6Bullet2": "• Açık cinsel içerik",
+      "section6Bullet3": "• Fikri mülkiyet haklarını ihlal eden içerik",
+      "section6Bullet4": "• Spam veya tekrarlayan rahatsız edici içerik",
+      "section7Title": "7. Yaptırım",
+      "section7Intro": "Bu politikanın ihlali şunlarla sonuçlanabilir:",
+      "section7Bullet1": "• Resmi bir uyarı",
+      "section7Bullet2": "• Hesap özelliklerinin geçici olarak askıya alınması",
+      "section7Bullet3": "• Peer Support Circles'tan çıkarılma",
+      "section7Bullet4": "• Hesabın kalıcı olarak feshedilmesi",
+      "section7Bullet5": "• Yasal olarak gerektiğinde ilgili makamlara bildirim",
+      "section7Closing": "Theralink, kritik olmayan ihlaller için üç ihlal sistemi uygular. Ciddi ihlaller (örn. şiddet tehditleri, kimlik bilgisi sahtekarlığı) derhal fesihle sonuçlanabilir.",
+      "section8Title": "8. İhlalleri Bildirme",
+      "section8Body": "Bu politikanın ihlaline tanık olursanız, info@theralinkapp.me adresine veya uygulama içi moderasyon bildirim sistemi aracılığıyla bildirin. Tüm raporlar gizli olarak incelenir.",
+      "section9Title": "9. Bu Politikadaki Değişiklikler",
+      "section9Body": "Bu AUP'yi periyodik olarak güncelleyebiliriz. Önemli değişiklikler platform üzerinden iletilecektir. Kullanıma devam etmek, güncellenmiş politikanın kabulü anlamına gelir.",
+      "section10Title": "10. İletişim",
+      "section10Line1": "E-posta: info@theralinkapp.me",
+      "section10Line2": "Konum: Birleşik Krallık",
+      "footerLine": "Theralink. Kabul Edilebilir Kullanım Politikası. Sayfa {{page}} / {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "PDF İndir",
+    "title": "Veri İşleme Sözleşmesi",
+    "effectiveDate": "Yürürlük Tarihi: {{date}}",
+    "section1": {
+      "title": "1. Taraflar",
+      "intro": "Bu Veri İşleme Sözleşmesi (\"DPA\"), aşağıdaki taraflar arasında akdedilmiştir:",
+      "bullet1": "<1>Terapist</1> (\"Veri Sorumlusu\"). danışan ilişkilerini yönetmek için Theralink'i kullanan kayıtlı profesyonel.",
+      "bullet2": "<1>Theralink</1> (\"Veri İşleyen\"). Birleşik Krallık'tan işletilen ve Veri Sorumlusu adına kişisel verileri işleyen platform."
+    },
+    "section2": {
+      "title": "2. Tanımlar",
+      "body": "\"Kişisel Veri\", \"İşleme\", \"Veri Sahibi\", \"Alt İşleyen\" ve \"Denetleyici Otorite\" terimleri, <1>UK GDPR</1> ve <3>2018 Veri Koruma Yasası</3>'nda verilen anlamlara sahiptir."
+    },
+    "section3": {
+      "title": "3. Kapsam ve Amaç",
+      "body1": "Theralink, kişisel verileri yalnızca terapist portalını sağlamak amacıyla işler; bu, danışan ilişkileri yönetimi, seans notları, randevu planlama, sonuç takibi ve yapay zeka destekli seans hazırlığını içerir.",
+      "body2": "<1>Veri sahipleri:</1> Theralink platformuna kayıtlı terapistin danışanları.",
+      "body3": "<1>Veri kategorileri:</1> Ad, e-posta, ruh hali check-in verileri, günlük girişleri, seans notları, değerlendirme puanları ve terapist-danışan iletişimleri."
+    },
+    "section4": {
+      "title": "4. İşleyenin Yükümlülükleri",
+      "intro": "Theralink şunları yapacaktır:",
+      "bullet1": "Kişisel verileri yalnızca Veri Sorumlusu'nun belgelenmiş talimatları doğrultusunda işlemek.",
+      "bullet2": "Kişisel verileri işlemeye yetkili kişilerin gizlilik yükümlülükleriyle bağlı olmasını sağlamak.",
+      "bullet3Intro": "UK GDPR Madde 32'ye uygun teknik ve organizasyonel önlemler uygulamak:",
+      "bullet3Sub1": "Bekleme durumunda AES-256 şifreleme ve aktarımda TLS 1.3",
+      "bullet3Sub2": "Terapistler ve danışanlar arasında veri izolasyonunu sağlayan Satır Düzeyinde Güvenlik",
+      "bullet3Sub3": "Düzenli güvenlik değerlendirmeleri ve erişim denetimi",
+      "bullet4": "Önceden yazılı yetkilendirme olmadan başka bir işleyeni görevlendirmemek.",
+      "bullet5": "Veri sahibi taleplerine (erişim, düzeltme, silme, taşınabilirlik) yanıt vermede Veri Sorumlusu'na yardımcı olmak.",
+      "bullet6": "Fesih üzerine, yasa tarafından saklama gerekmedikçe tüm kişisel verileri silmek veya iade etmek.",
+      "bullet7": "Uyumluluğu göstermek ve denetimlere olanak tanımak için gerekli tüm bilgileri sunmak."
+    },
+    "section5": {
+      "title": "5. Alt İşleyenler",
+      "intro": "Theralink aşağıdaki alt işleyen kategorilerini kullanır:",
+      "bullet1": "Bulut barındırma altyapısı (veri depolama ve işlem)",
+      "bullet2": "Kimlik doğrulama hizmetleri (kimlik doğrulama)",
+      "bullet3": "Yapay zeka model sağlayıcıları (seans hazırlığı. sağlayıcı tarafından hiçbir veri saklanmaz)",
+      "notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda <1>30 gün önceden</1> bilgilendirilecektir."
+    },
+    "section6": {
+      "title": "6. Veri İhlali Bildirimi",
+      "intro": "Theralink, bir kişisel veri ihlalinden haberdar olduktan sonra <1>gecikmeksizin</1> (ve 72 saat içinde) Veri Sorumlusu'nu bilgilendirecek ve şunları sağlayacaktır:",
+      "bullet1": "Etkilenen veri sahiplerinin kategorileri ve yaklaşık sayısı dahil ihlalin niteliği",
+      "bullet2": "Veri koruma irtibat noktasının iletişim bilgileri",
+      "bullet3": "İhlalin olası sonuçları",
+      "bullet4": "İhlali gidermek için alınan veya önerilen önlemler"
+    },
+    "section7": {
+      "title": "7. Uluslararası Aktarımlar",
+      "body": "Kişisel veriler Birleşik Krallık dışına aktarıldığında, Theralink, gerektiğinde Birleşik Krallık Uluslararası Veri Aktarım Sözleşmeleri veya Standart Sözleşme Hükümleri de dahil olmak üzere yeterli güvencelerin mevcut olmasını sağlar."
+    },
+    "section8": {
+      "title": "8. Veri Saklama",
+      "body": "Kişisel veriler, terapistin aktif hesabı süresince saklanır. Hesap kapatıldığında veya danışan bağlantısı kesildiğinde, hukuki saklama yükümlülükleri geçerli olmadıkça veriler <1>90 gün</1> içinde silinir."
+    },
+    "section9": {
+      "title": "9. Geçerli Hukuk",
+      "body": "Bu DPA, İngiltere ve Galler yasalarına tabidir. Her türlü anlaşmazlık, İngiltere ve Galler mahkemelerinin münhasır yargı yetkisine tabi olacaktır."
+    },
+    "section10": {
+      "title": "10. İletişim",
+      "email": "E-posta: <1>info@theralinkapp.me</1>",
+      "location": "Konum: Birleşik Krallık"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Veri İşleme Sözleşmesi. GİZLİ",
+      "effectiveDateLine": "Yürürlük Tarihi: {{date}}",
+      "section1Title": "1. Taraflar",
+      "section1Intro": "Bu Veri İşleme Sözleşmesi (\"DPA\"), aşağıdaki taraflar arasında akdedilmiştir:",
+      "section1Bullet1": "• Terapist (\"Veri Sorumlusu\"). danışan ilişkilerini yönetmek için Theralink'i kullanan kayıtlı profesyonel.",
+      "section1Bullet2": "• Theralink (\"Veri İşleyen\"). Birleşik Krallık'tan işletilen ve Veri Sorumlusu adına kişisel verileri işleyen platform.",
+      "section2Title": "2. Tanımlar",
+      "section2Body": "\"Kişisel Veri\", \"İşleme\", \"Veri Sahibi\", \"Alt İşleyen\" ve \"Denetleyici Otorite\" terimleri UK GDPR ve 2018 Veri Koruma Yasası'nda verilen anlamlara sahiptir.",
+      "section3Title": "3. Kapsam ve Amaç",
+      "section3Body1": "Theralink, kişisel verileri yalnızca terapist portalını sağlamak amacıyla işler; bu, danışan ilişkileri yönetimi, seans notları, randevu planlama, sonuç takibi ve yapay zeka destekli seans hazırlığını içerir.",
+      "section3Body2": "Veri sahipleri şunları içerir: Theralink platformuna kayıtlı terapistin danışanları.",
+      "section3Body3": "İşlenen veri kategorileri: ad, e-posta, ruh hali check-in verileri, günlük girişleri, seans notları, değerlendirme puanları ve terapist-danışan iletişimleri.",
+      "section4Title": "4. İşleyenin Yükümlülükleri",
+      "section4Intro": "Theralink şunları yapacaktır:",
+      "section4A": "a) Kişisel verileri yalnızca Veri Sorumlusu'nun belgelenmiş talimatları doğrultusunda işlemek, üçüncü ülkelere aktarımlar dahil.",
+      "section4B": "b) Kişisel verileri işlemeye yetkili kişilerin gizlilik yükümlülükleriyle bağlı olmasını sağlamak.",
+      "section4C": "c) UK GDPR Madde 32'ye uygun teknik ve organizasyonel önlemler uygulamak, bunlar arasında:",
+      "section4CBullet1": "   • Bekleme durumunda AES-256 şifreleme ve aktarımda TLS 1.3",
+      "section4CBullet2": "   • Terapistler ve danışanlar arasında veri izolasyonunu sağlayan Satır Düzeyinde Güvenlik",
+      "section4CBullet3": "   • Düzenli güvenlik değerlendirmeleri ve erişim denetimi",
+      "section4D": "d) Veri Sorumlusu'nun önceden yazılı yetkilendirmesi olmadan başka bir işleyeni görevlendirmemek.",
+      "section4E": "e) Veri sahibi taleplerine (erişim, düzeltme, silme, taşınabilirlik) yanıt vermede Veri Sorumlusu'na yardımcı olmak.",
+      "section4F": "f) Fesih üzerine, yasa tarafından saklama gerekmedikçe tüm kişisel verileri silmek veya iade etmek.",
+      "section4G": "g) Uyumluluğu göstermek ve denetimlere olanak tanımak için gerekli tüm bilgileri sunmak.",
+      "section5Title": "5. Alt İşleyenler",
+      "section5Intro": "Theralink aşağıdaki alt işleyen kategorilerini kullanır:",
+      "section5Bullet1": "• Bulut barındırma altyapısı (veri depolama ve işlem)",
+      "section5Bullet2": "• Kimlik doğrulama hizmetleri (kimlik doğrulama)",
+      "section5Bullet3": "• Yapay zeka model sağlayıcıları (seans hazırlığı. sağlayıcı tarafından hiçbir veri saklanmaz)",
+      "section5Notice": "Veri Sorumlusu, alt işleyenlerdeki herhangi bir değişiklik konusunda 30 gün önceden bilgilendirilecektir.",
+      "section6Title": "6. Veri İhlali Bildirimi",
+      "section6Intro": "Theralink, bir kişisel veri ihlalinden haberdar olduktan sonra gecikmeksizin (ve her halükarda 72 saat içinde) Veri Sorumlusu'nu bilgilendirecek ve şunları sağlayacaktır:",
+      "section6Bullet1": "• Etkilenen veri sahiplerinin kategorileri ve yaklaşık sayısı dahil ihlalin niteliği",
+      "section6Bullet2": "• Veri koruma irtibat noktasının adı ve iletişim bilgileri",
+      "section6Bullet3": "• İhlalin olası sonuçları",
+      "section6Bullet4": "• İhlali gidermek için alınan veya önerilen önlemler",
+      "section7Title": "7. Uluslararası Aktarımlar",
+      "section7Body": "Kişisel veriler Birleşik Krallık dışına aktarıldığında, Theralink, gerektiğinde Birleşik Krallık Uluslararası Veri Aktarım Sözleşmeleri veya Standart Sözleşme Hükümleri de dahil olmak üzere yeterli güvencelerin mevcut olmasını sağlar.",
+      "section8Title": "8. Veri Saklama",
+      "section8Body": "Kişisel veriler, terapistin aktif hesabı süresince saklanır. Hesap kapatıldığında veya danışan bağlantısı kesildiğinde, hukuki saklama yükümlülükleri geçerli olmadıkça veriler 90 gün içinde silinir.",
+      "section9Title": "9. Geçerli Hukuk",
+      "section9Body": "Bu DPA, İngiltere ve Galler yasalarına tabidir. Her türlü anlaşmazlık, İngiltere ve Galler mahkemelerinin münhasır yargı yetkisine tabi olacaktır.",
+      "section10Title": "10. İletişim",
+      "section10Line1": "Veri Koruma talepleri: info@theralinkapp.me",
+      "section10Line2": "Konum: Birleşik Krallık",
+      "footerLine": "Theralink. Veri İşleme Sözleşmesi. Sayfa {{page}} / {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "PDF İndir",
+    "title": "Terapist Sözleşmesi",
+    "effectiveDate": "Yürürlük Tarihi: {{date}}",
+    "section1": {
+      "title": "1. Giriş",
+      "body": "Bu Terapist Sözleşmesi (\"Sözleşme\"), Theralink ile danışan ilişkilerini yönetmek ve terapötik destek sağlamak için platformu kullanan terapistler (\"siz\", \"Terapist\") arasındaki ilişkiyi düzenler."
+    },
+    "section2": {
+      "title": "2. Uygunluk ve Nitelikler",
+      "intro": "Theralink'e Terapist olarak kaydolarak, şunları onaylarsınız:",
+      "bullet1": "Danışmanlık, psikoterapi veya klinik psikoloji alanında tanınmış bir niteliğe sahipsiniz",
+      "bullet2": "İlgili bir meslek kuruluşunun üyesisiniz (örn. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Mesleki tazminat sigortası bulundurursunuz",
+      "bullet4": "Meslek kuruluşunuzun etik çerçevesine uyarsınız",
+      "bullet5": "Bulunduğunuz yargı bölgesinde yasal olarak mesleğinizi icra etme yetkisine sahipsiniz",
+      "closing": "Theralink, kimlik bilgilerine ilişkin kanıt talep etme ve doğrulama beklerken hesapları askıya alma hakkını saklı tutar."
+    },
+    "section3": {
+      "title": "3. Mesleki Davranış",
+      "intro": "Şunları yapmayı kabul edersiniz:",
+      "bullet1": "Danışanlarla her zaman uygun profesyonel sınırları koruma",
+      "bullet2": "Hizmetleri yetkinlik alanınız içinde sağlama",
+      "bullet3": "Risk bayraklarına ve koruma endişelerine derhal yanıt verme",
+      "bullet4": "Mesleki kodunuza ve UK GDPR'ye uygun olarak gizliliği koruma",
+      "bullet5": "Theralink'i bu şartların ihlali niteliğinde, platform dışında hizmet için danışan bulmak amacıyla kullanmama",
+      "bullet6": "Theralink'in Koruma Politikasına ve Kabul Edilebilir Kullanım Politikasına uyma"
+    },
+    "section4": {
+      "title": "4. Veri Sorumlulukları",
+      "intro": "Danışan verileriniz için Veri Sorumlusu olarak (<1>Veri İşleme Sözleşmesi</1> uyarınca):",
+      "bullet1": "Danışanlardan uygun rızayı almaktan sorumlusunuz",
+      "bullet2": "Meslek kuruluşunuzun gerektirdiği şekilde kendi kayıtlarınızı tutmalısınız",
+      "bullet3": "Danışan verilerini güvenli olmayan konumlara aktarmamalı veya orada saklamamalısınız",
+      "bullet4": "Danışanlarınızı etkileyen bir veri ihlalinden haberdar olursanız Theralink'i bilgilendirmelisiniz"
+    },
+    "section5": {
+      "title": "5. Klinik Sorumluluk",
+      "intro": "Theralink bir uygulama yönetimi ve danışan destek aracıdır. <1>Danışan bakımına ilişkin klinik sorumluluk tamamen size aittir.</1> Theralink şunları yapmaz:",
+      "bullet1": "Klinik süpervizyon sağlamak",
+      "bullet2": "Sizin adınıza klinik kararlar vermek",
+      "bullet3": "Yapay zeka tarafından üretilen seans hazırlık içeriğinin doğruluğunu garanti etmek",
+      "bullet4": "Klinik sonuçlar için sorumluluk kabul etmek"
+    },
+    "section6": {
+      "title": "6. Yapay Zeka Destekli Özellikler",
+      "intro": "Theralink, yapay zeka destekli seans hazırlığı ve içgörüler sunar. Şunları kabul edersiniz:",
+      "bullet1": "Yapay zeka çıktıları yalnızca önerilerdir ve profesyonel yargıyla gözden geçirilmelidir",
+      "bullet2": "Yapay zeka tarafından üretilen içerik klinik tavsiye teşkil etmez",
+      "bullet3": "Yapay zeka destekli bilgileri kullanarak alınan herhangi bir klinik karardan siz sorumlusunuz"
+    },
+    "section7": {
+      "title": "7. Peer Circle Moderasyonu",
+      "intro": "Peer Support Circles'ı modere ediyorsanız, şunları yapmayı kabul edersiniz:",
+      "bullet1": "Gerekli koruma eğitimini tamamlama",
+      "bullet2": "Çember moderasyon yönergelerini izleme",
+      "bullet3": "Koruma olaylarını moderasyon günlüğü aracılığıyla bildirme",
+      "bullet4": "Grup ortamlarında profesyonel sınırları koruma"
+    },
+    "section8": {
+      "title": "8. Ücretler ve Ödemeler",
+      "body": "Theralink'teki terapist özellikleri, geçerli fiyatlandırma çizelgesinde belirtildiği şekilde abonelik ücretlerine veya danışan başına ücretlere tabi olabilir. Theralink, 30 gün önceden bildirimde bulunarak fiyatlandırmayı değiştirme hakkını saklı tutar."
+    },
+    "section9": {
+      "title": "9. Fesih",
+      "intro": "Taraflardan herhangi biri bu Sözleşmeyi 30 gün önceden yazılı bildirimle feshedebilir. Fesih üzerine:",
+      "bullet1": "Danışan ilişkileri düzenli bir şekilde sonlandırılacaktır",
+      "bullet2": "Danışan verileri 90 gün boyunca saklanacak ve ardından silinecektir (hukuki yükümlülükler aksini gerektirmedikçe)",
+      "bullet3": "Danışanlarınızı geçiş hakkında bilgilendirmelisiniz"
+    },
+    "section10": {
+      "title": "10. Sorumluluğun Sınırlandırılması",
+      "intro": "Theralink platformu \"olduğu gibi\" sağlar ve yasaların izin verdiği azami ölçüde şunlar için sorumluluğu hariç tutar:",
+      "bullet1": "Platformu kullanımınızdan kaynaklanan klinik sonuçlar",
+      "bullet2": "Makul teknik önlemlerin ötesindeki veri kayıpları",
+      "bullet3": "Danışanların eylemleri veya ihmalleri",
+      "bullet4": "Üçüncü taraf hizmet kesintileri"
+    },
+    "section11": {
+      "title": "11. Geçerli Hukuk",
+      "body": "Bu Sözleşme, İngiltere ve Galler yasalarına tabidir."
+    },
+    "section12": {
+      "title": "12. İletişim",
+      "email": "E-posta: <1>info@theralinkapp.me</1>",
+      "location": "Konum: Birleşik Krallık"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Terapist Sözleşmesi",
+      "effectiveDateLine": "Yürürlük Tarihi: {{date}}",
+      "section1Title": "1. Giriş",
+      "section1Body": "Bu Terapist Sözleşmesi (\"Sözleşme\"), Theralink ile danışan ilişkilerini yönetmek ve terapötik destek sağlamak için platformu kullanan terapistler (\"siz\", \"Terapist\") arasındaki ilişkiyi düzenler.",
+      "section2Title": "2. Uygunluk ve Nitelikler",
+      "section2Intro": "Theralink'e Terapist olarak kaydolarak, şunları onaylarsınız:",
+      "section2Bullet1": "• Danışmanlık, psikoterapi veya klinik psikoloji alanında tanınmış bir niteliğe sahipsiniz",
+      "section2Bullet2": "• İlgili bir meslek kuruluşunun üyesisiniz (örn. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Mesleki tazminat sigortası bulundurursunuz",
+      "section2Bullet4": "• Meslek kuruluşunuzun etik çerçevesine uyarsınız",
+      "section2Bullet5": "• Bulunduğunuz yargı bölgesinde yasal olarak mesleğinizi icra etme yetkisine sahipsiniz",
+      "section2Closing": "Theralink, kimlik bilgilerine ilişkin kanıt talep etme ve doğrulama beklerken hesapları askıya alma hakkını saklı tutar.",
+      "section3Title": "3. Mesleki Davranış",
+      "section3Intro": "Şunları yapmayı kabul edersiniz:",
+      "section3Bullet1": "• Danışanlarla her zaman uygun profesyonel sınırları koruma",
+      "section3Bullet2": "• Hizmetleri yetkinlik alanınız içinde sağlama",
+      "section3Bullet3": "• Risk bayraklarına ve koruma endişelerine derhal yanıt verme",
+      "section3Bullet4": "• Mesleki kodunuza ve UK GDPR'ye uygun olarak gizliliği koruma",
+      "section3Bullet5": "• Theralink'i bu şartların ihlali niteliğinde, platform dışında hizmet için danışan bulmak amacıyla kullanmama",
+      "section3Bullet6": "• Theralink'in Koruma Politikasına ve Kabul Edilebilir Kullanım Politikasına uyma",
+      "section4Title": "4. Veri Sorumlulukları",
+      "section4Intro": "Danışan verileriniz için Veri Sorumlusu olarak (Veri İşleme Sözleşmesi uyarınca):",
+      "section4Bullet1": "• Danışanlardan uygun rızayı almaktan sorumlusunuz",
+      "section4Bullet2": "• Meslek kuruluşunuzun gerektirdiği şekilde kendi kayıtlarınızı tutmalısınız",
+      "section4Bullet3": "• Danışan verilerini güvenli olmayan konumlara aktarmamalı veya orada saklamamalısınız",
+      "section4Bullet4": "• Danışanlarınızı etkileyen bir veri ihlalinden haberdar olursanız Theralink'i bilgilendirmelisiniz",
+      "section5Title": "5. Klinik Sorumluluk",
+      "section5Intro": "Theralink bir uygulama yönetimi ve danışan destek aracıdır. Danışan bakımına ilişkin klinik sorumluluk tamamen size aittir. Theralink şunları yapmaz:",
+      "section5Bullet1": "• Klinik süpervizyon sağlamak",
+      "section5Bullet2": "• Sizin adınıza klinik kararlar vermek",
+      "section5Bullet3": "• Yapay zeka tarafından üretilen seans hazırlık içeriğinin doğruluğunu garanti etmek",
+      "section5Bullet4": "• Klinik sonuçlar için sorumluluk kabul etmek",
+      "section6Title": "6. Yapay Zeka Destekli Özellikler",
+      "section6Intro": "Theralink, yapay zeka destekli seans hazırlığı ve içgörüler sunar. Şunları kabul edersiniz:",
+      "section6Bullet1": "• Yapay zeka çıktıları yalnızca önerilerdir ve profesyonel yargıyla gözden geçirilmelidir",
+      "section6Bullet2": "• Yapay zeka tarafından üretilen içerik klinik tavsiye teşkil etmez",
+      "section6Bullet3": "• Yapay zeka destekli bilgileri kullanarak alınan herhangi bir klinik karardan siz sorumlusunuz",
+      "section7Title": "7. Peer Circle Moderasyonu",
+      "section7Intro": "Peer Support Circles'ı modere ediyorsanız, şunları yapmayı kabul edersiniz:",
+      "section7Bullet1": "• Gerekli koruma eğitimini tamamlama",
+      "section7Bullet2": "• Çember moderasyon yönergelerini izleme",
+      "section7Bullet3": "• Koruma olaylarını moderasyon günlüğü aracılığıyla bildirme",
+      "section7Bullet4": "• Grup ortamlarında profesyonel sınırları koruma",
+      "section8Title": "8. Ücretler ve Ödemeler",
+      "section8Body": "Theralink'teki terapist özellikleri, geçerli fiyatlandırma çizelgesinde belirtildiği şekilde abonelik ücretlerine veya danışan başına ücretlere tabi olabilir. Theralink, 30 gün önceden bildirimde bulunarak fiyatlandırmayı değiştirme hakkını saklı tutar.",
+      "section9Title": "9. Fesih",
+      "section9Intro": "Taraflardan herhangi biri bu Sözleşmeyi 30 gün önceden yazılı bildirimle feshedebilir. Fesih üzerine:",
+      "section9Bullet1": "• Danışan ilişkileri düzenli bir şekilde sonlandırılacaktır",
+      "section9Bullet2": "• Danışan verileri 90 gün boyunca saklanacak ve ardından silinecektir (hukuki yükümlülükler aksini gerektirmedikçe)",
+      "section9Bullet3": "• Danışanlarınızı geçiş hakkında bilgilendirmelisiniz",
+      "section10Title": "10. Sorumluluğun Sınırlandırılması",
+      "section10Intro": "Theralink platformu \"olduğu gibi\" sağlar ve yasaların izin verdiği azami ölçüde şunlar için sorumluluğu hariç tutar:",
+      "section10Bullet1": "• Platformu kullanımınızdan kaynaklanan klinik sonuçlar",
+      "section10Bullet2": "• Makul teknik önlemlerin ötesindeki veri kayıpları",
+      "section10Bullet3": "• Danışanların eylemleri veya ihmalleri",
+      "section10Bullet4": "• Üçüncü taraf hizmet kesintileri",
+      "section11Title": "11. Geçerli Hukuk",
+      "section11Body": "Bu Sözleşme, İngiltere ve Galler yasalarına tabidir.",
+      "section12Title": "12. İletişim",
+      "section12Body": "Terapist desteği: info@theralinkapp.me",
+      "footerLine": "Theralink. Terapist Sözleşmesi. Sayfa {{page}} / {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Güvenlik SSS",
+    "pageDescription": "Theralink'in bilgilerinizi nasıl sakladığı, şifrelediği ve koruduğuna ilişkin sık sorulan sorulara yanıtlar.",
+    "backToTrust": "Güven Merkezine Dön",
+    "title": "Güvenlik SSS",
+    "subtitle": "Danışanların, terapistlerin ve kuruluşların en sık sorduğu sorulara net yanıtlar.",
+    "faq1": {
+      "q": "Verilerim nerede saklanıyor?",
+      "a": "Bilgileriniz, birincil verilerin Birleşik Krallık ve AB'de tutulduğu yönetilen bulut altyapısında (Lovable Cloud aracılığıyla sağlanan Supabase) saklanır. Bir alt işleyenin Birleşik Krallık dışında faaliyet gösterdiği durumlarda Standart Sözleşme Hükümlerine güveniriz."
+    },
+    "faq2": {
+      "q": "Bilgilerim şifreleniyor mu?",
+      "a": "Evet. Tüm trafik TLS kullanılarak aktarım sırasında şifrelenir ve veriler yönetilen altyapıda bekleme durumunda şifrelenir. Yedeklemeler aynı şifrelemeyi devralır. Uçtan uca şifreleme kullanmıyoruz, çünkü bu, kullanmayı tercih ettiğiniz paylaşım ve destek özelliklerini engelleyecektir."
+    },
+    "faq3": {
+      "q": "Bilgilerime kim erişebilir?",
+      "a": "Yalnızca siz ve açıkça paylaşmayı seçtiğiniz herhangi bir terapist. Erişim kuralları veritabanı düzeyinde zorunlu kılınır, bu nedenle bir terapist başka bir terapistin danışanlarını göremez. Hassas terapist eylemleri bir denetim günlüğüne yazılır."
+    },
+    "faq4": {
+      "q": "Theralink kullanıcı verilerini satıyor mu?",
+      "a": "Hayır. Kişisel bilgileri asla satmıyor veya kiralamıyoruz ve verileri reklamverenlerle veya profil oluşturma tedarikçileriyle paylaşmıyoruz."
+    },
+    "faq5": {
+      "q": "Yapay zeka bilgilerimi okuyabilir mi?",
+      "a": "Yapay zeka özellikleri yalnızca istediğiniz şeyi (örneğin bir yansıma veya özet) üretmek için gereken içeriği işler. Ruh sağlığı içeriğiniz yapay zeka modellerini eğitmek için asla kullanılmaz ve model sağlayıcıları bunu eğitim amacıyla saklamaz."
+    },
+    "faq6": {
+      "q": "Hesabım nasıl korunuyor?",
+      "a": "Hesaplar, sızdırılmış şifre kontrolü, isteğe bağlı iki adımlı doğrulama ve istediğiniz zaman diğer cihazlardan çıkış yapabilme özelliğiyle güvenli kimlik doğrulama kullanır."
+    },
+    "faq7": {
+      "q": "Terapistler verilerini dışa aktarabilir mi?",
+      "a": "Evet. Terapistler, danışan ilerleme raporlarını ve seans belgelerini PDF olarak dışa aktarabilir ve bize e-posta göndererek hesap verilerinin tam bir dışa aktarımını talep edebilir."
+    },
+    "faq8": {
+      "q": "Bir güvenlik olayı olursa ne olur?",
+      "a": "Belgelenmiş bir olay müdahale sürecini izleriz. Kullanıcıları etkileyen bir kişisel veri ihlali olduğunda, gerektiğinde 72 saat içinde UK ICO'yu bilgilendirir ve etkilenen kullanıcıları doğrudan bilgilendiririz."
+    },
+    "faq9": {
+      "q": "Gizlilik konusunda ekiple nasıl iletişime geçebilirim?",
+      "a": "info@theralinkapp.me adresine e-posta gönderin. Veri koruma taleplerine bir ay içinde yanıt veririz."
+    },
+    "footerLine": "Hâlâ bir sorunuz mu var? <1>info@theralinkapp.me</1> adresine e-posta gönderin veya <2>Güvenlik ve Gizlilik</2> sayfasını okuyun."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Geri",
+    "headerTitle": "Theralink Yapay Zekayı Nasıl Kullanıyor",
+    "introBanner": "Yapay zekanın Theralink'teki yerine, ne yaptığına, ne yapmadığına ve danışan metninin gerçekte nereye gittiğine ilişkin sade bir özet.",
+    "section1": {
+      "title": "Yapay Zekanın Yaptıkları",
+      "item1": "<1>Terapistler için seans öncesi özet.</1> Yalnızca Ayarlar'da terapist yapay zeka özetlerini açık bıraktıysanız. Her planlanan seanstan yaklaşık 24 saat önce, otomatik bir görev, danışanın son 14 gündeki check-in'lerini (ruh hali, stres, uyku, enerji, duygu etiketleri, serbest metin yansımaları), tekrarlayan temaları, yaşam deneyimi etiketlerini ve varsa koruma bayraklarını terapist için 4-7 cümlelik bir anlatıya dönüştürür.",
+      "item2": "<1>İsteğe bağlı uygulama içi yardımcılar.</1> Check-in sonrası yansımalar, düzenleme önerileri, odak içgörüleri, \"Thera\" yardımcı sohbeti ve terapistler için bir taslak seans notu yardımcısı. Her biri yalnızca kullanıcı açıkça tetiklediğinde çalışır."
+    },
+    "section2": {
+      "title": "Risk Taraması Yapay Zeka Tarafından Yapılmaz",
+      "para1": "Kriz dili tespiti, tarayıcıda yerel olarak çalışan belirlenimci bir anahtar kelime taramasıdır (örn. \"ölmek istiyorum\", \"kendimi öldüreceğim\", \"kendime zarar vereceğim\"). Bu kararı vermek için hiçbir zaman içeriği bir yapay zeka modeline göndermez. Eşleşme olduğunda, Theralink danışana ülkesine özel kriz kaynaklarını gösterir. Danışanın bağlı bir terapisti varsa, eşleşme aynı zamanda o terapistin konsolunda gösterilen bir risk bayrağı oluşturur.",
+      "para2": "<1>Bir risk bayrağı nedir ve ne değildir.</1> Anahtar kelime taraması eşleştiğinde, bir check-in birkaç gün üst üste çok düşük bir ruh hali kaydettiğinde veya bir danışan açık bir kriz duygu etiketi seçtiğinde bir bayrak yükseltilir. Bayrak, terapist konsolunda ve terapistin e-posta uyarıları açıksa bir bildirim e-postasında görünür. Bu, gerçek zamanlı izleme değil, bakılması gereken en iyi çabayla yapılan bir uyarıdır: girdilerinizi yazarken kimse izlemiyor, bayraklar terapistin bir sonraki çalışma zamanına bağlı olarak saatler veya günler sonra görülebilir ve Theralink sizin adınıza asla acil servislerle iletişime geçmez.",
+      "para3": "Risk için klinik sorumluluk her zaman terapistte kalır. Theralink bir acil durum veya kriz hizmeti değildir. Acil bir tehlike içinde olabileceğinizi düşünüyorsanız, yerel acil durum numaranızı veya ülkenize özel bir kriz hattını kullanın."
+    },
+    "section3": {
+      "title": "Danışan Metni Nereye Gidiyor",
+      "item1": "Yapay zeka talepleri, sunucu tarafı bir proxy olan <1>Lovable AI Gateway</1> üzerinden yönlendirilir. Oradan talepler <3>Google Gemini</3>'ye (Gemini modelleri) gönderilir. İçerik başka hiçbir yapay zeka sağlayıcısına gönderilmez.",
+      "item2": "İçeriğinizi herhangi bir modeli eğitmek için kullanmıyoruz ve güvendiğimiz kurumsal API şartları kapsamında yapay zeka sağlayıcımızın bunu yapmasına izin vermiyoruz. Talep üzerine geçerli sağlayıcı şartlarını yayınlıyoruz.",
+      "item3": "Orijinal check-in, günlük ve yansıma içeriği, yalnızca kullanıcının (ve açıkça bağlandıklarında terapistinin) okuyabilmesi için satır düzeyinde güvenlikle, bekleme durumunda şifrelenmiş olarak Theralink'in veritabanında saklanır.",
+      "item4": "Danışan ve terapist arasındaki <1>doğrudan mesajlar</1> yapay zekaya <3>gönderilmez</3>. Saklanır, kriz anahtar kelimeleri için yerel olarak taranır ve terapiste gösterilir.",
+      "item5": "<1>Günlük girişleri ve özel yansımalar</1> yalnızca kullanıcı onlar üzerinde bir yapay zeka özelliğini aktif olarak tetiklediğinde yapay zekaya gönderilir. Asla sessizce analiz için gönderilmezler."
+    },
+    "section4": {
+      "title": "Yapay Zekanın Yapmadıkları"
+    },
+    "doesNotDo": {
+      "item1": "Ruh sağlığı hastalığı teşhis etmek",
+      "item2": "Terapistlerin yerini almak",
+      "item3": "Klinik kararlar vermek",
+      "item4": "Tedavi reçete etmek",
+      "item5": "Acil servislerin yerini almak",
+      "item6": "Diğer kullanıcılarla özel bilgi paylaşmak",
+      "item7": "İntihar veya kendine zarar verme riskini değerlendirmek veya puanlamak",
+      "item8": "Terapist adına danışanlara mesaj göndermek",
+      "item9": "Verilerinizden zamanla öğrenmek — her talep durum bilgisi içermez (stateless)"
+    },
+    "section5": {
+      "title": "İnsan Gözetimi",
+      "body": "Terapistler her klinik karardan sorumlu olmaya devam eder. Yapay zeka taslak hazırlar, özetler ve önerir; bir kişi gözden geçirir, düzenler ve karar verir. Yapay zeka tarafından üretilen hiçbir şey, bir terapist bunu yapmayı seçmeden bir danışana gönderilmez veya klinik kayda eklenmez. Yapay zeka bir yardımcıdır, klinisyen değildir."
+    },
+    "section6": {
+      "title": "Sorumlu Yapay Zeka İlkeleri"
+    },
+    "principles": {
+      "transparencyTitle": "Şeffaflık",
+      "transparencyBody": "Yapay zekanın nerede kullanıldığını ve neyi gördüğünü açıkça belirtiyoruz.",
+      "privacyTitle": "Gizlilik",
+      "privacyBody": "Ruh sağlığı içeriğini modelleri eğitmek için kullanmıyoruz ve Ayarlar'da yapay zeka özelliklerini tamamen kapatabilirsiniz.",
+      "oversightTitle": "İnsan Gözetimi",
+      "oversightBody": "Klinik yargı her zaman terapistte kalır.",
+      "fairnessTitle": "Adalet",
+      "fairnessBody": "Dil ve öneriler, kalıp yargı veya dışlamayı önlemek için gözden geçirilir.",
+      "improvementTitle": "Sürekli İyileştirme",
+      "improvementBody": "Çıktılar gözden geçirilir ve öğrendikçe komutlar geliştirilir.",
+      "safetyTitle": "Güvenlik",
+      "safetyBody": "Risk tespiti belirlenimcidir ve kriz kaynakları her zaman bir dokunuş uzaklıktadır."
+    },
+    "footerLine": "Bununla ilgili sorularınız mı var? info@theralinkapp.me adresine e-posta gönderin. Tam veri şartları Gizlilik Politikamızda ve DPA'mızda yer alır. Ayrıca <1>Güven Merkezi</1>'ne bakın."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Güven Merkezine Dön",
+    "pageTitle": "Güvenlik ve Gizlilik",
+    "pageDescription": "Theralink'in ruh sağlığı bilgilerini nasıl sakladığı, şifrelediği ve koruduğu, kimlerin erişebileceği ve yapay zekanın nasıl sorumlu bir şekilde kullanıldığı.",
+    "title": "Güvenlik ve Gizlilik",
+    "lastReviewed": "Son gözden geçirme: {{date}}",
+    "intro": "Ruh sağlığı bilgileri en yüksek düzeyde korumayı hak eder. Theralink, güvenlik ve gizliliği merkezine alacak şekilde tasarlanmıştır, böylece insanların bize emanet ettiği bilgiler özel, kontrollü ve güvende kalır. Bu sayfa Theralink ekibi tarafından tutulmaktadır ve bugün işlettiğimiz kontrolleri açıklar.",
+    "section1": {
+      "title": "Verileriniz Nasıl Saklanıyor",
+      "body": "Danışan bilgileri, aktarım sırasında şifreleme, bekleme durumunda şifreleme, güvenli kimlik doğrulama, veritabanı düzeyinde erişim kuralları ve endüstri standardı operasyonel uygulamalarla korunan yönetilen bulut altyapısında (Lovable Cloud aracılığıyla Supabase) saklanır."
+    },
+    "section2": {
+      "title": "Bilgileriniz",
+      "bullet1": "Kişisel bilgileri asla satmayız.",
+      "bullet2": "Bilgileriniz yalnızca Theralink hizmetini sağlamak için kullanılır.",
+      "bullet3": "Yalnızca yetkili kullanıcılar kendi bilgilerine erişebilir.",
+      "bullet4": "Silme dahil, kişisel verileriniz üzerindeki kontrolü elinizde tutarsınız."
+    },
+    "section3": {
+      "title": "Yapay Zeka ve Verileriniz",
+      "body": "Yapay zeka, kişiselleştirilmiş yansımalara, refah egzersizlerine, idari yardıma ve terapist verimliliğine yardımcı olur. Yapay zeka asla ruh sağlığı hastalığı teşhis etmez, bir terapistin yerini almaz, klinik kararlar vermez, tedavi reçete etmez veya insan gözetimi olmadan çalışmaz. Klinik yargı her zaman terapistte kalır.",
+      "readMore": "Tam <1>Yapay Zeka Şeffaflığı</1> sayfasını okuyun."
+    },
+    "section4": {
+      "title": "Şifreleme",
+      "transit": "<1>Aktarımda:</1> Tüm trafik, HSTS etkinken HTTPS üzerinden sunulur. Düz metin uç noktası bulunmamaktadır.",
+      "atRest": "<1>Bekleme durumunda:</1> Veriler, yönetilen altyapıda AES-256 ile şifrelenir. Yedeklemeler aynı şifrelemeyi devralır.",
+      "e2eeNote": "<1>Uçtan uca şifreleme hakkında bir not:</1> Gerçek uçtan uca şifreleme kullanmıyoruz, çünkü bunu yapmak terapistinizin paylaşmayı seçtiğiniz şeyleri okumasını engelleyecek ve seanslar arasında düzenlemenize yardımcı olan yapay zeka özelliklerini bozacaktır. Bunun yerine, platform tarafından okunabilir verileri sıkı erişim kontrolü altında tutuyoruz (aşağıya bakın)."
+    },
+    "section5": {
+      "title": "Erişim Kontrolü",
+      "bullet1": "Satır Düzeyinde Güvenlik, kullanıcı verisi tutan her tabloda veritabanı düzeyinde zorunlu kılınır. Uygulama kodumuzda bir hata olsa bile bir terapist başka bir terapistin danışanlarını sorgulayamaz.",
+      "bullet2": "Roller, en yaygın ayrıcalık yükseltme kalıplarını önlemek için kullanıcı profillerinden ayrı bir tabloda tutulur.",
+      "bullet3": "Hassas terapist eylemleri (bir danışanın check-in'lerini görüntüleme, bir seans öncesi özeti açma), denetim günlüğüne bir kayıt yazar.",
+      "bullet4": "Edge fonksiyonları oturum belirteçlerini açıkça doğrular. Kullanıcı tarafından sağlanan herhangi bir tanımlayıcıya örtük güven yoktur.",
+      "bullet5": "Terapist kimlik bilgileri ve yüklenen belgeler, doğrulama zincirine bağlı açık yükleme politikalarına sahip özel depolama kovalarında bulunur."
+    },
+    "section6": {
+      "title": "Hesap Güvenliği",
+      "bullet1": "<1>Sızdırılmış şifre koruması:</1> Yeni şifreler Have I Been Pwned veritabanına karşı kontrol edilir. Yeniden kullanılan veya ele geçirilmiş şifreler kayıt sırasında ve şifre değişikliğinde reddedilir.",
+      "bullet2": "<1>İki adımlı doğrulama (TOTP):</1> Her hesap için Profil sayfasının güvenlik bölümünden kullanılabilir. Danışan verisi tutan herhangi bir hesap için şiddetle tavsiye edilir.",
+      "bullet3": "<1>Anonim kayıt yok.</1> E-posta ve şifre veya Google ile giriş.",
+      "bullet4": "<1>Oturum kontrolü:</1> Profil sayfanızın güvenlik bölümünden istediğiniz zaman diğer tüm cihazlardan çıkış yapabilirsiniz.",
+      "bullet5": "<1>Bir terapistle paylaşım:</1> Bir terapiste bağlanana kadar yazdığınız her şey sizin için özeldir. Bir terapisti kabul ettiğinizde, check-in'leriniz o terapiste görünür hale gelir, böylece baştan itibaren bağlama sahip olurlar. Günlük girişleri ve yansımalar, bunları tek tek paylaşmadıkça özel kalır ve bağlantıyı sonlandırmak paylaşımı durdurur.",
+      "bullet6": "<1>Etkin olmayan hesap saklama:</1> 24 ay boyunca etkin olmayan hesaplar, kalıcı olarak kaldırılmadan önce 30 günlük bir ek süreyle yumuşak olarak silinir. Danışanlara her iki adımdan önce e-posta gönderilir."
+    },
+    "section7": {
+      "title": "Veri Yerleşimi",
+      "body": "Theralink uluslararası olarak kullanılabilir. Altyapı sağlayıcımız, birincil veritabanını ve dosya depolamayı Avrupa Birliği / Birleşik Krallık'ta barındırır ve destek diğer konumlardan sağlanabilir. Bir alt işleyenin verileri bu bölgenin dışında işlediği durumlarda, Standart Sözleşme Hükümlerine güveniriz. Belirli bir dağıtım için mevcut barındırma bölgesinin yazılı olarak onaylanmasına ihtiyacınız varsa, bizimle iletişime geçin, size sağlayacağız."
+    },
+    "section8": {
+      "title": "Asla Yapmadıklarımız",
+      "bullet1": "Herhangi bir kişisel veriyi satmıyor veya kiralamıyoruz.",
+      "bullet2": "Ruh sağlığı içeriğini (yansımalar, günlükler, sohbet) yapay zeka modellerini eğitmek için kullanmıyoruz. Yapay zeka yardımcısına gönderilen konuşmalar, model sağlayıcısı tarafından eğitim amacıyla saklanmaz.",
+      "bullet3": "Kullanıcı profili oluşturan reklamverenlerle veya analitik tedarikçileriyle veri paylaşmıyoruz."
+    },
+    "section9": {
+      "title": "Haklarınız",
+      "intro": "Nerede yaşarsanız yaşayın, bizden şunları talep edebilirsiniz (bu haklar UK/AB GDPR kapsamında garanti edilir ve tüm kullanıcılara uygularız):",
+      "bullet1": "Verilerinizin bir kopyasına erişme.",
+      "bullet2": "Yanlış olan herhangi bir şeyi düzeltme.",
+      "bullet3": "Hesabınızı silme. bu, platform genelinde check-in'lerinizi, yansımalarınızı, mesajlarınızı, atamalarınızı ve denetim geçmişinizi kaldırmaya kadar yayılır.",
+      "bullet4": "İşlemeyi kısıtlama veya itiraz etme.",
+      "bullet5": "Verilerinizi başka bir hizmete taşıma.",
+      "contactLine": "<1>info@theralinkapp.me</1> ile iletişime geçin. Bir ay içinde yanıt veririz."
+    },
+    "section10": {
+      "title": "Alt İşleyenler",
+      "intro": "Bunlar, kullanıcı verisine dokunan tek üçüncü taraflardır ve yalnızca aşağıda listelenen dar amaçlar için."
+    },
+    "subprocessors": {
+      "headerProvider": "Sağlayıcı",
+      "headerPurpose": "Amaç",
+      "headerRegion": "Bölge",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Veritabanı, kimlik doğrulama, dosya depolama, edge fonksiyonları",
+      "row1Region": "AB / Birleşik Krallık",
+      "row2Name": "Resend",
+      "row2Purpose": "İşlemsel ve kimlik doğrulama e-posta teslimatı",
+      "row2Region": "AB / ABD (SCC'ler mevcut)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Terapist abonelik faturalandırması (danışan verisi yok)",
+      "row3Region": "AB / ABD (SCC'ler mevcut)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Yapay zeka yardımcısı yanıtları. Kullanıcı verileri üzerinde eğitim yapılmaz.",
+      "row4Region": "AB / ABD (SCC'ler mevcut)"
+    },
+    "section11": {
+      "title": "Bir Şeyler Yanlış Giderse",
+      "body": "Belgelenmiş bir olay müdahale sürecini izleriz. Kullanıcıları etkileyen bir kişisel veri ihlali durumunda, gerektiğinde 72 saat içinde ilgili denetleyici otoriteyi (Birleşik Krallık kaydımız için UK ICO ve geçerli olabilecek diğer düzenleyiciler) bilgilendirecek ve etkilenen kullanıcıları doğrudan bilgilendireceğiz.",
+      "linksLine": "Tam <1>olay müdahale politikasını</1> okuyun. Bir güvenlik açığı bildirmek için <2>sorumlu ifşa sayfamıza</2> bakın."
+    },
+    "section12": {
+      "title": "Uyumluluk ve Belgeler",
+      "linkPrivacyPolicy": "Gizlilik Politikası",
+      "linkDpa": "Veri İşleme Sözleşmesi",
+      "linkDpia": "Veri Koruma Etki Değerlendirmesi (DPIA)",
+      "linkSafeguarding": "Koruma Politikası",
+      "linkAcceptableUse": "Kabul Edilebilir Kullanım Politikası",
+      "linkTerms": "Kullanım Şartları",
+      "icoLine": "UK ICO veri sorumlusu kaydı: <1>{{number}}</1>",
+      "contactLabel": "Veri Koruma iletişimi:"
+    },
+    "section13": {
+      "title": "Dürüst Sınırlamalar",
+      "body": "Şu anda SOC 2 veya ISO 27001 sertifikasyonuna sahip değiliz ve henüz bağımsız bir sızma testi görevlendirmedik. Yönetilen altyapı sağlayıcımızın uyumluluk duruşuna ve bu sayfada açıklanan güvenlik kontrollerine güveniyoruz. Büyüdükçe, bu harici onayları ekleyecek ve burada yayınlayacağız."
+    },
+    "section14": {
+      "title": "Yardıma mı ihtiyacınız var?",
+      "body": "Gizlilik veya güvenlik hakkında sorularınız mı var? Bize <1>info@theralinkapp.me</1> adresinden ulaşın. Ayrıca <2>Güvenlik SSS</2>'yi okuyabilirsiniz."
+    }
+  }
+}

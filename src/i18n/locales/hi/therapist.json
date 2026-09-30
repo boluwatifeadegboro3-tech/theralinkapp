@@ -77,7 +77,10 @@
     "engagementTitle": "संलग्नता स्कोर",
     "engagementHigh": "उच्च",
     "engagementMedium": "मध्यम",
-    "engagementLow": "कम"
+    "engagementLow": "कम",
+    "clientFallback": "क्लाइंट",
+    "external": "बाहरी",
+    "assignExercise": "अभ्यास असाइन करें"
   },
   "clientDetail": {
     "openWorkspace": "कार्यस्थान",
@@ -215,7 +218,32 @@
     "clientsSelected": "{{count}} क्लाइंट चयनित",
     "assignToCount": "{{count}} क्लाइंट्स को असाइन करें",
     "bulkAssignSuccess": "असाइनमेंट {{count}} क्लाइंट्स को भेजा गया",
-    "bulkAssignError": "कुछ असाइनमेंट भेजने में विफल रहा"
+    "bulkAssignError": "कुछ असाइनमेंट भेजने में विफल रहा",
+    "assignShort": "असाइन करें",
+    "createDescription": "एक या अधिक क्लाइंट्स को गृहकार्य असाइन करें। उन्हें यह उनके डैशबोर्ड पर दिखाई देगा।",
+    "deselectAll": "सभी अचयनित करें",
+    "noActiveClients": "कोई सक्रिय क्लाइंट नहीं है।",
+    "clientFallback": "क्लाइंट",
+    "assignmentType": "असाइनमेंट प्रकार",
+    "selectTypePlaceholder": "प्रकार चुनें",
+    "typeTrack": "ट्रैक",
+    "typeModule": "मॉड्यूल",
+    "typeSkillPractice": "स्किल प्रैक्टिस",
+    "typeJournalPrompt": "जर्नल प्रॉम्प्ट",
+    "typeCustom": "कस्टम",
+    "selectTrack": "ट्रैक चुनें",
+    "chooseTrackPlaceholder": "एक ट्रैक चुनें",
+    "completeTrackPrefix": "पूरा करें: {{name}}",
+    "selectSkill": "स्किल चुनें",
+    "chooseSkillPlaceholder": "एक स्किल चुनें",
+    "practiceSkillPrefix": "अभ्यास करें: {{name}}",
+    "titleLabel": "शीर्षक",
+    "titlePlaceholder": "असाइनमेंट शीर्षक",
+    "instructionsLabel": "निर्देश (वैकल्पिक)",
+    "instructionsPlaceholder": "अपने क्लाइंट के लिए कोई विशेष निर्देश जोड़ें...",
+    "dueDateOptional": "नियत तारीख (वैकल्पिक)",
+    "cancel": "रद्द करें",
+    "creating": "बनाया जा रहा है…"
   },
   "sessionNotes": {
     "title": "सेशन नोट्स",
@@ -268,7 +296,11 @@
       "mindfulness": "माइंडफुलनेस",
       "sleepIssues": "नींद की समस्याएँ",
       "workStress": "कार्य तनाव"
-    }
+    },
+    "aiSharingDeclinedFallback": "इस क्लाइंट ने अपने थेरेपिस्ट के साथ AI शेयरिंग बंद कर दी है।",
+    "soapDraftReady": "SOAP ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
+    "aiDraftReady": "AI ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
+    "draftFailedFallback": "ड्राफ्ट बनाने में विफल"
   },
   "sessionPrep": {
     "title": "AI सेशन की तैयारी",
@@ -291,7 +323,22 @@
     "generatedAgo": "{{time}} पहले उत्पन्न किया गया",
     "noClientSelected": "सेशन की तैयारी उत्पन्न करने के लिए ऊपर एक क्लाइंट चुनें।",
     "cachedLabel": "कैश्ड. {{time}} पहले उत्पन्न किया गया",
-    "loadedFromCache": "कैश से लोड किया गया"
+    "loadedFromCache": "कैश से लोड किया गया",
+    "snapshotLabel": "सेशन स्नैपशॉट। पिछले 7 दिन",
+    "clientFallback": "क्लाइंट",
+    "externalSuffix": " (बाहरी)",
+    "couldNotSaveTitle": "सहेजा नहीं जा सका",
+    "couldNotSaveDescription": "कृपया पुनः प्रयास करें।",
+    "sections": {
+      "quickOverview": "त्वरित अवलोकन",
+      "keyPatterns": "मुख्य पैटर्न",
+      "keyTriggersStressors": "मुख्य ट्रिगर और तनाव कारक",
+      "suggestedSessionTopics": "सुझाए गए सेशन विषय",
+      "progressStrengths": "प्रगति और ताकतें",
+      "areasOfConcern": "चिंता के क्षेत्र",
+      "notes": "नोट्स",
+      "generalSummary": "सामान्य सारांश"
+    }
   },
   "insights": {
     "title": "क्लाइंट अंतर्दृष्टि",
@@ -371,7 +418,12 @@
       "past": "पिछले सेशन",
       "markComplete": "पूर्ण करें",
       "completeAndNotes": "पूर्ण करें और नोट्स जोड़ें"
-    }
+    },
+    "sessionPrep": "सेशन की तैयारी",
+    "videoCall": "वीडियो कॉल",
+    "joinVideoRoom": "वीडियो रूम में शामिल हों",
+    "availableTenMinBefore": "निर्धारित सेशन से 10 मिनट पहले उपलब्ध",
+    "showMoreOptionsAriaLabel": "वर्कस्पेस के और विकल्प दिखाएं"
   },
   "availability": {
     "title": "साप्ताहिक उपलब्धता",
@@ -407,7 +459,12 @@
       "confirmed": "पुष्टि की गई",
       "declined": "अस्वीकृत",
       "pending": "लंबित"
-    }
+    },
+    "invalidTimeTitle": "अमान्य समय",
+    "invalidTimeDescription": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।",
+    "error": "त्रुटि",
+    "couldNotSaveSlot": "स्लॉट सहेजा नहीं जा सका।",
+    "clientFallback": "क्लाइंट"
   },
   "moderation": {
     "loading": "मॉडरेशन असाइनमेंट लोड किए जा रहे हैं…",
@@ -458,7 +515,11 @@
     "low": "कम",
     "checkIns": "चेक-इन",
     "modulesCompleted": "मॉड्यूल पूर्ण हुए",
-    "lastLogin": "अंतिम लॉगिन"
+    "lastLogin": "अंतिम लॉगिन",
+    "scoreTitle": "सहभागिता स्कोर",
+    "assignments": "असाइनमेंट",
+    "modules": "मॉड्यूल",
+    "activity": "गतिविधि"
   },
   "subscription": {
     "title": "सदस्यता",
@@ -539,7 +600,43 @@
     "saveSuccessDesc": "आपके क्लाइंट अपडेट की गई अपेक्षाएं देखेंगे।",
     "saveSuccessTitle": "सीमाएं अपडेट की गईं",
     "saving": "सहेजा जा रहा है…",
-    "validationError": "कृपया एक सत्रों के बीच का मॉडल और एक समीक्षा अवधि दोनों चुनें।"
+    "validationError": "कृपया एक सत्रों के बीच का मॉडल और एक समीक्षा अवधि दोनों चुनें।",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "केवल सत्रों से पहले चिंतन उपकरण",
+        "description": "क्लाइंट अपने चिंतन के लिए Theralink का उपयोग करते हैं। मैं केवल वही देखता/देखती हूं जो हमारे सत्रों में सामने आता है।"
+      },
+      "reviewsSummaries": {
+        "label": "मैं अपॉइंटमेंट से पहले सारांश देखता/देखती हूं",
+        "description": "मैं हर अपॉइंटमेंट से पहले सत्र का सारांश पढ़ता/पढ़ती हूं। मैं व्यक्तिगत एंट्रीज़ नहीं पढ़ता/पढ़ती।"
+      },
+      "occasional": {
+        "label": "मैं कभी-कभी सत्रों के बीच एंट्रीज़ देखता/देखती हूं",
+        "description": "मैं सत्रों के बीच साझा की गई एंट्रीज़ देख सकता/सकती हूं, लेकिन वास्तविक समय में नहीं।"
+      },
+      "perClient": {
+        "label": "मैं हर क्लाइंट के लिए अलग से तय करूंगा/करूंगी",
+        "description": "मैं अपने काम के आधार पर हर क्लाइंट के साथ अलग व्यवस्था तय करता/करती हूं।"
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "केवल अपॉइंटमेंट से पहले",
+        "clientCopy": "आपका थेरेपिस्ट आपकी निर्धारित अपॉइंटमेंट से पहले Theralink देखता है।"
+      },
+      "weekly": {
+        "label": "साप्ताहिक",
+        "clientCopy": "आपका थेरेपिस्ट लगभग सप्ताह में एक बार Theralink देखता है।"
+      },
+      "onDemand": {
+        "label": "केवल जब मैं चुनूं",
+        "clientCopy": "आपका थेरेपिस्ट अपने विवेक से Theralink देखता है, किसी तय समय पर नहीं।"
+      },
+      "never": {
+        "label": "कभी नहीं (क्लाइंट इसे स्वतंत्र रूप से उपयोग करते हैं)",
+        "clientCopy": "आपका थेरेपिस्ट आपकी Theralink एंट्रीज़ नहीं देखता। यह स्थान आपके अपने चिंतन के लिए है।"
+      }
+    }
   },
   "caseloadHealth": {
     "active": "सक्रिय",
@@ -2461,5 +2558,77 @@
       "title": "Theralink में आपका स्वागत है। थेरेपिस्ट"
     },
     "openConsole": "मेरा कंसोल खोलें"
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} ब्रिटिश पाउंड",
+    "USD": "USD, {{symbol}} यूएस डॉलर",
+    "EUR": "EUR, {{symbol}} यूरो",
+    "CAD": "CAD, {{symbol}} कैनेडियन डॉलर",
+    "AUD": "AUD, {{symbol}} ऑस्ट्रेलियन डॉलर",
+    "CHF": "CHF, {{symbol}} स्विस फ्रैंक",
+    "SEK": "SEK, {{symbol}} स्वीडिश क्रोना",
+    "NOK": "NOK, {{symbol}} नॉर्वेजियन क्रोन",
+    "DKK": "DKK, {{symbol}} डेनिश क्रोन"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "प्रमाणीकरण आवश्यक",
+    "authRequiredDescription": "सदस्यता लेने के लिए कृपया साइन इन करें।",
+    "planUpdatedTitle": "प्लान अपडेट किया गया",
+    "planUpdatedDescription": "आपकी सदस्यता बदल दी गई है।",
+    "checkoutErrorTitle": "चेकआउट त्रुटि",
+    "checkoutFailedDefault": "चेकआउट बनाने में विफल",
+    "portalErrorTitle": "पोर्टल त्रुटि",
+    "portalFailedDefault": "पोर्टल खोलने में विफल"
+  },
+  "common": {
+    "error": "त्रुटि",
+    "couldNotMarkReviewed": "समीक्षित के रूप में चिह्नित नहीं किया जा सका।",
+    "couldNotSaveWorkspace": "कार्यक्षेत्र सहेजने में विफल।"
+  },
+  "scheduleVideoModal": {
+    "title": "वीडियो सेशन शेड्यूल करें",
+    "cancel": "रद्द करें",
+    "scheduleWithPrefix": "इनके साथ वीडियो सेशन शेड्यूल करें",
+    "secureLinkNotice": "एक सुरक्षित वीडियो लिंक बनाया जाएगा। दोनों पक्ष अपने ब्राउज़र से Jitsi Meet के माध्यम से जुड़ेंगे, किसी ऐप की आवश्यकता नहीं है।",
+    "dateLabel": "तारीख",
+    "selectDate": "तारीख चुनें",
+    "hourLabel": "घंटा",
+    "minLabel": "मिनट",
+    "durationLabel": "अवधि",
+    "duration30": "30 मिनट",
+    "duration45": "45 मिनट",
+    "duration60": "60 मिनट",
+    "duration90": "90 मिनट",
+    "notesLabel": "नोट्स (वैकल्पिक)",
+    "notesPlaceholder": "सेशन के लिए कोई नोट्स जोड़ें...",
+    "scheduleSessionBtn": "सेशन शेड्यूल करें",
+    "toastSelectDateTitle": "एक तारीख चुनें",
+    "toastSelectDateDescription": "कृपया सेशन के लिए एक तारीख चुनें",
+    "toastInvalidTimeTitle": "अमान्य समय",
+    "toastInvalidTimeDescription": "कृपया भविष्य की तारीख और समय चुनें",
+    "toastScheduleFailedDescription": "वीडियो सेशन शेड्यूल करने में विफल"
+  },
+  "taskManager": {
+    "title": "कार्य",
+    "subtitle": "अपने प्रैक्टिस के लिए फ़ॉलो-अप और टू-डू ट्रैक करें।",
+    "addPlaceholder": "कार्य जोड़ें...",
+    "add": "जोड़ें",
+    "suggested": "सुझाए गए",
+    "suggestionRiskFlag": "{{name}} की जाँच करें। जोखिम फ़्लैग",
+    "suggestionMoodDeclining": "{{name}} की समीक्षा करें। मूड गिर रहा है",
+    "suggestionReply": "{{name}} को जवाब दें",
+    "completedCount": "पूर्ण ({{count}})",
+    "empty": "अभी तक कोई कार्य नहीं है। ऊपर एक जोड़ें या किसी सुझाव पर क्लिक करें।"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} आमंत्रण प्रतिक्रिया की प्रतीक्षा में है",
+    "pendingInvitationsCount_other": "{{count}} आमंत्रण प्रतिक्रिया की प्रतीक्षा में हैं",
+    "emptyTitle": "आपका क्लाइंट वर्कस्पेस",
+    "emptyBody": "आप बिना जुड़े हुए क्लाइंट्स के भी अपनी प्रैक्टिस को व्यवस्थित करने के लिए Theralink का उपयोग कर सकते हैं। नोट्स, कार्य और उपलब्धता सभी अलग से भी काम करते हैं। तैयार होने पर क्लाइंट्स को आमंत्रित करें।",
+    "headerTitle": "क्लाइंट्स",
+    "inviteButton": "क्लाइंट को आमंत्रित करें",
+    "needsAttentionTitle": "ध्यान देने की ज़रूरत है",
+    "needsAttentionCount_one": "{{count}} क्लाइंट जिसकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है",
+    "needsAttentionCount_other": "{{count}} क्लाइंट्स जिनकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है"
   }
 }

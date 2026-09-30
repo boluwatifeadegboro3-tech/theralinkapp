@@ -437,5 +437,22 @@
     },
     "questionsPrefix": "对隐私或安全有疑问？请发邮件至",
     "disclaimer": "本页面由 Theralink 团队维护，用于解答关于本平台的常见安全与隐私问题。它描述的是我们自身的实践，并非独立认证或审计结果。"
+  },
+  "editorialHero": {
+    "sectionHeading": "是什么带你来到 Theralink？",
+    "audienceAriaLabel": "选择身份，点击标签切换",
+    "audienceTherapist": "我是治疗师",
+    "audienceClient": "我想改善我的身心健康",
+    "headlineClient": "了解你的<1>身心健康</1>。",
+    "headlineTherapist": "<1>支持</1>你的来访者。<2>简化</2>你的工作。<3>拓展</3>你的影响力。",
+    "sublineClient": "追踪你的情绪状态，了解影响身心健康的因素，并采取切实的行动，让自己感觉更好。",
+    "sublineTherapist": "在疗程之间与来访者保持联系，减少行政事务，让新来访者更容易找到你。",
+    "ctaTherapist": "创建治疗师账户 →",
+    "ctaClient": "开始我的身心健康之旅 →",
+    "findProfessionalSupport": "寻找专业支持",
+    "signInToAccount": "登录你的账户",
+    "trustPrivate": "私密且安全",
+    "trustFree": "免费，无需信用卡",
+    "trustAvailable": "全球可用"
   }
 }

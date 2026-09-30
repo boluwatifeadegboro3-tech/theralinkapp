@@ -94,5 +94,11 @@
     },
     "noMatch": "Aucune compétence ne correspond pour l'instant.",
     "clearSearch": "Effacer la recherche"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Pratique enregistrée !",
+    "practiceLoggedDescription": "Continue comme ça.",
+    "logErrorTitle": "Erreur",
+    "logErrorDescription": "Impossible d'enregistrer la pratique. Réessayez."
   }
 }

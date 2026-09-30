@@ -73,7 +73,7 @@ export function HabitTracker() {
     setHabits(updated);
     setNewHabit('');
     saveData(updated, entries);
-    toast({ title: 'Habit added', description: habit.name });
+    toast({ title: t('habitTracker.habitAdded'), description: habit.name });
   }
 
   function removeHabit(id: string) {

@@ -91,7 +91,11 @@
     "assignmentCompleted": "تم إكمال الواجب!",
     "couldNotCompleteAssignment": "تعذّر إكمال الواجب.",
     "couldNotSubmitRequest": "تعذّر إرسال الطلب.",
-    "genericError": "خطأ"
+    "genericError": "خطأ",
+    "messageTherapist": "راسل معالجك",
+    "acceptFailedDescription": "فشل قبول الدعوة.",
+    "declineFailedDescription": "فشل رفض الدعوة.",
+    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج"
   },
   "actions": {
     "save": "حفظ",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "حدث خطأ ما",
     "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك.",
-    "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء."
+    "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء.",
+    "completionNotSaved": "لم يتم حفظ ذلك في سجل رفاهيتك — لا يزال تقدمك في هذا الإجراء مسجلاً.",
+    "feedbackNotSaved": "لم يتم حفظ هذا التعليق — يرجى المحاولة مرة أخرى."
   },
   "time": {
     "today": "اليوم",
@@ -154,7 +160,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "إغلاق الإشعار"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "{{count}} تسجيلات بانتظار المزامنة",
       "syncNow": "مزامنة الآن"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "تقليل الأعراض الجسدية للتوتر",
+      "calm_body": "تهدئة جسدي",
+      "make_sense": "فهم أفكاري",
+      "be_heard": "الرغبة في أن يُسمع صوتي",
+      "overwhelmed": "الشعور بالإرهاق",
+      "relationships": "ضغط العلاقات",
+      "self_worth": "قيمة الذات",
+      "work": "ضغط العمل",
+      "sleep": "صعوبات النوم",
+      "anxious": "القلق",
+      "anger": "الغضب",
+      "grief": "الحزن والفقدان",
+      "hopeful": "متفائل",
+      "grateful": "ممتن",
+      "lonely": "وحيد",
+      "numb": "خدر / انفصال",
+      "evening_ritual": "طقس مسائي",
+      "head": "الرأس",
+      "throat_chest": "الحلق / الصدر",
+      "stomach": "المعدة",
+      "shoulders": "الكتفان / أعلى الظهر",
+      "hands": "اليدان",
+      "legs": "الساقان / القدمان"
+    }
+  },
+  "pagination": {
+    "previous": "السابق",
+    "next": "التالي",
+    "morePages": "المزيد من الصفحات"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "لست بخير الآن؟",
+    "therapistConsoleAriaLabel": "لوحة تحكم المعالج",
+    "adminConsoleAriaLabel": "لوحة تحكم المسؤول",
+    "openMenuAriaLabel": "فتح القائمة",
+    "settings": "الإعدادات",
+    "signOut": "تسجيل الخروج"
+  },
+  "installPrompt": {
+    "inlineTitle": "ثبّت التطبيق على هاتفك",
+    "iosInstructions": "اضغط على <1>مشاركة</1> ثم اختر <2>\"إضافة إلى الشاشة الرئيسية\"</2> للوصول السريع، حتى بدون اتصال بالإنترنت.",
+    "androidInstruction": "ثبّت التطبيق على جهازك للوصول السريع. يعمل أيضًا بدون اتصال بالإنترنت.",
+    "floatingTitle": "أضف Theralink إلى هاتفك",
+    "floatingDescription": "ثبّت التطبيق على شاشتك الرئيسية للوصول السريع. يعمل أيضًا بدون اتصال بالإنترنت.",
+    "install": "تثبيت",
+    "notNow": "ليس الآن"
   }
 }

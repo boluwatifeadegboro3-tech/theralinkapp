@@ -498,7 +498,15 @@
     "okayStartThere": "Va bene, inizierò da lì",
     "somethingElseWrite": "Qualcos'altro invece. scrivine",
     "backToList": "Torna alla lista",
-    "parkedBody": "Non devi riprendere niente di tutto questo stasera."
+    "parkedBody": "Non devi riprendere niente di tutto questo stasera.",
+    "pageMeta": {
+      "title": "Metti giù qualcosa. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Dedica cinque minuti alla prima piccola parte di \"{{pick}}\". Nient'altro per oggi.",
+      "stepDefault": "Bevi un bicchiere d'acqua, poi fai l'unica cosa già davanti a te.",
+      "why": "Iniziare in piccolo è sufficiente per ora."
+    }
   },
   "spiralling": {
     "heading": "Rallentiamolo insieme",

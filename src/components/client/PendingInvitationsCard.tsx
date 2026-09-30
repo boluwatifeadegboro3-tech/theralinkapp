@@ -112,14 +112,14 @@ export function PendingInvitationsCard() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-foreground truncate">{name}</p>
                 <p className="text-xs text-muted-foreground truncate">
-                  {r.therapist?.public_modality || 'Invited you to connect'}
+                  {r.therapist?.public_modality || t('pendingInvitationsCard.invitedYouToConnect')}
                 </p>
                 <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                   <Clock className="h-3 w-3" />
-                  Expires {formatDistanceToNow(new Date(r.expires_at), { addSuffix: true })}
+                  {t('pendingInvitationsCard.expires', { time: formatDistanceToNow(new Date(r.expires_at), { addSuffix: true }) })}
                 </p>
               </div>
-              <Button size="sm" variant="ghost" className="shrink-0">Review</Button>
+              <Button size="sm" variant="ghost" className="shrink-0">{t('pendingInvitationsCard.review')}</Button>
             </button>
           );
         })}

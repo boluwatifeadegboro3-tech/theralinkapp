@@ -13,7 +13,7 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
+import { flattenItemIds, focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 
 interface Reflection {
   id: string;
@@ -91,16 +91,10 @@ export default function Memory() {
     }
   };
 
-  const labelByKey = useMemo(() => {
-    const m: Record<string, string> = {};
-    LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => { m[i.id] = i.label; }));
-    return m;
-  }, []);
-
   const experienceLabels = useMemo(() => {
     const ids = flattenItemIds((profile as any)?.life_experiences);
-    return ids.map((k) => labelByKey[k]).filter(Boolean);
-  }, [profile, labelByKey]);
+    return ids.filter(isKnownExperienceId).map((id) => focusAreaLabel(t, id));
+  }, [profile, t]);
 
   const topThemes = useMemo(() => {
     const counts: Record<string, number> = {};

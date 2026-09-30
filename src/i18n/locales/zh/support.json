@@ -12,14 +12,29 @@
     "conversations": "对话",
     "noConversations": "暂无对话",
     "startChat": "开始对话",
-    "welcomeTitle": "我今天能帮您什么？"
+    "welcomeTitle": "我今天能帮您什么？",
+    "defaultGreeting": "嘿，您在想什么呢？"
   },
   "messages": {
     "welcome": "嘿！我是Thera，我在这里为您服务。您今天感觉如何？",
     "error": "抱歉，出现了一些问题。请再试一次。",
     "limit": "您已达到每日消息限制。",
     "limitReached": "已达到每日上限",
-    "upgradePrompt": "升级到高级版，即可与我进行无限对话。"
+    "upgradePrompt": "升级到高级版，即可与我进行无限对话。",
+    "loadError": "加载对话失败",
+    "tryAgain": "请重试",
+    "signInRequired": "请登录以与Thera聊天",
+    "signInRequiredDesc": "你的对话仅对你的账户私密可见。",
+    "rateLimited": "请求过多，请稍等片刻后重试。",
+    "paymentRequired": "服务暂时不可用，请稍后重试。",
+    "serviceUnavailable": "Thera暂时不可用，请稍后再试。",
+    "connectionFailed": "连接失败",
+    "emptyResponse": "Thera正在思考，请重新发送试试。",
+    "timeoutTitle": "Thera正在思考",
+    "timeoutDesc": "尚未收到回复，请重试。",
+    "retryHint": "该消息未能发送，请重试。",
+    "connectionIssue": "连接出现问题",
+    "deleteError": "删除对话失败"
   },
   "suggestions": {
     "title": "建议的主题",
@@ -76,7 +91,24 @@
     "sourceLine": "来源：{{source}} · 最近核实于 {{lastVerified}} · 下次审核 {{nextReview}}",
     "verifiedElsewhere": "{{country}} 的已核实求助热线列在我们的合作机构名录中。",
     "contactLocalEmergency": "如果您可能处于即时危险中，请联系当地紧急电话，或打开下方的名录查看 {{country}} 的求助热线。",
-    "openDirectory": "打开 {{name}}（将离开 Theralink）"
+    "openDirectory": "打开 {{name}}（将离开 Theralink）",
+    "directoryDescription": "覆盖130多个国家的免费认证求助热线名录。",
+    "emergencyLabel": "紧急服务",
+    "hours24_7": "全天24小时",
+    "lines": {
+      "lifeline988": {
+        "description": "为身处困境的人提供免费、保密的支持。"
+      },
+      "samaritans": {
+        "description": "无论你正在经历什么，都有人愿意倾听。"
+      },
+      "shout": {
+        "description": "如果大声说出来让你觉得太难，可以通过短信获得支持。"
+      },
+      "nhs111": {
+        "description": "针对非致命但紧急的医疗和心理健康问题的帮助。"
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "需要紧急帮助？",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "联系 Theralink 团队"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "我注意到你更新了正在承受的事情。多告诉我一些最近发生了什么。",
+      "chips": [
+        "我该从哪里说起？",
+        "有些事情变了",
+        "陪我坐一会儿"
+      ]
+    },
+    "todaysFocus": {
+      "content": "你打开了今天的重点。现在什么对你来说最重要？",
+      "chips": [
+        "聊聊这个",
+        "我感觉卡住了",
+        "帮我开始"
+      ]
+    },
+    "rightNow": {
+      "content": "你是从“此刻”过来的。此刻你的身体或内心正在发生什么？",
+      "chips": [
+        "我需要冷静下来",
+        "我感觉不堪重负",
+        "我们慢慢来"
+      ]
+    },
+    "laterToday": {
+      "content": "你打开了“稍后”。你希望这一天剩下的时间是什么感觉？",
+      "chips": [
+        "我需要一个计划",
+        "我对接下来感到焦虑",
+        "帮我把节奏放慢"
+      ]
+    },
+    "tonight": {
+      "content": "你打开了今晚的步骤。今天什么感觉最沉重？",
+      "chips": [
+        "帮我放松下来",
+        "我睡不着",
+        "陪我反思一下"
+      ]
+    },
+    "reflection": {
+      "content": "你正准备进行反思。什么会更有帮助，梳理一下，还是单纯被倾听？",
+      "chips": [
+        "只是听我说",
+        "帮我梳理一下",
+        "帮我说出我的感受"
+      ]
+    },
+    "journalPrompt": {
+      "content": "你是从日记提示过来的。想在写之前先聊聊心里浮现的想法吗？",
+      "chips": [
+        "聊聊这个",
+        "帮我找到合适的话",
+        "跳过，直接写"
+      ]
+    },
+    "notification": {
+      "content": "你是从一条通知过来的。是什么让你点进来的？",
+      "chips": [
+        "一种感觉",
+        "发生了一些事",
+        "只是看看"
+      ]
+    },
+    "moodInsight": {
+      "content": "你是从一条情绪洞察过来的。自上次打卡以来有什么变化吗？",
+      "chips": [
+        "有，变化很大",
+        "有一点",
+        "没什么变化"
+      ]
+    },
+    "moment": {
+      "content": "你刚从\"{{label}}\"过来。你想继续停留在这种感觉里，还是想深入看看背后是什么？",
+      "chips": [
+        "先停留在这里",
+        "背后是什么？",
+        "帮我稳定下来"
+      ]
+    },
+    "focusComplete": {
+      "content": "你完成了今天的计划。现在完成了，你真实的感受是什么？",
+      "chips": [
+        "轻松一些",
+        "还是很沉重",
+        "介于两者之间"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "我就在这里。我已经知道你分享过的关于{{topic}}的事，所以不用再解释一遍。想说多少就说多少——我在听。",
+    "noTopic": "我就在这里。我已经知道你分享过的事，所以不用再解释一遍。想说多少就说多少——我在听。",
+    "chips": [
+      "这背后还有更多",
+      "我只是需要倾诉一下",
+      "陪我坐一会儿"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "语音输入错误",
+    "voiceErrors": {
+      "notAllowed": "麦克风访问被拒绝。请在浏览器设置中启用。",
+      "noSpeech": "未检测到语音。请重试。",
+      "audioCapture": "未找到麦克风。请检查你的设备。",
+      "network": "网络错误。请检查你的连接。",
+      "default": "语音输入失败。请重试。"
+    },
+    "transcribing": "转录中...",
+    "listeningSpeakNow": "正在聆听……现在说话",
+    "aiDisclaimer": "Theralink 可能会出错，不能替代专业护理。"
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "仅您私享",
+    "history": {
+      "subtitle": "一直都在，陪伴着您。"
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "说出来吧，我在听。",
+      "adjustTone": "调整语气和称呼方式"
+    },
+    "crisisDialog": {
+      "title": "您的安全最重要",
+      "description": "听起来您可能正在经历一些严重的事情。Thera 并不具备危机干预的能力，请立即寻求专业帮助。",
+      "resourcesLabel": "危机资源：",
+      "samaritans": "🇬🇧 撒玛利亚会：116 123（免费，24/7）",
+      "shout": "📱 Shout：发送 HELLO 至 85258",
+      "international": "🌍 国际：访问 /get-help",
+      "viewAllResources": "查看所有危机资源",
+      "continueAnyway": "仍然继续与 Thera 聊天"
+    },
+    "startNewChatAriaLabel": "开始新对话",
+    "openHistoryAriaLabel": "打开对话历史"
   }
 }

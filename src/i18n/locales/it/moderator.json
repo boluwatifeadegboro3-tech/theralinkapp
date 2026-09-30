@@ -27,7 +27,16 @@
     "escalate": "Segnala all'Amministratore",
     "user": "Utente",
     "reason": "Motivo",
-    "createdAt": "Flagged At"
+    "createdAt": "Flagged At",
+    "cardLabel": "Flag di Rischio",
+    "active": "Attivo",
+    "userMeta": "Utente: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Risolvi Flag di Rischio",
+    "resolveDialogDescription": "Aggiungi note su come è stato risolto questo flag.",
+    "notesPlaceholder": "Note di risoluzione (opzionale)...",
+    "cancel": "Annulla",
+    "resolving": "Risoluzione in corso...",
+    "markResolved": "Segna come Risolto"
   },
   "circles": {
     "title": "Cerchi Assegnati",

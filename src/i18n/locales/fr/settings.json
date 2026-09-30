@@ -14,7 +14,9 @@
       "modules": "Modules",
       "circles": "Cercles"
     },
-    "description": "Manage your account and preferences."
+    "description": "Manage your account and preferences.",
+    "nicknameLabel": "Surnom (facultatif)",
+    "unknownDate": "Inconnu"
   },
   "goals": {
     "title": "Paramètres des Objectifs",
@@ -23,7 +25,12 @@
   "location": {
     "title": "Localisation et Fuseau Horaire",
     "country": "Pays",
-    "timezone": "Fuseau horaire"
+    "timezone": "Fuseau horaire",
+    "cardTitle": "Localisation",
+    "cardDescription": "Utilisé pour afficher les ressources de crise pertinentes et les horaires de séance.",
+    "countryPlaceholder": "Sélectionne ton pays",
+    "timezonePlaceholder": "Sélectionne ton fuseau horaire",
+    "timezoneHint": "Les horaires des cercles seront affichés dans ton fuseau horaire."
   },
   "notifications": {
     "title": "Notifications",
@@ -127,7 +134,8 @@
         "label": "Je suis d'accord avec la franchise si nécessaire",
         "hint": "Thera peut être direct, voire brut, pour nommer un schéma quand cela aide plus que le réconfort. Jamais lors d'une conversation liée à la sécurité."
       }
-    }
+    },
+    "saveFailedTitle": "Échec de l'enregistrement"
   },
   "profilePage": {
     "title": "Profil",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "Impossible de désactiver",
       "disabledTitle": "Vérification en deux étapes désactivée"
     }
+  },
+  "securitySettings": {
+    "title": "Sécurité",
+    "description": "Gère les paramètres de sécurité de ton compte.",
+    "otherDevices": "Autres appareils",
+    "otherDevicesDescription": "Déconnecte-toi de toutes les sessions sauf celle-ci",
+    "signingOut": "Déconnexion…",
+    "signOutOthers": "Déconnecter les autres",
+    "password": "Mot de passe",
+    "passwordDescription": "Change le mot de passe de ton compte",
+    "change": "Modifier",
+    "changePasswordTitle": "Changer le mot de passe",
+    "changePasswordDescription": "Saisis un nouveau mot de passe pour ton compte.",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Saisis le nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "confirmPasswordPlaceholder": "Confirme le nouveau mot de passe",
+    "cancel": "Annuler",
+    "updating": "Mise à jour...",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "error": "Erreur",
+    "toastSignedOutOthersTitle": "Autres appareils déconnectés",
+    "toastSignedOutOthersDescription": "Toutes les autres sessions ont été terminées. Cet appareil reste connecté.",
+    "toastSignOutFailedDescription": "Impossible de déconnecter les autres appareils. Réessaie.",
+    "toastPasswordTooShortTitle": "Mot de passe trop court",
+    "toastPasswordTooShortDescription": "Le mot de passe doit contenir au moins 6 caractères.",
+    "toastPasswordsDontMatchTitle": "Les mots de passe ne correspondent pas",
+    "toastPasswordsDontMatchDescription": "Assure-toi que les deux mots de passe correspondent.",
+    "toastPasswordUpdatedTitle": "Mot de passe mis à jour",
+    "toastPasswordUpdatedDescription": "Ton mot de passe a été changé avec succès.",
+    "toastUpdateFailedDescription": "Impossible de mettre à jour le mot de passe. Réessaie."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Thème",
+    "themeCardDescription": "Clair, sombre, ou suivre le réglage de ton appareil.",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "voiceCardTitle": "Voix",
+    "voiceCardDescription": "Choisis une voix pour le contenu lu à voix haute.",
+    "voiceSamplePhrase": "Voici un exemple de ma voix. Je suis là pour t'accompagner dans ton parcours de bien-être.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Voix féminine chaleureuse et calme",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Voix masculine douce",
+    "loading": "Chargement...",
+    "stop": "Arrêter",
+    "preview": "Aperçu",
+    "voiceDisclaimer": "Voix IA propulsées par ElevenLabs. Utilise la voix du navigateur en cas d'indisponibilité."
   }
 }

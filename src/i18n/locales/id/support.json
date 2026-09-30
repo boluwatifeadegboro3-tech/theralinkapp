@@ -29,14 +29,29 @@
     "conversations": "Percakapan",
     "noConversations": "Belum ada percakapan",
     "startChat": "Mulai percakapan",
-    "welcomeTitle": "Ada yang bisa saya bantu hari ini?"
+    "welcomeTitle": "Ada yang bisa saya bantu hari ini?",
+    "defaultGreeting": "Hai. Apa yang sedang Anda pikirkan?"
   },
   "messages": {
     "welcome": "Hai! Saya Thera, dan saya di sini untuk Anda. Bagaimana perasaan Anda hari ini?",
     "error": "Maaf, terjadi kesalahan. Silakan coba lagi.",
     "limit": "Anda telah mencapai batas pesan harian Anda.",
     "limitReached": "Batas harian tercapai",
-    "upgradePrompt": "Tingkatkan ke Premium untuk percakapan tanpa batas dengan saya."
+    "upgradePrompt": "Tingkatkan ke Premium untuk percakapan tanpa batas dengan saya.",
+    "loadError": "Gagal memuat percakapan",
+    "tryAgain": "Silakan coba lagi",
+    "signInRequired": "Masuk untuk mengobrol dengan Thera",
+    "signInRequiredDesc": "Percakapanmu bersifat pribadi untuk akunmu.",
+    "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+    "paymentRequired": "Layanan sementara tidak tersedia. Coba lagi nanti.",
+    "serviceUnavailable": "Thera sementara tidak tersedia. Coba lagi sebentar lagi.",
+    "connectionFailed": "Gagal terhubung",
+    "emptyResponse": "Thera sedang butuh waktu sebentar. Coba kirim lagi.",
+    "timeoutTitle": "Thera sedang butuh waktu sebentar",
+    "timeoutDesc": "Belum ada respons. Silakan coba lagi.",
+    "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
+    "connectionIssue": "Masalah koneksi",
+    "deleteError": "Gagal menghapus percakapan"
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
@@ -76,7 +91,24 @@
     "sourceLine": "Sumber: {{source}} · Terakhir diverifikasi {{lastVerified}} · Tinjauan berikutnya {{nextReview}}",
     "verifiedElsewhere": "Saluran bantuan terverifikasi untuk {{country}} tercantum di direktori mitra kami.",
     "contactLocalEmergency": "Hubungi nomor darurat setempat jika Anda mungkin dalam bahaya mendesak, atau buka direktori di bawah ini untuk saluran bantuan di {{country}}.",
-    "openDirectory": "Buka {{name}} (meninggalkan Theralink)"
+    "openDirectory": "Buka {{name}} (meninggalkan Theralink)",
+    "directoryDescription": "Direktori gratis berisi saluran bantuan terverifikasi di lebih dari 130 negara.",
+    "emergencyLabel": "Layanan darurat",
+    "hours24_7": "24 jam, setiap hari",
+    "lines": {
+      "lifeline988": {
+        "description": "Dukungan gratis dan rahasia untuk orang yang sedang dalam kesulitan."
+      },
+      "samaritans": {
+        "description": "Seseorang untuk diajak bicara, apa pun yang sedang Anda alami."
+      },
+      "shout": {
+        "description": "Dukungan melalui teks jika berbicara langsung terasa terlalu berat."
+      },
+      "nhs111": {
+        "description": "Bantuan medis dan kesehatan mental mendesak yang tidak mengancam jiwa."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Butuh bantuan segera?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "hubungi tim Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Aku melihat kamu memperbarui apa yang sedang kamu bawa. Ceritakan lebih banyak tentang apa yang terjadi.",
+      "chips": [
+        "Dari mana aku mulai?",
+        "Ada sesuatu yang berubah",
+        "Tetaplah bersamaku"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Kamu membuka fokus hari ini. Apa yang paling terasa hidup bagimu di dalamnya sekarang?",
+      "chips": [
+        "Ayo bicarakan ini",
+        "Aku merasa terjebak",
+        "Bantu aku memulai"
+      ]
+    },
+    "rightNow": {
+      "content": "Kamu datang dari Saat Ini. Apa yang terjadi pada tubuh atau pikiranmu saat ini?",
+      "chips": [
+        "Aku perlu menenangkan diri",
+        "Aku merasa kewalahan",
+        "Ayo pelan-pelan"
+      ]
+    },
+    "laterToday": {
+      "content": "Kamu membuka Nanti Hari Ini. Bagaimana kamu ingin sisa hari ini terasa?",
+      "chips": [
+        "Aku butuh rencana",
+        "Aku cemas soal nanti",
+        "Bantu aku menjaga ritme"
+      ]
+    },
+    "tonight": {
+      "content": "Kamu membuka langkah malam ini. Apa yang terasa paling berat hari ini?",
+      "chips": [
+        "Bantu aku tenang",
+        "Aku tidak bisa tidur",
+        "Renungkan bersamaku"
+      ]
+    },
+    "reflection": {
+      "content": "Kamu sedang menuju refleksi. Apa yang lebih membantu, mengurai sesuatu atau sekadar didengar?",
+      "chips": [
+        "Dengarkan saja aku",
+        "Bantu aku menguraikannya",
+        "Beri nama pada apa yang kurasakan"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Kamu datang dari petunjuk jurnal. Ingin membicarakan apa yang muncul sebelum menulis?",
+      "chips": [
+        "Ayo bicarakan ini",
+        "Bantu aku menemukan kata-kata",
+        "Lewati dan langsung menulis"
+      ]
+    },
+    "notification": {
+      "content": "Kamu datang ke sini dari notifikasi. Apa yang membuatmu mengetuknya?",
+      "chips": [
+        "Sebuah perasaan",
+        "Ada sesuatu yang terjadi",
+        "Sekadar memeriksa"
+      ]
+    },
+    "moodInsight": {
+      "content": "Kamu membuka ini dari wawasan suasana hati. Adakah yang berubah sejak check-in terakhirmu?",
+      "chips": [
+        "Ya, banyak",
+        "Sedikit",
+        "Tidak juga"
+      ]
+    },
+    "moment": {
+      "content": "Kamu baru saja datang dari: \"{{label}}\". Ingin tetap berada di sana, atau melangkah ke apa yang ada di baliknya?",
+      "chips": [
+        "Tetap di sini",
+        "Apa yang ada di baliknya?",
+        "Bantu aku menenangkan diri"
+      ]
+    },
+    "focusComplete": {
+      "content": "Kamu sudah menjalani rencana hari ini. Bagaimana perasaanmu yang sebenarnya sekarang setelah selesai?",
+      "chips": [
+        "Lebih ringan",
+        "Masih berat",
+        "Di antara keduanya"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Aku ada di sini bersamamu. Aku sudah tahu apa yang kamu bagikan tentang {{topic}}, jadi tidak perlu menjelaskan lagi. Katakan sebanyak atau sesedikit yang kamu mau — aku mendengarkan.",
+    "noTopic": "Aku ada di sini bersamamu. Aku sudah tahu apa yang kamu bagikan, jadi tidak perlu menjelaskan lagi. Katakan sebanyak atau sesedikit yang kamu mau — aku mendengarkan.",
+    "chips": [
+      "Ada lebih banyak di baliknya",
+      "Aku hanya perlu meluapkan perasaan",
+      "Tetaplah bersamaku sebentar"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Kesalahan input suara",
+    "voiceErrors": {
+      "notAllowed": "Akses mikrofon ditolak. Aktifkan di pengaturan browser Anda.",
+      "noSpeech": "Tidak ada suara terdeteksi. Silakan coba lagi.",
+      "audioCapture": "Mikrofon tidak ditemukan. Periksa perangkat Anda.",
+      "network": "Kesalahan jaringan. Periksa koneksi Anda.",
+      "default": "Input suara gagal. Silakan coba lagi."
+    },
+    "transcribing": "Mentranskripsi...",
+    "listeningSpeakNow": "Mendengarkan... bicara sekarang",
+    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Pribadi untuk Anda",
+    "history": {
+      "subtitle": "Selalu di sini untuk Anda."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Ceritakan saja. Saya akan mendengarkan.",
+      "adjustTone": "Sesuaikan nada bicara dan kata ganti"
+    },
+    "crisisDialog": {
+      "title": "Keselamatan Anda adalah yang terpenting",
+      "description": "Sepertinya Anda sedang mengalami sesuatu yang serius. Thera tidak dilengkapi untuk dukungan krisis. Mohon segera hubungi bantuan profesional.",
+      "resourcesLabel": "Sumber daya krisis:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
+      "shout": "📱 Shout: Kirim SMS HELLO ke 85258",
+      "international": "🌍 Internasional: kunjungi /get-help",
+      "viewAllResources": "Lihat Semua Sumber Daya Krisis",
+      "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
+    },
+    "startNewChatAriaLabel": "Mulai obrolan baru",
+    "openHistoryAriaLabel": "Buka riwayat percakapan"
   }
 }

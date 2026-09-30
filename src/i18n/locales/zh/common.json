@@ -45,7 +45,9 @@
   "errors": {
     "generic": "出现问题",
     "networkError": "网络错误。请检查您的连接。",
-    "unauthorized": "您无权执行此操作。"
+    "unauthorized": "您无权执行此操作。",
+    "completionNotSaved": "未能保存到你的健康记录——但此操作的进度仍已记录。",
+    "feedbackNotSaved": "该反馈未能保存——请重试。"
   },
   "time": {
     "today": "今天",
@@ -90,7 +92,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "关闭通知"
   },
   "seo": {
     "landing": {
@@ -295,7 +298,11 @@
     "assignmentCompleted": "任务已完成！",
     "couldNotCompleteAssignment": "无法完成任务。",
     "couldNotSubmitRequest": "无法提交申请。",
-    "genericError": "出错了"
+    "genericError": "出错了",
+    "messageTherapist": "给你的治疗师发消息",
+    "acceptFailedDescription": "接受邀请失败。",
+    "declineFailedDescription": "拒绝邀请失败。",
+    "toggleDetailsAriaLabel": "切换治疗师详情"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",
@@ -665,5 +672,54 @@
       "pendingSync_other": "{{count}} 条签到记录等待同步",
       "syncNow": "立即同步"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "缓解身体的压力反应",
+      "calm_body": "让身体平静下来",
+      "make_sense": "理清我的想法",
+      "be_heard": "希望被倾听",
+      "overwhelmed": "感到不知所措",
+      "relationships": "人际关系压力",
+      "self_worth": "自我价值",
+      "work": "工作压力",
+      "sleep": "睡眠困扰",
+      "anxious": "焦虑",
+      "anger": "愤怒",
+      "grief": "悲伤与失去",
+      "hopeful": "充满希望",
+      "grateful": "感恩",
+      "lonely": "孤独",
+      "numb": "麻木 / 脱节",
+      "evening_ritual": "晚间仪式",
+      "head": "头部",
+      "throat_chest": "喉咙 / 胸口",
+      "stomach": "胃部",
+      "shoulders": "肩膀 / 上背部",
+      "hands": "手部",
+      "legs": "腿部 / 脚部"
+    }
+  },
+  "pagination": {
+    "previous": "上一页",
+    "next": "下一页",
+    "morePages": "更多页面"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "现在感觉不太好？",
+    "therapistConsoleAriaLabel": "治疗师控制台",
+    "adminConsoleAriaLabel": "管理员控制台",
+    "openMenuAriaLabel": "打开菜单",
+    "settings": "设置",
+    "signOut": "退出登录"
+  },
+  "installPrompt": {
+    "inlineTitle": "在手机上安装应用",
+    "iosInstructions": "点击<1>分享</1>，然后选择<2>“添加到主屏幕”</2>，即可快速访问，离线也能用。",
+    "androidInstruction": "将应用安装到设备上，快速访问，离线也能使用。",
+    "floatingTitle": "将 Theralink 添加到手机主屏幕",
+    "floatingDescription": "将应用安装到主屏幕，快速访问，离线也能使用。",
+    "install": "安装",
+    "notNow": "暂不安装"
   }
 }

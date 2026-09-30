@@ -1,0 +1,1116 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Política de Privacidad",
+    "pageDescription": "Conozca cómo Theralink recopila, utiliza y protege sus datos personales de conformidad con el RGPD del Reino Unido (UK GDPR) y la Ley de Protección de Datos de 2018.",
+    "backToHome": "Volver al Inicio",
+    "title": "Política de Privacidad",
+    "effectiveDate": "Fecha de entrada en vigor: {{date}}",
+    "lastUpdated": "Última actualización: {{date}}",
+    "introWelcome": "Bienvenido/a a Theralink (\"nosotros\", \"nuestro\", \"nos\").",
+    "introNotMedical": "Theralink es una plataforma de autorregulación y apoyo emocional. <1>No es un servicio médico ni terapéutico.</1>",
+    "introExplains": "Esta Política de Privacidad explica cómo recopilamos, utilizamos, almacenamos y protegemos sus datos personales de conformidad con el <1>RGPD del Reino Unido</1> y la <3>Ley de Protección de Datos de 2018</3>.",
+    "section1Title": "1. Quiénes Somos",
+    "section1Intro": "Theralink es operado por:",
+    "section1Email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+    "section1Location": "Ubicación: Reino Unido",
+    "section1Controller": "Somos el <1>responsable del tratamiento</1> de sus datos personales.",
+    "section2Title": "2. Qué Datos Recopilamos",
+    "section2Intro": "Podemos recopilar y procesar los siguientes datos:",
+    "section2AccountTitle": "A. Información de la Cuenta",
+    "section2AccountName": "Nombre (si se proporciona)",
+    "section2AccountEmail": "Dirección de correo electrónico",
+    "section2AccountPassword": "Contraseña (cifrada)",
+    "section2ContentTitle": "B. Contenido Generado por el Usuario",
+    "section2ContentReflections": "Reflexiones",
+    "section2ContentRatings": "Valoraciones emocionales",
+    "section2ContentJournals": "Diarios",
+    "section2ContentCheckIns": "Respuestas de los check-ins",
+    "section2UsageTitle": "C. Datos de Uso",
+    "section2UsageTimestamps": "Marcas de tiempo de las sesiones",
+    "section2UsageFeature": "Uso de funciones",
+    "section2UsageDevice": "Tipo de dispositivo/navegador",
+    "section2UsageIp": "Dirección IP (por motivos de seguridad)",
+    "section2CommunicationTitle": "D. Datos de Comunicación",
+    "section2CommunicationSupport": "Mensajes enviados al soporte",
+    "section3Title": "3. Cómo Utilizamos Sus Datos",
+    "section3Intro": "Utilizamos sus datos para:",
+    "section3Provide": "Proporcionar y mantener la plataforma Theralink",
+    "section3Enable": "Habilitar herramientas de regulación emocional",
+    "section3Improve": "Mejorar la experiencia del usuario",
+    "section3Monitor": "Supervisar el rendimiento y la seguridad",
+    "section3Respond": "Responder a solicitudes de soporte",
+    "section3Prevent": "Prevenir el uso indebido o el abuso de la plataforma",
+    "section3NoSell": "No vendemos sus datos.",
+    "section4Title": "4. Base Jurídica del Tratamiento (RGPD del Reino Unido)",
+    "section4Intro": "Procesamos sus datos en virtud de:",
+    "section4Consent": "<1>Consentimiento</1>, cuando crea una cuenta y utiliza la plataforma",
+    "section4LegitimateInterest": "<1>Interés legítimo</1>, para mejorar la funcionalidad y garantizar la seguridad",
+    "section4LegalObligation": "<1>Obligación legal</1>, cuando lo exija la ley",
+    "section4Withdraw": "Puede retirar su consentimiento en cualquier momento eliminando su cuenta.",
+    "section5Title": "5. Almacenamiento y Seguridad de los Datos",
+    "section5Intro": "Adoptamos medidas técnicas y organizativas razonables para proteger sus datos.",
+    "section5Encrypted": "Todos los datos se transmiten mediante conexiones cifradas (HTTPS).",
+    "section5Stored": "Los datos se almacenan en entornos de infraestructura gestionada y segura.",
+    "section5Restricted": "El acceso a los sistemas administrativos está restringido.",
+    "section5Safeguards": "Implementamos salvaguardas contra el acceso no autorizado.",
+    "section5NoSystem": "Aunque implementamos sólidas medidas de seguridad, ningún sistema es 100% seguro.",
+    "section6Title": "6. Conservación de Datos",
+    "section6Intro": "Conservamos sus datos:",
+    "section6Active": "Mientras su cuenta permanezca activa",
+    "section6Deletion": "Hasta que solicite su eliminación",
+    "section6Legal": "O según lo exijan las obligaciones legales",
+    "section6Inactive": "Las cuentas inactivas pueden eliminarse tras un período de inactividad.",
+    "section7Title": "7. Sus Derechos (RGPD del Reino Unido)",
+    "section7Intro": "Tiene derecho a:",
+    "section7Access": "Acceder a sus datos personales",
+    "section7Correct": "Corregir datos inexactos",
+    "section7Deletion": "Solicitar la eliminación (Derecho al Olvido)",
+    "section7Restrict": "Restringir el tratamiento",
+    "section7Portability": "Solicitar la portabilidad de los datos",
+    "section7Object": "Oponerse al tratamiento",
+    "section7ExerciseContact": "Para ejercer sus derechos, contacte con:",
+    "section7RespondWithin": "Responderemos en el plazo de un mes.",
+    "section8Title": "8. Compartición de Datos",
+    "section8NoSellRent": "No vendemos ni alquilamos sus datos.",
+    "section8Intro": "Solo podemos compartir datos con:",
+    "section8Hosting": "Proveedores de alojamiento de infraestructura",
+    "section8Analytics": "Proveedores de análisis (si procede)",
+    "section8Legal": "Autoridades legales cuando lo exija la ley",
+    "section8ThirdParties": "Todos los terceros están obligados a mantener normas de seguridad de datos.",
+    "section9Title": "9. Transferencias Internacionales",
+    "section9Body": "Si los datos se almacenan fuera del Reino Unido, nos aseguramos de que existan las salvaguardas apropiadas, como las Cláusulas Contractuales Tipo.",
+    "section10Title": "10. Privacidad de los Menores",
+    "section10Body": "Theralink no está destinado a usuarios menores de 18 años. No recopilamos conscientemente datos de menores.",
+    "section11Title": "11. Aviso Médico",
+    "section11NotMedical": "Theralink <1>no es un servicio médico</1> y no ofrece terapia, diagnóstico ni tratamiento.",
+    "section11Crisis": "Si está atravesando una crisis de salud mental, póngase en contacto con los servicios de emergencia o con un profesional cualificado.",
+    "section12Title": "12. Cambios en Esta Política",
+    "section12Body": "Podemos actualizar esta Política de Privacidad periódicamente. Los cambios se publicarán en esta página con una fecha de entrada en vigor actualizada.",
+    "section13Title": "13. Contacto",
+    "section13Intro": "Si tiene preguntas sobre esta política o sobre sus datos:",
+    "section13Email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+    "section13Location": "Ubicación: Reino Unido"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Términos de Servicio",
+    "pageTitle": "Términos de Servicio",
+    "effectiveBadge": "Vigente de inmediato",
+    "lastUpdatedLine": "Última actualización: <1>26 de marzo de 2026</1> · Estos Términos rigen su uso de Theralink, operado por Theralink Ltd.",
+    "disclaimerBanner": "Theralink es una herramienta de apoyo, <1>NO</1> un servicio de crisis ni un tratamiento clínico. Si se encuentra en peligro inmediato, llame ahora a los servicios de emergencia.",
+    "contentsLabel": "Contenido",
+    "introParagraph": "Estos Términos de Servicio (\"Términos\") rigen su uso de la plataforma Theralink. Al crear una cuenta o utilizar nuestros servicios, usted acepta quedar vinculado/a por estos Términos. Léalos atentamente.",
+    "contactHeading": "¿Preguntas sobre estos Términos?",
+    "contactSubheading": "Nuestros equipos legal y de privacidad estarán encantados de ayudar.",
+    "contactLegalLabel": "Consultas legales:",
+    "contactDataLabel": "Solicitudes de datos:",
+    "contactGeneralLabel": "General:",
+    "footerPrivacyPolicy": "Política de Privacidad",
+    "footerCrisisResources": "Recursos de Crisis",
+    "footerBackToApp": "Volver a la Aplicación",
+    "section1": {
+      "title": "1. Alcance de la Plataforma",
+      "intro": "Theralink es una herramienta digital de apoyo al bienestar diseñada para ayudar a las personas con la regulación emocional, la reflexión y los ejercicios guiados de autoayuda entre sesiones de terapia. Theralink NO es un servicio de terapia, un tratamiento clínico, un servicio médico ni una plataforma de intervención en crisis.",
+      "para1": "Al utilizar Theralink, usted reconoce que:",
+      "bullet1": "La plataforma complementa, pero no sustituye, la terapia profesional, el asesoramiento (counselling) o la atención psiquiátrica.",
+      "bullet2": "Theralink está destinado a personas con dificultades emocionales o psicológicas de leves a moderadas.",
+      "bullet3": "Si tiene problemas de salud mental graves o complejos, debe buscar apoyo profesional cualificado."
+    },
+    "section2": {
+      "title": "2. Responsabilidad Clínica y Aviso de Crisis",
+      "intro": "Theralink no asume responsabilidad clínica alguna sobre ningún usuario. La plataforma no proporciona diagnósticos, prescripciones ni evaluaciones clínicas.",
+      "sub1Heading": "En caso de emergencia de salud mental o situación de crisis:",
+      "sub1Bullet1": "Llame a los servicios de emergencia (por ejemplo, 999 en el Reino Unido, 911 en Estados Unidos).",
+      "sub1Bullet2": "Póngase en contacto con una línea de crisis como Samaritans (116 123, Reino Unido) o su equivalente local.",
+      "sub1Bullet3": "Acuda a su servicio de urgencias más cercano.",
+      "sub2Heading": "Limitaciones importantes:",
+      "sub2Bullet1": "Si revela pensamientos suicidas, autolesiones o riesgo inminente para usted o para otras personas, Theralink le dirigirá a recursos de crisis. Se trata de una función de seguridad, no de una intervención clínica.",
+      "sub2Bullet2": "Theralink no puede ponerse en contacto con los servicios de emergencia en su nombre.",
+      "sub2Bullet3": "Los terapeutas de la plataforma son profesionales independientes. Theralink no emplea a terapeutas y no acepta responsabilidad alguna por el asesoramiento, la conducta o las decisiones profesionales de ningún terapeuta que utilice la plataforma."
+    },
+    "section3": {
+      "title": "3. Protección de Datos y Confidencialidad",
+      "intro": "Su privacidad y confidencialidad se toman muy en serio. Los datos de salud mental se clasifican como datos de categoría especial en virtud del RGPD del Reino Unido.",
+      "sub1Heading": "Cómo protegemos sus datos:",
+      "sub1Bullet1": "Todos los datos se cifran en reposo (AES-256) y en tránsito (TLS 1.3).",
+      "sub1Bullet2": "Una estricta Seguridad a Nivel de Fila (RLS) garantiza que solo usted y su terapeuta conectado puedan acceder a sus datos.",
+      "sub1Bullet3": "No vendemos, alquilamos ni compartimos sus datos personales con terceros con fines de marketing.",
+      "sub1Bullet4": "Los registros de auditoría documentan todo acceso a datos sensibles para garantizar la rendición de cuentas.",
+      "sub2Heading": "Conservación de datos:",
+      "sub2Bullet1": "Puede solicitar la eliminación de su cuenta y de sus datos en cualquier momento a través de la Configuración del Perfil.",
+      "sub2Bullet2": "Determinados datos analíticos anonimizados pueden conservarse para la mejora de la plataforma.",
+      "sub2Bullet3": "Para más información, consulte nuestra Política de Privacidad en theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Responsabilidades del Usuario",
+      "intro": "Al utilizar Theralink, usted acepta:",
+      "bullet1": "Utilizar la plataforma únicamente para el apoyo personal a la salud mental y no para ningún fin ilícito.",
+      "bullet2": "Proporcionar información precisa durante el proceso de incorporación y configuración de la cuenta.",
+      "bullet3": "No compartir sus credenciales de inicio de sesión con otras personas.",
+      "bullet4": "No intentar acceder a los datos de otros usuarios.",
+      "bullet5": "Buscar apoyo profesional de emergencia si su seguridad está en riesgo.",
+      "bullet6": "Tratar a los demás miembros de la comunidad con respeto en los Círculos de Apoyo entre Iguales.",
+      "bullet7": "No utilizar la plataforma para acosar, amenazar o dañar a otras personas.",
+      "para1": "El incumplimiento de estos términos puede dar lugar a la suspensión o cancelación de la cuenta."
+    },
+    "section5": {
+      "title": "5. Sensibilidad de los Datos de Salud Mental",
+      "intro": "Usted entiende y consiente que:",
+      "bullet1": "La información que comparte en Theralink (check-ins, entradas de diario, conversaciones de chat, evaluaciones) constituye datos sensibles de salud mental.",
+      "bullet2": "Estos datos se procesan para proporcionar funciones de apoyo personalizadas.",
+      "bullet3": "Su terapeuta conectado (si lo hay) puede acceder a los datos que comparte con él/ella como parte de su relación terapéutica.",
+      "bullet4": "Los conocimientos generados por IA no constituyen evaluaciones clínicas y no deben considerarse como tales.",
+      "bullet5": "Theralink utiliza modelos de IA que preservan la privacidad. Sus conversaciones con Thera (el compañero de IA) se utilizan únicamente para proporcionar respuestas dentro de la sesión."
+    },
+    "section6": {
+      "title": "6. Limitación de Responsabilidad",
+      "intro": "En la medida máxima permitida por la ley:",
+      "bullet1": "Theralink proporciona la plataforma \"tal cual\" sin garantías de ningún tipo.",
+      "bullet2": "Theralink no es responsable de ningún sufrimiento emocional, daño o resultado adverso derivado del uso de la plataforma.",
+      "bullet3": "Theralink no es responsable de la conducta o el asesoramiento de los terapeutas independientes que utilizan la plataforma.",
+      "bullet4": "La responsabilidad total de Theralink frente a usted por cualquier reclamación no excederá el importe que usted haya pagado por el servicio en los 12 meses anteriores.",
+      "para1": "Estas limitaciones no se aplican cuando lo prohíba la legislación aplicable (por ejemplo, en casos de negligencia grave o fraude)."
+    },
+    "section7": {
+      "title": "7. Ley Aplicable",
+      "intro": "Estos Términos se rigen por las leyes de Inglaterra y Gales. Cualquier disputa que surja de, o en relación con, estos Términos estará sujeta a la jurisdicción exclusiva de los tribunales de Inglaterra y Gales.",
+      "bullet1": "Si alguna disposición de estos Términos resultara inaplicable, las disposiciones restantes seguirán teniendo plena vigencia y efecto.",
+      "bullet2": "El hecho de que no hagamos valer algún derecho o disposición de estos Términos no se considerará una renuncia a dichos derechos.",
+      "bullet3": "Estos Términos constituyen el acuerdo íntegro entre usted y Theralink respecto a su uso de la plataforma."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Evaluación de Impacto Relativa a la Protección de Datos",
+    "pageDescription": "EIPD de Theralink: inventario de datos, base jurídica, riesgos y mitigaciones para el tratamiento de datos de apoyo a la salud mental conforme al RGPD del Reino Unido.",
+    "backToTrust": "Volver a Confianza y Seguridad",
+    "title": "Evaluación de Impacto Relativa a la Protección de Datos",
+    "lastReviewed": "Última revisión: {{date}}",
+    "intro": "Dado que Theralink procesa información relacionada con el apoyo a la salud mental, mantenemos una Evaluación de Impacto Relativa a la Protección de Datos conforme a las directrices del artículo 35 del RGPD del Reino Unido publicadas por la ICO. Esta página es un resumen de cara al público; el documento interno completo se revisa al menos una vez al año.",
+    "section1": {
+      "title": "1. Alcance del tratamiento",
+      "body": "Theralink es una plataforma estructurada de autorregulación y apoyo entre sesiones utilizada por los clientes junto con, y con el consentimiento de, su terapeuta. No es un servicio médico. La responsabilidad clínica sigue recayendo en el terapeuta colegiado."
+    },
+    "section2": {
+      "title": "2. Inventario de datos",
+      "headerCategory": "Categoría de datos",
+      "headerPurpose": "Finalidad",
+      "headerRetention": "Conservación",
+      "row1Category": "Cuenta (correo electrónico, apodo)",
+      "row1Purpose": "Autenticación",
+      "row1Retention": "Hasta la eliminación de la cuenta",
+      "row2Category": "Check-ins de estado de ánimo / estrés",
+      "row2Purpose": "Seguimiento de la autorregulación",
+      "row2Retention": "Hasta la eliminación de la cuenta",
+      "row3Category": "Reflexiones, diarios",
+      "row3Purpose": "Contenido propiedad del usuario",
+      "row3Retention": "Hasta la eliminación de la cuenta",
+      "row4Category": "Mensajes entre terapeuta y cliente",
+      "row4Purpose": "Comunicación entre sesiones",
+      "row4Retention": "Hasta que cualquiera de las partes los elimine",
+      "row5Category": "Evaluaciones clínicas (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Seguimiento de resultados con consentimiento",
+      "row5Retention": "Hasta la eliminación de la cuenta",
+      "row6Category": "Registros de auditoría del acceso del terapeuta",
+      "row6Purpose": "Rendición de cuentas",
+      "row6Retention": "24 meses",
+      "row7Category": "Facturación (solo terapeutas)",
+      "row7Purpose": "Gestión de suscripciones",
+      "row7Retention": "Según lo exija la normativa fiscal"
+    },
+    "section3": {
+      "title": "3. Base jurídica",
+      "bullet1": "<1>Consentimiento (art. 6(1)(a) y art. 9(2)(a)):</1> Para la creación de la cuenta, el contenido relacionado con la salud mental y la compartición de datos con un terapeuta.",
+      "bullet2": "<1>Contrato (art. 6(1)(b)):</1> Para prestar el servicio para el que se registró el usuario.",
+      "bullet3": "<1>Interés legítimo (art. 6(1)(f)):</1> Seguridad de la plataforma, prevención del abuso y registro de auditoría.",
+      "bullet4": "<1>Obligación legal (art. 6(1)(c)):</1> Para atender solicitudes legales y notificaciones de brechas."
+    },
+    "section4": {
+      "title": "4. Registro de riesgos y mitigaciones",
+      "likelihoodImpactLine": "Probabilidad: {{likelihood}} · Impacto: {{impact}}",
+      "risk1": {
+        "risk": "Acceso no autorizado a la cuenta o al contenido de un cliente",
+        "likelihood": "Baja",
+        "impact": "Alto",
+        "mitigation1": "Seguridad a Nivel de Fila en todas las tablas de datos de usuario",
+        "mitigation2": "Protección contra contraseñas filtradas (HIBP) aplicada",
+        "mitigation3": "Verificación en dos pasos disponible para las cuentas de terapeutas",
+        "mitigation4": "Sin registros anónimos; validación explícita del token de sesión"
+      },
+      "risk2": {
+        "risk": "El terapeuta visualiza los datos de un cliente equivocado",
+        "likelihood": "Muy baja",
+        "impact": "Alto",
+        "mitigation1": "El acceso del terapeuta se gestiona a través de la tabla de relación `therapist_clients`",
+        "mitigation2": "Las funciones `SECURITY DEFINER` del lado del servidor aplican comprobaciones de acceso",
+        "mitigation3": "Toda lectura sensible se registra en un log de auditoría inmutable"
+      },
+      "risk3": {
+        "risk": "Brecha de datos del proveedor",
+        "likelihood": "Baja",
+        "impact": "Alto",
+        "mitigation1": "Lista limitada y evaluada de subencargados con CCT cuando procede",
+        "mitigation2": "AES-256 en reposo, TLS 1.3 en tránsito",
+        "mitigation3": "Proceso documentado de respuesta a incidentes con notificación a la ICO en 72 horas"
+      },
+      "risk4": {
+        "risk": "Tratamiento de contenido sensible mediante IA",
+        "likelihood": "Media",
+        "impact": "Media",
+        "mitigation1": "Sin entrenamiento con datos de usuarios",
+        "mitigation2": "Las solicitudes se enrutan a través de Lovable AI Gateway bajo CCT",
+        "mitigation3": "Las funciones de IA son opcionales y se describen en lenguaje sencillo"
+      },
+      "risk5": {
+        "risk": "Uso indebido de la plataforma para apoyo en crisis",
+        "likelihood": "Media",
+        "impact": "Alto",
+        "mitigation1": "Aviso permanente de que Theralink no es un servicio de crisis",
+        "mitigation2": "La detección de palabras clave dirige a los usuarios a recursos de emergencia locales en /get-help",
+        "mitigation3": "Filtro obligatorio de consentimiento de seguridad durante la incorporación"
+      }
+    },
+    "section5": {
+      "title": "5. Riesgo residual",
+      "body": "Tras las mitigaciones anteriores, el riesgo residual se evalúa como <1>bajo</1>. La mayor carencia pendiente es la ausencia de un informe independiente de pruebas de penetración; abordar esto forma parte de nuestra hoja de ruta de seguridad."
+    },
+    "section6": {
+      "title": "6. Revisión",
+      "body": "Esta EIPD se revisa al menos anualmente, y siempre que se realice un cambio sustancial en el tratamiento (por ejemplo, un nuevo subencargado, una nueva categoría de datos o una nueva función que modifique la base jurídica)."
+    },
+    "section7": {
+      "title": "7. Contacto",
+      "contactLabel": "Contacto de Protección de Datos:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Política de Respuesta a Incidentes",
+    "pageDescription": "Cómo Theralink detecta, responde y notifica a los usuarios sobre incidentes de seguridad o de datos, conforme al deber de notificación de 72 horas del RGPD del Reino Unido.",
+    "backToTrust": "Volver a Confianza y Seguridad",
+    "title": "Política de Respuesta a Incidentes",
+    "lastReviewed": "Última revisión: {{date}}",
+    "section1": {
+      "title": "1. Propósito",
+      "body": "Esta política describe cómo Theralink detecta, contiene, investiga y notifica a las partes interesadas sobre incidentes de seguridad o de datos personales. Existe para que terapeutas y clientes sepan exactamente qué esperar si algo sale mal."
+    },
+    "section2": {
+      "title": "2. Qué se considera un incidente",
+      "bullet1": "Acceso, divulgación, alteración o pérdida no autorizados de datos personales.",
+      "bullet2": "Compromiso de los sistemas de autenticación o de las cuentas de los terapeutas.",
+      "bullet3": "Interrupciones del servicio de más de 30 minutos que afecten a los usuarios.",
+      "bullet4": "Descubrimiento de una vulnerabilidad de software que pudiera dar lugar a cualquiera de los supuestos anteriores."
+    },
+    "section3": {
+      "title": "3. Detección",
+      "intro": "Los incidentes se detectan mediante:",
+      "bullet1": "Supervisión automatizada de la plataforma y seguimiento de errores.",
+      "bullet2": "Análisis de seguridad periódicos y linting de la base de datos.",
+      "bullet3": "Revisión de los registros de auditoría para operaciones sensibles (acceso del terapeuta a los datos, eliminación de cuentas, cambios de rol).",
+      "bullet4": "Informes de usuarios o investigadores externos a través de <1>info@theralinkapp.me</1> o de <2>nuestra página de divulgación responsable</2>."
+    },
+    "section4": {
+      "title": "4. Cronología de respuesta",
+      "bullet1": "<1>En la primera hora tras la detección:</1> Se clasifica el informe, se determina la gravedad y comienza la contención.",
+      "bullet2": "<1>En las primeras 24 horas:</1> Se identifica el alcance, los usuarios afectados y la causa raíz.",
+      "bullet3": "<1>En un plazo de 72 horas desde que se tenga conocimiento de una brecha de datos personales que cumpla los requisitos:</1> Se notifica a la Information Commissioner's Office (ICO) del Reino Unido cuando así lo exija el artículo 33 del RGPD del Reino Unido.",
+      "bullet4": "<1>Sin demora indebida:</1> Se notifica directamente a los usuarios afectados (por correo electrónico y dentro de la aplicación) cuando el incidente pueda suponer un alto riesgo para sus derechos y libertades (artículo 34)."
+    },
+    "section5": {
+      "title": "5. Contención y recuperación",
+      "bullet1": "Revocar las credenciales comprometidas y rotar cualquier clave o token afectado.",
+      "bullet2": "Corregir la vulnerabilidad subyacente y verificarlo mediante una nueva prueba.",
+      "bullet3": "Restaurar el servicio a partir de copias de seguridad limpias si la integridad de los datos está en duda. Se conservan copias de seguridad diarias con recuperación a un punto en el tiempo en la infraestructura gestionada.",
+      "bullet4": "Preservar las pruebas para la revisión posterior al incidente."
+    },
+    "section6": {
+      "title": "6. Comunicación",
+      "body": "Las comunicaciones dirigidas a los usuarios indicarán, en lenguaje sencillo: qué ocurrió, qué datos se vieron implicados, qué hemos hecho, qué pedimos al usuario que haga y cómo contactarnos con preguntas. No minimizaremos lo ocurrido. No retrasaremos la divulgación por motivos de reputación."
+    },
+    "section7": {
+      "title": "7. Revisión posterior al incidente",
+      "body": "En un plazo de 14 días desde la resolución, llevamos a cabo una revisión exenta de culpa y actualizamos los controles, el código, la supervisión o esta política para evitar que se repita. Se añade un resumen redactado a nuestro registro interno de incidentes."
+    },
+    "section8": {
+      "title": "8. Contacto",
+      "body": "Dudas de seguridad o privacidad: <1>info@theralinkapp.me</1>. Los detalles de la divulgación responsable están en <2>nuestra página de divulgación responsable</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Descargar PDF",
+    "title": "Política de Salvaguarda",
+    "effectiveDate": "Fecha de entrada en vigor: {{date}}",
+    "section1": {
+      "title": "1. Propósito",
+      "body": "Esta política establece el enfoque de Theralink para salvaguardar a los usuarios que puedan estar en riesgo de sufrir daño. Theralink es una herramienta de apoyo estructurada, <1>no un servicio de crisis</1>, pero nos tomamos muy en serio nuestro deber de cuidado."
+    },
+    "crisisResources": {
+      "title": "Recursos de crisis para su país",
+      "body": "Elija su país para ver las líneas de crisis que le corresponden. Theralink nunca recopila su ubicación precisa; la selección es manual y puede cambiarla en cualquier momento."
+    },
+    "section2": {
+      "title": "2. Ámbito de Aplicación",
+      "body": "Esta política se aplica a todos los usuarios, terapeutas, moderadores y personal que interactúen con la plataforma Theralink."
+    },
+    "section3": {
+      "title": "3. Detección Automatizada de Crisis",
+      "intro": "Theralink implementa una supervisión automatizada para detectar indicadores de crisis:",
+      "bullet1": "Palabras clave y frases asociadas con la autolesión o la ideación suicida en los check-ins y las entradas de diario",
+      "bullet2": "Puntuaciones de estado de ánimo persistentemente bajas (estado de ánimo ≤ 2 durante 3 o más días consecutivos)",
+      "bullet3": "Etiquetas de sentimiento explícitamente relacionadas con la crisis seleccionadas durante los check-ins",
+      "whenDetected": "Cuando se detecta, la plataforma inmediatamente:",
+      "detectedBullet1": "Muestra los recursos de crisis del país que el usuario selecciona (Theralink nunca recopila la ubicación precisa). Se muestran líneas nacionales verificadas cuando las tenemos, y en el resto de los casos un enlace a un directorio internacional de líneas de ayuda",
+      "detectedBullet2": "Activa un aviso de riesgo visible para el terapeuta conectado del usuario, si tiene uno. Se trata de un aviso de mejor esfuerzo para que el terapeuta lo revise, no de una supervisión en tiempo real, y puede verse horas o días después",
+      "detectedBullet3": "Ofrece acceso a las herramientas de anclaje de Calma de Emergencia"
+    },
+    "section4": {
+      "title": "4. Responsabilidades del Terapeuta",
+      "intro": "Los terapeutas que utilizan Theralink conservan la <1>plena responsabilidad clínica</1> de sus clientes:",
+      "bullet1": "Revisar los avisos de riesgo con prontitud cuando se les notifique",
+      "bullet2": "Mantener sus propios procedimientos de salvaguarda de conformidad con el colegio profesional y el regulador que les corresponda en su lugar de ejercicio",
+      "bullet3": "Escalar las preocupaciones a través de su propio marco de gobernanza clínica",
+      "bullet4": "Documentar las acciones de salvaguarda dentro de sus propios registros profesionales"
+    },
+    "section5": {
+      "title": "5. Responsabilidades del Moderador",
+      "intro": "Los moderadores de los Círculos de Apoyo entre Iguales deben:",
+      "bullet1": "Completar la formación de concienciación sobre salvaguarda antes de moderar",
+      "bullet2": "Intervenir si un participante revela riesgo de daño durante una sesión",
+      "bullet3": "Redirigir a los participantes a los recursos de crisis e informar de los incidentes a través del registro de moderación",
+      "bullet4": "No intentar nunca ofrecer terapia o asesoramiento clínico dentro de los círculos"
+    },
+    "section6": {
+      "title": "6. Limitaciones de la Plataforma",
+      "intro": "Theralink <1>no es un servicio de crisis</1>. La plataforma:",
+      "bullet1": "No supervisa el contenido del usuario en tiempo real. Los avisos de riesgo son revisados por los terapeutas cuando vuelven a trabajar, no de forma inmediata",
+      "bullet2": "No sustituye el juicio clínico profesional",
+      "bullet3": "No puede realizar derivaciones a servicios de emergencia en nombre de los usuarios",
+      "bullet4": "Se basa en la detección automatizada, que puede no captar todas las situaciones"
+    },
+    "section7": {
+      "title": "7. Datos y Confidencialidad",
+      "intro": "Las cuestiones de salvaguarda se gestionan con estricta confidencialidad. La información solo se comparte:",
+      "bullet1": "Con el terapeuta conectado del usuario",
+      "bullet2": "Con los servicios de emergencia si existe una amenaza inmediata para la vida (según lo exija la ley)",
+      "bullet3": "Según lo exijan las obligaciones legales o reglamentarias"
+    },
+    "section8": {
+      "title": "8. Niños y Jóvenes",
+      "body": "Theralink no está destinado a usuarios menores de 18 años. Si tenemos conocimiento de que un usuario es menor de 18 años, su cuenta será suspendida y se tomarán las medidas oportunas de conformidad con la legislación de salvaguarda aplicable en el país del usuario."
+    },
+    "section9": {
+      "title": "9. Reino Unido",
+      "body": "Esta sección se aplica a los usuarios y terapeutas del Reino Unido. En el resto de los casos, se aplican las secciones generales anteriores, y sus propios servicios nacionales, reguladores y legislación ocupan su lugar.",
+      "bullet1": "Servicios de emergencia: 999. Ayuda médica no urgente del NHS: 111.",
+      "bullet2": "Samaritans: llame al 116 123, gratuito, las 24 horas del día, todos los días.",
+      "bullet3": "Shout: envíe un SMS con la palabra SHOUT al 85258, gratuito, apoyo por texto las 24 horas.",
+      "bullet4": "Se espera que los terapeutas del Reino Unido sigan los requisitos de salvaguarda de su colegio profesional, como el BACP, la UKCP o la BPS.",
+      "bullet5": "La legislación de salvaguarda del Reino Unido, incluida la Children Act de 1989 y 2004 y la Care Act de 2014, se aplica a las preocupaciones planteadas sobre usuarios en el Reino Unido.",
+      "bullet6": "Las cuestiones de protección de datos en el Reino Unido pueden plantearse ante la Information Commissioner's Office (ICO).",
+      "outsideUk": "Si se encuentra fuera del Reino Unido, utilice el selector de país anterior para ver las líneas de crisis que le corresponden."
+    },
+    "section10": {
+      "title": "10. Revisión",
+      "body": "Esta política se revisa anualmente y se actualiza según sea necesario para reflejar los cambios en la legislación, las capacidades de la plataforma o las mejores prácticas recomendadas por los reguladores y colegios profesionales pertinentes."
+    },
+    "section11": {
+      "title": "11. Contacto",
+      "email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+      "location": "Ubicación: Reino Unido"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Política de Salvaguarda",
+      "effectiveDateLine": "Fecha de entrada en vigor: {{date}}",
+      "section1Title": "1. Propósito",
+      "section1Body": "Esta política establece el enfoque de Theralink para salvaguardar a los usuarios que puedan estar en riesgo de sufrir daño. Theralink es una herramienta de apoyo estructurada, no un servicio de crisis, pero nos tomamos muy en serio nuestro deber de cuidado.",
+      "section2Title": "2. Ámbito de Aplicación",
+      "section2Body": "Esta política se aplica a todos los usuarios, terapeutas, moderadores y personal que interactúen con la plataforma Theralink.",
+      "section3Title": "3. Detección Automatizada de Crisis",
+      "section3Intro": "Theralink implementa una supervisión automatizada para detectar indicadores de crisis:",
+      "section3Bullet1": "• Palabras clave y frases asociadas con la autolesión o la ideación suicida en los check-ins y las entradas de diario",
+      "section3Bullet2": "• Puntuaciones de estado de ánimo persistentemente bajas (estado de ánimo ≤ 2 durante 3 o más días consecutivos)",
+      "section3Bullet3": "• Etiquetas de sentimiento explícitamente relacionadas con la crisis seleccionadas durante los check-ins",
+      "section3WhenDetected": "Cuando se detecta, la plataforma inmediatamente:",
+      "section3DetectedBullet1": "• Muestra los recursos de crisis del país que selecciona el usuario, o un directorio internacional de líneas de ayuda",
+      "section3DetectedBullet2": "• Activa un aviso de riesgo visible para el terapeuta conectado (mejor esfuerzo, no supervisión en tiempo real)",
+      "section3DetectedBullet3": "• Ofrece acceso a las herramientas de anclaje de Calma de Emergencia",
+      "section4Title": "4. Responsabilidades del Terapeuta",
+      "section4Intro": "Los terapeutas que utilizan Theralink conservan la plena responsabilidad clínica de sus clientes. En concreto:",
+      "section4Bullet1": "• Revisar los avisos de riesgo con prontitud cuando se les notifique",
+      "section4Bullet2": "• Mantener sus propios procedimientos de salvaguarda de conformidad con el colegio profesional y el regulador que les corresponda en su lugar de ejercicio",
+      "section4Bullet3": "• Escalar las preocupaciones a través de su propio marco de gobernanza clínica",
+      "section4Bullet4": "• Documentar las acciones de salvaguarda dentro de sus propios registros profesionales",
+      "section5Title": "5. Responsabilidades del Moderador",
+      "section5Intro": "Los moderadores de los Círculos de Apoyo entre Iguales deben:",
+      "section5Bullet1": "• Completar la formación de concienciación sobre salvaguarda antes de moderar",
+      "section5Bullet2": "• Intervenir si un participante revela riesgo de daño durante una sesión",
+      "section5Bullet3": "• Redirigir a los participantes a los recursos de crisis e informar de los incidentes a través del registro de moderación",
+      "section5Bullet4": "• No intentar nunca ofrecer terapia o asesoramiento clínico dentro de los círculos",
+      "section6Title": "6. Limitaciones de la Plataforma",
+      "section6Intro": "Theralink no es un servicio de crisis. La plataforma:",
+      "section6Bullet1": "• No puede garantizar la supervisión en tiempo real de todo el contenido del usuario",
+      "section6Bullet2": "• No sustituye el juicio clínico profesional",
+      "section6Bullet3": "• No puede realizar derivaciones a servicios de emergencia en nombre de los usuarios",
+      "section6Bullet4": "• Se basa en la detección automatizada, que puede no captar todas las situaciones",
+      "section7Title": "7. Datos y Confidencialidad",
+      "section7Intro": "Las cuestiones de salvaguarda se gestionan con estricta confidencialidad. La información solo se comparte:",
+      "section7Bullet1": "• Con el terapeuta conectado del usuario",
+      "section7Bullet2": "• Con los servicios de emergencia si existe una amenaza inmediata para la vida (según lo exija la ley)",
+      "section7Bullet3": "• Según lo exijan las obligaciones legales o reglamentarias",
+      "section8Title": "8. Niños y Jóvenes",
+      "section8Body": "Theralink no está destinado a usuarios menores de 18 años. Si tenemos conocimiento de que un usuario es menor de 18 años, su cuenta será suspendida y se tomarán las medidas oportunas de conformidad con la legislación de salvaguarda aplicable en el país del usuario.",
+      "section9Title": "9. Reino Unido",
+      "section9Intro": "Esta sección se aplica a los usuarios y terapeutas del Reino Unido. En el resto de los casos, se aplican las secciones generales anteriores, y sus propios servicios nacionales, reguladores y legislación ocupan su lugar.",
+      "section9Bullet1": "• Servicios de emergencia: 999. Ayuda médica no urgente del NHS: 111.",
+      "section9Bullet2": "• Samaritans: llame al 116 123, gratuito, las 24 horas del día, todos los días.",
+      "section9Bullet3": "• Shout: envíe un SMS con la palabra SHOUT al 85258, gratuito, apoyo por texto las 24 horas.",
+      "section9Bullet4": "• Se espera que los terapeutas del Reino Unido sigan los requisitos de salvaguarda de su colegio profesional, como el BACP, la UKCP o la BPS.",
+      "section9Bullet5": "• La legislación de salvaguarda del Reino Unido, incluida la Children Act de 1989 y 2004 y la Care Act de 2014, se aplica a las preocupaciones planteadas sobre usuarios en el Reino Unido.",
+      "section9Bullet6": "• Las cuestiones de protección de datos en el Reino Unido pueden plantearse ante la Information Commissioner's Office (ICO).",
+      "section10Title": "10. Revisión",
+      "section10Body": "Esta política se revisa anualmente y se actualiza según sea necesario para reflejar los cambios en la legislación, las capacidades de la plataforma o las mejores prácticas recomendadas por los reguladores y colegios profesionales pertinentes.",
+      "section11Title": "11. Contacto",
+      "section11Line1": "Cuestiones de salvaguarda: info@theralinkapp.me",
+      "section11Line2": "Ubicación: Reino Unido",
+      "footerLine": "Theralink. Política de Salvaguarda. Página {{page}} de {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Divulgación Responsable",
+    "pageDescription": "Cómo notificar una vulnerabilidad de seguridad en Theralink, qué esperar y nuestras normas de puerto seguro para las pruebas.",
+    "backToTrust": "Volver a Confianza y Seguridad",
+    "title": "Divulgación Responsable",
+    "lastReviewed": "Última revisión: {{date}}",
+    "section1": {
+      "title": "Cómo notificar",
+      "body": "Envíe un correo electrónico a <1>info@theralinkapp.me</1> con los detalles de cualquier vulnerabilidad de seguridad que encuentre. Incluya la URL o el endpoint afectado, los pasos para reproducirla y el impacto que cree que tiene. Las capturas de pantalla o una breve grabación ayudan."
+    },
+    "section2": {
+      "title": "Qué esperar",
+      "bullet1": "Confirmamos la recepción de todos los informes en un plazo de 72 horas.",
+      "bullet2": "Investigamos de buena fe y le mantenemos informado mientras trabajamos en una solución.",
+      "bullet3": "Le daremos crédito público si así lo desea, una vez resuelto el problema."
+    },
+    "section3": {
+      "title": "Normas de las pruebas",
+      "body": "Theralink maneja datos sensibles de salud mental, por lo que le pedimos que no realice pruebas que puedan degradar el servicio para usuarios reales. Esto significa: sin análisis automatizados de endpoints autenticados, sin pruebas de denegación de servicio, sin ingeniería social dirigida al personal o a los terapeutas, y sin acceder a, modificar o conservar los datos de otra persona. Utilice su propia cuenta de prueba siempre que sea posible."
+    },
+    "section4": {
+      "title": "Política legible por máquina",
+      "body": "Los mismos datos de contacto se publican en nuestro archivo de seguridad legible por máquina en <1>/.well-known/security.txt</1>. Nuestro proceso completo de gestión de incidentes se encuentra en la <2>Política de Respuesta a Incidentes</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Descargar PDF",
+    "title": "Política de Uso Aceptable",
+    "effectiveDate": "Fecha de entrada en vigor: {{date}}",
+    "section1": {
+      "title": "1. Propósito",
+      "body": "Esta Política de Uso Aceptable (\"PUA\") define las normas y expectativas para todos los usuarios de la plataforma Theralink. Existe para mantener un entorno seguro, de apoyo y profesional para todos."
+    },
+    "section2": {
+      "title": "2. Ámbito de Aplicación",
+      "body": "Esta política se aplica a todos los usuarios, incluidos particulares, terapeutas, moderadores y administradores de organizaciones."
+    },
+    "section3": {
+      "title": "3. Uso Aceptable",
+      "intro": "Puede utilizar Theralink para:",
+      "bullet1": "Completar check-ins, reflexiones y entradas de diario para la regulación emocional personal",
+      "bullet2": "Participar en los Círculos de Apoyo entre Iguales de manera respetuosa",
+      "bullet3": "Utilizar los recorridos guiados y los recursos de la biblioteca de habilidades para el desarrollo personal",
+      "bullet4": "Comunicarse con su terapeuta a través de la plataforma",
+      "bullet5": "Gestionar su consulta terapéutica (terapeutas)"
+    },
+    "section4": {
+      "title": "4. Conducta Prohibida",
+      "intro": "No debe:",
+      "bullet1": "Utilizar la plataforma para acosar, intimidar, amenazar o hostigar a otros usuarios",
+      "bullet2": "Compartir información personal de otro usuario sin su consentimiento",
+      "bullet3": "Publicar contenido que promueva la autolesión, la violencia o actividades ilegales",
+      "bullet4": "Tergiversar su identidad o sus credenciales profesionales",
+      "bullet5": "Utilizar la plataforma para fines de captación comercial no relacionados con servicios terapéuticos",
+      "bullet6": "Intentar acceder a los datos de otros usuarios o eludir las medidas de seguridad",
+      "bullet7": "Utilizar scripts automatizados, bots o rastreadores en la plataforma",
+      "bullet8": "Cargar archivos o código malicioso",
+      "bullet9": "Utilizar funciones de IA para generar contenido dañino, engañoso o clínicamente peligroso"
+    },
+    "section5": {
+      "title": "5. Conducta en los Círculos de Apoyo entre Iguales",
+      "intro": "Dentro de los Círculos de Apoyo entre Iguales, se aplican normas adicionales:",
+      "bullet1": "Respete la confidencialidad: no comparta fuera del círculo lo que otros revelen",
+      "bullet2": "No ofrezca asesoramiento clínico si no es un profesional cualificado",
+      "bullet3": "Siga las instrucciones del moderador",
+      "bullet4": "Utilice afirmaciones en primera persona (\"yo\") y evite un lenguaje confrontativo"
+    },
+    "section6": {
+      "title": "6. Normas de Contenido",
+      "intro": "Todo el contenido que cree no debe contener:",
+      "bullet1": "Discurso de odio o contenido discriminatorio",
+      "bullet2": "Contenido sexual explícito",
+      "bullet3": "Contenido que vulnere derechos de propiedad intelectual",
+      "bullet4": "Spam o contenido repetitivo y disruptivo"
+    },
+    "section7": {
+      "title": "7. Aplicación",
+      "intro": "Las infracciones de esta política pueden dar lugar a:",
+      "bullet1": "Una advertencia formal",
+      "bullet2": "Suspensión temporal de funciones de la cuenta",
+      "bullet3": "Expulsión de los Círculos de Apoyo entre Iguales",
+      "bullet4": "Cancelación permanente de la cuenta",
+      "bullet5": "Notificación a las autoridades pertinentes cuando así lo exija la ley",
+      "closing": "Theralink aplica un <1>sistema de tres avisos</1> para infracciones no críticas. Las infracciones graves (por ejemplo, amenazas de violencia, fraude de credenciales) pueden dar lugar a la cancelación inmediata."
+    },
+    "section8": {
+      "title": "8. Notificación de Infracciones",
+      "body": "Si presencia una infracción, notifíquela a <1>info@theralinkapp.me</1> o a través del sistema de notificación de moderación dentro de la aplicación. Todos los informes se revisan de forma confidencial."
+    },
+    "section9": {
+      "title": "9. Cambios en Esta Política",
+      "body": "Podemos actualizar esta PUA periódicamente. Los cambios sustanciales se comunicarán a través de la plataforma. El uso continuado constituye la aceptación de la política actualizada."
+    },
+    "section10": {
+      "title": "10. Contacto",
+      "email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+      "location": "Ubicación: Reino Unido"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Política de Uso Aceptable",
+      "effectiveDateLine": "Fecha de entrada en vigor: {{date}}",
+      "section1Title": "1. Propósito",
+      "section1Body": "Esta Política de Uso Aceptable (\"PUA\") define las normas y expectativas para todos los usuarios de la plataforma Theralink. Existe para mantener un entorno seguro, de apoyo y profesional para todos.",
+      "section2Title": "2. Ámbito de Aplicación",
+      "section2Body": "Esta política se aplica a todos los usuarios, incluidos particulares, terapeutas, moderadores y administradores de organizaciones.",
+      "section3Title": "3. Uso Aceptable",
+      "section3Intro": "Puede utilizar Theralink para:",
+      "section3Bullet1": "• Completar check-ins, reflexiones y entradas de diario para la regulación emocional personal",
+      "section3Bullet2": "• Participar en los Círculos de Apoyo entre Iguales de manera respetuosa",
+      "section3Bullet3": "• Utilizar los recorridos guiados y los recursos de la biblioteca de habilidades para el desarrollo personal",
+      "section3Bullet4": "• Comunicarse con su terapeuta a través de la plataforma",
+      "section3Bullet5": "• Gestionar su consulta terapéutica (terapeutas)",
+      "section4Title": "4. Conducta Prohibida",
+      "section4Intro": "No debe:",
+      "section4Bullet1": "• Utilizar la plataforma para acosar, intimidar, amenazar u hostigar a otros usuarios",
+      "section4Bullet2": "• Compartir información personal de otro usuario sin su consentimiento",
+      "section4Bullet3": "• Publicar contenido que promueva la autolesión, la violencia o actividades ilegales",
+      "section4Bullet4": "• Tergiversar su identidad o sus credenciales profesionales",
+      "section4Bullet5": "• Utilizar la plataforma para fines de captación comercial no relacionados con servicios terapéuticos",
+      "section4Bullet6": "• Intentar acceder a los datos de otros usuarios o eludir las medidas de seguridad",
+      "section4Bullet7": "• Utilizar scripts automatizados, bots o rastreadores en la plataforma",
+      "section4Bullet8": "• Cargar archivos o código malicioso",
+      "section4Bullet9": "• Utilizar funciones de IA para generar contenido dañino, engañoso o clínicamente peligroso",
+      "section5Title": "5. Conducta en los Círculos de Apoyo entre Iguales",
+      "section5Intro": "Dentro de los Círculos de Apoyo entre Iguales, se aplican normas adicionales:",
+      "section5Bullet1": "• Respete la confidencialidad: no comparta fuera del círculo lo que otros revelen",
+      "section5Bullet2": "• No ofrezca asesoramiento clínico si no es un profesional cualificado",
+      "section5Bullet3": "• Siga las instrucciones del moderador",
+      "section5Bullet4": "• Utilice afirmaciones en primera persona (\"yo\") y evite un lenguaje confrontativo",
+      "section6Title": "6. Normas de Contenido",
+      "section6Intro": "Todo el contenido que cree (entradas de diario, reflexiones, mensajes en los círculos) no debe contener:",
+      "section6Bullet1": "• Discurso de odio o contenido discriminatorio",
+      "section6Bullet2": "• Contenido sexual explícito",
+      "section6Bullet3": "• Contenido que vulnere derechos de propiedad intelectual",
+      "section6Bullet4": "• Spam o contenido repetitivo y disruptivo",
+      "section7Title": "7. Aplicación",
+      "section7Intro": "Las infracciones de esta política pueden dar lugar a:",
+      "section7Bullet1": "• Una advertencia formal",
+      "section7Bullet2": "• Suspensión temporal de funciones de la cuenta",
+      "section7Bullet3": "• Expulsión de los Círculos de Apoyo entre Iguales",
+      "section7Bullet4": "• Cancelación permanente de la cuenta",
+      "section7Bullet5": "• Notificación a las autoridades pertinentes cuando así lo exija la ley",
+      "section7Closing": "Theralink aplica un sistema de tres avisos para infracciones no críticas. Las infracciones graves (por ejemplo, amenazas de violencia, fraude de credenciales) pueden dar lugar a la cancelación inmediata.",
+      "section8Title": "8. Notificación de Infracciones",
+      "section8Body": "Si presencia una infracción de esta política, notifíquela a info@theralinkapp.me o a través del sistema de notificación de moderación dentro de la aplicación. Todos los informes se revisan de forma confidencial.",
+      "section9Title": "9. Cambios en Esta Política",
+      "section9Body": "Podemos actualizar esta PUA periódicamente. Los cambios sustanciales se comunicarán a través de la plataforma. El uso continuado constituye la aceptación de la política actualizada.",
+      "section10Title": "10. Contacto",
+      "section10Line1": "Correo electrónico: info@theralinkapp.me",
+      "section10Line2": "Ubicación: Reino Unido",
+      "footerLine": "Theralink. Política de Uso Aceptable. Página {{page}} de {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Descargar PDF",
+    "title": "Acuerdo de Tratamiento de Datos",
+    "effectiveDate": "Fecha de entrada en vigor: {{date}}",
+    "section1": {
+      "title": "1. Partes",
+      "intro": "Este Acuerdo de Tratamiento de Datos (\"ATD\") se celebra entre:",
+      "bullet1": "<1>El Terapeuta</1> (\"Responsable del Tratamiento\"), el profesional colegiado que utiliza Theralink para gestionar las relaciones con sus clientes.",
+      "bullet2": "<1>Theralink</1> (\"Encargado del Tratamiento\"), la plataforma operada desde el Reino Unido que procesa datos personales en nombre del Responsable."
+    },
+    "section2": {
+      "title": "2. Definiciones",
+      "body": "\"Datos Personales\", \"Tratamiento\", \"Interesado\", \"Subencargado\" y \"Autoridad de Control\" tienen los significados que les atribuyen el <1>RGPD del Reino Unido</1> y la <3>Ley de Protección de Datos de 2018</3>."
+    },
+    "section3": {
+      "title": "3. Alcance y Finalidad",
+      "body1": "Theralink procesa datos personales únicamente con el fin de proporcionar el portal del terapeuta, incluyendo: la gestión de la relación con el cliente, las notas de sesión, la programación, el seguimiento de resultados y la preparación de sesiones asistida por IA.",
+      "body2": "<1>Interesados:</1> Los clientes del terapeuta registrados en la plataforma Theralink.",
+      "body3": "<1>Categorías de datos:</1> Nombre, correo electrónico, datos de check-in de estado de ánimo, entradas de diario, notas de sesión, puntuaciones de evaluación y comunicaciones entre terapeuta y cliente."
+    },
+    "section4": {
+      "title": "4. Obligaciones del Encargado",
+      "intro": "Theralink deberá:",
+      "bullet1": "Procesar los datos personales únicamente siguiendo instrucciones documentadas del Responsable.",
+      "bullet2": "Garantizar que las personas autorizadas a procesar datos personales estén sujetas a obligaciones de confidencialidad.",
+      "bullet3Intro": "Implementar medidas técnicas y organizativas adecuadas conforme al artículo 32 del RGPD del Reino Unido:",
+      "bullet3Sub1": "Cifrado AES-256 en reposo y TLS 1.3 en tránsito",
+      "bullet3Sub2": "Seguridad a Nivel de Fila que garantiza el aislamiento de datos entre terapeutas y clientes",
+      "bullet3Sub3": "Evaluaciones de seguridad periódicas y auditoría de accesos",
+      "bullet4": "No contratar a otro encargado sin autorización previa por escrito.",
+      "bullet5": "Asistir al Responsable en la atención de las solicitudes de los interesados (acceso, rectificación, supresión, portabilidad).",
+      "bullet6": "Eliminar o devolver todos los datos personales una vez finalizado el acuerdo, salvo que la ley exija su conservación.",
+      "bullet7": "Poner a disposición toda la información necesaria para demostrar el cumplimiento y permitir auditorías."
+    },
+    "section5": {
+      "title": "5. Subencargados",
+      "intro": "Theralink utiliza las siguientes categorías de subencargados:",
+      "bullet1": "Infraestructura de alojamiento en la nube (almacenamiento de datos y computación)",
+      "bullet2": "Servicios de autenticación (verificación de identidad)",
+      "bullet3": "Proveedores de modelos de IA (preparación de sesiones; el proveedor no conserva ningún dato)",
+      "notice": "El Responsable será notificado de cualquier cambio en los subencargados con <1>30 días de antelación</1>."
+    },
+    "section6": {
+      "title": "6. Notificación de Brechas de Datos",
+      "intro": "Theralink notificará al Responsable <1>sin demora indebida</1> (y en un plazo de 72 horas) tras tener conocimiento de una brecha de datos personales, proporcionando:",
+      "bullet1": "La naturaleza de la brecha, incluidas las categorías y el número aproximado de interesados afectados",
+      "bullet2": "Los datos de contacto del punto de contacto de protección de datos",
+      "bullet3": "Las probables consecuencias de la brecha",
+      "bullet4": "Las medidas adoptadas o propuestas para hacer frente a la brecha"
+    },
+    "section7": {
+      "title": "7. Transferencias Internacionales",
+      "body": "Cuando los datos personales se transfieran fuera del Reino Unido, Theralink garantiza que existan las salvaguardas adecuadas, incluidos los Acuerdos Internacionales de Transferencia de Datos del Reino Unido o las Cláusulas Contractuales Tipo, según proceda."
+    },
+    "section8": {
+      "title": "8. Conservación de Datos",
+      "body": "Los datos personales se conservan durante la vigencia de la cuenta activa del terapeuta. Al cierre de la cuenta o la desconexión del cliente, los datos se eliminan en un plazo de <1>90 días</1>, salvo que se apliquen obligaciones legales de conservación."
+    },
+    "section9": {
+      "title": "9. Ley Aplicable",
+      "body": "Este ATD se rige por las leyes de Inglaterra y Gales. Cualquier disputa estará sujeta a la jurisdicción exclusiva de los tribunales de Inglaterra y Gales."
+    },
+    "section10": {
+      "title": "10. Contacto",
+      "email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+      "location": "Ubicación: Reino Unido"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Acuerdo de Tratamiento de Datos. CONFIDENCIAL",
+      "effectiveDateLine": "Fecha de entrada en vigor: {{date}}",
+      "section1Title": "1. Partes",
+      "section1Intro": "Este Acuerdo de Tratamiento de Datos (\"ATD\") se celebra entre:",
+      "section1Bullet1": "• El Terapeuta (\"Responsable del Tratamiento\"), el profesional colegiado que utiliza Theralink para gestionar las relaciones con sus clientes.",
+      "section1Bullet2": "• Theralink (\"Encargado del Tratamiento\"), la plataforma operada desde el Reino Unido que procesa datos personales en nombre del Responsable.",
+      "section2Title": "2. Definiciones",
+      "section2Body": "\"Datos Personales\", \"Tratamiento\", \"Interesado\", \"Subencargado\" y \"Autoridad de Control\" tienen los significados que les atribuyen el RGPD del Reino Unido y la Ley de Protección de Datos de 2018.",
+      "section3Title": "3. Alcance y Finalidad",
+      "section3Body1": "Theralink procesa datos personales únicamente con el fin de proporcionar el portal del terapeuta, incluyendo: la gestión de la relación con el cliente, las notas de sesión, la programación, el seguimiento de resultados y la preparación de sesiones asistida por IA.",
+      "section3Body2": "Los interesados incluyen: los clientes del terapeuta registrados en la plataforma Theralink.",
+      "section3Body3": "Categorías de datos procesados: nombre, correo electrónico, datos de check-in de estado de ánimo, entradas de diario, notas de sesión, puntuaciones de evaluación y comunicaciones entre terapeuta y cliente.",
+      "section4Title": "4. Obligaciones del Encargado",
+      "section4Intro": "Theralink deberá:",
+      "section4A": "a) Procesar los datos personales únicamente siguiendo instrucciones documentadas del Responsable, incluidas las transferencias a terceros países.",
+      "section4B": "b) Garantizar que las personas autorizadas a procesar datos personales estén sujetas a obligaciones de confidencialidad.",
+      "section4C": "c) Implementar medidas técnicas y organizativas adecuadas conforme al artículo 32 del RGPD del Reino Unido, incluyendo:",
+      "section4CBullet1": "   • Cifrado AES-256 en reposo y TLS 1.3 en tránsito",
+      "section4CBullet2": "   • Seguridad a Nivel de Fila que garantiza el aislamiento de datos entre terapeutas y clientes",
+      "section4CBullet3": "   • Evaluaciones de seguridad periódicas y auditoría de accesos",
+      "section4D": "d) No contratar a otro encargado sin autorización previa por escrito del Responsable.",
+      "section4E": "e) Asistir al Responsable en la atención de las solicitudes de los interesados (acceso, rectificación, supresión, portabilidad).",
+      "section4F": "f) Eliminar o devolver todos los datos personales una vez finalizado el acuerdo, salvo que la ley exija su conservación.",
+      "section4G": "g) Poner a disposición toda la información necesaria para demostrar el cumplimiento y permitir auditorías.",
+      "section5Title": "5. Subencargados",
+      "section5Intro": "Theralink utiliza las siguientes categorías de subencargados:",
+      "section5Bullet1": "• Infraestructura de alojamiento en la nube (almacenamiento de datos y computación)",
+      "section5Bullet2": "• Servicios de autenticación (verificación de identidad)",
+      "section5Bullet3": "• Proveedores de modelos de IA (preparación de sesiones; el proveedor no conserva ningún dato)",
+      "section5Notice": "El Responsable será notificado de cualquier cambio en los subencargados con 30 días de antelación.",
+      "section6Title": "6. Notificación de Brechas de Datos",
+      "section6Intro": "Theralink notificará al Responsable sin demora indebida (y en cualquier caso en un plazo de 72 horas) tras tener conocimiento de una brecha de datos personales, proporcionando:",
+      "section6Bullet1": "• La naturaleza de la brecha, incluidas las categorías y el número aproximado de interesados afectados",
+      "section6Bullet2": "• El nombre y los datos de contacto del punto de contacto de protección de datos",
+      "section6Bullet3": "• Las probables consecuencias de la brecha",
+      "section6Bullet4": "• Las medidas adoptadas o propuestas para hacer frente a la brecha",
+      "section7Title": "7. Transferencias Internacionales",
+      "section7Body": "Cuando los datos personales se transfieran fuera del Reino Unido, Theralink garantiza que existan las salvaguardas adecuadas, incluidos los Acuerdos Internacionales de Transferencia de Datos del Reino Unido o las Cláusulas Contractuales Tipo, según proceda.",
+      "section8Title": "8. Conservación de Datos",
+      "section8Body": "Los datos personales se conservan durante la vigencia de la cuenta activa del terapeuta. Al cierre de la cuenta o la desconexión del cliente, los datos se eliminan en un plazo de 90 días, salvo que se apliquen obligaciones legales de conservación.",
+      "section9Title": "9. Ley Aplicable",
+      "section9Body": "Este ATD se rige por las leyes de Inglaterra y Gales. Cualquier disputa estará sujeta a la jurisdicción exclusiva de los tribunales de Inglaterra y Gales.",
+      "section10Title": "10. Contacto",
+      "section10Line1": "Consultas de Protección de Datos: info@theralinkapp.me",
+      "section10Line2": "Ubicación: Reino Unido",
+      "footerLine": "Theralink. Acuerdo de Tratamiento de Datos. Página {{page}} de {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Descargar PDF",
+    "title": "Acuerdo con el Terapeuta",
+    "effectiveDate": "Fecha de entrada en vigor: {{date}}",
+    "section1": {
+      "title": "1. Introducción",
+      "body": "Este Acuerdo con el Terapeuta (\"Acuerdo\") rige la relación entre Theralink y los terapeutas (\"usted\", \"Terapeuta\") que utilizan la plataforma para gestionar las relaciones con sus clientes y prestar apoyo terapéutico."
+    },
+    "section2": {
+      "title": "2. Requisitos y Credenciales",
+      "intro": "Al registrarse como Terapeuta en Theralink, usted confirma que:",
+      "bullet1": "Posee una cualificación reconocida en asesoramiento psicológico (counselling), psicoterapia o psicología clínica",
+      "bullet2": "Es miembro de un colegio profesional pertinente (por ejemplo, BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Mantiene un seguro de responsabilidad civil profesional",
+      "bullet4": "Se adhiere al marco ético de su colegio profesional",
+      "bullet5": "Está legalmente autorizado/a para ejercer en su jurisdicción",
+      "closing": "Theralink se reserva el derecho a solicitar pruebas de las credenciales y a suspender cuentas mientras se realiza la verificación."
+    },
+    "section3": {
+      "title": "3. Conducta Profesional",
+      "intro": "Usted se compromete a:",
+      "bullet1": "Mantener en todo momento límites profesionales adecuados con los clientes",
+      "bullet2": "Prestar servicios dentro de su ámbito de competencia",
+      "bullet3": "Responder con prontitud a los avisos de riesgo y a las cuestiones de salvaguarda",
+      "bullet4": "Mantener la confidencialidad de conformidad con su código profesional y el RGPD del Reino Unido",
+      "bullet5": "No utilizar Theralink para captar clientes con fines de servicios ajenos a la plataforma que infrinjan estos términos",
+      "bullet6": "Cumplir la Política de Salvaguarda y la Política de Uso Aceptable de Theralink"
+    },
+    "section4": {
+      "title": "4. Responsabilidades sobre los Datos",
+      "intro": "Como Responsable del Tratamiento de los datos de sus clientes (según el <1>Acuerdo de Tratamiento de Datos</1>):",
+      "bullet1": "Es responsable de obtener el consentimiento adecuado de los clientes",
+      "bullet2": "Debe mantener sus propios registros según lo exija su colegio profesional",
+      "bullet3": "No debe exportar ni almacenar datos de clientes en ubicaciones no seguras",
+      "bullet4": "Debe notificar a Theralink si tiene conocimiento de una brecha de datos que afecte a sus clientes"
+    },
+    "section5": {
+      "title": "5. Responsabilidad Clínica",
+      "intro": "Theralink es una herramienta de gestión de la práctica profesional y de apoyo al cliente. <1>La responsabilidad clínica sobre la atención al cliente recae enteramente en usted.</1> Theralink no:",
+      "bullet1": "Proporciona supervisión clínica",
+      "bullet2": "Toma decisiones clínicas en su nombre",
+      "bullet3": "Garantiza la exactitud del contenido de preparación de sesiones generado por IA",
+      "bullet4": "Acepta responsabilidad alguna por los resultados clínicos"
+    },
+    "section6": {
+      "title": "6. Funciones Asistidas por IA",
+      "intro": "Theralink ofrece preparación de sesiones e información asistidas por IA. Usted reconoce que:",
+      "bullet1": "Los resultados de la IA son únicamente sugerencias y deben revisarse con criterio profesional",
+      "bullet2": "El contenido generado por IA no constituye asesoramiento clínico",
+      "bullet3": "Usted es responsable de cualquier decisión clínica que tome utilizando información asistida por IA"
+    },
+    "section7": {
+      "title": "7. Moderación de Círculos de Apoyo entre Iguales",
+      "intro": "Si modera Círculos de Apoyo entre Iguales, usted se compromete a:",
+      "bullet1": "Completar la formación de salvaguarda requerida",
+      "bullet2": "Seguir las directrices de moderación de los Círculos",
+      "bullet3": "Notificar los incidentes de salvaguarda a través del registro de moderación",
+      "bullet4": "Mantener límites profesionales dentro de los entornos grupales"
+    },
+    "section8": {
+      "title": "8. Tarifas y Pagos",
+      "body": "Las funciones para terapeutas de Theralink pueden estar sujetas a tarifas de suscripción o cargos por cliente, según se indique en el listado de precios vigente. Theralink se reserva el derecho a modificar los precios con 30 días de antelación."
+    },
+    "section9": {
+      "title": "9. Terminación",
+      "intro": "Cualquiera de las partes puede rescindir este Acuerdo con 30 días de preaviso por escrito. Tras la terminación:",
+      "bullet1": "Las relaciones con los clientes se cerrarán de manera ordenada",
+      "bullet2": "Los datos de los clientes se conservarán durante 90 días y después se eliminarán (salvo que existan obligaciones legales que exijan lo contrario)",
+      "bullet3": "Debe informar a sus clientes de la transición"
+    },
+    "section10": {
+      "title": "10. Limitación de Responsabilidad",
+      "intro": "Theralink proporciona la plataforma \"tal cual\" y, en la medida máxima permitida por la ley, excluye la responsabilidad por:",
+      "bullet1": "Los resultados clínicos derivados de su uso de la plataforma",
+      "bullet2": "La pérdida de datos más allá de las salvaguardas técnicas razonables",
+      "bullet3": "Las acciones u omisiones de los clientes",
+      "bullet4": "Las interrupciones de servicios de terceros"
+    },
+    "section11": {
+      "title": "11. Ley Aplicable",
+      "body": "Este Acuerdo se rige por las leyes de Inglaterra y Gales."
+    },
+    "section12": {
+      "title": "12. Contacto",
+      "email": "Correo electrónico: <1>info@theralinkapp.me</1>",
+      "location": "Ubicación: Reino Unido"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Acuerdo con el Terapeuta",
+      "effectiveDateLine": "Fecha de entrada en vigor: {{date}}",
+      "section1Title": "1. Introducción",
+      "section1Body": "Este Acuerdo con el Terapeuta (\"Acuerdo\") rige la relación entre Theralink y los terapeutas (\"usted\", \"Terapeuta\") que utilizan la plataforma para gestionar las relaciones con sus clientes y prestar apoyo terapéutico.",
+      "section2Title": "2. Requisitos y Credenciales",
+      "section2Intro": "Al registrarse como Terapeuta en Theralink, usted confirma que:",
+      "section2Bullet1": "• Posee una cualificación reconocida en asesoramiento psicológico (counselling), psicoterapia o psicología clínica",
+      "section2Bullet2": "• Es miembro de un colegio profesional pertinente (por ejemplo, BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Mantiene un seguro de responsabilidad civil profesional",
+      "section2Bullet4": "• Se adhiere al marco ético de su colegio profesional",
+      "section2Bullet5": "• Está legalmente autorizado/a para ejercer en su jurisdicción",
+      "section2Closing": "Theralink se reserva el derecho a solicitar pruebas de las credenciales y a suspender cuentas mientras se realiza la verificación.",
+      "section3Title": "3. Conducta Profesional",
+      "section3Intro": "Usted se compromete a:",
+      "section3Bullet1": "• Mantener en todo momento límites profesionales adecuados con los clientes",
+      "section3Bullet2": "• Prestar servicios dentro de su ámbito de competencia",
+      "section3Bullet3": "• Responder con prontitud a los avisos de riesgo y a las cuestiones de salvaguarda",
+      "section3Bullet4": "• Mantener la confidencialidad de conformidad con su código profesional y el RGPD del Reino Unido",
+      "section3Bullet5": "• No utilizar Theralink para captar clientes con fines de servicios ajenos a la plataforma que infrinjan estos términos",
+      "section3Bullet6": "• Cumplir la Política de Salvaguarda y la Política de Uso Aceptable de Theralink",
+      "section4Title": "4. Responsabilidades sobre los Datos",
+      "section4Intro": "Como Responsable del Tratamiento de los datos de sus clientes (según el Acuerdo de Tratamiento de Datos):",
+      "section4Bullet1": "• Es responsable de obtener el consentimiento adecuado de los clientes",
+      "section4Bullet2": "• Debe mantener sus propios registros según lo exija su colegio profesional",
+      "section4Bullet3": "• No debe exportar ni almacenar datos de clientes en ubicaciones no seguras",
+      "section4Bullet4": "• Debe notificar a Theralink si tiene conocimiento de una brecha de datos que afecte a sus clientes",
+      "section5Title": "5. Responsabilidad Clínica",
+      "section5Intro": "Theralink es una herramienta de gestión de la práctica profesional y de apoyo al cliente. La responsabilidad clínica sobre la atención al cliente recae enteramente en usted. Theralink no:",
+      "section5Bullet1": "• Proporciona supervisión clínica",
+      "section5Bullet2": "• Toma decisiones clínicas en su nombre",
+      "section5Bullet3": "• Garantiza la exactitud del contenido de preparación de sesiones generado por IA",
+      "section5Bullet4": "• Acepta responsabilidad alguna por los resultados clínicos",
+      "section6Title": "6. Funciones Asistidas por IA",
+      "section6Intro": "Theralink ofrece preparación de sesiones e información asistidas por IA. Usted reconoce que:",
+      "section6Bullet1": "• Los resultados de la IA son únicamente sugerencias y deben revisarse con criterio profesional",
+      "section6Bullet2": "• El contenido generado por IA no constituye asesoramiento clínico",
+      "section6Bullet3": "• Usted es responsable de cualquier decisión clínica que tome utilizando información asistida por IA",
+      "section7Title": "7. Moderación de Círculos de Apoyo entre Iguales",
+      "section7Intro": "Si modera Círculos de Apoyo entre Iguales, usted se compromete a:",
+      "section7Bullet1": "• Completar la formación de salvaguarda requerida",
+      "section7Bullet2": "• Seguir las directrices de moderación de los Círculos",
+      "section7Bullet3": "• Notificar los incidentes de salvaguarda a través del registro de moderación",
+      "section7Bullet4": "• Mantener límites profesionales dentro de los entornos grupales",
+      "section8Title": "8. Tarifas y Pagos",
+      "section8Body": "Las funciones para terapeutas de Theralink pueden estar sujetas a tarifas de suscripción o cargos por cliente, según se indique en el listado de precios vigente. Theralink se reserva el derecho a modificar los precios con 30 días de antelación.",
+      "section9Title": "9. Terminación",
+      "section9Intro": "Cualquiera de las partes puede rescindir este Acuerdo con 30 días de preaviso por escrito. Tras la terminación:",
+      "section9Bullet1": "• Las relaciones con los clientes se cerrarán de manera ordenada",
+      "section9Bullet2": "• Los datos de los clientes se conservarán durante 90 días y después se eliminarán (salvo que existan obligaciones legales que exijan lo contrario)",
+      "section9Bullet3": "• Debe informar a sus clientes de la transición",
+      "section10Title": "10. Limitación de Responsabilidad",
+      "section10Intro": "Theralink proporciona la plataforma \"tal cual\" y, en la medida máxima permitida por la ley, excluye la responsabilidad por:",
+      "section10Bullet1": "• Los resultados clínicos derivados de su uso de la plataforma",
+      "section10Bullet2": "• La pérdida de datos más allá de las salvaguardas técnicas razonables",
+      "section10Bullet3": "• Las acciones u omisiones de los clientes",
+      "section10Bullet4": "• Las interrupciones de servicios de terceros",
+      "section11Title": "11. Ley Aplicable",
+      "section11Body": "Este Acuerdo se rige por las leyes de Inglaterra y Gales.",
+      "section12Title": "12. Contacto",
+      "section12Body": "Soporte para terapeutas: info@theralinkapp.me",
+      "footerLine": "Theralink. Acuerdo con el Terapeuta. Página {{page}} de {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Preguntas Frecuentes sobre Seguridad",
+    "pageDescription": "Respuestas a las preguntas más comunes sobre cómo Theralink almacena, cifra y protege su información.",
+    "backToTrust": "Volver al Centro de Confianza",
+    "title": "Preguntas Frecuentes sobre Seguridad",
+    "subtitle": "Respuestas claras a las preguntas que más suelen hacer clientes, terapeutas y organizaciones.",
+    "faq1": {
+      "q": "¿Dónde se almacenan mis datos?",
+      "a": "Su información se almacena en infraestructura de nube gestionada (Supabase, proporcionada a través de Lovable Cloud), con los datos principales alojados en el Reino Unido y la UE. Cuando un subencargado opera fuera del Reino Unido, nos basamos en las Cláusulas Contractuales Tipo."
+    },
+    "faq2": {
+      "q": "¿Está cifrada mi información?",
+      "a": "Sí. Todo el tráfico se cifra en tránsito mediante TLS, y los datos se cifran en reposo en infraestructura gestionada. Las copias de seguridad heredan el mismo cifrado. No utilizamos cifrado de extremo a extremo, ya que ello impediría las funciones de compartición y apoyo que usted decide utilizar."
+    },
+    "faq3": {
+      "q": "¿Quién puede acceder a mi información?",
+      "a": "Solo usted, y cualquier terapeuta con el que decida compartirla explícitamente. Las reglas de acceso se aplican a nivel de base de datos, de modo que un terapeuta no puede ver los clientes de otro terapeuta. Las acciones sensibles de los terapeutas se registran en un log de auditoría."
+    },
+    "faq4": {
+      "q": "¿Vende Theralink los datos de los usuarios?",
+      "a": "No. Nunca vendemos ni alquilamos información personal, y no compartimos datos con anunciantes ni con proveedores de perfilado."
+    },
+    "faq5": {
+      "q": "¿Puede la IA leer mi información?",
+      "a": "Las funciones de IA procesan únicamente el contenido necesario para generar lo que usted solicitó, como una reflexión o un resumen. Su contenido de salud mental nunca se utiliza para entrenar modelos de IA, y los proveedores de los modelos no lo conservan con fines de entrenamiento."
+    },
+    "faq6": {
+      "q": "¿Cómo está protegida mi cuenta?",
+      "a": "Las cuentas utilizan autenticación segura con comprobación de contraseñas filtradas, verificación en dos pasos opcional, y la posibilidad de cerrar sesión en otros dispositivos en cualquier momento."
+    },
+    "faq7": {
+      "q": "¿Pueden los terapeutas exportar sus datos?",
+      "a": "Sí. Los terapeutas pueden exportar informes de progreso de clientes y documentación de sesiones en formato PDF, y pueden solicitar una exportación completa de los datos de su cuenta enviándonos un correo electrónico."
+    },
+    "faq8": {
+      "q": "¿Qué ocurre si se produce un incidente de seguridad?",
+      "a": "Seguimos un proceso documentado de respuesta a incidentes. Cuando una brecha de datos personales afecta a los usuarios, notificamos a la ICO del Reino Unido en un plazo de 72 horas cuando así se exige, e informamos directamente a los usuarios afectados."
+    },
+    "faq9": {
+      "q": "¿Cómo puedo contactar con el equipo sobre privacidad?",
+      "a": "Escriba a info@theralinkapp.me. Respondemos a las solicitudes de protección de datos en el plazo de un mes."
+    },
+    "footerLine": "¿Todavía tiene alguna pregunta? Escriba a <1>info@theralinkapp.me</1> o lea la página de <2>Seguridad y Privacidad</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Atrás",
+    "headerTitle": "Cómo utiliza Theralink la IA",
+    "introBanner": "Resumen en lenguaje sencillo de dónde interviene la IA en Theralink, qué hace, qué no hace y a dónde va realmente el texto del cliente.",
+    "section1": {
+      "title": "Qué hace la IA",
+      "item1": "<1>Resumen previo a la sesión para terapeutas.</1> Solo si mantiene activados los resúmenes de IA para terapeutas en Configuración. Aproximadamente 24 horas antes de cada sesión programada, un proceso automatizado sintetiza los últimos 14 días de check-ins del cliente (estado de ánimo, estrés, sueño, energía, etiquetas de sentimiento, reflexiones de texto libre), temas recurrentes, etiquetas de experiencias vitales y cualquier aviso de salvaguarda en una narrativa de 4 a 7 frases para el terapeuta.",
+      "item2": "<1>Asistentes opcionales dentro de la aplicación.</1> Reflexiones posteriores al check-in, sugerencias de regulación, información de enfoque, el chat del compañero \"Thera\" y un asistente de redacción de notas de sesión para terapeutas. Cada uno se ejecuta solo cuando el usuario lo activa explícitamente."
+    },
+    "section2": {
+      "title": "El cribado de riesgo no lo realiza la IA",
+      "para1": "La detección de lenguaje de crisis es un análisis determinista de palabras clave que se ejecuta localmente en el navegador (por ejemplo, \"quiero morir\", \"me voy a matar\", \"hacerme daño\"). Nunca envía contenido a un modelo de IA para realizar ese juicio. Cuando hay una coincidencia, Theralink muestra al cliente recursos de crisis para su país. Si el cliente tiene un terapeuta conectado, la coincidencia también crea un aviso de riesgo que se muestra a ese terapeuta en su panel.",
+      "para2": "<1>Qué es y qué no es un aviso de riesgo.</1> Se genera un aviso cuando el análisis de palabras clave encuentra una coincidencia, cuando un check-in registra un estado de ánimo muy bajo durante varios días seguidos, o cuando un cliente selecciona una etiqueta de sentimiento de crisis explícita. El aviso aparece en el panel del terapeuta y, cuando el terapeuta tiene activadas las alertas por correo electrónico, en un correo de notificación. Es un aviso de mejor esfuerzo para que se revise, no una supervisión en tiempo real: nadie está observando sus entradas mientras las escribe, los avisos pueden verse horas o días después según cuándo vuelva a trabajar el terapeuta, y Theralink nunca contacta a los servicios de emergencia en su nombre.",
+      "para3": "La responsabilidad clínica sobre el riesgo siempre recae en el terapeuta. Theralink no es un servicio de emergencia ni de crisis. Si puede estar en peligro inmediato, utilice el número de emergencias de su país o una línea de crisis local."
+    },
+    "section3": {
+      "title": "A dónde va el texto del cliente",
+      "item1": "Las solicitudes de IA se enrutan a través del <1>Lovable AI Gateway</1>, un proxy del lado del servidor. Desde allí, las solicitudes se envían a <3>Google Gemini</3> (modelos Gemini). El contenido no se envía a ningún otro proveedor de IA.",
+      "item2": "No utilizamos su contenido para entrenar ningún modelo, y no permitimos que nuestro proveedor de IA lo haga en virtud de los términos empresariales de la API que utilizamos. Publicamos los términos vigentes del proveedor si se solicitan.",
+      "item3": "El contenido original de los check-ins, diarios y reflexiones se almacena en la base de datos de Theralink, cifrado en reposo, con seguridad a nivel de fila, de modo que solo el usuario (y su terapeuta, cuando esté explícitamente conectado) pueden leerlo.",
+      "item4": "Los <1>mensajes directos</1> entre cliente y terapeuta <3>no se envían a la IA</3>. Se almacenan, se analizan localmente en busca de palabras clave de crisis, y se muestran al terapeuta.",
+      "item5": "Las <1>entradas de diario y reflexiones privadas</1> solo se envían a la IA cuando el usuario activa expresamente una función de IA sobre ellas. Nunca se envían de forma silenciosa para su análisis."
+    },
+    "section4": {
+      "title": "Qué no hace la IA"
+    },
+    "doesNotDo": {
+      "item1": "Diagnosticar enfermedades mentales",
+      "item2": "Sustituir a los terapeutas",
+      "item3": "Tomar decisiones clínicas",
+      "item4": "Prescribir tratamiento",
+      "item5": "Sustituir a los servicios de emergencia",
+      "item6": "Compartir información privada con otros usuarios",
+      "item7": "Evaluar o puntuar el riesgo de suicidio o autolesión",
+      "item8": "Enviar mensajes a los clientes en nombre de un terapeuta",
+      "item9": "Aprender de sus datos con el tiempo: cada solicitud carece de estado (stateless)"
+    },
+    "section5": {
+      "title": "Supervisión humana",
+      "body": "Los terapeutas siguen siendo responsables de cada decisión clínica. La IA redacta borradores, resume y sugiere; una persona revisa, edita y decide. Nada de lo generado por la IA se envía a un cliente ni se añade a un registro clínico sin que un terapeuta decida hacerlo. La IA es una asistente, no una clínica."
+    },
+    "section6": {
+      "title": "Principios de IA responsable"
+    },
+    "principles": {
+      "transparencyTitle": "Transparencia",
+      "transparencyBody": "Decimos con claridad dónde se utiliza la IA y qué ve.",
+      "privacyTitle": "Privacidad",
+      "privacyBody": "No utilizamos contenido de salud mental para entrenar modelos, y puede desactivar por completo las funciones de IA en Configuración.",
+      "oversightTitle": "Supervisión humana",
+      "oversightBody": "El criterio clínico siempre permanece en manos del terapeuta.",
+      "fairnessTitle": "Equidad",
+      "fairnessBody": "El lenguaje y las sugerencias se revisan para evitar estereotipos o exclusión.",
+      "improvementTitle": "Mejora continua",
+      "improvementBody": "Los resultados se revisan y las instrucciones (prompts) se perfeccionan a medida que aprendemos.",
+      "safetyTitle": "Seguridad",
+      "safetyBody": "La detección de riesgo es determinista, y los recursos de crisis están siempre a un toque de distancia."
+    },
+    "footerLine": "¿Preguntas sobre esto? Escriba a info@theralinkapp.me. Las condiciones completas sobre los datos figuran en nuestra Política de Privacidad y en el ATD. Consulte también el <1>Centro de Confianza</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Volver al Centro de Confianza",
+    "pageTitle": "Seguridad y Privacidad",
+    "pageDescription": "Cómo almacena, cifra y protege Theralink la información de salud mental, quién puede acceder a ella y cómo se utiliza la IA de forma responsable.",
+    "title": "Seguridad y Privacidad",
+    "lastReviewed": "Última revisión: {{date}}",
+    "intro": "La información de salud mental merece el más alto nivel de protección. Theralink está diseñado con la seguridad y la privacidad en su núcleo, para que la información que las personas nos confían permanezca privada, controlada y segura. Esta página la mantiene el equipo de Theralink y describe los controles que operamos actualmente.",
+    "section1": {
+      "title": "Cómo se almacenan sus datos",
+      "body": "La información del cliente se almacena en infraestructura de nube gestionada (Supabase, a través de Lovable Cloud), protegida mediante cifrado en tránsito, cifrado en reposo, autenticación segura, reglas de acceso a nivel de base de datos y prácticas operativas conformes a los estándares del sector."
+    },
+    "section2": {
+      "title": "Su información",
+      "bullet1": "Nunca vendemos información personal.",
+      "bullet2": "Su información se utiliza únicamente para prestar el servicio Theralink.",
+      "bullet3": "Solo los usuarios autorizados pueden acceder a su propia información.",
+      "bullet4": "Usted mantiene el control de sus datos personales, incluida su eliminación."
+    },
+    "section3": {
+      "title": "La IA y sus datos",
+      "body": "La IA ayuda con reflexiones personalizadas, ejercicios de bienestar, apoyo administrativo y productividad de los terapeutas. La IA nunca diagnostica enfermedades mentales, sustituye a un terapeuta, toma decisiones clínicas, prescribe tratamiento ni opera sin supervisión humana. El criterio clínico siempre permanece en manos del terapeuta.",
+      "readMore": "Lea la página completa de <1>Transparencia de la IA</1>."
+    },
+    "section4": {
+      "title": "Cifrado",
+      "transit": "<1>En tránsito:</1> Todo el tráfico se sirve a través de HTTPS con HSTS activado. No existen endpoints en texto plano.",
+      "atRest": "<1>En reposo:</1> Los datos se cifran con AES-256 en infraestructura gestionada. Las copias de seguridad heredan el mismo cifrado.",
+      "e2eeNote": "<1>Una nota sobre el cifrado de extremo a extremo:</1> No utilizamos un cifrado de extremo a extremo real, porque hacerlo impediría que su terapeuta leyera lo que usted decide compartir con él o ella, y rompería las funciones de IA que le ayudan a regularse entre sesiones. En su lugar, mantenemos los datos legibles por la plataforma bajo un estricto control de acceso (véase más abajo)."
+    },
+    "section5": {
+      "title": "Control de acceso",
+      "bullet1": "La Seguridad a Nivel de Fila se aplica en todas las tablas que contienen datos de usuario, a nivel de base de datos. Un terapeuta literalmente no puede consultar los clientes de otro terapeuta, ni siquiera si hubiera un error en el código de nuestra aplicación.",
+      "bullet2": "Los roles se almacenan en una tabla independiente de los perfiles de usuario para prevenir los patrones más comunes de escalada de privilegios.",
+      "bullet3": "Las acciones sensibles del terapeuta (visualizar los check-ins de un cliente, abrir un resumen previo a la sesión) generan una entrada en un log de auditoría.",
+      "bullet4": "Las edge functions validan explícitamente los tokens de sesión. No existe confianza implícita en ningún identificador proporcionado por el usuario.",
+      "bullet5": "Las credenciales de los terapeutas y los documentos cargados se almacenan en buckets de almacenamiento privados con políticas de carga explícitas vinculadas a la cadena de verificación."
+    },
+    "section6": {
+      "title": "Seguridad de la cuenta",
+      "bullet1": "<1>Protección contra contraseñas filtradas:</1> Las contraseñas nuevas se comprueban frente a la base de datos Have I Been Pwned. Las contraseñas reutilizadas o filtradas se rechazan al registrarse y al cambiar la contraseña.",
+      "bullet2": "<1>Verificación en dos pasos (TOTP):</1> Disponible para todas las cuentas desde la sección de seguridad de la página de Perfil. Muy recomendable para cualquier cuenta que contenga datos de clientes.",
+      "bullet3": "<1>Sin registros anónimos.</1> Correo electrónico y contraseña, o inicio de sesión con Google.",
+      "bullet4": "<1>Control de sesión:</1> Puede cerrar sesión en todos los demás dispositivos en cualquier momento desde la sección de seguridad de su página de Perfil.",
+      "bullet5": "<1>Compartición con un terapeuta:</1> Todo lo que escribe es privado hasta que conecta con un terapeuta. Cuando acepta a un terapeuta, sus check-ins pasan a ser visibles para ese terapeuta, de modo que tenga contexto desde el principio. Las entradas de diario y las reflexiones permanecen privadas a menos que las comparta una por una, y al finalizar la conexión se detiene la compartición.",
+      "bullet6": "<1>Conservación de cuentas inactivas:</1> Las cuentas inactivas durante 24 meses se eliminan de forma reversible (soft-deleted), con un período de gracia de 30 días antes de la eliminación permanente. Se envía un correo electrónico a los clientes antes de cada uno de estos pasos."
+    },
+    "section7": {
+      "title": "Residencia de los datos",
+      "body": "Theralink está disponible internacionalmente. Nuestro proveedor de infraestructura aloja la base de datos principal y el almacenamiento de archivos en la Unión Europea / Reino Unido, y el soporte puede prestarse desde otras ubicaciones. Cuando un subencargado procesa datos fuera de esa región, nos basamos en las Cláusulas Contractuales Tipo. Si necesita confirmación por escrito de la región de alojamiento actual para un despliegue concreto, contáctenos y se la proporcionaremos."
+    },
+    "section8": {
+      "title": "Lo que nunca hacemos",
+      "bullet1": "No vendemos ni alquilamos ningún dato personal.",
+      "bullet2": "No utilizamos contenido de salud mental (reflexiones, diarios, chat) para entrenar modelos de IA. Las conversaciones enviadas al compañero de IA no son conservadas por el proveedor del modelo con fines de entrenamiento.",
+      "bullet3": "No compartimos datos con anunciantes ni proveedores de análisis que creen perfiles de usuario."
+    },
+    "section9": {
+      "title": "Sus derechos",
+      "intro": "Viva donde viva, puede solicitarnos (estos derechos están garantizados por el RGPD del Reino Unido/UE y los aplicamos a todos los usuarios):",
+      "bullet1": "Acceder a una copia de sus datos.",
+      "bullet2": "Corregir cualquier dato incorrecto.",
+      "bullet3": "Eliminar su cuenta: esto conlleva la eliminación en cascada de sus check-ins, reflexiones, mensajes, asignaciones e historial de auditoría en toda la plataforma.",
+      "bullet4": "Restringir u oponerse al tratamiento.",
+      "bullet5": "Trasladar sus datos a otro servicio.",
+      "contactLine": "Contacte con <1>info@theralinkapp.me</1>. Respondemos en el plazo de un mes."
+    },
+    "section10": {
+      "title": "Subencargados",
+      "intro": "Estos son los únicos terceros que en algún momento tienen acceso a los datos de los usuarios, y solo para los fines concretos que se indican a continuación."
+    },
+    "subprocessors": {
+      "headerProvider": "Proveedor",
+      "headerPurpose": "Finalidad",
+      "headerRegion": "Región",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Base de datos, autenticación, almacenamiento de archivos, edge functions",
+      "row1Region": "UE / Reino Unido",
+      "row2Name": "Resend",
+      "row2Purpose": "Envío de correos electrónicos transaccionales y de autenticación",
+      "row2Region": "UE / EE. UU. (con CCT vigentes)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Facturación de suscripciones de terapeutas (sin datos de clientes)",
+      "row3Region": "UE / EE. UU. (con CCT vigentes)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Respuestas del compañero de IA. Sin entrenamiento con datos de usuarios.",
+      "row4Region": "UE / EE. UU. (con CCT vigentes)"
+    },
+    "section11": {
+      "title": "Si algo sale mal",
+      "body": "Seguimos un proceso documentado de respuesta a incidentes. En caso de una brecha de datos personales que afecte a los usuarios, notificaremos a la autoridad de control pertinente (la ICO del Reino Unido para nuestro registro en el Reino Unido, y cualquier otro regulador aplicable) en un plazo de 72 horas cuando así se exija, e informaremos directamente a los usuarios afectados.",
+      "linksLine": "Lea la <1>política de respuesta a incidentes</1> completa. Para notificar una vulnerabilidad, consulte <2>nuestra página de divulgación responsable</2>."
+    },
+    "section12": {
+      "title": "Cumplimiento y documentación",
+      "linkPrivacyPolicy": "Política de Privacidad",
+      "linkDpa": "Acuerdo de Tratamiento de Datos",
+      "linkDpia": "Evaluación de Impacto Relativa a la Protección de Datos (EIPD)",
+      "linkSafeguarding": "Política de Salvaguarda",
+      "linkAcceptableUse": "Política de Uso Aceptable",
+      "linkTerms": "Términos de Uso",
+      "icoLine": "Número de registro de responsable del tratamiento ante la ICO del Reino Unido: <1>{{number}}</1>",
+      "contactLabel": "Contacto de Protección de Datos:"
+    },
+    "section13": {
+      "title": "Limitaciones con honestidad",
+      "body": "Actualmente no contamos con la certificación SOC 2 ni ISO 27001, y todavía no hemos encargado una prueba de penetración independiente. Confiamos en la postura de cumplimiento de nuestro proveedor de infraestructura gestionada y en los controles de seguridad descritos en esta página. A medida que crezcamos, añadiremos estas certificaciones externas y las publicaremos aquí."
+    },
+    "section14": {
+      "title": "¿Necesita ayuda?",
+      "body": "¿Preguntas sobre privacidad o seguridad? Contáctenos en <1>info@theralinkapp.me</1>. También puede leer las <2>Preguntas Frecuentes sobre Seguridad</2>."
+    }
+  }
+}

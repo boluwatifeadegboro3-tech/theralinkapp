@@ -21,7 +21,15 @@
     "crisisWarningNoCall": "ثيرالينك ليس مخصصًا للدعم العاجل. إذا كنت تمر بأزمة، تواصل مع <emergency>{{emergencyNumber}}</emergency>. قد لا يرى معالجك رسالتك حتى جلستك القادمة.",
     "crisisWarningNoCountry": "ثيرالينك ليس مخصصًا للدعم العاجل. إذا كنت تمر بأزمة، اطلع على <helpLink>دعم الأزمات في بلدك</helpLink>. قد لا يرى معالجك رسالتك حتى جلستك القادمة.",
     "messagingPausedBodyWithNumber": "حساب معالجك معلّق مؤقتًا. سجل المحادثة الحالي لا يزال مرئيًا. للدعم العاجل، راجع <helpLink>احصل على مساعدة</helpLink> أو اتصل بـ <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "حساب معالجك معلّق مؤقتًا. سجل المحادثة الحالي لا يزال مرئيًا. للدعم العاجل، راجع <helpLink>احصل على مساعدة</helpLink>."
+    "messagingPausedBodyNoNumber": "حساب معالجك معلّق مؤقتًا. سجل المحادثة الحالي لا يزال مرئيًا. للدعم العاجل، راجع <helpLink>احصل على مساعدة</helpLink>.",
+    "loadErrorTitle": "خطأ",
+    "loadErrorDescription": "فشل تحميل الرسائل",
+    "billingLockedTitle": "مقفل أثناء إيقاف الفوترة مؤقتًا",
+    "billingLockedDescription": "هذا العميل مقفل حتى يتم تحديث الفوترة. سجل المحادثة الحالي لا يزال مرئيًا.",
+    "sendErrorTitle": "خطأ",
+    "sendErrorDescription": "فشل إرسال الرسالة",
+    "hours24_7": "على مدار الساعة، كل يوم",
+    "emergencyLabel": "خدمات الطوارئ"
   },
   "videoSessionCard": {
     "cancelled": "ملغاة",
@@ -39,7 +47,11 @@
     "cancelSessionTitle": "إلغاء الجلسة؟",
     "cancelSessionDescription": "هل أنت متأكد أنك تريد إلغاء جلسة الفيديو هذه؟ لا يمكن التراجع عن هذا الإجراء.",
     "keepSession": "الاحتفاظ بالجلسة",
-    "cancelSession": "إلغاء الجلسة"
+    "cancelSession": "إلغاء الجلسة",
+    "scheduledToastTitle": "تمت جدولة الجلسة",
+    "scheduledToastDescription": "تمت جدولة جلسة الفيديو بنجاح",
+    "cancelledToastTitle": "تم إلغاء الجلسة",
+    "cancelledToastDescription": "تم إلغاء جلسة الفيديو"
   },
   "typingIndicator": {
     "avatarAlt": "مساعد ثيرا"

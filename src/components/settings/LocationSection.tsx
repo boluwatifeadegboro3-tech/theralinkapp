@@ -53,18 +53,18 @@ export function LocationSection({ country, timezone, onCountryChange, onTimezone
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Globe className="h-5 w-5 text-primary" />
-          Location
+          {t('location.cardTitle')}
         </CardTitle>
         <CardDescription>
-          Used to show relevant crisis resources and session times.
+          {t('location.cardDescription')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Country</Label>
+          <Label>{t('location.country')}</Label>
           <Select value={country} onValueChange={onCountryChange}>
             <SelectTrigger>
-              <SelectValue placeholder="Select your country" />
+              <SelectValue placeholder={t('location.countryPlaceholder')} />
             </SelectTrigger>
             <SelectContent className="max-h-[300px]">
               {countries.map((c) => (
@@ -75,10 +75,10 @@ export function LocationSection({ country, timezone, onCountryChange, onTimezone
         </div>
 
         <div className="space-y-2">
-          <Label>Timezone</Label>
+          <Label>{t('location.timezone')}</Label>
           <Select value={timezone} onValueChange={onTimezoneChange}>
             <SelectTrigger>
-              <SelectValue placeholder="Select your timezone" />
+              <SelectValue placeholder={t('location.timezonePlaceholder')} />
             </SelectTrigger>
             <SelectContent className="max-h-[300px]">
               {timezones.map((tz) => (
@@ -87,7 +87,7 @@ export function LocationSection({ country, timezone, onCountryChange, onTimezone
             </SelectContent>
           </Select>
           <p className="text-xs text-muted-foreground">
-            Peer circle session times will be displayed in your timezone.
+            {t('location.timezoneHint')}
           </p>
         </div>
       </CardContent>

@@ -27,7 +27,16 @@
     "escalate": "管理者へエスカレート",
     "user": "ユーザー",
     "reason": "理由",
-    "createdAt": "フラグ設定日時"
+    "createdAt": "フラグ設定日時",
+    "cardLabel": "リスクフラグ",
+    "active": "対応中",
+    "userMeta": "ユーザー: {{id}}... • {{date}}",
+    "resolveDialogTitle": "リスクフラグを解決",
+    "resolveDialogDescription": "このフラグをどのように解決したかメモを追加してください。",
+    "notesPlaceholder": "解決メモ（任意）...",
+    "cancel": "キャンセル",
+    "resolving": "解決中...",
+    "markResolved": "解決済みにする"
   },
   "circles": {
     "title": "割り当てられたサークル",

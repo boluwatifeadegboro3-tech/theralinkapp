@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
-import { resolveFocusJourney } from '@/lib/focusJourney';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export type ChecklistKey = 'focus_today' | 'tone' | 'check_in' | 'everyday';
@@ -17,19 +17,11 @@ export interface ChecklistItem {
 
 const CIRCLE_VISITED_KEY = 'theralink_circle_visited';
 const DISMISSED_KEY = 'theralink_start_here_dismissed';
-const CELEBRATED_KEY = 'theralink_first_journey_celebrated';
 /** Durable key marking the whole card as finished with. */
 const CARD_KEY = '__card__';
 
-export const FIRST_JOURNEY_CLOSING = `This is only your starting point.
-
-As you continue using Theralink, your check-ins and reflections help build a clearer picture of your wellbeing over time.
-
-You'll be able to notice what's changing, recognise recurring patterns, see what helps, and reflect on your progress.
-
-You don't have to figure everything out at once. Just keep checking in.`;
-
 export function useFirstDayChecklist() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { ids } = useFocusAreas();
   const idsKey = (ids ?? []).join(',');
@@ -41,14 +33,12 @@ export function useFirstDayChecklist() {
     everyday: false,
   });
   const [dismissed, setDismissedState] = useState(false);
-  const [celebrated, setCelebratedState] = useState(false);
 
   useEffect(() => {
     try {
       // Local value is only a fast first paint; the server record below is
       // the source of truth and never comes back once set.
       setDismissedState(localStorage.getItem(DISMISSED_KEY) === 'true');
-      setCelebratedState(localStorage.getItem(CELEBRATED_KEY) === 'true');
     } catch {}
   }, []);
 
@@ -96,36 +86,32 @@ export function useFirstDayChecklist() {
     };
   }, [refresh]);
 
-  const journey = resolveFocusJourney(ids);
-
   const items: ChecklistItem[] = [
     {
       key: 'focus_today',
-      label: "Set today's focus",
-      description:
-        "Practical steps to settle what you told us is on your mind. Start at the top and work down.",
+      label: t('firstJourneyCard.checklist.focusToday.label'),
+      description: t('firstJourneyCard.checklist.focusToday.description'),
       to: '/dashboard#todays-focus',
       done: done.focus_today,
     },
     {
       key: 'tone',
-      label: 'Set how Thera speaks to you',
-      description: 'Choose the tone that feels right — gentle, direct, or somewhere between.',
+      label: t('firstJourneyCard.checklist.tone.label'),
+      description: t('firstJourneyCard.checklist.tone.description'),
       to: '/settings#tone',
       done: done.tone,
     },
     {
       key: 'check_in',
-      label: 'Do your first check in',
-      description:
-        'A minute on how today is sitting with you. This is where your tracking and progress begin.',
+      label: t('firstJourneyCard.checklist.checkIn.label'),
+      description: t('firstJourneyCard.checklist.checkIn.description'),
       to: '/check-in',
       done: done.check_in,
     },
     {
       key: 'everyday',
-      label: 'Go through Everyday support',
-      description: 'Short, guided pieces for the moments between check-ins.',
+      label: t('firstJourneyCard.checklist.everyday.label'),
+      description: t('firstJourneyCard.checklist.everyday.description'),
       to: '/dashboard#everyday-support',
       done: done.everyday,
     },
@@ -144,11 +130,6 @@ export function useFirstDayChecklist() {
     void recordDismissal('first_journey', CARD_KEY, 'dismissed');
   };
 
-  const markCelebrated = () => {
-    try { localStorage.setItem(CELEBRATED_KEY, 'true'); } catch {}
-    setCelebratedState(true);
-  };
-
   return {
     items,
     completed,
@@ -158,10 +139,6 @@ export function useFirstDayChecklist() {
     dismiss,
     markStep,
     refresh,
-    journey,
-    celebrated,
-    markCelebrated,
-    closingMessage: FIRST_JOURNEY_CLOSING,
   };
 }
 

@@ -7,7 +7,7 @@ import { OutcomeStatement } from './OutcomeStatement';
 import { AdaptivePacingBanner } from './AdaptivePacingBanner';
 import { TrackToolsSection } from './TrackToolsSection';
 import type { Track, Module, TrackProgress } from './types';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 const iconMap: Record<string, any> = {
   heart: Heart,
@@ -72,7 +72,7 @@ export function TrackDetailView({
             className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Tracks
+            {t('trackDetailView.backToTracks')}
           </button>
 
           <div className="mb-6 animate-fade-in">
@@ -82,7 +82,7 @@ export function TrackDetailView({
               </div>
               <div className="min-w-0 flex-1">
                 <h1 className="text-xl font-bold text-foreground break-words">{track.name}</h1>
-                <p className="text-muted-foreground text-sm">{modules.length} modules</p>
+                <p className="text-muted-foreground text-sm">{t('list.modules', { count: modules.length })}</p>
               </div>
             </div>
             <p className="text-muted-foreground mb-4">{track.description}</p>
@@ -112,11 +112,13 @@ export function TrackDetailView({
               <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm text-foreground font-medium">Important Safety Note</p>
+                  <p className="text-sm text-foreground font-medium">{t('trackDetailView.importantSafetyNoteTitle')}</p>
                   <p className="text-sm text-muted-foreground">
-                    If you are in crisis or thinking about self-harm, please use the{' '}
-                    <Link to="/get-help" className="text-primary underline hover:no-underline">Get Help Now</Link>{' '}
-                    page for immediate support.
+                    <Trans
+                      t={t}
+                      i18nKey="trackDetailView.crisisNoteBody"
+                      components={{ 1: <Link to="/get-help" className="text-primary underline hover:no-underline" /> }}
+                    />
                   </p>
                 </div>
               </div>
@@ -127,12 +129,13 @@ export function TrackDetailView({
               <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm text-foreground font-medium">Important Note</p>
+                  <p className="text-sm text-foreground font-medium">{t('trackDetailView.importantNoteTitle')}</p>
                   <p className="text-sm text-muted-foreground">
-                    This track supports self-help alongside recovery, not as a replacement for professional treatment. 
-                    Some addictions require medical supervision for safe withdrawal. If you need specialised support, 
-                    please seek help from a qualified provider or visit the{' '}
-                    <Link to="/get-help" className="text-primary underline hover:no-underline">Get Help</Link> page.
+                    <Trans
+                      t={t}
+                      i18nKey="trackDetailView.addictionNoteBody"
+                      components={{ 1: <Link to="/get-help" className="text-primary underline hover:no-underline" /> }}
+                    />
                   </p>
                 </div>
               </div>
@@ -186,7 +189,7 @@ export function TrackDetailView({
                     <div className="flex-1 min-w-0">
                       <h3 className="font-medium text-foreground truncate">{module.title}</h3>
                       {module.time_anchor && module.time_anchor !== 'anytime' && (
-                        <p className="text-xs text-muted-foreground capitalize">{module.time_anchor} anchor</p>
+                        <p className="text-xs text-muted-foreground capitalize">{t('trackDetailView.timeAnchorSuffix', { anchor: module.time_anchor })}</p>
                       )}
                     </div>
                     <ChevronRight className="h-5 w-5 text-muted-foreground" />

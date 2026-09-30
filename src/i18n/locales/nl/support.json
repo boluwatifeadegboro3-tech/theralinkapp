@@ -12,14 +12,29 @@
     "conversations": "Gesprekken",
     "noConversations": "Nog geen gesprekken",
     "startChat": "Start een gesprek",
-    "welcomeTitle": "Hoe kan ik u vandaag helpen?"
+    "welcomeTitle": "Hoe kan ik u vandaag helpen?",
+    "defaultGreeting": "Hoi. Wat houdt je bezig?"
   },
   "messages": {
     "welcome": "Hoi! Ik ben Thera en ik ben er voor je. Hoe voel je je vandaag?",
     "error": "Sorry, er ging iets mis. Probeer het opnieuw.",
     "limit": "Je hebt je dagelijkse berichtlimiet bereikt.",
     "limitReached": "Dagelijks limiet bereikt",
-    "upgradePrompt": "Upgrade naar Premium voor onbeperkte gesprekken met mij."
+    "upgradePrompt": "Upgrade naar Premium voor onbeperkte gesprekken met mij.",
+    "loadError": "Fout bij het laden van het gesprek",
+    "tryAgain": "Probeer het opnieuw",
+    "signInRequired": "Log in om met Thera te chatten",
+    "signInRequiredDesc": "Je gesprekken zijn privé en gekoppeld aan je account.",
+    "rateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+    "paymentRequired": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+    "serviceUnavailable": "Thera is tijdelijk niet beschikbaar. Probeer het zo weer.",
+    "connectionFailed": "Verbinding mislukt",
+    "emptyResponse": "Thera heeft even nodig. Probeer het nogmaals te verzenden.",
+    "timeoutTitle": "Thera heeft even nodig",
+    "timeoutDesc": "Nog geen reactie. Probeer het opnieuw.",
+    "retryHint": "Dat bericht is niet verzonden. Probeer het opnieuw.",
+    "connectionIssue": "Verbindingsprobleem",
+    "deleteError": "Fout bij het verwijderen van het gesprek"
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",
@@ -76,7 +91,24 @@
     "sourceLine": "Bron: {{source}} · Laatst geverifieerd op {{lastVerified}} · Volgende controle {{nextReview}}",
     "verifiedElsewhere": "Geverifieerde hulplijnen voor {{country}} staan vermeld in onze partnergids.",
     "contactLocalEmergency": "Neem contact op met je lokale alarmnummer als je mogelijk in direct gevaar bent, of open de gids hieronder voor hulplijnen in {{country}}.",
-    "openDirectory": "Open {{name}} (verlaat Theralink)"
+    "openDirectory": "Open {{name}} (verlaat Theralink)",
+    "directoryDescription": "Een gratis overzicht van geverifieerde hulplijnen in meer dan 130 landen.",
+    "emergencyLabel": "Alarmdiensten",
+    "hours24_7": "24 uur per dag, elke dag",
+    "lines": {
+      "lifeline988": {
+        "description": "Gratis, vertrouwelijke ondersteuning voor mensen in nood."
+      },
+      "samaritans": {
+        "description": "Iemand om mee te praten, wat je ook doormaakt."
+      },
+      "shout": {
+        "description": "Ondersteuning via tekstberichten, als praten te veel voelt."
+      },
+      "nhs111": {
+        "description": "Urgente medische en psychische hulp die niet levensbedreigend is."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Dringend hulp nodig?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "neem contact op met het Theralink-team"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Ik zag dat je hebt bijgewerkt wat je met je meedraagt. Vertel me meer over wat er is gebeurd.",
+      "chips": [
+        "Waar begin ik?",
+        "Er is iets veranderd",
+        "Blijf bij mij"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Je hebt de focus van vandaag geopend. Wat voelt daarin nu het meest levend voor je?",
+      "chips": [
+        "Laten we erover praten",
+        "Ik voel me vastzitten",
+        "Help me op gang"
+      ]
+    },
+    "rightNow": {
+      "content": "Je kwam hier vanuit Nu. Wat gebeurt er op dit moment in je lichaam of geest?",
+      "chips": [
+        "Ik moet kalmeren",
+        "Ik voel me overweldigd",
+        "Laten we vertragen"
+      ]
+    },
+    "laterToday": {
+      "content": "Je hebt Later Vandaag geopend. Hoe wil je dat de rest van de dag voelt?",
+      "chips": [
+        "Ik heb een plan nodig",
+        "Ik ben nerveus over later",
+        "Help me het tempo te bepalen"
+      ]
+    },
+    "tonight": {
+      "content": "Je hebt de stap van vanavond geopend. Wat voelde vandaag het zwaarst?",
+      "chips": [
+        "Help me tot rust te komen",
+        "Ik kan niet slapen",
+        "Reflecteer met mij"
+      ]
+    },
+    "reflection": {
+      "content": "Je gaat richting reflectie. Wat zou meer helpen, iets uitpluizen of gewoon gehoord worden?",
+      "chips": [
+        "Luister gewoon",
+        "Help me het uit te pluizen",
+        "Benoem wat ik voel"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Je komt van een dagboekaanzet. Wil je praten over wat er opkomt voordat je gaat schrijven?",
+      "chips": [
+        "Laten we erover praten",
+        "Help me woorden te vinden",
+        "Overslaan en schrijven"
+      ]
+    },
+    "notification": {
+      "content": "Je kwam hier vanuit een melding. Wat maakte dat je erop tikte?",
+      "chips": [
+        "Een gevoel",
+        "Er is iets gebeurd",
+        "Gewoon even kijken"
+      ]
+    },
+    "moodInsight": {
+      "content": "Je hebt dit geopend vanuit een stemmingsinzicht. Is er iets veranderd sinds je laatste check-in?",
+      "chips": [
+        "Ja, veel",
+        "Een beetje",
+        "Niet echt"
+      ]
+    },
+    "moment": {
+      "content": "Je komt net van: “{{label}}”. Wil je hierbij blijven, of dieper kijken naar wat eronder zit?",
+      "chips": [
+        "Hierbij blijven",
+        "Wat zit eronder?",
+        "Help me te aarden"
+      ]
+    },
+    "focusComplete": {
+      "content": "Je hebt aan het plan van vandaag gewerkt. Hoe voel je je nu het echt af is?",
+      "chips": [
+        "Lichter",
+        "Nog steeds zwaar",
+        "Ergens ertussenin"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Ik ben hier bij je. Ik weet al wat je hebt gedeeld over {{topic}}, dus je hoeft niets dubbel uit te leggen. Zeg zo veel of zo weinig als je wilt — ik luister.",
+    "noTopic": "Ik ben hier bij je. Ik weet al wat je hebt gedeeld, dus je hoeft niets dubbel uit te leggen. Zeg zo veel of zo weinig als je wilt — ik luister.",
+    "chips": [
+      "Er zit meer achter",
+      "Ik moet gewoon even mijn hart luchten",
+      "Blijf even bij mij"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Spraakinvoerfout",
+    "voiceErrors": {
+      "notAllowed": "Microfoontoegang geweigerd. Schakel dit in bij je browserinstellingen.",
+      "noSpeech": "Geen spraak gedetecteerd. Probeer het opnieuw.",
+      "audioCapture": "Geen microfoon gevonden. Controleer je apparaat.",
+      "network": "Netwerkfout. Controleer je verbinding.",
+      "default": "Spraakinvoer mislukt. Probeer het opnieuw."
+    },
+    "transcribing": "Transcriberen...",
+    "listeningSpeakNow": "Luistert... spreek nu",
+    "aiDisclaimer": "Theralink kan fouten maken. Geen vervanging voor professionele zorg."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privé voor jou",
+    "history": {
+      "subtitle": "Er voor je, altijd."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Praat het van je af. Ik luister.",
+      "adjustTone": "Toon en voornaamwoorden aanpassen"
+    },
+    "crisisDialog": {
+      "title": "Jouw veiligheid staat voorop",
+      "description": "Het klinkt alsof je iets serieus doormaakt. Thera is niet uitgerust voor crisisondersteuning. zoek alsjeblieft direct professionele hulp.",
+      "resourcesLabel": "Crisishulp:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, 24/7)",
+      "shout": "📱 Shout: sms HELLO naar 85258",
+      "international": "🌍 Internationaal: bezoek /get-help",
+      "viewAllResources": "Bekijk Alle Crisishulpbronnen",
+      "continueAnyway": "Toch verdergaan met chatten met Thera"
+    },
+    "startNewChatAriaLabel": "Nieuwe chat starten",
+    "openHistoryAriaLabel": "Gespreksgeschiedenis openen"
   }
 }

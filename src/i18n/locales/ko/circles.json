@@ -146,5 +146,30 @@
     "joinSession": "세션 참여",
     "noLinkYet": "아직 링크가 없습니다",
     "leave": "탈퇴"
+  },
+  "circleCard": {
+    "full": "정원 마감",
+    "spotsLeft_one": "{{count}}자리 남음",
+    "spotsLeft_other": "{{count}}자리 남음",
+    "moderatorLed": "모더레이터 진행",
+    "member": "멤버",
+    "joinMeeting": "모임 참여",
+    "leave": "나가기",
+    "reportDialogTitle": "문제 신고",
+    "reportDialogDescription": "우려되는 사항이 있으면 신고하여 커뮤니티를 안전하게 유지하는 데 도움을 주세요.",
+    "issueTypeLabel": "문제 유형",
+    "selectIssueTypePlaceholder": "문제 유형 선택",
+    "issueHarassment": "괴롭힘",
+    "issueInappropriateContent": "부적절한 콘텐츠",
+    "issueCrisisBehavior": "위기 행동",
+    "issueRuleViolation": "규칙 위반",
+    "issueOther": "기타",
+    "additionalNotesLabel": "추가 메모 (선택 사항)",
+    "additionalNotesPlaceholder": "추가로 알려주실 내용이 있다면 입력해 주세요...",
+    "submitReport": "신고 제출",
+    "onWaitlist": "대기 중",
+    "fullTryAnother": "정원이 찼습니다. 다른 세션을 이용해 보세요",
+    "joinWaitlist": "대기 목록 등록",
+    "join": "참여하기"
   }
 }

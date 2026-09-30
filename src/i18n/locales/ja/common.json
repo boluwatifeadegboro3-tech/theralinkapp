@@ -45,7 +45,9 @@
   "errors": {
     "generic": "問題が発生しました",
     "networkError": "ネットワークエラー。接続を確認してください。",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "ウェルビーイング履歴に保存されませんでした — このアクションの進捗は引き続き記録されています。",
+    "feedbackNotSaved": "そのフィードバックは保存されませんでした — もう一度お試しください。"
   },
   "disclaimer": {
     "title": "重要なお知らせ",
@@ -83,7 +85,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "通知を閉じる"
   },
   "seo": {
     "landing": {
@@ -288,7 +291,11 @@
     "assignmentCompleted": "課題を完了しました！",
     "couldNotCompleteAssignment": "課題を完了できませんでした。",
     "couldNotSubmitRequest": "リクエストを送信できませんでした。",
-    "genericError": "エラー"
+    "genericError": "エラー",
+    "messageTherapist": "セラピストにメッセージを送る",
+    "acceptFailedDescription": "招待の承認に失敗しました。",
+    "declineFailedDescription": "招待の辞退に失敗しました。",
+    "toggleDetailsAriaLabel": "セラピストの詳細を切り替え"
   },
   "time": {
     "today": "Today",
@@ -665,5 +672,54 @@
       "pendingSync_other": "同期待ちのチェックインが{{count}}件あります",
       "syncNow": "今すぐ同期"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "身体的なストレス症状を軽減する",
+      "calm_body": "体を落ち着かせる",
+      "make_sense": "自分の考えを整理する",
+      "be_heard": "話を聞いてもらいたい",
+      "overwhelmed": "圧倒されていると感じる",
+      "relationships": "人間関係のストレス",
+      "self_worth": "自己価値",
+      "work": "仕事のストレス",
+      "sleep": "睡眠の悩み",
+      "anxious": "不安",
+      "anger": "怒り",
+      "grief": "悲嘆と喪失",
+      "hopeful": "希望を持っている",
+      "grateful": "感謝している",
+      "lonely": "孤独",
+      "numb": "無感覚 / 切り離された感じ",
+      "evening_ritual": "夜のルーティン",
+      "head": "頭",
+      "throat_chest": "喉 / 胸",
+      "stomach": "胃",
+      "shoulders": "肩 / 背中上部",
+      "hands": "手",
+      "legs": "脚 / 足"
+    }
+  },
+  "pagination": {
+    "previous": "前へ",
+    "next": "次へ",
+    "morePages": "さらにページ"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "今、つらいですか？",
+    "therapistConsoleAriaLabel": "セラピストコンソール",
+    "adminConsoleAriaLabel": "管理者コンソール",
+    "openMenuAriaLabel": "メニューを開く",
+    "settings": "設定",
+    "signOut": "サインアウト"
+  },
+  "installPrompt": {
+    "inlineTitle": "スマートフォンにアプリをインストール",
+    "iosInstructions": "<1>共有</1>をタップし、<2>「ホーム画面に追加」</2>を選ぶと、オフラインでもすぐにアクセスできます。",
+    "androidInstruction": "端末にアプリをインストールすると、すぐにアクセスできます。オフラインでも使えます。",
+    "floatingTitle": "Theralinkをホーム画面に追加",
+    "floatingDescription": "ホーム画面にアプリをインストールすると、すぐにアクセスできます。オフラインでも使えます。",
+    "install": "インストール",
+    "notNow": "後で"
   }
 }

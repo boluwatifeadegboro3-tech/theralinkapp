@@ -74,102 +74,318 @@
   },
   "actions": {
     "spiralling": {
-      "coldWater": { "label": "用冷水泼脸", "body": "让神经系统从循环中猛然清醒。10秒就够了。" },
-      "stepOutside": { "label": "出门待一分钟", "body": "换换空气，换换光线。哪怕只是站在门口也算数。" },
-      "coldReset": { "label": "试试30秒冷刺激重置", "body": "当呼吸不够用时，用一个引导式的重置。" },
-      "callSomeone": { "label": "打电话或发消息给某人", "body": "不必聊这件事，听到一个声音就能让你安定下来。" },
-      "tryGrounding": { "label": "试试稳定练习", "body": "通过感官做5-4-3-2-1，一次一样。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "把脑海里打转的说出来，说出口或打出来，命名它能让它慢下来。" }
+      "coldWater": {
+        "label": "用冷水泼脸",
+        "body": "让神经系统从循环中猛然清醒。10秒就够了。"
+      },
+      "stepOutside": {
+        "label": "出门待一分钟",
+        "body": "换换空气，换换光线。哪怕只是站在门口也算数。"
+      },
+      "coldReset": {
+        "label": "试试30秒冷刺激重置",
+        "body": "当呼吸不够用时，用一个引导式的重置。"
+      },
+      "callSomeone": {
+        "label": "打电话或发消息给某人",
+        "body": "不必聊这件事，听到一个声音就能让你安定下来。"
+      },
+      "tryGrounding": {
+        "label": "试试稳定练习",
+        "body": "通过感官做5-4-3-2-1，一次一样。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "把脑海里打转的说出来，说出口或打出来，命名它能让它慢下来。"
+      }
     },
     "overwhelmed": {
-      "stepOutside": { "label": "出门待一分钟", "body": "离开清单所在的房间，哪怕只是片刻。" },
-      "drinkWater": { "label": "喝一整杯水", "body": "小小的、可以做到的事，此刻这就算一次小胜利。" },
-      "stretch": { "label": "把手臂伸展过头顶", "body": "20秒。放松肩膀，吐气的同时。" },
-      "tryGrounding": { "label": "试试稳定练习", "body": "先回到你的身体里，再回到清单上。" },
-      "writeLine": { "label": "只写一行字", "body": "不是计划，只是此刻最响的那个念头。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "让别人帮你一起整理这一堆事。" }
+      "stepOutside": {
+        "label": "出门待一分钟",
+        "body": "离开清单所在的房间，哪怕只是片刻。"
+      },
+      "drinkWater": {
+        "label": "喝一整杯水",
+        "body": "小小的、可以做到的事，此刻这就算一次小胜利。"
+      },
+      "stretch": {
+        "label": "把手臂伸展过头顶",
+        "body": "20秒。放松肩膀，吐气的同时。"
+      },
+      "tryGrounding": {
+        "label": "试试稳定练习",
+        "body": "先回到你的身体里，再回到清单上。"
+      },
+      "writeLine": {
+        "label": "只写一行字",
+        "body": "不是计划，只是此刻最响的那个念头。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "让别人帮你一起整理这一堆事。"
+      }
     },
     "ground": {
-      "holdCold": { "label": "握住一件冰凉的东西", "body": "冰块、冷饮，或者让冷水流过手腕。" },
-      "pressFeet": { "label": "把脚踩实在地板上", "body": "感受真实的接触，用力踩几秒钟。" },
-      "nameSounds": { "label": "说出你能听到的三种声音", "body": "近的，远的，再近一点，不需要认出它们是什么。" },
-      "coldWaterTool": { "label": "冷水", "body": "泼一下脸，比大多数方法重置得更快。" },
-      "slowerBreathing": { "label": "试试放慢呼吸节奏", "body": "呼气比吸气更长，重复几轮。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "大声说出你在哪里，周围有什么。" }
+      "holdCold": {
+        "label": "握住一件冰凉的东西",
+        "body": "冰块、冷饮，或者让冷水流过手腕。"
+      },
+      "pressFeet": {
+        "label": "把脚踩实在地板上",
+        "body": "感受真实的接触，用力踩几秒钟。"
+      },
+      "nameSounds": {
+        "label": "说出你能听到的三种声音",
+        "body": "近的，远的，再近一点，不需要认出它们是什么。"
+      },
+      "coldWaterTool": {
+        "label": "冷水",
+        "body": "泼一下脸，比大多数方法重置得更快。"
+      },
+      "slowerBreathing": {
+        "label": "试试放慢呼吸节奏",
+        "body": "呼气比吸气更长，重复几轮。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "大声说出你在哪里，周围有什么。"
+      }
     },
     "faraway": {
-      "holdTexture": { "label": "触摸有质感的东西", "body": "布料、墙壁，或者你自己的双手，留意细节。" },
-      "sayNameDate": { "label": "大声说出你的名字和今天的日期", "body": "微小的事实能把你拉回房间里。" },
-      "splashWater": { "label": "用冷水泼脸", "body": "一个鲜明的、身体上的锚点，把你带回身体里。" },
-      "slowBodyScan": { "label": "缓慢的身体扫描", "body": "让注意力慢慢扫过全身，一处一处来。" },
-      "stepOutside": { "label": "出门待一分钟", "body": "新鲜空气和换个场景能把你拉回来。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "描述一下此刻\"很远\"的感觉是什么样的。" }
+      "holdTexture": {
+        "label": "触摸有质感的东西",
+        "body": "布料、墙壁，或者你自己的双手，留意细节。"
+      },
+      "sayNameDate": {
+        "label": "大声说出你的名字和今天的日期",
+        "body": "微小的事实能把你拉回房间里。"
+      },
+      "splashWater": {
+        "label": "用冷水泼脸",
+        "body": "一个鲜明的、身体上的锚点，把你带回身体里。"
+      },
+      "slowBodyScan": {
+        "label": "缓慢的身体扫描",
+        "body": "让注意力慢慢扫过全身，一处一处来。"
+      },
+      "stepOutside": {
+        "label": "出门待一分钟",
+        "body": "新鲜空气和换个场景能把你拉回来。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "描述一下此刻\"很远\"的感觉是什么样的。"
+      }
     },
     "anger": {
-      "shakeHands": { "label": "用力甩甩双手", "body": "15秒，让紧绷从手上释放出去。" },
-      "stepOutside": { "label": "走出房间或换个空间", "body": "哪怕只是离开触发源一分钟，也会有帮助。" },
-      "moveBody": { "label": "让身体动起来把它释放掉", "body": "90秒的握拳、呼吸、动作。" },
-      "drinkWater": { "label": "喝点冷水", "body": "在情绪降温时，一个小小的身体重置。" },
-      "writeCantSay": { "label": "写下你说不出口的话", "body": "私密的，没有人会看到，让它在纸上宣泄出来。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "说出那条被越过的界限，不需要有观众。" }
+      "shakeHands": {
+        "label": "用力甩甩双手",
+        "body": "15秒，让紧绷从手上释放出去。"
+      },
+      "stepOutside": {
+        "label": "走出房间或换个空间",
+        "body": "哪怕只是离开触发源一分钟，也会有帮助。"
+      },
+      "moveBody": {
+        "label": "让身体动起来把它释放掉",
+        "body": "90秒的握拳、呼吸、动作。"
+      },
+      "drinkWater": {
+        "label": "喝点冷水",
+        "body": "在情绪降温时，一个小小的身体重置。"
+      },
+      "writeCantSay": {
+        "label": "写下你说不出口的话",
+        "body": "私密的，没有人会看到，让它在纸上宣泄出来。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "说出那条被越过的界限，不需要有观众。"
+      }
     },
     "grief": {
-      "sitWithPhoto": { "label": "拿出一张照片或一件属于TA的物品，静静陪伴", "body": "不带任何任务，只是和它待在一起一分钟。" },
-      "stepOutside": { "label": "出门待一分钟", "body": "让风吹在脸上，等这波情绪过去。" },
-      "breatheWave": { "label": "呼吸，度过这一波情绪", "body": "90秒缓慢的、被见证的呼吸。" },
-      "writeToThem": { "label": "写一些话给TA", "body": "一封不寄出的信，只属于你自己。" },
-      "callSomeone": { "label": "打给一个认识TA的人", "body": "你不必解释这波情绪，TA可能也感受到了。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "让某人陪你一起承接这波情绪。" }
+      "sitWithPhoto": {
+        "label": "拿出一张照片或一件属于TA的物品，静静陪伴",
+        "body": "不带任何任务，只是和它待在一起一分钟。"
+      },
+      "stepOutside": {
+        "label": "出门待一分钟",
+        "body": "让风吹在脸上，等这波情绪过去。"
+      },
+      "breatheWave": {
+        "label": "呼吸，度过这一波情绪",
+        "body": "90秒缓慢的、被见证的呼吸。"
+      },
+      "writeToThem": {
+        "label": "写一些话给TA",
+        "body": "一封不寄出的信，只属于你自己。"
+      },
+      "callSomeone": {
+        "label": "打给一个认识TA的人",
+        "body": "你不必解释这波情绪，TA可能也感受到了。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "让某人陪你一起承接这波情绪。"
+      }
     },
     "cant_sleep": {
-      "letThoughtsOut": { "label": "把想法写在纸上", "body": "脑海里还醒着的一切，都可以等到早上再说。" },
-      "scanBody": { "label": "静静躺着，扫描你的身体", "body": "从头到脚，慢慢来，不为别的，只是留意。" },
-      "getUp": { "label": "起来五分钟", "body": "昏暗的灯光，不看屏幕，然后再回到床上。" },
-      "breathe478": { "label": "用4-7-8呼吸法做六轮", "body": "这个节奏在告诉身体：可以休息了。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "说出让你睡不着的事，此刻没有别人醒着听。" }
+      "letThoughtsOut": {
+        "label": "把想法写在纸上",
+        "body": "脑海里还醒着的一切，都可以等到早上再说。"
+      },
+      "scanBody": {
+        "label": "静静躺着，扫描你的身体",
+        "body": "从头到脚，慢慢来，不为别的，只是留意。"
+      },
+      "getUp": {
+        "label": "起来五分钟",
+        "body": "昏暗的灯光，不看屏幕，然后再回到床上。"
+      },
+      "breathe478": {
+        "label": "用4-7-8呼吸法做六轮",
+        "body": "这个节奏在告诉身体：可以休息了。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "说出让你睡不着的事，此刻没有别人醒着听。"
+      }
     },
     "numb": {
-      "holdColdTextured": { "label": "握住一件冰凉或有质感的东西", "body": "先有感觉，再谈情绪，不必勉强自己去感受更多。" },
-      "nameSound": { "label": "说出你能听到的一件事", "body": "这样就够了。" },
-      "moveSlowly": { "label": "缓慢地活动身体一分钟", "body": "伸展、在房间里走走，温和就好，不求提神。" },
-      "writeLine": { "label": "写一句关于麻木感的话", "body": "哪怕只是\"我什么都感觉不到\"，也算数。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "描述这种空白感，不必急着去修复它。" }
+      "holdColdTextured": {
+        "label": "握住一件冰凉或有质感的东西",
+        "body": "先有感觉，再谈情绪，不必勉强自己去感受更多。"
+      },
+      "nameSound": {
+        "label": "说出你能听到的一件事",
+        "body": "这样就够了。"
+      },
+      "moveSlowly": {
+        "label": "缓慢地活动身体一分钟",
+        "body": "伸展、在房间里走走，温和就好，不求提神。"
+      },
+      "writeLine": {
+        "label": "写一句关于麻木感的话",
+        "body": "哪怕只是\"我什么都感觉不到\"，也算数。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "描述这种空白感，不必急着去修复它。"
+      }
     },
     "anxious": {
-      "askNowOrLater": { "label": "问问自己：是现在，还是可能发生？", "body": "这个问题能打断循环。" },
-      "fourBreaths": { "label": "四次缓慢呼吸，呼气比吸气长", "body": "向身体发出安全的信号。" },
-      "writeWorry": { "label": "用一句话写下这份担忧", "body": "写在纸上，它就不再继续膨胀。" },
-      "stepOutside": { "label": "出门或打开一扇窗", "body": "更凉的空气比思考更快地改变状态。" },
-      "tryGrounding": { "label": "试试稳定练习", "body": "在念头之前，先进入你的感官。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "大声说出是什么在驱动它。" }
+      "askNowOrLater": {
+        "label": "问问自己：是现在，还是可能发生？",
+        "body": "这个问题能打断循环。"
+      },
+      "fourBreaths": {
+        "label": "四次缓慢呼吸，呼气比吸气长",
+        "body": "向身体发出安全的信号。"
+      },
+      "writeWorry": {
+        "label": "用一句话写下这份担忧",
+        "body": "写在纸上，它就不再继续膨胀。"
+      },
+      "stepOutside": {
+        "label": "出门或打开一扇窗",
+        "body": "更凉的空气比思考更快地改变状态。"
+      },
+      "tryGrounding": {
+        "label": "试试稳定练习",
+        "body": "在念头之前，先进入你的感官。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "大声说出是什么在驱动它。"
+      }
     },
     "overthinking": {
-      "circuitBreak": { "label": "打断循环——60秒", "body": "站起来，甩甩身体，看看房间对面。" },
-      "writeLoop": { "label": "把反复出现的念头写下来", "body": "先把它说出来，再试着打断它。" },
-      "setTimeSlot": { "label": "给这个念头安排一个时间", "body": "\"我会在晚上6点想这件事。\"然后把它放在那里。" },
-      "doTask": { "label": "做一件小小的实际的事", "body": "洗碗、整理房间、散个小步，身体能打破循环。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "看看这个循环底下藏着什么。" }
+      "circuitBreak": {
+        "label": "打断循环——60秒",
+        "body": "站起来，甩甩身体，看看房间对面。"
+      },
+      "writeLoop": {
+        "label": "把反复出现的念头写下来",
+        "body": "先把它说出来，再试着打断它。"
+      },
+      "setTimeSlot": {
+        "label": "给这个念头安排一个时间",
+        "body": "\"我会在晚上6点想这件事。\"然后把它放在那里。"
+      },
+      "doTask": {
+        "label": "做一件小小的实际的事",
+        "body": "洗碗、整理房间、散个小步，身体能打破循环。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "看看这个循环底下藏着什么。"
+      }
     },
     "low": {
-      "oneActOfCare": { "label": "做一件小小的关怀自己的事", "body": "喝水、保暖、散个小步，一件就好。" },
-      "nameWeight": { "label": "用一个词描述今天的重量", "body": "你不必解释它。" },
-      "messagePerson": { "label": "给一个人发两行消息", "body": "不必说你情绪低落，联系本身就是重点。" },
-      "writeWhatHelps": { "label": "写下此刻什么可能有帮助", "body": "哪怕是\"我不知道\"也可以。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "找个地方安放这份沉重。" }
+      "oneActOfCare": {
+        "label": "做一件小小的关怀自己的事",
+        "body": "喝水、保暖、散个小步，一件就好。"
+      },
+      "nameWeight": {
+        "label": "用一个词描述今天的重量",
+        "body": "你不必解释它。"
+      },
+      "messagePerson": {
+        "label": "给一个人发两行消息",
+        "body": "不必说你情绪低落，联系本身就是重点。"
+      },
+      "writeWhatHelps": {
+        "label": "写下此刻什么可能有帮助",
+        "body": "哪怕是\"我不知道\"也可以。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "找个地方安放这份沉重。"
+      }
     },
     "lonely": {
-      "writeLetter": { "label": "写一封不寄出的信", "body": "写给你真正想念的那个人。" },
-      "sendMessage": { "label": "发一条没有目的的消息", "body": "给一个你很久没联系的人。" },
-      "beAroundPeople": { "label": "待在人群中，不必说话", "body": "咖啡馆、公园长椅、商店，靠近就算数。" },
-      "sitInCircle": { "label": "加入一个\"圈子\"", "body": "其他人，也在经历相似的一周。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "不能替代真实的联结，但此刻可以是一种陪伴。" }
+      "writeLetter": {
+        "label": "写一封不寄出的信",
+        "body": "写给你真正想念的那个人。"
+      },
+      "sendMessage": {
+        "label": "发一条没有目的的消息",
+        "body": "给一个你很久没联系的人。"
+      },
+      "beAroundPeople": {
+        "label": "待在人群中，不必说话",
+        "body": "咖啡馆、公园长椅、商店，靠近就算数。"
+      },
+      "sitInCircle": {
+        "label": "加入一个\"圈子\"",
+        "body": "其他人，也在经历相似的一周。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "不能替代真实的联结，但此刻可以是一种陪伴。"
+      }
     },
     "panicky": {
-      "coldWater": { "label": "冷水泼在脸上或手腕上", "body": "激活潜水反射，是最快的身体重置方式。" },
-      "pressFeet": { "label": "用力把脚踩在地板上", "body": "感受地面，你现在的身体是安全的。" },
-      "breatheOut": { "label": "呼气比吸气更长", "body": "吸气4秒，呼气8秒，直到这波情绪过去。" },
-      "tryGrounding": { "label": "试试稳定练习", "body": "一次一种感官。" },
-      "talkToThera": { "label": "和Thera聊聊", "body": "有人陪着你，直到它过去。" }
+      "coldWater": {
+        "label": "冷水泼在脸上或手腕上",
+        "body": "激活潜水反射，是最快的身体重置方式。"
+      },
+      "pressFeet": {
+        "label": "用力把脚踩在地板上",
+        "body": "感受地面，你现在的身体是安全的。"
+      },
+      "breatheOut": {
+        "label": "呼气比吸气更长",
+        "body": "吸气4秒，呼气8秒，直到这波情绪过去。"
+      },
+      "tryGrounding": {
+        "label": "试试稳定练习",
+        "body": "一次一种感官。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "有人陪着你，直到它过去。"
+      }
     }
   },
   "anxious": {
@@ -282,7 +498,15 @@
     "okayStartThere": "好的，我就从那里开始",
     "somethingElseWrite": "换成别的事，写一写",
     "backToList": "回到清单",
-    "parkedBody": "你今晚不必把这些事再重新拿起来。"
+    "parkedBody": "你今晚不必把这些事再重新拿起来。",
+    "pageMeta": {
+      "title": "先放下一些事情。Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "花五分钟处理\"{{pick}}\"最开始的一小部分。今天不做别的了。",
+      "stepDefault": "喝一杯水，然后做眼前唯一的一件事。",
+      "why": "现在从小事做起就够了。"
+    }
   },
   "spiralling": {
     "heading": "让我们一起慢慢来",

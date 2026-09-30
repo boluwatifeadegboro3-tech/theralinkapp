@@ -12,14 +12,29 @@
     "conversations": "Conversas",
     "noConversations": "Ainda não há conversas",
     "startChat": "Iniciar uma conversa",
-    "welcomeTitle": "Como posso ajudar hoje?"
+    "welcomeTitle": "Como posso ajudar hoje?",
+    "defaultGreeting": "Oi. No que você está pensando?"
   },
   "messages": {
     "welcome": "Olá! Eu sou a Thera e estou aqui para ti. Como te sentes hoje?",
     "error": "Desculpe, algo correu mal. Por favor, tente novamente.",
     "limit": "Atingiste o teu limite diário de mensagens.",
     "limitReached": "Limite diário atingido",
-    "upgradePrompt": "Atualize para Premium para conversas ilimitadas comigo."
+    "upgradePrompt": "Atualize para Premium para conversas ilimitadas comigo.",
+    "loadError": "Erro ao carregar a conversa",
+    "tryAgain": "Por favor, tente novamente",
+    "signInRequired": "Faça login para conversar com a Thera",
+    "signInRequiredDesc": "Suas conversas são privadas da sua conta.",
+    "rateLimited": "Muitas solicitações. Aguarde um momento e tente novamente.",
+    "paymentRequired": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
+    "serviceUnavailable": "A Thera está temporariamente indisponível. Tente novamente em instantes.",
+    "connectionFailed": "Falha ao conectar",
+    "emptyResponse": "A Thera está demorando um pouco. Tente enviar novamente.",
+    "timeoutTitle": "A Thera está demorando um pouco",
+    "timeoutDesc": "Ainda sem resposta. Por favor, tente novamente.",
+    "retryHint": "Essa mensagem não foi enviada. Por favor, tente novamente.",
+    "connectionIssue": "Problema de conexão",
+    "deleteError": "Erro ao excluir a conversa"
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",
@@ -76,7 +91,24 @@
     "sourceLine": "Fonte: {{source}} · Última verificação {{lastVerified}} · Próxima revisão {{nextReview}}",
     "verifiedElsewhere": "Linhas de apoio verificadas para {{country}} estão listadas no nosso diretório de parceiros.",
     "contactLocalEmergency": "Contate o número de emergência local se você puder estar em perigo imediato, ou abra o diretório abaixo para linhas de apoio em {{country}}.",
-    "openDirectory": "Abrir {{name}} (sai do Theralink)"
+    "openDirectory": "Abrir {{name}} (sai do Theralink)",
+    "directoryDescription": "Um diretório gratuito de linhas de apoio verificadas em mais de 130 países.",
+    "emergencyLabel": "Serviços de emergência",
+    "hours24_7": "24 horas, todos os dias",
+    "lines": {
+      "lifeline988": {
+        "description": "Apoio gratuito e confidencial para pessoas em sofrimento."
+      },
+      "samaritans": {
+        "description": "Alguém para conversar, seja o que for que você esteja passando."
+      },
+      "shout": {
+        "description": "Apoio por mensagem de texto, se falar em voz alta parecer demais."
+      },
+      "nhs111": {
+        "description": "Ajuda médica e de saúde mental urgente que não é uma emergência de risco de vida."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Precisa de ajuda urgente?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "entre em contato com a equipe do Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Notei que você atualizou o que está carregando. Conte-me mais sobre o que tem acontecido.",
+      "chips": [
+        "Por onde eu começo?",
+        "Algo mudou",
+        "Fique comigo"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Você abriu o foco de hoje. O que está mais vivo para você nisso agora?",
+      "chips": [
+        "Vamos conversar sobre isso",
+        "Estou me sentindo travado",
+        "Ajude-me a começar"
+      ]
+    },
+    "rightNow": {
+      "content": "Você veio daqui de Agora. O que está acontecendo no seu corpo ou mente neste momento?",
+      "chips": [
+        "Preciso me acalmar",
+        "Estou me sentindo sobrecarregado",
+        "Vamos desacelerar"
+      ]
+    },
+    "laterToday": {
+      "content": "Você abriu Mais Tarde Hoje. Como você quer que o resto do dia se sinta?",
+      "chips": [
+        "Preciso de um plano",
+        "Estou ansioso com o que vem depois",
+        "Ajude-me a manter o ritmo"
+      ]
+    },
+    "tonight": {
+      "content": "Você abriu o passo desta noite. O que pareceu mais pesado hoje?",
+      "chips": [
+        "Ajude-me a relaxar",
+        "Não consigo dormir",
+        "Reflita comigo"
+      ]
+    },
+    "reflection": {
+      "content": "Você está indo para a reflexão. O que ajudaria mais, desvendar algo ou apenas ser ouvido?",
+      "chips": [
+        "Só me escute",
+        "Ajude-me a desvendar isso",
+        "Nomeie o que eu sinto"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Você veio de uma sugestão de diário. Quer conversar sobre o que está surgindo antes de escrever?",
+      "chips": [
+        "Vamos conversar sobre isso",
+        "Ajude-me a encontrar palavras",
+        "Pular e escrever"
+      ]
+    },
+    "notification": {
+      "content": "Você veio aqui de uma notificação. O que te fez entrar?",
+      "chips": [
+        "Um sentimento",
+        "Algo aconteceu",
+        "Só dando uma olhada"
+      ]
+    },
+    "moodInsight": {
+      "content": "Você abriu isso a partir de um insight de humor. Alguma coisa mudou desde seu último check-in?",
+      "chips": [
+        "Sim, muito",
+        "Um pouco",
+        "Não muito"
+      ]
+    },
+    "moment": {
+      "content": "Você acabou de vir de: “{{label}}”. Quer ficar com isso, ou seguir para o que está por baixo?",
+      "chips": [
+        "Ficar com isso",
+        "O que está por baixo?",
+        "Me ajude a me centrar"
+      ]
+    },
+    "focusComplete": {
+      "content": "Você trabalhou no plano de hoje. Como você está se sentindo agora que terminou?",
+      "chips": [
+        "Mais leve",
+        "Ainda pesado",
+        "Em algum ponto no meio"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Estou bem aqui. Já tenho o que você compartilhou sobre {{topic}}, então não precisa explicar de novo. Diga o quanto quiser — estou ouvindo.",
+    "noTopic": "Estou bem aqui. Já tenho o que você compartilhou, então não precisa explicar de novo. Diga o quanto quiser — estou ouvindo.",
+    "chips": [
+      "Tem mais por trás disso",
+      "Só preciso desabafar",
+      "Fique comigo um pouco"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Erro na entrada de voz",
+    "voiceErrors": {
+      "notAllowed": "Acesso ao microfone negado. Ative-o nas configurações do seu navegador.",
+      "noSpeech": "Nenhuma fala detectada. Tente novamente.",
+      "audioCapture": "Nenhum microfone encontrado. Verifique seu dispositivo.",
+      "network": "Erro de rede. Verifique sua conexão.",
+      "default": "Falha na entrada de voz. Tente novamente."
+    },
+    "transcribing": "Transcrevendo...",
+    "listeningSpeakNow": "Ouvindo... fale agora",
+    "aiDisclaimer": "O Theralink pode cometer erros. Não substitui cuidados profissionais."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privado, só para você",
+    "history": {
+      "subtitle": "Aqui para você, sempre."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Desabafe. Eu escuto.",
+      "adjustTone": "Ajustar tom e pronomes"
+    },
+    "crisisDialog": {
+      "title": "Sua segurança é o mais importante",
+      "description": "Parece que você pode estar passando por algo sério. A Thera não está equipada para suporte em crise. por favor, procure ajuda profissional imediata.",
+      "resourcesLabel": "Recursos de crise:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratuito, 24/7)",
+      "shout": "📱 Shout: envie HELLO para 85258",
+      "international": "🌍 Internacional: acesse /get-help",
+      "viewAllResources": "Ver todos os recursos de crise",
+      "continueAnyway": "Continuar conversando com a Thera mesmo assim"
+    },
+    "startNewChatAriaLabel": "Iniciar novo chat",
+    "openHistoryAriaLabel": "Abrir histórico de conversas"
   }
 }

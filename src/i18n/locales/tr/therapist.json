@@ -77,7 +77,10 @@
     "engagementTitle": "Etkileşim puanı",
     "engagementHigh": "Yüksek",
     "engagementMedium": "Orta",
-    "engagementLow": "Düşük"
+    "engagementLow": "Düşük",
+    "clientFallback": "Danışan",
+    "external": "Harici",
+    "assignExercise": "Egzersiz ata"
   },
   "clientDetail": {
     "openWorkspace": "Çalışma Alanı",
@@ -215,7 +218,32 @@
     "clientsSelected": "{{count}} danışan seçildi",
     "assignToCount": "{{count}} danışana ata",
     "bulkAssignSuccess": "Ödev {{count}} danışana gönderildi",
-    "bulkAssignError": "Bazı ödevler gönderilemedi"
+    "bulkAssignError": "Bazı ödevler gönderilemedi",
+    "assignShort": "Ata",
+    "createDescription": "Bir veya daha fazla danışana ödev ata. Bu, danışanların panosunda görünecektir.",
+    "deselectAll": "Tüm seçimi kaldır",
+    "noActiveClients": "Aktif danışan yok.",
+    "clientFallback": "Danışan",
+    "assignmentType": "Görev Türü",
+    "selectTypePlaceholder": "Tür seçin",
+    "typeTrack": "Program",
+    "typeModule": "Modül",
+    "typeSkillPractice": "Beceri Alıştırması",
+    "typeJournalPrompt": "Günlük Yönlendirmesi",
+    "typeCustom": "Özel",
+    "selectTrack": "Program Seç",
+    "chooseTrackPlaceholder": "Bir program seçin",
+    "completeTrackPrefix": "Tamamla: {{name}}",
+    "selectSkill": "Beceri Seç",
+    "chooseSkillPlaceholder": "Bir beceri seçin",
+    "practiceSkillPrefix": "Alıştır: {{name}}",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "Görev başlığı",
+    "instructionsLabel": "Talimatlar (isteğe bağlı)",
+    "instructionsPlaceholder": "Danışanınız için özel talimatlar ekleyin...",
+    "dueDateOptional": "Son Tarih (isteğe bağlı)",
+    "cancel": "İptal",
+    "creating": "Oluşturuluyor…"
   },
   "sessionNotes": {
     "title": "Seans Notları",
@@ -268,7 +296,11 @@
       "mindfulness": "Farkındalık",
       "sleepIssues": "Uyku sorunları",
       "workStress": "İş stresi"
-    }
+    },
+    "aiSharingDeclinedFallback": "Bu danışan, terapistiyle AI paylaşımını kapattı.",
+    "soapDraftReady": "SOAP taslağı hazır. Gerekirse düzenle.",
+    "aiDraftReady": "AI taslağı hazır. Gerekirse düzenle.",
+    "draftFailedFallback": "Taslak oluşturulamadı"
   },
   "sessionPrep": {
     "title": "Yapay Zeka Seans Hazırlığı",
@@ -291,7 +323,22 @@
     "generatedAgo": "{{time}} önce oluşturuldu",
     "noClientSelected": "Seans hazırlığı oluşturmak için yukarıdan bir danışan seçin.",
     "cachedLabel": "Önbelleğe alınmış. {{time}} önce oluşturuldu",
-    "loadedFromCache": "Önbellekten yüklendi"
+    "loadedFromCache": "Önbellekten yüklendi",
+    "snapshotLabel": "Seans Anlık Görünümü. Son 7 Gün",
+    "clientFallback": "Danışan",
+    "externalSuffix": " (Dış)",
+    "couldNotSaveTitle": "Kaydedilemedi",
+    "couldNotSaveDescription": "Lütfen tekrar deneyin.",
+    "sections": {
+      "quickOverview": "Hızlı Genel Bakış",
+      "keyPatterns": "Temel Kalıplar",
+      "keyTriggersStressors": "Temel Tetikleyiciler ve Stres Kaynakları",
+      "suggestedSessionTopics": "Önerilen Seans Konuları",
+      "progressStrengths": "İlerleme ve Güçlü Yönler",
+      "areasOfConcern": "Endişe Alanları",
+      "notes": "Notlar",
+      "generalSummary": "Genel Özet"
+    }
   },
   "insights": {
     "title": "Danışan İçgörüleri",
@@ -371,7 +418,12 @@
       "past": "Geçmiş Seanslar",
       "markComplete": "Tamamlandı Olarak İşaretle",
       "completeAndNotes": "Tamamla ve Not Ekle"
-    }
+    },
+    "sessionPrep": "Seans hazırlığı",
+    "videoCall": "Görüntülü görüşme",
+    "joinVideoRoom": "Görüntülü görüşme odasına katıl",
+    "availableTenMinBefore": "Planlanmış bir seanstan 10 dakika önce kullanılabilir",
+    "showMoreOptionsAriaLabel": "Daha fazla çalışma alanı seçeneği göster"
   },
   "availability": {
     "title": "Haftalık Uygunluk",
@@ -407,7 +459,12 @@
       "confirmed": "Onaylandı",
       "declined": "Reddedildi",
       "pending": "Beklemede"
-    }
+    },
+    "invalidTimeTitle": "Geçersiz saat",
+    "invalidTimeDescription": "Bitiş saati başlangıç saatinden sonra olmalıdır.",
+    "error": "Hata",
+    "couldNotSaveSlot": "Zaman dilimi kaydedilemedi.",
+    "clientFallback": "Danışan"
   },
   "moderation": {
     "loading": "Moderatörlük atamaları yükleniyor…",
@@ -458,7 +515,11 @@
     "low": "Düşük",
     "checkIns": "Kontroller",
     "modulesCompleted": "Tamamlanan Modüller",
-    "lastLogin": "Son Giriş"
+    "lastLogin": "Son Giriş",
+    "scoreTitle": "Katılım Puanı",
+    "assignments": "Ödevler",
+    "modules": "Modüller",
+    "activity": "Etkinlik"
   },
   "subscription": {
     "title": "Abonelik",
@@ -748,7 +809,43 @@
     "validationError": "Lütfen hem bir seanslar arası model hem de bir gözden geçirme sıklığı seçin.",
     "saveError": "Sınırlar kaydedilemedi",
     "saveSuccessTitle": "Sınırlar güncellendi",
-    "saveSuccessDesc": "Danışanlarınız güncellenmiş beklentileri görecek."
+    "saveSuccessDesc": "Danışanlarınız güncellenmiş beklentileri görecek.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Yalnızca seanslardan önce kullanılan yansıtma aracı",
+        "description": "Danışanlar Theralink’i kendi yansımaları için kullanır. Ben yalnızca seanslarımızda ortaya çıkanları gözden geçiririm."
+      },
+      "reviewsSummaries": {
+        "label": "Randevulardan önce özetleri gözden geçiriyorum",
+        "description": "Her randevudan önce seans özetini okurum. Bireysel girişleri okumam."
+      },
+      "occasional": {
+        "label": "Seanslar arasında ara sıra girişleri gözden geçiriyorum",
+        "description": "Seanslar arasında paylaşılan girişleri kontrol edebilirim, ancak gerçek zamanlı değil."
+      },
+      "perClient": {
+        "label": "Her danışan için ayrı ayrı karar vereceğim",
+        "description": "Her danışanla, birlikte çalışma şeklimize göre farklı bir düzenleme belirlerim."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Sadece randevulardan önce",
+        "clientCopy": "Terapistiniz, planlanan randevularınızdan önce Theralink’i gözden geçirir."
+      },
+      "weekly": {
+        "label": "Haftalık",
+        "clientCopy": "Terapistiniz Theralink’i yaklaşık haftada bir gözden geçirir."
+      },
+      "onDemand": {
+        "label": "Sadece ben seçtiğimde",
+        "clientCopy": "Terapistiniz Theralink’i kendi takdirine göre, belirli bir programa bağlı kalmadan gözden geçirir."
+      },
+      "never": {
+        "label": "Asla (danışanlar bağımsız olarak kullanır)",
+        "clientCopy": "Terapistiniz Theralink girişlerinizi incelemez. Bu alan kendi yansımanız içindir."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Danışan Grubu Sağlığı",
@@ -2461,5 +2558,77 @@
       "malformedArray": "Liste alanlarından biri (uzmanlık alanları, yöntemler, diller, sigorta, kültürel uzmanlık) beklenmedik metin içeriyordu. Lütfen o adımı yeniden açın ve öğeleri yeniden seçin.",
       "submissionFailedTitle": "Gönderim başarısız"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} İngiliz Sterlini",
+    "USD": "USD, {{symbol}} ABD Doları",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Kanada Doları",
+    "AUD": "AUD, {{symbol}} Avustralya Doları",
+    "CHF": "CHF, {{symbol}} İsviçre Frangı",
+    "SEK": "SEK, {{symbol}} İsveç Kronu",
+    "NOK": "NOK, {{symbol}} Norveç Kronu",
+    "DKK": "DKK, {{symbol}} Danimarka Kronu"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Kimlik Doğrulama Gerekli",
+    "authRequiredDescription": "Abone olmak için lütfen giriş yapın.",
+    "planUpdatedTitle": "Plan güncellendi",
+    "planUpdatedDescription": "Aboneliğiniz değiştirildi.",
+    "checkoutErrorTitle": "Ödeme Hatası",
+    "checkoutFailedDefault": "Ödeme oluşturulamadı",
+    "portalErrorTitle": "Portal Hatası",
+    "portalFailedDefault": "Portal açılamadı"
+  },
+  "common": {
+    "error": "Hata",
+    "couldNotMarkReviewed": "İncelendi olarak işaretlenemedi.",
+    "couldNotSaveWorkspace": "Çalışma alanı kaydedilemedi."
+  },
+  "scheduleVideoModal": {
+    "title": "Görüntülü Seans Planla",
+    "cancel": "İptal",
+    "scheduleWithPrefix": "Şununla görüntülü seans planla:",
+    "secureLinkNotice": "Güvenli bir video bağlantısı oluşturulacak. Her iki taraf da uygulama gerektirmeden tarayıcılarından Jitsi Meet üzerinden katılır.",
+    "dateLabel": "Tarih",
+    "selectDate": "Tarih seç",
+    "hourLabel": "Saat",
+    "minLabel": "Dakika",
+    "durationLabel": "Süre",
+    "duration30": "30 dakika",
+    "duration45": "45 dakika",
+    "duration60": "60 dakika",
+    "duration90": "90 dakika",
+    "notesLabel": "Notlar (isteğe bağlı)",
+    "notesPlaceholder": "Seans için notlar ekle...",
+    "scheduleSessionBtn": "Seansı Planla",
+    "toastSelectDateTitle": "Bir tarih seç",
+    "toastSelectDateDescription": "Lütfen seans için bir tarih seçin",
+    "toastInvalidTimeTitle": "Geçersiz saat",
+    "toastInvalidTimeDescription": "Lütfen gelecekte bir tarih ve saat seçin",
+    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı"
+  },
+  "taskManager": {
+    "title": "Görevler",
+    "subtitle": "Uygulamandaki takip işlerini ve yapılacakları takip et.",
+    "addPlaceholder": "Görev ekle...",
+    "add": "Ekle",
+    "suggested": "Önerilen",
+    "suggestionRiskFlag": "{{name}} adlı danışanı kontrol et. risk işareti",
+    "suggestionMoodDeclining": "{{name}} adlı danışanı gözden geçir. ruh hali düşüşte",
+    "suggestionReply": "{{name}} adlı danışana yanıt ver",
+    "completedCount": "Tamamlanan ({{count}})",
+    "empty": "Henüz görev yok. Yukarıdan ekle ya da bir öneriye tıkla."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "Yanıt bekleyen {{count}} davet",
+    "pendingInvitationsCount_other": "Yanıt bekleyen {{count}} davet",
+    "emptyTitle": "Danışan çalışma alanın",
+    "emptyBody": "Bağlı danışanın olmasa bile Theralink'i uygulamanı düzenlemek için kullanabilirsin. Notlar, görevler ve müsaitlik durumu bağımsız olarak çalışır. Hazır olduğunda danışan davet edebilirsin.",
+    "headerTitle": "Danışanlar",
+    "inviteButton": "Danışan davet et",
+    "needsAttentionTitle": "Dikkat gerektiriyor",
+    "needsAttentionCount_one": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan",
+    "needsAttentionCount_other": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan"
   }
 }

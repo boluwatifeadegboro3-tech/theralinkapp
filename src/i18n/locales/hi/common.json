@@ -45,7 +45,9 @@
   "errors": {
     "generic": "कुछ गलत हो गया",
     "networkError": "नेटवर्क त्रुटि। अपना कनेक्शन जांचें।",
-    "unauthorized": "You are not authorized to perform this action."
+    "unauthorized": "You are not authorized to perform this action.",
+    "completionNotSaved": "यह आपके कल्याण इतिहास में सहेजा नहीं गया — इस कार्रवाई पर आपकी प्रगति अभी भी दर्ज है।",
+    "feedbackNotSaved": "वह फीडबैक सहेजा नहीं गया — कृपया पुनः प्रयास करें।"
   },
   "disclaimer": {
     "title": "महत्वपूर्ण सूचना",
@@ -83,7 +85,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "सूचना बंद करें"
   },
   "seo": {
     "landing": {
@@ -288,7 +291,11 @@
     "sendRequest": "अनुरोध भेजें",
     "start": "शुरू करें",
     "useAvailabilityTab": "सत्र का अनुरोध करने के लिए उपलब्धता टैब का उपयोग करें।",
-    "yourPendingRequests": "आपके लंबित अनुरोध"
+    "yourPendingRequests": "आपके लंबित अनुरोध",
+    "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें",
+    "acceptFailedDescription": "आमंत्रण स्वीकार करने में विफल।",
+    "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।",
+    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं"
   },
   "time": {
     "today": "Today",
@@ -665,5 +672,54 @@
     "successMessage": "आपने अनसब्सक्राइब कर दिया है। हम आपको फिर से ईमेल नहीं करेंगे।",
     "title": "Theralink ईमेल से अनसब्सक्राइब करें",
     "validatingLink": "लिंक सत्यापित किया जा रहा है…"
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "तनाव के शारीरिक लक्षणों को कम करना",
+      "calm_body": "अपने शरीर को शांत करना",
+      "make_sense": "अपने विचारों को समझना",
+      "be_heard": "सुना जाना चाहना",
+      "overwhelmed": "अभिभूत महसूस करना",
+      "relationships": "रिश्तों का तनाव",
+      "self_worth": "आत्म-मूल्य",
+      "work": "काम का तनाव",
+      "sleep": "नींद की समस्याएं",
+      "anxious": "चिंता",
+      "anger": "गुस्सा",
+      "grief": "शोक और हानि",
+      "hopeful": "आशान्वित",
+      "grateful": "आभारी",
+      "lonely": "अकेला",
+      "numb": "सुन्न / कटा हुआ",
+      "evening_ritual": "शाम की रस्म",
+      "head": "सिर",
+      "throat_chest": "गला / छाती",
+      "stomach": "पेट",
+      "shoulders": "कंधे / ऊपरी पीठ",
+      "hands": "हाथ",
+      "legs": "पैर"
+    }
+  },
+  "pagination": {
+    "previous": "पिछला",
+    "next": "अगला",
+    "morePages": "और पेज"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "अभी ठीक महसूस नहीं कर रहे?",
+    "therapistConsoleAriaLabel": "थेरेपिस्ट कंसोल",
+    "adminConsoleAriaLabel": "एडमिन कंसोल",
+    "openMenuAriaLabel": "मेनू खोलें",
+    "settings": "सेटिंग्स",
+    "signOut": "साइन आउट करें"
+  },
+  "installPrompt": {
+    "inlineTitle": "अपने फ़ोन पर ऐप इंस्टॉल करें",
+    "iosInstructions": "<1>शेयर</1> पर टैप करें, फिर <2>\"होम स्क्रीन पर जोड़ें\"</2> चुनें, ताकि आप बिना इंटरनेट के भी तुरंत ऐप्प इस्तेमाल कर सकें।",
+    "androidInstruction": "जल्दी एक्सेस के लिए ऐप को अपने डिवाइस पर इंस्टॉल करें। यह ऑफ़लाइन भी काम करता है।",
+    "floatingTitle": "Theralink को अपने फ़ोन में जोड़ें",
+    "floatingDescription": "जल्दी एक्सेस के लिए ऐप को अपनी होम स्क्रीन पर इंस्टॉल करें। यह ऑफ़लाइन भी काम करता है।",
+    "install": "इंस्टॉल करें",
+    "notNow": "अभी नहीं"
   }
 }

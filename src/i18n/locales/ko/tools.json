@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "뒤로",
+    "allExercises": "모든 연습",
+    "fromYourTherapist": "치료사가 추천한 항목",
+    "evidenceBasedSubtitle": "세션 사이에 활용하는 근거 기반 연습들입니다",
+    "sections": {
+      "thinking": {
+        "label": "생각",
+        "subtitle": "CBT 기반 사고 작업",
+        "info": "도움이 되지 않는 생각, 핵심 신념, 걱정 패턴을 파악하고 재구성하는 CBT 기반 도구입니다.",
+        "tools": {
+          "thought-challenge": {
+            "title": "생각 재구성",
+            "description": "부정적인 사고 패턴을 파악하고 재구성합니다",
+            "time": "3~5분"
+          },
+          "belief-examination": {
+            "title": "신념 점검",
+            "description": "가혹한 자기비판과 핵심 신념에 도전합니다",
+            "time": "5분"
+          },
+          "worry-tree": {
+            "title": "걱정 나무",
+            "description": "걱정이 해결 가능한 것인지, 내려놓아야 할 것인지 판단합니다",
+            "time": "3분"
+          },
+          "exposure-ladder": {
+            "title": "노출 사다리",
+            "description": "기록하며 두려움에 단계적으로 조금씩 맞서봅니다",
+            "time": "10분"
+          }
+        }
+      },
+      "emotions": {
+        "label": "감정",
+        "subtitle": "조절과 안정화",
+        "info": "강한 감정을 조절하고, 고통을 줄이고, 신경계를 진정시키는 DBT 및 신체 감각 기반 도구입니다.",
+        "tools": {
+          "breathing": {
+            "title": "호흡 조절",
+            "description": "신경계를 진정시키는 안내된 호흡법입니다",
+            "time": "2~5분"
+          },
+          "grounding": {
+            "title": "그라운딩 연습",
+            "description": "5-4-3-2-1 감각 그라운딩 기법입니다",
+            "time": "3분"
+          },
+          "tipp": {
+            "title": "TIPP 기술",
+            "description": "DBT의 생리적 기법으로, 강렬한 감정을 빠르게 낮춥니다",
+            "time": "5분"
+          },
+          "urge-surfing": {
+            "title": "충동 서핑",
+            "description": "충동에 행동으로 반응하지 않고 파도처럼 흘려보냅니다",
+            "time": "15분"
+          },
+          "safe-place": {
+            "title": "안전한 장소 시각화",
+            "description": "압도되는 순간을 위한 마음속 안전한 장소를 만듭니다",
+            "time": "5분"
+          },
+          "self-soothing": {
+            "title": "자기 진정 키트",
+            "description": "고통을 위한 나만의 오감 대처 메뉴입니다",
+            "time": "5분"
+          }
+        }
+      },
+      "patterns": {
+        "label": "패턴",
+        "subtitle": "행동 인식",
+        "info": "감정 반응을 유발하는 요인을 이해하기 위해 트리거, 행동, 일상 패턴을 기록합니다.",
+        "tools": {
+          "behaviour-log": {
+            "title": "행동 기록",
+            "description": "즐거움과 성취감을 주는 활동을 계획합니다",
+            "time": "5분"
+          },
+          "rumination-timer": {
+            "title": "반추 타이머",
+            "description": "과도한 생각을 정해진 시간 안에 담아두고, 이후 주의를 전환합니다",
+            "time": "10분"
+          },
+          "trigger-tracker": {
+            "title": "트리거 트래커",
+            "description": "트리거, 감정, 반응을 기록해 시간이 지나며 패턴을 발견합니다",
+            "time": "3분"
+          },
+          "energy-audit": {
+            "title": "에너지 점검",
+            "description": "매일 무엇이 에너지를 소모시키고 회복시키는지 파악합니다",
+            "time": "5분"
+          },
+          "boundary-builder": {
+            "title": "경계 설정 도구",
+            "description": "나만의 경계를 정하고, 연습하고, 기록합니다",
+            "time": "8분"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "심리교육",
+        "subtitle": "몸과 마음 이해하기",
+        "info": "불안 사이클, 인지 왜곡, 스트레스 반응, 애착 유형, 인내의 창을 이해하는 데 도움을 주는 시각 자료입니다.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "불안 사이클",
+            "description": "트리거 → 회피 → 강화로 이어지는 순환을 이해합니다",
+            "time": "3분"
+          },
+          "cognitive-distortions": {
+            "title": "인지 왜곡",
+            "description": "흔한 사고 함정 10가지를 예시와 해결법과 함께 소개합니다",
+            "time": "5분"
+          },
+          "stress-response": {
+            "title": "스트레스 반응",
+            "description": "투쟁, 도피, 경직, 순응 반응을 설명합니다",
+            "time": "3분"
+          },
+          "attachment-styles": {
+            "title": "애착 유형",
+            "description": "안정형, 불안형, 회피형, 혼란형 패턴입니다",
+            "time": "4분"
+          },
+          "window-of-tolerance": {
+            "title": "인내의 창",
+            "description": "과각성·저각성 영역과 안정을 유지하는 방법입니다",
+            "time": "3분"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "행동 변화",
+        "subtitle": "습관 만들기와 목표 추적",
+        "info": "일상 습관을 만들고, 작은 목표를 세우고, 의미 있는 행동 변화를 향한 진행 상황을 추적하는 도구입니다.",
+        "tools": {
+          "habit-tracker": {
+            "title": "습관 트래커",
+            "description": "주간 완료 그리드로 일상 습관을 추적합니다",
+            "time": "2분"
+          },
+          "micro-goals": {
+            "title": "마이크로 목표",
+            "description": "목표를 작은 단계로 나누고 진행 상황을 추적합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "safety": {
+        "label": "안전 계획",
+        "subtitle": "위기 지원과 예방",
+        "info": "위기 순간과 재발 예방을 위한 구조화된 안전 계획입니다. 가능하면 치료사와 함께 작성하세요.",
+        "tools": {
+          "crisis-plan": {
+            "title": "위기 대처 계획",
+            "description": "스탠리-브라운 안전 계획을 기반으로 한 구조화된 위기 지원입니다",
+            "time": "15분"
+          },
+          "relapse-prevention": {
+            "title": "재발 방지 계획",
+            "description": "트리거, 경고 신호, 대처 전략을 파악합니다",
+            "time": "10분"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "준비",
+        "subtitle": "세션 사이의 인식",
+        "info": "치료 세션을 준비하고 한 주를 돌아봅니다. 치료사는 세션 준비 메모를 확인할 수 있습니다.",
+        "tools": {
+          "session-prep": {
+            "title": "세션 준비",
+            "description": "다음 치료 세션을 위한 메모를 준비합니다. 치료사가 확인할 수 있습니다",
+            "time": "5분"
+          },
+          "weekly-reflection": {
+            "title": "주간 회고",
+            "description": "의도를 가지고 한 주를 마무리하는 세 가지 질문입니다",
+            "time": "5분"
+          },
+          "worry-time": {
+            "title": "걱정 시간 스케줄러",
+            "description": "걱정을 정해진 시간 안에 담아 삶을 잠식하지 않도록 합니다",
+            "time": "5분"
+          },
+          "change-readiness": {
+            "title": "변화 준비도",
+            "description": "자신의 변화 단계와 앞으로 나아가게 하는 것을 파악합니다",
+            "time": "10분"
+          },
+          "communication-templates": {
+            "title": "커뮤니케이션 스크립트",
+            "description": "어려운 대화를 위한 바로 쓸 수 있는 대본입니다",
+            "time": "5분"
+          },
+          "social-confidence": {
+            "title": "사회적 자신감 트래커",
+            "description": "작은 사회적 도전 과제를 설정하고 추적합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "quick": {
+        "label": "빠른 지원",
+        "subtitle": "5분 이내",
+        "info": "즉각적인 도움이 필요한 순간을 위한 빠른 접근 도구입니다. 호흡 리셋, 집중 타이머, 번아웃 점검 등을 포함합니다.",
+        "tools": {
+          "reset": {
+            "title": "2분 리셋",
+            "description": "호흡과 그라운딩을 결합한 빠른 진정 연습입니다",
+            "time": "2분"
+          },
+          "focus-block": {
+            "title": "포커스 블록",
+            "description": "방해 요소를 기록하는 뽀모도로 방식의 몰입 작업입니다",
+            "time": "뽀모도로"
+          },
+          "burnout-check": {
+            "title": "번아웃 진단",
+            "description": "3가지 임상적 차원에서 번아웃을 측정합니다",
+            "time": "5분"
+          }
+        }
+      },
+      "assessments": {
+        "label": "임상 평가",
+        "subtitle": "검증된 정신 건강 검진",
+        "info": "표준화되고 임상적으로 검증된 평가(PHQ-9, GAD-7, CORE-10 등)로 시간에 따른 정신 건강 변화를 측정합니다.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. 우울증",
+            "description": "9문항으로 구성된, 우울 증상 심각도를 측정하는 표준 검진입니다",
+            "time": "2~3분"
+          },
+          "gad7": {
+            "title": "GAD-7. 불안",
+            "description": "검증된 7문항 불안 심각도 측정 도구입니다",
+            "time": "2분"
+          },
+          "who5": {
+            "title": "WHO-5. 웰빙",
+            "description": "긍정적 웰빙 지수로, 점수가 높을수록 좋은 상태를 의미합니다",
+            "time": "2분"
+          },
+          "dass21": {
+            "title": "DASS-21. 우울, 불안 및 스트레스",
+            "description": "하나의 종합 평가 안에 세 가지 하위 척도를 포함합니다",
+            "time": "5분"
+          },
+          "core10": {
+            "title": "CORE-10. 심리적 고통",
+            "description": "영국 치료 현장에서 널리 쓰이는 BACP 정합 고통 측정 도구입니다",
+            "time": "3분"
+          },
+          "ors": {
+            "title": "ORS. 성과 평정 척도",
+            "description": "세션 시작 시 진행하는 빠른 4문항 성과 측정입니다",
+            "time": "1분"
+          },
+          "srs": {
+            "title": "SRS. 세션 평정 척도",
+            "description": "세션 종료 시 진행하는 빠른 4문항 치료 동맹 측정입니다",
+            "time": "1분"
+          },
+          "assessment-history": {
+            "title": "평가 기록 보기",
+            "description": "지난 점수를 확인하고 시간에 따른 변화를 추적합니다",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "항목 추가에 실패했습니다",
+    "toastRecordFailedTitle": "시도 기록에 실패했습니다",
+    "toastDeleteFailedTitle": "삭제에 실패했습니다"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "저장에 실패했습니다"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "취소",
+    "parkWorryBtn": "걱정 보류하기",
+    "pendingCount": "대기 중 ({{count}})",
+    "addedOn": "{{date}}에 추가됨",
+    "processedCount": "처리됨 ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "행동 활성화",
+    "cardDescription": "의미 있는 활동을 계획하고 이것이 기분에 미치는 영향을 추적해 보세요.",
+    "suggestedActivitiesList": [
+      "짧게 산책하기",
+      "친구에게 전화하기",
+      "요리하기",
+      "10분 독서하기",
+      "음악 듣기",
+      "스트레칭/요가 하기",
+      "한 공간 정리하기",
+      "샤워하기",
+      "밖에 앉아 있기",
+      "일기 쓰기"
+    ],
+    "quickPicksLabel": "빠른 선택:",
+    "addBtn": "추가",
+    "planActivityBtn": "활동 계획하기",
+    "plannedActivitiesHeading": "계획된 활동",
+    "addedOn": "{{date}}에 추가됨",
+    "doneBtn": "완료",
+    "completedCount": "완료됨 ({{count}})",
+    "pleasureScore": "즐거움: {{score}}/10",
+    "masteryScore": "성취감: {{score}}/10",
+    "rateActivityHeading": "평가하기: {{activity}}",
+    "howDidItGo": "어땠나요?",
+    "pleasureHint": "얼마나 즐거웠나요?",
+    "masteryHint": "얼마나 성취감을 느꼈나요?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "집중 블록이 저장되었습니다",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "무슨 생각을 하고 있나요?",
+    "identifySubheading": "마음을 차지하고 있는 걱정을 적어보세요",
+    "continueBtn": "계속",
+    "actionableHeading": "그것에 대해 뭔가 할 수 있나요?",
+    "actionableSubheading": "당신의 통제 범위 안에 있는 행동이 있나요?",
+    "yesICanAct": "네, 행동할 수 있어요",
+    "planConcreteSteps": "구체적인 단계 계획하기",
+    "noICant": "아니요, 할 수 없어요",
+    "practiceLettingGo": "놓아주기 연습하기",
+    "back": "뒤로",
+    "actionPlanHeading": "무엇을 할 수 있나요?",
+    "actionPlanSubheading": "취할 수 있는 구체적인 행동과 시기를 적어보세요",
+    "actionPlanPlaceholder": "1. 저는...\n2. 마감 시기:\n3. 첫 번째 작은 단계:",
+    "complete": "완료",
+    "letGoHeading": "놓아주기 전략 선택하기",
+    "letGoSubheading": "이것을 통제할 수 없으니 어떻게 놓아줄 건가요?",
+    "wellDone": "잘했어요!",
+    "workThroughAnother": "다른 걱정 다루기",
+    "toastSavedTitle": "세션이 저장되었습니다",
+    "toastSavedDescription": "걱정 나무 성찰이 저장되었습니다.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "불확실성 받아들이기",
+        "description": "일부는 당신의 통제 밖에 있다는 것을 인정하세요"
+      },
+      "distract": {
+        "label": "건강한 주의 전환",
+        "description": "흥미로운 것으로 주의를 돌리세요"
+      },
+      "ground": {
+        "label": "현재로 돌아오기",
+        "description": "그라운딩을 사용해 지금 이 순간으로 돌아오세요"
+      },
+      "schedule": {
+        "label": "걱정 시간 예약하기",
+        "description": "이 걱정을 다시 다룰 특정 시간을 정하세요"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "불안은 순환을 통해 스스로를 유지합니다. 이 사이클을 이해하는 것이 그것을 끊어내는 첫걸음입니다.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "무언가가 일어납니다. 사건, 생각, 또는 기억"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "심장 두근거림, 땀, 가슴 답답함, 얕은 호흡"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "일시적인 안도감을 느끼기 위해 상황을 피하는 것"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ 이 사이클은 시간이 지날수록 반복되고 강해집니다",
+    "keyTakeawayLabel": "핵심 요점",
+    "keyTakeawayText": "회피는 단기적으로는 안도감을 주지만 장기적으로는 해가 됩니다. 사이클을 끊는다는 것은 두려움을 피하지 않고 조금씩 마주하는 것을 의미합니다. 이것이 노출 치료의 기본 원리입니다.",
+    "tryThoughtChallengerBtn": "생각 도전자 사용해보기 →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "나의 한계를 정하고 이를 전달할 스크립트를 준비해 보세요.",
+    "myBoundaryLabel": "나의 경계",
+    "responseScriptLabel": "응답 스크립트",
+    "saveBoundaryBtn": "경계 저장",
+    "examplesLabel": "예시:",
+    "defineNewBoundaryBtn": "새 경계 정하기",
+    "yourBoundariesHeading": "나의 경계",
+    "usedCount": "{{count}}회 사용",
+    "usedBtn": "사용함",
+    "emptyTitle": "아직 정해진 경계가 없어요.",
+    "emptySubtitle": "설정하고 싶은 한계를 하나 정하는 것부터 시작해 보세요.",
+    "areas": {
+      "work": "직장",
+      "family": "가족",
+      "friends": "친구",
+      "partner": "연인/배우자",
+      "selfCare": "셀프케어",
+      "time": "시간",
+      "money": "돈",
+      "emotional": "감정",
+      "physical": "신체",
+      "digital": "디지털"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "복사되었습니다!",
+    "toastCopiedDescription": "스크립트가 클립보드에 복사되었습니다."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "스탠리-브라운 모델을 기반으로 한 구조화된 안전 계획입니다. 치료사와 함께 또는 혼자서 작성하세요.",
+    "supportContactsTitle": "5. 도움을 요청할 수 있는 사람들",
+    "supportContactsSubtitle": "지지가 필요할 때 연락할 수 있는 사람들",
+    "professionalsTitle": "6. 전문가 및 위기 상담 전화",
+    "professionalsSubtitle": "치료사, 의사, 위기 상담 전화 (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. 환경을 안전하게 만들기",
+    "reasonsForLivingTitle": "8. 내가 살아야 할 이유",
+    "saveSafetyPlanBtn": "안전 계획 저장",
+    "toastSavedTitle": "안전 계획이 저장되었습니다",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 경고 신호",
+        "subtitle": "어떤 생각, 감정, 상황이 위기가 발생하고 있음을 알려주나요?",
+        "placeholder": "예: 잠들기 어려움, 친구들로부터 멀어짐..."
+      },
+      "internalCoping": {
+        "title": "2. 내적 대처 전략",
+        "subtitle": "혼자서 문제에서 마음을 돌릴 수 있는 방법",
+        "placeholder": "예: 산책하기, 음악 듣기, 샤워하기..."
+      },
+      "distractionPeople": {
+        "title": "3. 주의를 돌려줄 수 있는 사람들",
+        "subtitle": "주의를 분산시켜주는 사람과 사회적 환경",
+        "placeholder": "예: 언니에게 전화하기, 카페 가기..."
+      },
+      "distractionPlaces": {
+        "title": "4. 안전한 장소",
+        "subtitle": "더 안전하다고 느낄 수 있는 장소",
+        "placeholder": "예: 도서관, 친구 집..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "내면의 비평가가 말합니다:",
+    "compassionateTranslationLabel": "다정한 번역:",
+    "tryThis": "이걸 시도해보세요:",
+    "nextTip": "다음 팁",
+    "saveToLibrary": "라이브러리에 저장",
+    "needInspiration": "영감이 필요하신가요? 예시를 시도해보세요:",
+    "yourKinderVocabulary": "당신의 다정한 어휘집",
+    "noTranslationsSaved": "아직 저장된 번역이 없습니다",
+    "startTranslating": "번역 시작하기",
+    "toastSavedTitle": "번역이 저장되었습니다",
+    "toastSavedDescription": "다정한 어휘 라이브러리에 추가되었습니다.",
+    "toastDeletedTitle": "삭제됨",
+    "toastDeletedDescription": "번역이 삭제되었습니다."
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "세션 전 요약",
+    "digestSubheading": "치료 세션을 준비하세요. 치료사가 이 메모를 볼 수 있습니다",
+    "lastSaved": "마지막 저장 {{time}}",
+    "weekEventsLabel": "이번 주 무슨 일이 있었나요?",
+    "howFeltLabel": "전반적으로 기분이 어땠나요?",
+    "bringToSessionLabel": "세션에서 무엇을 다루고 싶나요?",
+    "questionsForTherapistLabel": "치료사에게 할 질문",
+    "savingBtn": "저장 중…",
+    "saveNotesBtn": "준비 메모 저장",
+    "hidePreviousNotes": "이전 메모 숨기기 ({{count}}개 저장됨)",
+    "showPreviousNotes": "이전 메모 보기 ({{count}}개 저장됨)",
+    "nothingSavedYet": "아직 저장된 것이 없습니다.",
+    "fillInPrompt": "다음 세션 전에 마음에 있는 것을 적어보세요.",
+    "toastSavedTitle": "세션 준비가 저장되었습니다",
+    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "힘든 감정을 일으키는 상황을 기록해 보세요. 시간이 지나면서 패턴을 파악하는 데 도움이 됩니다",
+    "logTriggerBtn": "트리거 기록하기",
+    "situationLabel": "무슨 일이 있었나요? (상황)",
+    "situationPlaceholder": "예: 팀원들 앞에서 상사에게 비판적인 피드백을 받았다",
+    "feelingLabel": "어떤 기분이 들었나요?",
+    "emotionOptions": [
+      "불안함",
+      "화남",
+      "슬픔",
+      "압도됨",
+      "좌절감",
+      "두려움",
+      "외로움",
+      "수치심",
+      "짜증남",
+      "무감각함"
+    ],
+    "intensityLow": "낮음",
+    "intensityModerate": "보통",
+    "intensityVeryHigh": "매우 높음",
+    "responseLabel": "어떻게 반응했나요? (선택 사항)",
+    "responsePlaceholder": "예: 아무 말도 못 하고 눈을 피했고, 그 후 저녁 내내 그 일을 걱정했다",
+    "savingBtn": "저장 중…",
+    "saveEntryBtn": "기록 저장",
+    "recentTriggersHeading": "최근 트리거",
+    "entryIntensity": "{{emotion}} · 강도 {{intensity}}/10",
+    "emptyTitle": "아직 기록된 트리거가 없어요.",
+    "emptySubtitle": "패턴을 추적하면 회원님과 치료사에게 도움이 됩니다."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "의도를 가지고 한 주를 마무리하는 세 가지 질문",
+    "lastReflection": "마지막 성찰 {{time}}",
+    "wentWellLabel": "✅ 이번 주에 잘된 것은?",
+    "challengedLabel": "🌊 무엇이 당신에게 도전이 되었나요?",
+    "doOverLabel": "🔄 다르게 했을 한 가지",
+    "savingBtn": "저장 중…",
+    "saveReflectionBtn": "성찰 저장",
+    "noReflectionsYet": "아직 성찰이 없습니다.",
+    "habitHint": "빠르게 쌓이는 5분짜리 주간 습관입니다.",
+    "toastSavedTitle": "성찰이 저장되었습니다",
+    "toastSavedDescription": "이번 주를 돌아본 좋은 작업이었습니다."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "챌린지가 추가되었습니다",
+    "toastAddFailedTitle": "챌린지를 저장할 수 없습니다",
+    "toastRemovedTitle": "챌린지가 제거되었습니다"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "워크시트가 저장되었습니다",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,6 +1298,36 @@
       "sprintCompleteDesc": "해냈어요! 성장 페이지에서 진행 상황을 확인해 보세요.",
       "dayCompleteTitle": "{{day}}일차 완료!",
       "dayCompleteDesc": "내일 {{day}}일차를 위해 다시 오세요."
+    },
+    "days": {
+      "1": {
+        "title": "실제로 무엇이 스트레스를 주고 있나요?",
+        "subtitle": "상위 3가지 스트레스 요인을 나열하고 강도를 표시하세요"
+      },
+      "2": {
+        "title": "압박 속에서의 호흡 조절",
+        "subtitle": "타이머와 함께하는 가이드 4-7-8 호흡법"
+      },
+      "3": {
+        "title": "생각 포착하기",
+        "subtitle": "자동적인 부정적 생각을 식별하세요"
+      },
+      "4": {
+        "title": "재구성하기",
+        "subtitle": "균형 잡힌 대안적 생각을 만들어보세요"
+      },
+      "5": {
+        "title": "트리거 인식",
+        "subtitle": "트리거를 신체 감각과 연결하세요"
+      },
+      "6": {
+        "title": "자기 대화 다시 쓰기",
+        "subtitle": "내면의 비판자를 연민으로 대체하세요"
+      },
+      "7": {
+        "title": "진행 상황 되돌아보기",
+        "subtitle": "한 주를 돌아보고 축하하세요"
+      }
     }
   },
   "toolkitPage": {
@@ -852,5 +1355,13 @@
     "skillsIntro": "한 번이 아니라 반복해서 연습하는 것들이에요. 한 번에 끝나지 않고 반복이 필요하며, 다시 돌아올수록 더 쉬워져요.",
     "mainAriaLabel": "도구함",
     "skillMeta": "{{duration}}분 · 다시 연습하기"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "기록되었습니다",
+    "toastLogFailedTitle": "이것을 기록할 수 없습니다 — 리셋은 여전히 집계되지만 저장할 수 없었습니다"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "이것을 저장할 수 없습니다 — 여전히 집계되지만 기록할 수 없었습니다",
+    "oneWordPlaceholder": "한 단어"
   }
 }

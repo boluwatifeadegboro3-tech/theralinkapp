@@ -60,7 +60,7 @@ export const CircleCard = memo(function CircleCard({
   onReportNotesChange,
   onSubmitReport,
 }: CircleCardProps) {
-  const { t } = useTranslation('circles');
+  const { t } = useTranslation(['circles', 'common']);
   const isFull = memberCount >= circle.max_size;
   const spotsLeft = circle.max_size - memberCount;
 
@@ -83,101 +83,101 @@ export const CircleCard = memo(function CircleCard({
                   {memberCount}/{circle.max_size}
                 </span>
                 {isFull ? (
-                  <Badge variant="secondary" className="text-xs">Full</Badge>
+                  <Badge variant="secondary" className="text-xs">{t('circleCard.full')}</Badge>
                 ) : (
                   <Badge variant="outline" className="text-xs text-primary border-primary/30">
-                    {spotsLeft} {spotsLeft === 1 ? 'spot' : 'spots'} left
+                    {t('circleCard.spotsLeft', { count: spotsLeft })}
                   </Badge>
                 )}
                 <span className="flex items-center gap-1 text-xs">
                   <Shield className="h-3 w-3 text-primary" aria-hidden="true" />
-                  Moderator-led
+                  {t('circleCard.moderatorLed')}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2" role="group" aria-label="Circle actions">
+          <div className="flex items-center gap-2" role="group" aria-label={t('common:aria.circleActions')}>
             {memberStatus === 'active' ? (
               <>
-                <Badge variant="default" className="mr-2">Member</Badge>
+                <Badge variant="default" className="mr-2">{t('circleCard.member')}</Badge>
                 {meetingLink && (
-                  <a 
-                    href={meetingLink} 
-                    target="_blank" 
+                  <a
+                    href={meetingLink}
+                    target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Join ${circle.title} meeting in new tab`}
                   >
                     <Button variant="hero" size="sm">
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      Join Meeting
+                      {t('circleCard.joinMeeting')}
                     </Button>
                   </a>
                 )}
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
                   onClick={onLeave}
                   disabled={loading}
                   aria-label={`Leave ${circle.title} circle`}
                 >
                   <UserMinus className="h-4 w-4" aria-hidden="true" />
-                  Leave
+                  {t('circleCard.leave')}
                 </Button>
                 <Dialog 
                   open={reportDialogOpen && reportingCircle === circle.id} 
                   onOpenChange={onReportDialogChange}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="sm" aria-label="Report an issue with this circle">
+                    <Button variant="ghost" size="sm" aria-label={t('common:aria.reportCircle')}>
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-md">
                     <DialogHeader>
-                      <DialogTitle>Report an Issue</DialogTitle>
+                      <DialogTitle>{t('circleCard.reportDialogTitle')}</DialogTitle>
                       <DialogDescription>
-                        Help us keep the community safe by reporting any concerns.
+                        {t('circleCard.reportDialogDescription')}
                       </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label>Type of Issue</Label>
+                        <Label>{t('circleCard.issueTypeLabel')}</Label>
                         <Select value={reportType} onValueChange={onReportTypeChange}>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select issue type" />
+                            <SelectValue placeholder={t('circleCard.selectIssueTypePlaceholder')} />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="harassment">Harassment</SelectItem>
-                            <SelectItem value="inappropriate_content">Inappropriate Content</SelectItem>
-                            <SelectItem value="crisis_behavior">Crisis Behavior</SelectItem>
-                            <SelectItem value="rule_violation">Rule Violation</SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
+                            <SelectItem value="harassment">{t('circleCard.issueHarassment')}</SelectItem>
+                            <SelectItem value="inappropriate_content">{t('circleCard.issueInappropriateContent')}</SelectItem>
+                            <SelectItem value="crisis_behavior">{t('circleCard.issueCrisisBehavior')}</SelectItem>
+                            <SelectItem value="rule_violation">{t('circleCard.issueRuleViolation')}</SelectItem>
+                            <SelectItem value="other">{t('circleCard.issueOther')}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Additional Notes (Optional)</Label>
+                        <Label>{t('circleCard.additionalNotesLabel')}</Label>
                         <Textarea
                           value={reportNotes}
                           onChange={(e) => onReportNotesChange(e.target.value)}
-                          placeholder="Provide any additional context..."
+                          placeholder={t('circleCard.additionalNotesPlaceholder')}
                           maxLength={1000}
                         />
                       </div>
                       <Button onClick={onSubmitReport} disabled={!reportType || loading}>
-                        Submit Report
+                        {t('circleCard.submitReport')}
                       </Button>
                     </div>
                   </DialogContent>
                 </Dialog>
               </>
             ) : memberStatus === 'waitlist' ? (
-              <Badge variant="secondary">On Waitlist</Badge>
+              <Badge variant="secondary">{t('circleCard.onWaitlist')}</Badge>
             ) : isFull && !isTopicFull ? (
-              <Badge variant="secondary" className="text-xs">Full. try another session</Badge>
+              <Badge variant="secondary" className="text-xs">{t('circleCard.fullTryAnother')}</Badge>
             ) : (
-              <Button 
+              <Button
                 size="sm"
                 onClick={onJoin}
                 disabled={loading || hasRiskFlag || (hasActiveCircle && !isFull)}
@@ -185,7 +185,7 @@ export const CircleCard = memo(function CircleCard({
                 aria-label={isFull && isTopicFull ? `Join waitlist for ${circle.title}` : `Join ${circle.title} circle`}
               >
                 <UserPlus className="h-4 w-4" aria-hidden="true" />
-                {isFull && isTopicFull ? 'Join Waitlist' : 'Join'}
+                {isFull && isTopicFull ? t('circleCard.joinWaitlist') : t('circleCard.join')}
               </Button>
             )}
           </div>

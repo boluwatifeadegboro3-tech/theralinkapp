@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Geri",
+    "allExercises": "Tüm egzersizler",
+    "fromYourTherapist": "Terapistinizden",
+    "evidenceBasedSubtitle": "Seanslar arasında kullanılan, kanıta dayalı egzersizler",
+    "sections": {
+      "thinking": {
+        "label": "Düşünce",
+        "subtitle": "BDT temelli düşünce çalışması",
+        "info": "Yararsız düşünceleri, temel inançları ve kaygı örüntülerini fark edip yeniden çerçevelemek için BDT temelli araçlar.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Düşünceyi sorgulama",
+            "description": "Olumsuz düşünce örüntülerini fark edin ve yeniden çerçeveleyin",
+            "time": "3-5 dk"
+          },
+          "belief-examination": {
+            "title": "İnanç incelemesi",
+            "description": "Katı iç eleştiriye ve temel inançlara meydan okuyun",
+            "time": "5 dk"
+          },
+          "worry-tree": {
+            "title": "Kaygı ağacı",
+            "description": "Bir kaygının üzerinde çalışılabilir mi yoksa bırakılmalı mı, karar verin",
+            "time": "3 dk"
+          },
+          "exposure-ladder": {
+            "title": "Maruz kalma merdiveni",
+            "description": "Kaydını tutarak korkularla adım adım, kademeli olarak yüzleşin",
+            "time": "10 dk"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Duygular",
+        "subtitle": "Düzenleme ve dengeleme",
+        "info": "Yoğun duyguları düzenlemek, sıkıntıyı azaltmak ve sinir sistemini sakinleştirmek için DBT ve beden temelli araçlar.",
+        "tools": {
+          "breathing": {
+            "title": "Nefes düzenleme",
+            "description": "Sinir sistemini sakinleştiren rehberli nefes egzersizi",
+            "time": "2-5 dk"
+          },
+          "grounding": {
+            "title": "Topraklanma egzersizi",
+            "description": "5-4-3-2-1 duyusal topraklanma yöntemi",
+            "time": "3 dk"
+          },
+          "tipp": {
+            "title": "TIPP becerisi",
+            "description": "DBT'nin fizyolojik tekniği. yoğun duyguları hızla azaltır",
+            "time": "5 dk"
+          },
+          "urge-surfing": {
+            "title": "Dürtü sörfü",
+            "description": "Harekete geçmeden dürtülerin geçmesine izin verin",
+            "time": "15 dk"
+          },
+          "safe-place": {
+            "title": "Güvenli yer görselleştirmesi",
+            "description": "Bunaltıcı anlar için zihinsel bir güvenli yer oluşturun",
+            "time": "5 dk"
+          },
+          "self-soothing": {
+            "title": "Kendini yatıştırma kiti",
+            "description": "Sıkıntı için kişiselleştirilmiş 5 duyu başa çıkma menüsü",
+            "time": "5 dk"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Örüntüler",
+        "subtitle": "Davranışsal farkındalık",
+        "info": "Duygusal tepkilerinizi neyin tetiklediğini anlamak için tetikleyicileri, davranışları ve günlük örüntüleri takip edin.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Davranış günlüğü",
+            "description": "Keyif ve başarı hissi veren etkinlikleri planlayın",
+            "time": "5 dk"
+          },
+          "rumination-timer": {
+            "title": "Geviş getirme zamanlayıcısı",
+            "description": "Aşırı düşünmeyi belirli bir zaman dilimine hapsedin, sonra dikkatinizi yönlendirin",
+            "time": "10 dk"
+          },
+          "trigger-tracker": {
+            "title": "Tetikleyici takipçisi",
+            "description": "Tetikleyicileri, duyguları ve tepkileri kaydedin. zamanla örüntüleri fark edin",
+            "time": "3 dk"
+          },
+          "energy-audit": {
+            "title": "Enerji denetimi",
+            "description": "Her gün neyin enerjinizi tükettiğini ve neyin yenilediğini haritalandırın",
+            "time": "5 dk"
+          },
+          "boundary-builder": {
+            "title": "Sınır oluşturucu",
+            "description": "Kişisel sınırlarınızı tanımlayın, uygulayın ve takip edin",
+            "time": "8 dk"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psikoeğitim",
+        "subtitle": "Zihninizi ve bedeninizi anlamak",
+        "info": "Kaygı döngüsünü, bilişsel çarpıtmaları, stres tepkilerini, bağlanma stillerini ve tolerans penceresini anlamanıza yardımcı olan görsel açıklamalar.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Kaygı döngüsü",
+            "description": "Tetikleyici → kaçınma → pekiştirme döngüsünü anlayın",
+            "time": "3 dk"
+          },
+          "cognitive-distortions": {
+            "title": "Bilişsel çarpıtmalar",
+            "description": "Örnekler ve çözümleriyle 10 yaygın düşünce tuzağı",
+            "time": "5 dk"
+          },
+          "stress-response": {
+            "title": "Stres tepkisi",
+            "description": "Savaş, kaç, don ve yaltaklanma tepkileri açıklanıyor",
+            "time": "3 dk"
+          },
+          "attachment-styles": {
+            "title": "Bağlanma stilleri",
+            "description": "Güvenli, kaygılı, kaçıngan ve dağınık örüntüler",
+            "time": "4 dk"
+          },
+          "window-of-tolerance": {
+            "title": "Tolerans penceresi",
+            "description": "Aşırı/az uyarılma bölgeleri ve dengede kalma yolları",
+            "time": "3 dk"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Davranış değişimi",
+        "subtitle": "Alışkanlık oluşturun ve hedefleri takip edin",
+        "info": "Günlük alışkanlıklar oluşturmak, küçük hedefler belirlemek ve anlamlı davranış değişimine doğru ilerlemenizi takip etmek için araçlar.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Alışkanlık takipçisi",
+            "description": "Haftalık tamamlama tablosuyla günlük alışkanlıkları takip edin",
+            "time": "2 dk"
+          },
+          "micro-goals": {
+            "title": "Mikro görev hedefleri",
+            "description": "Hedefleri küçük adımlara bölün. ilerlemenizi takip edin",
+            "time": "5 dk"
+          }
+        }
+      },
+      "safety": {
+        "label": "Güvenlik planlaması",
+        "subtitle": "Kriz desteği ve önleme",
+        "info": "Kriz anları ve nüksü önleme için yapılandırılmış güvenlik planları. ideal olarak terapistinizle birlikte tamamlanmalıdır.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Kriz başa çıkma planı",
+            "description": "Stanley-Brown güvenlik planı. yapılandırılmış kriz desteği",
+            "time": "15 dk"
+          },
+          "relapse-prevention": {
+            "title": "Nüksü önleme planı",
+            "description": "Tetikleyicileri, uyarı işaretlerini ve başa çıkma stratejilerini belirleyin",
+            "time": "10 dk"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Hazırlık",
+        "subtitle": "Seanslar arası farkındalık",
+        "info": "Terapi seanslarınıza hazırlanın ve haftanızı gözden geçirin. terapistiniz seans hazırlık notlarınızı görebilir.",
+        "tools": {
+          "session-prep": {
+            "title": "Seans hazırlığı",
+            "description": "Bir sonraki terapi seansınız için notlar hazırlayın. terapistiniz bunları görebilir",
+            "time": "5 dk"
+          },
+          "weekly-reflection": {
+            "title": "Haftalık değerlendirme",
+            "description": "Haftayı bir amaçla kapatmak için üç soru",
+            "time": "5 dk"
+          },
+          "worry-time": {
+            "title": "Kaygı zamanı planlayıcısı",
+            "description": "Kaygıyı belirli bir zaman dilimine hapsedin, hayatınızı ele geçirmesin",
+            "time": "5 dk"
+          },
+          "change-readiness": {
+            "title": "Değişime hazır oluş",
+            "description": "Değişim aşamanızı ve sizi ileriye taşıyanı belirleyin",
+            "time": "10 dk"
+          },
+          "communication-templates": {
+            "title": "İletişim senaryoları",
+            "description": "Zor konuşmalar için hazır senaryolar",
+            "time": "5 dk"
+          },
+          "social-confidence": {
+            "title": "Sosyal özgüven takipçisi",
+            "description": "Küçük sosyal maruz kalma hedefleri belirleyin ve takip edin",
+            "time": "5 dk"
+          }
+        }
+      },
+      "quick": {
+        "label": "Hızlı destek",
+        "subtitle": "5 dakikadan az",
+        "info": "Anında desteğe ihtiyaç duyduğunuz anlar için hızlı erişimli araçlar. nefes sıfırlama, odak zamanlayıcıları ve tükenmişlik kontrolleri.",
+        "tools": {
+          "reset": {
+            "title": "2 dakikalık sıfırlama",
+            "description": "Nefes ve topraklanmayı birleştiren hızlı bir sakinleşme",
+            "time": "2 dk"
+          },
+          "focus-block": {
+            "title": "Odak bloğu",
+            "description": "Dikkat dağıtıcı kaydıyla birlikte Pomodoro tarzı derin çalışma",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Tükenmişlik tanılaması",
+            "description": "3 klinik boyutta tükenmişliği ölçün",
+            "time": "5 dk"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Klinik değerlendirmeler",
+        "subtitle": "Doğrulanmış ruh sağlığı taramaları",
+        "info": "Ruh sağlığınızı zaman içinde ölçmek için standartlaştırılmış, klinik olarak doğrulanmış değerlendirmeler (PHQ-9, GAD-7, CORE-10 ve daha fazlası).",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depresyon",
+            "description": "9 maddeden oluşan, altın standart depresyon şiddeti taraması",
+            "time": "2-3 dk"
+          },
+          "gad7": {
+            "title": "GAD-7. Kaygı",
+            "description": "Doğrulanmış 7 maddelik kaygı şiddeti ölçeği",
+            "time": "2 dk"
+          },
+          "who5": {
+            "title": "WHO-5. İyi oluş",
+            "description": "Pozitif iyi oluş endeksi. yüksek puan = daha iyi durum",
+            "time": "2 dk"
+          },
+          "dass21": {
+            "title": "DASS-21. Depresyon, Kaygı ve Stres",
+            "description": "Tek bir kapsamlı değerlendirmede üç alt ölçek",
+            "time": "5 dk"
+          },
+          "core10": {
+            "title": "CORE-10. Psikolojik sıkıntı",
+            "description": "İngiltere'deki terapi pratiğinde yaygın kullanılan, BACP uyumlu sıkıntı ölçümü",
+            "time": "3 dk"
+          },
+          "ors": {
+            "title": "ORS. Sonuç Değerlendirme Ölçeği",
+            "description": "Seans başında uygulanan hızlı 4 maddelik sonuç ölçümü",
+            "time": "1 dk"
+          },
+          "srs": {
+            "title": "SRS. Seans Değerlendirme Ölçeği",
+            "description": "Seans sonunda uygulanan hızlı 4 maddelik terapötik ittifak ölçümü",
+            "time": "1 dk"
+          },
+          "assessment-history": {
+            "title": "Değerlendirme geçmişini görüntüle",
+            "description": "Geçmiş puanları inceleyin ve zaman içindeki ilerlemenizi takip edin",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Öğe eklenemedi",
+    "toastRecordFailedTitle": "Deneme kaydedilemedi",
+    "toastDeleteFailedTitle": "Silme başarısız"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "Kaydetme başarısız"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "İptal",
+    "parkWorryBtn": "Endişeyi Beklet",
+    "pendingCount": "Bekleyen ({{count}})",
+    "addedOn": "{{date}} tarihinde eklendi",
+    "processedCount": "İşlenen ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Davranışsal Aktivasyon",
+    "cardDescription": "Anlamlı etkinlikler planla ve bunların ruh halini nasıl etkilediğini takip et.",
+    "suggestedActivitiesList": [
+      "Kısa bir yürüyüşe çık",
+      "Bir arkadaşını ara",
+      "Yemek pişir",
+      "10 dakika kitap oku",
+      "Müzik dinle",
+      "Esneme/yoga yap",
+      "Bir alanı düzenle",
+      "Duş al",
+      "Dışarıda otur",
+      "Günlüğüne yaz"
+    ],
+    "quickPicksLabel": "Hızlı seçimler:",
+    "addBtn": "Ekle",
+    "planActivityBtn": "Bir Etkinlik Planla",
+    "plannedActivitiesHeading": "Planlanan Etkinlikler",
+    "addedOn": "{{date}} tarihinde eklendi",
+    "doneBtn": "Tamamlandı",
+    "completedCount": "Tamamlanan ({{count}})",
+    "pleasureScore": "Keyif: {{score}}/10",
+    "masteryScore": "Yetkinlik: {{score}}/10",
+    "rateActivityHeading": "Değerlendir: {{activity}}",
+    "howDidItGo": "Nasıl geçti?",
+    "pleasureHint": "Ne kadar keyif aldın?",
+    "masteryHint": "Kendini ne kadar başarılı hissediyorsun?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "Odaklanma bloğu kaydedildi",
+    "toastSaveFailedTitle": "Kaydedilemedi"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Aklında ne var?",
+    "identifySubheading": "Zihinsel alanını kaplayan endişeyi yaz",
+    "continueBtn": "Devam et",
+    "actionableHeading": "Bu konuda bir şey yapabilir misin?",
+    "actionableSubheading": "Kontrolünde olan bir eylem var mı?",
+    "yesICanAct": "Evet, harekete geçebilirim",
+    "planConcreteSteps": "Somut adımlar planla",
+    "noICant": "Hayır, yapamam",
+    "practiceLettingGo": "Bırakmayı pratik et",
+    "back": "Geri",
+    "actionPlanHeading": "Ne yapabilirsin?",
+    "actionPlanSubheading": "Atabileceğin somut eylemleri ve ne zaman yapacağını yaz",
+    "actionPlanPlaceholder": "1. Yapacağım...\n2. Ne zamana kadar:\n3. İlk küçük adım:",
+    "complete": "Tamamla",
+    "letGoHeading": "Bırakma stratejisi seç",
+    "letGoSubheading": "Bunu kontrol edemeyeceğine göre, nasıl bırakacaksın?",
+    "wellDone": "Aferin!",
+    "workThroughAnother": "Başka bir endişeyi ele al",
+    "toastSavedTitle": "Oturum kaydedildi",
+    "toastSavedDescription": "Endişe ağacı yansıtman kaydedildi.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Belirsizliği kabul et",
+        "description": "Bazı şeylerin kontrolünün dışında olduğunu kabul et"
+      },
+      "distract": {
+        "label": "Sağlıklı dikkat dağıtma",
+        "description": "Dikkatini ilgi çekici bir şeye yönlendir"
+      },
+      "ground": {
+        "label": "Şimdiye dön",
+        "description": "Şimdiye dönmek için topraklamayı kullan"
+      },
+      "schedule": {
+        "label": "Endişe zamanı planla",
+        "description": "Bu endişeyi tekrar ele almak için belirli bir zaman belirle"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Kaygı, bir döngü aracılığıyla kendini besler. Bu döngüyü anlamak, onu kırmanın ilk adımıdır.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Bir şey olur. bir olay, düşünce ya da anı"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Kalp çarpıntısı, terleme, göğüste sıkışma, sığ nefes alma"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Geçici rahatlama hissetmek için durumdan kaçmak"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Bu döngü zamanla tekrarlanır ve yoğunlaşır",
+    "keyTakeawayLabel": "Önemli çıkarım",
+    "keyTakeawayText": "Kaçınma kısa vadede rahatlama sağlar ama uzun vadede zarar verir. Döngüyü kırmak, korkulardan kaçınmak yerine onlarla yavaş yavaş yüzleşmek anlamına gelir. bu, maruz bırakma terapisinin temelidir.",
+    "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Sınırlarını tanımla ve bunları iletmek için senaryolar hazırla.",
+    "myBoundaryLabel": "Sınırım",
+    "responseScriptLabel": "Yanıt Senaryosu",
+    "saveBoundaryBtn": "Sınırı Kaydet",
+    "examplesLabel": "Örnekler:",
+    "defineNewBoundaryBtn": "Yeni Bir Sınır Tanımla",
+    "yourBoundariesHeading": "Sınırların",
+    "usedCount": "{{count}} kez kullanıldı",
+    "usedBtn": "Kullanıldı",
+    "emptyTitle": "Henüz tanımlanmış bir sınır yok.",
+    "emptySubtitle": "Belirlemek istediğin bir sınırı belirleyerek başla.",
+    "areas": {
+      "work": "İş",
+      "family": "Aile",
+      "friends": "Arkadaşlar",
+      "partner": "Partner",
+      "selfCare": "Öz bakım",
+      "time": "Zaman",
+      "money": "Para",
+      "emotional": "Duygusal",
+      "physical": "Fiziksel",
+      "digital": "Dijital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "Kopyalandı!",
+    "toastCopiedDescription": "Senaryo panoya kopyalandı."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "Stanley-Brown modeline dayanan yapılandırılmış bir güvenlik planı. Bunu terapistinle veya kendi başına tamamla.",
+    "supportContactsTitle": "5. Yardım için ulaşabileceğim kişiler",
+    "supportContactsSubtitle": "Desteğe ihtiyacın olduğunda ulaşabileceğin kişiler",
+    "professionalsTitle": "6. Uzmanlar ve kriz hatları",
+    "professionalsSubtitle": "Terapistler, doktorlar, kriz hatları (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Ortamı güvenli hale getirmek",
+    "reasonsForLivingTitle": "8. Yaşama nedenlerim",
+    "saveSafetyPlanBtn": "Güvenlik planını kaydet",
+    "toastSavedTitle": "Güvenlik planı kaydedildi",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Uyarı işaretleri",
+        "subtitle": "Hangi düşünceler, duygular veya durumlar bir krizin gelişebileceğini gösteriyor?",
+        "placeholder": "örn., uyumakta zorluk, arkadaşlardan uzaklaşma..."
+      },
+      "internalCoping": {
+        "title": "2. İçsel başa çıkma stratejileri",
+        "subtitle": "Sorunlardan zihnini uzaklaştırmak için tek başına yapabileceğin şeyler",
+        "placeholder": "örn., yürüyüşe çıkmak, müzik dinlemek, duş almak..."
+      },
+      "distractionPeople": {
+        "title": "3. Dikkatini dağıtabilecek kişiler",
+        "subtitle": "Dikkat dağıtıcı olan insanlar ve sosyal ortamlar",
+        "placeholder": "örn., kız kardeşimi aramak, bir kafeye gitmek..."
+      },
+      "distractionPlaces": {
+        "title": "4. Güvenli yerler",
+        "subtitle": "Daha güvende hissetmek için gidebileceğin yerler",
+        "placeholder": "örn., kütüphane, bir arkadaşın evi..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "İç eleştirmen diyor ki:",
+    "compassionateTranslationLabel": "Şefkatli çeviri:",
+    "tryThis": "Bunu dene:",
+    "nextTip": "Sonraki ipucu",
+    "saveToLibrary": "Kütüphaneye kaydet",
+    "needInspiration": "İlhama mı ihtiyacın var? Bir örnek dene:",
+    "yourKinderVocabulary": "Daha nazik kelime hazinen",
+    "noTranslationsSaved": "Henüz kaydedilmiş çeviri yok",
+    "startTranslating": "Çevirmeye başla",
+    "toastSavedTitle": "Çeviri kaydedildi",
+    "toastSavedDescription": "Nazik kelime kütüphanene eklendi.",
+    "toastDeletedTitle": "Silindi",
+    "toastDeletedDescription": "Çeviri kaldırıldı."
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "Seans Öncesi Özet",
+    "digestSubheading": "Terapi seansın için hazırlan. terapistin bu notları görebilir",
+    "lastSaved": "Son kaydedilme {{time}}",
+    "weekEventsLabel": "Bu hafta ne oldu?",
+    "howFeltLabel": "Genel olarak nasıl hissettin?",
+    "bringToSessionLabel": "Seansına ne getirmek istiyorsun?",
+    "questionsForTherapistLabel": "Terapistin için sorular",
+    "savingBtn": "Kaydediliyor…",
+    "saveNotesBtn": "Hazırlık notlarını kaydet",
+    "hidePreviousNotes": "Önceki notları gizle ({{count}} kaydedildi)",
+    "showPreviousNotes": "Önceki notları göster ({{count}} kaydedildi)",
+    "nothingSavedYet": "Henüz bir şey kaydedilmedi.",
+    "fillInPrompt": "Bir sonraki seansından önce aklındakileri yaz.",
+    "toastSavedTitle": "Seans hazırlığı kaydedildi",
+    "toastSavedDescription": "Notların bir sonraki seansın için hazır."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Zorlayıcı duygulara neden olan durumları kaydet. bu, zamanla kalıpları fark etmene yardımcı olur",
+    "logTriggerBtn": "Bir tetikleyici kaydet",
+    "situationLabel": "Ne oldu? (durum)",
+    "situationPlaceholder": "örn. Yöneticim ekibin önünde eleştirel geri bildirim verdi",
+    "feelingLabel": "Nasıl hissettin?",
+    "emotionOptions": [
+      "Kaygılı",
+      "Öfkeli",
+      "Üzgün",
+      "Bunalmış",
+      "Hayal kırıklığına uğramış",
+      "Korkmuş",
+      "Yalnız",
+      "Utanmış",
+      "Sinirli",
+      "Hissizleşmiş"
+    ],
+    "intensityLow": "Düşük",
+    "intensityModerate": "Orta",
+    "intensityVeryHigh": "Çok yüksek",
+    "responseLabel": "Nasıl tepki verdin? (isteğe bağlı)",
+    "responsePlaceholder": "örn. Sessizleştim ve göz temasından kaçındım, sonra bütün akşam bunu düşündüm",
+    "savingBtn": "Kaydediliyor…",
+    "saveEntryBtn": "Kaydı Sakla",
+    "recentTriggersHeading": "Son tetikleyiciler",
+    "entryIntensity": "{{emotion}} · Yoğunluk {{intensity}}/10",
+    "emptyTitle": "Henüz kaydedilmiş bir tetikleyici yok.",
+    "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "Haftayı niyetle kapatmak için üç soru",
+    "lastReflection": "Son yansıma {{time}}",
+    "wentWellLabel": "✅ Bu hafta ne iyi gitti?",
+    "challengedLabel": "🌊 Seni ne zorladı?",
+    "doOverLabel": "🔄 Farklı yapacağın bir şey",
+    "savingBtn": "Kaydediliyor…",
+    "saveReflectionBtn": "Yansımayı kaydet",
+    "noReflectionsYet": "Henüz yansıma yok.",
+    "habitHint": "Hızla birikim sağlayan 5 dakikalık haftalık bir alışkanlık.",
+    "toastSavedTitle": "Yansıma kaydedildi",
+    "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Meydan okuma eklendi",
+    "toastAddFailedTitle": "Meydan okuma kaydedilemedi",
+    "toastRemovedTitle": "Meydan okuma kaldırıldı"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "Çalışma sayfası kaydedildi",
+    "toastSaveFailedTitle": "Kaydedilemedi"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,7 +1298,37 @@
       "dayCompleteDesc": "{{day}}. Gün için yarın tekrar gelin."
     },
     "dashboard": "Kontrol Paneli",
-    "back": "Geri"
+    "back": "Geri",
+    "days": {
+      "1": {
+        "title": "Seni gerçekten strese sokan ne?",
+        "subtitle": "En büyük 3 stres kaynağını listele ve şiddetlerini etiketle"
+      },
+      "2": {
+        "title": "Baskı altında nefes kontrolü",
+        "subtitle": "Zamanlayıcılı rehberli 4-7-8 nefes tekniği"
+      },
+      "3": {
+        "title": "Düşünceyi yakala",
+        "subtitle": "Otomatik olumsuz düşünceleri tanımla"
+      },
+      "4": {
+        "title": "Yeniden çerçevele",
+        "subtitle": "Dengeli bir alternatif düşünce oluştur"
+      },
+      "5": {
+        "title": "Tetikleyici farkındalığı",
+        "subtitle": "Tetikleyicileri bedensel duyumlarla eşleştir"
+      },
+      "6": {
+        "title": "İç konuşmayı yeniden yaz",
+        "subtitle": "İç eleştirmeni şefkatle değiştir"
+      },
+      "7": {
+        "title": "İlerleme değerlendirmesi",
+        "subtitle": "Haftanı gözden geçir ve kutla"
+      }
+    }
   },
   "toolkitPage": {
     "meta": {
@@ -852,5 +1355,13 @@
     "exercisesHeading": "Egzersizler",
     "skillsHeading": "Beceriler",
     "skillMeta": "{{duration}} dk · tekrar uygula"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Kaydedildi",
+    "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Bu kaydedilemedi — yine de sayılır, ancak kaydedemedik",
+    "oneWordPlaceholder": "Tek kelime"
   }
 }

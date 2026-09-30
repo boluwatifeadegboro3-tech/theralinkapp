@@ -14,7 +14,9 @@
       "checkIns": "Check-ins",
       "modules": "Módulos",
       "circles": "Círculos"
-    }
+    },
+    "nicknameLabel": "Apelido (opcional)",
+    "unknownDate": "Desconhecido"
   },
   "subscription": {
     "title": "Assinatura",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Localização e Fuso Horário",
     "country": "País",
-    "timezone": "Fuso Horário"
+    "timezone": "Fuso Horário",
+    "cardTitle": "Localização",
+    "cardDescription": "Usado para mostrar recursos de crise relevantes e horários de sessão.",
+    "countryPlaceholder": "Selecione seu país",
+    "timezonePlaceholder": "Selecione seu fuso horário",
+    "timezoneHint": "Os horários das sessões dos círculos serão exibidos no seu fuso horário."
   },
   "notifications": {
     "title": "Notificações",
@@ -127,7 +134,8 @@
         "label": "Estou bem com sinceridade dura quando necessário",
         "hint": "A Thera pode ser direta, até dura, ao apontar um padrão quando isso ajuda mais que consolo. Nunca em uma conversa sobre segurança."
       }
-    }
+    },
+    "saveFailedTitle": "Falha ao salvar"
   },
   "profilePage": {
     "title": "Perfil",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "Não foi possível desativar",
       "disabledTitle": "Verificação em duas etapas desativada"
     }
+  },
+  "securitySettings": {
+    "title": "Segurança",
+    "description": "Gerencie as configurações de segurança da sua conta.",
+    "otherDevices": "Outros dispositivos",
+    "otherDevicesDescription": "Encerre a sessão em todos os lugares, exceto este",
+    "signingOut": "Encerrando sessão…",
+    "signOutOthers": "Encerrar outras sessões",
+    "password": "Senha",
+    "passwordDescription": "Altere a senha da sua conta",
+    "change": "Alterar",
+    "changePasswordTitle": "Alterar senha",
+    "changePasswordDescription": "Digite uma nova senha para sua conta.",
+    "newPassword": "Nova senha",
+    "newPasswordPlaceholder": "Digite a nova senha",
+    "confirmPassword": "Confirmar senha",
+    "confirmPasswordPlaceholder": "Confirme a nova senha",
+    "cancel": "Cancelar",
+    "updating": "Atualizando...",
+    "updatePassword": "Atualizar senha",
+    "error": "Erro",
+    "toastSignedOutOthersTitle": "Outros dispositivos desconectados",
+    "toastSignedOutOthersDescription": "Todas as outras sessões foram encerradas. Este dispositivo permanece conectado.",
+    "toastSignOutFailedDescription": "Não foi possível desconectar os outros dispositivos. Tente novamente.",
+    "toastPasswordTooShortTitle": "Senha muito curta",
+    "toastPasswordTooShortDescription": "A senha deve ter pelo menos 6 caracteres.",
+    "toastPasswordsDontMatchTitle": "As senhas não coincidem",
+    "toastPasswordsDontMatchDescription": "Certifique-se de que ambas as senhas coincidam.",
+    "toastPasswordUpdatedTitle": "Senha atualizada",
+    "toastPasswordUpdatedDescription": "Sua senha foi alterada com sucesso.",
+    "toastUpdateFailedDescription": "Não foi possível atualizar a senha. Tente novamente."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Claro, escuro, ou seguir a configuração do seu dispositivo.",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "voiceCardTitle": "Voz",
+    "voiceCardDescription": "Escolha uma voz para o conteúdo lido em voz alta.",
+    "voiceSamplePhrase": "Este é um exemplo de como eu soo. Estou aqui para guiar você em sua jornada de bem-estar.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Voz feminina calorosa e calma",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Voz masculina suave",
+    "loading": "Carregando...",
+    "stop": "Parar",
+    "preview": "Ouvir prévia",
+    "voiceDisclaimer": "Vozes de IA fornecidas pela ElevenLabs. Retorna à voz do navegador se indisponível."
   }
 }

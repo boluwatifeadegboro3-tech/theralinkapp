@@ -594,7 +594,8 @@
       "saveFailedTitle": "Kon niet opslaan",
       "saveFailedDesc": "Probeer het opnieuw.",
       "continueFailedTitle": "Kon niet doorgaan",
-      "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw."
+      "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw.",
+      "savedToHistory": "Opgeslagen in je geschiedenis"
     },
     "step1": {
       "placeholder": "Schrijf zoveel of zo weinig als je wilt."
@@ -649,7 +650,8 @@
         "Oké",
         "Goed",
         "Heel goed"
-      ]
+      ],
+      "needOverall": "Kies hoe het met je gaat om verder te gaan."
     },
     "adaptiveFollowUp": {
       "thinking": "Ik denk met je mee…",
@@ -715,7 +717,23 @@
       "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
       "doneForTodayButton": "Klaar voor vandaag",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Voorlopig overslaan"
+      "exitWithoutActionButton": "Voorlopig overslaan",
+      "whatIHeard": "Wat ik hoorde",
+      "chosenForWhatYouShared": "Gekozen op basis van wat je deelde",
+      "forConcern": "Voor {{concern}}",
+      "whyThisFits": "Waarom dit past: het ondersteunt het deel over {{concern}}.",
+      "talkWithTherapist": "Praat met een therapeut",
+      "when": {
+        "rightNow": "Nu meteen",
+        "today": "Vandaag",
+        "tonight": "Vanavond",
+        "whenReady": "Wanneer je er klaar voor bent"
+      },
+      "differentThemeFallback": "Een paar andere dingen om te proberen",
+      "whatNext": "Wat wil je nu doen?",
+      "continueWithFocus": "Doorgaan met mijn focus",
+      "getOtherRecommendation": "Andere aanbeveling krijgen",
+      "comeBackTomorrow": "Kom morgen terug"
     },
     "noticedLabels": {
       "overall": "Over het geheel",
@@ -781,6 +799,92 @@
       "chooseOne": "Kies er één",
       "noneOfThese": "Geen van deze",
       "twoQuickOnesLeft": "Nog twee korte vragen, dan stel ik voor wat nu zou kunnen helpen."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Een moment voor jou",
+        "settleBody": "Kalmeer eerst het lichaam",
+        "stepOutOfLoop": "Stap uit de kringloop",
+        "letHeatMove": "Laat de hitte wegtrekken",
+        "holdingWeight": "Het gewicht zachtjes dragen",
+        "comeBackHere": "Kom terug naar hier",
+        "softerPace": "Een zachter tempo vandaag",
+        "restoringCapacity": "Wat capaciteit herstellen",
+        "holdingOnToWorking": "Vasthouden aan wat werkt"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Twee minuten langzaam ademen",
+          "detail": "Je lichaam houdt spanning vast. Een korte reset kan het komende uur verzachten.",
+          "cta": "Begin met ademen"
+        },
+        "spiral_tool": {
+          "title": "Stap uit de spiraal",
+          "detail": "Benoem de kringloop en zet dan een kleine stap om hem te doorbreken.",
+          "cta": "Open de tool"
+        },
+        "cold_reset": {
+          "title": "Een koude reset",
+          "detail": "Een 30 seconden koude waterstraal kan de scherpte eraf halen voordat je handelt.",
+          "cta": "Probeer de koude reset"
+        },
+        "grief_moment": {
+          "title": "Een rouwmoment",
+          "detail": "Een rustig ritueel voor wat je met je meedraagt. niets hoeft opgelost te worden.",
+          "cta": "Open rouwmoment"
+        },
+        "far_away": {
+          "title": "Kom terug naar hier",
+          "detail": "Een korte gronding-sequentie om je terug de kamer in te brengen.",
+          "cta": "Open gronding"
+        },
+        "ground_now": {
+          "title": "Een grondingsmoment",
+          "detail": "Drie langzame ademhalingen en een zacht zintuiglijk anker om het gewicht te verlichten.",
+          "detailPrefersCalm": "Je zei dat iets om je te kalmeren zou helpen — een paar langzame ademhalingen is een goed begin.",
+          "detailNotManageable": "Dit was moeilijk te hanteren — een kort grondingsmoment is een plek om te beginnen.",
+          "cta": "Grond een minuut"
+        },
+        "journal_heavy": {
+          "title": "Schrijf op wat het zwaarst weegt",
+          "detail": "Zet het in woorden. Zelfs een paar regels kunnen wat druk wegnemen.",
+          "titlePrefersThinking": "Denk erover na op papier",
+          "detailPrefersThinking": "Je zei dat je hulp wilde bij het doordenken — het opschrijven kan het ontwarren.",
+          "cta": "Open dagboek"
+        },
+        "evening_ritual": {
+          "title": "Een kort avondritueel",
+          "detail": "Sluit de dag zachtjes af zodat morgen ergens kan landen.",
+          "titlePrefersRest": "Geef jezelf toestemming om te rusten",
+          "detailPrefersRest": "Rusten telt als iets eraan doen — een zachte afsluiting van de dag.",
+          "cta": "Open avondritueel"
+        },
+        "capture_win": {
+          "title": "Leg vast wat werkt",
+          "detail": "Noteer wat vandaag hielp, zodat je erop kunt terugvallen op moeilijkere dagen.",
+          "cta": "Schrijf een korte notitie"
+        },
+        "talk_to_thera": {
+          "title": "Bespreek het met Thera",
+          "detail": "Ik heb alles wat je net deelde. We kunnen vanaf hier verdergaan.",
+          "cta": "Open Thera"
+        },
+        "ground_fallback": {
+          "title": "Een minuut om tot rust te komen",
+          "detail": "Een kort grondingsmoment is een goed startpunt.",
+          "cta": "Grond een minuut"
+        },
+        "journal_fallback": {
+          "title": "Een korte dagboeknotitie",
+          "detail": "Zet in een paar woorden wat er in je opkomt.",
+          "cta": "Open dagboek"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Een moment…",
+      "placeholder": "Zeg zo veel of zo weinig als je wilt…",
+      "finish": "Dat is voorlopig alles"
     }
   },
   "progress": {
@@ -1471,7 +1575,8 @@
     "savedFromTool": "Opgeslagen vanuit een Theralink-tool",
     "momentYouChose": "Een moment dat je koos om te bewaren",
     "reflectionDefaultTitle": "Reflectie",
-    "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie."
+    "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie.",
+    "conversationAriaLabel": "Check-in gesprek"
   },
   "reflectionsPage": {
     "writeReflection": "Reflectie schrijven",
@@ -1552,7 +1657,113 @@
     "nothingNewTitle": "Niets nieuws te melden",
     "nothingNewDescription": "Er viel deze keer niets bijzonders op, en dat is een prima resultaat. We zeggen liever niets dan iets te verzinnen.",
     "earlyDays": "Vroege fase — dit zijn eenvoudige beschrijvingen, geen patronen. Patronen worden zichtbaar na ongeveer zeven check-ins.",
-    "seeChanges": "Bekijk hoe je in de tijd verandert"
+    "seeChanges": "Bekijk hoe je in de tijd verandert",
+    "confidence": {
+      "early": "Vroeg patroon",
+      "emerging": "Opkomend patroon",
+      "consistent": "Consistent patroon",
+      "description": "Beschrijving"
+    },
+    "weekdays": {
+      "0": "zondag",
+      "1": "maandag",
+      "2": "dinsdag",
+      "3": "woensdag",
+      "4": "donderdag",
+      "5": "vrijdag",
+      "6": "zaterdag"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Jouw uitgangspunt",
+        "blurb": "Waar dingen voor jou meestal liggen."
+      },
+      "change": {
+        "label": "Wat er is veranderd",
+        "blurb": "Verandering groot genoeg om op te merken."
+      },
+      "pattern": {
+        "label": "Patronen",
+        "blurb": "Dingen die de neiging hebben samen voor te komen."
+      },
+      "context": {
+        "label": "Wat vaak aanwezig is",
+        "blurb": "De thema's die door je check-ins heen lopen."
+      },
+      "helps": {
+        "label": "Wat helpt",
+        "blurb": "Geleerd van wat je ons achteraf hebt verteld."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Je gebruikelijke stemming",
+        "body": "Over je check-ins heen ligt je stemming meestal rond {{value}} van de 10.",
+        "evidence": "Het gemiddelde van de {{count}} stemmingsbeoordelingen die je hebt vastgelegd."
+      },
+      "baselineStress": {
+        "title": "Je gebruikelijke stress",
+        "body": "Je stress ligt meestal rond {{value}} van de 10.",
+        "evidence": "Het gemiddelde van de {{count}} stressbeoordelingen die je hebt vastgelegd."
+      },
+      "baselineSleep": {
+        "title": "Je gebruikelijke slaap",
+        "body": "Je beoordeelt je slaap meestal rond {{value}} van de 5.",
+        "evidence": "Het gemiddelde van de {{count}} slaapantwoorden die je hebt vastgelegd."
+      },
+      "change": {
+        "evidence": "Door je meest recente {{recentCount}} check-ins te vergelijken met de {{earlierCount}} daarvoor.",
+        "mood": {
+          "title": "Stemming is veranderd",
+          "better": "Je stemming is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je stemming is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "stress": {
+          "title": "Stress is veranderd",
+          "better": "Je stress is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je stress is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "sleep": {
+          "title": "Slaap is veranderd",
+          "better": "Je slaap is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je slaap is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "energy": {
+          "title": "Energie is veranderd",
+          "better": "Je energie is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je energie is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}en voelen vaak zwaarder aan",
+        "weekdayBody": "Je stress is meestal hoger op {{day}} (rond {{value}}) dan op een typische dag (rond {{base}}).",
+        "weekdayEvidence": "Gebaseerd op {{count}} check-ins op {{day}} vergeleken met je algemene gemiddelde.",
+        "sleepMoodTitle": "Betere slaap gaat samen met betere dagen",
+        "sleepMoodBody": "Op dagen waarop je je slaap hoger beoordeelt, is je stemming meestal ook hoger.",
+        "sleepMoodEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel slaap als stemming hebt vastgelegd.",
+        "stressEnergyTitle": "Hogere stress gaat samen met minder energie",
+        "stressEnergyBody": "Wanneer je stress hoger is, is je energie diezelfde dag meestal lager.",
+        "stressEnergyEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel stress als energie hebt vastgelegd."
+      },
+      "context": {
+        "feelingsTitle": "Wat het vaakst voorkomt",
+        "feelingsBodySingle": "Dit komt het meest voor in je check-ins: {{list}}.",
+        "feelingsBodyMultiple": "Dit komt het meest voor in je check-ins: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} in {{count}} van de {{total}} check-ins",
+        "askTitle": "Waar je het vaakst om vraagt",
+        "askBody": "Wanneer je incheckt, zeg je het vaakst dat dit zou helpen: {{answer}}.",
+        "askEvidence": "Je hebt dit gekozen in {{count}} van je check-ins."
+      },
+      "helps": {
+        "feedbackTitle": "Hoe de voorgestelde stappen aankomen",
+        "feedbackBodyPositive": "Je zei dat een voorgestelde stap heeft geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde.",
+        "feedbackBodyMixed": "Voorgestelde stappen hebben geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde — het is de moeite waard om andere te proberen.",
+        "feedbackEvidence": "Gebaseerd op je antwoorden op \"hoe voel je je nu?\" na een check-in.",
+        "categoryTitle": "Het soort stap dat je daadwerkelijk afmaakt",
+        "categoryBody": "Je maakt vooral {{category}}-stappen af.",
+        "categoryEvidence": "Je hebt {{done}} van de {{total}} {{category}}-stappen in je dagelijkse focus voltooid."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Je therapeut",
@@ -1673,7 +1884,25 @@
     "continueWithLabel": "Verder met: {{label}}",
     "continueJourney": "Traject voortzetten",
     "hideSteps": "Stappen verbergen",
-    "showSteps": "Stappen tonen"
+    "showSteps": "Stappen tonen",
+    "checklist": {
+      "focusToday": {
+        "label": "Stel de focus van vandaag in",
+        "description": "Praktische stappen om aan te pakken wat je ons hebt verteld. Begin bovenaan en werk naar beneden."
+      },
+      "tone": {
+        "label": "Stel in hoe Thera met je praat",
+        "description": "Kies de toon die goed voelt — zacht, direct, of ergens daartussenin."
+      },
+      "checkIn": {
+        "label": "Doe je eerste check-in",
+        "description": "Een minuutje over hoe je dag voelt. Dit is waar je tracking en voortgang beginnen."
+      },
+      "everyday": {
+        "label": "Bekijk dagelijkse ondersteuning",
+        "description": "Korte, begeleide content voor de momenten tussen check-ins door."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {
@@ -1807,7 +2036,49 @@
     "talkToThera": "Praat met Thera",
     "talkToTheraCopy": "Wil je dit doorpraten?",
     "thanksToastTitle": "Bedankt — genoteerd.",
-    "thanksToastDescription": "Dit gaat mee in het beeld van vandaag."
+    "thanksToastDescription": "Dit gaat mee in het beeld van vandaag.",
+    "templates": {
+      "mood_now": {
+        "text": "Hoe is je stemming op dit moment?",
+        "low": "Laag",
+        "high": "Stralend"
+      },
+      "stress_now": {
+        "text": "Hoe intens voelt stress op dit moment?",
+        "low": "Kalm",
+        "high": "Overweldigend"
+      },
+      "energy_now": {
+        "text": "Hoe is je energie op dit moment?",
+        "low": "Uitgeput",
+        "high": "Energiek"
+      },
+      "sleep_last": {
+        "text": "Hoe herstellend was de afgelopen nacht?",
+        "low": "Onrustig",
+        "high": "Diep"
+      },
+      "connection_today": {
+        "text": "Hoe verbonden voel je je vandaag met anderen?",
+        "low": "Geïsoleerd",
+        "high": "Verbonden"
+      },
+      "focus_now": {
+        "text": "Hoe gefocust voel je je op dit moment?",
+        "low": "Verstrooid",
+        "high": "Scherp"
+      },
+      "breath_now": {
+        "text": "Hoe voelt je ademhaling op dit moment?",
+        "low": "Gespannen",
+        "high": "Open"
+      },
+      "self_kindness": {
+        "text": "Hoe vriendelijk ben je op dit moment voor jezelf?",
+        "low": "Streng",
+        "high": "Zacht"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink-observatie",
@@ -2017,7 +2288,8 @@
       "patterns": "Terugkerende thema's verschijnen zodra hetzelfde meer dan één keer voorkomt.",
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
     },
-    "doItNow": "Doe het nu"
+    "doItNow": "Doe het nu",
+    "timeRangeAriaLabel": "Periode"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",
@@ -2257,18 +2529,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Jouw opgeslagen werk | TheraLink",
-      "description": "Pak alles weer op wat je begon: tools, trajecten en dagboekconcepten, allemaal op één plek."
+    "categoryPrefix": "Therapeutische hulpmiddelen",
+    "categories": {
+      "patterns": "Patronen",
+      "behaviourChange": "Gedragsverandering",
+      "emotions": "Emoties",
+      "thinking": "Denken",
+      "safetyPlanning": "Veiligheidsplan",
+      "transitions": "Overgangen",
+      "relationships": "Relaties",
+      "social": "Sociaal",
+      "focus": "Focus",
+      "burnout": "Burn-out"
     },
-    "backToDashboard": "Terug naar dashboard",
-    "heading": "Jouw opgeslagen werk",
-    "subtitle": "Dingen die je begon en waar je op terug kunt komen. Voltooide items verlaten deze lijst.",
-    "loading": "Laden…",
-    "emptyState": "Er wacht nu niets op je. Alles wat je begint en niet afmaakt, verschijnt hier.",
-    "done": "Klaar",
-    "removeAriaLabel": "{{label}} verwijderen uit opgeslagen werk",
-    "removeTitle": "Verwijderen uit opgeslagen werk"
+    "sections": {
+      "moments": "Momenten",
+      "home": "Start",
+      "toolkit": "Jouw gereedschapskist"
+    },
+    "items": {
+      "momentGround": "Aardingsoefening",
+      "momentOverwhelmed": "Reset bij overweldiging",
+      "momentSpiralling": "Reset bij malen",
+      "momentGrief": "Rouwmoment",
+      "momentFaraway": "Gevoel van afstand",
+      "safePlace": "Veilige plek",
+      "selfSoothing": "Zelfkalmerings-kit",
+      "beliefExamination": "Overtuigingen onderzoeken",
+      "focusPath": "De focus van vandaag",
+      "savedRecommendation": "Opgeslagen aanbeveling",
+      "exercise": "Oefening"
+    },
+    "preview": {
+      "moodBetter": "Voelde zich daarna iets beter",
+      "moodSame": "Voelde zich daarna ongeveer hetzelfde",
+      "moodWorse": "Voelde zich daarna nog steeds zwaar",
+      "chosenFor": "Gekozen voor: {{need}}",
+      "savedToTryLater": "Opgeslagen om later te proberen",
+      "completedGrounding": "Aardingsoefening voltooid",
+      "activityLogged": "Activiteit geregistreerd",
+      "noGoalsYet": "Nog geen doelen",
+      "goalCountOne": "{{count}} doel",
+      "goalCountOther": "{{count}} doelen",
+      "savedEntry": "Opgeslagen item"
+    },
+    "continueModule": "Doorgaan: {{module}}",
+    "continueWhereLeftOff": "Verdergaan waar je was gebleven",
+    "fromSection": "Van: {{section}}",
+    "fromTracks": "Van: Trajecten",
+    "fromJournal": "Van: Dagboek",
+    "journalDraft": "Dagboekconcept",
+    "trackFallback": "Traject"
   },
   "timeline": {
     "kindLabels": {
@@ -2322,5 +2633,451 @@
     "dismissAria": "Suggesties sluiten",
     "themePrompt": "Je bent de laatste tijd bezig met {{theme}}. wat zit daaronder?",
     "factPrompt": "Wat speelt er vandaag rond {{subject}}?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Stemming",
+      "stress": "Stress",
+      "sleep": "Slaap",
+      "energy": "Energie"
+    },
+    "period": {
+      "7d": "de week ervoor",
+      "30d": "de maand ervoor",
+      "90d": "de drie maanden ervoor",
+      "1y": "het jaar ervoor"
+    },
+    "summary": {
+      "savedEntry": "Je hebt {{count}} opgeslagen item hier. Er ontstaat een duidelijker beeld naarmate je blijft inchecken.",
+      "savedEntries": "Je hebt {{count}} opgeslagen items hier. Er ontstaat een duidelijker beeld naarmate je blijft inchecken.",
+      "nothingSaved": "Er is in deze periode nog niets opgeslagen.",
+      "moodUnknown": "Je hebt {{count}} momenten opgeslagen in deze periode.",
+      "openerSteady": "Het voelde over het algemeen stabiel aan",
+      "openerMixed": "Je dagen wisselden tussen lichtere en zwaardere momenten",
+      "openerHeavy": "Dit was een zwaardere periode",
+      "closerNone": ".",
+      "closerEasing": ", met wat verlichting vergeleken met daarvoor.",
+      "closerHeavier": ", en het voelde zwaarder dan daarvoor.",
+      "closerSimilar": ", over het geheel vergelijkbaar met daarvoor."
+    },
+    "change": {
+      "phraseFlat": "is vergelijkbaar gebleven met",
+      "phraseEasing": "is verbeterd vergeleken met",
+      "phraseHarder": "voelde zwaarder aan dan",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} kwam niet meer voor in wat je in deze periode hebt opgeslagen, nadat het daarvoor {{count}} keer werd genoemd — de moeite waard om te zien of dat afneemt.",
+      "topicLess": "{{topic}} kwam minder vaak voor dan daarvoor — {{prevCount}} keer genoemd vóór deze periode, nu {{curCount}}.",
+      "topicMore": "{{topic}} kwam vaker voor dan daarvoor — {{count}} keer in deze periode, de moeite waard om op te letten."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "'s ochtends",
+        "afternoons": "'s middags",
+        "evenings": "'s avonds",
+        "lateAtNight": "laat op de avond"
+      },
+      "whyEarly": "Tot nu toe {{count}} keer genoemd. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyPlural": "Tot nu toe {{count}} keer genoemd. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyWhen": "Tot nu toe {{count}} keer genoemd, {{when}}. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyWhenPlural": "Tot nu toe {{count}} keer genoemd, {{when}}. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyNoticeHardDay": "Genoemd in {{count}} van je {{total}} items deze periode — en {{hardDay}} daarvan werden ook gemarkeerd als een zware dag. Vaak een vroeg teken dat een dag omslaat.",
+      "whyNoticeStress": "{{count}} keer genoemd, meestal samen met je hoogste stressniveaus.",
+      "whyNoticeStressPlural": "{{count}} keer genoemd, meestal samen met je hoogste stressniveaus.",
+      "whySteady": "{{count}} keer genoemd deze periode.",
+      "whySteadyPlural": "{{count}} keer genoemd deze periode.",
+      "whySteadyWhen": "{{count}} keer genoemd deze periode, meestal {{when}}.",
+      "whySteadyWhenPlural": "{{count}} keer genoemd deze periode, meestal {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Een actie",
+      "helpedBefore": "Hielp {{helpful}} van de laatste {{total}} keer dat je het probeerde.",
+      "worthTrying": "{{label}} heeft minstens één keer geholpen.",
+      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past."
+    },
+    "action": {
+      "markedHelpful": "Gemarkeerd als nuttig",
+      "notDifferent": "Voelde geen verschil",
+      "completed": "Voltooid"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Dagboek",
+      "reflection": "Reflectie",
+      "eveningRitual": "Avondritueel"
+    }
+  },
+  "notices": {
+    "themeWeighing": "Je hebt {{tag}} de laatste tijd vaak genoemd.",
+    "weekHeavier": "Deze week voelde zwaarder aan dan vorige week.",
+    "nightShift": "Je hebt de laatste tijd vaker laat op de avond ingecheckt.",
+    "calmerAfterJournaling": "Je voelt je meestal rustiger op dagen waarop je schrijft.",
+    "consistencyUptick": "Je hebt deze week veel consistenter ingecheckt.",
+    "lighterLanguage": "De manier waarop je dingen beschrijft voelt de laatste tijd lichter aan.",
+    "themeFading": "Je noemt {{tag}} minder vaak dan voorheen.",
+    "memoryPerson": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "memoryPlace": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "memoryOther": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "tagPhrases": {
+      "beHeard": "gehoord worden",
+      "beSeen": "gezien worden",
+      "letGo": "loslaten",
+      "slowDown": "vertragen",
+      "reachOut": "hulp zoeken"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "vaak grondingssessies deze week",
+      "twoGroundingSessions": "twee grondingssessies deze week",
+      "moodTrendingLower": "dalende stemming",
+      "stressTrendingUp": "stijgende stress",
+      "sleepLighter": "de slaap is lichter geweest",
+      "lastCheckInTender": "de laatste check-in was kwetsbaar",
+      "stressHighLastCheckIn": "de stress was hoog bij de laatste check-in",
+      "harderWindow": "dit is meestal een moeilijker moment voor jou"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera heeft een patroon opgemerkt",
+      "elevatedBody": "{{reasons}}. Een korte reset nu maakt de rest van de dag vaak zachter.",
+      "watchTitle": "Een zachte check-in",
+      "watchBodyWithReason": "Thera merkte {{reason}} op. Geen druk, gewoon hier.",
+      "watchBodyDefault": "Thera is er als je even tot rust wilt komen.",
+      "ctaBreathing": "Twee minuten ademhalen",
+      "ctaCalm": "Open een rustig moment",
+      "ctaWrite": "Schrijf één regel",
+      "ctaCheckIn": "Snelle check-in"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Dagelijkse inspiratie",
+    "quotes": {
+      "anxiety": [
+        "Angst is de duizeligheid van vrijheid.",
+        "Je hoeft je gedachten niet te beheersen. Je hoeft ze alleen niet meer jou te laten beheersen.",
+        "Niets vermindert angst sneller dan actie.",
+        "Zorgen zijn als een schommelstoel: het geeft je iets te doen, maar brengt je nergens.",
+        "Het krachtigste wapen tegen stress is ons vermogen om de ene gedachte boven de andere te kiezen.",
+        "Jij bent niet je angst. Jij bent het bewustzijn dat de angst opmerkt.",
+        "Adem. Het is gewoon een slechte dag, geen slecht leven.",
+        "Dit gevoel gaat voorbij. De angst is echt, maar het gevaar niet."
+      ],
+      "low_mood": [
+        "Zelfs de donkerste nacht eindigt en de zon komt weer op.",
+        "Sterren kunnen niet schijnen zonder duisternis.",
+        "De enige weg eruit is erdoorheen.",
+        "Je mag tegelijk een meesterwerk en een werk in uitvoering zijn.",
+        "Er is hoop, zelfs als je hoofd je iets anders vertelt.",
+        "Soms is het dapperste wat je kunt doen gewoon doorgaan.",
+        "Herstel verloopt niet lineair. Elke kleine stap telt.",
+        "Je hebt 100% van je slechtste dagen overleefd. Je doet het beter dan je denkt."
+      ],
+      "burnout": [
+        "Rust is geen luiheid... soms is het nodig om verder te kunnen.",
+        "Je kunt niet schenken uit een lege kop. Zorg eerst voor jezelf.",
+        "Bijna alles werkt weer als je het een paar minuten loskoppelt, jij ook.",
+        "Het is oké om een pauze te nemen. Je bent geen machine.",
+        "Zelfzorg is niet egoïstisch. Je kunt niet geven vanuit een leeg vat.",
+        "Burn-out is de manier van de natuur om je te vertellen dat je alleen nog op de automatische piloot draait.",
+        "Het moment om te ontspannen is wanneer je er geen tijd voor hebt.",
+        "Jouw waarde wordt niet gemeten aan je productiviteit."
+      ],
+      "relationships": [
+        "Het grootste dat je ooit zult leren, is gewoon liefhebben en teruggeliefd worden.",
+        "We zijn het meest levend wanneer we verliefd zijn.",
+        "De kwaliteit van je leven is de kwaliteit van je relaties.",
+        "Verbinding is de reden dat we hier zijn; het geeft ons leven doel en betekenis.",
+        "Mensen hebben niet altijd advies nodig. Soms hebben ze gewoon een hand nodig om vast te houden.",
+        "Gezonde grenzen zijn geen muren. Het zijn poorten.",
+        "De beste relaties zijn die waarin je jezelf kunt zijn.",
+        "Niet elke storm komt om je leven te verstoren, sommige komen om je pad vrij te maken."
+      ],
+      "self_worth": [
+        "Je bent goed genoeg zoals je bent.",
+        "Wat achter ons ligt en wat voor ons ligt, is klein vergeleken met wat in ons ligt.",
+        "Jijzelf verdient, net als ieder ander in het hele universum, je eigen liefde en genegenheid.",
+        "Jezelf zijn in een wereld die voortdurend probeert je iets anders te maken, is de grootste prestatie.",
+        "Je bent geen druppel in de oceaan. Je bent de hele oceaan in een druppel.",
+        "Ons verhaal omarmen en onszelf liefhebben tijdens dat proces is het dapperste wat we ooit zullen doen.",
+        "Jouw waarde neemt niet af doordat iemand jouw waarde niet kan zien.",
+        "Je hoeft niet perfect te zijn om liefde en verbondenheid te verdienen."
+      ],
+      "clarity": [
+        "De geest is alles. Wat je denkt, word je.",
+        "Helderheid komt voort uit betrokkenheid, niet uit denken.",
+        "Midden in de moeilijkheid ligt de kans.",
+        "Hoe helderder je bent, hoe sneller je er zult komen.",
+        "Soms moet je loslaten om helder te zien.",
+        "Begrijpen is de eerste stap naar acceptatie.",
+        "Als je niet kunt beheersen wat er gebeurt, beheers dan hoe je reageert.",
+        "De antwoorden die je zoekt, komen nooit als de geest druk is."
+      ],
+      "general": [
+        "Elke dag is een nieuw begin. Haal diep adem en begin opnieuw.",
+        "Wees zacht voor jezelf. Je doet je best.",
+        "Vooruitgang, geen perfectie.",
+        "Elke dag kleine stappen leiden tot grote veranderingen.",
+        "Je bent moediger dan je gelooft, sterker dan je lijkt en slimmer dan je denkt.",
+        "De reis van duizend mijl begint met één stap.",
+        "Het maakt niet uit hoe langzaam je gaat, zolang je maar niet stopt.",
+        "Je huidige omstandigheden bepalen niet waar je kunt komen; ze bepalen alleen waar je begint."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "wat je met je meedraagt",
+    "back": "Terug",
+    "loading": "Laden…",
+    "continue": "Doorgaan",
+    "toasts": {
+      "buildFailedTitle": "Je pad kon niet worden gemaakt",
+      "buildFailedDescription": "We laten je een algemeen pad zien.",
+      "gladShiftedTitle": "Fijn dat er iets is verschoven.",
+      "gladShiftedDescription": "Je pad is hier wanneer je het nodig hebt.",
+      "savedTitle": "Opgeslagen op je dashboard",
+      "savedDescription": "Je pad staat er als je terugkomt."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Bedankt dat je dit benoemt.",
+      "insight": "Benoemen wat je met je meedraagt is het eerste wat het lichter maakt.",
+      "resetTitle": "5-4-3-2-1 aarding",
+      "resetWhy": "Een korte reset die begint bij het lichaam.",
+      "journalPrompt": "Wat voelt nu het luidst, en wat wil het je laten weten?",
+      "gentleNextStep": "Kom morgen terug met één zin over hoe dit is veranderd."
+    },
+    "emptyState": {
+      "message": "Er is nog niets geselecteerd. Vertel Theralink eerst wat je met je meedraagt.",
+      "openFocusAreas": "Focusgebieden openen"
+    },
+    "theraSeedMessage": "Ik heb net \"{{label}}\" benoemd als het luidste. Ik zou hier graag over praten.",
+    "acknowledge": {
+      "messages": [
+        "Bedankt dat je dit benoemt.",
+        "Er was iets voor nodig om dit te benoemen.",
+        "Het benoemen is de eerste stap."
+      ],
+      "oneMoment": "Een moment…"
+    },
+    "stepLoudest": {
+      "heading": "Welke voelt nu het luidst?",
+      "subheading": "Kies degene die vandaag het meest levend voelt in je lichaam.",
+      "skip": "Deze stap overslaan"
+    },
+    "stepIntensityNeed": {
+      "heading": "Hoe zwaar voelt het?",
+      "subheading": "Er is geen fout antwoord. Dit bepaalt wat er hierna komt.",
+      "justNoticing": "Merk het net op",
+      "cantCarryIt": "Ik kan het niet dragen",
+      "whatWouldHelp": "Wat zou nu het meeste helpen?",
+      "buildMyPath": "Mijn pad maken",
+      "needs": {
+        "calmBody": {
+          "label": "Mijn lichaam kalmeren",
+          "sub": "Eerst het volume omlaag brengen."
+        },
+        "makeSense": {
+          "label": "Er wijs uit worden",
+          "sub": "Help me begrijpen wat er gebeurt."
+        },
+        "beHeard": {
+          "label": "Gewoon gehoord worden",
+          "sub": "Ik moet het uit mijn hoofd krijgen."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Er wordt iets speciaals gemaakt voor wat je hebt benoemd…",
+      "resetEyebrow": "2-minuten reset",
+      "journalEyebrow": "Dagboekprompt",
+      "circleEyebrow": "Een plek hiervoor",
+      "circleTitle": "Er is een peer circle die hierover samenkomt",
+      "circleBody": "Echte mensen, die met soortgelijke dingen bezig zijn. Je hoeft niet te praten.",
+      "findACircle": "Vind een circle",
+      "theraEyebrow": "Erover praten",
+      "theraTitle": "Praat hierover met Thera",
+      "theraBody": "Breng dit in een gesprek. Al ingevuld met wat je hebt benoemd.",
+      "openThera": "Open Thera",
+      "start": "Start",
+      "write": "Schrijf",
+      "unsafeNotice": "Als dit nu onveilig is, tik hier voor crisisondersteuning.",
+      "heading": "Jouw pad voor de komende paar minuten",
+      "youChose": "Je koos \"{{label}}\". We gaan stap voor stap — pauzeer wanneer je dat nodig hebt.",
+      "insight": "Inzicht",
+      "attemptCount": "Poging {{count}}/3",
+      "triedSoFar": "Je hebt tot nu toe {{count}} ding geprobeerd.",
+      "triedSoFar_plural": "Je hebt tot nu toe {{count}} dingen geprobeerd.",
+      "saveForLater": "Mijn pad bewaren voor later"
+    },
+    "escalation": {
+      "heavy": "We hebben een paar dingen geprobeerd en het is nog steeds zwaar. Dat verdient meer dan ik kan dragen.",
+      "reachOut": "Neem alsjeblieft contact op met iemand die op een manier bij je kan zijn die ik niet kan.",
+      "talkToTherapist": "Praat met je therapeut",
+      "findSupport": "Vind ondersteuning",
+      "getCrisisHelp": "Vraag nu crisishulp"
+    },
+    "feelCheck": {
+      "heading": "Hoe voel je je nu?",
+      "subheading": "Er is geen goed antwoord. We gaan door als je dat nodig hebt.",
+      "better": "Beter",
+      "same": "Hetzelfde",
+      "worse": "Slechter"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Gegevens gesynchroniseerd",
+    "dataSyncedDescription": "{{count}} check-in succesvol gesynchroniseerd.",
+    "dataSyncedDescription_plural": "{{count}} check-ins succesvol gesynchroniseerd."
+  },
+  "focusAreasCard": {
+    "title": "Jouw Focusgebieden",
+    "edit": "Bewerken",
+    "emptyMessage": "We weten nog niet waar je aan werkt. Stel je doelen in voor persoonlijke aanbevelingen.",
+    "setGoals": "Stel Je Doelen In",
+    "weeklyCheckIns": "Wekelijkse check-ins",
+    "daysProgress": "{{count}}/7 dagen",
+    "streakDays": "{{count}}-daagse reeks",
+    "practices": "{{count}} oefeningen",
+    "modules": "{{count}} modules",
+    "upFromLastWeek": "Hoger dan vorige week",
+    "trendImproving": "Stemming verbetert",
+    "trendDeclining": "Vraagt aandacht",
+    "trendStable": "Stemming stabiel",
+    "topSkillWorking": "<1>{{skillName}}</1> werkt goed voor je ({{count}} oefeningen)",
+    "personalizedInsights": "Persoonlijke inzichten",
+    "suggestedFocus": "Voorgestelde focus",
+    "explore": "Verkennen",
+    "insights": {
+      "streakObservation": "{{count}} dagen op rij ingecheckt! Je bouwt momentum op.",
+      "streakSuggestion": "Consistentie is je superkracht. Blijf er zo voor jezelf zijn.",
+      "skillWorksWell": "{{skillName}} lijkt goed voor je te werken.",
+      "moreCheckInsObservation": "Je hebt deze week {{count}} keer ingecheckt. Meer dan vorige week!",
+      "engagementSuggestion": "Je betrokkenheid groeit. Probeer een skill-oefening aan je routine toe te voegen.",
+      "practiceMoreSuggestion": "Overweeg {{skillName}} vaker te oefenen.",
+      "moodImprovingObservation": "Je stemming vertoont de laatste tijd een opwaartse trend.",
+      "keepJournalingSuggestion": "Blijf doen wat werkt. Overweeg om op te schrijven wat je helpt.",
+      "mightBeContributing": "{{skillName}} draagt hier mogelijk aan bij.",
+      "moodDippedObservation": "Je stemming is recent gedaald. Dit is een goed moment voor extra zelfzorg.",
+      "tryRegulationSuggestion": "Probeer een korte regulatie-oefening of zoek steun.",
+      "hasHelpedBefore": "{{skillName}} heeft je eerder geholpen.",
+      "practicedSkillsObservation": "Je hebt deze week {{count}} keer skills geoefend.",
+      "commitmentSuggestion": "Geweldige inzet! Skills worden sterker door herhaling.",
+      "mostImprovement": "{{skillName}} laat de meeste verbetering zien.",
+      "focusedOnObservation": "Je richt je op {{goal}}.",
+      "smallActionsSuggestion": "Kleine dagelijkse acties tellen op. Wat is één ding dat je vandaag kunt doen?",
+      "buildingAwarenessObservation": "Je bouwt bewustzijn op door regelmatig in te checken.",
+      "setGoalSuggestion": "Stel een doel in om je oefening meer richting te geven."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Dag {{day}}",
+    "intensityLow": "Laag",
+    "intensityMedium": "Gemiddeld",
+    "intensityHigh": "Hoog",
+    "day1": {
+      "instructions": "Noem tot 3 dingen die je op dit moment echt stress bezorgen. Geef elk een intensiteitslabel.",
+      "placeholder": "Wat stresst je?",
+      "add": "Toevoegen"
+    },
+    "day2": {
+      "instructions": "Oefen de 4-7-8 ademhaling: Adem 4 seconden in, houd 7 seconden vast, adem 8 seconden uit. Voltooi 4 cycli.",
+      "startBreathing": "Begin met Ademhalen",
+      "continue": "Doorgaan",
+      "completedCycles": "✓ Goed gedaan, je hebt alle 4 cycli voltooid!"
+    },
+    "day3": {
+      "instructions": "Welke negatieve gedachte blijft terugkomen? Schrijf de automatische gedachte op die steeds terugkeert.",
+      "placeholder": "bijv. 'Ik ben niet goed genoeg' of 'Niets lukt ooit'",
+      "followUp": "Morgen ga je weer met deze gedachte aan de slag."
+    },
+    "day4": {
+      "instructions": "Neem de negatieve gedachte die je gisteren hebt vastgesteld en bouw een evenwichtig alternatief.",
+      "originalThoughtLabel": "Oorspronkelijke gedachte",
+      "originalThoughtPlaceholder": "De automatische negatieve gedachte...",
+      "balancedAlternativeLabel": "Evenwichtig alternatief",
+      "balancedAlternativePlaceholder": "Een realistischere, evenwichtigere manier om dit te zien..."
+    },
+    "day5": {
+      "instructions": "Identificeer je persoonlijke triggers. Welke situaties, mensen of gebeurtenissen activeren je stressreactie?",
+      "placeholder": "Voeg een trigger toe...",
+      "add": "Toevoegen"
+    },
+    "day6": {
+      "instructions": "Schrijf op wat je innerlijke criticus zegt, herschrijf het dan met compassie.",
+      "innerCriticLabel": "Innerlijke criticus zegt...",
+      "innerCriticPlaceholder": "bijv. 'Je verpest altijd alles'",
+      "compassionateRewriteLabel": "Compassievolle herschrijving",
+      "compassionateRewritePlaceholder": "bijv. 'Je doet je best in een moeilijke situatie'"
+    },
+    "day7": {
+      "instructions": "Je hebt de week gehaald! Laten we terugblikken op wat er is veranderd.",
+      "questions": [
+        "Wat verraste je deze week?",
+        "Welke oefening hielp het meest?",
+        "Wat blijf je doen?"
+      ]
+    },
+    "finalReflectionLabel": "Laatste reflectie",
+    "optionalThoughtsLabel": "Nog gedachten? (optioneel)",
+    "reflectionPlaceholder": "Schrijf op wat je wilt onthouden...",
+    "saving": "Bezig met opslaan...",
+    "completeSprint": "Sprint Voltooien 🎉",
+    "completeDay": "Dag Voltooien",
+    "thoughtPrefix": "Gedachte: {{thought}}",
+    "reframedPrefix": "Origineel: {{original}} → Herkaderd: {{reframed}}",
+    "triggersPrefix": "Triggers: {{triggers}}",
+    "criticCompassionPrefix": "Criticus: {{critic}} → Compassie: {{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Dat kostte moed om vast te leggen. Wees vandaag lief voor jezelf.",
+        "Benoemen hoe je je voelt is de eerste stap. Ik ben er.",
+        "Zware dagen horen bij de weg. Je liet je zien. dat telt."
+      ],
+      "high_stress_checkin": [
+        "Je draagt nu veel. Probeer de ademhalingsreset. het helpt.",
+        "Stress genoteerd. Zelfs één rustige ademhaling kan iets veranderen. Je kunt dit.",
+        "Bedankt dat je eerlijk hebt ingecheckt. Rust uit wanneer je kunt."
+      ],
+      "good_checkin": [
+        "Fijn om te zien. Momenten zoals dit zijn het waard om van te genieten.",
+        "Je doet het werk. en dat is te zien.",
+        "Een goede dag vastgelegd. Bouw hier verder op voort."
+      ],
+      "module_completed": [
+        "Je blijft jezelf laten zien. Dat betekent meer dan je denkt.",
+        "Weer een module afgerond. De vooruitgang is echt, ook al is die subtiel.",
+        "Goed gedaan vandaag. Dit leren is echt moeilijk. goed zo."
+      ],
+      "streak_3": [
+        "3 dagen op rij. Dat wordt een patroon.",
+        "Consistentie is de stilste superkracht."
+      ],
+      "streak_7": [
+        "Een hele week. Niet omdat het moest. maar omdat je het koos.",
+        "Zeven dagen. Dat is echte toewijding. Wees daar trots op."
+      ],
+      "streak_14": [
+        "Twee weken waarin je er voor jezelf was. Dat is iets.",
+        "14 dagen. De gewoonte is nu van jou."
+      ],
+      "streak_30": [
+        "30 dagen. Wat je hier ook bracht. je bleef. Dat is alles.",
+        "Een maand waarin je voor jezelf koos. Dat is geen reeks, dat is een levensverandering."
+      ],
+      "challenge_completed": [
+        "Challenge voltooid. Kleine overwinningen tellen op tot grote veranderingen.",
+        "Klaar. Je was er bij elke stap."
+      ],
+      "first_checkin": [
+        "Je eerste check-in. Welkom. Fijn dat je er bent.",
+        "Die eerste stap is vaak het moeilijkst. Je hebt het gedaan."
+      ],
+      "trauma_checkin": [
+        "Je bent nu veilig. Adem voor adem.",
+        "Dat was moedig om te benoemen. Je hoeft vandaag niet alles te dragen.",
+        "Moeilijke dingen benoemen vraagt echte moed. Ik ben hier bij je.",
+        "Je liet je zien, zelfs met dit gewicht op je schouders. Dat telt."
+      ]
+    }
   }
 }

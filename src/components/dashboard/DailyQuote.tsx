@@ -35,18 +35,17 @@ export function DailyQuote() {
   const { quote, category } = useMemo(() => {
     // Use onboarding_goals which contains the user's selected goals
     const goals = profile?.onboarding_goals || [];
-    return getPersonalizedQuote(goals);
-  }, [profile?.onboarding_goals]);
+    return getPersonalizedQuote(t, goals);
+  }, [profile?.onboarding_goals, t]);
   
   const gradientClass = CATEGORY_COLORS[category];
   const emoji = CATEGORY_ICONS[category];
 
-  // Mark quote as read after 3 seconds and notify useDailyGoals to refetch
+  // Mark quote as read after 3 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
       const today = new Date().toISOString().split('T')[0];
       localStorage.setItem(`quote_read_${today}`, 'true');
-      window.dispatchEvent(new CustomEvent('daily-goals-refresh'));
     }, 3000);
     return () => clearTimeout(timer);
   }, []);
@@ -67,7 +66,7 @@ export function DailyQuote() {
               <div className="flex items-center gap-2 mb-2">
                 <TheralinkLogo size="xs" className="!h-3.5" />
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Daily Inspiration
+                  {t('dailyQuote.dailyInspiration')}
                 </span>
                 <FeatureInfo info={t('featureInfo.dailyQuote')} />
               </div>

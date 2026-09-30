@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SprintProgress } from '@/components/sprint/SprintProgress';
 import { SprintDayContent } from '@/components/sprint/SprintDayContent';
-import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
+import { useStabilitySprint, sprintDays } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -96,7 +96,7 @@ export default function StabilitySprint() {
               <p className="text-muted-foreground">{t('stabilitySprint.intro.body')}</p>
             </div>
             <div className="space-y-3">
-              {SPRINT_DAYS.map(day => (
+              {sprintDays(t).map(day => (
                 <Card key={day.day} className="bg-card">
                   <CardContent className="p-4 flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-bold text-muted-foreground">

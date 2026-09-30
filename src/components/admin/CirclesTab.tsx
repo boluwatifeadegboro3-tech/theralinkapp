@@ -28,10 +28,10 @@ export function CirclesTab({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Users className="h-5 w-5 text-primary" />
-          Circle Management
+          {t('circlesTab.title')}
         </CardTitle>
         <CardDescription>
-          Assign agenda templates and moderators to peer circles.
+          {t('circlesTab.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -49,16 +49,16 @@ export function CirclesTab({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border">
                 {/* Agenda selector */}
                 <div>
-                  <label className="text-xs text-muted-foreground mb-1 block">Agenda Template</label>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t('circlesTab.agendaTemplateLabel')}</label>
                   <Select
                     value={circle.agenda_template_id || 'none'}
                     onValueChange={(value) => onAssignAgenda(circle.id, value)}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select agenda" />
+                      <SelectValue placeholder={t('circlesTab.selectAgendaPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">No agenda</SelectItem>
+                      <SelectItem value="none">{t('circlesTab.noAgenda')}</SelectItem>
                       {agendaTemplates.map((agenda) => (
                         <SelectItem key={agenda.id} value={agenda.id}>
                           {agenda.agenda_title}
@@ -70,7 +70,7 @@ export function CirclesTab({
                 
                 {/* Moderator selector */}
                 <div>
-                  <label className="text-xs text-muted-foreground mb-1 block">Moderator</label>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t('circlesTab.moderatorLabel')}</label>
                   <Select
                     value={circle.moderator_user_id || 'none'}
                     onValueChange={(value) => onAssignModerator(circle.id, value)}
@@ -81,7 +81,7 @@ export function CirclesTab({
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">No moderator</SelectItem>
+                      <SelectItem value="none">{t('circlesTab.noModerator')}</SelectItem>
                       {moderators.map((mod) => (
                         <SelectItem key={mod.id} value={mod.id}>
                           {mod.nickname || mod.email}
@@ -95,7 +95,7 @@ export function CirclesTab({
           ))}
           {circles.length === 0 && (
             <p className="text-center text-muted-foreground py-8">
-              No circles found.
+              {t('circlesTab.noCirclesFound')}
             </p>
           )}
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -28,6 +29,7 @@ export interface SpiralRiskSignal {
  */
 export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boolean } {
   const { user } = useAuth();
+  const { t } = useTranslation('dashboard');
   const [signal, setSignal] = useState<SpiralRiskSignal | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -71,19 +73,19 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
 
       // Signal 1: recent spirals in last 7d
       const recentSpirals = spirals.filter(s => new Date(s.started_at) >= new Date(sevenDaysAgo));
-      if (recentSpirals.length >= 3) { score += 35; reasons.push('frequent grounding sessions this week'); }
-      else if (recentSpirals.length === 2) { score += 18; reasons.push('two grounding sessions this week'); }
+      if (recentSpirals.length >= 3) { score += 35; reasons.push(t('spiralRisk.reasons.frequentGroundingSessions')); }
+      else if (recentSpirals.length === 2) { score += 18; reasons.push(t('spiralRisk.reasons.twoGroundingSessions')); }
 
       // Signal 2: declining mood trend
-      if (profile.mood_trend_14d === 'declining') { score += 20; reasons.push('mood trending lower'); }
-      if (profile.stress_trend_14d === 'rising') { score += 18; reasons.push('stress trending up'); }
-      if (profile.sleep_trend_14d === 'declining') { score += 12; reasons.push('sleep has been lighter'); }
+      if (profile.mood_trend_14d === 'declining') { score += 20; reasons.push(t('spiralRisk.reasons.moodTrendingLower')); }
+      if (profile.stress_trend_14d === 'rising') { score += 18; reasons.push(t('spiralRisk.reasons.stressTrendingUp')); }
+      if (profile.sleep_trend_14d === 'declining') { score += 12; reasons.push(t('spiralRisk.reasons.sleepLighter')); }
 
       // Signal 3: last check-in below baseline
       const last = checkIns[0];
       if (last) {
-        if (typeof last.mood_int === 'number' && last.mood_int <= 3) { score += 18; reasons.push('last check in was tender'); }
-        if (typeof last.stress_int === 'number' && last.stress_int >= 8) { score += 15; reasons.push('stress was high at last check in'); }
+        if (typeof last.mood_int === 'number' && last.mood_int <= 3) { score += 18; reasons.push(t('spiralRisk.reasons.lastCheckInTender')); }
+        if (typeof last.stress_int === 'number' && last.stress_int >= 8) { score += 15; reasons.push(t('spiralRisk.reasons.stressHighLastCheckIn')); }
       }
 
       // Signal 4: struggle window match (e.g. evenings, Sundays)
@@ -100,7 +102,7 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
         if (s.includes('monday') && dow === 1) return true;
         return false;
       });
-      if (matchesWindow) { score += 10; reasons.push('this is usually a harder window for you'); }
+      if (matchesWindow) { score += 10; reasons.push(t('spiralRisk.reasons.harderWindow')); }
 
       score = Math.min(100, score);
       const level: SpiralRiskSignal['level'] =
@@ -115,16 +117,18 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
 
         if (level === 'elevated') {
           suggestion = {
-            title: 'Thera noticed a pattern',
-            body: reasons.slice(0, 2).join(', ') + '. A short reset now tends to keep the rest of the day softer.',
-            cta: prefersBreath ? 'Two minutes of breathing' : 'Open a moment of calm',
+            title: t('spiralRisk.suggestion.elevatedTitle'),
+            body: t('spiralRisk.suggestion.elevatedBody', { reasons: reasons.slice(0, 2).join(', ') }),
+            cta: prefersBreath ? t('spiralRisk.suggestion.ctaBreathing') : t('spiralRisk.suggestion.ctaCalm'),
             to: prefersBreath ? '/emergency-calm?start=breathing' : '/emergency-calm',
           };
         } else {
           suggestion = {
-            title: 'Checking in gently',
-            body: reasons[0] ? `Thera noticed ${reasons[0]}. No pressure. just here.` : 'Thera is here if you want to land for a minute.',
-            cta: prefersWrite ? 'Write one line' : 'Quick check in',
+            title: t('spiralRisk.suggestion.watchTitle'),
+            body: reasons[0]
+              ? t('spiralRisk.suggestion.watchBodyWithReason', { reason: reasons[0] })
+              : t('spiralRisk.suggestion.watchBodyDefault'),
+            cta: prefersWrite ? t('spiralRisk.suggestion.ctaWrite') : t('spiralRisk.suggestion.ctaCheckIn'),
             to: prefersWrite ? '/journal/new' : '/check-in',
           };
         }
@@ -134,7 +138,7 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
       setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [user]);
+  }, [user, t]);
 
   return { signal, loading };
 }

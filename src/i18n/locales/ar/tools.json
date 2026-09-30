@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "رجوع",
+    "allExercises": "كل التمارين",
+    "fromYourTherapist": "من معالجك",
+    "evidenceBasedSubtitle": "تمارين قائمة على الأدلة لاستخدامها بين الجلسات",
+    "sections": {
+      "thinking": {
+        "label": "التفكير",
+        "subtitle": "عمل معرفي قائم على العلاج المعرفي السلوكي",
+        "info": "أدوات قائمة على العلاج المعرفي السلوكي لتحديد الأفكار غير المفيدة والمعتقدات الجوهرية وأنماط القلق وإعادة صياغتها.",
+        "tools": {
+          "thought-challenge": {
+            "title": "تحدي الأفكار",
+            "description": "حدد أنماط التفكير السلبية وأعد صياغتها",
+            "time": "3–5 دقائق"
+          },
+          "belief-examination": {
+            "title": "فحص المعتقدات",
+            "description": "تحدَّ النقد الذاتي القاسي والمعتقدات الجوهرية",
+            "time": "5 دقائق"
+          },
+          "worry-tree": {
+            "title": "شجرة القلق",
+            "description": "حدد ما إذا كان القلق يستدعي إجراءً أم يجب تركه",
+            "time": "3 دقائق"
+          },
+          "exposure-ladder": {
+            "title": "سلّم التعرض",
+            "description": "واجه مخاوفك تدريجيًا خطوة بخطوة مع تتبع التقدم",
+            "time": "10 دقائق"
+          }
+        }
+      },
+      "emotions": {
+        "label": "المشاعر",
+        "subtitle": "التنظيم والاستقرار",
+        "info": "أدوات قائمة على العلاج السلوكي الجدلي والجسد لتنظيم المشاعر الشديدة وتقليل الضيق وتهدئة الجهاز العصبي.",
+        "tools": {
+          "breathing": {
+            "title": "تنظيم التنفس",
+            "description": "تنفس موجَّه لتهدئة الجهاز العصبي",
+            "time": "2–5 دقائق"
+          },
+          "grounding": {
+            "title": "تمرين التأريض",
+            "description": "طريقة التأريض الحسي 5-4-3-2-1",
+            "time": "3 دقائق"
+          },
+          "tipp": {
+            "title": "مهارة TIPP",
+            "description": "تقنية فسيولوجية من العلاج السلوكي الجدلي لتقليل المشاعر الشديدة بسرعة",
+            "time": "5 دقائق"
+          },
+          "urge-surfing": {
+            "title": "ركوب موجة الرغبة",
+            "description": "دع الرغبات الملحّة تمر دون التصرف بناءً عليها",
+            "time": "15 دقيقة"
+          },
+          "safe-place": {
+            "title": "تخيّل المكان الآمن",
+            "description": "ابنِ مكانًا آمنًا في ذهنك لأوقات الشعور بالإرهاق",
+            "time": "5 دقائق"
+          },
+          "self-soothing": {
+            "title": "حقيبة التهدئة الذاتية",
+            "description": "قائمة تأقلم شخصية بالحواس الخمس للتعامل مع الضيق",
+            "time": "5 دقائق"
+          }
+        }
+      },
+      "patterns": {
+        "label": "الأنماط",
+        "subtitle": "الوعي السلوكي",
+        "info": "تتبّع المحفزات والسلوكيات والأنماط اليومية لفهم ما الذي يدفع استجاباتك العاطفية.",
+        "tools": {
+          "behaviour-log": {
+            "title": "سجل السلوك",
+            "description": "جدول أنشطة تجلب المتعة والشعور بالإنجاز",
+            "time": "5 دقائق"
+          },
+          "rumination-timer": {
+            "title": "مؤقت الاجترار الفكري",
+            "description": "احصر التفكير الزائد في فترة محددة، ثم وجّه انتباهك بعيدًا",
+            "time": "10 دقائق"
+          },
+          "trigger-tracker": {
+            "title": "متتبع المحفزات",
+            "description": "سجّل المحفزات والمشاعر والاستجابات، واكتشف الأنماط مع مرور الوقت",
+            "time": "3 دقائق"
+          },
+          "energy-audit": {
+            "title": "تدقيق الطاقة",
+            "description": "حدد ما يستنزف طاقتك وما يجددها كل يوم",
+            "time": "5 دقائق"
+          },
+          "boundary-builder": {
+            "title": "بناء الحدود",
+            "description": "حدد حدودك الشخصية ومارسها وتتبعها",
+            "time": "8 دقائق"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "التثقيف النفسي",
+        "subtitle": "فهم عقلك وجسدك",
+        "info": "شروحات مرئية تساعدك على فهم دورات القلق والتشوهات المعرفية واستجابات التوتر وأنماط التعلّق ونافذة التحمّل.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "دورة القلق",
+            "description": "افهم حلقة المحفز ← التجنب ← التعزيز",
+            "time": "3 دقائق"
+          },
+          "cognitive-distortions": {
+            "title": "التشوهات المعرفية",
+            "description": "10 فخاخ فكرية شائعة مع أمثلة وطرق لتصحيحها",
+            "time": "5 دقائق"
+          },
+          "stress-response": {
+            "title": "استجابة التوتر",
+            "description": "شرح استجابات المواجهة والهروب والتجمد والاسترضاء",
+            "time": "3 دقائق"
+          },
+          "attachment-styles": {
+            "title": "أنماط التعلّق",
+            "description": "الأنماط الآمن والقلق والتجنبي والمضطرب",
+            "time": "4 دقائق"
+          },
+          "window-of-tolerance": {
+            "title": "نافذة التحمّل",
+            "description": "مناطق فرط وانخفاض الاستثارة وكيفية البقاء منظمًا",
+            "time": "3 دقائق"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "تغيير السلوك",
+        "subtitle": "ابنِ العادات وتتبّع أهدافك",
+        "info": "أدوات لبناء عادات يومية وتحديد أهداف صغيرة وتتبّع تقدمك نحو تغيير سلوكي ذي معنى.",
+        "tools": {
+          "habit-tracker": {
+            "title": "متتبع العادات",
+            "description": "تتبّع عاداتك اليومية بجدول إنجاز أسبوعي",
+            "time": "دقيقتان"
+          },
+          "micro-goals": {
+            "title": "أهداف صغيرة المهام",
+            "description": "قسّم أهدافك إلى خطوات صغيرة وتتبّع تقدمك",
+            "time": "5 دقائق"
+          }
+        }
+      },
+      "safety": {
+        "label": "خطة السلامة",
+        "subtitle": "دعم الأزمات والوقاية",
+        "info": "خطط سلامة منظمة لأوقات الأزمات والوقاية من الانتكاس، ويُفضَّل إكمالها مع معالجك.",
+        "tools": {
+          "crisis-plan": {
+            "title": "خطة التعامل مع الأزمات",
+            "description": "خطة سلامة ستانلي-براون. دعم منظم في الأزمات",
+            "time": "15 دقيقة"
+          },
+          "relapse-prevention": {
+            "title": "خطة الوقاية من الانتكاس",
+            "description": "حدد المحفزات وعلامات الإنذار واستراتيجيات التأقلم",
+            "time": "10 دقائق"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "التحضير",
+        "subtitle": "الوعي بين الجلسات",
+        "info": "استعدّ لجلسات علاجك وتأمّل في أسبوعك. يمكن لمعالجك الاطلاع على ملاحظات تحضيرك.",
+        "tools": {
+          "session-prep": {
+            "title": "تحضير الجلسة",
+            "description": "جهّز ملاحظات لجلستك العلاجية القادمة، ويمكن لمعالجك رؤيتها",
+            "time": "5 دقائق"
+          },
+          "weekly-reflection": {
+            "title": "تأمل أسبوعي",
+            "description": "ثلاثة أسئلة لإنهاء الأسبوع بنيّة واضحة",
+            "time": "5 دقائق"
+          },
+          "worry-time": {
+            "title": "جدولة وقت القلق",
+            "description": "احصر القلق في فترة محددة حتى لا يسيطر على يومك",
+            "time": "5 دقائق"
+          },
+          "change-readiness": {
+            "title": "الاستعداد للتغيير",
+            "description": "حدد مرحلتك في التغيير وما يدفعك للأمام",
+            "time": "10 دقائق"
+          },
+          "communication-templates": {
+            "title": "نصوص تواصل جاهزة",
+            "description": "نصوص جاهزة للمحادثات الصعبة",
+            "time": "5 دقائق"
+          },
+          "social-confidence": {
+            "title": "متتبع الثقة الاجتماعية",
+            "description": "حدد تحديات صغيرة للتعرض الاجتماعي وتتبّعها",
+            "time": "5 دقائق"
+          }
+        }
+      },
+      "quick": {
+        "label": "دعم سريع",
+        "subtitle": "أقل من 5 دقائق",
+        "info": "أدوات سريعة الوصول للحظات التي تحتاج فيها دعمًا فوريًا: إعادة ضبط بالتنفس، مؤقتات تركيز، وفحوصات الإرهاق.",
+        "tools": {
+          "reset": {
+            "title": "إعادة ضبط في دقيقتين",
+            "description": "هدوء سريع. التنفس والتأريض معًا",
+            "time": "دقيقتان"
+          },
+          "focus-block": {
+            "title": "فترة تركيز",
+            "description": "عمل عميق بأسلوب بومودورو مع سجل للتشتتات",
+            "time": "بومودورو"
+          },
+          "burnout-check": {
+            "title": "تشخيص الإرهاق النفسي",
+            "description": "قياس الإرهاق النفسي عبر 3 أبعاد سريرية",
+            "time": "5 دقائق"
+          }
+        }
+      },
+      "assessments": {
+        "label": "التقييمات السريرية",
+        "subtitle": "فحوصات صحة نفسية معتمدة",
+        "info": "تقييمات موحّدة ومعتمدة سريريًا (PHQ-9، GAD-7، CORE-10 وغيرها) لقياس صحتك النفسية بمرور الوقت.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. الاكتئاب",
+            "description": "فحص معياري مكوّن من 9 عناصر لقياس شدة الاكتئاب",
+            "time": "2–3 دقائق"
+          },
+          "gad7": {
+            "title": "GAD-7. القلق",
+            "description": "مقياس معتمد من 7 عناصر لشدة القلق",
+            "time": "دقيقتان"
+          },
+          "who5": {
+            "title": "WHO-5. الرفاهية",
+            "description": "مؤشر الرفاهية الإيجابية. كلما ارتفعت الدرجة كان ذلك أفضل",
+            "time": "دقيقتان"
+          },
+          "dass21": {
+            "title": "DASS-21. الاكتئاب والقلق والتوتر",
+            "description": "ثلاثة مقاييس فرعية في تقييم شامل واحد",
+            "time": "5 دقائق"
+          },
+          "core10": {
+            "title": "CORE-10. الضيق النفسي",
+            "description": "مقياس ضيق متوافق مع معايير BACP، ويُستخدم على نطاق واسع في العلاج بالمملكة المتحدة",
+            "time": "3 دقائق"
+          },
+          "ors": {
+            "title": "ORS. مقياس تقييم النتائج",
+            "description": "مقياس سريع من 4 عناصر لنتيجة الجلسة (في بداية الجلسة)",
+            "time": "دقيقة واحدة"
+          },
+          "srs": {
+            "title": "SRS. مقياس تقييم الجلسة",
+            "description": "مقياس سريع من 4 عناصر للتحالف العلاجي (في نهاية الجلسة)",
+            "time": "دقيقة واحدة"
+          },
+          "assessment-history": {
+            "title": "عرض سجل التقييمات",
+            "description": "راجع النتائج السابقة وتتبّع تقدمك بمرور الوقت",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "فشل في إضافة العنصر",
+    "toastRecordFailedTitle": "فشل في تسجيل المحاولة",
+    "toastDeleteFailedTitle": "فشل الحذف"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "فشل الحفظ"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "إلغاء",
+    "parkWorryBtn": "تأجيل القلق",
+    "pendingCount": "قيد الانتظار ({{count}})",
+    "addedOn": "أُضيف في {{date}}",
+    "processedCount": "تمت معالجته ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "التنشيط السلوكي",
+    "cardDescription": "خطّط لأنشطة ذات معنى وتتبّع كيف تؤثر على مزاجك.",
+    "suggestedActivitiesList": [
+      "المشي لمسافة قصيرة",
+      "الاتصال بصديق",
+      "طهي وجبة",
+      "القراءة لمدة 10 دقائق",
+      "الاستماع إلى الموسيقى",
+      "التمدد/اليوغا",
+      "ترتيب منطقة واحدة",
+      "الاستحمام",
+      "الجلوس في الخارج",
+      "الكتابة في المذكرات"
+    ],
+    "quickPicksLabel": "اختيارات سريعة:",
+    "addBtn": "إضافة",
+    "planActivityBtn": "خطّط لنشاط",
+    "plannedActivitiesHeading": "الأنشطة المخطَّطة",
+    "addedOn": "أُضيف في {{date}}",
+    "doneBtn": "تم",
+    "completedCount": "المكتملة ({{count}})",
+    "pleasureScore": "المتعة: {{score}}/10",
+    "masteryScore": "الإنجاز: {{score}}/10",
+    "rateActivityHeading": "قيِّم: {{activity}}",
+    "howDidItGo": "كيف سارت الأمور؟",
+    "pleasureHint": "ما مدى استمتاعك بها؟",
+    "masteryHint": "ما مدى شعورك بالإنجاز؟"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "تم حفظ فترة التركيز",
+    "toastSaveFailedTitle": "تعذر الحفظ"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "بم تفكر؟",
+    "identifySubheading": "اكتب القلق الذي يشغل مساحة في ذهنك",
+    "continueBtn": "متابعة",
+    "actionableHeading": "هل يمكنك فعل شيء حيال ذلك؟",
+    "actionableSubheading": "هل هناك إجراء ضمن سيطرتك؟",
+    "yesICanAct": "نعم، يمكنني التصرف",
+    "planConcreteSteps": "خطط لخطوات ملموسة",
+    "noICant": "لا، لا أستطيع",
+    "practiceLettingGo": "تدرب على التخلي",
+    "back": "رجوع",
+    "actionPlanHeading": "ماذا يمكنك أن تفعل؟",
+    "actionPlanSubheading": "اكتب إجراءات محددة يمكنك اتخاذها، ومتى",
+    "actionPlanPlaceholder": "1. سأقوم بـ...\n2. بحلول:\n3. أول خطوة صغيرة:",
+    "complete": "إتمام",
+    "letGoHeading": "اختر استراتيجية للتخلي",
+    "letGoSubheading": "بما أنك لا تستطيع التحكم في هذا، كيف ستتخلى عنه؟",
+    "wellDone": "أحسنت!",
+    "workThroughAnother": "التعامل مع قلق آخر",
+    "toastSavedTitle": "تم حفظ الجلسة",
+    "toastSavedDescription": "تم حفظ تأملك في شجرة القلق.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "تقبّل عدم اليقين",
+        "description": "أقرّ بأن بعض الأمور خارجة عن سيطرتك"
+      },
+      "distract": {
+        "label": "تشتيت صحي",
+        "description": "وجّه انتباهك إلى شيء ممتع"
+      },
+      "ground": {
+        "label": "العودة إلى الحاضر",
+        "description": "استخدم التأريض للعودة إلى اللحظة الحالية"
+      },
+      "schedule": {
+        "label": "جدولة وقت للقلق",
+        "description": "حدد وقتًا معينًا للعودة إلى هذا القلق"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "يغذي القلق نفسه من خلال حلقة مستمرة. فهم هذه الحلقة هو الخطوة الأولى لكسرها.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "يحدث شيء ما. حدث أو فكرة أو ذكرى"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "تسارع ضربات القلب، التعرّق، انقباض الصدر، تسارع التنفس السطحي"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "الهروب من الموقف للشعور براحة مؤقتة"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ تتكرر الحلقة وتشتد مع مرور الوقت",
+    "keyTakeawayLabel": "الفكرة الأساسية",
+    "keyTakeawayText": "يوفر التجنب راحة قصيرة المدى لكن ضرراً طويل المدى. كسر الحلقة يعني مواجهة المخاوف تدريجياً بدلاً من تجنبها. وهذا هو أساس العلاج بالتعرّض.",
+    "tryThoughtChallengerBtn": "جرّب أداة تحدي الأفكار ←"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "حدّد حدودك وجهّز عبارات جاهزة للتعبير عنها.",
+    "myBoundaryLabel": "حدّي",
+    "responseScriptLabel": "نص الرد",
+    "saveBoundaryBtn": "حفظ الحد",
+    "examplesLabel": "أمثلة:",
+    "defineNewBoundaryBtn": "تحديد حد جديد",
+    "yourBoundariesHeading": "حدودك",
+    "usedCount": "استُخدم {{count}} مرة",
+    "usedBtn": "مُستخدَم",
+    "emptyTitle": "لم تحدّد أي حدود بعد.",
+    "emptySubtitle": "ابدأ بتحديد حد واحد تريد وضعه.",
+    "areas": {
+      "work": "العمل",
+      "family": "العائلة",
+      "friends": "الأصدقاء",
+      "partner": "الشريك",
+      "selfCare": "العناية بالذات",
+      "time": "الوقت",
+      "money": "المال",
+      "emotional": "العاطفي",
+      "physical": "الجسدي",
+      "digital": "الرقمي"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "تم النسخ!",
+    "toastCopiedDescription": "تم نسخ النص إلى الحافظة."
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "خطة أمان منظمة تستند إلى نموذج ستانلي-براون. أكملها مع معالجك أو بمفردك.",
+    "supportContactsTitle": "5. الأشخاص الذين يمكنني الاتصال بهم للحصول على المساعدة",
+    "supportContactsSubtitle": "الأشخاص الذين يمكنك التواصل معهم عند الحاجة للدعم",
+    "professionalsTitle": "6. المختصون وخطوط الأزمات",
+    "professionalsSubtitle": "المعالجون، الأطباء، خطوط الأزمات (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. جعل البيئة آمنة",
+    "reasonsForLivingTitle": "8. أسبابي للعيش",
+    "saveSafetyPlanBtn": "حفظ خطة الأمان",
+    "toastSavedTitle": "تم حفظ خطة الأمان",
+    "sections": {
+      "warningSignals": {
+        "title": "1. علامات التحذير",
+        "subtitle": "ما الأفكار أو المشاعر أو المواقف التي تخبرك بأن أزمة قد تتطور؟",
+        "placeholder": "مثال: صعوبة النوم، الانسحاب من الأصدقاء..."
+      },
+      "internalCoping": {
+        "title": "2. استراتيجيات التأقلم الداخلية",
+        "subtitle": "أشياء يمكنك فعلها بمفردك لصرف انتباهك عن المشاكل",
+        "placeholder": "مثال: الذهاب في نزهة، الاستماع للموسيقى، الاستحمام..."
+      },
+      "distractionPeople": {
+        "title": "3. أشخاص يمكنهم إلهاؤك",
+        "subtitle": "أشخاص وأماكن اجتماعية توفر التشتيت",
+        "placeholder": "مثال: الاتصال بأختي، زيارة مقهى..."
+      },
+      "distractionPlaces": {
+        "title": "4. أماكن آمنة",
+        "subtitle": "أماكن يمكنك الذهاب إليها لتشعر بأمان أكبر",
+        "placeholder": "مثال: المكتبة، منزل صديق..."
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "الناقد الداخلي يقول:",
+    "compassionateTranslationLabel": "الترجمة الرحيمة:",
+    "tryThis": "جرّب هذا:",
+    "nextTip": "نصيحة أخرى",
+    "saveToLibrary": "حفظ في المكتبة",
+    "needInspiration": "بحاجة لإلهام؟ جرّب مثالاً:",
+    "yourKinderVocabulary": "مفرداتك الألطف",
+    "noTranslationsSaved": "لا توجد ترجمات محفوظة بعد",
+    "startTranslating": "ابدأ الترجمة",
+    "toastSavedTitle": "تم حفظ الترجمة",
+    "toastSavedDescription": "أُضيفت إلى مكتبة مفرداتك اللطيفة.",
+    "toastDeletedTitle": "تم الحذف",
+    "toastDeletedDescription": "تمت إزالة الترجمة."
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "ملخص ما قبل الجلسة",
+    "digestSubheading": "استعد لجلسة العلاج الخاصة بك. يمكن لمعالجك رؤية هذه الملاحظات",
+    "lastSaved": "آخر حفظ {{time}}",
+    "weekEventsLabel": "ماذا حدث هذا الأسبوع؟",
+    "howFeltLabel": "كيف شعرت بشكل عام؟",
+    "bringToSessionLabel": "ماذا تريد أن تطرح في جلستك؟",
+    "questionsForTherapistLabel": "أسئلة لمعالجك",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveNotesBtn": "حفظ ملاحظات التحضير",
+    "hidePreviousNotes": "إخفاء الملاحظات السابقة ({{count}} محفوظة)",
+    "showPreviousNotes": "إظهار الملاحظات السابقة ({{count}} محفوظة)",
+    "nothingSavedYet": "لا شيء محفوظ بعد.",
+    "fillInPrompt": "اكتب ما يدور في ذهنك قبل جلستك القادمة.",
+    "toastSavedTitle": "تم حفظ تحضير الجلسة",
+    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة."
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "سجِّل المواقف التي تثير مشاعر صعبة. يساعد ذلك على تحديد الأنماط بمرور الوقت",
+    "logTriggerBtn": "تسجيل محفز",
+    "situationLabel": "ماذا حدث؟ (الموقف)",
+    "situationPlaceholder": "مثال: قدّم لي مديري ملاحظات نقدية أمام الفريق",
+    "feelingLabel": "كيف شعرت؟",
+    "emotionOptions": [
+      "قلق",
+      "غاضب",
+      "حزين",
+      "مُثقَل",
+      "محبَط",
+      "خائف",
+      "وحيد",
+      "خجل",
+      "سريع الانفعال",
+      "مُخدَّر المشاعر"
+    ],
+    "intensityLow": "منخفضة",
+    "intensityModerate": "متوسطة",
+    "intensityVeryHigh": "مرتفعة جداً",
+    "responseLabel": "كيف تصرفت؟ (اختياري)",
+    "responsePlaceholder": "مثال: صمتُّ وتجنبت التواصل البصري، ثم قلقت بشأن ذلك طوال المساء",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveEntryBtn": "حفظ الإدخال",
+    "recentTriggersHeading": "المحفزات الأخيرة",
+    "entryIntensity": "{{emotion}} · الشدة {{intensity}}/10",
+    "emptyTitle": "لم تُسجَّل أي محفزات بعد.",
+    "emptySubtitle": "تتبّع الأنماط يساعدك أنت ومعالجك."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "ثلاثة أسئلة لإنهاء الأسبوع بقصد",
+    "lastReflection": "آخر تأمل {{time}}",
+    "wentWellLabel": "✅ ما الذي سار بشكل جيد هذا الأسبوع؟",
+    "challengedLabel": "🌊 ما الذي تحدّاك؟",
+    "doOverLabel": "🔄 شيء واحد كنت ستفعله بشكل مختلف",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveReflectionBtn": "حفظ التأمل",
+    "noReflectionsYet": "لا توجد تأملات بعد.",
+    "habitHint": "عادة أسبوعية مدتها 5 دقائق تتراكم بسرعة.",
+    "toastSavedTitle": "تم حفظ التأمل",
+    "toastSavedDescription": "عمل رائع في التأمل بأسبوعك."
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "تمت إضافة التحدي",
+    "toastAddFailedTitle": "تعذر حفظ التحدي",
+    "toastRemovedTitle": "تمت إزالة التحدي"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "تم حفظ ورقة العمل",
+    "toastSaveFailedTitle": "تعذر الحفظ"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,6 +1298,36 @@
       "sprintCompleteDesc": "لقد فعلتها! راجع صفحة تقدمك لترى إنجازك.",
       "dayCompleteTitle": "اكتمل اليوم {{day}}!",
       "dayCompleteDesc": "عد غداً لليوم {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "ما الذي يسبب لك التوتر فعليًا؟",
+        "subtitle": "اذكر أهم 3 مصادر توتر لديك وحدد شدتها"
+      },
+      "2": {
+        "title": "التحكم في التنفس تحت الضغط",
+        "subtitle": "تنفس موجه بنمط 4-7-8 مع مؤقت"
+      },
+      "3": {
+        "title": "التقط الفكرة",
+        "subtitle": "حدد الأفكار السلبية التلقائية"
+      },
+      "4": {
+        "title": "أعد صياغتها",
+        "subtitle": "ابنِ فكرة بديلة متوازنة"
+      },
+      "5": {
+        "title": "الوعي بالمحفزات",
+        "subtitle": "اربط المحفزات بالأحاسيس الجسدية"
+      },
+      "6": {
+        "title": "إعادة كتابة الحديث الداخلي",
+        "subtitle": "استبدل الناقد الداخلي بالتعاطف"
+      },
+      "7": {
+        "title": "تأمل في التقدم",
+        "subtitle": "راجع أسبوعك واحتفل"
+      }
     }
   },
   "toolkitPage": {
@@ -852,5 +1355,13 @@
     "skillsIntro": "أشياء تمارسها أكثر من مرة. تحتاج إلى تكرار بدلاً من محاولة واحدة، وتصبح أسهل في كل مرة تعود إليها.",
     "mainAriaLabel": "العدّة",
     "skillMeta": "{{duration}} دقيقة · تدرّب مجدداً"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "تم التسجيل",
+    "toastLogFailedTitle": "تعذر تسجيل هذا — لا تزال إعادة الضبط محسوبة، لكن تعذر حفظها"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "تعذر حفظ هذا — لا يزال محسوبًا، لكن تعذر تسجيله",
+    "oneWordPlaceholder": "كلمة واحدة"
   }
 }

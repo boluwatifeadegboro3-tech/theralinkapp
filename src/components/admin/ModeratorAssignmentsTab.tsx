@@ -230,9 +230,9 @@ export function ModeratorAssignmentsTab() {
     
     if (error) {
       toast({
-        title: 'Error',
-        description: error.message.includes('unique') 
-          ? 'This therapist is already assigned to this circle.' 
+        title: t('moderatorAssignments.error'),
+        description: error.message.includes('unique')
+          ? t('moderatorAssignments.toastAlreadyAssigned')
           : error.message,
         variant: 'destructive',
       });
@@ -243,10 +243,10 @@ export function ModeratorAssignmentsTab() {
         circleId: newCircleId,
         rate: rateValue,
       });
-      
+
       toast({
-        title: 'Assignment created',
-        description: 'Therapist has been assigned to moderate the circle.',
+        title: t('moderatorAssignments.toastAssignmentCreatedTitle'),
+        description: t('moderatorAssignments.toastAssignmentCreatedDescription'),
       });
       setNewCircleId('');
       setNewTherapistId('');
@@ -268,9 +268,9 @@ export function ModeratorAssignmentsTab() {
       .eq('id', assignmentId);
     
     if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('moderatorAssignments.error'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Status updated', description: `Assignment is now ${newStatus}.` });
+      toast({ title: t('moderatorAssignments.toastStatusUpdatedTitle'), description: t('moderatorAssignments.toastStatusUpdatedDescription', { status: newStatus }) });
       fetchData();
     }
   };
@@ -280,11 +280,11 @@ export function ModeratorAssignmentsTab() {
       .from('circle_moderator_assignments')
       .update({ status: 'terminated' })
       .eq('id', assignmentId);
-    
+
     if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('moderatorAssignments.error'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Assignment terminated', description: 'The therapist has been removed from this circle.' });
+      toast({ title: t('moderatorAssignments.toastAssignmentTerminatedTitle'), description: t('moderatorAssignments.toastAssignmentTerminatedDescription') });
       fetchData();
     }
   };
@@ -302,12 +302,12 @@ export function ModeratorAssignmentsTab() {
       .eq('id', sessionId);
     
     if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('moderatorAssignments.error'), description: error.message, variant: 'destructive' });
     } else {
       // Send approval notification
       await sendNotification('session_approved', { sessionId });
-      
-      toast({ title: 'Session approved', description: 'The session has been approved for payment.' });
+
+      toast({ title: t('moderatorAssignments.toastSessionApprovedTitle'), description: t('moderatorAssignments.toastSessionApprovedDescription') });
       fetchData();
     }
   };
@@ -317,14 +317,14 @@ export function ModeratorAssignmentsTab() {
       .from('moderator_sessions')
       .update({ status: 'rejected' })
       .eq('id', sessionId);
-    
+
     if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('moderatorAssignments.error'), description: error.message, variant: 'destructive' });
     } else {
       // Send rejection notification
       await sendNotification('session_rejected', { sessionId });
-      
-      toast({ title: 'Session rejected' });
+
+      toast({ title: t('moderatorAssignments.toastSessionRejectedTitle') });
       fetchData();
     }
   };
@@ -339,9 +339,9 @@ export function ModeratorAssignmentsTab() {
       .eq('id', payoutId);
     
     if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('moderatorAssignments.error'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Payout marked as complete' });
+      toast({ title: t('moderatorAssignments.toastPayoutMarkedPaidTitle') });
       fetchData();
     }
   };
@@ -349,27 +349,27 @@ export function ModeratorAssignmentsTab() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-emerald-500">Active</Badge>;
+        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusActive')}</Badge>;
       case 'paused':
-        return <Badge variant="secondary">Paused</Badge>;
+        return <Badge variant="secondary">{t('moderatorAssignments.statusPaused')}</Badge>;
       case 'terminated':
-        return <Badge variant="destructive">Terminated</Badge>;
+        return <Badge variant="destructive">{t('moderatorAssignments.statusTerminated')}</Badge>;
       case 'pending':
-        return <Badge variant="outline" className="border-amber-500 text-amber-600">Pending</Badge>;
+        return <Badge variant="outline" className="border-amber-500 text-amber-600">{t('moderatorAssignments.statusPending')}</Badge>;
       case 'approved':
-        return <Badge className="bg-blue-500">Approved</Badge>;
+        return <Badge className="bg-blue-500">{t('moderatorAssignments.statusApproved')}</Badge>;
       case 'paid':
-        return <Badge className="bg-emerald-500">Paid</Badge>;
+        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusPaid')}</Badge>;
       case 'completed':
-        return <Badge className="bg-emerald-500">Completed</Badge>;
+        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusCompleted')}</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
   };
 
+  const days = t('moderatorAssignments.days', { returnObjects: true }) as string[];
   const getDayName = (day: number | null) => {
     if (day === null) return '';
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     return days[day] || '';
   };
 
@@ -385,7 +385,7 @@ export function ModeratorAssignmentsTab() {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          Loading moderator assignments...
+          {t('moderatorAssignments.loading')}
         </CardContent>
       </Card>
     );
@@ -400,19 +400,19 @@ export function ModeratorAssignmentsTab() {
             <div className="text-3xl font-bold text-primary">
               {assignments.filter(a => a.status === 'active').length}
             </div>
-            <div className="text-sm text-muted-foreground">Active Assignments</div>
+            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statActiveAssignments')}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-amber-500">{pendingSessions.length}</div>
-            <div className="text-sm text-muted-foreground">Pending Sessions</div>
+            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statPendingSessions')}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-blue-500">{approvedSessions.length}</div>
-            <div className="text-sm text-muted-foreground">Ready for Payout</div>
+            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statReadyForPayout')}</div>
           </CardContent>
         </Card>
         <Card>
@@ -420,7 +420,7 @@ export function ModeratorAssignmentsTab() {
             <div className="text-3xl font-bold text-emerald-500">
               £{approvedSessions.reduce((sum, s) => sum + Number(s.rate_applied), 0).toFixed(0)}
             </div>
-            <div className="text-sm text-muted-foreground">Pending Payouts</div>
+            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statPendingPayouts')}</div>
           </CardContent>
         </Card>
       </div>
@@ -428,38 +428,38 @@ export function ModeratorAssignmentsTab() {
       <Tabs defaultValue="assignments" className="space-y-4">
         <div className="flex items-center justify-between">
           <TabsList>
-            <TabsTrigger value="assignments">Assignments</TabsTrigger>
+            <TabsTrigger value="assignments">{t('moderatorAssignments.tabAssignments')}</TabsTrigger>
             <TabsTrigger value="sessions">
-              Sessions
+              {t('moderatorAssignments.tabSessions')}
               {pendingSessions.length > 0 && (
                 <Badge variant="destructive" className="ml-2 h-5 w-5 p-0 text-xs flex items-center justify-center">
                   {pendingSessions.length}
                 </Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger value="payouts">Payouts</TabsTrigger>
+            <TabsTrigger value="payouts">{t('moderatorAssignments.tabPayouts')}</TabsTrigger>
           </TabsList>
-          
+
           <Dialog open={assignDialogOpen} onOpenChange={setAssignDialogOpen}>
             <DialogTrigger asChild>
               <Button>
                 <Users className="h-4 w-4 mr-2" />
-                Assign Therapist
+                {t('moderatorAssignments.assignTherapistBtn')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Assign Therapist to Circle</DialogTitle>
+                <DialogTitle>{t('moderatorAssignments.assignDialogTitle')}</DialogTitle>
                 <DialogDescription>
-                  Assign a therapist as a paid moderator for a peer support circle.
+                  {t('moderatorAssignments.assignDialogDescription')}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label>Circle</Label>
+                  <Label>{t('moderatorAssignments.circleLabel')}</Label>
                   <Select value={newCircleId} onValueChange={setNewCircleId}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a circle" />
+                      <SelectValue placeholder={t('moderatorAssignments.selectCircle')} />
                     </SelectTrigger>
                     <SelectContent>
                       {availableCircles.map(circle => (
@@ -471,16 +471,16 @@ export function ModeratorAssignmentsTab() {
                   </Select>
                   {availableCircles.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                      All circles have active moderator assignments.
+                      {t('moderatorAssignments.allCirclesAssigned')}
                     </p>
                   )}
                 </div>
-                
+
                 <div className="space-y-2">
-                  <Label>Therapist</Label>
+                  <Label>{t('moderatorAssignments.therapistLabel')}</Label>
                   <Select value={newTherapistId} onValueChange={setNewTherapistId}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a therapist" />
+                      <SelectValue placeholder={t('moderatorAssignments.selectTherapist')} />
                     </SelectTrigger>
                     <SelectContent>
                       {therapists.map(therapist => (
@@ -492,13 +492,13 @@ export function ModeratorAssignmentsTab() {
                   </Select>
                   {therapists.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                      No therapists found. Assign the therapist role first.
+                      {t('moderatorAssignments.noTherapistsFound')}
                     </p>
                   )}
                 </div>
-                
+
                 <div className="space-y-2">
-                  <Label>Rate per Session (£)</Label>
+                  <Label>{t('moderatorAssignments.rateLabel')}</Label>
                   <div className="relative">
                     <PoundSterling className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
@@ -511,11 +511,11 @@ export function ModeratorAssignmentsTab() {
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
-                  <Label>Notes (optional)</Label>
+                  <Label>{t('moderatorAssignments.notesLabel')}</Label>
                   <Textarea
-                    placeholder="Any special instructions or notes..."
+                    placeholder={t('moderatorAssignments.notesPlaceholder')}
                     value={newNotes}
                     onChange={(e) => setNewNotes(e.target.value)}
                     rows={2}
@@ -524,13 +524,13 @@ export function ModeratorAssignmentsTab() {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setAssignDialogOpen(false)}>
-                  Cancel
+                  {t('moderatorAssignments.cancel')}
                 </Button>
-                <Button 
-                  onClick={handleCreateAssignment} 
+                <Button
+                  onClick={handleCreateAssignment}
                   disabled={assigning || !newCircleId || !newTherapistId}
                 >
-                  {assigning ? 'Assigning...' : 'Create Assignment'}
+                  {assigning ? t('moderatorAssignments.assigning') : t('moderatorAssignments.createAssignmentBtn')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -543,27 +543,27 @@ export function ModeratorAssignmentsTab() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
-                Therapist Moderator Assignments
+                {t('moderatorAssignments.assignmentsCardTitle')}
               </CardTitle>
               <CardDescription>
-                Manage which therapists moderate peer support circles and their pay rates.
+                {t('moderatorAssignments.assignmentsCardDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {assignments.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">
-                  No moderator assignments yet. Assign a therapist to get started.
+                  {t('moderatorAssignments.noAssignmentsYet')}
                 </p>
               ) : (
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Circle</TableHead>
-                      <TableHead>Therapist</TableHead>
-                      <TableHead>Rate</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Assigned</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead>{t('moderatorAssignments.colCircle')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colRate')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colAssigned')}</TableHead>
+                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -571,14 +571,14 @@ export function ModeratorAssignmentsTab() {
                       <TableRow key={assignment.id}>
                         <TableCell>
                           <div>
-                            <p className="font-medium">{assignment.circle?.circle_label ? `[${assignment.circle.circle_label}] ` : ''}{assignment.circle?.title || 'Unknown'}</p>
+                            <p className="font-medium">{assignment.circle?.circle_label ? `[${assignment.circle.circle_label}] ` : ''}{assignment.circle?.title || t('moderatorAssignments.unknown')}</p>
                             <p className="text-sm text-muted-foreground">
                               {getDayName(assignment.circle?.day_of_week ?? null)}
                             </p>
                           </div>
                         </TableCell>
                         <TableCell>
-                          {assignment.therapist?.nickname || assignment.therapist?.email || 'Unknown'}
+                          {assignment.therapist?.nickname || assignment.therapist?.email || t('moderatorAssignments.unknown')}
                         </TableCell>
                         <TableCell>£{Number(assignment.rate_per_session).toFixed(2)}</TableCell>
                         <TableCell>{getStatusBadge(assignment.status)}</TableCell>
@@ -627,29 +627,29 @@ export function ModeratorAssignmentsTab() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-amber-500" />
-                Session Approvals
+                {t('moderatorAssignments.sessionsCardTitle')}
               </CardTitle>
               <CardDescription>
-                Review and approve moderation sessions logged by therapists.
+                {t('moderatorAssignments.sessionsCardDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {sessions.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">
-                  No sessions to review yet.
+                  {t('moderatorAssignments.noSessionsYet')}
                 </p>
               ) : (
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Circle</TableHead>
-                      <TableHead>Therapist</TableHead>
-                      <TableHead>Duration</TableHead>
-                      <TableHead>Attendees</TableHead>
-                      <TableHead>Amount</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead>{t('moderatorAssignments.colDate')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colCircle')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colDuration')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colAttendees')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colAmount')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
+                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -658,11 +658,11 @@ export function ModeratorAssignmentsTab() {
                         <TableCell>
                           {format(new Date(session.session_date), 'MMM d, yyyy')}
                         </TableCell>
-                        <TableCell>{session.circle?.circle_label ? `[${session.circle.circle_label}] ` : ''}{session.circle?.title || 'Unknown'}</TableCell>
+                        <TableCell>{session.circle?.circle_label ? `[${session.circle.circle_label}] ` : ''}{session.circle?.title || t('moderatorAssignments.unknown')}</TableCell>
                         <TableCell>
-                          {session.therapist?.nickname || session.therapist?.email || 'Unknown'}
+                          {session.therapist?.nickname || session.therapist?.email || t('moderatorAssignments.unknown')}
                         </TableCell>
-                        <TableCell>{session.duration_minutes || '-'} min</TableCell>
+                        <TableCell>{session.duration_minutes || '-'} {t('moderatorAssignments.minutesSuffix')}</TableCell>
                         <TableCell>{session.attendee_count || '-'}</TableCell>
                         <TableCell>£{Number(session.rate_applied).toFixed(2)}</TableCell>
                         <TableCell>{getStatusBadge(session.status)}</TableCell>
@@ -703,34 +703,34 @@ export function ModeratorAssignmentsTab() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PoundSterling className="h-5 w-5 text-emerald-500" />
-                Payout History
+                {t('moderatorAssignments.payoutsCardTitle')}
               </CardTitle>
               <CardDescription>
-                Track payments made to therapist moderators.
+                {t('moderatorAssignments.payoutsCardDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {payouts.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">
-                  No payouts recorded yet.
+                  {t('moderatorAssignments.noPayoutsYet')}
                 </p>
               ) : (
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Therapist</TableHead>
-                      <TableHead>Period</TableHead>
-                      <TableHead>Sessions</TableHead>
-                      <TableHead>Amount</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colPeriod')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colSessions')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colAmount')}</TableHead>
+                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
+                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {payouts.map(payout => (
                       <TableRow key={payout.id}>
                         <TableCell>
-                          {payout.therapist?.nickname || payout.therapist?.email || 'Unknown'}
+                          {payout.therapist?.nickname || payout.therapist?.email || t('moderatorAssignments.unknown')}
                         </TableCell>
                         <TableCell className="text-sm">
                           {format(new Date(payout.period_start), 'MMM d')} - {format(new Date(payout.period_end), 'MMM d, yyyy')}
@@ -745,7 +745,7 @@ export function ModeratorAssignmentsTab() {
                               size="sm"
                               onClick={() => handleMarkPaid(payout.id)}
                             >
-                              Mark Paid
+                              {t('moderatorAssignments.markPaidBtn')}
                             </Button>
                           )}
                         </TableCell>

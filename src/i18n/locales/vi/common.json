@@ -91,7 +91,11 @@
     "assignmentCompleted": "Đã hoàn thành bài tập!",
     "couldNotCompleteAssignment": "Không thể hoàn thành bài tập.",
     "couldNotSubmitRequest": "Không thể gửi yêu cầu.",
-    "genericError": "Lỗi"
+    "genericError": "Lỗi",
+    "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn",
+    "acceptFailedDescription": "Không thể chấp nhận lời mời.",
+    "declineFailedDescription": "Không thể từ chối lời mời.",
+    "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu"
   },
   "actions": {
     "save": "Lưu",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "Đã có lỗi xảy ra",
     "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
-    "unauthorized": "Bạn không có quyền thực hiện hành động này."
+    "unauthorized": "Bạn không có quyền thực hiện hành động này.",
+    "completionNotSaved": "Điều đó không được lưu vào lịch sử sức khỏe của bạn — tiến trình của bạn trong hành động này vẫn được ghi lại.",
+    "feedbackNotSaved": "Phản hồi đó không được lưu — vui lòng thử lại."
   },
   "time": {
     "today": "Hôm nay",
@@ -171,7 +177,8 @@
     "pagination": "phân trang",
     "previousPage": "Đến trang trước",
     "nextPage": "Đến trang sau",
-    "breadcrumb": "đường dẫn điều hướng"
+    "breadcrumb": "đường dẫn điều hướng",
+    "closeNotification": "Đóng thông báo"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "{{count}} check-in đang chờ đồng bộ",
       "syncNow": "Đồng bộ ngay"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Giảm triệu chứng thể chất của căng thẳng",
+      "calm_body": "Làm dịu cơ thể tôi",
+      "make_sense": "Sắp xếp lại suy nghĩ của tôi",
+      "be_heard": "Muốn được lắng nghe",
+      "overwhelmed": "Cảm thấy choáng ngợp",
+      "relationships": "Căng thẳng trong mối quan hệ",
+      "self_worth": "Giá trị bản thân",
+      "work": "Căng thẳng công việc",
+      "sleep": "Khó khăn về giấc ngủ",
+      "anxious": "Lo âu",
+      "anger": "Tức giận",
+      "grief": "Đau buồn và mất mát",
+      "hopeful": "Đầy hy vọng",
+      "grateful": "Biết ơn",
+      "lonely": "Cô đơn",
+      "numb": "Tê liệt / mất kết nối",
+      "evening_ritual": "Nghi thức buổi tối",
+      "head": "Đầu",
+      "throat_chest": "Họng / ngực",
+      "stomach": "Dạ dày",
+      "shoulders": "Vai / lưng trên",
+      "hands": "Tay",
+      "legs": "Chân"
+    }
+  },
+  "pagination": {
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "morePages": "Thêm trang"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Đang không ổn phải không?",
+    "therapistConsoleAriaLabel": "Bảng điều khiển nhà trị liệu",
+    "adminConsoleAriaLabel": "Bảng điều khiển quản trị",
+    "openMenuAriaLabel": "Mở menu",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất"
+  },
+  "installPrompt": {
+    "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
+    "iosInstructions": "Nhấn <1>Chia sẻ</1> rồi chọn <2>\"Thêm vào Màn hình chính\"</2> để truy cập nhanh, kể cả khi không có mạng.",
+    "androidInstruction": "Cài đặt ứng dụng trên thiết bị của bạn để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "floatingTitle": "Thêm Theralink vào điện thoại của bạn",
+    "floatingDescription": "Cài đặt ứng dụng lên màn hình chính để truy cập nhanh. Cũng hoạt động khi không có mạng.",
+    "install": "Cài đặt",
+    "notNow": "Để sau"
   }
 }

@@ -108,7 +108,10 @@
     "engagementTitle": "Оцінка залученості",
     "engagementHigh": "Висока",
     "engagementMedium": "Середня",
-    "engagementLow": "Низька"
+    "engagementLow": "Низька",
+    "clientFallback": "Клієнт",
+    "external": "Зовнішній",
+    "assignExercise": "Призначити вправу"
   },
   "clientDetail": {
     "openWorkspace": "Робочий простір",
@@ -246,7 +249,32 @@
     "clientsSelected": "Обрано клієнтів: {{count}}",
     "assignToCount": "Призначити {{count}} клієнту(ам)",
     "bulkAssignSuccess": "Завдання надіслано {{count}} клієнту(ам)",
-    "bulkAssignError": "Не вдалося надіслати деякі завдання"
+    "bulkAssignError": "Не вдалося надіслати деякі завдання",
+    "assignShort": "Призначити",
+    "createDescription": "Призначте домашнє завдання одному або кількох клієнтам. Вони побачать його на своїй панелі.",
+    "deselectAll": "Скасувати вибір усіх",
+    "noActiveClients": "Немає активних клієнтів.",
+    "clientFallback": "Клієнт",
+    "assignmentType": "Тип завдання",
+    "selectTypePlaceholder": "Виберіть тип",
+    "typeTrack": "Курс",
+    "typeModule": "Модуль",
+    "typeSkillPractice": "Практика навички",
+    "typeJournalPrompt": "Тема для журналу",
+    "typeCustom": "Довільне",
+    "selectTrack": "Виберіть курс",
+    "chooseTrackPlaceholder": "Виберіть курс",
+    "completeTrackPrefix": "Завершити: {{name}}",
+    "selectSkill": "Виберіть навичку",
+    "chooseSkillPlaceholder": "Виберіть навичку",
+    "practiceSkillPrefix": "Практика: {{name}}",
+    "titleLabel": "Назва",
+    "titlePlaceholder": "Назва завдання",
+    "instructionsLabel": "Інструкції (необов'язково)",
+    "instructionsPlaceholder": "Додайте конкретні інструкції для вашого клієнта...",
+    "dueDateOptional": "Термін виконання (необов'язково)",
+    "cancel": "Скасувати",
+    "creating": "Створення…"
   },
   "sessionNotes": {
     "title": "Нотатки сесії",
@@ -299,7 +327,11 @@
       "mindfulness": "Усвідомленість",
       "sleepIssues": "Проблеми зі сном",
       "workStress": "Робочий стрес"
-    }
+    },
+    "aiSharingDeclinedFallback": "Цей клієнт вимкнув спільний доступ ШІ зі своїм терапевтом.",
+    "soapDraftReady": "Чернетку SOAP готово. Редагуй за потреби.",
+    "aiDraftReady": "Чернетку ШІ готово. Редагуй за потреби.",
+    "draftFailedFallback": "Не вдалося створити чернетку"
   },
   "sessionPrep": {
     "title": "AI-підготовка до сесії",
@@ -322,7 +354,22 @@
     "generatedAgo": "Згенеровано {{time}} тому",
     "noClientSelected": "Обери клієнта вище, щоб згенерувати підготовку до сесії.",
     "cachedLabel": "Кешовано. Згенеровано {{time}} тому",
-    "loadedFromCache": "Завантажено з кешу"
+    "loadedFromCache": "Завантажено з кешу",
+    "snapshotLabel": "Огляд сесії. Останні 7 днів",
+    "clientFallback": "Клієнт",
+    "externalSuffix": " (Зовнішній)",
+    "couldNotSaveTitle": "Не вдалося зберегти",
+    "couldNotSaveDescription": "Спробуй ще раз.",
+    "sections": {
+      "quickOverview": "Швидкий огляд",
+      "keyPatterns": "Ключові патерни",
+      "keyTriggersStressors": "Ключові тригери та стресори",
+      "suggestedSessionTopics": "Запропоновані теми сесії",
+      "progressStrengths": "Прогрес і сильні сторони",
+      "areasOfConcern": "Сфери занепокоєння",
+      "notes": "Нотатки",
+      "generalSummary": "Загальний підсумок"
+    }
   },
   "insights": {
     "title": "Інсайти про клієнта",
@@ -402,7 +449,12 @@
       "past": "Минулі сесії",
       "markComplete": "Позначити виконаною",
       "completeAndNotes": "Завершити та додати нотатки"
-    }
+    },
+    "sessionPrep": "Підготовка до сесії",
+    "videoCall": "Відеодзвінок",
+    "joinVideoRoom": "Приєднатися до відеокімнати",
+    "availableTenMinBefore": "Доступно за 10 хвилин до запланованої сесії",
+    "showMoreOptionsAriaLabel": "Показати більше опцій робочого простору"
   },
   "availability": {
     "title": "Щотижнева доступність",
@@ -438,7 +490,12 @@
       "confirmed": "Підтверджено",
       "declined": "Відхилено",
       "pending": "Очікує"
-    }
+    },
+    "invalidTimeTitle": "Недійсний час",
+    "invalidTimeDescription": "Час завершення має бути пізніше часу початку.",
+    "error": "Помилка",
+    "couldNotSaveSlot": "Не вдалося зберегти часовий проміжок.",
+    "clientFallback": "Клієнт"
   },
   "moderation": {
     "loading": "Завантаження завдань модерації…",
@@ -489,7 +546,11 @@
     "low": "Низька",
     "checkIns": "Чек-іни",
     "modulesCompleted": "Виконано модулів",
-    "lastLogin": "Останній вхід"
+    "lastLogin": "Останній вхід",
+    "scoreTitle": "Показник залученості",
+    "assignments": "Завдання",
+    "modules": "Модулі",
+    "activity": "Активність"
   },
   "subscription": {
     "title": "Підписка",
@@ -729,7 +790,43 @@
     "validationError": "Будь ласка, оберіть і модель роботи між сесіями, і частоту перегляду.",
     "saveError": "Не вдалося зберегти межі",
     "saveSuccessTitle": "Межі оновлено",
-    "saveSuccessDesc": "Ваші клієнти побачать оновлені очікування."
+    "saveSuccessDesc": "Ваші клієнти побачать оновлені очікування.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Інструмент рефлексії лише перед сесіями",
+        "description": "Клієнти використовують Theralink для власної рефлексії. Я переглядаю лише те, що виникає під час наших сесій."
+      },
+      "reviewsSummaries": {
+        "label": "Я переглядаю зведення перед прийомами",
+        "description": "Я читаю зведення сесії перед кожним прийомом. Я не читаю окремі записи."
+      },
+      "occasional": {
+        "label": "Я час від часу переглядаю записи між сесіями",
+        "description": "Я можу переглядати спільні записи між сесіями, але не в реальному часі."
+      },
+      "perClient": {
+        "label": "Я вирішуватиму це індивідуально для кожного клієнта",
+        "description": "Я встановлюю різну домовленість з кожним клієнтом залежно від нашої спільної роботи."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Лише перед прийомами",
+        "clientCopy": "Ваш терапевт переглядає Theralink перед вашими запланованими прийомами."
+      },
+      "weekly": {
+        "label": "Щотижня",
+        "clientCopy": "Ваш терапевт переглядає Theralink приблизно раз на тиждень."
+      },
+      "onDemand": {
+        "label": "Лише коли я вирішу",
+        "clientCopy": "Ваш терапевт переглядає Theralink на власний розсуд, без чіткого графіка."
+      },
+      "never": {
+        "label": "Ніколи (клієнти користуються самостійно)",
+        "clientCopy": "Ваш терапевт не переглядає ваші записи в Theralink. Цей простір призначений для вашої власної рефлексії."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Стан клієнтської бази",
@@ -2461,5 +2558,81 @@
       "malformedArray": "Одне з полів-списків (спеціалізації, модальності, мови, страхування, культурна експертиза) містило неочікуваний текст. Будь ласка, знову відкрийте цей крок і повторно оберіть пункти.",
       "submissionFailedTitle": "Не вдалося надіслати"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Британський фунт",
+    "USD": "USD, {{symbol}} Долар США",
+    "EUR": "EUR, {{symbol}} Євро",
+    "CAD": "CAD, {{symbol}} Канадський долар",
+    "AUD": "AUD, {{symbol}} Австралійський долар",
+    "CHF": "CHF, {{symbol}} Швейцарський франк",
+    "SEK": "SEK, {{symbol}} Шведська крона",
+    "NOK": "NOK, {{symbol}} Норвезька крона",
+    "DKK": "DKK, {{symbol}} Данська крона"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Потрібна автентифікація",
+    "authRequiredDescription": "Увійдіть, щоб оформити підписку.",
+    "planUpdatedTitle": "План оновлено",
+    "planUpdatedDescription": "Вашу підписку змінено.",
+    "checkoutErrorTitle": "Помилка оформлення оплати",
+    "checkoutFailedDefault": "Не вдалося створити оплату",
+    "portalErrorTitle": "Помилка порталу",
+    "portalFailedDefault": "Не вдалося відкрити портал"
+  },
+  "common": {
+    "error": "Помилка",
+    "couldNotMarkReviewed": "Не вдалося позначити як переглянуте.",
+    "couldNotSaveWorkspace": "Не вдалося зберегти робочий простір."
+  },
+  "scheduleVideoModal": {
+    "title": "Запланувати відеосесію",
+    "cancel": "Скасувати",
+    "scheduleWithPrefix": "Запланувати відеосесію з",
+    "secureLinkNotice": "Буде створено безпечне відеопосилання. Обидві сторони приєднуються з браузера через Jitsi Meet, без потреби у застосунку.",
+    "dateLabel": "Дата",
+    "selectDate": "Вибрати дату",
+    "hourLabel": "Година",
+    "minLabel": "Хв",
+    "durationLabel": "Тривалість",
+    "duration30": "30 хвилин",
+    "duration45": "45 хвилин",
+    "duration60": "60 хвилин",
+    "duration90": "90 хвилин",
+    "notesLabel": "Нотатки (необов'язково)",
+    "notesPlaceholder": "Додай нотатки для сесії...",
+    "scheduleSessionBtn": "Запланувати сесію",
+    "toastSelectDateTitle": "Вибери дату",
+    "toastSelectDateDescription": "Будь ласка, вибери дату для сесії",
+    "toastInvalidTimeTitle": "Недійсний час",
+    "toastInvalidTimeDescription": "Будь ласка, вибери майбутню дату й час",
+    "toastScheduleFailedDescription": "Не вдалося запланувати відеосесію"
+  },
+  "taskManager": {
+    "title": "Завдання",
+    "subtitle": "Відстежуй подальші кроки та список справ для своєї практики.",
+    "addPlaceholder": "Додати завдання...",
+    "add": "Додати",
+    "suggested": "Пропоновані",
+    "suggestionRiskFlag": "Перевір {{name}}. позначка ризику",
+    "suggestionMoodDeclining": "Переглянь {{name}}. настрій погіршується",
+    "suggestionReply": "Відповісти {{name}}",
+    "completedCount": "Завершено ({{count}})",
+    "empty": "Поки немає завдань. Додай одне вище або натисни на пропозицію."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} запрошення очікує відповіді",
+    "pendingInvitationsCount_few": "{{count}} запрошення очікують відповіді",
+    "pendingInvitationsCount_many": "{{count}} запрошень очікує відповіді",
+    "pendingInvitationsCount_other": "{{count}} запрошення очікує відповіді",
+    "emptyTitle": "Твій робочий простір клієнтів",
+    "emptyBody": "Ти можеш використовувати Theralink для організації своєї практики навіть без підключених клієнтів. Нотатки, завдання та доступність працюють самостійно. Запрошуй клієнтів, коли будеш готовий(-а).",
+    "headerTitle": "Клієнти",
+    "inviteButton": "Запросити клієнта",
+    "needsAttentionTitle": "Потребує уваги",
+    "needsAttentionCount_one": "{{count}} клієнт із поточним сигналом безпеки, який варто переглянути",
+    "needsAttentionCount_few": "{{count}} клієнти із поточним сигналом безпеки, яких варто переглянути",
+    "needsAttentionCount_many": "{{count}} клієнтів із поточним сигналом безпеки, яких варто переглянути",
+    "needsAttentionCount_other": "{{count}} клієнта із поточним сигналом безпеки, якого варто переглянути"
   }
 }

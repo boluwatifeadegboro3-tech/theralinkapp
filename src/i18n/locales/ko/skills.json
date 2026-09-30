@@ -94,5 +94,11 @@
     },
     "noMatch": "일치하는 기술이 아직 없어요.",
     "clearSearch": "검색 지우기"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "연습이 기록되었습니다!",
+    "practiceLoggedDescription": "계속 잘하고 있어요.",
+    "logErrorTitle": "오류",
+    "logErrorDescription": "연습을 기록하지 못했습니다. 다시 시도해 주세요."
   }
 }

@@ -268,7 +268,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     )}
                     <div className="text-sm">
                       <strong>{line.name}</strong>
-                      {line.call ? ` · ${line.call}` : line.text ? ` · ${t('chatWindow.textNumber', { number: line.text })}` : ''} · {line.hours}
+                      {line.call ? ` · ${line.call}` : line.text ? ` · ${t('chatWindow.textNumber', { number: line.text })}` : ''} · {t('chatWindow.hours24_7', line.hours)}
                     </div>
                   </a>
                 ))}
@@ -278,7 +278,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 >
                   <Phone className="h-4 w-4 text-destructive" />
                   <div className="text-sm">
-                    <strong>{crisisCountry.emergencyNumber}</strong> · {crisisCountry.emergencyLabel}
+                    <strong>{crisisCountry.emergencyNumber}</strong> · {t('chatWindow.emergencyLabel', crisisCountry.emergencyLabel)}
                   </div>
                 </a>
               </>

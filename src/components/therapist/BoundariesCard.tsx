@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Shield, Loader2 } from 'lucide-react';
 import { Label } from '@/components/ui/label';
@@ -9,8 +9,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import {
-  BETWEEN_SESSION_OPTIONS,
-  REVIEW_CADENCE_OPTIONS,
+  resolveBetweenSessionOptions,
+  resolveReviewCadenceOptions,
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
@@ -19,6 +19,8 @@ import {
 // their boundaries after signup.
 export function BoundariesCard() {
   const { t } = useTranslation('therapist');
+  const BETWEEN_SESSION_OPTIONS = useMemo(() => resolveBetweenSessionOptions(t), [t]);
+  const REVIEW_CADENCE_OPTIONS = useMemo(() => resolveReviewCadenceOptions(t), [t]);
   const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);

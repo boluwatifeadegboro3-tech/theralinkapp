@@ -194,7 +194,10 @@
     "engagementTitle": "Skor Keterlibatan",
     "engagementHigh": "Tinggi",
     "engagementMedium": "Sedang",
-    "engagementLow": "Rendah"
+    "engagementLow": "Rendah",
+    "clientFallback": "Klien",
+    "external": "Eksternal",
+    "assignExercise": "Tetapkan latihan"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -424,7 +427,32 @@
     "clientsSelected": "{{count}} klien dipilih",
     "assignToCount": "Tugaskan ke {{count}} klien",
     "bulkAssignSuccess": "Tugas dikirim ke {{count}} klien",
-    "bulkAssignError": "Gagal mengirim beberapa tugas"
+    "bulkAssignError": "Gagal mengirim beberapa tugas",
+    "assignShort": "Tugaskan",
+    "createDescription": "Tugaskan pekerjaan rumah kepada satu atau lebih klien. Mereka akan melihatnya di dasbor mereka.",
+    "deselectAll": "Batalkan semua pilihan",
+    "noActiveClients": "Tidak ada klien aktif.",
+    "clientFallback": "Klien",
+    "assignmentType": "Jenis Tugas",
+    "selectTypePlaceholder": "Pilih jenis",
+    "typeTrack": "Jalur",
+    "typeModule": "Modul",
+    "typeSkillPractice": "Latihan Keterampilan",
+    "typeJournalPrompt": "Prompt Jurnal",
+    "typeCustom": "Kustom",
+    "selectTrack": "Pilih Jalur",
+    "chooseTrackPlaceholder": "Pilih jalur",
+    "completeTrackPrefix": "Selesaikan: {{name}}",
+    "selectSkill": "Pilih Keterampilan",
+    "chooseSkillPlaceholder": "Pilih keterampilan",
+    "practiceSkillPrefix": "Latih: {{name}}",
+    "titleLabel": "Judul",
+    "titlePlaceholder": "Judul tugas",
+    "instructionsLabel": "Instruksi (opsional)",
+    "instructionsPlaceholder": "Tambahkan instruksi khusus untuk klien Anda...",
+    "dueDateOptional": "Tanggal Jatuh Tempo (opsional)",
+    "cancel": "Batal",
+    "creating": "Membuat…"
   },
   "sessionNotes": {
     "title": "Catatan Sesi",
@@ -477,7 +505,11 @@
       "mindfulness": "Kesadaran",
       "sleepIssues": "Masalah tidur",
       "workStress": "Stres kerja"
-    }
+    },
+    "aiSharingDeclinedFallback": "Klien ini telah menonaktifkan berbagi AI dengan terapisnya.",
+    "soapDraftReady": "Draf SOAP siap. Edit sesuai kebutuhan.",
+    "aiDraftReady": "Draf AI siap. Edit sesuai kebutuhan.",
+    "draftFailedFallback": "Gagal membuat draf"
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -500,7 +532,22 @@
     "generatedAgo": "Dihasilkan {{time}} yang lalu",
     "noClientSelected": "Pilih klien di atas untuk menghasilkan persiapan sesi.",
     "cachedLabel": "Disimpan di cache. dihasilkan {{time}} yang lalu",
-    "loadedFromCache": "Dimuat dari cache"
+    "loadedFromCache": "Dimuat dari cache",
+    "snapshotLabel": "Ringkasan Sesi. 7 Hari Terakhir",
+    "clientFallback": "Klien",
+    "externalSuffix": " (Eksternal)",
+    "couldNotSaveTitle": "Tidak dapat menyimpan",
+    "couldNotSaveDescription": "Silakan coba lagi.",
+    "sections": {
+      "quickOverview": "Ringkasan Cepat",
+      "keyPatterns": "Pola Utama",
+      "keyTriggersStressors": "Pemicu & Stresor Utama",
+      "suggestedSessionTopics": "Topik Sesi yang Disarankan",
+      "progressStrengths": "Kemajuan & Kekuatan",
+      "areasOfConcern": "Area Perhatian",
+      "notes": "Catatan",
+      "generalSummary": "Ringkasan Umum"
+    }
   },
   "insights": {
     "title": "Wawasan Klien",
@@ -580,7 +627,12 @@
       "past": "Sesi Lampau",
       "markComplete": "Tandai Selesai",
       "completeAndNotes": "Selesaikan & Tambahkan Catatan"
-    }
+    },
+    "sessionPrep": "Persiapan sesi",
+    "videoCall": "Panggilan video",
+    "joinVideoRoom": "Gabung ke ruang video",
+    "availableTenMinBefore": "Tersedia 10 menit sebelum sesi terjadwal",
+    "showMoreOptionsAriaLabel": "Tampilkan opsi ruang kerja lainnya"
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
@@ -616,7 +668,12 @@
       "confirmed": "Dikonfirmasi",
       "declined": "Ditolak",
       "pending": "Menunggu"
-    }
+    },
+    "invalidTimeTitle": "Waktu tidak valid",
+    "invalidTimeDescription": "Waktu selesai harus setelah waktu mulai.",
+    "error": "Kesalahan",
+    "couldNotSaveSlot": "Tidak dapat menyimpan slot.",
+    "clientFallback": "Klien"
   },
   "moderation": {
     "loading": "Memuat tugas moderasi…",
@@ -667,7 +724,11 @@
     "low": "Rendah",
     "checkIns": "Check-in",
     "modulesCompleted": "Modul Selesai",
-    "lastLogin": "Login Terakhir"
+    "lastLogin": "Login Terakhir",
+    "scoreTitle": "Skor Keterlibatan",
+    "assignments": "Tugas",
+    "modules": "Modul",
+    "activity": "Aktivitas"
   },
   "subscription": {
     "title": "Langganan",
@@ -748,7 +809,43 @@
     "validationError": "Silakan pilih model antar-sesi dan kadensi peninjauan.",
     "saveError": "Tidak dapat menyimpan batasan",
     "saveSuccessTitle": "Batasan diperbarui",
-    "saveSuccessDesc": "Klien Anda akan melihat ekspektasi yang diperbarui."
+    "saveSuccessDesc": "Klien Anda akan melihat ekspektasi yang diperbarui.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Alat refleksi hanya sebelum sesi",
+        "description": "Klien menggunakan Theralink untuk refleksi pribadi mereka. Saya hanya meninjau apa yang muncul dalam sesi kita."
+      },
+      "reviewsSummaries": {
+        "label": "Saya meninjau ringkasan sebelum janji temu",
+        "description": "Saya membaca ringkasan sesi sebelum setiap janji temu. Saya tidak membaca catatan individual."
+      },
+      "occasional": {
+        "label": "Saya sesekali meninjau catatan di antara sesi",
+        "description": "Saya mungkin memeriksa catatan yang dibagikan di antara sesi, tetapi tidak secara real-time."
+      },
+      "perClient": {
+        "label": "Saya akan memutuskan secara individual untuk setiap klien",
+        "description": "Saya membuat kesepakatan berbeda dengan setiap klien berdasarkan kerja sama kita."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Hanya sebelum janji temu",
+        "clientCopy": "Terapis Anda meninjau Theralink sebelum janji temu terjadwal Anda."
+      },
+      "weekly": {
+        "label": "Mingguan",
+        "clientCopy": "Terapis Anda meninjau Theralink kira-kira sekali seminggu."
+      },
+      "onDemand": {
+        "label": "Hanya ketika saya memilih",
+        "clientCopy": "Terapis Anda meninjau Theralink atas kebijakannya sendiri, tidak berdasarkan jadwal tetap."
+      },
+      "never": {
+        "label": "Tidak pernah (klien menggunakannya secara mandiri)",
+        "clientCopy": "Terapis Anda tidak meninjau catatan Theralink Anda. Ruang ini untuk refleksi pribadi Anda."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Kesehatan Daftar Klien",
@@ -2461,5 +2558,77 @@
       "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
       "submissionFailedTitle": "Submission failed"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Pound Inggris",
+    "USD": "USD, {{symbol}} Dolar AS",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dolar Kanada",
+    "AUD": "AUD, {{symbol}} Dolar Australia",
+    "CHF": "CHF, {{symbol}} Franc Swiss",
+    "SEK": "SEK, {{symbol}} Krona Swedia",
+    "NOK": "NOK, {{symbol}} Krone Norwegia",
+    "DKK": "DKK, {{symbol}} Krone Denmark"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Autentikasi Diperlukan",
+    "authRequiredDescription": "Silakan masuk untuk berlangganan.",
+    "planUpdatedTitle": "Paket diperbarui",
+    "planUpdatedDescription": "Langganan Anda telah diubah.",
+    "checkoutErrorTitle": "Kesalahan Checkout",
+    "checkoutFailedDefault": "Gagal membuat checkout",
+    "portalErrorTitle": "Kesalahan Portal",
+    "portalFailedDefault": "Gagal membuka portal"
+  },
+  "common": {
+    "error": "Kesalahan",
+    "couldNotMarkReviewed": "Tidak dapat menandai sebagai ditinjau.",
+    "couldNotSaveWorkspace": "Gagal menyimpan ruang kerja."
+  },
+  "scheduleVideoModal": {
+    "title": "Jadwalkan Sesi Video",
+    "cancel": "Batal",
+    "scheduleWithPrefix": "Jadwalkan sesi video dengan",
+    "secureLinkNotice": "Tautan video yang aman akan dibuat. Kedua pihak bergabung dari browser mereka melalui Jitsi Meet, tanpa perlu aplikasi.",
+    "dateLabel": "Tanggal",
+    "selectDate": "Pilih tanggal",
+    "hourLabel": "Jam",
+    "minLabel": "Menit",
+    "durationLabel": "Durasi",
+    "duration30": "30 menit",
+    "duration45": "45 menit",
+    "duration60": "60 menit",
+    "duration90": "90 menit",
+    "notesLabel": "Catatan (opsional)",
+    "notesPlaceholder": "Tambahkan catatan untuk sesi ini...",
+    "scheduleSessionBtn": "Jadwalkan Sesi",
+    "toastSelectDateTitle": "Pilih tanggal",
+    "toastSelectDateDescription": "Silakan pilih tanggal untuk sesi ini",
+    "toastInvalidTimeTitle": "Waktu tidak valid",
+    "toastInvalidTimeDescription": "Silakan pilih tanggal dan waktu di masa depan",
+    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video"
+  },
+  "taskManager": {
+    "title": "Tugas",
+    "subtitle": "Lacak tindak lanjut dan daftar tugas untuk praktik Anda.",
+    "addPlaceholder": "Tambahkan tugas...",
+    "add": "Tambah",
+    "suggested": "Disarankan",
+    "suggestionRiskFlag": "Periksa {{name}}. bendera risiko",
+    "suggestionMoodDeclining": "Tinjau {{name}}. suasana hati menurun",
+    "suggestionReply": "Balas {{name}}",
+    "completedCount": "Selesai ({{count}})",
+    "empty": "Belum ada tugas. Tambahkan di atas atau klik saran."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} undangan menunggu tanggapan",
+    "pendingInvitationsCount_other": "{{count}} undangan menunggu tanggapan",
+    "emptyTitle": "Ruang kerja klien Anda",
+    "emptyBody": "Anda dapat menggunakan Theralink untuk mengatur praktik Anda bahkan tanpa klien yang terhubung. Catatan, tugas, dan ketersediaan semuanya berfungsi secara mandiri. Undang klien saat Anda siap.",
+    "headerTitle": "Klien",
+    "inviteButton": "Undang klien",
+    "needsAttentionTitle": "Perlu perhatian",
+    "needsAttentionCount_one": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau",
+    "needsAttentionCount_other": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau"
   }
 }

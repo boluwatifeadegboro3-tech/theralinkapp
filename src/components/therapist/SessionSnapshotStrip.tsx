@@ -181,7 +181,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
             <span>{t('sessionSnapshotStrip.topFeelings')}</span>
           </div>
           {snapshot.topTags.map(tag => (
-            <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0 h-5">{formatFeelingTagWithEmoji(tag)}</Badge>
+            <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0 h-5">{formatFeelingTagWithEmoji(t, tag)}</Badge>
           ))}
         </div>
       )}

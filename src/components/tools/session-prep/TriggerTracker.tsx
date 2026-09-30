@@ -18,13 +18,9 @@ interface TriggerEntry {
   created_at: string;
 }
 
-const EMOTION_OPTIONS = [
-  'Anxious', 'Angry', 'Sad', 'Overwhelmed', 'Frustrated',
-  'Fearful', 'Lonely', 'Ashamed', 'Irritable', 'Numb',
-];
-
 export function TriggerTracker() {
   const { t } = useTranslation('tools');
+  const EMOTION_OPTIONS = t('triggerTracker.emotionOptions', { returnObjects: true }) as string[];
   const { user } = useAuth();
   const [entries, setEntries] = useState<TriggerEntry[]>([]);
   const [adding, setAdding] = useState(false);
@@ -88,9 +84,9 @@ export function TriggerTracker() {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-base font-bold text-primary">Trigger Tracker</h3>
+        <h3 className="text-base font-bold text-primary">{t('triggerTracker.title')}</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Log situations that trigger difficult emotions. helps identify patterns over time
+          {t('triggerTracker.subtitle')}
         </p>
       </div>
 
@@ -101,21 +97,21 @@ export function TriggerTracker() {
           variant="outline"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Log a trigger
+          {t('triggerTracker.logTriggerBtn')}
         </Button>
       ) : (
         <div className="bg-muted/40 border border-border rounded-xl p-4 space-y-4">
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground">What happened? (the situation)</Label>
+            <Label className="text-xs font-semibold text-foreground">{t('triggerTracker.situationLabel')}</Label>
             <Input
-              placeholder="e.g. My manager gave critical feedback in front of the team"
+              placeholder={t('triggerTracker.situationPlaceholder')}
               value={situation}
               onChange={(e) => setSituation(e.target.value)}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground">How did you feel?</Label>
+            <Label className="text-xs font-semibold text-foreground">{t('triggerTracker.feelingLabel')}</Label>
             <div className="flex flex-wrap gap-2">
               {EMOTION_OPTIONS.map((e) => (
                 <button
@@ -141,7 +137,7 @@ export function TriggerTracker() {
 
           <div className="space-y-2">
             <Label className="text-xs font-semibold text-foreground">
-              Intensity: <span className={`font-bold ${intensityColor}`}>{intensity}/10</span>
+              {t('triggerTracker.intensity')}: <span className={`font-bold ${intensityColor}`}>{intensity}/10</span>
             </Label>
             <Slider
               value={[intensity]}
@@ -152,16 +148,16 @@ export function TriggerTracker() {
               className="w-full"
             />
             <div className="flex justify-between text-[10px] text-muted-foreground">
-              <span>Low</span>
-              <span>Moderate</span>
-              <span>Very high</span>
+              <span>{t('triggerTracker.intensityLow')}</span>
+              <span>{t('triggerTracker.intensityModerate')}</span>
+              <span>{t('triggerTracker.intensityVeryHigh')}</span>
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground">How did you respond? (optional)</Label>
+            <Label className="text-xs font-semibold text-foreground">{t('triggerTracker.responseLabel')}</Label>
             <Textarea
-              placeholder="e.g. I went quiet and avoided eye contact, then worried about it all evening"
+              placeholder={t('triggerTracker.responsePlaceholder')}
               value={response}
               onChange={(e) => setResponse(e.target.value)}
               rows={2}
@@ -175,10 +171,10 @@ export function TriggerTracker() {
               disabled={saving || !situation.trim() || !emotion.trim()}
               className="flex-1"
             >
-              {saving ? 'Saving…' : 'Save entry'}
+              {saving ? t('triggerTracker.savingBtn') : t('triggerTracker.saveEntryBtn')}
             </Button>
             <Button variant="ghost" onClick={() => setAdding(false)}>
-              Cancel
+              {t('common.cancel')}
             </Button>
           </div>
         </div>
@@ -186,7 +182,7 @@ export function TriggerTracker() {
 
       {entries.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Recent triggers</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('triggerTracker.recentTriggersHeading')}</p>
           {entries.map((entry) => (
             <div
               key={entry.id}
@@ -198,7 +194,7 @@ export function TriggerTracker() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground leading-tight">{entry.situation}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {entry.emotion} · Intensity {entry.intensity}/10
+                  {t('triggerTracker.entryIntensity', { emotion: entry.emotion, intensity: entry.intensity })}
                 </p>
                 {entry.response && (
                   <p className="text-xs text-muted-foreground mt-1 italic line-clamp-2">{entry.response}</p>
@@ -218,8 +214,8 @@ export function TriggerTracker() {
       {entries.length === 0 && !adding && (
         <div className="text-center py-8 text-muted-foreground">
           <Zap className="h-8 w-8 mx-auto mb-2 opacity-30" />
-          <p className="text-sm">No triggers logged yet.</p>
-          <p className="text-xs mt-0.5">Tracking patterns helps you and your therapist.</p>
+          <p className="text-sm">{t('triggerTracker.emptyTitle')}</p>
+          <p className="text-xs mt-0.5">{t('triggerTracker.emptySubtitle')}</p>
         </div>
       )}
     </div>

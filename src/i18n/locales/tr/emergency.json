@@ -220,5 +220,381 @@
   },
   "spiralSessionModal": {
     "dialogTitle": "Sarmalı Kesme"
+  },
+  "analysis.fallbackOpening": "Seni duyuyorum. İçinde olanları paylaşmak cesaret ister. Bunu birlikte ele alalım. şu anda en bunaltıcı hissettiren şey ne?",
+  "analysis.fallbackReply1": "Bu gerçekten ağır geliyor. Hazır olduğunda bunun hakkında daha fazla şey duymak isterim.",
+  "analysis.fallbackReply2": "Bunun hangi kısmı şu anda en zor hissettiriyor?",
+  "analysis.fallbackReply3": "Bunu paylaştığın için teşekkürler. Şu anda en yardımcı olacak şey ne. sadece dinlenmek mi, yoksa birkaç fikir mi?",
+  "analysis.fallbackReply4": "Bunu yüksek sesle söylemek cesaret ister. Şu anda en çok neyi taşıyorsun?",
+  "situations": {
+    "panic": {
+      "label": "Panik atak"
+    },
+    "relationship": {
+      "label": "İlişki kaygısı"
+    },
+    "work": {
+      "label": "İş stresi"
+    },
+    "overthinking": {
+      "label": "Aşırı düşünme"
+    },
+    "shame": {
+      "label": "Utanç"
+    },
+    "anger": {
+      "label": "Kızgınlık"
+    },
+    "loneliness": {
+      "label": "Yalnızlık / İzolasyon"
+    },
+    "grief": {
+      "label": "Yas / Kayıp"
+    },
+    "health": {
+      "label": "Sağlık kaygısı"
+    },
+    "financial": {
+      "label": "Finansal stres"
+    },
+    "suicidal": {
+      "label": "İntihar düşünceleri"
+    },
+    "custom": {
+      "label": "Başka bir şey..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Başarısızlık",
+    "rejection": "Reddedilme",
+    "control": "Kontrol",
+    "uncertainty": "Belirsizlik",
+    "shame": "Utanç",
+    "other": "Diğer"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Yürüyüş",
+      "affirmation": "Temiz hava harika bir sıfırlama sağlar. Sadece 2 dakika bile bakış açını değiştirebilir."
+    },
+    "water": {
+      "label": "Su",
+      "affirmation": "Su içmek, kendine bakmanın küçük bir yolu. Bunu hak ediyorsun."
+    },
+    "pause": {
+      "label": "Dur",
+      "affirmation": "Kendine durma izni vermek gerçek bir güç ister."
+    },
+    "message": {
+      "label": "Birine Mesaj At",
+      "affirmation": "Birine uzanmak yapabileceğin en cesur şeylerden biri."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Önümüzdeki 10 dakika.",
+    "whatCanYouDo": "Şu anda yapabileceğin bir şey nedir?",
+    "defaultAffirmation": "Harika bir seçim. Bunu yapabilirsin."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Topraklanma Protokolü",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "İki elini soğuk suyun altına tut veya soğuk bir şey tut. Cildindeki sıcaklığa odaklan."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Kendine söyle: \"Panik atak geçiriyorum. Geçecek. Bedenim güvende.\""
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "5-4-3-2-1: Gördüğün 5 şeyi, duyduğun 4 şeyi, dokunabildiğin 3 şeyi, kokladığın 2 şeyi, tattığın 1 şeyi say."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Bir bardak soğuk suyu yavaşça iç. Her yudumu hisset."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Bunu atlattın. Bedenin sakinleşiyor. Daha sonra kendini kontrol etmek için bir zaman belirle."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Anlatı Kontrolü",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Bir elini göğsüne koy. Yavaşça nefes al. Kalbinin yatışmasını hisset."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Zihnin sana hangi hikâyeyi anlatıyor? Onu adlandır: \"Kendime anlattığım hikâye...\""
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Bir arkadaşın bu durum hakkında ne söylerdi? Yaşananları okumanın başka bir yolu var mı?"
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Gerçekten bildiğin şey ile varsaydığın şey arasındaki farkı bir cümleyle yaz."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Gerçeği korkudan ayırdın. Bu cesaret ister. Daha sonra kendini kontrol et."
+        }
+      ]
+    },
+    "work": {
+      "name": "Sınır Sıfırlama",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Omuzlarını kulaklarından uzaklaştır. Çeneni gevşet. Ellerini rahatlat."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Seni tam olarak neyin bunalttığını fark et. Sadece bir şeyi adlandır. hepsini değil."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Şu anda kontrolünde olan ne? Olmayan ne? Kontrolünde olmayanı bırak."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Mümkün olan en küçük adımı seç. Sadece bir tane. Yaz veya sesli söyle."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Her şeyi çözmek zorunda değilsin. Bir adım yeterli. Daha sonra kendini kontrol et."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Kriz Desteği",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Buradasın. Nefes alıyorsun. İki ayağını yere düz bas ve zemini hisset."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Hissettiğin şey gerçek ve önemli. Bununla tek başına yüzleşmek zorunda değilsin."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Bu acı verici an kalıcı değil. Daha önce de zor anları geride bıraktın."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Lütfen şimdi birine ulaş. Samaritans'ı ara (116 123), SHOUT'a 85258'e mesaj at ya da 999'u ara."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Önemlisin. Yardım istemek zayıflık değil, güçtür."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Düşünceden Ayrışma",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Gözlerini kapat. Yavaşça üç nefes al. Sandalyedeki bedeninin ağırlığını hisset."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Düşünce döngüsünü fark et. Adlandır: \"Şu düşünceye sahibim...\" Onunla savaşma."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Her düşünceyi bir yaprağa koyup dereye bıraktığını hayal et. Uzaklaşıp gitmelerini izle."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "10 dakikalık bir zamanlayıcı kur. Bunu daha sonra düşünmene izin ver. şimdi değil."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Döngüyü kırdın. Bu güçlü bir şey. Bir iki saat sonra kendini kontrol et."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Öz-Şefkat",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Kollarını kendine yumuşakça dolayarak sarıl. Buna \"kendine sarılma\" denir. Nefes al."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Seni utandıran ses kimin? Senin mi, yoksa başka birinin mi? Adlandır."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Bunu sevdiğin birine söyler miydin? Kendine, onlara söylediğin gibi konuş."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Bugün iyi yaptığın bir şeyi yaz. ne kadar küçük olursa olsun. Bunu sahiplen."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Utanç, onu adlandırdığında gücünü kaybeder. Az önce cesur bir şey yaptın."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Bedensel Boşalım",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Bedenindeki tüm kasları 5 saniye gerginleştir. Sonra tamamen bırak. İki kez tekrarla."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Kızgınlığın altında ne var? Acı mı? Korku mu? Hayal kırıklığı mı? Gerçekte ne olduğunu adlandır."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "10'dan geriye say. Her sayıyla yoğunluğun %10 düştüğünü hayal et."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Bedenini hareket ettir. yürü, esne veya ellerini salla. Enerjiyi fiziksel olarak bırak."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Tepki vermek yerine durmayı seçtin. Bu gerçek bir güç. Daha sonra kendini kontrol et."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Bağlantı Protokolü",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Bir elini kalbinin üzerine koy. Sıcaklığını hisset. Buradasın ve önemlisin."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Söyle: \"Şu anda yalnız hissediyorum.\" Adlandırmak gücünün bir kısmını alır."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Yalnızlık bir duygudur, gerçek değil. Senden haber almaktan mutlu olacak bir kişiyi düşün."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Birine basit bir mesaj gönder. \"Selam, seni düşünüyorum\" bile yeter. Bağlantı küçük başlar."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Uzandın. Bu cesaret ister. Daha sonra kendini kontrol et."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Yasla Kalma",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Bedenin sakin kalsın. İki elini kucağına koy. Burada acele etmeye gerek yok."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Şu anda ne için yas tutuyorsun? Yumuşakça adlandır. bir kişi, bir dönem, ya da eski bir hâlin olabilir."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Yas, gidecek yeri olmayan sevgidir. Bu, senin için derinden önemli bir şey olduğu anlamına gelir."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Şu anda kendine küçük bir iyilik yap. sıcak bir içecek, bir battaniye, bir dinginlik anı."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Hissettiklerine saygı gösterdin. Şimdilik bu yeterli. Bugün kendine karşı yumuşak ol."
+        }
+      ]
+    },
+    "health": {
+      "name": "Bedenine Güven",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Ayaklarını yere düz bas. Altındaki sağlamlığı hisset. Bedenin şu anda, burada."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Zihnin hangi belirti veya korkuya sabitlenmiş durumda? Tanıyı değil, kaygıyı adlandır."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Kaygı hissi büyütür. Sor: \"Şu anda gerçekten ne biliyorum, neyi hayal ediyorum?\""
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Sağlığın hakkında şu anda doğru olan bir gerçeği yaz. Kendini gerçek olana bağla."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Korkuyu gerçekten ayırdın. Bu netlik güçlü bir şey. Daha sonra kendini kontrol et."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Kontrol Denetimi",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Ellerini gevşet. Omuzlarını indir. Yavaşça üç nefes al. Para stresi de bedende yaşar."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Tam olarak neden korkuyorsun? Belirli kaygını adlandır. \"her şey\" değil, sadece bir şey."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Bugün kontrolünde olan ne? Olmayan ne? Sadece şu anda etkileyebileceğin şeye odaklan."
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "En küçük adımı belirle. bir bakiyeye bak, bir arama yap, bir sayı yaz."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Kaçınmak yerine yüzleştin. Bu gerçek bir ilerleme. Adım adım."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Genel Destek",
+      "stages": [
+        {
+          "title": "Bedeni Yavaşlat",
+          "instruction": "Dur. İki ayağını yere koy. Derin üç nefes al. burnundan al, ağzından ver."
+        },
+        {
+          "title": "Duyguyu Adlandır",
+          "instruction": "Şu anda ne hissediyorsun? Bunu tek bir kelimeyle adlandırmayı dene. Yanlış bir cevap yok."
+        },
+        {
+          "title": "Bilişsel Yeniden Çerçeveleme",
+          "instruction": "Bu his geçici. Aynı şeyi yaşayan yakın bir arkadaşına ne söylerdin?"
+        },
+        {
+          "title": "Anında Eylem",
+          "instruction": "Şu anda kendine bakmak için yapabileceğin küçük bir şey seç. hareket et, su iç, dışarı çık."
+        },
+        {
+          "title": "Takip",
+          "instruction": "Durdun ve kendini seçtin. Bu önemli. Bir iki saat sonra kendini kontrol et."
+        }
+      ]
+    }
   }
 }

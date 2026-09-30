@@ -135,10 +135,10 @@ export function WorryTimeScheduler() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Clock className="w-5 h-5" />
-          Worry Time Scheduler
+          {t('worryTimeScheduler.title')}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Park your worries here and process them during your scheduled worry time.
+          {t('worryTimeScheduler.description')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -158,17 +158,17 @@ export function WorryTimeScheduler() {
                 onClick={() => addWorry.mutate(newWorry)}
                 disabled={!newWorry.trim() || addWorry.isPending}
               >
-                Park Worry
+                {t('worryTimeScheduler.parkWorryBtn')}
               </Button>
-              <Button 
-                size="sm" 
+              <Button
+                size="sm"
                 variant="ghost"
                 onClick={() => {
                   setIsAddingWorry(false);
                   setNewWorry('');
                 }}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
             </div>
           </div>
@@ -179,7 +179,7 @@ export function WorryTimeScheduler() {
             onClick={() => setIsAddingWorry(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
-            Add a Worry to Process Later
+            {t('worryTimeScheduler.addWorry')}
           </Button>
         )}
 
@@ -188,7 +188,7 @@ export function WorryTimeScheduler() {
           <div className="space-y-2">
             <h4 className="text-sm font-medium flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-500" />
-              Pending ({pendingWorries.length})
+              {t('worryTimeScheduler.pendingCount', { count: pendingWorries.length })}
             </h4>
             {pendingWorries.map((worry) => (
               <motion.div
@@ -200,7 +200,7 @@ export function WorryTimeScheduler() {
                 <div className="flex-1">
                   <p className="text-sm">{worry.worry}</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Added {format(new Date(worry.scheduled_time), 'MMM d, h:mm a')}
+                    {t('worryTimeScheduler.addedOn', { date: format(new Date(worry.scheduled_time), 'MMM d, h:mm a') })}
                   </p>
                 </div>
                 <div className="flex gap-1">
@@ -231,7 +231,7 @@ export function WorryTimeScheduler() {
           <div className="space-y-2">
             <h4 className="text-sm font-medium flex items-center gap-2 text-green-600">
               <CheckCircle className="w-4 h-4" />
-              Processed ({processedWorries.length})
+              {t('worryTimeScheduler.processedCount', { count: processedWorries.length })}
             </h4>
             {processedWorries.slice(0, 3).map((worry) => (
               <div
@@ -251,7 +251,7 @@ export function WorryTimeScheduler() {
         <Dialog open={!!processingWorry} onOpenChange={() => setProcessingWorry(null)}>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Process This Worry</DialogTitle>
+              <DialogTitle>{t('worryTimeScheduler.processTitle')}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="p-3 bg-muted rounded-lg">
@@ -259,7 +259,7 @@ export function WorryTimeScheduler() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  What did you decide/realize?
+                  {t('worryTimeScheduler.whatDecided')}
                 </label>
                 <Textarea
                   value={resolution}
@@ -276,7 +276,7 @@ export function WorryTimeScheduler() {
                 })}
                 disabled={processWorry.isPending}
               >
-                Mark as Processed
+                {t('worryTimeScheduler.markProcessed')}
               </Button>
             </div>
           </DialogContent>

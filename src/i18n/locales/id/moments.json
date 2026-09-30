@@ -498,7 +498,15 @@
     "okayStartThere": "Baiklah, saya akan mulai dari situ",
     "somethingElseWrite": "Sesuatu yang lain saja. tuliskan tentang itu",
     "backToList": "Kembali ke daftar",
-    "parkedBody": "Anda tidak perlu mengambil kembali semua ini malam ini."
+    "parkedBody": "Anda tidak perlu mengambil kembali semua ini malam ini.",
+    "pageMeta": {
+      "title": "Letakkan beberapa hal sejenak. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Luangkan lima menit untuk bagian kecil pertama dari \"{{pick}}\". Tidak ada lagi hari ini.",
+      "stepDefault": "Minum segelas air, lalu lakukan satu hal yang sudah ada di depanmu.",
+      "why": "Memulai dari yang kecil sudah cukup untuk saat ini."
+    }
   },
   "spiralling": {
     "heading": "Mari perlambat ini bersama-sama",

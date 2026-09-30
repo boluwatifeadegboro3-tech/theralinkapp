@@ -216,7 +216,7 @@ export default function Auth() {
       const { error } = await supabase.functions.invoke('track-referral', {
         body: { referralCode: code, referredUserId: userId }
       });
-      if (!error) toast({ title: '🎉 Welcome bonus applied!', description: 'You\'ve received 2 days of premium access.' });
+      if (!error) toast({ title: t('referral.welcomeBonusTitle'), description: t('referral.welcomeBonusDescription') });
       localStorage.removeItem(REFERRAL_CODE_KEY);
     } catch (error) {
       console.error('Failed to process referral:', error);

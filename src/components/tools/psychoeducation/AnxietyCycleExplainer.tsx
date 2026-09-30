@@ -5,26 +5,32 @@ import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-const CYCLE_STEPS = [
-  { label: 'Trigger', description: 'Something happens. an event, thought, or memory', color: 'bg-red-100 text-red-700 border-red-200' },
-  { label: 'Anxious thought', description: '"What if something bad happens?". catastrophic interpretation', color: 'bg-orange-100 text-orange-700 border-orange-200' },
-  { label: 'Physical response', description: 'Heart racing, sweating, tight chest, shallow breathing', color: 'bg-yellow-100 text-yellow-700 border-yellow-200' },
-  { label: 'Avoidance', description: 'Escape the situation to feel temporary relief', color: 'bg-blue-100 text-blue-700 border-blue-200' },
-  { label: 'Reinforcement', description: 'The brain learns: "Avoidance = safety". anxiety grows stronger', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+const STEP_KEYS = ['trigger', 'anxiousThought', 'physicalResponse', 'avoidance', 'reinforcement'] as const;
+const STEP_COLORS = [
+  'bg-red-100 text-red-700 border-red-200',
+  'bg-orange-100 text-orange-700 border-orange-200',
+  'bg-yellow-100 text-yellow-700 border-yellow-200',
+  'bg-blue-100 text-blue-700 border-blue-200',
+  'bg-purple-100 text-purple-700 border-purple-200',
 ];
 
 export function AnxietyCycleExplainer() {
   const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState<number | null>(null);
+  const CYCLE_STEPS = STEP_KEYS.map((key, i) => ({
+    label: t(`anxietyCycle.steps.${key}.label`),
+    description: t(`anxietyCycle.steps.${key}.description`),
+    color: STEP_COLORS[i],
+  }));
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold">The Anxiety Cycle</CardTitle>
+          <CardTitle className="text-base font-bold">{t('anxietyCycle.title')}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Anxiety feeds itself through a loop. Understanding this cycle is the first step to breaking it.
+            {t('anxietyCycle.description')}
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -53,7 +59,7 @@ export function AnxietyCycleExplainer() {
             </div>
             {/* Loop arrow indicator */}
             <div className="text-center mt-2">
-              <span className="text-xs text-muted-foreground italic">↻ The cycle repeats and intensifies over time</span>
+              <span className="text-xs text-muted-foreground italic">{t('anxietyCycle.cycleRepeatsNote')}</span>
             </div>
           </div>
 
@@ -62,9 +68,9 @@ export function AnxietyCycleExplainer() {
             <div className="flex items-start gap-2">
               <Lightbulb className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-foreground">Key takeaway</p>
+                <p className="text-sm font-semibold text-foreground">{t('anxietyCycle.keyTakeawayLabel')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.
+                  {t('anxietyCycle.keyTakeawayText')}
                 </p>
               </div>
             </div>
@@ -77,7 +83,7 @@ export function AnxietyCycleExplainer() {
             className="w-full"
             onClick={() => navigate('/tools?tool=thought-challenge')}
           >
-            Try the Thought Challenger →
+            {t('anxietyCycle.tryThoughtChallengerBtn')}
           </Button>
         </CardContent>
       </Card>

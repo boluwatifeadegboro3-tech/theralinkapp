@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, NotebookPen, MessageCircle, Users } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -8,11 +9,11 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { SoftTransition } from "@/components/transitions/SoftTransition";
+import { CrisisSupportLink } from "@/components/shared/CrisisSupportLink";
 import {
   LIFE_EXPERIENCE_GROUPS,
   flattenItemIds,
   getItemLabel,
-  type LifeExperienceGroup,
 } from "@/lib/lifeExperiences";
 import { cn } from "@/lib/utils";
 
@@ -27,16 +28,17 @@ interface PathPlan {
   gentleNextStep: string;
 }
 
-const ALL_ITEM_LABELS = (() => {
-  const m = new Map<string, { label: string; group: LifeExperienceGroup }>();
-  LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => m.set(i.id, { label: i.label, group: g.id })));
-  return m;
-})();
-
 export default function SupportPath() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  const allItemLabels = useMemo(() => {
+    const m = new Map<string, string>();
+    LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => m.set(i.id, getItemLabel(t, g.id, i.id))));
+    return m;
+  }, [t]);
 
   const [loading, setLoading] = useState(true);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -114,17 +116,17 @@ export default function SupportPath() {
 
   const candidates = useMemo(() => {
     const arr = [
-      ...selectedItems.map((id) => ({ id, label: ALL_ITEM_LABELS.get(id)?.label ?? id, custom: false })),
+      ...selectedItems.map((id) => ({ id, label: allItemLabels.get(id) ?? id, custom: false })),
       ...customs.map((c) => ({ id: `__custom__:${c}`, label: c, custom: true })),
     ];
     return arr.slice(0, 8);
-  }, [selectedItems, customs]);
+  }, [selectedItems, customs, allItemLabels]);
 
   const topLabel = useMemo(() => {
-    if (!topItem || topItem === "__skip__") return "what you're carrying";
+    if (!topItem || topItem === "__skip__") return t("dashboard:supportPath.whatYoureCarrying");
     if (topItem.startsWith("__custom__:")) return topItem.slice("__custom__:".length);
-    return ALL_ITEM_LABELS.get(topItem)?.label ?? topItem;
-  }, [topItem]);
+    return allItemLabels.get(topItem) ?? topItem;
+  }, [topItem, allItemLabels, t]);
 
   const startBuild = async () => {
     if (!needType) return;
@@ -175,15 +177,24 @@ export default function SupportPath() {
       }
     } catch (e) {
       console.error(e);
-      toast({ title: "Couldn't build your path", description: "We'll show a general one.", variant: "destructive" });
-      // Show a hardcoded ultra-minimal fallback so we never dead-end
+      toast({
+        title: t("dashboard:supportPath.toasts.buildFailedTitle"),
+        description: t("dashboard:supportPath.toasts.buildFailedDescription"),
+        variant: "destructive",
+      });
+      // Show a minimal fallback so we never dead-end
       setPlan({
-        acknowledgement: "Thank you for naming this.",
-        insight: "Naming what you're carrying is the first thing that lightens it.",
-        reset: { toolId: "ground", route: "/moments/ground", title: "5-4-3-2-1 grounding", why: "A short body-first reset." },
-        journalPrompt: "What feels loudest right now, and what does it want you to know?",
+        acknowledgement: t("dashboard:supportPath.fallbackPlan.acknowledgement"),
+        insight: t("dashboard:supportPath.fallbackPlan.insight"),
+        reset: {
+          toolId: "ground",
+          route: "/moments/ground",
+          title: t("dashboard:supportPath.fallbackPlan.resetTitle"),
+          why: t("dashboard:supportPath.fallbackPlan.resetWhy"),
+        },
+        journalPrompt: t("dashboard:supportPath.fallbackPlan.journalPrompt"),
         circleTag: null,
-        gentleNextStep: "Come back tomorrow with one sentence about how this shifted.",
+        gentleNextStep: t("dashboard:supportPath.fallbackPlan.gentleNextStep"),
       });
     } finally {
       setBuilding(false);
@@ -194,8 +205,8 @@ export default function SupportPath() {
   if (!loading && candidates.length === 0) {
     return (
       <SoftTransition className="min-h-screen bg-background flex flex-col items-center justify-center px-6 text-center">
-        <p className="font-display italic text-foreground/80 mb-6 max-w-sm">Nothing selected yet. Tell Theralink what you're carrying first.</p>
-        <Button onClick={() => navigate("/profile/focus-areas")}>Open Focus Areas</Button>
+        <p className="font-display italic text-foreground/80 mb-6 max-w-sm">{t("dashboard:supportPath.emptyState.message")}</p>
+        <Button onClick={() => navigate("/profile/focus-areas")}>{t("dashboard:supportPath.emptyState.openFocusAreas")}</Button>
       </SoftTransition>
     );
   }
@@ -208,12 +219,12 @@ export default function SupportPath() {
           onClick={() => (step === 0 ? navigate("/dashboard") : setStep(((step - 1) as 0 | 1 | 2 | 3)))}
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
         >
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {t("dashboard:supportPath.back")}
         </button>
 
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
-            <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+            <Loader2 className="h-4 w-4 animate-spin" /> {t("dashboard:supportPath.loading")}
           </div>
         ) : step === 0 ? (
           <Acknowledge />
@@ -269,7 +280,10 @@ export default function SupportPath() {
                     .update({ entry_data: { ...cur, resolved_at: new Date().toISOString() } } as never)
                     .eq("id", entryId);
                 }
-                toast({ title: "Glad something shifted.", description: "Your path is here whenever you need it." });
+                toast({
+                  title: t("dashboard:supportPath.toasts.gladShiftedTitle"),
+                  description: t("dashboard:supportPath.toasts.gladShiftedDescription"),
+                });
                 navigate("/dashboard");
                 return;
               }
@@ -298,12 +312,15 @@ export default function SupportPath() {
             }}
             onOpen={(route) => navigate(route)}
             onSaveAndExit={() => {
-              toast({ title: "Saved to your dashboard", description: "Your path will be there when you come back." });
+              toast({
+                title: t("dashboard:supportPath.toasts.savedTitle"),
+                description: t("dashboard:supportPath.toasts.savedDescription"),
+              });
               navigate("/dashboard");
             }}
             onTalkToThera={() =>
               navigate(
-                `/thera?seed=${encodeURIComponent(`I just named "${topLabel}" as what's loudest. I'd like to talk through it.`)}`,
+                `/thera?seed=${encodeURIComponent(t("dashboard:supportPath.theraSeedMessage", { label: topLabel }))}`,
               )
             }
           />
@@ -316,19 +333,16 @@ export default function SupportPath() {
 /* ============ Step components ============ */
 
 function Acknowledge() {
-  const messages = [
-    "Thank you for naming this.",
-    "That took something to name.",
-    "Naming it is the first move.",
-  ];
-  const pick = useMemo(() => messages[Math.floor(Math.random() * messages.length)], []);
+  const { t } = useTranslation();
+  const messages = t("dashboard:supportPath.acknowledge.messages", { returnObjects: true }) as string[];
+  const pick = useMemo(() => messages[Math.floor(Math.random() * messages.length)], [messages]);
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
       <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
         <Sparkles className="h-5 w-5 text-primary" />
       </div>
       <h1 className="font-display italic text-2xl md:text-3xl text-foreground leading-snug max-w-md">{pick}</h1>
-      <p className="text-sm text-muted-foreground mt-3">One moment…</p>
+      <p className="text-sm text-muted-foreground mt-3">{t("dashboard:supportPath.acknowledge.oneMoment")}</p>
     </div>
   );
 }
@@ -342,10 +356,11 @@ function StepLoudest({
   onNext: () => void;
   onSkip: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div>
-      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Which one feels loudest right now?</h1>
-      <p className="text-sm text-muted-foreground mb-6">Pick the one most alive in your body today.</p>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">{t("dashboard:supportPath.stepLoudest.heading")}</h1>
+      <p className="text-sm text-muted-foreground mb-6">{t("dashboard:supportPath.stepLoudest.subheading")}</p>
       <div className="space-y-2">
         {candidates.map((c) => {
           const active = value === c.id;
@@ -376,10 +391,10 @@ function StepLoudest({
       <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
           <button onClick={onSkip} className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
-            Skip this step
+            {t("dashboard:supportPath.stepLoudest.skip")}
           </button>
           <Button onClick={onNext} disabled={!value} size="lg" className="min-w-[140px]">
-            Continue <ArrowRight className="h-4 w-4 ml-1" />
+            {t("dashboard:supportPath.continue")} <ArrowRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
       </div>
@@ -397,26 +412,27 @@ function StepIntensityNeed({
   onNext: () => void;
   disabled: boolean;
 }) {
+  const { t } = useTranslation();
   const needs: { id: NeedType; label: string; sub: string }[] = [
-    { id: "calm_body", label: "Calm my body", sub: "Bring the volume down first." },
-    { id: "make_sense", label: "Make sense of it", sub: "Help me understand what's happening." },
-    { id: "be_heard", label: "Just be heard", sub: "I need to get it out of my head." },
+    { id: "calm_body", label: t("dashboard:supportPath.stepIntensityNeed.needs.calmBody.label"), sub: t("dashboard:supportPath.stepIntensityNeed.needs.calmBody.sub") },
+    { id: "make_sense", label: t("dashboard:supportPath.stepIntensityNeed.needs.makeSense.label"), sub: t("dashboard:supportPath.stepIntensityNeed.needs.makeSense.sub") },
+    { id: "be_heard", label: t("dashboard:supportPath.stepIntensityNeed.needs.beHeard.label"), sub: t("dashboard:supportPath.stepIntensityNeed.needs.beHeard.sub") },
   ];
   return (
     <div>
-      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">How heavy does it feel?</h1>
-      <p className="text-sm text-muted-foreground mb-6">There's no wrong answer. This shapes what comes next.</p>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">{t("dashboard:supportPath.stepIntensityNeed.heading")}</h1>
+      <p className="text-sm text-muted-foreground mb-6">{t("dashboard:supportPath.stepIntensityNeed.subheading")}</p>
 
       <div className="rounded-xl border border-border bg-card p-5 mb-6">
         <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-          <span>Just noticing</span>
+          <span>{t("dashboard:supportPath.stepIntensityNeed.justNoticing")}</span>
           <span className="font-display italic text-base text-primary">{intensity}/10</span>
-          <span>I can't carry it</span>
+          <span>{t("dashboard:supportPath.stepIntensityNeed.cantCarryIt")}</span>
         </div>
         <Slider value={[intensity]} min={1} max={10} step={1} onValueChange={(v) => setIntensity(v[0] ?? 5)} />
       </div>
 
-      <h2 className="font-display italic text-lg text-foreground mb-3">What would help most right now?</h2>
+      <h2 className="font-display italic text-lg text-foreground mb-3">{t("dashboard:supportPath.stepIntensityNeed.whatWouldHelp")}</h2>
       <div className="space-y-2 mb-2">
         {needs.map((n) => {
           const active = needType === n.id;
@@ -449,7 +465,7 @@ function StepIntensityNeed({
       <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto flex items-center justify-end gap-3">
           <Button onClick={onNext} disabled={disabled} size="lg" className="min-w-[180px]">
-            Build my path <ArrowRight className="h-4 w-4 ml-1" />
+            {t("dashboard:supportPath.stepIntensityNeed.buildMyPath")} <ArrowRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
       </div>
@@ -498,11 +514,12 @@ function StepPath({
   onSaveAndExit: () => void;
   onTalkToThera: () => void;
 }) {
+  const { t } = useTranslation();
   if (building || !plan) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center">
         <Loader2 className="h-5 w-5 animate-spin text-primary mb-4" />
-        <p className="font-display italic text-foreground/80">Building something just for what you named…</p>
+        <p className="font-display italic text-foreground/80">{t("dashboard:supportPath.stepPath.building")}</p>
       </div>
     );
   }
@@ -511,38 +528,38 @@ function StepPath({
   const steps: StepDef[] = [
     {
       id: "reset",
-      eyebrow: "2-minute reset",
+      eyebrow: t("dashboard:supportPath.stepPath.resetEyebrow"),
       title: plan.reset.title,
       body: plan.reset.why,
-      cta: "Start",
+      cta: t("dashboard:supportPath.stepPath.start"),
       icon: <NotebookPen className="h-4 w-4" />,
       route: plan.reset.route,
     },
     {
       id: "journal",
-      eyebrow: "Journal prompt",
+      eyebrow: t("dashboard:supportPath.stepPath.journalEyebrow"),
       title: plan.journalPrompt,
-      cta: "Write",
+      cta: t("dashboard:supportPath.stepPath.write"),
       icon: <NotebookPen className="h-4 w-4" />,
       route: `/journal/new?prompt=${encodeURIComponent(plan.journalPrompt)}`,
     },
     ...(plan.circleTag
       ? [{
           id: "circle",
-          eyebrow: "A room for this",
-          title: "A peer circle is meeting around this",
-          body: "Real people, sitting with similar things. You don't have to speak.",
-          cta: "Find a circle",
+          eyebrow: t("dashboard:supportPath.stepPath.circleEyebrow"),
+          title: t("dashboard:supportPath.stepPath.circleTitle"),
+          body: t("dashboard:supportPath.stepPath.circleBody"),
+          cta: t("dashboard:supportPath.stepPath.findACircle"),
           icon: <Users className="h-4 w-4" />,
           route: "/circles",
         } as StepDef]
       : []),
     {
       id: "thera",
-      eyebrow: "Talk it through",
-      title: "Talk it through with Thera",
-      body: "Bring this into a conversation. Pre-filled with what you named.",
-      cta: "Open Thera",
+      eyebrow: t("dashboard:supportPath.stepPath.theraEyebrow"),
+      title: t("dashboard:supportPath.stepPath.theraTitle"),
+      body: t("dashboard:supportPath.stepPath.theraBody"),
+      cta: t("dashboard:supportPath.stepPath.openThera"),
       icon: <MessageCircle className="h-4 w-4" />,
       thera: true,
     },
@@ -559,19 +576,19 @@ function StepPath({
           onClick={() => onOpen("/get-help")}
           className="w-full mb-4 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-left text-sm text-destructive hover:bg-destructive/10"
         >
-          If this is unsafe right now, tap here for crisis support.
+          {t("dashboard:supportPath.stepPath.unsafeNotice")}
         </button>
       )}
 
       <p className="font-display italic text-foreground/80 leading-relaxed mb-2">{plan.acknowledgement}</p>
-      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Your path for the next few minutes</h1>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">{t("dashboard:supportPath.stepPath.heading")}</h1>
       <p className="text-sm text-muted-foreground mb-6">
-        You chose <span className="text-foreground">"{topLabel}"</span>. We'll go one step at a time. pause whenever you need.
+        {t("dashboard:supportPath.stepPath.youChose", { label: topLabel })}
       </p>
 
       <PathCard
         icon={<Sparkles className="h-4 w-4" />}
-        eyebrow="Insight"
+        eyebrow={t("dashboard:supportPath.stepPath.insight")}
         title={plan.insight}
       />
 
@@ -587,7 +604,7 @@ function StepPath({
           />
         ))}
         <span className="ml-auto text-[11px] uppercase tracking-wide text-muted-foreground">
-          Attempt {totalAttempts}/3
+          {t("dashboard:supportPath.stepPath.attemptCount", { count: totalAttempts })}
         </span>
       </div>
 
@@ -595,34 +612,34 @@ function StepPath({
       {escalated ? (
         <div className="rounded-2xl border border-destructive/40 bg-destructive/[0.04] p-5 mb-3">
           <p className="font-display italic text-foreground/90 leading-relaxed mb-2">
-            We've tried a few things and it's still heavy. That's worth more than I can hold.
+            {t("dashboard:supportPath.escalation.heavy")}
           </p>
           <p className="text-sm text-muted-foreground mb-4">
-            Please reach out to someone who can sit with you in a way I can't.
+            {t("dashboard:supportPath.escalation.reachOut")}
           </p>
           <div className="space-y-2">
             <Button onClick={() => onOpen("/my-therapist")} className="w-full" variant="outline">
-              Talk to your therapist
+              {t("dashboard:supportPath.escalation.talkToTherapist")}
             </Button>
             <Button onClick={() => onOpen("/find-support")} className="w-full" variant="outline">
-              Find support
+              {t("dashboard:supportPath.escalation.findSupport")}
             </Button>
             <Button onClick={() => onOpen("/get-help")} className="w-full" variant="destructive">
-              Get crisis help now
+              {t("dashboard:supportPath.escalation.getCrisisHelp")}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
-            UK: Samaritans 116 123 (free, 24/7) · Shout: text 85258 · 999 if you are in immediate danger.
-          </p>
+          <div className="mt-4">
+            <CrisisSupportLink />
+          </div>
         </div>
       ) : feelCheckFor !== null ? (
         <div className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 mb-3">
-          <p className="font-display italic text-foreground/90 leading-snug mb-3">How do you feel now?</p>
-          <p className="text-xs text-muted-foreground mb-4">No right answer. We'll keep going if you need.</p>
+          <p className="font-display italic text-foreground/90 leading-snug mb-3">{t("dashboard:supportPath.feelCheck.heading")}</p>
+          <p className="text-xs text-muted-foreground mb-4">{t("dashboard:supportPath.feelCheck.subheading")}</p>
           <div className="grid grid-cols-3 gap-2">
-            <Button variant="outline" size="sm" onClick={() => onFeelResult("better")}>Better</Button>
-            <Button variant="outline" size="sm" onClick={() => onFeelResult("same")}>Same</Button>
-            <Button variant="outline" size="sm" onClick={() => onFeelResult("worse")}>Worse</Button>
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("better")}>{t("dashboard:supportPath.feelCheck.better")}</Button>
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("same")}>{t("dashboard:supportPath.feelCheck.same")}</Button>
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("worse")}>{t("dashboard:supportPath.feelCheck.worse")}</Button>
           </div>
         </div>
       ) : (
@@ -646,7 +663,7 @@ function StepPath({
 
       {!escalated && feelCheckFor === null && activeIdx > 0 && (
         <p className="text-xs text-muted-foreground mt-2 text-center">
-          You've tried {completed.length} {completed.length === 1 ? "thing" : "things"} so far.
+          {t("dashboard:supportPath.stepPath.triedSoFar", { count: completed.length })}
         </p>
       )}
 
@@ -655,7 +672,7 @@ function StepPath({
       <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
           <button onClick={onSaveAndExit} className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
-            Save my path for later
+            {t("dashboard:supportPath.stepPath.saveForLater")}
           </button>
           {!escalated && feelCheckFor === null && (
             <Button onClick={() => {
@@ -708,5 +725,3 @@ function PathCard({
   );
 }
 
-// keep import used (TS noUnused)
-void getItemLabel;

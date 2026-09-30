@@ -77,7 +77,10 @@
     "filtered": "Filtered",
     "noSearchResults": "No clients match your search or filter.",
     "noClientsHint": "Invite your first client to get started with the therapist portal.",
-    "checkedIn": "Checked in {{time}}"
+    "checkedIn": "Checked in {{time}}",
+    "clientFallback": "عميل",
+    "external": "خارجي",
+    "assignExercise": "تعيين تمرين"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -118,13 +121,38 @@
     "assignToCount": "تعيين لـ {{count}} عميل",
     "bulkAssignSuccess": "تم إرسال المهمة إلى {{count}} عميل",
     "bulkAssignError": "فشل في إرسال بعض المهام",
-    "createHint": "Create homework assignments for your clients to work on between sessions.",
+    "createHint": "أنشئ مهام منزلية لعملائك للعمل عليها بين الجلسات.",
     "started": "Started",
     "filterAll": "All",
     "filterActive": "Active",
     "markComplete": "Complete",
     "for": "For",
-    "noFilterResults": "No {{filter}} assignments."
+    "noFilterResults": "No {{filter}} assignments.",
+    "assignShort": "تكليف",
+    "createDescription": "كلِّف عميلًا واحدًا أو أكثر بمهمة. سيرونها في لوحة التحكم الخاصة بهم.",
+    "deselectAll": "إلغاء تحديد الكل",
+    "noActiveClients": "لا يوجد عملاء نشطون.",
+    "clientFallback": "عميل",
+    "assignmentType": "نوع المهمة",
+    "selectTypePlaceholder": "اختر النوع",
+    "typeTrack": "مسار",
+    "typeModule": "وحدة",
+    "typeSkillPractice": "تدريب على مهارة",
+    "typeJournalPrompt": "موجّه يومية",
+    "typeCustom": "مخصص",
+    "selectTrack": "تحديد المسار",
+    "chooseTrackPlaceholder": "اختر مسارًا",
+    "completeTrackPrefix": "إكمال: {{name}}",
+    "selectSkill": "تحديد المهارة",
+    "chooseSkillPlaceholder": "اختر مهارة",
+    "practiceSkillPrefix": "تدريب: {{name}}",
+    "titleLabel": "العنوان",
+    "titlePlaceholder": "عنوان المهمة",
+    "instructionsLabel": "التعليمات (اختياري)",
+    "instructionsPlaceholder": "أضف أي تعليمات محددة لعميلك...",
+    "dueDateOptional": "تاريخ الاستحقاق (اختياري)",
+    "cancel": "إلغاء",
+    "creating": "جارٍ الإنشاء…"
   },
   "sessionNotes": {
     "title": "ملاحظات الجلسة",
@@ -177,7 +205,11 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Sleep issues",
       "workStress": "Work stress"
-    }
+    },
+    "aiSharingDeclinedFallback": "قام هذا العميل بإيقاف مشاركة الذكاء الاصطناعي مع معالجه.",
+    "soapDraftReady": "مسودة SOAP جاهزة. عدّل حسب الحاجة.",
+    "aiDraftReady": "مسودة الذكاء الاصطناعي جاهزة. عدّل حسب الحاجة.",
+    "draftFailedFallback": "تعذر إنشاء المسودة"
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -200,7 +232,22 @@
     "generatedAgo": "تم إنشاؤه منذ {{time}}",
     "noClientSelected": "اختر عميلاً لإنشاء التحضير.",
     "cachedLabel": "مخزّن مؤقتاً. تم إنشاؤه منذ {{time}}",
-    "loadedFromCache": "تم التحميل من الذاكرة المؤقتة"
+    "loadedFromCache": "تم التحميل من الذاكرة المؤقتة",
+    "snapshotLabel": "لقطة الجلسة. آخر 7 أيام",
+    "clientFallback": "العميل",
+    "externalSuffix": " (خارجي)",
+    "couldNotSaveTitle": "تعذر الحفظ",
+    "couldNotSaveDescription": "يرجى المحاولة مرة أخرى.",
+    "sections": {
+      "quickOverview": "نظرة سريعة",
+      "keyPatterns": "الأنماط الرئيسية",
+      "keyTriggersStressors": "المحفزات والضغوطات الرئيسية",
+      "suggestedSessionTopics": "مواضيع مقترحة للجلسة",
+      "progressStrengths": "التقدم ونقاط القوة",
+      "areasOfConcern": "مجالات القلق",
+      "notes": "ملاحظات",
+      "generalSummary": "ملخص عام"
+    }
   },
   "insights": {
     "title": "رؤى العميل",
@@ -280,7 +327,12 @@
     "pdfExported": "PDF exported",
     "pdfExportedDesc": "Summary for {{name}} downloaded.",
     "exportFailed": "Export failed",
-    "exportFailedDesc": "Could not generate PDF."
+    "exportFailedDesc": "Could not generate PDF.",
+    "sessionPrep": "التحضير للجلسة",
+    "videoCall": "مكالمة فيديو",
+    "joinVideoRoom": "انضم إلى غرفة الفيديو",
+    "availableTenMinBefore": "متاح قبل 10 دقائق من الجلسة المجدولة",
+    "showMoreOptionsAriaLabel": "إظهار المزيد من خيارات مساحة العمل"
   },
   "availability": {
     "title": "التوفر الأسبوعي",
@@ -316,7 +368,12 @@
       "confirmed": "مؤكد",
       "declined": "مرفوض",
       "pending": "معلق"
-    }
+    },
+    "invalidTimeTitle": "وقت غير صالح",
+    "invalidTimeDescription": "يجب أن يكون وقت الانتهاء بعد وقت البدء.",
+    "error": "خطأ",
+    "couldNotSaveSlot": "تعذر حفظ الفترة الزمنية.",
+    "clientFallback": "العميل"
   },
   "engagement": {
     "title": "درجة المشاركة",
@@ -325,7 +382,11 @@
     "low": "منخفض",
     "checkIns": "التسجيلات",
     "modulesCompleted": "الوحدات المكتملة",
-    "lastLogin": "آخر تسجيل دخول"
+    "lastLogin": "آخر تسجيل دخول",
+    "scoreTitle": "درجة المشاركة",
+    "assignments": "المهام",
+    "modules": "الوحدات",
+    "activity": "النشاط"
   },
   "subscription": {
     "title": "الاشتراك",
@@ -748,7 +809,43 @@
     "validationError": "يرجى اختيار نموذج ما بين الجلسات ووتيرة المراجعة كليهما.",
     "saveError": "تعذّر حفظ الحدود",
     "saveSuccessTitle": "تم تحديث الحدود",
-    "saveSuccessDesc": "سيرى عملاؤك التوقعات المحدَّثة."
+    "saveSuccessDesc": "سيرى عملاؤك التوقعات المحدَّثة.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "أداة تأمل تُستخدم قبل الجلسات فقط",
+        "description": "يستخدم العملاء Theralink للتأمل الشخصي. أراجع فقط ما يظهر خلال جلساتنا."
+      },
+      "reviewsSummaries": {
+        "label": "أراجع الملخصات قبل المواعيد",
+        "description": "أقرأ ملخص الجلسة قبل كل موعد. لا أقرأ الإدخالات الفردية."
+      },
+      "occasional": {
+        "label": "أراجع الإدخالات أحيانًا بين الجلسات",
+        "description": "قد أطلع على الإدخالات المشتركة بين الجلسات، لكن ليس في الوقت الفعلي."
+      },
+      "perClient": {
+        "label": "سأقرر ذلك بشكل فردي لكل عميل",
+        "description": "أضع اتفاقًا مختلفًا مع كل عميل بناءً على طبيعة عملنا معًا."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "قبل المواعيد فقط",
+        "clientCopy": "يراجع معالجك Theralink قبل مواعيدك المحددة."
+      },
+      "weekly": {
+        "label": "أسبوعيًا",
+        "clientCopy": "يراجع معالجك Theralink مرة واحدة تقريبًا في الأسبوع."
+      },
+      "onDemand": {
+        "label": "فقط عندما أختار ذلك",
+        "clientCopy": "يراجع معالجك Theralink وفق تقديره الخاص، دون جدول ثابت."
+      },
+      "never": {
+        "label": "أبدًا (يستخدمه العملاء بشكل مستقل)",
+        "clientCopy": "لا يراجع معالجك إدخالاتك في Theralink. هذه المساحة مخصصة لتأملك الشخصي."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "صحة قائمة العملاء",
@@ -2461,5 +2558,77 @@
       "malformedArray": "احتوى أحد حقول القائمة (التخصصات، المناهج، اللغات، التأمين، الخبرة الثقافية) على نص غير متوقع. يرجى إعادة فتح تلك الخطوة وإعادة اختيار العناصر.",
       "submissionFailedTitle": "فشل الإرسال"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} الجنيه الإسترليني",
+    "USD": "USD, {{symbol}} الدولار الأمريكي",
+    "EUR": "EUR, {{symbol}} اليورو",
+    "CAD": "CAD, {{symbol}} الدولار الكندي",
+    "AUD": "AUD, {{symbol}} الدولار الأسترالي",
+    "CHF": "CHF, {{symbol}} الفرنك السويسري",
+    "SEK": "SEK, {{symbol}} الكرونة السويدية",
+    "NOK": "NOK, {{symbol}} الكرونة النرويجية",
+    "DKK": "DKK, {{symbol}} الكرونة الدنماركية"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "التحقق من الهوية مطلوب",
+    "authRequiredDescription": "يرجى تسجيل الدخول للاشتراك.",
+    "planUpdatedTitle": "تم تحديث الخطة",
+    "planUpdatedDescription": "تم تغيير اشتراكك.",
+    "checkoutErrorTitle": "خطأ في الدفع",
+    "checkoutFailedDefault": "فشل إنشاء عملية الدفع",
+    "portalErrorTitle": "خطأ في البوابة",
+    "portalFailedDefault": "فشل فتح البوابة"
+  },
+  "common": {
+    "error": "خطأ",
+    "couldNotMarkReviewed": "تعذر التمييز كمُراجَع.",
+    "couldNotSaveWorkspace": "فشل حفظ مساحة العمل."
+  },
+  "scheduleVideoModal": {
+    "title": "جدولة جلسة فيديو",
+    "cancel": "إلغاء",
+    "scheduleWithPrefix": "جدولة جلسة فيديو مع",
+    "secureLinkNotice": "سيتم إنشاء رابط فيديو آمن. ينضم الطرفان من متصفحهما عبر Jitsi Meet، دون الحاجة لتطبيق.",
+    "dateLabel": "التاريخ",
+    "selectDate": "اختر التاريخ",
+    "hourLabel": "الساعة",
+    "minLabel": "الدقيقة",
+    "durationLabel": "المدة",
+    "duration30": "30 دقيقة",
+    "duration45": "45 دقيقة",
+    "duration60": "60 دقيقة",
+    "duration90": "90 دقيقة",
+    "notesLabel": "ملاحظات (اختياري)",
+    "notesPlaceholder": "أضف أي ملاحظات للجلسة...",
+    "scheduleSessionBtn": "جدولة الجلسة",
+    "toastSelectDateTitle": "اختر تاريخًا",
+    "toastSelectDateDescription": "يرجى اختيار تاريخ للجلسة",
+    "toastInvalidTimeTitle": "وقت غير صالح",
+    "toastInvalidTimeDescription": "يرجى اختيار تاريخ ووقت مستقبليين",
+    "toastScheduleFailedDescription": "فشل في جدولة جلسة الفيديو"
+  },
+  "taskManager": {
+    "title": "المهام",
+    "subtitle": "تتبّع المتابعات والمهام الخاصة بممارستك.",
+    "addPlaceholder": "أضف مهمة...",
+    "add": "إضافة",
+    "suggested": "مقترح",
+    "suggestionRiskFlag": "اطمئن على {{name}}. بلاغ خطر",
+    "suggestionMoodDeclining": "راجع حالة {{name}}. تراجع في المزاج",
+    "suggestionReply": "الرد على {{name}}",
+    "completedCount": "المكتملة ({{count}})",
+    "empty": "لا توجد مهام بعد. أضف واحدة أعلاه أو انقر على أحد الاقتراحات."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "دعوة واحدة بانتظار الرد",
+    "pendingInvitationsCount_other": "{{count}} دعوات بانتظار الرد",
+    "emptyTitle": "مساحة عملك مع العملاء",
+    "emptyBody": "يمكنك استخدام Theralink لتنظيم ممارستك حتى دون عملاء مرتبطين. الملاحظات والمهام والتوافر كلها تعمل بشكل مستقل. ادعُ العملاء عندما تكون جاهزاً.",
+    "headerTitle": "العملاء",
+    "inviteButton": "دعوة عميل",
+    "needsAttentionTitle": "يحتاج إلى اهتمام",
+    "needsAttentionCount_one": "عميل واحد لديه إشارة سلامة حالية تستدعي المراجعة",
+    "needsAttentionCount_other": "{{count}} عملاء لديهم إشارة سلامة حالية تستدعي المراجعة"
   }
 }

@@ -403,5 +403,18 @@
         "Gepersonaliseerd tempo"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Laten we eerst stabiliseren voordat we verdergaan.",
+    "slowMessage": "We gaan het wat rustiger aan doen. Dat is oké.",
+    "lowDaysCount": "Mindere dagen tellen ook mee. Dit is genoeg voor vandaag."
+  },
+  "trackDetailView": {
+    "backToTracks": "Terug naar Tracks",
+    "importantSafetyNoteTitle": "Belangrijke Veiligheidsmelding",
+    "crisisNoteBody": "Als je in crisis bent of aan zelfbeschadiging denkt, gebruik dan de pagina <1>Nu Hulp Krijgen</1> voor directe ondersteuning.",
+    "importantNoteTitle": "Belangrijke Opmerking",
+    "addictionNoteBody": "Deze track ondersteunt zelfhulp naast herstel, niet als vervanging voor professionele behandeling. Sommige verslavingen vereisen medisch toezicht voor veilige ontwenning. Als je gespecialiseerde ondersteuning nodig hebt, zoek dan hulp bij een gekwalificeerde zorgverlener of bezoek de pagina <1>Hulp Krijgen</1>.",
+    "timeAnchorSuffix": "{{anchor}} moment"
   }
 }

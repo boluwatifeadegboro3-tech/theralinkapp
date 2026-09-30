@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -228,54 +228,54 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     // Generate insight based on available data
     if (weeklyStats && weeklyStats.streakDays >= 3) {
       return {
-        observation: `${weeklyStats.streakDays}-day check in streak! You're building momentum.`,
-        suggestion: "Consistency is your superpower. Keep showing up for yourself.",
-        skillConnection: topSkill ? `${topSkill.skillName} seems to work well for you.` : undefined,
+        observation: t('focusAreasCard.insights.streakObservation', { count: weeklyStats.streakDays }),
+        suggestion: t('focusAreasCard.insights.streakSuggestion'),
+        skillConnection: topSkill ? t('focusAreasCard.insights.skillWorksWell', { skillName: topSkill.skillName }) : undefined,
       };
     }
 
     if (weeklyStats && weeklyStats.checkInCount > weeklyStats.prevWeekCount) {
       return {
-        observation: `You've checked in ${weeklyStats.checkInCount} times this week.more than last week!`,
-        suggestion: "Your engagement is growing. Try adding a skill practice to your routine.",
-        skillConnection: topSkill ? `Consider practicing ${topSkill.skillName} more.` : undefined,
+        observation: t('focusAreasCard.insights.moreCheckInsObservation', { count: weeklyStats.checkInCount }),
+        suggestion: t('focusAreasCard.insights.engagementSuggestion'),
+        skillConnection: topSkill ? t('focusAreasCard.insights.practiceMoreSuggestion', { skillName: topSkill.skillName }) : undefined,
       };
     }
-    
+
     if (moodTrend === 'improving') {
       return {
-        observation: "Your mood has been trending upward recently.",
-        suggestion: "Keep doing what's working. Consider journaling what's helping.",
-        skillConnection: topSkill ? `${topSkill.skillName} might be contributing to this.` : undefined,
+        observation: t('focusAreasCard.insights.moodImprovingObservation'),
+        suggestion: t('focusAreasCard.insights.keepJournalingSuggestion'),
+        skillConnection: topSkill ? t('focusAreasCard.insights.mightBeContributing', { skillName: topSkill.skillName }) : undefined,
       };
     }
-    
+
     if (moodTrend === 'declining') {
       return {
-        observation: "Your mood has dipped recently.this is a good time for extra self care.",
-        suggestion: "Try a quick regulation exercise or reach out for support.",
-        skillConnection: topSkill ? `${topSkill.skillName} has helped you before.` : undefined,
+        observation: t('focusAreasCard.insights.moodDippedObservation'),
+        suggestion: t('focusAreasCard.insights.tryRegulationSuggestion'),
+        skillConnection: topSkill ? t('focusAreasCard.insights.hasHelpedBefore', { skillName: topSkill.skillName }) : undefined,
       };
     }
 
     if (weeklyStats && weeklyStats.skillPracticeCount >= 3) {
       return {
-        observation: `You've practiced skills ${weeklyStats.skillPracticeCount} times this week.`,
-        suggestion: "Great commitment! Skills get stronger with repetition.",
-        skillConnection: topSkill ? `${topSkill.skillName} shows the most improvement.` : undefined,
+        observation: t('focusAreasCard.insights.practicedSkillsObservation', { count: weeklyStats.skillPracticeCount }),
+        suggestion: t('focusAreasCard.insights.commitmentSuggestion'),
+        skillConnection: topSkill ? t('focusAreasCard.insights.mostImprovement', { skillName: topSkill.skillName }) : undefined,
       };
     }
 
     if (primaryGoals.length > 0) {
       return {
-        observation: `You're focused on ${getGoalLabel(primaryGoals[0]).toLowerCase()}.`,
-        suggestion: "Small daily actions add up. What's one thing you can do today?",
+        observation: t('focusAreasCard.insights.focusedOnObservation', { goal: getGoalLabel(primaryGoals[0]).toLowerCase() }),
+        suggestion: t('focusAreasCard.insights.smallActionsSuggestion'),
       };
     }
 
     return {
-      observation: "You're building awareness through regular check ins.",
-      suggestion: "Set a goal to give your practice more direction.",
+      observation: t('focusAreasCard.insights.buildingAwarenessObservation'),
+      suggestion: t('focusAreasCard.insights.setGoalSuggestion'),
     };
   };
 
@@ -286,17 +286,17 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" />
-            Your Focus Areas
+            {t('focusAreasCard.title')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            We don't know what you're working on yet. Set your goals to get personalized recommendations.
+            {t('focusAreasCard.emptyMessage')}
           </p>
           <Link to="/profile">
             <Button variant="outline" size="sm" className="w-full">
               <Settings className="h-4 w-4 mr-2" />
-              Set Your Goals
+              {t('focusAreasCard.setGoals')}
             </Button>
           </Link>
         </CardContent>
@@ -317,10 +317,10 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
       : 'text-muted-foreground';
 
   const trendLabel = moodTrend === 'improving'
-    ? 'Mood improving'
+    ? t('focusAreasCard.trendImproving')
     : moodTrend === 'declining'
-      ? 'Needs attention'
-      : 'Mood stable';
+      ? t('focusAreasCard.trendDeclining')
+      : t('focusAreasCard.trendStable');
 
   // Combine goals and detected struggles, removing duplicates
   const allAreas = [...new Set([
@@ -337,11 +337,11 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" />
-            Your Focus Areas
+            {t('focusAreasCard.title')}
             <FeatureInfo info={t('featureInfo.focusAreas')} />
           </CardTitle>
           <Link to="/profile" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-            Edit
+            {t('focusAreasCard.edit')}
           </Link>
         </div>
       </CardHeader>
@@ -362,10 +362,10 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Calendar className="h-3.5 w-3.5" />
-                  Weekly check ins
+                  {t('focusAreasCard.weeklyCheckIns')}
                 </span>
                 <span className="font-medium text-foreground">
-                  {weeklyStats.checkInCount}/7 days
+                  {t('focusAreasCard.daysProgress', { count: weeklyStats.checkInCount })}
                 </span>
               </div>
               <Progress value={weeklyProgress} className="h-2" />
@@ -376,19 +376,19 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
               {weeklyStats.streakDays > 0 && (
                 <span className="flex items-center gap-1 text-primary">
                   <Zap className="h-3 w-3" />
-                  {weeklyStats.streakDays}-day streak
+                  {t('focusAreasCard.streakDays', { count: weeklyStats.streakDays })}
                 </span>
               )}
               {weeklyStats.skillPracticeCount > 0 && (
                 <span className="flex items-center gap-1">
                   <Activity className="h-3 w-3" />
-                  {weeklyStats.skillPracticeCount} practices
+                  {t('focusAreasCard.practices', { count: weeklyStats.skillPracticeCount })}
                 </span>
               )}
               {weeklyStats.completedModules > 0 && (
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" />
-                  {weeklyStats.completedModules} modules
+                  {t('focusAreasCard.modules', { count: weeklyStats.completedModules })}
                 </span>
               )}
             </div>
@@ -396,7 +396,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
             {weeklyStats.checkInCount > weeklyStats.prevWeekCount && (
               <p className="text-xs text-green-600 dark:text-green-400 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" />
-                Up from last week
+                {t('focusAreasCard.upFromLastWeek')}
               </p>
             )}
           </div>
@@ -421,7 +421,14 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           <div className="p-2.5 bg-success/5 rounded-lg border border-success/20">
             <p className="text-xs text-foreground flex items-center gap-1.5">
               <TheralinkLogo size="xs" className="!h-3.5" />
-              <span><strong>{topSkill.skillName}</strong> is working well for you ({topSkill.practiceCount} practices)</span>
+              <span>
+                <Trans
+                  t={t}
+                  i18nKey="focusAreasCard.topSkillWorking"
+                  values={{ skillName: topSkill.skillName, count: topSkill.practiceCount }}
+                  components={{ 1: <strong /> }}
+                />
+              </span>
             </p>
           </div>
         )}
@@ -439,7 +446,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           >
             <span className="flex items-center gap-1.5">
               <TheralinkLogo size="xs" />
-              Personalized insights
+              {t('focusAreasCard.personalizedInsights')}
             </span>
             {showInsights ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
@@ -483,12 +490,12 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         <div className="pt-2 border-t border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-muted-foreground">Suggested focus</p>
+              <p className="text-xs text-muted-foreground">{t('focusAreasCard.suggestedFocus')}</p>
               <p className="text-sm font-medium text-foreground">{recommendedFocus}</p>
             </div>
             <Link to="/tracks">
               <Button variant="ghost" size="sm" className="h-8">
-                Explore
+                {t('focusAreasCard.explore')}
                 <ArrowRight className="h-3 w-3 ml-1" />
               </Button>
             </Link>

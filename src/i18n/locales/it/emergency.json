@@ -220,5 +220,381 @@
     "tryAnotherExercise": "Prova un Altro Esercizio",
     "feelingBetter": "Mi Sento Meglio",
     "stillStrugglingTalk": "Stai ancora lottando? Parlane"
+  },
+  "analysis.fallbackOpening": "Ti ascolto. Ci vuole coraggio per condividere quello che succede dentro di te. Affrontiamolo insieme. cosa ti sembra più opprimente in questo momento?",
+  "analysis.fallbackReply1": "Sembra davvero pesante. Quando sarai pronto/a, mi piacerebbe saperne di più.",
+  "analysis.fallbackReply2": "Quale parte di tutto questo ti sembra più difficile in questo momento?",
+  "analysis.fallbackReply3": "Grazie per averlo condiviso. Cosa ti aiuterebbe di più adesso. solo essere ascoltato/a, o qualche idea?",
+  "analysis.fallbackReply4": "Ci vuole coraggio per dirlo ad alta voce. Cosa ti pesa di più in questo momento?",
+  "situations": {
+    "panic": {
+      "label": "Attacco di panico"
+    },
+    "relationship": {
+      "label": "Ansia relazionale"
+    },
+    "work": {
+      "label": "Stress lavorativo"
+    },
+    "overthinking": {
+      "label": "Rimuginare troppo"
+    },
+    "shame": {
+      "label": "Vergogna"
+    },
+    "anger": {
+      "label": "Rabbia"
+    },
+    "loneliness": {
+      "label": "Solitudine / Isolamento"
+    },
+    "grief": {
+      "label": "Lutto / Perdita"
+    },
+    "health": {
+      "label": "Ansia per la salute"
+    },
+    "financial": {
+      "label": "Stress finanziario"
+    },
+    "suicidal": {
+      "label": "Pensieri suicidari"
+    },
+    "custom": {
+      "label": "Qualcos'altro..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Fallimento",
+    "rejection": "Rifiuto",
+    "control": "Controllo",
+    "uncertainty": "Incertezza",
+    "shame": "Vergogna",
+    "other": "Altro"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Camminare",
+      "affirmation": "L'aria fresca è un ottimo modo per resettarsi. Anche solo 2 minuti possono cambiare la prospettiva."
+    },
+    "water": {
+      "label": "Acqua",
+      "affirmation": "Bere acqua è un piccolo gesto di cura verso te stesso. Te lo meriti."
+    },
+    "pause": {
+      "label": "Pausa",
+      "affirmation": "Darsi il permesso di fermarsi richiede vera forza."
+    },
+    "message": {
+      "label": "Scrivi a Qualcuno",
+      "affirmation": "Contattare qualcuno è una delle cose più coraggiose che puoi fare."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "I prossimi 10 minuti.",
+    "whatCanYouDo": "Qual è una cosa che puoi fare proprio ora?",
+    "defaultAffirmation": "Un'ottima scelta. Puoi farcela."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocollo di Grounding",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Metti entrambe le mani sotto l'acqua fredda o tieni in mano qualcosa di freddo. Concentrati sulla temperatura sulla pelle."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Dì a te stesso: \"Sto avendo un attacco di panico. Passerà. Il mio corpo è al sicuro.\""
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "5-4-3-2-1: Nomina 5 cose che vedi, 4 che senti, 3 che puoi toccare, 2 che senti odorare, 1 che puoi assaggiare."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Bevi lentamente un bicchiere d'acqua fredda. Senti ogni sorso."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Ce l'hai fatta. Il tuo corpo si sta calmando. Fissa un momento per controllare come stai più tardi."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Verifica della Narrazione",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Metti una mano sul petto. Respira lentamente. Senti il tuo battito che si calma."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Quale storia ti sta raccontando la tua mente? Nominala: \"La storia che mi sto raccontando è...\""
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Cosa direbbe un amico di questa situazione? C'è un altro modo di leggere quello che è successo?"
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Scrivi una frase su ciò che sai davvero rispetto a ciò che stai solo supponendo."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai separato i fatti dalla paura. Questo richiede coraggio. Controlla come stai più tardi."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reset dei Confini",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Allontana le spalle dalle orecchie. Sblocca la mascella. Rilassa le mani."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Cosa esattamente ti sta sopraffacendo? Nomina solo una cosa. non tutto."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Cosa è sotto il tuo controllo in questo momento? Cosa non lo è? Lascia andare ciò che non lo è."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Scegli il passo più piccolo possibile. Solo uno. Scrivilo o dillo ad alta voce."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Non devi risolvere tutto. Un passo è abbastanza. Controlla come stai più tardi."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Supporto in Crisi",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Sei qui. Stai respirando. Metti entrambi i piedi bene appoggiati a terra e senti il pavimento."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Quello che senti è reale e conta. Non devi affrontarlo da solo."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Questo momento di dolore non è permanente. Hai già superato momenti difficili prima."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Per favore chiedi aiuto ora. chiama Samaritans (116 123), scrivi SHOUT al numero 85258, oppure chiama il 999."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Conti. Chiedere aiuto è forza, non debolezza."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Distanziamento dai Pensieri",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Chiudi gli occhi. Fai tre respiri lenti. Senti il peso del tuo corpo sulla sedia."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Nota il ciclo di pensieri. Etichettalo: \"Sto avendo il pensiero che...\" Non combatterlo."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Immagina di posare ogni pensiero su una foglia che scorre lungo un ruscello. Guardali allontanarsi."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Imposta un timer di 10 minuti. Dai a te stesso il permesso di pensarci più tardi. non ora."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai interrotto il ciclo. È potente. Controlla come stai tra un paio d'ore."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Auto-Compassione",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Abbraccia te stesso delicatamente con le braccia. Si chiama \"auto-abbraccio\". Respira."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Di chi è la voce che ti fa vergognare? È la tua, o quella di qualcun altro? Nominala."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Lo diresti a qualcuno che ami? Parla a te stesso come parleresti a loro."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Scrivi una cosa che hai fatto bene oggi. anche piccola. Riconoscitela."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "La vergogna perde potere quando le dai un nome. Hai appena fatto qualcosa di coraggioso."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Rilascio Somatico",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Tendi ogni muscolo del corpo per 5 secondi. Poi rilascia completamente. Ripeti due volte."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Cosa c'è sotto la rabbia? Dolore? Paura? Frustrazione? Nomina cosa c'è davvero."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Conta a ritroso da 10. Con ogni numero, immagina l'intensità che scende del 10%."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Muovi il corpo. camminando, stirandoti o scuotendo le mani. Libera l'energia fisicamente."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai scelto di fermarti invece di reagire. Questa è vera forza. Controlla come stai più tardi."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocollo di Connessione",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Metti una mano sul cuore. Sentine il calore. Sei qui, e conti."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Dillo: \"In questo momento mi sento solo.\" Nominarla riduce parte del suo potere."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "La solitudine è un sentimento, non un fatto. Pensa a una persona che sarebbe felice di sentirti."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Manda un messaggio semplice a qualcuno. anche solo \"Ehi, stavo pensando a te.\" La connessione inizia in piccolo."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai fatto il primo passo. Questo richiede coraggio. Controlla come stai più tardi."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Accogliere il Lutto",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Lascia che il tuo corpo sia fermo. Metti entrambe le mani in grembo. Qui non c'è fretta."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Per cosa stai facendo il lutto in questo momento? Nominalo con dolcezza. una persona, un'epoca, una versione di te stesso."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Il lutto è amore che non ha più un posto dove andare. Significa che qualcosa contava profondamente per te."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Fai una cosa gentile per te stesso in questo momento. una bevanda calda, una coperta, un momento di quiete."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai onorato ciò che senti. Per ora è abbastanza. Sii gentile con te stesso oggi."
+        }
+      ]
+    },
+    "health": {
+      "name": "Fiducia nel Corpo",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Metti i piedi ben appoggiati a terra. Senti la solidità sotto di te. Il tuo corpo è qui, adesso."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Su quale sintomo o paura si è fissata la tua mente? Nomina la preoccupazione, non la diagnosi."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "L'ansia amplifica le sensazioni. Chiediti: \"Cosa so davvero in questo momento, rispetto a cosa sto immaginando?\""
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Scrivi un fatto vero sulla tua salute in questo momento. Ancorati a ciò che è reale."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai separato la paura dal fatto. Quella chiarezza è potente. Controlla come stai più tardi."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Verifica del Controllo",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Sblocca le mani. Abbassa le spalle. Fai tre respiri lenti. Anche lo stress economico vive nel corpo."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Qual è esattamente la paura? Nomina la preoccupazione specifica. non \"tutto\", solo una cosa."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Cosa è sotto il tuo controllo oggi? Cosa non lo è? Concentrati solo su ciò che puoi influenzare ora."
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Individua il passo più piccolo. controlla un saldo, fai una chiamata, scrivi un numero."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hai affrontato la situazione invece di evitarla. Questo è un vero progresso. Un passo alla volta."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Supporto Generale",
+      "stages": [
+        {
+          "title": "Rallenta il Corpo",
+          "instruction": "Fermati. Metti entrambi i piedi a terra. Fai tre respiri profondi. dal naso, fuori dalla bocca."
+        },
+        {
+          "title": "Nomina l'Emozione",
+          "instruction": "Cosa stai sentendo in questo momento? Provaci a nominarlo con una sola parola. Non c'è una risposta sbagliata."
+        },
+        {
+          "title": "Riformulazione Cognitiva",
+          "instruction": "Questa sensazione è temporanea. Cosa diresti a un amico caro che sta passando la stessa cosa?"
+        },
+        {
+          "title": "Azione Immediata",
+          "instruction": "Scegli una piccola cosa che puoi fare ora per prenderti cura di te. muoviti, bevi acqua, esci un po'."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Ti sei fermato e hai scelto te stesso. Questo conta. Controlla come stai tra un paio d'ore."
+        }
+      ]
+    }
   }
 }

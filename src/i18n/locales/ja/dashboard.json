@@ -595,7 +595,8 @@
       "saveFailedTitle": "保存できませんでした",
       "saveFailedDesc": "もう一度お試しください。",
       "continueFailedTitle": "続行できませんでした",
-      "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。"
+      "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。",
+      "savedToHistory": "履歴に保存しました"
     },
     "step1": {
       "placeholder": "好きなだけ、少なくても多くても書いてください。"
@@ -650,7 +651,8 @@
         "まあまあ",
         "良い",
         "とても良い"
-      ]
+      ],
+      "needOverall": "続けるには、今の調子を選んでください。"
     },
     "adaptiveFollowUp": {
       "thinking": "一緒に考えています…",
@@ -716,7 +718,23 @@
       "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
       "doneForTodayButton": "今日は終わり",
       "durationMin": "{{minutes}}分",
-      "exitWithoutActionButton": "今はスキップ"
+      "exitWithoutActionButton": "今はスキップ",
+      "whatIHeard": "私が聞いたこと",
+      "chosenForWhatYouShared": "あなたが共有してくれた内容に基づいて選択",
+      "forConcern": "{{concern}}のために",
+      "whyThisFits": "これが合う理由：{{concern}}に関する部分をサポートします。",
+      "talkWithTherapist": "セラピストと話す",
+      "when": {
+        "rightNow": "今すぐ",
+        "today": "今日",
+        "tonight": "今夜",
+        "whenReady": "準備ができたときに"
+      },
+      "differentThemeFallback": "試してみる別のこと",
+      "whatNext": "次に何をしたいですか？",
+      "continueWithFocus": "このフォーカスを続ける",
+      "getOtherRecommendation": "別のおすすめを見る",
+      "comeBackTomorrow": "明日また来る"
     },
     "noticedLabels": {
       "overall": "全体的に",
@@ -782,6 +800,92 @@
       "chooseOne": "1つ選んでください",
       "noneOfThese": "どれも当てはまりません",
       "twoQuickOnesLeft": "あと2つだけ簡単な質問があります。そのあと、今役立ちそうなことをご提案します。"
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "あなたのための時間",
+        "settleBody": "まず体を落ち着かせる",
+        "stepOutOfLoop": "ループから抜け出す",
+        "letHeatMove": "熱を発散させる",
+        "holdingWeight": "重さをそっと抱える",
+        "comeBackHere": "今ここに戻る",
+        "softerPace": "今日は少しゆるやかなペースで",
+        "restoringCapacity": "余力を取り戻す",
+        "holdingOnToWorking": "うまくいっていることを大切にする"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "2分間のゆっくりした呼吸",
+          "detail": "体が緊張を抱えています。短いリセットで次の1時間が楽になります。",
+          "cta": "呼吸を始める"
+        },
+        "spiral_tool": {
+          "title": "スパイラルから抜け出す",
+          "detail": "ループに名前をつけて、それを断ち切る小さな行動を取りましょう。",
+          "cta": "ツールを開く"
+        },
+        "cold_reset": {
+          "title": "冷たいリセット",
+          "detail": "30秒の冷水が、行動する前に高ぶりを鎮めてくれます。",
+          "cta": "冷たいリセットを試す"
+        },
+        "grief_moment": {
+          "title": "悲しみの時間",
+          "detail": "あなたが抱えているもののための静かな儀式。何かを直す必要はありません。",
+          "cta": "悲しみの時間を開く"
+        },
+        "far_away": {
+          "title": "今ここに戻る",
+          "detail": "短いグラウンディングの手順で、今この部屋に戻ってきましょう。",
+          "cta": "グラウンディングを開く"
+        },
+        "ground_now": {
+          "title": "グラウンディングの時間",
+          "detail": "ゆっくりした呼吸を3回と、重さを和らげる優しい感覚のアンカー。",
+          "detailPrefersCalm": "落ち着けるものが助けになると言っていましたね — ゆっくりした呼吸から始めるのがよいでしょう。",
+          "detailNotManageable": "これは対処が難しかったですね — 短いグラウンディングの時間から始めましょう。",
+          "cta": "1分間グラウンディングする"
+        },
+        "journal_heavy": {
+          "title": "一番重いことを書き出す",
+          "detail": "言葉にしてみましょう。数行でも重さを少し軽くできます。",
+          "titlePrefersThinking": "紙の上で考えてみる",
+          "detailPrefersThinking": "考えを整理する手伝いが欲しいと言っていましたね — 書き出すことで整理できます。",
+          "cta": "ジャーナルを開く"
+        },
+        "evening_ritual": {
+          "title": "短い夜の儀式",
+          "detail": "一日を優しく締めくくり、明日が着地できる場所を作りましょう。",
+          "titlePrefersRest": "自分を休ませることを許す",
+          "detailPrefersRest": "休むことも何かをすることのひとつです — 一日の優しい締めくくりに。",
+          "cta": "夜の儀式を開く"
+        },
+        "capture_win": {
+          "title": "うまくいったことを記録する",
+          "detail": "今日助けになったことをメモして、大変な日に振り返れるようにしましょう。",
+          "cta": "短いメモを書く"
+        },
+        "talk_to_thera": {
+          "title": "Theraと話してみる",
+          "detail": "あなたが今共有してくれたことはすべて把握しています。ここから続けていきましょう。",
+          "cta": "Theraを開く"
+        },
+        "ground_fallback": {
+          "title": "落ち着くための1分間",
+          "detail": "短いグラウンディングの時間から始めるのがよいでしょう。",
+          "cta": "1分間グラウンディングする"
+        },
+        "journal_fallback": {
+          "title": "短いジャーナルメモ",
+          "detail": "心にあることを言葉にしてみましょう。",
+          "cta": "ジャーナルを開く"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "少々お待ちください…",
+      "placeholder": "話したいだけ話してください…",
+      "finish": "今はこれで十分です"
     }
   },
   "progress": {
@@ -1472,7 +1576,8 @@
     "savedFromTool": "Theralinkのツールから保存されました",
     "momentYouChose": "あなたが残すことを選んだ瞬間",
     "reflectionDefaultTitle": "振り返り",
-    "nothingWrittenReflection": "この振り返りには何も書かれていません。"
+    "nothingWrittenReflection": "この振り返りには何も書かれていません。",
+    "conversationAriaLabel": "チェックインの会話"
   },
   "reflectionsPage": {
     "writeReflection": "振り返りを書く",
@@ -1553,7 +1658,113 @@
     "nothingNewTitle": "今回、新しくお伝えできることはありません",
     "nothingNewDescription": "今回は特に目立った変化はありませんでした。それも良い結果です。私たちは、何かをでっち上げるより、何も言わないことを選びます。",
     "earlyDays": "まだ始まったばかりです — これはパターンというより、単純な描写です。パターンは7回ほどのチェックインのあとから見え始めます。",
-    "seeChanges": "時間とともにどう変化しているかを見る"
+    "seeChanges": "時間とともにどう変化しているかを見る",
+    "confidence": {
+      "early": "初期パターン",
+      "emerging": "新たに現れつつあるパターン",
+      "consistent": "安定したパターン",
+      "description": "説明"
+    },
+    "weekdays": {
+      "0": "日曜日",
+      "1": "月曜日",
+      "2": "火曜日",
+      "3": "水曜日",
+      "4": "木曜日",
+      "5": "金曜日",
+      "6": "土曜日"
+    },
+    "groups": {
+      "baseline": {
+        "label": "あなたの基準値",
+        "blurb": "普段あなたがどのあたりにいるか。"
+      },
+      "change": {
+        "label": "変化したこと",
+        "blurb": "気づく価値のある大きさの変化。"
+      },
+      "pattern": {
+        "label": "パターン",
+        "blurb": "一緒に現れやすいもの。"
+      },
+      "context": {
+        "label": "よく見られること",
+        "blurb": "あなたのチェックインに通底するテーマ。"
+      },
+      "helps": {
+        "label": "役立つこと",
+        "blurb": "後であなたが教えてくれたことから学んだもの。"
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "あなたのいつもの気分",
+        "body": "これまでのチェックインを見ると、あなたの気分は10段階中{{value}}前後で推移する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件の気分評価の平均。"
+      },
+      "baselineStress": {
+        "title": "あなたのいつものストレス",
+        "body": "あなたのストレスは10段階中{{value}}前後で推移する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件のストレス評価の平均。"
+      },
+      "baselineSleep": {
+        "title": "あなたのいつもの睡眠",
+        "body": "あなたは睡眠を5段階中{{value}}前後で評価する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件の睡眠に関する回答の平均。"
+      },
+      "change": {
+        "evidence": "直近の{{recentCount}}件のチェックインを、その前の{{earlierCount}}件と比較しています。",
+        "mood": {
+          "title": "気分に変化がありました",
+          "better": "最近のあなたの気分は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたの気分は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "stress": {
+          "title": "ストレスに変化がありました",
+          "better": "最近のあなたのストレスは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたのストレスは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "sleep": {
+          "title": "睡眠に変化がありました",
+          "better": "最近のあなたの睡眠は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたの睡眠は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "energy": {
+          "title": "エネルギーに変化がありました",
+          "better": "最近のあなたのエネルギーは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたのエネルギーは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}は重く感じられる傾向があります",
+        "weekdayBody": "{{day}}はあなたのストレスが（約{{value}}）通常の日（約{{base}}）より高くなる傾向があります。",
+        "weekdayEvidence": "全体平均と比較した、{{day}}の{{count}}件のチェックインに基づいています。",
+        "sleepMoodTitle": "良い睡眠は良い一日とともに現れます",
+        "sleepMoodBody": "睡眠を高く評価した日は、気分も高くなる傾向があります。",
+        "sleepMoodEvidence": "睡眠と気分の両方を記録した{{count}}件のチェックインに基づいています。",
+        "stressEnergyTitle": "高いストレスは低いエネルギーとともに現れます",
+        "stressEnergyBody": "ストレスが高いとき、その日のエネルギーは低くなる傾向があります。",
+        "stressEnergyEvidence": "ストレスとエネルギーの両方を記録した{{count}}件のチェックインに基づいています。"
+      },
+      "context": {
+        "feelingsTitle": "最もよく現れるもの",
+        "feelingsBodySingle": "あなたのチェックインで最もよく現れるのはこれです：{{list}}。",
+        "feelingsBodyMultiple": "あなたのチェックインで最もよく現れるのはこれらです：{{list}}。",
+        "feelingsEvidenceItem": "{{total}}件中{{count}}件のチェックインで「{{tag}}」",
+        "askTitle": "あなたが最もよく求めていること",
+        "askBody": "チェックインの際、あなたが最も頻繁に「役立つ」と言っているのは：{{answer}}です。",
+        "askEvidence": "あなたのチェックインの{{count}}件でこれを選びました。"
+      },
+      "helps": {
+        "feedbackTitle": "提案されたステップの効果",
+        "feedbackBodyPositive": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立ったと答えています。",
+        "feedbackBodyMixed": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立っています — 違うステップを試す価値がありそうです。",
+        "feedbackEvidence": "チェックイン後の「今はどう感じていますか？」への回答に基づいています。",
+        "categoryTitle": "実際にやり遂げているステップの種類",
+        "categoryBody": "あなたは主に{{category}}のステップをやり遂げる傾向があります。",
+        "categoryEvidence": "毎日のフォーカスで{{total}}個中{{done}}個の{{category}}ステップを完了しました。"
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "あなたのセラピスト",
@@ -1674,7 +1885,25 @@
     "continueWithLabel": "続ける：{{label}}",
     "continueJourney": "続きに進む",
     "hideSteps": "ステップを隠す",
-    "showSteps": "ステップを表示"
+    "showSteps": "ステップを表示",
+    "checklist": {
+      "focusToday": {
+        "label": "今日のフォーカスを設定する",
+        "description": "あなたが話してくれた気がかりを解消するための実践的なステップです。上から順に進めてください。"
+      },
+      "tone": {
+        "label": "Theraの話し方を設定する",
+        "description": "自分に合ったトーンを選んでください — 優しい、率直、またはその中間。"
+      },
+      "checkIn": {
+        "label": "最初のチェックインをする",
+        "description": "今日の調子について1分。ここからあなたの記録と進捗が始まります。"
+      },
+      "everyday": {
+        "label": "日常サポートを見てみる",
+        "description": "チェックインとチェックインの間の時間のための短いガイド付きコンテンツ。"
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {
@@ -1808,7 +2037,49 @@
     "talkToThera": "Theraと話す",
     "talkToTheraCopy": "これについて話してみますか？",
     "thanksToastTitle": "ありがとうございます — 記録しました。",
-    "thanksToastDescription": "これは今日の状況に反映されます。"
+    "thanksToastDescription": "これは今日の状況に反映されます。",
+    "templates": {
+      "mood_now": {
+        "text": "今の気分はどうですか？",
+        "low": "落ち込み気味",
+        "high": "明るい"
+      },
+      "stress_now": {
+        "text": "今、ストレスはどのくらい強く感じますか？",
+        "low": "穏やか",
+        "high": "圧倒される"
+      },
+      "energy_now": {
+        "text": "今この瞬間のエネルギーはどうですか？",
+        "low": "枯渇",
+        "high": "満ちている"
+      },
+      "sleep_last": {
+        "text": "昨夜の睡眠はどれくらい回復につながりましたか？",
+        "low": "浅い",
+        "high": "深い"
+      },
+      "connection_today": {
+        "text": "今日は人とのつながりをどれくらい感じますか？",
+        "low": "孤立",
+        "high": "つながっている"
+      },
+      "focus_now": {
+        "text": "今の集中度はどうですか？",
+        "low": "散漫",
+        "high": "明晰"
+      },
+      "breath_now": {
+        "text": "今の呼吸はどう感じますか？",
+        "low": "浅い",
+        "high": "楽"
+      },
+      "self_kindness": {
+        "text": "今この瞬間、自分にどれくらい優しくできていますか？",
+        "low": "厳しい",
+        "high": "優しい"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralinkからの気づき",
@@ -2018,7 +2289,8 @@
       "patterns": "同じことが2回以上現れると、繰り返しのテーマとして表示されます。",
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
     },
-    "doItNow": "今すぐ行う"
+    "doItNow": "今すぐ行う",
+    "timeRangeAriaLabel": "期間"
   },
   "historyPage": {
     "eyebrow": "履歴",
@@ -2258,18 +2530,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "あなたの保存済みの取り組み | TheraLink",
-      "description": "始めたことをいつでも再開できます：ツール、トラック、ジャーナルの下書きなど、すべて1か所に。"
+    "categoryPrefix": "セラピーツール",
+    "categories": {
+      "patterns": "パターン",
+      "behaviourChange": "行動の変化",
+      "emotions": "感情",
+      "thinking": "思考",
+      "safetyPlanning": "安全計画",
+      "transitions": "転機",
+      "relationships": "人間関係",
+      "social": "社会性",
+      "focus": "集中",
+      "burnout": "バーンアウト"
     },
-    "backToDashboard": "ダッシュボードに戻る",
-    "heading": "あなたの保存済みの取り組み",
-    "subtitle": "始めて、また戻ってこられるものです。完了した項目はこのリストから外れます。",
-    "loading": "読み込んでいます…",
-    "emptyState": "今、待っているものはありません。始めて完了していないものがあれば、ここに表示されます。",
-    "done": "完了",
-    "removeAriaLabel": "保存済みの取り組みから{{label}}を削除",
-    "removeTitle": "保存済みの取り組みから削除"
+    "sections": {
+      "moments": "モーメント",
+      "home": "ホーム",
+      "toolkit": "あなたのツールキット"
+    },
+    "items": {
+      "momentGround": "グラウンディング・エクササイズ",
+      "momentOverwhelmed": "圧倒された時のリセット",
+      "momentSpiralling": "思考の渦のリセット",
+      "momentGrief": "悲嘆の時間",
+      "momentFaraway": "疎外感",
+      "safePlace": "安全な場所",
+      "selfSoothing": "セルフケアキット",
+      "beliefExamination": "信念の検討",
+      "focusPath": "今日のフォーカス",
+      "savedRecommendation": "保存したおすすめ",
+      "exercise": "エクササイズ"
+    },
+    "preview": {
+      "moodBetter": "その後少し良く感じた",
+      "moodSame": "その後もほぼ同じに感じた",
+      "moodWorse": "その後もまだ重く感じた",
+      "chosenFor": "{{need}}のために選択",
+      "savedToTryLater": "後で試すために保存済み",
+      "completedGrounding": "グラウンディングを完了しました",
+      "activityLogged": "アクティビティを記録しました",
+      "noGoalsYet": "まだ目標がありません",
+      "goalCountOne": "{{count}}件の目標",
+      "goalCountOther": "{{count}}件の目標",
+      "savedEntry": "保存された記録"
+    },
+    "continueModule": "続ける：{{module}}",
+    "continueWhereLeftOff": "前回の続きから",
+    "fromSection": "{{section}}より",
+    "fromTracks": "トラックより",
+    "fromJournal": "ジャーナルより",
+    "journalDraft": "ジャーナルの下書き",
+    "trackFallback": "トラック"
   },
   "timeline": {
     "kindLabels": {
@@ -2323,5 +2634,449 @@
     "dismissAria": "提案を閉じる",
     "themePrompt": "最近、{{theme}}のことをよく考えているようですね。その奥にあるものは何でしょうか？",
     "factPrompt": "今日、{{subject}}について心に浮かんでいることは何ですか？"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "気分",
+      "stress": "ストレス",
+      "sleep": "睡眠",
+      "energy": "エネルギー"
+    },
+    "period": {
+      "7d": "前の週",
+      "30d": "前の月",
+      "90d": "前の3か月",
+      "1y": "前の年"
+    },
+    "summary": {
+      "savedEntry": "ここには{{count}}件の記録があります。チェックインを続けることで、より明確な全体像が見えてきます。",
+      "savedEntries": "ここには{{count}}件の記録があります。チェックインを続けることで、より明確な全体像が見えてきます。",
+      "nothingSaved": "この期間にはまだ何も保存されていません。",
+      "moodUnknown": "この期間に{{count}}件の記録を保存しました。",
+      "openerSteady": "この期間はおおむね安定していました",
+      "openerMixed": "軽い日と辛い日が入り混じっていました",
+      "openerHeavy": "この期間はより辛い時期でした",
+      "closerNone": "。",
+      "closerEasing": "。以前と比べて少し楽になっています。",
+      "closerHeavier": "。以前より辛く感じています。",
+      "closerSimilar": "。全体としては以前と大きく変わりません。"
+    },
+    "change": {
+      "phraseFlat": "とほぼ変わりません",
+      "phraseEasing": "と比べて楽になってきています",
+      "phraseHarder": "と比べて辛くなっています",
+      "sentence": "{{measure}}は{{period}}{{phrase}}。",
+      "topicGone": "{{topic}}は以前{{count}}回言及されていましたが、この期間に保存した内容には出てきていません — 落ち着いてきているか注目する価値があります。",
+      "topicLess": "{{topic}}は以前より出てくる回数が減っています — この期間の前は{{prevCount}}回、今は{{curCount}}回です。",
+      "topicMore": "{{topic}}は以前より出てくる回数が増えています — この期間で{{count}}回、注目する価値があります。"
+    },
+    "pattern": {
+      "band": {
+        "mornings": "朝",
+        "afternoons": "午後",
+        "evenings": "夜",
+        "lateAtNight": "深夜"
+      },
+      "whyEarly": "これまでに{{count}}回言及されています。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyPlural": "これまでに{{count}}回言及されています。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyWhen": "これまでに{{count}}回言及されています（{{when}}）。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyWhenPlural": "これまでに{{count}}回言及されています（{{when}}）。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyNoticeHardDay": "この期間の{{total}}件の記録のうち{{count}}件で言及されており、そのうち{{hardDay}}件は辛い日ともマークされています。多くの場合、その日が辛くなる前兆です。",
+      "whyNoticeStress": "{{count}}回言及されており、多くはストレスが最も高いときに重なっています。",
+      "whyNoticeStressPlural": "{{count}}回言及されており、多くはストレスが最も高いときに重なっています。",
+      "whySteady": "この期間に{{count}}回言及されています。",
+      "whySteadyPlural": "この期間に{{count}}回言及されています。",
+      "whySteadyWhen": "この期間に{{count}}回言及されており、主に{{when}}です。",
+      "whySteadyWhenPlural": "この期間に{{count}}回言及されており、主に{{when}}です。"
+    },
+    "help": {
+      "defaultActionLabel": "あるアクション",
+      "helpedBefore": "直近{{total}}回試したうち{{helpful}}回役に立ちました。",
+      "worthTrying": "{{label}}は少なくとも一度は役に立ちました。",
+      "notEnoughEvidence": "{{label}}を試しましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。"
+    },
+    "action": {
+      "markedHelpful": "役に立ったとマーク済み",
+      "notDifferent": "特に変化を感じなかった",
+      "completed": "完了"
+    },
+    "historyKind": {
+      "checkIn": "チェックイン",
+      "journal": "ジャーナル",
+      "reflection": "振り返り",
+      "eveningRitual": "夜のルーティン"
+    }
+  },
+  "notices": {
+    "themeWeighing": "最近、{{tag}}についてよく触れていますね。",
+    "weekHeavier": "今週は先週より重く感じられました。",
+    "nightShift": "最近、夜遅くにチェックインすることが増えています。",
+    "calmerAfterJournaling": "書き込みをした日は、より落ち着いた気分になる傾向があります。",
+    "consistencyUptick": "今週はこれまでよりずっと安定してチェックインできています。",
+    "lighterLanguage": "最近、物事の表現の仕方が軽くなってきています。",
+    "themeFading": "{{tag}}に触れることが以前より減っています。",
+    "memoryPerson": "{{subject}}が最近何度か話題に上がっています。",
+    "memoryPlace": "{{subject}}が最近何度か話題に上がっています。",
+    "memoryOther": "{{subject}}が最近何度か話題に上がっています。",
+    "tagPhrases": {
+      "beHeard": "話を聞いてもらうこと",
+      "beSeen": "見てもらうこと",
+      "letGo": "手放すこと",
+      "slowDown": "ペースを落とすこと",
+      "reachOut": "助けを求めること"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "今週グラウンディングセッションが頻繁にあった",
+      "twoGroundingSessions": "今週2回のグラウンディングセッションがあった",
+      "moodTrendingLower": "気分が低下傾向にある",
+      "stressTrendingUp": "ストレスが上昇傾向にある",
+      "sleepLighter": "睡眠が浅くなっている",
+      "lastCheckInTender": "前回のチェックインは繊細な状態だった",
+      "stressHighLastCheckIn": "前回のチェックインでストレスが高かった",
+      "harderWindow": "これはあなたにとって通常つらい時間帯です"
+    },
+    "suggestion": {
+      "elevatedTitle": "Theraがパターンに気づきました",
+      "elevatedBody": "{{reasons}}。今ここで少しリセットすると、その日の残りが穏やかになりやすいです。",
+      "watchTitle": "そっと様子を伺っています",
+      "watchBodyWithReason": "Theraは{{reason}}に気づきました。プレッシャーはありません、ただそばにいます。",
+      "watchBodyDefault": "少し落ち着きたいときは、Theraがここにいます。",
+      "ctaBreathing": "2分間の呼吸",
+      "ctaCalm": "落ち着きの時間を開く",
+      "ctaWrite": "一行書く",
+      "ctaCheckIn": "クイックチェックイン"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "今日のインスピレーション",
+    "quotes": {
+      "anxiety": [
+        "不安とは自由のめまいである。",
+        "自分の考えをコントロールする必要はありません。ただ、考えに自分をコントロールさせるのをやめればいいのです。",
+        "行動ほど早く不安を和らげるものはありません。",
+        "心配はロッキングチェアのようなもの。何かをしている気にはなるが、どこにもたどり着かない。",
+        "ストレスに対する最大の武器は、ある考えを別の考えより選ぶ力です。",
+        "あなたは不安そのものではありません。あなたは不安に気づいている意識そのものです。",
+        "深呼吸して。今日がつらいだけで、人生がつらいわけじゃない。",
+        "この感情は過ぎ去ります。恐れは本物でも、危険は本物とは限りません。"
+      ],
+      "low_mood": [
+        "どんなに暗い夜でも必ず終わり、太陽は昇ります。",
+        "星は暗闇がなければ輝けません。",
+        "出口はただ一つ、通り抜けることです。",
+        "あなたは傑作であると同時に、制作途中の作品でもあっていいのです。",
+        "頭がどう言おうと、希望はあります。",
+        "時には、続けることこそが最も勇気のいる行動です。",
+        "癒しは直線的ではありません。小さな一歩一歩が大切です。",
+        "あなたは最悪の日々を100%乗り越えてきました。思っているよりうまくやっています。"
+      ],
+      "burnout": [
+        "休むことは怠けることではありません……時には前に進むために必要なことです。",
+        "空のカップから注ぐことはできません。まず自分自身を大切にしてください。",
+        "ほとんどのものは数分間電源を抜けばまた動き出します。あなたも同じです。",
+        "休憩を取っても大丈夫。あなたは機械ではありません。",
+        "セルフケアは自分勝手なことではありません。空の器からは何も注げません。",
+        "燃え尽きは、あなたが惰性で日々をこなしていることを自然が教えてくれているサインです。",
+        "リラックスする時間は、その時間がないと感じる時にこそ必要です。",
+        "あなたの価値は生産性で測られるものではありません。"
+      ],
+      "relationships": [
+        "あなたが学ぶ最も大切なことは、愛し、そして愛されることです。",
+        "私たちが最も生き生きしているのは、恋をしているときです。",
+        "あなたの人生の質は、あなたの人間関係の質です。",
+        "つながりこそ私たちがここにいる理由であり、人生に目的と意味を与えてくれます。",
+        "人はいつもアドバイスを必要としているわけではありません。時にはただ握ってくれる手が必要なだけです。",
+        "健全な境界線は壁ではなく、扉です。",
+        "最良の人間関係とは、自分らしくいられる関係です。",
+        "すべての嵐があなたの人生を乱すために来るわけではなく、道を切り開くために来るものもあります。"
+      ],
+      "self_worth": [
+        "あなたはありのままで十分です。",
+        "私たちの内側にあるものに比べれば、過去や未来にあるものは些細なことです。",
+        "あなたは宇宙の誰にも劣らず、自分自身の愛と思いやりを受ける資格があります。",
+        "あなたを別の何かに変えようとし続ける世界で自分自身でいることは、最大の功績です。",
+        "あなたは海の中の一滴ではなく、一滴の中にある海そのものです。",
+        "自分の物語を受け入れ、そのプロセスの中で自分を愛することは、私たちが成し遂げる最も勇気ある行為です。",
+        "あなたの価値は、誰かがそれに気づけないからといって下がるものではありません。",
+        "愛され、居場所を持つために完璧である必要はありません。"
+      ],
+      "clarity": [
+        "心がすべてです。あなたが考えることが、あなたになります。",
+        "明晰さは思考からではなく、関わりから生まれます。",
+        "困難の真っただ中にこそ機会があります。",
+        "明確であればあるほど、より早くたどり着けます。",
+        "時には、はっきり見るために手放す必要があります。",
+        "理解することは受容への第一歩です。",
+        "起きていることをコントロールできないなら、自分の反応の仕方をコントロールしましょう。",
+        "心が忙しいとき、求めている答えは決してやってきません。"
+      ],
+      "general": [
+        "毎日が新しい始まりです。深呼吸して、また始めましょう。",
+        "自分に優しくしてください。あなたは最善を尽くしています。",
+        "完璧ではなく、前進を。",
+        "毎日の小さな一歩が、大きな変化につながります。",
+        "あなたは自分が思うよりも勇敢で、見た目よりも強く、思っているよりも賢いのです。",
+        "千里の道も一歩から。",
+        "止まらない限り、どれだけゆっくり進んでも構いません。",
+        "今の状況は、あなたがどこまで行けるかを決めるものではなく、どこから始めるかを決めるだけです。"
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "あなたが抱えているもの",
+    "back": "戻る",
+    "loading": "読み込み中…",
+    "continue": "続ける",
+    "toasts": {
+      "buildFailedTitle": "パスを作成できませんでした",
+      "buildFailedDescription": "一般的なものをお見せします。",
+      "gladShiftedTitle": "何かが変わってよかったです。",
+      "gladShiftedDescription": "必要なときはいつでもここにあります。",
+      "savedTitle": "ダッシュボードに保存しました",
+      "savedDescription": "戻ってきたときにパスはそこにあります。"
+    },
+    "fallbackPlan": {
+      "acknowledgement": "それを言葉にしてくれてありがとう。",
+      "insight": "抱えているものに名前をつけることが、それを軽くする最初の一歩です。",
+      "resetTitle": "5-4-3-2-1 グラウンディング",
+      "resetWhy": "身体から始める短いリセット。",
+      "journalPrompt": "今、一番大きく感じているのは何ですか？それは何を伝えようとしていますか？",
+      "gentleNextStep": "明日戻ってきて、これがどう変化したか一文で教えてください。"
+    },
+    "emptyState": {
+      "message": "まだ何も選択されていません。まずTheralinkに何を抱えているか伝えてください。",
+      "openFocusAreas": "フォーカスエリアを開く"
+    },
+    "theraSeedMessage": "「{{label}}」を一番大きく感じるものとして挙げました。これについて話したいです。",
+    "acknowledge": {
+      "messages": [
+        "それを言葉にしてくれてありがとう。",
+        "名前をつけるのは簡単なことではありませんでした。",
+        "名前をつけることが最初の一歩です。"
+      ],
+      "oneMoment": "少々お待ちください…"
+    },
+    "stepLoudest": {
+      "heading": "今、どれが一番大きく感じますか？",
+      "subheading": "今日、あなたの体の中で一番生々しいものを選んでください。",
+      "skip": "このステップをスキップ"
+    },
+    "stepIntensityNeed": {
+      "heading": "どのくらい重く感じますか？",
+      "subheading": "正解はありません。これが次の内容を決めます。",
+      "justNoticing": "気づき始めたところ",
+      "cantCarryIt": "もう抱えきれない",
+      "whatWouldHelp": "今、一番助けになるものは何ですか？",
+      "buildMyPath": "自分のパスを作る",
+      "needs": {
+        "calmBody": {
+          "label": "体を落ち着かせる",
+          "sub": "まず強さを下げる。"
+        },
+        "makeSense": {
+          "label": "理解する",
+          "sub": "何が起きているのか理解する手助けをしてください。"
+        },
+        "beHeard": {
+          "label": "ただ聞いてもらいたい",
+          "sub": "頭の中から出す必要があります。"
+        }
+      }
+    },
+    "stepPath": {
+      "building": "あなたが挙げたことのために何かを作成しています…",
+      "resetEyebrow": "2分間のリセット",
+      "journalEyebrow": "ジャーナルの問いかけ",
+      "circleEyebrow": "これに合った場所",
+      "circleTitle": "このテーマで集まるピアサークルがあります",
+      "circleBody": "似たようなことを経験している実際の人たち。話す必要はありません。",
+      "findACircle": "サークルを探す",
+      "theraEyebrow": "話してみる",
+      "theraTitle": "Theraとこれについて話す",
+      "theraBody": "これを会話に持ち込みましょう。あなたが挙げた内容があらかじめ入力されています。",
+      "openThera": "Theraを開く",
+      "start": "始める",
+      "write": "書く",
+      "unsafeNotice": "今が危険な状態であれば、ここをタップして危機対応サポートを受けてください。",
+      "heading": "これからの数分間のあなたのパス",
+      "youChose": "あなたは「{{label}}」を選びました。一歩ずつ進みます — 必要なときはいつでも一時停止してください。",
+      "insight": "気づき",
+      "attemptCount": "試行 {{count}}/3",
+      "triedSoFar": "これまでに{{count}}つのことを試しました。",
+      "saveForLater": "後で見るためにパスを保存"
+    },
+    "escalation": {
+      "heavy": "いくつか試しましたが、まだ重いままです。それは私が支えられる以上のものです。",
+      "reachOut": "私にはできない形であなたに寄り添える誰かに連絡してください。",
+      "talkToTherapist": "セラピストに相談する",
+      "findSupport": "サポートを探す",
+      "getCrisisHelp": "今すぐ緊急サポートを受ける"
+    },
+    "feelCheck": {
+      "heading": "今、どんな気分ですか？",
+      "subheading": "正解はありません。必要であれば続けます。",
+      "better": "良くなった",
+      "same": "変わらない",
+      "worse": "悪化した"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "データを同期しました",
+    "dataSyncedDescription": "{{count}}件のチェックインを同期しました。"
+  },
+  "focusAreasCard": {
+    "title": "あなたのフォーカスエリア",
+    "edit": "編集",
+    "emptyMessage": "まだ何に取り組んでいるかがわかりません。目標を設定すると、あなたに合った提案が受けられます。",
+    "setGoals": "目標を設定する",
+    "weeklyCheckIns": "週間チェックイン",
+    "daysProgress": "{{count}}/7日",
+    "streakDays": "{{count}}日連続",
+    "practices": "{{count}}回の実践",
+    "modules": "{{count}}件のモジュール",
+    "upFromLastWeek": "先週より向上",
+    "trendImproving": "気分が改善中",
+    "trendDeclining": "要注意",
+    "trendStable": "気分は安定",
+    "topSkillWorking": "<1>{{skillName}}</1>があなたに合っているようです（{{count}}回実践）",
+    "personalizedInsights": "パーソナライズされたインサイト",
+    "suggestedFocus": "おすすめのフォーカス",
+    "explore": "見てみる",
+    "insights": {
+      "streakObservation": "{{count}}日連続でチェックインしています！勢いがついてきましたね。",
+      "streakSuggestion": "継続はあなたの強みです。この調子で自分のために続けていきましょう。",
+      "skillWorksWell": "{{skillName}}はあなたに合っているようです。",
+      "moreCheckInsObservation": "今週は{{count}}回チェックインしました。先週より増えています！",
+      "engagementSuggestion": "取り組みが増えてきています。日課にスキルの実践を1つ加えてみましょう。",
+      "practiceMoreSuggestion": "{{skillName}}をもう少し実践してみることを検討してください。",
+      "moodImprovingObservation": "最近、気分が上向いてきています。",
+      "keepJournalingSuggestion": "うまくいっていることを続けましょう。効果を感じたことをジャーナルに書いてみるのもおすすめです。",
+      "mightBeContributing": "{{skillName}}がこれに役立っているかもしれません。",
+      "moodDippedObservation": "最近気分が落ち込んでいます。今は特にセルフケアを大切にする時です。",
+      "tryRegulationSuggestion": "簡単な調整エクササイズを試すか、サポートに連絡してみましょう。",
+      "hasHelpedBefore": "{{skillName}}は以前あなたの助けになりました。",
+      "practicedSkillsObservation": "今週は{{count}}回スキルを実践しました。",
+      "commitmentSuggestion": "素晴らしい取り組みです！繰り返すことでスキルはより強くなります。",
+      "mostImprovement": "{{skillName}}に最も大きな改善が見られます。",
+      "focusedOnObservation": "あなたは{{goal}}に取り組んでいます。",
+      "smallActionsSuggestion": "毎日の小さな行動が積み重なります。今日できることは何でしょうか？",
+      "buildingAwarenessObservation": "定期的なチェックインを通じて気づきを育てています。",
+      "setGoalSuggestion": "実践により明確な方向性を持たせるために、目標を設定しましょう。"
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "{{day}}日目",
+    "intensityLow": "低",
+    "intensityMedium": "中",
+    "intensityHigh": "高",
+    "day1": {
+      "instructions": "今、本当にストレスを感じていることを最大3つ挙げてください。それぞれに強度のタグをつけましょう。",
+      "placeholder": "何がストレスになっていますか？",
+      "add": "追加"
+    },
+    "day2": {
+      "instructions": "4-7-8呼吸法を実践しましょう：4秒吸って、7秒止めて、8秒かけて吐きます。これを4サイクル行います。",
+      "startBreathing": "呼吸を始める",
+      "continue": "続ける",
+      "completedCycles": "✓ 素晴らしい、4サイクルすべて完了しました！"
+    },
+    "day3": {
+      "instructions": "繰り返し浮かんでくるネガティブな考えは何ですか？何度も繰り返される自動的な考えを書いてください。",
+      "placeholder": "例：「自分はダメだ」「何をやってもうまくいかない」",
+      "followUp": "明日またこの考えに取り組みます。"
+    },
+    "day4": {
+      "instructions": "昨日見つけたネガティブな考えをもとに、バランスの取れた代わりの考えを作りましょう。",
+      "originalThoughtLabel": "元の考え",
+      "originalThoughtPlaceholder": "その自動的なネガティブな考え...",
+      "balancedAlternativeLabel": "バランスの取れた代替案",
+      "balancedAlternativePlaceholder": "より現実的でバランスの取れた見方..."
+    },
+    "day5": {
+      "instructions": "自分のトリガーを特定しましょう。どんな状況、人、出来事があなたのストレス反応を引き起こしますか？",
+      "placeholder": "トリガーを追加...",
+      "add": "追加"
+    },
+    "day6": {
+      "instructions": "自分の中の批判的な声が何を言っているか書き出し、それを思いやりを持って書き直してみましょう。",
+      "innerCriticLabel": "内なる批判者はこう言う...",
+      "innerCriticPlaceholder": "例：「あなたはいつも台無しにする」",
+      "compassionateRewriteLabel": "思いやりのある書き直し",
+      "compassionateRewritePlaceholder": "例：「あなたは困難な状況の中で精一杯やっている」"
+    },
+    "day7": {
+      "instructions": "1週間やり遂げましたね！何が変わったか振り返ってみましょう。",
+      "questions": [
+        "今週、何に驚きましたか？",
+        "どのエクササイズが一番役に立ちましたか？",
+        "これからも続けたいことは何ですか？"
+      ]
+    },
+    "finalReflectionLabel": "最後の振り返り",
+    "optionalThoughtsLabel": "何か思うことはありますか？（任意）",
+    "reflectionPlaceholder": "覚えておきたいことを何でも書いてください...",
+    "saving": "保存しています...",
+    "completeSprint": "スプリントを完了する 🎉",
+    "completeDay": "この日を完了する",
+    "thoughtPrefix": "考え：{{thought}}",
+    "reframedPrefix": "元の考え：{{original}} → 書き直した考え：{{reframed}}",
+    "triggersPrefix": "トリガー：{{triggers}}",
+    "criticCompassionPrefix": "批判：{{critic}} → 思いやり：{{compassion}}"
+  },
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "記録するのは勇気がいることでした。今日は自分に優しくしてくださいね。",
+        "気持ちに名前をつけることが最初の一歩です。私はここにいます。",
+        "つらい日もこの旅の一部です。それでも向き合った、それが大切です。"
+      ],
+      "high_stress_checkin": [
+        "今、たくさんのことを抱えていますね。呼吸リセットを試してみてください、きっと助けになります。",
+        "ストレスを記録しました。ゆっくりした呼吸ひとつでも変化を生みます。大丈夫、あなたならできます。",
+        "正直にチェックインしてくれてありがとう。できるときに休んでくださいね。"
+      ],
+      "good_checkin": [
+        "それは素敵ですね。こういう瞬間をぜひ味わってください。",
+        "あなたはちゃんと努力していて、それが伝わってきます。",
+        "良い一日が記録されました。この調子で続けていきましょう。"
+      ],
+      "module_completed": [
+        "あなたは続けている。それはあなたが思っている以上に大切なことです。",
+        "またひとつモジュールを終えました。地道でも、その進歩は本物です。",
+        "今日もよく頑張りました。これを学ぶのは本当に大変なことです。よくやりました。"
+      ],
+      "streak_3": [
+        "3日連続です。習慣になりつつありますね。",
+        "継続は、静かでいて最強の力です。"
+      ],
+      "streak_7": [
+        "まる1週間。やらなきゃいけなかったからじゃなく、自分で選んだからです。",
+        "7日間続けました。それは本物の努力です。誇りに思ってください。"
+      ],
+      "streak_14": [
+        "2週間、自分のために向き合い続けました。それは立派なことです。",
+        "14日間。この習慣はもうあなたのものです。"
+      ],
+      "streak_30": [
+        "30日間。きっかけが何であれ、あなたは続けました。それがすべてです。",
+        "1か月、自分を選び続けました。これは単なる継続ではなく、人生の変化です。"
+      ],
+      "challenge_completed": [
+        "チャレンジ達成です。小さな勝利が積み重なって大きな変化になります。",
+        "完了しました。最後まで向き合い続けましたね。"
+      ],
+      "first_checkin": [
+        "初めてのチェックインですね。ようこそ。来てくれて嬉しいです。",
+        "最初の一歩はいちばん難しいものです。あなたはそれをやり遂げました。"
+      ],
+      "trauma_checkin": [
+        "今、あなたは安全です。一呼吸ずつ、ゆっくりで大丈夫。",
+        "それを言葉にするのは勇気がいったはずです。すべてを今日抱え込む必要はありません。",
+        "つらいことを言葉にするには本当の勇気が必要です。私はあなたのそばにいます。",
+        "この重荷を抱えながらも、あなたはここに来ました。それは大切なことです。"
+      ]
+    }
   }
 }

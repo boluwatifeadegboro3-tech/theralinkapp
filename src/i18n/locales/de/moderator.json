@@ -27,7 +27,16 @@
     "escalate": "An Administrator eskalieren",
     "user": "Benutzer",
     "reason": "Grund",
-    "createdAt": "Gekennzeichnet am"
+    "createdAt": "Gekennzeichnet am",
+    "cardLabel": "Risikomeldung",
+    "active": "Aktiv",
+    "userMeta": "Benutzer: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Risikomeldung lösen",
+    "resolveDialogDescription": "Fügen Sie Notizen hinzu, wie diese Meldung gelöst wurde.",
+    "notesPlaceholder": "Notizen zur Lösung (optional)...",
+    "cancel": "Abbrechen",
+    "resolving": "Wird gelöst...",
+    "markResolved": "Als gelöst markieren"
   },
   "circles": {
     "title": "Zugewiesene Kreise",

@@ -42,6 +42,7 @@ export function ScheduleVideoModal({
   therapistClientId,
   clientName,
 }: ScheduleVideoModalProps) {
+  const { t } = useTranslation('therapist');
   const { createSession } = useVideoSessions();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
@@ -62,8 +63,8 @@ export function ScheduleVideoModal({
   const handleSchedule = async () => {
     if (!date) {
       toast({
-        title: 'Select a date',
-        description: 'Please select a date for the session',
+        title: t('scheduleVideoModal.toastSelectDateTitle'),
+        description: t('scheduleVideoModal.toastSelectDateDescription'),
         variant: 'destructive',
       });
       return;
@@ -76,8 +77,8 @@ export function ScheduleVideoModal({
 
       if (scheduledFor <= new Date()) {
         toast({
-          title: 'Invalid time',
-          description: 'Please select a future date and time',
+          title: t('scheduleVideoModal.toastInvalidTimeTitle'),
+          description: t('scheduleVideoModal.toastInvalidTimeDescription'),
           variant: 'destructive',
         });
         return;
@@ -99,8 +100,8 @@ export function ScheduleVideoModal({
     } catch (err) {
       console.error('Error scheduling session:', err);
       toast({
-        title: 'Error',
-        description: 'Failed to schedule video session',
+        title: t('common.error'),
+        description: t('scheduleVideoModal.toastScheduleFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -108,29 +109,27 @@ export function ScheduleVideoModal({
     }
   };
 
-  const { t } = useTranslation('therapist');
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Video className="h-5 w-5" />
-            Schedule Video Session
+            {t('scheduleVideoModal.title')}
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Schedule a video session with <strong>{clientName}</strong>
+            {t('scheduleVideoModal.scheduleWithPrefix')} <strong>{clientName}</strong>
           </p>
           <div className="flex items-start gap-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
             <Video className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" />
-            <span>A secure video link will be generated. Both parties join from their browser via Jitsi Meet. no app required.</span>
+            <span>{t('scheduleVideoModal.secureLinkNotice')}</span>
           </div>
 
           <div className="space-y-2">
-            <Label>Date</Label>
+            <Label>{t('scheduleVideoModal.dateLabel')}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -141,7 +140,7 @@ export function ScheduleVideoModal({
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, 'PPP') : 'Select date'}
+                  {date ? format(date, 'PPP') : t('scheduleVideoModal.selectDate')}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
@@ -160,7 +159,7 @@ export function ScheduleVideoModal({
 
           <div className="grid grid-cols-3 gap-2">
             <div className="space-y-2">
-              <Label>Hour</Label>
+              <Label>{t('scheduleVideoModal.hourLabel')}</Label>
               <Select value={hour} onValueChange={setHour}>
                 <SelectTrigger>
                   <SelectValue />
@@ -175,7 +174,7 @@ export function ScheduleVideoModal({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Min</Label>
+              <Label>{t('scheduleVideoModal.minLabel')}</Label>
               <Select value={minute} onValueChange={setMinute}>
                 <SelectTrigger>
                   <SelectValue />
@@ -191,27 +190,27 @@ export function ScheduleVideoModal({
             </div>
 
             <div className="space-y-2">
-              <Label>Duration</Label>
+              <Label>{t('scheduleVideoModal.durationLabel')}</Label>
               <Select value={duration} onValueChange={setDuration}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="30">30 minutes</SelectItem>
-                  <SelectItem value="45">45 minutes</SelectItem>
-                  <SelectItem value="60">60 minutes</SelectItem>
-                  <SelectItem value="90">90 minutes</SelectItem>
+                  <SelectItem value="30">{t('scheduleVideoModal.duration30')}</SelectItem>
+                  <SelectItem value="45">{t('scheduleVideoModal.duration45')}</SelectItem>
+                  <SelectItem value="60">{t('scheduleVideoModal.duration60')}</SelectItem>
+                  <SelectItem value="90">{t('scheduleVideoModal.duration90')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Notes (optional)</Label>
+            <Label>{t('scheduleVideoModal.notesLabel')}</Label>
             <Textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Add any notes for the session..."
+              placeholder={t('scheduleVideoModal.notesPlaceholder')}
               rows={3}
             />
           </div>
@@ -219,11 +218,11 @@ export function ScheduleVideoModal({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('scheduleVideoModal.cancel')}
           </Button>
           <Button onClick={handleSchedule} disabled={loading || !date}>
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Schedule Session
+            {t('scheduleVideoModal.scheduleSessionBtn')}
           </Button>
         </DialogFooter>
       </DialogContent>

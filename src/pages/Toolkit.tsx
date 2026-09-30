@@ -5,7 +5,8 @@ import { Repeat, Zap } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { AllToolsHub, TOOL_INDEX } from '@/components/tools/AllToolsHub';
+import { AllToolsHub } from '@/components/tools/AllToolsHub';
+import { useToolIndex } from '@/components/tools/useToolSections';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { useSkillPractice } from '@/hooks/useSkillPractice';
@@ -70,8 +71,9 @@ export default function Toolkit() {
     );
   }, [setParams]);
 
+  const toolIndex = useToolIndex();
   const finderItems = useMemo<FinderItem[]>(() => {
-    const exercises = TOOL_INDEX.map((item) => ({ ...item, kind: 'Exercise' }));
+    const exercises = toolIndex.map((item) => ({ ...item, kind: 'Exercise' }));
     const skillItems: FinderItem[] = (skills ?? []).map((skill) => ({
       id: `skill:${skill.id}`,
       title: skill.name,
@@ -81,7 +83,7 @@ export default function Toolkit() {
       text: `${skill.name} ${skill.description} ${skill.category}`,
     }));
     return [...exercises, ...skillItems];
-  }, [skills, t]);
+  }, [skills, t, toolIndex]);
 
   if (loading) return <div className="min-h-screen bg-background" aria-hidden />;
   if (!user) return null;

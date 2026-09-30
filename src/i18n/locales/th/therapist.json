@@ -194,7 +194,10 @@
     "engagementTitle": "คะแนนการมีส่วนร่วม",
     "engagementHigh": "สูง",
     "engagementMedium": "ปานกลาง",
-    "engagementLow": "ต่ำ"
+    "engagementLow": "ต่ำ",
+    "clientFallback": "ผู้รับบริการ",
+    "external": "ภายนอก",
+    "assignExercise": "มอบหมายแบบฝึกหัด"
   },
   "clientDetail": {
     "openWorkspace": "พื้นที่ทำงาน",
@@ -424,7 +427,32 @@
     "clientsSelected": "เลือกผู้รับบริการแล้ว {{count}} คน",
     "assignToCount": "มอบหมายให้ผู้รับบริการ {{count}} คน",
     "bulkAssignSuccess": "ส่งงานที่มอบหมายให้ผู้รับบริการ {{count}} คนแล้ว",
-    "bulkAssignError": "ส่งงานที่มอบหมายบางรายการไม่สำเร็จ"
+    "bulkAssignError": "ส่งงานที่มอบหมายบางรายการไม่สำเร็จ",
+    "assignShort": "มอบหมาย",
+    "createDescription": "มอบหมายการบ้านให้กับลูกค้าหนึ่งคนหรือมากกว่า พวกเขาจะเห็นในแดชบอร์ดของตนเอง",
+    "deselectAll": "ยกเลิกการเลือกทั้งหมด",
+    "noActiveClients": "ไม่มีลูกค้าที่ใช้งานอยู่",
+    "clientFallback": "ลูกค้า",
+    "assignmentType": "ประเภทงานที่มอบหมาย",
+    "selectTypePlaceholder": "เลือกประเภท",
+    "typeTrack": "เส้นทาง",
+    "typeModule": "โมดูล",
+    "typeSkillPractice": "การฝึกทักษะ",
+    "typeJournalPrompt": "หัวข้อบันทึกประจำวัน",
+    "typeCustom": "กำหนดเอง",
+    "selectTrack": "เลือกเส้นทาง",
+    "chooseTrackPlaceholder": "เลือกเส้นทาง",
+    "completeTrackPrefix": "ทำให้เสร็จสิ้น: {{name}}",
+    "selectSkill": "เลือกทักษะ",
+    "chooseSkillPlaceholder": "เลือกทักษะ",
+    "practiceSkillPrefix": "ฝึกฝน: {{name}}",
+    "titleLabel": "ชื่อเรื่อง",
+    "titlePlaceholder": "ชื่องานที่มอบหมาย",
+    "instructionsLabel": "คำแนะนำ (ไม่บังคับ)",
+    "instructionsPlaceholder": "เพิ่มคำแนะนำเฉพาะสำหรับลูกค้าของคุณ...",
+    "dueDateOptional": "วันครบกำหนด (ไม่บังคับ)",
+    "cancel": "ยกเลิก",
+    "creating": "กำลังสร้าง…"
   },
   "sessionNotes": {
     "title": "บันทึกเซสชัน",
@@ -477,7 +505,11 @@
       "mindfulness": "การรู้ตัว",
       "sleepIssues": "ปัญหาการนอนหลับ",
       "workStress": "ความเครียดจากงาน"
-    }
+    },
+    "aiSharingDeclinedFallback": "ลูกค้ารายนี้ได้ปิดการแชร์ AI กับนักบำบัดแล้ว",
+    "soapDraftReady": "ร่าง SOAP พร้อมแล้ว แก้ไขตามต้องการ",
+    "aiDraftReady": "ร่าง AI พร้อมแล้ว แก้ไขตามต้องการ",
+    "draftFailedFallback": "ไม่สามารถสร้างร่างได้"
   },
   "sessionPrep": {
     "title": "เตรียมเซสชันด้วย AI",
@@ -500,7 +532,22 @@
     "generatedAgo": "สร้างเมื่อ {{time}} ที่แล้ว",
     "noClientSelected": "เลือกผู้รับบริการด้านบนเพื่อสร้างการเตรียมเซสชัน",
     "cachedLabel": "แคชไว้ สร้างเมื่อ {{time}} ที่แล้ว",
-    "loadedFromCache": "โหลดจากแคช"
+    "loadedFromCache": "โหลดจากแคช",
+    "snapshotLabel": "ภาพรวมเซสชัน. 7 วันที่ผ่านมา",
+    "clientFallback": "ลูกค้า",
+    "externalSuffix": " (ภายนอก)",
+    "couldNotSaveTitle": "ไม่สามารถบันทึกได้",
+    "couldNotSaveDescription": "โปรดลองอีกครั้ง",
+    "sections": {
+      "quickOverview": "ภาพรวมด่วน",
+      "keyPatterns": "รูปแบบสำคัญ",
+      "keyTriggersStressors": "ตัวกระตุ้นและความเครียดสำคัญ",
+      "suggestedSessionTopics": "หัวข้อเซสชันที่แนะนำ",
+      "progressStrengths": "ความก้าวหน้าและจุดแข็ง",
+      "areasOfConcern": "ประเด็นที่น่ากังวล",
+      "notes": "บันทึก",
+      "generalSummary": "สรุปทั่วไป"
+    }
   },
   "insights": {
     "title": "ข้อมูลเชิงลึกของผู้รับบริการ",
@@ -580,7 +627,12 @@
       "past": "เซสชันที่ผ่านมา",
       "markComplete": "ทำเครื่องหมายว่าเสร็จสิ้น",
       "completeAndNotes": "เสร็จสิ้นและเพิ่มบันทึก"
-    }
+    },
+    "sessionPrep": "เตรียมเซสชัน",
+    "videoCall": "วิดีโอคอล",
+    "joinVideoRoom": "เข้าร่วมห้องวิดีโอ",
+    "availableTenMinBefore": "ใช้งานได้ 10 นาทีก่อนเซสชันที่นัดหมาย",
+    "showMoreOptionsAriaLabel": "แสดงตัวเลือกพื้นที่ทำงานเพิ่มเติม"
   },
   "availability": {
     "title": "เวลาว่างรายสัปดาห์",
@@ -616,7 +668,12 @@
       "confirmed": "ยืนยันแล้ว",
       "declined": "ปฏิเสธแล้ว",
       "pending": "รอดำเนินการ"
-    }
+    },
+    "invalidTimeTitle": "เวลาไม่ถูกต้อง",
+    "invalidTimeDescription": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น",
+    "error": "ข้อผิดพลาด",
+    "couldNotSaveSlot": "ไม่สามารถบันทึกช่วงเวลาได้",
+    "clientFallback": "ลูกค้า"
   },
   "moderation": {
     "loading": "กำลังโหลดงานกลั่นกรองที่ได้รับมอบหมาย…",
@@ -667,7 +724,11 @@
     "low": "ต่ำ",
     "checkIns": "การเช็กอิน",
     "modulesCompleted": "โมดูลที่เสร็จสิ้น",
-    "lastLogin": "เข้าใช้งานล่าสุด"
+    "lastLogin": "เข้าใช้งานล่าสุด",
+    "scoreTitle": "คะแนนการมีส่วนร่วม",
+    "assignments": "งานที่มอบหมาย",
+    "modules": "โมดูล",
+    "activity": "กิจกรรม"
   },
   "subscription": {
     "title": "การสมัครสมาชิก",
@@ -748,7 +809,43 @@
     "validationError": "Please choose both a between-session model and a review cadence.",
     "saveError": "Could not save boundaries",
     "saveSuccessTitle": "Boundaries updated",
-    "saveSuccessDesc": "Your clients will see the updated expectations."
+    "saveSuccessDesc": "Your clients will see the updated expectations.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "เครื่องมือทบทวนใช้ก่อนเซสชันเท่านั้น",
+        "description": "ลูกค้าใช้ Theralink เพื่อการทบทวนของตนเอง ฉันจะดูเฉพาะสิ่งที่ปรากฏในเซสชันของเราเท่านั้น"
+      },
+      "reviewsSummaries": {
+        "label": "ฉันดูสรุปก่อนนัดหมาย",
+        "description": "ฉันอ่านสรุปเซสชันก่อนการนัดหมายแต่ละครั้ง ฉันไม่อ่านรายการแต่ละรายการ"
+      },
+      "occasional": {
+        "label": "ฉันดูรายการเป็นครั้งคราวระหว่างเซสชัน",
+        "description": "ฉันอาจตรวจสอบรายการที่แชร์ระหว่างเซสชัน แต่ไม่ใช่แบบเรียลไทม์"
+      },
+      "perClient": {
+        "label": "ฉันจะตัดสินใจเป็นรายบุคคลสำหรับลูกค้าแต่ละคน",
+        "description": "ฉันจะกำหนดข้อตกลงที่แตกต่างกันกับลูกค้าแต่ละคนตามลักษณะการทำงานร่วมกันของเรา"
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "ก่อนนัดหมายเท่านั้น",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ก่อนการนัดหมายที่กำหนดไว้ของคุณ"
+      },
+      "weekly": {
+        "label": "รายสัปดาห์",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ประมาณสัปดาห์ละครั้ง"
+      },
+      "onDemand": {
+        "label": "เฉพาะเมื่อฉันเลือก",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ตามดุลยพินิจของตนเอง ไม่ใช่ตามตารางเวลาที่กำหนด"
+      },
+      "never": {
+        "label": "ไม่เคย (ลูกค้าใช้ด้วยตนเองอย่างอิสระ)",
+        "clientCopy": "นักบำบัดของคุณจะไม่ตรวจสอบรายการ Theralink ของคุณ พื้นที่นี้มีไว้สำหรับการทบทวนของคุณเอง"
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Caseload Health",
@@ -2461,5 +2558,77 @@
       "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
       "submissionFailedTitle": "Submission failed"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} ปอนด์อังกฤษ",
+    "USD": "USD, {{symbol}} ดอลลาร์สหรัฐ",
+    "EUR": "EUR, {{symbol}} ยูโร",
+    "CAD": "CAD, {{symbol}} ดอลลาร์แคนาดา",
+    "AUD": "AUD, {{symbol}} ดอลลาร์ออสเตรเลีย",
+    "CHF": "CHF, {{symbol}} ฟรังก์สวิส",
+    "SEK": "SEK, {{symbol}} โครนาสวีเดน",
+    "NOK": "NOK, {{symbol}} โครเนอนอร์เวย์",
+    "DKK": "DKK, {{symbol}} โครนเดนมาร์ก"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "ต้องยืนยันตัวตน",
+    "authRequiredDescription": "กรุณาเข้าสู่ระบบเพื่อสมัครสมาชิก",
+    "planUpdatedTitle": "อัปเดตแพ็กเกจแล้ว",
+    "planUpdatedDescription": "การสมัครสมาชิกของคุณมีการเปลี่ยนแปลงแล้ว",
+    "checkoutErrorTitle": "เกิดข้อผิดพลาดในการชำระเงิน",
+    "checkoutFailedDefault": "สร้างรายการชำระเงินไม่สำเร็จ",
+    "portalErrorTitle": "เกิดข้อผิดพลาดของพอร์ทัล",
+    "portalFailedDefault": "เปิดพอร์ทัลไม่สำเร็จ"
+  },
+  "common": {
+    "error": "ข้อผิดพลาด",
+    "couldNotMarkReviewed": "ไม่สามารถทำเครื่องหมายว่าตรวจสอบแล้ว",
+    "couldNotSaveWorkspace": "บันทึกพื้นที่ทำงานไม่สำเร็จ"
+  },
+  "scheduleVideoModal": {
+    "title": "จัดตารางเซสชันวิดีโอ",
+    "cancel": "ยกเลิก",
+    "scheduleWithPrefix": "จัดตารางเซสชันวิดีโอกับ",
+    "secureLinkNotice": "ลิงก์วิดีโอที่ปลอดภัยจะถูกสร้างขึ้น ทั้งสองฝ่ายเข้าร่วมจากเบราว์เซอร์ผ่าน Jitsi Meet โดยไม่ต้องใช้แอป",
+    "dateLabel": "วันที่",
+    "selectDate": "เลือกวันที่",
+    "hourLabel": "ชั่วโมง",
+    "minLabel": "นาที",
+    "durationLabel": "ระยะเวลา",
+    "duration30": "30 นาที",
+    "duration45": "45 นาที",
+    "duration60": "60 นาที",
+    "duration90": "90 นาที",
+    "notesLabel": "บันทึก (ไม่บังคับ)",
+    "notesPlaceholder": "เพิ่มบันทึกสำหรับเซสชันนี้...",
+    "scheduleSessionBtn": "จัดตารางเซสชัน",
+    "toastSelectDateTitle": "เลือกวันที่",
+    "toastSelectDateDescription": "โปรดเลือกวันที่สำหรับเซสชันนี้",
+    "toastInvalidTimeTitle": "เวลาไม่ถูกต้อง",
+    "toastInvalidTimeDescription": "โปรดเลือกวันที่และเวลาในอนาคต",
+    "toastScheduleFailedDescription": "ไม่สามารถจัดตารางเซสชันวิดีโอได้"
+  },
+  "taskManager": {
+    "title": "งาน",
+    "subtitle": "ติดตามการติดตามผลและสิ่งที่ต้องทำสำหรับการดูแลของคุณ",
+    "addPlaceholder": "เพิ่มงาน...",
+    "add": "เพิ่ม",
+    "suggested": "คำแนะนำ",
+    "suggestionRiskFlag": "ตรวจสอบ {{name}}. สัญญาณความเสี่ยง",
+    "suggestionMoodDeclining": "ทบทวน {{name}}. อารมณ์กำลังแย่ลง",
+    "suggestionReply": "ตอบกลับ {{name}}",
+    "completedCount": "เสร็จสิ้น ({{count}})",
+    "empty": "ยังไม่มีงาน เพิ่มด้านบนหรือคลิกคำแนะนำ"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "คำเชิญ {{count}} รายการรอการตอบกลับ",
+    "pendingInvitationsCount_other": "คำเชิญ {{count}} รายการรอการตอบกลับ",
+    "emptyTitle": "พื้นที่ทำงานผู้รับบริการของคุณ",
+    "emptyBody": "คุณสามารถใช้ Theralink เพื่อจัดระเบียบการดูแลของคุณได้แม้จะยังไม่มีผู้รับบริการเชื่อมต่อ บันทึก งาน และตารางว่างทั้งหมดทำงานได้อย่างอิสระ เชิญผู้รับบริการเมื่อคุณพร้อม",
+    "headerTitle": "ผู้รับบริการ",
+    "inviteButton": "เชิญผู้รับบริการ",
+    "needsAttentionTitle": "ต้องการความสนใจ",
+    "needsAttentionCount_one": "ผู้รับบริการ {{count}} รายมีสัญญาณความปลอดภัยที่ต้องตรวจสอบ",
+    "needsAttentionCount_other": "ผู้รับบริการ {{count}} รายมีสัญญาณความปลอดภัยที่ต้องตรวจสอบ"
   }
 }

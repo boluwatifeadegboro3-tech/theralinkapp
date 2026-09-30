@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -37,6 +38,7 @@ const COOLDOWN_HOURS = 12; // Only generate new insights every 12 hours
 
 export function useAIInsights(): UseAIInsightsReturn {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const [insights, setInsights] = useState<AIInsight[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -117,7 +119,7 @@ export function useAIInsights(): UseAIInsightsReturn {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${session.access_token}`,
           },
-          body: JSON.stringify({}),
+          body: JSON.stringify({ language: i18n.language }),
         }
       );
 
@@ -138,7 +140,7 @@ export function useAIInsights(): UseAIInsightsReturn {
       console.error('Error generating insights:', err);
       // Don't set error state for generation failures - just use cached insights
     }
-  }, [user, fetchInsights]);
+  }, [user, fetchInsights, i18n.language]);
 
   // Mark insight as acted on
   const markActedOn = useCallback(async (insightId: string) => {

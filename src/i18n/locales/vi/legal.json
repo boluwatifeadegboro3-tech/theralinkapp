@@ -1,0 +1,1116 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Chính sách Bảo mật",
+    "pageDescription": "Tìm hiểu cách Theralink thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn theo UK GDPR và Đạo luật Bảo vệ Dữ liệu năm 2018.",
+    "backToHome": "Quay lại Trang chủ",
+    "title": "Chính sách Bảo mật",
+    "effectiveDate": "Ngày có hiệu lực: {{date}}",
+    "lastUpdated": "Cập nhật lần cuối: {{date}}",
+    "introWelcome": "Chào mừng bạn đến với Theralink (\"chúng tôi\").",
+    "introNotMedical": "Theralink là một nền tảng hỗ trợ tự điều chỉnh cảm xúc. <1>Đây không phải là dịch vụ y tế hoặc trị liệu.</1>",
+    "introExplains": "Chính sách Bảo mật này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của bạn theo <1>UK GDPR</1> và <3>Đạo luật Bảo vệ Dữ liệu năm 2018</3>.",
+    "section1Title": "1. Chúng tôi là ai",
+    "section1Intro": "Theralink được vận hành bởi:",
+    "section1Email": "Email: <1>info@theralinkapp.me</1>",
+    "section1Location": "Địa điểm: Vương quốc Anh",
+    "section1Controller": "Chúng tôi là <1>bên kiểm soát dữ liệu</1> đối với dữ liệu cá nhân của bạn.",
+    "section2Title": "2. Dữ liệu chúng tôi thu thập",
+    "section2Intro": "Chúng tôi có thể thu thập và xử lý các dữ liệu sau:",
+    "section2AccountTitle": "A. Thông tin Tài khoản",
+    "section2AccountName": "Họ tên (nếu được cung cấp)",
+    "section2AccountEmail": "Địa chỉ email",
+    "section2AccountPassword": "Mật khẩu (đã mã hóa)",
+    "section2ContentTitle": "B. Nội dung do Người dùng Tạo",
+    "section2ContentReflections": "Bài suy ngẫm",
+    "section2ContentRatings": "Đánh giá cảm xúc",
+    "section2ContentJournals": "Nhật ký",
+    "section2ContentCheckIns": "Câu trả lời check-in",
+    "section2UsageTitle": "C. Dữ liệu Sử dụng",
+    "section2UsageTimestamps": "Dấu thời gian phiên",
+    "section2UsageFeature": "Mức sử dụng tính năng",
+    "section2UsageDevice": "Loại thiết bị/trình duyệt",
+    "section2UsageIp": "Địa chỉ IP (vì mục đích bảo mật)",
+    "section2CommunicationTitle": "D. Dữ liệu Liên lạc",
+    "section2CommunicationSupport": "Tin nhắn gửi đến bộ phận hỗ trợ",
+    "section3Title": "3. Cách chúng tôi sử dụng dữ liệu của bạn",
+    "section3Intro": "Chúng tôi sử dụng dữ liệu của bạn để:",
+    "section3Provide": "Cung cấp và duy trì nền tảng Theralink",
+    "section3Enable": "Kích hoạt các công cụ điều chỉnh cảm xúc",
+    "section3Improve": "Cải thiện trải nghiệm người dùng",
+    "section3Monitor": "Giám sát hiệu suất và bảo mật",
+    "section3Respond": "Phản hồi các yêu cầu hỗ trợ",
+    "section3Prevent": "Ngăn chặn việc lạm dụng hoặc sử dụng sai nền tảng",
+    "section3NoSell": "Chúng tôi không bán dữ liệu của bạn.",
+    "section4Title": "4. Cơ sở pháp lý cho việc xử lý (UK GDPR)",
+    "section4Intro": "Chúng tôi xử lý dữ liệu của bạn dựa trên:",
+    "section4Consent": "<1>Sự đồng ý</1>, Khi bạn tạo tài khoản và sử dụng nền tảng",
+    "section4LegitimateInterest": "<1>Lợi ích Hợp pháp</1>, Để cải thiện chức năng và đảm bảo an ninh",
+    "section4LegalObligation": "<1>Nghĩa vụ Pháp lý</1>, Khi pháp luật yêu cầu",
+    "section4Withdraw": "Bạn có thể rút lại sự đồng ý bất cứ lúc nào bằng cách xóa tài khoản của mình.",
+    "section5Title": "5. Lưu trữ và Bảo mật Dữ liệu",
+    "section5Intro": "Chúng tôi thực hiện các biện pháp kỹ thuật và tổ chức hợp lý để bảo vệ dữ liệu của bạn.",
+    "section5Encrypted": "Tất cả dữ liệu được truyền tải bằng kết nối được mã hóa (HTTPS).",
+    "section5Stored": "Dữ liệu được lưu trữ trong môi trường hạ tầng được quản lý an toàn.",
+    "section5Restricted": "Quyền truy cập vào hệ thống quản trị bị hạn chế.",
+    "section5Safeguards": "Chúng tôi triển khai các biện pháp bảo vệ chống truy cập trái phép.",
+    "section5NoSystem": "Mặc dù chúng tôi triển khai các biện pháp bảo mật mạnh mẽ, không có hệ thống nào an toàn 100%.",
+    "section6Title": "6. Lưu giữ Dữ liệu",
+    "section6Intro": "Chúng tôi lưu giữ dữ liệu của bạn:",
+    "section6Active": "Trong suốt thời gian tài khoản của bạn còn hoạt động",
+    "section6Deletion": "Cho đến khi bạn yêu cầu xóa",
+    "section6Legal": "Hoặc theo yêu cầu của nghĩa vụ pháp lý",
+    "section6Inactive": "Các tài khoản không hoạt động có thể bị xóa sau một thời gian không sử dụng.",
+    "section7Title": "7. Quyền của Bạn (UK GDPR)",
+    "section7Intro": "Bạn có quyền:",
+    "section7Access": "Truy cập dữ liệu cá nhân của mình",
+    "section7Correct": "Sửa dữ liệu không chính xác",
+    "section7Deletion": "Yêu cầu xóa (Quyền được Xóa)",
+    "section7Restrict": "Hạn chế việc xử lý",
+    "section7Portability": "Yêu cầu chuyển dữ liệu",
+    "section7Object": "Phản đối việc xử lý",
+    "section7ExerciseContact": "Để thực hiện quyền của mình, hãy liên hệ:",
+    "section7RespondWithin": "Chúng tôi sẽ phản hồi trong vòng một tháng.",
+    "section8Title": "8. Chia sẻ Dữ liệu",
+    "section8NoSellRent": "Chúng tôi không bán hoặc cho thuê dữ liệu của bạn.",
+    "section8Intro": "Chúng tôi chỉ có thể chia sẻ dữ liệu với:",
+    "section8Hosting": "Nhà cung cấp dịch vụ lưu trữ hạ tầng",
+    "section8Analytics": "Nhà cung cấp dịch vụ phân tích (nếu có)",
+    "section8Legal": "Cơ quan pháp luật khi pháp luật yêu cầu",
+    "section8ThirdParties": "Tất cả bên thứ ba đều phải duy trì các tiêu chuẩn bảo mật dữ liệu.",
+    "section9Title": "9. Chuyển giao Quốc tế",
+    "section9Body": "Nếu dữ liệu được lưu trữ bên ngoài Vương quốc Anh, chúng tôi đảm bảo có các biện pháp bảo vệ thích hợp, chẳng hạn như Điều khoản Hợp đồng Tiêu chuẩn.",
+    "section10Title": "10. Quyền riêng tư của Trẻ em",
+    "section10Body": "Theralink không dành cho người dùng dưới 18 tuổi. Chúng tôi không cố ý thu thập dữ liệu từ trẻ vị thành niên.",
+    "section11Title": "11. Tuyên bố Miễn trừ Trách nhiệm Y tế",
+    "section11NotMedical": "Theralink <1>không phải là dịch vụ y tế</1> và không cung cấp trị liệu, chẩn đoán hoặc điều trị.",
+    "section11Crisis": "Nếu bạn đang gặp khủng hoảng sức khỏe tâm thần, hãy liên hệ dịch vụ khẩn cấp hoặc một chuyên gia được cấp phép.",
+    "section12Title": "12. Thay đổi đối với Chính sách này",
+    "section12Body": "Chúng tôi có thể cập nhật Chính sách Bảo mật này theo định kỳ. Các thay đổi sẽ được đăng trên trang này kèm theo ngày có hiệu lực được cập nhật.",
+    "section13Title": "13. Liên hệ",
+    "section13Intro": "Nếu bạn có câu hỏi về chính sách này hoặc dữ liệu của mình:",
+    "section13Email": "Email: <1>info@theralinkapp.me</1>",
+    "section13Location": "Địa điểm: Vương quốc Anh"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Điều khoản Dịch vụ",
+    "pageTitle": "Điều khoản Dịch vụ",
+    "effectiveBadge": "Có hiệu lực ngay lập tức",
+    "lastUpdatedLine": "Cập nhật lần cuối: <1>26 tháng 3 năm 2026</1> · Các Điều khoản này điều chỉnh việc bạn sử dụng Theralink do Theralink Ltd. vận hành.",
+    "disclaimerBanner": "Theralink là một công cụ hỗ trợ, <1>KHÔNG</1> phải là dịch vụ khủng hoảng hay điều trị lâm sàng. Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi dịch vụ khẩn cấp ngay.",
+    "contentsLabel": "Mục lục",
+    "introParagraph": "Các Điều khoản Dịch vụ này (\"Điều khoản\") điều chỉnh việc bạn sử dụng nền tảng Theralink. Bằng việc tạo tài khoản hoặc sử dụng dịch vụ của chúng tôi, bạn đồng ý bị ràng buộc bởi các Điều khoản này. Vui lòng đọc kỹ.",
+    "contactHeading": "Có câu hỏi về các Điều khoản này?",
+    "contactSubheading": "Đội ngũ pháp lý và bảo mật của chúng tôi luôn sẵn lòng hỗ trợ.",
+    "contactLegalLabel": "Vấn đề pháp lý:",
+    "contactDataLabel": "Yêu cầu dữ liệu:",
+    "contactGeneralLabel": "Chung:",
+    "footerPrivacyPolicy": "Chính sách Bảo mật",
+    "footerCrisisResources": "Nguồn lực Khủng hoảng",
+    "footerBackToApp": "Quay lại Ứng dụng",
+    "section1": {
+      "title": "1. Phạm vi Nền tảng",
+      "intro": "Theralink là công cụ hỗ trợ sức khỏe tinh thần kỹ thuật số được thiết kế để giúp các cá nhân điều chỉnh cảm xúc, suy ngẫm và thực hiện các bài tập tự trợ giúp có hướng dẫn giữa các buổi trị liệu. Theralink KHÔNG phải là dịch vụ trị liệu, điều trị lâm sàng, dịch vụ y tế hoặc nền tảng can thiệp khủng hoảng.",
+      "para1": "Khi sử dụng Theralink, bạn thừa nhận rằng:",
+      "bullet1": "Nền tảng bổ sung nhưng không thay thế cho liệu pháp chuyên nghiệp, tư vấn hoặc chăm sóc tâm thần.",
+      "bullet2": "Theralink dành cho những người gặp khó khăn về cảm xúc hoặc tâm lý ở mức độ nhẹ đến trung bình.",
+      "bullet3": "Nếu bạn đang gặp các vấn đề sức khỏe tâm thần nghiêm trọng hoặc phức tạp, bạn nên tìm kiếm sự hỗ trợ chuyên nghiệp có trình độ."
+    },
+    "section2": {
+      "title": "2. Trách nhiệm Lâm sàng và Tuyên bố Miễn trừ Khủng hoảng",
+      "intro": "Theralink không chịu trách nhiệm lâm sàng đối với bất kỳ người dùng nào. Nền tảng không cung cấp chẩn đoán, kê đơn hoặc đánh giá lâm sàng.",
+      "sub1Heading": "Trong trường hợp khẩn cấp hoặc khủng hoảng sức khỏe tâm thần:",
+      "sub1Bullet1": "Gọi dịch vụ khẩn cấp (ví dụ: 999 tại Anh, 911 tại Mỹ).",
+      "sub1Bullet2": "Liên hệ đường dây khủng hoảng như Samaritans (116 123, Vương quốc Anh) hoặc đường dây tương đương tại địa phương.",
+      "sub1Bullet3": "Đến khoa cấp cứu / phòng khám khẩn cấp gần nhất.",
+      "sub2Heading": "Những giới hạn quan trọng:",
+      "sub2Bullet1": "Nếu bạn tiết lộ ý nghĩ tự tử, tự làm hại bản thân, hoặc rủi ro sắp xảy ra đối với bản thân hoặc người khác, Theralink sẽ hướng dẫn bạn đến các nguồn lực khủng hoảng. Đây là một tính năng an toàn, không phải can thiệp lâm sàng.",
+      "sub2Bullet2": "Theralink không thể liên hệ dịch vụ khẩn cấp thay mặt bạn.",
+      "sub2Bullet3": "Các nhà trị liệu trên nền tảng là những chuyên gia độc lập. Theralink không tuyển dụng nhà trị liệu và không chịu trách nhiệm pháp lý đối với lời khuyên, hành vi hoặc quyết định chuyên môn của bất kỳ nhà trị liệu nào sử dụng nền tảng."
+    },
+    "section3": {
+      "title": "3. Bảo vệ Dữ liệu và Bảo mật",
+      "intro": "Quyền riêng tư và bảo mật của bạn được coi trọng. Dữ liệu sức khỏe tâm thần được phân loại là dữ liệu Danh mục Đặc biệt theo UK GDPR.",
+      "sub1Heading": "Cách chúng tôi bảo vệ dữ liệu của bạn:",
+      "sub1Bullet1": "Tất cả dữ liệu được mã hóa khi lưu trữ (AES-256) và khi truyền tải (TLS 1.3).",
+      "sub1Bullet2": "Bảo mật Cấp Hàng (RLS) nghiêm ngặt đảm bảo chỉ bạn và nhà trị liệu được kết nối của bạn mới có thể truy cập dữ liệu của bạn.",
+      "sub1Bullet3": "Chúng tôi không bán, cho thuê hoặc chia sẻ dữ liệu cá nhân của bạn với bên thứ ba cho mục đích tiếp thị.",
+      "sub1Bullet4": "Nhật ký kiểm toán ghi lại mọi lần truy cập vào dữ liệu nhạy cảm để đảm bảo trách nhiệm giải trình.",
+      "sub2Heading": "Lưu giữ dữ liệu:",
+      "sub2Bullet1": "Bạn có thể yêu cầu xóa tài khoản và dữ liệu của mình bất cứ lúc nào thông qua Cài đặt Hồ sơ.",
+      "sub2Bullet2": "Một số dữ liệu phân tích đã được ẩn danh có thể được lưu giữ để cải thiện nền tảng.",
+      "sub2Bullet3": "Để biết đầy đủ chi tiết, hãy xem Chính sách Bảo mật của chúng tôi tại theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Trách nhiệm của Người dùng",
+      "intro": "Khi sử dụng Theralink, bạn đồng ý:",
+      "bullet1": "Chỉ sử dụng nền tảng cho mục đích hỗ trợ sức khỏe tâm thần cá nhân và không cho bất kỳ mục đích bất hợp pháp nào.",
+      "bullet2": "Cung cấp thông tin chính xác trong quá trình tham gia và thiết lập tài khoản.",
+      "bullet3": "Không chia sẻ thông tin đăng nhập của bạn với người khác.",
+      "bullet4": "Không cố gắng truy cập dữ liệu của người dùng khác.",
+      "bullet5": "Tìm kiếm hỗ trợ chuyên nghiệp khẩn cấp nếu sự an toàn của bạn gặp rủi ro.",
+      "bullet6": "Đối xử tôn trọng với các thành viên cộng đồng khác trong Peer Circles.",
+      "bullet7": "Không sử dụng nền tảng để quấy rối, đe dọa hoặc gây hại cho người khác.",
+      "para1": "Việc vi phạm các điều khoản này có thể dẫn đến việc tài khoản bị tạm ngưng hoặc chấm dứt."
+    },
+    "section5": {
+      "title": "5. Tính nhạy cảm của Dữ liệu Sức khỏe Tâm thần",
+      "intro": "Bạn hiểu và đồng ý rằng:",
+      "bullet1": "Thông tin bạn chia sẻ trên Theralink (check-in, nhật ký, cuộc trò chuyện, đánh giá) là dữ liệu sức khỏe tâm thần nhạy cảm.",
+      "bullet2": "Dữ liệu này được xử lý để cung cấp các tính năng hỗ trợ được cá nhân hóa.",
+      "bullet3": "Nhà trị liệu được kết nối của bạn (nếu có) có thể truy cập dữ liệu bạn chia sẻ với họ như một phần của mối quan hệ trị liệu.",
+      "bullet4": "Những nhận định do AI tạo ra không phải là đánh giá lâm sàng và không nên được tin tưởng như vậy.",
+      "bullet5": "Theralink sử dụng các mô hình AI bảo vệ quyền riêng tư. Các cuộc trò chuyện của bạn với Thera (người bạn đồng hành AI) chỉ được sử dụng để cung cấp phản hồi trong phiên làm việc."
+    },
+    "section6": {
+      "title": "6. Giới hạn Trách nhiệm Pháp lý",
+      "intro": "Trong phạm vi tối đa được pháp luật cho phép:",
+      "bullet1": "Theralink cung cấp nền tảng \"nguyên trạng\" mà không có bất kỳ bảo đảm nào.",
+      "bullet2": "Theralink không chịu trách nhiệm đối với bất kỳ sự đau khổ về cảm xúc, tổn hại hoặc hậu quả bất lợi nào phát sinh từ việc sử dụng nền tảng.",
+      "bullet3": "Theralink không chịu trách nhiệm về hành vi hoặc lời khuyên của các nhà trị liệu độc lập trên nền tảng.",
+      "bullet4": "Tổng trách nhiệm pháp lý của Theralink đối với bạn cho bất kỳ khiếu nại nào sẽ không vượt quá số tiền bạn đã thanh toán cho dịch vụ trong 12 tháng trước đó.",
+      "para1": "Những giới hạn này không áp dụng ở những nơi bị pháp luật hiện hành cấm (ví dụ: trong các trường hợp sơ suất nghiêm trọng hoặc gian lận)."
+    },
+    "section7": {
+      "title": "7. Luật Áp dụng",
+      "intro": "Các Điều khoản này chịu sự điều chỉnh của luật pháp Anh và xứ Wales. Mọi tranh chấp phát sinh từ hoặc liên quan đến các Điều khoản này sẽ thuộc thẩm quyền xét xử độc quyền của tòa án Anh và xứ Wales.",
+      "bullet1": "Nếu bất kỳ điều khoản nào trong các Điều khoản này được xác định là không thể thi hành, các điều khoản còn lại sẽ tiếp tục có hiệu lực đầy đủ.",
+      "bullet2": "Việc chúng tôi không thực thi bất kỳ quyền hoặc điều khoản nào của các Điều khoản này sẽ không được coi là từ bỏ các quyền đó.",
+      "bullet3": "Các Điều khoản này tạo thành toàn bộ thỏa thuận giữa bạn và Theralink liên quan đến việc bạn sử dụng nền tảng."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Đánh giá Tác động Bảo vệ Dữ liệu",
+    "pageDescription": "DPIA của Theralink. Kiểm kê dữ liệu, cơ sở pháp lý, rủi ro và biện pháp giảm thiểu cho việc xử lý dữ liệu hỗ trợ sức khỏe tâm thần theo UK GDPR.",
+    "backToTrust": "Quay lại Niềm tin & Bảo mật",
+    "title": "Đánh giá Tác động Bảo vệ Dữ liệu",
+    "lastReviewed": "Xem xét lần cuối: {{date}}",
+    "intro": "Vì Theralink xử lý thông tin liên quan đến hỗ trợ sức khỏe tâm thần, chúng tôi duy trì một Đánh giá Tác động Bảo vệ Dữ liệu phù hợp với hướng dẫn Điều 35 UK GDPR của ICO. Trang này là bản tóm tắt công khai; tài liệu nội bộ đầy đủ được xem xét ít nhất mỗi năm một lần.",
+    "section1": {
+      "title": "1. Phạm vi xử lý",
+      "body": "Theralink là một nền tảng hỗ trợ tự điều chỉnh có cấu trúc và hỗ trợ giữa các buổi trị liệu được khách hàng sử dụng cùng với, và có sự đồng ý của, nhà trị liệu của họ. Đây không phải là dịch vụ y tế. Trách nhiệm lâm sàng vẫn thuộc về nhà trị liệu được cấp phép."
+    },
+    "section2": {
+      "title": "2. Kiểm kê dữ liệu",
+      "headerCategory": "Danh mục dữ liệu",
+      "headerPurpose": "Mục đích",
+      "headerRetention": "Thời gian lưu giữ",
+      "row1Category": "Tài khoản (email, biệt danh)",
+      "row1Purpose": "Xác thực",
+      "row1Retention": "Cho đến khi xóa tài khoản",
+      "row2Category": "Check-in tâm trạng / căng thẳng",
+      "row2Purpose": "Theo dõi tự điều chỉnh",
+      "row2Retention": "Cho đến khi xóa tài khoản",
+      "row3Category": "Bài suy ngẫm, nhật ký",
+      "row3Purpose": "Nội dung thuộc sở hữu người dùng",
+      "row3Retention": "Cho đến khi xóa tài khoản",
+      "row4Category": "Tin nhắn giữa nhà trị liệu và khách hàng",
+      "row4Purpose": "Giao tiếp giữa các buổi",
+      "row4Retention": "Cho đến khi một trong hai bên xóa",
+      "row5Category": "Đánh giá lâm sàng (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Theo dõi kết quả với sự đồng ý",
+      "row5Retention": "Cho đến khi xóa tài khoản",
+      "row6Category": "Nhật ký kiểm toán truy cập của nhà trị liệu",
+      "row6Purpose": "Trách nhiệm giải trình",
+      "row6Retention": "24 tháng",
+      "row7Category": "Thanh toán (chỉ nhà trị liệu)",
+      "row7Purpose": "Quản lý đăng ký",
+      "row7Retention": "Theo yêu cầu của luật thuế"
+    },
+    "section3": {
+      "title": "3. Cơ sở pháp lý",
+      "bullet1": "<1>Sự đồng ý (Điều 6(1)(a) và Điều 9(2)(a)):</1> Đối với việc tạo tài khoản, nội dung liên quan đến sức khỏe tâm thần và chia sẻ dữ liệu với nhà trị liệu.",
+      "bullet2": "<1>Hợp đồng (Điều 6(1)(b)):</1> Để cung cấp dịch vụ mà người dùng đã đăng ký.",
+      "bullet3": "<1>Lợi ích hợp pháp (Điều 6(1)(f)):</1> Bảo mật nền tảng, ngăn chặn lạm dụng và ghi nhật ký kiểm toán.",
+      "bullet4": "<1>Nghĩa vụ pháp lý (Điều 6(1)(c)):</1> Phản hồi các yêu cầu hợp pháp và thông báo vi phạm."
+    },
+    "section4": {
+      "title": "4. Sổ đăng ký rủi ro & biện pháp giảm thiểu",
+      "likelihoodImpactLine": "Khả năng xảy ra: {{likelihood}} · Tác động: {{impact}}",
+      "risk1": {
+        "risk": "Truy cập trái phép vào tài khoản hoặc nội dung của khách hàng",
+        "likelihood": "Thấp",
+        "impact": "Cao",
+        "mitigation1": "Bảo mật Cấp Hàng trên mọi bảng dữ liệu người dùng",
+        "mitigation2": "Bảo vệ mật khẩu bị rò rỉ (HIBP) được thực thi",
+        "mitigation3": "Xác thực hai bước có sẵn cho tài khoản nhà trị liệu",
+        "mitigation4": "Không có đăng ký ẩn danh; xác thực token phiên rõ ràng"
+      },
+      "risk2": {
+        "risk": "Nhà trị liệu xem dữ liệu của sai khách hàng",
+        "likelihood": "Rất thấp",
+        "impact": "Cao",
+        "mitigation1": "Quyền truy cập của nhà trị liệu được trung gian bởi bảng quan hệ `therapist_clients`",
+        "mitigation2": "Các hàm `SECURITY DEFINER` phía máy chủ thực thi kiểm tra quyền truy cập",
+        "mitigation3": "Mọi lượt đọc nhạy cảm đều được ghi vào nhật ký kiểm toán không thể thay đổi"
+      },
+      "risk3": {
+        "risk": "Vi phạm dữ liệu của nhà cung cấp",
+        "likelihood": "Thấp",
+        "impact": "Cao",
+        "mitigation1": "Danh sách bên xử lý phụ có giới hạn, đã được thẩm định, với SCC khi áp dụng",
+        "mitigation2": "AES-256 khi lưu trữ, TLS 1.3 khi truyền tải",
+        "mitigation3": "Quy trình ứng phó sự cố được ghi lại với thông báo ICO trong 72 giờ"
+      },
+      "risk4": {
+        "risk": "AI xử lý nội dung nhạy cảm",
+        "likelihood": "Trung bình",
+        "impact": "Trung bình",
+        "mitigation1": "Không đào tạo trên dữ liệu người dùng",
+        "mitigation2": "Các yêu cầu được định tuyến qua Lovable AI Gateway theo SCC",
+        "mitigation3": "Các tính năng AI là tùy chọn tham gia và được mô tả bằng ngôn ngữ đơn giản"
+      },
+      "risk5": {
+        "risk": "Lạm dụng nền tảng cho hỗ trợ khủng hoảng",
+        "likelihood": "Trung bình",
+        "impact": "Cao",
+        "mitigation1": "Tuyên bố miễn trừ trách nhiệm thường trực rằng Theralink không phải là dịch vụ khủng hoảng",
+        "mitigation2": "Phát hiện từ khóa hướng người dùng đến các nguồn lực khẩn cấp địa phương tại /get-help",
+        "mitigation3": "Cổng đồng ý an toàn bắt buộc trong quá trình tham gia"
+      }
+    },
+    "section5": {
+      "title": "5. Rủi ro còn lại",
+      "body": "Sau các biện pháp giảm thiểu trên, rủi ro còn lại được đánh giá là <1>thấp</1>. Khoảng trống lớn nhất còn lại là thiếu báo cáo kiểm tra xâm nhập độc lập; việc giải quyết vấn đề này nằm trong lộ trình bảo mật của chúng tôi."
+    },
+    "section6": {
+      "title": "6. Xem xét",
+      "body": "DPIA này được xem xét ít nhất mỗi năm một lần, và bất cứ khi nào có thay đổi quan trọng đối với việc xử lý (ví dụ: một bên xử lý phụ mới, một danh mục dữ liệu mới, một tính năng mới làm thay đổi cơ sở pháp lý)."
+    },
+    "section7": {
+      "title": "7. Liên hệ",
+      "contactLabel": "Liên hệ Bảo vệ Dữ liệu:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Chính sách Ứng phó Sự cố",
+    "pageDescription": "Cách Theralink phát hiện, ứng phó và thông báo cho người dùng về các sự cố bảo mật hoặc dữ liệu, phù hợp với nghĩa vụ thông báo trong 72 giờ của UK GDPR.",
+    "backToTrust": "Quay lại Niềm tin & Bảo mật",
+    "title": "Chính sách Ứng phó Sự cố",
+    "lastReviewed": "Xem xét lần cuối: {{date}}",
+    "section1": {
+      "title": "1. Mục đích",
+      "body": "Chính sách này mô tả cách Theralink phát hiện, ngăn chặn, điều tra và thông báo cho các bên liên quan về các sự cố bảo mật hoặc dữ liệu cá nhân. Nó tồn tại để nhà trị liệu và khách hàng biết chính xác những gì cần mong đợi nếu có điều gì đó sai sót."
+    },
+    "section2": {
+      "title": "2. Điều gì được coi là sự cố",
+      "bullet1": "Truy cập, tiết lộ, thay đổi hoặc mất mát dữ liệu cá nhân trái phép.",
+      "bullet2": "Xâm phạm hệ thống xác thực hoặc tài khoản nhà trị liệu.",
+      "bullet3": "Gián đoạn dịch vụ kéo dài hơn 30 phút.",
+      "bullet4": "Phát hiện một lỗ hổng phần mềm có thể dẫn đến bất kỳ điều nào ở trên."
+    },
+    "section3": {
+      "title": "3. Phát hiện",
+      "intro": "Các sự cố được phát hiện thông qua:",
+      "bullet1": "Giám sát nền tảng tự động và theo dõi lỗi.",
+      "bullet2": "Quét bảo mật định kỳ và kiểm tra cơ sở dữ liệu.",
+      "bullet3": "Xem xét nhật ký kiểm toán đối với các thao tác nhạy cảm (truy cập dữ liệu của nhà trị liệu, xóa tài khoản, thay đổi vai trò).",
+      "bullet4": "Báo cáo từ người dùng hoặc nhà nghiên cứu bên ngoài qua <1>info@theralinkapp.me</1> hoặc <2>trang tiết lộ có trách nhiệm của chúng tôi</2>."
+    },
+    "section4": {
+      "title": "4. Dòng thời gian ứng phó",
+      "bullet1": "<1>Trong vòng 1 giờ kể từ khi phát hiện:</1> Phân loại báo cáo, xác định mức độ nghiêm trọng và bắt đầu ngăn chặn.",
+      "bullet2": "<1>Trong vòng 24 giờ:</1> Xác định phạm vi, người dùng bị ảnh hưởng và nguyên nhân gốc rễ.",
+      "bullet3": "<1>Trong vòng 72 giờ kể từ khi biết về một vi phạm dữ liệu cá nhân đủ điều kiện:</1> Thông báo cho Văn phòng Ủy viên Thông tin Vương quốc Anh (ICO) khi được yêu cầu theo Điều 33 UK GDPR.",
+      "bullet4": "<1>Không chậm trễ quá mức:</1> Thông báo trực tiếp cho người dùng bị ảnh hưởng (qua email và trong ứng dụng) khi sự cố có khả năng dẫn đến rủi ro cao đối với quyền và tự do của họ (Điều 34)."
+    },
+    "section5": {
+      "title": "5. Ngăn chặn & Khôi phục",
+      "bullet1": "Thu hồi thông tin đăng nhập bị xâm phạm và xoay vòng bất kỳ khóa hoặc token bị ảnh hưởng nào.",
+      "bullet2": "Vá lỗ hổng bảo mật cơ bản và xác minh bằng kiểm tra lại.",
+      "bullet3": "Khôi phục dịch vụ từ các bản sao lưu sạch nếu tính toàn vẹn dữ liệu bị nghi ngờ. Các bản sao lưu hàng ngày được lưu giữ với khả năng khôi phục theo thời điểm trên hạ tầng được quản lý.",
+      "bullet4": "Bảo toàn bằng chứng để xem xét sau sự cố."
+    },
+    "section6": {
+      "title": "6. Giao tiếp",
+      "body": "Các thông báo cho người dùng sẽ nêu rõ, bằng ngôn ngữ đơn giản: điều gì đã xảy ra, dữ liệu nào bị liên quan, chúng tôi đã làm gì, chúng tôi đang yêu cầu người dùng làm gì, và cách liên hệ với chúng tôi nếu có thắc mắc. Chúng tôi sẽ không giảm nhẹ mức độ nghiêm trọng. Chúng tôi sẽ không trì hoãn việc tiết lộ để quản lý danh tiếng."
+    },
+    "section7": {
+      "title": "7. Xem xét sau sự cố",
+      "body": "Trong vòng 14 ngày kể từ khi giải quyết, chúng tôi tiến hành một cuộc xem xét không quy trách nhiệm và cập nhật các biện pháp kiểm soát, mã nguồn, giám sát hoặc chính sách này để ngăn ngừa tái diễn. Một bản tóm tắt đã được biên tập được thêm vào sổ đăng ký sự cố nội bộ của chúng tôi."
+    },
+    "section8": {
+      "title": "8. Liên hệ",
+      "body": "Vấn đề bảo mật hoặc quyền riêng tư: <1>info@theralinkapp.me</1>. Chi tiết tiết lộ có trách nhiệm tại <2>trang tiết lộ có trách nhiệm của chúng tôi</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Tải xuống PDF",
+    "title": "Chính sách Bảo vệ",
+    "effectiveDate": "Ngày có hiệu lực: {{date}}",
+    "section1": {
+      "title": "1. Mục đích",
+      "body": "Chính sách này nêu cách tiếp cận của Theralink trong việc bảo vệ người dùng có thể gặp rủi ro bị tổn hại. Theralink là một công cụ hỗ trợ có cấu trúc. <1>không phải là dịch vụ khủng hoảng</1>. nhưng chúng tôi coi trọng nghĩa vụ chăm sóc của mình."
+    },
+    "crisisResources": {
+      "title": "Nguồn lực khủng hoảng cho quốc gia của bạn",
+      "body": "Chọn quốc gia của bạn để xem các đường dây khủng hoảng áp dụng cho bạn. Theralink không bao giờ thu thập vị trí chính xác của bạn; việc lựa chọn được thực hiện thủ công và bạn có thể thay đổi bất cứ lúc nào."
+    },
+    "section2": {
+      "title": "2. Phạm vi",
+      "body": "Chính sách này áp dụng cho tất cả người dùng, nhà trị liệu, người điều hành và nhân viên tương tác với nền tảng Theralink."
+    },
+    "section3": {
+      "title": "3. Phát hiện Khủng hoảng Tự động",
+      "intro": "Theralink triển khai giám sát tự động để phát hiện các dấu hiệu khủng hoảng:",
+      "bullet1": "Từ khóa và cụm từ liên quan đến tự làm hại bản thân hoặc ý nghĩ tự tử trong check-in và nhật ký",
+      "bullet2": "Điểm tâm trạng thấp kéo dài (tâm trạng ≤ 2 trong 3+ ngày liên tiếp)",
+      "bullet3": "Thẻ cảm xúc liên quan đến khủng hoảng được chọn rõ ràng trong quá trình check-in",
+      "whenDetected": "Khi được phát hiện, nền tảng ngay lập tức:",
+      "detectedBullet1": "Hiển thị các nguồn lực khủng hoảng cho quốc gia mà người dùng chọn (Theralink không bao giờ thu thập vị trí chính xác). Các đường dây quốc gia đã được xác minh được hiển thị khi chúng tôi có, và một liên kết đến danh bạ đường dây trợ giúp quốc tế ở mọi nơi khác",
+      "detectedBullet2": "Nâng một cờ rủi ro hiển thị cho nhà trị liệu được kết nối của người dùng, nếu có. Đây là một lời nhắc nỗ lực tốt nhất để nhà trị liệu xem xét, không phải giám sát thời gian thực, và có thể được xem sau nhiều giờ hoặc nhiều ngày",
+      "detectedBullet3": "Cung cấp quyền truy cập vào các công cụ ổn định tâm lý Khẩn cấp"
+    },
+    "section4": {
+      "title": "4. Trách nhiệm của Nhà trị liệu",
+      "intro": "Các nhà trị liệu sử dụng Theralink vẫn giữ <1>toàn bộ trách nhiệm lâm sàng</1> đối với khách hàng của họ:",
+      "bullet1": "Xem xét cờ rủi ro kịp thời khi được thông báo",
+      "bullet2": "Duy trì các quy trình bảo vệ riêng của mình phù hợp với cơ quan chuyên môn và cơ quan quản lý áp dụng tại nơi họ hành nghề",
+      "bullet3": "Nâng cao các mối quan ngại thông qua khuôn khổ quản trị lâm sàng riêng của họ",
+      "bullet4": "Ghi lại các hành động bảo vệ trong hồ sơ chuyên môn riêng của họ"
+    },
+    "section5": {
+      "title": "5. Trách nhiệm của Người điều hành",
+      "intro": "Người điều hành Peer Circle phải:",
+      "bullet1": "Hoàn thành đào tạo nhận thức về bảo vệ trước khi điều hành",
+      "bullet2": "Can thiệp nếu một người tham gia tiết lộ rủi ro bị tổn hại trong phiên",
+      "bullet3": "Hướng người tham gia đến các nguồn lực khủng hoảng và báo cáo sự cố qua nhật ký điều hành",
+      "bullet4": "Không bao giờ cố gắng cung cấp liệu pháp hoặc lời khuyên lâm sàng trong các vòng tròn"
+    },
+    "section6": {
+      "title": "6. Giới hạn của Nền tảng",
+      "intro": "Theralink <1>không phải là dịch vụ khủng hoảng</1>. Nền tảng:",
+      "bullet1": "Không giám sát nội dung người dùng theo thời gian thực. Cờ rủi ro được nhà trị liệu xem xét vào lần làm việc tiếp theo của họ, không phải ngay lập tức",
+      "bullet2": "Không thay thế cho phán đoán lâm sàng chuyên nghiệp",
+      "bullet3": "Không thể chuyển tuyến dịch vụ khẩn cấp thay mặt người dùng",
+      "bullet4": "Dựa vào việc phát hiện tự động có thể không nắm bắt được mọi tình huống"
+    },
+    "section7": {
+      "title": "7. Dữ liệu và Bảo mật",
+      "intro": "Các mối quan ngại về bảo vệ được xử lý với sự bảo mật nghiêm ngặt. Thông tin chỉ được chia sẻ:",
+      "bullet1": "Với nhà trị liệu được kết nối của người dùng",
+      "bullet2": "Với dịch vụ khẩn cấp nếu có mối đe dọa trực tiếp đến tính mạng (theo yêu cầu pháp luật)",
+      "bullet3": "Theo yêu cầu của nghĩa vụ pháp lý hoặc quy định"
+    },
+    "section8": {
+      "title": "8. Trẻ em và Thanh thiếu niên",
+      "body": "Theralink không dành cho người dùng dưới 18 tuổi. Nếu chúng tôi biết được rằng một người dùng dưới 18 tuổi, tài khoản của họ sẽ bị tạm ngưng và các bước thích hợp sẽ được thực hiện theo luật bảo vệ áp dụng tại quốc gia của người dùng."
+    },
+    "section9": {
+      "title": "9. Vương quốc Anh",
+      "body": "Phần này áp dụng cho người dùng và nhà trị liệu tại Vương quốc Anh. Ở mọi nơi khác, các phần chung ở trên áp dụng và các dịch vụ, cơ quan quản lý và luật pháp quốc gia riêng của bạn sẽ thay thế.",
+      "bullet1": "Dịch vụ khẩn cấp: 999. Trợ giúp y tế không khẩn cấp NHS: 111.",
+      "bullet2": "Samaritans: gọi 116 123, miễn phí, 24 giờ mỗi ngày, mọi ngày.",
+      "bullet3": "Shout: nhắn tin SHOUT đến 85258 miễn phí để được hỗ trợ nhắn tin 24 giờ.",
+      "bullet4": "Các nhà trị liệu tại Vương quốc Anh được kỳ vọng tuân theo các yêu cầu bảo vệ của cơ quan chuyên môn của họ, chẳng hạn như BACP, UKCP hoặc BPS.",
+      "bullet5": "Luật bảo vệ của Vương quốc Anh, bao gồm Đạo luật Trẻ em 1989 và 2004 và Đạo luật Chăm sóc 2014, áp dụng cho các mối quan ngại được nêu ra về người dùng tại Vương quốc Anh.",
+      "bullet6": "Các mối quan ngại về bảo vệ dữ liệu tại Vương quốc Anh có thể được nêu ra với Văn phòng Ủy viên Thông tin (ICO).",
+      "outsideUk": "Nếu bạn ở ngoài Vương quốc Anh, hãy sử dụng bộ chọn quốc gia ở trên để xem các đường dây khủng hoảng áp dụng tại nơi bạn sinh sống."
+    },
+    "section10": {
+      "title": "10. Xem xét",
+      "body": "Chính sách này được xem xét hàng năm và cập nhật khi cần thiết để phản ánh những thay đổi trong pháp luật, khả năng của nền tảng hoặc hướng dẫn thực hành tốt nhất từ các cơ quan quản lý và cơ quan chuyên môn liên quan."
+    },
+    "section11": {
+      "title": "11. Liên hệ",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Địa điểm: Vương quốc Anh"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Chính sách Bảo vệ",
+      "effectiveDateLine": "Ngày có hiệu lực: {{date}}",
+      "section1Title": "1. Mục đích",
+      "section1Body": "Chính sách này nêu cách tiếp cận của Theralink trong việc bảo vệ người dùng có thể gặp rủi ro bị tổn hại. Theralink là một công cụ hỗ trợ có cấu trúc. không phải là dịch vụ khủng hoảng. nhưng chúng tôi coi trọng nghĩa vụ chăm sóc của mình.",
+      "section2Title": "2. Phạm vi",
+      "section2Body": "Chính sách này áp dụng cho tất cả người dùng, nhà trị liệu, người điều hành và nhân viên tương tác với nền tảng Theralink.",
+      "section3Title": "3. Phát hiện Khủng hoảng Tự động",
+      "section3Intro": "Theralink triển khai giám sát tự động để phát hiện các dấu hiệu khủng hoảng:",
+      "section3Bullet1": "• Từ khóa và cụm từ liên quan đến tự làm hại bản thân hoặc ý nghĩ tự tử trong check-in và nhật ký",
+      "section3Bullet2": "• Điểm tâm trạng thấp kéo dài (tâm trạng ≤ 2 trong 3+ ngày liên tiếp)",
+      "section3Bullet3": "• Thẻ cảm xúc liên quan đến khủng hoảng được chọn rõ ràng trong quá trình check-in",
+      "section3WhenDetected": "Khi được phát hiện, nền tảng ngay lập tức:",
+      "section3DetectedBullet1": "• Hiển thị các nguồn lực khủng hoảng cho quốc gia mà người dùng chọn, hoặc một danh bạ đường dây trợ giúp quốc tế",
+      "section3DetectedBullet2": "• Nâng một cờ rủi ro hiển thị cho nhà trị liệu được kết nối (nỗ lực tốt nhất, không phải giám sát thời gian thực)",
+      "section3DetectedBullet3": "• Cung cấp quyền truy cập vào các công cụ ổn định tâm lý Khẩn cấp",
+      "section4Title": "4. Trách nhiệm của Nhà trị liệu",
+      "section4Intro": "Các nhà trị liệu sử dụng Theralink vẫn giữ toàn bộ trách nhiệm lâm sàng đối với khách hàng của họ. Cụ thể:",
+      "section4Bullet1": "• Xem xét cờ rủi ro kịp thời khi được thông báo",
+      "section4Bullet2": "• Duy trì các quy trình bảo vệ riêng của mình phù hợp với cơ quan chuyên môn và cơ quan quản lý áp dụng tại nơi họ hành nghề",
+      "section4Bullet3": "• Nâng cao các mối quan ngại thông qua khuôn khổ quản trị lâm sàng riêng của họ",
+      "section4Bullet4": "• Ghi lại các hành động bảo vệ trong hồ sơ chuyên môn riêng của họ",
+      "section5Title": "5. Trách nhiệm của Người điều hành",
+      "section5Intro": "Người điều hành Peer Circle phải:",
+      "section5Bullet1": "• Hoàn thành đào tạo nhận thức về bảo vệ trước khi điều hành",
+      "section5Bullet2": "• Can thiệp nếu một người tham gia tiết lộ rủi ro bị tổn hại trong phiên",
+      "section5Bullet3": "• Hướng người tham gia đến các nguồn lực khủng hoảng và báo cáo sự cố qua nhật ký điều hành",
+      "section5Bullet4": "• Không bao giờ cố gắng cung cấp liệu pháp hoặc lời khuyên lâm sàng trong các vòng tròn",
+      "section6Title": "6. Giới hạn của Nền tảng",
+      "section6Intro": "Theralink không phải là dịch vụ khủng hoảng. Nền tảng:",
+      "section6Bullet1": "• Không thể đảm bảo giám sát theo thời gian thực đối với mọi nội dung người dùng",
+      "section6Bullet2": "• Không thay thế cho phán đoán lâm sàng chuyên nghiệp",
+      "section6Bullet3": "• Không thể chuyển tuyến dịch vụ khẩn cấp thay mặt người dùng",
+      "section6Bullet4": "• Dựa vào việc phát hiện tự động có thể không nắm bắt được mọi tình huống",
+      "section7Title": "7. Dữ liệu và Bảo mật",
+      "section7Intro": "Các mối quan ngại về bảo vệ được xử lý với sự bảo mật nghiêm ngặt. Thông tin chỉ được chia sẻ:",
+      "section7Bullet1": "• Với nhà trị liệu được kết nối của người dùng",
+      "section7Bullet2": "• Với dịch vụ khẩn cấp nếu có mối đe dọa trực tiếp đến tính mạng (theo yêu cầu pháp luật)",
+      "section7Bullet3": "• Theo yêu cầu của nghĩa vụ pháp lý hoặc quy định",
+      "section8Title": "8. Trẻ em và Thanh thiếu niên",
+      "section8Body": "Theralink không dành cho người dùng dưới 18 tuổi. Nếu chúng tôi biết được rằng một người dùng dưới 18 tuổi, tài khoản của họ sẽ bị tạm ngưng và các bước thích hợp sẽ được thực hiện theo luật bảo vệ áp dụng tại quốc gia của người dùng.",
+      "section9Title": "9. Vương quốc Anh",
+      "section9Intro": "Phần này áp dụng cho người dùng và nhà trị liệu tại Vương quốc Anh. Ở mọi nơi khác, các phần chung ở trên áp dụng và các dịch vụ, cơ quan quản lý và luật pháp quốc gia riêng của bạn sẽ thay thế.",
+      "section9Bullet1": "• Dịch vụ khẩn cấp: 999. Trợ giúp y tế không khẩn cấp NHS: 111.",
+      "section9Bullet2": "• Samaritans: gọi 116 123, miễn phí, 24 giờ mỗi ngày, mọi ngày.",
+      "section9Bullet3": "• Shout: nhắn tin SHOUT đến 85258 miễn phí để được hỗ trợ nhắn tin 24 giờ.",
+      "section9Bullet4": "• Các nhà trị liệu tại Vương quốc Anh được kỳ vọng tuân theo các yêu cầu bảo vệ của cơ quan chuyên môn của họ, chẳng hạn như BACP, UKCP hoặc BPS.",
+      "section9Bullet5": "• Luật bảo vệ của Vương quốc Anh, bao gồm Đạo luật Trẻ em 1989 và 2004 và Đạo luật Chăm sóc 2014, áp dụng cho các mối quan ngại được nêu ra về người dùng tại Vương quốc Anh.",
+      "section9Bullet6": "• Các mối quan ngại về bảo vệ dữ liệu tại Vương quốc Anh có thể được nêu ra với Văn phòng Ủy viên Thông tin (ICO).",
+      "section10Title": "10. Xem xét",
+      "section10Body": "Chính sách này được xem xét hàng năm và cập nhật khi cần thiết để phản ánh những thay đổi trong pháp luật, khả năng của nền tảng hoặc hướng dẫn thực hành tốt nhất từ các cơ quan quản lý và cơ quan chuyên môn liên quan.",
+      "section11Title": "11. Liên hệ",
+      "section11Line1": "Mối quan ngại về bảo vệ: info@theralinkapp.me",
+      "section11Line2": "Địa điểm: Vương quốc Anh",
+      "footerLine": "Theralink. Chính sách Bảo vệ. Trang {{page}} / {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Tiết lộ Có Trách nhiệm",
+    "pageDescription": "Cách báo cáo lỗ hổng bảo mật trong Theralink, những gì cần mong đợi và quy tắc kiểm thử an toàn của chúng tôi.",
+    "backToTrust": "Quay lại Niềm tin & Bảo mật",
+    "title": "Tiết lộ Có Trách nhiệm",
+    "lastReviewed": "Xem xét lần cuối: {{date}}",
+    "section1": {
+      "title": "Cách báo cáo",
+      "body": "Gửi email đến <1>info@theralinkapp.me</1> với chi tiết về bất kỳ lỗ hổng bảo mật nào bạn tìm thấy. Bao gồm URL hoặc điểm cuối bị ảnh hưởng, các bước để tái tạo và tác động mà bạn tin rằng nó gây ra. Ảnh chụp màn hình hoặc một đoạn ghi hình ngắn sẽ hữu ích."
+    },
+    "section2": {
+      "title": "Những gì cần mong đợi",
+      "bullet1": "Chúng tôi xác nhận mọi báo cáo trong vòng 72 giờ.",
+      "bullet2": "Chúng tôi điều tra một cách thiện chí và cập nhật cho bạn trong khi chúng tôi làm việc để khắc phục.",
+      "bullet3": "Chúng tôi sẽ ghi công khai cho bạn nếu bạn muốn, sau khi vấn đề được giải quyết."
+    },
+    "section3": {
+      "title": "Quy tắc kiểm thử",
+      "body": "Theralink nắm giữ dữ liệu sức khỏe tâm thần nhạy cảm, vì vậy vui lòng không chạy các thử nghiệm có thể làm suy giảm dịch vụ đối với người dùng thực. Điều này có nghĩa là không quét tự động các điểm cuối đã xác thực, không kiểm thử từ chối dịch vụ, không kỹ thuật xã hội đối với nhân viên hoặc nhà trị liệu, và không truy cập, sửa đổi hoặc lưu giữ dữ liệu của người khác. Sử dụng tài khoản thử nghiệm của riêng bạn bất cứ khi nào có thể."
+    },
+    "section4": {
+      "title": "Chính sách đọc được bằng máy",
+      "body": "Cùng chi tiết liên hệ được công bố trong tệp bảo mật đọc được bằng máy của chúng tôi tại <1>/.well-known/security.txt</1>. Quy trình xử lý sự cố đầy đủ của chúng tôi nằm trong <2>Chính sách Ứng phó Sự cố</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Tải xuống PDF",
+    "title": "Chính sách Sử dụng Chấp nhận Được",
+    "effectiveDate": "Ngày có hiệu lực: {{date}}",
+    "section1": {
+      "title": "1. Mục đích",
+      "body": "Chính sách Sử dụng Chấp nhận Được này (\"AUP\") xác định các quy tắc và kỳ vọng đối với tất cả người dùng của nền tảng Theralink. Nó tồn tại để duy trì một môi trường an toàn, hỗ trợ và chuyên nghiệp cho tất cả mọi người."
+    },
+    "section2": {
+      "title": "2. Phạm vi",
+      "body": "Chính sách này áp dụng cho tất cả người dùng bao gồm cá nhân, nhà trị liệu, người điều hành và quản trị viên tổ chức."
+    },
+    "section3": {
+      "title": "3. Sử dụng Được Chấp nhận",
+      "intro": "Bạn có thể sử dụng Theralink để:",
+      "bullet1": "Hoàn thành check-in, bài suy ngẫm và nhật ký để tự điều chỉnh cảm xúc cá nhân",
+      "bullet2": "Tham gia Peer Support Circles một cách tôn trọng",
+      "bullet3": "Sử dụng các lộ trình có hướng dẫn và tài nguyên thư viện kỹ năng để tự phát triển",
+      "bullet4": "Giao tiếp với nhà trị liệu của bạn thông qua nền tảng",
+      "bullet5": "Quản lý hoạt động trị liệu của bạn (nhà trị liệu)"
+    },
+    "section4": {
+      "title": "4. Hành vi Bị Cấm",
+      "intro": "Bạn không được:",
+      "bullet1": "Sử dụng nền tảng để quấy rối, bắt nạt, đe dọa hoặc uy hiếp người dùng khác",
+      "bullet2": "Chia sẻ thông tin cá nhân của người dùng khác mà không có sự đồng ý",
+      "bullet3": "Đăng nội dung cổ súy tự làm hại bản thân, bạo lực hoặc hoạt động bất hợp pháp",
+      "bullet4": "Xuyên tạc danh tính hoặc trình độ chuyên môn của bạn",
+      "bullet5": "Sử dụng nền tảng để chào mời thương mại không liên quan đến dịch vụ trị liệu",
+      "bullet6": "Cố gắng truy cập dữ liệu của người dùng khác hoặc vượt qua các biện pháp bảo mật",
+      "bullet7": "Sử dụng script tự động, bot hoặc trình thu thập dữ liệu trên nền tảng",
+      "bullet8": "Tải lên các tệp hoặc mã độc hại",
+      "bullet9": "Sử dụng các tính năng AI để tạo nội dung có hại, gây hiểu lầm hoặc nguy hiểm về mặt lâm sàng"
+    },
+    "section5": {
+      "title": "5. Quy tắc Ứng xử trong Peer Circle",
+      "intro": "Trong Peer Support Circles, các quy tắc bổ sung được áp dụng:",
+      "bullet1": "Tôn trọng tính bảo mật. không chia sẻ những gì người khác tiết lộ bên ngoài vòng tròn",
+      "bullet2": "Không đưa ra lời khuyên lâm sàng nếu bạn không phải là chuyên gia có trình độ",
+      "bullet3": "Tuân theo hướng dẫn của người điều hành",
+      "bullet4": "Sử dụng các câu \"Tôi\" và tránh ngôn ngữ đối đầu"
+    },
+    "section6": {
+      "title": "6. Tiêu chuẩn Nội dung",
+      "intro": "Mọi nội dung bạn tạo không được chứa:",
+      "bullet1": "Ngôn từ thù ghét hoặc nội dung phân biệt đối xử",
+      "bullet2": "Nội dung khiêu dâm rõ ràng",
+      "bullet3": "Nội dung vi phạm quyền sở hữu trí tuệ",
+      "bullet4": "Spam hoặc nội dung gây rối lặp đi lặp lại"
+    },
+    "section7": {
+      "title": "7. Thực thi",
+      "intro": "Vi phạm chính sách này có thể dẫn đến:",
+      "bullet1": "Cảnh báo chính thức",
+      "bullet2": "Tạm ngưng các tính năng tài khoản",
+      "bullet3": "Bị loại khỏi Peer Support Circles",
+      "bullet4": "Chấm dứt tài khoản vĩnh viễn",
+      "bullet5": "Báo cáo cho cơ quan có thẩm quyền khi luật pháp yêu cầu",
+      "closing": "Theralink áp dụng <1>hệ thống ba lần cảnh cáo</1> đối với các vi phạm không nghiêm trọng. Các vi phạm nghiêm trọng (ví dụ: đe dọa bạo lực, gian lận thông tin xác thực) có thể dẫn đến chấm dứt ngay lập tức."
+    },
+    "section8": {
+      "title": "8. Báo cáo Vi phạm",
+      "body": "Nếu bạn chứng kiến một vi phạm, hãy báo cáo cho <1>info@theralinkapp.me</1> hoặc thông qua hệ thống báo cáo điều hành trong ứng dụng. Tất cả báo cáo đều được xem xét một cách bảo mật."
+    },
+    "section9": {
+      "title": "9. Thay đổi đối với Chính sách này",
+      "body": "Chúng tôi có thể cập nhật AUP này theo định kỳ. Những thay đổi quan trọng sẽ được thông báo qua nền tảng. Việc tiếp tục sử dụng đồng nghĩa với việc chấp nhận chính sách đã cập nhật."
+    },
+    "section10": {
+      "title": "10. Liên hệ",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Địa điểm: Vương quốc Anh"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Chính sách Sử dụng Chấp nhận Được",
+      "effectiveDateLine": "Ngày có hiệu lực: {{date}}",
+      "section1Title": "1. Mục đích",
+      "section1Body": "Chính sách Sử dụng Chấp nhận Được này (\"AUP\") xác định các quy tắc và kỳ vọng đối với tất cả người dùng của nền tảng Theralink. Nó tồn tại để duy trì một môi trường an toàn, hỗ trợ và chuyên nghiệp cho tất cả mọi người.",
+      "section2Title": "2. Phạm vi",
+      "section2Body": "Chính sách này áp dụng cho tất cả người dùng bao gồm cá nhân, nhà trị liệu, người điều hành và quản trị viên tổ chức.",
+      "section3Title": "3. Sử dụng Được Chấp nhận",
+      "section3Intro": "Bạn có thể sử dụng Theralink để:",
+      "section3Bullet1": "• Hoàn thành check-in, bài suy ngẫm và nhật ký để tự điều chỉnh cảm xúc cá nhân",
+      "section3Bullet2": "• Tham gia Peer Support Circles một cách tôn trọng",
+      "section3Bullet3": "• Sử dụng các lộ trình có hướng dẫn và tài nguyên thư viện kỹ năng để tự phát triển",
+      "section3Bullet4": "• Giao tiếp với nhà trị liệu của bạn thông qua nền tảng",
+      "section3Bullet5": "• Quản lý hoạt động trị liệu của bạn (nhà trị liệu)",
+      "section4Title": "4. Hành vi Bị Cấm",
+      "section4Intro": "Bạn không được:",
+      "section4Bullet1": "• Sử dụng nền tảng để quấy rối, bắt nạt, đe dọa hoặc uy hiếp người dùng khác",
+      "section4Bullet2": "• Chia sẻ thông tin cá nhân của người dùng khác mà không có sự đồng ý",
+      "section4Bullet3": "• Đăng nội dung cổ súy tự làm hại bản thân, bạo lực hoặc hoạt động bất hợp pháp",
+      "section4Bullet4": "• Xuyên tạc danh tính hoặc trình độ chuyên môn của bạn",
+      "section4Bullet5": "• Sử dụng nền tảng để chào mời thương mại không liên quan đến dịch vụ trị liệu",
+      "section4Bullet6": "• Cố gắng truy cập dữ liệu của người dùng khác hoặc vượt qua các biện pháp bảo mật",
+      "section4Bullet7": "• Sử dụng script tự động, bot hoặc trình thu thập dữ liệu trên nền tảng",
+      "section4Bullet8": "• Tải lên các tệp hoặc mã độc hại",
+      "section4Bullet9": "• Sử dụng các tính năng AI để tạo nội dung có hại, gây hiểu lầm hoặc nguy hiểm về mặt lâm sàng",
+      "section5Title": "5. Quy tắc Ứng xử trong Peer Circle",
+      "section5Intro": "Trong Peer Support Circles, các quy tắc bổ sung được áp dụng:",
+      "section5Bullet1": "• Tôn trọng tính bảo mật. không chia sẻ những gì người khác tiết lộ bên ngoài vòng tròn",
+      "section5Bullet2": "• Không đưa ra lời khuyên lâm sàng nếu bạn không phải là chuyên gia có trình độ",
+      "section5Bullet3": "• Tuân theo hướng dẫn của người điều hành",
+      "section5Bullet4": "• Sử dụng các câu \"Tôi\" và tránh ngôn ngữ đối đầu",
+      "section6Title": "6. Tiêu chuẩn Nội dung",
+      "section6Intro": "Mọi nội dung bạn tạo (nhật ký, bài suy ngẫm, tin nhắn vòng tròn) không được chứa:",
+      "section6Bullet1": "• Ngôn từ thù ghét hoặc nội dung phân biệt đối xử",
+      "section6Bullet2": "• Nội dung khiêu dâm rõ ràng",
+      "section6Bullet3": "• Nội dung vi phạm quyền sở hữu trí tuệ",
+      "section6Bullet4": "• Spam hoặc nội dung gây rối lặp đi lặp lại",
+      "section7Title": "7. Thực thi",
+      "section7Intro": "Vi phạm chính sách này có thể dẫn đến:",
+      "section7Bullet1": "• Cảnh báo chính thức",
+      "section7Bullet2": "• Tạm ngưng các tính năng tài khoản",
+      "section7Bullet3": "• Bị loại khỏi Peer Support Circles",
+      "section7Bullet4": "• Chấm dứt tài khoản vĩnh viễn",
+      "section7Bullet5": "• Báo cáo cho cơ quan có thẩm quyền khi luật pháp yêu cầu",
+      "section7Closing": "Theralink áp dụng hệ thống ba lần cảnh cáo đối với các vi phạm không nghiêm trọng. Các vi phạm nghiêm trọng (ví dụ: đe dọa bạo lực, gian lận thông tin xác thực) có thể dẫn đến chấm dứt ngay lập tức.",
+      "section8Title": "8. Báo cáo Vi phạm",
+      "section8Body": "Nếu bạn chứng kiến một vi phạm chính sách này, hãy báo cáo cho info@theralinkapp.me hoặc thông qua hệ thống báo cáo điều hành trong ứng dụng. Tất cả báo cáo đều được xem xét một cách bảo mật.",
+      "section9Title": "9. Thay đổi đối với Chính sách này",
+      "section9Body": "Chúng tôi có thể cập nhật AUP này theo định kỳ. Những thay đổi quan trọng sẽ được thông báo qua nền tảng. Việc tiếp tục sử dụng đồng nghĩa với việc chấp nhận chính sách đã cập nhật.",
+      "section10Title": "10. Liên hệ",
+      "section10Line1": "Email: info@theralinkapp.me",
+      "section10Line2": "Địa điểm: Vương quốc Anh",
+      "footerLine": "Theralink. Chính sách Sử dụng Chấp nhận Được. Trang {{page}} / {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Tải xuống PDF",
+    "title": "Thỏa thuận Xử lý Dữ liệu",
+    "effectiveDate": "Ngày có hiệu lực: {{date}}",
+    "section1": {
+      "title": "1. Các Bên",
+      "intro": "Thỏa thuận Xử lý Dữ liệu này (\"DPA\") được ký kết giữa:",
+      "bullet1": "<1>Nhà trị liệu</1> (\"Bên Kiểm soát Dữ liệu\"). chuyên gia đã đăng ký sử dụng Theralink để quản lý các mối quan hệ với khách hàng.",
+      "bullet2": "<1>Theralink</1> (\"Bên Xử lý Dữ liệu\"). nền tảng được vận hành từ Vương quốc Anh xử lý dữ liệu cá nhân thay mặt Bên Kiểm soát."
+    },
+    "section2": {
+      "title": "2. Định nghĩa",
+      "body": "\"Dữ liệu Cá nhân\", \"Xử lý\", \"Chủ thể Dữ liệu\", \"Bên Xử lý Phụ\" và \"Cơ quan Giám sát\" có ý nghĩa được quy định trong <1>UK GDPR</1> và <3>Đạo luật Bảo vệ Dữ liệu năm 2018</3>."
+    },
+    "section3": {
+      "title": "3. Phạm vi và Mục đích",
+      "body1": "Theralink chỉ xử lý dữ liệu cá nhân nhằm mục đích cung cấp cổng thông tin nhà trị liệu, bao gồm: quản lý mối quan hệ với khách hàng, ghi chú buổi làm việc, lên lịch, theo dõi kết quả và chuẩn bị buổi làm việc có sự hỗ trợ của AI.",
+      "body2": "<1>Chủ thể dữ liệu:</1> Khách hàng của nhà trị liệu đã đăng ký trên nền tảng Theralink.",
+      "body3": "<1>Danh mục dữ liệu:</1> Họ tên, email, dữ liệu check-in tâm trạng, nhật ký, ghi chú buổi làm việc, điểm đánh giá và giao tiếp giữa nhà trị liệu và khách hàng."
+    },
+    "section4": {
+      "title": "4. Nghĩa vụ của Bên Xử lý",
+      "intro": "Theralink sẽ:",
+      "bullet1": "Chỉ xử lý dữ liệu cá nhân theo hướng dẫn bằng văn bản từ Bên Kiểm soát.",
+      "bullet2": "Đảm bảo những người được ủy quyền xử lý dữ liệu cá nhân bị ràng buộc bởi nghĩa vụ bảo mật.",
+      "bullet3Intro": "Triển khai các biện pháp kỹ thuật và tổ chức phù hợp theo Điều 32 UK GDPR:",
+      "bullet3Sub1": "Mã hóa AES-256 khi lưu trữ và TLS 1.3 khi truyền tải",
+      "bullet3Sub2": "Bảo mật Cấp Hàng đảm bảo sự tách biệt dữ liệu giữa các nhà trị liệu và khách hàng",
+      "bullet3Sub3": "Đánh giá bảo mật định kỳ và kiểm toán quyền truy cập",
+      "bullet4": "Không thuê một bên xử lý khác mà không có sự ủy quyền bằng văn bản trước.",
+      "bullet5": "Hỗ trợ Bên Kiểm soát trong việc phản hồi các yêu cầu của chủ thể dữ liệu (truy cập, chỉnh sửa, xóa, chuyển dữ liệu).",
+      "bullet6": "Xóa hoặc trả lại toàn bộ dữ liệu cá nhân khi chấm dứt, trừ khi pháp luật yêu cầu lưu trữ.",
+      "bullet7": "Cung cấp mọi thông tin cần thiết để chứng minh sự tuân thủ và cho phép kiểm toán."
+    },
+    "section5": {
+      "title": "5. Bên Xử lý Phụ",
+      "intro": "Theralink sử dụng các danh mục bên xử lý phụ sau:",
+      "bullet1": "Hạ tầng lưu trữ đám mây (lưu trữ dữ liệu và tính toán)",
+      "bullet2": "Dịch vụ xác thực (xác minh danh tính)",
+      "bullet3": "Nhà cung cấp mô hình AI (chuẩn bị buổi làm việc. nhà cung cấp không lưu giữ dữ liệu nào)",
+      "notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với <1>thông báo trước 30 ngày</1>."
+    },
+    "section6": {
+      "title": "6. Thông báo Vi phạm Dữ liệu",
+      "intro": "Theralink sẽ thông báo cho Bên Kiểm soát <1>không chậm trễ quá mức</1> (và trong vòng 72 giờ) sau khi biết về một vi phạm dữ liệu cá nhân, cung cấp:",
+      "bullet1": "Bản chất của vi phạm bao gồm các danh mục và số lượng gần đúng của các chủ thể dữ liệu bị ảnh hưởng",
+      "bullet2": "Chi tiết liên hệ của đầu mối bảo vệ dữ liệu",
+      "bullet3": "Hậu quả có khả năng xảy ra của vi phạm",
+      "bullet4": "Các biện pháp đã thực hiện hoặc đề xuất để giải quyết vi phạm"
+    },
+    "section7": {
+      "title": "7. Chuyển giao Quốc tế",
+      "body": "Khi dữ liệu cá nhân được chuyển ra ngoài Vương quốc Anh, Theralink đảm bảo có các biện pháp bảo vệ thích hợp, bao gồm Thỏa thuận Chuyển Dữ liệu Quốc tế của Vương quốc Anh hoặc Điều khoản Hợp đồng Tiêu chuẩn khi thích hợp."
+    },
+    "section8": {
+      "title": "8. Lưu giữ Dữ liệu",
+      "body": "Dữ liệu cá nhân được lưu giữ trong suốt thời gian tài khoản hoạt động của nhà trị liệu. Khi đóng tài khoản hoặc ngắt kết nối với khách hàng, dữ liệu sẽ bị xóa trong vòng <1>90 ngày</1> trừ khi có nghĩa vụ lưu giữ theo pháp luật."
+    },
+    "section9": {
+      "title": "9. Luật Áp dụng",
+      "body": "DPA này chịu sự điều chỉnh của luật pháp Anh và xứ Wales. Mọi tranh chấp sẽ thuộc thẩm quyền xét xử độc quyền của tòa án Anh và xứ Wales."
+    },
+    "section10": {
+      "title": "10. Liên hệ",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Địa điểm: Vương quốc Anh"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Thỏa thuận Xử lý Dữ liệu. BẢO MẬT",
+      "effectiveDateLine": "Ngày có hiệu lực: {{date}}",
+      "section1Title": "1. Các Bên",
+      "section1Intro": "Thỏa thuận Xử lý Dữ liệu này (\"DPA\") được ký kết giữa:",
+      "section1Bullet1": "• Nhà trị liệu (\"Bên Kiểm soát Dữ liệu\"). chuyên gia đã đăng ký sử dụng Theralink để quản lý các mối quan hệ với khách hàng.",
+      "section1Bullet2": "• Theralink (\"Bên Xử lý Dữ liệu\"). nền tảng được vận hành từ Vương quốc Anh xử lý dữ liệu cá nhân thay mặt Bên Kiểm soát.",
+      "section2Title": "2. Định nghĩa",
+      "section2Body": "\"Dữ liệu Cá nhân\", \"Xử lý\", \"Chủ thể Dữ liệu\", \"Bên Xử lý Phụ\" và \"Cơ quan Giám sát\" có ý nghĩa được quy định trong UK GDPR và Đạo luật Bảo vệ Dữ liệu năm 2018.",
+      "section3Title": "3. Phạm vi và Mục đích",
+      "section3Body1": "Theralink chỉ xử lý dữ liệu cá nhân nhằm mục đích cung cấp cổng thông tin nhà trị liệu, bao gồm: quản lý mối quan hệ với khách hàng, ghi chú buổi làm việc, lên lịch, theo dõi kết quả và chuẩn bị buổi làm việc có sự hỗ trợ của AI.",
+      "section3Body2": "Chủ thể dữ liệu bao gồm: khách hàng của nhà trị liệu đã đăng ký trên nền tảng Theralink.",
+      "section3Body3": "Danh mục dữ liệu được xử lý: họ tên, email, dữ liệu check-in tâm trạng, nhật ký, ghi chú buổi làm việc, điểm đánh giá và giao tiếp giữa nhà trị liệu và khách hàng.",
+      "section4Title": "4. Nghĩa vụ của Bên Xử lý",
+      "section4Intro": "Theralink sẽ:",
+      "section4A": "a) Chỉ xử lý dữ liệu cá nhân theo hướng dẫn bằng văn bản từ Bên Kiểm soát, bao gồm cả việc chuyển giao đến các nước thứ ba.",
+      "section4B": "b) Đảm bảo những người được ủy quyền xử lý dữ liệu cá nhân bị ràng buộc bởi nghĩa vụ bảo mật.",
+      "section4C": "c) Triển khai các biện pháp kỹ thuật và tổ chức phù hợp theo Điều 32 UK GDPR, bao gồm:",
+      "section4CBullet1": "   • Mã hóa AES-256 khi lưu trữ và TLS 1.3 khi truyền tải",
+      "section4CBullet2": "   • Bảo mật Cấp Hàng đảm bảo sự tách biệt dữ liệu giữa các nhà trị liệu và khách hàng",
+      "section4CBullet3": "   • Đánh giá bảo mật định kỳ và kiểm toán quyền truy cập",
+      "section4D": "d) Không thuê một bên xử lý khác mà không có sự ủy quyền bằng văn bản trước của Bên Kiểm soát.",
+      "section4E": "e) Hỗ trợ Bên Kiểm soát trong việc phản hồi các yêu cầu của chủ thể dữ liệu (truy cập, chỉnh sửa, xóa, chuyển dữ liệu).",
+      "section4F": "f) Xóa hoặc trả lại toàn bộ dữ liệu cá nhân khi chấm dứt, trừ khi pháp luật yêu cầu lưu trữ.",
+      "section4G": "g) Cung cấp mọi thông tin cần thiết để chứng minh sự tuân thủ và cho phép kiểm toán.",
+      "section5Title": "5. Bên Xử lý Phụ",
+      "section5Intro": "Theralink sử dụng các danh mục bên xử lý phụ sau:",
+      "section5Bullet1": "• Hạ tầng lưu trữ đám mây (lưu trữ dữ liệu và tính toán)",
+      "section5Bullet2": "• Dịch vụ xác thực (xác minh danh tính)",
+      "section5Bullet3": "• Nhà cung cấp mô hình AI (chuẩn bị buổi làm việc. nhà cung cấp không lưu giữ dữ liệu nào)",
+      "section5Notice": "Bên Kiểm soát sẽ được thông báo về bất kỳ thay đổi nào đối với bên xử lý phụ với thông báo trước 30 ngày.",
+      "section6Title": "6. Thông báo Vi phạm Dữ liệu",
+      "section6Intro": "Theralink sẽ thông báo cho Bên Kiểm soát không chậm trễ quá mức (và trong mọi trường hợp trong vòng 72 giờ) sau khi biết về một vi phạm dữ liệu cá nhân, cung cấp:",
+      "section6Bullet1": "• Bản chất của vi phạm bao gồm các danh mục và số lượng gần đúng của các chủ thể dữ liệu bị ảnh hưởng",
+      "section6Bullet2": "• Tên và chi tiết liên hệ của đầu mối bảo vệ dữ liệu",
+      "section6Bullet3": "• Hậu quả có khả năng xảy ra của vi phạm",
+      "section6Bullet4": "• Các biện pháp đã thực hiện hoặc đề xuất để giải quyết vi phạm",
+      "section7Title": "7. Chuyển giao Quốc tế",
+      "section7Body": "Khi dữ liệu cá nhân được chuyển ra ngoài Vương quốc Anh, Theralink đảm bảo có các biện pháp bảo vệ thích hợp, bao gồm Thỏa thuận Chuyển Dữ liệu Quốc tế của Vương quốc Anh hoặc Điều khoản Hợp đồng Tiêu chuẩn khi thích hợp.",
+      "section8Title": "8. Lưu giữ Dữ liệu",
+      "section8Body": "Dữ liệu cá nhân được lưu giữ trong suốt thời gian tài khoản hoạt động của nhà trị liệu. Khi đóng tài khoản hoặc ngắt kết nối với khách hàng, dữ liệu sẽ bị xóa trong vòng 90 ngày trừ khi có nghĩa vụ lưu giữ theo pháp luật.",
+      "section9Title": "9. Luật Áp dụng",
+      "section9Body": "DPA này chịu sự điều chỉnh của luật pháp Anh và xứ Wales. Mọi tranh chấp sẽ thuộc thẩm quyền xét xử độc quyền của tòa án Anh và xứ Wales.",
+      "section10Title": "10. Liên hệ",
+      "section10Line1": "Yêu cầu về Bảo vệ Dữ liệu: info@theralinkapp.me",
+      "section10Line2": "Địa điểm: Vương quốc Anh",
+      "footerLine": "Theralink. Thỏa thuận Xử lý Dữ liệu. Trang {{page}} / {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Tải xuống PDF",
+    "title": "Thỏa thuận Nhà trị liệu",
+    "effectiveDate": "Ngày có hiệu lực: {{date}}",
+    "section1": {
+      "title": "1. Giới thiệu",
+      "body": "Thỏa thuận Nhà trị liệu này (\"Thỏa thuận\") điều chỉnh mối quan hệ giữa Theralink và các nhà trị liệu (\"bạn\", \"Nhà trị liệu\") sử dụng nền tảng để quản lý các mối quan hệ với khách hàng và cung cấp hỗ trợ trị liệu."
+    },
+    "section2": {
+      "title": "2. Điều kiện và Trình độ",
+      "intro": "Khi đăng ký làm Nhà trị liệu trên Theralink, bạn xác nhận rằng:",
+      "bullet1": "Bạn có trình độ được công nhận về tư vấn, tâm lý trị liệu hoặc tâm lý học lâm sàng",
+      "bullet2": "Bạn là thành viên của một cơ quan chuyên môn liên quan (ví dụ: BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Bạn duy trì bảo hiểm trách nhiệm nghề nghiệp",
+      "bullet4": "Bạn tuân thủ khuôn khổ đạo đức của cơ quan chuyên môn của mình",
+      "bullet5": "Bạn có quyền hành nghề hợp pháp tại khu vực pháp lý của mình",
+      "closing": "Theralink bảo lưu quyền yêu cầu bằng chứng về trình độ và tạm ngưng tài khoản trong khi chờ xác minh."
+    },
+    "section3": {
+      "title": "3. Ứng xử Chuyên nghiệp",
+      "intro": "Bạn đồng ý:",
+      "bullet1": "Luôn duy trì ranh giới chuyên nghiệp phù hợp với khách hàng",
+      "bullet2": "Cung cấp dịch vụ trong phạm vi năng lực chuyên môn của bạn",
+      "bullet3": "Phản hồi các cờ rủi ro và mối quan ngại về bảo vệ kịp thời",
+      "bullet4": "Duy trì tính bảo mật phù hợp với quy tắc chuyên môn của bạn và UK GDPR",
+      "bullet5": "Không sử dụng Theralink để chào mời khách hàng cho dịch vụ ngoài nền tảng, vi phạm các điều khoản này",
+      "bullet6": "Tuân thủ Chính sách Bảo vệ và Chính sách Sử dụng Chấp nhận Được của Theralink"
+    },
+    "section4": {
+      "title": "4. Trách nhiệm Dữ liệu",
+      "intro": "Với tư cách là Bên Kiểm soát Dữ liệu đối với dữ liệu khách hàng của bạn (theo <1>Thỏa thuận Xử lý Dữ liệu</1>):",
+      "bullet1": "Bạn chịu trách nhiệm về việc lấy sự đồng ý phù hợp từ khách hàng",
+      "bullet2": "Bạn phải duy trì hồ sơ riêng của mình theo yêu cầu của cơ quan chuyên môn của bạn",
+      "bullet3": "Bạn không được xuất hoặc lưu trữ dữ liệu khách hàng ở những nơi không an toàn",
+      "bullet4": "Bạn phải thông báo cho Theralink nếu bạn biết về một vi phạm dữ liệu ảnh hưởng đến khách hàng của mình"
+    },
+    "section5": {
+      "title": "5. Trách nhiệm Lâm sàng",
+      "intro": "Theralink là công cụ quản lý hành nghề và hỗ trợ khách hàng. <1>Trách nhiệm lâm sàng đối với việc chăm sóc khách hàng hoàn toàn thuộc về bạn.</1> Theralink không:",
+      "bullet1": "Cung cấp giám sát lâm sàng",
+      "bullet2": "Đưa ra quyết định lâm sàng thay mặt bạn",
+      "bullet3": "Đảm bảo tính chính xác của nội dung chuẩn bị buổi làm việc do AI tạo ra",
+      "bullet4": "Chịu trách nhiệm pháp lý đối với kết quả lâm sàng"
+    },
+    "section6": {
+      "title": "6. Tính năng Hỗ trợ AI",
+      "intro": "Theralink cung cấp chuẩn bị buổi làm việc và nhận định có sự hỗ trợ của AI. Bạn thừa nhận rằng:",
+      "bullet1": "Kết quả AI chỉ là gợi ý và phải được xem xét bằng phán đoán chuyên môn",
+      "bullet2": "Nội dung do AI tạo ra không cấu thành lời khuyên lâm sàng",
+      "bullet3": "Bạn chịu trách nhiệm về bất kỳ quyết định lâm sàng nào được đưa ra bằng cách sử dụng thông tin hỗ trợ bởi AI"
+    },
+    "section7": {
+      "title": "7. Điều hành Peer Circle",
+      "intro": "Nếu bạn điều hành Peer Support Circles, bạn đồng ý:",
+      "bullet1": "Hoàn thành đào tạo bảo vệ bắt buộc",
+      "bullet2": "Tuân theo hướng dẫn điều hành Circle",
+      "bullet3": "Báo cáo các sự cố bảo vệ qua nhật ký điều hành",
+      "bullet4": "Duy trì ranh giới chuyên nghiệp trong các bối cảnh nhóm"
+    },
+    "section8": {
+      "title": "8. Phí và Thanh toán",
+      "body": "Các tính năng dành cho nhà trị liệu trên Theralink có thể phải chịu phí đăng ký hoặc phí theo từng khách hàng như được nêu trong bảng giá hiện hành. Theralink bảo lưu quyền thay đổi giá với thông báo trước 30 ngày."
+    },
+    "section9": {
+      "title": "9. Chấm dứt",
+      "intro": "Bất kỳ bên nào cũng có thể chấm dứt Thỏa thuận này với thông báo bằng văn bản trước 30 ngày. Khi chấm dứt:",
+      "bullet1": "Các mối quan hệ với khách hàng sẽ được kết thúc theo cách có trật tự",
+      "bullet2": "Dữ liệu khách hàng sẽ được lưu giữ trong 90 ngày rồi bị xóa (trừ khi nghĩa vụ pháp lý yêu cầu khác)",
+      "bullet3": "Bạn phải thông báo cho khách hàng của mình về việc chuyển giao"
+    },
+    "section10": {
+      "title": "10. Giới hạn Trách nhiệm Pháp lý",
+      "intro": "Theralink cung cấp nền tảng \"nguyên trạng\" và trong phạm vi tối đa được pháp luật cho phép, loại trừ trách nhiệm pháp lý đối với:",
+      "bullet1": "Kết quả lâm sàng phát sinh từ việc bạn sử dụng nền tảng",
+      "bullet2": "Mất mát dữ liệu vượt ngoài các biện pháp bảo vệ kỹ thuật hợp lý",
+      "bullet3": "Hành động hoặc thiếu sót của khách hàng",
+      "bullet4": "Gián đoạn dịch vụ của bên thứ ba"
+    },
+    "section11": {
+      "title": "11. Luật Áp dụng",
+      "body": "Thỏa thuận này chịu sự điều chỉnh của luật pháp Anh và xứ Wales."
+    },
+    "section12": {
+      "title": "12. Liên hệ",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Địa điểm: Vương quốc Anh"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Thỏa thuận Nhà trị liệu",
+      "effectiveDateLine": "Ngày có hiệu lực: {{date}}",
+      "section1Title": "1. Giới thiệu",
+      "section1Body": "Thỏa thuận Nhà trị liệu này (\"Thỏa thuận\") điều chỉnh mối quan hệ giữa Theralink và các nhà trị liệu (\"bạn\", \"Nhà trị liệu\") sử dụng nền tảng để quản lý các mối quan hệ với khách hàng và cung cấp hỗ trợ trị liệu.",
+      "section2Title": "2. Điều kiện và Trình độ",
+      "section2Intro": "Khi đăng ký làm Nhà trị liệu trên Theralink, bạn xác nhận rằng:",
+      "section2Bullet1": "• Bạn có trình độ được công nhận về tư vấn, tâm lý trị liệu hoặc tâm lý học lâm sàng",
+      "section2Bullet2": "• Bạn là thành viên của một cơ quan chuyên môn liên quan (ví dụ: BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Bạn duy trì bảo hiểm trách nhiệm nghề nghiệp",
+      "section2Bullet4": "• Bạn tuân thủ khuôn khổ đạo đức của cơ quan chuyên môn của mình",
+      "section2Bullet5": "• Bạn có quyền hành nghề hợp pháp tại khu vực pháp lý của mình",
+      "section2Closing": "Theralink bảo lưu quyền yêu cầu bằng chứng về trình độ và tạm ngưng tài khoản trong khi chờ xác minh.",
+      "section3Title": "3. Ứng xử Chuyên nghiệp",
+      "section3Intro": "Bạn đồng ý:",
+      "section3Bullet1": "• Luôn duy trì ranh giới chuyên nghiệp phù hợp với khách hàng",
+      "section3Bullet2": "• Cung cấp dịch vụ trong phạm vi năng lực chuyên môn của bạn",
+      "section3Bullet3": "• Phản hồi các cờ rủi ro và mối quan ngại về bảo vệ kịp thời",
+      "section3Bullet4": "• Duy trì tính bảo mật phù hợp với quy tắc chuyên môn của bạn và UK GDPR",
+      "section3Bullet5": "• Không sử dụng Theralink để chào mời khách hàng cho dịch vụ ngoài nền tảng, vi phạm các điều khoản này",
+      "section3Bullet6": "• Tuân thủ Chính sách Bảo vệ và Chính sách Sử dụng Chấp nhận Được của Theralink",
+      "section4Title": "4. Trách nhiệm Dữ liệu",
+      "section4Intro": "Với tư cách là Bên Kiểm soát Dữ liệu đối với dữ liệu khách hàng của bạn (theo Thỏa thuận Xử lý Dữ liệu):",
+      "section4Bullet1": "• Bạn chịu trách nhiệm về việc lấy sự đồng ý phù hợp từ khách hàng",
+      "section4Bullet2": "• Bạn phải duy trì hồ sơ riêng của mình theo yêu cầu của cơ quan chuyên môn của bạn",
+      "section4Bullet3": "• Bạn không được xuất hoặc lưu trữ dữ liệu khách hàng ở những nơi không an toàn",
+      "section4Bullet4": "• Bạn phải thông báo cho Theralink nếu bạn biết về một vi phạm dữ liệu ảnh hưởng đến khách hàng của mình",
+      "section5Title": "5. Trách nhiệm Lâm sàng",
+      "section5Intro": "Theralink là công cụ quản lý hành nghề và hỗ trợ khách hàng. Trách nhiệm lâm sàng đối với việc chăm sóc khách hàng hoàn toàn thuộc về bạn. Theralink không:",
+      "section5Bullet1": "• Cung cấp giám sát lâm sàng",
+      "section5Bullet2": "• Đưa ra quyết định lâm sàng thay mặt bạn",
+      "section5Bullet3": "• Đảm bảo tính chính xác của nội dung chuẩn bị buổi làm việc do AI tạo ra",
+      "section5Bullet4": "• Chịu trách nhiệm pháp lý đối với kết quả lâm sàng",
+      "section6Title": "6. Tính năng Hỗ trợ AI",
+      "section6Intro": "Theralink cung cấp chuẩn bị buổi làm việc và nhận định có sự hỗ trợ của AI. Bạn thừa nhận rằng:",
+      "section6Bullet1": "• Kết quả AI chỉ là gợi ý và phải được xem xét bằng phán đoán chuyên môn",
+      "section6Bullet2": "• Nội dung do AI tạo ra không cấu thành lời khuyên lâm sàng",
+      "section6Bullet3": "• Bạn chịu trách nhiệm về bất kỳ quyết định lâm sàng nào được đưa ra bằng cách sử dụng thông tin hỗ trợ bởi AI",
+      "section7Title": "7. Điều hành Peer Circle",
+      "section7Intro": "Nếu bạn điều hành Peer Support Circles, bạn đồng ý:",
+      "section7Bullet1": "• Hoàn thành đào tạo bảo vệ bắt buộc",
+      "section7Bullet2": "• Tuân theo hướng dẫn điều hành Circle",
+      "section7Bullet3": "• Báo cáo các sự cố bảo vệ qua nhật ký điều hành",
+      "section7Bullet4": "• Duy trì ranh giới chuyên nghiệp trong các bối cảnh nhóm",
+      "section8Title": "8. Phí và Thanh toán",
+      "section8Body": "Các tính năng dành cho nhà trị liệu trên Theralink có thể phải chịu phí đăng ký hoặc phí theo từng khách hàng như được nêu trong bảng giá hiện hành. Theralink bảo lưu quyền thay đổi giá với thông báo trước 30 ngày.",
+      "section9Title": "9. Chấm dứt",
+      "section9Intro": "Bất kỳ bên nào cũng có thể chấm dứt Thỏa thuận này với thông báo bằng văn bản trước 30 ngày. Khi chấm dứt:",
+      "section9Bullet1": "• Các mối quan hệ với khách hàng sẽ được kết thúc theo cách có trật tự",
+      "section9Bullet2": "• Dữ liệu khách hàng sẽ được lưu giữ trong 90 ngày rồi bị xóa (trừ khi nghĩa vụ pháp lý yêu cầu khác)",
+      "section9Bullet3": "• Bạn phải thông báo cho khách hàng của mình về việc chuyển giao",
+      "section10Title": "10. Giới hạn Trách nhiệm Pháp lý",
+      "section10Intro": "Theralink cung cấp nền tảng \"nguyên trạng\" và trong phạm vi tối đa được pháp luật cho phép, loại trừ trách nhiệm pháp lý đối với:",
+      "section10Bullet1": "• Kết quả lâm sàng phát sinh từ việc bạn sử dụng nền tảng",
+      "section10Bullet2": "• Mất mát dữ liệu vượt ngoài các biện pháp bảo vệ kỹ thuật hợp lý",
+      "section10Bullet3": "• Hành động hoặc thiếu sót của khách hàng",
+      "section10Bullet4": "• Gián đoạn dịch vụ của bên thứ ba",
+      "section11Title": "11. Luật Áp dụng",
+      "section11Body": "Thỏa thuận này chịu sự điều chỉnh của luật pháp Anh và xứ Wales.",
+      "section12Title": "12. Liên hệ",
+      "section12Body": "Hỗ trợ nhà trị liệu: info@theralinkapp.me",
+      "footerLine": "Theralink. Thỏa thuận Nhà trị liệu. Trang {{page}} / {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Câu hỏi Thường gặp về Bảo mật",
+    "pageDescription": "Câu trả lời cho các câu hỏi thường gặp về cách Theralink lưu trữ, mã hóa và bảo vệ thông tin của bạn.",
+    "backToTrust": "Quay lại Trung tâm Niềm tin",
+    "title": "Câu hỏi Thường gặp về Bảo mật",
+    "subtitle": "Câu trả lời trực tiếp cho những câu hỏi mà khách hàng, nhà trị liệu và tổ chức thường hỏi nhất.",
+    "faq1": {
+      "q": "Dữ liệu của tôi được lưu trữ ở đâu?",
+      "a": "Thông tin của bạn được lưu trữ trên hạ tầng đám mây được quản lý (Supabase, được cung cấp thông qua Lovable Cloud), với dữ liệu chính được lưu giữ tại Vương quốc Anh và EU. Khi một bên xử lý phụ hoạt động bên ngoài Vương quốc Anh, chúng tôi dựa vào Điều khoản Hợp đồng Tiêu chuẩn."
+    },
+    "faq2": {
+      "q": "Thông tin của tôi có được mã hóa không?",
+      "a": "Có. Tất cả lưu lượng truy cập được mã hóa khi truyền tải bằng TLS, và dữ liệu được mã hóa khi lưu trữ trên hạ tầng được quản lý. Các bản sao lưu kế thừa cùng mức mã hóa. Chúng tôi không sử dụng mã hóa đầu cuối, vì điều đó sẽ ngăn cản các tính năng chia sẻ và hỗ trợ mà bạn chọn sử dụng."
+    },
+    "faq3": {
+      "q": "Ai có thể truy cập thông tin của tôi?",
+      "a": "Chỉ bạn, và bất kỳ nhà trị liệu nào bạn chọn chia sẻ rõ ràng. Các quy tắc truy cập được thực thi ở cấp cơ sở dữ liệu, vì vậy một nhà trị liệu không thể thấy khách hàng của nhà trị liệu khác. Các hành động nhạy cảm của nhà trị liệu được ghi vào nhật ký kiểm toán."
+    },
+    "faq4": {
+      "q": "Theralink có bán dữ liệu người dùng không?",
+      "a": "Không. Chúng tôi không bao giờ bán hoặc cho thuê thông tin cá nhân, và chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp hồ sơ người dùng."
+    },
+    "faq5": {
+      "q": "AI có thể đọc thông tin của tôi không?",
+      "a": "Các tính năng AI chỉ xử lý nội dung cần thiết để tạo ra thứ bạn yêu cầu, chẳng hạn như một bài suy ngẫm hoặc một bản tóm tắt. Nội dung sức khỏe tâm thần của bạn không bao giờ được sử dụng để đào tạo các mô hình AI, và các nhà cung cấp mô hình không lưu giữ nó để đào tạo."
+    },
+    "faq6": {
+      "q": "Tài khoản của tôi được bảo vệ như thế nào?",
+      "a": "Tài khoản sử dụng xác thực an toàn với kiểm tra mật khẩu bị rò rỉ, xác thực hai bước tùy chọn và khả năng đăng xuất khỏi các thiết bị khác bất cứ lúc nào."
+    },
+    "faq7": {
+      "q": "Nhà trị liệu có thể xuất dữ liệu của họ không?",
+      "a": "Có. Nhà trị liệu có thể xuất báo cáo tiến độ của khách hàng và tài liệu buổi làm việc dưới dạng PDF, và có thể yêu cầu xuất toàn bộ dữ liệu tài khoản của họ bằng cách gửi email cho chúng tôi."
+    },
+    "faq8": {
+      "q": "Điều gì xảy ra nếu có sự cố bảo mật?",
+      "a": "Chúng tôi tuân theo một quy trình ứng phó sự cố đã được ghi lại. Khi một vi phạm dữ liệu cá nhân ảnh hưởng đến người dùng, chúng tôi thông báo cho UK ICO trong vòng 72 giờ khi được yêu cầu và thông báo trực tiếp cho người dùng bị ảnh hưởng."
+    },
+    "faq9": {
+      "q": "Làm thế nào tôi có thể liên hệ với đội ngũ về vấn đề quyền riêng tư?",
+      "a": "Gửi email đến info@theralinkapp.me. Chúng tôi phản hồi các yêu cầu bảo vệ dữ liệu trong vòng một tháng."
+    },
+    "footerLine": "Vẫn còn thắc mắc? Gửi email đến <1>info@theralinkapp.me</1> hoặc đọc trang <2>Bảo mật và Quyền riêng tư</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Quay lại",
+    "headerTitle": "Cách Theralink sử dụng AI",
+    "introBanner": "Tóm tắt bằng ngôn ngữ đơn giản về vị trí của AI trong Theralink, những gì nó làm, những gì nó không làm và nội dung văn bản của khách hàng thực sự đi đến đâu.",
+    "section1": {
+      "title": "AI làm gì",
+      "item1": "<1>Bản tóm tắt trước buổi làm việc dành cho nhà trị liệu.</1> Chỉ khi bạn để bản tóm tắt AI của nhà trị liệu được bật trong Cài đặt. Khoảng 24 giờ trước mỗi buổi làm việc theo lịch, một công việc tự động tổng hợp 14 ngày check-in gần nhất của khách hàng (tâm trạng, căng thẳng, giấc ngủ, năng lượng, thẻ cảm xúc, bài suy ngẫm dạng văn bản tự do), các chủ đề lặp lại, thẻ trải nghiệm cuộc sống và bất kỳ cờ bảo vệ nào thành một bài tường thuật 4-7 câu cho nhà trị liệu.",
+      "item2": "<1>Trợ lý tùy chọn trong ứng dụng.</1> Bài suy ngẫm sau check-in, gợi ý điều chỉnh, nhận định trọng tâm, trò chuyện đồng hành \"Thera\", và một trợ lý soạn ghi chú buổi làm việc dành cho nhà trị liệu. Mỗi tính năng chỉ chạy khi người dùng chủ động kích hoạt."
+    },
+    "section2": {
+      "title": "Sàng lọc Rủi ro Không được Thực hiện bởi AI",
+      "para1": "Việc phát hiện ngôn ngữ khủng hoảng là một lần quét từ khóa xác định chạy cục bộ trong trình duyệt (ví dụ: \"muốn chết\", \"tự tử\", \"tự làm hại bản thân\"). Nó không bao giờ gửi nội dung đến một mô hình AI để đưa ra phán đoán đó. Khi có sự khớp, Theralink hiển thị cho khách hàng các nguồn lực khủng hoảng cho quốc gia của họ. Nếu khách hàng có một nhà trị liệu được kết nối, sự khớp cũng tạo ra một cờ rủi ro được hiển thị cho nhà trị liệu đó trong bảng điều khiển của họ.",
+      "para2": "<1>Cờ rủi ro là gì và không phải là gì.</1> Một cờ được nâng lên khi quét từ khóa khớp, khi một check-in ghi nhận tâm trạng rất thấp trong nhiều ngày liên tiếp, hoặc khi một khách hàng chọn một thẻ cảm xúc khủng hoảng rõ ràng. Cờ xuất hiện trong bảng điều khiển của nhà trị liệu và, nếu nhà trị liệu bật cảnh báo email, trong một email thông báo. Đây là một lời nhắc nỗ lực tốt nhất để xem xét, không phải giám sát thời gian thực: không ai theo dõi các mục nhập của bạn khi bạn viết chúng, cờ có thể được xem sau nhiều giờ hoặc nhiều ngày tùy thuộc vào thời điểm nhà trị liệu làm việc tiếp theo, và Theralink không bao giờ liên hệ dịch vụ khẩn cấp thay mặt bạn.",
+      "para3": "Trách nhiệm lâm sàng đối với rủi ro luôn thuộc về nhà trị liệu. Theralink không phải là dịch vụ khẩn cấp hoặc khủng hoảng. Nếu bạn có thể đang gặp nguy hiểm ngay lập tức, hãy sử dụng số điện thoại khẩn cấp địa phương hoặc đường dây khủng hoảng cho quốc gia của bạn."
+    },
+    "section3": {
+      "title": "Văn bản của Khách hàng đi đến đâu",
+      "item1": "Các yêu cầu AI được định tuyến qua <1>Lovable AI Gateway</1>, một proxy phía máy chủ. Từ đó, các yêu cầu được gửi đến <3>Google Gemini</3> (các mô hình Gemini). Nội dung không được gửi đến bất kỳ nhà cung cấp AI nào khác.",
+      "item2": "Chúng tôi không sử dụng nội dung của bạn để đào tạo bất kỳ mô hình nào, và chúng tôi không cho phép nhà cung cấp AI của mình làm như vậy theo các điều khoản API doanh nghiệp mà chúng tôi dựa vào. Chúng tôi công bố các điều khoản nhà cung cấp hiện hành khi có yêu cầu.",
+      "item3": "Nội dung check-in, nhật ký và suy ngẫm gốc được lưu trữ trong cơ sở dữ liệu của Theralink, được mã hóa khi lưu trữ, với bảo mật cấp hàng để chỉ người dùng (và nhà trị liệu của họ khi được kết nối rõ ràng) mới có thể đọc được.",
+      "item4": "<1>Tin nhắn trực tiếp</1> giữa khách hàng và nhà trị liệu <3>không được gửi đến AI</3>. Chúng được lưu trữ, quét cục bộ để tìm từ khóa khủng hoảng và hiển thị cho nhà trị liệu.",
+      "item5": "<1>Nhật ký và bài suy ngẫm riêng tư</1> chỉ được gửi đến AI khi người dùng chủ động kích hoạt một tính năng AI trên chúng. Chúng không bao giờ được gửi âm thầm để phân tích."
+    },
+    "section4": {
+      "title": "Những gì AI không làm"
+    },
+    "doesNotDo": {
+      "item1": "Chẩn đoán bệnh tâm thần",
+      "item2": "Thay thế nhà trị liệu",
+      "item3": "Đưa ra quyết định lâm sàng",
+      "item4": "Kê đơn điều trị",
+      "item5": "Thay thế dịch vụ khẩn cấp",
+      "item6": "Chia sẻ thông tin riêng tư với người dùng khác",
+      "item7": "Đánh giá hoặc chấm điểm nguy cơ tự tử hoặc tự làm hại bản thân",
+      "item8": "Nhắn tin cho khách hàng thay mặt nhà trị liệu",
+      "item9": "Học hỏi từ dữ liệu của bạn theo thời gian — mỗi yêu cầu không lưu trạng thái (stateless)"
+    },
+    "section5": {
+      "title": "Giám sát của Con người",
+      "body": "Nhà trị liệu vẫn chịu trách nhiệm về mọi quyết định lâm sàng. AI soạn thảo, tóm tắt và đề xuất; một người xem xét, chỉnh sửa và quyết định. Không có gì do AI tạo ra được gửi đến khách hàng hoặc thêm vào hồ sơ lâm sàng mà không có sự lựa chọn của nhà trị liệu. AI là một trợ lý, không phải một chuyên gia lâm sàng."
+    },
+    "section6": {
+      "title": "Nguyên tắc AI Có Trách nhiệm"
+    },
+    "principles": {
+      "transparencyTitle": "Minh bạch",
+      "transparencyBody": "Chúng tôi nói rõ ràng nơi AI được sử dụng và những gì nó nhìn thấy.",
+      "privacyTitle": "Quyền riêng tư",
+      "privacyBody": "Chúng tôi không sử dụng nội dung sức khỏe tâm thần để đào tạo mô hình, và bạn có thể tắt hoàn toàn các tính năng AI trong Cài đặt.",
+      "oversightTitle": "Giám sát của Con người",
+      "oversightBody": "Phán đoán lâm sàng luôn thuộc về nhà trị liệu.",
+      "fairnessTitle": "Công bằng",
+      "fairnessBody": "Ngôn ngữ và gợi ý được xem xét để tránh định kiến hoặc loại trừ.",
+      "improvementTitle": "Cải tiến Liên tục",
+      "improvementBody": "Kết quả được xem xét và các lệnh được tinh chỉnh khi chúng tôi học hỏi.",
+      "safetyTitle": "An toàn",
+      "safetyBody": "Phát hiện rủi ro là xác định, và các nguồn lực khủng hoảng luôn chỉ cách một lần chạm."
+    },
+    "footerLine": "Có thắc mắc về điều này? Gửi email đến info@theralinkapp.me. Các điều khoản dữ liệu đầy đủ nằm trong Chính sách Bảo mật và DPA của chúng tôi. Xem thêm <1>Trung tâm Niềm tin</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Quay lại Trung tâm Niềm tin",
+    "pageTitle": "Bảo mật và Quyền riêng tư",
+    "pageDescription": "Cách Theralink lưu trữ, mã hóa và bảo vệ thông tin sức khỏe tâm thần, ai có thể truy cập nó, và cách AI được sử dụng một cách có trách nhiệm.",
+    "title": "Bảo mật và Quyền riêng tư",
+    "lastReviewed": "Xem xét lần cuối: {{date}}",
+    "intro": "Thông tin sức khỏe tâm thần xứng đáng được bảo vệ ở mức độ cao nhất. Theralink được thiết kế với bảo mật và quyền riêng tư làm trọng tâm, để thông tin mà mọi người tin tưởng giao phó cho chúng tôi luôn riêng tư, được kiểm soát và an toàn. Trang này được duy trì bởi đội ngũ Theralink và mô tả các biện pháp kiểm soát mà chúng tôi đang vận hành hiện nay.",
+    "section1": {
+      "title": "Cách dữ liệu của bạn được lưu trữ",
+      "body": "Thông tin khách hàng được lưu trữ trên hạ tầng đám mây được quản lý (Supabase, thông qua Lovable Cloud), được bảo vệ bằng mã hóa khi truyền tải, mã hóa khi lưu trữ, xác thực an toàn, quy tắc truy cập cấp cơ sở dữ liệu và các thực hành vận hành theo tiêu chuẩn ngành."
+    },
+    "section2": {
+      "title": "Thông tin của bạn",
+      "bullet1": "Chúng tôi không bao giờ bán thông tin cá nhân.",
+      "bullet2": "Thông tin của bạn chỉ được sử dụng để cung cấp dịch vụ Theralink.",
+      "bullet3": "Chỉ người dùng được ủy quyền mới có thể truy cập thông tin của chính họ.",
+      "bullet4": "Bạn vẫn giữ quyền kiểm soát dữ liệu cá nhân của mình, bao gồm việc xóa."
+    },
+    "section3": {
+      "title": "AI và dữ liệu của bạn",
+      "body": "AI hỗ trợ các bài suy ngẫm được cá nhân hóa, bài tập sức khỏe tinh thần, trợ giúp hành chính và năng suất của nhà trị liệu. AI không bao giờ chẩn đoán bệnh tâm thần, thay thế nhà trị liệu, đưa ra quyết định lâm sàng, kê đơn điều trị, hoặc hoạt động mà không có sự giám sát của con người. Phán đoán lâm sàng luôn thuộc về nhà trị liệu.",
+      "readMore": "Đọc toàn bộ trang <1>Minh bạch AI</1>."
+    },
+    "section4": {
+      "title": "Mã hóa",
+      "transit": "<1>Khi truyền tải:</1> Tất cả lưu lượng truy cập được phục vụ qua HTTPS với HSTS được bật. Không có điểm cuối văn bản thuần túy nào.",
+      "atRest": "<1>Khi lưu trữ:</1> Dữ liệu được mã hóa bằng AES-256 trên hạ tầng được quản lý. Các bản sao lưu kế thừa cùng mức mã hóa.",
+      "e2eeNote": "<1>Lưu ý về mã hóa đầu cuối:</1> Chúng tôi không sử dụng mã hóa đầu cuối thực sự, vì làm như vậy sẽ ngăn nhà trị liệu của bạn đọc những gì bạn chọn chia sẻ với họ, và sẽ phá vỡ các tính năng AI giúp bạn điều chỉnh giữa các buổi làm việc. Thay vào đó, chúng tôi giữ dữ liệu có thể đọc được bởi nền tảng dưới sự kiểm soát truy cập nghiêm ngặt (xem bên dưới)."
+    },
+    "section5": {
+      "title": "Kiểm soát Truy cập",
+      "bullet1": "Bảo mật Cấp Hàng được thực thi trên mọi bảng chứa dữ liệu người dùng, ở cấp cơ sở dữ liệu. Một nhà trị liệu không thể truy vấn khách hàng của nhà trị liệu khác, ngay cả khi có lỗi trong mã ứng dụng của chúng tôi.",
+      "bullet2": "Vai trò được lưu trong một bảng riêng biệt với hồ sơ người dùng để ngăn chặn các mẫu leo thang đặc quyền phổ biến nhất.",
+      "bullet3": "Các hành động nhạy cảm của nhà trị liệu (xem check-in của khách hàng, mở bản tóm tắt trước buổi làm việc) ghi lại một mục vào nhật ký kiểm toán.",
+      "bullet4": "Các hàm edge xác thực token phiên một cách rõ ràng. Không có sự tin tưởng ngầm định đối với bất kỳ định danh nào do người dùng cung cấp.",
+      "bullet5": "Thông tin xác thực của nhà trị liệu và tài liệu đã tải lên nằm trong các nhóm lưu trữ riêng với các chính sách tải lên rõ ràng gắn liền với chuỗi xác minh."
+    },
+    "section6": {
+      "title": "Bảo mật Tài khoản",
+      "bullet1": "<1>Bảo vệ mật khẩu bị rò rỉ:</1> Mật khẩu mới được kiểm tra với cơ sở dữ liệu Have I Been Pwned. Mật khẩu bị sử dụng lại hoặc bị xâm phạm sẽ bị từ chối khi đăng ký và khi thay đổi mật khẩu.",
+      "bullet2": "<1>Xác thực hai bước (TOTP):</1> Có sẵn cho mọi tài khoản từ phần bảo mật của trang Hồ sơ. Được khuyến nghị mạnh mẽ cho bất kỳ tài khoản nào nắm giữ dữ liệu khách hàng.",
+      "bullet3": "<1>Không có đăng ký ẩn danh.</1> Email và mật khẩu, hoặc đăng nhập bằng Google.",
+      "bullet4": "<1>Kiểm soát phiên:</1> Bạn có thể đăng xuất khỏi tất cả các thiết bị khác bất cứ lúc nào từ phần bảo mật trên trang Hồ sơ của bạn.",
+      "bullet5": "<1>Chia sẻ với nhà trị liệu:</1> Mọi thứ bạn viết đều riêng tư đối với bạn cho đến khi bạn kết nối với một nhà trị liệu. Khi bạn chấp nhận một nhà trị liệu, check-in của bạn trở nên hiển thị với nhà trị liệu đó để họ có bối cảnh ngay từ đầu. Nhật ký và bài suy ngẫm vẫn riêng tư trừ khi bạn chia sẻ chúng từng cái một, và việc kết thúc kết nối sẽ dừng việc chia sẻ.",
+      "bullet6": "<1>Lưu giữ tài khoản không hoạt động:</1> Các tài khoản không hoạt động trong 24 tháng sẽ bị xóa mềm, với thời gian ân hạn 30 ngày trước khi bị xóa vĩnh viễn. Khách hàng được gửi email trước cả hai bước."
+    },
+    "section7": {
+      "title": "Vị trí Lưu trữ Dữ liệu",
+      "body": "Theralink có sẵn trên toàn quốc tế. Nhà cung cấp hạ tầng của chúng tôi lưu trữ cơ sở dữ liệu chính và lưu trữ tệp tại Liên minh Châu Âu / Vương quốc Anh, và hỗ trợ có thể được cung cấp từ các vị trí khác. Khi một bên xử lý phụ xử lý dữ liệu bên ngoài khu vực đó, chúng tôi dựa vào Điều khoản Hợp đồng Tiêu chuẩn. Nếu bạn cần xác nhận bằng văn bản về khu vực lưu trữ hiện tại cho một triển khai cụ thể, hãy liên hệ với chúng tôi và chúng tôi sẽ cung cấp."
+    },
+    "section8": {
+      "title": "Những gì chúng tôi không bao giờ làm",
+      "bullet1": "Chúng tôi không bán hoặc cho thuê bất kỳ dữ liệu cá nhân nào.",
+      "bullet2": "Chúng tôi không sử dụng nội dung sức khỏe tâm thần (bài suy ngẫm, nhật ký, trò chuyện) để đào tạo các mô hình AI. Các cuộc trò chuyện gửi đến người bạn đồng hành AI không được nhà cung cấp mô hình lưu giữ để đào tạo.",
+      "bullet3": "Chúng tôi không chia sẻ dữ liệu với các nhà quảng cáo hoặc nhà cung cấp phân tích xây dựng hồ sơ người dùng."
+    },
+    "section9": {
+      "title": "Quyền của Bạn",
+      "intro": "Dù bạn sống ở đâu, bạn có thể yêu cầu chúng tôi (những quyền này được đảm bảo theo UK/EU GDPR và chúng tôi áp dụng chúng cho tất cả người dùng):",
+      "bullet1": "Truy cập một bản sao dữ liệu của bạn.",
+      "bullet2": "Sửa bất cứ điều gì sai.",
+      "bullet3": "Xóa tài khoản của bạn. điều này lan tỏa để xóa check-in, bài suy ngẫm, tin nhắn, phân công và lịch sử kiểm toán của bạn trên toàn nền tảng.",
+      "bullet4": "Hạn chế hoặc phản đối việc xử lý.",
+      "bullet5": "Chuyển dữ liệu của bạn sang một dịch vụ khác.",
+      "contactLine": "Liên hệ <1>info@theralinkapp.me</1>. Chúng tôi phản hồi trong vòng một tháng."
+    },
+    "section10": {
+      "title": "Bên Xử lý Phụ",
+      "intro": "Đây là những bên thứ ba duy nhất từng chạm vào dữ liệu người dùng, và chỉ vì các mục đích hẹp được liệt kê dưới đây."
+    },
+    "subprocessors": {
+      "headerProvider": "Nhà cung cấp",
+      "headerPurpose": "Mục đích",
+      "headerRegion": "Khu vực",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Cơ sở dữ liệu, xác thực, lưu trữ tệp, các hàm edge",
+      "row1Region": "EU / Vương quốc Anh",
+      "row2Name": "Resend",
+      "row2Purpose": "Gửi email giao dịch và xác thực",
+      "row2Region": "EU / Mỹ (có SCC)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Thanh toán đăng ký nhà trị liệu (không có dữ liệu khách hàng)",
+      "row3Region": "EU / Mỹ (có SCC)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Phản hồi từ người bạn đồng hành AI. Không đào tạo trên dữ liệu người dùng.",
+      "row4Region": "EU / Mỹ (có SCC)"
+    },
+    "section11": {
+      "title": "Nếu có điều gì đó sai sót",
+      "body": "Chúng tôi tuân theo một quy trình ứng phó sự cố đã được ghi lại. Trong trường hợp vi phạm dữ liệu cá nhân ảnh hưởng đến người dùng, chúng tôi sẽ thông báo cho cơ quan giám sát liên quan (UK ICO cho đăng ký tại Vương quốc Anh của chúng tôi, và bất kỳ cơ quan quản lý nào khác có thể áp dụng) trong vòng 72 giờ khi được yêu cầu và thông báo trực tiếp cho người dùng bị ảnh hưởng.",
+      "linksLine": "Đọc toàn bộ <1>chính sách ứng phó sự cố</1>. Để báo cáo một lỗ hổng, xem <2>trang tiết lộ có trách nhiệm của chúng tôi</2>."
+    },
+    "section12": {
+      "title": "Tuân thủ & Tài liệu",
+      "linkPrivacyPolicy": "Chính sách Bảo mật",
+      "linkDpa": "Thỏa thuận Xử lý Dữ liệu",
+      "linkDpia": "Đánh giá Tác động Bảo vệ Dữ liệu (DPIA)",
+      "linkSafeguarding": "Chính sách Bảo vệ",
+      "linkAcceptableUse": "Chính sách Sử dụng Chấp nhận Được",
+      "linkTerms": "Điều khoản Sử dụng",
+      "icoLine": "Đăng ký bên kiểm soát dữ liệu UK ICO: <1>{{number}}</1>",
+      "contactLabel": "Liên hệ Bảo vệ Dữ liệu:"
+    },
+    "section13": {
+      "title": "Giới hạn Trung thực",
+      "body": "Hiện tại chúng tôi chưa có chứng nhận SOC 2 hoặc ISO 27001, và chúng tôi chưa thuê kiểm tra xâm nhập độc lập. Chúng tôi dựa vào tư thế tuân thủ của nhà cung cấp hạ tầng được quản lý của mình và các biện pháp kiểm soát bảo mật được mô tả trên trang này. Khi chúng tôi phát triển, chúng tôi sẽ bổ sung các chứng nhận bên ngoài đó và công bố chúng tại đây."
+    },
+    "section14": {
+      "title": "Cần trợ giúp?",
+      "body": "Có câu hỏi về quyền riêng tư hoặc bảo mật? Liên hệ với chúng tôi tại <1>info@theralinkapp.me</1>. Bạn cũng có thể đọc <2>Câu hỏi Thường gặp về Bảo mật</2>."
+    }
+  }
+}

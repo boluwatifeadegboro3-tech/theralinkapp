@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
-import { TRIGGER_TAGS, type TriggerTag } from './types';
+import { TRIGGER_TAG_KEYS, type TriggerTag } from './types';
 import { useTranslation } from 'react-i18next';
 
 interface TagExitPhaseProps {
@@ -11,6 +11,7 @@ interface TagExitPhaseProps {
 
 export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
   const { t } = useTranslation('emergency');
+  const TRIGGER_TAGS = TRIGGER_TAG_KEYS.map((key) => t(`triggerTags.${key}`));
   const [selectedTags, setSelectedTags] = useState<TriggerTag[]>([]);
   const [customTrigger, setCustomTrigger] = useState('');
 

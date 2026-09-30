@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useDashboardData } from '@/hooks/useDashboardData';
@@ -24,11 +26,9 @@ export type NoticeKind = 'emotional' | 'journaling' | 'moment' | 'positive' | 'c
 export interface TheralinkNotice {
   key: string;
   tone: 'gentle' | 'supportive' | 'protective';
-  title: string;
   body: string;
   kind: NoticeKind;
   momentId?: string;
-  cta?: { label: string; to: string };
 }
 
 const DAY = 1000 * 60 * 60 * 24;
@@ -42,16 +42,17 @@ function hoursAgo(iso: string): number {
 }
 
 /** Turn a raw tag key like "be_heard" into a readable phrase like "being heard". */
-function humanizeTag(tag: string): string {
+function humanizeTag(t: TFunction, tag: string): string {
   const cleaned = tag.replace(/[_-]+/g, ' ').toLowerCase().trim();
-  const map: Record<string, string> = {
-    'be heard': 'being heard',
-    'be seen': 'being seen',
-    'let go': 'letting go',
-    'slow down': 'slowing down',
-    'reach out': 'reaching out',
+  const keys: Record<string, string> = {
+    'be heard': 'beHeard',
+    'be seen': 'beSeen',
+    'let go': 'letGo',
+    'slow down': 'slowDown',
+    'reach out': 'reachOut',
   };
-  return map[cleaned] ?? cleaned;
+  const key = keys[cleaned];
+  return key ? t(`dashboard:notices.tagPhrases.${key}`) : cleaned;
 }
 
 interface SurfacedRow { notice_key: string; surfaced_at: string; }
@@ -63,6 +64,7 @@ export function useTheralinkNotices(): {
   dismiss: (key: string) => Promise<void>;
 } {
   const { user } = useAuth();
+  const { t } = useTranslation('dashboard');
   const { data: dash } = useDashboardData();
   const [dismissed, setDismissed] = useState<DismissedRow[]>([]);
   const [surfaced, setSurfaced] = useState<SurfacedRow[]>([]);
@@ -207,8 +209,7 @@ export function useTheralinkNotices(): {
       candidates.push({
         key,
         tone: 'gentle',
-        title: "I've noticed something",
-        body: `You've mentioned "${humanizeTag(tag)}" in several entries lately.`,
+        body: t('notices.themeWeighing', { tag: humanizeTag(t, tag) }),
         kind: momentId ? 'moment' : 'emotional',
         momentId,
       });
@@ -223,8 +224,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'protective',
-          title: "I've noticed something",
-          body: "Your check ins have felt heavier this week than last.",
+          body: t('notices.weekHeavier'),
           kind: 'emotional',
         });
       }
@@ -244,8 +244,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'gentle',
-          title: "I've noticed something",
-          body: "You've been checking in more at night recently.",
+          body: t('notices.nightShift'),
           kind: 'journaling',
         });
       }
@@ -264,8 +263,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'supportive',
-          title: "I've noticed something",
-          body: 'You seem to feel calmer after journaling.',
+          body: t('notices.calmerAfterJournaling'),
           kind: 'positive',
         });
       }
@@ -279,8 +277,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'supportive',
-          title: "I've noticed something",
-          body: "You've been checking in more consistently this week.",
+          body: t('notices.consistencyUptick'),
           kind: 'consistency',
         });
       }
@@ -305,8 +302,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'supportive',
-          title: "I've noticed something",
-          body: 'Your check ins sound a little lighter than last week.',
+          body: t('notices.lighterLanguage'),
           kind: 'positive',
         });
       }
@@ -325,8 +321,7 @@ export function useTheralinkNotices(): {
         candidates.push({
           key,
           tone: 'supportive',
-          title: "I've noticed something",
-          body: `You've mentioned "${humanizeTag(tag)}" less this week than last.`,
+          body: t('notices.themeFading', { tag: humanizeTag(t, tag) }),
           kind: 'positive',
         });
       }
@@ -348,21 +343,17 @@ export function useTheralinkNotices(): {
       const key = `memory-recurring-${fact.kind}-${slug}`;
       if (!passesKeyCooldown(key)) continue;
       const subj = String(fact.subject).trim();
-      let body = '';
-      if (fact.kind === 'person') {
-        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has come up a few times in your entries lately.`;
-      } else if (fact.kind === 'place') {
-        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} keeps showing up in what you write.`;
-      } else {
-        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has been on your mind across a few entries.`;
-      }
+      const capitalizedSubj = `${subj.charAt(0).toUpperCase()}${subj.slice(1)}`;
+      const body = fact.kind === 'person'
+        ? t('notices.memoryPerson', { subject: capitalizedSubj })
+        : fact.kind === 'place'
+          ? t('notices.memoryPlace', { subject: capitalizedSubj })
+          : t('notices.memoryOther', { subject: capitalizedSubj });
       candidates.push({
         key,
         tone: 'gentle',
-        title: "I've noticed something",
         body,
         kind: 'emotional',
-        cta: { label: 'Explore this with Thera', to: `/thera?seed=${encodeURIComponent(subj)}` },
       });
     }
 
@@ -374,7 +365,7 @@ export function useTheralinkNotices(): {
 
     // Surface the first viable candidate.
     return candidates[0] ?? null;
-  }, [dash, dismissed, surfaced, memoryFacts, user]);
+  }, [dash, dismissed, surfaced, memoryFacts, user, t]);
 
   // Log surfaced so future loads honour the 1-per-day and 7-day per-key cooldowns.
   useEffect(() => {

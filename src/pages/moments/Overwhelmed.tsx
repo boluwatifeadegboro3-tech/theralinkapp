@@ -15,8 +15,8 @@ const INK = 'hsl(var(--forest))';
 const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
-  usePageMeta({ title: 'Put some things down. Theralink', description: '' });
-  const { t } = useTranslation('moments');
+  const { t, i18n } = useTranslation('moments');
+  usePageMeta({ title: t('overwhelmed.pageMeta.title'), description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
@@ -84,13 +84,13 @@ export default function Overwhelmed() {
     let result = {
       pick: filtered[0] ?? '',
       step: filtered[0]
-        ? `Give five minutes to the first small part of "${filtered[0]}". Nothing else today.`
-        : 'Drink a glass of water, then do the one thing already in front of you.',
-      why: 'Small is enough right now.',
+        ? t('overwhelmed.fallback.stepWithPick', { pick: filtered[0] })
+        : t('overwhelmed.fallback.stepDefault'),
+      why: t('overwhelmed.fallback.why'),
     };
     try {
       const { data } = await supabase.functions.invoke('overwhelm-next-step', {
-        body: { items: filtered },
+        body: { items: filtered, language: i18n.language },
       });
       if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
         result = data as any;

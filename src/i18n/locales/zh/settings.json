@@ -14,7 +14,9 @@
       "checkIns": "签到",
       "modules": "模块",
       "circles": "小组"
-    }
+    },
+    "nicknameLabel": "昵称（可选）",
+    "unknownDate": "未知"
   },
   "subscription": {
     "title": "订阅",
@@ -27,7 +29,12 @@
   "location": {
     "title": "位置和时区",
     "country": "国家",
-    "timezone": "时区"
+    "timezone": "时区",
+    "cardTitle": "位置",
+    "cardDescription": "用于显示相关的危机资源和会话时间。",
+    "countryPlaceholder": "选择您所在的国家/地区",
+    "timezonePlaceholder": "选择您的时区",
+    "timezoneHint": "同伴小组的会话时间将以您的时区显示。"
   },
   "notifications": {
     "title": "通知",
@@ -127,7 +134,8 @@
         "label": "必要时我可以接受直言不讳",
         "hint": "当指出某个模式比安慰更有帮助时，Thera 可以直接甚至坦率地表达。涉及安全的对话中绝不会这样做。"
       }
-    }
+    },
+    "saveFailedTitle": "保存失败"
   },
   "profilePage": {
     "title": "个人资料",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "无法关闭",
       "disabledTitle": "两步验证已关闭"
     }
+  },
+  "securitySettings": {
+    "title": "安全",
+    "description": "管理你的账户安全设置。",
+    "otherDevices": "其他设备",
+    "otherDevicesDescription": "退出除此设备外的所有会话",
+    "signingOut": "正在退出…",
+    "signOutOthers": "退出其他设备",
+    "password": "密码",
+    "passwordDescription": "更改你的账户密码",
+    "change": "更改",
+    "changePasswordTitle": "更改密码",
+    "changePasswordDescription": "为你的账户输入新密码。",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "输入新密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "确认新密码",
+    "cancel": "取消",
+    "updating": "更新中...",
+    "updatePassword": "更新密码",
+    "error": "错误",
+    "toastSignedOutOthersTitle": "已退出其他设备",
+    "toastSignedOutOthersDescription": "所有其他会话均已结束。此设备保持登录状态。",
+    "toastSignOutFailedDescription": "无法退出其他设备，请重试。",
+    "toastPasswordTooShortTitle": "密码太短",
+    "toastPasswordTooShortDescription": "密码必须至少包含6个字符。",
+    "toastPasswordsDontMatchTitle": "密码不匹配",
+    "toastPasswordsDontMatchDescription": "请确保两次输入的密码一致。",
+    "toastPasswordUpdatedTitle": "密码已更新",
+    "toastPasswordUpdatedDescription": "你的密码已成功更改。",
+    "toastUpdateFailedDescription": "无法更新密码，请重试。"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "主题",
+    "themeCardDescription": "浅色、深色，或跟随您的设备设置。",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "系统",
+    "voiceCardTitle": "语音",
+    "voiceCardDescription": "为朗读内容选择一个语音。",
+    "voiceSamplePhrase": "这是我声音的示例。我在这里陪伴您走过健康之旅。",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "温暖沉稳的女声",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "温和的男声",
+    "loading": "加载中...",
+    "stop": "停止",
+    "preview": "试听",
+    "voiceDisclaimer": "AI 语音由 ElevenLabs 提供支持，不可用时将回退到浏览器语音。"
   }
 }

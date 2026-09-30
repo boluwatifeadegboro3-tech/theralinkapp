@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, FileCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -7,15 +9,88 @@ import { useEffect } from 'react';
 
 const LAST_REVIEWED = 'May 12, 2026';
 
+function getDataInventoryRows(t: TFunction) {
+  return [
+    { category: t('dpia.section2.row1Category'), purpose: t('dpia.section2.row1Purpose'), retention: t('dpia.section2.row1Retention') },
+    { category: t('dpia.section2.row2Category'), purpose: t('dpia.section2.row2Purpose'), retention: t('dpia.section2.row2Retention') },
+    { category: t('dpia.section2.row3Category'), purpose: t('dpia.section2.row3Purpose'), retention: t('dpia.section2.row3Retention') },
+    { category: t('dpia.section2.row4Category'), purpose: t('dpia.section2.row4Purpose'), retention: t('dpia.section2.row4Retention') },
+    { category: t('dpia.section2.row5Category'), purpose: t('dpia.section2.row5Purpose'), retention: t('dpia.section2.row5Retention') },
+    { category: t('dpia.section2.row6Category'), purpose: t('dpia.section2.row6Purpose'), retention: t('dpia.section2.row6Retention') },
+    { category: t('dpia.section2.row7Category'), purpose: t('dpia.section2.row7Purpose'), retention: t('dpia.section2.row7Retention') },
+  ];
+}
+
+function getRiskRegister(t: TFunction) {
+  return [
+    {
+      risk: t('dpia.section4.risk1.risk'),
+      likelihood: t('dpia.section4.risk1.likelihood'),
+      impact: t('dpia.section4.risk1.impact'),
+      mitigations: [
+        t('dpia.section4.risk1.mitigation1'),
+        t('dpia.section4.risk1.mitigation2'),
+        t('dpia.section4.risk1.mitigation3'),
+        t('dpia.section4.risk1.mitigation4'),
+      ],
+    },
+    {
+      risk: t('dpia.section4.risk2.risk'),
+      likelihood: t('dpia.section4.risk2.likelihood'),
+      impact: t('dpia.section4.risk2.impact'),
+      mitigations: [
+        t('dpia.section4.risk2.mitigation1'),
+        t('dpia.section4.risk2.mitigation2'),
+        t('dpia.section4.risk2.mitigation3'),
+      ],
+    },
+    {
+      risk: t('dpia.section4.risk3.risk'),
+      likelihood: t('dpia.section4.risk3.likelihood'),
+      impact: t('dpia.section4.risk3.impact'),
+      mitigations: [
+        t('dpia.section4.risk3.mitigation1'),
+        t('dpia.section4.risk3.mitigation2'),
+        t('dpia.section4.risk3.mitigation3'),
+      ],
+    },
+    {
+      risk: t('dpia.section4.risk4.risk'),
+      likelihood: t('dpia.section4.risk4.likelihood'),
+      impact: t('dpia.section4.risk4.impact'),
+      mitigations: [
+        t('dpia.section4.risk4.mitigation1'),
+        t('dpia.section4.risk4.mitigation2'),
+        t('dpia.section4.risk4.mitigation3'),
+      ],
+    },
+    {
+      risk: t('dpia.section4.risk5.risk'),
+      likelihood: t('dpia.section4.risk5.likelihood'),
+      impact: t('dpia.section4.risk5.impact'),
+      mitigations: [
+        t('dpia.section4.risk5.mitigation1'),
+        t('dpia.section4.risk5.mitigation2'),
+        t('dpia.section4.risk5.mitigation3'),
+      ],
+    },
+  ];
+}
+
 export default function DPIA() {
+  const { t } = useTranslation('legal');
+
   usePageMeta({
-    title: 'Data Protection Impact Assessment',
-    description: 'Theralink DPIA. data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
+    title: t('dpia.pageTitle'),
+    description: t('dpia.pageDescription'),
   });
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const dataInventoryRows = getDataInventoryRows(t);
+  const riskRegister = getRiskRegister(t);
 
   return (
     <div className="min-h-screen bg-background">
@@ -24,7 +99,7 @@ export default function DPIA() {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/trust">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Trust &amp; Security
+              {t('dpia.backToTrust')}
             </Link>
           </Button>
         </div>
@@ -34,125 +109,63 @@ export default function DPIA() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <FileCheck className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Data Protection Impact Assessment</h1>
+                <h1 className="text-3xl font-bold text-foreground">{t('dpia.title')}</h1>
               </div>
-              <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
+              <p className="text-sm text-muted-foreground">{t('dpia.lastReviewed', { date: LAST_REVIEWED })}</p>
               <p className="text-muted-foreground leading-relaxed">
-                Because Theralink processes information related to mental-health support, we
-                maintain a Data Protection Impact Assessment in line with UK GDPR Article 35
-                guidance from the ICO. This page is a public-facing summary; the full internal
-                document is reviewed at least annually.
+                {t('dpia.intro')}
               </p>
             </div>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">1. Scope of processing</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section1.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Theralink is a structured self-regulation and between sessions support platform
-                used by clients alongside, and with the consent of, their therapist. It is not a
-                medical service. Clinical responsibility remains with the licensed therapist.
+                {t('dpia.section1.body')}
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">2. Data inventory</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section2.title')}</h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-card-border">
-                      <th className="text-left py-2 pr-3 font-medium text-foreground">Data category</th>
-                      <th className="text-left py-2 pr-3 font-medium text-foreground">Purpose</th>
-                      <th className="text-left py-2 font-medium text-foreground">Retention</th>
+                      <th className="text-left py-2 pr-3 font-medium text-foreground">{t('dpia.section2.headerCategory')}</th>
+                      <th className="text-left py-2 pr-3 font-medium text-foreground">{t('dpia.section2.headerPurpose')}</th>
+                      <th className="text-left py-2 font-medium text-foreground">{t('dpia.section2.headerRetention')}</th>
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Account (email, nickname)</td><td className="py-2 pr-3">Authentication</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Mood / stress check ins</td><td className="py-2 pr-3">Self-regulation tracking</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Reflections, journals</td><td className="py-2 pr-3">User-owned content</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Therapist, client messages</td><td className="py-2 pr-3">Between-session communication</td><td className="py-2">Until either party deletes</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Clinical assessments (PHQ-9, GAD-7, WHO-5)</td><td className="py-2 pr-3">Outcome tracking with consent</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Audit logs of therapist access</td><td className="py-2 pr-3">Accountability</td><td className="py-2">24 months</td></tr>
-                    <tr><td className="py-2 pr-3">Billing (therapists only)</td><td className="py-2 pr-3">Subscription management</td><td className="py-2">As required by tax law</td></tr>
+                    {dataInventoryRows.map((row, i) => (
+                      <tr key={row.category} className={i < dataInventoryRows.length - 1 ? 'border-b border-card-border/50' : undefined}>
+                        <td className="py-2 pr-3">{row.category}</td>
+                        <td className="py-2 pr-3">{row.purpose}</td>
+                        <td className="py-2">{row.retention}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">3. Lawful basis</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section3.title')}</h2>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li><strong className="text-foreground">Consent (Art. 6(1)(a) and Art. 9(2)(a)):</strong>
-                  For account creation, mental-health-related content, and sharing data with a
-                  therapist.</li>
-                <li><strong className="text-foreground">Contract (Art. 6(1)(b)):</strong> To
-                  provide the service the user signed up for.</li>
-                <li><strong className="text-foreground">Legitimate interest (Art. 6(1)(f)):</strong>
-                  Platform security, abuse prevention, and audit logging.</li>
-                <li><strong className="text-foreground">Legal obligation (Art. 6(1)(c)):</strong>
-                  Responding to lawful requests and breach notifications.</li>
+                <li><Trans t={t} i18nKey="dpia.section3.bullet1" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="dpia.section3.bullet2" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="dpia.section3.bullet3" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="dpia.section3.bullet4" components={{ 1: <strong className="text-foreground" /> }} /></li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">4. Risk register &amp; mitigations</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section4.title')}</h2>
               <div className="space-y-4">
-                {[
-                  {
-                    risk: 'Unauthorised access to a client account or content',
-                    likelihood: 'Low',
-                    impact: 'High',
-                    mitigations: [
-                      'Row-Level Security on every user-data table',
-                      'Leaked-password protection (HIBP) enforced',
-                      'Two-step verification available for therapist accounts',
-                      'No anonymous sign-ups; explicit session-token validation',
-                    ],
-                  },
-                  {
-                    risk: 'Therapist viewing the wrong client\'s data',
-                    likelihood: 'Very low',
-                    impact: 'High',
-                    mitigations: [
-                      'Therapist access mediated by the `therapist_clients` relationship table',
-                      'Server-side `SECURITY DEFINER` functions enforce access checks',
-                      'Every sensitive read writes to an immutable audit log',
-                    ],
-                  },
-                  {
-                    risk: 'Provider data breach',
-                    likelihood: 'Low',
-                    impact: 'High',
-                    mitigations: [
-                      'Limited, vetted sub-processor list with SCCs where applicable',
-                      'AES-256 at rest, TLS 1.3 in transit',
-                      'Documented incident response with 72-hour ICO notification',
-                    ],
-                  },
-                  {
-                    risk: 'AI processing of sensitive content',
-                    likelihood: 'Medium',
-                    impact: 'Medium',
-                    mitigations: [
-                      'No training on user data',
-                      'Requests routed via Lovable AI Gateway under SCCs',
-                      'AI features are opt-in and described in plain language',
-                    ],
-                  },
-                  {
-                    risk: 'Misuse of platform for crisis support',
-                    likelihood: 'Medium',
-                    impact: 'High',
-                    mitigations: [
-                      'Persistent disclaimer that Theralink is not a crisis service',
-                      'Keyword detection routes users to local emergency resources at /get-help',
-                      'Mandatory safety-consent gate during onboarding',
-                    ],
-                  },
-                ].map((r) => (
+                {riskRegister.map((r) => (
                   <div key={r.risk} className="rounded-md border border-card-border p-4">
                     <div className="font-medium text-foreground mb-1">{r.risk}</div>
                     <div className="text-xs text-muted-foreground mb-2">
-                      Likelihood: {r.likelihood} · Impact: {r.impact}
+                      {t('dpia.section4.likelihoodImpactLine', { likelihood: r.likelihood, impact: r.impact })}
                     </div>
                     <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
                       {r.mitigations.map((m) => <li key={m}>{m}</li>)}
@@ -163,27 +176,23 @@ export default function DPIA() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">5. Residual risk</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section5.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                After the mitigations above, residual risk is assessed as <strong className="text-foreground">low</strong>.
-                The largest remaining gap is the absence of an independent penetration test
-                report; addressing this is on our security roadmap.
+                <Trans t={t} i18nKey="dpia.section5.body" components={{ 1: <strong className="text-foreground" /> }} />
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">6. Review</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section6.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                This DPIA is reviewed at least annually, and whenever a material change is made to
-                processing (e.g. a new sub-processor, a new data category, a new feature that
-                changes the lawful basis).
+                {t('dpia.section6.body')}
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">7. Contact</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('dpia.section7.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Data Protection contact:{' '}
+                {t('dpia.section7.contactLabel')}{' '}
                 <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
                   info@theralinkapp.me
                 </a>

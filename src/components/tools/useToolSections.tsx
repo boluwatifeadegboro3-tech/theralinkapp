@@ -1,0 +1,183 @@
+import { useTranslation } from 'react-i18next';
+
+// Tool components
+import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
+import { WorryTree } from './overthinking';
+import { BurnoutDiagnostic, EnergyAudit } from './burnout';
+import { BehavioralActivationLog } from './depression';
+import { RuminationTimer } from './overthinking';
+import { BoundaryBuilder, CommunicationTemplates } from './relationships';
+import { InnerCriticTranslator } from './self-worth';
+import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
+import { SocialConfidenceTracker } from './social';
+import { FocusBlockScheduler } from './focus';
+import { ChangeReadinessWorksheet } from './transitions';
+import { UrgeSurfingTimer } from './recovery';
+import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
+import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
+import { HabitTracker, MicroTaskGoals } from './behaviour-change';
+import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
+
+export interface ToolDef {
+  id: string;
+  title: string;
+  description: string;
+  time: string;
+  component: React.ReactNode | null;
+  externalPath?: string;
+}
+
+export interface Section {
+  id: string;
+  label: string;
+  subtitle: string;
+  emoji: string;
+  info: string;
+  tools: ToolDef[];
+}
+
+interface ToolStructDef {
+  id: string;
+  component: React.ReactNode | null;
+  externalPath?: string;
+}
+
+interface SectionStructDef {
+  id: string;
+  emoji: string;
+  tools: ToolStructDef[];
+}
+
+const SECTION_STRUCT: SectionStructDef[] = [
+  {
+    id: 'thinking',
+    emoji: '🧠',
+    tools: [
+      { id: 'thought-challenge', component: <ThoughtChallenger /> },
+      { id: 'belief-examination', component: <InnerCriticTranslator /> },
+      { id: 'worry-tree', component: <WorryTree /> },
+      { id: 'exposure-ladder', component: <ExposureLadder /> },
+    ],
+  },
+  {
+    id: 'emotions',
+    emoji: '💙',
+    tools: [
+      { id: 'breathing', component: null, externalPath: '/emergency-calm' },
+      { id: 'grounding', component: null, externalPath: '/emergency-calm' },
+      { id: 'tipp', component: <TIPPSkillTool /> },
+      { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
+      { id: 'safe-place', component: <SafePlaceVisualization /> },
+      { id: 'self-soothing', component: <SelfSoothingKit /> },
+    ],
+  },
+  {
+    id: 'patterns',
+    emoji: '🔁',
+    tools: [
+      { id: 'behaviour-log', component: <BehavioralActivationLog /> },
+      { id: 'rumination-timer', component: <RuminationTimer /> },
+      { id: 'trigger-tracker', component: <TriggerTracker /> },
+      { id: 'energy-audit', component: <EnergyAudit /> },
+      { id: 'boundary-builder', component: <BoundaryBuilder /> },
+    ],
+  },
+  {
+    id: 'psychoeducation',
+    emoji: '📚',
+    tools: [
+      { id: 'anxiety-cycle', component: <AnxietyCycleExplainer /> },
+      { id: 'cognitive-distortions', component: <CognitiveDistortionsGuide /> },
+      { id: 'stress-response', component: <StressResponseExplainer /> },
+      { id: 'attachment-styles', component: <AttachmentStylesGuide /> },
+      { id: 'window-of-tolerance', component: <WindowOfToleranceExplainer /> },
+    ],
+  },
+  {
+    id: 'behaviour-change',
+    emoji: '🎯',
+    tools: [
+      { id: 'habit-tracker', component: <HabitTracker /> },
+      { id: 'micro-goals', component: <MicroTaskGoals /> },
+    ],
+  },
+  {
+    id: 'safety',
+    emoji: '🛡️',
+    tools: [
+      { id: 'crisis-plan', component: <CrisisCopingPlan /> },
+      { id: 'relapse-prevention', component: <RelapsePreventionPlan /> },
+    ],
+  },
+  {
+    id: 'session-prep',
+    emoji: '📋',
+    tools: [
+      { id: 'session-prep', component: <SessionPrep /> },
+      { id: 'weekly-reflection', component: <WeeklyReflection /> },
+      { id: 'worry-time', component: <WorryTimeScheduler /> },
+      { id: 'change-readiness', component: <ChangeReadinessWorksheet /> },
+      { id: 'communication-templates', component: <CommunicationTemplates /> },
+      { id: 'social-confidence', component: <SocialConfidenceTracker /> },
+    ],
+  },
+  {
+    id: 'quick',
+    emoji: '⚡',
+    tools: [
+      { id: 'reset', component: null, externalPath: '/emergency-calm' },
+      { id: 'focus-block', component: <FocusBlockScheduler /> },
+      { id: 'burnout-check', component: <BurnoutDiagnostic /> },
+    ],
+  },
+  {
+    id: 'assessments',
+    emoji: '🩺',
+    tools: [
+      { id: 'phq9', component: null, externalPath: '/assessment/phq9' },
+      { id: 'gad7', component: null, externalPath: '/assessment/gad7' },
+      { id: 'who5', component: null, externalPath: '/assessment/who5' },
+      { id: 'dass21', component: null, externalPath: '/assessment/dass21' },
+      { id: 'core10', component: null, externalPath: '/assessment/core10' },
+      { id: 'ors', component: null, externalPath: '/assessment/ors' },
+      { id: 'srs', component: null, externalPath: '/assessment/srs' },
+      { id: 'assessment-history', component: null, externalPath: '/assessment/history' },
+    ],
+  },
+];
+
+export function useToolSections(t: (key: string) => string): Section[] {
+  return SECTION_STRUCT.map((s) => ({
+    id: s.id,
+    label: t(`allToolsHub.sections.${s.id}.label`),
+    subtitle: t(`allToolsHub.sections.${s.id}.subtitle`),
+    emoji: s.emoji,
+    info: t(`allToolsHub.sections.${s.id}.info`),
+    tools: s.tools.map((tl) => ({
+      id: tl.id,
+      title: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.title`),
+      description: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.description`),
+      time: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.time`),
+      component: tl.component,
+      externalPath: tl.externalPath,
+    })),
+  }));
+}
+
+/**
+ * A flat, searchable index of every evidence-based exercise, translated into
+ * the active language, used by the Toolkit finder.
+ */
+export function useToolIndex() {
+  const { t } = useTranslation('tools');
+  const sections = useToolSections(t);
+  return sections.flatMap((section) =>
+    section.tools.map((tool) => ({
+      id: tool.id,
+      title: tool.title,
+      detail: tool.description,
+      meta: `${tool.time} · ${section.label}`,
+      text: `${tool.title} ${tool.description} ${section.label} ${section.subtitle} ${section.info}`,
+    })),
+  );
+}

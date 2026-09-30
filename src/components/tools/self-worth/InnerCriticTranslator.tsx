@@ -18,20 +18,10 @@ interface Translation {
   created_at: string;
 }
 
-const TRANSLATION_PROMPTS = [
-  "What would you say to a friend in this situation?",
-  "What's the fear or need behind this criticism?",
-  "Can you add context or acknowledge difficulty?",
-];
-
-const EXAMPLE_TRANSLATIONS = [
-  { critic: "You're so lazy.", compassionate: "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days." },
-  { critic: "You're a failure.", compassionate: "You're facing challenges right now. Struggling doesn't define your worth." },
-  { critic: "Nobody likes you.", compassionate: "You're feeling lonely and disconnected. Reaching out takes courage." },
-];
-
 export function InnerCriticTranslator() {
   const { t } = useTranslation('tools');
+  const translationPrompts = t('innerCriticTranslator.guidingPrompts', { returnObjects: true }) as string[];
+  const exampleTranslations = t('innerCriticTranslator.examples', { returnObjects: true }) as { critic: string; compassionate: string }[];
   const { user } = useAuth();
   const queryClient = useQueryClient();
   
@@ -82,8 +72,8 @@ export function InnerCriticTranslator() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
       toast({
-        title: 'Translation saved',
-        description: 'Added to your kinder vocabulary library.',
+        title: t('innerCriticTranslator.toastSavedTitle'),
+        description: t('innerCriticTranslator.toastSavedDescription'),
       });
       setCriticStatement('');
       setTranslation('');
@@ -102,15 +92,15 @@ export function InnerCriticTranslator() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
-      toast({ title: 'Deleted', description: 'Translation removed.' });
+      toast({ title: t('innerCriticTranslator.toastDeletedTitle'), description: t('innerCriticTranslator.toastDeletedDescription') });
     },
   });
 
   const cyclePrompt = () => {
-    setCurrentPromptIndex((prev) => (prev + 1) % TRANSLATION_PROMPTS.length);
+    setCurrentPromptIndex((prev) => (prev + 1) % translationPrompts.length);
   };
 
-  const useExample = (example: typeof EXAMPLE_TRANSLATIONS[0]) => {
+  const useExample = (example: { critic: string; compassionate: string }) => {
     setCriticStatement(example.critic);
     setTranslation(example.compassionate);
   };
@@ -122,10 +112,10 @@ export function InnerCriticTranslator() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <Heart className="w-5 h-5 text-primary" />
-              Inner Critic Translator
+              {t('innerCriticTranslator.title')}
             </CardTitle>
             <CardDescription>
-              Transform harsh self-talk into self-compassion
+              {t('innerCriticTranslator.description')}
             </CardDescription>
           </div>
           <Button
@@ -152,18 +142,18 @@ export function InnerCriticTranslator() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
             >
-              <h3 className="font-medium mb-3">Your Kinder Vocabulary</h3>
+              <h3 className="font-medium mb-3">{t('innerCriticTranslator.yourKinderVocabulary')}</h3>
               {savedTranslations.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Heart className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  <p className="text-sm">No translations saved yet</p>
+                  <p className="text-sm">{t('innerCriticTranslator.noTranslationsSaved')}</p>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setShowLibrary(false)}
                     className="mt-2"
                   >
-                    Start translating
+                    {t('innerCriticTranslator.startTranslating')}
                   </Button>
                 </div>
               ) : (
@@ -209,7 +199,7 @@ export function InnerCriticTranslator() {
               {/* Inner Critic Statement */}
               <div className="space-y-2">
                 <label className="text-sm font-medium flex items-center gap-2">
-                  <span className="text-destructive">Inner Critic says:</span>
+                  <span className="text-destructive">{t('innerCriticTranslator.innerCriticSays')}</span>
                 </label>
                 <Textarea
                   placeholder={t('innerCriticTranslator.criticPlaceholder')}
@@ -227,19 +217,19 @@ export function InnerCriticTranslator() {
                   className="p-3 bg-primary/5 rounded-lg border border-primary/20"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-primary">Try this:</span>
+                    <span className="text-xs font-medium text-primary">{t('innerCriticTranslator.tryThis')}</span>
                     <Button variant="ghost" size="sm" onClick={cyclePrompt} className="h-6 text-xs">
-                      <Sparkles className="w-3 h-3 mr-1" /> Next tip
+                      <Sparkles className="w-3 h-3 mr-1" /> {t('innerCriticTranslator.nextTip')}
                     </Button>
                   </div>
-                  <p className="text-sm italic">{TRANSLATION_PROMPTS[currentPromptIndex]}</p>
+                  <p className="text-sm italic">{translationPrompts[currentPromptIndex]}</p>
                 </motion.div>
               )}
 
               {/* Compassionate Translation */}
               <div className="space-y-2">
                 <label className="text-sm font-medium flex items-center gap-2">
-                  <span className="text-primary">Compassionate translation:</span>
+                  <span className="text-primary">{t('innerCriticTranslator.compassionateTranslationLabel')}</span>
                 </label>
                 <Textarea
                   placeholder={t('innerCriticTranslator.compassionatePlaceholder')}
@@ -255,14 +245,14 @@ export function InnerCriticTranslator() {
                 className="w-full"
               >
                 <Save className="w-4 h-4 mr-2" />
-                Save to Library
+                {t('innerCriticTranslator.saveToLibrary')}
               </Button>
 
               {/* Example translations */}
               <div className="pt-4 border-t">
-                <p className="text-xs text-muted-foreground mb-2">Need inspiration? Try an example:</p>
+                <p className="text-xs text-muted-foreground mb-2">{t('innerCriticTranslator.needInspiration')}</p>
                 <div className="flex flex-wrap gap-2">
-                  {EXAMPLE_TRANSLATIONS.map((ex, i) => (
+                  {exampleTranslations.map((ex, i) => (
                     <Button
                       key={i}
                       variant="outline"

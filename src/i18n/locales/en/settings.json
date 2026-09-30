@@ -3,13 +3,46 @@
   "save": "Save Changes",
   "saving": "Saving...",
   "saved": "Changes saved successfully",
+  "securitySettings": {
+    "title": "Security",
+    "description": "Manage your account security settings.",
+    "otherDevices": "Other devices",
+    "otherDevicesDescription": "Sign out of every session except this one",
+    "signingOut": "Signing out…",
+    "signOutOthers": "Sign out others",
+    "password": "Password",
+    "passwordDescription": "Change your account password",
+    "change": "Change",
+    "changePasswordTitle": "Change Password",
+    "changePasswordDescription": "Enter a new password for your account.",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "cancel": "Cancel",
+    "updating": "Updating...",
+    "updatePassword": "Update Password",
+    "error": "Error",
+    "toastSignedOutOthersTitle": "Other devices signed out",
+    "toastSignedOutOthersDescription": "Every other session has been ended. This device stays signed in.",
+    "toastSignOutFailedDescription": "Could not sign out other devices. Please try again.",
+    "toastPasswordTooShortTitle": "Password too short",
+    "toastPasswordTooShortDescription": "Password must be at least 6 characters.",
+    "toastPasswordsDontMatchTitle": "Passwords don't match",
+    "toastPasswordsDontMatchDescription": "Please make sure both passwords match.",
+    "toastPasswordUpdatedTitle": "Password updated",
+    "toastPasswordUpdatedDescription": "Your password has been changed successfully.",
+    "toastUpdateFailedDescription": "Could not update password. Please try again."
+  },
   "profile": {
     "title": "Your Profile",
     "description": "Manage your account and preferences.",
     "email": "Email",
     "nickname": "Nickname",
+    "nicknameLabel": "Nickname (optional)",
     "nicknamePlaceholder": "How should we greet you?",
     "memberSince": "Member since {{date}}",
+    "unknownDate": "Unknown",
     "stats": {
       "checkIns": "Check-ins",
       "modules": "Modules",
@@ -48,7 +81,12 @@
   "location": {
     "title": "Location & Timezone",
     "country": "Country",
-    "timezone": "Timezone"
+    "timezone": "Timezone",
+    "cardTitle": "Location",
+    "cardDescription": "Used to show relevant crisis resources and session times.",
+    "countryPlaceholder": "Select your country",
+    "timezonePlaceholder": "Select your timezone",
+    "timezoneHint": "Peer circle session times will be displayed in your timezone."
   },
   "notifications": {
     "title": "Notifications",
@@ -76,6 +114,24 @@
     "voice": "Voice",
     "voiceDescription": "Choose a voice for read-aloud content"
   },
+  "appearanceSettings": {
+    "themeCardTitle": "Theme",
+    "themeCardDescription": "Light, dark, or follow your device setting.",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "voiceCardTitle": "Voice",
+    "voiceCardDescription": "Choose a voice for read-aloud content.",
+    "voiceSamplePhrase": "This is a sample of how I sound. I'm here to guide you through your wellness journey.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warm, calm female voice",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Gentle male voice",
+    "loading": "Loading...",
+    "stop": "Stop",
+    "preview": "Preview",
+    "voiceDisclaimer": "AI voices powered by ElevenLabs. Falls back to browser voice if unavailable."
+  },
   "language": {
     "title": "Language",
     "description": "Choose your preferred language",
@@ -95,14 +151,36 @@
     "languagePrefsLabel": "Language preferences",
     "languagePrefsHint": "Pick as many as fit. Leave blank if you have no preference.",
     "options": {
-      "plain_language": { "label": "Plain language", "hint": "No clinical or therapy jargon." },
-      "gender_neutral": { "label": "Gender-neutral wording", "hint": "Avoid gendered words entirely." },
-      "no_toxic_positivity": { "label": "Skip the cheerleading", "hint": "No \"you've got this\" or forced brightness." },
-      "direct": { "label": "Be direct with me", "hint": "Say the thing. Fewer soft openings." },
-      "no_diagnosis_language": { "label": "Avoid diagnosis words", "hint": "Describe experiences, not labels." },
-      "shorter_replies": { "label": "Keep replies short", "hint": "A few sentences, not paragraphs." },
-      "tough_love": { "label": "I'm okay with tough love", "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation." }
-    }
+      "plain_language": {
+        "label": "Plain language",
+        "hint": "No clinical or therapy jargon."
+      },
+      "gender_neutral": {
+        "label": "Gender-neutral wording",
+        "hint": "Avoid gendered words entirely."
+      },
+      "no_toxic_positivity": {
+        "label": "Skip the cheerleading",
+        "hint": "No \"you've got this\" or forced brightness."
+      },
+      "direct": {
+        "label": "Be direct with me",
+        "hint": "Say the thing. Fewer soft openings."
+      },
+      "no_diagnosis_language": {
+        "label": "Avoid diagnosis words",
+        "hint": "Describe experiences, not labels."
+      },
+      "shorter_replies": {
+        "label": "Keep replies short",
+        "hint": "A few sentences, not paragraphs."
+      },
+      "tough_love": {
+        "label": "I'm okay with tough love",
+        "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation."
+      }
+    },
+    "saveFailedTitle": "Save failed"
   },
   "circles": {
     "title": "My Circles",
@@ -251,8 +329,29 @@
     "deleteProfileButton": "Delete my public profile",
     "deleteProfileHint": "Removes you from Find a Therapist and clears your public listing details. Your account stays intact.",
     "confirmDeleteProfile": "Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.",
-    "modalitySuggestions": ["Integrative", "CBT", "Psychodynamic", "Person-centred", "Humanistic", "EMDR", "Schema"],
-    "languageOptions": ["English", "Spanish", "French", "German", "Italian", "Portuguese", "Polish", "Arabic", "Urdu", "Hindi", "Mandarin", "Cantonese"],
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centred",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "English",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Polish",
+      "Arabic",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
     "sessionFormats": {
       "in_person": "In person",
       "online": "Online",

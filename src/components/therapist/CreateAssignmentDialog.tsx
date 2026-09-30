@@ -119,16 +119,16 @@ export function CreateAssignmentDialog({
           <Button size="sm">
             <FileText className="h-4 w-4 mr-2" />
             <span className="hidden sm:inline">{t('assignments.create')}</span>
-            <span className="sm:hidden">Assign</span>
+            <span className="sm:hidden">{t('assignments.assignShort')}</span>
           </Button>
         </DialogTrigger>
       )}
 
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Create Assignment</DialogTitle>
+          <DialogTitle>{t('assignments.create')}</DialogTitle>
           <DialogDescription>
-            Assign homework to one or more clients. They'll see it in their dashboard.
+            {t('assignments.createDescription')}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
@@ -148,13 +148,13 @@ export function CreateAssignmentDialog({
                   onClick={toggleAll}
                   className="text-xs text-primary hover:underline"
                 >
-                  {allSelected ? 'Deselect all' : t('assignments.selectAll')}
+                  {allSelected ? t('assignments.deselectAll') : t('assignments.selectAll')}
                 </button>
               </div>
             </div>
 
             {activeClients.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3 text-center">No active clients.</p>
+              <p className="text-sm text-muted-foreground py-3 text-center">{t('assignments.noActiveClients')}</p>
             ) : (
               <ScrollArea className="h-40 border rounded-md">
                 <div className="p-1">
@@ -186,7 +186,7 @@ export function CreateAssignmentDialog({
                           {initials}
                         </div>
                         <span className="text-sm font-medium truncate">
-                          {client.profile.nickname || 'Client'}
+                          {client.profile.nickname || t('assignments.clientFallback')}
                         </span>
                       </div>
                     );
@@ -197,34 +197,34 @@ export function CreateAssignmentDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Assignment Type</Label>
+            <Label>{t('assignments.assignmentType')}</Label>
             <Select value={type} onValueChange={setType}>
               <SelectTrigger>
-                <SelectValue placeholder="Select type" />
+                <SelectValue placeholder={t('assignments.selectTypePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="track">Track</SelectItem>
-                <SelectItem value="module">Module</SelectItem>
-                <SelectItem value="skill">Skill Practice</SelectItem>
-                <SelectItem value="journal_prompt">Journal Prompt</SelectItem>
-                <SelectItem value="custom">Custom</SelectItem>
+                <SelectItem value="track">{t('assignments.typeTrack')}</SelectItem>
+                <SelectItem value="module">{t('assignments.typeModule')}</SelectItem>
+                <SelectItem value="skill">{t('assignments.typeSkillPractice')}</SelectItem>
+                <SelectItem value="journal_prompt">{t('assignments.typeJournalPrompt')}</SelectItem>
+                <SelectItem value="custom">{t('assignments.typeCustom')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {type === 'track' && (
             <div className="space-y-2">
-              <Label>Select Track</Label>
+              <Label>{t('assignments.selectTrack')}</Label>
               <Select
                 value={itemId}
                 onValueChange={(val) => {
                   setItemId(val);
                   const track = tracks.find(t => t.id === val);
-                  if (track) setTitle(`Complete: ${track.name}`);
+                  if (track) setTitle(t('assignments.completeTrackPrefix', { name: track.name }));
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Choose a track" />
+                  <SelectValue placeholder={t('assignments.chooseTrackPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {tracks.map((track) => (
@@ -239,17 +239,17 @@ export function CreateAssignmentDialog({
 
           {type === 'skill' && (
             <div className="space-y-2">
-              <Label>Select Skill</Label>
+              <Label>{t('assignments.selectSkill')}</Label>
               <Select
                 value={itemId}
                 onValueChange={(val) => {
                   setItemId(val);
                   const skill = skills.find(s => s.id === val);
-                  if (skill) setTitle(`Practice: ${skill.name}`);
+                  if (skill) setTitle(t('assignments.practiceSkillPrefix', { name: skill.name }));
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Choose a skill" />
+                  <SelectValue placeholder={t('assignments.chooseSkillPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {skills.map((skill) => (
@@ -263,18 +263,18 @@ export function CreateAssignmentDialog({
           )}
 
           <div className="space-y-2">
-            <Label>Title</Label>
+            <Label>{t('assignments.titleLabel')}</Label>
             <Input
-              placeholder="Assignment title"
+              placeholder={t('assignments.titlePlaceholder')}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Instructions (optional)</Label>
+            <Label>{t('assignments.instructionsLabel')}</Label>
             <Textarea
-              placeholder="Add any specific instructions for your client..."
+              placeholder={t('assignments.instructionsPlaceholder')}
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
               rows={3}
@@ -282,7 +282,7 @@ export function CreateAssignmentDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Due Date (optional)</Label>
+            <Label>{t('assignments.dueDateOptional')}</Label>
             <Input
               type="date"
               value={dueDate}
@@ -298,13 +298,13 @@ export function CreateAssignmentDialog({
               onOpenChange(false);
             }}
           >
-            Cancel
+            {t('assignments.cancel')}
           </Button>
           <Button
             onClick={handleSubmit}
             disabled={isCreating || count === 0 || !title.trim()}
           >
-            {isCreating ? 'Creating…' : count > 1
+            {isCreating ? t('assignments.creating') : count > 1
               ? t('assignments.assignToCount', { count })
               : t('assignments.create')}
           </Button>

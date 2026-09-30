@@ -130,7 +130,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
       .eq('id', selectedTCId)
       .eq('therapist_user_id', user.id);
     if (error) {
-      toast({ title: 'Error', description: 'Failed to save workspace.', variant: 'destructive' });
+      toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
     }
     setSaving(false);
   };
@@ -338,18 +338,18 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
             <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
           </Button>
           <Button type="button" variant="ghost" className="h-10 min-w-[132px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => onOpenSessionPrep?.(selectedClientId)} disabled={!selectedClientId || !onOpenSessionPrep}>
-            <Notebook className="h-3.5 w-3.5" /> Session prep
+            <Notebook className="h-3.5 w-3.5" /> {t('workspace.sessionPrep')}
           </Button>
           <Button type="button" variant="ghost" className="h-10 min-w-[120px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => {
             if (!joinableSession) return;
             const url = getJoinUrl(joinableSession);
             if (url) window.open(url, '_blank', 'noopener,noreferrer');
-          }} disabled={!joinableSession} title={joinableSession ? 'Join the video room' : 'Available 10 minutes before a scheduled session'}>
-            <Video className="h-3.5 w-3.5" /> Video call
+          }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
+            <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
           </Button>
         </div>
         {canScrollRight && (
-          <Button type="button" variant="outline" size="icon" aria-label="Show more workspace options" onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full border-primary/30 bg-background shadow-sm">
+          <Button type="button" variant="outline" size="icon" aria-label={t('workspace.showMoreOptionsAriaLabel')} onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full border-primary/30 bg-background shadow-sm">
             <ChevronRight className="h-4 w-4" />
           </Button>
         )}

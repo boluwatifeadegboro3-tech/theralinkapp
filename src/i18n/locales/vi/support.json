@@ -12,14 +12,29 @@
     "conversations": "Cuộc trò chuyện",
     "noConversations": "Chưa có cuộc trò chuyện nào",
     "startChat": "Bắt đầu một cuộc trò chuyện",
-    "welcomeTitle": "Tôi có thể giúp gì cho bạn hôm nay?"
+    "welcomeTitle": "Tôi có thể giúp gì cho bạn hôm nay?",
+    "defaultGreeting": "Chào bạn. Bạn đang nghĩ về điều gì?"
   },
   "messages": {
     "welcome": "Chào bạn! Tôi là Thera, và tôi ở đây vì bạn. Hôm nay bạn cảm thấy thế nào?",
     "error": "Xin lỗi, đã có lỗi xảy ra. Vui lòng thử lại.",
     "limit": "Bạn đã đạt giới hạn tin nhắn hằng ngày.",
     "limitReached": "Đã đạt giới hạn hằng ngày",
-    "upgradePrompt": "Nâng cấp lên Premium để trò chuyện không giới hạn với tôi."
+    "upgradePrompt": "Nâng cấp lên Premium để trò chuyện không giới hạn với tôi.",
+    "loadError": "Lỗi khi tải cuộc trò chuyện",
+    "tryAgain": "Vui lòng thử lại",
+    "signInRequired": "Đăng nhập để trò chuyện với Thera",
+    "signInRequiredDesc": "Cuộc trò chuyện của bạn chỉ riêng tư với tài khoản của bạn.",
+    "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một chút rồi thử lại.",
+    "paymentRequired": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+    "serviceUnavailable": "Thera tạm thời không khả dụng. Vui lòng thử lại sau giây lát.",
+    "connectionFailed": "Kết nối thất bại",
+    "emptyResponse": "Thera đang cần thêm chút thời gian. Hãy thử gửi lại.",
+    "timeoutTitle": "Thera đang cần thêm chút thời gian",
+    "timeoutDesc": "Chưa có phản hồi. Vui lòng thử lại.",
+    "retryHint": "Tin nhắn đó chưa được gửi đi. Vui lòng thử lại.",
+    "connectionIssue": "Sự cố kết nối",
+    "deleteError": "Lỗi khi xóa cuộc trò chuyện"
   },
   "suggestions": {
     "title": "Chủ đề gợi ý",
@@ -76,7 +91,24 @@
     "sourceLine": "Nguồn: {{source}} · Xác minh lần cuối {{lastVerified}} · Lần xem xét tiếp theo {{nextReview}}",
     "verifiedElsewhere": "Các đường dây hỗ trợ đã xác minh cho {{country}} được liệt kê trong danh bạ đối tác của chúng tôi.",
     "contactLocalEmergency": "Liên hệ số khẩn cấp tại địa phương nếu bạn có thể đang gặp nguy hiểm ngay lập tức, hoặc mở danh bạ bên dưới để xem các đường dây hỗ trợ tại {{country}}.",
-    "openDirectory": "Mở {{name}} (rời khỏi Theralink)"
+    "openDirectory": "Mở {{name}} (rời khỏi Theralink)",
+    "directoryDescription": "Một danh bạ miễn phí gồm các đường dây hỗ trợ đã được xác minh tại hơn 130 quốc gia.",
+    "emergencyLabel": "Dịch vụ cấp cứu",
+    "hours24_7": "24 giờ, mỗi ngày",
+    "lines": {
+      "lifeline988": {
+        "description": "Hỗ trợ miễn phí, bảo mật cho những người đang gặp khó khăn."
+      },
+      "samaritans": {
+        "description": "Một người để bạn tâm sự, bất kể bạn đang trải qua điều gì."
+      },
+      "shout": {
+        "description": "Hỗ trợ qua tin nhắn nếu việc nói ra cảm thấy quá khó khăn."
+      },
+      "nhs111": {
+        "description": "Hỗ trợ y tế và sức khỏe tâm thần khẩn cấp không đe dọa đến tính mạng."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Cần trợ giúp khẩn cấp?",
@@ -84,5 +116,141 @@
   },
   "supportLink": {
     "defaultLabel": "liên hệ đội ngũ Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Mình nhận thấy bạn đã cập nhật những gì bạn đang mang theo. Kể cho mình nghe thêm về những gì đã xảy ra nhé.",
+      "chips": [
+        "Mình nên bắt đầu từ đâu?",
+        "Có điều gì đó đã thay đổi",
+        "Ở lại với mình nhé"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Bạn đã mở trọng tâm hôm nay. Điều gì đang sống động nhất với bạn trong đó lúc này?",
+      "chips": [
+        "Hãy nói về điều đó",
+        "Mình cảm thấy bế tắc",
+        "Giúp mình bắt đầu"
+      ]
+    },
+    "rightNow": {
+      "content": "Bạn đến đây từ Ngay Bây Giờ. Điều gì đang diễn ra trong cơ thể hoặc tâm trí bạn lúc này?",
+      "chips": [
+        "Mình cần bình tĩnh lại",
+        "Mình cảm thấy choáng ngợp",
+        "Hãy chậm lại"
+      ]
+    },
+    "laterToday": {
+      "content": "Bạn đã mở Lát Nữa Hôm Nay. Bạn muốn phần còn lại của ngày hôm nay cảm thấy như thế nào?",
+      "chips": [
+        "Mình cần một kế hoạch",
+        "Mình lo lắng về lát nữa",
+        "Giúp mình giữ nhịp độ"
+      ]
+    },
+    "tonight": {
+      "content": "Bạn đã mở bước của tối nay. Điều gì cảm thấy nặng nề nhất hôm nay?",
+      "chips": [
+        "Giúp mình thư giãn",
+        "Mình không ngủ được",
+        "Cùng suy ngẫm với mình"
+      ]
+    },
+    "reflection": {
+      "content": "Bạn đang hướng tới việc suy ngẫm. Điều gì sẽ giúp ích nhiều hơn, gỡ rối một điều gì đó hay chỉ đơn giản là được lắng nghe?",
+      "chips": [
+        "Chỉ cần lắng nghe mình",
+        "Giúp mình gỡ rối điều đó",
+        "Gọi tên cảm xúc của mình"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Bạn đến từ một gợi ý nhật ký. Bạn có muốn nói về những gì đang xuất hiện trước khi viết không?",
+      "chips": [
+        "Hãy nói về điều đó",
+        "Giúp mình tìm từ ngữ",
+        "Bỏ qua và viết"
+      ]
+    },
+    "notification": {
+      "content": "Bạn đến đây từ một thông báo. Điều gì khiến bạn nhấn vào?",
+      "chips": [
+        "Một cảm xúc",
+        "Có điều gì đó đã xảy ra",
+        "Chỉ ghé qua thôi"
+      ]
+    },
+    "moodInsight": {
+      "content": "Bạn đã mở cái này từ một thông tin chi tiết về tâm trạng. Có điều gì thay đổi kể từ lần check-in gần nhất của bạn không?",
+      "chips": [
+        "Có, rất nhiều",
+        "Một chút",
+        "Không hẳn"
+      ]
+    },
+    "moment": {
+      "content": "Bạn vừa đến từ: \"{{label}}\". Bạn muốn ở lại với cảm giác đó, hay tiến sâu hơn vào điều ẩn bên dưới?",
+      "chips": [
+        "Ở lại với cảm giác này",
+        "Điều gì ẩn bên dưới?",
+        "Giúp mình vững vàng lại"
+      ]
+    },
+    "focusComplete": {
+      "content": "Bạn đã hoàn thành kế hoạch hôm nay. Bây giờ khi đã xong, bạn thực sự cảm thấy thế nào?",
+      "chips": [
+        "Nhẹ nhõm hơn",
+        "Vẫn còn nặng nề",
+        "Ở giữa cả hai"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Mình ở ngay đây với bạn. Mình đã biết những gì bạn chia sẻ về {{topic}}, nên không cần giải thích lại. Hãy nói bao nhiêu tùy bạn — mình đang lắng nghe.",
+    "noTopic": "Mình ở ngay đây với bạn. Mình đã biết những gì bạn chia sẻ, nên không cần giải thích lại. Hãy nói bao nhiêu tùy bạn — mình đang lắng nghe.",
+    "chips": [
+      "Còn nhiều điều đằng sau điều này",
+      "Mình chỉ cần trút bầu tâm sự",
+      "Ở lại với mình một chút nhé"
+    ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Lỗi nhập giọng nói",
+    "voiceErrors": {
+      "notAllowed": "Quyền truy cập micrô bị từ chối. Vui lòng bật trong cài đặt trình duyệt.",
+      "noSpeech": "Không phát hiện giọng nói. Vui lòng thử lại.",
+      "audioCapture": "Không tìm thấy micrô. Vui lòng kiểm tra thiết bị của bạn.",
+      "network": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+      "default": "Nhập giọng nói thất bại. Vui lòng thử lại."
+    },
+    "transcribing": "Đang phiên âm...",
+    "listeningSpeakNow": "Đang lắng nghe... hãy nói ngay bây giờ",
+    "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Riêng tư dành cho bạn",
+    "history": {
+      "subtitle": "Luôn ở đây vì bạn."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Hãy chia sẻ nhé. Tôi sẽ lắng nghe.",
+      "adjustTone": "Điều chỉnh giọng điệu và đại từ"
+    },
+    "crisisDialog": {
+      "title": "An toàn của bạn là quan trọng nhất",
+      "description": "Có vẻ như bạn đang trải qua điều gì đó nghiêm trọng. Thera không được trang bị để hỗ trợ khủng hoảng. Vui lòng tìm đến sự trợ giúp chuyên nghiệp ngay lập tức.",
+      "resourcesLabel": "Nguồn hỗ trợ khủng hoảng:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (miễn phí, 24/7)",
+      "shout": "📱 Shout: Nhắn tin HELLO đến 85258",
+      "international": "🌍 Quốc tế: truy cập /get-help",
+      "viewAllResources": "Xem tất cả nguồn hỗ trợ khủng hoảng",
+      "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera"
+    },
+    "startNewChatAriaLabel": "Bắt đầu cuộc trò chuyện mới",
+    "openHistoryAriaLabel": "Mở lịch sử trò chuyện"
   }
 }

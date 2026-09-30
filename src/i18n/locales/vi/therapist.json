@@ -108,7 +108,10 @@
     "engagementTitle": "Điểm gắn kết",
     "engagementHigh": "Cao",
     "engagementMedium": "Trung bình",
-    "engagementLow": "Thấp"
+    "engagementLow": "Thấp",
+    "clientFallback": "Khách hàng",
+    "external": "Bên ngoài",
+    "assignExercise": "Giao bài tập"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",
@@ -246,7 +249,32 @@
     "clientsSelected": "Đã chọn {{count}} khách hàng",
     "assignToCount": "Giao cho {{count}} khách hàng",
     "bulkAssignSuccess": "Đã gửi nhiệm vụ cho {{count}} khách hàng",
-    "bulkAssignError": "Không thể gửi một số nhiệm vụ"
+    "bulkAssignError": "Không thể gửi một số nhiệm vụ",
+    "assignShort": "Giao",
+    "createDescription": "Giao bài tập cho một hoặc nhiều khách hàng. Họ sẽ thấy bài tập này trên trang tổng quan của mình.",
+    "deselectAll": "Bỏ chọn tất cả",
+    "noActiveClients": "Không có khách hàng đang hoạt động.",
+    "clientFallback": "Khách hàng",
+    "assignmentType": "Loại Bài Tập",
+    "selectTypePlaceholder": "Chọn loại",
+    "typeTrack": "Lộ Trình",
+    "typeModule": "Học Phần",
+    "typeSkillPractice": "Luyện Tập Kỹ Năng",
+    "typeJournalPrompt": "Gợi Ý Nhật Ký",
+    "typeCustom": "Tùy Chỉnh",
+    "selectTrack": "Chọn Lộ Trình",
+    "chooseTrackPlaceholder": "Chọn một lộ trình",
+    "completeTrackPrefix": "Hoàn thành: {{name}}",
+    "selectSkill": "Chọn Kỹ Năng",
+    "chooseSkillPlaceholder": "Chọn một kỹ năng",
+    "practiceSkillPrefix": "Luyện tập: {{name}}",
+    "titleLabel": "Tiêu Đề",
+    "titlePlaceholder": "Tiêu đề bài tập",
+    "instructionsLabel": "Hướng dẫn (không bắt buộc)",
+    "instructionsPlaceholder": "Thêm hướng dẫn cụ thể cho khách hàng của bạn...",
+    "dueDateOptional": "Ngày Hết Hạn (không bắt buộc)",
+    "cancel": "Hủy",
+    "creating": "Đang tạo…"
   },
   "sessionNotes": {
     "title": "Ghi chú buổi trị liệu",
@@ -299,7 +327,11 @@
       "mindfulness": "Chánh niệm",
       "sleepIssues": "Vấn đề giấc ngủ",
       "workStress": "Căng thẳng công việc"
-    }
+    },
+    "aiSharingDeclinedFallback": "Khách hàng này đã tắt chia sẻ AI với nhà trị liệu của họ.",
+    "soapDraftReady": "Bản nháp SOAP đã sẵn sàng. Chỉnh sửa nếu cần.",
+    "aiDraftReady": "Bản nháp AI đã sẵn sàng. Chỉnh sửa nếu cần.",
+    "draftFailedFallback": "Không thể tạo bản nháp"
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -322,7 +354,22 @@
     "generatedAgo": "Được tạo {{time}} trước",
     "noClientSelected": "Chọn một khách hàng ở trên để tạo bản chuẩn bị buổi trị liệu.",
     "cachedLabel": "Đã lưu bộ nhớ đệm. Được tạo {{time}} trước",
-    "loadedFromCache": "Đã tải từ bộ nhớ đệm"
+    "loadedFromCache": "Đã tải từ bộ nhớ đệm",
+    "snapshotLabel": "Tổng quan phiên. 7 ngày qua",
+    "clientFallback": "Khách hàng",
+    "externalSuffix": " (Bên ngoài)",
+    "couldNotSaveTitle": "Không thể lưu",
+    "couldNotSaveDescription": "Vui lòng thử lại.",
+    "sections": {
+      "quickOverview": "Tổng quan nhanh",
+      "keyPatterns": "Các mẫu hình chính",
+      "keyTriggersStressors": "Các yếu tố kích hoạt & căng thẳng chính",
+      "suggestedSessionTopics": "Chủ đề phiên được đề xuất",
+      "progressStrengths": "Tiến độ & điểm mạnh",
+      "areasOfConcern": "Các lĩnh vực đáng lo ngại",
+      "notes": "Ghi chú",
+      "generalSummary": "Tóm tắt chung"
+    }
   },
   "insights": {
     "title": "Thông tin chi tiết về khách hàng",
@@ -402,7 +449,12 @@
       "past": "Buổi đã qua",
       "markComplete": "Đánh dấu hoàn thành",
       "completeAndNotes": "Hoàn thành & thêm ghi chú"
-    }
+    },
+    "sessionPrep": "Chuẩn bị buổi trị liệu",
+    "videoCall": "Cuộc gọi video",
+    "joinVideoRoom": "Tham gia phòng video",
+    "availableTenMinBefore": "Khả dụng 10 phút trước buổi trị liệu đã lên lịch",
+    "showMoreOptionsAriaLabel": "Hiện thêm tùy chọn không gian làm việc"
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",
@@ -438,7 +490,12 @@
       "confirmed": "Đã xác nhận",
       "declined": "Đã từ chối",
       "pending": "Đang chờ"
-    }
+    },
+    "invalidTimeTitle": "Thời gian không hợp lệ",
+    "invalidTimeDescription": "Giờ kết thúc phải sau giờ bắt đầu.",
+    "error": "Lỗi",
+    "couldNotSaveSlot": "Không thể lưu khung giờ.",
+    "clientFallback": "Khách hàng"
   },
   "moderation": {
     "loading": "Đang tải các phân công kiểm duyệt…",
@@ -489,7 +546,11 @@
     "low": "Thấp",
     "checkIns": "Lần điểm danh",
     "modulesCompleted": "Bài học đã hoàn thành",
-    "lastLogin": "Lần đăng nhập gần nhất"
+    "lastLogin": "Lần đăng nhập gần nhất",
+    "scoreTitle": "Điểm mức độ tương tác",
+    "assignments": "Bài tập",
+    "modules": "Học phần",
+    "activity": "Hoạt động"
   },
   "subscription": {
     "title": "Gói đăng ký",
@@ -748,7 +809,43 @@
     "validationError": "Vui lòng chọn cả mô hình giữa các buổi trị liệu và tần suất xem lại.",
     "saveError": "Không thể lưu ranh giới",
     "saveSuccessTitle": "Đã cập nhật ranh giới",
-    "saveSuccessDesc": "Khách hàng của bạn sẽ thấy các kỳ vọng đã được cập nhật."
+    "saveSuccessDesc": "Khách hàng của bạn sẽ thấy các kỳ vọng đã được cập nhật.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Công cụ suy ngẫm chỉ trước buổi trị liệu",
+        "description": "Khách hàng sử dụng Theralink để tự suy ngẫm. Tôi chỉ xem những gì xuất hiện trong các buổi trị liệu của chúng ta."
+      },
+      "reviewsSummaries": {
+        "label": "Tôi xem bản tóm tắt trước các cuộc hẹn",
+        "description": "Tôi đọc bản tóm tắt buổi trị liệu trước mỗi cuộc hẹn. Tôi không đọc từng mục riêng lẻ."
+      },
+      "occasional": {
+        "label": "Tôi thỉnh thoảng xem các mục giữa các buổi trị liệu",
+        "description": "Tôi có thể kiểm tra các mục được chia sẻ giữa các buổi trị liệu, nhưng không phải theo thời gian thực."
+      },
+      "perClient": {
+        "label": "Tôi sẽ quyết định riêng cho từng khách hàng",
+        "description": "Tôi thiết lập một thỏa thuận khác nhau với từng khách hàng dựa trên quá trình làm việc cùng nhau."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Chỉ trước các cuộc hẹn",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink trước các cuộc hẹn đã lên lịch của bạn."
+      },
+      "weekly": {
+        "label": "Hàng tuần",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink khoảng một lần một tuần."
+      },
+      "onDemand": {
+        "label": "Chỉ khi tôi chọn",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink theo quyết định riêng, không theo lịch cố định."
+      },
+      "never": {
+        "label": "Không bao giờ (khách hàng tự sử dụng độc lập)",
+        "clientCopy": "Nhà trị liệu của bạn không xem các mục Theralink của bạn. Đây là không gian dành cho sự suy ngẫm của riêng bạn."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Tình trạng khách hàng",
@@ -2461,5 +2558,77 @@
       "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
       "submissionFailedTitle": "Submission failed"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Bảng Anh",
+    "USD": "USD, {{symbol}} Đô la Mỹ",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Đô la Canada",
+    "AUD": "AUD, {{symbol}} Đô la Úc",
+    "CHF": "CHF, {{symbol}} Franc Thụy Sĩ",
+    "SEK": "SEK, {{symbol}} Krona Thụy Điển",
+    "NOK": "NOK, {{symbol}} Krone Na Uy",
+    "DKK": "DKK, {{symbol}} Krone Đan Mạch"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Cần xác thực",
+    "authRequiredDescription": "Vui lòng đăng nhập để đăng ký.",
+    "planUpdatedTitle": "Đã cập nhật gói",
+    "planUpdatedDescription": "Gói đăng ký của bạn đã được thay đổi.",
+    "checkoutErrorTitle": "Lỗi thanh toán",
+    "checkoutFailedDefault": "Không thể tạo thanh toán",
+    "portalErrorTitle": "Lỗi cổng thông tin",
+    "portalFailedDefault": "Không thể mở cổng thông tin"
+  },
+  "common": {
+    "error": "Lỗi",
+    "couldNotMarkReviewed": "Không thể đánh dấu là đã xem xét.",
+    "couldNotSaveWorkspace": "Không thể lưu không gian làm việc."
+  },
+  "scheduleVideoModal": {
+    "title": "Lên lịch phiên video",
+    "cancel": "Hủy",
+    "scheduleWithPrefix": "Lên lịch phiên video với",
+    "secureLinkNotice": "Một liên kết video an toàn sẽ được tạo. Cả hai bên tham gia từ trình duyệt của họ qua Jitsi Meet, không cần ứng dụng.",
+    "dateLabel": "Ngày",
+    "selectDate": "Chọn ngày",
+    "hourLabel": "Giờ",
+    "minLabel": "Phút",
+    "durationLabel": "Thời lượng",
+    "duration30": "30 phút",
+    "duration45": "45 phút",
+    "duration60": "60 phút",
+    "duration90": "90 phút",
+    "notesLabel": "Ghi chú (tùy chọn)",
+    "notesPlaceholder": "Thêm ghi chú cho phiên này...",
+    "scheduleSessionBtn": "Lên lịch phiên",
+    "toastSelectDateTitle": "Chọn một ngày",
+    "toastSelectDateDescription": "Vui lòng chọn một ngày cho phiên này",
+    "toastInvalidTimeTitle": "Thời gian không hợp lệ",
+    "toastInvalidTimeDescription": "Vui lòng chọn ngày và giờ trong tương lai",
+    "toastScheduleFailedDescription": "Không thể lên lịch phiên video"
+  },
+  "taskManager": {
+    "title": "Nhiệm vụ",
+    "subtitle": "Theo dõi các việc cần theo sát và danh sách việc cần làm cho hoạt động của bạn.",
+    "addPlaceholder": "Thêm nhiệm vụ...",
+    "add": "Thêm",
+    "suggested": "Gợi ý",
+    "suggestionRiskFlag": "Kiểm tra {{name}}. cờ cảnh báo rủi ro",
+    "suggestionMoodDeclining": "Xem xét {{name}}. tâm trạng đang giảm sút",
+    "suggestionReply": "Trả lời {{name}}",
+    "completedCount": "Đã hoàn thành ({{count}})",
+    "empty": "Chưa có nhiệm vụ nào. Thêm một nhiệm vụ ở trên hoặc nhấp vào một gợi ý."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} lời mời đang chờ phản hồi",
+    "pendingInvitationsCount_other": "{{count}} lời mời đang chờ phản hồi",
+    "emptyTitle": "Không gian làm việc khách hàng của bạn",
+    "emptyBody": "Bạn có thể dùng Theralink để tổ chức hoạt động của mình ngay cả khi chưa có khách hàng kết nối. Ghi chú, nhiệm vụ và lịch rảnh đều hoạt động độc lập. Hãy mời khách hàng khi bạn sẵn sàng.",
+    "headerTitle": "Khách hàng",
+    "inviteButton": "Mời khách hàng",
+    "needsAttentionTitle": "Cần chú ý",
+    "needsAttentionCount_one": "{{count}} khách hàng có tín hiệu an toàn cần xem xét",
+    "needsAttentionCount_other": "{{count}} khách hàng có tín hiệu an toàn cần xem xét"
   }
 }

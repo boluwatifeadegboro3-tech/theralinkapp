@@ -126,7 +126,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
 
       if (data.declined) {
-        toast.error(data.message || 'This client has turned off AI sharing with their therapist.');
+        toast.error(data.message || t('sessionNotes.aiSharingDeclinedFallback'));
         return;
       }
 
@@ -135,14 +135,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         setSoapO(data.soap.objective || '');
         setSoapA(data.soap.assessment || '');
         setSoapP(data.soap.plan || '');
-        toast.success('SOAP draft ready. Edit as needed.');
+        toast.success(t('sessionNotes.soapDraftReady'));
       } else if (data.draft) {
         setNoteContent(data.draft);
-        toast.success('AI draft ready. Edit as needed.');
+        toast.success(t('sessionNotes.aiDraftReady'));
       }
     } catch (error: any) {
       console.error('Draft error:', error);
-      toast.error(error.message || 'Could not generate draft');
+      toast.error(error.message || t('sessionNotes.draftFailedFallback'));
     } finally {
       setDrafting(false);
     }

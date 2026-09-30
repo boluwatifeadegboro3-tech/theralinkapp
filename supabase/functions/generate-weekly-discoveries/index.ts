@@ -10,6 +10,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -45,6 +46,9 @@ serve(async (req) => {
     const user = { id: claims.claims.sub as string };
 
     const supa = createClient(supabaseUrl, supabaseServiceKey);
+
+    const reqBody = await req.json().catch(() => ({}));
+    const language = typeof reqBody?.language === "string" ? reqBody.language : undefined;
 
     const weekAgo = new Date(Date.now() - 7 * 86400_000).toISOString();
     const monday = startOfWeek(new Date()).toISOString().slice(0, 10);
@@ -122,7 +126,8 @@ Rules:
 - confidence 0.3–0.95.
 - If the data is thin or ambiguous, return fewer (even zero) discoveries. Never invent.
 
-Return ONLY JSON: { "discoveries": [ { "kind": "...", "body": "...", "certainty": "...", "confidence": 0.0 } ] }`;
+Return ONLY JSON: { "discoveries": [ { "kind": "...", "body": "...", "certainty": "...", "confidence": 0.0 } ] }` +
+      buildLanguageInstruction(language);
 
     const ctx = {
       week_of: monday,

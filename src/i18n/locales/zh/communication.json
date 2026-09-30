@@ -21,7 +21,15 @@
     "crisisWarningNoCall": "Theralink 不用于紧急支持。如果您正处于危机中，请联系 <emergency>{{emergencyNumber}}</emergency>。您的治疗师可能要到下次会面才能看到您的消息。",
     "crisisWarningNoCountry": "Theralink 不用于紧急支持。如果您正处于危机中，请查看<helpLink>您所在国家的危机支持</helpLink>。您的治疗师可能要到下次会面才能看到您的消息。",
     "messagingPausedBodyWithNumber": "您的治疗师账户已被暂停。现有聊天记录仍然可见。如需紧急支持，请查看<helpLink>获取帮助</helpLink>或致电 <emergency>{{emergencyNumber}}</emergency>。",
-    "messagingPausedBodyNoNumber": "您的治疗师账户已被暂停。现有聊天记录仍然可见。如需紧急支持，请查看<helpLink>获取帮助</helpLink>。"
+    "messagingPausedBodyNoNumber": "您的治疗师账户已被暂停。现有聊天记录仍然可见。如需紧急支持，请查看<helpLink>获取帮助</helpLink>。",
+    "loadErrorTitle": "错误",
+    "loadErrorDescription": "加载消息失败",
+    "billingLockedTitle": "计费暂停期间已锁定",
+    "billingLockedDescription": "该客户端已锁定，直到计费更新为止。现有聊天记录仍然可见。",
+    "sendErrorTitle": "错误",
+    "sendErrorDescription": "发送消息失败",
+    "hours24_7": "全天24小时",
+    "emergencyLabel": "紧急服务"
   },
   "videoSessionCard": {
     "cancelled": "已取消",
@@ -39,7 +47,11 @@
     "cancelSessionTitle": "取消会话？",
     "cancelSessionDescription": "您确定要取消此视频会话吗？此操作无法撤销。",
     "keepSession": "保留会话",
-    "cancelSession": "取消会话"
+    "cancelSession": "取消会话",
+    "scheduledToastTitle": "会话已安排",
+    "scheduledToastDescription": "视频会话已成功安排",
+    "cancelledToastTitle": "会话已取消",
+    "cancelledToastDescription": "视频会话已取消"
   },
   "typingIndicator": {
     "avatarAlt": "Thera 助手"

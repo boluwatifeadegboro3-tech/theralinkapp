@@ -146,5 +146,32 @@
     "joinSession": "Присоединиться к сессии",
     "noLinkYet": "Пока нет ссылки",
     "leave": "Покинуть"
+  },
+  "circleCard": {
+    "full": "Заполнено",
+    "spotsLeft_one": "Осталось {{count}} свободное место",
+    "spotsLeft_few": "Осталось {{count}} свободных места",
+    "spotsLeft_many": "Осталось {{count}} свободных мест",
+    "spotsLeft_other": "Осталось {{count}} свободного места",
+    "moderatorLed": "Под руководством модератора",
+    "member": "Участник",
+    "joinMeeting": "Присоединиться к встрече",
+    "leave": "Покинуть",
+    "reportDialogTitle": "Сообщить о проблеме",
+    "reportDialogDescription": "Помогите нам обеспечить безопасность сообщества, сообщая о любых проблемах.",
+    "issueTypeLabel": "Тип проблемы",
+    "selectIssueTypePlaceholder": "Выберите тип проблемы",
+    "issueHarassment": "Домогательства",
+    "issueInappropriateContent": "Неподобающий контент",
+    "issueCrisisBehavior": "Кризисное поведение",
+    "issueRuleViolation": "Нарушение правил",
+    "issueOther": "Другое",
+    "additionalNotesLabel": "Дополнительные заметки (необязательно)",
+    "additionalNotesPlaceholder": "Укажите дополнительный контекст...",
+    "submitReport": "Отправить жалобу",
+    "onWaitlist": "В очереди",
+    "fullTryAnother": "Заполнено. попробуйте другую сессию",
+    "joinWaitlist": "Встать в очередь",
+    "join": "Присоединиться"
   }
 }

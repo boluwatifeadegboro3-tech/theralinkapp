@@ -436,5 +436,22 @@
     },
     "questionsPrefix": "Masz pytania dotyczące prywatności lub bezpieczeństwa? Napisz na",
     "disclaimer": "Ta strona jest prowadzona przez zespół Theralink, aby odpowiadać na najczęstsze pytania dotyczące bezpieczeństwa i prywatności platformy. Opisuje nasze własne praktyki i nie stanowi niezależnej certyfikacji ani audytu."
+  },
+  "editorialHero": {
+    "sectionHeading": "Co sprowadza Cię do Theralink?",
+    "audienceAriaLabel": "Wybierz grupę odbiorców. stuknij zakładkę, aby przełączyć",
+    "audienceTherapist": "Jestem terapeutą",
+    "audienceClient": "Chcę poprawić swoje samopoczucie",
+    "headlineClient": "Zrozum swoje psychiczne <1>samopoczucie</1>.",
+    "headlineTherapist": "<1>Wspieraj</1> swoich klientów. <2>Uprość</2> swoją praktykę. <3>Zwiększ</3> swój zasięg.",
+    "sublineClient": "Śledź, jak się czujesz, zrozum, co wpływa na Twoje samopoczucie, i podejmuj znaczące kroki w stronę lepszego samopoczucia.",
+    "sublineTherapist": "Pozostań w kontakcie ze swoimi klientami między sesjami, ogranicz formalności i ułatw nowym klientom znalezienie Ciebie.",
+    "ctaTherapist": "Załóż konto terapeuty →",
+    "ctaClient": "Rozpocznij swoją drogę do dobrego samopoczucia →",
+    "findProfessionalSupport": "Znajdź profesjonalne wsparcie",
+    "signInToAccount": "Zaloguj się do swojego konta",
+    "trustPrivate": "Prywatne i bezpieczne",
+    "trustFree": "Bezpłatnie, bez karty kredytowej",
+    "trustAvailable": "Dostępne na całym świecie"
   }
 }

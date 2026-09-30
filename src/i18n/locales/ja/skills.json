@@ -94,5 +94,11 @@
     },
     "noMatch": "該当するスキルが見つかりませんでした。",
     "clearSearch": "検索をクリア"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "練習を記録しました！",
+    "practiceLoggedDescription": "この調子で頑張りましょう。",
+    "logErrorTitle": "エラー",
+    "logErrorDescription": "練習の記録に失敗しました。もう一度お試しください。"
   }
 }

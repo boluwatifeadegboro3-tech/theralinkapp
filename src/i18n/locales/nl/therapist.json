@@ -77,7 +77,10 @@
     "engagementTitle": "Betrokkenheidsscore",
     "engagementHigh": "Hoog",
     "engagementMedium": "Medium",
-    "engagementLow": "Laag"
+    "engagementLow": "Laag",
+    "clientFallback": "Cliënt",
+    "external": "Extern",
+    "assignExercise": "Oefening toewijzen"
   },
   "clientDetail": {
     "openWorkspace": "Werkruimte",
@@ -215,7 +218,32 @@
     "clientsSelected": "{{count}} cliënt(en) geselecteerd",
     "assignToCount": "Toewijzen aan {{count}} cliënt(en)",
     "bulkAssignSuccess": "Opdracht verzonden naar {{count}} cliënt(en)",
-    "bulkAssignError": "Sommige opdrachten verzenden mislukt"
+    "bulkAssignError": "Sommige opdrachten verzenden mislukt",
+    "assignShort": "Toewijzen",
+    "createDescription": "Wijs huiswerk toe aan een of meer cliënten. Zij zien dit op hun dashboard.",
+    "deselectAll": "Alles deselecteren",
+    "noActiveClients": "Geen actieve cliënten.",
+    "clientFallback": "Cliënt",
+    "assignmentType": "Type opdracht",
+    "selectTypePlaceholder": "Selecteer type",
+    "typeTrack": "Traject",
+    "typeModule": "Module",
+    "typeSkillPractice": "Vaardigheidsoefening",
+    "typeJournalPrompt": "Dagboekprompt",
+    "typeCustom": "Aangepast",
+    "selectTrack": "Selecteer traject",
+    "chooseTrackPlaceholder": "Kies een traject",
+    "completeTrackPrefix": "Voltooi: {{name}}",
+    "selectSkill": "Selecteer vaardigheid",
+    "chooseSkillPlaceholder": "Kies een vaardigheid",
+    "practiceSkillPrefix": "Oefen: {{name}}",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Titel van de opdracht",
+    "instructionsLabel": "Instructies (optioneel)",
+    "instructionsPlaceholder": "Voeg eventuele specifieke instructies voor uw cliënt toe...",
+    "dueDateOptional": "Deadline (optioneel)",
+    "cancel": "Annuleren",
+    "creating": "Bezig met aanmaken…"
   },
   "sessionNotes": {
     "title": "Sessie Notities",
@@ -268,7 +296,11 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Slaapproblemen",
       "workStress": "Werkstress"
-    }
+    },
+    "aiSharingDeclinedFallback": "Deze cliënt heeft AI-delen met de therapeut uitgeschakeld.",
+    "soapDraftReady": "SOAP-concept klaar. Bewerk indien nodig.",
+    "aiDraftReady": "AI-concept klaar. Bewerk indien nodig.",
+    "draftFailedFallback": "Kan concept niet genereren"
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -291,7 +323,22 @@
     "generatedAgo": "Gegenereerd {{time}} geleden",
     "noClientSelected": "Selecteer hierboven een cliënt om sessievoorbereiding te genereren.",
     "cachedLabel": "In cache - gegenereerd {{time}} geleden",
-    "loadedFromCache": "Geladen uit cache"
+    "loadedFromCache": "Geladen uit cache",
+    "snapshotLabel": "Sessieoverzicht. Laatste 7 dagen",
+    "clientFallback": "Cliënt",
+    "externalSuffix": " (Extern)",
+    "couldNotSaveTitle": "Kan niet opslaan",
+    "couldNotSaveDescription": "Probeer het opnieuw.",
+    "sections": {
+      "quickOverview": "Snel overzicht",
+      "keyPatterns": "Belangrijke patronen",
+      "keyTriggersStressors": "Belangrijke triggers & stressoren",
+      "suggestedSessionTopics": "Voorgestelde sessie-onderwerpen",
+      "progressStrengths": "Voortgang & sterke punten",
+      "areasOfConcern": "Aandachtspunten",
+      "notes": "Notities",
+      "generalSummary": "Algemene samenvatting"
+    }
   },
   "insights": {
     "title": "Cliënt Inzichten",
@@ -371,7 +418,12 @@
       "past": "Verleden Sessies",
       "markComplete": "Markeren als voltooid",
       "completeAndNotes": "Voltooien & Notities Toevoegen"
-    }
+    },
+    "sessionPrep": "Sessievoorbereiding",
+    "videoCall": "Videogesprek",
+    "joinVideoRoom": "Deelnemen aan de videoruimte",
+    "availableTenMinBefore": "Beschikbaar 10 minuten voor een geplande sessie",
+    "showMoreOptionsAriaLabel": "Meer werkruimte-opties tonen"
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",
@@ -407,7 +459,12 @@
       "confirmed": "Bevestigd",
       "declined": "Afgewezen",
       "pending": "In Afwachting"
-    }
+    },
+    "invalidTimeTitle": "Ongeldige tijd",
+    "invalidTimeDescription": "Eindtijd moet na de starttijd liggen.",
+    "error": "Fout",
+    "couldNotSaveSlot": "Kan tijdslot niet opslaan.",
+    "clientFallback": "Cliënt"
   },
   "moderation": {
     "loading": "Moderatie opdrachten laden…",
@@ -458,7 +515,11 @@
     "low": "Laag",
     "checkIns": "Check-ins",
     "modulesCompleted": "Modules Voltooid",
-    "lastLogin": "Laatste Login"
+    "lastLogin": "Laatste Login",
+    "scoreTitle": "Betrokkenheidsscore",
+    "assignments": "Opdrachten",
+    "modules": "Modules",
+    "activity": "Activiteit"
   },
   "subscription": {
     "title": "Abonnement",
@@ -2229,7 +2290,43 @@
     "validationError": "Kies zowel een model tussen sessies als een beoordelingsfrequentie.",
     "saveError": "Kon grenzen niet opslaan",
     "saveSuccessTitle": "Grenzen bijgewerkt",
-    "saveSuccessDesc": "Uw cliënten zien de bijgewerkte verwachtingen."
+    "saveSuccessDesc": "Uw cliënten zien de bijgewerkte verwachtingen.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Reflectiehulpmiddel alleen vóór sessies",
+        "description": "Cliënten gebruiken Theralink voor hun eigen reflectie. Ik bekijk alleen wat er in onze sessies naar voren komt."
+      },
+      "reviewsSummaries": {
+        "label": "Ik bekijk samenvattingen vóór afspraken",
+        "description": "Ik lees de sessiesamenvatting vóór elke afspraak. Ik lees geen individuele items."
+      },
+      "occasional": {
+        "label": "Ik bekijk af en toe items tussen sessies",
+        "description": "Ik kan gedeelde items tussen sessies bekijken, maar niet in realtime."
+      },
+      "perClient": {
+        "label": "Ik beslis dit per cliënt afzonderlijk",
+        "description": "Ik maak met elke cliënt een andere afspraak, gebaseerd op onze samenwerking."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Alleen vóór afspraken",
+        "clientCopy": "Jouw therapeut bekijkt Theralink vóór je geplande afspraken."
+      },
+      "weekly": {
+        "label": "Wekelijks",
+        "clientCopy": "Jouw therapeut bekijkt Theralink ongeveer één keer per week."
+      },
+      "onDemand": {
+        "label": "Alleen wanneer ik dat kies",
+        "clientCopy": "Jouw therapeut bekijkt Theralink naar eigen inzicht, niet volgens een vast schema."
+      },
+      "never": {
+        "label": "Nooit (cliënten gebruiken het zelfstandig)",
+        "clientCopy": "Jouw therapeut bekijkt je Theralink-items niet. Deze ruimte is voor je eigen reflectie."
+      }
+    }
   },
   "clientNudgeCard": {
     "title": "Aanmoediging versturen",
@@ -2461,5 +2558,77 @@
     "heading": "Uw console staat klaar.",
     "body": "Neem een moment wanneer u er klaar voor bent. Alles is voor u ingesteld.",
     "openConsole": "Mijn console openen"
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Brits pond",
+    "USD": "USD, {{symbol}} Amerikaanse dollar",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Canadese dollar",
+    "AUD": "AUD, {{symbol}} Australische dollar",
+    "CHF": "CHF, {{symbol}} Zwitserse frank",
+    "SEK": "SEK, {{symbol}} Zweedse kroon",
+    "NOK": "NOK, {{symbol}} Noorse kroon",
+    "DKK": "DKK, {{symbol}} Deense kroon"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Authenticatie vereist",
+    "authRequiredDescription": "Log in om je te abonneren.",
+    "planUpdatedTitle": "Abonnement bijgewerkt",
+    "planUpdatedDescription": "Je abonnement is gewijzigd.",
+    "checkoutErrorTitle": "Afrekenfout",
+    "checkoutFailedDefault": "Afrekenen kon niet worden aangemaakt",
+    "portalErrorTitle": "Portaalfout",
+    "portalFailedDefault": "Portaal kon niet worden geopend"
+  },
+  "common": {
+    "error": "Fout",
+    "couldNotMarkReviewed": "Kan niet als beoordeeld markeren.",
+    "couldNotSaveWorkspace": "Werkruimte opslaan mislukt."
+  },
+  "scheduleVideoModal": {
+    "title": "Videosessie plannen",
+    "cancel": "Annuleren",
+    "scheduleWithPrefix": "Videosessie plannen met",
+    "secureLinkNotice": "Er wordt een beveiligde videolink gegenereerd. Beide partijen nemen deel via hun browser met Jitsi Meet, geen app nodig.",
+    "dateLabel": "Datum",
+    "selectDate": "Selecteer datum",
+    "hourLabel": "Uur",
+    "minLabel": "Min",
+    "durationLabel": "Duur",
+    "duration30": "30 minuten",
+    "duration45": "45 minuten",
+    "duration60": "60 minuten",
+    "duration90": "90 minuten",
+    "notesLabel": "Notities (optioneel)",
+    "notesPlaceholder": "Voeg notities toe voor de sessie...",
+    "scheduleSessionBtn": "Sessie plannen",
+    "toastSelectDateTitle": "Selecteer een datum",
+    "toastSelectDateDescription": "Selecteer een datum voor de sessie",
+    "toastInvalidTimeTitle": "Ongeldige tijd",
+    "toastInvalidTimeDescription": "Selecteer een toekomstige datum en tijd",
+    "toastScheduleFailedDescription": "Videosessie plannen mislukt"
+  },
+  "taskManager": {
+    "title": "Taken",
+    "subtitle": "Houd follow-ups en to-do's voor uw praktijk bij.",
+    "addPlaceholder": "Taak toevoegen...",
+    "add": "Toevoegen",
+    "suggested": "Voorgesteld",
+    "suggestionRiskFlag": "Kijk bij {{name}}. risicovenster",
+    "suggestionMoodDeclining": "Bekijk {{name}}. stemming daalt",
+    "suggestionReply": "Reageer op {{name}}",
+    "completedCount": "Voltooid ({{count}})",
+    "empty": "Nog geen taken. Voeg er hierboven een toe of klik op een suggestie."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} uitnodiging wacht op een reactie",
+    "pendingInvitationsCount_other": "{{count}} uitnodigingen wachten op een reactie",
+    "emptyTitle": "Uw cliëntwerkruimte",
+    "emptyBody": "U kunt Theralink gebruiken om uw praktijk te organiseren, ook zonder gekoppelde cliënten. Notities, taken en beschikbaarheid werken allemaal ook zelfstandig. Nodig cliënten uit wanneer u er klaar voor bent.",
+    "headerTitle": "Cliënten",
+    "inviteButton": "Cliënt uitnodigen",
+    "needsAttentionTitle": "Vraagt aandacht",
+    "needsAttentionCount_one": "{{count}} cliënt met een actueel veiligheidssignaal om te beoordelen",
+    "needsAttentionCount_other": "{{count}} cliënten met een actueel veiligheidssignaal om te beoordelen"
   }
 }

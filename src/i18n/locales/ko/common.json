@@ -91,7 +91,11 @@
     "assignmentCompleted": "과제를 완료했어요!",
     "couldNotCompleteAssignment": "과제를 완료하지 못했습니다.",
     "couldNotSubmitRequest": "요청을 제출하지 못했습니다.",
-    "genericError": "오류"
+    "genericError": "오류",
+    "messageTherapist": "치료사에게 메시지 보내기",
+    "acceptFailedDescription": "초대 수락에 실패했습니다.",
+    "declineFailedDescription": "초대 거절에 실패했습니다.",
+    "toggleDetailsAriaLabel": "치료사 세부정보 전환"
   },
   "actions": {
     "save": "저장",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "오류가 발생했습니다",
     "networkError": "네트워크 오류입니다. 연결을 확인하십시오.",
-    "unauthorized": "이 작업을 수행할 권한이 없습니다."
+    "unauthorized": "이 작업을 수행할 권한이 없습니다.",
+    "completionNotSaved": "웰빙 기록에 저장되지 않았습니다 — 이 작업에 대한 진행 상황은 계속 기록됩니다.",
+    "feedbackNotSaved": "해당 피드백이 저장되지 않았습니다 — 다시 시도해 주세요."
   },
   "time": {
     "today": "오늘",
@@ -154,7 +160,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "알림 닫기"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "체크인 {{count}}건이 동기화를 기다리고 있어요",
       "syncNow": "지금 동기화"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "스트레스의 신체 증상 줄이기",
+      "calm_body": "몸 진정시키기",
+      "make_sense": "생각 정리하기",
+      "be_heard": "이해받고 싶음",
+      "overwhelmed": "압도되는 느낌",
+      "relationships": "관계 스트레스",
+      "self_worth": "자존감",
+      "work": "업무 스트레스",
+      "sleep": "수면 문제",
+      "anxious": "불안",
+      "anger": "분노",
+      "grief": "슬픔과 상실",
+      "hopeful": "희망적임",
+      "grateful": "감사함",
+      "lonely": "외로움",
+      "numb": "무감각 / 단절감",
+      "evening_ritual": "저녁 루틴",
+      "head": "머리",
+      "throat_chest": "목 / 가슴",
+      "stomach": "배",
+      "shoulders": "어깨 / 등 위쪽",
+      "hands": "손",
+      "legs": "다리 / 발"
+    }
+  },
+  "pagination": {
+    "previous": "이전",
+    "next": "다음",
+    "morePages": "추가 페이지"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "지금 괜찮지 않으신가요?",
+    "therapistConsoleAriaLabel": "치료사 콘솔",
+    "adminConsoleAriaLabel": "관리자 콘솔",
+    "openMenuAriaLabel": "메뉴 열기",
+    "settings": "설정",
+    "signOut": "로그아웃"
+  },
+  "installPrompt": {
+    "inlineTitle": "휴대폰에 앱 설치하기",
+    "iosInstructions": "<1>공유</1>를 누른 다음 <2>\"홈 화면에 추가\"</2>를 선택하면, 오프라인에서도 빠르게 접속할 수 있어요.",
+    "androidInstruction": "기기에 앱을 설치하면 빠르게 접속할 수 있어요. 오프라인에서도 사용할 수 있습니다.",
+    "floatingTitle": "Theralink를 휴대폰에 추가하세요",
+    "floatingDescription": "홈 화면에 앱을 설치하면 빠르게 접속할 수 있어요. 오프라인에서도 사용할 수 있습니다.",
+    "install": "설치",
+    "notNow": "나중에"
   }
 }

@@ -91,7 +91,11 @@
     "assignmentCompleted": "Compito completato!",
     "couldNotCompleteAssignment": "Impossibile completare il compito.",
     "couldNotSubmitRequest": "Impossibile inviare la richiesta.",
-    "genericError": "Errore"
+    "genericError": "Errore",
+    "messageTherapist": "Invia un messaggio al tuo terapeuta",
+    "acceptFailedDescription": "Impossibile accettare l'invito.",
+    "declineFailedDescription": "Impossibile rifiutare l'invito.",
+    "toggleDetailsAriaLabel": "Mostra o nascondi i dettagli del terapeuta"
   },
   "actions": {
     "save": "Salva",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "Qualcosa è andato storto",
     "networkError": "Errore di rete. Controlla la tua connessione.",
-    "unauthorized": "Non sei autorizzato a eseguire questa azione."
+    "unauthorized": "Non sei autorizzato a eseguire questa azione.",
+    "completionNotSaved": "Non è stato salvato nella tua cronologia del benessere — i tuoi progressi su questa azione sono comunque registrati.",
+    "feedbackNotSaved": "Quel feedback non è stato salvato — riprova."
   },
   "time": {
     "today": "Oggi",
@@ -154,7 +160,8 @@
     "pagination": "paginazione",
     "previousPage": "Vai alla pagina precedente",
     "nextPage": "Vai alla pagina successiva",
-    "breadcrumb": "percorso di navigazione"
+    "breadcrumb": "percorso di navigazione",
+    "closeNotification": "Chiudi notifica"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "{{count}} check-in in attesa di sincronizzazione",
       "syncNow": "Sincronizza ora"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Ridurre i sintomi fisici dello stress",
+      "calm_body": "Calmare il mio corpo",
+      "make_sense": "Dare un senso ai miei pensieri",
+      "be_heard": "Voler essere ascoltato/a",
+      "overwhelmed": "Sentirsi sopraffatto/a",
+      "relationships": "Stress relazionale",
+      "self_worth": "Autostima",
+      "work": "Stress lavorativo",
+      "sleep": "Difficoltà di sonno",
+      "anxious": "Ansia",
+      "anger": "Rabbia",
+      "grief": "Lutto e perdita",
+      "hopeful": "Pieno/a di speranza",
+      "grateful": "Grato/a",
+      "lonely": "Solo/a",
+      "numb": "Intorpidito/a / disconnesso/a",
+      "evening_ritual": "Rituale serale",
+      "head": "Testa",
+      "throat_chest": "Gola / petto",
+      "stomach": "Stomaco",
+      "shoulders": "Spalle / parte alta della schiena",
+      "hands": "Mani",
+      "legs": "Gambe / piedi"
+    }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Non stai bene in questo momento?",
+    "therapistConsoleAriaLabel": "Console del terapeuta",
+    "adminConsoleAriaLabel": "Console amministratore",
+    "openMenuAriaLabel": "Apri menu",
+    "settings": "Impostazioni",
+    "signOut": "Esci"
+  },
+  "installPrompt": {
+    "inlineTitle": "Installa l'app sul tuo telefono",
+    "iosInstructions": "Tocca <1>Condividi</1> e poi <2>\"Aggiungi a Home\"</2> per un accesso rapido, anche offline.",
+    "androidInstruction": "Installa l'app sul tuo dispositivo per un accesso rapido. Funziona anche offline.",
+    "floatingTitle": "Aggiungi Theralink al tuo telefono",
+    "floatingDescription": "Installa l'app sulla schermata Home per un accesso rapido. Funziona anche offline.",
+    "install": "Installa",
+    "notNow": "Non ora"
+  },
+  "pagination": {
+    "previous": "Precedente",
+    "next": "Successivo",
+    "morePages": "Altre pagine"
   }
 }

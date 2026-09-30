@@ -498,7 +498,15 @@
     "okayStartThere": "Tamam, oradan başlayacağım",
     "somethingElseWrite": "Bunun yerine başka bir şey. onun hakkında yaz",
     "backToList": "Listeye dön",
-    "parkedBody": "Bunların hiçbirini bu gece tekrar ele almak zorunda değilsin."
+    "parkedBody": "Bunların hiçbirini bu gece tekrar ele almak zorunda değilsin.",
+    "pageMeta": {
+      "title": "Birkaç şeyi bırak. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "\"{{pick}}\"in ilk küçük kısmına beş dakika ayır. Bugün başka bir şey yok.",
+      "stepDefault": "Bir bardak su iç, sonra zaten önünde olan tek şeyi yap.",
+      "why": "Şu an için küçük başlamak yeterli."
+    }
   },
   "spiralling": {
     "heading": "Bunu birlikte yavaşlatalım",

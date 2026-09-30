@@ -21,7 +21,15 @@
     "crisisWarningNoCall": "Theralink ist nicht für dringende Unterstützung gedacht. Wenn du in einer Krise bist, kontaktiere <emergency>{{emergencyNumber}}</emergency>. Dein Therapeut sieht deine Nachricht möglicherweise erst bei der nächsten Sitzung.",
     "crisisWarningNoCountry": "Theralink ist nicht für dringende Unterstützung gedacht. Wenn du in einer Krise bist, sieh dir die <helpLink>Krisenhilfe für dein Land</helpLink> an. Dein Therapeut sieht deine Nachricht möglicherweise erst bei der nächsten Sitzung.",
     "messagingPausedBodyWithNumber": "Das Konto deines Therapeuten ist pausiert. Der bisherige Chatverlauf ist weiterhin sichtbar. Für dringende Hilfe siehe <helpLink>Hilfe erhalten</helpLink> oder rufe <emergency>{{emergencyNumber}}</emergency> an.",
-    "messagingPausedBodyNoNumber": "Das Konto deines Therapeuten ist pausiert. Der bisherige Chatverlauf ist weiterhin sichtbar. Für dringende Hilfe siehe <helpLink>Hilfe erhalten</helpLink>."
+    "messagingPausedBodyNoNumber": "Das Konto deines Therapeuten ist pausiert. Der bisherige Chatverlauf ist weiterhin sichtbar. Für dringende Hilfe siehe <helpLink>Hilfe erhalten</helpLink>.",
+    "loadErrorTitle": "Fehler",
+    "loadErrorDescription": "Nachrichten konnten nicht geladen werden",
+    "billingLockedTitle": "Gesperrt, während die Abrechnung pausiert ist",
+    "billingLockedDescription": "Dieser Klient ist gesperrt, bis die Abrechnung aktualisiert wird. Der bestehende Chatverlauf bleibt sichtbar.",
+    "sendErrorTitle": "Fehler",
+    "sendErrorDescription": "Nachricht konnte nicht gesendet werden",
+    "hours24_7": "24 Stunden, jeden Tag",
+    "emergencyLabel": "Notdienste"
   },
   "videoSessionCard": {
     "cancelled": "Abgesagt",
@@ -39,7 +47,11 @@
     "cancelSessionTitle": "Sitzung absagen?",
     "cancelSessionDescription": "Möchtest du diese Videositzung wirklich absagen? Dies kann nicht rückgängig gemacht werden.",
     "keepSession": "Sitzung behalten",
-    "cancelSession": "Sitzung absagen"
+    "cancelSession": "Sitzung absagen",
+    "scheduledToastTitle": "Sitzung geplant",
+    "scheduledToastDescription": "Der Videotermin wurde erfolgreich geplant",
+    "cancelledToastTitle": "Sitzung storniert",
+    "cancelledToastDescription": "Der Videotermin wurde storniert"
   },
   "typingIndicator": {
     "avatarAlt": "Thera-Assistent"

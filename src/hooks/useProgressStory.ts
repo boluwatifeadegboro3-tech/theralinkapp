@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { flattenItemIds } from '@/lib/lifeExperiences';
-import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
+import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 import { format } from '@/lib/dateFormat';
 
@@ -51,20 +53,20 @@ export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
 }
 
 const MEASURES = [
-  { key: 'mood', column: 'mood_int', label: 'Mood', upIsGood: true },
-  { key: 'stress', column: 'stress_int', label: 'Stress', upIsGood: false },
-  { key: 'sleep', column: 'sleep_quality_int', label: 'Sleep', upIsGood: true },
-  { key: 'energy', column: 'energy_level_int', label: 'Energy', upIsGood: true },
+  { key: 'mood', column: 'mood_int', upIsGood: true },
+  { key: 'stress', column: 'stress_int', upIsGood: false },
+  { key: 'sleep', column: 'sleep_quality_int', upIsGood: true },
+  { key: 'energy', column: 'energy_level_int', upIsGood: true },
 ] as const;
-const PERIOD_WORD: Record<StoryRange, string> = { '7d': 'the week before', '30d': 'the month before', '90d': 'the three months before', '1y': 'the year before' };
 const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const dayKey = (value: Date) => `${value.getFullYear()}-${`${value.getMonth() + 1}`.padStart(2, '0')}-${`${value.getDate()}`.padStart(2, '0')}`;
-const readable = (value: unknown) => typeof value === 'string' ? formatFeelingTag(value).trim() : '';
 
 export function useProgressStory(range: StoryRange) {
   const { user } = useAuth();
+  const { t, i18n } = useTranslation('dashboard');
+  const readable = (value: unknown) => typeof value === 'string' ? formatFeelingTag(t, value).trim() : '';
   return useQuery<ProgressStory>({
-    queryKey: ['progress-story', user?.id, range], enabled: !!user?.id, staleTime: 30_000,
+    queryKey: ['progress-story', user?.id, range, i18n.language], enabled: !!user?.id, staleTime: 30_000,
     queryFn: async () => {
       const days = STORY_RANGE_DAYS[range];
       const now = new Date();
@@ -105,10 +107,23 @@ export function useProgressStory(range: StoryRange) {
       const moodNow = mean(current.map((row) => row.mood_int).filter((value): value is number => typeof value === 'number'));
       const moodThen = mean(previous.map((row) => row.mood_int).filter((value): value is number => typeof value === 'number'));
       const summary = current.length < 3
-        ? current.length ? `You have ${current.length} saved ${current.length === 1 ? 'entry' : 'entries'} here. A clearer picture will grow as you keep checking in.` : 'Nothing has been saved in this period yet.'
-        : moodNow == null ? `You saved ${current.length} moments in this period.`
-        : `${moodNow >= 7 ? 'Things have felt mostly steady' : moodNow >= 5 ? 'Your days have moved between lighter and harder moments' : 'This has been a heavier stretch'}${moodThen == null ? '.' : moodNow - moodThen >= .5 ? ', with some easing compared with before.' : moodThen - moodNow >= .5 ? ', and it has felt heavier than before.' : ', broadly similar to before.'}`;
+        ? current.length
+          ? t(current.length === 1 ? 'progressStory.summary.savedEntry' : 'progressStory.summary.savedEntries', { count: current.length })
+          : t('progressStory.summary.nothingSaved')
+        : moodNow == null ? t('progressStory.summary.moodUnknown', { count: current.length })
+        : `${
+            moodNow >= 7 ? t('progressStory.summary.openerSteady')
+              : moodNow >= 5 ? t('progressStory.summary.openerMixed')
+              : t('progressStory.summary.openerHeavy')
+          }${
+            moodThen == null ? t('progressStory.summary.closerNone')
+              : moodNow - moodThen >= .5 ? t('progressStory.summary.closerEasing')
+              : moodThen - moodNow >= .5 ? t('progressStory.summary.closerHeavier')
+              : t('progressStory.summary.closerSimilar')
+          }`;
 
+      const measureLabel = (key: (typeof MEASURES)[number]['key']) => t(`progressStory.measures.${key}`);
+      const periodWord = t(`progressStory.period.${range}`);
       const changes: ChangeItem[] = MEASURES.flatMap((measure) => {
         const aValues = current.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
         const bValues = previous.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
@@ -116,8 +131,10 @@ export function useProgressStory(range: StoryRange) {
         const difference = (mean(aValues) as number) - (mean(bValues) as number);
         const direction = Math.abs(difference) < .4 ? 'flat' : difference > 0 ? 'up' : 'down';
         const good = direction === 'flat' || (direction === 'up') === measure.upIsGood;
-        const phrase = direction === 'flat' ? 'has stayed similar to' : good ? 'has been easing compared with' : 'has felt harder than';
-        return [{ key: measure.key, label: measure.label, direction, good, sentence: `${measure.label} ${phrase} ${PERIOD_WORD[range]}.` }];
+        const phrase = direction === 'flat' ? t('progressStory.change.phraseFlat') : good ? t('progressStory.change.phraseEasing') : t('progressStory.change.phraseHarder');
+        const label = measureLabel(measure.key);
+        const sentence = t('progressStory.change.sentence', { measure: label, phrase, period: periodWord });
+        return [{ key: measure.key, label, direction, good, sentence }];
       });
 
       // What's changing shouldn't stop at the four numeric measures — the
@@ -146,15 +163,15 @@ export function useProgressStory(range: StoryRange) {
           if (prevCount < 2) continue; // must have been a real theme before, not a one-off
           const curCount = currentTopics.get(topic) ?? 0;
           if (curCount === 0) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: `${topic} hasn't come up in what you've saved this period, after being mentioned ${prevCount} times before — worth noticing if that's easing.` });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicGone', { topic, count: prevCount }) });
           } else if (prevCount - curCount >= 2 && curCount / prevCount <= 0.5) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: `${topic} has come up less than before — ${prevCount} mentions before this period, ${curCount} now.` });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicLess', { topic, prevCount, curCount }) });
           }
         }
         for (const [topic, curCount] of currentTopics.entries()) {
           const prevCount = previousTopics.get(topic) ?? 0;
           if (curCount >= 3 && curCount - prevCount >= 2) {
-            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: `${topic} has come up more than before — ${curCount} times this period, worth noticing.` });
+            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: t('progressStory.change.topicMore', { topic, count: curCount }) });
           }
         }
       }
@@ -176,10 +193,10 @@ export function useProgressStory(range: StoryRange) {
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
-        if (hour < 12) return 'mornings';
-        if (hour < 17) return 'afternoons';
-        if (hour < 22) return 'evenings';
-        return 'late at night';
+        if (hour < 12) return 'mornings' as const;
+        if (hour < 17) return 'afternoons' as const;
+        if (hour < 22) return 'evenings' as const;
+        return 'lateAtNight' as const;
       };
       const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null) => {
         const value = readable(raw);
@@ -233,7 +250,8 @@ export function useProgressStory(range: StoryRange) {
         const inner = [...(bands.get(label)?.entries() ?? [])].sort((a, b) => b[1] - a[1]);
         const top = inner[0];
         // Only claim a time of day when most of the mentions actually cluster there.
-        const when = top && top[1] >= 2 && top[1] / count >= 0.6 ? top[0] : null;
+        const bandKey = top && top[1] >= 2 && top[1] / count >= 0.6 ? top[0] : null;
+        const when = bandKey ? t(`progressStory.pattern.band.${bandKey}`) : null;
         const confidence = count >= 3 ? 'pattern' as const : 'early observation' as const;
 
         const corr = correlation.get(label);
@@ -242,14 +260,14 @@ export function useProgressStory(range: StoryRange) {
         const notices = confidence === 'pattern' && (hardRatio >= 0.6 || stressRatio >= 0.6);
         const signal: PatternItem['signal'] = confidence === 'early observation' ? 'early' : notices ? 'notice' : 'steady';
 
-        const timesText = `${count} time${count === 1 ? '' : 's'}`;
+        const plural = count !== 1;
         const why = signal === 'early'
-          ? `Mentioned ${timesText} so far${when ? `, ${when}` : ''}. Not enough yet to call a pattern — Theralink will keep watching.`
+          ? t(when ? (plural ? 'progressStory.pattern.whyEarlyWhenPlural' : 'progressStory.pattern.whyEarlyWhen') : (plural ? 'progressStory.pattern.whyEarlyPlural' : 'progressStory.pattern.whyEarly'), { count, when })
           : signal === 'notice' && hardRatio >= 0.6
-          ? `You've mentioned this in ${count} of your ${current.length} entries this period, and ${corr!.hardDay} of those days you also reported a harder day. This describes what you logged, not a cause.`
+          ? t('progressStory.pattern.whyNoticeHardDay', { count, total: current.length, hardDay: corr!.hardDay })
           : signal === 'notice'
-          ? `You've often reported higher stress on the days you mentioned this (${timesText}). This describes what you logged, not a cause.`
-          : `Mentioned ${timesText} this period${when ? `, mostly ${when}` : ''}.`;
+          ? t(plural ? 'progressStory.pattern.whyNoticeStressPlural' : 'progressStory.pattern.whyNoticeStress', { count })
+          : t(when ? (plural ? 'progressStory.pattern.whySteadyWhenPlural' : 'progressStory.pattern.whySteadyWhen') : (plural ? 'progressStory.pattern.whySteadyPlural' : 'progressStory.pattern.whySteady'), { count, when });
 
         const seenIso = new Set<string>();
         const occurredOn: PatternOccurrence[] = (occurrences.get(label) ?? [])
@@ -263,7 +281,7 @@ export function useProgressStory(range: StoryRange) {
 
       const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();
       for (const action of actions) {
-        const label = String(action.action_title || 'An action');
+        const label = String(action.action_title || t('progressStory.help.defaultActionLabel'));
         const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null };
         item.total += 1;
         if (action.found_helpful === true) item.helpful += 1;
@@ -275,16 +293,16 @@ export function useProgressStory(range: StoryRange) {
         const ratio = value.helpful / value.total;
         const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
         const sentence = status === 'helped before'
-          ? `Helped ${value.helpful} of the last ${value.total} times you tried it.`
-          : status === 'worth trying again' ? `${label} helped at least once.`
-          : `You tried ${label}; Theralink is still learning how it fits.`;
+          ? t('progressStory.help.helpedBefore', { helpful: value.helpful, total: value.total })
+          : status === 'worth trying again' ? t('progressStory.help.worthTrying', { label })
+          : t('progressStory.help.notEnoughEvidence', { label });
         return { label, occurrences: value.total, status, sentence, href: value.route };
       });
 
       const profile = profileRes.data as any;
       const focusAreas = [...flattenItemIds(profile?.life_experiences), ...((profile?.custom_focus_areas as string[] | null) ?? [])].map(readable).filter(Boolean);
-      const entryJourney: JourneyItem[] = current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || HISTORY_KIND_LABEL[kind], detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
-      const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? 'Marked helpful' : row.found_helpful === false ? 'Did not feel different' : 'Completed', href: null }));
+      const entryJourney: JourneyItem[] = current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
+      const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
       const wellbeingScore = wellbeingScoreFor(current);

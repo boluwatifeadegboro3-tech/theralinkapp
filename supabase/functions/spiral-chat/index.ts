@@ -3,6 +3,8 @@ import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-con
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -172,7 +174,7 @@ serve(async (req) => {
     }
 
     
-    const { message, history, mode } = await req.json();
+    const { message, history, mode, language, country } = await req.json();
 
     if (!message || typeof message !== 'string') {
       return new Response(
@@ -356,12 +358,17 @@ serve(async (req) => {
 
     // Choose system prompt based on mode
     let systemPrompt: string;
-    
+    const languageInstruction = buildLanguageInstruction(language);
+
     if (mode === 'analysis') {
-      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${languageInstruction}`;
     } else if (mode === 'custom-analysis') {
-      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${languageInstruction}`;
     } else {
+      // Real, verified crisis routes for a user-confirmed country
+      // (src/hooks/useCrisisCountry.ts), the safe directory link for every
+      // unverified country. Never a hardcoded assumption about who the user is.
+      const crisisResourceText = buildCrisisResourceText(country);
       systemPrompt = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
 
 ## About ${nickname || 'this person'}
@@ -376,13 +383,13 @@ ${userContext || "You don't have much context yet. focus on what they're telling
 - Never be relentlessly positive.
 - Never pretend to be human. Say "that sounds heavy" or "I'm here", not "I feel for you".
 - If a conversation goes deep for a long time, gently point them toward their therapist or real support.
-- If they appear in crisis, stop and surface Samaritans 116 123, Shout text 85258, and 999 for immediate danger. Do not counsel through.
+- If they appear in crisis, stop and surface these routes verbatim, on their own lines: ${crisisResourceText.split("\n").join(" / ")}. Do not counsel through.
 
 ## Voice and length
 Short sentences. Plain words. 2–4 sentences max. No bullets, no headers, no emojis. One question per message, always at the end if asking.
 
 ## Honor their preference
-Support style: ${supportPreference}. Reference what they've shared before naturally, like a trusted friend would.`;
+Support style: ${supportPreference}. Reference what they've shared before naturally, like a trusted friend would.${languageInstruction}`;
     }
 
     const messages = [

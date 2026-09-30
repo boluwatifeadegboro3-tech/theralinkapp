@@ -27,7 +27,16 @@
     "escalate": "Chuyển lên quản trị viên",
     "user": "Người dùng",
     "reason": "Lý do",
-    "createdAt": "Thời điểm gắn cờ"
+    "createdAt": "Thời điểm gắn cờ",
+    "cardLabel": "Cờ cảnh báo rủi ro",
+    "active": "Đang hoạt động",
+    "userMeta": "Người dùng: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Giải quyết cờ cảnh báo rủi ro",
+    "resolveDialogDescription": "Thêm ghi chú về cách cờ cảnh báo này đã được giải quyết.",
+    "notesPlaceholder": "Ghi chú giải quyết (không bắt buộc)...",
+    "cancel": "Hủy",
+    "resolving": "Đang giải quyết...",
+    "markResolved": "Đánh dấu là đã giải quyết"
   },
   "circles": {
     "title": "Vòng tròn được phân công",

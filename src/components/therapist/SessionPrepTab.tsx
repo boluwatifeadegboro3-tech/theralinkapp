@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle, Copy, Save, RefreshCw, Check, Clock } from 'lucide-react';
 import { SessionSnapshotStrip } from './SessionSnapshotStrip';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,15 +36,6 @@ interface PrepSection {
   content: string;
 }
 
-const SECTION_ORDER = [
-  'Quick Overview',
-  'Key Patterns',
-  'Key Triggers & Stressors',
-  'Suggested Session Topics',
-  'Progress & Strengths',
-  'Areas of Concern',
-];
-
 function cleanMarkdown(raw: string): string {
   return raw
     // Drop preamble lines like "Here's a session prep note for Ella:"
@@ -55,17 +47,26 @@ function cleanMarkdown(raw: string): string {
     .trim();
 }
 
-function parseSessionPrep(rawInput: string): PrepSection[] {
+function parseSessionPrep(rawInput: string, t: TFunction): PrepSection[] {
   const raw = cleanMarkdown(rawInput);
   const sections: PrepSection[] = [];
 
+  const SECTION_ORDER = [
+    t('sessionPrep.sections.quickOverview'),
+    t('sessionPrep.sections.keyPatterns'),
+    t('sessionPrep.sections.keyTriggersStressors'),
+    t('sessionPrep.sections.suggestedSessionTopics'),
+    t('sessionPrep.sections.progressStrengths'),
+    t('sessionPrep.sections.areasOfConcern'),
+  ];
+
   const patterns = [
-    { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: 'Quick Overview', icon: TrendingDown, color: 'text-blue-500' },
-    { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: 'Key Patterns', icon: Brain, color: 'text-purple-500' },
-    { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
-    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
-    { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
-    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
+    { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: t('sessionPrep.sections.quickOverview'), icon: TrendingDown, color: 'text-blue-500' },
+    { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: t('sessionPrep.sections.keyPatterns'), icon: Brain, color: 'text-purple-500' },
+    { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: t('sessionPrep.sections.keyTriggersStressors'), icon: AlertTriangle, color: 'text-amber-500' },
+    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: t('sessionPrep.sections.suggestedSessionTopics'), icon: MessageSquare, color: 'text-primary' },
+    { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: t('sessionPrep.sections.progressStrengths'), icon: Lightbulb, color: 'text-green-500' },
+    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: t('sessionPrep.sections.areasOfConcern'), icon: AlertTriangle, color: 'text-red-500' },
   ];
 
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
@@ -103,7 +104,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
       const combined = (sec.heading + ' ' + content).toLowerCase();
       const matched = patterns.find(p => p.keywords.some(k => combined.includes(k)));
       sections.push({
-        title: sec.heading || (matched?.title ?? 'Notes'),
+        title: sec.heading || (matched?.title ?? t('sessionPrep.sections.notes')),
         icon: matched?.icon ?? Brain,
         color: matched?.color ?? 'text-muted-foreground',
         content,
@@ -111,7 +112,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
     });
     // Stable clinical order: known sections first (in SECTION_ORDER), then any extras
     const indexOf = (title: string) => {
-      const i = SECTION_ORDER.findIndex(t => title.toLowerCase().includes(t.toLowerCase()));
+      const i = SECTION_ORDER.findIndex(s => title.toLowerCase().includes(s.toLowerCase()));
       return i === -1 ? 999 : i;
     };
     return sections
@@ -125,7 +126,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
   sentences.forEach(s => {
     const sl = s.toLowerCase();
     const matched = patterns.find(p => p.keywords.some(k => sl.includes(k)));
-    const key = matched?.title ?? 'General Summary';
+    const key = matched?.title ?? t('sessionPrep.sections.generalSummary');
     if (!buckets[key]) buckets[key] = [];
     buckets[key].push(s.trim());
   });
@@ -158,11 +159,11 @@ export function SessionPrepTab({
   const [copied, setCopied] = useState(false);
   const [savingToNotes, setSavingToNotes] = useState(false);
 
-  const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep) : [];
+  const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep, t) : [];
 
   const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
   const isExternalClient = selectedClient?.is_external;
-  const clientName = selectedClient?.profile.nickname || 'Client';
+  const clientName = selectedClient?.profile.nickname || t('sessionPrep.clientFallback');
 
   const handleCopy = useCallback(async () => {
     if (!sessionPrep) return;
@@ -193,8 +194,8 @@ export function SessionPrepTab({
     } catch (err: any) {
       console.error('Save to notes failed:', err);
       toast({
-        title: 'Could not save',
-        description: err?.message || 'Please try again.',
+        title: t('sessionPrep.couldNotSaveTitle'),
+        description: err?.message || t('sessionPrep.couldNotSaveDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -219,7 +220,7 @@ export function SessionPrepTab({
             {/* Session Snapshot Strip */}
             {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot. Last 7 Days</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('sessionPrep.snapshotLabel')}</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
               </div>
             )}
@@ -234,8 +235,8 @@ export function SessionPrepTab({
                   const cid = client.client_user_id || client.external_client_id || client.id;
                   return (
                     <SelectItem key={cid} value={cid}>
-                      {client.profile.nickname || 'Client'}
-                      {client.is_external && ' (External)'}
+                      {client.profile.nickname || t('sessionPrep.clientFallback')}
+                      {client.is_external && t('sessionPrep.externalSuffix')}
                     </SelectItem>
                   );
                 })}

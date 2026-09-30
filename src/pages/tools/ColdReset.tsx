@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useTranslation } from 'react-i18next';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
@@ -29,6 +30,7 @@ export default function ColdReset() {
     title: 'Cold reset · Theralink',
     description: 'A 30-second physiological reset using cold.',
   });
+  const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
@@ -68,9 +70,9 @@ export default function ColdReset() {
       });
       if (error) throw error;
       triggerIntelligenceUpdate();
-      toast.success('Logged');
+      toast.success(t('coldReset.toastLoggedTitle'));
     } catch {
-      toast.error('Could not log this — your reset still counts, but we could not save it');
+      toast.error(t('coldReset.toastLogFailedTitle'));
     }
     void logActionCompletion({
       actionTitle: `Cold reset · ${selected.label}`,

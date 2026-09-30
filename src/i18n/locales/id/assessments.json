@@ -38,7 +38,21 @@
     "trends": "Tren dari Waktu ke Waktu",
     "improvement": "Peningkatan",
     "decline": "Penurunan",
-    "noChange": "Tidak Ada Perubahan"
+    "noChange": "Tidak Ada Perubahan",
+    "yourScore": "Skor Anda",
+    "zoneHealthy": "Sehat",
+    "trendImproving": "Membaik",
+    "trendNeedsAttention": "Perlu perhatian",
+    "trendStable": "Stabil",
+    "subscaleScores": "Skor Subskala",
+    "dass21Norm": "Skor digandakan untuk menyesuaikan norma DASS-42 (pengali ×2 diterapkan)",
+    "subscaleDepression": "Depresi",
+    "subscaleAnxiety": "Kecemasan",
+    "subscaleStress": "Stres",
+    "yourResponses": "Jawaban Anda",
+    "notAvailable": "T/A",
+    "disclaimerLabel": "Penafian:",
+    "disclaimerText": "Alat skrining ini bukan instrumen diagnostik. Hasil harus didiskusikan dengan penyedia layanan kesehatan yang berkualifikasi untuk evaluasi yang tepat dan rekomendasi pengobatan."
   },
   "reminder": {
     "title": "Pengingat Penilaian",
@@ -64,7 +78,7 @@
     "introCore10": "Selama seminggu terakhir, seberapa sesuai pernyataan berikut dengan diri Anda?",
     "introDefault": "Selama 2 minggu terakhir, seberapa sering Anda terganggu oleh:",
     "importantQuestion": "Pertanyaan Penting",
-    "selfHarmNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, mohon segera mencari bantuan. Anda dapat berbicara dengan konselor krisis dengan menelepon atau mengirim SMS ke 988 (AS) atau menghubungi layanan darurat setempat.",
+    "selfHarmNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, segera cari dukungan. Ketuk di bawah untuk menemukan sumber daya krisis untuk negara Anda, atau hubungi layanan darurat setempat.",
     "point_one": "{{count}} poin",
     "point_other": "{{count}} poin",
     "submitting": "Mengirim...",
@@ -123,5 +137,177 @@
       "ors": "ORS. Ukuran hasil cepat berisi 4 item untuk awal setiap sesi",
       "srs": "SRS. Ukuran aliansi cepat berisi 4 item untuk akhir setiap sesi"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Kuesioner Kesehatan Pasien-9",
+      "description": "Alat skrining tervalidasi untuk tingkat keparahan depresi"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Gangguan Kecemasan Umum-7",
+      "description": "Alat skrining tervalidasi untuk tingkat keparahan kecemasan"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "Indeks Kesejahteraan WHO",
+      "description": "Ukuran tervalidasi kesejahteraan psikologis positif"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Skala Depresi Kecemasan Stres (21 item)",
+      "description": "Mengukur depresi, kecemasan, dan stres melalui tiga subskala tervalidasi"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Hasil Klinis dalam Evaluasi Rutin (10 item)",
+      "description": "Ukuran tekanan psikologis umum yang selaras dengan BACP, banyak digunakan dalam terapi di Inggris"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Skala Penilaian Hasil",
+      "description": "Ukuran analog visual singkat 4 item dari fungsi klien. dirancang untuk awal setiap sesi"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Skala Penilaian Sesi",
+      "description": "Ukuran analog visual singkat 4 item dari aliansi terapeutik. dirancang untuk akhir setiap sesi"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Sedikit minat atau kesenangan dalam melakukan sesuatu",
+      "2": "Merasa sedih, tertekan, atau putus asa",
+      "3": "Kesulitan tidur atau tetap tertidur, atau tidur terlalu banyak",
+      "4": "Merasa lelah atau kurang berenergi",
+      "5": "Nafsu makan buruk atau makan berlebihan",
+      "6": "Merasa buruk tentang diri sendiri. atau merasa gagal atau mengecewakan diri sendiri/keluarga",
+      "7": "Kesulitan berkonsentrasi pada hal-hal, seperti membaca koran atau menonton televisi",
+      "8": "Bergerak atau berbicara begitu lambat sehingga orang lain mungkin menyadarinya? Atau sebaliknya. begitu gelisah atau resah sehingga Anda banyak bergerak lebih dari biasanya",
+      "9": "Pikiran bahwa Anda akan lebih baik mati atau menyakiti diri sendiri dengan cara tertentu"
+    },
+    "gad7": {
+      "1": "Merasa gugup, cemas, atau tegang",
+      "2": "Tidak dapat menghentikan atau mengendalikan kekhawatiran",
+      "3": "Terlalu khawatir tentang berbagai hal",
+      "4": "Kesulitan untuk rileks",
+      "5": "Begitu gelisah sehingga sulit untuk duduk diam",
+      "6": "Mudah kesal atau mudah tersinggung",
+      "7": "Merasa takut seolah-olah sesuatu yang buruk akan terjadi"
+    },
+    "who5": {
+      "1": "Saya merasa ceria dan bersemangat",
+      "2": "Saya merasa tenang dan rileks",
+      "3": "Saya merasa aktif dan bertenaga",
+      "4": "Saya bangun dengan perasaan segar dan cukup istirahat",
+      "5": "Kehidupan sehari-hari saya dipenuhi dengan hal-hal yang menarik minat saya"
+    },
+    "dass21": {
+      "1": "Saya merasa sulit untuk tenang",
+      "2": "Saya menyadari mulut saya kering",
+      "3": "Saya sama sekali tidak dapat merasakan perasaan positif apa pun",
+      "4": "Saya mengalami kesulitan bernapas (misalnya napas sangat cepat, sesak napas tanpa aktivitas fisik)",
+      "5": "Saya merasa sulit untuk berinisiatif melakukan sesuatu",
+      "6": "Saya cenderung bereaksi berlebihan terhadap situasi",
+      "7": "Saya mengalami gemetar (misalnya di tangan)",
+      "8": "Saya merasa menggunakan banyak energi gugup",
+      "9": "Saya khawatir tentang situasi di mana saya bisa panik dan mempermalukan diri sendiri",
+      "10": "Saya merasa tidak memiliki sesuatu untuk dinantikan",
+      "11": "Saya menemukan diri saya menjadi gelisah",
+      "12": "Saya merasa sulit untuk rileks",
+      "13": "Saya merasa sedih dan murung",
+      "14": "Saya tidak toleran terhadap apa pun yang menghalangi saya melanjutkan apa yang sedang saya lakukan",
+      "15": "Saya merasa hampir panik",
+      "16": "Saya tidak bisa bersemangat tentang apa pun",
+      "17": "Saya merasa tidak berharga sebagai seseorang",
+      "18": "Saya merasa cukup sensitif",
+      "19": "Saya menyadari detak jantung saya tanpa aktivitas fisik (misalnya merasakan detak jantung meningkat, atau berdebar)",
+      "20": "Saya merasa takut tanpa alasan yang jelas",
+      "21": "Saya merasa hidup tidak berarti"
+    },
+    "core10": {
+      "1": "Saya merasa baik-baik saja tentang diri saya",
+      "2": "Saya merasa tidak mampu menghentikan perasaan sedih",
+      "3": "Saya terganggu oleh nyeri dan sakit fisik",
+      "4": "Saya merasa ketakutan atau dipenuhi rasa cemas",
+      "5": "Saya merasa mampu menghadapi ketika sesuatu berjalan salah",
+      "6": "Saya terganggu oleh pikiran, perasaan, atau kenangan yang tidak diinginkan",
+      "7": "Saya merasa tidak diinginkan oleh siapa pun",
+      "8": "Saya memiliki pikiran untuk menyakiti diri sendiri",
+      "9": "Saya merasa seperti ingin berteriak atau menangis",
+      "10": "Saya merasa seolah-olah segalanya tidak ada harapan"
+    },
+    "ors": {
+      "1": "Secara individu. Kesejahteraan pribadi",
+      "2": "Secara interpersonal. Seberapa baik hubungan dekat berjalan",
+      "3": "Secara sosial. Kepuasan dengan pekerjaan, sekolah, pertemanan",
+      "4": "Secara keseluruhan. Rasa kesejahteraan umum"
+    },
+    "srs": {
+      "1": "Hubungan. Saya merasa didengar, dipahami, dan dihormati",
+      "2": "Tujuan dan topik. Kami mengerjakan dan membahas apa yang saya inginkan",
+      "3": "Pendekatan atau metode. Pendekatan terapis cocok untuk saya",
+      "4": "Secara keseluruhan. Secara keseluruhan, sesi hari ini tepat untuk saya"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Tidak pernah",
+      "someOfTime": "Beberapa waktu",
+      "lessThanHalf": "Kurang dari separuh waktu",
+      "moreThanHalf": "Lebih dari separuh waktu",
+      "mostOfTime": "Sebagian besar waktu",
+      "allOfTime": "Sepanjang waktu"
+    },
+    "dass21": {
+      "didNotApply": "Sama sekali tidak berlaku bagi saya",
+      "someDegree": "Berlaku bagi saya sampai tingkat tertentu, atau kadang-kadang",
+      "considerableDegree": "Berlaku bagi saya sampai tingkat yang cukup besar, atau sebagian besar waktu",
+      "veryMuch": "Sangat berlaku bagi saya, atau hampir sepanjang waktu"
+    },
+    "core10": {
+      "notAtAll": "Sama sekali tidak",
+      "onlyOccasionally": "Hanya sesekali",
+      "sometimes": "Kadang-kadang",
+      "often": "Sering",
+      "mostOrAll": "Sebagian besar atau sepanjang waktu"
+    },
+    "vasMin": "Sama sekali tidak",
+    "vasMax": "Sangat"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Baik",
+      "mild": "Sedang",
+      "moderate": "Rendah",
+      "moderately_severe": "Rendah",
+      "severe": "Sangat rendah"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Penilaian selesai",
+    "assessmentCompletedDescription": "Skor {{name}} Anda adalah {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Kesejahteraan Anda baik! Pertahankan kebiasaan positif dan praktik perawatan diri Anda.",
+    "who5ModerateA": "Pertimbangkan menambahkan lebih banyak aktivitas yang membawa kegembiraan dan kepuasan.",
+    "who5ModerateB": "Fokus pada kualitas tidur dan menjaga hubungan sosial.",
+    "who5LowA": "Kesejahteraan rendah terdeteksi. Pertimbangkan mengikuti skrining depresi PHQ-9.",
+    "who5LowB": "Berbicara dengan profesional kesehatan mental mungkin bermanfaat.",
+    "dass21DepressionElevated": "Subskala depresi adalah {{severity}}. Pertimbangkan untuk mendiskusikannya dengan terapis atau profesional Anda.",
+    "dass21AnxietyElevated": "Subskala kecemasan adalah {{severity}}. Alat pernapasan dan grounding dapat membantu mengelola gejala.",
+    "dass21StressElevated": "Subskala stres adalah {{severity}}. Coba alat audit energi dan penetapan batasan.",
+    "dass21AllNormal": "Ketiga subskala berada dalam rentang normal. Terus pantau seiring waktu.",
+    "core10Healthy": "Tekanan Anda berada dalam rentang sehat. Lanjutkan perawatan diri dan dukungan Anda saat ini.",
+    "core10Moderate": "Tekanan sedang terdeteksi. Alat terapeutik dan check-in rutin dapat membantu.",
+    "core10SevereA": "Skor Anda menunjukkan tekanan yang signifikan. Kami sangat menyarankan untuk berbicara dengan terapis.",
+    "crisisLineNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, segera hubungi hotline krisis.",
+    "phqGadMinimal": "Gejala Anda minimal. Lanjutkan praktik perawatan diri Anda saat ini.",
+    "phqGadMildA": "Pertimbangkan untuk berlatih mindfulness harian atau teknik relaksasi.",
+    "phqGadMildB": "Olahraga teratur dan kebersihan tidur dapat membantu mengelola gejala.",
+    "phqGadModerateA": "Pertimbangkan untuk berbicara dengan profesional kesehatan mental.",
+    "phqGadModerateB": "Lanjutkan jalur terapeutik dan lingkaran dukungan sebaya.",
+    "phqGadSevereA": "Kami sangat menyarankan untuk berkonsultasi dengan profesional kesehatan mental."
   }
 }

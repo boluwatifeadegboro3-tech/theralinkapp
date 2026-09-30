@@ -38,7 +38,21 @@
     "trends": "Tendance dans le Temps",
     "improvement": "Amélioration",
     "decline": "Déclin",
-    "noChange": "Pas de Changement"
+    "noChange": "Pas de Changement",
+    "yourScore": "Votre score",
+    "zoneHealthy": "Sain",
+    "trendImproving": "En amélioration",
+    "trendNeedsAttention": "Nécessite une attention",
+    "trendStable": "Stable",
+    "subscaleScores": "Scores des sous-échelles",
+    "dass21Norm": "Les scores sont doublés pour correspondre à la norme DASS-42 (multiplicateur ×2 appliqué)",
+    "subscaleDepression": "Dépression",
+    "subscaleAnxiety": "Anxiété",
+    "subscaleStress": "Stress",
+    "yourResponses": "Vos réponses",
+    "notAvailable": "N/D",
+    "disclaimerLabel": "Avertissement :",
+    "disclaimerText": "Cet outil de dépistage n'est pas un instrument diagnostique. Les résultats doivent être discutés avec un professionnel de santé qualifié pour une évaluation appropriée et des recommandations de traitement."
   },
   "reminder": {
     "title": "Rappel d'Évaluation",
@@ -64,7 +78,7 @@
     "introCore10": "Au cours de la semaine passée, dans quelle mesure les affirmations suivantes étaient-elles vraies pour vous ?",
     "introDefault": "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été gêné(e) par :",
     "importantQuestion": "Question Importante",
-    "selfHarmNotice": "Si vous avez des pensées d'automutilation, veuillez demander du soutien. Vous pouvez parler à un conseiller de crise en appelant ou en envoyant un SMS au 988 (États-Unis) ou en contactant les services d'urgence de votre région.",
+    "selfHarmNotice": "Si vous avez des pensées d'automutilation, veuillez chercher du soutien dès maintenant. Appuyez ci-dessous pour trouver des ressources de crise pour votre pays, ou contactez les services d'urgence locaux.",
     "point_one": "{{count}} point",
     "point_other": "{{count}} points",
     "submitting": "Envoi en cours...",
@@ -123,5 +137,177 @@
       "ors": "ORS. Mesure rapide de résultat en 4 items, à faire en début de session",
       "srs": "SRS. Mesure rapide d'alliance en 4 items, à faire en fin de session"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Questionnaire sur la Santé du Patient-9",
+      "description": "Un outil de dépistage validé pour la sévérité de la dépression"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Trouble d'Anxiété Généralisée-7",
+      "description": "Un outil de dépistage validé pour la sévérité de l'anxiété"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "Indice de Bien-être de l’OMS",
+      "description": "Une mesure validée du bien-être psychologique positif"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Échelles de Dépression, Anxiété et Stress (21 items)",
+      "description": "Mesure la dépression, l'anxiété et le stress sur trois sous-échelles validées"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Résultats Cliniques en Évaluation de Routine (10 items)",
+      "description": "Une mesure alignée BACP de la détresse psychologique générale, largement utilisée en thérapie au Royaume-Uni"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Échelle de Notation des Résultats",
+      "description": "Une brève mesure analogique visuelle en 4 items du fonctionnement du client. conçue pour le début de chaque séance"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Échelle de Notation de la Séance",
+      "description": "Une brève mesure analogique visuelle en 4 items de l'alliance thérapeutique. conçue pour la fin de chaque séance"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Peu d’intérêt ou de plaisir à faire les choses",
+      "2": "Se sentir triste, déprimé(e) ou désespéré(e)",
+      "3": "Difficultés à s’endormir, à rester endormi(e), ou dormir trop",
+      "4": "Se sentir fatigué(e) ou avoir peu d’énergie",
+      "5": "Peu d’appétit ou trop manger",
+      "6": "Avoir une mauvaise opinion de soi-même. ou se sentir un échec ou avoir déçu sa famille",
+      "7": "Difficulté à se concentrer sur des choses, comme lire le journal ou regarder la télévision",
+      "8": "Bouger ou parler si lentement que les autres l’auraient remarqué ? Ou au contraire. être si agité(e) que vous avez bougé beaucoup plus que d’habitude",
+      "9": "Penser que vous seriez mieux mort(e) ou penser à vous faire du mal d’une manière ou d’une autre"
+    },
+    "gad7": {
+      "1": "Se sentir nerveux/nerveuse, anxieux/anxieuse ou à bout",
+      "2": "Ne pas pouvoir arrêter de s'inquiéter ou contrôler ses inquiétudes",
+      "3": "Trop s’inquiéter à propos de différentes choses",
+      "4": "Difficulté à se détendre",
+      "5": "Être si agité(e) qu’il est difficile de rester assis(e) tranquillement",
+      "6": "Devenir facilement contrarié(e) ou irritable",
+      "7": "Avoir peur que quelque chose de terrible puisse arriver"
+    },
+    "who5": {
+      "1": "Je me suis senti(e) gai(e) et de bonne humeur",
+      "2": "Je me suis senti(e) calme et détendu(e)",
+      "3": "Je me suis senti(e) actif/active et plein(e) de vigueur",
+      "4": "Je me suis réveillé(e) en me sentant frais/fraîche et reposé(e)",
+      "5": "Ma vie quotidienne a été remplie de choses qui m’intéressent"
+    },
+    "dass21": {
+      "1": "J’ai eu du mal à me détendre",
+      "2": "J’ai remarqué que j’avais la bouche sèche",
+      "3": "Je n’arrivais pas du tout à ressentir un sentiment positif",
+      "4": "J'ai éprouvé des difficultés respiratoires (par ex. respiration excessivement rapide, essoufflement en l'absence d'effort physique)",
+      "5": "J’ai eu du mal à trouver la motivation pour faire les choses",
+      "6": "J’ai eu tendance à réagir de manière excessive aux situations",
+      "7": "J’ai éprouvé des tremblements (par ex. dans les mains)",
+      "8": "J’ai senti que j’utilisais beaucoup d’énergie nerveuse",
+      "9": "J’étais inquiet/inquiète à l’idée de paniquer et de me ridiculiser",
+      "10": "J’ai senti que je n’avais rien à espérer",
+      "11": "Je me suis senti(e) agité(e)",
+      "12": "J’ai eu du mal à me détendre",
+      "13": "Je me suis senti(e) triste et abattu(e)",
+      "14": "J’étais intolérant(e) envers tout ce qui m’empêchait de continuer ce que je faisais",
+      "15": "J’ai senti que j’étais proche de la panique",
+      "16": "Je n’arrivais pas à m’enthousiasmer pour quoi que ce soit",
+      "17": "J’ai senti que je ne valais pas grand-chose en tant que personne",
+      "18": "J’ai senti que j’étais plutôt susceptible",
+      "19": "J'étais conscient(e) des battements de mon cœur en l'absence d'effort physique (par ex. sensation d'accélération cardiaque, à-coups)",
+      "20": "J’ai eu peur sans bonne raison",
+      "21": "J’ai senti que la vie n’avait pas de sens"
+    },
+    "core10": {
+      "1": "Je me suis senti(e) bien dans ma peau",
+      "2": "Je me suis senti(e) incapable d’arrêter des sentiments de tristesse",
+      "3": "J’ai été gêné(e) par des douleurs physiques",
+      "4": "Je me suis senti(e) effrayé(e) ou plein(e) d’appréhension",
+      "5": "Je me suis senti(e) capable de faire face quand les choses tournaient mal",
+      "6": "J’ai été gêné(e) par des pensées, sentiments ou souvenirs indésirables",
+      "7": "Je me suis senti(e) non désiré(e) par qui que ce soit",
+      "8": "J’ai eu des pensées de me faire du mal",
+      "9": "Je me suis senti(e) comme vouloir crier ou pleurer",
+      "10": "Je me suis senti(e) comme si les choses étaient sans espoir"
+    },
+    "ors": {
+      "1": "Individuellement. Bien-être personnel",
+      "2": "Sur le plan interpersonnel. Comment les choses se passent dans les relations proches",
+      "3": "Socialement. Satisfaction au travail, à l’école, dans les amitiés",
+      "4": "Globalement. Sentiment général de bien-être"
+    },
+    "srs": {
+      "1": "Relation. Je me suis senti(e) entendu(e), compris(e) et respecté(e)",
+      "2": "Objectifs et sujets. Nous avons travaillé sur ce que je voulais",
+      "3": "Approche ou méthode. L’approche du thérapeute me convient bien",
+      "4": "Globalement. Dans l'ensemble, la séance d'aujourd'hui était adaptée pour moi"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Jamais",
+      "someOfTime": "De temps en temps",
+      "lessThanHalf": "Moins de la moitié du temps",
+      "moreThanHalf": "Plus de la moitié du temps",
+      "mostOfTime": "La plupart du temps",
+      "allOfTime": "Tout le temps"
+    },
+    "dass21": {
+      "didNotApply": "Ne s’appliquait pas du tout à moi",
+      "someDegree": "S’appliquait à moi dans une certaine mesure, ou parfois",
+      "considerableDegree": "S’appliquait à moi dans une mesure considérable, ou une bonne partie du temps",
+      "veryMuch": "S’appliquait à moi énormément, ou la plupart du temps"
+    },
+    "core10": {
+      "notAtAll": "Pas du tout",
+      "onlyOccasionally": "Seulement occasionnellement",
+      "sometimes": "Parfois",
+      "often": "Souvent",
+      "mostOrAll": "La plupart ou tout le temps"
+    },
+    "vasMin": "Pas du tout",
+    "vasMax": "Énormément"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Bon",
+      "mild": "Modéré",
+      "moderate": "Faible",
+      "moderately_severe": "Faible",
+      "severe": "Très faible"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Évaluation terminée",
+    "assessmentCompletedDescription": "Votre score {{name}} est {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Votre bien-être est bon ! Continuez vos habitudes positives et vos pratiques de soin personnel.",
+    "who5ModerateA": "Envisagez d'ajouter plus d'activités qui vous apportent joie et épanouissement.",
+    "who5ModerateB": "Concentrez-vous sur la qualité du sommeil et le maintien de vos liens sociaux.",
+    "who5LowA": "Faible bien-être détecté. Envisagez de faire le dépistage de dépression PHQ-9.",
+    "who5LowB": "Parler à un professionnel de la santé mentale pourrait être bénéfique.",
+    "dass21DepressionElevated": "La sous-échelle de dépression est {{severity}}. Envisagez d’en discuter avec votre thérapeute ou un professionnel.",
+    "dass21AnxietyElevated": "La sous-échelle d’anxiété est {{severity}}. Les outils de respiration et d’ancrage peuvent aider à gérer les symptômes.",
+    "dass21StressElevated": "La sous-échelle de stress est {{severity}}. Essayez les outils d’audit énergétique et de définition de limites.",
+    "dass21AllNormal": "Les trois sous-échelles sont dans la plage normale. Continuez à surveiller au fil du temps.",
+    "core10Healthy": "Votre détresse est dans la plage saine. Continuez avec votre soin personnel et votre soutien actuel.",
+    "core10Moderate": "Détresse modérée détectée. Les outils thérapeutiques et des points réguliers peuvent aider.",
+    "core10SevereA": "Votre score suggère une détresse significative. Nous recommandons fortement de parler à un thérapeute.",
+    "crisisLineNotice": "Si vous avez des pensées d'automutilation, veuillez contacter une ligne de crise immédiatement.",
+    "phqGadMinimal": "Vos symptômes sont minimes. Continuez vos pratiques de soin personnel actuelles.",
+    "phqGadMildA": "Envisagez de pratiquer la pleine conscience quotidienne ou des techniques de relaxation.",
+    "phqGadMildB": "L'exercice régulier et l'hygiène du sommeil peuvent aider à gérer les symptômes.",
+    "phqGadModerateA": "Envisagez de parler à un professionnel de la santé mentale.",
+    "phqGadModerateB": "Continuez avec les parcours thérapeutiques et les cercles de soutien entre pairs.",
+    "phqGadSevereA": "Nous recommandons fortement de consulter un professionnel de la santé mentale."
   }
 }

@@ -437,5 +437,22 @@
     },
     "questionsPrefix": "개인정보나 보안에 대해 궁금한 점이 있으신가요? 이메일:",
     "disclaimer": "이 페이지는 플랫폼에 대한 일반적인 보안 및 개인정보 질문에 답하기 위해 Theralink 팀이 관리합니다. 저희 자체 관행을 설명하는 것이며, 독립적인 인증이나 감사가 아닙니다."
+  },
+  "editorialHero": {
+    "sectionHeading": "Theralink를 찾은 이유가 무엇인가요?",
+    "audienceAriaLabel": "대상 선택. 탭을 눌러 전환하세요",
+    "audienceTherapist": "저는 치료사예요",
+    "audienceClient": "제 웰빙을 개선하고 싶어요",
+    "headlineClient": "당신의 마음 <1>웰빙</1>을 이해하세요.",
+    "headlineTherapist": "클라이언트를 <1>지원</1>하고, 업무를 <2>단순화</2>하고, 활동 범위를 <3>넓혀보세요</3>.",
+    "sublineClient": "지금 느끼는 감정을 기록하고, 웰빙에 영향을 주는 요인을 이해하며, 더 나아지기 위한 의미 있는 발걸음을 내딛으세요.",
+    "sublineTherapist": "세션 사이에도 클라이언트와 연결을 유지하고, 행정 업무를 줄이고, 새로운 클라이언트가 당신을 더 쉽게 찾을 수 있도록 하세요.",
+    "ctaTherapist": "치료사 계정 만들기 →",
+    "ctaClient": "내 웰빙 여정 시작하기 →",
+    "findProfessionalSupport": "전문 지원 찾기",
+    "signInToAccount": "계정에 로그인",
+    "trustPrivate": "비공개이고 안전함",
+    "trustFree": "무료, 신용카드 불필요",
+    "trustAvailable": "전 세계에서 이용 가능"
   }
 }

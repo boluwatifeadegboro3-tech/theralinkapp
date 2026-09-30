@@ -14,13 +14,15 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import {
   LIFE_EXPERIENCE_GROUPS,
   flattenItemIds,
+  getGroupTitle,
+  getItemLabel,
   type LifeExperienceGroup,
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 
 export default function FocusAreas() {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -97,10 +99,11 @@ export default function FocusAreas() {
           local_hour: new Date().getHours(),
           life_experiences: grouped.flatMap((g) => g.items),
           custom_focus_areas: customs,
+          language: i18n.language,
         },
       })
       .catch(() => {});
-  }, [user?.id, toast, refreshProfile, queryClient, t]);
+  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
 
 
 
@@ -201,7 +204,7 @@ export default function FocusAreas() {
                 <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
                   <AccordionTrigger className="hover:no-underline py-4">
                     <span className="font-display italic text-lg text-foreground text-left">
-                      {group.title}
+                      {getGroupTitle(t, group.id)}
                     </span>
                   </AccordionTrigger>
                   <AccordionContent className="pb-6">
@@ -229,7 +232,7 @@ export default function FocusAreas() {
                               'text-sm leading-snug pr-5',
                               isSelected ? 'text-primary font-medium' : 'text-foreground',
                             )}>
-                              {item.label}
+                              {getItemLabel(t, group.id, item.id)}
                             </span>
                           </button>
                         );

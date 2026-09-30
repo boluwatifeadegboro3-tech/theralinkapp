@@ -323,29 +323,355 @@ Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
 // keywordRisk() (deterministic keyword + historical-context-aware scan) now
 // lives in ../_shared/risk-keywords.ts, shared with check-in risk scanning.
 
-const TITLE_BY_TRIGGER: Record<string, string> = {
-  anxiety: "Finding steady ground",
-  panic: "Finding steady ground",
-  stress: "Taking the pressure down",
-  overwhelm: "Taking the pressure down",
-  grief: "Holding space for today",
-  trauma: "Safety and steadiness first",
+type TitlePhraseKey =
+  | "steadyGround"
+  | "pressureDown"
+  | "holdingSpace"
+  | "safetyFirst"
+  | "restProductive"
+  | "reconnecting"
+  | "smallSteps"
+  | "quietingNoise"
+  | "windingDown"
+  | "heatSettle"
+  | "caringMatters"
+  | "protectingEnergy"
+  | "buildOnToday"
+  | "yourPlanToday";
 
-  burnout: "Rest is productive too",
-  low_energy: "Rest is productive too",
-  loneliness: "Reconnecting with yourself",
-  low_mood: "Small steps count today",
-  overthinking: "Quieting the noise",
-  sleep: "Winding the day down",
-  anger: "Letting the heat settle",
-  relationship_stress: "Caring for what matters",
-  work_stress: "Protecting your energy",
+const TITLE_PHRASES: Record<string, Record<TitlePhraseKey, string>> = {
+  en: {
+    steadyGround: "Finding steady ground",
+    pressureDown: "Taking the pressure down",
+    holdingSpace: "Holding space for today",
+    safetyFirst: "Safety and steadiness first",
+    restProductive: "Rest is productive too",
+    reconnecting: "Reconnecting with yourself",
+    smallSteps: "Small steps count today",
+    quietingNoise: "Quieting the noise",
+    windingDown: "Winding the day down",
+    heatSettle: "Letting the heat settle",
+    caringMatters: "Caring for what matters",
+    protectingEnergy: "Protecting your energy",
+    buildOnToday: "Let's build on today",
+    yourPlanToday: "Your plan for today",
+  },
+  es: {
+    steadyGround: "Encontrando terreno firme",
+    pressureDown: "Bajando la presión",
+    holdingSpace: "Dando espacio a hoy",
+    safetyFirst: "Primero, seguridad y calma",
+    restProductive: "Descansar también es avanzar",
+    reconnecting: "Reconectando contigo mismo",
+    smallSteps: "Los pequeños pasos cuentan hoy",
+    quietingNoise: "Calmando el ruido",
+    windingDown: "Cerrando el día con calma",
+    heatSettle: "Dejando que el calor baje",
+    caringMatters: "Cuidando lo que importa",
+    protectingEnergy: "Protegiendo tu energía",
+    buildOnToday: "Sigamos construyendo hoy",
+    yourPlanToday: "Tu plan para hoy",
+  },
+  fr: {
+    steadyGround: "Retrouver un sol stable",
+    pressureDown: "Faire baisser la pression",
+    holdingSpace: "Faire de la place à aujourd'hui",
+    safetyFirst: "La sécurité et le calme d'abord",
+    restProductive: "Se reposer, c'est avancer aussi",
+    reconnecting: "Se reconnecter à soi",
+    smallSteps: "Les petits pas comptent aujourd'hui",
+    quietingNoise: "Faire taire le bruit",
+    windingDown: "Ralentir en fin de journée",
+    heatSettle: "Laisser la tension redescendre",
+    caringMatters: "Prendre soin de l'essentiel",
+    protectingEnergy: "Protéger ton énergie",
+    buildOnToday: "Continuons sur cette lancée",
+    yourPlanToday: "Ton plan pour aujourd'hui",
+  },
+  pt: {
+    steadyGround: "Encontrando terreno firme",
+    pressureDown: "Baixando a pressão",
+    holdingSpace: "Dando espaço para hoje",
+    safetyFirst: "Segurança e calma primeiro",
+    restProductive: "Descansar também é produtivo",
+    reconnecting: "Reconectando com você mesmo",
+    smallSteps: "Pequenos passos contam hoje",
+    quietingNoise: "Acalmando o ruído",
+    windingDown: "Desacelerando o dia",
+    heatSettle: "Deixando a tensão baixar",
+    caringMatters: "Cuidando do que importa",
+    protectingEnergy: "Protegendo sua energia",
+    buildOnToday: "Vamos continuar construindo hoje",
+    yourPlanToday: "Seu plano para hoje",
+  },
+  de: {
+    steadyGround: "Wieder festen Boden finden",
+    pressureDown: "Den Druck rausnehmen",
+    holdingSpace: "Raum für heute schaffen",
+    safetyFirst: "Sicherheit und Ruhe zuerst",
+    restProductive: "Ausruhen zählt auch als Fortschritt",
+    reconnecting: "Zu dir selbst zurückfinden",
+    smallSteps: "Kleine Schritte zählen heute",
+    quietingNoise: "Den Lärm beruhigen",
+    windingDown: "Den Tag ruhig ausklingen lassen",
+    heatSettle: "Die Hitze abkühlen lassen",
+    caringMatters: "Für das Wichtige sorgen",
+    protectingEnergy: "Deine Energie schützen",
+    buildOnToday: "Lass uns heute weiterbauen",
+    yourPlanToday: "Dein Plan für heute",
+  },
+  zh: {
+    steadyGround: "找回稳定的立足点",
+    pressureDown: "缓解压力",
+    holdingSpace: "为今天留出空间",
+    safetyFirst: "先保证安全与平静",
+    restProductive: "休息也是一种前进",
+    reconnecting: "重新连接自己",
+    smallSteps: "今天的小步也算数",
+    quietingNoise: "让喧闹安静下来",
+    windingDown: "让这一天慢慢平静下来",
+    heatSettle: "让情绪的热度降下来",
+    caringMatters: "照顾真正重要的事",
+    protectingEnergy: "保护你的精力",
+    buildOnToday: "让我们今天继续前进",
+    yourPlanToday: "你今天的计划",
+  },
+  ar: {
+    steadyGround: "إيجاد أرضية ثابتة",
+    pressureDown: "تخفيف الضغط",
+    holdingSpace: "إفساح المجال لليوم",
+    safetyFirst: "الأمان والهدوء أولاً",
+    restProductive: "الراحة أيضًا إنجاز",
+    reconnecting: "إعادة التواصل مع نفسك",
+    smallSteps: "الخطوات الصغيرة تُحتسب اليوم",
+    quietingNoise: "تهدئة الضجيج",
+    windingDown: "إنهاء اليوم بهدوء",
+    heatSettle: "تهدئة الاحتقان",
+    caringMatters: "الاهتمام بما يهم",
+    protectingEnergy: "حماية طاقتك",
+    buildOnToday: "لنواصل البناء اليوم",
+    yourPlanToday: "خطتك لليوم",
+  },
+  hi: {
+    steadyGround: "स्थिर ज़मीन ढूँढना",
+    pressureDown: "दबाव को कम करना",
+    holdingSpace: "आज के लिए जगह बनाना",
+    safetyFirst: "पहले सुरक्षा और शांति",
+    restProductive: "आराम भी आगे बढ़ना है",
+    reconnecting: "खुद से फिर जुड़ना",
+    smallSteps: "आज छोटे कदम भी मायने रखते हैं",
+    quietingNoise: "शोर को शांत करना",
+    windingDown: "दिन को शांति से समेटना",
+    heatSettle: "गर्मी को शांत होने देना",
+    caringMatters: "जो मायने रखता है उसकी देखभाल",
+    protectingEnergy: "अपनी ऊर्जा की रक्षा करना",
+    buildOnToday: "आइए आज आगे बढ़ते हैं",
+    yourPlanToday: "आज के लिए आपकी योजना",
+  },
+  ja: {
+    steadyGround: "安定した足場を見つける",
+    pressureDown: "プレッシャーを和らげる",
+    holdingSpace: "今日のための余白をつくる",
+    safetyFirst: "まず安全と落ち着きを",
+    restProductive: "休むことも前進のひとつ",
+    reconnecting: "自分自身とつながり直す",
+    smallSteps: "今日は小さな一歩も大切",
+    quietingNoise: "騒がしさを静める",
+    windingDown: "一日を穏やかに終える",
+    heatSettle: "高ぶりを落ち着かせる",
+    caringMatters: "大切なものを大事にする",
+    protectingEnergy: "あなたのエネルギーを守る",
+    buildOnToday: "今日も一歩ずつ進みましょう",
+    yourPlanToday: "今日のあなたのプラン",
+  },
+  ko: {
+    steadyGround: "안정된 발판 찾기",
+    pressureDown: "압박감 줄이기",
+    holdingSpace: "오늘을 위한 여유 만들기",
+    safetyFirst: "먼저 안전과 안정을",
+    restProductive: "쉬는 것도 나아가는 것",
+    reconnecting: "나 자신과 다시 연결하기",
+    smallSteps: "오늘은 작은 걸음도 소중해요",
+    quietingNoise: "소음을 가라앉히기",
+    windingDown: "하루를 차분히 마무리하기",
+    heatSettle: "격한 감정을 가라앉히기",
+    caringMatters: "중요한 것을 돌보기",
+    protectingEnergy: "당신의 에너지 지키기",
+    buildOnToday: "오늘도 계속 나아가요",
+    yourPlanToday: "오늘의 계획",
+  },
+  tr: {
+    steadyGround: "Sağlam bir zemin bulmak",
+    pressureDown: "Baskıyı azaltmak",
+    holdingSpace: "Bugüne alan açmak",
+    safetyFirst: "Önce güvenlik ve sakinlik",
+    restProductive: "Dinlenmek de ilerlemektir",
+    reconnecting: "Kendinle yeniden bağ kurmak",
+    smallSteps: "Bugün küçük adımlar da değerli",
+    quietingNoise: "Gürültüyü dindirmek",
+    windingDown: "Günü sakince kapatmak",
+    heatSettle: "Öfkenin dinmesine izin vermek",
+    caringMatters: "Önemli olana özen göstermek",
+    protectingEnergy: "Enerjini korumak",
+    buildOnToday: "Bugün de ilerlemeye devam edelim",
+    yourPlanToday: "Bugün için planın",
+  },
+  it: {
+    steadyGround: "Ritrovare terreno stabile",
+    pressureDown: "Alleggerire la pressione",
+    holdingSpace: "Fare spazio a oggi",
+    safetyFirst: "Prima sicurezza e calma",
+    restProductive: "Anche riposare è un passo avanti",
+    reconnecting: "Riconnettersi con te stesso",
+    smallSteps: "Oggi anche i piccoli passi contano",
+    quietingNoise: "Calmare il rumore",
+    windingDown: "Chiudere la giornata con calma",
+    heatSettle: "Lasciare scendere la tensione",
+    caringMatters: "Prendersi cura di ciò che conta",
+    protectingEnergy: "Proteggere la tua energia",
+    buildOnToday: "Continuiamo a costruire oggi",
+    yourPlanToday: "Il tuo piano per oggi",
+  },
+  nl: {
+    steadyGround: "Weer vaste grond vinden",
+    pressureDown: "De druk verminderen",
+    holdingSpace: "Ruimte maken voor vandaag",
+    safetyFirst: "Eerst veiligheid en rust",
+    restProductive: "Rusten is ook vooruitgang",
+    reconnecting: "Opnieuw contact maken met jezelf",
+    smallSteps: "Kleine stappen tellen vandaag ook",
+    quietingNoise: "De herrie tot rust brengen",
+    windingDown: "De dag rustig afsluiten",
+    heatSettle: "De spanning laten zakken",
+    caringMatters: "Zorgen voor wat ertoe doet",
+    protectingEnergy: "Je energie beschermen",
+    buildOnToday: "Laten we vandaag verder bouwen",
+    yourPlanToday: "Jouw plan voor vandaag",
+  },
+  id: {
+    steadyGround: "Menemukan pijakan yang stabil",
+    pressureDown: "Meredakan tekanan",
+    holdingSpace: "Memberi ruang untuk hari ini",
+    safetyFirst: "Keamanan dan ketenangan dulu",
+    restProductive: "Istirahat juga sebuah kemajuan",
+    reconnecting: "Terhubung kembali dengan dirimu",
+    smallSteps: "Langkah kecil hari ini juga berarti",
+    quietingNoise: "Meredakan keributan",
+    windingDown: "Mengakhiri hari dengan tenang",
+    heatSettle: "Membiarkan emosi mereda",
+    caringMatters: "Merawat apa yang penting",
+    protectingEnergy: "Menjaga energimu",
+    buildOnToday: "Mari terus melangkah hari ini",
+    yourPlanToday: "Rencanamu untuk hari ini",
+  },
+  vi: {
+    steadyGround: "Tìm lại nền tảng vững vàng",
+    pressureDown: "Giảm bớt áp lực",
+    holdingSpace: "Dành chỗ cho hôm nay",
+    safetyFirst: "An toàn và bình tĩnh trước tiên",
+    restProductive: "Nghỉ ngơi cũng là tiến bước",
+    reconnecting: "Kết nối lại với chính mình",
+    smallSteps: "Hôm nay từng bước nhỏ cũng đáng kể",
+    quietingNoise: "Làm dịu sự ồn ào",
+    windingDown: "Khép lại ngày một cách nhẹ nhàng",
+    heatSettle: "Để cơn nóng giận lắng xuống",
+    caringMatters: "Chăm sóc điều thật sự quan trọng",
+    protectingEnergy: "Bảo vệ năng lượng của bạn",
+    buildOnToday: "Hãy tiếp tục tiến bước hôm nay",
+    yourPlanToday: "Kế hoạch của bạn cho hôm nay",
+  },
+  th: {
+    steadyGround: "ค้นหาพื้นที่มั่นคงอีกครั้ง",
+    pressureDown: "ลดแรงกดดันลง",
+    holdingSpace: "เปิดพื้นที่ให้กับวันนี้",
+    safetyFirst: "ความปลอดภัยและความสงบมาก่อน",
+    restProductive: "การพักผ่อนก็คือความก้าวหน้า",
+    reconnecting: "เชื่อมโยงกับตัวเองอีกครั้ง",
+    smallSteps: "วันนี้ก้าวเล็ก ๆ ก็มีค่า",
+    quietingNoise: "ทำให้ความวุ่นวายสงบลง",
+    windingDown: "ปิดท้ายวันอย่างสงบ",
+    heatSettle: "ปล่อยให้ความร้อนแรงคลายลง",
+    caringMatters: "ดูแลสิ่งที่สำคัญจริง ๆ",
+    protectingEnergy: "ปกป้องพลังงานของคุณ",
+    buildOnToday: "มาก้าวต่อไปด้วยกันวันนี้",
+    yourPlanToday: "แผนของคุณสำหรับวันนี้",
+  },
+  pl: {
+    steadyGround: "Odnajdywanie stabilnego gruntu",
+    pressureDown: "Zmniejszanie presji",
+    holdingSpace: "Danie sobie przestrzeni na dziś",
+    safetyFirst: "Najpierw bezpieczeństwo i spokój",
+    restProductive: "Odpoczynek też jest postępem",
+    reconnecting: "Odzyskiwanie kontaktu ze sobą",
+    smallSteps: "Dziś małe kroki też się liczą",
+    quietingNoise: "Wyciszanie hałasu",
+    windingDown: "Spokojne zamykanie dnia",
+    heatSettle: "Pozwolenie, by emocje opadły",
+    caringMatters: "Dbanie o to, co ważne",
+    protectingEnergy: "Ochrona twojej energii",
+    buildOnToday: "Budujmy dalej dzisiaj",
+    yourPlanToday: "Twój plan na dziś",
+  },
+  uk: {
+    steadyGround: "Знайти стійкий ґрунт",
+    pressureDown: "Знизити тиск",
+    holdingSpace: "Дати місце для сьогодні",
+    safetyFirst: "Спершу безпека і спокій",
+    restProductive: "Відпочинок — теж прогрес",
+    reconnecting: "Знову з'єднатися із собою",
+    smallSteps: "Сьогодні важливі навіть малі кроки",
+    quietingNoise: "Заспокоїти шум",
+    windingDown: "Спокійно завершити день",
+    heatSettle: "Дати напрузі вщухнути",
+    caringMatters: "Дбати про важливе",
+    protectingEnergy: "Берегти свою енергію",
+    buildOnToday: "Продовжуймо рухатися сьогодні",
+    yourPlanToday: "Твій план на сьогодні",
+  },
+  ru: {
+    steadyGround: "Найти устойчивую почву",
+    pressureDown: "Снизить давление",
+    holdingSpace: "Дать место для сегодняшнего дня",
+    safetyFirst: "Сначала безопасность и спокойствие",
+    restProductive: "Отдых — тоже движение вперёд",
+    reconnecting: "Снова быть на связи с собой",
+    smallSteps: "Сегодня важны даже маленькие шаги",
+    quietingNoise: "Утихомирить шум",
+    windingDown: "Спокойно завершить день",
+    heatSettle: "Дать напряжению спасть",
+    caringMatters: "Заботиться о важном",
+    protectingEnergy: "Беречь свою энергию",
+    buildOnToday: "Продолжим двигаться сегодня",
+    yourPlanToday: "Твой план на сегодня",
+  },
 };
 
-function fallbackTitle(triggers: string[], mood: number | null): string {
-  for (const t of triggers) if (TITLE_BY_TRIGGER[t]) return TITLE_BY_TRIGGER[t];
-  if (mood !== null && mood >= 7) return "Let's build on today";
-  return "Your plan for today";
+const TRIGGER_TO_PHRASE: Record<string, TitlePhraseKey> = {
+  anxiety: "steadyGround",
+  panic: "steadyGround",
+  stress: "pressureDown",
+  overwhelm: "pressureDown",
+  grief: "holdingSpace",
+  trauma: "safetyFirst",
+  burnout: "restProductive",
+  low_energy: "restProductive",
+  loneliness: "reconnecting",
+  low_mood: "smallSteps",
+  overthinking: "quietingNoise",
+  sleep: "windingDown",
+  anger: "heatSettle",
+  relationship_stress: "caringMatters",
+  work_stress: "protectingEnergy",
+};
+
+function fallbackTitle(triggers: string[], mood: number | null, language?: string | null): string {
+  const phrases = TITLE_PHRASES[language ?? ""] ?? TITLE_PHRASES.en;
+  for (const t of triggers) {
+    const key = TRIGGER_TO_PHRASE[t];
+    if (key) return phrases[key];
+  }
+  if (mood !== null && mood >= 7) return phrases.buildOnToday;
+  return phrases.yourPlanToday;
 }
 
 async function classifySituation(
@@ -358,7 +684,7 @@ async function classifySituation(
 ): Promise<{ severity: number; title: string }> {
   const heuristic = {
     severity: (stress !== null && stress >= 9) || (mood !== null && mood <= 2) ? 3 : triggers.length ? 2 : 1,
-    title: fallbackTitle(triggers, mood),
+    title: fallbackTitle(triggers, mood, language),
   };
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return heuristic;
@@ -778,10 +1104,12 @@ Deno.serve(async (req) => {
       Number.isFinite(rawHour) && rawHour >= 0 && rawHour <= 23 ? Math.floor(rawHour) : null;
 
     const today = new Date().toISOString().slice(0, 10);
+    const requestedLanguage = typeof body?.language === "string" && body.language ? body.language : "en";
 
-    // Return cached plan only when no newer check-in exists. This makes a
-    // newly saved check-in reshape today's plan even if the dashboard event
-    // occurred while the card was unmounted.
+    // Return cached plan only when no newer check-in exists and it was
+    // generated in the language the user is currently viewing the app in —
+    // otherwise a plan generated before a language switch would keep
+    // serving stale-language text indefinitely.
     if (!force && !customText) {
       const { data: existing } = await admin
         .from("focus_recommendations")
@@ -800,7 +1128,8 @@ Deno.serve(async (req) => {
         .limit(1)
         .maybeSingle();
       const checkInTime = Date.parse((newestCheckIn as any)?.created_at ?? 0) || 0;
-      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime) {
+      const languageMatches = (existing ?? []).every((row: any) => (row.language ?? "en") === requestedLanguage);
+      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime && languageMatches) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -1192,6 +1521,7 @@ Deno.serve(async (req) => {
         rows.push({
           user_id: user.id,
           focus_date: today,
+          language: requestedLanguage,
           slot,
           action_id: c.action_id,
           title: c.title,
@@ -1226,6 +1556,7 @@ Deno.serve(async (req) => {
         rows.push({
           user_id: user.id,
           focus_date: today,
+          language: requestedLanguage,
           slot,
           action_id: a.id,
           title: a.title,

@@ -27,7 +27,16 @@
     "escalate": "Eskaluj do administratora",
     "user": "Użytkownik",
     "reason": "Powód",
-    "createdAt": "Zgłoszono"
+    "createdAt": "Zgłoszono",
+    "cardLabel": "Zgłoszenie ryzyka",
+    "active": "Aktywne",
+    "userMeta": "Użytkownik: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Rozwiąż zgłoszenie ryzyka",
+    "resolveDialogDescription": "Dodaj notatki o tym, jak rozwiązano to zgłoszenie.",
+    "notesPlaceholder": "Notatki dotyczące rozwiązania (opcjonalnie)...",
+    "cancel": "Anuluj",
+    "resolving": "Rozwiązywanie...",
+    "markResolved": "Oznacz jako rozwiązane"
   },
   "circles": {
     "title": "Przypisane kręgi",

@@ -146,5 +146,30 @@
     "joinSession": "เข้าร่วมเซสชัน",
     "noLinkYet": "ยังไม่มีลิงก์",
     "leave": "ออก"
+  },
+  "circleCard": {
+    "full": "เต็มแล้ว",
+    "spotsLeft_one": "เหลือ {{count}} ที่นั่ง",
+    "spotsLeft_other": "เหลือ {{count}} ที่นั่ง",
+    "moderatorLed": "นำโดยผู้ดูแล",
+    "member": "สมาชิก",
+    "joinMeeting": "เข้าร่วมการประชุม",
+    "leave": "ออก",
+    "reportDialogTitle": "รายงานปัญหา",
+    "reportDialogDescription": "ช่วยเรารักษาความปลอดภัยของชุมชนด้วยการรายงานข้อกังวลใด ๆ",
+    "issueTypeLabel": "ประเภทปัญหา",
+    "selectIssueTypePlaceholder": "เลือกประเภทปัญหา",
+    "issueHarassment": "การคุกคาม",
+    "issueInappropriateContent": "เนื้อหาที่ไม่เหมาะสม",
+    "issueCrisisBehavior": "พฤติกรรมวิกฤต",
+    "issueRuleViolation": "การละเมิดกฎ",
+    "issueOther": "อื่น ๆ",
+    "additionalNotesLabel": "หมายเหตุเพิ่มเติม (ไม่บังคับ)",
+    "additionalNotesPlaceholder": "ให้ข้อมูลเพิ่มเติม...",
+    "submitReport": "ส่งรายงาน",
+    "onWaitlist": "อยู่ในรายชื่อรอ",
+    "fullTryAnother": "เต็มแล้ว. ลองรอบอื่น",
+    "joinWaitlist": "เข้าร่วมรายชื่อรอ",
+    "join": "เข้าร่วม"
   }
 }

@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useTranslation } from 'react-i18next';
 
 const FEELINGS = [
   'Grief',
@@ -39,6 +40,7 @@ export default function NameIt() {
     title: 'Name it to tame it · Theralink',
     description: 'Name what you are feeling in one word. Naming reduces its grip.',
   });
+  const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
@@ -84,7 +86,7 @@ export default function NameIt() {
       if (error) throw error;
       triggerIntelligenceUpdate();
     } catch {
-      toast.error('Could not save this — it still counts, but we could not record it');
+      toast.error(t('nameIt.toastSaveFailedTitle'));
     }
     void logActionCompletion({
       actionTitle: `Name it to tame it · ${word}`,
@@ -156,7 +158,7 @@ export default function NameIt() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') submitCustom();
                   }}
-                  placeholder="One word"
+                  placeholder={t('nameIt.oneWordPlaceholder')}
                 />
                 <Button type="button" variant="secondary" onClick={submitCustom} disabled={!custom.trim()}>
                   Use

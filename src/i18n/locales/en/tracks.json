@@ -66,6 +66,19 @@
     "adjustedForYou": "Adjusted based on your energy level",
     "capacity": "Current Capacity"
   },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Let's stabilise before moving forward.",
+    "slowMessage": "We're taking it slower. That's okay.",
+    "lowDaysCount": "Low days count. This is enough for today."
+  },
+  "trackDetailView": {
+    "backToTracks": "Back to Tracks",
+    "importantSafetyNoteTitle": "Important Safety Note",
+    "crisisNoteBody": "If you are in crisis or thinking about self-harm, please use the <1>Get Help Now</1> page for immediate support.",
+    "importantNoteTitle": "Important Note",
+    "addictionNoteBody": "This track supports self-help alongside recovery, not as a replacement for professional treatment. Some addictions require medical supervision for safe withdrawal. If you need specialised support, please seek help from a qualified provider or visit the <1>Get Help</1> page.",
+    "timeAnchorSuffix": "{{anchor}} anchor"
+  },
   "names": {
     "managing-anxiety": "Managing Anxiety",
     "overcoming-depression": "Overcoming Depression",

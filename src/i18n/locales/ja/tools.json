@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "戻る",
+    "allExercises": "すべてのエクササイズ",
+    "fromYourTherapist": "セラピストからのおすすめ",
+    "evidenceBasedSubtitle": "セッションの合間に取り組む、科学的根拠に基づいたエクササイズです",
+    "sections": {
+      "thinking": {
+        "label": "思考",
+        "subtitle": "CBTに基づく思考のワーク",
+        "info": "役に立たない考え方や中核的な信念、心配のパターンに気づき、見直すためのCBTベースのツールです。",
+        "tools": {
+          "thought-challenge": {
+            "title": "思考の検証",
+            "description": "ネガティブな思考パターンに気づき、見直します",
+            "time": "3〜5分"
+          },
+          "belief-examination": {
+            "title": "信念の検証",
+            "description": "厳しい自己批判と中核的な信念を見直します",
+            "time": "5分"
+          },
+          "worry-tree": {
+            "title": "ワリー・ツリー",
+            "description": "心配事が対処できるものか、手放すべきものかを見極めます",
+            "time": "3分"
+          },
+          "exposure-ladder": {
+            "title": "エクスポージャー・ラダー",
+            "description": "記録を取りながら、少しずつ段階的に恐れに向き合います",
+            "time": "10分"
+          }
+        }
+      },
+      "emotions": {
+        "label": "感情",
+        "subtitle": "調整と安定化",
+        "info": "強い感情を落ち着かせ、苦痛を和らげ、神経系を鎮めるためのDBTおよび身体感覚に基づくツールです。",
+        "tools": {
+          "breathing": {
+            "title": "呼吸調整",
+            "description": "神経系を落ち着かせるガイド付き呼吸法です",
+            "time": "2〜5分"
+          },
+          "grounding": {
+            "title": "グラウンディング",
+            "description": "5-4-3-2-1感覚グラウンディング法です",
+            "time": "3分"
+          },
+          "tipp": {
+            "title": "TIPPスキル",
+            "description": "DBTの身体的テクニックです。強い感情を素早く和らげます",
+            "time": "5分"
+          },
+          "urge-surfing": {
+            "title": "アージ・サーフィン",
+            "description": "衝動に行動を起こさず、波が過ぎるのを待ちます",
+            "time": "15分"
+          },
+          "safe-place": {
+            "title": "安全な場所のイメージ法",
+            "description": "圧倒されそうな瞬間のために、心の中の安全な場所を作ります",
+            "time": "5分"
+          },
+          "self-soothing": {
+            "title": "セルフ・ソージングキット",
+            "description": "苦痛に対応する、自分だけの5感覚コーピングメニューです",
+            "time": "5分"
+          }
+        }
+      },
+      "patterns": {
+        "label": "パターン",
+        "subtitle": "行動への気づき",
+        "info": "感情的な反応を引き起こす要因を理解するために、トリガー、行動、日々のパターンを記録します。",
+        "tools": {
+          "behaviour-log": {
+            "title": "行動記録",
+            "description": "喜びや達成感をもたらす活動を計画します",
+            "time": "5分"
+          },
+          "rumination-timer": {
+            "title": "反すうタイマー",
+            "description": "考えすぎを決まった時間内に収め、その後気持ちを切り替えます",
+            "time": "10分"
+          },
+          "trigger-tracker": {
+            "title": "トリガー・トラッカー",
+            "description": "トリガー、感情、反応を記録し、時間をかけてパターンに気づきます",
+            "time": "3分"
+          },
+          "energy-audit": {
+            "title": "エネルギー・オーディット",
+            "description": "毎日、何がエネルギーを消耗させ、何が回復させるかを把握します",
+            "time": "5分"
+          },
+          "boundary-builder": {
+            "title": "バウンダリー・ビルダー",
+            "description": "自分の境界線を定義し、練習し、記録します",
+            "time": "8分"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "心理教育",
+        "subtitle": "心と体を理解する",
+        "info": "不安のサイクル、認知のゆがみ、ストレス反応、愛着スタイル、耐性の窓について理解を深める、図解による解説です。",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "不安のサイクル",
+            "description": "トリガー → 回避 → 強化というループを理解します",
+            "time": "3分"
+          },
+          "cognitive-distortions": {
+            "title": "認知のゆがみ",
+            "description": "よくある10種類の思考の罠を例と対処法つきで紹介します",
+            "time": "5分"
+          },
+          "stress-response": {
+            "title": "ストレス反応",
+            "description": "闘争、逃走、凍りつき、迎合反応について解説します",
+            "time": "3分"
+          },
+          "attachment-styles": {
+            "title": "愛着スタイル",
+            "description": "安定型、不安型、回避型、混乱型のパターンです",
+            "time": "4分"
+          },
+          "window-of-tolerance": {
+            "title": "耐性の窓",
+            "description": "過覚醒・低覚醒のゾーンと、安定を保つ方法です",
+            "time": "3分"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "行動変容",
+        "subtitle": "習慣を作り、目標を記録する",
+        "info": "日々の習慣を作り、小さな目標を設定し、意味のある行動変容に向けた進捗を記録するためのツールです。",
+        "tools": {
+          "habit-tracker": {
+            "title": "習慣トラッカー",
+            "description": "週間の達成グリッドで日々の習慣を記録します",
+            "time": "2分"
+          },
+          "micro-goals": {
+            "title": "マイクロタスク目標",
+            "description": "目標を小さなステップに分け、進捗を記録します",
+            "time": "5分"
+          }
+        }
+      },
+      "safety": {
+        "label": "安全プラン",
+        "subtitle": "危機時のサポートと予防",
+        "info": "危機的な瞬間や再発予防のための構造化された安全プランです。理想的にはセラピストと一緒に作成してください。",
+        "tools": {
+          "crisis-plan": {
+            "title": "危機対処プラン",
+            "description": "スタンレー・ブラウン式の安全プランです。構造化された危機支援を提供します",
+            "time": "15分"
+          },
+          "relapse-prevention": {
+            "title": "再発予防プラン",
+            "description": "トリガー、警告サイン、対処法を明らかにします",
+            "time": "10分"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "準備",
+        "subtitle": "セッション間の気づき",
+        "info": "セラピーセッションの準備をし、その週を振り返ります。セラピストはあなたのセッション準備メモを見ることができます。",
+        "tools": {
+          "session-prep": {
+            "title": "セッション準備",
+            "description": "次のセラピーセッションに向けてメモを準備します。セラピストが閲覧できます",
+            "time": "5分"
+          },
+          "weekly-reflection": {
+            "title": "週間振り返り",
+            "description": "意図を持って一週間を締めくくるための3つの問いです",
+            "time": "5分"
+          },
+          "worry-time": {
+            "title": "心配タイム・スケジューラー",
+            "description": "心配事を決まった時間内に収め、生活を支配させないようにします",
+            "time": "5分"
+          },
+          "change-readiness": {
+            "title": "変化への準備度",
+            "description": "自分の変化の段階と、前に進むために必要なものを見極めます",
+            "time": "10分"
+          },
+          "communication-templates": {
+            "title": "コミュニケーション・スクリプト",
+            "description": "難しい会話のための、すぐに使える台本です",
+            "time": "5分"
+          },
+          "social-confidence": {
+            "title": "社交自信トラッカー",
+            "description": "小さな社交的チャレンジを設定し、記録します",
+            "time": "5分"
+          }
+        }
+      },
+      "quick": {
+        "label": "クイックサポート",
+        "subtitle": "5分以内",
+        "info": "すぐに助けが必要な瞬間のための、素早くアクセスできるツールです。呼吸リセット、集中タイマー、燃え尽き度チェックなど。",
+        "tools": {
+          "reset": {
+            "title": "2分間リセット",
+            "description": "呼吸とグラウンディングを組み合わせた、素早い落ち着きの実践です",
+            "time": "2分"
+          },
+          "focus-block": {
+            "title": "フォーカス・ブロック",
+            "description": "気が散った記録も取れる、ポモドーロ式の集中作業です",
+            "time": "ポモドーロ"
+          },
+          "burnout-check": {
+            "title": "燃え尽き度診断",
+            "description": "3つの臨床的な側面から燃え尽き度を測定します",
+            "time": "5分"
+          }
+        }
+      },
+      "assessments": {
+        "label": "臨床アセスメント",
+        "subtitle": "検証済みのメンタルヘルス・スクリーニング",
+        "info": "標準化され、臨床的に検証されたアセスメント（PHQ-9、GAD-7、CORE-10など）で、メンタルヘルスの経過を時間をかけて測定します。",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9。うつ病",
+            "description": "9項目からなる、うつ症状の重症度を測るゴールドスタンダードのスクリーニングです",
+            "time": "2〜3分"
+          },
+          "gad7": {
+            "title": "GAD-7。不安",
+            "description": "検証済みの7項目からなる不安の重症度測定です",
+            "time": "2分"
+          },
+          "who5": {
+            "title": "WHO-5。ウェルビーイング",
+            "description": "ポジティブなウェルビーイング指数です。スコアが高いほど良好を示します",
+            "time": "2分"
+          },
+          "dass21": {
+            "title": "DASS-21。うつ・不安・ストレス",
+            "description": "3つのサブスケールを含む総合的なアセスメントです",
+            "time": "5分"
+          },
+          "core10": {
+            "title": "CORE-10。心理的苦痛",
+            "description": "英国のセラピーで広く使われる、BACP準拠の苦痛測定です",
+            "time": "3分"
+          },
+          "ors": {
+            "title": "ORS。アウトカム評価尺度",
+            "description": "セッション開始時に行う、素早い4項目のアウトカム測定です",
+            "time": "1分"
+          },
+          "srs": {
+            "title": "SRS。セッション評価尺度",
+            "description": "セッション終了時に行う、素早い4項目の治療同盟測定です",
+            "time": "1分"
+          },
+          "assessment-history": {
+            "title": "アセスメント履歴を見る",
+            "description": "過去のスコアを確認し、時間をかけて進捗を記録します",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
@@ -43,7 +308,10 @@
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "項目の追加に失敗しました",
+    "toastRecordFailedTitle": "試行の記録に失敗しました",
+    "toastDeleteFailedTitle": "削除に失敗しました"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -59,7 +327,8 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "toastSaveFailedTitle": "保存に失敗しました"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -77,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "キャンセル",
+    "parkWorryBtn": "心配事を保留にする",
+    "pendingCount": "保留中（{{count}}）",
+    "addedOn": "{{date}}に追加",
+    "processedCount": "処理済み（{{count}}）"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -101,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "行動活性化",
+    "cardDescription": "意味のある活動を計画し、それが気分にどう影響するかを記録しましょう。",
+    "suggestedActivitiesList": [
+      "少し散歩する",
+      "友人に電話する",
+      "料理をする",
+      "10分間読書する",
+      "音楽を聴く",
+      "ストレッチ・ヨガをする",
+      "一か所を片付ける",
+      "シャワーを浴びる",
+      "外で座る",
+      "日記を書く"
+    ],
+    "quickPicksLabel": "クイック選択：",
+    "addBtn": "追加",
+    "planActivityBtn": "活動を計画する",
+    "plannedActivitiesHeading": "計画した活動",
+    "addedOn": "{{date}}に追加",
+    "doneBtn": "完了",
+    "completedCount": "完了（{{count}}）",
+    "pleasureScore": "楽しさ：{{score}}/10",
+    "masteryScore": "達成感：{{score}}/10",
+    "rateActivityHeading": "評価する：{{activity}}",
+    "howDidItGo": "どうでしたか？",
+    "pleasureHint": "どのくらい楽しめましたか？",
+    "masteryHint": "どのくらい達成感を感じましたか？"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -114,7 +415,9 @@
     "reset": "Reset",
     "focusTime": "Focus Time",
     "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "distractions": "Distractions",
+    "toastSavedTitle": "フォーカスブロックを保存しました",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -138,15 +441,53 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "何を考えていますか？",
+    "identifySubheading": "心を占めている心配事を書き出してください",
+    "continueBtn": "続ける",
+    "actionableHeading": "それについて何かできますか？",
+    "actionableSubheading": "あなたのコントロール下にある行動はありますか？",
+    "yesICanAct": "はい、行動できます",
+    "planConcreteSteps": "具体的な手順を計画する",
+    "noICant": "いいえ、できません",
+    "practiceLettingGo": "手放す練習をする",
+    "back": "戻る",
+    "actionPlanHeading": "何ができますか？",
+    "actionPlanSubheading": "取れる具体的な行動と、いつまでに行うかを書いてください",
+    "actionPlanPlaceholder": "1. 私は...\n2. いつまでに：\n3. 最初の小さな一歩：",
+    "complete": "完了",
+    "letGoHeading": "手放す戦略を選ぶ",
+    "letGoSubheading": "これをコントロールできないなら、どのように手放しますか？",
+    "wellDone": "よくできました！",
+    "workThroughAnother": "他の心配事に取り組む",
+    "toastSavedTitle": "セッションを保存しました",
+    "toastSavedDescription": "あなたのワリーツリーの振り返りが保存されました。",
+    "letGoStrategies": {
+      "accept": {
+        "label": "不確実性を受け入れる",
+        "description": "自分のコントロールを超えていることがあると認める"
+      },
+      "distract": {
+        "label": "健全な気晴らし",
+        "description": "興味を引く何かに注意を向け直す"
+      },
+      "ground": {
+        "label": "今に戻る",
+        "description": "グラウンディングを使って今この瞬間に戻る"
+      },
+      "schedule": {
+        "label": "心配する時間を決める",
+        "description": "この心配事に戻る特定の時間を設定する"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "不安はループを通じて自分自身を維持し続けます。このサイクルを理解することが、それを断ち切る第一歩です。",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "何かが起こる。出来事、考え、または記憶"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -154,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "動悸、発汗、胸の締め付け、浅い呼吸"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "一時的に安心するために、その状況を避ける"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -166,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ このサイクルは時間とともに繰り返され、強くなっていきます",
+    "keyTakeawayLabel": "重要なポイント",
+    "keyTakeawayText": "回避は短期的には安心をもたらしますが、長期的には悪影響を及ぼします。サイクルを断ち切るとは、恐れを避けるのではなく、少しずつ向き合っていくことです。これがエクスポージャー療法の基本です。",
+    "tryThoughtChallengerBtn": "思考チャレンジャーを試す →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -246,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "自分の限界を定義し、それを伝えるためのスクリプトを準備しましょう。",
+    "myBoundaryLabel": "自分の境界線",
+    "responseScriptLabel": "返答スクリプト",
+    "saveBoundaryBtn": "境界線を保存",
+    "examplesLabel": "例：",
+    "defineNewBoundaryBtn": "新しい境界線を定義する",
+    "yourBoundariesHeading": "あなたの境界線",
+    "usedCount": "{{count}}回使用",
+    "usedBtn": "使用済み",
+    "emptyTitle": "まだ境界線が定義されていません。",
+    "emptySubtitle": "設定したい制限を1つ見つけることから始めましょう。",
+    "areas": {
+      "work": "仕事",
+      "family": "家族",
+      "friends": "友人",
+      "partner": "パートナー",
+      "selfCare": "セルフケア",
+      "time": "時間",
+      "money": "お金",
+      "emotional": "感情",
+      "physical": "身体",
+      "digital": "デジタル"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -275,7 +643,9 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "toastCopiedTitle": "コピーしました！",
+    "toastCopiedDescription": "スクリプトをクリップボードにコピーしました。"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -292,7 +662,38 @@
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
     "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "introText": "スタンリー・ブラウンモデルに基づく構造化された安全計画です。セラピストと一緒に、または一人で完成させてください。",
+    "supportContactsTitle": "5. 助けを求めて連絡できる人",
+    "supportContactsSubtitle": "サポートが必要なときに頼れる人たち",
+    "professionalsTitle": "6. 専門家と危機ホットライン",
+    "professionalsSubtitle": "セラピスト、医師、危機ホットライン（Samaritans: 116 123）",
+    "environmentSafetyTitle": "7. 環境を安全にする",
+    "reasonsForLivingTitle": "8. 生きる理由",
+    "saveSafetyPlanBtn": "安全計画を保存",
+    "toastSavedTitle": "安全計画を保存しました",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 警告サイン",
+        "subtitle": "どんな考え、感情、状況が危機の発生を示していますか？",
+        "placeholder": "例：眠れない、友人から離れる…"
+      },
+      "internalCoping": {
+        "title": "2. 内的対処戦略",
+        "subtitle": "問題から気をそらすために一人でできること",
+        "placeholder": "例：散歩する、音楽を聴く、シャワーを浴びる…"
+      },
+      "distractionPeople": {
+        "title": "3. 気を紛らわせてくれる人",
+        "subtitle": "気晴らしになる人や社交の場",
+        "placeholder": "例：姉に電話する、カフェに行く…"
+      },
+      "distractionPlaces": {
+        "title": "4. 安全な場所",
+        "subtitle": "より安全に感じられる場所",
+        "placeholder": "例：図書館、友人の家…"
+      }
+    }
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -319,7 +720,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "内なる批評家はこう言う：",
+    "compassionateTranslationLabel": "思いやりのある言い換え：",
+    "tryThis": "これを試してみて：",
+    "nextTip": "次のヒント",
+    "saveToLibrary": "ライブラリに保存",
+    "needInspiration": "インスピレーションが必要？例を試してみて：",
+    "yourKinderVocabulary": "あなたの優しい言葉集",
+    "noTranslationsSaved": "まだ保存された言い換えはありません",
+    "startTranslating": "言い換えを始める",
+    "toastSavedTitle": "言い換えを保存しました",
+    "toastSavedDescription": "あなたの優しい言葉集に追加されました。",
+    "toastDeletedTitle": "削除しました",
+    "toastDeletedDescription": "言い換えを削除しました。"
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -333,7 +747,22 @@
     "questionsForTherapist": "Questions for Therapist",
     "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
     "save": "Save",
-    "saved": "Session prep saved!"
+    "saved": "Session prep saved!",
+    "digestHeading": "セッション前ダイジェスト",
+    "digestSubheading": "セラピーセッションの準備をしましょう。セラピストはこのメモを見ることができます",
+    "lastSaved": "最終保存 {{time}}",
+    "weekEventsLabel": "今週何がありましたか？",
+    "howFeltLabel": "全体的にどう感じましたか？",
+    "bringToSessionLabel": "セッションで話したいことは？",
+    "questionsForTherapistLabel": "セラピストへの質問",
+    "savingBtn": "保存中…",
+    "saveNotesBtn": "準備メモを保存",
+    "hidePreviousNotes": "過去のメモを非表示（{{count}}件保存済み）",
+    "showPreviousNotes": "過去のメモを表示（{{count}}件保存済み）",
+    "nothingSavedYet": "まだ何も保存されていません。",
+    "fillInPrompt": "次のセッションの前に、気になっていることを書いてください。",
+    "toastSavedTitle": "セッション準備を保存しました",
+    "toastSavedDescription": "次のセッションに向けてメモの準備ができました。"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -344,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "つらい感情を引き起こす状況を記録しましょう。時間の経過とともにパターンを把握するのに役立ちます",
+    "logTriggerBtn": "トリガーを記録する",
+    "situationLabel": "何がありましたか？（状況）",
+    "situationPlaceholder": "例：上司にチームの前で厳しいフィードバックをされた",
+    "feelingLabel": "どのように感じましたか？",
+    "emotionOptions": [
+      "不安",
+      "怒り",
+      "悲しみ",
+      "圧倒された",
+      "苛立ち",
+      "恐怖",
+      "孤独",
+      "恥",
+      "イライラ",
+      "無感覚"
+    ],
+    "intensityLow": "低い",
+    "intensityModerate": "中程度",
+    "intensityVeryHigh": "非常に高い",
+    "responseLabel": "どのように対応しましたか？（任意）",
+    "responsePlaceholder": "例：黙り込んで目を合わせず、その後一晩中そのことを心配していた",
+    "savingBtn": "保存しています…",
+    "saveEntryBtn": "記録を保存",
+    "recentTriggersHeading": "最近のトリガー",
+    "entryIntensity": "{{emotion}}・強度{{intensity}}/10",
+    "emptyTitle": "まだトリガーが記録されていません。",
+    "emptySubtitle": "パターンを記録することは、あなたとセラピストの助けになります。"
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -356,7 +813,18 @@
     "learningLabel": "Key Learning",
     "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
-    "saved": "Reflection saved!"
+    "saved": "Reflection saved!",
+    "subheading": "意図を持って一週間を締めくくる3つの質問",
+    "lastReflection": "最終振り返り {{time}}",
+    "wentWellLabel": "✅ 今週うまくいったことは？",
+    "challengedLabel": "🌊 何があなたに挑戦を与えましたか？",
+    "doOverLabel": "🔄 違うやり方をするとしたら一つ",
+    "savingBtn": "保存中…",
+    "saveReflectionBtn": "振り返りを保存",
+    "noReflectionsYet": "まだ振り返りがありません。",
+    "habitHint": "5分の週習慣が早く積み重なります。",
+    "toastSavedTitle": "振り返りを保存しました",
+    "toastSavedDescription": "今週を振り返る良い取り組みでした。"
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -367,7 +835,10 @@
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "チャレンジを追加しました",
+    "toastAddFailedTitle": "チャレンジを保存できませんでした",
+    "toastRemovedTitle": "チャレンジを削除しました"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -396,7 +867,9 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "toastSavedTitle": "ワークシートを保存しました",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "common": {
     "cancel": "Cancel",
@@ -825,6 +1298,36 @@
       "sprintCompleteDesc": "やり遂げましたね！マイ進捗ページで成果を確認してください。",
       "dayCompleteTitle": "{{day}}日目完了！",
       "dayCompleteDesc": "{{day}}日目は明日お戻りください。"
+    },
+    "days": {
+      "1": {
+        "title": "実際に何があなたのストレスになっていますか？",
+        "subtitle": "上位3つのストレス要因を挙げ、その強さにタグをつけましょう"
+      },
+      "2": {
+        "title": "プレッシャー下での呼吸コントロール",
+        "subtitle": "タイマー付きガイド4-7-8呼吸法"
+      },
+      "3": {
+        "title": "考えを捉える",
+        "subtitle": "自動的に浮かぶネガティブな考えを特定する"
+      },
+      "4": {
+        "title": "考え方を変える",
+        "subtitle": "バランスの取れた代替の考えを組み立てる"
+      },
+      "5": {
+        "title": "トリガーへの気づき",
+        "subtitle": "トリガーと身体感覚を結びつける"
+      },
+      "6": {
+        "title": "セルフトークの書き換え",
+        "subtitle": "内なる批判者を思いやりに置き換える"
+      },
+      "7": {
+        "title": "進捗の振り返り",
+        "subtitle": "一週間を振り返り、お祝いしましょう"
+      }
     }
   },
   "toolkitPage": {
@@ -852,5 +1355,13 @@
     "skillsIntro": "何度も繰り返し練習するものです。一度きりではなく、繰り返しが必要で、戻ってくるたびに少しずつ楽になります。",
     "mainAriaLabel": "ツールキット",
     "skillMeta": "{{duration}}分 · また練習する"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "記録しました",
+    "toastLogFailedTitle": "これを記録できませんでした — リセットはカウントされますが、保存できませんでした"
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "これを保存できませんでした — カウントはされますが、記録できませんでした",
+    "oneWordPlaceholder": "一言で"
   }
 }

@@ -94,5 +94,11 @@
     },
     "noMatch": "Chưa có kỹ năng nào phù hợp.",
     "clearSearch": "Xóa tìm kiếm"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Đã ghi nhận buổi luyện tập!",
+    "practiceLoggedDescription": "Hãy tiếp tục phát huy nhé.",
+    "logErrorTitle": "Lỗi",
+    "logErrorDescription": "Không thể ghi nhận buổi luyện tập. Vui lòng thử lại."
   }
 }

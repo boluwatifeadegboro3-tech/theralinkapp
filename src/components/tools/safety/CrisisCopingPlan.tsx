@@ -31,15 +31,17 @@ const EMPTY_PLAN: CrisisPlan = {
   reasonsForLiving: '',
 };
 
-const SECTIONS = [
-  { key: 'warningSignals' as const, title: '1. Warning signs', subtitle: 'What thoughts, feelings, or situations tell you a crisis may be developing?', placeholder: 'e.g., Difficulty sleeping, withdrawing from friends...' },
-  { key: 'internalCopingStrategies' as const, title: '2. Internal coping strategies', subtitle: 'Things you can do on your own to take your mind off problems', placeholder: 'e.g., Go for a walk, listen to music, take a shower...' },
-  { key: 'distractionPeople' as const, title: '3. People who can distract', subtitle: 'People and social settings that provide distraction', placeholder: 'e.g., Call my sister, visit a coffee shop...' },
-  { key: 'distractionPlaces' as const, title: '4. Safe places', subtitle: 'Places you can go to feel safer', placeholder: 'e.g., The library, a friend\'s house...' },
-];
+const SECTION_KEYS = ['warningSignals', 'internalCoping', 'distractionPeople', 'distractionPlaces'] as const;
+const SECTION_FIELD_KEYS = ['warningSignals', 'internalCopingStrategies', 'distractionPeople', 'distractionPlaces'] as const;
 
 export function CrisisCopingPlan() {
   const { t } = useTranslation('tools');
+  const SECTIONS = SECTION_KEYS.map((sectionKey, i) => ({
+    key: SECTION_FIELD_KEYS[i],
+    title: t(`crisisCopingPlan.sections.${sectionKey}.title`),
+    subtitle: t(`crisisCopingPlan.sections.${sectionKey}.subtitle`),
+    placeholder: t(`crisisCopingPlan.sections.${sectionKey}.placeholder`),
+  }));
   const { user } = useAuth();
   const { toast } = useToast();
   const [plan, setPlan] = useState<CrisisPlan>(EMPTY_PLAN);
@@ -79,7 +81,7 @@ export function CrisisCopingPlan() {
       tool_type: 'crisis_coping_plan',
       entry_data: plan as any,
     }]);
-    toast({ title: 'Safety plan saved', description: 'Your crisis coping plan has been updated.' });
+    toast({ title: t('crisisCopingPlan.toastSavedTitle'), description: t('crisisCopingPlan.savedDesc') });
   }
 
   function addItem(key: keyof CrisisPlan) {
@@ -112,10 +114,10 @@ export function CrisisCopingPlan() {
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
             <Shield className="h-4 w-4 text-primary" />
-            Crisis Coping Plan
+            {t('crisisCopingPlan.title')}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            A structured safety plan based on the Stanley-Brown model. Complete this with your therapist or on your own.
+            {t('crisisCopingPlan.introText')}
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -149,8 +151,8 @@ export function CrisisCopingPlan() {
 
           {/* Support contacts */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">5. People I can contact for help</p>
-            <p className="text-xs text-muted-foreground">People you can reach out to when you need support</p>
+            <p className="text-sm font-semibold text-foreground">{t('crisisCopingPlan.supportContactsTitle')}</p>
+            <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.supportContactsSubtitle')}</p>
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                 <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
@@ -166,8 +168,8 @@ export function CrisisCopingPlan() {
 
           {/* Professionals */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">6. Professionals & crisis lines</p>
-            <p className="text-xs text-muted-foreground">Therapists, GPs, crisis lines (Samaritans: 116 123)</p>
+            <p className="text-sm font-semibold text-foreground">{t('crisisCopingPlan.professionalsTitle')}</p>
+            <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.professionalsSubtitle')}</p>
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                 <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
@@ -183,7 +185,7 @@ export function CrisisCopingPlan() {
 
           {/* Environment safety */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">7. Making the environment safe</p>
+            <p className="text-sm font-semibold text-foreground">{t('crisisCopingPlan.environmentSafetyTitle')}</p>
             <Textarea
               placeholder={t('crisisCopingPlan.safeEnvironmentPlaceholder')}
               value={plan.environmentSafety}
@@ -194,7 +196,7 @@ export function CrisisCopingPlan() {
 
           {/* Reasons for living */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">8. My reasons for living</p>
+            <p className="text-sm font-semibold text-foreground">{t('crisisCopingPlan.reasonsForLivingTitle')}</p>
             <Textarea
               placeholder={t('crisisCopingPlan.reasonsPlaceholder')}
               value={plan.reasonsForLiving}
@@ -205,7 +207,7 @@ export function CrisisCopingPlan() {
 
           <Button onClick={savePlan} className="w-full">
             <Save className="h-4 w-4 mr-2" />
-            Save safety plan
+            {t('crisisCopingPlan.saveSafetyPlanBtn')}
           </Button>
         </CardContent>
       </Card>

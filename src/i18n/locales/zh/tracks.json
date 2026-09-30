@@ -402,5 +402,18 @@
         "个性化节奏安排"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "让我们先稳定下来，再继续前进。",
+    "slowMessage": "我们正在放慢节奏，这没关系。",
+    "lowDaysCount": "状态不佳的日子也算数，今天做到这样就足够了。"
+  },
+  "trackDetailView": {
+    "backToTracks": "返回课程列表",
+    "importantSafetyNoteTitle": "重要安全提示",
+    "crisisNoteBody": "如果您正处于危机中或有自我伤害的想法，请前往<1>立即获取帮助</1>页面获取即时支持。",
+    "importantNoteTitle": "重要提示",
+    "addictionNoteBody": "本课程用于配合康复过程中的自助支持，并非专业治疗的替代方案。某些成瘾问题需要医疗监督以确保安全戒断。如果您需要专业支持，请寻求合格从业者的帮助，或访问<1>获取帮助</1>页面。",
+    "timeAnchorSuffix": "{{anchor}}锚点"
   }
 }

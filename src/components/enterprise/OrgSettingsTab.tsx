@@ -10,7 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 
 interface Organization {
   id: string;
@@ -58,8 +58,8 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
     // Validate file type
     if (!file.type.startsWith('image/')) {
       toast({
-        title: 'Invalid file type',
-        description: 'Please upload an image file',
+        title: t('orgSettingsTab.toastInvalidFileTypeTitle'),
+        description: t('orgSettingsTab.toastInvalidFileTypeDescription'),
         variant: 'destructive',
       });
       return;
@@ -68,8 +68,8 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
     // Validate file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
       toast({
-        title: 'File too large',
-        description: 'Please upload an image smaller than 2MB',
+        title: t('orgSettingsTab.toastFileTooLargeTitle'),
+        description: t('orgSettingsTab.toastFileTooLargeDescription'),
         variant: 'destructive',
       });
       return;
@@ -108,15 +108,15 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       if (updateError) throw updateError;
 
       toast({
-        title: 'Logo uploaded',
-        description: 'Your organization logo has been updated',
+        title: t('orgSettingsTab.toastLogoUploadedTitle'),
+        description: t('orgSettingsTab.toastLogoUploadedDescription'),
       });
       onUpdate();
     } catch (error) {
       console.error('Error uploading logo:', error);
       toast({
-        title: 'Upload failed',
-        description: 'Failed to upload logo. Please try again.',
+        title: t('orgSettingsTab.toastUploadFailedTitle'),
+        description: t('orgSettingsTab.toastUploadFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -140,10 +140,10 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
-      toast({ title: 'Organization deleted', description: 'Your organization has been permanently deleted.' });
+      toast({ title: t('orgSettingsTab.toastOrgDeletedTitle'), description: t('orgSettingsTab.toastOrgDeletedDescription') });
       navigate('/dashboard');
     } catch (error: any) {
-      toast({ title: 'Delete failed', description: error.message || 'Failed to delete organization.', variant: 'destructive' });
+      toast({ title: t('orgSettingsTab.toastDeleteFailedTitle'), description: error.message || t('orgSettingsTab.toastDeleteFailedDescription'), variant: 'destructive' });
     } finally {
       setDeleting(false);
       setDeleteDialogOpen(false);
@@ -171,15 +171,15 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       if (error) throw error;
 
       toast({
-        title: 'Settings saved',
-        description: 'Your organization settings have been updated',
+        title: t('orgSettingsTab.toastSettingsSavedTitle'),
+        description: t('orgSettingsTab.toastSettingsSavedDescription'),
       });
       onUpdate();
     } catch (error) {
       console.error('Error saving settings:', error);
       toast({
-        title: 'Save failed',
-        description: 'Failed to save settings. Please try again.',
+        title: t('orgSettingsTab.toastSaveFailedTitle'),
+        description: t('orgSettingsTab.toastSaveFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -192,7 +192,7 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       <Card>
         <CardContent className="p-6">
           <p className="text-muted-foreground text-center">
-            Only organization administrators can manage settings.
+            {t('orgSettingsTab.adminOnly')}
           </p>
         </CardContent>
       </Card>
@@ -204,9 +204,9 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       {/* Organization Profile */}
       <Card>
         <CardHeader>
-          <CardTitle>Organization Profile</CardTitle>
+          <CardTitle>{t('orgSettingsTab.profileCardTitle')}</CardTitle>
           <CardDescription>
-            Manage your organization's public information
+            {t('orgSettingsTab.profileCardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -241,7 +241,7 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
                   <Button variant="outline" size="sm" asChild disabled={uploading}>
                     <span>
                       <Upload className="w-4 h-4 mr-2" />
-                      Upload Logo
+                      {t('orgSettingsTab.uploadLogoBtn')}
                     </span>
                   </Button>
                 </div>
@@ -255,36 +255,36 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
                 disabled={uploading}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                PNG, JPG up to 2MB
+                {t('orgSettingsTab.logoSizeHint')}
               </p>
             </div>
           </div>
 
           {/* Organization Name */}
           <div className="space-y-2">
-            <Label htmlFor="org-name">Organization Name</Label>
+            <Label htmlFor="org-name">{t('orgSettingsTab.orgNameLabel')}</Label>
             <Input
               id="org-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Enter organization name"
+              placeholder={t('orgSettingsTab.orgNamePlaceholder')}
             />
           </div>
 
           {/* Organization Type */}
           <div className="space-y-2">
-            <Label htmlFor="org-type">Organization Type</Label>
+            <Label htmlFor="org-type">{t('orgSettingsTab.orgTypeLabel')}</Label>
             <Select value={type} onValueChange={setType}>
               <SelectTrigger>
-                <SelectValue placeholder="Select type" />
+                <SelectValue placeholder={t('orgSettingsTab.selectTypePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="company">Company</SelectItem>
-                <SelectItem value="nhs">NHS Trust</SelectItem>
-                <SelectItem value="university">University</SelectItem>
-                <SelectItem value="government">Government</SelectItem>
-                <SelectItem value="nonprofit">Non-Profit</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
+                <SelectItem value="company">{t('orgSettingsTab.typeCompany')}</SelectItem>
+                <SelectItem value="nhs">{t('orgSettingsTab.typeNhs')}</SelectItem>
+                <SelectItem value="university">{t('orgSettingsTab.typeUniversity')}</SelectItem>
+                <SelectItem value="government">{t('orgSettingsTab.typeGovernment')}</SelectItem>
+                <SelectItem value="nonprofit">{t('orgSettingsTab.typeNonprofit')}</SelectItem>
+                <SelectItem value="other">{t('orgSettingsTab.typeOther')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -294,17 +294,17 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       {/* Privacy Settings */}
       <Card>
         <CardHeader>
-          <CardTitle>Privacy Settings</CardTitle>
+          <CardTitle>{t('orgSettingsTab.privacyCardTitle')}</CardTitle>
           <CardDescription>
-            Control how member data is collected and displayed
+            {t('orgSettingsTab.privacyCardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label>Allow Analytics Opt-Out</Label>
+              <Label>{t('orgSettingsTab.allowOptOutLabel')}</Label>
               <p className="text-sm text-muted-foreground">
-                Members can choose not to have their data included in analytics
+                {t('orgSettingsTab.allowOptOutDescription')}
               </p>
             </div>
             <Switch
@@ -315,9 +315,9 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
 
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label>Show Engagement Metrics</Label>
+              <Label>{t('orgSettingsTab.showEngagementLabel')}</Label>
               <p className="text-sm text-muted-foreground">
-                Display anonymized individual engagement scores in analytics
+                {t('orgSettingsTab.showEngagementDescription')}
               </p>
             </div>
             <Switch
@@ -327,19 +327,19 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
           </div>
 
           <div className="space-y-2">
-            <Label>Check-in Frequency Expectation</Label>
+            <Label>{t('orgSettingsTab.checkinFrequencyLabel')}</Label>
             <Select value={checkinFrequency} onValueChange={setCheckinFrequency}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="optional">Optional (No requirement)</SelectItem>
-                <SelectItem value="weekly">Weekly check ins encouraged</SelectItem>
-                <SelectItem value="daily">Daily check ins encouraged</SelectItem>
+                <SelectItem value="optional">{t('orgSettingsTab.frequencyOptional')}</SelectItem>
+                <SelectItem value="weekly">{t('orgSettingsTab.frequencyWeekly')}</SelectItem>
+                <SelectItem value="daily">{t('orgSettingsTab.frequencyDaily')}</SelectItem>
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              This is shown to members as a suggestion, not enforced
+              {t('orgSettingsTab.frequencyHint')}
             </p>
           </div>
         </CardContent>
@@ -348,13 +348,13 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       {/* Danger Zone */}
       <Card className="border-destructive/50">
         <CardHeader>
-          <CardTitle className="text-destructive">Danger Zone</CardTitle>
-          <CardDescription>Permanently delete this organization and all its data.</CardDescription>
+          <CardTitle className="text-destructive">{t('orgSettingsTab.dangerZoneTitle')}</CardTitle>
+          <CardDescription>{t('orgSettingsTab.dangerZoneDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="destructive" onClick={() => setDeleteDialogOpen(true)}>
             <Trash2 className="w-4 h-4 mr-2" />
-            Delete Organization
+            {t('orgSettingsTab.deleteOrgBtn')}
           </Button>
         </CardContent>
       </Card>
@@ -362,11 +362,11 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Organization</AlertDialogTitle>
+            <AlertDialogTitle>{t('orgSettingsTab.deleteDialogTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete <strong>{organization.name}</strong>, remove all members, and revoke all licenses. This cannot be undone.
+              <Trans i18nKey="orgSettingsTab.deleteDialogDescription" t={t} values={{ name: organization.name }} components={{ 1: <strong /> }} />
               <br /><br />
-              Type <strong>{organization.name}</strong> to confirm:
+              <Trans i18nKey="orgSettingsTab.deleteDialogConfirmPrompt" t={t} values={{ name: organization.name }} components={{ 1: <strong /> }} />
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Input
@@ -376,13 +376,13 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
             className="mt-2"
           />
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={() => setDeleteConfirmName('')}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={() => setDeleteConfirmName('')}>{t('orgSettingsTab.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteOrg}
               disabled={deleteConfirmName !== organization.name || deleting}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Deleting...</> : 'Delete Organization'}
+              {deleting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{t('orgSettingsTab.deleting')}</> : t('orgSettingsTab.deleteOrgBtn')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

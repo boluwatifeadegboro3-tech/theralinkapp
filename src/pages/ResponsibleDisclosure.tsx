@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,9 +9,11 @@ import { useEffect } from 'react';
 const LAST_REVIEWED = 'September 1, 2026';
 
 export default function ResponsibleDisclosure() {
+  const { t } = useTranslation('legal');
+
   usePageMeta({
-    title: 'Responsible Disclosure',
-    description: 'How to report a security vulnerability in Theralink, what to expect, and our safe-harbour testing rules.',
+    title: t('responsibleDisclosure.pageTitle'),
+    description: t('responsibleDisclosure.pageDescription'),
     noIndex: true,
   });
 
@@ -25,7 +28,7 @@ export default function ResponsibleDisclosure() {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/trust">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Trust &amp; Security
+              {t('responsibleDisclosure.backToTrust')}
             </Link>
           </Button>
         </div>
@@ -35,54 +38,49 @@ export default function ResponsibleDisclosure() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <ShieldCheck className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Responsible Disclosure</h1>
+                <h1 className="text-3xl font-bold text-foreground">{t('responsibleDisclosure.title')}</h1>
               </div>
-              <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
+              <p className="text-sm text-muted-foreground">{t('responsibleDisclosure.lastReviewed', { date: LAST_REVIEWED })}</p>
             </div>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">How to report</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('responsibleDisclosure.section1.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Email{' '}
-                <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
-                  info@theralinkapp.me
-                </a>{' '}
-                with the details of any security vulnerability you find. Include the affected URL or
-                endpoint, the steps to reproduce, and the impact you believe it has. Screenshots or a
-                short recording help.
+                <Trans
+                  t={t}
+                  i18nKey="responsibleDisclosure.section1.body"
+                  components={{ 1: <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me" /> }}
+                />
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">What to expect</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('responsibleDisclosure.section2.title')}</h2>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>We acknowledge every report within 72 hours.</li>
-                <li>We investigate in good faith and keep you updated while we work on a fix.</li>
-                <li>We will credit you publicly if you would like us to, once the issue is resolved.</li>
+                <li>{t('responsibleDisclosure.section2.bullet1')}</li>
+                <li>{t('responsibleDisclosure.section2.bullet2')}</li>
+                <li>{t('responsibleDisclosure.section2.bullet3')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">Testing rules</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('responsibleDisclosure.section3.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Theralink holds sensitive mental-health data, so please do not run tests that could
-                degrade the service for real users. That means no automated scanning of
-                authenticated endpoints, no denial-of-service testing, no social engineering of
-                staff or therapists, and no access to, modification of, or retention of another
-                person's data. Use your own test account wherever possible.
+                {t('responsibleDisclosure.section3.body')}
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">Machine-readable policy</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('responsibleDisclosure.section4.title')}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                The same contact details are published in our machine-readable security file at{' '}
-                <span className="font-mono text-foreground">/.well-known/security.txt</span>
-                . Our full incident handling process is in the{' '}
-                <Link to="/security/incident-response" className="text-primary hover:underline">
-                  Incident Response Policy
-                </Link>
-                .
+                <Trans
+                  t={t}
+                  i18nKey="responsibleDisclosure.section4.body"
+                  components={{
+                    1: <span className="font-mono text-foreground" />,
+                    2: <Link to="/security/incident-response" className="text-primary hover:underline" />,
+                  }}
+                />
               </p>
             </section>
           </CardContent>

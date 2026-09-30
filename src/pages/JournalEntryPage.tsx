@@ -14,7 +14,7 @@ import { visibleTags } from '@/lib/checkin/tagLabels';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
+import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import type { NextStepsPlan } from '@/lib/checkin/nextSteps';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -81,7 +81,7 @@ export default function JournalEntryPage() {
   const date = entry ? new Date(entry.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const time = entry ? new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase() : '';
   const body = cleanAiText(entry?.reflection_text || entry?.free_text || '');
-  const tags = visibleTags(entry?.feeling_tags);
+  const tags = visibleTags(t, entry?.feeling_tags);
   const turns = useMemo(() => {
     if (entry?.additional_notes?.turns?.length) return entry.additional_notes.turns.filter((turn) => turn.question && turn.answer);
     if (entry?.opening_question && entry?.opening_answer) return [{ question: entry.opening_question, answer: entry.opening_answer }];
@@ -125,7 +125,7 @@ export default function JournalEntryPage() {
         {loading ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.opening')}</p> : !entry ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.entryGone')}</p> : (
           <>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{HISTORY_KIND_LABEL[kind]}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{historyKindLabel(t, kind)}</p>
               <p className="mt-1 text-sm text-muted-foreground">{date} <span aria-hidden="true">·</span> {time}</p>
             </div>
             {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} t={t} />}
@@ -195,7 +195,7 @@ function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[];
       : t('journalEntryPage.aLittleHelpfulOutcome');
   return <article className="mt-4 space-y-9">
     <div><h1 className="font-display text-3xl">{t('journalEntryPage.yourCheckIn')}</h1><p className="mt-2 text-sm text-muted-foreground">{t('journalEntryPage.conversationAsItHappened')}</p></div>
-    {merged.length > 0 ? <section className="space-y-7" aria-label="Check-in conversation">{merged.map((item, index) => <div key={`${index}-${item.question}`}>
+    {merged.length > 0 ? <section className="space-y-7" aria-label={t('journalEntryPage.conversationAriaLabel')}>{merged.map((item, index) => <div key={`${index}-${item.question}`}>
       <p className="text-[19px] font-semibold leading-7 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
       {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
     </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}

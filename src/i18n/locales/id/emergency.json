@@ -220,5 +220,381 @@
     "tryAnotherExercise": "Coba Latihan Lain",
     "feelingBetter": "Saya Merasa Lebih Baik",
     "stillStrugglingTalk": "Masih kesulitan? Bicarakan bersama"
+  },
+  "analysis.fallbackOpening": "Aku mendengarmu. Butuh keberanian untuk membagikan apa yang sedang terjadi di dalam dirimu. Mari kita hadapi ini bersama. apa yang terasa paling berat sekarang?",
+  "analysis.fallbackReply1": "Itu terdengar sangat berat. Kalau kamu sudah siap, aku ingin mendengar lebih banyak tentang itu.",
+  "analysis.fallbackReply2": "Bagian mana dari itu yang terasa paling sulit sekarang?",
+  "analysis.fallbackReply3": "Terima kasih sudah membagikan itu. Apa yang paling membantu sekarang. cukup didengarkan, atau beberapa ide?",
+  "analysis.fallbackReply4": "Butuh keberanian untuk mengatakan itu dengan lantang. Apa yang paling membebani pikiranmu sekarang?",
+  "situations": {
+    "panic": {
+      "label": "Serangan panik"
+    },
+    "relationship": {
+      "label": "Kecemasan hubungan"
+    },
+    "work": {
+      "label": "Stres kerja"
+    },
+    "overthinking": {
+      "label": "Terlalu banyak berpikir"
+    },
+    "shame": {
+      "label": "Rasa malu"
+    },
+    "anger": {
+      "label": "Kemarahan"
+    },
+    "loneliness": {
+      "label": "Kesepian / Isolasi"
+    },
+    "grief": {
+      "label": "Duka / Kehilangan"
+    },
+    "health": {
+      "label": "Kecemasan kesehatan"
+    },
+    "financial": {
+      "label": "Stres finansial"
+    },
+    "suicidal": {
+      "label": "Pikiran untuk mengakhiri hidup"
+    },
+    "custom": {
+      "label": "Hal lainnya..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Kegagalan",
+    "rejection": "Penolakan",
+    "control": "Kontrol",
+    "uncertainty": "Ketidakpastian",
+    "shame": "Rasa malu",
+    "other": "Lainnya"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Berjalan",
+      "affirmation": "Udara segar adalah cara reset yang bagus. Bahkan 2 menit saja bisa mengubah sudut pandangmu."
+    },
+    "water": {
+      "label": "Minum Air",
+      "affirmation": "Minum air adalah tindakan kecil untuk merawat dirimu. Kamu pantas mendapatkannya."
+    },
+    "pause": {
+      "label": "Berhenti Sejenak",
+      "affirmation": "Memberi izin pada dirimu untuk berhenti sejenak membutuhkan kekuatan yang nyata."
+    },
+    "message": {
+      "label": "Kirim Pesan ke Seseorang",
+      "affirmation": "Menghubungi seseorang adalah salah satu hal paling berani yang bisa kamu lakukan."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "10 menit ke depan.",
+    "whatCanYouDo": "Apa satu hal yang bisa kamu lakukan sekarang?",
+    "defaultAffirmation": "Itu pilihan yang bagus. Kamu pasti bisa."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protokol Pembumian",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Letakkan kedua tangan di bawah air dingin atau pegang sesuatu yang dingin. Fokus pada suhu yang menyentuh kulitmu."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Katakan pada dirimu: \"Aku sedang mengalami serangan panik. Ini akan berlalu. Tubuhku aman.\""
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "5-4-3-2-1: Sebutkan 5 hal yang kamu lihat, 4 yang kamu dengar, 3 yang bisa kamu sentuh, 2 yang bisa kamu cium, 1 yang bisa kamu rasakan lewat lidah."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Minumlah segelas air dingin secara perlahan. Rasakan setiap tegukannya."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu berhasil melewatinya. Tubuhmu sedang menenangkan diri. Jadwalkan check-in untuk nanti."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Pemeriksaan Narasi",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Letakkan satu tangan di dadamu. Bernapaslah perlahan. Rasakan detak jantungmu mulai tenang."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Cerita apa yang sedang disampaikan oleh pikiranmu? Beri nama: \"Cerita yang aku katakan pada diriku sendiri adalah...\""
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Apa yang akan dikatakan seorang teman tentang situasi ini? Adakah cara lain untuk memahami apa yang terjadi?"
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tulis satu kalimat tentang apa yang benar-benar kamu ketahui dibandingkan dengan apa yang kamu asumsikan."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu berhasil memisahkan fakta dari rasa takut. Itu membutuhkan keberanian. Cek keadaanmu lagi nanti."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reset Batasan",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Turunkan bahumu, jauh dari telinga. Lepaskan kepalan rahangmu. Rilekskan tanganmu."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa tepatnya yang membuatmu kewalahan? Sebutkan satu hal saja. bukan semuanya."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Apa yang berada dalam kendalimu saat ini? Apa yang tidak? Lepaskan apa yang tidak bisa kamu kendalikan."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Pilih langkah selanjutnya yang paling kecil. Cukup satu. Tuliskan atau ucapkan dengan lantang."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu tidak harus menyelesaikan semuanya. Satu langkah sudah cukup. Cek keadaanmu lagi nanti."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Dukungan Krisis",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Kamu ada di sini. Kamu bernapas. Letakkan kedua kaki rata di lantai dan rasakan tanahnya."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa yang kamu rasakan itu nyata dan itu penting. Kamu tidak harus menghadapi ini sendirian."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Momen sakit ini tidak permanen. Kamu pernah melewati momen-momen berat sebelumnya."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tolong hubungi bantuan sekarang. telepon Samaritans (116 123), kirim SMS SHOUT ke 85258, atau telepon 999."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu penting. Menghubungi bantuan adalah kekuatan, bukan kelemahan."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Pelepasan Pikiran",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Tutup matamu. Tarik napas perlahan tiga kali. Rasakan berat tubuhmu di kursi."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Perhatikan lingkaran pikiran itu. Beri label: \"Aku sedang memikirkan bahwa...\" Jangan melawannya."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Bayangkan meletakkan setiap pikiran di atas daun yang mengalir di sungai. Perhatikan pikiran itu perlahan menghanyut."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Atur pengatur waktu 10 menit. Beri izin pada dirimu untuk memikirkannya nanti. bukan sekarang."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu berhasil memutus lingkaran itu. Itu luar biasa. Cek keadaanmu lagi dalam beberapa jam."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Kasih Sayang pada Diri Sendiri",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Peluk dirimu sendiri dengan lembut. Ini disebut \"self-hold.\" Bernapaslah."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Suara siapa yang membuatmu merasa malu? Apakah itu suaramu, atau suara orang lain? Beri nama pada suara itu."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Apakah kamu akan mengatakan ini pada orang yang kamu sayangi? Bicaralah pada dirimu sendiri seperti kamu akan bicara pada mereka."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tulis satu hal yang kamu lakukan dengan baik hari ini. sekecil apa pun itu. Akui itu sebagai milikmu."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Rasa malu kehilangan kekuatannya ketika kamu memberinya nama. Kamu baru saja melakukan sesuatu yang berani."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Pelepasan Somatik",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Tegangkan setiap otot di tubuhmu selama 5 detik. Lalu lepaskan sepenuhnya. Ulangi dua kali."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa yang ada di balik kemarahan ini? Rasa sakit? Ketakutan? Frustrasi? Beri nama pada apa yang sebenarnya ada di sana."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Hitung mundur dari 10. Setiap kali menghitung, bayangkan intensitasnya menurun 10%."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Gerakkan tubuhmu. berjalan, meregangkan tubuh, atau menggoyangkan tanganmu. Lepaskan energi itu secara fisik."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu memilih untuk berhenti sejenak daripada bereaksi. Itu adalah kekuatan yang nyata. Cek keadaanmu lagi nanti."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protokol Koneksi",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Letakkan satu tangan di dadamu. Rasakan kehangatannya. Kamu ada di sini, dan kamu penting."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Katakan: \"Aku merasa kesepian sekarang.\" Memberi nama pada perasaan itu mengurangi kekuatannya."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Kesepian adalah perasaan, bukan fakta. Pikirkan satu orang yang akan senang mendengar kabar darimu."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Kirim pesan sederhana kepada seseorang. bahkan hanya \"Hai, aku sedang memikirkanmu.\" Koneksi dimulai dari hal kecil."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu sudah menghubungi seseorang. Itu membutuhkan keberanian. Cek keadaanmu lagi nanti."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Merangkul Duka",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Biarkan tubuhmu diam. Letakkan kedua tangan di pangkuanmu. Tidak perlu terburu-buru di sini."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa yang sedang kamu dukacitakan sekarang? Beri nama dengan lembut. seseorang, suatu masa, atau versi dirimu sendiri."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Duka adalah cinta yang tidak punya tempat untuk pergi. Itu berarti ada sesuatu yang sangat berarti bagimu."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Lakukan satu hal lembut untuk dirimu sendiri sekarang. minuman hangat, selimut, atau momen keheningan."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu menghargai apa yang kamu rasakan. Itu sudah cukup untuk saat ini. Bersikaplah lembut pada dirimu sendiri hari ini."
+        }
+      ]
+    },
+    "health": {
+      "name": "Kepercayaan pada Tubuh",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Letakkan kakimu rata di tanah. Rasakan kekokohan di bawahmu. Tubuhmu ada di sini, sekarang."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Gejala atau ketakutan apa yang terus dipikirkan oleh pikiranmu? Beri nama pada kekhawatirannya, bukan diagnosisnya."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Kecemasan memperbesar sensasi. Tanyakan: \"Apa yang benar-benar aku ketahui sekarang dibandingkan dengan apa yang aku bayangkan?\""
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tuliskan satu fakta tentang kesehatanmu yang benar saat ini. Bumikan dirimu pada apa yang nyata."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu berhasil memisahkan ketakutan dari fakta. Kejelasan itu sangat kuat. Cek keadaanmu lagi nanti."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Peninjauan Kendali",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Lepaskan kepalan tanganmu. Turunkan bahumu. Tarik napas perlahan tiga kali. Stres soal uang juga terasa di tubuh."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa tepatnya yang kamu takutkan? Sebutkan kekhawatiran yang spesifik. bukan \"semuanya,\" cukup satu hal."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Apa yang berada dalam kendalimu hari ini? Apa yang tidak? Fokuslah hanya pada apa yang bisa kamu pengaruhi sekarang."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Kenali langkah selanjutnya yang paling kecil. periksa saldo, lakukan satu panggilan telepon, tuliskan satu angka."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu menghadapinya alih-alih menghindarinya. Itu adalah kemajuan yang nyata. Satu langkah pada satu waktu."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Dukungan Umum",
+      "stages": [
+        {
+          "title": "Tenangkan Tubuh",
+          "instruction": "Berhenti sejenak. Letakkan kedua kaki di lantai. Tarik napas dalam tiga kali. lewat hidung, keluarkan lewat mulut."
+        },
+        {
+          "title": "Beri Nama pada Emosi",
+          "instruction": "Apa yang kamu rasakan sekarang? Coba beri nama dalam satu kata. Tidak ada jawaban yang salah."
+        },
+        {
+          "title": "Membingkai Ulang Pikiran",
+          "instruction": "Perasaan ini bersifat sementara. Apa yang akan kamu katakan pada sahabat dekat yang mengalami hal yang sama?"
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Pilih satu hal kecil yang bisa kamu lakukan sekarang untuk merawat dirimu. bergerak, minum air, atau keluar sebentar."
+        },
+        {
+          "title": "Tindak Lanjut",
+          "instruction": "Kamu berhenti sejenak dan memilih dirimu sendiri. Itu penting. Cek keadaanmu lagi dalam beberapa jam."
+        }
+      ]
+    }
   }
 }

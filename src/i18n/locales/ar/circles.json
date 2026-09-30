@@ -146,5 +146,30 @@
     "joinSession": "انضم إلى الجلسة",
     "noLinkYet": "لا يوجد رابط بعد",
     "leave": "غادر"
+  },
+  "circleCard": {
+    "full": "مكتمل العدد",
+    "spotsLeft_one": "مقعد واحد متبقٍ",
+    "spotsLeft_other": "{{count}} مقاعد متبقية",
+    "moderatorLed": "بإشراف مُيسِّر",
+    "member": "عضو",
+    "joinMeeting": "الانضمام إلى الاجتماع",
+    "leave": "مغادرة",
+    "reportDialogTitle": "الإبلاغ عن مشكلة",
+    "reportDialogDescription": "ساعدنا في الحفاظ على أمان المجتمع من خلال الإبلاغ عن أي مخاوف.",
+    "issueTypeLabel": "نوع المشكلة",
+    "selectIssueTypePlaceholder": "اختر نوع المشكلة",
+    "issueHarassment": "تحرّش",
+    "issueInappropriateContent": "محتوى غير لائق",
+    "issueCrisisBehavior": "سلوك يدل على أزمة",
+    "issueRuleViolation": "مخالفة للقواعد",
+    "issueOther": "أخرى",
+    "additionalNotesLabel": "ملاحظات إضافية (اختياري)",
+    "additionalNotesPlaceholder": "قدّم أي سياق إضافي...",
+    "submitReport": "إرسال البلاغ",
+    "onWaitlist": "في قائمة الانتظار",
+    "fullTryAnother": "مكتمل العدد. جرّب جلسة أخرى",
+    "joinWaitlist": "الانضمام إلى قائمة الانتظار",
+    "join": "انضمام"
   }
 }

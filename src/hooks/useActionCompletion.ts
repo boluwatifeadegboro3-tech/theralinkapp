@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -29,8 +30,7 @@ export interface LogOutcomeInput {
  */
 function wellbeingFromCheckIn(moodInt: number | null | undefined, stressInt: number | null | undefined): number | null {
   // Only compute a value when both signals are real — defaulting a missing
-  // one to a neutral midpoint would fabricate a fake baseline that dilutes
-  // the before/after lift calculation in useActionPatterns instead of
+  // one to a neutral midpoint would fabricate a fake baseline instead of
   // correctly excluding the row.
   if (moodInt == null || stressInt == null) return null;
   return Math.max(1, Math.min(5, Math.round(((moodInt + (10 - stressInt)) / 2 / 10) * 5)));
@@ -46,6 +46,7 @@ function wellbeingFromCheckIn(moodInt: number | null | undefined, stressInt: num
  */
 export function useActionCompletion() {
   const { user } = useAuth();
+  const { t } = useTranslation('common');
 
   const logCompletion = useCallback(
     async (input: LogCompletionInput): Promise<string | null> => {
@@ -86,12 +87,12 @@ export function useActionCompletion() {
         // Best-effort background write — never block the action the user
         // just completed, but a silent-forever failure is how this table
         // goes quietly empty, so surface it.
-        toast.error("That didn't save to your wellbeing history — your progress on this action is still recorded.");
+        toast.error(t('errors.completionNotSaved'));
         return null;
       }
       return (data as any)?.id ?? null;
     },
-    [user?.id],
+    [user?.id, t],
   );
 
   const logOutcome = useCallback(async (completionId: string, outcome: LogOutcomeInput) => {
@@ -109,9 +110,9 @@ export function useActionCompletion() {
       .eq('id', completionId);
     if (error) {
       console.warn('[useActionCompletion] logOutcome failed', error);
-      toast.error("That feedback didn't save — please try again.");
+      toast.error(t('errors.feedbackNotSaved'));
     }
-  }, []);
+  }, [t]);
 
   return { logCompletion, logOutcome };
 }

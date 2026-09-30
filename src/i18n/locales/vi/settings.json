@@ -14,7 +14,9 @@
       "checkIns": "Lần điểm danh",
       "modules": "Bài học",
       "circles": "Vòng tròn"
-    }
+    },
+    "nicknameLabel": "Biệt danh (không bắt buộc)",
+    "unknownDate": "Không rõ"
   },
   "subscription": {
     "title": "Gói đăng ký",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Vị trí & Múi giờ",
     "country": "Quốc gia",
-    "timezone": "Múi giờ"
+    "timezone": "Múi giờ",
+    "cardTitle": "Vị trí",
+    "cardDescription": "Được dùng để hiển thị các nguồn hỗ trợ khủng hoảng và giờ diễn ra buổi trò chuyện phù hợp.",
+    "countryPlaceholder": "Chọn quốc gia của bạn",
+    "timezonePlaceholder": "Chọn múi giờ của bạn",
+    "timezoneHint": "Giờ diễn ra buổi vòng tròn đồng đẳng sẽ được hiển thị theo múi giờ của bạn."
   },
   "notifications": {
     "title": "Thông báo",
@@ -95,7 +102,8 @@
         "label": "Tôi ổn với sự thẳng thắn nghiêm khắc",
         "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn."
       }
-    }
+    },
+    "saveFailedTitle": "Lưu không thành công"
   },
   "circles": {
     "title": "Vòng tròn của tôi",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "Không thể tắt",
       "disabledTitle": "Đã tắt xác minh hai bước"
     }
+  },
+  "securitySettings": {
+    "title": "Bảo mật",
+    "description": "Quản lý cài đặt bảo mật tài khoản của bạn.",
+    "otherDevices": "Thiết bị khác",
+    "otherDevicesDescription": "Đăng xuất khỏi mọi nơi trừ thiết bị này",
+    "signingOut": "Đang đăng xuất…",
+    "signOutOthers": "Đăng xuất thiết bị khác",
+    "password": "Mật khẩu",
+    "passwordDescription": "Thay đổi mật khẩu tài khoản của bạn",
+    "change": "Thay đổi",
+    "changePasswordTitle": "Thay đổi mật khẩu",
+    "changePasswordDescription": "Nhập mật khẩu mới cho tài khoản của bạn.",
+    "newPassword": "Mật khẩu mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "confirmPasswordPlaceholder": "Xác nhận mật khẩu mới",
+    "cancel": "Hủy",
+    "updating": "Đang cập nhật...",
+    "updatePassword": "Cập nhật mật khẩu",
+    "error": "Lỗi",
+    "toastSignedOutOthersTitle": "Đã đăng xuất các thiết bị khác",
+    "toastSignedOutOthersDescription": "Tất cả các phiên khác đã kết thúc. Thiết bị này vẫn đăng nhập.",
+    "toastSignOutFailedDescription": "Không thể đăng xuất các thiết bị khác. Vui lòng thử lại.",
+    "toastPasswordTooShortTitle": "Mật khẩu quá ngắn",
+    "toastPasswordTooShortDescription": "Mật khẩu phải có ít nhất 6 ký tự.",
+    "toastPasswordsDontMatchTitle": "Mật khẩu không khớp",
+    "toastPasswordsDontMatchDescription": "Vui lòng đảm bảo cả hai mật khẩu khớp nhau.",
+    "toastPasswordUpdatedTitle": "Đã cập nhật mật khẩu",
+    "toastPasswordUpdatedDescription": "Mật khẩu của bạn đã được thay đổi thành công.",
+    "toastUpdateFailedDescription": "Không thể cập nhật mật khẩu. Vui lòng thử lại."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Giao diện",
+    "themeCardDescription": "Sáng, tối, hoặc theo cài đặt thiết bị của bạn.",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Hệ thống",
+    "voiceCardTitle": "Giọng nói",
+    "voiceCardDescription": "Chọn một giọng đọc cho nội dung đọc to.",
+    "voiceSamplePhrase": "Đây là mẫu giọng nói của tôi. Tôi ở đây để đồng hành cùng bạn trên hành trình chăm sóc sức khỏe tinh thần.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Giọng nữ ấm áp, điềm tĩnh",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Giọng nam nhẹ nhàng",
+    "loading": "Đang tải...",
+    "stop": "Dừng",
+    "preview": "Nghe thử",
+    "voiceDisclaimer": "Giọng nói AI được cung cấp bởi ElevenLabs. Sẽ chuyển về giọng đọc của trình duyệt nếu không khả dụng."
   }
 }

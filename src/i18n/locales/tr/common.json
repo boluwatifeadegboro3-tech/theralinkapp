@@ -91,7 +91,11 @@
     "availability": "Uygunluk",
     "request": "Talep Et",
     "requestSession": "Seans Talep Et",
-    "genericError": "Hata"
+    "genericError": "Hata",
+    "messageTherapist": "Terapistine mesaj gönder",
+    "acceptFailedDescription": "Davet kabul edilemedi.",
+    "declineFailedDescription": "Davet reddedilemedi.",
+    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle"
   },
   "actions": {
     "save": "Kaydet",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "Bir şeyler ters gitti",
     "networkError": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
-    "unauthorized": "Bu işlemi gerçekleştirmek için yetkiniz yok."
+    "unauthorized": "Bu işlemi gerçekleştirmek için yetkiniz yok.",
+    "completionNotSaved": "Bu, refah geçmişine kaydedilmedi — bu eylemdeki ilerlemen yine de kaydedildi.",
+    "feedbackNotSaved": "Bu geri bildirim kaydedilmedi — lütfen tekrar deneyin."
   },
   "time": {
     "today": "Bugün",
@@ -154,7 +160,8 @@
     "pagination": "pagination",
     "previousPage": "Go to previous page",
     "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Bildirimi kapat"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_one": "{{count}} check-in senkronize edilmeyi bekliyor",
       "pendingSync_other": "{{count}} check-in senkronize edilmeyi bekliyor"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Stresin fiziksel belirtilerini azaltmak",
+      "calm_body": "Bedenimi sakinleştirmek",
+      "make_sense": "Düşüncelerimi anlamlandırmak",
+      "be_heard": "Duyulmak istemek",
+      "overwhelmed": "Bunalmış hissetmek",
+      "relationships": "İlişki stresi",
+      "self_worth": "Öz-değer",
+      "work": "İş stresi",
+      "sleep": "Uyku sorunları",
+      "anxious": "Kaygı",
+      "anger": "Öfke",
+      "grief": "Yas ve kayıp",
+      "hopeful": "Umutlu",
+      "grateful": "Minnettar",
+      "lonely": "Yalnız",
+      "numb": "Hissizlik / kopukluk",
+      "evening_ritual": "Akşam ritüeli",
+      "head": "Baş",
+      "throat_chest": "Boğaz / göğüs",
+      "stomach": "Mide",
+      "shoulders": "Omuzlar / sırt üstü",
+      "hands": "Eller",
+      "legs": "Bacaklar / ayaklar"
+    }
+  },
+  "pagination": {
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "morePages": "Daha fazla sayfa"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Şu anda iyi değil misin?",
+    "therapistConsoleAriaLabel": "Terapist konsolu",
+    "adminConsoleAriaLabel": "Yönetici konsolu",
+    "openMenuAriaLabel": "Menüyü aç",
+    "settings": "Ayarlar",
+    "signOut": "Çıkış yap"
+  },
+  "installPrompt": {
+    "inlineTitle": "Uygulamayı telefonuna yükle",
+    "iosInstructions": "Çevrimdışıyken bile hızlıca erişmek için <1>Paylaş</1>'a, ardından <2>\"Ana Ekrana Ekle\"</2>'ye dokun.",
+    "androidInstruction": "Hızlı erişim için uygulamayı cihazına yükle. Çevrimdışı da çalışır.",
+    "floatingTitle": "Theralink'i telefonuna ekle",
+    "floatingDescription": "Hızlı erişim için uygulamayı ana ekranına yükle. Çevrimdışı da çalışır.",
+    "install": "Yükle",
+    "notNow": "Şimdi değil"
   }
 }

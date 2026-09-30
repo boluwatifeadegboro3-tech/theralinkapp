@@ -27,7 +27,16 @@
     "escalate": "Escalar a Admin",
     "user": "Usuario",
     "reason": "Razón",
-    "createdAt": "Marcado En"
+    "createdAt": "Marcado En",
+    "cardLabel": "Alerta de Riesgo",
+    "active": "Activa",
+    "userMeta": "Usuario: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Resolver Alerta de Riesgo",
+    "resolveDialogDescription": "Agrega notas sobre cómo se resolvió esta alerta.",
+    "notesPlaceholder": "Notas de resolución (opcional)...",
+    "cancel": "Cancelar",
+    "resolving": "Resolviendo...",
+    "markResolved": "Marcar como Resuelta"
   },
   "circles": {
     "title": "Círculos Asignados",

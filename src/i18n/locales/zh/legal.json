@@ -1,0 +1,1116 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "隐私政策",
+    "pageDescription": "了解 Theralink 如何根据英国《通用数据保护条例》(UK GDPR)和《2018年数据保护法》收集、使用和保护您的个人数据。",
+    "backToHome": "返回首页",
+    "title": "隐私政策",
+    "effectiveDate": "生效日期:{{date}}",
+    "lastUpdated": "最后更新日期:{{date}}",
+    "introWelcome": "欢迎使用 Theralink(“我们”“本公司”)。",
+    "introNotMedical": "Theralink 是一个自我调节与情绪支持平台。<1>它不是医疗或治疗服务。</1>",
+    "introExplains": "本隐私政策说明我们如何依据<1>英国 GDPR</1>与<3>《2018年数据保护法》</3>收集、使用、存储和保护您的个人数据。",
+    "section1Title": "1. 我们是谁",
+    "section1Intro": "Theralink 由以下主体运营:",
+    "section1Email": "电子邮箱:<1>info@theralinkapp.me</1>",
+    "section1Location": "所在地:英国",
+    "section1Controller": "我们是您个人数据的<1>数据控制者</1>。",
+    "section2Title": "2. 我们收集哪些数据",
+    "section2Intro": "我们可能收集并处理以下数据:",
+    "section2AccountTitle": "A. 账户信息",
+    "section2AccountName": "姓名(如已提供)",
+    "section2AccountEmail": "电子邮箱地址",
+    "section2AccountPassword": "密码(已加密)",
+    "section2ContentTitle": "B. 用户生成内容",
+    "section2ContentReflections": "反思记录",
+    "section2ContentRatings": "情绪评分",
+    "section2ContentJournals": "日记",
+    "section2ContentCheckIns": "打卡回复",
+    "section2UsageTitle": "C. 使用数据",
+    "section2UsageTimestamps": "会话时间戳",
+    "section2UsageFeature": "功能使用情况",
+    "section2UsageDevice": "设备/浏览器类型",
+    "section2UsageIp": "IP 地址(用于安全目的)",
+    "section2CommunicationTitle": "D. 通讯数据",
+    "section2CommunicationSupport": "发送给客服的消息",
+    "section3Title": "3. 我们如何使用您的数据",
+    "section3Intro": "我们将您的数据用于:",
+    "section3Provide": "提供并维护 Theralink 平台",
+    "section3Enable": "启用情绪调节工具",
+    "section3Improve": "改善用户体验",
+    "section3Monitor": "监控性能与安全",
+    "section3Respond": "回应客服请求",
+    "section3Prevent": "防止平台被滥用或误用",
+    "section3NoSell": "我们不会出售您的数据。",
+    "section4Title": "4. 处理的法律依据(英国 GDPR)",
+    "section4Intro": "我们依据以下法律依据处理您的数据:",
+    "section4Consent": "<1>同意</1>,即您创建账户并使用平台时",
+    "section4LegitimateInterest": "<1>合法利益</1>,用于改善功能并确保安全",
+    "section4LegalObligation": "<1>法律义务</1>,法律有要求时",
+    "section4Withdraw": "您可以随时通过删除账户撤回同意。",
+    "section5Title": "5. 数据存储与安全",
+    "section5Intro": "我们采取合理的技术和组织措施来保护您的数据。",
+    "section5Encrypted": "所有数据均通过加密连接(HTTPS)传输。",
+    "section5Stored": "数据存储在安全、受管理的基础设施环境中。",
+    "section5Restricted": "对管理系统的访问受到限制。",
+    "section5Safeguards": "我们实施防止未经授权访问的保障措施。",
+    "section5NoSystem": "尽管我们采取了强有力的安全措施,但没有任何系统能做到百分之百安全。",
+    "section6Title": "6. 数据保留",
+    "section6Intro": "我们将在以下期限内保留您的数据:",
+    "section6Active": "只要您的账户保持活跃状态",
+    "section6Deletion": "直至您请求删除",
+    "section6Legal": "或依据法律义务要求的期限",
+    "section6Inactive": "闲置账户可能在一段不活跃期后被删除。",
+    "section7Title": "7. 您的权利(英国 GDPR)",
+    "section7Intro": "您有权:",
+    "section7Access": "访问您的个人数据",
+    "section7Correct": "更正不准确的数据",
+    "section7Deletion": "请求删除(删除权/被遗忘权)",
+    "section7Restrict": "限制数据处理",
+    "section7Portability": "请求数据可携带",
+    "section7Object": "反对数据处理",
+    "section7ExerciseContact": "如需行使您的权利,请联系:",
+    "section7RespondWithin": "我们将在一个月内回复。",
+    "section8Title": "8. 数据共享",
+    "section8NoSellRent": "我们不会出售或出租您的数据。",
+    "section8Intro": "我们仅可能与以下对象共享数据:",
+    "section8Hosting": "基础设施托管服务提供商",
+    "section8Analytics": "分析服务提供商(如适用)",
+    "section8Legal": "依法律要求提供数据的执法机关",
+    "section8ThirdParties": "所有第三方均须遵守数据安全标准。",
+    "section9Title": "9. 国际数据传输",
+    "section9Body": "如数据存储在英国境外,我们将确保采取适当的保障措施,例如标准合同条款(Standard Contractual Clauses)。",
+    "section10Title": "10. 儿童隐私",
+    "section10Body": "Theralink 不面向 18 岁以下用户。我们不会在明知情况下收集未成年人的数据。",
+    "section11Title": "11. 医疗免责声明",
+    "section11NotMedical": "Theralink<1>不是医疗服务</1>,不提供治疗、诊断或医疗处置。",
+    "section11Crisis": "如果您正经历心理健康危机,请联系紧急服务机构或持证专业人员。",
+    "section12Title": "12. 本政策的变更",
+    "section12Body": "我们可能会定期更新本隐私政策。变更将发布在本页面,并注明更新后的生效日期。",
+    "section13Title": "13. 联系我们",
+    "section13Intro": "如您对本政策或您的数据有任何疑问:",
+    "section13Email": "电子邮箱:<1>info@theralinkapp.me</1>",
+    "section13Location": "所在地:英国"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "服务条款",
+    "pageTitle": "服务条款",
+    "effectiveBadge": "即时生效",
+    "lastUpdatedLine": "最后更新:<1>2026年3月26日</1> · 本条款规范您对由 Theralink Ltd 运营的 Theralink 的使用。",
+    "disclaimerBanner": "Theralink 是一款支持工具,<1>并非</1>危机服务或临床治疗。如果您正处于紧急危险中,请立即拨打紧急服务电话。",
+    "contentsLabel": "目录",
+    "introParagraph": "本服务条款(“条款”)规范您对 Theralink 平台的使用。创建账户或使用我们的服务即表示您同意受本条款约束。请仔细阅读。",
+    "contactHeading": "对本条款有疑问?",
+    "contactSubheading": "我们的法务与隐私团队随时为您提供帮助。",
+    "contactLegalLabel": "法律咨询:",
+    "contactDataLabel": "数据请求:",
+    "contactGeneralLabel": "一般咨询:",
+    "footerPrivacyPolicy": "隐私政策",
+    "footerCrisisResources": "危机资源",
+    "footerBackToApp": "返回应用",
+    "section1": {
+      "title": "1. 平台范围",
+      "intro": "Theralink 是一款数字化健康支持工具,旨在帮助用户在治疗环节之间进行情绪调节、自我反思和引导式自助练习。Theralink 不是治疗服务、临床治疗、医疗服务或危机干预平台。",
+      "para1": "使用 Theralink 即表示您确认:",
+      "bullet1": "本平台是专业治疗、咨询或精神科护理的补充,而非替代。",
+      "bullet2": "Theralink 面向存在轻度至中度情绪或心理困扰的个人。",
+      "bullet3": "如果您正经历严重或复杂的心理健康问题,应寻求合格的专业支持。"
+    },
+    "section2": {
+      "title": "2. 临床责任与危机免责声明",
+      "intro": "Theralink 不对任何用户承担临床责任。本平台不提供诊断、处方或临床评估。",
+      "sub1Heading": "在心理健康紧急情况或危机情形下:",
+      "sub1Bullet1": "拨打紧急服务电话(例如英国 999、美国 911)。",
+      "sub1Bullet2": "联系危机热线,如 Samaritans(英国 116 123)或当地同类机构。",
+      "sub1Bullet3": "前往最近的急诊科/急救部门。",
+      "sub2Heading": "重要限制:",
+      "sub2Bullet1": "如果您披露自杀念头、自我伤害或对自己或他人的紧迫风险,Theralink 会引导您获取危机资源。这是一项安全功能,而非临床干预。",
+      "sub2Bullet2": "Theralink 无法代表您联系紧急服务机构。",
+      "sub2Bullet3": "平台上的治疗师是独立的专业人员。Theralink 不雇佣治疗师,对任何使用本平台的治疗师的建议、行为或专业决定不承担任何责任。"
+    },
+    "section3": {
+      "title": "3. 数据保护与保密",
+      "intro": "我们高度重视您的隐私和保密性。根据英国 GDPR,心理健康数据被归类为特殊类别数据。",
+      "sub1Heading": "我们如何保护您的数据:",
+      "sub1Bullet1": "所有数据在静态存储时采用 AES-256 加密,在传输过程中采用 TLS 1.3 加密。",
+      "sub1Bullet2": "严格的行级安全(RLS)确保只有您本人及与您连接的治疗师可以访问您的数据。",
+      "sub1Bullet3": "我们不会为营销目的向第三方出售、出租或共享您的个人数据。",
+      "sub1Bullet4": "审计日志会记录对敏感数据的所有访问,以确保问责。",
+      "sub2Heading": "数据保留:",
+      "sub2Bullet1": "您可以随时通过个人资料设置请求删除您的账户和数据。",
+      "sub2Bullet2": "某些匿名化的分析数据可能会为改善平台而保留。",
+      "sub2Bullet3": "完整详情请参阅我们发布于 theralinkapp.me/privacy-policy 的隐私政策。"
+    },
+    "section4": {
+      "title": "4. 用户责任",
+      "intro": "使用 Theralink 即表示您同意:",
+      "bullet1": "仅将本平台用于个人心理健康支持,不得用于任何非法目的。",
+      "bullet2": "在入门和账户设置过程中提供准确的信息。",
+      "bullet3": "不与他人共享您的登录凭证。",
+      "bullet4": "不尝试访问其他用户的数据。",
+      "bullet5": "如果您的安全受到威胁,寻求紧急专业支持。",
+      "bullet6": "在同伴圈子中尊重其他社区成员。",
+      "bullet7": "不利用本平台骚扰、威胁或伤害他人。",
+      "para1": "违反本条款可能导致账户被暂停或终止。"
+    },
+    "section5": {
+      "title": "5. 心理健康数据的敏感性",
+      "intro": "您理解并同意:",
+      "bullet1": "您在 Theralink 上分享的信息(打卡、日记条目、聊天对话、评估)属于敏感的心理健康数据。",
+      "bullet2": "此类数据会被处理以提供个性化的支持功能。",
+      "bullet3": "与您连接的治疗师(如有)可以访问您作为治疗关系一部分与其共享的数据。",
+      "bullet4": "AI 生成的洞察并非临床评估,不应被当作临床评估而依赖。",
+      "bullet5": "Theralink 使用注重隐私保护的 AI 模型。您与 Thera(AI 伴侣)的对话仅用于提供会话内回复。"
+    },
+    "section6": {
+      "title": "6. 责任限制",
+      "intro": "在法律允许的最大范围内:",
+      "bullet1": "Theralink 按“现状”提供本平台,不作任何形式的保证。",
+      "bullet2": "Theralink 对因使用本平台而产生的任何情绪困扰、伤害或不良后果不承担责任。",
+      "bullet3": "Theralink 对平台上独立治疗师的行为或建议不承担责任。",
+      "bullet4": "Theralink 对您提出的任何索赔的总责任,不超过您在此前 12 个月内为该服务支付的金额。",
+      "para1": "在适用法律禁止的情况下(例如涉及重大过失或欺诈的情形),上述责任限制不适用。"
+    },
+    "section7": {
+      "title": "7. 适用法律",
+      "intro": "本条款受英格兰与威尔士法律管辖。因本条款引起或与之相关的任何争议,均应由英格兰与威尔士法院专属管辖。",
+      "bullet1": "如果本条款的任何条款被认定为不可执行,其余条款仍将继续完全有效。",
+      "bullet2": "我们未能强制执行本条款的任何权利或条款,不应被视为对该等权利的放弃。",
+      "bullet3": "本条款构成您与 Theralink 之间关于您使用本平台的完整协议。"
+    }
+  },
+  "dpia": {
+    "pageTitle": "数据保护影响评估",
+    "pageDescription": "Theralink 数据保护影响评估(DPIA)。根据英国 GDPR,针对处理心理健康支持数据的数据清单、法律依据、风险及缓解措施。",
+    "backToTrust": "返回信任与安全",
+    "title": "数据保护影响评估",
+    "lastReviewed": "最后审查日期:{{date}}",
+    "intro": "由于 Theralink 处理与心理健康支持相关的信息,我们依据英国信息专员办公室(ICO)针对英国 GDPR 第35条的指导意见,持续维护一份数据保护影响评估。本页面为面向公众的摘要版本;完整的内部文件至少每年审查一次。",
+    "section1": {
+      "title": "1. 处理范围",
+      "body": "Theralink 是一个结构化的自我调节与疗程间支持平台,供来访者在其治疗师的同意下配合使用。它不是医疗服务。临床责任仍由持证治疗师承担。"
+    },
+    "section2": {
+      "title": "2. 数据清单",
+      "headerCategory": "数据类别",
+      "headerPurpose": "目的",
+      "headerRetention": "保留期限",
+      "row1Category": "账户信息(邮箱、昵称)",
+      "row1Purpose": "身份验证",
+      "row1Retention": "直至账户删除",
+      "row2Category": "情绪/压力打卡",
+      "row2Purpose": "自我调节追踪",
+      "row2Retention": "直至账户删除",
+      "row3Category": "反思记录、日记",
+      "row3Purpose": "用户自有内容",
+      "row3Retention": "直至账户删除",
+      "row4Category": "治疗师与来访者消息",
+      "row4Purpose": "疗程间沟通",
+      "row4Retention": "直至任一方删除",
+      "row5Category": "临床评估量表(PHQ-9、GAD-7、WHO-5)",
+      "row5Purpose": "在获得同意的情况下进行结果追踪",
+      "row5Retention": "直至账户删除",
+      "row6Category": "治疗师访问的审计日志",
+      "row6Purpose": "问责",
+      "row6Retention": "24 个月",
+      "row7Category": "账单信息(仅限治疗师)",
+      "row7Purpose": "订阅管理",
+      "row7Retention": "按税法要求保留"
+    },
+    "section3": {
+      "title": "3. 法律依据",
+      "bullet1": "<1>同意(第6(1)(a)条及第9(2)(a)条):</1>用于账户创建、心理健康相关内容以及与治疗师共享数据。",
+      "bullet2": "<1>合同(第6(1)(b)条):</1>用于提供用户注册使用的服务。",
+      "bullet3": "<1>合法利益(第6(1)(f)条):</1>用于平台安全、防止滥用及审计日志记录。",
+      "bullet4": "<1>法律义务(第6(1)(c)条):</1>用于响应合法要求及违规通知。"
+    },
+    "section4": {
+      "title": "4. 风险登记册与缓解措施",
+      "likelihoodImpactLine": "可能性:{{likelihood}} · 影响程度:{{impact}}",
+      "risk1": {
+        "risk": "未经授权访问来访者账户或内容",
+        "likelihood": "低",
+        "impact": "高",
+        "mitigation1": "对每张用户数据表实施行级安全(RLS)",
+        "mitigation2": "强制执行密码泄露防护(HIBP)",
+        "mitigation3": "治疗师账户可启用两步验证",
+        "mitigation4": "不允许匿名注册;明确验证会话令牌"
+      },
+      "risk2": {
+        "risk": "治疗师查看了错误来访者的数据",
+        "likelihood": "极低",
+        "impact": "高",
+        "mitigation1": "治疗师访问权限通过 `therapist_clients` 关系表进行控制",
+        "mitigation2": "服务器端 `SECURITY DEFINER` 函数强制执行访问检查",
+        "mitigation3": "每次敏感读取操作均写入不可篡改的审计日志"
+      },
+      "risk3": {
+        "risk": "服务商数据泄露",
+        "likelihood": "低",
+        "impact": "高",
+        "mitigation1": "经审核的有限分包处理商名单,适用时签订 SCC",
+        "mitigation2": "静态数据采用 AES-256 加密,传输中采用 TLS 1.3 加密",
+        "mitigation3": "有文档化的事件响应流程,72 小时内通知 ICO"
+      },
+      "risk4": {
+        "risk": "AI 处理敏感内容",
+        "likelihood": "中",
+        "impact": "中",
+        "mitigation1": "不使用用户数据进行模型训练",
+        "mitigation2": "请求通过 Lovable AI Gateway 在 SCC 框架下路由",
+        "mitigation3": "AI 功能为选择启用,并以通俗语言说明"
+      },
+      "risk5": {
+        "risk": "平台被误用为危机支持工具",
+        "likelihood": "中",
+        "impact": "高",
+        "mitigation1": "持续提示 Theralink 不是危机服务",
+        "mitigation2": "关键词检测会将用户引导至 /get-help 页面的当地紧急资源",
+        "mitigation3": "入门流程中设有强制性安全同意关卡"
+      }
+    },
+    "section5": {
+      "title": "5. 剩余风险",
+      "body": "在采取上述缓解措施后,剩余风险被评估为<1>低</1>。目前最大的差距是缺乏独立的渗透测试报告;解决这一问题已列入我们的安全路线图。"
+    },
+    "section6": {
+      "title": "6. 审查",
+      "body": "本 DPIA 至少每年审查一次,并在处理活动发生重大变更时(例如新增分包处理商、新增数据类别、新增改变法律依据的功能)进行审查。"
+    },
+    "section7": {
+      "title": "7. 联系我们",
+      "contactLabel": "数据保护联系人:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "事件响应政策",
+    "pageDescription": "Theralink 如何检测、响应安全或数据事件并通知用户,符合英国 GDPR 72 小时通知义务。",
+    "backToTrust": "返回信任与安全",
+    "title": "事件响应政策",
+    "lastReviewed": "最后审查日期:{{date}}",
+    "section1": {
+      "title": "1. 目的",
+      "body": "本政策说明 Theralink 如何检测、遏制、调查安全或个人数据事件,并就此向利益相关方发出通知。制定本政策旨在让治疗师和来访者清楚地了解一旦出现问题时可以期待什么。"
+    },
+    "section2": {
+      "title": "2. 何为事件",
+      "bullet1": "未经授权访问、披露、更改或丢失个人数据。",
+      "bullet2": "身份验证系统或治疗师账户遭到入侵。",
+      "bullet3": "影响服务的中断时间超过 30 分钟。",
+      "bullet4": "发现可能导致上述任一情况的软件漏洞。"
+    },
+    "section3": {
+      "title": "3. 检测",
+      "intro": "事件通过以下方式被检测:",
+      "bullet1": "自动化平台监控与错误跟踪。",
+      "bullet2": "定期安全扫描与数据库审查。",
+      "bullet3": "针对敏感操作(治疗师数据访问、账户删除、角色变更)进行审计日志审查。",
+      "bullet4": "用户或外部研究人员通过<1>info@theralinkapp.me</1>或<2>我们的负责任披露页面</2>提交的报告。"
+    },
+    "section4": {
+      "title": "4. 响应时间线",
+      "bullet1": "<1>检测后 1 小时内:</1>对报告进行分诊、评定严重程度并启动遏制措施。",
+      "bullet2": "<1>24 小时内:</1>确定影响范围、受影响用户及根本原因。",
+      "bullet3": "<1>在获知构成通知条件的个人数据泄露后 72 小时内:</1>依据英国 GDPR 第33条要求,通知英国信息专员办公室(ICO)。",
+      "bullet4": "<1>不得无故拖延:</1>若事件可能对用户权利与自由造成高风险(第34条),直接通知受影响用户(通过邮件及应用内通知)。"
+    },
+    "section5": {
+      "title": "5. 遏制与恢复",
+      "bullet1": "吊销已泄露的凭证,并轮换任何受影响的密钥或令牌。",
+      "bullet2": "修补相关漏洞,并通过复测进行验证。",
+      "bullet3": "如数据完整性存疑,从干净的备份中恢复服务。托管基础设施上的每日备份支持时间点恢复。",
+      "bullet4": "保存证据以供事后审查。"
+    },
+    "section6": {
+      "title": "6. 沟通",
+      "body": "面向用户的沟通将以通俗语言说明:发生了什么、涉及哪些数据、我们已采取了哪些措施、我们希望用户采取什么行动,以及如何联系我们提出疑问。我们不会淡化事件的严重性,也不会为维护声誉而延迟披露。"
+    },
+    "section7": {
+      "title": "7. 事后审查",
+      "body": "事件解决后的 14 天内,我们将进行一次不问责的复盘审查,并更新相关控制措施、代码、监控机制或本政策以防止再次发生。经脱敏处理的摘要将被添加到我们的内部事件登记册中。"
+    },
+    "section8": {
+      "title": "8. 联系我们",
+      "body": "安全或隐私相关问题:<1>info@theralinkapp.me</1>。负责任披露详情请见<2>我们的负责任披露页面</2>。"
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "下载 PDF",
+    "title": "保护政策",
+    "effectiveDate": "生效日期:{{date}}",
+    "section1": {
+      "title": "1. 目的",
+      "body": "本政策阐述了 Theralink 在保护可能面临伤害风险的用户方面所采取的做法。Theralink 是一款结构化的支持工具,<1>不是危机服务</1>,但我们认真对待自身的关爱责任。"
+    },
+    "crisisResources": {
+      "title": "您所在国家/地区的危机资源",
+      "body": "请选择您所在的国家/地区,以查看适用于您的危机热线。Theralink 从不收集您的精确位置信息;该选择由您手动完成,您可以随时更改。"
+    },
+    "section2": {
+      "title": "2. 适用范围",
+      "body": "本政策适用于与 Theralink 平台互动的所有用户、治疗师、版主及员工。"
+    },
+    "section3": {
+      "title": "3. 自动化危机检测",
+      "intro": "Theralink 实施自动化监控以检测危机迹象:",
+      "bullet1": "打卡和日记条目中与自我伤害或自杀意念相关的关键词和短语",
+      "bullet2": "持续的低情绪评分(情绪 ≤ 2,连续 3 天及以上)",
+      "bullet3": "打卡过程中选择的明确危机相关情绪标签",
+      "whenDetected": "一旦检测到,平台会立即:",
+      "detectedBullet1": "为用户所选择的国家/地区提供危机资源(Theralink 从不收集精确位置信息)。如我们已掌握经核实的本国热线,将予以展示;其他情况下则提供国际求助热线目录链接",
+      "detectedBullet2": "向与用户连接的治疗师(如有)发出风险提示。这是一项尽力而为的提醒,供治疗师查看,并非实时监控,治疗师可能在数小时或数天后才会看到",
+      "detectedBullet3": "提供获取“紧急舒缓”稳定情绪工具的入口"
+    },
+    "section4": {
+      "title": "4. 治疗师的责任",
+      "intro": "使用 Theralink 的治疗师对其来访者保留<1>完全的临床责任</1>:",
+      "bullet1": "在收到通知后及时审查风险提示",
+      "bullet2": "按照其执业所在地适用的专业团体及监管机构的要求,维持自身的保护程序",
+      "bullet3": "通过其自身的临床治理框架升级处理相关问题",
+      "bullet4": "在自身专业记录中记录保护相关的行动"
+    },
+    "section5": {
+      "title": "5. 版主的责任",
+      "intro": "同伴圈子版主必须:",
+      "bullet1": "在担任版主前完成保护意识培训",
+      "bullet2": "如参与者在活动期间披露伤害风险,及时进行干预",
+      "bullet3": "将参与者引导至危机资源,并通过版主日志报告事件",
+      "bullet4": "绝不在圈子内尝试提供治疗或临床建议"
+    },
+    "section6": {
+      "title": "6. 平台的局限性",
+      "intro": "Theralink<1>不是危机服务</1>。本平台:",
+      "bullet1": "不实时监控用户内容。风险提示会在治疗师下次工作时被审查,而非立即处理",
+      "bullet2": "不能替代专业的临床判断",
+      "bullet3": "无法代表用户联系紧急服务机构",
+      "bullet4": "依赖自动化检测,可能无法捕捉所有情况"
+    },
+    "section7": {
+      "title": "7. 数据与保密",
+      "intro": "保护相关问题将以严格保密的方式处理。信息仅在以下情况下共享:",
+      "bullet1": "与用户连接的治疗师",
+      "bullet2": "在生命受到紧迫威胁时,与紧急服务机构共享(依法律要求)",
+      "bullet3": "依据法律或监管义务要求"
+    },
+    "section8": {
+      "title": "8. 儿童与青少年",
+      "body": "Theralink 不面向 18 岁以下用户。如果我们得知某用户未满 18 岁,其账户将被暂停,并依据该用户所在国家/地区适用的保护立法采取相应措施。"
+    },
+    "section9": {
+      "title": "9. 英国",
+      "body": "本节适用于英国的用户和治疗师。在其他地区,上述一般性条款适用,并由您所在国家的相关服务、监管机构及立法取而代之。",
+      "bullet1": "紧急服务:999。NHS 非紧急医疗帮助:111。",
+      "bullet2": "Samaritans(撒马利亚会):拨打 116 123,全年无休、每天 24 小时免费提供服务。",
+      "bullet3": "Shout:发送短信“SHOUT”至 85258,免费获得 24 小时短信支持。",
+      "bullet4": "英国治疗师应遵循其专业团体(如 BACP、UKCP 或 BPS)的保护要求。",
+      "bullet5": "针对英国用户提出的相关问题,适用英国保护立法,包括《1989 年及 2004 年儿童法》和《2014 年关爱法》。",
+      "bullet6": "英国境内的数据保护相关问题可向信息专员办公室(ICO)提出。",
+      "outsideUk": "如果您身处英国以外地区,请使用上方的国家/地区选择器查看适用于您所在地的危机热线。"
+    },
+    "section10": {
+      "title": "10. 审查",
+      "body": "本政策每年审查一次,并根据立法变化、平台功能变化或相关监管机构与专业团体的最佳实践指引进行必要的更新。"
+    },
+    "section11": {
+      "title": "11. 联系我们",
+      "email": "电子邮箱:<1>info@theralinkapp.me</1>",
+      "location": "所在地:英国"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "保护政策",
+      "effectiveDateLine": "生效日期:{{date}}",
+      "section1Title": "1. 目的",
+      "section1Body": "本政策阐述了 Theralink 在保护可能面临伤害风险的用户方面所采取的做法。Theralink 是一款结构化的支持工具,不是危机服务,但我们认真对待自身的关爱责任。",
+      "section2Title": "2. 适用范围",
+      "section2Body": "本政策适用于与 Theralink 平台互动的所有用户、治疗师、版主及员工。",
+      "section3Title": "3. 自动化危机检测",
+      "section3Intro": "Theralink 实施自动化监控以检测危机迹象:",
+      "section3Bullet1": "• 打卡和日记条目中与自我伤害或自杀意念相关的关键词和短语",
+      "section3Bullet2": "• 持续的低情绪评分(情绪 ≤ 2,连续 3 天及以上)",
+      "section3Bullet3": "• 打卡过程中选择的明确危机相关情绪标签",
+      "section3WhenDetected": "一旦检测到,平台会立即:",
+      "section3DetectedBullet1": "• 为用户所选择的国家/地区提供危机资源,或提供国际求助热线目录",
+      "section3DetectedBullet2": "• 向已连接的治疗师发出风险提示(尽力而为,并非实时监控)",
+      "section3DetectedBullet3": "• 提供获取“紧急舒缓”稳定情绪工具的入口",
+      "section4Title": "4. 治疗师的责任",
+      "section4Intro": "使用 Theralink 的治疗师对其来访者保留完全的临床责任。具体而言:",
+      "section4Bullet1": "• 在收到通知后及时审查风险提示",
+      "section4Bullet2": "• 按照其执业所在地适用的专业团体及监管机构的要求,维持自身的保护程序",
+      "section4Bullet3": "• 通过其自身的临床治理框架升级处理相关问题",
+      "section4Bullet4": "• 在自身专业记录中记录保护相关的行动",
+      "section5Title": "5. 版主的责任",
+      "section5Intro": "同伴圈子版主必须:",
+      "section5Bullet1": "• 在担任版主前完成保护意识培训",
+      "section5Bullet2": "• 如参与者在活动期间披露伤害风险,及时进行干预",
+      "section5Bullet3": "• 将参与者引导至危机资源,并通过版主日志报告事件",
+      "section5Bullet4": "• 绝不在圈子内尝试提供治疗或临床建议",
+      "section6Title": "6. 平台的局限性",
+      "section6Intro": "Theralink 不是危机服务。本平台:",
+      "section6Bullet1": "• 无法保证对所有用户内容进行实时监控",
+      "section6Bullet2": "• 不能替代专业的临床判断",
+      "section6Bullet3": "• 无法代表用户联系紧急服务机构",
+      "section6Bullet4": "• 依赖自动化检测,可能无法捕捉所有情况",
+      "section7Title": "7. 数据与保密",
+      "section7Intro": "保护相关问题将以严格保密的方式处理。信息仅在以下情况下共享:",
+      "section7Bullet1": "• 与用户连接的治疗师",
+      "section7Bullet2": "• 在生命受到紧迫威胁时,与紧急服务机构共享(依法律要求)",
+      "section7Bullet3": "• 依据法律或监管义务要求",
+      "section8Title": "8. 儿童与青少年",
+      "section8Body": "Theralink 不面向 18 岁以下用户。如果我们得知某用户未满 18 岁,其账户将被暂停,并依据该用户所在国家/地区适用的保护立法采取相应措施。",
+      "section9Title": "9. 英国",
+      "section9Intro": "本节适用于英国的用户和治疗师。在其他地区,上述一般性条款适用,并由您所在国家的相关服务、监管机构及立法取而代之。",
+      "section9Bullet1": "• 紧急服务:999。NHS 非紧急医疗帮助:111。",
+      "section9Bullet2": "• Samaritans(撒马利亚会):拨打 116 123,全年无休、每天 24 小时免费提供服务。",
+      "section9Bullet3": "• Shout:发送短信“SHOUT”至 85258,免费获得 24 小时短信支持。",
+      "section9Bullet4": "• 英国治疗师应遵循其专业团体(如 BACP、UKCP 或 BPS)的保护要求。",
+      "section9Bullet5": "• 针对英国用户提出的相关问题,适用英国保护立法,包括《1989 年及 2004 年儿童法》和《2014 年关爱法》。",
+      "section9Bullet6": "• 英国境内的数据保护相关问题可向信息专员办公室(ICO)提出。",
+      "section10Title": "10. 审查",
+      "section10Body": "本政策每年审查一次,并根据立法变化、平台功能变化或相关监管机构与专业团体的最佳实践指引进行必要的更新。",
+      "section11Title": "11. 联系我们",
+      "section11Line1": "保护相关问题:info@theralinkapp.me",
+      "section11Line2": "所在地:英国",
+      "footerLine": "Theralink。保护政策。第 {{page}} 页,共 {{total}} 页"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "负责任披露",
+    "pageDescription": "如何报告 Theralink 中的安全漏洞、可期待的处理流程,以及我们的安全港测试规则。",
+    "backToTrust": "返回信任与安全",
+    "title": "负责任披露",
+    "lastReviewed": "最后审查日期:{{date}}",
+    "section1": {
+      "title": "如何报告",
+      "body": "请发送邮件至<1>info@theralinkapp.me</1>,并说明您发现的任何安全漏洞的详情。请附上受影响的 URL 或端点、重现步骤,以及您认为该漏洞造成的影响。附上截图或简短录屏会有所帮助。"
+    },
+    "section2": {
+      "title": "可以期待什么",
+      "bullet1": "我们会在 72 小时内确认收到每一份报告。",
+      "bullet2": "我们会本着诚信原则进行调查,并在修复过程中持续与您保持沟通。",
+      "bullet3": "如问题解决后您希望被公开致谢,我们会予以公开致谢。"
+    },
+    "section3": {
+      "title": "测试规则",
+      "body": "Theralink 存储着敏感的心理健康数据,因此请勿运行可能使真实用户服务质量下降的测试。这意味着:不得对已认证的端点进行自动化扫描,不得进行拒绝服务测试,不得对员工或治疗师进行社会工程攻击,不得访问、修改或保留他人的数据。请尽可能使用您自己的测试账户。"
+    },
+    "section4": {
+      "title": "机器可读政策",
+      "body": "相同的联系方式已发布在我们的机器可读安全文件中,位于<1>/.well-known/security.txt</1>。我们完整的事件处理流程请参阅<2>事件响应政策</2>。"
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "下载 PDF",
+    "title": "可接受使用政策",
+    "effectiveDate": "生效日期:{{date}}",
+    "section1": {
+      "title": "1. 目的",
+      "body": "本可接受使用政策(“AUP”)规定了 Theralink 平台所有用户应遵守的规则和期望。制定本政策旨在为所有人维护一个安全、支持性和专业的环境。"
+    },
+    "section2": {
+      "title": "2. 适用范围",
+      "body": "本政策适用于所有用户,包括个人用户、治疗师、版主及机构管理员。"
+    },
+    "section3": {
+      "title": "3. 可接受的使用方式",
+      "intro": "您可以使用 Theralink 进行以下活动:",
+      "bullet1": "完成打卡、反思和日记条目,以进行个人情绪调节",
+      "bullet2": "以尊重的方式参与同伴支持圈子",
+      "bullet3": "使用引导式课程和技能库资源进行自我发展",
+      "bullet4": "通过平台与您的治疗师沟通",
+      "bullet5": "管理您的治疗执业(适用于治疗师)"
+    },
+    "section4": {
+      "title": "4. 禁止行为",
+      "intro": "您不得:",
+      "bullet1": "利用平台骚扰、欺凌、威胁或恐吓其他用户",
+      "bullet2": "未经同意分享其他用户的个人信息",
+      "bullet3": "发布宣扬自我伤害、暴力或违法活动的内容",
+      "bullet4": "歪曲您的身份或专业资质",
+      "bullet5": "将平台用于与治疗服务无关的商业招揽",
+      "bullet6": "尝试访问其他用户的数据或规避安全措施",
+      "bullet7": "在平台上使用自动化脚本、机器人或爬虫",
+      "bullet8": "上传恶意文件或代码",
+      "bullet9": "使用 AI 功能生成有害、误导性或临床上危险的内容"
+    },
+    "section5": {
+      "title": "5. 同伴圈子行为规范",
+      "intro": "在同伴支持圈子内,还适用以下附加规则:",
+      "bullet1": "尊重保密原则——不得在圈子外分享他人披露的内容",
+      "bullet2": "如果您不是合格的专业人员,不得提供临床建议",
+      "bullet3": "遵守版主的指示",
+      "bullet4": "使用“我”语句,避免对抗性语言"
+    },
+    "section6": {
+      "title": "6. 内容标准",
+      "intro": "您创建的所有内容均不得包含:",
+      "bullet1": "仇恨言论或歧视性内容",
+      "bullet2": "露骨的色情内容",
+      "bullet3": "侵犯知识产权的内容",
+      "bullet4": "垃圾信息或重复性干扰内容"
+    },
+    "section7": {
+      "title": "7. 执行",
+      "intro": "违反本政策可能导致:",
+      "bullet1": "正式警告",
+      "bullet2": "账户功能被暂时停用",
+      "bullet3": "被移出同伴支持圈子",
+      "bullet4": "账户被永久终止",
+      "bullet5": "在法律要求的情况下向相关部门举报",
+      "closing": "对于非严重违规行为,Theralink 实行<1>三振出局制度</1>。严重违规行为(例如暴力威胁、资质欺诈)可能导致立即终止账户。"
+    },
+    "section8": {
+      "title": "8. 举报违规行为",
+      "body": "如果您目睹违规行为,请通过<1>info@theralinkapp.me</1>或应用内的审核举报系统进行举报。所有举报均会以保密方式进行审查。"
+    },
+    "section9": {
+      "title": "9. 本政策的变更",
+      "body": "我们可能会定期更新本可接受使用政策。重大变更将通过平台进行通知。继续使用即表示接受更新后的政策。"
+    },
+    "section10": {
+      "title": "10. 联系我们",
+      "email": "电子邮箱:<1>info@theralinkapp.me</1>",
+      "location": "所在地:英国"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "可接受使用政策",
+      "effectiveDateLine": "生效日期:{{date}}",
+      "section1Title": "1. 目的",
+      "section1Body": "本可接受使用政策(“AUP”)规定了 Theralink 平台所有用户应遵守的规则和期望。制定本政策旨在为所有人维护一个安全、支持性和专业的环境。",
+      "section2Title": "2. 适用范围",
+      "section2Body": "本政策适用于所有用户,包括个人用户、治疗师、版主及机构管理员。",
+      "section3Title": "3. 可接受的使用方式",
+      "section3Intro": "您可以使用 Theralink 进行以下活动:",
+      "section3Bullet1": "• 完成打卡、反思和日记条目,以进行个人情绪调节",
+      "section3Bullet2": "• 以尊重的方式参与同伴支持圈子",
+      "section3Bullet3": "• 使用引导式课程和技能库资源进行自我发展",
+      "section3Bullet4": "• 通过平台与您的治疗师沟通",
+      "section3Bullet5": "• 管理您的治疗执业(适用于治疗师)",
+      "section4Title": "4. 禁止行为",
+      "section4Intro": "您不得:",
+      "section4Bullet1": "• 利用平台骚扰、欺凌、威胁或恐吓其他用户",
+      "section4Bullet2": "• 未经同意分享其他用户的个人信息",
+      "section4Bullet3": "• 发布宣扬自我伤害、暴力或违法活动的内容",
+      "section4Bullet4": "• 歪曲您的身份或专业资质",
+      "section4Bullet5": "• 将平台用于与治疗服务无关的商业招揽",
+      "section4Bullet6": "• 尝试访问其他用户的数据或规避安全措施",
+      "section4Bullet7": "• 在平台上使用自动化脚本、机器人或爬虫",
+      "section4Bullet8": "• 上传恶意文件或代码",
+      "section4Bullet9": "• 使用 AI 功能生成有害、误导性或临床上危险的内容",
+      "section5Title": "5. 同伴圈子行为规范",
+      "section5Intro": "在同伴支持圈子内,还适用以下附加规则:",
+      "section5Bullet1": "• 尊重保密原则——不得在圈子外分享他人披露的内容",
+      "section5Bullet2": "• 如果您不是合格的专业人员,不得提供临床建议",
+      "section5Bullet3": "• 遵守版主的指示",
+      "section5Bullet4": "• 使用“我”语句,避免对抗性语言",
+      "section6Title": "6. 内容标准",
+      "section6Intro": "您创建的所有内容(日记条目、反思、圈子消息)均不得包含:",
+      "section6Bullet1": "• 仇恨言论或歧视性内容",
+      "section6Bullet2": "• 露骨的色情内容",
+      "section6Bullet3": "• 侵犯知识产权的内容",
+      "section6Bullet4": "• 垃圾信息或重复性干扰内容",
+      "section7Title": "7. 执行",
+      "section7Intro": "违反本政策可能导致:",
+      "section7Bullet1": "• 正式警告",
+      "section7Bullet2": "• 账户功能被暂时停用",
+      "section7Bullet3": "• 被移出同伴支持圈子",
+      "section7Bullet4": "• 账户被永久终止",
+      "section7Bullet5": "• 在法律要求的情况下向相关部门举报",
+      "section7Closing": "对于非严重违规行为,Theralink 实行三振出局制度。严重违规行为(例如暴力威胁、资质欺诈)可能导致立即终止账户。",
+      "section8Title": "8. 举报违规行为",
+      "section8Body": "如果您目睹违反本政策的行为,请通过 info@theralinkapp.me 或应用内的审核举报系统进行举报。所有举报均会以保密方式进行审查。",
+      "section9Title": "9. 本政策的变更",
+      "section9Body": "我们可能会定期更新本可接受使用政策。重大变更将通过平台进行通知。继续使用即表示接受更新后的政策。",
+      "section10Title": "10. 联系我们",
+      "section10Line1": "电子邮箱:info@theralinkapp.me",
+      "section10Line2": "所在地:英国",
+      "footerLine": "Theralink。可接受使用政策。第 {{page}} 页,共 {{total}} 页"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "下载 PDF",
+    "title": "数据处理协议",
+    "effectiveDate": "生效日期:{{date}}",
+    "section1": {
+      "title": "1. 各方",
+      "intro": "本数据处理协议(“DPA”)由以下双方订立:",
+      "bullet1": "<1>治疗师</1>(“数据控制者”)——使用 Theralink 管理来访者关系的注册专业人员。",
+      "bullet2": "<1>Theralink</1>(“数据处理者”)——在英国运营、代表数据控制者处理个人数据的平台。"
+    },
+    "section2": {
+      "title": "2. 定义",
+      "body": "“个人数据”“处理”“数据主体”“分包处理商”和“监管机构”的含义与<1>英国 GDPR</1>及<3>《2018年数据保护法》</3>中所赋予的含义相同。"
+    },
+    "section3": {
+      "title": "3. 范围与目的",
+      "body1": "Theralink 处理个人数据仅为提供治疗师门户所需,包括:来访者关系管理、疗程记录、日程安排、结果追踪以及 AI 辅助的疗程准备。",
+      "body2": "<1>数据主体:</1>在 Theralink 平台注册的治疗师来访者。",
+      "body3": "<1>数据类别:</1>姓名、电子邮箱、情绪打卡数据、日记条目、疗程记录、评估分数以及治疗师与来访者之间的通讯。"
+    },
+    "section4": {
+      "title": "4. 处理者的义务",
+      "intro": "Theralink 应当:",
+      "bullet1": "仅依据控制者的书面指示处理个人数据。",
+      "bullet2": "确保被授权处理个人数据的人员受到保密义务的约束。",
+      "bullet3Intro": "依据英国 GDPR 第32条实施适当的技术和组织措施:",
+      "bullet3Sub1": "静态数据采用 AES-256 加密,传输中采用 TLS 1.3 加密",
+      "bullet3Sub2": "行级安全确保治疗师与来访者之间的数据隔离",
+      "bullet3Sub3": "定期进行安全评估与访问审计",
+      "bullet4": "未经事先书面授权,不得聘用其他处理者。",
+      "bullet5": "协助控制者响应数据主体请求(访问、更正、删除、数据可携带)。",
+      "bullet6": "协议终止后删除或返还所有个人数据,法律要求保留的除外。",
+      "bullet7": "提供证明合规所需的一切信息,并配合审计。"
+    },
+    "section5": {
+      "title": "5. 分包处理商",
+      "intro": "Theralink 使用以下类别的分包处理商:",
+      "bullet1": "云托管基础设施(数据存储与计算)",
+      "bullet2": "身份验证服务(身份核实)",
+      "bullet3": "AI 模型提供商(疗程准备用途——提供商不保留任何数据)",
+      "notice": "如分包处理商发生任何变更,将<1>提前 30 天</1>通知控制者。"
+    },
+    "section6": {
+      "title": "6. 数据泄露通知",
+      "intro": "Theralink 在获知个人数据泄露后应<1>不得无故拖延</1>(且不迟于 72 小时内)通知控制者,并提供以下信息:",
+      "bullet1": "泄露的性质,包括受影响数据主体的类别及大致数量",
+      "bullet2": "数据保护联系人的联系方式",
+      "bullet3": "泄露可能造成的后果",
+      "bullet4": "已采取或拟采取的应对措施"
+    },
+    "section7": {
+      "title": "7. 国际数据传输",
+      "body": "如个人数据被传输至英国境外,Theralink 将确保采取适当的保障措施,包括视情况使用英国国际数据传输协议或标准合同条款。"
+    },
+    "section8": {
+      "title": "8. 数据保留",
+      "body": "个人数据将在治疗师账户处于活跃状态期间予以保留。账户关闭或与来访者断开连接后,数据将在<1>90 天</1>内删除,除非存在法律保留义务。"
+    },
+    "section9": {
+      "title": "9. 适用法律",
+      "body": "本 DPA 受英格兰与威尔士法律管辖。任何争议均应由英格兰与威尔士法院专属管辖。"
+    },
+    "section10": {
+      "title": "10. 联系我们",
+      "email": "电子邮箱:<1>info@theralinkapp.me</1>",
+      "location": "所在地:英国"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "数据处理协议——机密",
+      "effectiveDateLine": "生效日期:{{date}}",
+      "section1Title": "1. 各方",
+      "section1Intro": "本数据处理协议(“DPA”)由以下双方订立:",
+      "section1Bullet1": "• 治疗师(“数据控制者”)——使用 Theralink 管理来访者关系的注册专业人员。",
+      "section1Bullet2": "• Theralink(“数据处理者”)——在英国运营、代表数据控制者处理个人数据的平台。",
+      "section2Title": "2. 定义",
+      "section2Body": "“个人数据”“处理”“数据主体”“分包处理商”和“监管机构”的含义与英国 GDPR 及《2018年数据保护法》中所赋予的含义相同。",
+      "section3Title": "3. 范围与目的",
+      "section3Body1": "Theralink 处理个人数据仅为提供治疗师门户所需,包括:来访者关系管理、疗程记录、日程安排、结果追踪以及 AI 辅助的疗程准备。",
+      "section3Body2": "数据主体包括:在 Theralink 平台注册的治疗师来访者。",
+      "section3Body3": "所处理的数据类别:姓名、电子邮箱、情绪打卡数据、日记条目、疗程记录、评估分数以及治疗师与来访者之间的通讯。",
+      "section4Title": "4. 处理者的义务",
+      "section4Intro": "Theralink 应当:",
+      "section4A": "a) 仅依据控制者的书面指示处理个人数据,包括向第三国的传输。",
+      "section4B": "b) 确保被授权处理个人数据的人员受到保密义务的约束。",
+      "section4C": "c) 依据英国 GDPR 第32条实施适当的技术和组织措施,包括:",
+      "section4CBullet1": "   • 静态数据采用 AES-256 加密,传输中采用 TLS 1.3 加密",
+      "section4CBullet2": "   • 行级安全确保治疗师与来访者之间的数据隔离",
+      "section4CBullet3": "   • 定期进行安全评估与访问审计",
+      "section4D": "d) 未经控制者事先书面授权,不得聘用其他处理者。",
+      "section4E": "e) 协助控制者响应数据主体请求(访问、更正、删除、数据可携带)。",
+      "section4F": "f) 协议终止后删除或返还所有个人数据,法律要求保留的除外。",
+      "section4G": "g) 提供证明合规所需的一切信息,并配合审计。",
+      "section5Title": "5. 分包处理商",
+      "section5Intro": "Theralink 使用以下类别的分包处理商:",
+      "section5Bullet1": "• 云托管基础设施(数据存储与计算)",
+      "section5Bullet2": "• 身份验证服务(身份核实)",
+      "section5Bullet3": "• AI 模型提供商(疗程准备用途——提供商不保留任何数据)",
+      "section5Notice": "如分包处理商发生任何变更,将提前 30 天通知控制者。",
+      "section6Title": "6. 数据泄露通知",
+      "section6Intro": "Theralink 在获知个人数据泄露后应不得无故拖延(且无论如何应在 72 小时内)通知控制者,并提供以下信息:",
+      "section6Bullet1": "• 泄露的性质,包括受影响数据主体的类别及大致数量",
+      "section6Bullet2": "• 数据保护联系人的姓名及联系方式",
+      "section6Bullet3": "• 泄露可能造成的后果",
+      "section6Bullet4": "• 已采取或拟采取的应对措施",
+      "section7Title": "7. 国际数据传输",
+      "section7Body": "如个人数据被传输至英国境外,Theralink 将确保采取适当的保障措施,包括视情况使用英国国际数据传输协议或标准合同条款。",
+      "section8Title": "8. 数据保留",
+      "section8Body": "个人数据将在治疗师账户处于活跃状态期间予以保留。账户关闭或与来访者断开连接后,数据将在 90 天内删除,除非存在法律保留义务。",
+      "section9Title": "9. 适用法律",
+      "section9Body": "本 DPA 受英格兰与威尔士法律管辖。任何争议均应由英格兰与威尔士法院专属管辖。",
+      "section10Title": "10. 联系我们",
+      "section10Line1": "数据保护咨询:info@theralinkapp.me",
+      "section10Line2": "所在地:英国",
+      "footerLine": "Theralink。数据处理协议。第 {{page}} 页,共 {{total}} 页"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "下载 PDF",
+    "title": "治疗师协议",
+    "effectiveDate": "生效日期:{{date}}",
+    "section1": {
+      "title": "1. 引言",
+      "body": "本治疗师协议(“协议”)规范 Theralink 与使用本平台管理来访者关系并提供治疗支持的治疗师(“您”“治疗师”)之间的关系。"
+    },
+    "section2": {
+      "title": "2. 资格与资质",
+      "intro": "在 Theralink 上注册为治疗师即表示您确认:",
+      "bullet1": "您持有咨询、心理治疗或临床心理学方面公认的资质",
+      "bullet2": "您是相关专业团体(如 BACP、UKCP、BPS、HCPC)的成员",
+      "bullet3": "您持有专业弥偿保险",
+      "bullet4": "您遵守所属专业团体的伦理框架",
+      "bullet5": "您在所在司法辖区拥有合法执业资格",
+      "closing": "Theralink 保留要求提供资质证明的权利,并可在核实完成前暂停相关账户。"
+    },
+    "section3": {
+      "title": "3. 专业行为",
+      "intro": "您同意:",
+      "bullet1": "始终与来访者保持适当的专业界限",
+      "bullet2": "在您的能力范围内提供服务",
+      "bullet3": "及时响应风险提示与保护相关问题",
+      "bullet4": "依据您的专业守则及英国 GDPR 维护保密性",
+      "bullet5": "不利用 Theralink 违反本条款招揽平台外的服务对象",
+      "bullet6": "遵守 Theralink 的保护政策和可接受使用政策"
+    },
+    "section4": {
+      "title": "4. 数据责任",
+      "intro": "作为您来访者数据的数据控制者(依据<1>数据处理协议</1>):",
+      "bullet1": "您负责从来访者处获得适当的同意",
+      "bullet2": "您必须按照所属专业团体的要求维护自己的记录",
+      "bullet3": "您不得在不安全的位置导出或存储来访者数据",
+      "bullet4": "如您得知发生影响来访者的数据泄露事件,必须通知 Theralink"
+    },
+    "section5": {
+      "title": "5. 临床责任",
+      "intro": "Theralink 是一款执业管理与来访者支持工具。<1>来访者护理的临床责任完全由您承担。</1>Theralink 不会:",
+      "bullet1": "提供临床督导",
+      "bullet2": "代表您作出临床决定",
+      "bullet3": "保证 AI 生成的疗程准备内容的准确性",
+      "bullet4": "对临床结果承担责任"
+    },
+    "section6": {
+      "title": "6. AI 辅助功能",
+      "intro": "Theralink 提供 AI 辅助的疗程准备与洞察功能。您确认:",
+      "bullet1": "AI 输出仅为建议,必须结合专业判断进行审查",
+      "bullet2": "AI 生成的内容不构成临床建议",
+      "bullet3": "您对使用 AI 辅助信息作出的任何临床决定负责"
+    },
+    "section7": {
+      "title": "7. 同伴圈子管理",
+      "intro": "如果您担任同伴支持圈子的版主,您同意:",
+      "bullet1": "完成所需的保护培训",
+      "bullet2": "遵守圈子管理指南",
+      "bullet3": "通过版主日志报告保护相关事件",
+      "bullet4": "在群体环境中保持专业界限"
+    },
+    "section8": {
+      "title": "8. 费用与付款",
+      "body": "Theralink 的治疗师功能可能需按现行定价方案收取订阅费或按来访者计费。Theralink 保留提前 30 天通知后调整定价的权利。"
+    },
+    "section9": {
+      "title": "9. 终止",
+      "intro": "任何一方均可提前 30 天书面通知终止本协议。协议终止后:",
+      "bullet1": "来访者关系将以有序方式逐步终止",
+      "bullet2": "来访者数据将保留 90 天后删除(法律另有要求的除外)",
+      "bullet3": "您必须告知您的来访者相关过渡安排"
+    },
+    "section10": {
+      "title": "10. 责任限制",
+      "intro": "Theralink 按“现状”提供本平台,并在法律允许的最大范围内排除以下责任:",
+      "bullet1": "因您使用本平台而产生的临床结果",
+      "bullet2": "超出合理技术保障范围的数据丢失",
+      "bullet3": "来访者的行为或疏漏",
+      "bullet4": "第三方服务中断"
+    },
+    "section11": {
+      "title": "11. 适用法律",
+      "body": "本协议受英格兰与威尔士法律管辖。"
+    },
+    "section12": {
+      "title": "12. 联系我们",
+      "email": "电子邮箱:<1>info@theralinkapp.me</1>",
+      "location": "所在地:英国"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "治疗师协议",
+      "effectiveDateLine": "生效日期:{{date}}",
+      "section1Title": "1. 引言",
+      "section1Body": "本治疗师协议(“协议”)规范 Theralink 与使用本平台管理来访者关系并提供治疗支持的治疗师(“您”“治疗师”)之间的关系。",
+      "section2Title": "2. 资格与资质",
+      "section2Intro": "在 Theralink 上注册为治疗师即表示您确认:",
+      "section2Bullet1": "• 您持有咨询、心理治疗或临床心理学方面公认的资质",
+      "section2Bullet2": "• 您是相关专业团体(如 BACP、UKCP、BPS、HCPC)的成员",
+      "section2Bullet3": "• 您持有专业弥偿保险",
+      "section2Bullet4": "• 您遵守所属专业团体的伦理框架",
+      "section2Bullet5": "• 您在所在司法辖区拥有合法执业资格",
+      "section2Closing": "Theralink 保留要求提供资质证明的权利,并可在核实完成前暂停相关账户。",
+      "section3Title": "3. 专业行为",
+      "section3Intro": "您同意:",
+      "section3Bullet1": "• 始终与来访者保持适当的专业界限",
+      "section3Bullet2": "• 在您的能力范围内提供服务",
+      "section3Bullet3": "• 及时响应风险提示与保护相关问题",
+      "section3Bullet4": "• 依据您的专业守则及英国 GDPR 维护保密性",
+      "section3Bullet5": "• 不利用 Theralink 违反本条款招揽平台外的服务对象",
+      "section3Bullet6": "• 遵守 Theralink 的保护政策和可接受使用政策",
+      "section4Title": "4. 数据责任",
+      "section4Intro": "作为您来访者数据的数据控制者(依据数据处理协议):",
+      "section4Bullet1": "• 您负责从来访者处获得适当的同意",
+      "section4Bullet2": "• 您必须按照所属专业团体的要求维护自己的记录",
+      "section4Bullet3": "• 您不得在不安全的位置导出或存储来访者数据",
+      "section4Bullet4": "• 如您得知发生影响来访者的数据泄露事件,必须通知 Theralink",
+      "section5Title": "5. 临床责任",
+      "section5Intro": "Theralink 是一款执业管理与来访者支持工具。来访者护理的临床责任完全由您承担。Theralink 不会:",
+      "section5Bullet1": "• 提供临床督导",
+      "section5Bullet2": "• 代表您作出临床决定",
+      "section5Bullet3": "• 保证 AI 生成的疗程准备内容的准确性",
+      "section5Bullet4": "• 对临床结果承担责任",
+      "section6Title": "6. AI 辅助功能",
+      "section6Intro": "Theralink 提供 AI 辅助的疗程准备与洞察功能。您确认:",
+      "section6Bullet1": "• AI 输出仅为建议,必须结合专业判断进行审查",
+      "section6Bullet2": "• AI 生成的内容不构成临床建议",
+      "section6Bullet3": "• 您对使用 AI 辅助信息作出的任何临床决定负责",
+      "section7Title": "7. 同伴圈子管理",
+      "section7Intro": "如果您担任同伴支持圈子的版主,您同意:",
+      "section7Bullet1": "• 完成所需的保护培训",
+      "section7Bullet2": "• 遵守圈子管理指南",
+      "section7Bullet3": "• 通过版主日志报告保护相关事件",
+      "section7Bullet4": "• 在群体环境中保持专业界限",
+      "section8Title": "8. 费用与付款",
+      "section8Body": "Theralink 的治疗师功能可能需按现行定价方案收取订阅费或按来访者计费。Theralink 保留提前 30 天通知后调整定价的权利。",
+      "section9Title": "9. 终止",
+      "section9Intro": "任何一方均可提前 30 天书面通知终止本协议。协议终止后:",
+      "section9Bullet1": "• 来访者关系将以有序方式逐步终止",
+      "section9Bullet2": "• 来访者数据将保留 90 天后删除(法律另有要求的除外)",
+      "section9Bullet3": "• 您必须告知您的来访者相关过渡安排",
+      "section10Title": "10. 责任限制",
+      "section10Intro": "Theralink 按“现状”提供本平台,并在法律允许的最大范围内排除以下责任:",
+      "section10Bullet1": "• 因您使用本平台而产生的临床结果",
+      "section10Bullet2": "• 超出合理技术保障范围的数据丢失",
+      "section10Bullet3": "• 来访者的行为或疏漏",
+      "section10Bullet4": "• 第三方服务中断",
+      "section11Title": "11. 适用法律",
+      "section11Body": "本协议受英格兰与威尔士法律管辖。",
+      "section12Title": "12. 联系我们",
+      "section12Body": "治疗师支持:info@theralinkapp.me",
+      "footerLine": "Theralink。治疗师协议。第 {{page}} 页,共 {{total}} 页"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "安全常见问题",
+    "pageDescription": "关于 Theralink 如何存储、加密和保护您的信息的常见问题解答。",
+    "backToTrust": "返回信任中心",
+    "title": "安全常见问题",
+    "subtitle": "针对来访者、治疗师和机构最常提出问题的直接解答。",
+    "faq1": {
+      "q": "我的数据存储在哪里?",
+      "a": "您的信息存储在受管理的云基础设施上(Supabase,通过 Lovable Cloud 提供),主要数据存放在英国和欧盟。如分包处理商在英国境外运营,我们将依据标准合同条款进行保障。"
+    },
+    "faq2": {
+      "q": "我的信息是否加密?",
+      "a": "是的。所有流量均使用 TLS 在传输过程中加密,数据在受管理的基础设施上静态加密。备份数据同样受到相同的加密保护。我们不使用端到端加密,因为这会妨碍您选择使用的共享与支持功能。"
+    },
+    "faq3": {
+      "q": "谁可以访问我的信息?",
+      "a": "只有您本人,以及您明确选择共享的治疗师。访问规则在数据库层面强制执行,因此一位治疗师无法看到另一位治疗师的来访者。治疗师的敏感操作会被写入审计日志。"
+    },
+    "faq4": {
+      "q": "Theralink 是否出售用户数据?",
+      "a": "不会。我们从不出售或出租个人信息,也不会与广告商或数据画像供应商共享数据。"
+    },
+    "faq5": {
+      "q": "AI 可以读取我的信息吗?",
+      "a": "AI 功能仅处理生成您所请求内容(如反思或摘要)所需的内容。您的心理健康内容绝不会被用于训练 AI 模型,模型提供商也不会将其保留用于训练。"
+    },
+    "faq6": {
+      "q": "我的账户如何受到保护?",
+      "a": "账户采用安全身份验证机制,包括密码泄露检测、可选的两步验证,以及随时可从其他设备登出的功能。"
+    },
+    "faq7": {
+      "q": "治疗师可以导出他们的数据吗?",
+      "a": "可以。治疗师可以将来访者的进展报告和疗程记录导出为 PDF,也可以通过发邮件给我们请求导出其账户数据的完整副本。"
+    },
+    "faq8": {
+      "q": "如果发生安全事件会怎样?",
+      "a": "我们遵循有文档记录的事件响应流程。如发生影响用户的个人数据泄露事件,我们将在要求的情况下于 72 小时内通知英国 ICO,并直接通知受影响的用户。"
+    },
+    "faq9": {
+      "q": "我如何就隐私问题联系团队?",
+      "a": "请发送邮件至 info@theralinkapp.me。我们会在一个月内回复数据保护相关请求。"
+    },
+    "footerLine": "还有疑问?请发送邮件至<1>info@theralinkapp.me</1>,或阅读<2>安全与隐私</2>页面。"
+  },
+  "aiTransparency": {
+    "backAriaLabel": "返回",
+    "headerTitle": "Theralink 如何使用 AI",
+    "introBanner": "关于 AI 在 Theralink 中的定位、它做什么、不做什么,以及来访者文本实际去向的通俗说明。",
+    "section1": {
+      "title": "AI 做什么",
+      "item1": "<1>会前来访者情况摘要,面向治疗师。</1>仅当您在“设置”中保持治疗师 AI 摘要功能开启时才会生成。在每次预定疗程前约 24 小时,自动化任务会将来访者过去 14 天的打卡记录(情绪、压力、睡眠、精力、情绪标签、自由文本反思)、反复出现的主题、生活经历标签以及任何保护提示,综合为一段 4 至 7 句的叙述性摘要,供治疗师参考。",
+      "item2": "<1>可选的应用内助手功能。</1>打卡后反思、情绪调节建议、专注洞察、“Thera”伴侣聊天,以及面向治疗师的疗程记录草稿助手。每项功能仅在用户主动触发时才会运行。"
+    },
+    "section2": {
+      "title": "风险筛查并非由 AI 完成",
+      "para1": "危机语言检测是一种在浏览器本地运行的确定性关键词扫描(例如“想死”“杀了自己”“伤害自己”)。该检测过程从不将内容发送至 AI 模型进行判断。一旦匹配成功,Theralink 会向来访者展示其所在国家/地区的危机资源。如果来访者连接了治疗师,该匹配还会创建一个风险提示,并显示在该治疗师的控制台中。",
+      "para2": "<1>风险提示是什么、不是什么。</1>当关键词扫描命中、打卡记录连续数天显示极低情绪,或来访者选择了明确的危机情绪标签时,系统会发出提示。该提示会出现在治疗师控制台中,如治疗师已开启邮件提醒,也会通过通知邮件发送。这是一项尽力而为的提醒,并非实时监控:没有人会在您书写内容时实时查看,提示可能要等数小时或数天后(取决于治疗师下次何时工作)才会被看到,Theralink 也绝不会代您联系紧急服务机构。",
+      "para3": "风险相关的临床责任始终由治疗师承担。Theralink 不是紧急或危机服务。如果您可能正处于紧急危险中,请使用您当地的紧急电话号码或您所在国家/地区的危机热线。"
+    },
+    "section3": {
+      "title": "来访者文本去向何处",
+      "item1": "AI 请求通过<1>Lovable AI Gateway</1>(一个服务器端代理)进行路由。请求随后被发送至<3>Google Gemini</3>(Gemini 模型)。内容不会发送给任何其他 AI 提供商。",
+      "item2": "我们不会使用您的内容训练任何模型,并且根据我们所依赖的企业级 API 条款,我们也不允许我们的 AI 提供商这样做。如有需要,我们可应要求提供当前提供商条款。",
+      "item3": "原始的打卡、日记和反思内容存储在 Theralink 的数据库中,处于静态加密状态,并采用行级安全,确保只有用户本人(及在明确连接情况下的治疗师)可以读取。",
+      "item4": "来访者与治疗师之间的<1>直接消息</1><3>不会发送给 AI</3>。这些消息会被存储,并在本地扫描危机关键词后展示给治疗师。",
+      "item5": "<1>日记条目与私人反思</1>仅在用户主动对其触发 AI 功能时才会被发送给 AI。它们绝不会被静默发送用于分析。"
+    },
+    "section4": {
+      "title": "AI 不会做什么"
+    },
+    "doesNotDo": {
+      "item1": "诊断精神疾病",
+      "item2": "取代治疗师",
+      "item3": "作出临床决定",
+      "item4": "开具治疗处方",
+      "item5": "取代紧急服务",
+      "item6": "与其他用户共享私人信息",
+      "item7": "评估或评定自杀或自我伤害风险",
+      "item8": "代表治疗师向来访者发送消息",
+      "item9": "随时间学习您的数据——每次请求都是无状态的"
+    },
+    "section5": {
+      "title": "人工监督",
+      "body": "治疗师对每一项临床决定负责。AI 进行起草、总结和建议;由人来审查、编辑和决定。未经治疗师主动选择,AI 生成的任何内容都不会被发送给来访者或添加到临床记录中。AI 是助手,而非临床医生。"
+    },
+    "section6": {
+      "title": "负责任的 AI 原则"
+    },
+    "principles": {
+      "transparencyTitle": "透明",
+      "transparencyBody": "我们清楚说明 AI 在哪些地方被使用,以及它能看到什么。",
+      "privacyTitle": "隐私",
+      "privacyBody": "我们不会使用心理健康内容训练模型,您可以在设置中完全关闭 AI 功能。",
+      "oversightTitle": "人工监督",
+      "oversightBody": "临床判断始终由治疗师掌握。",
+      "fairnessTitle": "公平",
+      "fairnessBody": "我们会审查语言和建议,以避免刻板印象或排斥性表达。",
+      "improvementTitle": "持续改进",
+      "improvementBody": "我们会审查输出内容,并随着经验积累不断优化提示词。",
+      "safetyTitle": "安全",
+      "safetyBody": "风险检测是确定性的,危机资源始终触手可及。"
+    },
+    "footerLine": "对此有疑问?请发送邮件至 info@theralinkapp.me。完整的数据条款见我们的隐私政策和 DPA。另请参阅<1>信任中心</1>。"
+  },
+  "securityPrivacy": {
+    "backToTrust": "返回信任中心",
+    "pageTitle": "安全与隐私",
+    "pageDescription": "Theralink 如何存储、加密和保护心理健康信息,谁可以访问这些信息,以及我们如何负责任地使用 AI。",
+    "title": "安全与隐私",
+    "lastReviewed": "最后审查日期:{{date}}",
+    "intro": "心理健康信息理应获得最高级别的保护。Theralink 在设计之初就将安全与隐私置于核心地位,确保人们信任我们所托付的信息始终保持私密、受控和安全。本页面由 Theralink 团队维护,描述了我们当前运行的各项控制措施。",
+    "section1": {
+      "title": "您的数据如何存储",
+      "body": "来访者信息存储在受管理的云基础设施上(Supabase,通过 Lovable Cloud 提供),受到传输加密、静态加密、安全身份验证、数据库级访问规则以及行业标准运营实践的保护。"
+    },
+    "section2": {
+      "title": "您的信息",
+      "bullet1": "我们绝不出售个人信息。",
+      "bullet2": "您的信息仅用于提供 Theralink 服务。",
+      "bullet3": "只有获得授权的用户才能访问自己的信息。",
+      "bullet4": "您始终掌控自己的个人数据,包括删除权。"
+    },
+    "section3": {
+      "title": "AI 与您的数据",
+      "body": "AI 协助提供个性化反思、健康练习、行政协助以及提升治疗师工作效率。AI 绝不会诊断精神疾病、取代治疗师、作出临床决定、开具治疗处方,或在没有人工监督的情况下运作。临床判断始终由治疗师掌握。",
+      "readMore": "阅读完整的<1>AI 透明度</1>页面。"
+    },
+    "section4": {
+      "title": "加密",
+      "transit": "<1>传输中:</1>所有流量均通过启用 HSTS 的 HTTPS 提供服务,不存在任何明文端点。",
+      "atRest": "<1>静态存储:</1>数据在受管理的基础设施上采用 AES-256 加密。备份数据同样受到相同的加密保护。",
+      "e2eeNote": "<1>关于端到端加密的说明:</1>我们不使用真正的端到端加密,因为这样做会妨碍您的治疗师读取您选择与其分享的内容,并会破坏帮助您在疗程之间进行情绪调节的 AI 功能。相反,我们对平台可读取的数据实施严格的访问控制(详见下文)。"
+    },
+    "section5": {
+      "title": "访问控制",
+      "bullet1": "行级安全(RLS)在数据库层面对每一张存有用户数据的表强制执行。即使我们的应用代码中存在漏洞,一位治疗师也绝对无法查询另一位治疗师的来访者数据。",
+      "bullet2": "角色信息与用户资料存储在不同的表中,以防止最常见的权限提升攻击模式。",
+      "bullet3": "治疗师的敏感操作(查看来访者打卡记录、打开会前情况摘要)会向审计日志写入一条记录。",
+      "bullet4": "边缘函数会显式验证会话令牌,不会隐式信任任何用户提供的标识符。",
+      "bullet5": "治疗师资质证明与上传的文件存储在私有存储桶中,并配有与验证链绑定的明确上传策略。"
+    },
+    "section6": {
+      "title": "账户安全",
+      "bullet1": "<1>密码泄露防护:</1>新密码会与“Have I Been Pwned”数据库进行比对,已被重复使用或曾遭泄露的密码将在注册及修改密码时被拒绝。",
+      "bullet2": "<1>两步验证(TOTP):</1>每个账户均可在个人资料页面的安全部分启用。强烈建议持有来访者数据的账户启用此功能。",
+      "bullet3": "<1>不支持匿名注册。</1>需使用邮箱和密码,或 Google 登录。",
+      "bullet4": "<1>会话控制:</1>您可以随时在个人资料页面的安全部分,从所有其他设备登出。",
+      "bullet5": "<1>与治疗师共享:</1>在您连接治疗师之前,您所写的一切内容都仅对您本人可见。当您接受一位治疗师后,您的打卡记录将对该治疗师可见,以便其从一开始就掌握相关背景信息。日记条目和反思内容将保持私密,除非您逐条选择分享,断开连接后将停止共享。",
+      "bullet6": "<1>闲置账户保留:</1>连续 24 个月未活跃的账户将被软删除,并有 30 天的宽限期,之后才会被永久移除。在这两个步骤之前,我们都会向来访者发送邮件通知。"
+    },
+    "section7": {
+      "title": "数据所在地",
+      "body": "Theralink 面向国际用户提供服务。我们的基础设施提供商将主数据库和文件存储托管在欧盟/英国境内,支持服务可能来自其他地区。如分包处理商在该区域以外处理数据,我们将依据标准合同条款予以保障。如您需要就特定部署的当前托管地区获得书面确认,请与我们联系,我们将为您提供。"
+    },
+    "section8": {
+      "title": "我们绝不做的事",
+      "bullet1": "我们不会出售或出租任何个人数据。",
+      "bullet2": "我们不会使用心理健康内容(反思、日记、聊天记录)来训练 AI 模型。发送给 AI 伴侣的对话不会被模型提供商保留用于训练。",
+      "bullet3": "我们不会与构建用户画像的广告商或分析供应商共享数据。"
+    },
+    "section9": {
+      "title": "您的权利",
+      "intro": "无论您身在何处,您都可以要求我们(这些权利受英国/欧盟 GDPR 保障,我们对所有用户一视同仁地予以适用):",
+      "bullet1": "获取您数据的副本。",
+      "bullet2": "更正任何错误信息。",
+      "bullet3": "删除您的账户——这将连锁删除您在平台各处的打卡记录、反思、消息、任务分配及审计历史。",
+      "bullet4": "限制或反对数据处理。",
+      "bullet5": "将您的数据迁移至其他服务。",
+      "contactLine": "联系<1>info@theralinkapp.me</1>。我们将在一个月内回复。"
+    },
+    "section10": {
+      "title": "分包处理商",
+      "intro": "以下是唯一接触用户数据的第三方,且仅限于下列列明的有限目的。"
+    },
+    "subprocessors": {
+      "headerProvider": "提供商",
+      "headerPurpose": "用途",
+      "headerRegion": "地区",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "数据库、身份验证、文件存储、边缘函数",
+      "row1Region": "欧盟/英国",
+      "row2Name": "Resend",
+      "row2Purpose": "交易类及身份验证邮件投递",
+      "row2Region": "欧盟/美国(已签订 SCC)",
+      "row3Name": "Stripe",
+      "row3Purpose": "治疗师订阅账单(不涉及来访者数据)",
+      "row3Region": "欧盟/美国(已签订 SCC)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "AI 伴侣回复生成。不使用用户数据进行训练。",
+      "row4Region": "欧盟/美国(已签订 SCC)"
+    },
+    "section11": {
+      "title": "如果出现问题",
+      "body": "我们遵循有文档记录的事件响应流程。如发生影响用户的个人数据泄露事件,我们将在要求的情况下于 72 小时内通知相关监管机构(我们英国注册对应的英国 ICO,以及任何其他适用的监管机构),并直接通知受影响的用户。",
+      "linksLine": "阅读完整的<1>事件响应政策</1>。如需报告漏洞,请参阅<2>我们的负责任披露页面</2>。"
+    },
+    "section12": {
+      "title": "合规与文档",
+      "linkPrivacyPolicy": "隐私政策",
+      "linkDpa": "数据处理协议",
+      "linkDpia": "数据保护影响评估(DPIA)",
+      "linkSafeguarding": "保护政策",
+      "linkAcceptableUse": "可接受使用政策",
+      "linkTerms": "使用条款",
+      "icoLine": "英国 ICO 数据控制者注册号:<1>{{number}}</1>",
+      "contactLabel": "数据保护联系人:"
+    },
+    "section13": {
+      "title": "如实说明的局限性",
+      "body": "我们目前尚未取得 SOC 2 或 ISO 27001 认证,也尚未委托进行独立的渗透测试。我们依赖受管理基础设施提供商的合规状况以及本页面所述的安全控制措施。随着业务发展,我们将补充这些外部认证并在此页面公布。"
+    },
+    "section14": {
+      "title": "需要帮助?",
+      "body": "对隐私或安全有疑问?请通过<1>info@theralinkapp.me</1>与我们联系。您也可以阅读<2>安全常见问题</2>。"
+    }
+  }
+}

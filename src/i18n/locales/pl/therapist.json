@@ -108,7 +108,10 @@
     "engagementTitle": "Wynik zaangażowania",
     "engagementHigh": "Wysoki",
     "engagementMedium": "Średni",
-    "engagementLow": "Niski"
+    "engagementLow": "Niski",
+    "clientFallback": "Klient",
+    "external": "Zewnętrzny",
+    "assignExercise": "Przypisz ćwiczenie"
   },
   "clientDetail": {
     "openWorkspace": "Przestrzeń robocza",
@@ -246,7 +249,32 @@
     "clientsSelected": "Wybranych klientów: {{count}}",
     "assignToCount": "Przypisz do {{count}} klientów",
     "bulkAssignSuccess": "Zadanie wysłane do {{count}} klientów",
-    "bulkAssignError": "Nie udało się wysłać niektórych zadań"
+    "bulkAssignError": "Nie udało się wysłać niektórych zadań",
+    "assignShort": "Przypisz",
+    "createDescription": "Przypisz zadanie domowe jednemu lub wielu klientom. Zobaczą je na swoim panelu.",
+    "deselectAll": "Odznacz wszystko",
+    "noActiveClients": "Brak aktywnych klientów.",
+    "clientFallback": "Klient",
+    "assignmentType": "Typ zadania",
+    "selectTypePlaceholder": "Wybierz typ",
+    "typeTrack": "Ścieżka",
+    "typeModule": "Moduł",
+    "typeSkillPractice": "Ćwiczenie umiejętności",
+    "typeJournalPrompt": "Podpowiedź do dziennika",
+    "typeCustom": "Niestandardowe",
+    "selectTrack": "Wybierz ścieżkę",
+    "chooseTrackPlaceholder": "Wybierz ścieżkę",
+    "completeTrackPrefix": "Zakończ: {{name}}",
+    "selectSkill": "Wybierz umiejętność",
+    "chooseSkillPlaceholder": "Wybierz umiejętność",
+    "practiceSkillPrefix": "Poćwicz: {{name}}",
+    "titleLabel": "Tytuł",
+    "titlePlaceholder": "Tytuł zadania",
+    "instructionsLabel": "Instrukcje (opcjonalnie)",
+    "instructionsPlaceholder": "Dodaj konkretne instrukcje dla swojego klienta...",
+    "dueDateOptional": "Termin (opcjonalnie)",
+    "cancel": "Anuluj",
+    "creating": "Tworzenie…"
   },
   "sessionNotes": {
     "title": "Notatki z sesji",
@@ -299,7 +327,11 @@
       "mindfulness": "Uważność",
       "sleepIssues": "Problemy ze snem",
       "workStress": "Stres w pracy"
-    }
+    },
+    "aiSharingDeclinedFallback": "Ten klient wyłączył udostępnianie AI swojemu terapeucie.",
+    "soapDraftReady": "Szkic SOAP gotowy. Edytuj w razie potrzeby.",
+    "aiDraftReady": "Szkic AI gotowy. Edytuj w razie potrzeby.",
+    "draftFailedFallback": "Nie udało się wygenerować szkicu"
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji AI",
@@ -322,7 +354,22 @@
     "generatedAgo": "Wygenerowano {{time}} temu",
     "noClientSelected": "Wybierz klienta powyżej, by wygenerować przygotowanie do sesji.",
     "cachedLabel": "Z pamięci podręcznej. wygenerowano {{time}} temu",
-    "loadedFromCache": "Wczytano z pamięci podręcznej"
+    "loadedFromCache": "Wczytano z pamięci podręcznej",
+    "snapshotLabel": "Migawka sesji. Ostatnie 7 dni",
+    "clientFallback": "Klient",
+    "externalSuffix": " (Zewnętrzny)",
+    "couldNotSaveTitle": "Nie udało się zapisać",
+    "couldNotSaveDescription": "Spróbuj ponownie.",
+    "sections": {
+      "quickOverview": "Szybki przegląd",
+      "keyPatterns": "Kluczowe wzorce",
+      "keyTriggersStressors": "Kluczowe wyzwalacze i stresory",
+      "suggestedSessionTopics": "Proponowane tematy sesji",
+      "progressStrengths": "Postępy i mocne strony",
+      "areasOfConcern": "Obszary niepokoju",
+      "notes": "Notatki",
+      "generalSummary": "Podsumowanie ogólne"
+    }
   },
   "insights": {
     "title": "Spostrzeżenia o klientach",
@@ -402,7 +449,12 @@
       "past": "Poprzednie sesje",
       "markComplete": "Oznacz jako ukończone",
       "completeAndNotes": "Zakończ i dodaj notatki"
-    }
+    },
+    "sessionPrep": "Przygotowanie do sesji",
+    "videoCall": "Rozmowa wideo",
+    "joinVideoRoom": "Dołącz do pokoju wideo",
+    "availableTenMinBefore": "Dostępne 10 minut przed zaplanowaną sesją",
+    "showMoreOptionsAriaLabel": "Pokaż więcej opcji przestrzeni roboczej"
   },
   "availability": {
     "title": "Dostępność tygodniowa",
@@ -438,7 +490,12 @@
       "confirmed": "Potwierdzone",
       "declined": "Odrzucone",
       "pending": "Oczekujące"
-    }
+    },
+    "invalidTimeTitle": "Nieprawidłowa godzina",
+    "invalidTimeDescription": "Godzina zakończenia musi być późniejsza niż godzina rozpoczęcia.",
+    "error": "Błąd",
+    "couldNotSaveSlot": "Nie udało się zapisać przedziału czasowego.",
+    "clientFallback": "Klient"
   },
   "moderation": {
     "loading": "Ładowanie zadań moderacyjnych…",
@@ -489,7 +546,11 @@
     "low": "Niski",
     "checkIns": "Check-iny",
     "modulesCompleted": "Ukończone moduły",
-    "lastLogin": "Ostatnie logowanie"
+    "lastLogin": "Ostatnie logowanie",
+    "scoreTitle": "Wynik zaangażowania",
+    "assignments": "Zadania",
+    "modules": "Moduły",
+    "activity": "Aktywność"
   },
   "subscription": {
     "title": "Subskrypcja",
@@ -748,7 +809,43 @@
     "validationError": "Wybierz zarówno model pracy między sesjami, jak i częstotliwość przeglądu.",
     "saveError": "Nie udało się zapisać granic",
     "saveSuccessTitle": "Granice zaktualizowane",
-    "saveSuccessDesc": "Twoi klienci zobaczą zaktualizowane oczekiwania."
+    "saveSuccessDesc": "Twoi klienci zobaczą zaktualizowane oczekiwania.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Narzędzie do refleksji tylko przed sesjami",
+        "description": "Klienci korzystają z Theralink do własnej refleksji. Przeglądam tylko to, co pojawia się podczas naszych sesji."
+      },
+      "reviewsSummaries": {
+        "label": "Przeglądam podsumowania przed wizytami",
+        "description": "Czytam podsumowanie sesji przed każdą wizytą. Nie czytam pojedynczych wpisów."
+      },
+      "occasional": {
+        "label": "Sporadycznie przeglądam wpisy między sesjami",
+        "description": "Mogę sprawdzać udostępnione wpisy między sesjami, ale nie w czasie rzeczywistym."
+      },
+      "perClient": {
+        "label": "Zdecyduję indywidualnie dla każdego klienta",
+        "description": "Ustalam inne zasady z każdym klientem w zależności od naszej wspólnej pracy."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Tylko przed wizytami",
+        "clientCopy": "Twój terapeuta przegląda Theralink przed zaplanowanymi wizytami."
+      },
+      "weekly": {
+        "label": "Co tydzień",
+        "clientCopy": "Twój terapeuta przegląda Theralink mniej więcej raz w tygodniu."
+      },
+      "onDemand": {
+        "label": "Tylko gdy sam(a) zdecyduję",
+        "clientCopy": "Twój terapeuta przegląda Theralink według własnego uznania, bez ustalonego harmonogramu."
+      },
+      "never": {
+        "label": "Nigdy (klienci korzystają samodzielnie)",
+        "clientCopy": "Twój terapeuta nie przegląda Twoich wpisów w Theralink. Ta przestrzeń służy Twojej własnej refleksji."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Kondycja portfela klientów",
@@ -2461,5 +2558,81 @@
       "malformedArray": "Jedno z pól listy (specjalizacje, modalności, języki, ubezpieczenia, kompetencje kulturowe) zawierało nieoczekiwany tekst. Otwórz ponownie ten krok i wybierz elementy jeszcze raz.",
       "submissionFailedTitle": "Przesłanie nie powiodło się"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Funt brytyjski",
+    "USD": "USD, {{symbol}} Dolar amerykański",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dolar kanadyjski",
+    "AUD": "AUD, {{symbol}} Dolar australijski",
+    "CHF": "CHF, {{symbol}} Frank szwajcarski",
+    "SEK": "SEK, {{symbol}} Korona szwedzka",
+    "NOK": "NOK, {{symbol}} Korona norweska",
+    "DKK": "DKK, {{symbol}} Korona duńska"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Wymagane uwierzytelnienie",
+    "authRequiredDescription": "Zaloguj się, aby subskrybować.",
+    "planUpdatedTitle": "Plan zaktualizowany",
+    "planUpdatedDescription": "Twoja subskrypcja została zmieniona.",
+    "checkoutErrorTitle": "Błąd płatności",
+    "checkoutFailedDefault": "Nie udało się utworzyć płatności",
+    "portalErrorTitle": "Błąd portalu",
+    "portalFailedDefault": "Nie udało się otworzyć portalu"
+  },
+  "common": {
+    "error": "Błąd",
+    "couldNotMarkReviewed": "Nie można oznaczyć jako sprawdzone.",
+    "couldNotSaveWorkspace": "Nie udało się zapisać obszaru roboczego."
+  },
+  "scheduleVideoModal": {
+    "title": "Zaplanuj sesję wideo",
+    "cancel": "Anuluj",
+    "scheduleWithPrefix": "Zaplanuj sesję wideo z",
+    "secureLinkNotice": "Zostanie wygenerowany bezpieczny link wideo. Obie strony dołączają z przeglądarki przez Jitsi Meet, bez potrzeby aplikacji.",
+    "dateLabel": "Data",
+    "selectDate": "Wybierz datę",
+    "hourLabel": "Godzina",
+    "minLabel": "Min",
+    "durationLabel": "Czas trwania",
+    "duration30": "30 minut",
+    "duration45": "45 minut",
+    "duration60": "60 minut",
+    "duration90": "90 minut",
+    "notesLabel": "Notatki (opcjonalnie)",
+    "notesPlaceholder": "Dodaj notatki do sesji...",
+    "scheduleSessionBtn": "Zaplanuj sesję",
+    "toastSelectDateTitle": "Wybierz datę",
+    "toastSelectDateDescription": "Wybierz datę sesji",
+    "toastInvalidTimeTitle": "Nieprawidłowa godzina",
+    "toastInvalidTimeDescription": "Wybierz przyszłą datę i godzinę",
+    "toastScheduleFailedDescription": "Nie udało się zaplanować sesji wideo"
+  },
+  "taskManager": {
+    "title": "Zadania",
+    "subtitle": "Śledź działania następcze i listę spraw do zrobienia w swojej praktyce.",
+    "addPlaceholder": "Dodaj zadanie...",
+    "add": "Dodaj",
+    "suggested": "Sugerowane",
+    "suggestionRiskFlag": "Sprawdź {{name}}. zgłoszenie ryzyka",
+    "suggestionMoodDeclining": "Przejrzyj {{name}}. nastrój się pogarsza",
+    "suggestionReply": "Odpowiedz {{name}}",
+    "completedCount": "Ukończone ({{count}})",
+    "empty": "Brak zadań. Dodaj jedno powyżej lub kliknij sugestię."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} zaproszenie oczekuje na odpowiedź",
+    "pendingInvitationsCount_few": "{{count}} zaproszenia oczekują na odpowiedź",
+    "pendingInvitationsCount_many": "{{count}} zaproszeń oczekuje na odpowiedź",
+    "pendingInvitationsCount_other": "{{count}} zaproszenia oczekuje na odpowiedź",
+    "emptyTitle": "Twoja przestrzeń pracy z klientami",
+    "emptyBody": "Możesz korzystać z Theralink, aby organizować swoją praktykę nawet bez podłączonych klientów. Notatki, zadania i dostępność działają samodzielnie. Zaproś klientów, gdy będziesz gotowy/a.",
+    "headerTitle": "Klienci",
+    "inviteButton": "Zaproś klienta",
+    "needsAttentionTitle": "Wymaga uwagi",
+    "needsAttentionCount_one": "{{count}} klient z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_few": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_many": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_other": "{{count}} klienta z aktualnym sygnałem bezpieczeństwa do sprawdzenia"
   }
 }

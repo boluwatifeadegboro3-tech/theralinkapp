@@ -14,7 +14,9 @@
       "checkIns": "Отметки",
       "modules": "Модули",
       "circles": "Круги"
-    }
+    },
+    "nicknameLabel": "Псевдоним (необязательно)",
+    "unknownDate": "Неизвестно"
   },
   "subscription": {
     "title": "Подписка",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Местоположение и часовой пояс",
     "country": "Страна",
-    "timezone": "Часовой пояс"
+    "timezone": "Часовой пояс",
+    "cardTitle": "Местоположение",
+    "cardDescription": "Используется для отображения соответствующих кризисных ресурсов и времени сессий.",
+    "countryPlaceholder": "Выберите вашу страну",
+    "timezonePlaceholder": "Выберите ваш часовой пояс",
+    "timezoneHint": "Время сессий круга поддержки будет отображаться в вашем часовом поясе."
   },
   "notifications": {
     "title": "Уведомления",
@@ -127,7 +134,8 @@
         "label": "Я согласен(на) на жёсткую честность, когда это нужно",
         "hint": "Thera может быть прямой, даже резкой, когда важно назвать паттерн, а не утешать. Никогда в разговоре, касающемся безопасности."
       }
-    }
+    },
+    "saveFailedTitle": "Не удалось сохранить"
   },
   "profilePage": {
     "title": "Профиль",
@@ -480,5 +488,54 @@
       "disabledTitle": "Двухфакторная проверка отключена"
     },
     "codePlaceholder": "123456"
+  },
+  "securitySettings": {
+    "title": "Безопасность",
+    "description": "Управляй настройками безопасности своей учётной записи.",
+    "otherDevices": "Другие устройства",
+    "otherDevicesDescription": "Выйти из всех сеансов, кроме этого",
+    "signingOut": "Выход…",
+    "signOutOthers": "Выйти на других устройствах",
+    "password": "Пароль",
+    "passwordDescription": "Изменить пароль аккаунта",
+    "change": "Изменить",
+    "changePasswordTitle": "Изменить пароль",
+    "changePasswordDescription": "Введи новый пароль для своей учётной записи.",
+    "newPassword": "Новый пароль",
+    "newPasswordPlaceholder": "Введите новый пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "confirmPasswordPlaceholder": "Подтвердите новый пароль",
+    "cancel": "Отмена",
+    "updating": "Обновление...",
+    "updatePassword": "Обновить пароль",
+    "error": "Ошибка",
+    "toastSignedOutOthersTitle": "Другие устройства вышли из системы",
+    "toastSignedOutOthersDescription": "Все остальные сеансы завершены. Это устройство остаётся в системе.",
+    "toastSignOutFailedDescription": "Не удалось выйти из других устройств. Попробуйте ещё раз.",
+    "toastPasswordTooShortTitle": "Пароль слишком короткий",
+    "toastPasswordTooShortDescription": "Пароль должен содержать не менее 6 символов.",
+    "toastPasswordsDontMatchTitle": "Пароли не совпадают",
+    "toastPasswordsDontMatchDescription": "Убедитесь, что оба пароля совпадают.",
+    "toastPasswordUpdatedTitle": "Пароль обновлён",
+    "toastPasswordUpdatedDescription": "Ваш пароль успешно изменён.",
+    "toastUpdateFailedDescription": "Не удалось обновить пароль. Попробуйте ещё раз."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Тема",
+    "themeCardDescription": "Светлая, тёмная или в соответствии с настройками вашего устройства.",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Системная",
+    "voiceCardTitle": "Голос",
+    "voiceCardDescription": "Выберите голос для озвучивания контента.",
+    "voiceSamplePhrase": "Это пример того, как я звучу. Я здесь, чтобы сопровождать вас на пути к благополучию.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Тёплый, спокойный женский голос",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Мягкий мужской голос",
+    "loading": "Загрузка...",
+    "stop": "Остановить",
+    "preview": "Прослушать",
+    "voiceDisclaimer": "Голоса на основе ИИ предоставлены ElevenLabs. Если недоступны, используется голос браузера."
   }
 }

@@ -146,5 +146,30 @@
     "joinSession": "セッションに参加",
     "noLinkYet": "リンクはまだありません",
     "leave": "退会する"
+  },
+  "circleCard": {
+    "full": "満席",
+    "spotsLeft_one": "残り{{count}}枠",
+    "spotsLeft_other": "残り{{count}}枠",
+    "moderatorLed": "モデレーター主導",
+    "member": "メンバー",
+    "joinMeeting": "ミーティングに参加",
+    "leave": "退出",
+    "reportDialogTitle": "問題を報告",
+    "reportDialogDescription": "気になることがあれば報告して、コミュニティの安全を保つのにご協力ください。",
+    "issueTypeLabel": "問題の種類",
+    "selectIssueTypePlaceholder": "問題の種類を選択",
+    "issueHarassment": "ハラスメント",
+    "issueInappropriateContent": "不適切なコンテンツ",
+    "issueCrisisBehavior": "危機的な言動",
+    "issueRuleViolation": "ルール違反",
+    "issueOther": "その他",
+    "additionalNotesLabel": "追加メモ（任意）",
+    "additionalNotesPlaceholder": "追加の状況があれば入力してください...",
+    "submitReport": "報告を送信",
+    "onWaitlist": "キャンセル待ち中",
+    "fullTryAnother": "満席です。別のセッションをお試しください",
+    "joinWaitlist": "キャンセル待ちに登録",
+    "join": "参加する"
   }
 }

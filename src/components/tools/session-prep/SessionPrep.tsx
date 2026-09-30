@@ -69,7 +69,7 @@ export function SessionPrep() {
           questions_for_therapist: questionsForTherapist,
         },
       });
-      toast({ title: 'Session prep saved', description: 'Your notes are ready for your next session.' });
+      toast({ title: t('sessionPrep.toastSavedTitle'), description: t('sessionPrep.toastSavedDescription') });
       loadDraft();
     } finally {
       setSaving(false);
@@ -81,20 +81,20 @@ export function SessionPrep() {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-base font-bold text-primary">Pre-Session Digest</h3>
+        <h3 className="text-base font-bold text-primary">{t('sessionPrep.digestHeading')}</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Prepare for your therapy session. your therapist can see these notes
+          {t('sessionPrep.digestSubheading')}
         </p>
         {lastSaved && (
           <p className="text-[11px] text-muted-foreground mt-1">
-            Last saved {formatDistanceToNow(new Date(lastSaved), { addSuffix: true })}
+            {t('sessionPrep.lastSaved', { time: formatDistanceToNow(new Date(lastSaved), { addSuffix: true }) })}
           </p>
         )}
       </div>
 
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-foreground">What happened this week?</Label>
+          <Label className="text-xs font-semibold text-foreground">{t('sessionPrep.weekEventsLabel')}</Label>
           <Textarea
             placeholder={t('sessionPrep.weekHighlightsPlaceholder')}
             value={weekEvents}
@@ -105,7 +105,7 @@ export function SessionPrep() {
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-foreground">How did you feel overall?</Label>
+          <Label className="text-xs font-semibold text-foreground">{t('sessionPrep.howFeltLabel')}</Label>
           <Textarea
             placeholder={t('sessionPrep.emotionalTonePlaceholder')}
             value={howFelt}
@@ -116,7 +116,7 @@ export function SessionPrep() {
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-foreground">What do you want to bring to your session?</Label>
+          <Label className="text-xs font-semibold text-foreground">{t('sessionPrep.bringToSessionLabel')}</Label>
           <Textarea
             placeholder={t('sessionPrep.topicToExplorePlaceholder')}
             value={bringToSession}
@@ -127,7 +127,7 @@ export function SessionPrep() {
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-foreground">Questions for your therapist</Label>
+          <Label className="text-xs font-semibold text-foreground">{t('sessionPrep.questionsForTherapistLabel')}</Label>
           <Textarea
             placeholder={t('sessionPrep.questionsPlaceholder')}
             value={questionsForTherapist}
@@ -140,7 +140,7 @@ export function SessionPrep() {
 
       <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
         <Save className="h-4 w-4 mr-2" />
-        {saving ? 'Saving…' : 'Save prep notes'}
+        {saving ? t('sessionPrep.savingBtn') : t('sessionPrep.saveNotesBtn')}
       </Button>
 
       {history.length > 1 && (
@@ -150,7 +150,7 @@ export function SessionPrep() {
             className="text-xs text-primary font-medium flex items-center gap-1"
           >
             {showHistory ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-            {showHistory ? 'Hide' : 'Show'} previous notes ({history.length - 1} saved)
+            {showHistory ? t('sessionPrep.hidePreviousNotes', { count: history.length - 1 }) : t('sessionPrep.showPreviousNotes', { count: history.length - 1 })}
           </button>
           {showHistory && (
             <div className="mt-3 space-y-3">
@@ -171,8 +171,8 @@ export function SessionPrep() {
       {!hasContent && !lastSaved && (
         <div className="text-center py-6 text-muted-foreground">
           <ClipboardList className="h-8 w-8 mx-auto mb-2 opacity-30" />
-          <p className="text-sm">Nothing saved yet.</p>
-          <p className="text-xs mt-0.5">Fill in what's on your mind before your next session.</p>
+          <p className="text-sm">{t('sessionPrep.nothingSavedYet')}</p>
+          <p className="text-xs mt-0.5">{t('sessionPrep.fillInPrompt')}</p>
         </div>
       )}
     </div>

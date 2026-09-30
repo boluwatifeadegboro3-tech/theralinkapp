@@ -64,7 +64,7 @@ export function SupportChatContainer() {
 
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
 
-  const displayGreeting = greetingLoading ? "Hey. What's on your mind?" : greeting;
+  const displayGreeting = greetingLoading ? t('support:chat.defaultGreeting', "Hey. What's on your mind?") : greeting;
 
   useEffect(() => {
     let cancelled = false;
@@ -194,28 +194,28 @@ export function SupportChatContainer() {
             <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-2">
               <AlertTriangle className="h-6 w-6 text-destructive" />
             </div>
-            <DialogTitle className="text-center">Your safety matters most</DialogTitle>
+            <DialogTitle className="text-center">{t('support:chatContainer.crisisDialog.title', 'Your safety matters most')}</DialogTitle>
             <DialogDescription className="text-center">
-              It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.
+              {t('support:chatContainer.crisisDialog.description', "It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 pt-2">
             <div className="p-3 bg-muted rounded-lg text-sm text-muted-foreground space-y-1">
-              <p className="font-medium text-foreground">Crisis resources:</p>
-              <p>🇬🇧 Samaritans: 116 123 (free, 24/7)</p>
-              <p>📱 Shout: Text HELLO to 85258</p>
-              <p>🌍 International: visit /get-help</p>
+              <p className="font-medium text-foreground">{t('support:chatContainer.crisisDialog.resourcesLabel', 'Crisis resources:')}</p>
+              <p>{t('support:chatContainer.crisisDialog.samaritans', '🇬🇧 Samaritans: 116 123 (free, 24/7)')}</p>
+              <p>{t('support:chatContainer.crisisDialog.shout', '📱 Shout: Text HELLO to 85258')}</p>
+              <p>{t('support:chatContainer.crisisDialog.international', '🌍 International: visit /get-help')}</p>
             </div>
             <Button variant="destructive" className="w-full gap-2" onClick={handleCrisisGetHelp}>
               <PhoneCall className="h-4 w-4" />
-              View All Crisis Resources
+              {t('support:chatContainer.crisisDialog.viewAllResources', 'View All Crisis Resources')}
             </Button>
             <Button
               variant="outline"
               className="w-full text-muted-foreground text-sm"
               onClick={handleCrisisContinue}
             >
-              Continue chatting with Thera anyway
+              {t('support:chatContainer.crisisDialog.continueAnyway', 'Continue chatting with Thera anyway')}
             </Button>
           </div>
         </DialogContent>
@@ -228,8 +228,8 @@ export function SupportChatContainer() {
           className="w-full sm:max-w-md p-0 flex flex-col"
         >
           <div className="px-5 py-4 border-b border-border/60">
-            <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
-            <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
+            <SheetTitle className="text-lg font-serif tracking-tight">{t('support:chat.conversations')}</SheetTitle>
+            <p className="text-xs text-muted-foreground mt-0.5">{t('support:chatContainer.history.subtitle', 'Here for you, always.')}</p>
           </div>
 
           <div className="flex-1 min-h-0">
@@ -252,15 +252,15 @@ export function SupportChatContainer() {
             <div className="flex items-center gap-2.5">
               <img
                 src={theralinkLogo}
-                alt="Thera"
+                alt={t('support:chatContainer.brandName', 'Thera')}
                 width={22}
                 height={22}
                 className="w-5 h-5 object-contain opacity-80"
 
               />
               <div className="leading-tight">
-                <p className="text-sm font-medium tracking-tight text-foreground">Thera</p>
-                <p className="text-[11px] text-muted-foreground">Private to you</p>
+                <p className="text-sm font-medium tracking-tight text-foreground">{t('support:chatContainer.brandName', 'Thera')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('support:chatContainer.subtitle', 'Private to you')}</p>
               </div>
             </div>
 
@@ -270,7 +270,7 @@ export function SupportChatContainer() {
                 size="sm"
                 onClick={handleNewChat}
                 className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label="Start new chat"
+                aria-label={t('support:chatContainer.startNewChatAriaLabel')}
               >
                 <PenSquare className="w-4 h-4" />
               </Button>
@@ -279,7 +279,7 @@ export function SupportChatContainer() {
                 size="sm"
                 onClick={() => setHistoryOpen(true)}
                 className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label="Open conversation history"
+                aria-label={t('support:chatContainer.openHistoryAriaLabel')}
               >
                 <History className="w-4 h-4" />
               </Button>
@@ -298,20 +298,20 @@ export function SupportChatContainer() {
               >
                 <img
                   src={theralinkLogo}
-                  alt="Theralink"
+                  alt={t('support:chatContainer.emptyState.logoAlt', 'Theralink')}
                   width={48}
                   height={48}
                   className="w-11 h-11 object-contain mb-8 opacity-90"
                 />
                 <h2 className="text-3xl sm:text-4xl font-serif text-foreground mb-3 tracking-tight leading-snug max-w-md">
-                  Talk it through. I'll listen.
+                  {t('support:chatContainer.emptyState.title', "Talk it through. I'll listen.")}
                 </h2>
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
                 <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
                   <Link to="/settings#tone" className="text-primary underline underline-offset-4">
-                    Adjust tone and pronouns
+                    {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
                   </Link>
                 </p>
 

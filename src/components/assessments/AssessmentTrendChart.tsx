@@ -29,7 +29,7 @@ interface AssessmentTrendChartProps {
 
 export function AssessmentTrendChart({ assessments, type, className }: AssessmentTrendChartProps) {
   const { t } = useTranslation('assessments');
-  const info = getAssessmentInfo(type);
+  const info = getAssessmentInfo(t, type);
   const isInverted = type === 'who5'; // WHO-5: higher = better
 
   const chartData = useMemo(() => {
@@ -40,9 +40,9 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
         date: format(new Date(a.created_at), 'MMM d'),
         fullDate: format(new Date(a.created_at), 'MMMM d, yyyy'),
         score: a.total_score,
-        severity: getSeverityLabel(a.severity, isInverted),
+        severity: getSeverityLabel(t, a.severity, isInverted),
       }));
-  }, [assessments, type, isInverted]);
+  }, [assessments, type, isInverted, t]);
 
   if (chartData.length < 2) {
     return (

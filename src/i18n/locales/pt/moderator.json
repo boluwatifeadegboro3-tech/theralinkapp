@@ -27,7 +27,16 @@
     "escalate": "Escalar para Administrador",
     "user": "Usuário",
     "reason": "Motivo",
-    "createdAt": "Sinalizado em"
+    "createdAt": "Sinalizado em",
+    "cardLabel": "Sinalização de Risco",
+    "active": "Ativa",
+    "userMeta": "Usuário: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Resolver Sinalização de Risco",
+    "resolveDialogDescription": "Adicione notas sobre como essa sinalização foi resolvida.",
+    "notesPlaceholder": "Notas de resolução (opcional)...",
+    "cancel": "Cancelar",
+    "resolving": "Resolvendo...",
+    "markResolved": "Marcar como Resolvida"
   },
   "circles": {
     "title": "Círculos Atribuídos",

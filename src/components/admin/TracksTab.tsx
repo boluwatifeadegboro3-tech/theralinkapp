@@ -31,10 +31,10 @@ export function TracksTab({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Layers className="h-5 w-5 text-primary" />
-          Track Assignments
+          {t('tracksTab.title')}
         </CardTitle>
         <CardDescription>
-          Assign moderators to guided tracks for oversight.
+          {t('tracksTab.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -48,7 +48,7 @@ export function TracksTab({
               >
                 <div>
                   <p className="font-medium text-foreground">{track.name}</p>
-                  <p className="text-sm text-muted-foreground">{track.description || 'No description'}</p>
+                  <p className="text-sm text-muted-foreground">{track.description || t('tracksTab.noDescription')}</p>
                 </div>
                 
                 {/* Current assignments */}
@@ -58,7 +58,7 @@ export function TracksTab({
                       const mod = profiles.find(p => p.id === assignment.moderator_user_id);
                       return (
                         <Badge key={assignment.id} variant="secondary" className="flex items-center gap-1">
-                          {mod?.nickname || mod?.email || 'Unknown'}
+                          {mod?.nickname || mod?.email || t('tracksTab.unknown')}
                           <button
                             onClick={() => onRemoveTrackAssignment(assignment.id)}
                             className="ml-1 hover:text-destructive"
@@ -73,13 +73,13 @@ export function TracksTab({
                 
                 {/* Add moderator dropdown */}
                 <div className="pt-2 border-t border-border">
-                  <label className="text-xs text-muted-foreground mb-1 block">Add Moderator</label>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t('tracksTab.addModeratorLabel')}</label>
                   <Select
                     value=""
                     onValueChange={(value) => onAssignTrackModerator(track.id, value)}
                   >
                     <SelectTrigger className="w-full max-w-xs">
-                      <SelectValue placeholder="Select moderator to add" />
+                      <SelectValue placeholder={t('tracksTab.selectModeratorPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
                       {moderators
@@ -97,7 +97,7 @@ export function TracksTab({
           })}
           {tracks.length === 0 && (
             <p className="text-center text-muted-foreground py-8">
-              No tracks found.
+              {t('tracksTab.noTracksFound')}
             </p>
           )}
         </div>

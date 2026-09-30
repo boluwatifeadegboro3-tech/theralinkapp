@@ -58,7 +58,16 @@
     "escalate": "Escalate to Admin",
     "user": "User",
     "reason": "Reason",
-    "createdAt": "Flagged At"
+    "createdAt": "Flagged At",
+    "cardLabel": "Risk Flag",
+    "active": "Active",
+    "userMeta": "User: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Resolve Risk Flag",
+    "resolveDialogDescription": "Add notes about how this flag was resolved.",
+    "notesPlaceholder": "Resolution notes (optional)...",
+    "cancel": "Cancel",
+    "resolving": "Resolving...",
+    "markResolved": "Mark as Resolved"
   },
   "circles": {
     "title": "Assigned Circles",

@@ -41,11 +41,11 @@ function getMoodColor(score: number) {
   return 'text-red-500';
 }
 
-function getEngagementLevel(rate: number): { label: string; color: string; bg: string } {
-  if (rate >= 70) return { label: 'Excellent', color: 'text-green-600', bg: 'bg-green-500/10' };
-  if (rate >= 50) return { label: 'Good', color: 'text-lime-600', bg: 'bg-lime-500/10' };
-  if (rate >= 30) return { label: 'Moderate', color: 'text-yellow-600', bg: 'bg-yellow-500/10' };
-  return { label: 'Needs Attention', color: 'text-red-600', bg: 'bg-red-500/10' };
+function getEngagementLevel(rate: number, t: (key: string) => string): { label: string; color: string; bg: string } {
+  if (rate >= 70) return { label: t('wellnessDashboard.engagementLevels.excellent'), color: 'text-green-600', bg: 'bg-green-500/10' };
+  if (rate >= 50) return { label: t('wellnessDashboard.engagementLevels.good'), color: 'text-lime-600', bg: 'bg-lime-500/10' };
+  if (rate >= 30) return { label: t('wellnessDashboard.engagementLevels.moderate'), color: 'text-yellow-600', bg: 'bg-yellow-500/10' };
+  return { label: t('wellnessDashboard.engagementLevels.needsAttention'), color: 'text-red-600', bg: 'bg-red-500/10' };
 }
 
 function MetricCard({
@@ -103,11 +103,11 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
   const wellbeingBarData = useMemo(() => {
     if (!analytics) return [];
     return [
-      { name: 'Thriving', value: analytics.wellBeingDistribution.good, fill: '#22c55e' },
-      { name: 'Moderate', value: analytics.wellBeingDistribution.moderate, fill: '#eab308' },
-      { name: 'At Risk', value: analytics.wellBeingDistribution.low, fill: '#ef4444' },
+      { name: t('wellnessDashboard.wellbeingDistribution.thriving'), value: analytics.wellBeingDistribution.good, fill: '#22c55e' },
+      { name: t('wellnessDashboard.wellbeingDistribution.moderate'), value: analytics.wellBeingDistribution.moderate, fill: '#eab308' },
+      { name: t('wellnessDashboard.wellbeingDistribution.atRisk'), value: analytics.wellBeingDistribution.low, fill: '#ef4444' },
     ];
-  }, [analytics]);
+  }, [analytics, t]);
 
   if (!analytics || memberCount < 5) {
     return (
@@ -116,13 +116,13 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
             <BarChart3 className="h-8 w-8 text-muted-foreground" />
           </div>
-          <h3 className="font-semibold text-lg mb-2">Not enough members yet for team insights</h3>
+          <h3 className="font-semibold text-lg mb-2">{t('wellnessDashboard.insufficientDataTitle')}</h3>
           <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-            Analytics become available once your team reaches 5 active members with check in data to ensure privacy.
+            {t('wellnessDashboard.insufficientDataBody')}
           </p>
           {memberCount > 0 && (
             <Badge variant="secondary" className="mt-4">
-              {memberCount} / 5 members
+              {t('wellnessDashboard.memberCountBadge', { count: memberCount })}
             </Badge>
           )}
         </CardContent>
@@ -130,7 +130,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
     );
   }
 
-  const engLevel = getEngagementLevel(analytics.engagementRate);
+  const engLevel = getEngagementLevel(analytics.engagementRate, t);
   const riskPercent = analytics.wellBeingDistribution.low;
 
   return (
@@ -142,16 +142,16 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Sparkles className="w-4 h-4 text-primary" />
-                <span className="text-xs font-medium text-primary uppercase tracking-wide">Wellness Intelligence Report</span>
+                <span className="text-xs font-medium text-primary uppercase tracking-wide">{t('wellnessDashboard.reportEyebrow')}</span>
               </div>
               <h2 className="text-xl font-bold text-foreground">{organizationName}</h2>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Based on {analytics.totalMembers} members · Updated this week
+                {t('wellnessDashboard.basedOnMembers', { count: analytics.totalMembers })}
               </p>
             </div>
             <div className={`flex items-center gap-2 px-3 py-2 rounded-xl ${engLevel.bg} self-start sm:self-auto`}>
               <Activity className={`w-4 h-4 ${engLevel.color}`} />
-              <span className={`text-sm font-semibold ${engLevel.color}`}>{engLevel.label} Engagement</span>
+              <span className={`text-sm font-semibold ${engLevel.color}`}>{t('wellnessDashboard.engagementBadge', { label: engLevel.label })}</span>
             </div>
           </div>
         </CardContent>
@@ -161,34 +161,34 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <MetricCard
           icon={Heart}
-          label="Avg Mood Score"
+          label={t('wellnessDashboard.metrics.avgMoodLabel')}
           value={`${analytics.averageMoodScore.toFixed(1)}/10`}
-          sub="Higher is better"
+          sub={t('wellnessDashboard.metrics.avgMoodSub')}
           trend={analytics.moodTrend}
           color={getMoodColor(analytics.averageMoodScore)}
           bg="bg-rose-500/10"
         />
         <MetricCard
           icon={Brain}
-          label="Avg Stress Level"
+          label={t('wellnessDashboard.metrics.avgStressLabel')}
           value={`${analytics.averageStressScore.toFixed(1)}/10`}
-          sub="Lower is better"
+          sub={t('wellnessDashboard.metrics.avgStressSub')}
           color="text-blue-500"
           bg="bg-blue-500/10"
         />
         <MetricCard
           icon={Target}
-          label="Weekly Active"
+          label={t('wellnessDashboard.metrics.weeklyActiveLabel')}
           value={`${Math.round(analytics.engagementRate)}%`}
-          sub={`${analytics.checkInsThisWeek} check ins`}
+          sub={t('wellnessDashboard.metrics.weeklyActiveSub', { count: analytics.checkInsThisWeek })}
           color="text-primary"
           bg="bg-primary/10"
         />
         <MetricCard
           icon={BookOpen}
-          label="Modules Done"
+          label={t('wellnessDashboard.metrics.modulesDoneLabel')}
           value={analytics.modulesCompletedThisWeek}
-          sub="This week"
+          sub={t('wellnessDashboard.metrics.modulesDoneSub')}
           color="text-purple-500"
           bg="bg-purple-500/10"
         />
@@ -201,9 +201,9 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-primary" />
-              Team Mood Trend
+              {t('wellnessDashboard.moodTrend.title')}
             </CardTitle>
-            <CardDescription>4-week rolling average</CardDescription>
+            <CardDescription>{t('wellnessDashboard.moodTrend.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-36">
@@ -219,7 +219,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
                   <YAxis domain={[0, 10]} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px', fontSize: 12 }}
-                    formatter={(v: number) => [v.toFixed(1), 'Mood']}
+                    formatter={(v: number) => [v.toFixed(1), t('wellnessDashboard.moodTrend.tooltipLabel')]}
                   />
                   <Area type="monotone" dataKey="mood" stroke="hsl(var(--primary))" fill="url(#moodGrad)" strokeWidth={2} dot={{ fill: 'hsl(var(--primary))', strokeWidth: 0, r: 3 }} />
                 </AreaChart>
@@ -233,9 +233,9 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Users className="w-4 h-4 text-primary" />
-              Wellbeing Distribution
+              {t('wellnessDashboard.wellbeingDistribution.title')}
             </CardTitle>
-            <CardDescription>WHO-5 Index · % of members</CardDescription>
+            <CardDescription>{t('wellnessDashboard.wellbeingDistribution.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-36">
@@ -245,7 +245,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
                   <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px', fontSize: 12 }}
-                    formatter={(v: number) => [`${Math.round(v)}%`, 'Members']}
+                    formatter={(v: number) => [`${Math.round(v)}%`, t('wellnessDashboard.wellbeingDistribution.tooltipLabel')]}
                   />
                   <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                     {wellbeingBarData.map((entry, i) => (
@@ -264,26 +264,26 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <Activity className="w-4 h-4 text-primary" />
-            Platform Adoption
+            {t('wellnessDashboard.platformAdoption.title')}
           </CardTitle>
-          <CardDescription>How your team is using Theralink features</CardDescription>
+          <CardDescription>{t('wellnessDashboard.platformAdoption.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="font-medium">Weekly Check-in Rate</span>
+              <span className="font-medium">{t('wellnessDashboard.platformAdoption.checkinRateLabel')}</span>
               <span className={engLevel.color}>{Math.round(analytics.engagementRate)}%</span>
             </div>
             <Progress value={analytics.engagementRate} className="h-2.5" />
-            <p className="text-xs text-muted-foreground">Members who logged a check in in the last 7 days</p>
+            <p className="text-xs text-muted-foreground">{t('wellnessDashboard.platformAdoption.checkinRateSub')}</p>
           </div>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="font-medium">Assessment Completion</span>
+              <span className="font-medium">{t('wellnessDashboard.platformAdoption.assessmentCompletionLabel')}</span>
               <span className="text-foreground">{Math.round(analytics.assessmentCompletionRate)}%</span>
             </div>
             <Progress value={analytics.assessmentCompletionRate} className="h-2.5" />
-            <p className="text-xs text-muted-foreground">Members who have completed at least one clinical assessment</p>
+            <p className="text-xs text-muted-foreground">{t('wellnessDashboard.platformAdoption.assessmentCompletionSub')}</p>
           </div>
         </CardContent>
       </Card>
@@ -302,12 +302,12 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
               </div>
               <div>
                 <p className="font-semibold text-sm">
-                  {riskPercent > 30 ? 'Wellness Concern Detected' : 'Team Health Looks Good'}
+                  {riskPercent > 30 ? t('wellnessDashboard.riskSignal.concernTitle') : t('wellnessDashboard.riskSignal.healthyTitle')}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
                   {riskPercent > 30
-                    ? `${Math.round(riskPercent)}% of assessed members score below WHO-5 threshold. Consider proactive support initiatives.`
-                    : 'Most members score above the WHO-5 wellbeing threshold. Keep up the momentum.'}
+                    ? t('wellnessDashboard.riskSignal.concernBody', { percent: Math.round(riskPercent) })
+                    : t('wellnessDashboard.riskSignal.healthyBody')}
                 </p>
               </div>
             </div>
@@ -322,9 +322,9 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
                 <Award className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="font-semibold text-sm">ROI Summary</p>
+                <p className="font-semibold text-sm">{t('wellnessDashboard.roiSummary.title')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {analytics.checkInsThisWeek} check ins and {analytics.modulesCompletedThisWeek} module completions this week. demonstrating active employee investment in mental wellness.
+                  {t('wellnessDashboard.roiSummary.body', { checkIns: analytics.checkInsThisWeek, modules: analytics.modulesCompletedThisWeek })}
                 </p>
               </div>
             </div>
@@ -333,7 +333,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
       </div>
 
       <p className="text-xs text-muted-foreground text-center pb-2">
-        All data is aggregated and anonymised. Individual records are never shared.
+        {t('wellnessDashboard.footerDisclaimer')}
       </p>
     </div>
   );

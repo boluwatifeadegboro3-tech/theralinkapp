@@ -194,7 +194,10 @@
     "engagementTitle": "Engagement score",
     "engagementHigh": "High",
     "engagementMedium": "Medium",
-    "engagementLow": "Low"
+    "engagementLow": "Low",
+    "clientFallback": "Client",
+    "external": "External",
+    "assignExercise": "Assign exercise"
   },
   "clientDetail": {
     "openWorkspace": "Workspace",
@@ -424,7 +427,32 @@
     "clientsSelected": "{{count}} client(s) selected",
     "assignToCount": "Assign to {{count}} client(s)",
     "bulkAssignSuccess": "Assignment sent to {{count}} client(s)",
-    "bulkAssignError": "Failed to send some assignments"
+    "bulkAssignError": "Failed to send some assignments",
+    "assignShort": "Assign",
+    "createDescription": "Assign homework to one or more clients. They'll see it in their dashboard.",
+    "deselectAll": "Deselect all",
+    "noActiveClients": "No active clients.",
+    "clientFallback": "Client",
+    "assignmentType": "Assignment Type",
+    "selectTypePlaceholder": "Select type",
+    "typeTrack": "Track",
+    "typeModule": "Module",
+    "typeSkillPractice": "Skill Practice",
+    "typeJournalPrompt": "Journal Prompt",
+    "typeCustom": "Custom",
+    "selectTrack": "Select Track",
+    "chooseTrackPlaceholder": "Choose a track",
+    "completeTrackPrefix": "Complete: {{name}}",
+    "selectSkill": "Select Skill",
+    "chooseSkillPlaceholder": "Choose a skill",
+    "practiceSkillPrefix": "Practice: {{name}}",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Assignment title",
+    "instructionsLabel": "Instructions (optional)",
+    "instructionsPlaceholder": "Add any specific instructions for your client...",
+    "dueDateOptional": "Due Date (optional)",
+    "cancel": "Cancel",
+    "creating": "Creating…"
   },
   "sessionNotes": {
     "title": "Session Notes",
@@ -456,6 +484,10 @@
     "more": "more",
     "deleteNote": "Delete note",
     "noteDeleted": "Note deleted",
+    "aiSharingDeclinedFallback": "This client has turned off AI sharing with their therapist.",
+    "soapDraftReady": "SOAP draft ready. Edit as needed.",
+    "aiDraftReady": "AI draft ready. Edit as needed.",
+    "draftFailedFallback": "Could not generate draft",
     "deleteNoteFailed": "Failed to delete note",
     "deleteConfirmTitle": "Delete Session Note?",
     "deleteConfirmDesc": "This cannot be undone. The session note will be permanently removed.",
@@ -500,7 +532,22 @@
     "generatedAgo": "Generated {{time}} ago",
     "noClientSelected": "Select a client above to generate session prep.",
     "cachedLabel": "Cached. generated {{time}} ago",
-    "loadedFromCache": "Loaded from cache"
+    "loadedFromCache": "Loaded from cache",
+    "snapshotLabel": "Session Snapshot. Last 7 Days",
+    "clientFallback": "Client",
+    "externalSuffix": " (External)",
+    "couldNotSaveTitle": "Could not save",
+    "couldNotSaveDescription": "Please try again.",
+    "sections": {
+      "quickOverview": "Quick Overview",
+      "keyPatterns": "Key Patterns",
+      "keyTriggersStressors": "Key Triggers & Stressors",
+      "suggestedSessionTopics": "Suggested Session Topics",
+      "progressStrengths": "Progress & Strengths",
+      "areasOfConcern": "Areas of Concern",
+      "notes": "Notes",
+      "generalSummary": "General Summary"
+    }
   },
   "insights": {
     "title": "Client Insights",
@@ -537,6 +584,11 @@
     "title": "Private Workspace",
     "noActiveClients": "No active clients",
     "noActiveClientsDesc": "Your private workspace will appear here once you have active clients.",
+    "sessionPrep": "Session prep",
+    "videoCall": "Video call",
+    "joinVideoRoom": "Join the video room",
+    "availableTenMinBefore": "Available 10 minutes before a scheduled session",
+    "showMoreOptionsAriaLabel": "Show more workspace options",
     "saving": "Saving…",
     "exportPDF": "Export PDF",
     "exporting": "Exporting…",
@@ -605,6 +657,11 @@
     },
     "saving": "Saving…",
     "saved": "Availability updated.",
+    "invalidTimeTitle": "Invalid time",
+    "invalidTimeDescription": "End time must be after start time.",
+    "error": "Error",
+    "couldNotSaveSlot": "Could not save slot.",
+    "clientFallback": "Client",
     "requests": {
       "title": "Session Requests",
       "noRequests": "No pending session requests.",
@@ -667,7 +724,11 @@
     "low": "Low",
     "checkIns": "Check-ins",
     "modulesCompleted": "Modules Completed",
-    "lastLogin": "Last Login"
+    "lastLogin": "Last Login",
+    "scoreTitle": "Engagement Score",
+    "assignments": "Assignments",
+    "modules": "Modules",
+    "activity": "Activity"
   },
   "subscription": {
     "title": "Subscription",
@@ -748,7 +809,43 @@
     "validationError": "Please choose both a between-session model and a review cadence.",
     "saveError": "Could not save boundaries",
     "saveSuccessTitle": "Boundaries updated",
-    "saveSuccessDesc": "Your clients will see the updated expectations."
+    "saveSuccessDesc": "Your clients will see the updated expectations.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Reflection tool before sessions only",
+        "description": "Clients use Theralink for their own reflection. I review only what surfaces in our sessions."
+      },
+      "reviewsSummaries": {
+        "label": "I review summaries before appointments",
+        "description": "I read the session summary before each appointment. I do not read individual entries."
+      },
+      "occasional": {
+        "label": "I occasionally review entries between sessions",
+        "description": "I may check shared entries between sessions, but not in real time."
+      },
+      "perClient": {
+        "label": "I'll decide individually for each client",
+        "description": "I set a different arrangement with each client based on our work together."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Before appointments only",
+        "clientCopy": "Your therapist reviews Theralink before your scheduled appointments."
+      },
+      "weekly": {
+        "label": "Weekly",
+        "clientCopy": "Your therapist reviews Theralink about once a week."
+      },
+      "onDemand": {
+        "label": "Only when I choose",
+        "clientCopy": "Your therapist reviews Theralink at their own discretion, not on a set schedule."
+      },
+      "never": {
+        "label": "Never (clients use it independently)",
+        "clientCopy": "Your therapist does not review your Theralink entries. This space is for your own reflection."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Caseload Health",
@@ -2461,5 +2558,77 @@
       "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
       "submissionFailedTitle": "Submission failed"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} British Pound",
+    "USD": "USD, {{symbol}} US Dollar",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Canadian Dollar",
+    "AUD": "AUD, {{symbol}} Australian Dollar",
+    "CHF": "CHF, {{symbol}} Swiss Franc",
+    "SEK": "SEK, {{symbol}} Swedish Krona",
+    "NOK": "NOK, {{symbol}} Norwegian Krone",
+    "DKK": "DKK, {{symbol}} Danish Krone"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Authentication Required",
+    "authRequiredDescription": "Please sign in to subscribe.",
+    "planUpdatedTitle": "Plan updated",
+    "planUpdatedDescription": "Your subscription has been changed.",
+    "checkoutErrorTitle": "Checkout Error",
+    "checkoutFailedDefault": "Failed to create checkout",
+    "portalErrorTitle": "Portal Error",
+    "portalFailedDefault": "Failed to open portal"
+  },
+  "common": {
+    "error": "Error",
+    "couldNotMarkReviewed": "Could not mark as reviewed.",
+    "couldNotSaveWorkspace": "Failed to save workspace."
+  },
+  "scheduleVideoModal": {
+    "title": "Schedule Video Session",
+    "cancel": "Cancel",
+    "scheduleWithPrefix": "Schedule a video session with",
+    "secureLinkNotice": "A secure video link will be generated. Both parties join from their browser via Jitsi Meet. no app required.",
+    "dateLabel": "Date",
+    "selectDate": "Select date",
+    "hourLabel": "Hour",
+    "minLabel": "Min",
+    "durationLabel": "Duration",
+    "duration30": "30 minutes",
+    "duration45": "45 minutes",
+    "duration60": "60 minutes",
+    "duration90": "90 minutes",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Add any notes for the session...",
+    "scheduleSessionBtn": "Schedule Session",
+    "toastSelectDateTitle": "Select a date",
+    "toastSelectDateDescription": "Please select a date for the session",
+    "toastInvalidTimeTitle": "Invalid time",
+    "toastInvalidTimeDescription": "Please select a future date and time",
+    "toastScheduleFailedDescription": "Failed to schedule video session"
+  },
+  "taskManager": {
+    "title": "Tasks",
+    "subtitle": "Track follow-ups and to-dos for your practice.",
+    "addPlaceholder": "Add a task...",
+    "add": "Add",
+    "suggested": "Suggested",
+    "suggestionRiskFlag": "Check on {{name}}. risk flag",
+    "suggestionMoodDeclining": "Review {{name}}. mood declining",
+    "suggestionReply": "Reply to {{name}}",
+    "completedCount": "Completed ({{count}})",
+    "empty": "No tasks yet. Add one above or click a suggestion."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invitation awaiting a response",
+    "pendingInvitationsCount_other": "{{count}} invitations awaiting a response",
+    "emptyTitle": "Your client workspace",
+    "emptyBody": "You can use Theralink to organise your practice even without connected clients. Notes, tasks, and availability all work standalone. Invite clients when you're ready.",
+    "headerTitle": "Clients",
+    "inviteButton": "Invite a client",
+    "needsAttentionTitle": "Needs attention",
+    "needsAttentionCount_one": "{{count}} client with a current safety signal to review",
+    "needsAttentionCount_other": "{{count}} clients with a current safety signal to review"
   }
 }

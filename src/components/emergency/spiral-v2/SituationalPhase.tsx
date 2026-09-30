@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { haptics } from '@/utils/haptics';
-import { SITUATIONS, type SituationType } from './types';
+import { SITUATION_ORDER, SITUATION_EMOJI, type SituationType } from './types';
 import { useTranslation } from 'react-i18next';
 
 interface SituationalPhaseProps {
@@ -14,6 +14,12 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
   const { t } = useTranslation('emergency');
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customText, setCustomText] = useState('');
+
+  const SITUATIONS = SITUATION_ORDER.map((id) => ({
+    id,
+    emoji: SITUATION_EMOJI[id],
+    label: t(`situations.${id}.label`),
+  }));
 
   const handleSelect = (situation: SituationType) => {
     haptics.tap();

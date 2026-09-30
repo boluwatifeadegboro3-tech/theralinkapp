@@ -35,49 +35,48 @@ export function RiskFlagCard({
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
               <AlertTriangle className="h-4 w-4 text-destructive" />
-              <span className="font-medium text-foreground">Risk Flag</span>
+              <span className="font-medium text-foreground">{t('flags.cardLabel')}</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2">{flag.reason}</p>
             <p className="text-xs text-muted-foreground">
-              User: {flag.user_id.slice(0, 8)}... • 
-              {new Date(flag.created_at).toLocaleDateString()}
+              {t('flags.userMeta', { id: flag.user_id.slice(0, 8), date: new Date(flag.created_at).toLocaleDateString() })}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant="destructive">Active</Badge>
+            <Badge variant="destructive">{t('flags.active')}</Badge>
             <Dialog open={resolvingFlagId === flag.id} onOpenChange={(open) => !open && onSetResolvingId(null)}>
               <DialogTrigger asChild>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
                   onClick={() => onSetResolvingId(flag.id)}
                 >
                   <Check className="h-4 w-4 mr-1" />
-                  Resolve
+                  {t('flags.resolve')}
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-sm">
                 <DialogHeader>
-                  <DialogTitle>Resolve Risk Flag</DialogTitle>
+                  <DialogTitle>{t('flags.resolveDialogTitle')}</DialogTitle>
                   <DialogDescription>
-                    Add notes about how this flag was resolved.
+                    {t('flags.resolveDialogDescription')}
                   </DialogDescription>
                 </DialogHeader>
                 <Textarea
-                  placeholder="Resolution notes (optional)..."
+                  placeholder={t('flags.notesPlaceholder')}
                   value={resolveNotes}
                   onChange={(e) => onSetResolveNotes(e.target.value)}
                 />
                 <DialogFooter>
                   <Button variant="outline" onClick={() => onSetResolvingId(null)}>
-                    Cancel
+                    {t('flags.cancel')}
                   </Button>
-                  <Button 
-                    variant="hero" 
+                  <Button
+                    variant="hero"
                     onClick={() => onResolve(flag.id)}
                     disabled={loading}
                   >
-                    {loading ? 'Resolving...' : 'Mark as Resolved'}
+                    {loading ? t('flags.resolving') : t('flags.markResolved')}
                   </Button>
                 </DialogFooter>
               </DialogContent>

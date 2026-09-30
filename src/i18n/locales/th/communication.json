@@ -21,7 +21,15 @@
     "textNumber": "ส่งข้อความถึง {{number}}",
     "chooseCountryPrompt": "เลือกประเทศของคุณในหน้าสนับสนุนเพื่อดูสายด่วนภาวะวิกฤตที่ผ่านการยืนยันในพื้นที่ของคุณ",
     "moreSupportOptions": "ตัวเลือกการสนับสนุนเพิ่มเติม",
-    "close": "ปิด"
+    "close": "ปิด",
+    "loadErrorTitle": "ข้อผิดพลาด",
+    "loadErrorDescription": "โหลดข้อความไม่สำเร็จ",
+    "billingLockedTitle": "ถูกล็อกขณะระงับการเรียกเก็บเงิน",
+    "billingLockedDescription": "ไคลเอนต์รายนี้ถูกล็อกจนกว่าจะมีการอัปเดตการเรียกเก็บเงิน ประวัติแชทที่มีอยู่ยังคงมองเห็นได้",
+    "sendErrorTitle": "ข้อผิดพลาด",
+    "sendErrorDescription": "ส่งข้อความไม่สำเร็จ",
+    "hours24_7": "24 ชั่วโมง ทุกวัน",
+    "emergencyLabel": "บริการฉุกเฉิน"
   },
   "videoSessionCard": {
     "cancelled": "ยกเลิกแล้ว",
@@ -39,7 +47,11 @@
     "cancelSessionTitle": "ยกเลิกเซสชันหรือไม่?",
     "cancelSessionDescription": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกเซสชันวิดีโอนี้? การกระทำนี้ไม่สามารถย้อนกลับได้",
     "keepSession": "เก็บเซสชันไว้",
-    "cancelSession": "ยกเลิกเซสชัน"
+    "cancelSession": "ยกเลิกเซสชัน",
+    "scheduledToastTitle": "กำหนดการเซสชันแล้ว",
+    "scheduledToastDescription": "กำหนดการเซสชันวิดีโอสำเร็จแล้ว",
+    "cancelledToastTitle": "ยกเลิกเซสชันแล้ว",
+    "cancelledToastDescription": "เซสชันวิดีโอถูกยกเลิกแล้ว"
   },
   "typingIndicator": {
     "avatarAlt": "ผู้ช่วย Thera"

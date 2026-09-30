@@ -14,7 +14,9 @@
       "checkIns": "Check-ins",
       "modules": "Modules",
       "circles": "Cirkels"
-    }
+    },
+    "nicknameLabel": "Bijnaam (optioneel)",
+    "unknownDate": "Onbekend"
   },
   "subscription": {
     "title": "Abonnement",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Locatie & Tijdzone",
     "country": "Land",
-    "timezone": "Tijdzone"
+    "timezone": "Tijdzone",
+    "cardTitle": "Locatie",
+    "cardDescription": "Wordt gebruikt om relevante crisishulpbronnen en sessietijden te tonen.",
+    "countryPlaceholder": "Selecteer uw land",
+    "timezonePlaceholder": "Selecteer uw tijdzone",
+    "timezoneHint": "Sessietijden van peer-kringen worden weergegeven in uw tijdzone."
   },
   "notifications": {
     "title": "Meldingen",
@@ -127,7 +134,8 @@
         "label": "Ik vind harde eerlijkheid oké als het nodig is",
         "hint": "Thera mag direct, zelfs bot zijn als het benoemen van een patroon meer helpt dan troost. Nooit tijdens een gesprek over veiligheid."
       }
-    }
+    },
+    "saveFailedTitle": "Opslaan mislukt"
   },
   "profilePage": {
     "title": "Profiel",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "Kon niet worden uitgeschakeld",
       "disabledTitle": "Tweestapsverificatie uitgeschakeld"
     }
+  },
+  "securitySettings": {
+    "title": "Beveiliging",
+    "description": "Beheer je accountbeveiligingsinstellingen.",
+    "otherDevices": "Andere apparaten",
+    "otherDevicesDescription": "Meld je overal af behalve hier",
+    "signingOut": "Afmelden…",
+    "signOutOthers": "Anderen afmelden",
+    "password": "Wachtwoord",
+    "passwordDescription": "Wijzig het wachtwoord van je account",
+    "change": "Wijzigen",
+    "changePasswordTitle": "Wachtwoord wijzigen",
+    "changePasswordDescription": "Voer een nieuw wachtwoord in voor je account.",
+    "newPassword": "Nieuw wachtwoord",
+    "newPasswordPlaceholder": "Voer nieuw wachtwoord in",
+    "confirmPassword": "Bevestig wachtwoord",
+    "confirmPasswordPlaceholder": "Bevestig nieuw wachtwoord",
+    "cancel": "Annuleren",
+    "updating": "Bijwerken...",
+    "updatePassword": "Wachtwoord bijwerken",
+    "error": "Fout",
+    "toastSignedOutOthersTitle": "Andere apparaten afgemeld",
+    "toastSignedOutOthersDescription": "Alle andere sessies zijn beëindigd. Dit apparaat blijft aangemeld.",
+    "toastSignOutFailedDescription": "Kan andere apparaten niet afmelden. Probeer het opnieuw.",
+    "toastPasswordTooShortTitle": "Wachtwoord te kort",
+    "toastPasswordTooShortDescription": "Het wachtwoord moet minstens 6 tekens bevatten.",
+    "toastPasswordsDontMatchTitle": "Wachtwoorden komen niet overeen",
+    "toastPasswordsDontMatchDescription": "Zorg ervoor dat beide wachtwoorden overeenkomen.",
+    "toastPasswordUpdatedTitle": "Wachtwoord bijgewerkt",
+    "toastPasswordUpdatedDescription": "Je wachtwoord is succesvol gewijzigd.",
+    "toastUpdateFailedDescription": "Kan wachtwoord niet bijwerken. Probeer het opnieuw."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Thema",
+    "themeCardDescription": "Licht, donker, of volg de instelling van uw apparaat.",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
+    "themeSystem": "Systeem",
+    "voiceCardTitle": "Stem",
+    "voiceCardDescription": "Kies een stem voor voorleesinhoud.",
+    "voiceSamplePhrase": "Dit is een voorbeeld van hoe ik klink. Ik help u graag op weg tijdens uw wellnessreis.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warme, kalme vrouwenstem",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Zachte mannenstem",
+    "loading": "Bezig met laden...",
+    "stop": "Stoppen",
+    "preview": "Voorbeeld beluisteren",
+    "voiceDisclaimer": "AI-stemmen worden aangedreven door ElevenLabs. Valt terug op de browserstem indien niet beschikbaar."
   }
 }

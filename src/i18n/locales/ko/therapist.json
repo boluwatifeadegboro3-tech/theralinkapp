@@ -77,7 +77,10 @@
     "engagementTitle": "참여도 점수",
     "engagementHigh": "높음",
     "engagementMedium": "중간",
-    "engagementLow": "낮음"
+    "engagementLow": "낮음",
+    "clientFallback": "내담자",
+    "external": "외부",
+    "assignExercise": "연습 과제 할당"
   },
   "clientDetail": {
     "openWorkspace": "워크스페이스",
@@ -215,7 +218,32 @@
     "clientsSelected": "{{count}}명의 클라이언트 선택됨",
     "assignToCount": "{{count}}명 클라이언트에게 할당",
     "bulkAssignSuccess": "{{count}}명의 클라이언트에게 과제 전송됨",
-    "bulkAssignError": "일부 과제 전송 실패"
+    "bulkAssignError": "일부 과제 전송 실패",
+    "assignShort": "배정",
+    "createDescription": "한 명 이상의 클라이언트에게 과제를 배정하세요. 클라이언트의 대시보드에 표시됩니다.",
+    "deselectAll": "전체 선택 해제",
+    "noActiveClients": "활성 클라이언트가 없습니다.",
+    "clientFallback": "클라이언트",
+    "assignmentType": "과제 유형",
+    "selectTypePlaceholder": "유형 선택",
+    "typeTrack": "트랙",
+    "typeModule": "모듈",
+    "typeSkillPractice": "스킬 연습",
+    "typeJournalPrompt": "저널 프롬프트",
+    "typeCustom": "사용자 지정",
+    "selectTrack": "트랙 선택",
+    "chooseTrackPlaceholder": "트랙을 선택하세요",
+    "completeTrackPrefix": "완료: {{name}}",
+    "selectSkill": "스킬 선택",
+    "chooseSkillPlaceholder": "스킬을 선택하세요",
+    "practiceSkillPrefix": "연습: {{name}}",
+    "titleLabel": "제목",
+    "titlePlaceholder": "과제 제목",
+    "instructionsLabel": "안내(선택)",
+    "instructionsPlaceholder": "클라이언트를 위한 구체적인 안내가 있다면 추가하세요...",
+    "dueDateOptional": "마감일(선택)",
+    "cancel": "취소",
+    "creating": "생성 중…"
   },
   "sessionNotes": {
     "title": "세션 노트",
@@ -268,7 +296,11 @@
       "mindfulness": "마음챙김",
       "sleepIssues": "수면 문제",
       "workStress": "직장 스트레스"
-    }
+    },
+    "aiSharingDeclinedFallback": "이 내담자는 치료사와의 AI 공유를 껐습니다.",
+    "soapDraftReady": "SOAP 초안이 준비되었습니다. 필요에 따라 편집하세요.",
+    "aiDraftReady": "AI 초안이 준비되었습니다. 필요에 따라 편집하세요.",
+    "draftFailedFallback": "초안을 생성할 수 없습니다"
   },
   "sessionPrep": {
     "title": "AI 세션 준비",
@@ -291,7 +323,22 @@
     "generatedAgo": "{{time}} 전 생성됨",
     "noClientSelected": "세션 준비를 생성하려면 위에서 클라이언트를 선택하세요.",
     "cachedLabel": "캐시됨. {{time}} 전 생성됨",
-    "loadedFromCache": "캐시에서 로드됨"
+    "loadedFromCache": "캐시에서 로드됨",
+    "snapshotLabel": "세션 스냅샷. 지난 7일",
+    "clientFallback": "내담자",
+    "externalSuffix": " (외부)",
+    "couldNotSaveTitle": "저장할 수 없습니다",
+    "couldNotSaveDescription": "다시 시도해 주세요.",
+    "sections": {
+      "quickOverview": "빠른 개요",
+      "keyPatterns": "주요 패턴",
+      "keyTriggersStressors": "주요 유발 요인 및 스트레스 요인",
+      "suggestedSessionTopics": "제안된 세션 주제",
+      "progressStrengths": "진행 상황 및 강점",
+      "areasOfConcern": "우려 영역",
+      "notes": "메모",
+      "generalSummary": "전체 요약"
+    }
   },
   "insights": {
     "title": "클라이언트 인사이트",
@@ -371,7 +418,12 @@
       "past": "지난 세션",
       "markComplete": "완료로 표시",
       "completeAndNotes": "완료 및 노트 추가"
-    }
+    },
+    "sessionPrep": "세션 준비",
+    "videoCall": "화상 통화",
+    "joinVideoRoom": "화상 회의실 참가",
+    "availableTenMinBefore": "예정된 세션 10분 전부터 이용 가능",
+    "showMoreOptionsAriaLabel": "워크스페이스 옵션 더 보기"
   },
   "availability": {
     "title": "주간 이용 가능 시간",
@@ -407,7 +459,12 @@
       "confirmed": "확인됨",
       "declined": "거절됨",
       "pending": "대기 중"
-    }
+    },
+    "invalidTimeTitle": "잘못된 시간",
+    "invalidTimeDescription": "종료 시간은 시작 시간 이후여야 합니다.",
+    "error": "오류",
+    "couldNotSaveSlot": "슬롯을 저장할 수 없습니다.",
+    "clientFallback": "내담자"
   },
   "moderation": {
     "loading": "중재 과제 불러오는 중…",
@@ -458,7 +515,11 @@
     "low": "낮음",
     "checkIns": "체크인",
     "modulesCompleted": "모듈 완료",
-    "lastLogin": "마지막 로그인"
+    "lastLogin": "마지막 로그인",
+    "scoreTitle": "참여도 점수",
+    "assignments": "과제",
+    "modules": "모듈",
+    "activity": "활동"
   },
   "subscription": {
     "title": "구독",
@@ -748,7 +809,43 @@
     "validationError": "세션 사이 방식과 검토 주기를 모두 선택해 주세요.",
     "saveError": "경계를 저장하지 못했습니다",
     "saveSuccessTitle": "경계가 업데이트되었습니다",
-    "saveSuccessDesc": "클라이언트가 업데이트된 안내를 보게 됩니다."
+    "saveSuccessDesc": "클라이언트가 업데이트된 안내를 보게 됩니다.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "세션 전에만 사용하는 성찰 도구",
+        "description": "내담자는 자신의 성찰을 위해 Theralink를 사용합니다. 저는 세션에서 드러나는 내용만 확인합니다."
+      },
+      "reviewsSummaries": {
+        "label": "예약 전에 요약을 확인해요",
+        "description": "매 예약 전에 세션 요약을 읽습니다. 개별 기록은 읽지 않습니다."
+      },
+      "occasional": {
+        "label": "세션 사이에 가끔 기록을 확인해요",
+        "description": "세션 사이에 공유된 기록을 확인할 수 있지만, 실시간은 아닙니다."
+      },
+      "perClient": {
+        "label": "각 내담자별로 개별적으로 결정할게요",
+        "description": "내담자와의 작업 방식에 따라 각기 다른 방식으로 정합니다."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "예약 전에만",
+        "clientCopy": "치료사가 예정된 예약 전에 Theralink를 확인해요."
+      },
+      "weekly": {
+        "label": "매주",
+        "clientCopy": "치료사가 대략 일주일에 한 번 Theralink를 확인해요."
+      },
+      "onDemand": {
+        "label": "제가 선택할 때만",
+        "clientCopy": "치료사가 정해진 일정 없이 자신의 판단에 따라 Theralink를 확인해요."
+      },
+      "never": {
+        "label": "전혀 확인하지 않음(내담자가 독립적으로 사용)",
+        "clientCopy": "치료사는 당신의 Theralink 기록을 확인하지 않아요. 이 공간은 당신 자신의 성찰을 위한 곳이에요."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "담당 클라이언트 상태",
@@ -2461,5 +2558,77 @@
       "malformedArray": "목록 항목(전문 분야, 치료 기법, 언어, 보험, 문화적 전문성) 중 하나에 예상치 못한 텍스트가 포함되어 있습니다. 해당 단계를 다시 열어 항목을 다시 선택해 주세요.",
       "submissionFailedTitle": "제출 실패"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} 영국 파운드",
+    "USD": "USD, {{symbol}} 미국 달러",
+    "EUR": "EUR, {{symbol}} 유로",
+    "CAD": "CAD, {{symbol}} 캐나다 달러",
+    "AUD": "AUD, {{symbol}} 호주 달러",
+    "CHF": "CHF, {{symbol}} 스위스 프랑",
+    "SEK": "SEK, {{symbol}} 스웨덴 크로나",
+    "NOK": "NOK, {{symbol}} 노르웨이 크로네",
+    "DKK": "DKK, {{symbol}} 덴마크 크로네"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "인증이 필요합니다",
+    "authRequiredDescription": "구독하려면 로그인해 주세요.",
+    "planUpdatedTitle": "요금제가 업데이트되었습니다",
+    "planUpdatedDescription": "구독이 변경되었습니다.",
+    "checkoutErrorTitle": "결제 오류",
+    "checkoutFailedDefault": "결제를 생성하지 못했습니다",
+    "portalErrorTitle": "포털 오류",
+    "portalFailedDefault": "포털을 열지 못했습니다"
+  },
+  "common": {
+    "error": "오류",
+    "couldNotMarkReviewed": "검토됨으로 표시할 수 없습니다.",
+    "couldNotSaveWorkspace": "작업 공간 저장에 실패했습니다."
+  },
+  "scheduleVideoModal": {
+    "title": "화상 세션 예약",
+    "cancel": "취소",
+    "scheduleWithPrefix": "다음과 화상 세션 예약:",
+    "secureLinkNotice": "안전한 화상 링크가 생성됩니다. 양측 모두 앱 없이 브라우저에서 Jitsi Meet를 통해 참여합니다.",
+    "dateLabel": "날짜",
+    "selectDate": "날짜 선택",
+    "hourLabel": "시",
+    "minLabel": "분",
+    "durationLabel": "소요 시간",
+    "duration30": "30분",
+    "duration45": "45분",
+    "duration60": "60분",
+    "duration90": "90분",
+    "notesLabel": "메모 (선택)",
+    "notesPlaceholder": "세션에 대한 메모 추가...",
+    "scheduleSessionBtn": "세션 예약",
+    "toastSelectDateTitle": "날짜를 선택하세요",
+    "toastSelectDateDescription": "세션을 위한 날짜를 선택해 주세요",
+    "toastInvalidTimeTitle": "잘못된 시간",
+    "toastInvalidTimeDescription": "미래의 날짜와 시간을 선택해 주세요",
+    "toastScheduleFailedDescription": "화상 세션 예약에 실패했습니다"
+  },
+  "taskManager": {
+    "title": "작업",
+    "subtitle": "진료 관련 후속 조치와 할 일을 관리하세요.",
+    "addPlaceholder": "작업 추가...",
+    "add": "추가",
+    "suggested": "추천",
+    "suggestionRiskFlag": "{{name}}님 확인하기. 위험 플래그",
+    "suggestionMoodDeclining": "{{name}}님 확인하기. 기분 저하",
+    "suggestionReply": "{{name}}님에게 답장하기",
+    "completedCount": "완료됨 ({{count}})",
+    "empty": "아직 작업이 없습니다. 위에서 추가하거나 추천 항목을 클릭하세요."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "응답 대기 중인 초대 {{count}}건",
+    "pendingInvitationsCount_other": "응답 대기 중인 초대 {{count}}건",
+    "emptyTitle": "내담자 워크스페이스",
+    "emptyBody": "연결된 내담자가 없어도 Theralink로 진료를 관리할 수 있습니다. 메모, 작업, 일정 관리 기능은 모두 독립적으로 사용할 수 있습니다. 준비가 되면 내담자를 초대하세요.",
+    "headerTitle": "내담자",
+    "inviteButton": "내담자 초대",
+    "needsAttentionTitle": "주의 필요",
+    "needsAttentionCount_one": "안전 신호 확인이 필요한 내담자 {{count}}명",
+    "needsAttentionCount_other": "안전 신호 확인이 필요한 내담자 {{count}}명"
   }
 }

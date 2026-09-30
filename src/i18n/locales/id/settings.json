@@ -14,7 +14,9 @@
       "checkIns": "Check-in",
       "modules": "Modul",
       "circles": "Lingkaran"
-    }
+    },
+    "nicknameLabel": "Nama panggilan (opsional)",
+    "unknownDate": "Tidak diketahui"
   },
   "profilePage": {
     "title": "Profil",
@@ -48,7 +50,12 @@
   "location": {
     "title": "Lokasi & Zona Waktu",
     "country": "Negara",
-    "timezone": "Zona Waktu"
+    "timezone": "Zona Waktu",
+    "cardTitle": "Lokasi",
+    "cardDescription": "Digunakan untuk menampilkan sumber daya krisis dan waktu sesi yang relevan.",
+    "countryPlaceholder": "Pilih negara Anda",
+    "timezonePlaceholder": "Pilih zona waktu Anda",
+    "timezoneHint": "Waktu sesi circle sebaya akan ditampilkan dalam zona waktu Anda."
   },
   "notifications": {
     "title": "Notifikasi",
@@ -123,7 +130,8 @@
         "label": "Aku tidak masalah dengan ketegasan bila diperlukan",
         "hint": "Thera boleh berterus terang, bahkan tegas, saat menyebut suatu pola lebih membantu daripada penghiburan. Tidak pernah dalam percakapan tentang keselamatan."
       }
-    }
+    },
+    "saveFailedTitle": "Gagal menyimpan"
   },
   "circles": {
     "title": "Lingkaran Saya",
@@ -480,5 +488,54 @@
       "disableFailedTitle": "Tidak dapat menonaktifkan",
       "disabledTitle": "Verifikasi dua langkah dimatikan"
     }
+  },
+  "securitySettings": {
+    "title": "Keamanan",
+    "description": "Kelola pengaturan keamanan akun Anda.",
+    "otherDevices": "Perangkat lain",
+    "otherDevicesDescription": "Keluar dari semua sesi kecuali ini",
+    "signingOut": "Sedang keluar…",
+    "signOutOthers": "Keluarkan perangkat lain",
+    "password": "Kata sandi",
+    "passwordDescription": "Ubah kata sandi akun Anda",
+    "change": "Ubah",
+    "changePasswordTitle": "Ubah Kata Sandi",
+    "changePasswordDescription": "Masukkan kata sandi baru untuk akun Anda.",
+    "newPassword": "Kata Sandi Baru",
+    "newPasswordPlaceholder": "Masukkan kata sandi baru",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "confirmPasswordPlaceholder": "Konfirmasi kata sandi baru",
+    "cancel": "Batal",
+    "updating": "Memperbarui...",
+    "updatePassword": "Perbarui Kata Sandi",
+    "error": "Kesalahan",
+    "toastSignedOutOthersTitle": "Perangkat lain telah keluar",
+    "toastSignedOutOthersDescription": "Semua sesi lain telah diakhiri. Perangkat ini tetap masuk.",
+    "toastSignOutFailedDescription": "Tidak dapat mengeluarkan perangkat lain. Silakan coba lagi.",
+    "toastPasswordTooShortTitle": "Kata sandi terlalu pendek",
+    "toastPasswordTooShortDescription": "Kata sandi harus terdiri dari minimal 6 karakter.",
+    "toastPasswordsDontMatchTitle": "Kata sandi tidak cocok",
+    "toastPasswordsDontMatchDescription": "Pastikan kedua kata sandi cocok.",
+    "toastPasswordUpdatedTitle": "Kata sandi diperbarui",
+    "toastPasswordUpdatedDescription": "Kata sandi Anda telah berhasil diubah.",
+    "toastUpdateFailedDescription": "Tidak dapat memperbarui kata sandi. Silakan coba lagi."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Terang, gelap, atau mengikuti pengaturan perangkat Anda.",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "voiceCardTitle": "Suara",
+    "voiceCardDescription": "Pilih suara untuk konten yang dibacakan.",
+    "voiceSamplePhrase": "Ini adalah contoh suara saya. Saya di sini untuk membimbing Anda dalam perjalanan kesejahteraan Anda.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Suara wanita yang hangat dan tenang",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Suara pria yang lembut",
+    "loading": "Memuat...",
+    "stop": "Berhenti",
+    "preview": "Pratinjau",
+    "voiceDisclaimer": "Suara AI didukung oleh ElevenLabs. Akan beralih ke suara peramban jika tidak tersedia."
   }
 }

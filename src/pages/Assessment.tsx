@@ -19,6 +19,7 @@ import {
   useClinicalAssessments,
   AssessmentType,
   getAssessmentInfo,
+  getSeverityLabel,
 } from '@/hooks/useClinicalAssessments';
 
 const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs'];
@@ -95,7 +96,7 @@ export default function Assessment() {
     title: isHistoryView
       ? t('assessmentsPage.historyTitle')
       : assessmentType
-      ? t('assessmentsPage.assessmentMetaTitle', { name: getAssessmentInfo(assessmentType).name })
+      ? t('assessmentsPage.assessmentMetaTitle', { name: getAssessmentInfo(t, assessmentType).name })
       : t('title'),
     description: t('assessmentsPage.metaDescription'),
   });
@@ -170,7 +171,7 @@ export default function Assessment() {
 
             <div className="grid gap-3">
               {ASSESSMENT_TILES.map(({ type: assessmentT, icon: Icon, iconColor, badge, description }) => {
-                const info = getAssessmentInfo(assessmentT);
+                const info = getAssessmentInfo(t, assessmentT);
                 const latest = getLatestAssessment(assessmentT);
                 return (
                   <Link to={`/assessment/${assessmentT}`} key={assessmentT}>
@@ -188,7 +189,7 @@ export default function Assessment() {
                       {latest && (
                         <CardContent className="pb-3 px-4 pt-0">
                           <p className="text-xs text-muted-foreground">
-                            {t('assessmentsPage.lastScore')} <strong>{latest.total_score}</strong> · {latest.severity}
+                            {t('assessmentsPage.lastScore')} <strong>{latest.total_score}</strong> · {getSeverityLabel(t, latest.severity, assessmentT === 'who5')}
                           </p>
                         </CardContent>
                       )}
@@ -221,7 +222,7 @@ export default function Assessment() {
   }
 
   // Specific assessment view
-  const info = getAssessmentInfo(assessmentType);
+  const info = getAssessmentInfo(t, assessmentType);
   const latestAssessment = getLatestAssessment(assessmentType);
   const previousAssessments = getAssessmentsByType(assessmentType);
   const previousAssessment = previousAssessments.length > 1 ? previousAssessments[1] : undefined;

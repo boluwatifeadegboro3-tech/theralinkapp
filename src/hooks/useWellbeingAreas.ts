@@ -64,60 +64,6 @@ export interface AreaMeta {
   source: string;
 }
 
-// Static English fallback — still consumed as-is by useWellbeingGoal.ts,
-// WellbeingGoalNew.tsx and WellbeingAreaDetail.tsx (not yet part of this i18n
-// pass's scope). New call sites should prefer areaMeta(t, key) below.
-export const AREA_META: Record<AreaKey, AreaMeta> = {
-  overall: {
-    key: 'overall',
-    label: 'Overall wellbeing',
-    meaning: 'How your whole picture is moving, taking every area together.',
-    source: 'The average of every area you logged on each day, compared with the period before.',
-  },
-  mood: {
-    key: 'mood',
-    label: 'Mood',
-    meaning: 'How you have felt in yourself day to day.',
-    source: 'The mood you record in each check-in, on a 1-10 scale.',
-  },
-  stress: {
-    key: 'stress',
-    label: 'Stress',
-    meaning: 'How much pressure you have been carrying.',
-    source: 'Your stress rating, flipped so a higher score always means less stress.',
-  },
-  energy: {
-    key: 'energy',
-    label: 'Energy',
-    meaning: 'How much you had in the tank.',
-    source: 'The 1-5 energy answer in your check-in, scaled to 0-10.',
-  },
-  sleep: {
-    key: 'sleep',
-    label: 'Sleep',
-    meaning: 'How well you have been sleeping.',
-    source: 'The 1-5 sleep answer in your check-in, scaled to 0-10.',
-  },
-  manageability: {
-    key: 'manageability',
-    label: 'Manageability',
-    meaning: 'Whether what you are carrying feels doable.',
-    source: 'Your answer to "how manageable does it feel?" in the check-in.',
-  },
-  emotional: {
-    key: 'emotional',
-    label: 'Emotional wellbeing',
-    meaning: 'The balance of the feelings you named.',
-    source: 'The mix of steadying and difficult feelings you selected in your check-ins.',
-  },
-  connection: {
-    key: 'connection',
-    label: 'Connection',
-    meaning: 'How connected or alone you have felt.',
-    source: 'Feelings you named that relate to being supported, or to being lonely or shut off.',
-  },
-};
-
 /** Translated per-area label/meaning/source, looked up by the same AreaKey. */
 export function areaMeta(t: TFunction, key: AreaKey): AreaMeta {
   return {

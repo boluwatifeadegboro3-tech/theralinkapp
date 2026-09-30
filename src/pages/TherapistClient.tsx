@@ -916,7 +916,7 @@ export default function TherapistClient() {
             {(() => {
               const grouped = normaliseLifeExperiences(client.life_experiences);
               const focusLabels = [
-                ...grouped.flatMap((g) => g.items.map((id) => getItemLabel(g.group, id))),
+                ...grouped.flatMap((g) => g.items.map((id) => getItemLabel(t, g.group, id))),
                 ...(client.custom_focus_areas ?? []),
               ];
               if (focusLabels.length === 0) return null;
@@ -1093,7 +1093,7 @@ export default function TherapistClient() {
                         <div className="flex flex-wrap gap-1 mb-2">
                           {checkIn.feeling_tags.map((tag, i) => (
                             <Badge key={i} variant="outline" className="text-xs">
-                              {formatFeelingTagWithEmoji(tag)}
+                              {formatFeelingTagWithEmoji(t, tag)}
                             </Badge>
                           ))}
                         </div>

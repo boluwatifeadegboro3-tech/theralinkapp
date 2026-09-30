@@ -94,5 +94,11 @@
     },
     "noMatch": "Żadna umiejętność jeszcze nie pasuje.",
     "clearSearch": "Wyczyść wyszukiwanie"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Ćwiczenie zapisane!",
+    "practiceLoggedDescription": "Tak trzymaj, świetna robota.",
+    "logErrorTitle": "Błąd",
+    "logErrorDescription": "Nie udało się zapisać ćwiczenia. Spróbuj ponownie."
   }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import ReactMarkdown from 'react-markdown';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 
 interface CustomSituationAIProps {
   customSituation: string;
@@ -13,7 +14,8 @@ interface CustomSituationAIProps {
 }
 
 export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }: CustomSituationAIProps) {
-  const { t } = useTranslation('emergency');
+  const { t, i18n } = useTranslation('emergency');
+  const { country } = useCrisisCountry();
   const [analysis, setAnalysis] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -33,6 +35,8 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
             message: customSituation,
             history: [],
             mode: 'custom-analysis',
+            language: i18n.language,
+            country,
           },
           headers: { Authorization: `Bearer ${session.access_token}` },
         });
@@ -49,7 +53,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
     };
 
     fetchAnalysis();
-  }, [customSituation, t]);
+  }, [customSituation, t, i18n.language, country]);
 
   if (loading) {
     return (

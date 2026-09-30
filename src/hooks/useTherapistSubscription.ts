@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { type TherapistTier, THERAPIST_TIERS } from '@/lib/therapistSubscription';
@@ -17,6 +18,7 @@ interface TherapistSubscriptionStatus {
 
 export function useTherapistSubscription() {
   const { user } = useAuth();
+  const { t } = useTranslation('therapist');
   const [status, setStatus] = useState<TherapistSubscriptionStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -92,8 +94,8 @@ export function useTherapistSubscription() {
   ) => {
     if (!user) {
       toast({
-        title: 'Authentication Required',
-        description: 'Please sign in to subscribe.',
+        title: t('subscriptionToasts.authRequiredTitle'),
+        description: t('subscriptionToasts.authRequiredDescription'),
         variant: 'destructive',
       });
       return;
@@ -123,7 +125,7 @@ export function useTherapistSubscription() {
         // An active subscription was updated in place rather than a new
         // Checkout Session created (avoids double-billing on an upgrade).
         popup?.close();
-        toast({ title: 'Plan updated', description: 'Your subscription has been changed.' });
+        toast({ title: t('subscriptionToasts.planUpdatedTitle'), description: t('subscriptionToasts.planUpdatedDescription') });
         await checkSubscription();
       } else if (data.url && popup) {
         popup.location.href = data.url;
@@ -132,9 +134,9 @@ export function useTherapistSubscription() {
       }
     } catch (err) {
       popup?.close();
-      const message = err instanceof Error ? err.message : 'Failed to create checkout';
+      const message = err instanceof Error ? err.message : t('subscriptionToasts.checkoutFailedDefault');
       toast({
-        title: 'Checkout Error',
+        title: t('subscriptionToasts.checkoutErrorTitle'),
         description: message,
         variant: 'destructive',
       });
@@ -142,7 +144,7 @@ export function useTherapistSubscription() {
     } finally {
       setCheckoutLoading(false);
     }
-  }, [user, checkSubscription]);
+  }, [user, checkSubscription, t]);
 
   const openCustomerPortal = useCallback(async () => {
     if (!user) return;
@@ -167,15 +169,15 @@ export function useTherapistSubscription() {
       }
     } catch (err) {
       popup?.close();
-      const message = err instanceof Error ? err.message : 'Failed to open portal';
+      const message = err instanceof Error ? err.message : t('subscriptionToasts.portalFailedDefault');
       toast({
-        title: 'Portal Error',
+        title: t('subscriptionToasts.portalErrorTitle'),
         description: message,
         variant: 'destructive',
       });
       console.error('Customer portal error:', err);
     }
-  }, [user]);
+  }, [user, t]);
 
   useEffect(() => {
     checkSubscription();

@@ -94,5 +94,11 @@
     },
     "noMatch": "Nessuna abilità corrisponde ancora.",
     "clearSearch": "Cancella ricerca"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Pratica registrata!",
+    "practiceLoggedDescription": "Continua così, ottimo lavoro.",
+    "logErrorTitle": "Errore",
+    "logErrorDescription": "Impossibile registrare la pratica. Riprova."
   }
 }

@@ -91,7 +91,11 @@
     "assignmentCompleted": "ทำงานที่มอบหมายเสร็จสมบูรณ์แล้ว!",
     "couldNotCompleteAssignment": "ทำงานที่มอบหมายให้เสร็จสมบูรณ์ไม่สำเร็จ",
     "couldNotSubmitRequest": "ส่งคำขอไม่สำเร็จ",
-    "genericError": "เกิดข้อผิดพลาด"
+    "genericError": "เกิดข้อผิดพลาด",
+    "messageTherapist": "ส่งข้อความถึงนักบำบัดของคุณ",
+    "acceptFailedDescription": "ยอมรับคำเชิญไม่สำเร็จ",
+    "declineFailedDescription": "ปฏิเสธคำเชิญไม่สำเร็จ",
+    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด"
   },
   "actions": {
     "save": "บันทึก",
@@ -109,7 +113,9 @@
   "errors": {
     "generic": "เกิดข้อผิดพลาดบางอย่าง",
     "networkError": "เกิดปัญหาเครือข่าย กรุณาตรวจสอบการเชื่อมต่อของคุณ",
-    "unauthorized": "คุณไม่มีสิทธิ์ดำเนินการนี้"
+    "unauthorized": "คุณไม่มีสิทธิ์ดำเนินการนี้",
+    "completionNotSaved": "สิ่งนั้นไม่ได้บันทึกลงในประวัติสุขภาวะของคุณ — ความคืบหน้าของคุณในการดำเนินการนี้ยังคงถูกบันทึกไว้",
+    "feedbackNotSaved": "ความคิดเห็นนั้นไม่ได้บันทึก — โปรดลองอีกครั้ง"
   },
   "time": {
     "today": "วันนี้",
@@ -171,7 +177,8 @@
     "pagination": "การแบ่งหน้า",
     "previousPage": "ไปยังหน้าก่อนหน้า",
     "nextPage": "ไปยังหน้าถัดไป",
-    "breadcrumb": "เส้นทางหน้า"
+    "breadcrumb": "เส้นทางหน้า",
+    "closeNotification": "ปิดการแจ้งเตือน"
   },
   "seo": {
     "landing": {
@@ -665,5 +672,54 @@
       "pendingSync_other": "มีการเช็กอิน {{count}} รายการรอการซิงค์",
       "syncNow": "ซิงค์ตอนนี้"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "ลดอาการทางกายของความเครียด",
+      "calm_body": "ทำให้ร่างกายสงบลง",
+      "make_sense": "ทำความเข้าใจความคิดของฉัน",
+      "be_heard": "ต้องการให้มีคนรับฟัง",
+      "overwhelmed": "รู้สึกท่วมท้น",
+      "relationships": "ความเครียดจากความสัมพันธ์",
+      "self_worth": "คุณค่าในตัวเอง",
+      "work": "ความเครียดจากงาน",
+      "sleep": "ปัญหาการนอนหลับ",
+      "anxious": "ความวิตกกังวล",
+      "anger": "ความโกรธ",
+      "grief": "ความโศกเศร้าและการสูญเสีย",
+      "hopeful": "มีความหวัง",
+      "grateful": "รู้สึกขอบคุณ",
+      "lonely": "เหงา",
+      "numb": "ชา / รู้สึกตัดขาด",
+      "evening_ritual": "พิธีกรรมยามเย็น",
+      "head": "ศีรษะ",
+      "throat_chest": "ลำคอ / หน้าอก",
+      "stomach": "ท้อง",
+      "shoulders": "ไหล่ / หลังส่วนบน",
+      "hands": "มือ",
+      "legs": "ขา / เท้า"
+    }
+  },
+  "pagination": {
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "morePages": "หน้าเพิ่มเติม"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "ตอนนี้รู้สึกไม่โอเคใช่ไหม?",
+    "therapistConsoleAriaLabel": "คอนโซลนักบำบัด",
+    "adminConsoleAriaLabel": "คอนโซลผู้ดูแลระบบ",
+    "openMenuAriaLabel": "เปิดเมนู",
+    "settings": "การตั้งค่า",
+    "signOut": "ออกจากระบบ"
+  },
+  "installPrompt": {
+    "inlineTitle": "ติดตั้งแอปบนโทรศัพท์ของคุณ",
+    "iosInstructions": "แตะ <1>แชร์</1> จากนั้นแตะ <2>\"เพิ่มไปยังหน้าจอโฮม\"</2> เพื่อเข้าถึงได้รวดเร็ว แม้ในโหมดออฟไลน์",
+    "androidInstruction": "ติดตั้งแอปบนอุปกรณ์ของคุณเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "floatingTitle": "เพิ่ม Theralink ลงในโทรศัพท์ของคุณ",
+    "floatingDescription": "ติดตั้งแอปบนหน้าจอโฮมเพื่อเข้าถึงได้รวดเร็ว ใช้งานได้แม้ออฟไลน์",
+    "install": "ติดตั้ง",
+    "notNow": "ไว้ทีหลัง"
   }
 }
