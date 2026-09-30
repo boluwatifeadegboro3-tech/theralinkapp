@@ -90,7 +90,24 @@
     "verifiedElsewhere": "{{country}} için doğrulanmış yardım hatları, ortak dizinimizde listelenmiştir.",
     "contactLocalEmergency": "Yakın bir tehlike içinde olabileceğinizi düşünüyorsanız yerel acil durum numaranızı arayın veya {{country}} için yardım hatlarını görmek üzere aşağıdaki dizini açın.",
     "openDirectory": "{{name}} adresini açın (Theralink'ten ayrılır)",
-    "useCountry": "{{country}} kullan"
+    "useCountry": "{{country}} kullan",
+    "directoryDescription": "130'dan fazla ülkede doğrulanmış yardım hatlarını içeren ücretsiz bir dizin.",
+    "emergencyLabel": "Acil servisler",
+    "hours24_7": "Her gün, 24 saat",
+    "lines": {
+      "lifeline988": {
+        "description": "Sıkıntı içindeki insanlar için ücretsiz, gizli destek."
+      },
+      "samaritans": {
+        "description": "Ne yaşıyor olursan ol, konuşabileceğin biri."
+      },
+      "shout": {
+        "description": "Sesli konuşmak fazla geliyorsa, yazarak alabileceğin destek."
+      },
+      "nhs111": {
+        "description": "Hayati tehlike oluşturmayan ama acil olan tıbbi ve ruh sağlığı yardımı."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Acil yardıma mı ihtiyacınız var?",

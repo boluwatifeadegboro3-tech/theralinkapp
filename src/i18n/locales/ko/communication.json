@@ -27,7 +27,9 @@
     "billingLockedTitle": "결제가 일시 중지된 동안 잠김",
     "billingLockedDescription": "이 클라이언트는 결제 정보가 업데이트될 때까지 잠깁니다. 기존 채팅 기록은 계속 표시됩니다.",
     "sendErrorTitle": "오류",
-    "sendErrorDescription": "메시지를 보내지 못했습니다"
+    "sendErrorDescription": "메시지를 보내지 못했습니다",
+    "hours24_7": "매일 24시간",
+    "emergencyLabel": "응급 서비스"
   },
   "videoSessionCard": {
     "cancelled": "취소됨",

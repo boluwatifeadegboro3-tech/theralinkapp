@@ -90,7 +90,24 @@
     "sourceLine": "Bron: {{source}} · Laatst geverifieerd op {{lastVerified}} · Volgende controle {{nextReview}}",
     "verifiedElsewhere": "Geverifieerde hulplijnen voor {{country}} staan vermeld in onze partnergids.",
     "contactLocalEmergency": "Neem contact op met je lokale alarmnummer als je mogelijk in direct gevaar bent, of open de gids hieronder voor hulplijnen in {{country}}.",
-    "openDirectory": "Open {{name}} (verlaat Theralink)"
+    "openDirectory": "Open {{name}} (verlaat Theralink)",
+    "directoryDescription": "Een gratis overzicht van geverifieerde hulplijnen in meer dan 130 landen.",
+    "emergencyLabel": "Alarmdiensten",
+    "hours24_7": "24 uur per dag, elke dag",
+    "lines": {
+      "lifeline988": {
+        "description": "Gratis, vertrouwelijke ondersteuning voor mensen in nood."
+      },
+      "samaritans": {
+        "description": "Iemand om mee te praten, wat je ook doormaakt."
+      },
+      "shout": {
+        "description": "Ondersteuning via tekstberichten, als praten te veel voelt."
+      },
+      "nhs111": {
+        "description": "Urgente medische en psychische hulp die niet levensbedreigend is."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Dringend hulp nodig?",

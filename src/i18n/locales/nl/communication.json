@@ -27,7 +27,9 @@
     "billingLockedTitle": "Vergrendeld terwijl facturering is gepauzeerd",
     "billingLockedDescription": "Deze cliënt is vergrendeld totdat de facturering is bijgewerkt. De bestaande chatgeschiedenis blijft zichtbaar.",
     "sendErrorTitle": "Fout",
-    "sendErrorDescription": "Bericht kon niet worden verzonden"
+    "sendErrorDescription": "Bericht kon niet worden verzonden",
+    "hours24_7": "24 uur per dag, elke dag",
+    "emergencyLabel": "Alarmdiensten"
   },
   "videoSessionCard": {
     "cancelled": "Geannuleerd",

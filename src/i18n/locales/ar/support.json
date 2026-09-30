@@ -90,7 +90,24 @@
     "sourceLine": "المصدر: {{source}} · آخر تحقق {{lastVerified}} · المراجعة القادمة {{nextReview}}",
     "verifiedElsewhere": "خطوط المساعدة الموثقة لـ {{country}} مدرجة في دليل شركائنا.",
     "contactLocalEmergency": "تواصل مع رقم الطوارئ المحلي إذا كنت قد تكون في خطر مباشر، أو افتح الدليل أدناه لخطوط المساعدة في {{country}}.",
-    "openDirectory": "افتح {{name}} (يغادر ثيرالينك)"
+    "openDirectory": "افتح {{name}} (يغادر ثيرالينك)",
+    "directoryDescription": "دليل مجاني لخطوط مساعدة موثقة في أكثر من 130 دولة.",
+    "emergencyLabel": "خدمات الطوارئ",
+    "hours24_7": "على مدار الساعة، كل يوم",
+    "lines": {
+      "lifeline988": {
+        "description": "دعم مجاني وسري للأشخاص الذين يعانون من الضيق."
+      },
+      "samaritans": {
+        "description": "شخص يستمع إليك، بغض النظر عمّا تمر به."
+      },
+      "shout": {
+        "description": "دعم عبر الرسائل النصية إذا كان التحدث بصوت عالٍ صعبًا جدًا."
+      },
+      "nhs111": {
+        "description": "مساعدة طبية ونفسية عاجلة وغير مهددة للحياة."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "بحاجة إلى مساعدة عاجلة؟",

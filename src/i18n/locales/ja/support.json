@@ -90,7 +90,24 @@
     "sourceLine": "出典：{{source}} ・最終確認日 {{lastVerified}} ・次回確認予定 {{nextReview}}",
     "verifiedElsewhere": "{{country}}の確認済みヘルプラインは、パートナーディレクトリに掲載されています。",
     "contactLocalEmergency": "今すぐ危険な状況にある場合はお住まいの地域の緊急電話番号に連絡してください。それ以外の場合は、以下のディレクトリから{{country}}のヘルプラインを開くことができます。",
-    "openDirectory": "{{name}}を開く（Theralinkを離れます）"
+    "openDirectory": "{{name}}を開く（Theralinkを離れます）",
+    "directoryDescription": "130か国以上で確認済みのヘルプラインを掲載した無料のディレクトリです。",
+    "emergencyLabel": "緊急サービス",
+    "hours24_7": "24時間、毎日",
+    "lines": {
+      "lifeline988": {
+        "description": "つらい状況にある方への、無料で秘密が守られるサポートです。"
+      },
+      "samaritans": {
+        "description": "あなたがどんな状況にあっても、話を聞いてくれる相手がいます。"
+      },
+      "shout": {
+        "description": "声に出して話すのが難しいと感じるときのための、テキストによるサポートです。"
+      },
+      "nhs111": {
+        "description": "生命の危険はないものの、緊急を要する医療・メンタルヘルスの支援です。"
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "急いで助けが必要ですか？",

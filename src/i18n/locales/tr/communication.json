@@ -27,7 +27,9 @@
     "billingLockedTitle": "Faturalandırma duraklatıldığında kilitli",
     "billingLockedDescription": "Faturalandırma güncellenene kadar bu istemci kilitlidir. Mevcut sohbet geçmişi hâlâ görünür.",
     "sendErrorTitle": "Hata",
-    "sendErrorDescription": "Mesaj gönderilemedi"
+    "sendErrorDescription": "Mesaj gönderilemedi",
+    "hours24_7": "Her gün, 24 saat",
+    "emergencyLabel": "Acil servisler"
   },
   "videoSessionCard": {
     "cancelled": "İptal edildi",

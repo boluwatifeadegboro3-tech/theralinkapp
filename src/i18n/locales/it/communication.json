@@ -27,7 +27,9 @@
     "billingLockedTitle": "Bloccato mentre la fatturazione è in pausa",
     "billingLockedDescription": "Questo client è bloccato finché la fatturazione non viene aggiornata. La cronologia chat esistente è ancora visibile.",
     "sendErrorTitle": "Errore",
-    "sendErrorDescription": "Impossibile inviare il messaggio"
+    "sendErrorDescription": "Impossibile inviare il messaggio",
+    "hours24_7": "24 ore su 24, ogni giorno",
+    "emergencyLabel": "Servizi di emergenza"
   },
   "videoSessionCard": {
     "cancelled": "Annullata",

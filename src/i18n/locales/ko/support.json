@@ -90,7 +90,24 @@
     "sourceLine": "출처: {{source}} · 마지막 확인 {{lastVerified}} · 다음 검토 {{nextReview}}",
     "verifiedElsewhere": "{{country}}의 검증된 상담 전화는 파트너 디렉터리에 안내되어 있습니다.",
     "contactLocalEmergency": "즉각적인 위험에 처해 있을 수 있다면 지역 응급 번호로 연락하거나, 아래 디렉터리에서 {{country}}의 상담 전화를 확인하세요.",
-    "openDirectory": "{{name}} 열기 (Theralink를 벗어남)"
+    "openDirectory": "{{name}} 열기 (Theralink를 벗어남)",
+    "directoryDescription": "130개 이상의 국가에서 검증된 상담 전화 목록을 무료로 제공하는 디렉터리예요.",
+    "emergencyLabel": "응급 서비스",
+    "hours24_7": "매일 24시간",
+    "lines": {
+      "lifeline988": {
+        "description": "위기에 처한 사람들을 위한 무료, 비밀 보장 지원이에요."
+      },
+      "samaritans": {
+        "description": "무엇을 겪고 있든, 이야기할 수 있는 사람이에요."
+      },
+      "shout": {
+        "description": "소리 내어 말하는 게 너무 힘들 때, 문자로 받을 수 있는 지원이에요."
+      },
+      "nhs111": {
+        "description": "생명을 위협하지는 않지만 긴급한 의료 및 정신건강 도움이에요."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "긴급한 도움이 필요하신가요?",

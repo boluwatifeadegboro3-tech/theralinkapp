@@ -27,7 +27,9 @@
     "billingLockedTitle": "مقفل أثناء إيقاف الفوترة مؤقتًا",
     "billingLockedDescription": "هذا العميل مقفل حتى يتم تحديث الفوترة. سجل المحادثة الحالي لا يزال مرئيًا.",
     "sendErrorTitle": "خطأ",
-    "sendErrorDescription": "فشل إرسال الرسالة"
+    "sendErrorDescription": "فشل إرسال الرسالة",
+    "hours24_7": "على مدار الساعة، كل يوم",
+    "emergencyLabel": "خدمات الطوارئ"
   },
   "videoSessionCard": {
     "cancelled": "ملغاة",

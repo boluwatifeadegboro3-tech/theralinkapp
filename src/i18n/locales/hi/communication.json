@@ -27,7 +27,9 @@
     "billingLockedTitle": "बिलिंग रुकी होने पर लॉक किया गया",
     "billingLockedDescription": "यह क्लाइंट तब तक लॉक है जब तक बिलिंग अपडेट नहीं हो जाती। मौजूदा चैट इतिहास अभी भी दिखाई दे रहा है।",
     "sendErrorTitle": "त्रुटि",
-    "sendErrorDescription": "संदेश भेजने में विफल"
+    "sendErrorDescription": "संदेश भेजने में विफल",
+    "hours24_7": "24 घंटे, हर दिन",
+    "emergencyLabel": "आपातकालीन सेवाएं"
   },
   "videoSessionCard": {
     "cancelled": "रद्द",

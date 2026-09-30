@@ -90,7 +90,24 @@
     "sourceLine": "Fonte: {{source}} · Ultima verifica {{lastVerified}} · Prossima revisione {{nextReview}}",
     "verifiedElsewhere": "Le linee di assistenza verificate per {{country}} sono elencate nella nostra directory dei partner.",
     "contactLocalEmergency": "Contatta il numero di emergenza locale se potresti essere in pericolo immediato, oppure apri la directory qui sotto per le linee di assistenza in {{country}}.",
-    "openDirectory": "Apri {{name}} (esce da Theralink)"
+    "openDirectory": "Apri {{name}} (esce da Theralink)",
+    "directoryDescription": "Un elenco gratuito di linee di ascolto verificate in oltre 130 paesi.",
+    "emergencyLabel": "Servizi di emergenza",
+    "hours24_7": "24 ore su 24, ogni giorno",
+    "lines": {
+      "lifeline988": {
+        "description": "Supporto gratuito e confidenziale per le persone in difficoltà."
+      },
+      "samaritans": {
+        "description": "Qualcuno con cui parlare, qualunque cosa tu stia affrontando."
+      },
+      "shout": {
+        "description": "Supporto via messaggio, se parlare ad alta voce sembra troppo."
+      },
+      "nhs111": {
+        "description": "Aiuto medico e per la salute mentale urgente, ma non a rischio di vita."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Hai bisogno di aiuto urgente?",

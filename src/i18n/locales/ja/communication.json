@@ -27,7 +27,9 @@
     "billingLockedTitle": "請求が一時停止中はロックされます",
     "billingLockedDescription": "このクライアントは請求情報が更新されるまでロックされます。既存のチャット履歴は引き続き表示されます。",
     "sendErrorTitle": "エラー",
-    "sendErrorDescription": "メッセージの送信に失敗しました"
+    "sendErrorDescription": "メッセージの送信に失敗しました",
+    "hours24_7": "24時間、毎日",
+    "emergencyLabel": "緊急サービス"
   },
   "videoSessionCard": {
     "cancelled": "キャンセル済み",

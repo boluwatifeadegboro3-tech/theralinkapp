@@ -90,7 +90,24 @@
     "sourceLine": "来源：{{source}} · 最近核实于 {{lastVerified}} · 下次审核 {{nextReview}}",
     "verifiedElsewhere": "{{country}} 的已核实求助热线列在我们的合作机构名录中。",
     "contactLocalEmergency": "如果您可能处于即时危险中，请联系当地紧急电话，或打开下方的名录查看 {{country}} 的求助热线。",
-    "openDirectory": "打开 {{name}}（将离开 Theralink）"
+    "openDirectory": "打开 {{name}}（将离开 Theralink）",
+    "directoryDescription": "覆盖130多个国家的免费认证求助热线名录。",
+    "emergencyLabel": "紧急服务",
+    "hours24_7": "全天24小时",
+    "lines": {
+      "lifeline988": {
+        "description": "为身处困境的人提供免费、保密的支持。"
+      },
+      "samaritans": {
+        "description": "无论你正在经历什么，都有人愿意倾听。"
+      },
+      "shout": {
+        "description": "如果大声说出来让你觉得太难，可以通过短信获得支持。"
+      },
+      "nhs111": {
+        "description": "针对非致命但紧急的医疗和心理健康问题的帮助。"
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "需要紧急帮助？",
