@@ -27,7 +27,9 @@
     "billingLockedTitle": "Bị khóa trong khi thanh toán tạm dừng",
     "billingLockedDescription": "Khách hàng này bị khóa cho đến khi thông tin thanh toán được cập nhật. Lịch sử trò chuyện hiện có vẫn hiển thị.",
     "sendErrorTitle": "Lỗi",
-    "sendErrorDescription": "Không thể gửi tin nhắn"
+    "sendErrorDescription": "Không thể gửi tin nhắn",
+    "hours24_7": "24 giờ, mỗi ngày",
+    "emergencyLabel": "Dịch vụ cấp cứu"
   },
   "videoSessionCard": {
     "cancelled": "Đã hủy",

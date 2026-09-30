@@ -90,7 +90,24 @@
     "sourceLine": "Sumber: {{source}} · Terakhir diverifikasi {{lastVerified}} · Tinjauan berikutnya {{nextReview}}",
     "verifiedElsewhere": "Saluran bantuan terverifikasi untuk {{country}} tercantum di direktori mitra kami.",
     "contactLocalEmergency": "Hubungi nomor darurat setempat jika Anda mungkin dalam bahaya mendesak, atau buka direktori di bawah ini untuk saluran bantuan di {{country}}.",
-    "openDirectory": "Buka {{name}} (meninggalkan Theralink)"
+    "openDirectory": "Buka {{name}} (meninggalkan Theralink)",
+    "directoryDescription": "Direktori gratis berisi saluran bantuan terverifikasi di lebih dari 130 negara.",
+    "emergencyLabel": "Layanan darurat",
+    "hours24_7": "24 jam, setiap hari",
+    "lines": {
+      "lifeline988": {
+        "description": "Dukungan gratis dan rahasia untuk orang yang sedang dalam kesulitan."
+      },
+      "samaritans": {
+        "description": "Seseorang untuk diajak bicara, apa pun yang sedang Anda alami."
+      },
+      "shout": {
+        "description": "Dukungan melalui teks jika berbicara langsung terasa terlalu berat."
+      },
+      "nhs111": {
+        "description": "Bantuan medis dan kesehatan mental mendesak yang tidak mengancam jiwa."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Butuh bantuan segera?",

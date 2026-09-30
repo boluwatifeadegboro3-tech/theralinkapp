@@ -90,7 +90,24 @@
     "sourceLine": "Nguồn: {{source}} · Xác minh lần cuối {{lastVerified}} · Lần xem xét tiếp theo {{nextReview}}",
     "verifiedElsewhere": "Các đường dây hỗ trợ đã xác minh cho {{country}} được liệt kê trong danh bạ đối tác của chúng tôi.",
     "contactLocalEmergency": "Liên hệ số khẩn cấp tại địa phương nếu bạn có thể đang gặp nguy hiểm ngay lập tức, hoặc mở danh bạ bên dưới để xem các đường dây hỗ trợ tại {{country}}.",
-    "openDirectory": "Mở {{name}} (rời khỏi Theralink)"
+    "openDirectory": "Mở {{name}} (rời khỏi Theralink)",
+    "directoryDescription": "Một danh bạ miễn phí gồm các đường dây hỗ trợ đã được xác minh tại hơn 130 quốc gia.",
+    "emergencyLabel": "Dịch vụ cấp cứu",
+    "hours24_7": "24 giờ, mỗi ngày",
+    "lines": {
+      "lifeline988": {
+        "description": "Hỗ trợ miễn phí, bảo mật cho những người đang gặp khó khăn."
+      },
+      "samaritans": {
+        "description": "Một người để bạn tâm sự, bất kể bạn đang trải qua điều gì."
+      },
+      "shout": {
+        "description": "Hỗ trợ qua tin nhắn nếu việc nói ra cảm thấy quá khó khăn."
+      },
+      "nhs111": {
+        "description": "Hỗ trợ y tế và sức khỏe tâm thần khẩn cấp không đe dọa đến tính mạng."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Cần trợ giúp khẩn cấp?",

@@ -27,7 +27,9 @@
     "billingLockedTitle": "Terkunci saat penagihan dijeda",
     "billingLockedDescription": "Klien ini terkunci hingga penagihan diperbarui. Riwayat obrolan yang ada tetap terlihat.",
     "sendErrorTitle": "Kesalahan",
-    "sendErrorDescription": "Gagal mengirim pesan"
+    "sendErrorDescription": "Gagal mengirim pesan",
+    "hours24_7": "24 jam, setiap hari",
+    "emergencyLabel": "Layanan darurat"
   },
   "videoSessionCard": {
     "cancelled": "Dibatalkan",

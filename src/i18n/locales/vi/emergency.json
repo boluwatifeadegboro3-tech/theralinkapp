@@ -225,5 +225,376 @@
   "analysis.fallbackReply1": "Nghe có vẻ thực sự nặng nề. Khi nào bạn sẵn sàng, mình muốn nghe thêm về điều đó.",
   "analysis.fallbackReply2": "Phần nào trong đó khiến bạn cảm thấy khó khăn nhất lúc này?",
   "analysis.fallbackReply3": "Cảm ơn bạn đã chia sẻ điều đó. Điều gì sẽ hữu ích nhất lúc này. chỉ cần được lắng nghe, hay một vài gợi ý?",
-  "analysis.fallbackReply4": "Nói điều đó thành lời cần rất nhiều can đảm. Điều gì đang đè nặng lên bạn nhất lúc này?"
+  "analysis.fallbackReply4": "Nói điều đó thành lời cần rất nhiều can đảm. Điều gì đang đè nặng lên bạn nhất lúc này?",
+  "situations": {
+    "panic": {
+      "label": "Cơn hoảng loạn"
+    },
+    "relationship": {
+      "label": "Lo âu về mối quan hệ"
+    },
+    "work": {
+      "label": "Căng thẳng công việc"
+    },
+    "overthinking": {
+      "label": "Suy nghĩ quá nhiều"
+    },
+    "shame": {
+      "label": "Xấu hổ"
+    },
+    "anger": {
+      "label": "Tức giận"
+    },
+    "loneliness": {
+      "label": "Cô đơn / Cô lập"
+    },
+    "grief": {
+      "label": "Đau buồn / Mất mát"
+    },
+    "health": {
+      "label": "Lo âu về sức khỏe"
+    },
+    "financial": {
+      "label": "Căng thẳng tài chính"
+    },
+    "suicidal": {
+      "label": "Ý nghĩ tự tử"
+    },
+    "custom": {
+      "label": "Điều gì khác..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Thất bại",
+    "rejection": "Bị từ chối",
+    "control": "Kiểm soát",
+    "uncertainty": "Sự không chắc chắn",
+    "shame": "Xấu hổ",
+    "other": "Khác"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Đi bộ",
+      "affirmation": "Không khí trong lành là một cách làm mới tuyệt vời. Chỉ 2 phút cũng có thể thay đổi góc nhìn của bạn."
+    },
+    "water": {
+      "label": "Uống nước",
+      "affirmation": "Uống nước là một hành động nhỏ để chăm sóc bản thân. Bạn xứng đáng với điều đó."
+    },
+    "pause": {
+      "label": "Tạm dừng",
+      "affirmation": "Cho phép bản thân tạm dừng đòi hỏi một sức mạnh thực sự."
+    },
+    "message": {
+      "label": "Nhắn tin cho ai đó",
+      "affirmation": "Chủ động liên hệ với ai đó là một trong những điều can đảm nhất bạn có thể làm."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "10 phút tiếp theo.",
+    "whatCanYouDo": "Có một điều bạn có thể làm ngay bây giờ là gì?",
+    "defaultAffirmation": "Đó là một lựa chọn tuyệt vời. Bạn làm được."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Quy trình kết nối thực tại",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Đặt cả hai tay dưới nước lạnh hoặc cầm một vật gì đó lạnh. Tập trung vào nhiệt độ chạm trên da bạn."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Hãy nói với chính mình: \"Tôi đang có một cơn hoảng loạn. Nó sẽ qua đi. Cơ thể tôi an toàn.\""
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "5-4-3-2-1: Gọi tên 5 thứ bạn nhìn thấy, 4 thứ bạn nghe thấy, 3 thứ bạn có thể chạm vào, 2 thứ bạn có thể ngửi thấy, 1 thứ bạn có thể cảm nhận qua vị giác."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Uống một ly nước lạnh thật chậm. Cảm nhận từng ngụm nước."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã vượt qua được rồi. Cơ thể bạn đang dần bình tĩnh lại. Hãy đặt lịch kiểm tra lại cảm giác của bạn sau."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Kiểm tra câu chuyện",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Đặt một tay lên ngực bạn. Hít thở chậm. Cảm nhận nhịp tim bạn dần lắng lại."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Tâm trí bạn đang kể cho bạn câu chuyện gì? Hãy gọi tên nó: \"Câu chuyện tôi đang tự kể cho mình là...\""
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Một người bạn sẽ nói gì về tình huống này? Có cách nào khác để hiểu điều đã xảy ra không?"
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Viết một câu về điều bạn thực sự biết so với điều bạn đang cho là như vậy."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã tách được sự thật ra khỏi nỗi sợ. Điều đó cần can đảm. Hãy kiểm tra lại cảm giác của bạn sau."
+        }
+      ]
+    },
+    "work": {
+      "name": "Tái lập ranh giới",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Hạ vai xuống, xa khỏi tai. Thả lỏng quai hàm. Thả lỏng bàn tay."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Điều gì cụ thể đang khiến bạn quá tải? Hãy gọi tên chỉ một điều. không phải tất cả."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Điều gì đang trong tầm kiểm soát của bạn lúc này? Điều gì không? Hãy buông bỏ những gì không thuộc tầm kiểm soát."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Chọn bước tiếp theo nhỏ nhất có thể. Chỉ một bước. Viết ra hoặc nói to lên."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn không cần phải giải quyết tất cả. Một bước là đủ rồi. Hãy kiểm tra lại sau."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Hỗ trợ khủng hoảng",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Bạn đang ở đây. Bạn đang thở. Đặt cả hai chân xuống sàn và cảm nhận mặt đất."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Những gì bạn đang cảm nhận là thật và điều đó có ý nghĩa. Bạn không cần phải đối mặt với điều này một mình."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Khoảnh khắc đau đớn này không kéo dài mãi mãi. Bạn đã từng vượt qua những khoảnh khắc khó khăn trước đây."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Hãy liên hệ ngay bây giờ. gọi Samaritans (116 123), nhắn tin SHOUT tới 85258, hoặc gọi 999."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn có ý nghĩa. Việc lên tiếng tìm giúp đỡ là sức mạnh, không phải yếu đuối."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Tách rời suy nghĩ",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Nhắm mắt lại. Hít thở chậm ba lần. Cảm nhận trọng lượng cơ thể bạn trên ghế."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Nhận biết vòng lặp suy nghĩ đó. Gọi tên nó: \"Tôi đang có suy nghĩ rằng...\" Đừng chống lại nó."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Hãy tưởng tượng đặt từng suy nghĩ lên một chiếc lá đang trôi theo dòng suối. Nhìn chúng trôi dần đi xa."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Đặt hẹn giờ 10 phút. Cho phép bản thân nghĩ về điều đó sau. không phải bây giờ."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã phá vỡ vòng lặp đó. Điều đó thật mạnh mẽ. Hãy kiểm tra lại cảm giác của bạn sau vài giờ."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Yêu thương bản thân",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Vòng tay ôm nhẹ lấy chính mình. Đây được gọi là \"self-hold.\" Hít thở."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Tiếng nói nào đang khiến bạn xấu hổ? Đó là của bạn, hay của người khác? Hãy gọi tên nó."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Bạn có nói điều này với người bạn yêu thương không? Hãy nói với chính mình theo cách bạn sẽ nói với họ."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Viết ra một điều bạn đã làm tốt hôm nay. dù nhỏ đến đâu. Hãy tự hào nhận lấy điều đó."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Sự xấu hổ mất đi sức mạnh khi bạn gọi tên nó. Bạn vừa làm một điều can đảm."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Giải tỏa qua cơ thể",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Gồng căng mọi cơ trong cơ thể bạn trong 5 giây. Sau đó thả lỏng hoàn toàn. Lặp lại hai lần."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Điều gì đang ẩn dưới sự tức giận này? Sự tổn thương? Nỗi sợ? Sự thất vọng? Hãy gọi tên điều thực sự đang ở đó."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Đếm ngược từ 10. Với mỗi số, hãy tưởng tượng cường độ giảm đi 10%."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Vận động cơ thể bạn. đi bộ, giãn cơ, hoặc lắc tay. Giải tỏa năng lượng đó qua cơ thể."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã chọn dừng lại thay vì phản ứng ngay. Đó là sức mạnh thực sự. Hãy kiểm tra lại sau."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Quy trình kết nối",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Đặt một tay lên tim bạn. Cảm nhận sự ấm áp của nó. Bạn đang ở đây, và bạn có ý nghĩa."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Hãy nói ra: \"Tôi đang cảm thấy cô đơn.\" Gọi tên cảm giác đó sẽ làm giảm bớt sức mạnh của nó."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Cô đơn là một cảm giác, không phải một sự thật. Hãy nghĩ về một người sẽ vui khi nghe tin từ bạn."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Gửi một tin nhắn đơn giản cho ai đó. dù chỉ là \"Này, mình đang nghĩ về bạn.\" Kết nối bắt đầu từ những điều nhỏ."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã chủ động liên hệ. Điều đó cần can đảm. Hãy kiểm tra lại cảm giác của bạn sau."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Nâng đỡ nỗi đau buồn",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Hãy để cơ thể bạn tĩnh lặng. Đặt hai tay lên đùi. Không cần vội vàng ở đây."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Bạn đang đau buồn về điều gì lúc này? Hãy gọi tên nó một cách nhẹ nhàng. một người, một thời điểm, hay một phiên bản của chính bạn."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Đau buồn là yêu thương không còn nơi để hướng tới. Nó có nghĩa là điều gì đó đã từng rất quan trọng với bạn."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Hãy làm một điều nhẹ nhàng cho bản thân ngay bây giờ. một thức uống ấm, một chiếc chăn, một khoảnh khắc tĩnh lặng."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã tôn trọng những gì mình cảm nhận. Điều đó là đủ cho lúc này. Hãy nhẹ nhàng với bản thân hôm nay."
+        }
+      ]
+    },
+    "health": {
+      "name": "Tin tưởng cơ thể",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Đặt hai chân xuống sàn. Cảm nhận sự vững chắc bên dưới bạn. Cơ thể bạn đang ở đây, ngay bây giờ."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Triệu chứng hay nỗi sợ nào mà tâm trí bạn đang bị ám ảnh? Hãy gọi tên nỗi lo lắng, không phải chẩn đoán."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Lo âu khiến cảm giác bị khuếch đại. Hãy tự hỏi: \"Điều tôi thực sự biết lúc này là gì, so với điều tôi đang tưởng tượng?\""
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Viết ra một sự thật về sức khỏe của bạn đúng ngay lúc này. Hãy bám vào những gì là thực."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã tách được nỗi sợ ra khỏi sự thật. Sự rõ ràng đó rất mạnh mẽ. Hãy kiểm tra lại sau."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Rà soát quyền kiểm soát",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Thả lỏng bàn tay. Hạ vai xuống. Hít thở chậm ba lần. Căng thẳng về tiền bạc cũng tồn tại trong cơ thể."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Chính xác thì bạn đang sợ điều gì? Hãy gọi tên nỗi lo cụ thể. không phải \"mọi thứ,\" chỉ một điều."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Điều gì đang trong tầm kiểm soát của bạn hôm nay? Điều gì không? Chỉ tập trung vào những gì bạn có thể ảnh hưởng ngay lúc này."
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Xác định bước tiếp theo nhỏ nhất. kiểm tra số dư, thực hiện một cuộc gọi, viết ra một con số."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã đối mặt với nó thay vì trốn tránh. Đó là tiến bộ thực sự. Từng bước một."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Hỗ trợ chung",
+      "stages": [
+        {
+          "title": "Làm dịu cơ thể",
+          "instruction": "Tạm dừng lại. Đặt hai chân xuống sàn. Hít thở sâu ba lần. hít vào bằng mũi, thở ra bằng miệng."
+        },
+        {
+          "title": "Gọi tên cảm xúc",
+          "instruction": "Bạn đang cảm thấy thế nào lúc này? Hãy thử gọi tên nó bằng một từ. Không có câu trả lời sai."
+        },
+        {
+          "title": "Nhìn nhận lại",
+          "instruction": "Cảm giác này chỉ là tạm thời. Bạn sẽ nói gì với một người bạn thân đang trải qua điều tương tự?"
+        },
+        {
+          "title": "Hành động ngay",
+          "instruction": "Chọn một điều nhỏ bạn có thể làm ngay bây giờ để chăm sóc bản thân. vận động, uống nước, hoặc ra ngoài một chút."
+        },
+        {
+          "title": "Theo dõi sau",
+          "instruction": "Bạn đã dừng lại và chọn chăm sóc bản thân. Điều đó có ý nghĩa. Hãy kiểm tra lại cảm giác của bạn sau vài giờ."
+        }
+      ]
+    }
+  }
 }
