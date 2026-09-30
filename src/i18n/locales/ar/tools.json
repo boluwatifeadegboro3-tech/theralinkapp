@@ -486,24 +486,24 @@
     "description": "يغذي القلق نفسه من خلال حلقة مستمرة. فهم هذه الحلقة هو الخطوة الأولى لكسرها.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "المحفّز",
         "description": "يحدث شيء ما. حدث أو فكرة أو ذكرى"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "فكرة قلقة",
+        "description": "\"ماذا لو حدث شيء سيء؟\". تفسير كارثي"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "استجابة جسدية",
         "description": "تسارع ضربات القلب، التعرّق، انقباض الصدر، تسارع التنفس السطحي"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "التجنّب",
         "description": "الهروب من الموقف للشعور براحة مؤقتة"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "التعزيز",
+        "description": "يتعلّم الدماغ: \"التجنّب = الأمان\". يزداد القلق قوة"
       }
     },
     "breakCycle": "كسر الحلقة",

@@ -486,24 +486,24 @@
     "description": "A ansiedade se alimenta em um ciclo. Entender esse ciclo é o primeiro passo para rompê-lo.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "Gatilho",
         "description": "Algo acontece. um evento, pensamento ou memória"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "Pensamento ansioso",
+        "description": "\"E se algo ruim acontecer?\". interpretação catastrófica"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "Resposta física",
         "description": "Coração acelerado, suor, peito apertado, respiração curta"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "Evitação",
         "description": "Escapar da situação para sentir alívio temporário"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "Reforço",
+        "description": "O cérebro aprende: \"Evitar = segurança\". a ansiedade fica mais forte"
       }
     },
     "breakCycle": "Quebrar o ciclo",

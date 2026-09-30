@@ -486,24 +486,24 @@
     "description": "不安はループを通じて自分自身を維持し続けます。このサイクルを理解することが、それを断ち切る第一歩です。",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "トリガー",
         "description": "何かが起こる。出来事、考え、または記憶"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "不安な考え",
+        "description": "「もし悪いことが起きたら?」。破局的な解釈"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "身体的反応",
         "description": "動悸、発汗、胸の締め付け、浅い呼吸"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "回避",
         "description": "一時的に安心するために、その状況を避ける"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "強化",
+        "description": "脳が学習する:「回避=安全」。不安がさらに強くなる"
       }
     },
     "breakCycle": "サイクルを断ち切る",

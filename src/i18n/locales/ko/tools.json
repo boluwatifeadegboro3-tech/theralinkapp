@@ -486,24 +486,24 @@
     "description": "불안은 순환을 통해 스스로를 유지합니다. 이 사이클을 이해하는 것이 그것을 끊어내는 첫걸음입니다.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "트리거",
         "description": "무언가가 일어납니다. 사건, 생각, 또는 기억"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "불안한 생각",
+        "description": "\"나쁜 일이 생기면 어떡하지?\". 파국적 해석"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "신체 반응",
         "description": "심장 두근거림, 땀, 가슴 답답함, 얕은 호흡"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "회피",
         "description": "일시적인 안도감을 느끼기 위해 상황을 피하는 것"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "강화",
+        "description": "뇌가 학습함: \"회피 = 안전\". 불안이 더 강해짐"
       }
     },
     "breakCycle": "순환 끊기",

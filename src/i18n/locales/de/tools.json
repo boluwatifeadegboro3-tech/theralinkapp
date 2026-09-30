@@ -486,24 +486,24 @@
     "description": "Angst nährt sich selbst in einem Kreislauf. Diesen Kreislauf zu verstehen ist der erste Schritt, ihn zu durchbrechen.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "Auslöser",
         "description": "Etwas geschieht. ein Ereignis, ein Gedanke oder eine Erinnerung"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "Ängstlicher Gedanke",
+        "description": "\"Was, wenn etwas Schlimmes passiert?\". katastrophisierende Deutung"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "Körperliche Reaktion",
         "description": "Herzrasen, Schwitzen, enge Brust, flache Atmung"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "Vermeidung",
         "description": "Der Situation entkommen, um vorübergehende Erleichterung zu spüren"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "Verstärkung",
+        "description": "Das Gehirn lernt: \"Vermeidung = Sicherheit\". die Angst wird stärker"
       }
     },
     "breakCycle": "Den Kreislauf durchbrechen",

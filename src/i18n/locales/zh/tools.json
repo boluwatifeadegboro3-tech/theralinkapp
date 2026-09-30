@@ -486,24 +486,24 @@
     "description": "焦虑通过一个循环自我维持。理解这个循环是打破它的第一步。",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "触发因素",
         "description": "某件事发生了。一个事件、想法或记忆"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "焦虑的想法",
+        "description": "\"万一发生不好的事怎么办？\"。灾难化的解读"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "身体反应",
         "description": "心跳加速、出汗、胸口发紧、呼吸变浅"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "回避",
         "description": "逃离情境以获得暂时的缓解"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "强化",
+        "description": "大脑学到：\"回避=安全\"。焦虑变得更强"
       }
     },
     "breakCycle": "打破这个循环",
