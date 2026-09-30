@@ -249,6 +249,8 @@
       "international": "🌍 Uluslararası: /get-help adresini ziyaret et",
       "viewAllResources": "Tüm Kriz Kaynaklarını Gör",
       "continueAnyway": "Yine de Thera ile sohbete devam et"
-    }
+    },
+    "startNewChatAriaLabel": "Yeni sohbet başlat",
+    "openHistoryAriaLabel": "Sohbet geçmişini aç"
   }
 }

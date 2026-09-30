@@ -437,5 +437,22 @@
     },
     "questionsPrefix": "プライバシーやセキュリティについてご質問がありますか？メールはこちら：",
     "disclaimer": "このページはTheralinkチームが管理し、プラットフォームに関する一般的なセキュリティおよびプライバシーの質問にお答えするためのものです。私たち自身の取り組みを説明するものであり、独立した認証や監査ではありません。"
+  },
+  "editorialHero": {
+    "sectionHeading": "Theralinkに何を求めていますか？",
+    "audienceAriaLabel": "対象を選択。タブをタップして切り替え",
+    "audienceTherapist": "セラピストです",
+    "audienceClient": "自分のウェルビーイングを向上させたい",
+    "headlineClient": "あなたの心の<1>ウェルビーイング</1>を理解する。",
+    "headlineTherapist": "クライアントを<1>サポート</1>し、業務を<2>シンプル</2>にし、あなたの活動の<3>幅を広げる</3>。",
+    "sublineClient": "自分の気分を記録し、ウェルビーイングに影響するものを理解し、気持ちを良くするための具体的な一歩を踏み出しましょう。",
+    "sublineTherapist": "セッションの合間もクライアントとつながり、事務作業を減らし、新しいクライアントに見つけてもらいやすくします。",
+    "ctaTherapist": "セラピストアカウントを作成 →",
+    "ctaClient": "ウェルビーイングの旅を始める →",
+    "findProfessionalSupport": "専門的なサポートを探す",
+    "signInToAccount": "アカウントにサインイン",
+    "trustPrivate": "プライベートで安全",
+    "trustFree": "無料、クレジットカード不要",
+    "trustAvailable": "世界中で利用可能"
   }
 }

@@ -249,6 +249,8 @@
       "international": "🌍 अंतरराष्ट्रीय: /get-help पर जाएं",
       "viewAllResources": "सभी संकट संसाधन देखें",
       "continueAnyway": "फिर भी थेरा से बातचीत जारी रखें"
-    }
+    },
+    "startNewChatAriaLabel": "नई चैट शुरू करें",
+    "openHistoryAriaLabel": "बातचीत का इतिहास खोलें"
   }
 }

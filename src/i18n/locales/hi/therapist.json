@@ -418,7 +418,12 @@
       "past": "पिछले सेशन",
       "markComplete": "पूर्ण करें",
       "completeAndNotes": "पूर्ण करें और नोट्स जोड़ें"
-    }
+    },
+    "sessionPrep": "सेशन की तैयारी",
+    "videoCall": "वीडियो कॉल",
+    "joinVideoRoom": "वीडियो रूम में शामिल हों",
+    "availableTenMinBefore": "निर्धारित सेशन से 10 मिनट पहले उपलब्ध",
+    "showMoreOptionsAriaLabel": "वर्कस्पेस के और विकल्प दिखाएं"
   },
   "availability": {
     "title": "साप्ताहिक उपलब्धता",

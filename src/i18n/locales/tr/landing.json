@@ -437,5 +437,22 @@
     },
     "questionsPrefix": "Gizlilik veya güvenlik hakkında sorularınız mı var? E-posta:",
     "disclaimer": "Bu sayfa, platformla ilgili yaygın güvenlik ve gizlilik sorularını yanıtlamak için Theralink ekibi tarafından yürütülmektedir. Kendi uygulamalarımızı açıklar ve bağımsız bir sertifikasyon veya denetim niteliği taşımaz."
+  },
+  "editorialHero": {
+    "sectionHeading": "Seni Theralink'e getiren ne?",
+    "audienceAriaLabel": "Kitle seç. Geçiş yapmak için bir sekmeye dokun",
+    "audienceTherapist": "Ben bir terapistim",
+    "audienceClient": "Ruh sağlığımı iyileştirmek istiyorum",
+    "headlineClient": "Ruhsal <1>iyi oluşunu</1> anla.",
+    "headlineTherapist": "Danışanlarını <1>destekle</1>. Uygulamanı <2>sadeleştir</2>. Erişimini <3>büyüt</3>.",
+    "sublineClient": "Nasıl hissettiğini takip et, ruh sağlığını neyin etkilediğini anla ve daha iyi hissetmek için anlamlı adımlar at.",
+    "sublineTherapist": "Seanslar arasında danışanlarınla bağlantıda kal, idari işleri azalt ve yeni danışanların seni bulmasını kolaylaştır.",
+    "ctaTherapist": "Terapist hesabını oluştur →",
+    "ctaClient": "Ruh sağlığı yolculuğuma başla →",
+    "findProfessionalSupport": "Profesyonel destek bul",
+    "signInToAccount": "Hesabına giriş yap",
+    "trustPrivate": "Gizli ve güvenli",
+    "trustFree": "Ücretsiz, kredi kartı gerekmez",
+    "trustAvailable": "Dünya genelinde kullanılabilir"
   }
 }

@@ -94,7 +94,8 @@
     "genericError": "오류",
     "messageTherapist": "치료사에게 메시지 보내기",
     "acceptFailedDescription": "초대 수락에 실패했습니다.",
-    "declineFailedDescription": "초대 거절에 실패했습니다."
+    "declineFailedDescription": "초대 거절에 실패했습니다.",
+    "toggleDetailsAriaLabel": "치료사 세부정보 전환"
   },
   "actions": {
     "save": "저장",
@@ -697,5 +698,22 @@
       "hands": "손",
       "legs": "다리 / 발"
     }
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "지금 괜찮지 않으신가요?",
+    "therapistConsoleAriaLabel": "치료사 콘솔",
+    "adminConsoleAriaLabel": "관리자 콘솔",
+    "openMenuAriaLabel": "메뉴 열기",
+    "settings": "설정",
+    "signOut": "로그아웃"
+  },
+  "installPrompt": {
+    "inlineTitle": "휴대폰에 앱 설치하기",
+    "iosInstructions": "<1>공유</1>를 누른 다음 <2>\"홈 화면에 추가\"</2>를 선택하면, 오프라인에서도 빠르게 접속할 수 있어요.",
+    "androidInstruction": "기기에 앱을 설치하면 빠르게 접속할 수 있어요. 오프라인에서도 사용할 수 있습니다.",
+    "floatingTitle": "Theralink를 휴대폰에 추가하세요",
+    "floatingDescription": "홈 화면에 앱을 설치하면 빠르게 접속할 수 있어요. 오프라인에서도 사용할 수 있습니다.",
+    "install": "설치",
+    "notNow": "나중에"
   }
 }

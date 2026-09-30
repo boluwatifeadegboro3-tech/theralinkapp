@@ -418,7 +418,12 @@
       "past": "过去的会话",
       "markComplete": "标记为完成",
       "completeAndNotes": "完成并添加笔记"
-    }
+    },
+    "sessionPrep": "疗程准备",
+    "videoCall": "视频通话",
+    "joinVideoRoom": "加入视频会议室",
+    "availableTenMinBefore": "预约疗程开始前10分钟可用",
+    "showMoreOptionsAriaLabel": "显示更多工作区选项"
   },
   "availability": {
     "title": "每周可用时间",
