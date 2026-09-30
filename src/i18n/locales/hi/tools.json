@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "आदत ट्रैकर",
+    "description": "लगातार दैनिक आदतें बनाएं। अपनी साप्ताहिक प्रगति देखने के लिए हर दिन को चेक करें।",
+    "addPlaceholder": "जैसे, दवा लें, 15 मिनट टहलें...",
+    "emptyState": "ट्रैकिंग शुरू करने के लिए ऊपर अपनी पहली आदत जोड़ें",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "आदत जोड़ी गई",
+    "habitRemoved": "आदत हटाई गई"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "माइक्रो-टास्क लक्ष्य",
+    "description": "एक लक्ष्य तय करें, उसे छोटे चरणों में बांटें। छोटी जीतें गति बनाती हैं।",
+    "goalPlaceholder": "जैसे, नींद की दिनचर्या सुधारें",
+    "taskPlaceholder": "एक माइक्रो-टास्क जोड़ें...",
+    "emptyState": "शुरू करने के लिए अपना पहला लक्ष्य बनाएं",
+    "goalCompleted": "🎉 लक्ष्य पूरा हुआ!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "एक्सपोज़र लैडर",
+    "description": "धीरे-धीरे डरावनी स्थितियों का सामना करें, सबसे कम से सबसे अधिक चिंता पैदा करने वाली स्थिति तक।",
+    "addStep": "चरण जोड़ें",
+    "placeholder": "डरावनी स्थिति का वर्णन करें...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "सफल प्रयास के रूप में चिह्नित करें",
+    "recordAttempt": "प्रयास रिकॉर्ड करें",
+    "emptyState": "अभी तक कोई आइटम नहीं। शुरू करने के लिए अपना पहला डर जोड़ें।",
+    "overallProgress": "समग्र प्रगति",
+    "leastScary": "सबसे कम डरावना",
+    "mostScary": "सबसे ज्यादा डरावना",
+    "howToUse": "कैसे उपयोग करें:",
+    "added": "आपकी लैडर में जोड़ा गया",
+    "greatProgress": "बहुत बढ़िया प्रगति! 🎉",
+    "everyAttempt": "हर प्रयास ताकत बनाता है",
     "cancel": "Cancel",
     "toastAddFailedTitle": "आइटम जोड़ने में विफल",
     "toastRecordFailedTitle": "प्रयास दर्ज करने में विफल",
     "toastDeleteFailedTitle": "हटाने में विफल"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "थॉट चैलेंजर",
+    "description": "CBT तकनीकों का उपयोग करके अनुपयोगी विचार पैटर्न को चुनौती दें।",
+    "emotionPlaceholder": "या अपनी खुद की भावना लिखें...",
+    "evidenceForPlaceholder": "कौन से तथ्य या अनुभव इस विचार का समर्थन करते हैं? ईमानदार रहें...",
+    "evidenceAgainstPlaceholder": "कौन सा सबूत इस विचार का खंडन करता है? विचार करें...",
+    "balancedPlaceholder": "विचार का एक अधिक संतुलित, यथार्थवादी संस्करण लिखें...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "पिछली चुनौतियां",
+    "guidingQuestions": "मार्गदर्शक प्रश्न",
+    "saved": "विचार चुनौती सहेजी गई!",
+    "newChallenge": "नई चुनौती",
+    "saveComplete": "सहेजें और पूरा करें",
+    "howItWorks": "यह कैसे काम करता है",
     "toastSaveFailedTitle": "सहेजने में विफल"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "संसाधित ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "ऊर्जा ऑडिट",
+    "description": "दिन भर में आपकी ऊर्जा को क्या खत्म करता है और क्या भरता है, इसे ट्रैक करें।",
+    "drains": "ऊर्जा खत्म करने वाले कारक",
+    "gains": "ऊर्जा बढ़ाने वाले कारक",
+    "customDrainPlaceholder": "कस्टम ड्रेन...",
+    "customGainPlaceholder": "कस्टम गेन...",
+    "saved": "ऊर्जा ऑडिट सहेजा गया!",
+    "savedDesc": "समय के साथ अपने पैटर्न देखें।",
+    "cognitiveLoad": "संज्ञानात्मक भार",
+    "decisions": "लिए गए निर्णय"
   },
   "behavioralActivation": {
     "title": "व्यावहारिक सक्रियण लॉग",
@@ -405,43 +405,43 @@
     "masteryHint": "आप कितना सक्षम महसूस करते हैं?"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "फोकस ब्लॉक शेड्यूलर",
+    "description": "ध्यान प्रबंधित करने के लिए अंतर्निहित ब्रेक के साथ फोकस सत्रों को व्यवस्थित करें।",
+    "completedPlaceholder": "बताएं आपने क्या पूरा किया…",
+    "distractionPlaceholder": "आपका ध्यान किससे भटक रहा है?",
+    "start": "फोकस शुरू करें",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "फोकस समय",
+    "breakTime": "ब्रेक समय",
     "distractions": "Distractions",
     "toastSavedTitle": "फोकस ब्लॉक सहेजा गया",
     "toastSaveFailedTitle": "सहेजा नहीं जा सका"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "रूमिनेशन टाइमर",
+    "description": "चिंता के लिए एक समय सीमा तय करें, फिर उसे छोड़ने का अभ्यास करें।",
+    "timesUp": "समय समाप्त!",
+    "timesUpDesc": "आपका निर्धारित चिंता समय समाप्त हो गया है।",
+    "addTopic": "एक विषय जोड़ें",
+    "addTopicDesc": "आप इस समय के दौरान किस बारे में सोचना चाहते हैं?",
+    "sessionSaved": "सत्र सहेजा गया!",
+    "sessionSavedDesc": "आप स्वस्थ सोच के पैटर्न बना रहे हैं।",
+    "insightPlaceholder": "क्या आपको कोई अंतर्दृष्टि मिली? क्या यह चिंता कार्रवाई योग्य है?",
+    "thoughtPlaceholder": "आपके मन में जो है उसे लिखें..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "चिंता वृक्ष",
+    "description": "आपकी चिंताओं को प्रभावी ढंग से संसाधित करने में मदद करने वाला एक निर्णय वृक्ष।",
+    "worryPlaceholder": "मुझे इस बात की चिंता है कि...",
+    "actionableMessage": "आपने एक योजना बना ली है। अब वह पहला छोटा कदम उठाएं।",
+    "releaseMessage": "आपने जो नियंत्रित नहीं कर सकते उसे छोड़ने का फैसला किया है। इसके लिए ताकत चाहिए।",
+    "isActionable": "क्या यह कार्रवाई योग्य है?",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "आप इसके बारे में क्या कर सकते हैं?",
+    "startOver": "फिर से शुरू करें",
     "identifyHeading": "आपके मन में क्या चल रहा है?",
     "identifySubheading": "उस चिंता को लिखें जो आपके मन में जगह ले रही है",
     "continueBtn": "जारी रखें",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "थॉट चैलेंजर आज़माएं →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "संज्ञानात्मक विकृतियों की गाइड",
+    "description": "सामान्य सोच के जालों को पहचानना सीखें।",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "सब कुछ या कुछ नहीं वाली सोच",
+        "example": "\"अगर मैं परफेक्ट नहीं हूं, तो मैं पूरी तरह असफल हूं।\"",
+        "fix": "बीच का रास्ता खोजें। ज्यादातर चीजें एक स्पेक्ट्रम पर होती हैं।"
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"मैंने काम में एक गलती की। मुझे जरूर निकाल दिया जाएगा।\"",
+        "fix": "पूछें: \"सबसे संभावित परिणाम क्या है?\" सबसे बुरा नहीं।"
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "मन पढ़ना",
+        "example": "\"वे सोचते हैं कि मैं बोरिंग और अजीब हूं।\"",
+        "fix": "आप मन नहीं पढ़ सकते। सबूत जांचें।"
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "भविष्यवाणी करना",
+        "example": "\"यह निश्चित रूप से गलत होगा।\"",
+        "fix": "भविष्यवाणियां तथ्य नहीं हैं। इससे पहले ऐसी ही स्थितियों में क्या हुआ था?"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "भावनात्मक तर्क",
+        "example": "\"मुझे चिंता महसूस हो रही है, इसलिए कुछ खतरनाक जरूर है।\"",
+        "fix": "भावनाएं तथ्य नहीं हैं। चिंता बिना किसी वास्तविक खतरे के भी पैदा हो सकती है।"
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "\"चाहिए\" वाले कथन",
+        "example": "\"मुझे अब तक इससे उबर जाना चाहिए था।\"",
+        "fix": "\"चाहिए\" की जगह \"मैं चाहूंगा/चाहूंगी\" का उपयोग करें। यह अधिक सौम्य और यथार्थवादी है।"
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"मैं कितना बेवकूफ हूं।\"",
+        "fix": "व्यक्ति को नहीं, व्यवहार का वर्णन करें: \"मुझसे एक गलती हुई।\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "सकारात्मकता को नज़रअंदाज़ करना",
+        "example": "\"वह तारीफ मायने नहीं रखती। वे बस अच्छे बनने की कोशिश कर रहे थे।\"",
+        "fix": "क्या आप किसी दोस्त की उपलब्धि को भी इसी तरह नज़रअंदाज़ करेंगे?"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"मेरे दोस्त ने रद्द कर दिया। जरूर मेरी वजह से होगा।\"",
+        "fix": "खुद को दोष देने के बजाय, सभी संभावित स्पष्टीकरणों पर विचार करें।"
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "संचार टेम्पलेट्स",
+    "description": "कठिन बातचीत के लिए तैयार स्क्रिप्ट।",
+    "customizePlaceholder": "अपनी स्क्रिप्ट को कस्टमाइज़ करें...",
+    "copied": "क्लिपबोर्ड पर कॉपी किया गया!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "विनम्रता से ना कहना",
+        "script": "मेरे बारे में सोचने के लिए धन्यवाद। मैं अभी [अनुरोध] करने में सक्षम नहीं हूं। आपकी समझ के लिए आभारी हूं।"
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "मदद मांगना",
+        "script": "मैं [स्थिति] से जूझ रहा/रही हूं और मुझे वाकई कुछ सहायता की जरूरत है। क्या आप मुझे [विशिष्ट अनुरोध] में मदद कर सकते हैं? यह मेरे लिए बहुत मायने रखेगा।"
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "रचनात्मक प्रतिक्रिया देना",
+        "script": "मैंने [विशिष्ट व्यवहार] देखा है और मैं अपना दृष्टिकोण साझा करना चाहता/चाहती था। मुझे लगता है [अवलोकन/प्रभाव]। इस पर आपकी क्या राय है? मैं आपका पक्ष सुनने के लिए तैयार हूं।"
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "सच्चे दिल से माफी मांगना",
+        "script": "मैं [विशिष्ट कार्य] के लिए माफी मांगना चाहता/चाहती हूं। मैं देख सकता/सकती हूं कि इसने आपको कैसे प्रभावित किया, और मैं अपनी जिम्मेदारी लेता/लेती हूं। मैं [विशिष्ट बदलाव] के लिए प्रतिबद्ध हूं। क्या हम आगे बढ़ने के बारे में बात कर सकते हैं?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "एक कठिन बातचीत शुरू करना",
+        "script": "कुछ है जो मैं बताना चाहता/चाहती था। मैं [भावना] महसूस कर रहा/रही हूं क्योंकि मुझे और [जरूरत] चाहिए। क्या आप [विशिष्ट अनुरोध] के लिए तैयार होंगे?"
       }
     },
     "toastCopiedTitle": "कॉपी हो गया!",
     "toastCopiedDescription": "स्क्रिप्ट क्लिपबोर्ड पर कॉपी की गई।"
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "संकट मुकाबला योजना",
+    "description": "कठिन क्षणों के लिए एक व्यक्तिगत सुरक्षा योजना बनाएं।",
+    "warningSigns": "चेतावनी संकेत",
+    "copingStrategies": "मुकाबला रणनीतियां",
+    "trustedContacts": "भरोसेमंद संपर्क",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "सुरक्षित वातावरण",
+    "reasonsToLive": "जीने के कारण",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "नाम / सेवा",
+    "safeEnvironmentPlaceholder": "अपने वातावरण को सुरक्षित बनाने के लिए आप जो कदम उठा सकते हैं...",
+    "reasonsPlaceholder": "आपके लिए सबसे ज्यादा क्या मायने रखता है। लोग, लक्ष्य, मूल्य...",
+    "saved": "योजना सहेजी गई!",
+    "savedDesc": "आपकी संकट मुकाबला योजना अपडेट कर दी गई है।",
     "introText": "स्टेनली-ब्राउन मॉडल पर आधारित एक संरचित सुरक्षा योजना। इसे अपने थेरेपिस्ट के साथ या स्वयं पूरा करें।",
     "supportContactsTitle": "5. मदद के लिए संपर्क कर सकने वाले लोग",
     "supportContactsSubtitle": "जब आपको सहायता चाहिए तो जिनसे आप संपर्क कर सकते हैं",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "इनर क्रिटिक ट्रांसलेटर",
+    "description": "कठोर आत्म-वार्तालाप को दयालु भाषा में बदलें।",
+    "criticPlaceholder": "वह कठोर बात लिखें जो आप खुद से कह रहे हैं...",
+    "compassionatePlaceholder": "दयालुता और समझ के साथ फिर से लिखें...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "इस स्थिति में आप किसी दोस्त से क्या कहेंगे?",
+      "इस आलोचना के पीछे कौन सा डर या जरूरत है?",
+      "क्या आप संदर्भ जोड़ सकते हैं या कठिनाई को स्वीकार कर सकते हैं?"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "तुम बहुत आलसी हो।",
+        "compassionate": "आप थका हुआ महसूस कर रहे हैं और प्रेरणा के साथ जूझ रहे हैं। यह ठीक है। सभी के कम ऊर्जा वाले दिन होते हैं।"
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "तुम एक असफलता हो।",
+        "compassionate": "आप अभी चुनौतियों का सामना कर रहे हैं। संघर्ष आपके मूल्य को परिभाषित नहीं करता।"
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "कोई तुम्हें पसंद नहीं करता।",
+        "compassionate": "आप अकेलापन और अलगाव महसूस कर रहे हैं। पहल करने के लिए साहस चाहिए।"
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "अनुवाद सहेजा गया!",
     "journal": "Journal",
     "innerCriticSays": "आंतरिक आलोचक कहता है:",
     "compassionateTranslationLabel": "करुणामय अनुवाद:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "अनुवाद हटा दिया गया।"
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "सत्र की तैयारी",
+    "description": "निर्देशित प्रॉम्प्ट के साथ अपने थेरेपी सत्र के लिए तैयारी करें।",
+    "weekHighlights": "सप्ताह की मुख्य बातें",
+    "weekHighlightsPlaceholder": "प्रमुख घटनाएं, स्थितियां, या पल जो सामने आए…",
+    "emotionalTone": "भावनात्मक भाव",
+    "emotionalTonePlaceholder": "सप्ताह का भावनात्मक भाव। जैसे चिंतित, अधिक आशावान, थका हुआ…",
+    "topicToExplore": "एक्सप्लोर करने का विषय",
+    "topicToExplorePlaceholder": "वह विषय, थीम, या भावना जिसे आप सबसे ज्यादा एक्सप्लोर करना चाहते हैं…",
+    "questionsForTherapist": "थेरेपिस्ट के लिए प्रश्न",
+    "questionsPlaceholder": "कुछ भी जो आप सोच रहे हैं या पूछना चाहते हैं…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "सत्र की तैयारी सहेजी गई!",
     "digestHeading": "सत्र-पूर्व सारांश",
     "digestSubheading": "अपने थेरेपी सत्र के लिए तैयारी करें। आपका थेरेपिस्ट इन नोट्स को देख सकता है",
     "lastSaved": "आखिरी बार सहेजा गया {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "पैटर्न ट्रैक करना आपकी और आपके थेरेपिस्ट की मदद करता है।"
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "साप्ताहिक चिंतन",
+    "description": "आत्म-जागरूकता बनाने के लिए अपने सप्ताह पर विचार करें।",
+    "winsLabel": "जीत और प्रगति",
+    "winsPlaceholder": "छोटी जीतें भी मायने रखती हैं। एक अच्छी बातचीत, आदत बनाए रखना, गर्व महसूस करना…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "वे स्थितियां, भावनाएं, या पैटर्न जो कठिन थे…",
+    "learningLabel": "मुख्य सीख",
+    "learningPlaceholder": "आत्म-आलोचना नहीं। बस एक ईमानदार सीख…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "चिंतन सहेजा गया!",
     "subheading": "इरादे के साथ सप्ताह समाप्त करने के लिए तीन प्रश्न",
     "lastReflection": "आखिरी चिंतन {{time}}",
     "wentWellLabel": "✅ इस सप्ताह क्या अच्छा रहा?",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "अपने सप्ताह पर चिंतन करने के लिए बढ़िया काम।"
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "सामाजिक आत्मविश्वास ट्रैकर",
+    "description": "सामाजिक स्थितियों में आत्मविश्वास को ट्रैक करें और बनाएं।",
+    "challengePlaceholder": "अपनी सामाजिक चुनौती का वर्णन करें…",
+    "reflectionPlaceholder": "क्या हुआ? आपने क्या देखा?",
+    "addChallenge": "चुनौती जोड़ें",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "अभी तक कोई चुनौती ट्रैक नहीं की गई",
     "toastAddedTitle": "चुनौती जोड़ी गई",
     "toastAddFailedTitle": "चुनौती सहेजी नहीं जा सकी",
     "toastRemovedTitle": "चुनौती हटाई गई"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "परिवर्तन तत्परता वर्कशीट",
+    "description": "मूल्यांकन करें कि आप परिवर्तन प्रक्रिया में कहां हैं।",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "अभी तक परिवर्तन के बारे में नहीं सोच रहे। या लगता है कि परिवर्तन संभव नहीं है।"
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "जानते हैं कि परिवर्तन की जरूरत हो सकती है। लेकिन दुविधा में हैं या अभी प्रतिबद्ध नहीं हैं।"
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "तैयार हो रहे हैं। प्रेरणा बना रहे हैं और पहले कदमों की योजना बना रहे हैं।"
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "सक्रिय रूप से बदलाव कर रहे हैं। प्रयास अधिक है, सहायता महत्वपूर्ण है।"
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "प्रगति बनाए रख रहे हैं। असफलताओं को संभाल रहे हैं और नए पैटर्न को मजबूत कर रहे हैं।"
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "वर्कशीट सहेजी गई!",
     "history": "History",
     "toastSavedTitle": "वर्कशीट सहेजी गई",
     "toastSaveFailedTitle": "सहेजा नहीं जा सका"
