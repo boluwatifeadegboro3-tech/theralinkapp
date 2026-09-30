@@ -129,179 +129,179 @@
     "text": "ثيرالينك ليس بديلاً عن العلاج المهني للصحة النفسية. إذا كنت في أزمة، يرجى طلب المساعدة فوراً."
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "شيء آخر...",
+    "tellUsMore": "أخبرنا بالمزيد...",
+    "selectAllThatApply": "اختر كل ما ينطبق",
+    "continueToSignUp": "المتابعة إلى إنشاء حساب",
+    "applyAsTherapist": "التقدم كمعالج",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{current}} من {{total}}",
+    "professionalPath": "🌿 أنت على المسار المهني. سنقوم بإعدادك كمعالج",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟ سجّل الدخول",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "إرسال ملاحظات",
+    "dismissInstallPrompt": "إغلاق طلب التثبيت",
+    "mainNavigation": "التنقل الرئيسي",
+    "circleActions": "إجراءات الدائرة",
+    "reportCircle": "الإبلاغ عن مشكلة في هذه الدائرة",
+    "theralinkHome": "الصفحة الرئيسية لثيرالينك",
+    "userActions": "إجراءات المستخدم",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "رؤى لوحة التحكم",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "إغلاق الشريط",
+    "notificationList": "قائمة الإشعارات",
+    "toggleMenu": "تبديل القائمة",
+    "featureInfo": "معلومات الميزة",
+    "toggleSidebar": "تبديل الشريط الجانبي",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "الانتقال إلى الصفحة السابقة",
+    "nextPage": "الانتقال إلى الصفحة التالية",
     "breadcrumb": "breadcrumb",
     "closeNotification": "إغلاق الإشعار"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "ثيرالينك - نظام التشغيل للعلاج الحديث",
+      "description": "ملاذ خاص للأفراد ونظام عالي الأداء لإدارة العملاء للمعالجين، موحّدان في منصة واحدة قوية."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "تسجيل الدخول أو إنشاء حساب",
+      "description": "سجّل الدخول إلى حسابك في ثيرالينك أو أنشئ حسابًا جديدًا لبدء رحلتك نحو التنظيم العاطفي والوضوح الذهني."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "لوحة التحكم الخاصة بك",
+      "description": "تابع تقدمك، واطّلع على المسارات الموجهة، وأدر رحلة عافيتك العاطفية بتوصيات مخصصة."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "خذ 60 ثانية للتأمل في شعورك. تابع مزاجك ومستويات توترك وابنِ وعيك الذاتي بمرور الوقت."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "المسارات الموجهة",
+      "description": "استكشف 12 مسارًا منظمًا لمساعدة الذات يغطي القلق والاكتئاب والإرهاق والعلاقات والتنظيم العاطفي."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "دوائر الدعم بين الأقران",
+      "description": "انضم إلى مجموعات دعم مُدارة للتواصل مع آخرين يخوضون رحلات مماثلة. آمنة ومنظمة وداعمة."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "مكتبة المهارات",
+      "description": "تصفح ومارس مهارات المواجهة للتنفس والتأريض والتنظيم العاطفي وإعادة الصياغة الإدراكية."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "احصل على المساعدة الآن",
+      "description": "اطّلع على موارد الأزمات وجهات اتصال الطوارئ وتقنيات التأريض الفورية عندما تحتاج إلى الدعم على الفور."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "تهدئة الطوارئ",
+      "description": "تمارين تنفس وتأريض ومسح للجسم موجهة لمساعدتك على تنظيم نفسك خلال لحظات الضيق."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "محادثة الدعم بالذكاء الاصطناعي",
+      "description": "تحدث عما يشغل ذهنك مع رفيقنا الداعم بالذكاء الاصطناعي. احصل على إرشاد مخصص واستراتيجيات للمواجهة."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "ملفك الشخصي والإعدادات",
+      "description": "أدر إعدادات حسابك وتفضيلاتك وأهدافك وخيارات الخصوصية."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "التعرف عليك",
+      "description": "أجب عن بضعة أسئلة لمساعدتنا على تخصيص تجربتك في ثيرالينك."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "مرحبًا بك في ثيرالينك",
+      "description": "أكمل الإعداد لبدء رحلتك المخصصة نحو العافية العاطفية."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "يومياتك",
+      "description": "تأمل في رحلتك من خلال الملاحظات الشخصية وسجل تتبع المزاج والرؤى بمرور الوقت."
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "تأملاتي",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "النشاط والتتابع",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "الصفحة غير موجودة",
+      "description": "الصفحة التي تبحث عنها غير موجودة. عد إلى الصفحة الرئيسية للمتابعة."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "اتفاقية معالجة البيانات",
+      "description": "كيفية معالجة ثيرالينك للبيانات الشخصية نيابة عن المعالجين، بما يتوافق مع اللائحة العامة لحماية البيانات في المملكة المتحدة وقانون حماية البيانات لعام 2018."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "سياسة الحماية",
+      "description": "نهج ثيرالينك لحماية المستخدمين المعرضين لخطر الأذى، بما يشمل اكتشاف الأزمات وإجراءات التصعيد وواجب الرعاية."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "اتفاقية المعالج",
+      "description": "الشروط التي تحكم العلاقة المهنية بين المعالجين ومنصة ثيرالينك."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "سياسة الاستخدام المقبول",
+      "description": "قواعد المنصة والتوقعات لجميع مستخدمي ثيرالينك، بما يشمل السلوك المحظور وآليات الإنفاذ."
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "التقدم والرؤى",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "ما الذي يصفك بشكل أفضل؟",
+      "therapist": "أنا معالج أو طبيب إكلينيكي",
+      "counsellor": "أنا مستشار أو أخصائي نفسي",
+      "coach": "أنا مدرّب أو متخصص في العافية",
+      "client": "أنا عميل أبحث عن الدعم",
+      "organisation": "أمثّل عيادة أو مؤسسة",
+      "exploring": "أستكشف ثيرالينك فقط"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "ما الذي أحضرك إلى ثيرالينك؟",
+      "anxiety": "القلق والانشغال",
+      "stress": "التوتر والإرهاق",
+      "depression": "انخفاض المزاج أو الاكتئاب",
+      "relationships": "تحديات العلاقات",
+      "self_worth": "تقدير الذات والثقة",
+      "trauma": "الصدمات والأحداث الماضية",
+      "life_change": "التحولات والتغييرات الحياتية",
+      "general": "العافية النفسية العامة"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "ما نوع الدعم الذي تبحث عنه؟",
+      "therapist": "العمل مع معالج أو مستشار",
+      "self_guided": "أدوات وتمارين ذاتية التوجيه",
+      "peer_support": "الدعم بين الأقران ودوائر المجموعات",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "لست متأكدًا بعد. أنا أستكشف"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "بم تأمل أن تساعدك ثيرالينك؟",
+      "client_engagement": "تحسين تفاعل العملاء ونتائجهم",
+      "session_prep": "تحضير أسرع للجلسات والملاحظات",
+      "emotional_support": "توفير أدوات التنظيم العاطفي للعملاء",
+      "between_sessions": "دعم العملاء بين الجلسات",
+      "group_work": "إدارة العلاج الجماعي أو الدوائر",
+      "marketplace": "الوصول إلى عملاء جدد عبر السوق"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "كيف تعمل بشكل أساسي؟",
+      "solo": "ممارسة خاصة فردية",
+      "clinic": "عيادة أو ممارسة جماعية",
+      "organisation": "مؤسسة أو عافية الموظفين",
+      "remote": "عن بُعد بالكامل / رعاية صحية عن بُعد"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "هل هناك أي شيء تود أن نعرفه قبل أن تبدأ؟",
+      "placeholder": "اختياري. شارك أي شيء من شأنه مساعدتنا على تخصيص تجربتك.",
+      "therapistPlaceholder": "اختياري. أخبرنا عن ممارستك أو قاعدة عملائك أو أهدافك."
     }
   },
   "footer": {
