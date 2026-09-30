@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "保存に失敗しました"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "心配事タイムスケジューラー",
+    "description": "ここに心配事を置いておき、予定した心配事タイムに整理しましょう。",
+    "worryPlaceholder": "何が心配ですか？",
+    "processPlaceholder": "この心配事は対処できることですか？何ができますか？",
+    "worryParked": "心配事を保留にしました！",
+    "worryParkedDesc": "予定した心配事タイムに整理できます。",
+    "worryProcessed": "心配事を整理しました！",
+    "worryProcessedDesc": "よく向き合いましたね。",
+    "parkedWorries": "保留中の心配事",
+    "scheduleTime": "心配事タイムを予定する",
+    "process": "整理する",
+    "park": "この心配事を保留にする",
+    "addWorry": "後で整理する心配事を追加する",
+    "processTitle": "この心配事を整理する",
+    "whatDecided": "何を決めた/気づきましたか？",
+    "markProcessed": "整理済みにする",
     "cancel": "キャンセル",
     "parkWorryBtn": "心配事を保留にする",
     "pendingCount": "保留中（{{count}}）",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "行動活性化ログ",
+    "description": "気分を高める活動を計画し、記録してうつと闘いましょう。",
+    "activityPlaceholder": "または自分の活動を追加…",
+    "activityAdded": "活動を追加しました！",
+    "activityAddedDesc": "やり遂げたら、どう感じたか評価しましょう。",
+    "niceWork": "よくできました！",
+    "activityLogged": "活動を記録しました。",
+    "pleasureRating": "楽しさ",
+    "masteryRating": "達成感",
+    "suggested": "おすすめの活動",
     "cardTitle": "行動活性化",
     "cardDescription": "意味のある活動を計画し、それが気分にどう影響するかを記録しましょう。",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "不安のサイクル",
     "description": "不安はループを通じて自分自身を維持し続けます。このサイクルを理解することが、それを断ち切る第一歩です。",
     "steps": {
       "trigger": {
@@ -506,8 +506,8 @@
         "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "サイクルを断ち切る",
+    "tryTool": "ツールを試す",
     "cycleRepeatsNote": "↻ このサイクルは時間とともに繰り返され、強くなっていきます",
     "keyTakeawayLabel": "重要なポイント",
     "keyTakeawayText": "回避は短期的には安心をもたらしますが、長期的には悪影響を及ぼします。サイクルを断ち切るとは、恐れを避けるのではなく、少しずつ向き合っていくことです。これがエクスポージャー療法の基本です。",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "境界線ビルダー",
+    "description": "人間関係における健全な境界線を定義し、練習しましょう。",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "仕事",
+        "boundary": "夜7時以降は仕事のメールを見ない",
+        "response": "明日の朝一番にお返事します。"
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "家族",
+        "boundary": "訪問には事前連絡が必要",
+        "response": "会えたら嬉しいです！来週の予定にしませんか？"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "セルフケア",
+        "boundary": "朝の習慣を守る",
+        "response": "午前9時まで予定があります。その後でお会いできますか？"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "どんな限界を設定しますか？",
+    "responsePlaceholder": "この境界線が試されたとき、何と言いますか？",
+    "boundaryAdded": "境界線を追加しました！",
+    "boundaryAddedDesc": "より健全な限界を築いています。",
+    "enforced": "よくできました！",
+    "enforcedDesc": "境界線を実行しました。",
+    "area": "分野",
+    "addBoundary": "境界線を追加",
     "subtitle": "自分の限界を定義し、それを伝えるためのスクリプトを準備しましょう。",
     "myBoundaryLabel": "自分の境界線",
     "responseScriptLabel": "返答スクリプト",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "次のセッションに向けてメモの準備ができました。"
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "トリガートラッカー",
+    "description": "強い感情を引き起こすパターンを見つけましょう。",
+    "emotionPlaceholder": "または自分の感情を入力…",
+    "addTrigger": "トリガーを追加",
+    "situation": "状況",
+    "emotion": "感情",
+    "intensity": "強さ",
+    "copingUsed": "使った対処法",
+    "emptyState": "まだトリガーが記録されていません",
     "subtitle": "つらい感情を引き起こす状況を記録しましょう。時間の経過とともにパターンを把握するのに役立ちます",
     "logTriggerBtn": "トリガーを記録する",
     "situationLabel": "何がありましたか？（状況）",
