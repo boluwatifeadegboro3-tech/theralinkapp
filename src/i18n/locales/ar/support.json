@@ -12,7 +12,8 @@
     "noConversations": "لا توجد محادثات بعد",
     "startChat": "ابدأ محادثة",
     "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
-    "welcomeTitle": "How can I help you today?"
+    "welcomeTitle": "How can I help you today?",
+    "defaultGreeting": "أهلاً. بم تفكر؟"
   },
   "messages": {
     "welcome": "مرحباً! أنا ثيرا، وأنا هنا من أجلك. كيف تشعر اليوم؟",
@@ -227,5 +228,27 @@
     "transcribing": "جارٍ النسخ...",
     "listeningSpeakNow": "يستمع... تحدث الآن",
     "aiDisclaimer": "قد يرتكب Theralink أخطاء. وهو ليس بديلاً عن الرعاية المهنية."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "خاص بك وحدك",
+    "history": {
+      "subtitle": "هنا من أجلك، دائماً."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "تحدث عما يجول بخاطرك. سأستمع إليك.",
+      "adjustTone": "تعديل النبرة والضمائر"
+    },
+    "crisisDialog": {
+      "title": "سلامتك هي الأهم",
+      "description": "يبدو أنك قد تمر بأمر خطير. ثيرا غير مهيأة لتقديم دعم الأزمات. يرجى طلب مساعدة مهنية فورية.",
+      "resourcesLabel": "موارد الأزمات:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (مجاناً، على مدار الساعة)",
+      "shout": "📱 Shout: أرسل HELLO إلى 85258",
+      "international": "🌍 دولياً: زر /get-help",
+      "viewAllResources": "عرض جميع موارد الأزمات",
+      "continueAnyway": "متابعة المحادثة مع ثيرا على أي حال"
+    }
   }
 }

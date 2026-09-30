@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "取消",
+    "parkWorryBtn": "先搁置",
+    "pendingCount": "待处理（{{count}}）",
+    "addedOn": "添加于 {{date}}",
+    "processedCount": "已处理（{{count}}）"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "行为激活",
+    "cardDescription": "安排有意义的活动，并追踪它们如何影响你的情绪。",
+    "suggestedActivitiesList": [
+      "散个短步",
+      "给朋友打电话",
+      "做一顿饭",
+      "阅读10分钟",
+      "听音乐",
+      "拉伸/瑜伽",
+      "整理一个区域",
+      "洗个澡",
+      "坐在户外",
+      "写日记"
+    ],
+    "quickPicksLabel": "快速选择：",
+    "addBtn": "添加",
+    "planActivityBtn": "计划一项活动",
+    "plannedActivitiesHeading": "已计划的活动",
+    "addedOn": "添加于 {{date}}",
+    "doneBtn": "完成",
+    "completedCount": "已完成（{{count}}）",
+    "pleasureScore": "愉悦度：{{score}}/10",
+    "masteryScore": "成就感：{{score}}/10",
+    "rateActivityHeading": "评价：{{activity}}",
+    "howDidItGo": "感觉怎么样？",
+    "pleasureHint": "这件事有多让你感到愉悦？",
+    "masteryHint": "你觉得自己有多大的成就感？"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "焦虑通过一个循环自我维持。理解这个循环是打破它的第一步。",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "某件事发生了。一个事件、想法或记忆"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "心跳加速、出汗、胸口发紧、呼吸变浅"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "逃离情境以获得暂时的缓解"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ 这个循环会随着时间不断重复并加剧",
+    "keyTakeawayLabel": "关键要点",
+    "keyTakeawayText": "回避带来的是短期缓解，却会造成长期伤害。打破这个循环意味着逐步面对恐惧，而不是回避它。这正是暴露疗法的基础。",
+    "tryThoughtChallengerBtn": "试试思维挑战工具 →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "定义你的边界，并准备好用来沟通它们的话术。",
+    "myBoundaryLabel": "我的边界",
+    "responseScriptLabel": "回应话术",
+    "saveBoundaryBtn": "保存边界",
+    "examplesLabel": "示例：",
+    "defineNewBoundaryBtn": "定义一个新边界",
+    "yourBoundariesHeading": "你的边界",
+    "usedCount": "已使用 {{count}} 次",
+    "usedBtn": "已使用",
+    "emptyTitle": "还没有设定任何边界。",
+    "emptySubtitle": "从识别一个你想设定的边界开始。",
+    "areas": {
+      "work": "工作",
+      "family": "家庭",
+      "friends": "朋友",
+      "partner": "伴侣",
+      "selfCare": "自我照顾",
+      "time": "时间",
+      "money": "金钱",
+      "emotional": "情感",
+      "physical": "身体",
+      "digital": "数字生活"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "记录引发困难情绪的情境，有助于随时间发现规律",
+    "logTriggerBtn": "记录一个触发因素",
+    "situationLabel": "发生了什么？（情境）",
+    "situationPlaceholder": "例如：我的经理在团队面前给了我批评性的反馈",
+    "feelingLabel": "你感觉怎么样？",
+    "emotionOptions": [
+      "焦虑",
+      "愤怒",
+      "悲伤",
+      "不堪重负",
+      "沮丧",
+      "害怕",
+      "孤独",
+      "羞愧",
+      "易怒",
+      "麻木"
+    ],
+    "intensityLow": "低",
+    "intensityModerate": "中等",
+    "intensityVeryHigh": "非常高",
+    "responseLabel": "你是如何回应的？（可选）",
+    "responsePlaceholder": "例如：我沉默了下来，避免眼神接触，然后整晚都在担心这件事",
+    "savingBtn": "正在保存…",
+    "saveEntryBtn": "保存记录",
+    "recentTriggersHeading": "最近的触发因素",
+    "entryIntensity": "{{emotion}} · 强度 {{intensity}}/10",
+    "emptyTitle": "还没有记录任何触发因素。",
+    "emptySubtitle": "追踪规律有助于你和你的治疗师。"
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

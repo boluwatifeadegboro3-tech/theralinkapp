@@ -14,7 +14,9 @@
       "checkIns": "Check-ins",
       "modules": "Módulos",
       "circles": "Círculos"
-    }
+    },
+    "nicknameLabel": "Apelido (opcional)",
+    "unknownDate": "Desconhecido"
   },
   "subscription": {
     "title": "Assinatura",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Localização e Fuso Horário",
     "country": "País",
-    "timezone": "Fuso Horário"
+    "timezone": "Fuso Horário",
+    "cardTitle": "Localização",
+    "cardDescription": "Usado para mostrar recursos de crise relevantes e horários de sessão.",
+    "countryPlaceholder": "Selecione seu país",
+    "timezonePlaceholder": "Selecione seu fuso horário",
+    "timezoneHint": "Os horários das sessões dos círculos serão exibidos no seu fuso horário."
   },
   "notifications": {
     "title": "Notificações",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Senha atualizada",
     "toastPasswordUpdatedDescription": "Sua senha foi alterada com sucesso.",
     "toastUpdateFailedDescription": "Não foi possível atualizar a senha. Tente novamente."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Claro, escuro, ou seguir a configuração do seu dispositivo.",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "voiceCardTitle": "Voz",
+    "voiceCardDescription": "Escolha uma voz para o conteúdo lido em voz alta.",
+    "voiceSamplePhrase": "Este é um exemplo de como eu soo. Estou aqui para guiar você em sua jornada de bem-estar.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Voz feminina calorosa e calma",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Voz masculina suave",
+    "loading": "Carregando...",
+    "stop": "Parar",
+    "preview": "Ouvir prévia",
+    "voiceDisclaimer": "Vozes de IA fornecidas pela ElevenLabs. Retorna à voz do navegador se indisponível."
   }
 }

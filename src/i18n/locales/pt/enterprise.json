@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "O membro foi atribuído ao departamento",
     "toastMemberUnassignedDescription": "O membro foi desatribuído",
     "toastAssignFailedDescription": "Falha ao atribuir o membro"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Ainda não há membros suficientes para os insights da equipe",
+    "insufficientDataBody": "As análises ficam disponíveis quando sua equipe atinge 5 membros ativos com dados de check-in, para garantir a privacidade.",
+    "memberCountBadge": "{{count}} / 5 membros",
+    "reportEyebrow": "Relatório de Inteligência de Bem-estar",
+    "basedOnMembers": "Baseado em {{count}} membros · Atualizado nesta semana",
+    "engagementBadge": "Engajamento {{label}}",
+    "engagementLevels": {
+      "excellent": "Excelente",
+      "good": "Bom",
+      "moderate": "Moderado",
+      "needsAttention": "Precisa de Atenção"
+    },
+    "metrics": {
+      "avgMoodLabel": "Pontuação Média de Humor",
+      "avgMoodSub": "Quanto maior, melhor",
+      "avgStressLabel": "Nível Médio de Estresse",
+      "avgStressSub": "Quanto menor, melhor",
+      "weeklyActiveLabel": "Ativos na Semana",
+      "weeklyActiveSub": "{{count}} check-ins",
+      "modulesDoneLabel": "Módulos Concluídos",
+      "modulesDoneSub": "Esta semana"
+    },
+    "moodTrend": {
+      "title": "Tendência de Humor da Equipe",
+      "description": "Média móvel de 4 semanas",
+      "tooltipLabel": "Humor"
+    },
+    "wellbeingDistribution": {
+      "title": "Distribuição de Bem-estar",
+      "description": "Índice OMS-5 · % dos membros",
+      "tooltipLabel": "Membros",
+      "thriving": "Prosperando",
+      "moderate": "Moderado",
+      "atRisk": "Em Risco"
+    },
+    "platformAdoption": {
+      "title": "Adoção da Plataforma",
+      "description": "Como sua equipe está usando os recursos do Theralink",
+      "checkinRateLabel": "Taxa de Check-in Semanal",
+      "checkinRateSub": "Membros que registraram um check-in nos últimos 7 dias",
+      "assessmentCompletionLabel": "Conclusão de Avaliações",
+      "assessmentCompletionSub": "Membros que completaram pelo menos uma avaliação clínica"
+    },
+    "riskSignal": {
+      "concernTitle": "Preocupação de Bem-estar Detectada",
+      "healthyTitle": "A Saúde da Equipe Parece Boa",
+      "concernBody": "{{percent}}% dos membros avaliados pontuam abaixo do limite OMS-5. Considere iniciativas de suporte proativas.",
+      "healthyBody": "A maioria dos membros pontua acima do limite de bem-estar OMS-5. Continue com esse ritmo."
+    },
+    "roiSummary": {
+      "title": "Resumo do ROI",
+      "body": "{{checkIns}} check-ins e {{modules}} módulos concluídos esta semana. demonstrando o investimento ativo dos funcionários no bem-estar mental."
+    },
+    "footerDisclaimer": "Todos os dados são agregados e anonimizados. Registros individuais nunca são compartilhados."
   }
 }

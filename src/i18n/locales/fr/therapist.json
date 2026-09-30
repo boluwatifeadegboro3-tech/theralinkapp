@@ -77,7 +77,10 @@
     "engagementMedium": "Moyen",
     "engagementLow": "Faible",
     "saveNameError": "Error",
-    "saveNameErrorDesc": "Could not save name."
+    "saveNameErrorDesc": "Could not save name.",
+    "clientFallback": "Client",
+    "external": "Externe",
+    "assignExercise": "Attribuer un exercice"
   },
   "clientDetail": {
     "openWorkspace": "Espace de Travail",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Heure invalide",
     "toastInvalidTimeDescription": "Veuillez sélectionner une date et une heure futures",
     "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo"
+  },
+  "taskManager": {
+    "title": "Tâches",
+    "subtitle": "Suivez les relances et les tâches à faire pour votre pratique.",
+    "addPlaceholder": "Ajouter une tâche...",
+    "add": "Ajouter",
+    "suggested": "Suggéré",
+    "suggestionRiskFlag": "Prenez des nouvelles de {{name}}. signalement à risque",
+    "suggestionMoodDeclining": "Examinez {{name}}. humeur en baisse",
+    "suggestionReply": "Répondre à {{name}}",
+    "completedCount": "Terminées ({{count}})",
+    "empty": "Aucune tâche pour l'instant. Ajoutez-en une ci-dessus ou cliquez sur une suggestion."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invitation en attente de réponse",
+    "pendingInvitationsCount_other": "{{count}} invitations en attente de réponse",
+    "emptyTitle": "Votre espace de travail clients",
+    "emptyBody": "Vous pouvez utiliser Theralink pour organiser votre pratique même sans clients connectés. Les notes, les tâches et les disponibilités fonctionnent de manière autonome. Invitez des clients quand vous serez prêt.",
+    "headerTitle": "Clients",
+    "inviteButton": "Inviter un client",
+    "needsAttentionTitle": "Nécessite une attention",
+    "needsAttentionCount_one": "{{count}} client avec un signal de sécurité actuel à examiner",
+    "needsAttentionCount_other": "{{count}} clients avec un signal de sécurité actuel à examiner"
   }
 }

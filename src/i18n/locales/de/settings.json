@@ -14,7 +14,9 @@
       "checkIns": "Check-ins",
       "modules": "Module",
       "circles": "Kreise"
-    }
+    },
+    "nicknameLabel": "Spitzname (optional)",
+    "unknownDate": "Unbekannt"
   },
   "subscription": {
     "title": "Abonnement",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Standort & Zeitzone",
     "country": "Land",
-    "timezone": "Zeitzone"
+    "timezone": "Zeitzone",
+    "cardTitle": "Standort",
+    "cardDescription": "Wird verwendet, um relevante Krisenressourcen und Sitzungszeiten anzuzeigen.",
+    "countryPlaceholder": "Wählen Sie Ihr Land",
+    "timezonePlaceholder": "Wählen Sie Ihre Zeitzone",
+    "timezoneHint": "Die Zeiten der Peer-Circle-Sitzungen werden in Ihrer Zeitzone angezeigt."
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Passwort aktualisiert",
     "toastPasswordUpdatedDescription": "Dein Passwort wurde erfolgreich geändert.",
     "toastUpdateFailedDescription": "Passwort konnte nicht aktualisiert werden. Bitte versuche es erneut."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Design",
+    "themeCardDescription": "Hell, dunkel oder der Geräteeinstellung folgen.",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "voiceCardTitle": "Stimme",
+    "voiceCardDescription": "Wählen Sie eine Stimme für vorgelesene Inhalte.",
+    "voiceSamplePhrase": "Dies ist ein Beispiel, wie ich klinge. Ich bin hier, um Sie auf Ihrem Weg zum Wohlbefinden zu begleiten.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warme, ruhige weibliche Stimme",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Sanfte männliche Stimme",
+    "loading": "Wird geladen...",
+    "stop": "Stopp",
+    "preview": "Vorschau",
+    "voiceDisclaimer": "KI-Stimmen bereitgestellt von ElevenLabs. Bei Nichtverfügbarkeit wird auf die Browserstimme zurückgegriffen."
   }
 }

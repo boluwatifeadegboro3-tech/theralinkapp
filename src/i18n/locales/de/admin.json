@@ -776,5 +776,47 @@
     "back": "Zurück",
     "confirmRejection": "Ablehnung Bestätigen",
     "close": "Schließen"
+  },
+  "usersTab": {
+    "description": "Verwalten Sie Benutzerrollen, Abonnements und Verwarnungen.",
+    "searchPlaceholder": "Nach E-Mail oder Spitzname suchen...",
+    "showingCount": "{{filtered}} von {{total}} Benutzern angezeigt",
+    "noUsersFound": "Keine Benutzer gefunden, die Ihrer Suche entsprechen."
+  },
+  "circlesTab": {
+    "title": "Kreisverwaltung",
+    "description": "Weisen Sie Agenda-Vorlagen und Moderatoren den Peer-Circles zu.",
+    "agendaTemplateLabel": "Agenda-Vorlage",
+    "selectAgendaPlaceholder": "Agenda auswählen",
+    "noAgenda": "Keine Agenda",
+    "moderatorLabel": "Moderator",
+    "noModerator": "Kein Moderator",
+    "noCirclesFound": "Keine Kreise gefunden."
+  },
+  "tracksTab": {
+    "title": "Track-Zuweisungen",
+    "description": "Weisen Sie Moderatoren geführten Tracks zur Aufsicht zu.",
+    "noDescription": "Keine Beschreibung",
+    "unknown": "Unbekannt",
+    "addModeratorLabel": "Moderator hinzufügen",
+    "selectModeratorPlaceholder": "Moderator zum Hinzufügen auswählen",
+    "noTracksFound": "Keine Tracks gefunden."
+  },
+  "verificationRequestsTab": {
+    "loading": "Verifizierungsanfragen werden geladen...",
+    "title": "Therapeuten-Verifizierungsanfragen",
+    "description": "Überprüfen und genehmigen Sie die Qualifikationen von Therapeuten, bevor sie im Marktplatz erscheinen",
+    "searchPlaceholder": "Nach E-Mail oder Lizenznummer suchen...",
+    "allCount": "Alle ({{count}})",
+    "pendingCount": "Ausstehend ({{count}})",
+    "approvedCount": "Genehmigt ({{count}})",
+    "rejectedCount": "Abgelehnt ({{count}})",
+    "showingCount": "{{count}} Anfrage(n) angezeigt",
+    "unknown": "Unbekannt",
+    "licenseLabel": "Lizenz:",
+    "numberLabel": "Nummer:",
+    "stateLabel": "Bundesland:",
+    "reviewBtn": "Überprüfen",
+    "noRequestsFound": "Keine Verifizierungsanfragen gefunden."
   }
 }

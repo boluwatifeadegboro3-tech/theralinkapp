@@ -387,5 +387,61 @@
     "toastMemberAssignedDescription": "成员已分配到该部门",
     "toastMemberUnassignedDescription": "成员已取消分配",
     "toastAssignFailedDescription": "分配成员失败"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "团队成员数量尚不足以生成洞察",
+    "insufficientDataBody": "为保护隐私，当您的团队达到 5 名有签到数据的活跃成员后，分析数据才会显示。",
+    "memberCountBadge": "{{count}} / 5 名成员",
+    "reportEyebrow": "健康洞察报告",
+    "basedOnMembers": "基于 {{count}} 名成员 · 本周已更新",
+    "engagementBadge": "参与度：{{label}}",
+    "engagementLevels": {
+      "excellent": "优秀",
+      "good": "良好",
+      "moderate": "一般",
+      "needsAttention": "需要关注"
+    },
+    "metrics": {
+      "avgMoodLabel": "平均情绪评分",
+      "avgMoodSub": "越高越好",
+      "avgStressLabel": "平均压力水平",
+      "avgStressSub": "越低越好",
+      "weeklyActiveLabel": "本周活跃",
+      "weeklyActiveSub": "{{count}} 次签到",
+      "modulesDoneLabel": "已完成模块",
+      "modulesDoneSub": "本周"
+    },
+    "moodTrend": {
+      "title": "团队情绪趋势",
+      "description": "4 周滚动平均值",
+      "tooltipLabel": "情绪"
+    },
+    "wellbeingDistribution": {
+      "title": "健康状况分布",
+      "description": "WHO-5 指数 · 成员占比",
+      "tooltipLabel": "成员",
+      "thriving": "状态良好",
+      "moderate": "一般",
+      "atRisk": "存在风险"
+    },
+    "platformAdoption": {
+      "title": "平台使用情况",
+      "description": "您的团队如何使用 Theralink 功能",
+      "checkinRateLabel": "每周签到率",
+      "checkinRateSub": "过去 7 天内进行过签到的成员",
+      "assessmentCompletionLabel": "评估完成率",
+      "assessmentCompletionSub": "至少完成过一次临床评估的成员"
+    },
+    "riskSignal": {
+      "concernTitle": "检测到健康隐患",
+      "healthyTitle": "团队健康状况良好",
+      "concernBody": "{{percent}}% 的受评估成员得分低于 WHO-5 阈值。请考虑采取主动的支持措施。",
+      "healthyBody": "大多数成员的得分高于 WHO-5 健康阈值。请继续保持这一势头。"
+    },
+    "roiSummary": {
+      "title": "投资回报摘要",
+      "body": "本周共有 {{checkIns}} 次签到和 {{modules}} 个模块完成，体现了员工对心理健康的积极投入。"
+    },
+    "footerDisclaimer": "所有数据均经过汇总和匿名化处理，个人记录永远不会被共享。"
   }
 }

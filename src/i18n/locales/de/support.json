@@ -12,7 +12,8 @@
     "conversations": "Unterhaltungen",
     "noConversations": "Noch keine Unterhaltungen",
     "startChat": "Unterhaltung beginnen",
-    "welcomeTitle": "Wie kann ich Ihnen heute helfen?"
+    "welcomeTitle": "Wie kann ich Ihnen heute helfen?",
+    "defaultGreeting": "Hallo. Was beschäftigt Sie?"
   },
   "messages": {
     "welcome": "Hallo! Ich bin Thera, und ich bin für Sie da. Wie fühlen Sie sich heute?",
@@ -227,5 +228,27 @@
     "transcribing": "Wird transkribiert...",
     "listeningSpeakNow": "Hört zu... sprich jetzt",
     "aiDisclaimer": "Theralink kann Fehler machen. Kein Ersatz für professionelle Hilfe."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privat, nur für Sie",
+    "history": {
+      "subtitle": "Für Sie da, immer."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Sprechen Sie es aus. Ich höre zu.",
+      "adjustTone": "Ton und Anrede anpassen"
+    },
+    "crisisDialog": {
+      "title": "Ihre Sicherheit steht an erster Stelle",
+      "description": "Es klingt, als würden Sie gerade etwas Ernstes durchmachen. Thera ist nicht für Krisenunterstützung ausgestattet. bitte wenden Sie sich an professionelle Soforthilfe.",
+      "resourcesLabel": "Krisenressourcen:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (kostenlos, rund um die Uhr)",
+      "shout": "📱 Shout: SMS mit HELLO an 85258",
+      "international": "🌍 International: besuchen Sie /get-help",
+      "viewAllResources": "Alle Krisenressourcen anzeigen",
+      "continueAnyway": "Trotzdem mit Thera weiterchatten"
+    }
   }
 }

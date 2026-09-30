@@ -776,5 +776,47 @@
     "back": "返回",
     "confirmRejection": "确认拒绝",
     "close": "关闭"
+  },
+  "usersTab": {
+    "description": "管理用户角色、订阅和警告记录。",
+    "searchPlaceholder": "按电子邮件或昵称搜索...",
+    "showingCount": "显示 {{total}} 位用户中的 {{filtered}} 位",
+    "noUsersFound": "未找到符合您搜索条件的用户。"
+  },
+  "circlesTab": {
+    "title": "圈子管理",
+    "description": "为同伴圈子分配议程模板和主持人。",
+    "agendaTemplateLabel": "议程模板",
+    "selectAgendaPlaceholder": "选择议程",
+    "noAgenda": "无议程",
+    "moderatorLabel": "主持人",
+    "noModerator": "无主持人",
+    "noCirclesFound": "未找到圈子。"
+  },
+  "tracksTab": {
+    "title": "课程分配",
+    "description": "为引导式课程分配主持人以进行监督。",
+    "noDescription": "无描述",
+    "unknown": "未知",
+    "addModeratorLabel": "添加主持人",
+    "selectModeratorPlaceholder": "选择要添加的主持人",
+    "noTracksFound": "未找到课程。"
+  },
+  "verificationRequestsTab": {
+    "loading": "正在加载验证申请...",
+    "title": "治疗师验证申请",
+    "description": "在治疗师资质出现在市场之前进行审核与批准",
+    "searchPlaceholder": "按电子邮件或执照编号搜索...",
+    "allCount": "全部（{{count}}）",
+    "pendingCount": "待处理（{{count}}）",
+    "approvedCount": "已批准（{{count}}）",
+    "rejectedCount": "已拒绝（{{count}}）",
+    "showingCount": "显示 {{count}} 条申请",
+    "unknown": "未知",
+    "licenseLabel": "执照：",
+    "numberLabel": "编号：",
+    "stateLabel": "所在州：",
+    "reviewBtn": "审核",
+    "noRequestsFound": "未找到验证申请。"
   }
 }

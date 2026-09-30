@@ -27,7 +27,16 @@
     "escalate": "Escalader à l'Admin",
     "user": "Utilisateur",
     "reason": "Raison",
-    "createdAt": "Signalé Le"
+    "createdAt": "Signalé Le",
+    "cardLabel": "Signalement à risque",
+    "active": "Actif",
+    "userMeta": "Utilisateur : {{id}}... • {{date}}",
+    "resolveDialogTitle": "Résoudre le signalement à risque",
+    "resolveDialogDescription": "Ajoutez des notes sur la façon dont ce signalement a été résolu.",
+    "notesPlaceholder": "Notes de résolution (facultatif)...",
+    "cancel": "Annuler",
+    "resolving": "Résolution en cours...",
+    "markResolved": "Marquer comme résolu"
   },
   "circles": {
     "title": "Cercles Assignés",

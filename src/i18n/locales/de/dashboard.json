@@ -2925,5 +2925,104 @@
     "dataSyncedTitle": "Daten synchronisiert",
     "dataSyncedDescription": "{{count}} Check-in erfolgreich synchronisiert.",
     "dataSyncedDescription_plural": "{{count}} Check-ins erfolgreich synchronisiert."
+  },
+  "focusAreasCard": {
+    "title": "Ihre Schwerpunktbereiche",
+    "edit": "Bearbeiten",
+    "emptyMessage": "Wir wissen noch nicht, woran Sie arbeiten. Legen Sie Ihre Ziele fest, um personalisierte Empfehlungen zu erhalten.",
+    "setGoals": "Ziele festlegen",
+    "weeklyCheckIns": "Wöchentliche Check-ins",
+    "daysProgress": "{{count}}/7 Tage",
+    "streakDays": "{{count}}-Tage-Serie",
+    "practices": "{{count}} Übungen",
+    "modules": "{{count}} Module",
+    "upFromLastWeek": "Höher als letzte Woche",
+    "trendImproving": "Stimmung verbessert sich",
+    "trendDeclining": "Erfordert Aufmerksamkeit",
+    "trendStable": "Stimmung stabil",
+    "topSkillWorking": "<1>{{skillName}}</1> funktioniert gut für Sie ({{count}} Übungen)",
+    "personalizedInsights": "Personalisierte Einblicke",
+    "suggestedFocus": "Vorgeschlagener Fokus",
+    "explore": "Entdecken",
+    "insights": {
+      "streakObservation": "{{count}}-Tage-Check-in-Serie! Sie kommen in Schwung.",
+      "streakSuggestion": "Beständigkeit ist Ihre Superkraft. Bleiben Sie weiterhin für sich selbst präsent.",
+      "skillWorksWell": "{{skillName}} scheint gut für Sie zu funktionieren.",
+      "moreCheckInsObservation": "Sie haben sich diese Woche {{count}} Mal eingecheckt. Mehr als letzte Woche!",
+      "engagementSuggestion": "Ihr Engagement wächst. Versuchen Sie, eine Übung in Ihre Routine aufzunehmen.",
+      "practiceMoreSuggestion": "Erwägen Sie, {{skillName}} öfter zu üben.",
+      "moodImprovingObservation": "Ihre Stimmung hat sich zuletzt tendenziell verbessert.",
+      "keepJournalingSuggestion": "Machen Sie weiter, was funktioniert. Erwägen Sie, aufzuschreiben, was hilft.",
+      "mightBeContributing": "{{skillName}} könnte dazu beitragen.",
+      "moodDippedObservation": "Ihre Stimmung hat sich zuletzt verschlechtert. Das ist ein guter Zeitpunkt für zusätzliche Selbstfürsorge.",
+      "tryRegulationSuggestion": "Versuchen Sie eine kurze Regulationsübung oder holen Sie sich Unterstützung.",
+      "hasHelpedBefore": "{{skillName}} hat Ihnen schon einmal geholfen.",
+      "practicedSkillsObservation": "Sie haben diese Woche {{count}} Mal Übungen praktiziert.",
+      "commitmentSuggestion": "Großartiges Engagement! Fähigkeiten werden durch Wiederholung stärker.",
+      "mostImprovement": "{{skillName}} zeigt die größte Verbesserung.",
+      "focusedOnObservation": "Sie konzentrieren sich auf {{goal}}.",
+      "smallActionsSuggestion": "Kleine tägliche Handlungen summieren sich. Was können Sie heute tun?",
+      "buildingAwarenessObservation": "Sie schaffen Bewusstsein durch regelmäßige Check-ins.",
+      "setGoalSuggestion": "Legen Sie ein Ziel fest, um Ihrer Praxis mehr Richtung zu geben."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "Tag {{day}}",
+    "intensityLow": "Niedrig",
+    "intensityMedium": "Mittel",
+    "intensityHigh": "Hoch",
+    "day1": {
+      "instructions": "Listen Sie bis zu 3 Dinge auf, die Sie gerade wirklich stressen. Markieren Sie jedes mit seiner Intensität.",
+      "placeholder": "Was stresst Sie?",
+      "add": "Hinzufügen"
+    },
+    "day2": {
+      "instructions": "Üben Sie die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Führen Sie 4 Zyklen durch.",
+      "startBreathing": "Atmung starten",
+      "continue": "Weiter",
+      "completedCycles": "✓ Gut gemacht, Sie haben alle 4 Zyklen abgeschlossen!"
+    },
+    "day3": {
+      "instructions": "Welcher negative Gedanke kommt immer wieder? Schreiben Sie den automatischen Gedanken auf, der sich wiederholt.",
+      "placeholder": "z. B. 'Ich bin nicht gut genug' oder 'Nichts klappt jemals'",
+      "followUp": "Sie werden morgen wieder mit diesem Gedanken arbeiten."
+    },
+    "day4": {
+      "instructions": "Nehmen Sie den negativen Gedanken von gestern und entwickeln Sie eine ausgewogene Alternative.",
+      "originalThoughtLabel": "Ursprünglicher Gedanke",
+      "originalThoughtPlaceholder": "Der automatische negative Gedanke...",
+      "balancedAlternativeLabel": "Ausgewogene Alternative",
+      "balancedAlternativePlaceholder": "Eine realistischere, ausgewogenere Sichtweise..."
+    },
+    "day5": {
+      "instructions": "Identifizieren Sie Ihre persönlichen Auslöser. Welche Situationen, Personen oder Ereignisse aktivieren Ihre Stressreaktion?",
+      "placeholder": "Auslöser hinzufügen...",
+      "add": "Hinzufügen"
+    },
+    "day6": {
+      "instructions": "Schreiben Sie auf, was Ihr innerer Kritiker sagt, und formulieren Sie es dann mitfühlend um.",
+      "innerCriticLabel": "Der innere Kritiker sagt...",
+      "innerCriticPlaceholder": "z. B. 'Du versaust immer alles'",
+      "compassionateRewriteLabel": "Mitfühlende Umformulierung",
+      "compassionateRewritePlaceholder": "z. B. 'Du gibst dein Bestes in einer schwierigen Situation'"
+    },
+    "day7": {
+      "instructions": "Sie haben die Woche geschafft! Lassen Sie uns reflektieren, was sich verändert hat.",
+      "questions": [
+        "Was hat Sie diese Woche überrascht?",
+        "Welche Übung hat am meisten geholfen?",
+        "Was werden Sie weiterhin tun?"
+      ]
+    },
+    "finalReflectionLabel": "Abschließende Reflexion",
+    "optionalThoughtsLabel": "Irgendwelche Gedanken? (optional)",
+    "reflectionPlaceholder": "Schreiben Sie alles, woran Sie sich erinnern möchten...",
+    "saving": "Wird gespeichert...",
+    "completeSprint": "Sprint abschließen 🎉",
+    "completeDay": "Tag abschließen",
+    "thoughtPrefix": "Gedanke: {{thought}}",
+    "reframedPrefix": "Original: {{original}} → Umformuliert: {{reframed}}",
+    "triggersPrefix": "Auslöser: {{triggers}}",
+    "criticCompassionPrefix": "Kritiker: {{critic}} → Mitgefühl: {{compassion}}"
   }
 }

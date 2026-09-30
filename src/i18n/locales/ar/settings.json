@@ -14,7 +14,9 @@
       "modules": "الوحدات",
       "circles": "الدوائر"
     },
-    "description": "Manage your account and preferences."
+    "description": "Manage your account and preferences.",
+    "nicknameLabel": "الاسم المستعار (اختياري)",
+    "unknownDate": "غير معروف"
   },
   "goals": {
     "title": "إعدادات الأهداف",
@@ -23,7 +25,12 @@
   "location": {
     "title": "الموقع والمنطقة الزمنية",
     "country": "البلد",
-    "timezone": "المنطقة الزمنية"
+    "timezone": "المنطقة الزمنية",
+    "cardTitle": "الموقع",
+    "cardDescription": "يُستخدم لعرض موارد الأزمات ذات الصلة وأوقات الجلسات.",
+    "countryPlaceholder": "اختر بلدك",
+    "timezonePlaceholder": "اختر منطقتك الزمنية",
+    "timezoneHint": "ستُعرض أوقات جلسات الدوائر حسب منطقتك الزمنية."
   },
   "notifications": {
     "title": "الإشعارات",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "تم تحديث كلمة المرور",
     "toastPasswordUpdatedDescription": "تم تغيير كلمة مرورك بنجاح.",
     "toastUpdateFailedDescription": "تعذر تحديث كلمة المرور. يرجى المحاولة مرة أخرى."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "المظهر",
+    "themeCardDescription": "فاتح أو داكن أو حسب إعداد جهازك.",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام",
+    "voiceCardTitle": "الصوت",
+    "voiceCardDescription": "اختر صوتاً للمحتوى المقروء بصوت عالٍ.",
+    "voiceSamplePhrase": "هذا مثال على صوتي. أنا هنا لمرافقتك في رحلتك نحو العافية.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "صوت نسائي دافئ وهادئ",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "صوت رجالي لطيف",
+    "loading": "جارٍ التحميل...",
+    "stop": "إيقاف",
+    "preview": "معاينة",
+    "voiceDisclaimer": "الأصوات المولَّدة بالذكاء الاصطناعي مقدَّمة من ElevenLabs. تعود إلى صوت المتصفح في حال عدم التوفر."
   }
 }

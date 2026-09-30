@@ -27,7 +27,16 @@
     "escalate": "上报给管理员",
     "user": "用户",
     "reason": "原因",
-    "createdAt": "标记时间"
+    "createdAt": "标记时间",
+    "cardLabel": "风险标记",
+    "active": "进行中",
+    "userMeta": "用户：{{id}}... • {{date}}",
+    "resolveDialogTitle": "处理风险标记",
+    "resolveDialogDescription": "添加关于此标记如何处理的说明。",
+    "notesPlaceholder": "处理说明（可选）...",
+    "cancel": "取消",
+    "resolving": "正在处理...",
+    "markResolved": "标记为已处理"
   },
   "circles": {
     "title": "已分配圈子",

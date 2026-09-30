@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Annuler",
+    "parkWorryBtn": "Mettre de côté",
+    "pendingCount": "En attente ({{count}})",
+    "addedOn": "Ajouté le {{date}}",
+    "processedCount": "Traitées ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Activation comportementale",
+    "cardDescription": "Planifie des activités qui ont du sens et suis comment elles influencent ton humeur.",
+    "suggestedActivitiesList": [
+      "Faire une courte promenade",
+      "Appeler un ami",
+      "Cuisiner un repas",
+      "Lire pendant 10 min",
+      "Écouter de la musique",
+      "Étirements/yoga",
+      "Ranger un espace",
+      "Prendre une douche",
+      "S'asseoir dehors",
+      "Écrire dans un journal"
+    ],
+    "quickPicksLabel": "Choix rapides :",
+    "addBtn": "Ajouter",
+    "planActivityBtn": "Planifier une activité",
+    "plannedActivitiesHeading": "Activités planifiées",
+    "addedOn": "Ajouté le {{date}}",
+    "doneBtn": "Terminé",
+    "completedCount": "Terminées ({{count}})",
+    "pleasureScore": "Plaisir : {{score}}/10",
+    "masteryScore": "Maîtrise : {{score}}/10",
+    "rateActivityHeading": "Évalue : {{activity}}",
+    "howDidItGo": "Comment ça s'est passé ?",
+    "pleasureHint": "À quel point c'était agréable ?",
+    "masteryHint": "À quel point te sens-tu accompli(e) ?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "L'anxiété s'alimente à travers une boucle. Comprendre ce cycle est la première étape pour le briser.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Quelque chose se produit. un événement, une pensée ou un souvenir"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Cœur qui s'emballe, transpiration, poitrine serrée, respiration superficielle"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Fuir la situation pour ressentir un soulagement temporaire"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Le cycle se répète et s'intensifie avec le temps",
+    "keyTakeawayLabel": "Point clé",
+    "keyTakeawayText": "L'évitement apporte un soulagement à court terme mais nuit à long terme. Briser le cycle signifie affronter progressivement ses peurs plutôt que de les éviter. c'est la base de la thérapie d'exposition.",
+    "tryThoughtChallengerBtn": "Essaie le Défieur de Pensées →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Définis tes limites et prépare des phrases pour les communiquer.",
+    "myBoundaryLabel": "Ma limite",
+    "responseScriptLabel": "Phrase de réponse",
+    "saveBoundaryBtn": "Enregistrer la limite",
+    "examplesLabel": "Exemples :",
+    "defineNewBoundaryBtn": "Définir une nouvelle limite",
+    "yourBoundariesHeading": "Tes limites",
+    "usedCount": "Utilisée {{count}} fois",
+    "usedBtn": "Utilisée",
+    "emptyTitle": "Aucune limite définie pour l'instant.",
+    "emptySubtitle": "Commence par identifier une limite que tu veux poser.",
+    "areas": {
+      "work": "Travail",
+      "family": "Famille",
+      "friends": "Amis",
+      "partner": "Partenaire",
+      "selfCare": "Bien-être personnel",
+      "time": "Temps",
+      "money": "Argent",
+      "emotional": "Émotionnel",
+      "physical": "Physique",
+      "digital": "Numérique"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Note les situations qui déclenchent des émotions difficiles. aide à identifier des schémas au fil du temps",
+    "logTriggerBtn": "Noter un déclencheur",
+    "situationLabel": "Que s'est-il passé ? (la situation)",
+    "situationPlaceholder": "ex. Mon manager m'a fait des critiques devant toute l'équipe",
+    "feelingLabel": "Comment t'es-tu senti(e) ?",
+    "emotionOptions": [
+      "Anxieux(se)",
+      "En colère",
+      "Triste",
+      "Dépassé(e)",
+      "Frustré(e)",
+      "Effrayé(e)",
+      "Seul(e)",
+      "Honteux(se)",
+      "Irritable",
+      "Engourdi(e)"
+    ],
+    "intensityLow": "Faible",
+    "intensityModerate": "Modérée",
+    "intensityVeryHigh": "Très élevée",
+    "responseLabel": "Comment as-tu réagi ? (facultatif)",
+    "responsePlaceholder": "ex. Je me suis tu(e) et j'ai évité le regard, puis je m'en suis inquiété(e) toute la soirée",
+    "savingBtn": "Enregistrement…",
+    "saveEntryBtn": "Enregistrer l'entrée",
+    "recentTriggersHeading": "Déclencheurs récents",
+    "entryIntensity": "{{emotion}} · Intensité {{intensity}}/10",
+    "emptyTitle": "Aucun déclencheur enregistré pour l'instant.",
+    "emptySubtitle": "Suivre les schémas t'aide, toi et ton thérapeute."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

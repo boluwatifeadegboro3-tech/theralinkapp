@@ -77,7 +77,10 @@
     "engagementTitle": "参与度评分",
     "engagementHigh": "高",
     "engagementMedium": "中",
-    "engagementLow": "低"
+    "engagementLow": "低",
+    "clientFallback": "客户",
+    "external": "外部",
+    "assignExercise": "分配练习"
   },
   "clientDetail": {
     "openWorkspace": "工作区",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "时间无效",
     "toastInvalidTimeDescription": "请选择未来的日期和时间",
     "toastScheduleFailedDescription": "安排视频会话失败"
+  },
+  "taskManager": {
+    "title": "任务",
+    "subtitle": "跟踪您执业相关的跟进事项和待办任务。",
+    "addPlaceholder": "添加任务...",
+    "add": "添加",
+    "suggested": "建议",
+    "suggestionRiskFlag": "关注 {{name}}。风险标记",
+    "suggestionMoodDeclining": "查看 {{name}}。情绪下滑",
+    "suggestionReply": "回复 {{name}}",
+    "completedCount": "已完成（{{count}}）",
+    "empty": "暂无任务。在上方添加一个，或点击某条建议。"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} 个邀请等待回复",
+    "pendingInvitationsCount_other": "{{count}} 个邀请等待回复",
+    "emptyTitle": "您的客户工作区",
+    "emptyBody": "即使没有已连接的客户，您也可以使用 Theralink 来管理您的执业。笔记、任务和日程安排都可以独立使用。准备好后再邀请客户。",
+    "headerTitle": "客户",
+    "inviteButton": "邀请客户",
+    "needsAttentionTitle": "需要关注",
+    "needsAttentionCount_one": "{{count}} 位客户存在当前需要审查的安全信号",
+    "needsAttentionCount_other": "{{count}} 位客户存在当前需要审查的安全信号"
   }
 }

@@ -27,7 +27,16 @@
     "escalate": "تصعيد للمسؤول",
     "user": "المستخدم",
     "reason": "السبب",
-    "createdAt": "تم الإبلاغ في"
+    "createdAt": "تم الإبلاغ في",
+    "cardLabel": "بلاغ خطر",
+    "active": "نشط",
+    "userMeta": "المستخدم: {{id}}... • {{date}}",
+    "resolveDialogTitle": "حل بلاغ الخطر",
+    "resolveDialogDescription": "أضف ملاحظات حول كيفية حل هذا البلاغ.",
+    "notesPlaceholder": "ملاحظات الحل (اختياري)...",
+    "cancel": "إلغاء",
+    "resolving": "جارٍ الحل...",
+    "markResolved": "وضع علامة كمحلول"
   },
   "circles": {
     "title": "الدوائر المعينة",

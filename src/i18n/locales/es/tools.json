@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Cancelar",
+    "parkWorryBtn": "Aparcar Preocupación",
+    "pendingCount": "Pendientes ({{count}})",
+    "addedOn": "Añadido {{date}}",
+    "processedCount": "Procesadas ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Activación Conductual",
+    "cardDescription": "Programa actividades significativas y registra cómo afectan tu estado de ánimo.",
+    "suggestedActivitiesList": [
+      "Dar un paseo corto",
+      "Llamar a un amigo",
+      "Cocinar una comida",
+      "Leer 10 minutos",
+      "Escuchar música",
+      "Estirar/hacer yoga",
+      "Ordenar un área",
+      "Ducharte",
+      "Sentarte afuera",
+      "Escribir en un diario"
+    ],
+    "quickPicksLabel": "Selección rápida:",
+    "addBtn": "Añadir",
+    "planActivityBtn": "Planificar una Actividad",
+    "plannedActivitiesHeading": "Actividades Planificadas",
+    "addedOn": "Añadido {{date}}",
+    "doneBtn": "Hecho",
+    "completedCount": "Completadas ({{count}})",
+    "pleasureScore": "Placer: {{score}}/10",
+    "masteryScore": "Logro: {{score}}/10",
+    "rateActivityHeading": "Valora: {{activity}}",
+    "howDidItGo": "¿Cómo te fue?",
+    "pleasureHint": "¿Qué tan agradable fue?",
+    "masteryHint": "¿Qué tan logrado te sientes?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "La ansiedad se alimenta a sí misma en un ciclo. Entender este ciclo es el primer paso para romperlo.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Algo sucede. un evento, pensamiento o recuerdo"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Corazón acelerado, sudoración, pecho apretado, respiración superficial"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Escapar de la situación para sentir alivio temporal"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ El ciclo se repite y se intensifica con el tiempo",
+    "keyTakeawayLabel": "Idea clave",
+    "keyTakeawayText": "La evitación proporciona alivio a corto plazo pero daño a largo plazo. Romper el ciclo significa enfrentar gradualmente los miedos en lugar de evitarlos. esta es la base de la terapia de exposición.",
+    "tryThoughtChallengerBtn": "Prueba el Desafiador de Pensamientos →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Define tus límites y prepara guiones para comunicarlos.",
+    "myBoundaryLabel": "Mi Límite",
+    "responseScriptLabel": "Guion de Respuesta",
+    "saveBoundaryBtn": "Guardar Límite",
+    "examplesLabel": "Ejemplos:",
+    "defineNewBoundaryBtn": "Definir un Nuevo Límite",
+    "yourBoundariesHeading": "Tus Límites",
+    "usedCount": "Usado {{count}}x",
+    "usedBtn": "Usado",
+    "emptyTitle": "Aún no has definido límites.",
+    "emptySubtitle": "Empieza por identificar un límite que quieras establecer.",
+    "areas": {
+      "work": "Trabajo",
+      "family": "Familia",
+      "friends": "Amigos",
+      "partner": "Pareja",
+      "selfCare": "Autocuidado",
+      "time": "Tiempo",
+      "money": "Dinero",
+      "emotional": "Emocional",
+      "physical": "Físico",
+      "digital": "Digital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Registra situaciones que desencadenan emociones difíciles. ayuda a identificar patrones con el tiempo",
+    "logTriggerBtn": "Registrar un desencadenante",
+    "situationLabel": "¿Qué pasó? (la situación)",
+    "situationPlaceholder": "ej. Mi jefe me dio comentarios críticos frente al equipo",
+    "feelingLabel": "¿Cómo te sentiste?",
+    "emotionOptions": [
+      "Ansioso",
+      "Enfadado",
+      "Triste",
+      "Abrumado",
+      "Frustrado",
+      "Temeroso",
+      "Solo",
+      "Avergonzado",
+      "Irritable",
+      "Entumecido"
+    ],
+    "intensityLow": "Baja",
+    "intensityModerate": "Moderada",
+    "intensityVeryHigh": "Muy alta",
+    "responseLabel": "¿Cómo respondiste? (opcional)",
+    "responsePlaceholder": "ej. Me quedé callado y evité el contacto visual, y luego me preocupé por ello toda la noche",
+    "savingBtn": "Guardando…",
+    "saveEntryBtn": "Guardar entrada",
+    "recentTriggersHeading": "Desencadenantes recientes",
+    "entryIntensity": "{{emotion}} · Intensidad {{intensity}}/10",
+    "emptyTitle": "Aún no se han registrado desencadenantes.",
+    "emptySubtitle": "Rastrear patrones te ayuda a ti y a tu terapeuta."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

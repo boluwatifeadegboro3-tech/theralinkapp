@@ -776,5 +776,47 @@
     "back": "Voltar",
     "confirmRejection": "Confirmar Rejeição",
     "close": "Fechar"
+  },
+  "usersTab": {
+    "description": "Gerencie funções de usuário, assinaturas e advertências.",
+    "searchPlaceholder": "Buscar por email ou apelido...",
+    "showingCount": "Exibindo {{filtered}} de {{total}} usuários",
+    "noUsersFound": "Nenhum usuário encontrado com sua busca."
+  },
+  "circlesTab": {
+    "title": "Gerenciamento de Círculos",
+    "description": "Atribua modelos de agenda e moderadores aos círculos de apoio.",
+    "agendaTemplateLabel": "Modelo de Agenda",
+    "selectAgendaPlaceholder": "Selecionar agenda",
+    "noAgenda": "Sem agenda",
+    "moderatorLabel": "Moderador",
+    "noModerator": "Sem moderador",
+    "noCirclesFound": "Nenhum círculo encontrado."
+  },
+  "tracksTab": {
+    "title": "Atribuições de Trilhas",
+    "description": "Atribua moderadores às trilhas guiadas para supervisão.",
+    "noDescription": "Sem descrição",
+    "unknown": "Desconhecido",
+    "addModeratorLabel": "Adicionar Moderador",
+    "selectModeratorPlaceholder": "Selecionar moderador para adicionar",
+    "noTracksFound": "Nenhuma trilha encontrada."
+  },
+  "verificationRequestsTab": {
+    "loading": "Carregando solicitações de verificação...",
+    "title": "Solicitações de Verificação de Terapeutas",
+    "description": "Revise e aprove as credenciais dos terapeutas antes que apareçam no marketplace",
+    "searchPlaceholder": "Buscar por email ou número de licença...",
+    "allCount": "Todas ({{count}})",
+    "pendingCount": "Pendentes ({{count}})",
+    "approvedCount": "Aprovadas ({{count}})",
+    "rejectedCount": "Rejeitadas ({{count}})",
+    "showingCount": "Exibindo {{count}} solicitação(ões)",
+    "unknown": "Desconhecido",
+    "licenseLabel": "Licença:",
+    "numberLabel": "Número:",
+    "stateLabel": "Estado:",
+    "reviewBtn": "Revisar",
+    "noRequestsFound": "Nenhuma solicitação de verificação encontrada."
   }
 }

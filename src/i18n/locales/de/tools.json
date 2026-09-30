@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "Abbrechen",
+    "parkWorryBtn": "Sorge parken",
+    "pendingCount": "Ausstehend ({{count}})",
+    "addedOn": "Hinzugefügt am {{date}}",
+    "processedCount": "Bearbeitet ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "Verhaltensaktivierung",
+    "cardDescription": "Plane bedeutungsvolle Aktivitäten und verfolge, wie sie deine Stimmung beeinflussen.",
+    "suggestedActivitiesList": [
+      "Einen kurzen Spaziergang machen",
+      "Eine Freundin/einen Freund anrufen",
+      "Eine Mahlzeit kochen",
+      "10 Minuten lesen",
+      "Musik hören",
+      "Dehnen/Yoga",
+      "Einen Bereich aufräumen",
+      "Duschen",
+      "Draußen sitzen",
+      "Tagebuch schreiben"
+    ],
+    "quickPicksLabel": "Schnellauswahl:",
+    "addBtn": "Hinzufügen",
+    "planActivityBtn": "Aktivität planen",
+    "plannedActivitiesHeading": "Geplante Aktivitäten",
+    "addedOn": "Hinzugefügt am {{date}}",
+    "doneBtn": "Erledigt",
+    "completedCount": "Abgeschlossen ({{count}})",
+    "pleasureScore": "Freude: {{score}}/10",
+    "masteryScore": "Erfolgserlebnis: {{score}}/10",
+    "rateActivityHeading": "Bewerte: {{activity}}",
+    "howDidItGo": "Wie ist es gelaufen?",
+    "pleasureHint": "Wie angenehm war es?",
+    "masteryHint": "Wie erfolgreich fühlst du dich?"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "Angst nährt sich selbst in einem Kreislauf. Diesen Kreislauf zu verstehen ist der erste Schritt, ihn zu durchbrechen.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "Etwas geschieht. ein Ereignis, ein Gedanke oder eine Erinnerung"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "Herzrasen, Schwitzen, enge Brust, flache Atmung"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "Der Situation entkommen, um vorübergehende Erleichterung zu spüren"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ Der Kreislauf wiederholt sich und verstärkt sich mit der Zeit",
+    "keyTakeawayLabel": "Wichtige Erkenntnis",
+    "keyTakeawayText": "Vermeidung bringt kurzfristige Erleichterung, aber langfristigen Schaden. Den Kreislauf zu durchbrechen bedeutet, sich seinen Ängsten schrittweise zu stellen, statt sie zu vermeiden. das ist die Grundlage der Expositionstherapie.",
+    "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "Definiere deine Grenzen und bereite Formulierungen vor, um sie zu kommunizieren.",
+    "myBoundaryLabel": "Meine Grenze",
+    "responseScriptLabel": "Antwortformulierung",
+    "saveBoundaryBtn": "Grenze speichern",
+    "examplesLabel": "Beispiele:",
+    "defineNewBoundaryBtn": "Eine neue Grenze definieren",
+    "yourBoundariesHeading": "Deine Grenzen",
+    "usedCount": "{{count}}x verwendet",
+    "usedBtn": "Verwendet",
+    "emptyTitle": "Noch keine Grenzen definiert.",
+    "emptySubtitle": "Beginne damit, eine Grenze zu identifizieren, die du setzen möchtest.",
+    "areas": {
+      "work": "Arbeit",
+      "family": "Familie",
+      "friends": "Freunde",
+      "partner": "Partner",
+      "selfCare": "Selbstfürsorge",
+      "time": "Zeit",
+      "money": "Geld",
+      "emotional": "Emotional",
+      "physical": "Körperlich",
+      "digital": "Digital"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Halte Situationen fest, die schwierige Emotionen auslösen. hilft dabei, Muster über die Zeit zu erkennen",
+    "logTriggerBtn": "Auslöser festhalten",
+    "situationLabel": "Was ist passiert? (die Situation)",
+    "situationPlaceholder": "z. B. Meine Führungskraft hat mir vor dem Team kritisches Feedback gegeben",
+    "feelingLabel": "Wie hast du dich gefühlt?",
+    "emotionOptions": [
+      "Ängstlich",
+      "Wütend",
+      "Traurig",
+      "Überfordert",
+      "Frustriert",
+      "Verängstigt",
+      "Einsam",
+      "Beschämt",
+      "Reizbar",
+      "Taub"
+    ],
+    "intensityLow": "Niedrig",
+    "intensityModerate": "Mäßig",
+    "intensityVeryHigh": "Sehr hoch",
+    "responseLabel": "Wie hast du reagiert? (optional)",
+    "responsePlaceholder": "z. B. Ich bin still geworden und habe Blickkontakt vermieden, dann habe ich mir den ganzen Abend Sorgen gemacht",
+    "savingBtn": "Wird gespeichert…",
+    "saveEntryBtn": "Eintrag speichern",
+    "recentTriggersHeading": "Kürzliche Auslöser",
+    "entryIntensity": "{{emotion}} · Intensität {{intensity}}/10",
+    "emptyTitle": "Noch keine Auslöser erfasst.",
+    "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

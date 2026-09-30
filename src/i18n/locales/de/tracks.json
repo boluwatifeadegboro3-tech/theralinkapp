@@ -402,5 +402,18 @@
         "Individuelles Lerntempo"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Lassen Sie uns stabilisieren, bevor wir weitergehen.",
+    "slowMessage": "Wir gehen es langsamer an. Das ist in Ordnung.",
+    "lowDaysCount": "Schwierige Tage zählen auch. Das reicht für heute."
+  },
+  "trackDetailView": {
+    "backToTracks": "Zurück zu den Tracks",
+    "importantSafetyNoteTitle": "Wichtiger Sicherheitshinweis",
+    "crisisNoteBody": "Wenn Sie sich in einer Krise befinden oder Selbstverletzung in Erwägung ziehen, nutzen Sie bitte die Seite <1>Jetzt Hilfe holen</1> für sofortige Unterstützung.",
+    "importantNoteTitle": "Wichtiger Hinweis",
+    "addictionNoteBody": "Dieser Track unterstützt die Selbsthilfe begleitend zur Genesung, nicht als Ersatz für eine professionelle Behandlung. Manche Abhängigkeiten erfordern eine medizinische Überwachung für einen sicheren Entzug. Wenn Sie spezialisierte Unterstützung benötigen, wenden Sie sich bitte an eine qualifizierte Fachkraft oder besuchen Sie die Seite <1>Hilfe holen</1>.",
+    "timeAnchorSuffix": "{{anchor}}-Anker"
   }
 }

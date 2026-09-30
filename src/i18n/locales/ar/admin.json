@@ -776,5 +776,47 @@
     "back": "رجوع",
     "confirmRejection": "تأكيد الرفض",
     "close": "إغلاق"
+  },
+  "usersTab": {
+    "description": "إدارة أدوار المستخدمين والاشتراكات والإنذارات.",
+    "searchPlaceholder": "البحث بالبريد الإلكتروني أو الاسم المستعار...",
+    "showingCount": "عرض {{filtered}} من أصل {{total}} مستخدماً",
+    "noUsersFound": "لم يتم العثور على مستخدمين مطابقين لبحثك."
+  },
+  "circlesTab": {
+    "title": "إدارة الدوائر",
+    "description": "تعيين قوالب جدول الأعمال والمُيسِّرين لدوائر الدعم.",
+    "agendaTemplateLabel": "قالب جدول الأعمال",
+    "selectAgendaPlaceholder": "اختر جدول الأعمال",
+    "noAgenda": "لا يوجد جدول أعمال",
+    "moderatorLabel": "المُيسِّر",
+    "noModerator": "لا يوجد مُيسِّر",
+    "noCirclesFound": "لم يتم العثور على دوائر."
+  },
+  "tracksTab": {
+    "title": "تعيينات المسارات",
+    "description": "تعيين مُيسِّرين للمسارات الموجَّهة للإشراف عليها.",
+    "noDescription": "لا يوجد وصف",
+    "unknown": "غير معروف",
+    "addModeratorLabel": "إضافة مُيسِّر",
+    "selectModeratorPlaceholder": "اختر مُيسِّراً لإضافته",
+    "noTracksFound": "لم يتم العثور على مسارات."
+  },
+  "verificationRequestsTab": {
+    "loading": "جارٍ تحميل طلبات التحقق...",
+    "title": "طلبات التحقق من المعالجين",
+    "description": "راجع واعتمد مؤهلات المعالجين قبل ظهورها في السوق",
+    "searchPlaceholder": "البحث بالبريد الإلكتروني أو رقم الترخيص...",
+    "allCount": "الكل ({{count}})",
+    "pendingCount": "قيد الانتظار ({{count}})",
+    "approvedCount": "المعتمدة ({{count}})",
+    "rejectedCount": "المرفوضة ({{count}})",
+    "showingCount": "عرض {{count}} طلب(ات)",
+    "unknown": "غير معروف",
+    "licenseLabel": "الترخيص:",
+    "numberLabel": "الرقم:",
+    "stateLabel": "الولاية:",
+    "reviewBtn": "مراجعة",
+    "noRequestsFound": "لم يتم العثور على طلبات تحقق."
   }
 }

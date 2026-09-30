@@ -776,5 +776,47 @@
     "back": "Retour",
     "confirmRejection": "Confirmer le Rejet",
     "close": "Fermer"
+  },
+  "usersTab": {
+    "description": "Gérez les rôles des utilisateurs, les abonnements et les avertissements.",
+    "searchPlaceholder": "Rechercher par email ou surnom...",
+    "showingCount": "Affichage de {{filtered}} sur {{total}} utilisateurs",
+    "noUsersFound": "Aucun utilisateur trouvé correspondant à votre recherche."
+  },
+  "circlesTab": {
+    "title": "Gestion des cercles",
+    "description": "Attribuez des modèles d'agenda et des modérateurs aux cercles de soutien.",
+    "agendaTemplateLabel": "Modèle d'agenda",
+    "selectAgendaPlaceholder": "Sélectionner un agenda",
+    "noAgenda": "Aucun agenda",
+    "moderatorLabel": "Modérateur",
+    "noModerator": "Aucun modérateur",
+    "noCirclesFound": "Aucun cercle trouvé."
+  },
+  "tracksTab": {
+    "title": "Attributions de parcours",
+    "description": "Attribuez des modérateurs aux parcours guidés pour supervision.",
+    "noDescription": "Aucune description",
+    "unknown": "Inconnu",
+    "addModeratorLabel": "Ajouter un modérateur",
+    "selectModeratorPlaceholder": "Sélectionner un modérateur à ajouter",
+    "noTracksFound": "Aucun parcours trouvé."
+  },
+  "verificationRequestsTab": {
+    "loading": "Chargement des demandes de vérification...",
+    "title": "Demandes de vérification des thérapeutes",
+    "description": "Examinez et approuvez les qualifications des thérapeutes avant qu'elles n'apparaissent sur la marketplace",
+    "searchPlaceholder": "Rechercher par email ou numéro de licence...",
+    "allCount": "Toutes ({{count}})",
+    "pendingCount": "En attente ({{count}})",
+    "approvedCount": "Approuvées ({{count}})",
+    "rejectedCount": "Rejetées ({{count}})",
+    "showingCount": "Affichage de {{count}} demande(s)",
+    "unknown": "Inconnu",
+    "licenseLabel": "Licence :",
+    "numberLabel": "Numéro :",
+    "stateLabel": "État :",
+    "reviewBtn": "Examiner",
+    "noRequestsFound": "Aucune demande de vérification trouvée."
   }
 }

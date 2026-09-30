@@ -12,7 +12,8 @@
     "conversations": "Conversas",
     "noConversations": "Ainda não há conversas",
     "startChat": "Iniciar uma conversa",
-    "welcomeTitle": "Como posso ajudar hoje?"
+    "welcomeTitle": "Como posso ajudar hoje?",
+    "defaultGreeting": "Oi. No que você está pensando?"
   },
   "messages": {
     "welcome": "Olá! Eu sou a Thera e estou aqui para ti. Como te sentes hoje?",
@@ -227,5 +228,27 @@
     "transcribing": "Transcrevendo...",
     "listeningSpeakNow": "Ouvindo... fale agora",
     "aiDisclaimer": "O Theralink pode cometer erros. Não substitui cuidados profissionais."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privado, só para você",
+    "history": {
+      "subtitle": "Aqui para você, sempre."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Desabafe. Eu escuto.",
+      "adjustTone": "Ajustar tom e pronomes"
+    },
+    "crisisDialog": {
+      "title": "Sua segurança é o mais importante",
+      "description": "Parece que você pode estar passando por algo sério. A Thera não está equipada para suporte em crise. por favor, procure ajuda profissional imediata.",
+      "resourcesLabel": "Recursos de crise:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratuito, 24/7)",
+      "shout": "📱 Shout: envie HELLO para 85258",
+      "international": "🌍 Internacional: acesse /get-help",
+      "viewAllResources": "Ver todos os recursos de crise",
+      "continueAnyway": "Continuar conversando com a Thera mesmo assim"
+    }
   }
 }

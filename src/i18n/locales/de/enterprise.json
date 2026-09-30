@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "Das Mitglied wurde der Abteilung zugewiesen",
     "toastMemberUnassignedDescription": "Die Zuweisung des Mitglieds wurde aufgehoben",
     "toastAssignFailedDescription": "Mitglied konnte nicht zugewiesen werden"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Noch nicht genug Mitglieder für Team-Einblicke",
+    "insufficientDataBody": "Analysen sind verfügbar, sobald Ihr Team 5 aktive Mitglieder mit Check-in-Daten erreicht, um die Privatsphäre zu gewährleisten.",
+    "memberCountBadge": "{{count}} / 5 Mitglieder",
+    "reportEyebrow": "Wellness-Intelligence-Bericht",
+    "basedOnMembers": "Basierend auf {{count}} Mitgliedern · Diese Woche aktualisiert",
+    "engagementBadge": "Engagement: {{label}}",
+    "engagementLevels": {
+      "excellent": "Ausgezeichnet",
+      "good": "Gut",
+      "moderate": "Mäßig",
+      "needsAttention": "Erfordert Aufmerksamkeit"
+    },
+    "metrics": {
+      "avgMoodLabel": "Durchschnittliche Stimmung",
+      "avgMoodSub": "Höher ist besser",
+      "avgStressLabel": "Durchschnittliches Stressniveau",
+      "avgStressSub": "Niedriger ist besser",
+      "weeklyActiveLabel": "Wöchentlich aktiv",
+      "weeklyActiveSub": "{{count}} Check-ins",
+      "modulesDoneLabel": "Module abgeschlossen",
+      "modulesDoneSub": "Diese Woche"
+    },
+    "moodTrend": {
+      "title": "Stimmungstrend des Teams",
+      "description": "Gleitender 4-Wochen-Durchschnitt",
+      "tooltipLabel": "Stimmung"
+    },
+    "wellbeingDistribution": {
+      "title": "Wohlbefindensverteilung",
+      "description": "WHO-5-Index · % der Mitglieder",
+      "tooltipLabel": "Mitglieder",
+      "thriving": "Aufblühend",
+      "moderate": "Mäßig",
+      "atRisk": "Gefährdet"
+    },
+    "platformAdoption": {
+      "title": "Plattformnutzung",
+      "description": "Wie Ihr Team die Theralink-Funktionen nutzt",
+      "checkinRateLabel": "Wöchentliche Check-in-Rate",
+      "checkinRateSub": "Mitglieder, die in den letzten 7 Tagen einen Check-in protokolliert haben",
+      "assessmentCompletionLabel": "Abschluss von Bewertungen",
+      "assessmentCompletionSub": "Mitglieder, die mindestens eine klinische Bewertung abgeschlossen haben"
+    },
+    "riskSignal": {
+      "concernTitle": "Wellness-Bedenken erkannt",
+      "healthyTitle": "Die Teamgesundheit sieht gut aus",
+      "concernBody": "{{percent}} % der bewerteten Mitglieder liegen unter dem WHO-5-Schwellenwert. Erwägen Sie proaktive Unterstützungsmaßnahmen.",
+      "healthyBody": "Die meisten Mitglieder liegen über dem WHO-5-Wohlbefindens-Schwellenwert. Machen Sie weiter so."
+    },
+    "roiSummary": {
+      "title": "ROI-Zusammenfassung",
+      "body": "{{checkIns}} Check-ins und {{modules}} abgeschlossene Module diese Woche. zeigt aktives Engagement der Mitarbeiter für ihr mentales Wohlbefinden."
+    },
+    "footerDisclaimer": "Alle Daten werden aggregiert und anonymisiert. Individuelle Daten werden niemals geteilt."
   }
 }

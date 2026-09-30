@@ -2924,5 +2924,104 @@
     "dataSyncedTitle": "تمت مزامنة البيانات",
     "dataSyncedDescription": "تمت مزامنة {{count}} تسجيل دخول بنجاح.",
     "dataSyncedDescription_plural": "تمت مزامنة {{count}} تسجيلات دخول بنجاح."
+  },
+  "focusAreasCard": {
+    "title": "مجالات تركيزك",
+    "edit": "تعديل",
+    "emptyMessage": "لا نعرف بعد على ماذا تعمل. حدّد أهدافك للحصول على توصيات مخصصة لك.",
+    "setGoals": "حدّد أهدافك",
+    "weeklyCheckIns": "التسجيلات الأسبوعية",
+    "daysProgress": "{{count}}/7 أيام",
+    "streakDays": "سلسلة {{count}} أيام",
+    "practices": "{{count}} تمارين",
+    "modules": "{{count}} وحدات",
+    "upFromLastWeek": "ارتفاع عن الأسبوع الماضي",
+    "trendImproving": "المزاج في تحسّن",
+    "trendDeclining": "يحتاج إلى اهتمام",
+    "trendStable": "المزاج مستقر",
+    "topSkillWorking": "<1>{{skillName}}</1> تعمل بشكل جيد معك ({{count}} تمارين)",
+    "personalizedInsights": "رؤى مخصصة لك",
+    "suggestedFocus": "التركيز المقترح",
+    "explore": "استكشف",
+    "insights": {
+      "streakObservation": "سلسلة {{count}} أيام من التسجيل! أنت تبني زخماً.",
+      "streakSuggestion": "الاستمرارية هي قوتك الخارقة. واصل الحضور لنفسك.",
+      "skillWorksWell": "يبدو أن {{skillName}} تعمل بشكل جيد معك.",
+      "moreCheckInsObservation": "لقد سجّلت {{count}} مرات هذا الأسبوع. أكثر من الأسبوع الماضي!",
+      "engagementSuggestion": "تفاعلك في ازدياد. جرّب إضافة ممارسة مهارة إلى روتينك.",
+      "practiceMoreSuggestion": "فكّر في ممارسة {{skillName}} أكثر.",
+      "moodImprovingObservation": "مزاجك يميل إلى التحسّن مؤخراً.",
+      "keepJournalingSuggestion": "واصل فعل ما ينجح. فكّر في تدوين ما يساعدك في مذكرات.",
+      "mightBeContributing": "قد تكون {{skillName}} تسهم في ذلك.",
+      "moodDippedObservation": "انخفض مزاجك مؤخراً. هذا وقت جيد للاهتمام بنفسك أكثر.",
+      "tryRegulationSuggestion": "جرّب تمرين تنظيم سريع أو اطلب الدعم.",
+      "hasHelpedBefore": "{{skillName}} ساعدتك من قبل.",
+      "practicedSkillsObservation": "لقد مارست المهارات {{count}} مرات هذا الأسبوع.",
+      "commitmentSuggestion": "التزام رائع! تزداد المهارات قوة مع التكرار.",
+      "mostImprovement": "{{skillName}} تُظهر أكبر تحسّن.",
+      "focusedOnObservation": "أنت تركّز على {{goal}}.",
+      "smallActionsSuggestion": "الأفعال الصغيرة اليومية تتراكم. ما هو الشيء الذي يمكنك فعله اليوم؟",
+      "buildingAwarenessObservation": "أنت تبني وعياً من خلال التسجيلات المنتظمة.",
+      "setGoalSuggestion": "حدّد هدفاً لمنح ممارستك اتجاهاً أوضح."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "اليوم {{day}}",
+    "intensityLow": "منخفضة",
+    "intensityMedium": "متوسطة",
+    "intensityHigh": "عالية",
+    "day1": {
+      "instructions": "اذكر حتى 3 أمور تسبب لك توتراً حقيقياً الآن. حدّد شدة كل منها.",
+      "placeholder": "ما الذي يسبب لك التوتر؟",
+      "add": "إضافة"
+    },
+    "day2": {
+      "instructions": "مارس تقنية التنفس 4-7-8: استنشق لمدة 4 ثوانٍ، احبس النفس 7 ثوانٍ، ثم ازفر لمدة 8 ثوانٍ. أكمل 4 دورات.",
+      "startBreathing": "ابدأ التنفس",
+      "continue": "متابعة",
+      "completedCycles": "✓ عمل رائع! لقد أكملت الدورات الأربع!"
+    },
+    "day3": {
+      "instructions": "ما الفكرة السلبية التي تتكرر باستمرار؟ اكتب الفكرة التلقائية التي تدور في ذهنك.",
+      "placeholder": "مثال: 'لست جيداً بما يكفي' أو 'لا شيء ينجح أبداً'",
+      "followUp": "ستعمل على هذه الفكرة مرة أخرى غداً."
+    },
+    "day4": {
+      "instructions": "خذ الفكرة السلبية التي حدّدتها بالأمس وابنِ بديلاً متوازناً لها.",
+      "originalThoughtLabel": "الفكرة الأصلية",
+      "originalThoughtPlaceholder": "الفكرة السلبية التلقائية...",
+      "balancedAlternativeLabel": "بديل متوازن",
+      "balancedAlternativePlaceholder": "طريقة أكثر واقعية وتوازناً لرؤية الأمر..."
+    },
+    "day5": {
+      "instructions": "حدّد محفزاتك الشخصية. ما المواقف أو الأشخاص أو الأحداث التي تُنشّط استجابة التوتر لديك؟",
+      "placeholder": "أضف محفزاً...",
+      "add": "إضافة"
+    },
+    "day6": {
+      "instructions": "اكتب ما يقوله ناقدك الداخلي، ثم أعد صياغته بلطف وتعاطف.",
+      "innerCriticLabel": "ناقدك الداخلي يقول...",
+      "innerCriticPlaceholder": "مثال: 'أنت دائماً تفسد الأمور'",
+      "compassionateRewriteLabel": "إعادة صياغة متعاطفة",
+      "compassionateRewritePlaceholder": "مثال: 'أنت تبذل قصارى جهدك في موقف صعب'"
+    },
+    "day7": {
+      "instructions": "لقد أكملت الأسبوع بأكمله! لنتأمل معاً فيما تغيّر.",
+      "questions": [
+        "ما الذي فاجأك هذا الأسبوع؟",
+        "أي تمرين ساعدك أكثر؟",
+        "ما الذي ستستمر في فعله؟"
+      ]
+    },
+    "finalReflectionLabel": "تأمل نهائي",
+    "optionalThoughtsLabel": "هل لديك أفكار؟ (اختياري)",
+    "reflectionPlaceholder": "اكتب أي شيء تودّ تذكّره...",
+    "saving": "جارٍ الحفظ...",
+    "completeSprint": "إكمال السباق السريع 🎉",
+    "completeDay": "إكمال اليوم",
+    "thoughtPrefix": "الفكرة: {{thought}}",
+    "reframedPrefix": "الأصلية: {{original}} ← أُعيدت صياغتها: {{reframed}}",
+    "triggersPrefix": "المحفزات: {{triggers}}",
+    "criticCompassionPrefix": "النقد: {{critic}} ← التعاطف: {{compassion}}"
   }
 }

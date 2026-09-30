@@ -346,7 +346,12 @@
     "addWorry": "Add a Worry to Process Later",
     "processTitle": "Process This Worry",
     "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "markProcessed": "Mark as Processed",
+    "cancel": "إلغاء",
+    "parkWorryBtn": "تأجيل القلق",
+    "pendingCount": "قيد الانتظار ({{count}})",
+    "addedOn": "أُضيف في {{date}}",
+    "processedCount": "تمت معالجته ({{count}})"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -370,7 +375,34 @@
     "activityLogged": "Activity logged.",
     "pleasureRating": "Pleasure",
     "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "suggested": "Suggested Activities",
+    "cardTitle": "التنشيط السلوكي",
+    "cardDescription": "خطّط لأنشطة ذات معنى وتتبّع كيف تؤثر على مزاجك.",
+    "suggestedActivitiesList": [
+      "المشي لمسافة قصيرة",
+      "الاتصال بصديق",
+      "طهي وجبة",
+      "القراءة لمدة 10 دقائق",
+      "الاستماع إلى الموسيقى",
+      "التمدد/اليوغا",
+      "ترتيب منطقة واحدة",
+      "الاستحمام",
+      "الجلوس في الخارج",
+      "الكتابة في المذكرات"
+    ],
+    "quickPicksLabel": "اختيارات سريعة:",
+    "addBtn": "إضافة",
+    "planActivityBtn": "خطّط لنشاط",
+    "plannedActivitiesHeading": "الأنشطة المخطَّطة",
+    "addedOn": "أُضيف في {{date}}",
+    "doneBtn": "تم",
+    "completedCount": "المكتملة ({{count}})",
+    "pleasureScore": "المتعة: {{score}}/10",
+    "masteryScore": "الإنجاز: {{score}}/10",
+    "rateActivityHeading": "قيِّم: {{activity}}",
+    "howDidItGo": "كيف سارت الأمور؟",
+    "pleasureHint": "ما مدى استمتاعك بها؟",
+    "masteryHint": "ما مدى شعورك بالإنجاز؟"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "description": "يغذي القلق نفسه من خلال حلقة مستمرة. فهم هذه الحلقة هو الخطوة الأولى لكسرها.",
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "description": "يحدث شيء ما. حدث أو فكرة أو ذكرى"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "description": "تسارع ضربات القلب، التعرّق، انقباض الصدر، تسارع التنفس السطحي"
       },
       "avoidance": {
         "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "description": "الهروب من الموقف للشعور براحة مؤقتة"
       },
       "reinforcement": {
         "label": "Reinforcement",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ تتكرر الحلقة وتشتد مع مرور الوقت",
+    "keyTakeawayLabel": "الفكرة الأساسية",
+    "keyTakeawayText": "يوفر التجنب راحة قصيرة المدى لكن ضرراً طويل المدى. كسر الحلقة يعني مواجهة المخاوف تدريجياً بدلاً من تجنبها. وهذا هو أساس العلاج بالتعرّض.",
+    "tryThoughtChallengerBtn": "جرّب أداة تحدي الأفكار ←"
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -555,7 +591,30 @@
     "enforced": "Great job!",
     "enforcedDesc": "Boundary enforced.",
     "area": "Area",
-    "addBoundary": "Add Boundary"
+    "addBoundary": "Add Boundary",
+    "subtitle": "حدّد حدودك وجهّز عبارات جاهزة للتعبير عنها.",
+    "myBoundaryLabel": "حدّي",
+    "responseScriptLabel": "نص الرد",
+    "saveBoundaryBtn": "حفظ الحد",
+    "examplesLabel": "أمثلة:",
+    "defineNewBoundaryBtn": "تحديد حد جديد",
+    "yourBoundariesHeading": "حدودك",
+    "usedCount": "استُخدم {{count}} مرة",
+    "usedBtn": "مُستخدَم",
+    "emptyTitle": "لم تحدّد أي حدود بعد.",
+    "emptySubtitle": "ابدأ بتحديد حد واحد تريد وضعه.",
+    "areas": {
+      "work": "العمل",
+      "family": "العائلة",
+      "friends": "الأصدقاء",
+      "partner": "الشريك",
+      "selfCare": "العناية بالذات",
+      "time": "الوقت",
+      "money": "المال",
+      "emotional": "العاطفي",
+      "physical": "الجسدي",
+      "digital": "الرقمي"
+    }
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -714,7 +773,35 @@
     "emotion": "Emotion",
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "سجِّل المواقف التي تثير مشاعر صعبة. يساعد ذلك على تحديد الأنماط بمرور الوقت",
+    "logTriggerBtn": "تسجيل محفز",
+    "situationLabel": "ماذا حدث؟ (الموقف)",
+    "situationPlaceholder": "مثال: قدّم لي مديري ملاحظات نقدية أمام الفريق",
+    "feelingLabel": "كيف شعرت؟",
+    "emotionOptions": [
+      "قلق",
+      "غاضب",
+      "حزين",
+      "مُثقَل",
+      "محبَط",
+      "خائف",
+      "وحيد",
+      "خجل",
+      "سريع الانفعال",
+      "مُخدَّر المشاعر"
+    ],
+    "intensityLow": "منخفضة",
+    "intensityModerate": "متوسطة",
+    "intensityVeryHigh": "مرتفعة جداً",
+    "responseLabel": "كيف تصرفت؟ (اختياري)",
+    "responsePlaceholder": "مثال: صمتُّ وتجنبت التواصل البصري، ثم قلقت بشأن ذلك طوال المساء",
+    "savingBtn": "جارٍ الحفظ…",
+    "saveEntryBtn": "حفظ الإدخال",
+    "recentTriggersHeading": "المحفزات الأخيرة",
+    "entryIntensity": "{{emotion}} · الشدة {{intensity}}/10",
+    "emptyTitle": "لم تُسجَّل أي محفزات بعد.",
+    "emptySubtitle": "تتبّع الأنماط يساعدك أنت ومعالجك."
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",

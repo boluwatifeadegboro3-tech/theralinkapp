@@ -2923,5 +2923,104 @@
   "offlineSync": {
     "dataSyncedTitle": "数据已同步",
     "dataSyncedDescription": "已成功同步 {{count}} 次打卡。"
+  },
+  "focusAreasCard": {
+    "title": "您的重点关注领域",
+    "edit": "编辑",
+    "emptyMessage": "我们还不知道您正在努力改善什么。设定您的目标以获得个性化建议。",
+    "setGoals": "设定您的目标",
+    "weeklyCheckIns": "每周签到",
+    "daysProgress": "{{count}}/7 天",
+    "streakDays": "连续 {{count}} 天",
+    "practices": "{{count}} 次练习",
+    "modules": "{{count}} 个模块",
+    "upFromLastWeek": "较上周有所提升",
+    "trendImproving": "情绪正在改善",
+    "trendDeclining": "需要关注",
+    "trendStable": "情绪稳定",
+    "topSkillWorking": "<1>{{skillName}}</1> 对您很有效（{{count}} 次练习）",
+    "personalizedInsights": "个性化洞察",
+    "suggestedFocus": "建议关注",
+    "explore": "探索",
+    "insights": {
+      "streakObservation": "连续 {{count}} 天签到！您正在积累动力。",
+      "streakSuggestion": "坚持是您的超能力。请继续为自己付出。",
+      "skillWorksWell": "{{skillName}} 似乎对您很有效。",
+      "moreCheckInsObservation": "您本周已签到 {{count}} 次，比上周更多！",
+      "engagementSuggestion": "您的参与度正在提升。试着在日常安排中加入一项技能练习。",
+      "practiceMoreSuggestion": "可以考虑多练习一些 {{skillName}}。",
+      "moodImprovingObservation": "您的情绪最近呈上升趋势。",
+      "keepJournalingSuggestion": "继续保持有效的做法。可以考虑把有帮助的事情记录到日记中。",
+      "mightBeContributing": "{{skillName}} 可能对此有所帮助。",
+      "moodDippedObservation": "您的情绪最近有所下降，现在是加倍关爱自己的好时机。",
+      "tryRegulationSuggestion": "试试快速的情绪调节练习，或寻求支持。",
+      "hasHelpedBefore": "{{skillName}} 之前对您有过帮助。",
+      "practicedSkillsObservation": "您本周已练习技能 {{count}} 次。",
+      "commitmentSuggestion": "非常棒的坚持！技能会随着重复练习而增强。",
+      "mostImprovement": "{{skillName}} 显示出最明显的改善。",
+      "focusedOnObservation": "您正专注于 {{goal}}。",
+      "smallActionsSuggestion": "每天的小行动会累积成大改变。今天您可以做哪一件事？",
+      "buildingAwarenessObservation": "您正通过定期签到建立自我觉察。",
+      "setGoalSuggestion": "设定一个目标，让您的练习更有方向感。"
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "第 {{day}} 天",
+    "intensityLow": "低",
+    "intensityMedium": "中",
+    "intensityHigh": "高",
+    "day1": {
+      "instructions": "列出最多 3 件目前真正让您感到有压力的事情，并标注每一项的强度。",
+      "placeholder": "是什么让您感到有压力？",
+      "add": "添加"
+    },
+    "day2": {
+      "instructions": "练习 4-7-8 呼吸法：吸气 4 秒，屏息 7 秒，呼气 8 秒，完成 4 个循环。",
+      "startBreathing": "开始呼吸练习",
+      "continue": "继续",
+      "completedCycles": "✓ 太棒了，您已完成全部 4 个循环！"
+    },
+    "day3": {
+      "instructions": "有哪个负面想法总是反复出现？写下那个不断循环的自动化想法。",
+      "placeholder": "例如：“我不够好”或“事情永远不会顺利”",
+      "followUp": "明天您会再次处理这个想法。"
+    },
+    "day4": {
+      "instructions": "取出您昨天识别出的负面想法，构建一个更平衡的替代想法。",
+      "originalThoughtLabel": "原始想法",
+      "originalThoughtPlaceholder": "那个自动化的负面想法...",
+      "balancedAlternativeLabel": "平衡的替代想法",
+      "balancedAlternativePlaceholder": "一种更现实、更平衡的看待方式..."
+    },
+    "day5": {
+      "instructions": "识别您的个人触发因素。哪些情境、人物或事件会激活您的压力反应？",
+      "placeholder": "添加一个触发因素...",
+      "add": "添加"
+    },
+    "day6": {
+      "instructions": "写下您内心批评者说的话，然后用善意重新表达。",
+      "innerCriticLabel": "内心批评者说...",
+      "innerCriticPlaceholder": "例如：“你总是把事情搞砸”",
+      "compassionateRewriteLabel": "富有同情心的重写",
+      "compassionateRewritePlaceholder": "例如：“你已经在困难的处境中尽力了”"
+    },
+    "day7": {
+      "instructions": "您已经完成了这一整周！让我们一起回顾一下发生了哪些变化。",
+      "questions": [
+        "这周有什么让您感到意外的事情？",
+        "哪个练习对您帮助最大？",
+        "您会继续坚持做什么？"
+      ]
+    },
+    "finalReflectionLabel": "最终反思",
+    "optionalThoughtsLabel": "有什么想法吗？（可选）",
+    "reflectionPlaceholder": "写下任何您想记住的内容...",
+    "saving": "正在保存...",
+    "completeSprint": "完成冲刺 🎉",
+    "completeDay": "完成当天任务",
+    "thoughtPrefix": "想法：{{thought}}",
+    "reframedPrefix": "原始想法：{{original}} → 重构后：{{reframed}}",
+    "triggersPrefix": "触发因素：{{triggers}}",
+    "criticCompassionPrefix": "批评：{{critic}} → 同情：{{compassion}}"
   }
 }

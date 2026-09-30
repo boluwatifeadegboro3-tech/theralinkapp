@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "تم تعيين العضو إلى القسم",
     "toastMemberUnassignedDescription": "تم إلغاء تعيين العضو",
     "toastAssignFailedDescription": "فشل تعيين العضو"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "لا يوجد أعضاء كافون بعد لعرض رؤى الفريق",
+    "insufficientDataBody": "تصبح التحليلات متاحة بمجرد وصول فريقك إلى 5 أعضاء نشطين ولديهم بيانات تسجيل، وذلك لضمان الخصوصية.",
+    "memberCountBadge": "{{count}} / 5 أعضاء",
+    "reportEyebrow": "تقرير ذكاء العافية",
+    "basedOnMembers": "بناءً على {{count}} أعضاء · تم التحديث هذا الأسبوع",
+    "engagementBadge": "التفاعل: {{label}}",
+    "engagementLevels": {
+      "excellent": "ممتاز",
+      "good": "جيد",
+      "moderate": "متوسط",
+      "needsAttention": "يحتاج إلى اهتمام"
+    },
+    "metrics": {
+      "avgMoodLabel": "متوسط درجة المزاج",
+      "avgMoodSub": "كلما ارتفعت كان ذلك أفضل",
+      "avgStressLabel": "متوسط مستوى التوتر",
+      "avgStressSub": "كلما انخفض كان ذلك أفضل",
+      "weeklyActiveLabel": "النشطون أسبوعياً",
+      "weeklyActiveSub": "{{count}} تسجيلات",
+      "modulesDoneLabel": "الوحدات المكتملة",
+      "modulesDoneSub": "هذا الأسبوع"
+    },
+    "moodTrend": {
+      "title": "اتجاه مزاج الفريق",
+      "description": "متوسط متحرك لمدة 4 أسابيع",
+      "tooltipLabel": "المزاج"
+    },
+    "wellbeingDistribution": {
+      "title": "توزيع العافية",
+      "description": "مؤشر WHO-5 · نسبة الأعضاء",
+      "tooltipLabel": "الأعضاء",
+      "thriving": "مزدهر",
+      "moderate": "متوسط",
+      "atRisk": "معرّض للخطر"
+    },
+    "platformAdoption": {
+      "title": "تبنّي المنصة",
+      "description": "كيف يستخدم فريقك ميزات Theralink",
+      "checkinRateLabel": "معدل التسجيل الأسبوعي",
+      "checkinRateSub": "الأعضاء الذين سجّلوا تسجيلاً خلال آخر 7 أيام",
+      "assessmentCompletionLabel": "إتمام التقييمات",
+      "assessmentCompletionSub": "الأعضاء الذين أكملوا تقييماً سريرياً واحداً على الأقل"
+    },
+    "riskSignal": {
+      "concernTitle": "تم اكتشاف مصدر قلق يتعلق بالعافية",
+      "healthyTitle": "صحة الفريق تبدو جيدة",
+      "concernBody": "{{percent}}% من الأعضاء المقيَّمين حصلوا على درجة أقل من عتبة WHO-5. فكّر في اتخاذ مبادرات دعم استباقية.",
+      "healthyBody": "معظم الأعضاء يحصلون على درجة أعلى من عتبة عافية WHO-5. واصلوا هذا الزخم."
+    },
+    "roiSummary": {
+      "title": "ملخص العائد على الاستثمار",
+      "body": "{{checkIns}} تسجيلاً و{{modules}} وحدة مكتملة هذا الأسبوع. ما يُظهر استثماراً فعلياً من الموظفين في صحتهم النفسية."
+    },
+    "footerDisclaimer": "جميع البيانات مجمّعة ومجهّلة الهوية. لا تتم مشاركة السجلات الفردية أبداً."
   }
 }

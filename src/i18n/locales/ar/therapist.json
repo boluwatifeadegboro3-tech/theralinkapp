@@ -77,7 +77,10 @@
     "filtered": "Filtered",
     "noSearchResults": "No clients match your search or filter.",
     "noClientsHint": "Invite your first client to get started with the therapist portal.",
-    "checkedIn": "Checked in {{time}}"
+    "checkedIn": "Checked in {{time}}",
+    "clientFallback": "عميل",
+    "external": "خارجي",
+    "assignExercise": "تعيين تمرين"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "وقت غير صالح",
     "toastInvalidTimeDescription": "يرجى اختيار تاريخ ووقت مستقبليين",
     "toastScheduleFailedDescription": "فشل في جدولة جلسة الفيديو"
+  },
+  "taskManager": {
+    "title": "المهام",
+    "subtitle": "تتبّع المتابعات والمهام الخاصة بممارستك.",
+    "addPlaceholder": "أضف مهمة...",
+    "add": "إضافة",
+    "suggested": "مقترح",
+    "suggestionRiskFlag": "اطمئن على {{name}}. بلاغ خطر",
+    "suggestionMoodDeclining": "راجع حالة {{name}}. تراجع في المزاج",
+    "suggestionReply": "الرد على {{name}}",
+    "completedCount": "المكتملة ({{count}})",
+    "empty": "لا توجد مهام بعد. أضف واحدة أعلاه أو انقر على أحد الاقتراحات."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "دعوة واحدة بانتظار الرد",
+    "pendingInvitationsCount_other": "{{count}} دعوات بانتظار الرد",
+    "emptyTitle": "مساحة عملك مع العملاء",
+    "emptyBody": "يمكنك استخدام Theralink لتنظيم ممارستك حتى دون عملاء مرتبطين. الملاحظات والمهام والتوافر كلها تعمل بشكل مستقل. ادعُ العملاء عندما تكون جاهزاً.",
+    "headerTitle": "العملاء",
+    "inviteButton": "دعوة عميل",
+    "needsAttentionTitle": "يحتاج إلى اهتمام",
+    "needsAttentionCount_one": "عميل واحد لديه إشارة سلامة حالية تستدعي المراجعة",
+    "needsAttentionCount_other": "{{count}} عملاء لديهم إشارة سلامة حالية تستدعي المراجعة"
   }
 }

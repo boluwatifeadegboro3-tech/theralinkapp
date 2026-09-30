@@ -402,5 +402,18 @@
         "Rythme personnalisé"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Stabilisons-nous avant d'avancer.",
+    "slowMessage": "On y va plus doucement. C'est normal.",
+    "lowDaysCount": "Les jours difficiles comptent aussi. C'est suffisant pour aujourd'hui."
+  },
+  "trackDetailView": {
+    "backToTracks": "Retour aux parcours",
+    "importantSafetyNoteTitle": "Note de sécurité importante",
+    "crisisNoteBody": "Si tu es en crise ou que tu penses à te faire du mal, utilise la page <1>Obtenir de l'aide maintenant</1> pour un soutien immédiat.",
+    "importantNoteTitle": "Remarque importante",
+    "addictionNoteBody": "Ce parcours soutient l'auto-assistance en complément du rétablissement, et non comme un remplacement d'un traitement professionnel. Certaines addictions nécessitent une supervision médicale pour un sevrage sûr. Si tu as besoin d'un soutien spécialisé, demande l'aide d'un professionnel qualifié ou consulte la page <1>Obtenir de l'aide</1>.",
+    "timeAnchorSuffix": "ancre {{anchor}}"
   }
 }
