@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "Speichern fehlgeschlagen"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "Sorgenzeit-Planer",
+    "description": "Parke deine Sorgen hier und bearbeite sie während deiner geplanten Sorgenzeit.",
+    "worryPlaceholder": "Was beschäftigt dich?",
+    "processPlaceholder": "Ist diese Sorge etwas, das du angehen kannst? Was kannst du dagegen tun?",
+    "worryParked": "Sorge geparkt!",
+    "worryParkedDesc": "Du kannst sie während deiner geplanten Sorgenzeit bearbeiten.",
+    "worryProcessed": "Sorge bearbeitet!",
+    "worryProcessedDesc": "Gut gemacht, dass du dich damit auseinandergesetzt hast.",
+    "parkedWorries": "Geparkte Sorgen",
+    "scheduleTime": "Sorgenzeit planen",
+    "process": "Bearbeiten",
+    "park": "Diese Sorge parken",
+    "addWorry": "Eine Sorge für später hinzufügen",
+    "processTitle": "Diese Sorge bearbeiten",
+    "whatDecided": "Was hast du entschieden/erkannt?",
+    "markProcessed": "Als bearbeitet markieren",
     "cancel": "Abbrechen",
     "parkWorryBtn": "Sorge parken",
     "pendingCount": "Ausstehend ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "Verhaltensaktivierungs-Protokoll",
+    "description": "Plane und verfolge stimmungsfördernde Aktivitäten, um Depressionen zu bekämpfen.",
+    "activityPlaceholder": "Oder füge deine eigene hinzu...",
+    "activityAdded": "Aktivität hinzugefügt!",
+    "activityAddedDesc": "Schließe sie ab und bewerte, wie es sich angefühlt hat.",
+    "niceWork": "Gut gemacht!",
+    "activityLogged": "Aktivität protokolliert.",
+    "pleasureRating": "Freude",
+    "masteryRating": "Erfolgserlebnis",
+    "suggested": "Vorgeschlagene Aktivitäten",
     "cardTitle": "Verhaltensaktivierung",
     "cardDescription": "Plane bedeutungsvolle Aktivitäten und verfolge, wie sie deine Stimmung beeinflussen.",
     "suggestedActivitiesList": [
@@ -482,32 +482,32 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "Der Angstkreislauf",
     "description": "Angst nährt sich selbst in einem Kreislauf. Diesen Kreislauf zu verstehen ist der erste Schritt, ihn zu durchbrechen.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "Auslöser",
         "description": "Etwas geschieht. ein Ereignis, ein Gedanke oder eine Erinnerung"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "Ängstlicher Gedanke",
+        "description": "\"Was, wenn etwas Schlimmes passiert?\". katastrophisierende Deutung"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "Körperliche Reaktion",
         "description": "Herzrasen, Schwitzen, enge Brust, flache Atmung"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "Vermeidung",
         "description": "Der Situation entkommen, um vorübergehende Erleichterung zu spüren"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "Verstärkung",
+        "description": "Das Gehirn lernt: \"Vermeidung = Sicherheit\". die Angst wird stärker"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "Den Kreislauf durchbrechen",
+    "tryTool": "Ein Werkzeug ausprobieren",
     "cycleRepeatsNote": "↻ Der Kreislauf wiederholt sich und verstärkt sich mit der Zeit",
     "keyTakeawayLabel": "Wichtige Erkenntnis",
     "keyTakeawayText": "Vermeidung bringt kurzfristige Erleichterung, aber langfristigen Schaden. Den Kreislauf zu durchbrechen bedeutet, sich seinen Ängsten schrittweise zu stellen, statt sie zu vermeiden. das ist die Grundlage der Expositionstherapie.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Grenzen setzen",
+    "description": "Definiere und übe gesunde Grenzen in Beziehungen.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "Arbeit",
+        "boundary": "Keine Arbeits-E-Mails nach 19 Uhr",
+        "response": "Ich melde mich morgen früh als Erstes bei dir."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Familie",
+        "boundary": "Ankündigung für Besuche nötig",
+        "response": "Ich würde dich gerne sehen! Können wir das für nächste Woche planen?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Selbstfürsorge",
+        "boundary": "Geschützte Morgenroutine",
+        "response": "Ich habe bis 9 Uhr einen Termin. Können wir uns danach treffen?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "Welche Grenze setzt du?",
+    "responsePlaceholder": "Was wirst du sagen, wenn diese Grenze auf die Probe gestellt wird?",
+    "boundaryAdded": "Grenze hinzugefügt!",
+    "boundaryAddedDesc": "Du baust gesündere Grenzen auf.",
+    "enforced": "Gut gemacht!",
+    "enforcedDesc": "Grenze durchgesetzt.",
+    "area": "Bereich",
+    "addBoundary": "Grenze hinzufügen",
     "subtitle": "Definiere deine Grenzen und bereite Formulierungen vor, um sie zu kommunizieren.",
     "myBoundaryLabel": "Meine Grenze",
     "responseScriptLabel": "Antwortformulierung",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
+    "title": "Auslöser-Tracker",
+    "description": "Erkenne Muster darin, was starke Emotionen auslöst.",
+    "emotionPlaceholder": "Oder gib deine eigene Emotion ein...",
+    "addTrigger": "Auslöser hinzufügen",
     "situation": "Situation",
     "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "intensity": "Intensität",
+    "copingUsed": "Verwendete Bewältigungsstrategie",
+    "emptyState": "Noch keine Auslöser erfasst",
     "subtitle": "Halte Situationen fest, die schwierige Emotionen auslösen. hilft dabei, Muster über die Zeit zu erkennen",
     "logTriggerBtn": "Auslöser festhalten",
     "situationLabel": "Was ist passiert? (die Situation)",

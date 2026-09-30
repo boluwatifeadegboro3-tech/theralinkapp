@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "Opslaan mislukt"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "Zorgentijd Planner",
+    "description": "Parkeer je zorgen hier en verwerk ze tijdens je geplande zorgentijd.",
+    "worryPlaceholder": "Wat maakt je zorgen?",
+    "processPlaceholder": "Is deze zorg uitvoerbaar? Wat kun je eraan doen?",
+    "worryParked": "Zorg geparkeerd!",
+    "worryParkedDesc": "Je kunt het verwerken tijdens je geplande zorgentijd.",
+    "worryProcessed": "Zorg verwerkt!",
+    "worryProcessedDesc": "Goed gedaan dat je dit hebt doorgewerkt.",
+    "parkedWorries": "Geparkeerde Zorgen",
+    "scheduleTime": "Zorgentijd Plannen",
+    "process": "Verwerken",
+    "park": "Parkeer deze zorg",
+    "addWorry": "Voeg een Zorg toe om Later te Verwerken",
+    "processTitle": "Verwerk Deze Zorg",
+    "whatDecided": "Wat heb je besloten/ingezien?",
+    "markProcessed": "Markeer als Verwerkt",
     "cancel": "Annuleren",
     "parkWorryBtn": "Zorg Parkeren",
     "pendingCount": "In afwachting ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "Gedragsactivatie Logboek",
+    "description": "Plan en volg stemmingsverhogende activiteiten om depressie te bestrijden.",
+    "activityPlaceholder": "Of voeg je eigen activiteit toe...",
+    "activityAdded": "Activiteit toegevoegd!",
+    "activityAddedDesc": "Voltooi het en beoordeel hoe het voelde.",
+    "niceWork": "Goed gedaan!",
+    "activityLogged": "Activiteit vastgelegd.",
+    "pleasureRating": "Plezier",
+    "masteryRating": "Voldoening",
+    "suggested": "Voorgestelde Activiteiten",
     "cardTitle": "Gedragsactivatie",
     "cardDescription": "Plan betekenisvolle activiteiten en houd bij hoe ze je stemming beïnvloeden.",
     "suggestedActivitiesList": [
@@ -482,7 +482,7 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "De Angstkringloop",
     "description": "Angst houdt zichzelf in stand via een kringloop. Deze kringloop begrijpen is de eerste stap om hem te doorbreken.",
     "steps": {
       "trigger": {
@@ -490,24 +490,24 @@
         "description": "Er gebeurt iets. een gebeurtenis, gedachte of herinnering"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "Angstige gedachte",
+        "description": "\"Wat als er iets ergs gebeurt?\". catastrofale interpretatie"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "Lichamelijke reactie",
         "description": "Hartkloppingen, zweten, strakke borst, oppervlakkige ademhaling"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "Vermijding",
         "description": "De situatie ontvluchten om je tijdelijk opgelucht te voelen"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "Versterking",
+        "description": "Het brein leert: \"Vermijding = veiligheid\". de angst wordt sterker"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "Doorbreek de kringloop",
+    "tryTool": "Probeer een tool",
     "cycleRepeatsNote": "↻ De kringloop herhaalt zich en wordt sterker na verloop van tijd",
     "keyTakeawayLabel": "Belangrijkste inzicht",
     "keyTakeawayText": "Vermijding geeft kortetermijnverlichting maar langetermijnschade. De kringloop doorbreken betekent geleidelijk je angsten onder ogen zien in plaats van ze te vermijden. dit is de basis van exposuretherapie.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Grenzenbouwer",
+    "description": "Bepaal en oefen gezonde grenzen in relaties.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "Werk",
+        "boundary": "Geen werkmails na 19.00 uur",
+        "response": "Ik neem morgenvroeg als eerste contact met je op."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Familie",
+        "boundary": "Vooraf aankondigen bij bezoek",
+        "response": "Ik zou je graag zien! Zullen we iets plannen voor volgende week?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Zelfzorg",
+        "boundary": "Beschermde ochtendroutine",
+        "response": "Ik heb een afspraak tot 9 uur. Kunnen we daarna afspreken?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "Welke grens stel je?",
+    "responsePlaceholder": "Wat zeg je als deze grens wordt getest?",
+    "boundaryAdded": "Grens toegevoegd!",
+    "boundaryAddedDesc": "Je bouwt aan gezondere grenzen.",
+    "enforced": "Goed gedaan!",
+    "enforcedDesc": "Grens gehandhaafd.",
+    "area": "Gebied",
+    "addBoundary": "Grens Toevoegen",
     "subtitle": "Bepaal je grenzen en bereid scripts voor om ze te communiceren.",
     "myBoundaryLabel": "Mijn Grens",
     "responseScriptLabel": "Antwoordscript",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "Triggertracker",
+    "description": "Identificeer patronen in wat sterke emoties triggert.",
+    "emotionPlaceholder": "Of typ je eigen emotie...",
+    "addTrigger": "Trigger Toevoegen",
+    "situation": "Situatie",
+    "emotion": "Emotie",
+    "intensity": "Intensiteit",
+    "copingUsed": "Gebruikte Copingstrategie",
+    "emptyState": "Nog geen triggers bijgehouden",
     "subtitle": "Leg situaties vast die moeilijke emoties triggeren. dit helpt je patronen te herkennen na verloop van tijd",
     "logTriggerBtn": "Trigger vastleggen",
     "situationLabel": "Wat gebeurde er? (de situatie)",

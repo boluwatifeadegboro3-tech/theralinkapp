@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "저장에 실패했습니다"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "걱정 시간 스케줄러",
+    "description": "걱정을 여기에 담아두었다가 예정된 걱정 시간에 처리하세요.",
+    "worryPlaceholder": "무엇이 걱정되나요?",
+    "processPlaceholder": "이 걱정은 조치를 취할 수 있는 건가요? 무엇을 할 수 있나요?",
+    "worryParked": "걱정이 보류되었어요!",
+    "worryParkedDesc": "예정된 걱정 시간에 처리할 수 있어요.",
+    "worryProcessed": "걱정을 처리했어요!",
+    "worryProcessedDesc": "잘 헤쳐 나갔어요.",
+    "parkedWorries": "보류된 걱정",
+    "scheduleTime": "걱정 시간 예약하기",
+    "process": "처리하기",
+    "park": "이 걱정 보류하기",
+    "addWorry": "나중에 처리할 걱정 추가하기",
+    "processTitle": "이 걱정 처리하기",
+    "whatDecided": "무엇을 결정했나요/깨달았나요?",
+    "markProcessed": "처리됨으로 표시",
     "cancel": "취소",
     "parkWorryBtn": "걱정 보류하기",
     "pendingCount": "대기 중 ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "행동 활성화 기록",
+    "description": "기분을 북돋는 활동을 계획하고 추적하여 우울감에 맞서보세요.",
+    "activityPlaceholder": "또는 직접 활동 추가하기…",
+    "activityAdded": "활동이 추가되었어요!",
+    "activityAddedDesc": "완료하고 느낌을 평가해 보세요.",
+    "niceWork": "잘했어요!",
+    "activityLogged": "활동이 기록되었어요.",
+    "pleasureRating": "즐거움",
+    "masteryRating": "성취감",
+    "suggested": "추천 활동",
     "cardTitle": "행동 활성화",
     "cardDescription": "의미 있는 활동을 계획하고 이것이 기분에 미치는 영향을 추적해 보세요.",
     "suggestedActivitiesList": [
@@ -482,32 +482,32 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "불안의 순환",
     "description": "불안은 순환을 통해 스스로를 유지합니다. 이 사이클을 이해하는 것이 그것을 끊어내는 첫걸음입니다.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "트리거",
         "description": "무언가가 일어납니다. 사건, 생각, 또는 기억"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "불안한 생각",
+        "description": "\"나쁜 일이 생기면 어떡하지?\". 파국적 해석"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "신체 반응",
         "description": "심장 두근거림, 땀, 가슴 답답함, 얕은 호흡"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "회피",
         "description": "일시적인 안도감을 느끼기 위해 상황을 피하는 것"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "강화",
+        "description": "뇌가 학습함: \"회피 = 안전\". 불안이 더 강해짐"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "순환 끊기",
+    "tryTool": "도구 사용해보기",
     "cycleRepeatsNote": "↻ 이 사이클은 시간이 지날수록 반복되고 강해집니다",
     "keyTakeawayLabel": "핵심 요점",
     "keyTakeawayText": "회피는 단기적으로는 안도감을 주지만 장기적으로는 해가 됩니다. 사이클을 끊는다는 것은 두려움을 피하지 않고 조금씩 마주하는 것을 의미합니다. 이것이 노출 치료의 기본 원리입니다.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "경계 설정 도구",
+    "description": "관계에서 건강한 경계를 정하고 연습해 보세요.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "직장",
+        "boundary": "오후 7시 이후에는 업무 이메일 확인 안 하기",
+        "response": "내일 아침 일찍 답장드릴게요."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "가족",
+        "boundary": "방문 전 미리 연락 주기",
+        "response": "만나고 싶어요! 다음 주로 일정을 잡을 수 있을까요?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "셀프케어",
+        "boundary": "아침 루틴 지키기",
+        "response": "오전 9시까지 일정이 있어요. 그 이후에 만날 수 있을까요?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "어떤 한계를 설정하고 싶나요?",
+    "responsePlaceholder": "이 경계가 시험받을 때 어떻게 말할 건가요?",
+    "boundaryAdded": "경계가 추가되었어요!",
+    "boundaryAddedDesc": "더 건강한 한계를 만들어가고 있어요.",
+    "enforced": "잘했어요!",
+    "enforcedDesc": "경계가 지켜졌어요.",
+    "area": "영역",
+    "addBoundary": "경계 추가",
     "subtitle": "나의 한계를 정하고 이를 전달할 스크립트를 준비해 보세요.",
     "myBoundaryLabel": "나의 경계",
     "responseScriptLabel": "응답 스크립트",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "트리거 트래커",
+    "description": "강한 감정을 일으키는 패턴을 파악해 보세요.",
+    "emotionPlaceholder": "또는 직접 감정을 입력하세요…",
+    "addTrigger": "트리거 추가",
+    "situation": "상황",
+    "emotion": "감정",
+    "intensity": "강도",
+    "copingUsed": "사용한 대처법",
+    "emptyState": "아직 기록된 트리거가 없어요",
     "subtitle": "힘든 감정을 일으키는 상황을 기록해 보세요. 시간이 지나면서 패턴을 파악하는 데 도움이 됩니다",
     "logTriggerBtn": "트리거 기록하기",
     "situationLabel": "무슨 일이 있었나요? (상황)",

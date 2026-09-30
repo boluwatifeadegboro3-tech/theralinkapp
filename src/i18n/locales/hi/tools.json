@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "सहेजने में विफल"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "चिंता समय योजनाकार",
+    "description": "अपनी चिंताओं को यहां पार्क करें और उन्हें अपने निर्धारित चिंता समय के दौरान संसाधित करें।",
+    "worryPlaceholder": "आपको किस बात की चिंता हो रही है?",
+    "processPlaceholder": "क्या यह चिंता कार्रवाई योग्य है? आप इसके बारे में क्या कर सकते हैं?",
+    "worryParked": "चिंता पार्क कर दी गई!",
+    "worryParkedDesc": "आप इसे अपने निर्धारित चिंता समय के दौरान संसाधित कर सकते हैं।",
+    "worryProcessed": "चिंता संसाधित हो गई!",
+    "worryProcessedDesc": "इसे सुलझाने के लिए बहुत बढ़िया काम।",
+    "parkedWorries": "पार्क की गई चिंताएं",
+    "scheduleTime": "चिंता समय निर्धारित करें",
+    "process": "संसाधित करें",
+    "park": "इस चिंता को पार्क करें",
+    "addWorry": "बाद में संसाधित करने के लिए एक चिंता जोड़ें",
+    "processTitle": "इस चिंता को संसाधित करें",
+    "whatDecided": "आपने क्या तय किया/महसूस किया?",
+    "markProcessed": "संसाधित के रूप में चिह्नित करें",
     "cancel": "रद्द करें",
     "parkWorryBtn": "चिंता को पार्क करें",
     "pendingCount": "लंबित ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "व्यावहारिक सक्रियण लॉग",
+    "description": "अवसाद से लड़ने के लिए मूड बढ़ाने वाली गतिविधियों की योजना बनाएं और उन्हें ट्रैक करें।",
+    "activityPlaceholder": "या अपनी खुद की जोड़ें...",
+    "activityAdded": "गतिविधि जोड़ी गई!",
+    "activityAddedDesc": "इसे पूरा करें और बताएं कि यह कैसा महसूस हुआ।",
+    "niceWork": "बढ़िया काम!",
+    "activityLogged": "गतिविधि दर्ज की गई।",
+    "pleasureRating": "आनंद",
+    "masteryRating": "निपुणता",
+    "suggested": "सुझाई गई गतिविधियां",
     "cardTitle": "व्यावहारिक सक्रियण",
     "cardDescription": "सार्थक गतिविधियों की योजना बनाएं और देखें कि वे आपके मूड को कैसे प्रभावित करती हैं।",
     "suggestedActivitiesList": [
@@ -482,32 +482,32 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "चिंता का चक्र",
     "description": "चिंता एक चक्र के ज़रिए खुद को बनाए रखती है। इस चक्र को समझना इसे तोड़ने का पहला कदम है।",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "ट्रिगर",
         "description": "कुछ होता है। एक घटना, विचार, या याद"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "चिंताजनक विचार",
+        "description": "\"अगर कुछ बुरा हो गया तो?\". विनाशकारी व्याख्या"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "शारीरिक प्रतिक्रिया",
         "description": "दिल की धड़कन तेज़ होना, पसीना आना, सीने में जकड़न, सांस उथली होना"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "बचाव",
         "description": "अस्थायी राहत महसूस करने के लिए परिस्थिति से बचना"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "सुदृढ़ीकरण",
+        "description": "मस्तिष्क सीखता है: \"बचाव = सुरक्षा\". चिंता और मजबूत होती जाती है"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "चक्र तोड़ें",
+    "tryTool": "एक टूल आज़माएं",
     "cycleRepeatsNote": "↻ यह चक्र समय के साथ दोहराता और तीव्र होता जाता है",
     "keyTakeawayLabel": "मुख्य बात",
     "keyTakeawayText": "बचाव अल्पकालिक राहत देता है लेकिन दीर्घकालिक नुकसान पहुंचाता है। चक्र को तोड़ने का मतलब है डरों से बचने के बजाय धीरे-धीरे उनका सामना करना। यही एक्सपोज़र थेरेपी का आधार है।",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "बाउंड्री बिल्डर",
+    "description": "रिश्तों में स्वस्थ सीमाएं तय करें और उनका अभ्यास करें।",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "काम",
+        "boundary": "शाम 7 बजे के बाद कोई कार्य ईमेल नहीं",
+        "response": "मैं कल सुबह सबसे पहले आपसे संपर्क करूंगा/करूंगी।"
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "परिवार",
+        "boundary": "मिलने से पहले सूचना चाहिए",
+        "response": "मुझे आपसे मिलकर अच्छा लगेगा! क्या हम अगले हफ्ते के लिए तय कर सकते हैं?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "सेल्फ-केयर",
+        "boundary": "सुरक्षित सुबह की दिनचर्या",
+        "response": "मेरी सुबह 9 बजे तक एक प्रतिबद्धता है। क्या हम उसके बाद मिल सकते हैं?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "आप कौन सी सीमा तय कर रहे हैं?",
+    "responsePlaceholder": "जब यह सीमा परखी जाए तो आप क्या कहेंगे?",
+    "boundaryAdded": "सीमा जोड़ी गई!",
+    "boundaryAddedDesc": "आप स्वस्थ सीमाएं बना रहे हैं।",
+    "enforced": "बढ़िया काम!",
+    "enforcedDesc": "सीमा लागू की गई।",
+    "area": "क्षेत्र",
+    "addBoundary": "सीमा जोड़ें",
     "subtitle": "अपनी सीमाएं तय करें और उन्हें बताने के लिए स्क्रिप्ट तैयार करें।",
     "myBoundaryLabel": "मेरी सीमा",
     "responseScriptLabel": "प्रतिक्रिया स्क्रिप्ट",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "आपके नोट्स आपके अगले सत्र के लिए तैयार हैं।"
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "ट्रिगर ट्रैकर",
+    "description": "तीव्र भावनाओं को ट्रिगर करने वाले पैटर्न को पहचानें।",
+    "emotionPlaceholder": "या अपनी खुद की भावना टाइप करें...",
+    "addTrigger": "ट्रिगर जोड़ें",
+    "situation": "परिस्थिति",
+    "emotion": "भावना",
+    "intensity": "तीव्रता",
+    "copingUsed": "इस्तेमाल की गई मुकाबला रणनीति",
+    "emptyState": "अभी तक कोई ट्रिगर ट्रैक नहीं किया गया",
     "subtitle": "उन परिस्थितियों को दर्ज करें जो कठिन भावनाओं को ट्रिगर करती हैं। इससे समय के साथ पैटर्न पहचानने में मदद मिलती है",
     "logTriggerBtn": "एक ट्रिगर दर्ज करें",
     "situationLabel": "क्या हुआ? (परिस्थिति)",

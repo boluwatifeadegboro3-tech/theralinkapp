@@ -331,22 +331,22 @@
     "toastSaveFailedTitle": "فشل الحفظ"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed",
+    "title": "مخطط وقت القلق",
+    "description": "دوّن قلقك هنا وتعامل معه خلال وقت القلق المحدد.",
+    "worryPlaceholder": "ما الذي يقلقك؟",
+    "processPlaceholder": "هل هذا القلق قابل للتصرف؟ ما الذي يمكنك فعله حياله؟",
+    "worryParked": "تم تأجيل القلق!",
+    "worryParkedDesc": "يمكنك معالجته خلال وقت القلق المحدد.",
+    "worryProcessed": "تمت معالجة القلق!",
+    "worryProcessedDesc": "عمل رائع في التعامل معه.",
+    "parkedWorries": "المخاوف المؤجَّلة",
+    "scheduleTime": "جدولة وقت القلق",
+    "process": "معالجة",
+    "park": "أجِّل هذا القلق",
+    "addWorry": "أضف قلقاً لمعالجته لاحقاً",
+    "processTitle": "معالجة هذا القلق",
+    "whatDecided": "ما الذي قررته/أدركته؟",
+    "markProcessed": "وضع علامة كمُعالَج",
     "cancel": "إلغاء",
     "parkWorryBtn": "تأجيل القلق",
     "pendingCount": "قيد الانتظار ({{count}})",
@@ -366,16 +366,16 @@
     "decisions": "Decisions Made"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities",
+    "title": "سجل التنشيط السلوكي",
+    "description": "خطّط لأنشطة ترفع المزاج وتتبّعها لمواجهة الاكتئاب.",
+    "activityPlaceholder": "أو أضف نشاطك الخاص…",
+    "activityAdded": "تمت إضافة النشاط!",
+    "activityAddedDesc": "أكمله وقيّم شعورك تجاهه.",
+    "niceWork": "عمل رائع!",
+    "activityLogged": "تم تسجيل النشاط.",
+    "pleasureRating": "المتعة",
+    "masteryRating": "الإنجاز",
+    "suggested": "أنشطة مقترحة",
     "cardTitle": "التنشيط السلوكي",
     "cardDescription": "خطّط لأنشطة ذات معنى وتتبّع كيف تؤثر على مزاجك.",
     "suggestedActivitiesList": [
@@ -482,32 +482,32 @@
     }
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
+    "title": "حلقة القلق",
     "description": "يغذي القلق نفسه من خلال حلقة مستمرة. فهم هذه الحلقة هو الخطوة الأولى لكسرها.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
+        "label": "المحفّز",
         "description": "يحدث شيء ما. حدث أو فكرة أو ذكرى"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "فكرة قلقة",
+        "description": "\"ماذا لو حدث شيء سيء؟\". تفسير كارثي"
       },
       "physicalResponse": {
-        "label": "Physical response",
+        "label": "استجابة جسدية",
         "description": "تسارع ضربات القلب، التعرّق، انقباض الصدر، تسارع التنفس السطحي"
       },
       "avoidance": {
-        "label": "Avoidance",
+        "label": "التجنّب",
         "description": "الهروب من الموقف للشعور براحة مؤقتة"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "التعزيز",
+        "description": "يتعلّم الدماغ: \"التجنّب = الأمان\". يزداد القلق قوة"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool",
+    "breakCycle": "كسر الحلقة",
+    "tryTool": "جرّب أداة",
     "cycleRepeatsNote": "↻ تتكرر الحلقة وتشتد مع مرور الوقت",
     "keyTakeawayLabel": "الفكرة الأساسية",
     "keyTakeawayText": "يوفر التجنب راحة قصيرة المدى لكن ضرراً طويل المدى. كسر الحلقة يعني مواجهة المخاوف تدريجياً بدلاً من تجنبها. وهذا هو أساس العلاج بالتعرّض.",
@@ -565,33 +565,33 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "بانِي الحدود",
+    "description": "حدّد حدوداً صحية في العلاقات ومارسها.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "العمل",
+        "boundary": "عدم الرد على رسائل العمل بعد السابعة مساءً",
+        "response": "سأرد عليك أول شيء في الصباح."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "العائلة",
+        "boundary": "يلزم إشعار مسبق للزيارات",
+        "response": "يسعدني رؤيتك! هل يمكننا تحديد موعد الأسبوع المقبل؟"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "العناية بالذات",
+        "boundary": "الحفاظ على روتين الصباح",
+        "response": "لدي التزام حتى الساعة التاسعة صباحاً. هل يمكننا اللقاء بعد ذلك؟"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary",
+    "boundaryPlaceholder": "ما الحد الذي تضعه؟",
+    "responsePlaceholder": "ماذا ستقول عندما يُختبر هذا الحد؟",
+    "boundaryAdded": "تمت إضافة الحد!",
+    "boundaryAddedDesc": "أنت تبني حدوداً أكثر صحة.",
+    "enforced": "عمل رائع!",
+    "enforcedDesc": "تم تطبيق الحد.",
+    "area": "المجال",
+    "addBoundary": "إضافة حد",
     "subtitle": "حدّد حدودك وجهّز عبارات جاهزة للتعبير عنها.",
     "myBoundaryLabel": "حدّي",
     "responseScriptLabel": "نص الرد",
@@ -765,15 +765,15 @@
     "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة."
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet",
+    "title": "متتبّع المحفزات",
+    "description": "حدّد الأنماط فيما يثير المشاعر القوية.",
+    "emotionPlaceholder": "أو اكتب مشاعرك الخاصة…",
+    "addTrigger": "إضافة محفز",
+    "situation": "الموقف",
+    "emotion": "المشاعر",
+    "intensity": "الشدة",
+    "copingUsed": "أسلوب التأقلم المستخدم",
+    "emptyState": "لم يتم تسجيل أي محفزات بعد",
     "subtitle": "سجِّل المواقف التي تثير مشاعر صعبة. يساعد ذلك على تحديد الأنماط بمرور الوقت",
     "logTriggerBtn": "تسجيل محفز",
     "situationLabel": "ماذا حدث؟ (الموقف)",
