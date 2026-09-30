@@ -282,8 +282,198 @@
       "contactLabel": "Data Protection contact:"
     }
   },
-  "incidentResponse": {},
-  "safeguardingPolicy": {},
+  "incidentResponse": {
+    "pageTitle": "Incident Response Policy",
+    "pageDescription": "How Theralink detects, responds to, and notifies users about security or data incidents, in line with UK GDPR 72-hour notification duty.",
+    "backToTrust": "Back to Trust & Security",
+    "title": "Incident Response Policy",
+    "lastReviewed": "Last reviewed: {{date}}",
+    "section1": {
+      "title": "1. Purpose",
+      "body": "This policy describes how Theralink detects, contains, investigates, and notifies stakeholders about security or personal-data incidents. It exists so therapists and clients know exactly what to expect if something goes wrong."
+    },
+    "section2": {
+      "title": "2. What counts as an incident",
+      "bullet1": "Unauthorised access, disclosure, alteration, or loss of personal data.",
+      "bullet2": "Compromise of authentication systems or therapist accounts.",
+      "bullet3": "Service-affecting outages of more than 30 minutes.",
+      "bullet4": "Discovery of a software vulnerability that could lead to any of the above."
+    },
+    "section3": {
+      "title": "3. Detection",
+      "intro": "Incidents are detected through:",
+      "bullet1": "Automated platform monitoring and error tracking.",
+      "bullet2": "Periodic security scans and database linting.",
+      "bullet3": "Audit-log review for sensitive operations (therapist data access, account deletion, role changes).",
+      "bullet4": "Reports from users or external researchers via <1>info@theralinkapp.me</1> or <2>our responsible disclosure page</2>."
+    },
+    "section4": {
+      "title": "4. Response timeline",
+      "bullet1": "<1>Within 1 hour of detection:</1> Triage the report, classify severity, and begin containment.",
+      "bullet2": "<1>Within 24 hours:</1> Identify scope, affected users, and root cause.",
+      "bullet3": "<1>Within 72 hours of becoming aware of a qualifying personal data breach:</1> Notify the UK Information Commissioner's Office (ICO) where required under UK GDPR Article 33.",
+      "bullet4": "<1>Without undue delay:</1> Notify affected users directly (email and in-app) where the incident is likely to result in a high risk to their rights and freedoms (Article 34)."
+    },
+    "section5": {
+      "title": "5. Containment & recovery",
+      "bullet1": "Revoke compromised credentials and rotate any affected keys or tokens.",
+      "bullet2": "Patch the underlying vulnerability and verify with a re-test.",
+      "bullet3": "Restore service from clean backups if data integrity is in question. Daily backups are retained with point-in-time recovery on managed infrastructure.",
+      "bullet4": "Preserve evidence for post-incident review."
+    },
+    "section6": {
+      "title": "6. Communication",
+      "body": "User-facing communications will state, in plain language: what happened, what data was involved, what we have done, what we are asking the user to do, and how to contact us with questions. We will not minimise. We will not delay disclosure to manage reputation."
+    },
+    "section7": {
+      "title": "7. Post-incident review",
+      "body": "Within 14 days of resolution we conduct a blameless review and update controls, code, monitoring, or this policy to prevent recurrence. A redacted summary is added to our internal incident register."
+    },
+    "section8": {
+      "title": "8. Contact",
+      "body": "Security or privacy concerns: <1>info@theralinkapp.me</1>. Responsible disclosure details at <2>our responsible disclosure page</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Download PDF",
+    "title": "Safeguarding Policy",
+    "effectiveDate": "Effective Date: {{date}}",
+    "section1": {
+      "title": "1. Purpose",
+      "body": "This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. <1>not a crisis service</1>. but we take our duty of care seriously."
+    },
+    "crisisResources": {
+      "title": "Crisis resources for your country",
+      "body": "Pick your country to see the crisis lines that apply to you. Theralink never collects your precise location; the selection is manual and you can change it at any time."
+    },
+    "section2": {
+      "title": "2. Scope",
+      "body": "This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform."
+    },
+    "section3": {
+      "title": "3. Automated Crisis Detection",
+      "intro": "Theralink implements automated monitoring to detect indicators of crisis:",
+      "bullet1": "Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries",
+      "bullet2": "Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)",
+      "bullet3": "Explicit crisis-related feeling tags selected during check ins",
+      "whenDetected": "When detected, the platform immediately:",
+      "detectedBullet1": "Surfaces crisis resources for the country the user selects (Theralink never collects precise location). Verified national lines are shown where we have them, and a link to an international helpline directory everywhere else",
+      "detectedBullet2": "Raises a risk flag visible to the user's connected therapist, if they have one. This is a best-effort prompt for the therapist to review, not real-time monitoring, and may be seen hours or days later",
+      "detectedBullet3": "Offers access to the Emergency Calm grounding tools"
+    },
+    "section4": {
+      "title": "4. Therapist Responsibilities",
+      "intro": "Therapists using Theralink retain <1>full clinical responsibility</1> for their clients:",
+      "bullet1": "Review risk flags promptly when notified",
+      "bullet2": "Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise",
+      "bullet3": "Escalate concerns through their own clinical governance framework",
+      "bullet4": "Document safeguarding actions within their own professional records"
+    },
+    "section5": {
+      "title": "5. Moderator Responsibilities",
+      "intro": "Peer Circle moderators must:",
+      "bullet1": "Complete safeguarding awareness training before moderating",
+      "bullet2": "Intervene if a participant discloses risk of harm during a session",
+      "bullet3": "Redirect participants to crisis resources and report incidents via the moderation log",
+      "bullet4": "Never attempt to provide therapy or clinical advice within circles"
+    },
+    "section6": {
+      "title": "6. Platform Limitations",
+      "intro": "Theralink is <1>not a crisis service</1>. The platform:",
+      "bullet1": "Does not monitor user content in real time. Risk flags are reviewed by therapists when they next work, not immediately",
+      "bullet2": "Does not replace professional clinical judgment",
+      "bullet3": "Cannot make emergency service referrals on behalf of users",
+      "bullet4": "Relies on automated detection which may not capture all situations"
+    },
+    "section7": {
+      "title": "7. Data and Confidentiality",
+      "intro": "Safeguarding concerns are handled with strict confidentiality. Information is shared only:",
+      "bullet1": "With the user's connected therapist",
+      "bullet2": "With emergency services if there is an immediate threat to life (as required by law)",
+      "bullet3": "As required by legal or regulatory obligations"
+    },
+    "section8": {
+      "title": "8. Children and Young People",
+      "body": "Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user's country."
+    },
+    "section9": {
+      "title": "9. United Kingdom",
+      "body": "This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.",
+      "bullet1": "Emergency services: 999. NHS non-emergency medical help: 111.",
+      "bullet2": "Samaritans: call 116 123, free, 24 hours a day, every day.",
+      "bullet3": "Shout: text SHOUT to 85258 for free, 24-hour text support.",
+      "bullet4": "UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.",
+      "bullet5": "UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.",
+      "bullet6": "Data protection concerns in the UK can be raised with the Information Commissioner's Office (ICO).",
+      "outsideUk": "If you are outside the UK, use the country selector above to see the crisis lines that apply where you are."
+    },
+    "section10": {
+      "title": "10. Review",
+      "body": "This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies."
+    },
+    "section11": {
+      "title": "11. Contact",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Location: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Safeguarding Policy",
+      "effectiveDateLine": "Effective Date: {{date}}",
+      "section1Title": "1. Purpose",
+      "section1Body": "This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. not a crisis service. but we take our duty of care seriously.",
+      "section2Title": "2. Scope",
+      "section2Body": "This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.",
+      "section3Title": "3. Automated Crisis Detection",
+      "section3Intro": "Theralink implements automated monitoring to detect indicators of crisis:",
+      "section3Bullet1": "• Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries",
+      "section3Bullet2": "• Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)",
+      "section3Bullet3": "• Explicit crisis-related feeling tags selected during check ins",
+      "section3WhenDetected": "When detected, the platform immediately:",
+      "section3DetectedBullet1": "• Surfaces crisis resources for the country the user selects, or an international helpline directory",
+      "section3DetectedBullet2": "• Raises a risk flag visible to the connected therapist (best effort, not real-time monitoring)",
+      "section3DetectedBullet3": "• Offers access to the Emergency Calm grounding tools",
+      "section4Title": "4. Therapist Responsibilities",
+      "section4Intro": "Therapists using Theralink retain full clinical responsibility for their clients. Specifically:",
+      "section4Bullet1": "• Review risk flags promptly when notified",
+      "section4Bullet2": "• Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise",
+      "section4Bullet3": "• Escalate concerns through their own clinical governance framework",
+      "section4Bullet4": "• Document safeguarding actions within their own professional records",
+      "section5Title": "5. Moderator Responsibilities",
+      "section5Intro": "Peer Circle moderators must:",
+      "section5Bullet1": "• Complete safeguarding awareness training before moderating",
+      "section5Bullet2": "• Intervene if a participant discloses risk of harm during a session",
+      "section5Bullet3": "• Redirect participants to crisis resources and report incidents via the moderation log",
+      "section5Bullet4": "• Never attempt to provide therapy or clinical advice within circles",
+      "section6Title": "6. Platform Limitations",
+      "section6Intro": "Theralink is not a crisis service. The platform:",
+      "section6Bullet1": "• Cannot guarantee in real time monitoring of all user content",
+      "section6Bullet2": "• Does not replace professional clinical judgment",
+      "section6Bullet3": "• Cannot make emergency service referrals on behalf of users",
+      "section6Bullet4": "• Relies on automated detection which may not capture all situations",
+      "section7Title": "7. Data and Confidentiality",
+      "section7Intro": "Safeguarding concerns are handled with strict confidentiality. Information is shared only:",
+      "section7Bullet1": "• With the user's connected therapist",
+      "section7Bullet2": "• With emergency services if there is an immediate threat to life (as required by law)",
+      "section7Bullet3": "• As required by legal or regulatory obligations",
+      "section8Title": "8. Children and Young People",
+      "section8Body": "Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user's country.",
+      "section9Title": "9. United Kingdom",
+      "section9Intro": "This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.",
+      "section9Bullet1": "• Emergency services: 999. NHS non-emergency medical help: 111.",
+      "section9Bullet2": "• Samaritans: call 116 123, free, 24 hours a day, every day.",
+      "section9Bullet3": "• Shout: text SHOUT to 85258 for free, 24-hour text support.",
+      "section9Bullet4": "• UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.",
+      "section9Bullet5": "• UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.",
+      "section9Bullet6": "• Data protection concerns in the UK can be raised with the Information Commissioner's Office (ICO).",
+      "section10Title": "10. Review",
+      "section10Body": "This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies.",
+      "section11Title": "11. Contact",
+      "section11Line1": "Safeguarding concerns: info@theralinkapp.me",
+      "section11Line2": "Location: United Kingdom",
+      "footerLine": "Theralink. Safeguarding Policy. Page {{page}} of {{total}}"
+    }
+  },
   "responsibleDisclosure": {},
   "acceptableUsePolicy": {},
   "dataProcessingAgreement": {},
