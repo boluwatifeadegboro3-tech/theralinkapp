@@ -628,7 +628,123 @@
       "footerLine": "Theralink. Acceptable Use Policy. Page {{page}} of {{total}}"
     }
   },
-  "dataProcessingAgreement": {},
+  "dataProcessingAgreement": {
+    "downloadPdf": "Download PDF",
+    "title": "Data Processing Agreement",
+    "effectiveDate": "Effective Date: {{date}}",
+    "section1": {
+      "title": "1. Parties",
+      "intro": "This Data Processing Agreement (\"DPA\") is entered into between:",
+      "bullet1": "<1>The Therapist</1> (\"Data Controller\"). the registered professional using Theralink to manage client relationships.",
+      "bullet2": "<1>Theralink</1> (\"Data Processor\"). the platform operated from the United Kingdom that processes personal data on the Controller's behalf."
+    },
+    "section2": {
+      "title": "2. Definitions",
+      "body": "\"Personal Data\", \"Processing\", \"Data Subject\", \"Sub-processor\", and \"Supervisory Authority\" have the meanings given in <1>UK GDPR</1> and the <3>Data Protection Act 2018</3>."
+    },
+    "section3": {
+      "title": "3. Scope and Purpose",
+      "body1": "Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.",
+      "body2": "<1>Data subjects:</1> Clients of the therapist registered on the Theralink platform.",
+      "body3": "<1>Categories of data:</1> Name, email, mood check in data, journal entries, session notes, assessment scores, and therapist-client communications."
+    },
+    "section4": {
+      "title": "4. Obligations of the Processor",
+      "intro": "Theralink shall:",
+      "bullet1": "Process personal data only on documented instructions from the Controller.",
+      "bullet2": "Ensure persons authorised to process personal data are bound by confidentiality obligations.",
+      "bullet3Intro": "Implement appropriate technical and organisational measures per Article 32 UK GDPR:",
+      "bullet3Sub1": "AES-256 encryption at rest and TLS 1.3 in transit",
+      "bullet3Sub2": "Row-Level Security ensuring data isolation between therapists and clients",
+      "bullet3Sub3": "Regular security assessments and access auditing",
+      "bullet4": "Not engage another processor without prior written authorisation.",
+      "bullet5": "Assist the Controller in responding to data subject requests (access, rectification, erasure, portability).",
+      "bullet6": "Delete or return all personal data upon termination, unless storage is required by law.",
+      "bullet7": "Make available all information necessary to demonstrate compliance and allow for audits."
+    },
+    "section5": {
+      "title": "5. Sub-processors",
+      "intro": "Theralink uses the following categories of sub-processors:",
+      "bullet1": "Cloud hosting infrastructure (data storage and compute)",
+      "bullet2": "Authentication services (identity verification)",
+      "bullet3": "AI model providers (session preparation. no data retained by provider)",
+      "notice": "The Controller will be notified of any changes to sub-processors with <1>30 days' notice</1>."
+    },
+    "section6": {
+      "title": "6. Data Breach Notification",
+      "intro": "Theralink shall notify the Controller <1>without undue delay</1> (and within 72 hours) after becoming aware of a personal data breach, providing:",
+      "bullet1": "Nature of the breach including categories and approximate number of data subjects affected",
+      "bullet2": "Contact details of the data protection point of contact",
+      "bullet3": "Likely consequences of the breach",
+      "bullet4": "Measures taken or proposed to address the breach"
+    },
+    "section7": {
+      "title": "7. International Transfers",
+      "body": "Where personal data is transferred outside the UK, Theralink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate."
+    },
+    "section8": {
+      "title": "8. Data Retention",
+      "body": "Personal data is retained for the duration of the therapist's active account. Upon account closure or client disconnection, data is deleted within <1>90 days</1> unless legal retention obligations apply."
+    },
+    "section9": {
+      "title": "9. Governing Law",
+      "body": "This DPA is governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Location: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Data Processing Agreement. CONFIDENTIAL",
+      "effectiveDateLine": "Effective Date: {{date}}",
+      "section1Title": "1. Parties",
+      "section1Intro": "This Data Processing Agreement (\"DPA\") is entered into between:",
+      "section1Bullet1": "• The Therapist (\"Data Controller\"). the registered professional using Theralink to manage client relationships.",
+      "section1Bullet2": "• Theralink (\"Data Processor\"). the platform operated from the United Kingdom that processes personal data on the Controller's behalf.",
+      "section2Title": "2. Definitions",
+      "section2Body": "\"Personal Data\", \"Processing\", \"Data Subject\", \"Sub-processor\", and \"Supervisory Authority\" have the meanings given in UK GDPR and the Data Protection Act 2018.",
+      "section3Title": "3. Scope and Purpose",
+      "section3Body1": "Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.",
+      "section3Body2": "Data subjects include: clients of the therapist who are registered on the Theralink platform.",
+      "section3Body3": "Categories of data processed: name, email, mood check in data, journal entries, session notes, assessment scores, and therapist-client communications.",
+      "section4Title": "4. Obligations of the Processor",
+      "section4Intro": "Theralink shall:",
+      "section4A": "a) Process personal data only on documented instructions from the Controller, including transfers to third countries.",
+      "section4B": "b) Ensure persons authorised to process personal data are bound by confidentiality obligations.",
+      "section4C": "c) Implement appropriate technical and organisational measures per Article 32 UK GDPR, including:",
+      "section4CBullet1": "   • AES-256 encryption at rest and TLS 1.3 in transit",
+      "section4CBullet2": "   • Row-Level Security ensuring data isolation between therapists and clients",
+      "section4CBullet3": "   • Regular security assessments and access auditing",
+      "section4D": "d) Not engage another processor without prior written authorisation of the Controller.",
+      "section4E": "e) Assist the Controller in responding to data subject requests (access, rectification, erasure, portability).",
+      "section4F": "f) Delete or return all personal data upon termination, unless storage is required by law.",
+      "section4G": "g) Make available all information necessary to demonstrate compliance and allow for audits.",
+      "section5Title": "5. Sub-processors",
+      "section5Intro": "Theralink uses the following categories of sub-processors:",
+      "section5Bullet1": "• Cloud hosting infrastructure (data storage and compute)",
+      "section5Bullet2": "• Authentication services (identity verification)",
+      "section5Bullet3": "• AI model providers (session preparation. no data retained by provider)",
+      "section5Notice": "The Controller will be notified of any changes to sub-processors with 30 days' notice.",
+      "section6Title": "6. Data Breach Notification",
+      "section6Intro": "Theralink shall notify the Controller without undue delay (and in any event within 72 hours) after becoming aware of a personal data breach, providing:",
+      "section6Bullet1": "• Nature of the breach including categories and approximate number of data subjects affected",
+      "section6Bullet2": "• Name and contact details of the data protection point of contact",
+      "section6Bullet3": "• Likely consequences of the breach",
+      "section6Bullet4": "• Measures taken or proposed to address the breach",
+      "section7Title": "7. International Transfers",
+      "section7Body": "Where personal data is transferred outside the UK, Theralink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate.",
+      "section8Title": "8. Data Retention",
+      "section8Body": "Personal data is retained for the duration of the therapist's active account. Upon account closure or client disconnection, data is deleted within 90 days unless legal retention obligations apply.",
+      "section9Title": "9. Governing Law",
+      "section9Body": "This DPA is governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.",
+      "section10Title": "10. Contact",
+      "section10Line1": "Data Protection queries: info@theralinkapp.me",
+      "section10Line2": "Location: United Kingdom",
+      "footerLine": "Theralink. Data Processing Agreement. Page {{page}} of {{total}}"
+    }
+  },
   "therapistAgreement": {},
   "securityFAQ": {},
   "aiTransparency": {},
