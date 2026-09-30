@@ -506,8 +506,13 @@ export default function Profile() {
                   </div>
                 </CollapsibleSection>
 
-                {/* Security. always visible */}
-                <SecuritySettings />
+                {/* Security. folded like the rest */}
+                <CollapsibleSection
+                  title={t('settings:security.title', 'Security')}
+                  icon={<Shield className="h-5 w-5 text-primary" />}
+                >
+                  <SecuritySettings />
+                </CollapsibleSection>
               </>
             )}
           </div>
