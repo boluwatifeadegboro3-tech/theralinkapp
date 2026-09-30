@@ -166,6 +166,14 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
 
           {feedback && (
             <div className="mt-5 pt-4" style={{ borderTop: `1px solid ${CREAM_DEEP}` }}>
+              {sameWorse && (
+                <p className="text-[13px] mb-3 leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+                  {t(
+                    'checkInFlow.result.sameWorseAck',
+                    "Thank you for saying so. It is okay that this one did not shift things. Different days need different things, so let's try something else.",
+                  )}
+                </p>
+              )}
               <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}>
                 {t('checkInFlow.result.whatNext', 'What would you like to do next?')}
               </p>

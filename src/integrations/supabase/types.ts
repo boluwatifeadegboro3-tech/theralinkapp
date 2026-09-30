@@ -2400,6 +2400,7 @@ export type Database = {
       notification_preferences: {
         Row: {
           created_at: string
+          email_all_notifications: boolean
           email_client_messages: boolean
           email_client_requests: boolean
           push_messages: boolean
@@ -2413,6 +2414,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          email_all_notifications?: boolean
           email_client_messages?: boolean
           email_client_requests?: boolean
           push_messages?: boolean
@@ -2426,6 +2428,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          email_all_notifications?: boolean
           email_client_messages?: boolean
           email_client_requests?: boolean
           push_messages?: boolean
@@ -2445,6 +2448,7 @@ export type Database = {
           created_at: string
           data: Json | null
           dismissed_at: string | null
+          emailed_at: string | null
           id: string
           kind: string
           read_at: string | null
@@ -2457,6 +2461,7 @@ export type Database = {
           created_at?: string
           data?: Json | null
           dismissed_at?: string | null
+          emailed_at?: string | null
           id?: string
           kind: string
           read_at?: string | null
@@ -2469,6 +2474,7 @@ export type Database = {
           created_at?: string
           data?: Json | null
           dismissed_at?: string | null
+          emailed_at?: string | null
           id?: string
           kind?: string
           read_at?: string | null
@@ -7475,6 +7481,10 @@ export type Database = {
       }
       therapist_credentials_approved: {
         Args: { _user_id: string }
+        Returns: boolean
+      }
+      therapist_has_client_capacity: {
+        Args: { p_therapist_id: string }
         Returns: boolean
       }
       therapist_set_active_clients: {

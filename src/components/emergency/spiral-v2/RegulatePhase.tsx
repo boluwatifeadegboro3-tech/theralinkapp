@@ -88,17 +88,29 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
   return (
     <div className="flex flex-col items-center justify-center px-6 pb-8 flex-1 min-h-full">
       {/* Breathing circle */}
+      {/* Starts small and grows on the very first frame so the circle is
+          visibly moving the instant this screen opens. During the hold it
+          keeps a slow, gentle pulse instead of freezing. */}
       <motion.div
-        animate={{ scale: getScale() }}
-        transition={{ duration: getDuration(), ease: 'easeInOut' }}
+        initial={{ scale: 0.8 }}
+        animate={breathState === 'hold' ? { scale: [1.4, 1.46, 1.4] } : { scale: getScale() }}
+        transition={
+          breathState === 'hold'
+            ? { duration: HOLD_DURATION, ease: 'easeInOut' }
+            : { duration: getDuration(), ease: 'easeInOut' }
+        }
         className="w-32 h-32 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center mb-12"
       >
         <motion.div
-          animate={{ scale: getScale() * 0.7 }}
+          initial={{ scale: 0.56 }}
+          animate={breathState === 'hold' ? { scale: [0.98, 1.05, 0.98] } : { scale: getScale() * 0.7 }}
           transition={{ duration: getDuration(), ease: 'easeInOut' }}
           className="w-16 h-16 rounded-full bg-primary/30"
         />
       </motion.div>
+      <p className="text-sm text-muted-foreground tabular-nums -mt-8 mb-6">
+        {getDuration() - (breathState === 'inhale' ? elapsed % CYCLE_DURATION : breathState === 'hold' ? (elapsed % CYCLE_DURATION) - INHALE_DURATION : (elapsed % CYCLE_DURATION) - INHALE_DURATION - HOLD_DURATION)}
+      </p>
 
       {/* Instruction */}
       <motion.p

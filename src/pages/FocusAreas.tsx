@@ -34,6 +34,12 @@ export default function FocusAreas() {
   const [customDraft, setCustomDraft] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveVisible, setSaveVisible] = useState(false);
+  useEffect(() => {
+    if (saving) { setSaveVisible(true); return; }
+    const id = window.setTimeout(() => setSaveVisible(false), 600);
+    return () => window.clearTimeout(id);
+  }, [saving]);
   const saveTimer = useRef<number | null>(null);
 
   // Load current
@@ -147,13 +153,19 @@ export default function FocusAreas() {
     scheduleSave(new Set(), []);
   };
 
-  const totalCount = selected.size + customEntries.length;
+  const draftValue = customDraft.trim().slice(0, 80);
+  const draftCounts = !!draftValue && !customEntries.includes(draftValue);
+  const totalCount = selected.size + customEntries.length + (draftCounts ? 1 : 0);
 
   const handleDone = async () => {
-    // Flush any pending debounce
-    if (saveTimer.current) {
-      window.clearTimeout(saveTimer.current);
-      await persist(selected, customEntries);
+    // Something typed but not yet added still counts as a focus area.
+    const customs = draftCounts ? [...customEntries, draftValue] : customEntries;
+    if (draftCounts) { setCustomEntries(customs); setCustomDraft(''); }
+    if (saveTimer.current || draftCounts) {
+      if (saveTimer.current) window.clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+      pendingRef.current = null;
+      await persist(selected, customs);
     }
     toast({ title: t('focusAreasPage.saveSuccessTitle'), description: t('focusAreasPage.saveSuccessDesc') });
     const returnTo = searchParams.get('returnTo');
@@ -239,6 +251,7 @@ export default function FocusAreas() {
                   value={customDraft}
                   onChange={(e) => setCustomDraft(e.target.value.slice(0, 80))}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
+                  onBlur={() => { if (customDraft.trim()) addCustom(); }}
                   placeholder={t('focusAreasPage.customPlaceholder')}
                   maxLength={80}
                   className="flex-1"
@@ -277,12 +290,11 @@ export default function FocusAreas() {
         <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-primary font-medium">
-                {t('focusAreasPage.selectedCount', { count: totalCount })} ·{' '}
-                <span className="text-muted-foreground font-normal">
-                  {saving ? t('focusAreasPage.saving') : t('focusAreasPage.savedAutomatically')}
+              <span className="text-xs text-primary font-medium inline-flex items-center gap-1">
+                {t('focusAreasPage.selectedCount', { count: totalCount })} ·
+                <span className="text-muted-foreground font-normal inline-block min-w-[9.5rem] transition-opacity duration-300">
+                  {saveVisible ? t('focusAreasPage.saving') : t('focusAreasPage.savedAutomatically')}
                 </span>
-                {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
               </span>
               <button
                 type="button"

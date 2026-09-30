@@ -1,0 +1,70 @@
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+// Emails every in-app notification to its recipient, once.
+// Kinds that already have their own dedicated email are skipped here so
+// nobody gets the same news twice.
+const DEDICATED = new Set([
+  'client_connection_request',
+  'session_request',
+  'connection_accepted',
+  'connection_declined',
+  'client_message',
+  'therapist_message',
+  'therapist_invitation',
+])
+
+const SITE = 'https://theralinkapp.me'
+
+Deno.serve(async (req) => {
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  const cronSecret = Deno.env.get('CRON_SECRET')
+  const auth = req.headers.get('Authorization') || ''
+  // verify_jwt=true guarantees the signature; here we require the service role.
+  let role: unknown = null
+  try {
+    const p = auth.replace(/^Bearer\s+/i, '').split('.')[1] || ''
+    role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
+  } catch { /* invalid */ }
+  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret)
+  if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
+
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
+  const { data: rows, error } = await supabase
+    .from('notifications')
+    .select('id, user_id, kind, title, body, route')
+    .is('emailed_at', null)
+    .order('created_at', { ascending: true })
+    .limit(100)
+  if (error) {
+    console.error('query failed', error)
+    return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 })
+  }
+
+  let sent = 0, skipped = 0
+  const mark = (id: string) => supabase.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', id)
+
+  for (const n of rows ?? []) {
+    if (DEDICATED.has(n.kind)) { await mark(n.id); skipped++; continue }
+
+    const [{ data: prof }, { data: prefs }] = await Promise.all([
+      supabase.from('profiles').select('email').eq('id', n.user_id).maybeSingle(),
+      supabase.from('notification_preferences').select('email_all_notifications').eq('user_id', n.user_id).maybeSingle(),
+    ])
+    if (!prof?.email || prefs?.email_all_notifications === false) { await mark(n.id); skipped++; continue }
+
+    const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
+    const { error: sendErr } = await supabase.functions.invoke('send-transactional-email', {
+      body: {
+        templateName: 'app-notification',
+        recipientEmail: prof.email,
+        idempotencyKey: `app-notification-${n.id}`,
+        templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
+      },
+    })
+    if (sendErr) { console.error('send failed', n.id, sendErr.message); continue }
+    await mark(n.id)
+    sent++
+  }
+
+  return new Response(JSON.stringify({ sent, skipped, scanned: rows?.length ?? 0 }), { headers: { 'Content-Type': 'application/json' } })
+})

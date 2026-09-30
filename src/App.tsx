@@ -10,6 +10,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
+import { RequireTherapist } from "@/components/auth/RequireTherapist";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
@@ -275,11 +276,11 @@ const router = createBrowserRouter(
         { path: "/chat", element: <SupportChat /> },
         { path: "/skill-library", element: <Navigate to="/toolkit?view=practise" replace /> },
         { path: "/toolkit", element: <Toolkit /> },
-        { path: "/therapist", element: <Therapist /> },
-        { path: "/therapist/welcome", element: <TherapistWelcome /> },
-        { path: "/therapist/demo-client", element: <TherapistDemoClient /> },
-        { path: "/therapist/demo-client-experience", element: <TherapistDemoClientExperience /> },
-        { path: "/therapist/client/:clientId", element: <TherapistClient /> },
+        { path: "/therapist", element: <RequireTherapist><Therapist /></RequireTherapist> },
+        { path: "/therapist/welcome", element: <RequireTherapist><TherapistWelcome /></RequireTherapist> },
+        { path: "/therapist/demo-client", element: <RequireTherapist><TherapistDemoClient /></RequireTherapist> },
+        { path: "/therapist/demo-client-experience", element: <RequireTherapist><TherapistDemoClientExperience /></RequireTherapist> },
+        { path: "/therapist/client/:clientId", element: <RequireTherapist><TherapistClient /></RequireTherapist> },
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },

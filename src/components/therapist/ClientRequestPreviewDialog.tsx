@@ -19,6 +19,8 @@ interface Preview {
   session_format: string | null;
   typical_availability: string | null;
   support_preference: string | null;
+  age_range?: string | null;
+  country?: string | null;
 }
 
 interface Props {
@@ -88,6 +90,9 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
             <p className="text-xs text-muted-foreground">
               {t('clientRequestPreviewDialog.onlySharedNote')}
             </p>
+            <Field label={t('clientRequestPreviewDialog.nameLabel', 'Name')} value={data.display_name} />
+            <Field label={t('clientRequestPreviewDialog.ageLabel', 'Age')} value={data.age_range} />
+            <Field label={t('clientRequestPreviewDialog.countryLabel', 'Country')} value={data.country} />
             <Field label={t('clientRequestPreviewDialog.pronounsLabel')} value={data.pronouns} />
             {goals.length > 0 && (
               <div className="space-y-1">

@@ -22,5 +22,6 @@ import layout from '../locales/ko/layout.json';
 import communication from '../locales/ko/communication.json';
 import findSupport from '../locales/ko/findSupport.json';
 import lifeExperiences from '../locales/ko/lifeExperiences.json';
+import legal from '../locales/ko/legal.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

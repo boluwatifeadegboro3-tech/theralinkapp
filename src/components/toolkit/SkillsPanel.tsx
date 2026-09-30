@@ -73,10 +73,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
 
   return (
     <div>
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <p className="max-w-lg text-sm leading-6 text-muted-foreground">
-          {t('skillsPanel.description')}
-        </p>
+      <div className="mb-4 flex justify-end empty:hidden">
         <SkillStreakBadge streak={streak} />
       </div>
 
@@ -120,7 +117,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           )}
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {filtered.map((skill) => (
             <SkillCard
               key={skill.id}

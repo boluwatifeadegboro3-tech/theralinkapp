@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Shield, Download } from 'lucide-react';
 import { BackToHomeLink } from '@/components/layout/BackToHomeLink';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,7 +10,7 @@ import { PAGE_META } from '@/config/pageMeta';
 
 const EFFECTIVE_DATE = 'April 12, 2026';
 
-async function generatePDF() {
+async function generatePDF(t: TFunction) {
   const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
@@ -35,90 +37,91 @@ async function generatePDF() {
 
   doc.setFillColor(100, 80, 200); doc.rect(0, 0, pageW, 28, 'F');
   doc.setFontSize(18); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
-  doc.text('Theralink', margin, 12);
+  doc.text(t('acceptableUsePolicy.pdf.brandName'), margin, 12);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-  doc.text('Acceptable Use Policy', margin, 20);
+  doc.text(t('acceptableUsePolicy.pdf.docSubtitle'), margin, 20);
   doc.setTextColor(0, 0, 0); y = 36;
-  write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
+  write(t('acceptableUsePolicy.pdf.effectiveDateLine', { date: EFFECTIVE_DATE }), 9); y += 6;
 
-  heading('1. Purpose');
-  write('This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone.', 9);
+  heading(t('acceptableUsePolicy.pdf.section1Title'));
+  write(t('acceptableUsePolicy.pdf.section1Body'), 9);
   y += 4;
 
-  heading('2. Scope');
-  write('This policy applies to all users including individuals, therapists, moderators, and organisation administrators.', 9);
+  heading(t('acceptableUsePolicy.pdf.section2Title'));
+  write(t('acceptableUsePolicy.pdf.section2Body'), 9);
   y += 4;
 
-  heading('3. Acceptable Use');
-  write('You may use Theralink to:', 9);
-  write('• Complete check ins, reflections, and journal entries for personal emotional regulation', 9);
-  write('• Participate in Peer Support Circles in a respectful manner', 9);
-  write('• Use guided tracks and skill library resources for self-development', 9);
-  write('• Communicate with your therapist through the platform', 9);
-  write('• Manage your therapy practice (therapists)', 9);
+  heading(t('acceptableUsePolicy.pdf.section3Title'));
+  write(t('acceptableUsePolicy.pdf.section3Intro'), 9);
+  write(t('acceptableUsePolicy.pdf.section3Bullet1'), 9);
+  write(t('acceptableUsePolicy.pdf.section3Bullet2'), 9);
+  write(t('acceptableUsePolicy.pdf.section3Bullet3'), 9);
+  write(t('acceptableUsePolicy.pdf.section3Bullet4'), 9);
+  write(t('acceptableUsePolicy.pdf.section3Bullet5'), 9);
   y += 4;
 
-  heading('4. Prohibited Conduct');
-  write('You must not:', 9);
-  write('• Use the platform to harass, bully, threaten, or intimidate other users', 9);
-  write('• Share another user\'s personal information without consent', 9);
-  write('• Post content promoting self-harm, violence, or illegal activities', 9);
-  write('• Misrepresent your identity or professional credentials', 9);
-  write('• Use the platform for commercial solicitation unrelated to therapeutic services', 9);
-  write('• Attempt to access other users\' data or circumvent security measures', 9);
-  write('• Use automated scripts, bots, or scrapers on the platform', 9);
-  write('• Upload malicious files or code', 9);
-  write('• Use AI features to generate harmful, misleading, or clinically dangerous content', 9);
+  heading(t('acceptableUsePolicy.pdf.section4Title'));
+  write(t('acceptableUsePolicy.pdf.section4Intro'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet1'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet2'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet3'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet4'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet5'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet6'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet7'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet8'), 9);
+  write(t('acceptableUsePolicy.pdf.section4Bullet9'), 9);
   y += 4;
 
-  heading('5. Peer Circle Conduct');
-  write('Within Peer Support Circles, additional rules apply:', 9);
-  write('• Respect confidentiality. do not share what others disclose outside the circle', 9);
-  write('• Do not offer clinical advice if you are not a qualified professional', 9);
-  write('• Follow moderator instructions', 9);
-  write('• Use "I" statements and avoid confrontational language', 9);
+  heading(t('acceptableUsePolicy.pdf.section5Title'));
+  write(t('acceptableUsePolicy.pdf.section5Intro'), 9);
+  write(t('acceptableUsePolicy.pdf.section5Bullet1'), 9);
+  write(t('acceptableUsePolicy.pdf.section5Bullet2'), 9);
+  write(t('acceptableUsePolicy.pdf.section5Bullet3'), 9);
+  write(t('acceptableUsePolicy.pdf.section5Bullet4'), 9);
   y += 4;
 
-  heading('6. Content Standards');
-  write('All content you create (journal entries, reflections, circle messages) must not contain:', 9);
-  write('• Hate speech or discriminatory content', 9);
-  write('• Explicit sexual content', 9);
-  write('• Content that violates intellectual property rights', 9);
-  write('• Spam or repetitive disruptive content', 9);
+  heading(t('acceptableUsePolicy.pdf.section6Title'));
+  write(t('acceptableUsePolicy.pdf.section6Intro'), 9);
+  write(t('acceptableUsePolicy.pdf.section6Bullet1'), 9);
+  write(t('acceptableUsePolicy.pdf.section6Bullet2'), 9);
+  write(t('acceptableUsePolicy.pdf.section6Bullet3'), 9);
+  write(t('acceptableUsePolicy.pdf.section6Bullet4'), 9);
   y += 4;
 
-  heading('7. Enforcement');
-  write('Violations of this policy may result in:', 9);
-  write('• A formal warning', 9);
-  write('• Temporary suspension of account features', 9);
-  write('• Removal from Peer Support Circles', 9);
-  write('• Permanent account termination', 9);
-  write('• Reporting to relevant authorities where legally required', 9);
-  write('Theralink operates a three-strike system for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.', 9);
+  heading(t('acceptableUsePolicy.pdf.section7Title'));
+  write(t('acceptableUsePolicy.pdf.section7Intro'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Bullet1'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Bullet2'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Bullet3'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Bullet4'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Bullet5'), 9);
+  write(t('acceptableUsePolicy.pdf.section7Closing'), 9);
   y += 4;
 
-  heading('8. Reporting Violations');
-  write('If you witness a violation of this policy, report it to info@theralinkapp.me or through the in-app moderation reporting system. All reports are reviewed confidentially.', 9);
+  heading(t('acceptableUsePolicy.pdf.section8Title'));
+  write(t('acceptableUsePolicy.pdf.section8Body'), 9);
   y += 4;
 
-  heading('9. Changes to This Policy');
-  write('We may update this AUP periodically. Material changes will be communicated via the platform. Continued use constitutes acceptance of the updated policy.', 9);
+  heading(t('acceptableUsePolicy.pdf.section9Title'));
+  write(t('acceptableUsePolicy.pdf.section9Body'), 9);
   y += 4;
 
-  heading('10. Contact');
-  write('Email: info@theralinkapp.me', 9);
-  write('Location: United Kingdom', 9);
+  heading(t('acceptableUsePolicy.pdf.section10Title'));
+  write(t('acceptableUsePolicy.pdf.section10Line1'), 9);
+  write(t('acceptableUsePolicy.pdf.section10Line2'), 9);
 
   const totalPages = (doc.internal as unknown as { getNumberOfPages: () => number }).getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink. Acceptable Use Policy. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(t('acceptableUsePolicy.pdf.footerLine', { page: i, total: totalPages }), pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
   doc.save('Theralink_Acceptable_Use_Policy.pdf');
 }
 
 export default function AcceptableUsePolicy() {
+  const { t } = useTranslation('legal');
   usePageMeta(PAGE_META.acceptableUse);
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -127,8 +130,8 @@ export default function AcceptableUsePolicy() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6 flex items-center justify-between">
           <BackToHomeLink />
-          <Button variant="outline" size="sm" onClick={generatePDF}>
-            <Download className="h-4 w-4 mr-1" />Download PDF
+          <Button variant="outline" size="sm" onClick={() => generatePDF(t)}>
+            <Download className="h-4 w-4 mr-1" />{t('acceptableUsePolicy.downloadPdf')}
           </Button>
         </div>
 
@@ -137,99 +140,109 @@ export default function AcceptableUsePolicy() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Shield className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Acceptable Use Policy</h1>
+                <h1 className="text-3xl font-bold text-foreground">{t('acceptableUsePolicy.title')}</h1>
               </div>
-              <p className="text-sm text-muted-foreground">Effective Date: {EFFECTIVE_DATE}</p>
+              <p className="text-sm text-muted-foreground">{t('acceptableUsePolicy.effectiveDate', { date: EFFECTIVE_DATE })}</p>
             </div>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section1.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section1.body')}</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">2. Scope</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy applies to all users including individuals, therapists, moderators, and organisation administrators.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section2.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section2.body')}</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">3. Acceptable Use</h2>
-              <p className="text-muted-foreground leading-relaxed">You may use Theralink to:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section3.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section3.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Complete check ins, reflections, and journal entries for personal emotional regulation</li>
-                <li>Participate in Peer Support Circles in a respectful manner</li>
-                <li>Use guided tracks and skill library resources for self-development</li>
-                <li>Communicate with your therapist through the platform</li>
-                <li>Manage your therapy practice (therapists)</li>
+                <li>{t('acceptableUsePolicy.section3.bullet1')}</li>
+                <li>{t('acceptableUsePolicy.section3.bullet2')}</li>
+                <li>{t('acceptableUsePolicy.section3.bullet3')}</li>
+                <li>{t('acceptableUsePolicy.section3.bullet4')}</li>
+                <li>{t('acceptableUsePolicy.section3.bullet5')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">4. Prohibited Conduct</h2>
-              <p className="text-muted-foreground leading-relaxed">You must not:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section4.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section4.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Use the platform to harass, bully, threaten, or intimidate other users</li>
-                <li>Share another user's personal information without consent</li>
-                <li>Post content promoting self-harm, violence, or illegal activities</li>
-                <li>Misrepresent your identity or professional credentials</li>
-                <li>Use the platform for commercial solicitation unrelated to therapeutic services</li>
-                <li>Attempt to access other users' data or circumvent security measures</li>
-                <li>Use automated scripts, bots, or scrapers on the platform</li>
-                <li>Upload malicious files or code</li>
-                <li>Use AI features to generate harmful, misleading, or clinically dangerous content</li>
+                <li>{t('acceptableUsePolicy.section4.bullet1')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet2')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet3')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet4')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet5')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet6')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet7')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet8')}</li>
+                <li>{t('acceptableUsePolicy.section4.bullet9')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">5. Peer Circle Conduct</h2>
-              <p className="text-muted-foreground leading-relaxed">Within Peer Support Circles, additional rules apply:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section5.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section5.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Respect confidentiality. do not share what others disclose outside the circle</li>
-                <li>Do not offer clinical advice if you are not a qualified professional</li>
-                <li>Follow moderator instructions</li>
-                <li>Use "I" statements and avoid confrontational language</li>
+                <li>{t('acceptableUsePolicy.section5.bullet1')}</li>
+                <li>{t('acceptableUsePolicy.section5.bullet2')}</li>
+                <li>{t('acceptableUsePolicy.section5.bullet3')}</li>
+                <li>{t('acceptableUsePolicy.section5.bullet4')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">6. Content Standards</h2>
-              <p className="text-muted-foreground leading-relaxed">All content you create must not contain:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section6.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section6.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Hate speech or discriminatory content</li>
-                <li>Explicit sexual content</li>
-                <li>Content that violates intellectual property rights</li>
-                <li>Spam or repetitive disruptive content</li>
+                <li>{t('acceptableUsePolicy.section6.bullet1')}</li>
+                <li>{t('acceptableUsePolicy.section6.bullet2')}</li>
+                <li>{t('acceptableUsePolicy.section6.bullet3')}</li>
+                <li>{t('acceptableUsePolicy.section6.bullet4')}</li>
               </ul>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">7. Enforcement</h2>
-              <p className="text-muted-foreground leading-relaxed">Violations of this policy may result in:</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section7.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section7.intro')}</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>A formal warning</li>
-                <li>Temporary suspension of account features</li>
-                <li>Removal from Peer Support Circles</li>
-                <li>Permanent account termination</li>
-                <li>Reporting to relevant authorities where legally required</li>
+                <li>{t('acceptableUsePolicy.section7.bullet1')}</li>
+                <li>{t('acceptableUsePolicy.section7.bullet2')}</li>
+                <li>{t('acceptableUsePolicy.section7.bullet3')}</li>
+                <li>{t('acceptableUsePolicy.section7.bullet4')}</li>
+                <li>{t('acceptableUsePolicy.section7.bullet5')}</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed">Theralink operates a <strong>three-strike system</strong> for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.</p>
+              <p className="text-muted-foreground leading-relaxed">
+                <Trans t={t} i18nKey="acceptableUsePolicy.section7.closing" components={{ 1: <strong /> }} />
+              </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">8. Reporting Violations</h2>
-              <p className="text-muted-foreground leading-relaxed">If you witness a violation, report it to <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a> or through the in-app moderation reporting system. All reports are reviewed confidentially.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section8.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                <Trans
+                  t={t}
+                  i18nKey="acceptableUsePolicy.section8.body"
+                  components={{ 1: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline" /> }}
+                />
+              </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">9. Changes to This Policy</h2>
-              <p className="text-muted-foreground leading-relaxed">We may update this AUP periodically. Material changes will be communicated via the platform. Continued use constitutes acceptance of the updated policy.</p>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section9.title')}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t('acceptableUsePolicy.section9.body')}</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('acceptableUsePolicy.section10.title')}</h2>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
-                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
-                <li>Location: United Kingdom</li>
+                <li>
+                  <Trans t={t} i18nKey="acceptableUsePolicy.section10.email" components={{ 1: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline" /> }} />
+                </li>
+                <li>{t('acceptableUsePolicy.section10.location')}</li>
               </ul>
             </section>
           </CardContent>
