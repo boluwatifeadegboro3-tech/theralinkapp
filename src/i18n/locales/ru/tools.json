@@ -569,19 +569,19 @@
     "description": "Определяйте и практикуйте здоровые границы в отношениях.",
     "examples": [
       {
-        "area": "Work",
-        "boundary": "No work emails after 7pm",
-        "response": "I'll get back to you first thing tomorrow."
+        "area": "Работа",
+        "boundary": "Никаких рабочих писем после 19:00",
+        "response": "Я отвечу вам завтра с самого утра."
       },
       {
-        "area": "Family",
-        "boundary": "Need notice for visits",
-        "response": "I'd love to see you! Can we schedule for next week?"
+        "area": "Семья",
+        "boundary": "Нужно предупреждать о визитах заранее",
+        "response": "Буду рад(а) видеть вас! Может, договоримся на следующую неделю?"
       },
       {
-        "area": "Self-care",
-        "boundary": "Protected morning routine",
-        "response": "I have a commitment until 9am. Can we meet after?"
+        "area": "Забота о себе",
+        "boundary": "Защищённое утреннее время",
+        "response": "У меня дела до 9 утра. Можем встретиться после?"
       }
     ],
     "boundaryPlaceholder": "Какую границу вы устанавливаете?",
