@@ -13,21 +13,24 @@ export function TheraProactiveNudge() {
   const { signal, loading } = useSpiralRisk();
   const [dismissed, setDismissed] = useState(false);
 
-  // Check dismiss state when signal arrives
+  // Hidden once used or dismissed, until the pattern itself changes or
+  // three days pass. Opening the suggestion counts as using it.
+  const signature = signal ? `${signal.level}|${signal.reasons.join(',')}` : '';
   useEffect(() => {
     if (!signal?.suggestion) return;
     try {
-      const raw = localStorage.getItem('thera_proactive_dismiss');
-      if (raw && Date.now() - Number(raw) < 12 * 60 * 60 * 1000) {
-        setDismissed(true);
+      const raw = localStorage.getItem('thera_proactive_used');
+      if (raw) {
+        const { sig, at } = JSON.parse(raw) as { sig: string; at: number };
+        if (sig === signature && Date.now() - at < 3 * 24 * 60 * 60 * 1000) setDismissed(true);
       }
     } catch { /* ignore */ }
-  }, [signal]);
+  }, [signal, signature]);
 
   if (loading || !signal?.suggestion || dismissed) return null;
 
   const dismiss = () => {
-    try { localStorage.setItem('thera_proactive_dismiss', String(Date.now())); } catch { /* ignore */ }
+    try { localStorage.setItem('thera_proactive_used', JSON.stringify({ sig: signature, at: Date.now() })); } catch { /* ignore */ }
     setDismissed(true);
   };
 
@@ -44,6 +47,7 @@ export function TheraProactiveNudge() {
       <p className="text-muted-foreground mb-2.5 leading-relaxed">{signal.suggestion.body}</p>
       <Link
         to={signal.suggestion.to}
+        onClick={dismiss}
         className="inline-flex items-center gap-1 text-sm font-medium"
         style={{ color: accent }}
       >
