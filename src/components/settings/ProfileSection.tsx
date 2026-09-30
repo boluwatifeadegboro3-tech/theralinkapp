@@ -52,61 +52,61 @@ export function ProfileSection({ profile, nickname, onNicknameChange, userId }: 
     fetchStats();
   }, [userId]);
 
-  const memberSince = profile.created_at 
+  const memberSince = profile.created_at
     ? format(new Date(profile.created_at), 'MMMM yyyy')
-    : 'Unknown';
+    : t('profile.unknownDate');
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <User className="h-5 w-5 text-primary" />
-          Your Profile
+          {t('profile.title')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Email</Label>
+          <Label>{t('profile.email')}</Label>
           <Input value={profile.email} disabled className="bg-muted" />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="nickname">Nickname (optional)</Label>
+          <Label htmlFor="nickname">{t('profile.nicknameLabel')}</Label>
           <Input
             id="nickname"
             value={nickname}
             onChange={(e) => onNicknameChange(e.target.value)}
-            placeholder="How should we greet you?"
+            placeholder={t('profile.nicknamePlaceholder')}
           />
         </div>
 
         <div className="pt-4 border-t border-border">
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
             <Calendar className="h-4 w-4" />
-            Member since {memberSince}
+            {t('profile.memberSince', { date: memberSince })}
           </div>
-          
+
           <div className="grid grid-cols-3 gap-4 text-center">
             <div className="p-3 rounded-lg bg-muted/50">
               <div className="flex items-center justify-center gap-1 mb-1">
                 <CheckCircle2 className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-bold text-foreground">{stats.checkInsCount}</div>
-              <div className="text-xs text-muted-foreground">Check-ins</div>
+              <div className="text-xs text-muted-foreground">{t('profile.stats.checkIns')}</div>
             </div>
             <div className="p-3 rounded-lg bg-muted/50">
               <div className="flex items-center justify-center gap-1 mb-1">
                 <BookOpen className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-bold text-foreground">{stats.modulesCompleted}</div>
-              <div className="text-xs text-muted-foreground">Modules</div>
+              <div className="text-xs text-muted-foreground">{t('profile.stats.modules')}</div>
             </div>
             <div className="p-3 rounded-lg bg-muted/50">
               <div className="flex items-center justify-center gap-1 mb-1">
                 <Users className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-bold text-foreground">{stats.circlesJoined}</div>
-              <div className="text-xs text-muted-foreground">Circles</div>
+              <div className="text-xs text-muted-foreground">{t('profile.stats.circles')}</div>
             </div>
           </div>
         </div>

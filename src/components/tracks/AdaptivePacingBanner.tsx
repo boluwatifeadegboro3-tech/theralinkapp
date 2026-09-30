@@ -8,9 +8,9 @@ interface AdaptivePacingBannerProps {
 
 export function AdaptivePacingBanner({ pacingMode }: AdaptivePacingBannerProps) {
   const { t } = useTranslation('tracks');
-  const message = pacingMode === 'stabilize' 
-    ? "Let's stabilise before moving forward."
-    : "We're taking it slower. That's okay.";
+  const message = pacingMode === 'stabilize'
+    ? t('adaptivePacingBanner.stabilizeMessage')
+    : t('adaptivePacingBanner.slowMessage');
 
   return (
     <Card className="animate-fade-in bg-amber-500/5 border-amber-500/20">
@@ -18,7 +18,7 @@ export function AdaptivePacingBanner({ pacingMode }: AdaptivePacingBannerProps) 
         <Pause className="h-5 w-5 text-amber-500 shrink-0" />
         <div>
           <p className="text-sm text-foreground font-medium">{message}</p>
-          <p className="text-xs text-muted-foreground">Low days count. This is enough for today.</p>
+          <p className="text-xs text-muted-foreground">{t('adaptivePacingBanner.lowDaysCount')}</p>
         </div>
       </CardContent>
     </Card>

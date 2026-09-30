@@ -388,5 +388,61 @@
     "welcomeTitle": "Welcome!",
     "joinedOrgDesc": "You have joined the organization.",
     "failedToJoinOrg": "Failed to join organization."
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Not enough members yet for team insights",
+    "insufficientDataBody": "Analytics become available once your team reaches 5 active members with check in data to ensure privacy.",
+    "memberCountBadge": "{{count}} / 5 members",
+    "reportEyebrow": "Wellness Intelligence Report",
+    "basedOnMembers": "Based on {{count}} members · Updated this week",
+    "engagementBadge": "{{label}} Engagement",
+    "engagementLevels": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "moderate": "Moderate",
+      "needsAttention": "Needs Attention"
+    },
+    "metrics": {
+      "avgMoodLabel": "Avg Mood Score",
+      "avgMoodSub": "Higher is better",
+      "avgStressLabel": "Avg Stress Level",
+      "avgStressSub": "Lower is better",
+      "weeklyActiveLabel": "Weekly Active",
+      "weeklyActiveSub": "{{count}} check ins",
+      "modulesDoneLabel": "Modules Done",
+      "modulesDoneSub": "This week"
+    },
+    "moodTrend": {
+      "title": "Team Mood Trend",
+      "description": "4-week rolling average",
+      "tooltipLabel": "Mood"
+    },
+    "wellbeingDistribution": {
+      "title": "Wellbeing Distribution",
+      "description": "WHO-5 Index · % of members",
+      "tooltipLabel": "Members",
+      "thriving": "Thriving",
+      "moderate": "Moderate",
+      "atRisk": "At Risk"
+    },
+    "platformAdoption": {
+      "title": "Platform Adoption",
+      "description": "How your team is using Theralink features",
+      "checkinRateLabel": "Weekly Check-in Rate",
+      "checkinRateSub": "Members who logged a check in in the last 7 days",
+      "assessmentCompletionLabel": "Assessment Completion",
+      "assessmentCompletionSub": "Members who have completed at least one clinical assessment"
+    },
+    "riskSignal": {
+      "concernTitle": "Wellness Concern Detected",
+      "healthyTitle": "Team Health Looks Good",
+      "concernBody": "{{percent}}% of assessed members score below WHO-5 threshold. Consider proactive support initiatives.",
+      "healthyBody": "Most members score above the WHO-5 wellbeing threshold. Keep up the momentum."
+    },
+    "roiSummary": {
+      "title": "ROI Summary",
+      "body": "{{checkIns}} check ins and {{modules}} module completions this week. demonstrating active employee investment in mental wellness."
+    },
+    "footerDisclaimer": "All data is aggregated and anonymised. Individual records are never shared."
   }
 }

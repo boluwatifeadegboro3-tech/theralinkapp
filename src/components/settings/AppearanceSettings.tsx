@@ -30,18 +30,18 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
       audio.stop();
       return;
     }
-    audio.play("This is a sample of how I sound. I'm here to guide you through your wellness journey.");
+    audio.play(t('appearanceSettings.voiceSamplePhrase'));
   };
 
   const themes = [
-    { value: 'light', label: 'Light', icon: Sun },
-    { value: 'dark', label: 'Dark', icon: Moon },
-    { value: 'system', label: 'System', icon: Monitor },
+    { value: 'light', label: t('appearanceSettings.themeLight'), icon: Sun },
+    { value: 'dark', label: t('appearanceSettings.themeDark'), icon: Moon },
+    { value: 'system', label: t('appearanceSettings.themeSystem'), icon: Monitor },
   ];
 
   const voices = [
-    { value: 'laura' as const, label: 'Laura', description: 'Warm, calm female voice' },
-    { value: 'brian' as const, label: 'Brian', description: 'Gentle male voice' },
+    { value: 'laura' as const, label: t('appearanceSettings.voiceLaura'), description: t('appearanceSettings.voiceLauraDescription') },
+    { value: 'brian' as const, label: t('appearanceSettings.voiceBrian'), description: t('appearanceSettings.voiceBrianDescription') },
   ];
 
   return (
@@ -51,10 +51,10 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Palette className="h-5 w-5 text-primary" />
-            Theme
+            {t('appearanceSettings.themeCardTitle')}
           </CardTitle>
           <CardDescription>
-            Light, dark, or follow your device setting.
+            {t('appearanceSettings.themeCardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -88,10 +88,10 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Volume2 className="h-5 w-5 text-primary" />
-            Voice
+            {t('appearanceSettings.voiceCardTitle')}
           </CardTitle>
           <CardDescription>
-            Choose a voice for read-aloud content.
+            {t('appearanceSettings.voiceCardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -132,12 +132,12 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
                     {audio.isLoading ? (
                       <>
                         <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                        Loading...
+                        {t('appearanceSettings.loading')}
                       </>
                     ) : audio.isPlaying ? (
-                      'Stop'
+                      t('appearanceSettings.stop')
                     ) : (
-                      'Preview'
+                      t('appearanceSettings.preview')
                     )}
                   </Button>
                 </div>
@@ -145,7 +145,7 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
             })}
           </div>
           <p className="text-xs text-muted-foreground mt-3">
-            AI voices powered by ElevenLabs. Falls back to browser voice if unavailable.
+            {t('appearanceSettings.voiceDisclaimer')}
           </p>
         </CardContent>
       </Card>

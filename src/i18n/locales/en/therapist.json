@@ -194,7 +194,10 @@
     "engagementTitle": "Engagement score",
     "engagementHigh": "High",
     "engagementMedium": "Medium",
-    "engagementLow": "Low"
+    "engagementLow": "Low",
+    "clientFallback": "Client",
+    "external": "External",
+    "assignExercise": "Assign exercise"
   },
   "clientDetail": {
     "openWorkspace": "Workspace",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Invalid time",
     "toastInvalidTimeDescription": "Please select a future date and time",
     "toastScheduleFailedDescription": "Failed to schedule video session"
+  },
+  "taskManager": {
+    "title": "Tasks",
+    "subtitle": "Track follow-ups and to-dos for your practice.",
+    "addPlaceholder": "Add a task...",
+    "add": "Add",
+    "suggested": "Suggested",
+    "suggestionRiskFlag": "Check on {{name}}. risk flag",
+    "suggestionMoodDeclining": "Review {{name}}. mood declining",
+    "suggestionReply": "Reply to {{name}}",
+    "completedCount": "Completed ({{count}})",
+    "empty": "No tasks yet. Add one above or click a suggestion."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invitation awaiting a response",
+    "pendingInvitationsCount_other": "{{count}} invitations awaiting a response",
+    "emptyTitle": "Your client workspace",
+    "emptyBody": "You can use Theralink to organise your practice even without connected clients. Notes, tasks, and availability all work standalone. Invite clients when you're ready.",
+    "headerTitle": "Clients",
+    "inviteButton": "Invite a client",
+    "needsAttentionTitle": "Needs attention",
+    "needsAttentionCount_one": "{{count}} client with a current safety signal to review",
+    "needsAttentionCount_other": "{{count}} clients with a current safety signal to review"
   }
 }

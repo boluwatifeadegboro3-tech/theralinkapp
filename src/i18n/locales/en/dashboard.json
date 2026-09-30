@@ -2404,6 +2404,46 @@
     "doneTitle": "That's enough for tonight.",
     "doneBody": "You closed the day. Sleep when you can."
   },
+  "focusAreasCard": {
+    "title": "Your Focus Areas",
+    "edit": "Edit",
+    "emptyMessage": "We don't know what you're working on yet. Set your goals to get personalized recommendations.",
+    "setGoals": "Set Your Goals",
+    "weeklyCheckIns": "Weekly check ins",
+    "daysProgress": "{{count}}/7 days",
+    "streakDays": "{{count}}-day streak",
+    "practices": "{{count}} practices",
+    "modules": "{{count}} modules",
+    "upFromLastWeek": "Up from last week",
+    "trendImproving": "Mood improving",
+    "trendDeclining": "Needs attention",
+    "trendStable": "Mood stable",
+    "topSkillWorking": "<1>{{skillName}}</1> is working well for you ({{count}} practices)",
+    "personalizedInsights": "Personalized insights",
+    "suggestedFocus": "Suggested focus",
+    "explore": "Explore",
+    "insights": {
+      "streakObservation": "{{count}}-day check in streak! You're building momentum.",
+      "streakSuggestion": "Consistency is your superpower. Keep showing up for yourself.",
+      "skillWorksWell": "{{skillName}} seems to work well for you.",
+      "moreCheckInsObservation": "You've checked in {{count}} times this week. More than last week!",
+      "engagementSuggestion": "Your engagement is growing. Try adding a skill practice to your routine.",
+      "practiceMoreSuggestion": "Consider practicing {{skillName}} more.",
+      "moodImprovingObservation": "Your mood has been trending upward recently.",
+      "keepJournalingSuggestion": "Keep doing what's working. Consider journaling what's helping.",
+      "mightBeContributing": "{{skillName}} might be contributing to this.",
+      "moodDippedObservation": "Your mood has dipped recently. This is a good time for extra self care.",
+      "tryRegulationSuggestion": "Try a quick regulation exercise or reach out for support.",
+      "hasHelpedBefore": "{{skillName}} has helped you before.",
+      "practicedSkillsObservation": "You've practiced skills {{count}} times this week.",
+      "commitmentSuggestion": "Great commitment! Skills get stronger with repetition.",
+      "mostImprovement": "{{skillName}} shows the most improvement.",
+      "focusedOnObservation": "You're focused on {{goal}}.",
+      "smallActionsSuggestion": "Small daily actions add up. What's one thing you can do today?",
+      "buildingAwarenessObservation": "You're building awareness through regular check ins.",
+      "setGoalSuggestion": "Set a goal to give your practice more direction."
+    }
+  },
   "focusAreasPage": {
     "back": "Back",
     "title": "Focus Areas",
@@ -2922,5 +2962,64 @@
     "dataSyncedTitle": "Data synced",
     "dataSyncedDescription": "{{count}} check-in synced successfully.",
     "dataSyncedDescription_plural": "{{count}} check-ins synced successfully."
+  },
+  "sprintDayContent": {
+    "dayLabel": "Day {{day}}",
+    "intensityLow": "Low",
+    "intensityMedium": "Medium",
+    "intensityHigh": "High",
+    "day1": {
+      "instructions": "List up to 3 things that are genuinely stressing you right now. Tag each with its intensity.",
+      "placeholder": "What's stressing you?",
+      "add": "Add"
+    },
+    "day2": {
+      "instructions": "Practice 4-7-8 breathing: Inhale for 4 seconds, hold for 7, exhale for 8. Complete 4 cycles.",
+      "startBreathing": "Start Breathing",
+      "continue": "Continue",
+      "completedCycles": "✓ Great job completing all 4 cycles!"
+    },
+    "day3": {
+      "instructions": "What negative thought keeps coming back? Write the automatic thought that plays on repeat.",
+      "placeholder": "e.g. 'I'm not good enough' or 'Nothing ever works out'",
+      "followUp": "You'll work with this thought again tomorrow."
+    },
+    "day4": {
+      "instructions": "Take the negative thought you identified yesterday and build a balanced alternative.",
+      "originalThoughtLabel": "Original thought",
+      "originalThoughtPlaceholder": "The automatic negative thought...",
+      "balancedAlternativeLabel": "Balanced alternative",
+      "balancedAlternativePlaceholder": "A more realistic, balanced way to see this..."
+    },
+    "day5": {
+      "instructions": "Identify your personal triggers. What situations, people, or events activate your stress response?",
+      "placeholder": "Add a trigger...",
+      "add": "Add"
+    },
+    "day6": {
+      "instructions": "Write down what your inner critic says, then rewrite it with compassion.",
+      "innerCriticLabel": "Inner critic says...",
+      "innerCriticPlaceholder": "e.g. 'You always mess things up'",
+      "compassionateRewriteLabel": "Compassionate rewrite",
+      "compassionateRewritePlaceholder": "e.g. 'You're doing your best in a difficult situation'"
+    },
+    "day7": {
+      "instructions": "You've made it through the week! Let's reflect on what changed.",
+      "questions": [
+        "What surprised you this week?",
+        "Which exercise helped the most?",
+        "What will you keep doing?"
+      ]
+    },
+    "finalReflectionLabel": "Final reflection",
+    "optionalThoughtsLabel": "Any thoughts? (optional)",
+    "reflectionPlaceholder": "Write anything you'd like to remember...",
+    "saving": "Saving...",
+    "completeSprint": "Complete Sprint 🎉",
+    "completeDay": "Complete Day",
+    "thoughtPrefix": "Thought: {{thought}}",
+    "reframedPrefix": "Original: {{original}} → Reframed: {{reframed}}",
+    "triggersPrefix": "Triggers: {{triggers}}",
+    "criticCompassionPrefix": "Critic: {{critic}} → Compassion: {{compassion}}"
   }
 }

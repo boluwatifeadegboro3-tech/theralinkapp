@@ -117,8 +117,7 @@ export function ClientsTab({
         className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
       >
         <span className="text-sm text-muted-foreground">
-          {pendingInvitations.length + pendingClients.length} invitation
-          {pendingInvitations.length + pendingClients.length > 1 ? 's' : ''} awaiting a response
+          {t('clientsTab.pendingInvitationsCount', { count: pendingInvitations.length + pendingClients.length })}
         </span>
         <ChevronDown
           className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
@@ -168,11 +167,9 @@ export function ClientsTab({
         <Card>
           <CardContent className="p-8 text-center">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
+            <h3 className="text-lg font-semibold mb-2">{t('clientsTab.emptyTitle')}</h3>
             <p className="text-muted-foreground mb-4">
-              You can use Theralink to organise your practice even without connected clients.
-              Notes, tasks, and availability all work standalone.
-              Invite clients when you're ready.
+              {t('clientsTab.emptyBody')}
             </p>
             <Button onClick={onInviteClick}>
               <UserPlus className="h-4 w-4 mr-2" />
@@ -187,10 +184,10 @@ export function ClientsTab({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-foreground">Clients</h2>
+        <h2 className="text-lg font-semibold text-foreground">{t('clientsTab.headerTitle')}</h2>
         <Button size="sm" onClick={onInviteClick}>
           <UserPlus className="h-4 w-4 mr-2" />
-          Invite a client
+          {t('clientsTab.inviteButton')}
         </Button>
       </div>
       <TherapistInviteLinkCard />
@@ -264,9 +261,9 @@ export function ClientsTab({
               <AlertTriangle className="h-4 w-4 text-destructive" />
             </div>
             <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-destructive">Needs attention</p>
+            <p className="text-sm font-semibold text-destructive">{t('clientsTab.needsAttentionTitle')}</p>
               <p className="text-xs text-destructive/70">
-                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with a current safety signal to review
+                {t('clientsTab.needsAttentionCount', { count: riskFlagClients.length })}
               </p>
             </div>
             <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>

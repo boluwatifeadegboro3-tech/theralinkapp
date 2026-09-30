@@ -39,8 +39,10 @@
     "description": "Manage your account and preferences.",
     "email": "Email",
     "nickname": "Nickname",
+    "nicknameLabel": "Nickname (optional)",
     "nicknamePlaceholder": "How should we greet you?",
     "memberSince": "Member since {{date}}",
+    "unknownDate": "Unknown",
     "stats": {
       "checkIns": "Check-ins",
       "modules": "Modules",
@@ -79,7 +81,12 @@
   "location": {
     "title": "Location & Timezone",
     "country": "Country",
-    "timezone": "Timezone"
+    "timezone": "Timezone",
+    "cardTitle": "Location",
+    "cardDescription": "Used to show relevant crisis resources and session times.",
+    "countryPlaceholder": "Select your country",
+    "timezonePlaceholder": "Select your timezone",
+    "timezoneHint": "Peer circle session times will be displayed in your timezone."
   },
   "notifications": {
     "title": "Notifications",
@@ -106,6 +113,24 @@
     "themeSystem": "System",
     "voice": "Voice",
     "voiceDescription": "Choose a voice for read-aloud content"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Theme",
+    "themeCardDescription": "Light, dark, or follow your device setting.",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "voiceCardTitle": "Voice",
+    "voiceCardDescription": "Choose a voice for read-aloud content.",
+    "voiceSamplePhrase": "This is a sample of how I sound. I'm here to guide you through your wellness journey.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warm, calm female voice",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Gentle male voice",
+    "loading": "Loading...",
+    "stop": "Stop",
+    "preview": "Preview",
+    "voiceDisclaimer": "AI voices powered by ElevenLabs. Falls back to browser voice if unavailable."
   },
   "language": {
     "title": "Language",

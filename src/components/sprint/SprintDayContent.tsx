@@ -16,10 +16,13 @@ interface SprintDayContentProps {
 
 const dayIcons = [Zap, Wind, Brain, RefreshCw, Zap, Heart, Trophy];
 
-const intensityLabels = ['Low', 'Medium', 'High'];
-
 export function SprintDayContent({ dayNumber, onComplete, isCompleting }: SprintDayContentProps) {
   const { t } = useTranslation('dashboard');
+  const intensityLabels = [
+    t('sprintDayContent.intensityLow'),
+    t('sprintDayContent.intensityMedium'),
+    t('sprintDayContent.intensityHigh'),
+  ];
   const [reflection, setReflection] = useState('');
   const [stressors, setStressors] = useState<{ text: string; intensity: number }[]>([]);
   const [newStressor, setNewStressor] = useState('');
@@ -38,16 +41,16 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
       reflectionText = stressors.map(s => `${s.text} (${intensityLabels[s.intensity]})`).join('; ') + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 3 && thoughts.automatic) {
-      reflectionText = `Thought: ${thoughts.automatic}` + (reflection ? ` | ${reflection}` : '');
+      reflectionText = t('sprintDayContent.thoughtPrefix', { thought: thoughts.automatic }) + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 4) {
-      reflectionText = `Original: ${thoughts.automatic} → Reframed: ${thoughts.balanced}` + (reflection ? ` | ${reflection}` : '');
+      reflectionText = t('sprintDayContent.reframedPrefix', { original: thoughts.automatic, reframed: thoughts.balanced }) + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 5 && triggers.length > 0) {
-      reflectionText = `Triggers: ${triggers.join(', ')}` + (reflection ? ` | ${reflection}` : '');
+      reflectionText = t('sprintDayContent.triggersPrefix', { triggers: triggers.join(', ') }) + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 6) {
-      reflectionText = `Critic: ${selfTalk.critic} → Compassion: ${selfTalk.compassion}` + (reflection ? ` | ${reflection}` : '');
+      reflectionText = t('sprintDayContent.criticCompassionPrefix', { critic: selfTalk.critic, compassion: selfTalk.compassion }) + (reflection ? ` | ${reflection}` : '');
     }
     onComplete(reflectionText);
   };
@@ -73,7 +76,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
             <div className="p-2 rounded-full bg-primary/10">
               <Icon className="h-5 w-5 text-primary" />
             </div>
-            <span>Day {dayNumber}</span>
+            <span>{t('sprintDayContent.dayLabel', { day: dayNumber })}</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -81,12 +84,12 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 1 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                List up to 3 things that are genuinely stressing you right now. Tag each with its intensity.
+                {t('sprintDayContent.day1.instructions')}
               </p>
               <div className="flex gap-2">
                 <input
                   className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
-                  placeholder="What's stressing you?"
+                  placeholder={t('sprintDayContent.day1.placeholder')}
                   value={newStressor}
                   onChange={e => setNewStressor(e.target.value)}
                   onKeyDown={e => {
@@ -107,7 +110,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                     }
                   }}
                 >
-                  Add
+                  {t('sprintDayContent.day1.add')}
                 </Button>
               </div>
               {stressors.map((s, i) => (
@@ -138,7 +141,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 2 && (
             <div className="space-y-4 text-center">
               <p className="text-sm text-muted-foreground">
-                Practice 4-7-8 breathing: Inhale for 4 seconds, hold for 7, exhale for 8. Complete 4 cycles.
+                {t('sprintDayContent.day2.instructions')}
               </p>
               <div className="py-8">
                 <div className={cn(
@@ -150,11 +153,11 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
               </div>
               {!breathingActive && breathCount < 4 && (
                 <Button onClick={startBreathing} variant="outline">
-                  {breathCount === 0 ? 'Start Breathing' : 'Continue'}
+                  {breathCount === 0 ? t('sprintDayContent.day2.startBreathing') : t('sprintDayContent.day2.continue')}
                 </Button>
               )}
               {breathCount >= 4 && (
-                <p className="text-sm text-success font-medium">✓ Great job completing all 4 cycles!</p>
+                <p className="text-sm text-success font-medium">{t('sprintDayContent.day2.completedCycles')}</p>
               )}
             </div>
           )}
@@ -163,16 +166,16 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 3 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                What negative thought keeps coming back? Write the automatic thought that plays on repeat.
+                {t('sprintDayContent.day3.instructions')}
               </p>
               <Textarea
-                placeholder="e.g. 'I'm not good enough' or 'Nothing ever works out'"
+                placeholder={t('sprintDayContent.day3.placeholder')}
                 value={thoughts.automatic}
                 onChange={e => setThoughts(prev => ({ ...prev, automatic: e.target.value }))}
                 rows={3}
               />
               <p className="text-xs text-muted-foreground">
-                You'll work with this thought again tomorrow.
+                {t('sprintDayContent.day3.followUp')}
               </p>
             </div>
           )}
@@ -181,21 +184,21 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 4 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                Take the negative thought you identified yesterday and build a balanced alternative.
+                {t('sprintDayContent.day4.instructions')}
               </p>
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">Original thought</label>
+                <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('sprintDayContent.day4.originalThoughtLabel')}</label>
                 <Textarea
-                  placeholder="The automatic negative thought..."
+                  placeholder={t('sprintDayContent.day4.originalThoughtPlaceholder')}
                   value={thoughts.automatic}
                   onChange={e => setThoughts(prev => ({ ...prev, automatic: e.target.value }))}
                   rows={2}
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">Balanced alternative</label>
+                <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('sprintDayContent.day4.balancedAlternativeLabel')}</label>
                 <Textarea
-                  placeholder="A more realistic, balanced way to see this..."
+                  placeholder={t('sprintDayContent.day4.balancedAlternativePlaceholder')}
                   value={thoughts.balanced}
                   onChange={e => setThoughts(prev => ({ ...prev, balanced: e.target.value }))}
                   rows={2}
@@ -208,12 +211,12 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 5 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                Identify your personal triggers. What situations, people, or events activate your stress response?
+                {t('sprintDayContent.day5.instructions')}
               </p>
               <div className="flex gap-2">
                 <input
                   className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
-                  placeholder="Add a trigger..."
+                  placeholder={t('sprintDayContent.day5.placeholder')}
                   value={newTrigger}
                   onChange={e => setNewTrigger(e.target.value)}
                   onKeyDown={e => {
@@ -229,12 +232,12 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                     setNewTrigger('');
                   }
                 }}>
-                  Add
+                  {t('sprintDayContent.day5.add')}
                 </Button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {triggers.map((t, i) => (
-                  <Badge key={i} variant="secondary" className="text-sm py-1 px-3">{t}</Badge>
+                {triggers.map((trigger, i) => (
+                  <Badge key={i} variant="secondary" className="text-sm py-1 px-3">{trigger}</Badge>
                 ))}
               </div>
             </div>
@@ -244,21 +247,21 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 6 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                Write down what your inner critic says, then rewrite it with compassion.
+                {t('sprintDayContent.day6.instructions')}
               </p>
               <div>
-                <label className="text-xs font-medium text-destructive/70 mb-1 block">Inner critic says...</label>
+                <label className="text-xs font-medium text-destructive/70 mb-1 block">{t('sprintDayContent.day6.innerCriticLabel')}</label>
                 <Textarea
-                  placeholder="e.g. 'You always mess things up'"
+                  placeholder={t('sprintDayContent.day6.innerCriticPlaceholder')}
                   value={selfTalk.critic}
                   onChange={e => setSelfTalk(prev => ({ ...prev, critic: e.target.value }))}
                   rows={2}
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-success mb-1 block">Compassionate rewrite</label>
+                <label className="text-xs font-medium text-success mb-1 block">{t('sprintDayContent.day6.compassionateRewriteLabel')}</label>
                 <Textarea
-                  placeholder="e.g. 'You're doing your best in a difficult situation'"
+                  placeholder={t('sprintDayContent.day6.compassionateRewritePlaceholder')}
                   value={selfTalk.compassion}
                   onChange={e => setSelfTalk(prev => ({ ...prev, compassion: e.target.value }))}
                   rows={2}
@@ -271,14 +274,10 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 7 && (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                You've made it through the week! Let's reflect on what changed.
+                {t('sprintDayContent.day7.instructions')}
               </p>
               <div className="grid grid-cols-1 gap-3">
-                {[
-                  'What surprised you this week?',
-                  'Which exercise helped the most?',
-                  'What will you keep doing?',
-                ].map((q, i) => (
+                {(t('sprintDayContent.day7.questions', { returnObjects: true }) as string[]).map((q, i) => (
                   <div key={i} className="p-3 rounded-lg bg-muted/50">
                     <p className="text-sm font-medium text-foreground mb-1">{q}</p>
                   </div>
@@ -290,10 +289,10 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {/* Optional reflection for all days */}
           <div>
             <label className="text-xs font-medium text-muted-foreground mb-1 block">
-              {dayNumber === 7 ? 'Final reflection' : 'Any thoughts? (optional)'}
+              {dayNumber === 7 ? t('sprintDayContent.finalReflectionLabel') : t('sprintDayContent.optionalThoughtsLabel')}
             </label>
             <Textarea
-              placeholder="Write anything you'd like to remember..."
+              placeholder={t('sprintDayContent.reflectionPlaceholder')}
               value={reflection}
               onChange={e => setReflection(e.target.value)}
               rows={3}
@@ -307,7 +306,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
             size="lg"
           >
             <Check className="h-4 w-4" />
-            {isCompleting ? 'Saving...' : dayNumber === 7 ? 'Complete Sprint 🎉' : 'Complete Day'}
+            {isCompleting ? t('sprintDayContent.saving') : dayNumber === 7 ? t('sprintDayContent.completeSprint') : t('sprintDayContent.completeDay')}
           </Button>
         </CardContent>
       </Card>

@@ -42,7 +42,8 @@
     "conversations": "Conversations",
     "noConversations": "No conversations yet",
     "startChat": "Start a conversation",
-    "welcomeTitle": "How can I help you today?"
+    "welcomeTitle": "How can I help you today?",
+    "defaultGreeting": "Hey. What's on your mind?"
   },
   "messages": {
     "welcome": "Hey! I'm Thera, and I'm here for you. How are you feeling today?",
@@ -209,6 +210,28 @@
         "Still heavy",
         "Somewhere in between"
       ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Private to you",
+    "history": {
+      "subtitle": "Here for you, always."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Talk it through. I'll listen.",
+      "adjustTone": "Adjust tone and pronouns"
+    },
+    "crisisDialog": {
+      "title": "Your safety matters most",
+      "description": "It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.",
+      "resourcesLabel": "Crisis resources:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (free, 24/7)",
+      "shout": "📱 Shout: Text HELLO to 85258",
+      "international": "🌍 International: visit /get-help",
+      "viewAllResources": "View All Crisis Resources",
+      "continueAnyway": "Continue chatting with Thera anyway"
     }
   },
   "checkInPrime": {
