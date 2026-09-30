@@ -27,7 +27,9 @@
     "billingLockedTitle": "Zablokowane, gdy rozliczenia są wstrzymane",
     "billingLockedDescription": "Ten klient jest zablokowany do czasu aktualizacji rozliczeń. Istniejąca historia czatu jest nadal widoczna.",
     "sendErrorTitle": "Błąd",
-    "sendErrorDescription": "Nie udało się wysłać wiadomości"
+    "sendErrorDescription": "Nie udało się wysłać wiadomości",
+    "hours24_7": "24 godziny na dobę, każdego dnia",
+    "emergencyLabel": "Służby ratunkowe"
   },
   "videoSessionCard": {
     "cancelled": "Anulowana",

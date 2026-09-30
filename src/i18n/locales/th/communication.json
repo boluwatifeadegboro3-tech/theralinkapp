@@ -27,7 +27,9 @@
     "billingLockedTitle": "ถูกล็อกขณะระงับการเรียกเก็บเงิน",
     "billingLockedDescription": "ไคลเอนต์รายนี้ถูกล็อกจนกว่าจะมีการอัปเดตการเรียกเก็บเงิน ประวัติแชทที่มีอยู่ยังคงมองเห็นได้",
     "sendErrorTitle": "ข้อผิดพลาด",
-    "sendErrorDescription": "ส่งข้อความไม่สำเร็จ"
+    "sendErrorDescription": "ส่งข้อความไม่สำเร็จ",
+    "hours24_7": "24 ชั่วโมง ทุกวัน",
+    "emergencyLabel": "บริการฉุกเฉิน"
   },
   "videoSessionCard": {
     "cancelled": "ยกเลิกแล้ว",

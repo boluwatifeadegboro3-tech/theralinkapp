@@ -27,7 +27,9 @@
     "billingLockedTitle": "Заблокировано, пока выставление счетов приостановлено",
     "billingLockedDescription": "Этот клиент заблокирован до обновления информации о billing. Существующая история чата по-прежнему видна.",
     "sendErrorTitle": "Ошибка",
-    "sendErrorDescription": "Не удалось отправить сообщение"
+    "sendErrorDescription": "Не удалось отправить сообщение",
+    "hours24_7": "24 часа в сутки, каждый день",
+    "emergencyLabel": "Экстренные службы"
   },
   "videoSessionCard": {
     "cancelled": "Отменено",

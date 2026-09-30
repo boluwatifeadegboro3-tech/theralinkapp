@@ -90,7 +90,24 @@
     "sourceLine": "Źródło: {{source}} · Ostatnia weryfikacja: {{lastVerified}} · Kolejny przegląd: {{nextReview}}",
     "verifiedElsewhere": "Zweryfikowane telefony zaufania dla kraju {{country}} znajdują się w katalogu naszych partnerów.",
     "contactLocalEmergency": "Jeśli możesz być w bezpośrednim niebezpieczeństwie, skontaktuj się z lokalnym numerem alarmowym, lub otwórz poniższy katalog telefonów zaufania dla kraju: {{country}}.",
-    "openDirectory": "Otwórz {{name}} (opuszczasz Theralink)"
+    "openDirectory": "Otwórz {{name}} (opuszczasz Theralink)",
+    "directoryDescription": "Bezpłatny katalog zweryfikowanych telefonów wsparcia w ponad 130 krajach.",
+    "emergencyLabel": "Służby ratunkowe",
+    "hours24_7": "24 godziny na dobę, każdego dnia",
+    "lines": {
+      "lifeline988": {
+        "description": "Bezpłatne, poufne wsparcie dla osób w kryzysie."
+      },
+      "samaritans": {
+        "description": "Ktoś, z kim można porozmawiać, niezależnie od tego, co przechodzisz."
+      },
+      "shout": {
+        "description": "Wsparcie w formie SMS, jeśli rozmowa na głos wydaje się zbyt trudna."
+      },
+      "nhs111": {
+        "description": "Pilna pomoc medyczna i w zakresie zdrowia psychicznego, która nie zagraża życiu."
+      }
+    }
   },
   "crisisSupportLink": {
     "defaultLabel": "Potrzebujesz pilnej pomocy?",
