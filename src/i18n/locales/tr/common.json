@@ -129,179 +129,179 @@
     "text": "Theralink, profesyonel ruh sağlığı tedavisinin yerini tutmaz. Kriz içindeyseniz, lütfen acil yardım alın."
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "Başka bir şey...",
+    "tellUsMore": "Bize daha fazla anlatın...",
+    "selectAllThatApply": "Uygun olan tüm seçenekleri işaretleyin",
+    "continueToSignUp": "Kayıt Olmaya Devam Et",
+    "applyAsTherapist": "Terapist Olarak Başvurun",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{total}} adımdan {{current}}.",
+    "professionalPath": "🌿 Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
+    "alreadyHaveAccount": "Zaten bir hesabınız var mı? Giriş yapın",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
-    "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
-    "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
-    "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb",
+    "sendFeedback": "Geri bildirim gönder",
+    "dismissInstallPrompt": "Yükleme istemini kapat",
+    "mainNavigation": "Ana gezinme",
+    "circleActions": "Çember eylemleri",
+    "reportCircle": "Bu çemberle ilgili bir sorunu bildir",
+    "theralinkHome": "Theralink ana sayfası",
+    "userActions": "Kullanıcı eylemleri",
+    "settings": "Ayarlar",
+    "dashboardInsights": "Pano içgörüleri",
+    "dismiss": "Kapat",
+    "dismissBanner": "Duyuru şeridini kapat",
+    "notificationList": "Bildirim listesi",
+    "toggleMenu": "Menüyü aç/kapat",
+    "featureInfo": "Özellik bilgisi",
+    "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",
+    "pagination": "sayfalama",
+    "previousPage": "Önceki sayfaya git",
+    "nextPage": "Sonraki sayfaya git",
+    "breadcrumb": "gezinme yolu",
     "closeNotification": "Bildirimi kapat"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - modern terapi için işletim sistemi",
+      "description": "Bireyler için özel bir sığınak ve terapistler için yüksek performanslı bir danışan yönetim sistemi, tek bir güçlü platformda birleşti."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "Giriş Yapın veya Hesap Oluşturun",
+      "description": "Duygusal düzenleme ve zihinsel netlik yolculuğunuza başlamak için Theralink hesabınıza giriş yapın veya yeni bir hesap oluşturun."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "Panonuz",
+      "description": "İlerlemenizi takip edin, rehberli programlara erişin ve kişiselleştirilmiş önerilerle duygusal iyilik yolculuğunuzu yönetin."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "Nasıl hissettiğiniz üzerine düşünmek için 60 saniye ayırın. Ruh halinizi ve stres seviyenizi takip edin, zamanla öz farkındalık geliştirin."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "Rehberli Programlar",
+      "description": "Kaygı, depresyon, tükenmişlik, ilişkiler ve duygusal düzenlemeyi kapsayan 12 yapılandırılmış kendine yardım programını keşfedin."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "Akran Destek Çemberleri",
+      "description": "Benzer yolculuklardaki diğer kişilerle bağlantı kurmak için moderasyonlu akran destek gruplarına katılın. Güvenli, yapılandırılmış ve destekleyici."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "Beceri Kitaplığı",
+      "description": "Nefes alma, topraklama, duygusal düzenleme ve bilişsel yeniden çerçeveleme için başa çıkma becerilerine göz atın ve pratik yapın."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "Şimdi Yardım Alın",
+      "description": "Hemen desteğe ihtiyaç duyduğunuzda kriz kaynaklarına, acil durum kişilerine ve anında topraklama tekniklerine erişin."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "Acil Sakinleşme",
+      "description": "Sıkıntılı anlarda kendinizi düzenlemenize yardımcı olacak rehberli nefes, topraklama ve beden tarama egzersizleri."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "Yapay Zeka Destek Sohbeti",
+      "description": "Aklınızdakileri destekleyici yapay zeka yoldaşımızla konuşun. Kişiselleştirilmiş rehberlik ve başa çıkma stratejileri edinin."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "Profiliniz ve Ayarlarınız",
+      "description": "Hesap ayarlarınızı, tercihlerinizi, hedeflerinizi ve gizlilik seçeneklerinizi yönetin."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "Sizi Tanıyalım",
+      "description": "Theralink deneyiminizi kişiselleştirmemize yardımcı olmak için birkaç soruyu yanıtlayın."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Theralink'e Hoş Geldiniz",
+      "description": "Kişiselleştirilmiş duygusal iyilik yolculuğunuza başlamak için kurulumunuzu tamamlayın."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "Günlüğünüz",
+      "description": "Kişisel notlar, ruh hali takip geçmişi ve zaman içindeki içgörülerle yolculuğunuz üzerine düşünün."
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "Yansımalarım",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "Etkinlik ve Seri",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "Sayfa Bulunamadı",
+      "description": "Aradığınız sayfa mevcut değil. Devam etmek için ana sayfaya dönün."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "Veri İşleme Sözleşmesi",
+      "description": "Theralink'in, İngiltere GDPR'si ve 2018 Veri Koruma Yasası'na uygun olarak terapistler adına kişisel verileri nasıl işlediği."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "Koruma Politikası",
+      "description": "Theralink'in, kriz tespiti, yükseltme prosedürleri ve özen yükümlülüğü dahil olmak üzere zarar riski taşıyan kullanıcıları koruma yaklaşımı."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "Terapist Sözleşmesi",
+      "description": "Terapistler ile Theralink platformu arasındaki profesyonel ilişkiyi yöneten şartlar."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "Kabul Edilebilir Kullanım Politikası",
+      "description": "Yasaklanmış davranışlar ve uygulama dahil olmak üzere tüm Theralink kullanıcıları için platform kuralları ve beklentileri."
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "İlerleme ve İçgörüler",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "Sizi en iyi hangisi tanımlıyor?",
+      "therapist": "Bir terapist veya klinisyenim",
+      "counsellor": "Bir danışman veya psikoloğum",
+      "coach": "Bir koç veya sağlıklı yaşam uzmanıyım",
+      "client": "Destek arayan bir danışanım",
+      "organisation": "Bir klinik veya kurumu temsil ediyorum",
+      "exploring": "Sadece Theralink'i keşfediyorum"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Sizi Theralink'e getiren nedir?",
+      "anxiety": "Kaygı ve endişe",
+      "stress": "Stres ve tükenmişlik",
+      "depression": "Düşük ruh hali veya depresyon",
+      "relationships": "İlişki zorlukları",
+      "self_worth": "Öz değer ve özgüven",
+      "trauma": "Travma ve geçmiş olaylar",
+      "life_change": "Yaşam geçişleri ve değişim",
+      "general": "Genel ruh sağlığı"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "Ne tür bir destek arıyorsunuz?",
+      "therapist": "Bir terapist veya danışmanla çalışmak",
+      "self_guided": "Kendi kendine rehberli araçlar ve egzersizler",
+      "peer_support": "Akran desteği ve grup çemberleri",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "Henüz emin değilim. Keşfediyorum"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "Theralink'in size ne konuda yardımcı olmasını umuyorsunuz?",
+      "client_engagement": "Danışan etkileşimini ve sonuçlarını iyileştirme",
+      "session_prep": "Daha hızlı seans hazırlığı ve notlar",
+      "emotional_support": "Danışanlar için duygusal düzenleme araçları sağlama",
+      "between_sessions": "Seanslar arasında danışanları destekleme",
+      "group_work": "Grup terapisi veya çemberleri yürütme",
+      "marketplace": "Pazar yeri üzerinden yeni danışanlara ulaşma"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "Öncelikle nasıl çalışıyorsunuz?",
+      "solo": "Bireysel özel muayenehane",
+      "clinic": "Klinik veya grup muayenehanesi",
+      "organisation": "Kurum veya çalışan sağlığı",
+      "remote": "Tamamen uzaktan / tele-sağlık"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "Başlamadan önce bilmemizi istediğiniz bir şey var mı?",
+      "placeholder": "İsteğe bağlı. Deneyiminizi kişiselleştirmemize yardımcı olacak herhangi bir şeyi paylaşın.",
+      "therapistPlaceholder": "İsteğe bağlı. Bize muayenehaneniz, danışan tabanınız veya hedefleriniz hakkında bilgi verin."
     }
   },
   "footer": {
