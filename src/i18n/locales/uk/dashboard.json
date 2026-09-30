@@ -2934,5 +2934,104 @@
     "dataSyncedTitle": "Дані синхронізовано",
     "dataSyncedDescription": "{{count}} чек-ін синхронізовано успішно.",
     "dataSyncedDescription_plural": "{{count}} чек-інів синхронізовано успішно."
+  },
+  "focusAreasCard": {
+    "title": "Твої сфери фокусу",
+    "edit": "Редагувати",
+    "emptyMessage": "Ми ще не знаємо, над чим ти працюєш. Встанови свої цілі, щоб отримати персоналізовані рекомендації.",
+    "setGoals": "Встанови свої цілі",
+    "weeklyCheckIns": "Щотижневі чек-іни",
+    "daysProgress": "{{count}}/7 днів",
+    "streakDays": "Серія {{count}} днів",
+    "practices": "{{count}} практик",
+    "modules": "{{count}} модулів",
+    "upFromLastWeek": "Більше, ніж минулого тижня",
+    "trendImproving": "Настрій покращується",
+    "trendDeclining": "Потребує уваги",
+    "trendStable": "Настрій стабільний",
+    "topSkillWorking": "<1>{{skillName}}</1> добре працює для тебе ({{count}} практик)",
+    "personalizedInsights": "Персоналізовані спостереження",
+    "suggestedFocus": "Пропонований фокус",
+    "explore": "Досліджувати",
+    "insights": {
+      "streakObservation": "Серія чек-інів {{count}} днів! Ти набираєш темп.",
+      "streakSuggestion": "Послідовність — твоя суперсила. Продовжуй з'являтися для себе.",
+      "skillWorksWell": "{{skillName}}, здається, добре працює для тебе.",
+      "moreCheckInsObservation": "Ти зробив(-ла) чек-ін {{count}} разів цього тижня. Більше, ніж минулого!",
+      "engagementSuggestion": "Твоя залученість зростає. Спробуй додати практику навички до своєї рутини.",
+      "practiceMoreSuggestion": "Розглянь можливість частіше практикувати {{skillName}}.",
+      "moodImprovingObservation": "Останнім часом твій настрій має тенденцію до покращення.",
+      "keepJournalingSuggestion": "Продовжуй робити те, що працює. Розглянь ведення щоденника про те, що допомагає.",
+      "mightBeContributing": "{{skillName}} може сприяти цьому.",
+      "moodDippedObservation": "Останнім часом твій настрій трохи знизився. Це гарний час для додаткової турботи про себе.",
+      "tryRegulationSuggestion": "Спробуй швидку вправу з регуляції емоцій або звернися по підтримку.",
+      "hasHelpedBefore": "{{skillName}} вже допомагало тобі раніше.",
+      "practicedSkillsObservation": "Ти практикував(-ла) навички {{count}} разів цього тижня.",
+      "commitmentSuggestion": "Чудова відданість справі! Навички стають сильнішими завдяки повторенню.",
+      "mostImprovement": "{{skillName}} демонструє найбільший прогрес.",
+      "focusedOnObservation": "Ти зосереджений(-а) на {{goal}}.",
+      "smallActionsSuggestion": "Маленькі щоденні дії накопичуються. Яку одну річ ти можеш зробити сьогодні?",
+      "buildingAwarenessObservation": "Ти розвиваєш усвідомленість через регулярні чек-іни.",
+      "setGoalSuggestion": "Встанови ціль, щоб надати своїй практиці більш чіткого напрямку."
+    }
+  },
+  "sprintDayContent": {
+    "dayLabel": "День {{day}}",
+    "intensityLow": "Низька",
+    "intensityMedium": "Середня",
+    "intensityHigh": "Висока",
+    "day1": {
+      "instructions": "Перерахуй до 3 речей, які насправді зараз тебе стресують. Познач кожну рівнем інтенсивності.",
+      "placeholder": "Що тебе стресує?",
+      "add": "Додати"
+    },
+    "day2": {
+      "instructions": "Практикуй дихання 4-7-8: Вдихай 4 секунди, затримуй на 7, видихай протягом 8. Виконай 4 цикли.",
+      "startBreathing": "Почати дихати",
+      "continue": "Продовжити",
+      "completedCycles": "✓ Чудова робота — ти завершив(-ла) усі 4 цикли!"
+    },
+    "day3": {
+      "instructions": "Яка негативна думка постійно повертається? Запиши автоматичну думку, яка прокручується знову і знову.",
+      "placeholder": "напр. «Я недостатньо хороший(-а)» або «Нічого ніколи не виходить»",
+      "followUp": "Ти повернешся до цієї думки знову завтра."
+    },
+    "day4": {
+      "instructions": "Візьми негативну думку, яку ти визначив(-ла) учора, і побудуй збалансовану альтернативу.",
+      "originalThoughtLabel": "Початкова думка",
+      "originalThoughtPlaceholder": "Автоматична негативна думка...",
+      "balancedAlternativeLabel": "Збалансована альтернатива",
+      "balancedAlternativePlaceholder": "Реалістичніший, збалансований погляд на це..."
+    },
+    "day5": {
+      "instructions": "Визнач свої особисті тригери. Які ситуації, люди чи події запускають твою стресову реакцію?",
+      "placeholder": "Додати тригер...",
+      "add": "Додати"
+    },
+    "day6": {
+      "instructions": "Запиши, що каже твій внутрішній критик, а потім перепиши це зі співчуттям.",
+      "innerCriticLabel": "Внутрішній критик каже...",
+      "innerCriticPlaceholder": "напр. «Ти завжди все псуєш»",
+      "compassionateRewriteLabel": "Співчутливе переформулювання",
+      "compassionateRewritePlaceholder": "напр. «Ти робиш усе, що можеш, у складній ситуації»"
+    },
+    "day7": {
+      "instructions": "Ти пройшов(-шла) через цілий тиждень! Давай поміркуємо, що змінилося.",
+      "questions": [
+        "Що здивувало тебе цього тижня?",
+        "Яка вправа допомогла найбільше?",
+        "Що ти продовжуватимеш робити?"
+      ]
+    },
+    "finalReflectionLabel": "Підсумкова рефлексія",
+    "optionalThoughtsLabel": "Є якісь думки? (необов'язково)",
+    "reflectionPlaceholder": "Запиши все, що хочеш запам'ятати...",
+    "saving": "Збереження...",
+    "completeSprint": "Завершити спринт 🎉",
+    "completeDay": "Завершити день",
+    "thoughtPrefix": "Думка: {{thought}}",
+    "reframedPrefix": "Початково: {{original}} → Переформульовано: {{reframed}}",
+    "triggersPrefix": "Тригери: {{triggers}}",
+    "criticCompassionPrefix": "Критик: {{critic}} → Співчуття: {{compassion}}"
   }
 }

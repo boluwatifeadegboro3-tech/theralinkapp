@@ -77,7 +77,10 @@
     "engagementTitle": "Оценка вовлеченности",
     "engagementHigh": "Высокая",
     "engagementMedium": "Средняя",
-    "engagementLow": "Низкая"
+    "engagementLow": "Низкая",
+    "clientFallback": "Клиент",
+    "external": "Внешний",
+    "assignExercise": "Назначить упражнение"
   },
   "clientDetail": {
     "openWorkspace": "Рабочее пространство",
@@ -2599,5 +2602,32 @@
     "toastInvalidTimeTitle": "Недопустимое время",
     "toastInvalidTimeDescription": "Пожалуйста, выберите будущую дату и время",
     "toastScheduleFailedDescription": "Не удалось запланировать видеосессию"
+  },
+  "taskManager": {
+    "title": "Задачи",
+    "subtitle": "Отслеживайте последующие действия и список дел для вашей практики.",
+    "addPlaceholder": "Добавить задачу...",
+    "add": "Добавить",
+    "suggested": "Предложено",
+    "suggestionRiskFlag": "Проверить {{name}}. флаг риска",
+    "suggestionMoodDeclining": "Просмотреть {{name}}. настроение ухудшается",
+    "suggestionReply": "Ответить {{name}}",
+    "completedCount": "Завершено ({{count}})",
+    "empty": "Пока нет задач. Добавьте одну выше или нажмите на предложение."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} приглашение ожидает ответа",
+    "pendingInvitationsCount_few": "{{count}} приглашения ожидает ответа",
+    "pendingInvitationsCount_many": "{{count}} приглашений ожидает ответа",
+    "pendingInvitationsCount_other": "{{count}} приглашений ожидает ответа",
+    "emptyTitle": "Ваше рабочее пространство с клиентами",
+    "emptyBody": "Вы можете использовать Theralink для организации своей практики даже без подключённых клиентов. Заметки, задачи и доступность работают самостоятельно. Приглашайте клиентов, когда будете готовы.",
+    "headerTitle": "Клиенты",
+    "inviteButton": "Пригласить клиента",
+    "needsAttentionTitle": "Требует внимания",
+    "needsAttentionCount_one": "{{count}} клиент с текущим сигналом безопасности, который нужно проверить",
+    "needsAttentionCount_few": "{{count}} клиента с текущим сигналом безопасности, которых нужно проверить",
+    "needsAttentionCount_many": "{{count}} клиентов с текущим сигналом безопасности, которых нужно проверить",
+    "needsAttentionCount_other": "{{count}} клиента с текущим сигналом безопасности, которых нужно проверить"
   }
 }

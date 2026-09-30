@@ -14,7 +14,9 @@
       "checkIns": "Отметки",
       "modules": "Модули",
       "circles": "Круги"
-    }
+    },
+    "nicknameLabel": "Псевдоним (необязательно)",
+    "unknownDate": "Неизвестно"
   },
   "subscription": {
     "title": "Подписка",
@@ -27,7 +29,12 @@
   "location": {
     "title": "Местоположение и часовой пояс",
     "country": "Страна",
-    "timezone": "Часовой пояс"
+    "timezone": "Часовой пояс",
+    "cardTitle": "Местоположение",
+    "cardDescription": "Используется для отображения соответствующих кризисных ресурсов и времени сессий.",
+    "countryPlaceholder": "Выберите вашу страну",
+    "timezonePlaceholder": "Выберите ваш часовой пояс",
+    "timezoneHint": "Время сессий круга поддержки будет отображаться в вашем часовом поясе."
   },
   "notifications": {
     "title": "Уведомления",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "Пароль обновлён",
     "toastPasswordUpdatedDescription": "Ваш пароль успешно изменён.",
     "toastUpdateFailedDescription": "Не удалось обновить пароль. Попробуйте ещё раз."
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Тема",
+    "themeCardDescription": "Светлая, тёмная или в соответствии с настройками вашего устройства.",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Системная",
+    "voiceCardTitle": "Голос",
+    "voiceCardDescription": "Выберите голос для озвучивания контента.",
+    "voiceSamplePhrase": "Это пример того, как я звучу. Я здесь, чтобы сопровождать вас на пути к благополучию.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Тёплый, спокойный женский голос",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Мягкий мужской голос",
+    "loading": "Загрузка...",
+    "stop": "Остановить",
+    "preview": "Прослушать",
+    "voiceDisclaimer": "Голоса на основе ИИ предоставлены ElevenLabs. Если недоступны, используется голос браузера."
   }
 }

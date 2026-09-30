@@ -146,5 +146,32 @@
     "noLinkYet": "Посилання ще немає",
     "leave": "Покинути",
     "dayPlural": "Щотижня, {{day}}"
+  },
+  "circleCard": {
+    "full": "Заповнено",
+    "spotsLeft_one": "Залишилося {{count}} вільне місце",
+    "spotsLeft_few": "Залишилося {{count}} вільні місця",
+    "spotsLeft_many": "Залишилося {{count}} вільних місць",
+    "spotsLeft_other": "Залишилося {{count}} вільного місця",
+    "moderatorLed": "Під керівництвом модератора",
+    "member": "Учасник",
+    "joinMeeting": "Приєднатися до зустрічі",
+    "leave": "Покинути",
+    "reportDialogTitle": "Повідомити про проблему",
+    "reportDialogDescription": "Допоможи нам підтримувати безпеку спільноти, повідомляючи про будь-які проблеми.",
+    "issueTypeLabel": "Тип проблеми",
+    "selectIssueTypePlaceholder": "Обери тип проблеми",
+    "issueHarassment": "Переслідування",
+    "issueInappropriateContent": "Недоречний контент",
+    "issueCrisisBehavior": "Кризова поведінка",
+    "issueRuleViolation": "Порушення правил",
+    "issueOther": "Інше",
+    "additionalNotesLabel": "Додаткові нотатки (необов'язково)",
+    "additionalNotesPlaceholder": "Надай додатковий контекст...",
+    "submitReport": "Надіслати повідомлення",
+    "onWaitlist": "У списку очікування",
+    "fullTryAnother": "Заповнено. спробуй іншу сесію",
+    "joinWaitlist": "Приєднатися до списку очікування",
+    "join": "Приєднатися"
   }
 }

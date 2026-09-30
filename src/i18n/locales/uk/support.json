@@ -12,7 +12,8 @@
     "conversations": "Розмови",
     "noConversations": "Поки що немає розмов",
     "startChat": "Почати розмову",
-    "welcomeTitle": "Чим я можу допомогти тобі сьогодні?"
+    "welcomeTitle": "Чим я можу допомогти тобі сьогодні?",
+    "defaultGreeting": "Привіт. Що зараз у тебе на думці?"
   },
   "messages": {
     "welcome": "Привіт! Я Thera, і я тут для тебе. Як ти почуваєшся сьогодні?",
@@ -227,5 +228,27 @@
     "transcribing": "Транскрибування...",
     "listeningSpeakNow": "Слухаю... говори зараз",
     "aiDisclaimer": "Theralink може помилятися. Не замінює професійну допомогу."
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Приватно для тебе",
+    "history": {
+      "subtitle": "Тут для тебе, завжди."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Розкажи, що на душі. Я вислухаю.",
+      "adjustTone": "Налаштувати тон і займенники"
+    },
+    "crisisDialog": {
+      "title": "Твоя безпека — найважливіше",
+      "description": "Схоже, ти переживаєш щось серйозне. Thera не призначена для кризової підтримки. Будь ласка, звернися по професійну допомогу негайно.",
+      "resourcesLabel": "Кризові ресурси:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (безкоштовно, 24/7)",
+      "shout": "📱 Shout: Надішли SMS з текстом HELLO на номер 85258",
+      "international": "🌍 Міжнародно: відвідай /get-help",
+      "viewAllResources": "Переглянути всі кризові ресурси",
+      "continueAnyway": "Все одно продовжити спілкування з Thera"
+    }
   }
 }

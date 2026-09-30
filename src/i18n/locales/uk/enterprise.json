@@ -389,5 +389,61 @@
     "toastMemberAssignedDescription": "Учасника призначено до відділу",
     "toastMemberUnassignedDescription": "Призначення учасника скасовано",
     "toastAssignFailedDescription": "Не вдалося призначити учасника"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Поки що недостатньо учасників для аналітики команди",
+    "insufficientDataBody": "Аналітика стане доступною, коли твоя команда досягне 5 активних учасників із даними чек-інів, щоб забезпечити конфіденційність.",
+    "memberCountBadge": "{{count}} / 5 учасників",
+    "reportEyebrow": "Звіт про добробут команди",
+    "basedOnMembers": "На основі {{count}} учасників · Оновлено цього тижня",
+    "engagementBadge": "Залученість: {{label}}",
+    "engagementLevels": {
+      "excellent": "Відмінна",
+      "good": "Добра",
+      "moderate": "Помірна",
+      "needsAttention": "Потребує уваги"
+    },
+    "metrics": {
+      "avgMoodLabel": "Середній показник настрою",
+      "avgMoodSub": "Чим вище, тим краще",
+      "avgStressLabel": "Середній рівень стресу",
+      "avgStressSub": "Чим нижче, тим краще",
+      "weeklyActiveLabel": "Активні за тиждень",
+      "weeklyActiveSub": "{{count}} чек-інів",
+      "modulesDoneLabel": "Завершено модулів",
+      "modulesDoneSub": "Цього тижня"
+    },
+    "moodTrend": {
+      "title": "Тренд настрою команди",
+      "description": "Ковзне середнє за 4 тижні",
+      "tooltipLabel": "Настрій"
+    },
+    "wellbeingDistribution": {
+      "title": "Розподіл добробуту",
+      "description": "Індекс WHO-5 · % учасників",
+      "tooltipLabel": "Учасники",
+      "thriving": "Процвітають",
+      "moderate": "Помірний стан",
+      "atRisk": "У групі ризику"
+    },
+    "platformAdoption": {
+      "title": "Використання платформи",
+      "description": "Як твоя команда використовує функції Theralink",
+      "checkinRateLabel": "Тижневий показник чек-інів",
+      "checkinRateSub": "Учасники, які зробили чек-ін за останні 7 днів",
+      "assessmentCompletionLabel": "Завершення оцінювання",
+      "assessmentCompletionSub": "Учасники, які пройшли принаймні одне клінічне оцінювання"
+    },
+    "riskSignal": {
+      "concernTitle": "Виявлено проблему з добробутом",
+      "healthyTitle": "Здоров'я команди виглядає добре",
+      "concernBody": "{{percent}}% оцінених учасників мають показник нижче порогу WHO-5. Варто розглянути проактивні заходи підтримки.",
+      "healthyBody": "Більшість учасників мають показник вище порогу добробуту WHO-5. Продовжуй у тому ж дусі."
+    },
+    "roiSummary": {
+      "title": "Підсумок окупності інвестицій",
+      "body": "{{checkIns}} чек-інів та {{modules}} завершених модулів цього тижня, що демонструє активні інвестиції співробітників у своє психічне здоров'я."
+    },
+    "footerDisclaimer": "Усі дані агреговані та знеособлені. Індивідуальні записи ніколи не передаються."
   }
 }

@@ -776,5 +776,47 @@
     "back": "Назад",
     "confirmRejection": "Підтвердити відхилення",
     "close": "Закрити"
+  },
+  "usersTab": {
+    "description": "Керуй ролями користувачів, підписками та попередженнями.",
+    "searchPlaceholder": "Пошук за електронною поштою або псевдонімом...",
+    "showingCount": "Показано {{filtered}} із {{total}} користувачів",
+    "noUsersFound": "Не знайдено користувачів, що відповідають твоєму пошуку."
+  },
+  "circlesTab": {
+    "title": "Керування колами",
+    "description": "Призначай шаблони порядку денного та модераторів для кіл підтримки.",
+    "agendaTemplateLabel": "Шаблон порядку денного",
+    "selectAgendaPlaceholder": "Обери порядок денний",
+    "noAgenda": "Немає порядку денного",
+    "moderatorLabel": "Модератор",
+    "noModerator": "Немає модератора",
+    "noCirclesFound": "Кіл не знайдено."
+  },
+  "tracksTab": {
+    "title": "Призначення треків",
+    "description": "Призначай модераторів до керованих треків для нагляду.",
+    "noDescription": "Немає опису",
+    "unknown": "Невідомо",
+    "addModeratorLabel": "Додати модератора",
+    "selectModeratorPlaceholder": "Обери модератора для додавання",
+    "noTracksFound": "Треків не знайдено."
+  },
+  "verificationRequestsTab": {
+    "loading": "Завантаження запитів на верифікацію...",
+    "title": "Запити на верифікацію терапевтів",
+    "description": "Переглядай і затверджуй кваліфікацію терапевтів, перш ніж вона з'явиться на маркетплейсі",
+    "searchPlaceholder": "Пошук за електронною поштою або номером ліцензії...",
+    "allCount": "Усі ({{count}})",
+    "pendingCount": "Очікує ({{count}})",
+    "approvedCount": "Схвалено ({{count}})",
+    "rejectedCount": "Відхилено ({{count}})",
+    "showingCount": "Показано {{count}} запитів",
+    "unknown": "Невідомо",
+    "licenseLabel": "Ліцензія:",
+    "numberLabel": "Номер:",
+    "stateLabel": "Штат/регіон:",
+    "reviewBtn": "Переглянути",
+    "noRequestsFound": "Запитів на верифікацію не знайдено."
   }
 }

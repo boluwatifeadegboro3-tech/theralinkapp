@@ -390,5 +390,61 @@
     "toastMemberAssignedDescription": "Участник назначен в отдел",
     "toastMemberUnassignedDescription": "Назначение участника отменено",
     "toastAssignFailedDescription": "Не удалось назначить участника"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Пока недостаточно участников для аналитики команды",
+    "insufficientDataBody": "Аналитика станет доступна, когда в вашей команде будет 5 активных участников с данными чек-инов, чтобы обеспечить конфиденциальность.",
+    "memberCountBadge": "{{count}} / 5 участников",
+    "reportEyebrow": "Отчёт о благополучии команды",
+    "basedOnMembers": "На основе {{count}} участников · Обновлено на этой неделе",
+    "engagementBadge": "Вовлечённость: {{label}}",
+    "engagementLevels": {
+      "excellent": "Отличная",
+      "good": "Хорошая",
+      "moderate": "Средняя",
+      "needsAttention": "Требует внимания"
+    },
+    "metrics": {
+      "avgMoodLabel": "Средний показатель настроения",
+      "avgMoodSub": "Чем выше, тем лучше",
+      "avgStressLabel": "Средний уровень стресса",
+      "avgStressSub": "Чем ниже, тем лучше",
+      "weeklyActiveLabel": "Активны за неделю",
+      "weeklyActiveSub": "{{count}} чек-инов",
+      "modulesDoneLabel": "Завершено модулей",
+      "modulesDoneSub": "На этой неделе"
+    },
+    "moodTrend": {
+      "title": "Динамика настроения команды",
+      "description": "Скользящее среднее за 4 недели",
+      "tooltipLabel": "Настроение"
+    },
+    "wellbeingDistribution": {
+      "title": "Распределение благополучия",
+      "description": "Индекс WHO-5 · % участников",
+      "tooltipLabel": "Участники",
+      "thriving": "Процветают",
+      "moderate": "Умеренное состояние",
+      "atRisk": "В группе риска"
+    },
+    "platformAdoption": {
+      "title": "Использование платформы",
+      "description": "Как ваша команда использует функции Theralink",
+      "checkinRateLabel": "Еженедельная доля чек-инов",
+      "checkinRateSub": "Участники, сделавшие чек-ин за последние 7 дней",
+      "assessmentCompletionLabel": "Завершение оценки",
+      "assessmentCompletionSub": "Участники, прошедшие хотя бы одну клиническую оценку"
+    },
+    "riskSignal": {
+      "concernTitle": "Обнаружена проблема с благополучием",
+      "healthyTitle": "Здоровье команды выглядит хорошо",
+      "concernBody": "{{percent}}% оценённых участников имеют показатель ниже порога WHO-5. Стоит рассмотреть проактивные меры поддержки.",
+      "healthyBody": "Большинство участников имеют показатель выше порога благополучия WHO-5. Продолжайте в том же духе."
+    },
+    "roiSummary": {
+      "title": "Сводка по возврату инвестиций",
+      "body": "{{checkIns}} чек-инов и {{modules}} завершённых модулей за эту неделю, что демонстрирует активное инвестирование сотрудников в собственное психическое здоровье."
+    },
+    "footerDisclaimer": "Все данные агрегированы и обезличены. Индивидуальные записи никогда не передаются."
   }
 }

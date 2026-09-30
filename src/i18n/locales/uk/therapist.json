@@ -108,7 +108,10 @@
     "engagementTitle": "Оцінка залученості",
     "engagementHigh": "Висока",
     "engagementMedium": "Середня",
-    "engagementLow": "Низька"
+    "engagementLow": "Низька",
+    "clientFallback": "Клієнт",
+    "external": "Зовнішній",
+    "assignExercise": "Призначити вправу"
   },
   "clientDetail": {
     "openWorkspace": "Робочий простір",
@@ -2599,5 +2602,32 @@
     "toastInvalidTimeTitle": "Недійсний час",
     "toastInvalidTimeDescription": "Будь ласка, вибери майбутню дату й час",
     "toastScheduleFailedDescription": "Не вдалося запланувати відеосесію"
+  },
+  "taskManager": {
+    "title": "Завдання",
+    "subtitle": "Відстежуй подальші кроки та список справ для своєї практики.",
+    "addPlaceholder": "Додати завдання...",
+    "add": "Додати",
+    "suggested": "Пропоновані",
+    "suggestionRiskFlag": "Перевір {{name}}. позначка ризику",
+    "suggestionMoodDeclining": "Переглянь {{name}}. настрій погіршується",
+    "suggestionReply": "Відповісти {{name}}",
+    "completedCount": "Завершено ({{count}})",
+    "empty": "Поки немає завдань. Додай одне вище або натисни на пропозицію."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} запрошення очікує відповіді",
+    "pendingInvitationsCount_few": "{{count}} запрошення очікують відповіді",
+    "pendingInvitationsCount_many": "{{count}} запрошень очікує відповіді",
+    "pendingInvitationsCount_other": "{{count}} запрошення очікує відповіді",
+    "emptyTitle": "Твій робочий простір клієнтів",
+    "emptyBody": "Ти можеш використовувати Theralink для організації своєї практики навіть без підключених клієнтів. Нотатки, завдання та доступність працюють самостійно. Запрошуй клієнтів, коли будеш готовий(-а).",
+    "headerTitle": "Клієнти",
+    "inviteButton": "Запросити клієнта",
+    "needsAttentionTitle": "Потребує уваги",
+    "needsAttentionCount_one": "{{count}} клієнт із поточним сигналом безпеки, який варто переглянути",
+    "needsAttentionCount_few": "{{count}} клієнти із поточним сигналом безпеки, яких варто переглянути",
+    "needsAttentionCount_many": "{{count}} клієнтів із поточним сигналом безпеки, яких варто переглянути",
+    "needsAttentionCount_other": "{{count}} клієнта із поточним сигналом безпеки, якого варто переглянути"
   }
 }

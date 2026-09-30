@@ -776,5 +776,47 @@
     "back": "Назад",
     "confirmRejection": "Подтвердить отказ",
     "close": "Закрыть"
+  },
+  "usersTab": {
+    "description": "Управляйте ролями пользователей, подписками и предупреждениями.",
+    "searchPlaceholder": "Поиск по email или псевдониму...",
+    "showingCount": "Показано {{filtered}} из {{total}} пользователей",
+    "noUsersFound": "Не найдено пользователей, соответствующих вашему поиску."
+  },
+  "circlesTab": {
+    "title": "Управление кругами",
+    "description": "Назначайте шаблоны повестки и модераторов для групп поддержки.",
+    "agendaTemplateLabel": "Шаблон повестки",
+    "selectAgendaPlaceholder": "Выберите повестку",
+    "noAgenda": "Нет повестки",
+    "moderatorLabel": "Модератор",
+    "noModerator": "Нет модератора",
+    "noCirclesFound": "Круги не найдены."
+  },
+  "tracksTab": {
+    "title": "Назначения треков",
+    "description": "Назначайте модераторов на направляющие треки для контроля.",
+    "noDescription": "Нет описания",
+    "unknown": "Неизвестно",
+    "addModeratorLabel": "Добавить модератора",
+    "selectModeratorPlaceholder": "Выберите модератора для добавления",
+    "noTracksFound": "Треки не найдены."
+  },
+  "verificationRequestsTab": {
+    "loading": "Загрузка запросов на верификацию...",
+    "title": "Запросы на верификацию терапевтов",
+    "description": "Просматривайте и утверждайте квалификацию терапевтов, прежде чем они появятся в маркетплейсе",
+    "searchPlaceholder": "Поиск по email или номеру лицензии...",
+    "allCount": "Все ({{count}})",
+    "pendingCount": "Ожидают ({{count}})",
+    "approvedCount": "Одобрено ({{count}})",
+    "rejectedCount": "Отклонено ({{count}})",
+    "showingCount": "Показано {{count}} запросов",
+    "unknown": "Неизвестно",
+    "licenseLabel": "Лицензия:",
+    "numberLabel": "Номер:",
+    "stateLabel": "Штат/регион:",
+    "reviewBtn": "Рассмотреть",
+    "noRequestsFound": "Запросы на верификацию не найдены."
   }
 }
