@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "Wszystkie narzędzia",
-    "subtitle": "Narzędzia terapeutyczne oparte na dowodach",
-    "search": "Szukaj narzędzi...",
-    "categories": "Kategorie",
-    "favorites": "Ulubione",
-    "noFavorites": "Brak ulubionych",
-    "noResults": "Żadne narzędzie nie pasuje do Twojego wyszukiwania",
-    "recentlyUsed": "Ostatnio używane",
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "allExercises": "Wszystkie ćwiczenia",
+    "fromYourTherapist": "Od Twojego terapeuty",
+    "evidenceBasedSubtitle": "Ćwiczenia oparte na dowodach, wykonywane między sesjami",
+    "sections": {
+      "thinking": {
+        "label": "Myślenie",
+        "subtitle": "Praca z myślami w duchu CBT",
+        "info": "Narzędzia oparte na CBT do rozpoznawania i przekształcania niepomocnych myśli, przekonań kluczowych i wzorców zamartwiania się.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Kwestionowanie myśli",
+            "description": "Rozpoznaj i przekształć negatywne wzorce myślowe",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Analiza przekonań",
+            "description": "Zakwestionuj surową samokrytykę i przekonania kluczowe",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Drzewo zmartwień",
+            "description": "Zdecyduj, czy zmartwienie wymaga działania, czy warto je odpuścić",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Drabina ekspozycji",
+            "description": "Mierz się z lękami krok po kroku, z bieżącym śledzeniem postępów",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emocje",
+        "subtitle": "Regulacja i stabilizacja",
+        "info": "Narzędzia oparte na DBT i pracy z ciałem do regulacji silnych emocji, redukcji napięcia i uspokajania układu nerwowego.",
+        "tools": {
+          "breathing": {
+            "title": "Regulacja oddechu",
+            "description": "Prowadzony oddech uspokajający układ nerwowy",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Ćwiczenie uziemiające",
+            "description": "Metoda uziemienia zmysłowego 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Umiejętność TIPP",
+            "description": "Fizjologiczna technika DBT. szybko redukuje silne emocje",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surfowanie na impulsie",
+            "description": "Przetrwaj silne pragnienia, nie działając pod ich wpływem",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Wizualizacja bezpiecznego miejsca",
+            "description": "Zbuduj w wyobraźni bezpieczne miejsce na chwile przytłoczenia",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Zestaw do samo-ukojenia",
+            "description": "Spersonalizowane menu radzenia sobie oparte na 5 zmysłach na chwile napięcia",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Wzorce",
+        "subtitle": "Świadomość behawioralna",
+        "info": "Śledź wyzwalacze, zachowania i codzienne wzorce, by zrozumieć, co napędza Twoje reakcje emocjonalne.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Dziennik zachowań",
+            "description": "Zaplanuj aktywności, które dają przyjemność i poczucie sprawstwa",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Minutnik ruminacji",
+            "description": "Ogranicz nadmierne rozmyślanie do konkretnego okna czasowego, a potem przekieruj uwagę",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Śledzenie wyzwalaczy",
+            "description": "Zapisuj wyzwalacze, emocje i reakcje. dostrzegaj wzorce w czasie",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Audyt energii",
+            "description": "Zmapuj, co codziennie odbiera Ci energię, a co ją przywraca",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Budowanie granic",
+            "description": "Określ, ćwicz i śledź swoje osobiste granice",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoedukacja",
+        "subtitle": "Zrozumienie swojego umysłu i ciała",
+        "info": "Wizualne wyjaśnienia pomagające zrozumieć cykl lęku, zniekształcenia poznawcze, reakcje na stres, style przywiązania i okno tolerancji.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Cykl lęku",
+            "description": "Zrozum pętlę wyzwalacz → unikanie → wzmocnienie",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Zniekształcenia poznawcze",
+            "description": "10 typowych pułapek myślowych z przykładami i sposobami radzenia sobie",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "Reakcja na stres",
+            "description": "Wyjaśnienie walki, ucieczki, zamrożenia i przypodobania się",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Style przywiązania",
+            "description": "Wzorce bezpieczny, lękowy, unikający i zdezorganizowany",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Okno tolerancji",
+            "description": "Strefy hiper- i hipopobudzenia oraz sposoby na utrzymanie regulacji",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Zmiana zachowania",
+        "subtitle": "Buduj nawyki i śledź cele",
+        "info": "Narzędzia do budowania codziennych nawyków, wyznaczania małych celów i śledzenia postępów w kierunku znaczącej zmiany zachowania.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Śledzenie nawyków",
+            "description": "Śledź codzienne nawyki za pomocą tygodniowej siatki realizacji",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Cele w mikrokrokach",
+            "description": "Podziel cele na małe kroki. śledź swoje postępy",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Plan bezpieczeństwa",
+        "subtitle": "Wsparcie kryzysowe i zapobieganie",
+        "info": "Ustrukturyzowane plany bezpieczeństwa na chwile kryzysu i zapobieganie nawrotom. najlepiej opracować je wspólnie z terapeutą.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plan radzenia sobie w kryzysie",
+            "description": "Plan bezpieczeństwa Stanleya-Browna. ustrukturyzowane wsparcie kryzysowe",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plan zapobiegania nawrotom",
+            "description": "Rozpoznaj wyzwalacze, sygnały ostrzegawcze i strategie radzenia sobie",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Przygotowanie",
+        "subtitle": "Świadomość między sesjami",
+        "info": "Przygotuj się do sesji terapeutycznej i podsumuj swój tydzień. Twój terapeuta widzi Twoje notatki z przygotowania do sesji.",
+        "tools": {
+          "session-prep": {
+            "title": "Przygotowanie do sesji",
+            "description": "Przygotuj notatki na kolejną sesję terapeutyczną. terapeuta może je zobaczyć",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Refleksja tygodniowa",
+            "description": "Trzy pytania, by świadomie zamknąć tydzień",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Planer czasu na zmartwienia",
+            "description": "Ogranicz zmartwienia do wyznaczonego okna czasowego, by nie przejęły kontroli",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Gotowość do zmiany",
+            "description": "Rozpoznaj swój etap zmiany i to, co popycha Cię naprzód",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Skrypty komunikacyjne",
+            "description": "Gotowe skrypty do trudnych rozmów",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Śledzenie pewności siebie w kontaktach społecznych",
+            "description": "Wyznaczaj i śledź małe wyzwania ekspozycji społecznej",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Szybkie wsparcie",
+        "subtitle": "Poniżej 5 minut",
+        "info": "Narzędzia szybkiego dostępu na chwile, gdy potrzebujesz natychmiastowego wsparcia. reset oddechowy, minutniki koncentracji i kontrola wypalenia.",
+        "tools": {
+          "reset": {
+            "title": "2-minutowy reset",
+            "description": "Szybkie uspokojenie. połączenie oddechu i uziemienia",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Blok skupienia",
+            "description": "Głęboka praca w stylu Pomodoro z dziennikiem rozproszeń",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostyka wypalenia",
+            "description": "Zmierz wypalenie w 3 wymiarach klinicznych",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Oceny kliniczne",
+        "subtitle": "Zwalidowane badania przesiewowe zdrowia psychicznego",
+        "info": "Standaryzowane, klinicznie zwalidowane oceny (PHQ-9, GAD-7, CORE-10 i inne) do monitorowania Twojego zdrowia psychicznego w czasie.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depresja",
+            "description": "Złoty standard przesiewowej oceny nasilenia depresji, 9 pozycji",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Lęk",
+            "description": "Zwalidowana 7-pozycyjna miara nasilenia lęku",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Dobrostan",
+            "description": "Wskaźnik pozytywnego dobrostanu. wyższy wynik = lepiej",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depresja, lęk i stres",
+            "description": "Trzy podskale w jednej, kompleksowej ocenie",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Dystres psychologiczny",
+            "description": "Miara dystresu zgodna z BACP, szeroko stosowana w terapii w Wielkiej Brytanii",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Skala Oceny Wyniku",
+            "description": "Szybka, 4-pozycyjna miara wyniku sesji (na początku sesji)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Skala Oceny Sesji",
+            "description": "Szybka, 4-pozycyjna miara sojuszu terapeutycznego (na końcu sesji)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Zobacz historię ocen",
+            "description": "Przejrzyj wcześniejsze wyniki i śledź swoje postępy w czasie",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Śledzenie nawyków",

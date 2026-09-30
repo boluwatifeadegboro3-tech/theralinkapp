@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Kembali",
+    "allExercises": "Semua latihan",
+    "fromYourTherapist": "Dari terapis Anda",
+    "evidenceBasedSubtitle": "Latihan berbasis bukti yang digunakan di antara sesi",
+    "sections": {
+      "thinking": {
+        "label": "Pikiran",
+        "subtitle": "Kerja pikiran berbasis CBT",
+        "info": "Alat berbasis CBT untuk mengenali dan menyusun ulang pikiran yang tidak membantu, keyakinan inti, dan pola kekhawatiran.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Tantang pikiran",
+            "description": "Kenali dan susun ulang pola pikir negatif",
+            "time": "3–5 menit"
+          },
+          "belief-examination": {
+            "title": "Pemeriksaan keyakinan",
+            "description": "Tantang kritik batin yang keras dan keyakinan inti",
+            "time": "5 menit"
+          },
+          "worry-tree": {
+            "title": "Pohon kekhawatiran",
+            "description": "Putuskan apakah kekhawatiran perlu ditindaklanjuti atau dilepaskan",
+            "time": "3 menit"
+          },
+          "exposure-ladder": {
+            "title": "Tangga eksposur",
+            "description": "Hadapi ketakutan secara bertahap langkah demi langkah dengan pelacakan",
+            "time": "10 menit"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emosi",
+        "subtitle": "Regulasi dan stabilisasi",
+        "info": "Alat berbasis DBT dan somatik untuk meregulasi emosi yang intens, mengurangi distres, dan menenangkan sistem saraf.",
+        "tools": {
+          "breathing": {
+            "title": "Regulasi pernapasan",
+            "description": "Pernapasan terpandu untuk menenangkan sistem saraf",
+            "time": "2–5 menit"
+          },
+          "grounding": {
+            "title": "Latihan grounding",
+            "description": "Metode grounding sensorik 5-4-3-2-1",
+            "time": "3 menit"
+          },
+          "tipp": {
+            "title": "Keterampilan TIPP",
+            "description": "Teknik fisiologis DBT. redakan emosi intens dengan cepat",
+            "time": "5 menit"
+          },
+          "urge-surfing": {
+            "title": "Urge surfing",
+            "description": "Lewati keinginan mendesak tanpa bertindak sesuai dorongan itu",
+            "time": "15 menit"
+          },
+          "safe-place": {
+            "title": "Visualisasi tempat aman",
+            "description": "Bangun tempat aman dalam pikiran untuk saat-saat kewalahan",
+            "time": "5 menit"
+          },
+          "self-soothing": {
+            "title": "Kotak penenang diri",
+            "description": "Menu koping 5 indra yang dipersonalisasi untuk distres",
+            "time": "5 menit"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Pola",
+        "subtitle": "Kesadaran perilaku",
+        "info": "Lacak pemicu, perilaku, dan pola harian untuk memahami apa yang mendorong respons emosional Anda.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Catatan perilaku",
+            "description": "Jadwalkan aktivitas yang membawa kesenangan dan rasa mampu",
+            "time": "5 menit"
+          },
+          "rumination-timer": {
+            "title": "Pengatur waktu ruminasi",
+            "description": "Batasi overthinking pada jendela waktu tertentu, lalu alihkan",
+            "time": "10 menit"
+          },
+          "trigger-tracker": {
+            "title": "Pelacak pemicu",
+            "description": "Catat pemicu, emosi, dan respons. kenali pola dari waktu ke waktu",
+            "time": "3 menit"
+          },
+          "energy-audit": {
+            "title": "Audit energi",
+            "description": "Petakan apa yang menguras dan memulihkan energi Anda setiap hari",
+            "time": "5 menit"
+          },
+          "boundary-builder": {
+            "title": "Pembangun batasan",
+            "description": "Tentukan, latih, dan lacak batasan pribadi Anda",
+            "time": "8 menit"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psikoedukasi",
+        "subtitle": "Memahami pikiran dan tubuh Anda",
+        "info": "Penjelasan visual untuk membantu Anda memahami siklus kecemasan, distorsi kognitif, respons stres, gaya kelekatan, dan window of tolerance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Siklus kecemasan",
+            "description": "Pahami lingkaran pemicu → penghindaran → penguatan",
+            "time": "3 menit"
+          },
+          "cognitive-distortions": {
+            "title": "Distorsi kognitif",
+            "description": "10 jebakan pikiran umum lengkap dengan contoh dan solusinya",
+            "time": "5 menit"
+          },
+          "stress-response": {
+            "title": "Respons stres",
+            "description": "Penjelasan fight, flight, freeze, dan fawn",
+            "time": "3 menit"
+          },
+          "attachment-styles": {
+            "title": "Gaya kelekatan",
+            "description": "Pola aman, cemas, menghindar, dan tidak teratur",
+            "time": "4 menit"
+          },
+          "window-of-tolerance": {
+            "title": "Window of tolerance",
+            "description": "Zona hiper/hipoarousal dan cara tetap teregulasi",
+            "time": "3 menit"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Perubahan perilaku",
+        "subtitle": "Bangun kebiasaan dan lacak tujuan",
+        "info": "Alat untuk membangun kebiasaan harian, menetapkan tujuan kecil, dan melacak kemajuan Anda menuju perubahan perilaku yang berarti.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Pelacak kebiasaan",
+            "description": "Lacak kebiasaan harian dengan grid pencapaian mingguan",
+            "time": "2 menit"
+          },
+          "micro-goals": {
+            "title": "Tujuan tugas kecil",
+            "description": "Pecah tujuan menjadi langkah-langkah kecil. lacak kemajuan Anda",
+            "time": "5 menit"
+          }
+        }
+      },
+      "safety": {
+        "label": "Perencanaan keselamatan",
+        "subtitle": "Dukungan krisis dan pencegahan",
+        "info": "Rencana keselamatan terstruktur untuk momen krisis dan pencegahan kekambuhan. idealnya diselesaikan bersama terapis Anda.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Rencana koping krisis",
+            "description": "Rencana keselamatan Stanley-Brown. dukungan krisis yang terstruktur",
+            "time": "15 menit"
+          },
+          "relapse-prevention": {
+            "title": "Rencana pencegahan kekambuhan",
+            "description": "Kenali pemicu, tanda peringatan, dan strategi koping",
+            "time": "10 menit"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Persiapan",
+        "subtitle": "Kesadaran antar sesi",
+        "info": "Persiapkan sesi terapi Anda dan renungkan minggu Anda. terapis Anda dapat melihat catatan persiapan sesi Anda.",
+        "tools": {
+          "session-prep": {
+            "title": "Persiapan sesi",
+            "description": "Siapkan catatan untuk sesi terapi berikutnya. terapis Anda dapat melihat ini",
+            "time": "5 menit"
+          },
+          "weekly-reflection": {
+            "title": "Refleksi mingguan",
+            "description": "Tiga pertanyaan untuk menutup minggu dengan penuh kesadaran",
+            "time": "5 menit"
+          },
+          "worry-time": {
+            "title": "Pengatur waktu khawatir",
+            "description": "Batasi kekhawatiran pada jendela waktu tertentu agar tidak mengambil alih",
+            "time": "5 menit"
+          },
+          "change-readiness": {
+            "title": "Kesiapan berubah",
+            "description": "Kenali tahap perubahan Anda dan apa yang mendorong Anda maju",
+            "time": "10 menit"
+          },
+          "communication-templates": {
+            "title": "Skrip komunikasi",
+            "description": "Skrip siap pakai untuk percakapan yang sulit",
+            "time": "5 menit"
+          },
+          "social-confidence": {
+            "title": "Pelacak kepercayaan diri sosial",
+            "description": "Tetapkan dan lacak tantangan eksposur sosial kecil",
+            "time": "5 menit"
+          }
+        }
+      },
+      "quick": {
+        "label": "Dukungan cepat",
+        "subtitle": "Kurang dari 5 menit",
+        "info": "Alat akses cepat untuk saat-saat Anda membutuhkan dukungan segera. reset pernapasan, pengatur waktu fokus, dan pemeriksaan burnout.",
+        "tools": {
+          "reset": {
+            "title": "Reset 2 menit",
+            "description": "Ketenangan cepat. pernapasan dan grounding digabungkan",
+            "time": "2 menit"
+          },
+          "focus-block": {
+            "title": "Blok fokus",
+            "description": "Kerja mendalam gaya Pomodoro dengan catatan gangguan",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostik burnout",
+            "description": "Ukur burnout dalam 3 dimensi klinis",
+            "time": "5 menit"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Asesmen klinis",
+        "subtitle": "Skrining kesehatan mental yang tervalidasi",
+        "info": "Asesmen terstandardisasi dan tervalidasi secara klinis (PHQ-9, GAD-7, CORE-10, dan lainnya) untuk mengukur kesehatan mental Anda dari waktu ke waktu.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depresi",
+            "description": "Skrining tingkat keparahan depresi 9 item standar emas",
+            "time": "2–3 menit"
+          },
+          "gad7": {
+            "title": "GAD-7. Kecemasan",
+            "description": "Ukuran tingkat keparahan kecemasan 7 item yang tervalidasi",
+            "time": "2 menit"
+          },
+          "who5": {
+            "title": "WHO-5. Kesejahteraan",
+            "description": "Indeks kesejahteraan positif. skor lebih tinggi = lebih baik",
+            "time": "2 menit"
+          },
+          "dass21": {
+            "title": "DASS-21. Depresi, Kecemasan & Stres",
+            "description": "Tiga subskala dalam satu asesmen komprehensif",
+            "time": "5 menit"
+          },
+          "core10": {
+            "title": "CORE-10. Distres psikologis",
+            "description": "Ukuran distres selaras BACP yang banyak digunakan dalam terapi di Inggris",
+            "time": "3 menit"
+          },
+          "ors": {
+            "title": "ORS. Skala Penilaian Hasil",
+            "description": "Ukuran hasil sesi 4 item yang cepat (awal sesi)",
+            "time": "1 menit"
+          },
+          "srs": {
+            "title": "SRS. Skala Penilaian Sesi",
+            "description": "Ukuran aliansi terapeutik 4 item yang cepat (akhir sesi)",
+            "time": "1 menit"
+          },
+          "assessment-history": {
+            "title": "Lihat riwayat asesmen",
+            "description": "Tinjau skor masa lalu dan lacak kemajuan Anda dari waktu ke waktu",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

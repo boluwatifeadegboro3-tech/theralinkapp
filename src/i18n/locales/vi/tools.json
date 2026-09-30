@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "Tất cả công cụ",
-    "subtitle": "Công cụ trị liệu dựa trên bằng chứng",
-    "search": "Tìm công cụ...",
-    "categories": "Danh mục",
-    "favorites": "Yêu thích",
-    "noFavorites": "Chưa có mục yêu thích nào",
-    "noResults": "Không có công cụ nào khớp với tìm kiếm của bạn",
-    "recentlyUsed": "Đã dùng gần đây",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "allExercises": "Tất cả bài tập",
+    "fromYourTherapist": "Từ nhà trị liệu của bạn",
+    "evidenceBasedSubtitle": "Các bài tập dựa trên bằng chứng, sử dụng giữa các buổi trị liệu",
+    "sections": {
+      "thinking": {
+        "label": "Tư duy",
+        "subtitle": "Bài tập tư duy theo CBT",
+        "info": "Công cụ dựa trên CBT giúp nhận diện và tái cấu trúc những suy nghĩ không có ích, niềm tin cốt lõi và các kiểu lo âu.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Thách thức suy nghĩ",
+            "description": "Nhận diện và tái cấu trúc các kiểu suy nghĩ tiêu cực",
+            "time": "3–5 phút"
+          },
+          "belief-examination": {
+            "title": "Xem xét niềm tin",
+            "description": "Thách thức sự tự phê phán khắc nghiệt và các niềm tin cốt lõi",
+            "time": "5 phút"
+          },
+          "worry-tree": {
+            "title": "Cây lo âu",
+            "description": "Quyết định xem một mối lo có cần hành động hay nên buông bỏ",
+            "time": "3 phút"
+          },
+          "exposure-ladder": {
+            "title": "Thang phơi nhiễm",
+            "description": "Đối mặt với nỗi sợ từng bước một, có theo dõi tiến trình",
+            "time": "10 phút"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Cảm xúc",
+        "subtitle": "Điều hòa và ổn định",
+        "info": "Công cụ dựa trên DBT và cơ thể giúp điều hòa cảm xúc mạnh, giảm căng thẳng và làm dịu hệ thần kinh.",
+        "tools": {
+          "breathing": {
+            "title": "Điều hòa hơi thở",
+            "description": "Hướng dẫn thở để làm dịu hệ thần kinh",
+            "time": "2–5 phút"
+          },
+          "grounding": {
+            "title": "Bài tập neo giữ",
+            "description": "Phương pháp neo giữ giác quan 5-4-3-2-1",
+            "time": "3 phút"
+          },
+          "tipp": {
+            "title": "Kỹ năng TIPP",
+            "description": "Kỹ thuật sinh lý học của DBT. giảm nhanh cảm xúc mạnh",
+            "time": "5 phút"
+          },
+          "urge-surfing": {
+            "title": "Lướt qua cơn thôi thúc",
+            "description": "Vượt qua cơn thèm muốn mà không hành động theo nó",
+            "time": "15 phút"
+          },
+          "safe-place": {
+            "title": "Hình dung nơi an toàn",
+            "description": "Xây dựng một nơi an toàn trong tâm trí cho những lúc quá tải",
+            "time": "5 phút"
+          },
+          "self-soothing": {
+            "title": "Bộ công cụ tự xoa dịu",
+            "description": "Thực đơn ứng phó 5 giác quan được cá nhân hóa cho lúc căng thẳng",
+            "time": "5 phút"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Khuôn mẫu",
+        "subtitle": "Nhận thức về hành vi",
+        "info": "Theo dõi các yếu tố kích hoạt, hành vi và khuôn mẫu hằng ngày để hiểu điều gì thúc đẩy phản ứng cảm xúc của bạn.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Nhật ký hành vi",
+            "description": "Lên lịch các hoạt động mang lại niềm vui và cảm giác làm chủ",
+            "time": "5 phút"
+          },
+          "rumination-timer": {
+            "title": "Hẹn giờ suy nghĩ lặp lại",
+            "description": "Giới hạn việc suy nghĩ quá mức trong một khoảng thời gian, sau đó chuyển hướng",
+            "time": "10 phút"
+          },
+          "trigger-tracker": {
+            "title": "Theo dõi yếu tố kích hoạt",
+            "description": "Ghi lại yếu tố kích hoạt, cảm xúc và phản ứng. nhận ra khuôn mẫu theo thời gian",
+            "time": "3 phút"
+          },
+          "energy-audit": {
+            "title": "Kiểm tra năng lượng",
+            "description": "Lập bản đồ những gì làm cạn kiệt và phục hồi năng lượng của bạn mỗi ngày",
+            "time": "5 phút"
+          },
+          "boundary-builder": {
+            "title": "Xây dựng ranh giới",
+            "description": "Xác định, luyện tập và theo dõi ranh giới cá nhân của bạn",
+            "time": "8 phút"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Tâm lý giáo dục",
+        "subtitle": "Hiểu về tâm trí và cơ thể bạn",
+        "info": "Hình ảnh minh họa giúp bạn hiểu vòng lặp lo âu, các bóp méo nhận thức, phản ứng căng thẳng, kiểu gắn bó và cửa sổ dung nạp.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Vòng lặp lo âu",
+            "description": "Hiểu vòng lặp kích hoạt → né tránh → củng cố",
+            "time": "3 phút"
+          },
+          "cognitive-distortions": {
+            "title": "Bóp méo nhận thức",
+            "description": "10 bẫy tư duy phổ biến kèm ví dụ và cách khắc phục",
+            "time": "5 phút"
+          },
+          "stress-response": {
+            "title": "Phản ứng căng thẳng",
+            "description": "Giải thích về chống trả, bỏ chạy, đóng băng và làm hài lòng",
+            "time": "3 phút"
+          },
+          "attachment-styles": {
+            "title": "Kiểu gắn bó",
+            "description": "Các kiểu an toàn, lo âu, né tránh và hỗn loạn",
+            "time": "4 phút"
+          },
+          "window-of-tolerance": {
+            "title": "Cửa sổ dung nạp",
+            "description": "Vùng kích thích quá mức/thiếu hụt và cách duy trì sự điều hòa",
+            "time": "3 phút"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Thay đổi hành vi",
+        "subtitle": "Xây dựng thói quen và theo dõi mục tiêu",
+        "info": "Công cụ giúp xây dựng thói quen hằng ngày, đặt mục tiêu nhỏ và theo dõi tiến trình hướng đến thay đổi hành vi có ý nghĩa.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Theo dõi thói quen",
+            "description": "Theo dõi thói quen hằng ngày bằng lưới hoàn thành hằng tuần",
+            "time": "2 phút"
+          },
+          "micro-goals": {
+            "title": "Mục tiêu từng bước nhỏ",
+            "description": "Chia mục tiêu thành các bước nhỏ. theo dõi tiến trình của bạn",
+            "time": "5 phút"
+          }
+        }
+      },
+      "safety": {
+        "label": "Kế hoạch an toàn",
+        "subtitle": "Hỗ trợ khủng hoảng và phòng ngừa",
+        "info": "Kế hoạch an toàn có cấu trúc cho những thời điểm khủng hoảng và phòng ngừa tái phát. lý tưởng là hoàn thành cùng nhà trị liệu của bạn.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Kế hoạch ứng phó khủng hoảng",
+            "description": "Kế hoạch an toàn Stanley-Brown. hỗ trợ khủng hoảng có cấu trúc",
+            "time": "15 phút"
+          },
+          "relapse-prevention": {
+            "title": "Kế hoạch phòng ngừa tái phát",
+            "description": "Nhận diện yếu tố kích hoạt, dấu hiệu cảnh báo và chiến lược ứng phó",
+            "time": "10 phút"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Chuẩn bị",
+        "subtitle": "Nhận thức giữa các buổi trị liệu",
+        "info": "Chuẩn bị cho buổi trị liệu và nhìn lại tuần của bạn. nhà trị liệu của bạn có thể xem ghi chú chuẩn bị buổi trị liệu này.",
+        "tools": {
+          "session-prep": {
+            "title": "Chuẩn bị buổi trị liệu",
+            "description": "Chuẩn bị ghi chú cho buổi trị liệu tiếp theo. nhà trị liệu có thể xem những ghi chú này",
+            "time": "5 phút"
+          },
+          "weekly-reflection": {
+            "title": "Nhìn lại tuần",
+            "description": "Ba câu hỏi để khép lại tuần một cách có chủ đích",
+            "time": "5 phút"
+          },
+          "worry-time": {
+            "title": "Lên lịch thời gian lo âu",
+            "description": "Giới hạn lo âu trong một khoảng thời gian để nó không lấn át bạn",
+            "time": "5 phút"
+          },
+          "change-readiness": {
+            "title": "Sẵn sàng thay đổi",
+            "description": "Nhận diện giai đoạn thay đổi của bạn và điều gì giúp bạn tiến lên",
+            "time": "10 phút"
+          },
+          "communication-templates": {
+            "title": "Kịch bản giao tiếp",
+            "description": "Kịch bản có sẵn cho những cuộc trò chuyện khó khăn",
+            "time": "5 phút"
+          },
+          "social-confidence": {
+            "title": "Theo dõi sự tự tin xã hội",
+            "description": "Đặt và theo dõi những thử thách tiếp xúc xã hội nhỏ",
+            "time": "5 phút"
+          }
+        }
+      },
+      "quick": {
+        "label": "Hỗ trợ nhanh",
+        "subtitle": "Dưới 5 phút",
+        "info": "Công cụ truy cập nhanh cho những lúc bạn cần hỗ trợ ngay lập tức. tái tạo bằng hơi thở, hẹn giờ tập trung và kiểm tra kiệt sức.",
+        "tools": {
+          "reset": {
+            "title": "Tái tạo 2 phút",
+            "description": "Bình tĩnh nhanh chóng. kết hợp thở và neo giữ",
+            "time": "2 phút"
+          },
+          "focus-block": {
+            "title": "Khối tập trung",
+            "description": "Làm việc sâu theo phong cách Pomodoro kèm nhật ký xao nhãng",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Chẩn đoán kiệt sức",
+            "description": "Đo lường mức độ kiệt sức trên 3 khía cạnh lâm sàng",
+            "time": "5 phút"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Đánh giá lâm sàng",
+        "subtitle": "Sàng lọc sức khỏe tâm thần đã được kiểm chứng",
+        "info": "Các đánh giá chuẩn hóa, đã được kiểm chứng lâm sàng (PHQ-9, GAD-7, CORE-10 và nhiều hơn nữa) để đo lường sức khỏe tâm thần của bạn theo thời gian.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Trầm cảm",
+            "description": "Sàng lọc mức độ trầm cảm 9 mục, tiêu chuẩn vàng",
+            "time": "2–3 phút"
+          },
+          "gad7": {
+            "title": "GAD-7. Lo âu",
+            "description": "Thang đo mức độ lo âu 7 mục đã được kiểm chứng",
+            "time": "2 phút"
+          },
+          "who5": {
+            "title": "WHO-5. Sự an lạc",
+            "description": "Chỉ số an lạc tích cực. điểm càng cao càng tốt",
+            "time": "2 phút"
+          },
+          "dass21": {
+            "title": "DASS-21. Trầm cảm, Lo âu & Căng thẳng",
+            "description": "Ba thang đo con trong một đánh giá toàn diện",
+            "time": "5 phút"
+          },
+          "core10": {
+            "title": "CORE-10. Đau khổ tâm lý",
+            "description": "Thang đo đau khổ theo chuẩn BACP, được sử dụng rộng rãi trong trị liệu tại Anh",
+            "time": "3 phút"
+          },
+          "ors": {
+            "title": "ORS. Thang Đánh Giá Kết Quả",
+            "description": "Thang đo kết quả buổi trị liệu nhanh gồm 4 mục (đầu buổi)",
+            "time": "1 phút"
+          },
+          "srs": {
+            "title": "SRS. Thang Đánh Giá Buổi Trị Liệu",
+            "description": "Thang đo liên minh trị liệu nhanh gồm 4 mục (cuối buổi)",
+            "time": "1 phút"
+          },
+          "assessment-history": {
+            "title": "Xem lịch sử đánh giá",
+            "description": "Xem lại điểm số trước đây và theo dõi tiến trình của bạn theo thời gian",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Theo dõi thói quen",
