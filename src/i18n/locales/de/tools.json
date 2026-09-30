@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Zurück",
+    "allExercises": "Alle Übungen",
+    "fromYourTherapist": "Von deinem Therapeuten",
+    "evidenceBasedSubtitle": "Evidenzbasierte Übungen für die Zeit zwischen den Sitzungen",
+    "sections": {
+      "thinking": {
+        "label": "Denken",
+        "subtitle": "KVT-basierte Gedankenarbeit",
+        "info": "KVT-basierte Werkzeuge, um unhilfreiche Gedanken, Grundüberzeugungen und Sorgenmuster zu erkennen und neu zu bewerten.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Gedanken hinterfragen",
+            "description": "Erkenne und bewerte negative Denkmuster neu",
+            "time": "3–5 Min."
+          },
+          "belief-examination": {
+            "title": "Überzeugungen prüfen",
+            "description": "Stelle harte Selbstkritik und Grundüberzeugungen infrage",
+            "time": "5 Min."
+          },
+          "worry-tree": {
+            "title": "Sorgenbaum",
+            "description": "Entscheide, ob eine Sorge handlungsrelevant ist oder losgelassen werden sollte",
+            "time": "3 Min."
+          },
+          "exposure-ladder": {
+            "title": "Expositionsleiter",
+            "description": "Stelle dich deinen Ängsten Schritt für Schritt, mit Verlaufsverfolgung",
+            "time": "10 Min."
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emotionen",
+        "subtitle": "Regulation und Stabilisierung",
+        "info": "DBT- und körperbasierte Werkzeuge, um intensive Emotionen zu regulieren, Leidensdruck zu verringern und das Nervensystem zu beruhigen.",
+        "tools": {
+          "breathing": {
+            "title": "Atemregulation",
+            "description": "Geführte Atmung zur Beruhigung des Nervensystems",
+            "time": "2–5 Min."
+          },
+          "grounding": {
+            "title": "Erdungsübung",
+            "description": "5-4-3-2-1-Methode zur sensorischen Erdung",
+            "time": "3 Min."
+          },
+          "tipp": {
+            "title": "TIPP-Skill",
+            "description": "Physiologische DBT-Technik, um intensive Emotionen schnell zu senken",
+            "time": "5 Min."
+          },
+          "urge-surfing": {
+            "title": "Verlangen aussitzen",
+            "description": "Lass Verlangen vorbeiziehen, ohne danach zu handeln",
+            "time": "15 Min."
+          },
+          "safe-place": {
+            "title": "Sicherer-Ort-Visualisierung",
+            "description": "Baue dir einen mentalen sicheren Ort für Momente der Überforderung",
+            "time": "5 Min."
+          },
+          "self-soothing": {
+            "title": "Selbstberuhigungs-Set",
+            "description": "Personalisiertes 5-Sinne-Menü zur Bewältigung von Leidensdruck",
+            "time": "5 Min."
+          }
+        }
+      },
+      "patterns": {
+        "label": "Muster",
+        "subtitle": "Verhaltensbewusstsein",
+        "info": "Verfolge Auslöser, Verhaltensweisen und tägliche Muster, um zu verstehen, was deine emotionalen Reaktionen antreibt.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Verhaltensprotokoll",
+            "description": "Plane Aktivitäten, die Freude und Erfolgserlebnisse bringen",
+            "time": "5 Min."
+          },
+          "rumination-timer": {
+            "title": "Grübel-Timer",
+            "description": "Begrenze Grübeln auf ein festes Zeitfenster und lenke dich danach um",
+            "time": "10 Min."
+          },
+          "trigger-tracker": {
+            "title": "Auslöser-Tracker",
+            "description": "Protokolliere Auslöser, Gefühle und Reaktionen. erkenne Muster über die Zeit",
+            "time": "3 Min."
+          },
+          "energy-audit": {
+            "title": "Energie-Check",
+            "description": "Erfasse, was deine Energie täglich raubt und was sie wieder auflädt",
+            "time": "5 Min."
+          },
+          "boundary-builder": {
+            "title": "Grenzen-Baukasten",
+            "description": "Definiere, übe und verfolge deine persönlichen Grenzen",
+            "time": "8 Min."
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoedukation",
+        "subtitle": "Deinen Geist und Körper verstehen",
+        "info": "Visuelle Erklärungen zu Angstzyklen, kognitiven Verzerrungen, Stressreaktionen, Bindungsstilen und dem Toleranzfenster.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Der Angstzyklus",
+            "description": "Verstehe den Kreislauf aus Auslöser → Vermeidung → Verstärkung",
+            "time": "3 Min."
+          },
+          "cognitive-distortions": {
+            "title": "Kognitive Verzerrungen",
+            "description": "10 häufige Denkfallen mit Beispielen und Lösungen",
+            "time": "5 Min."
+          },
+          "stress-response": {
+            "title": "Die Stressreaktion",
+            "description": "Kampf, Flucht, Erstarren und Anpassung erklärt",
+            "time": "3 Min."
+          },
+          "attachment-styles": {
+            "title": "Bindungsstile",
+            "description": "Sichere, ängstliche, vermeidende und desorganisierte Muster",
+            "time": "4 Min."
+          },
+          "window-of-tolerance": {
+            "title": "Toleranzfenster",
+            "description": "Hyper- und Hypoerregungszonen und wie du reguliert bleibst",
+            "time": "3 Min."
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Verhaltensänderung",
+        "subtitle": "Gewohnheiten aufbauen und Ziele verfolgen",
+        "info": "Werkzeuge, um tägliche Gewohnheiten aufzubauen, Mikroziele zu setzen und deinen Fortschritt hin zu einer bedeutsamen Verhaltensänderung zu verfolgen.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Gewohnheits-Tracker",
+            "description": "Verfolge tägliche Gewohnheiten mit einem wöchentlichen Erledigungsraster",
+            "time": "2 Min."
+          },
+          "micro-goals": {
+            "title": "Mikroziele",
+            "description": "Teile Ziele in kleine Schritte auf. verfolge deinen Fortschritt",
+            "time": "5 Min."
+          }
+        }
+      },
+      "safety": {
+        "label": "Sicherheitsplanung",
+        "subtitle": "Krisenunterstützung und Prävention",
+        "info": "Strukturierte Sicherheitspläne für Krisenmomente und Rückfallprävention. idealerweise gemeinsam mit deinem Therapeuten ausgefüllt.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Krisen-Bewältigungsplan",
+            "description": "Stanley-Brown-Sicherheitsplan. strukturierte Unterstützung in der Krise",
+            "time": "15 Min."
+          },
+          "relapse-prevention": {
+            "title": "Rückfallpräventionsplan",
+            "description": "Identifiziere Auslöser, Warnzeichen und Bewältigungsstrategien",
+            "time": "10 Min."
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Vorbereitung",
+        "subtitle": "Bewusstsein zwischen den Sitzungen",
+        "info": "Bereite dich auf deine Therapiesitzungen vor und reflektiere deine Woche. dein Therapeut kann deine Vorbereitungsnotizen sehen.",
+        "tools": {
+          "session-prep": {
+            "title": "Sitzungsvorbereitung",
+            "description": "Bereite Notizen für deine nächste Therapiesitzung vor. dein Therapeut kann sie sehen",
+            "time": "5 Min."
+          },
+          "weekly-reflection": {
+            "title": "Wochenreflexion",
+            "description": "Drei Leitfragen, um die Woche bewusst abzuschließen",
+            "time": "5 Min."
+          },
+          "worry-time": {
+            "title": "Sorgenzeit-Planer",
+            "description": "Begrenze Sorgen auf ein festes Zeitfenster, damit sie nicht deinen Tag bestimmen",
+            "time": "5 Min."
+          },
+          "change-readiness": {
+            "title": "Veränderungsbereitschaft",
+            "description": "Erkenne deine Veränderungsphase und was dich voranbringt",
+            "time": "10 Min."
+          },
+          "communication-templates": {
+            "title": "Kommunikations-Skripte",
+            "description": "Fertige Skripte für schwierige Gespräche",
+            "time": "5 Min."
+          },
+          "social-confidence": {
+            "title": "Tracker für soziales Selbstvertrauen",
+            "description": "Setze dir kleine soziale Expositionsherausforderungen und verfolge sie",
+            "time": "5 Min."
+          }
+        }
+      },
+      "quick": {
+        "label": "Schnelle Hilfe",
+        "subtitle": "Unter 5 Minuten",
+        "info": "Schnell zugängliche Werkzeuge für Momente, in denen du sofortige Unterstützung brauchst. Atem-Resets, Fokus-Timer und Burnout-Checks.",
+        "tools": {
+          "reset": {
+            "title": "2-Minuten-Reset",
+            "description": "Schnelle Beruhigung. Atmung und Erdung kombiniert",
+            "time": "2 Min."
+          },
+          "focus-block": {
+            "title": "Fokusblock",
+            "description": "Konzentrierte Arbeit im Pomodoro-Stil mit Ablenkungsprotokoll",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Burnout-Diagnose",
+            "description": "Misst Burnout anhand von 3 klinischen Dimensionen",
+            "time": "5 Min."
+          }
+        }
+      },
+      "assessments": {
+        "label": "Klinische Assessments",
+        "subtitle": "Validierte Screenings für psychische Gesundheit",
+        "info": "Standardisierte, klinisch validierte Assessments (PHQ-9, GAD-7, CORE-10 und mehr), um deine psychische Gesundheit über die Zeit zu messen.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depression",
+            "description": "Goldstandard-Screening mit 9 Items zum Schweregrad einer Depression",
+            "time": "2–3 Min."
+          },
+          "gad7": {
+            "title": "GAD-7. Angst",
+            "description": "Validiertes 7-Item-Maß für den Schweregrad von Angst",
+            "time": "2 Min."
+          },
+          "who5": {
+            "title": "WHO-5. Wohlbefinden",
+            "description": "Index für positives Wohlbefinden. höhere Werte = besser",
+            "time": "2 Min."
+          },
+          "dass21": {
+            "title": "DASS-21. Depression, Angst & Stress",
+            "description": "Drei Subskalen in einem umfassenden Assessment",
+            "time": "5 Min."
+          },
+          "core10": {
+            "title": "CORE-10. Psychische Belastung",
+            "description": "BACP-orientiertes Belastungsmaß, weit verbreitet in der Therapie im Vereinigten Königreich",
+            "time": "3 Min."
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "Kurzes 4-Item-Maß zum Sitzungsergebnis (zu Beginn der Sitzung)",
+            "time": "1 Min."
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "Kurzes 4-Item-Maß zur therapeutischen Allianz (am Ende der Sitzung)",
+            "time": "1 Min."
+          },
+          "assessment-history": {
+            "title": "Bewertungsverlauf ansehen",
+            "description": "Sieh dir frühere Ergebnisse an und verfolge deinen Fortschritt über die Zeit",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

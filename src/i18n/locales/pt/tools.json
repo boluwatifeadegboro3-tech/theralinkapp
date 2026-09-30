@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Voltar",
+    "allExercises": "Todos os exercícios",
+    "fromYourTherapist": "Do seu terapeuta",
+    "evidenceBasedSubtitle": "Exercícios baseados em evidências para usar entre as sessões",
+    "sections": {
+      "thinking": {
+        "label": "Pensamento",
+        "subtitle": "Trabalho cognitivo baseado em TCC",
+        "info": "Ferramentas baseadas em TCC para identificar e reformular pensamentos pouco úteis, crenças centrais e padrões de preocupação.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Desafio de pensamentos",
+            "description": "Identifique e reformule padrões de pensamento negativos",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Exame de crenças",
+            "description": "Questione a autocrítica severa e as crenças centrais",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Árvore de preocupações",
+            "description": "Decida se uma preocupação exige ação ou precisa ser deixada de lado",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Escada de exposição",
+            "description": "Enfrente seus medos gradualmente, passo a passo, com acompanhamento",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emoções",
+        "subtitle": "Regulação e estabilização",
+        "info": "Ferramentas de TCD e somáticas para regular emoções intensas, reduzir o sofrimento e acalmar o sistema nervoso.",
+        "tools": {
+          "breathing": {
+            "title": "Regulação pela respiração",
+            "description": "Respiração guiada para acalmar o sistema nervoso",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Exercício de ancoragem",
+            "description": "Método de ancoragem sensorial 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Habilidade TIPP",
+            "description": "Técnica fisiológica da TCD para reduzir emoções intensas rapidamente",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surfar o impulso",
+            "description": "Deixe os impulsos passarem sem agir de acordo com eles",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualização de lugar seguro",
+            "description": "Construa um lugar seguro mental para momentos de sobrecarga",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Kit de autoacalmamento",
+            "description": "Menu personalizado de enfrentamento com os 5 sentidos para momentos de sofrimento",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Padrões",
+        "subtitle": "Consciência comportamental",
+        "info": "Registre gatilhos, comportamentos e padrões diários para entender o que impulsiona suas respostas emocionais.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Registro de comportamento",
+            "description": "Programe atividades que tragam prazer e sensação de realização",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Temporizador de ruminação",
+            "description": "Limite o excesso de pensamentos a uma janela definida e depois redirecione o foco",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Rastreador de gatilhos",
+            "description": "Registre gatilhos, emoções e respostas. identifique padrões ao longo do tempo",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Auditoria de energia",
+            "description": "Identifique o que esgota e o que restaura sua energia a cada dia",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Construtor de limites",
+            "description": "Defina, pratique e acompanhe seus limites pessoais",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psicoeducação",
+        "subtitle": "Entendendo sua mente e seu corpo",
+        "info": "Explicações visuais para ajudar você a entender os ciclos de ansiedade, as distorções cognitivas, as respostas ao estresse, os estilos de apego e a janela de tolerância.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "O ciclo da ansiedade",
+            "description": "Entenda o ciclo gatilho → esquiva → reforço",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Distorções cognitivas",
+            "description": "10 armadilhas mentais comuns, com exemplos e soluções",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "A resposta ao estresse",
+            "description": "Luta, fuga, paralisia e apaziguamento explicados",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Estilos de apego",
+            "description": "Padrões seguro, ansioso, evitativo e desorganizado",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Janela de tolerância",
+            "description": "Zonas de hiper e hipoativação e como se manter regulado",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Mudança de comportamento",
+        "subtitle": "Construa hábitos e acompanhe suas metas",
+        "info": "Ferramentas para construir hábitos diários, definir microobjetivos e acompanhar seu progresso rumo a uma mudança de comportamento significativa.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Rastreador de hábitos",
+            "description": "Acompanhe hábitos diários com uma grade semanal de conclusão",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Metas em microtarefas",
+            "description": "Divida metas em pequenos passos. acompanhe seu progresso",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Plano de segurança",
+        "subtitle": "Apoio e prevenção em crises",
+        "info": "Planos de segurança estruturados para momentos de crise e prevenção de recaídas. idealmente preenchidos com seu terapeuta.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plano de enfrentamento de crise",
+            "description": "Plano de segurança Stanley-Brown. apoio estruturado em crise",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plano de prevenção de recaída",
+            "description": "Identifique gatilhos, sinais de alerta e estratégias de enfrentamento",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Preparação",
+        "subtitle": "Consciência entre sessões",
+        "info": "Prepare-se para suas sessões de terapia e reflita sobre a sua semana. seu terapeuta pode ver suas notas de preparação.",
+        "tools": {
+          "session-prep": {
+            "title": "Preparação de sessão",
+            "description": "Prepare notas para sua próxima sessão de terapia. seu terapeuta pode vê-las",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Reflexão semanal",
+            "description": "Três perguntas para encerrar a semana com intenção",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Agendador de tempo de preocupação",
+            "description": "Limite a preocupação a uma janela definida para que ela não tome conta do seu dia",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Prontidão para mudança",
+            "description": "Identifique seu estágio de mudança e o que te faz avançar",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Roteiros de comunicação",
+            "description": "Roteiros prontos para conversas difíceis",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Rastreador de confiança social",
+            "description": "Defina e acompanhe pequenos desafios de exposição social",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Apoio rápido",
+        "subtitle": "Menos de 5 minutos",
+        "info": "Ferramentas de acesso rápido para os momentos em que você precisa de apoio imediato. reinícios de respiração, temporizadores de foco e verificações de esgotamento.",
+        "tools": {
+          "reset": {
+            "title": "Reinício de 2 minutos",
+            "description": "Calma rápida. respiração e ancoragem combinadas",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Bloco de foco",
+            "description": "Trabalho profundo estilo Pomodoro com registro de distrações",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnóstico de esgotamento",
+            "description": "Mede o esgotamento em 3 dimensões clínicas",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Avaliações clínicas",
+        "subtitle": "Triagens validadas de saúde mental",
+        "info": "Avaliações padronizadas e clinicamente validadas (PHQ-9, GAD-7, CORE-10 e outras) para medir sua saúde mental ao longo do tempo.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depressão",
+            "description": "Triagem padrão-ouro de 9 itens para a gravidade da depressão",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Ansiedade",
+            "description": "Medida validada de 7 itens para a gravidade da ansiedade",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Bem-estar",
+            "description": "Índice de bem-estar positivo. quanto maior a pontuação, melhor",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depressão, ansiedade e estresse",
+            "description": "Três subescalas em uma avaliação abrangente",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Sofrimento psicológico",
+            "description": "Medida de sofrimento alinhada ao BACP, amplamente usada na terapia no Reino Unido",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Escala de Avaliação de Resultados",
+            "description": "Medida rápida de 4 itens sobre o resultado da sessão (no início da sessão)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Escala de Avaliação da Sessão",
+            "description": "Medida rápida de 4 itens sobre a aliança terapêutica (no fim da sessão)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Ver histórico de avaliações",
+            "description": "Revise pontuações anteriores e acompanhe seu progresso ao longo do tempo",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

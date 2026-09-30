@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "Retour",
+    "allExercises": "Tous les exercices",
+    "fromYourTherapist": "De la part de ton thérapeute",
+    "evidenceBasedSubtitle": "Exercices fondés sur des données probantes, à utiliser entre les séances",
+    "sections": {
+      "thinking": {
+        "label": "Pensées",
+        "subtitle": "Travail cognitif basé sur la TCC",
+        "info": "Outils issus de la TCC pour identifier et reformuler les pensées inutiles, les croyances profondes et les schémas d'inquiétude.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Remise en question des pensées",
+            "description": "Identifie et reformule les schémas de pensée négatifs",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Examen des croyances",
+            "description": "Remets en question l'autocritique sévère et les croyances profondes",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Arbre des inquiétudes",
+            "description": "Détermine si une inquiétude appelle une action ou doit être lâchée",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Échelle d'exposition",
+            "description": "Affronte tes peurs progressivement, étape par étape, avec un suivi",
+            "time": "10 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Émotions",
+        "subtitle": "Régulation et stabilisation",
+        "info": "Outils issus de la TCD et de l'approche somatique pour réguler les émotions intenses, réduire la détresse et apaiser le système nerveux.",
+        "tools": {
+          "breathing": {
+            "title": "Régulation par la respiration",
+            "description": "Respiration guidée pour apaiser le système nerveux",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Exercice d'ancrage",
+            "description": "Méthode d'ancrage sensoriel 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Technique TIPP",
+            "description": "Technique physiologique de TCD pour réduire rapidement les émotions intenses",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surf sur l'envie",
+            "description": "Laisse passer les envies sans agir en fonction d'elles",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualisation d'un lieu sûr",
+            "description": "Construis un lieu sûr mental pour les moments de submersion",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Trousse d'apaisement",
+            "description": "Menu personnalisé d'apaisement par les 5 sens en cas de détresse",
+            "time": "5 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Schémas",
+        "subtitle": "Conscience comportementale",
+        "info": "Note tes déclencheurs, tes comportements et tes schémas quotidiens pour comprendre ce qui alimente tes réactions émotionnelles.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Journal des comportements",
+            "description": "Planifie des activités qui procurent plaisir et sentiment d'accomplissement",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Minuteur de ruminations",
+            "description": "Contiens les ruminations dans une plage définie, puis redirige ton attention",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Suivi des déclencheurs",
+            "description": "Note déclencheurs, émotions et réactions. repère les schémas au fil du temps",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Bilan d'énergie",
+            "description": "Identifie ce qui épuise et ce qui restaure ton énergie chaque jour",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Constructeur de limites",
+            "description": "Définis, pratique et suis tes limites personnelles",
+            "time": "8 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoéducation",
+        "subtitle": "Comprendre ton esprit et ton corps",
+        "info": "Des explications visuelles pour t'aider à comprendre les cycles d'anxiété, les distorsions cognitives, les réponses au stress, les styles d'attachement et la fenêtre de tolérance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Le cycle de l'anxiété",
+            "description": "Comprends la boucle déclencheur → évitement → renforcement",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Distorsions cognitives",
+            "description": "10 pièges de pensée courants, avec exemples et solutions",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "La réponse au stress",
+            "description": "Combat, fuite, sidération et soumission expliqués",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Styles d'attachement",
+            "description": "Schémas sécurisant, anxieux, évitant et désorganisé",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Fenêtre de tolérance",
+            "description": "Zones d'hyper et d'hypoactivation, et comment rester régulé",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Changement de comportement",
+        "subtitle": "Construis des habitudes et suis tes objectifs",
+        "info": "Des outils pour construire des habitudes quotidiennes, fixer des micro-objectifs et suivre ta progression vers un changement de comportement durable.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Suivi des habitudes",
+            "description": "Suis tes habitudes quotidiennes avec une grille de suivi hebdomadaire",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Objectifs en micro-tâches",
+            "description": "Décompose tes objectifs en petites étapes. suis ta progression",
+            "time": "5 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Plan de sécurité",
+        "subtitle": "Soutien de crise et prévention",
+        "info": "Des plans de sécurité structurés pour les moments de crise et la prévention des rechutes. idéalement à compléter avec ton thérapeute.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plan de gestion de crise",
+            "description": "Plan de sécurité Stanley-Brown. soutien structuré en cas de crise",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plan de prévention des rechutes",
+            "description": "Identifie déclencheurs, signes avant-coureurs et stratégies d'adaptation",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Préparation",
+        "subtitle": "Conscience entre les séances",
+        "info": "Prépare tes séances de thérapie et prends du recul sur ta semaine. ton thérapeute peut voir tes notes de préparation.",
+        "tools": {
+          "session-prep": {
+            "title": "Préparation de séance",
+            "description": "Prépare des notes pour ta prochaine séance de thérapie. ton thérapeute peut les voir",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Bilan hebdomadaire",
+            "description": "Trois questions pour clore la semaine avec intention",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Plage horaire pour les inquiétudes",
+            "description": "Contiens tes inquiétudes dans une plage définie pour qu'elles n'envahissent pas ta journée",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Disposition au changement",
+            "description": "Identifie ton étape de changement et ce qui te fait avancer",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Scripts de communication",
+            "description": "Des scripts prêts à l'emploi pour les conversations difficiles",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Suivi de confiance sociale",
+            "description": "Fixe et suis de petits défis d'exposition sociale",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Soutien rapide",
+        "subtitle": "Moins de 5 minutes",
+        "info": "Des outils d'accès rapide pour les moments où tu as besoin d'un soutien immédiat. réinitialisations respiratoires, minuteurs de concentration et bilans d'épuisement.",
+        "tools": {
+          "reset": {
+            "title": "Réinitialisation en 2 minutes",
+            "description": "Calme rapide. respiration et ancrage combinés",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Bloc de concentration",
+            "description": "Travail profond façon Pomodoro avec journal des distractions",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostic d'épuisement professionnel",
+            "description": "Mesure l'épuisement selon 3 dimensions cliniques",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Évaluations cliniques",
+        "subtitle": "Dépistages de santé mentale validés",
+        "info": "Des évaluations standardisées et validées cliniquement (PHQ-9, GAD-7, CORE-10 et plus) pour mesurer ta santé mentale au fil du temps.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Dépression",
+            "description": "Dépistage de référence en 9 items de la sévérité de la dépression",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Anxiété",
+            "description": "Mesure validée en 7 items de la sévérité de l'anxiété",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Bien-être",
+            "description": "Indice de bien-être positif. plus le score est élevé, mieux c'est",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Dépression, anxiété et stress",
+            "description": "Trois sous-échelles réunies dans une évaluation complète",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Détresse psychologique",
+            "description": "Mesure de détresse alignée sur le BACP, largement utilisée en thérapie au Royaume-Uni",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Échelle d'évaluation des résultats",
+            "description": "Mesure rapide en 4 items du résultat de la séance (en début de séance)",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Échelle d'évaluation de la séance",
+            "description": "Mesure rapide en 4 items de l'alliance thérapeutique (en fin de séance)",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Voir l'historique des évaluations",
+            "description": "Consulte tes scores passés et suis ta progression dans le temps",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",

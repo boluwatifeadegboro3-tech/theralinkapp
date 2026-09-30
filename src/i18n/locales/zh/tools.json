@@ -1,14 +1,279 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "back": "返回",
+    "allExercises": "所有练习",
+    "fromYourTherapist": "来自你的治疗师",
+    "evidenceBasedSubtitle": "基于循证的练习，供两次咨询之间使用",
+    "sections": {
+      "thinking": {
+        "label": "思维",
+        "subtitle": "基于CBT的思维练习",
+        "info": "基于认知行为疗法（CBT）的工具，帮助你识别并重新构建无益的想法、核心信念和担忧模式。",
+        "tools": {
+          "thought-challenge": {
+            "title": "思维挑战",
+            "description": "识别并重新构建消极思维模式",
+            "time": "3–5分钟"
+          },
+          "belief-examination": {
+            "title": "信念审视",
+            "description": "质疑苛刻的自我批评和核心信念",
+            "time": "5分钟"
+          },
+          "worry-tree": {
+            "title": "担忧决策树",
+            "description": "判断某个担忧是否需要行动，还是应该放下",
+            "time": "3分钟"
+          },
+          "exposure-ladder": {
+            "title": "暴露阶梯",
+            "description": "循序渐进地面对恐惧，并追踪进展",
+            "time": "10分钟"
+          }
+        }
+      },
+      "emotions": {
+        "label": "情绪",
+        "subtitle": "调节与稳定",
+        "info": "基于DBT和身体感受的工具，帮助你调节强烈情绪、减轻痛苦并安抚神经系统。",
+        "tools": {
+          "breathing": {
+            "title": "呼吸调节",
+            "description": "引导式呼吸，安抚神经系统",
+            "time": "2–5分钟"
+          },
+          "grounding": {
+            "title": "着陆练习",
+            "description": "5-4-3-2-1感官着陆法",
+            "time": "3分钟"
+          },
+          "tipp": {
+            "title": "TIPP技巧",
+            "description": "DBT生理调节技术，快速缓解强烈情绪",
+            "time": "5分钟"
+          },
+          "urge-surfing": {
+            "title": "冲动冲浪",
+            "description": "顺其自然地度过渴望，而不付诸行动",
+            "time": "15分钟"
+          },
+          "safe-place": {
+            "title": "安全空间想象",
+            "description": "为不堪重负的时刻构建一个心理上的安全空间",
+            "time": "5分钟"
+          },
+          "self-soothing": {
+            "title": "自我安抚工具包",
+            "description": "个性化的五感应对清单，用于缓解痛苦",
+            "time": "5分钟"
+          }
+        }
+      },
+      "patterns": {
+        "label": "模式",
+        "subtitle": "行为觉察",
+        "info": "追踪触发因素、行为和日常模式，了解是什么驱动了你的情绪反应。",
+        "tools": {
+          "behaviour-log": {
+            "title": "行为日志",
+            "description": "安排能带来愉悦感和成就感的活动",
+            "time": "5分钟"
+          },
+          "rumination-timer": {
+            "title": "反刍思维计时器",
+            "description": "将过度思考限制在一个固定时段内，之后转移注意力",
+            "time": "10分钟"
+          },
+          "trigger-tracker": {
+            "title": "触发因素追踪器",
+            "description": "记录触发因素、情绪和反应，发现长期的规律",
+            "time": "3分钟"
+          },
+          "energy-audit": {
+            "title": "精力审查",
+            "description": "找出每天消耗和恢复你精力的因素",
+            "time": "5分钟"
+          },
+          "boundary-builder": {
+            "title": "边界建立",
+            "description": "定义、练习并追踪你的个人边界",
+            "time": "8分钟"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "心理教育",
+        "subtitle": "了解你的身心",
+        "info": "通过可视化讲解帮助你理解焦虑循环、认知扭曲、压力反应、依恋类型和耐受窗口。",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "焦虑循环",
+            "description": "理解触发→回避→强化的循环",
+            "time": "3分钟"
+          },
+          "cognitive-distortions": {
+            "title": "认知扭曲",
+            "description": "10种常见思维陷阱，附举例和纠正方法",
+            "time": "5分钟"
+          },
+          "stress-response": {
+            "title": "压力反应",
+            "description": "战斗、逃跑、僵住与讨好反应解析",
+            "time": "3分钟"
+          },
+          "attachment-styles": {
+            "title": "依恋类型",
+            "description": "安全型、焦虑型、回避型与混乱型模式",
+            "time": "4分钟"
+          },
+          "window-of-tolerance": {
+            "title": "耐受窗口",
+            "description": "过度和低度唤起区域，以及如何保持调节状态",
+            "time": "3分钟"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "行为改变",
+        "subtitle": "养成习惯并追踪目标",
+        "info": "帮助你养成日常习惯、设定微目标，并追踪你在有意义的行为改变上的进展。",
+        "tools": {
+          "habit-tracker": {
+            "title": "习惯追踪器",
+            "description": "用每周完成情况表追踪日常习惯",
+            "time": "2分钟"
+          },
+          "micro-goals": {
+            "title": "微任务目标",
+            "description": "将目标拆解为小步骤，追踪你的进展",
+            "time": "5分钟"
+          }
+        }
+      },
+      "safety": {
+        "label": "安全计划",
+        "subtitle": "危机支持与预防",
+        "info": "为危机时刻和复发预防制定的结构化安全计划，最好与你的治疗师一起完成。",
+        "tools": {
+          "crisis-plan": {
+            "title": "危机应对计划",
+            "description": "Stanley-Brown安全计划，提供结构化的危机支持",
+            "time": "15分钟"
+          },
+          "relapse-prevention": {
+            "title": "复发预防计划",
+            "description": "识别触发因素、预警信号和应对策略",
+            "time": "10分钟"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "准备",
+        "subtitle": "咨询之间的觉察",
+        "info": "为你的心理咨询做准备，反思你的一周。你的治疗师可以看到你的咨询准备笔记。",
+        "tools": {
+          "session-prep": {
+            "title": "咨询准备",
+            "description": "为下一次咨询准备笔记，治疗师可以看到这些内容",
+            "time": "5分钟"
+          },
+          "weekly-reflection": {
+            "title": "每周反思",
+            "description": "三个问题，带着意图结束这一周",
+            "time": "5分钟"
+          },
+          "worry-time": {
+            "title": "担忧时间安排",
+            "description": "将担忧限制在一个固定时段内，避免它占据你的一天",
+            "time": "5分钟"
+          },
+          "change-readiness": {
+            "title": "改变准备度",
+            "description": "识别你所处的改变阶段，以及推动你前进的因素",
+            "time": "10分钟"
+          },
+          "communication-templates": {
+            "title": "沟通话术模板",
+            "description": "现成的话术模板，用于应对困难对话",
+            "time": "5分钟"
+          },
+          "social-confidence": {
+            "title": "社交自信追踪器",
+            "description": "设定并追踪小型社交暴露挑战",
+            "time": "5分钟"
+          }
+        }
+      },
+      "quick": {
+        "label": "快速支持",
+        "subtitle": "5分钟以内",
+        "info": "在你需要即时支持的时刻，快速获取的工具，包括呼吸重置、专注计时器和倦怠自查。",
+        "tools": {
+          "reset": {
+            "title": "2分钟重置",
+            "description": "快速平静，呼吸与着陆相结合",
+            "time": "2分钟"
+          },
+          "focus-block": {
+            "title": "专注时段",
+            "description": "番茄工作法式的深度工作，并记录分心情况",
+            "time": "番茄钟"
+          },
+          "burnout-check": {
+            "title": "倦怠自评",
+            "description": "从3个临床维度衡量职业倦怠程度",
+            "time": "5分钟"
+          }
+        }
+      },
+      "assessments": {
+        "label": "临床评估",
+        "subtitle": "经验证的心理健康筛查",
+        "info": "标准化、经临床验证的评估工具（PHQ-9、GAD-7、CORE-10等），帮助你长期追踪心理健康状况。",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9。抑郁症",
+            "description": "9项黄金标准抑郁严重程度筛查量表",
+            "time": "2–3分钟"
+          },
+          "gad7": {
+            "title": "GAD-7。焦虑症",
+            "description": "经验证的7项焦虑严重程度测量量表",
+            "time": "2分钟"
+          },
+          "who5": {
+            "title": "WHO-5。幸福感",
+            "description": "积极幸福感指数，分数越高越好",
+            "time": "2分钟"
+          },
+          "dass21": {
+            "title": "DASS-21。抑郁、焦虑与压力",
+            "description": "一份综合评估中包含三个子量表",
+            "time": "5分钟"
+          },
+          "core10": {
+            "title": "CORE-10。心理困扰",
+            "description": "与BACP标准接轨的困扰测量量表，在英国心理治疗中广泛使用",
+            "time": "3分钟"
+          },
+          "ors": {
+            "title": "ORS。结果评定量表",
+            "description": "快速的4项咨询效果测量（咨询开始时使用）",
+            "time": "1分钟"
+          },
+          "srs": {
+            "title": "SRS。咨询评定量表",
+            "description": "快速的4项治疗联盟测量（咨询结束时使用）",
+            "time": "1分钟"
+          },
+          "assessment-history": {
+            "title": "查看评估历史",
+            "description": "回顾过往分数，长期追踪你的进展",
+            "time": ""
+          }
+        }
+      }
+    }
   },
   "habitTracker": {
     "title": "Habit Tracker",
