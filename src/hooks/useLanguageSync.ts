@@ -24,8 +24,24 @@ export function useLanguageSync() {
           .eq('user_id', user.id)
           .maybeSingle();
 
+        // A language chosen on this device (e.g. on the landing page before
+        // signing in) wins over the saved account setting, and is saved back.
+        const local = localStorage.getItem('theralink_language');
+        if (local && local !== prefs?.language) {
+          await supabase
+            .from('user_preferences')
+            .upsert({ user_id: user.id, language: local }, { onConflict: 'user_id' });
+          if (local !== i18n.language) {
+            await ensureLocaleLoaded(local);
+            i18n.changeLanguage(local);
+          }
+          return;
+        }
+
         if (prefs?.language && prefs.language !== i18n.language) {
+          await ensureLocaleLoaded(prefs.language);
           i18n.changeLanguage(prefs.language);
+          localStorage.setItem('theralink_language', prefs.language);
         }
       } catch (error) {
         console.error('Failed to load language preference:', error);
