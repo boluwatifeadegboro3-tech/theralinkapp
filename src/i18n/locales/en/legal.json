@@ -474,8 +474,160 @@
       "footerLine": "Theralink. Safeguarding Policy. Page {{page}} of {{total}}"
     }
   },
-  "responsibleDisclosure": {},
-  "acceptableUsePolicy": {},
+  "responsibleDisclosure": {
+    "pageTitle": "Responsible Disclosure",
+    "pageDescription": "How to report a security vulnerability in Theralink, what to expect, and our safe-harbour testing rules.",
+    "backToTrust": "Back to Trust & Security",
+    "title": "Responsible Disclosure",
+    "lastReviewed": "Last reviewed: {{date}}",
+    "section1": {
+      "title": "How to report",
+      "body": "Email <1>info@theralinkapp.me</1> with the details of any security vulnerability you find. Include the affected URL or endpoint, the steps to reproduce, and the impact you believe it has. Screenshots or a short recording help."
+    },
+    "section2": {
+      "title": "What to expect",
+      "bullet1": "We acknowledge every report within 72 hours.",
+      "bullet2": "We investigate in good faith and keep you updated while we work on a fix.",
+      "bullet3": "We will credit you publicly if you would like us to, once the issue is resolved."
+    },
+    "section3": {
+      "title": "Testing rules",
+      "body": "Theralink holds sensitive mental-health data, so please do not run tests that could degrade the service for real users. That means no automated scanning of authenticated endpoints, no denial-of-service testing, no social engineering of staff or therapists, and no access to, modification of, or retention of another person's data. Use your own test account wherever possible."
+    },
+    "section4": {
+      "title": "Machine-readable policy",
+      "body": "The same contact details are published in our machine-readable security file at <1>/.well-known/security.txt</1>. Our full incident handling process is in the <2>Incident Response Policy</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Download PDF",
+    "title": "Acceptable Use Policy",
+    "effectiveDate": "Effective Date: {{date}}",
+    "section1": {
+      "title": "1. Purpose",
+      "body": "This Acceptable Use Policy (\"AUP\") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone."
+    },
+    "section2": {
+      "title": "2. Scope",
+      "body": "This policy applies to all users including individuals, therapists, moderators, and organisation administrators."
+    },
+    "section3": {
+      "title": "3. Acceptable Use",
+      "intro": "You may use Theralink to:",
+      "bullet1": "Complete check ins, reflections, and journal entries for personal emotional regulation",
+      "bullet2": "Participate in Peer Support Circles in a respectful manner",
+      "bullet3": "Use guided tracks and skill library resources for self-development",
+      "bullet4": "Communicate with your therapist through the platform",
+      "bullet5": "Manage your therapy practice (therapists)"
+    },
+    "section4": {
+      "title": "4. Prohibited Conduct",
+      "intro": "You must not:",
+      "bullet1": "Use the platform to harass, bully, threaten, or intimidate other users",
+      "bullet2": "Share another user's personal information without consent",
+      "bullet3": "Post content promoting self-harm, violence, or illegal activities",
+      "bullet4": "Misrepresent your identity or professional credentials",
+      "bullet5": "Use the platform for commercial solicitation unrelated to therapeutic services",
+      "bullet6": "Attempt to access other users' data or circumvent security measures",
+      "bullet7": "Use automated scripts, bots, or scrapers on the platform",
+      "bullet8": "Upload malicious files or code",
+      "bullet9": "Use AI features to generate harmful, misleading, or clinically dangerous content"
+    },
+    "section5": {
+      "title": "5. Peer Circle Conduct",
+      "intro": "Within Peer Support Circles, additional rules apply:",
+      "bullet1": "Respect confidentiality. do not share what others disclose outside the circle",
+      "bullet2": "Do not offer clinical advice if you are not a qualified professional",
+      "bullet3": "Follow moderator instructions",
+      "bullet4": "Use \"I\" statements and avoid confrontational language"
+    },
+    "section6": {
+      "title": "6. Content Standards",
+      "intro": "All content you create must not contain:",
+      "bullet1": "Hate speech or discriminatory content",
+      "bullet2": "Explicit sexual content",
+      "bullet3": "Content that violates intellectual property rights",
+      "bullet4": "Spam or repetitive disruptive content"
+    },
+    "section7": {
+      "title": "7. Enforcement",
+      "intro": "Violations of this policy may result in:",
+      "bullet1": "A formal warning",
+      "bullet2": "Temporary suspension of account features",
+      "bullet3": "Removal from Peer Support Circles",
+      "bullet4": "Permanent account termination",
+      "bullet5": "Reporting to relevant authorities where legally required",
+      "closing": "Theralink operates a <1>three-strike system</1> for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination."
+    },
+    "section8": {
+      "title": "8. Reporting Violations",
+      "body": "If you witness a violation, report it to <1>info@theralinkapp.me</1> or through the in-app moderation reporting system. All reports are reviewed confidentially."
+    },
+    "section9": {
+      "title": "9. Changes to This Policy",
+      "body": "We may update this AUP periodically. Material changes will be communicated via the platform. Continued use constitutes acceptance of the updated policy."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Location: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Acceptable Use Policy",
+      "effectiveDateLine": "Effective Date: {{date}}",
+      "section1Title": "1. Purpose",
+      "section1Body": "This Acceptable Use Policy (\"AUP\") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone.",
+      "section2Title": "2. Scope",
+      "section2Body": "This policy applies to all users including individuals, therapists, moderators, and organisation administrators.",
+      "section3Title": "3. Acceptable Use",
+      "section3Intro": "You may use Theralink to:",
+      "section3Bullet1": "• Complete check ins, reflections, and journal entries for personal emotional regulation",
+      "section3Bullet2": "• Participate in Peer Support Circles in a respectful manner",
+      "section3Bullet3": "• Use guided tracks and skill library resources for self-development",
+      "section3Bullet4": "• Communicate with your therapist through the platform",
+      "section3Bullet5": "• Manage your therapy practice (therapists)",
+      "section4Title": "4. Prohibited Conduct",
+      "section4Intro": "You must not:",
+      "section4Bullet1": "• Use the platform to harass, bully, threaten, or intimidate other users",
+      "section4Bullet2": "• Share another user's personal information without consent",
+      "section4Bullet3": "• Post content promoting self-harm, violence, or illegal activities",
+      "section4Bullet4": "• Misrepresent your identity or professional credentials",
+      "section4Bullet5": "• Use the platform for commercial solicitation unrelated to therapeutic services",
+      "section4Bullet6": "• Attempt to access other users' data or circumvent security measures",
+      "section4Bullet7": "• Use automated scripts, bots, or scrapers on the platform",
+      "section4Bullet8": "• Upload malicious files or code",
+      "section4Bullet9": "• Use AI features to generate harmful, misleading, or clinically dangerous content",
+      "section5Title": "5. Peer Circle Conduct",
+      "section5Intro": "Within Peer Support Circles, additional rules apply:",
+      "section5Bullet1": "• Respect confidentiality. do not share what others disclose outside the circle",
+      "section5Bullet2": "• Do not offer clinical advice if you are not a qualified professional",
+      "section5Bullet3": "• Follow moderator instructions",
+      "section5Bullet4": "• Use \"I\" statements and avoid confrontational language",
+      "section6Title": "6. Content Standards",
+      "section6Intro": "All content you create (journal entries, reflections, circle messages) must not contain:",
+      "section6Bullet1": "• Hate speech or discriminatory content",
+      "section6Bullet2": "• Explicit sexual content",
+      "section6Bullet3": "• Content that violates intellectual property rights",
+      "section6Bullet4": "• Spam or repetitive disruptive content",
+      "section7Title": "7. Enforcement",
+      "section7Intro": "Violations of this policy may result in:",
+      "section7Bullet1": "• A formal warning",
+      "section7Bullet2": "• Temporary suspension of account features",
+      "section7Bullet3": "• Removal from Peer Support Circles",
+      "section7Bullet4": "• Permanent account termination",
+      "section7Bullet5": "• Reporting to relevant authorities where legally required",
+      "section7Closing": "Theralink operates a three-strike system for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.",
+      "section8Title": "8. Reporting Violations",
+      "section8Body": "If you witness a violation of this policy, report it to info@theralinkapp.me or through the in-app moderation reporting system. All reports are reviewed confidentially.",
+      "section9Title": "9. Changes to This Policy",
+      "section9Body": "We may update this AUP periodically. Material changes will be communicated via the platform. Continued use constitutes acceptance of the updated policy.",
+      "section10Title": "10. Contact",
+      "section10Line1": "Email: info@theralinkapp.me",
+      "section10Line2": "Location: United Kingdom",
+      "footerLine": "Theralink. Acceptable Use Policy. Page {{page}} of {{total}}"
+    }
+  },
   "dataProcessingAgreement": {},
   "therapistAgreement": {},
   "securityFAQ": {},
