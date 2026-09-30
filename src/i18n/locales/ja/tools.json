@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "習慣トラッカー",
+    "description": "毎日の習慣を積み重ねましょう。各日にチェックを入れて、週ごとの進捗を確認できます。",
+    "addPlaceholder": "例：薬を飲む、15分歩く...",
+    "emptyState": "上のボックスに最初の習慣を追加して、記録を始めましょう",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "習慣を追加しました",
+    "habitRemoved": "習慣を削除しました"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "マイクロタスク目標",
+    "description": "目標を設定し、小さなステップに分解しましょう。小さな成功の積み重ねが勢いを生みます。",
+    "goalPlaceholder": "例：睡眠習慣を改善する",
+    "taskPlaceholder": "マイクロタスクを追加...",
+    "emptyState": "最初の目標を作成して始めましょう",
+    "goalCompleted": "🎉 目標達成！"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "エクスポージャー・ラダー",
+    "description": "恐れている状況に、不安の少ないものから多いものへと段階的に向き合っていきます。",
+    "addStep": "ステップを追加",
+    "placeholder": "恐れている状況を説明してください...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "成功した挑戦としてマーク",
+    "recordAttempt": "挑戦を記録",
+    "emptyState": "まだ項目がありません。最初の恐れを追加して始めましょう。",
+    "overallProgress": "全体の進捗",
+    "leastScary": "最も怖くない",
+    "mostScary": "最も怖い",
+    "howToUse": "使い方：",
+    "added": "ラダーに追加しました",
+    "greatProgress": "素晴らしい進歩です！🎉",
+    "everyAttempt": "一回一回の挑戦が強さを積み上げます",
     "cancel": "Cancel",
     "toastAddFailedTitle": "項目の追加に失敗しました",
     "toastRecordFailedTitle": "試行の記録に失敗しました",
     "toastDeleteFailedTitle": "削除に失敗しました"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "思考チャレンジャー",
+    "description": "CBTの手法を使って、役に立たない思考パターンに挑戦しましょう。",
+    "emotionPlaceholder": "または自分の感情を入力...",
+    "evidenceForPlaceholder": "この考えを支持する事実や経験は何ですか？正直に書いてください...",
+    "evidenceAgainstPlaceholder": "この考えに反する証拠は何ですか？考えてみましょう...",
+    "balancedPlaceholder": "この考えについて、よりバランスの取れた現実的な表現を書いてみましょう...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "これまでのチャレンジ",
+    "guidingQuestions": "ガイドとなる質問",
+    "saved": "思考チャレンジを保存しました！",
+    "newChallenge": "新しいチャレンジ",
+    "saveComplete": "保存して完了",
+    "howItWorks": "使い方",
     "toastSaveFailedTitle": "保存に失敗しました"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "処理済み（{{count}}）"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "エネルギー監査",
+    "description": "一日を通して、何があなたのエネルギーを消耗させ、何が回復させるかを記録しましょう。",
+    "drains": "エネルギーを消耗させるもの",
+    "gains": "エネルギーを回復させるもの",
+    "customDrainPlaceholder": "カスタムの消耗要因...",
+    "customGainPlaceholder": "カスタムの回復要因...",
+    "saved": "エネルギー監査を保存しました！",
+    "savedDesc": "自分のパターンを時間をかけて確認してみましょう。",
+    "cognitiveLoad": "認知的負荷",
+    "decisions": "決断した回数"
   },
   "behavioralActivation": {
     "title": "行動活性化ログ",
@@ -405,43 +405,43 @@
     "masteryHint": "どのくらい達成感を感じましたか？"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "フォーカスブロック・スケジューラー",
+    "description": "休憩を組み込んだフォーカスセッションで、集中力を管理しましょう。",
+    "completedPlaceholder": "完了したことを説明してください…",
+    "distractionPlaceholder": "何が気を散らしていますか？",
+    "start": "集中を開始",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "集中タイム",
+    "breakTime": "休憩タイム",
     "distractions": "Distractions",
     "toastSavedTitle": "フォーカスブロックを保存しました",
     "toastSaveFailedTitle": "保存できませんでした"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "反芻思考タイマー",
+    "description": "心配する時間に制限を設け、それから手放す練習をしましょう。",
+    "timesUp": "時間になりました！",
+    "timesUpDesc": "あなた専用の心配タイムが終了しました。",
+    "addTopic": "テーマを追加",
+    "addTopicDesc": "この時間中に何について考えたいですか？",
+    "sessionSaved": "セッションを保存しました！",
+    "sessionSavedDesc": "より健やかな思考パターンを築いています。",
+    "insightPlaceholder": "何か気づきはありましたか？この心配事は行動に移せるものですか？",
+    "thoughtPlaceholder": "今心にあることを書いてください..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "ワリー・ツリー（心配の整理木）",
+    "description": "心配事を効果的に処理するための決定木です。",
+    "worryPlaceholder": "心配していることは...",
+    "actionableMessage": "計画を立てましたね。では、その最初の小さな一歩を踏み出しましょう。",
+    "releaseMessage": "コントロールできないことを手放すことを選びましたね。それには強さが必要です。",
+    "isActionable": "これは行動に移せることですか？",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "それについて何ができますか？",
+    "startOver": "最初からやり直す",
     "identifyHeading": "何を考えていますか？",
     "identifySubheading": "心を占めている心配事を書き出してください",
     "continueBtn": "続ける",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "思考チャレンジャーを試す →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "認知の歪みガイド",
+    "description": "よくある思考の罠を見分けられるようになりましょう。",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "全か無か思考",
+        "example": "「完璧じゃなければ、私は完全に失敗だ」",
+        "fix": "中間の立場を探してみましょう。多くの物事はグラデーションの中に存在します。"
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "「仕事でミスをした。きっとクビになる」",
+        "fix": "「最も起こりそうな結果は何か？」と問いかけてみましょう。最悪の結果ではなく。"
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "読心術",
+        "example": "「みんな私のことを退屈で変な人だと思っている」",
+        "fix": "人の心を読むことはできません。証拠を確認しましょう。"
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "先読みの誤り",
+        "example": "「これは絶対にうまくいかない」",
+        "fix": "予測は事実ではありません。似たような状況で、これまで何が起きてきましたか？"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "感情的推論",
+        "example": "「不安を感じるから、何か危険なことがあるに違いない」",
+        "fix": "感情は事実ではありません。実際の危険がなくても不安は起こり得ます。"
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "〜すべき思考",
+        "example": "「もうこれは乗り越えているべきだ」",
+        "fix": "「すべき」を「〜したい」に置き換えてみましょう。その方が優しく、現実的です。"
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "「自分は本当にばかだ」",
+        "fix": "人格ではなく行動を描写しましょう：「私はミスをした」"
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "肯定的な側面の否定",
+        "example": "「あの褒め言葉は当てにならない。ただの社交辞令だ」",
+        "fix": "友人の成果に対しても、同じように軽く扱いますか？"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "「友達に予定をキャンセルされた。きっと私のせいだ」",
+        "fix": "自己非難だけでなく、あらゆる可能性を考えてみましょう。"
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "コミュニケーション・テンプレート",
+    "description": "難しい会話のために、すぐに使えるスクリプトです。",
+    "customizePlaceholder": "スクリプトをカスタマイズ...",
+    "copied": "クリップボードにコピーしました！",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "上手に断る",
+        "script": "声をかけてくれてありがとうございます。今は[依頼内容]をすることができません。ご理解いただけると嬉しいです。"
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "助けを求める",
+        "script": "[状況]に苦労していて、本当にサポートが必要です。[具体的な依頼内容]を手伝っていただけますか？とても助かります。"
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "建設的なフィードバックを伝える",
+        "script": "[具体的な行動]に気づいたので、自分の考えを共有したいと思います。[所感・影響]だと感じています。あなたはどう思いますか？あなたの意見も聞かせてください。"
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "誠実に謝罪する",
+        "script": "[具体的な行動]について謝りたいです。それがあなたにどう影響したか理解していますし、自分の責任を受け止めています。[具体的な変化]に取り組みます。今後どう進めるか話し合えますか？"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "難しい会話を切り出す",
+        "script": "ずっと話したかったことがあります。[必要としていること]が必要で、[感情]を感じています。[具体的な依頼]について話し合ってもらえますか？"
       }
     },
     "toastCopiedTitle": "コピーしました！",
     "toastCopiedDescription": "スクリプトをクリップボードにコピーしました。"
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "危機対処プラン",
+    "description": "つらい瞬間のための、あなただけの安全プランを作成しましょう。",
+    "warningSigns": "警告サイン",
+    "copingStrategies": "対処法",
+    "trustedContacts": "信頼できる連絡先",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "安全な環境",
+    "reasonsToLive": "生きる理由",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "名前／サービス",
+    "safeEnvironmentPlaceholder": "あなたの環境をより安全にするためにできるステップ...",
+    "reasonsPlaceholder": "あなたにとって最も大切なもの。人、目標、価値観など...",
+    "saved": "プランを保存しました！",
+    "savedDesc": "危機対処プランを更新しました。",
     "introText": "スタンリー・ブラウンモデルに基づく構造化された安全計画です。セラピストと一緒に、または一人で完成させてください。",
     "supportContactsTitle": "5. 助けを求めて連絡できる人",
     "supportContactsSubtitle": "サポートが必要なときに頼れる人たち",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "インナークリティック・トランスレーター",
+    "description": "厳しい自己批判を、思いやりのある言葉に変えましょう。",
+    "criticPlaceholder": "自分に言っている厳しい言葉を書いてください...",
+    "compassionatePlaceholder": "思いやりと理解をもって書き直してください...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "この状況にいる友人に、あなたなら何と言いますか？",
+      "この批判の裏にある恐れやニーズは何ですか？",
+      "背景を加えたり、困難さを認めたりできますか？"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "あなたは本当に怠け者だ。",
+        "compassionate": "あなたは疲れていて、やる気が出ずに苦労しています。それでいいのです。誰にでもエネルギーが低い日はあります。"
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "あなたは失敗作だ。",
+        "compassionate": "あなたは今、困難に直面しています。苦しんでいることは、あなたの価値を定めるものではありません。"
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "誰もあなたを好きじゃない。",
+        "compassionate": "あなたは孤独で、つながりがないと感じています。手を差し伸べることには勇気が要ります。"
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "翻訳を保存しました！",
     "journal": "Journal",
     "innerCriticSays": "内なる批評家はこう言う：",
     "compassionateTranslationLabel": "思いやりのある言い換え：",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "言い換えを削除しました。"
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "セッション準備",
+    "description": "ガイド付きのプロンプトで、セラピーセッションの準備をしましょう。",
+    "weekHighlights": "今週のハイライト",
+    "weekHighlightsPlaceholder": "印象に残った出来事、状況、瞬間…",
+    "emotionalTone": "感情のトーン",
+    "emotionalTonePlaceholder": "今週の感情のトーン。例：不安だった、希望が持てた、疲れ果てた…",
+    "topicToExplore": "掘り下げたいテーマ",
+    "topicToExplorePlaceholder": "最も探求したいテーマ、話題、感情…",
+    "questionsForTherapist": "セラピストへの質問",
+    "questionsPlaceholder": "気になっていることや聞きたいこと…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "セッション準備を保存しました！",
     "digestHeading": "セッション前ダイジェスト",
     "digestSubheading": "セラピーセッションの準備をしましょう。セラピストはこのメモを見ることができます",
     "lastSaved": "最終保存 {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "パターンを記録することは、あなたとセラピストの助けになります。"
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "週間振り返り",
+    "description": "一週間を振り返り、自己理解を深めましょう。",
+    "winsLabel": "成功と進歩",
+    "winsPlaceholder": "小さな成功も大切です。良い会話、習慣を続けたこと、誇らしく感じたことなど…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "つらかった状況、感情、パターンなど…",
+    "learningLabel": "重要な学び",
+    "learningPlaceholder": "自己批判ではなく。ひとつだけ、正直な学びを…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "振り返りを保存しました！",
     "subheading": "意図を持って一週間を締めくくる3つの質問",
     "lastReflection": "最終振り返り {{time}}",
     "wentWellLabel": "✅ 今週うまくいったことは？",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "今週を振り返る良い取り組みでした。"
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "社会的自信トラッカー",
+    "description": "社会的な場面での自信を記録し、育てていきましょう。",
+    "challengePlaceholder": "あなたの社会的な課題を説明してください…",
+    "reflectionPlaceholder": "何が起きましたか？何に気づきましたか？",
+    "addChallenge": "課題を追加",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "まだ記録された課題はありません",
     "toastAddedTitle": "チャレンジを追加しました",
     "toastAddFailedTitle": "チャレンジを保存できませんでした",
     "toastRemovedTitle": "チャレンジを削除しました"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "変化への準備度ワークシート",
+    "description": "変化のプロセスの中で、今自分がどこにいるかを評価しましょう。",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "まだ変化について考えていない。または変化は不可能だと感じている段階。"
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "変化が必要かもしれないと気づいているが、迷いがあり、まだ決心していない段階。"
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "準備を整えている段階。意欲を高め、最初のステップを計画している。"
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "実際に変化を起こしている段階。努力が求められ、サポートが重要。"
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "進歩を維持している段階。後退に対処し、新しいパターンを強化している。"
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "ワークシートを保存しました！",
     "history": "History",
     "toastSavedTitle": "ワークシートを保存しました",
     "toastSaveFailedTitle": "保存できませんでした"
