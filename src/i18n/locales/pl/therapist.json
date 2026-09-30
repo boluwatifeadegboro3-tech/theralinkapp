@@ -108,7 +108,10 @@
     "engagementTitle": "Wynik zaangażowania",
     "engagementHigh": "Wysoki",
     "engagementMedium": "Średni",
-    "engagementLow": "Niski"
+    "engagementLow": "Niski",
+    "clientFallback": "Klient",
+    "external": "Zewnętrzny",
+    "assignExercise": "Przypisz ćwiczenie"
   },
   "clientDetail": {
     "openWorkspace": "Przestrzeń robocza",
@@ -2599,5 +2602,32 @@
     "toastInvalidTimeTitle": "Nieprawidłowa godzina",
     "toastInvalidTimeDescription": "Wybierz przyszłą datę i godzinę",
     "toastScheduleFailedDescription": "Nie udało się zaplanować sesji wideo"
+  },
+  "taskManager": {
+    "title": "Zadania",
+    "subtitle": "Śledź działania następcze i listę spraw do zrobienia w swojej praktyce.",
+    "addPlaceholder": "Dodaj zadanie...",
+    "add": "Dodaj",
+    "suggested": "Sugerowane",
+    "suggestionRiskFlag": "Sprawdź {{name}}. zgłoszenie ryzyka",
+    "suggestionMoodDeclining": "Przejrzyj {{name}}. nastrój się pogarsza",
+    "suggestionReply": "Odpowiedz {{name}}",
+    "completedCount": "Ukończone ({{count}})",
+    "empty": "Brak zadań. Dodaj jedno powyżej lub kliknij sugestię."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} zaproszenie oczekuje na odpowiedź",
+    "pendingInvitationsCount_few": "{{count}} zaproszenia oczekują na odpowiedź",
+    "pendingInvitationsCount_many": "{{count}} zaproszeń oczekuje na odpowiedź",
+    "pendingInvitationsCount_other": "{{count}} zaproszenia oczekuje na odpowiedź",
+    "emptyTitle": "Twoja przestrzeń pracy z klientami",
+    "emptyBody": "Możesz korzystać z Theralink, aby organizować swoją praktykę nawet bez podłączonych klientów. Notatki, zadania i dostępność działają samodzielnie. Zaproś klientów, gdy będziesz gotowy/a.",
+    "headerTitle": "Klienci",
+    "inviteButton": "Zaproś klienta",
+    "needsAttentionTitle": "Wymaga uwagi",
+    "needsAttentionCount_one": "{{count}} klient z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_few": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_many": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
+    "needsAttentionCount_other": "{{count}} klienta z aktualnym sygnałem bezpieczeństwa do sprawdzenia"
   }
 }

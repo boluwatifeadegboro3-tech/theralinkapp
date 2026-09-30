@@ -346,7 +346,12 @@
     "addWorry": "Dodaj zmartwienie do przetworzenia później",
     "processTitle": "Przetwórz to zmartwienie",
     "whatDecided": "Co ustaliłeś/aś lub uświadomiłeś/aś sobie?",
-    "markProcessed": "Oznacz jako przetworzone"
+    "markProcessed": "Oznacz jako przetworzone",
+    "cancel": "Anuluj",
+    "parkWorryBtn": "Odłóż zmartwienie",
+    "pendingCount": "Oczekujące ({{count}})",
+    "addedOn": "Dodano {{date}}",
+    "processedCount": "Przetworzone ({{count}})"
   },
   "energyAudit": {
     "title": "Audyt energii",
@@ -370,7 +375,34 @@
     "activityLogged": "Aktywność zapisana.",
     "pleasureRating": "Przyjemność",
     "masteryRating": "Poczucie sprawczości",
-    "suggested": "Sugerowane aktywności"
+    "suggested": "Sugerowane aktywności",
+    "cardTitle": "Aktywacja behawioralna",
+    "cardDescription": "Zaplanuj znaczące aktywności i śledź, jak wpływają na Twój nastrój.",
+    "suggestedActivitiesList": [
+      "Krótki spacer",
+      "Zadzwoń do przyjaciela",
+      "Ugotuj posiłek",
+      "Poczytaj przez 10 minut",
+      "Posłuchaj muzyki",
+      "Rozciąganie/joga",
+      "Posprzątaj jedno miejsce",
+      "Weź prysznic",
+      "Usiądź na zewnątrz",
+      "Napisz w dzienniku"
+    ],
+    "quickPicksLabel": "Szybki wybór:",
+    "addBtn": "Dodaj",
+    "planActivityBtn": "Zaplanuj aktywność",
+    "plannedActivitiesHeading": "Zaplanowane aktywności",
+    "addedOn": "Dodano {{date}}",
+    "doneBtn": "Gotowe",
+    "completedCount": "Ukończone ({{count}})",
+    "pleasureScore": "Przyjemność: {{score}}/10",
+    "masteryScore": "Poczucie skuteczności: {{score}}/10",
+    "rateActivityHeading": "Oceń: {{activity}}",
+    "howDidItGo": "Jak poszło?",
+    "pleasureHint": "Jak bardzo było to przyjemne?",
+    "masteryHint": "Jak bardzo czujesz się spełniony/a?"
   },
   "focusBlock": {
     "title": "Planer bloków skupienia",
@@ -451,11 +483,11 @@
   },
   "anxietyCycle": {
     "title": "Cykl lęku",
-    "description": "Zrozum, jak lęk podtrzymuje się poprzez unikanie.",
+    "description": "Lęk podsyca sam siebie poprzez pętlę. Zrozumienie tego cyklu to pierwszy krok do jego przerwania.",
     "steps": {
       "trigger": {
         "label": "Wyzwalacz",
-        "description": "Wydarzenie lub sytuacja. prawdziwa lub wyobrażona"
+        "description": "Coś się dzieje. wydarzenie, myśl lub wspomnienie"
       },
       "anxiousThought": {
         "label": "Lękowa myśl",
@@ -463,11 +495,11 @@
       },
       "physicalResponse": {
         "label": "Reakcja fizyczna",
-        "description": "Przyspieszone bicie serca, pocenie się, napięcie. system alarmowy ciała"
+        "description": "Przyspieszone bicie serca, pocenie się, ucisk w klatce piersiowej, płytki oddech"
       },
       "avoidance": {
         "label": "Unikanie",
-        "description": "Ucieczka od sytuacji, której się obawiasz, lub jej unikanie"
+        "description": "Ucieczka od sytuacji, aby poczuć chwilową ulgę"
       },
       "reinforcement": {
         "label": "Wzmocnienie",
@@ -475,7 +507,11 @@
       }
     },
     "breakCycle": "Przerwij cykl",
-    "tryTool": "Wypróbuj narzędzie"
+    "tryTool": "Wypróbuj narzędzie",
+    "cycleRepeatsNote": "↻ Cykl powtarza się i z czasem się nasila",
+    "keyTakeawayLabel": "Kluczowy wniosek",
+    "keyTakeawayText": "Unikanie daje krótkotrwałą ulgę, ale długoterminowo szkodzi. Przerwanie cyklu oznacza stopniowe stawianie czoła lękom zamiast ich unikania. to podstawa terapii ekspozycyjnej.",
+    "tryThoughtChallengerBtn": "Wypróbuj Konfrontację z myślami →"
   },
   "cognitiveDistortions": {
     "title": "Przewodnik po zniekształceniach poznawczych",
@@ -555,7 +591,30 @@
     "enforced": "Świetna robota!",
     "enforcedDesc": "Granica wyegzekwowana.",
     "area": "Obszar",
-    "addBoundary": "Dodaj granicę"
+    "addBoundary": "Dodaj granicę",
+    "subtitle": "Określ swoje granice i przygotuj scenariusze, aby je komunikować.",
+    "myBoundaryLabel": "Moja granica",
+    "responseScriptLabel": "Scenariusz odpowiedzi",
+    "saveBoundaryBtn": "Zapisz granicę",
+    "examplesLabel": "Przykłady:",
+    "defineNewBoundaryBtn": "Określ nową granicę",
+    "yourBoundariesHeading": "Twoje granice",
+    "usedCount": "Użyto {{count}}x",
+    "usedBtn": "Użyto",
+    "emptyTitle": "Nie określono jeszcze żadnych granic.",
+    "emptySubtitle": "Zacznij od zidentyfikowania jednej granicy, którą chcesz ustalić.",
+    "areas": {
+      "work": "Praca",
+      "family": "Rodzina",
+      "friends": "Przyjaciele",
+      "partner": "Partner/partnerka",
+      "selfCare": "Troska o siebie",
+      "time": "Czas",
+      "money": "Pieniądze",
+      "emotional": "Emocje",
+      "physical": "Ciało",
+      "digital": "Cyfrowa"
+    }
   },
   "communicationTemplates": {
     "title": "Szablony komunikacji",
@@ -714,7 +773,35 @@
     "emotion": "Emocja",
     "intensity": "Intensywność",
     "copingUsed": "Zastosowany sposób radzenia sobie",
-    "emptyState": "Brak jeszcze śledzonych wyzwalaczy"
+    "emptyState": "Brak jeszcze śledzonych wyzwalaczy",
+    "subtitle": "Zapisuj sytuacje, które wywołują trudne emocje. pomaga z czasem rozpoznać wzorce",
+    "logTriggerBtn": "Zapisz wyzwalacz",
+    "situationLabel": "Co się wydarzyło? (sytuacja)",
+    "situationPlaceholder": "np. Mój kierownik udzielił krytycznej informacji zwrotnej przy całym zespole",
+    "feelingLabel": "Jak się czułeś/aś?",
+    "emotionOptions": [
+      "Niespokojny/a",
+      "Zły/a",
+      "Smutny/a",
+      "Przytłoczony/a",
+      "Sfrustrowany/a",
+      "Przestraszony/a",
+      "Samotny/a",
+      "Zawstydzony/a",
+      "Rozdrażniony/a",
+      "Odrętwiały/a"
+    ],
+    "intensityLow": "Niska",
+    "intensityModerate": "Umiarkowana",
+    "intensityVeryHigh": "Bardzo wysoka",
+    "responseLabel": "Jak zareagowałeś/aś? (opcjonalnie)",
+    "responsePlaceholder": "np. Zamilkłem/am i unikałem/am kontaktu wzrokowego, a potem martwiłem/am się tym cały wieczór",
+    "savingBtn": "Zapisywanie…",
+    "saveEntryBtn": "Zapisz wpis",
+    "recentTriggersHeading": "Ostatnie wyzwalacze",
+    "entryIntensity": "{{emotion}} · Intensywność {{intensity}}/10",
+    "emptyTitle": "Nie zapisano jeszcze żadnych wyzwalaczy.",
+    "emptySubtitle": "Śledzenie wzorców pomaga Tobie i Twojemu terapeucie."
   },
   "weeklyReflection": {
     "title": "Cotygodniowa refleksja",

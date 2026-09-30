@@ -402,5 +402,18 @@
         "Spersonalizowane tempo"
       ]
     }
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Ustabilizujmy się, zanim pójdziemy dalej.",
+    "slowMessage": "Zwalniamy tempo. To w porządku.",
+    "lowDaysCount": "Trudne dni też się liczą. To wystarczy na dziś."
+  },
+  "trackDetailView": {
+    "backToTracks": "Wróć do ścieżek",
+    "importantSafetyNoteTitle": "Ważna informacja o bezpieczeństwie",
+    "crisisNoteBody": "Jeśli przeżywasz kryzys lub masz myśli o samookaleczeniu, skorzystaj ze strony <1>Uzyskaj pomoc teraz</1>, aby uzyskać natychmiastowe wsparcie.",
+    "importantNoteTitle": "Ważna informacja",
+    "addictionNoteBody": "Ta ścieżka wspiera samopomoc obok procesu zdrowienia, a nie zastępuje profesjonalnego leczenia. Niektóre uzależnienia wymagają nadzoru medycznego dla bezpiecznego odstawienia. Jeśli potrzebujesz specjalistycznego wsparcia, zwróć się o pomoc do wykwalifikowanego specjalisty lub odwiedź stronę <1>Uzyskaj pomoc</1>.",
+    "timeAnchorSuffix": "punkt odniesienia: {{anchor}}"
   }
 }

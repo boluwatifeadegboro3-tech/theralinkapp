@@ -776,5 +776,47 @@
     "back": "Wstecz",
     "confirmRejection": "Potwierdź odrzucenie",
     "close": "Zamknij"
+  },
+  "usersTab": {
+    "description": "Zarządzaj rolami użytkowników, subskrypcjami i upomnieniami.",
+    "searchPlaceholder": "Szukaj po e-mailu lub pseudonimie...",
+    "showingCount": "Wyświetlanie {{filtered}} z {{total}} użytkowników",
+    "noUsersFound": "Nie znaleziono użytkowników pasujących do wyszukiwania."
+  },
+  "circlesTab": {
+    "title": "Zarządzanie kręgami",
+    "description": "Przypisuj szablony agendy i moderatorów do kręgów rówieśniczych.",
+    "agendaTemplateLabel": "Szablon agendy",
+    "selectAgendaPlaceholder": "Wybierz agendę",
+    "noAgenda": "Brak agendy",
+    "moderatorLabel": "Moderator",
+    "noModerator": "Brak moderatora",
+    "noCirclesFound": "Nie znaleziono kręgów."
+  },
+  "tracksTab": {
+    "title": "Przypisania ścieżek",
+    "description": "Przypisuj moderatorów do ścieżek prowadzonych w celu nadzoru.",
+    "noDescription": "Brak opisu",
+    "unknown": "Nieznany",
+    "addModeratorLabel": "Dodaj moderatora",
+    "selectModeratorPlaceholder": "Wybierz moderatora do dodania",
+    "noTracksFound": "Nie znaleziono ścieżek."
+  },
+  "verificationRequestsTab": {
+    "loading": "Wczytywanie wniosków o weryfikację...",
+    "title": "Wnioski o weryfikację terapeutów",
+    "description": "Przejrzyj i zatwierdź kwalifikacje terapeutów, zanim pojawią się na platformie",
+    "searchPlaceholder": "Szukaj po e-mailu lub numerze licencji...",
+    "allCount": "Wszystkie ({{count}})",
+    "pendingCount": "Oczekujące ({{count}})",
+    "approvedCount": "Zatwierdzone ({{count}})",
+    "rejectedCount": "Odrzucone ({{count}})",
+    "showingCount": "Wyświetlanie {{count}} wniosków",
+    "unknown": "Nieznany",
+    "licenseLabel": "Licencja:",
+    "numberLabel": "Numer:",
+    "stateLabel": "Stan/region:",
+    "reviewBtn": "Przejrzyj",
+    "noRequestsFound": "Nie znaleziono wniosków o weryfikację."
   }
 }

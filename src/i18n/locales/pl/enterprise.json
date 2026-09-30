@@ -389,5 +389,61 @@
     "toastMemberAssignedDescription": "Członek został przypisany do działu",
     "toastMemberUnassignedDescription": "Przypisanie członka zostało cofnięte",
     "toastAssignFailedDescription": "Nie udało się przypisać członka"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Za mało członków, by uzyskać informacje o zespole",
+    "insufficientDataBody": "Analizy będą dostępne, gdy Twój zespół osiągnie 5 aktywnych członków z danymi z check-inów, aby zapewnić prywatność.",
+    "memberCountBadge": "{{count}} / 5 członków",
+    "reportEyebrow": "Raport analizy dobrostanu",
+    "basedOnMembers": "Na podstawie {{count}} członków · Zaktualizowano w tym tygodniu",
+    "engagementBadge": "Zaangażowanie: {{label}}",
+    "engagementLevels": {
+      "excellent": "Doskonałe",
+      "good": "Dobre",
+      "moderate": "Umiarkowane",
+      "needsAttention": "Wymaga uwagi"
+    },
+    "metrics": {
+      "avgMoodLabel": "Średni wynik nastroju",
+      "avgMoodSub": "Im wyżej, tym lepiej",
+      "avgStressLabel": "Średni poziom stresu",
+      "avgStressSub": "Im niżej, tym lepiej",
+      "weeklyActiveLabel": "Aktywni w tym tygodniu",
+      "weeklyActiveSub": "{{count}} check-inów",
+      "modulesDoneLabel": "Ukończone moduły",
+      "modulesDoneSub": "W tym tygodniu"
+    },
+    "moodTrend": {
+      "title": "Trend nastroju zespołu",
+      "description": "Średnia krocząca z 4 tygodni",
+      "tooltipLabel": "Nastrój"
+    },
+    "wellbeingDistribution": {
+      "title": "Rozkład dobrostanu",
+      "description": "Wskaźnik WHO-5 · % członków",
+      "tooltipLabel": "Członkowie",
+      "thriving": "Rozkwitający",
+      "moderate": "Umiarkowany",
+      "atRisk": "Zagrożony"
+    },
+    "platformAdoption": {
+      "title": "Wykorzystanie platformy",
+      "description": "Jak Twój zespół korzysta z funkcji Theralink",
+      "checkinRateLabel": "Tygodniowy wskaźnik check-inów",
+      "checkinRateSub": "Członkowie, którzy zrobili check-in w ciągu ostatnich 7 dni",
+      "assessmentCompletionLabel": "Ukończenie oceny",
+      "assessmentCompletionSub": "Członkowie, którzy ukończyli co najmniej jedną ocenę kliniczną"
+    },
+    "riskSignal": {
+      "concernTitle": "Wykryto obawę dotyczącą dobrostanu",
+      "healthyTitle": "Zdrowie zespołu wygląda dobrze",
+      "concernBody": "{{percent}}% ocenianych członków uzyskuje wynik poniżej progu WHO-5. Rozważ proaktywne inicjatywy wsparcia.",
+      "healthyBody": "Większość członków uzyskuje wynik powyżej progu dobrostanu WHO-5. Utrzymaj ten impet."
+    },
+    "roiSummary": {
+      "title": "Podsumowanie zwrotu z inwestycji",
+      "body": "{{checkIns}} check-inów i {{modules}} ukończonych modułów w tym tygodniu, co świadczy o aktywnym inwestowaniu pracowników we własne zdrowie psychiczne."
+    },
+    "footerDisclaimer": "Wszystkie dane są zagregowane i zanonimizowane. Indywidualne rekordy nigdy nie są udostępniane."
   }
 }
