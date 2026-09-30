@@ -146,5 +146,30 @@
     "remainingMinutes": "{{minutes}} मि शेष",
     "spotAvailableFor": "{{circleTitle}} में आपके लिए एक स्थान उपलब्ध है।",
     "spotOpened": "एक स्थान खाली हो गया है!"
+  },
+  "circleCard": {
+    "full": "पूर्ण",
+    "spotsLeft_one": "{{count}} स्थान बचा है",
+    "spotsLeft_other": "{{count}} स्थान बचे हैं",
+    "moderatorLed": "मॉडरेटर-नेतृत्व वाला",
+    "member": "सदस्य",
+    "joinMeeting": "मीटिंग में शामिल हों",
+    "leave": "छोड़ें",
+    "reportDialogTitle": "समस्या की रिपोर्ट करें",
+    "reportDialogDescription": "किसी भी चिंता की रिपोर्ट करके हमारे समुदाय को सुरक्षित रखने में मदद करें।",
+    "issueTypeLabel": "समस्या का प्रकार",
+    "selectIssueTypePlaceholder": "समस्या का प्रकार चुनें",
+    "issueHarassment": "उत्पीड़न",
+    "issueInappropriateContent": "अनुचित सामग्री",
+    "issueCrisisBehavior": "संकटपूर्ण व्यवहार",
+    "issueRuleViolation": "नियम उल्लंघन",
+    "issueOther": "अन्य",
+    "additionalNotesLabel": "अतिरिक्त नोट्स (वैकल्पिक)",
+    "additionalNotesPlaceholder": "कोई भी अतिरिक्त संदर्भ दें...",
+    "submitReport": "रिपोर्ट सबमिट करें",
+    "onWaitlist": "प्रतीक्षा सूची में",
+    "fullTryAnother": "पूर्ण। कोई दूसरा सत्र आज़माएं",
+    "joinWaitlist": "प्रतीक्षा सूची में शामिल हों",
+    "join": "शामिल हों"
   }
 }

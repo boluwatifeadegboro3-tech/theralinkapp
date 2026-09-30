@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "El miembro ha sido asignado al departamento",
     "toastMemberUnassignedDescription": "El miembro ha sido desasignado",
     "toastAssignFailedDescription": "Error al asignar al miembro"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "Aún no hay suficientes miembros para obtener información del equipo",
+    "insufficientDataBody": "Las estadísticas estarán disponibles cuando su equipo alcance 5 miembros activos con datos de registro, para garantizar la privacidad.",
+    "memberCountBadge": "{{count}} / 5 miembros",
+    "reportEyebrow": "Informe de Inteligencia de Bienestar",
+    "basedOnMembers": "Basado en {{count}} miembros · Actualizado esta semana",
+    "engagementBadge": "Participación {{label}}",
+    "engagementLevels": {
+      "excellent": "Excelente",
+      "good": "Buena",
+      "moderate": "Moderada",
+      "needsAttention": "Necesita Atención"
+    },
+    "metrics": {
+      "avgMoodLabel": "Puntuación Media de Ánimo",
+      "avgMoodSub": "Cuanto más alto, mejor",
+      "avgStressLabel": "Nivel Medio de Estrés",
+      "avgStressSub": "Cuanto más bajo, mejor",
+      "weeklyActiveLabel": "Activos Semanalmente",
+      "weeklyActiveSub": "{{count}} registros",
+      "modulesDoneLabel": "Módulos Completados",
+      "modulesDoneSub": "Esta semana"
+    },
+    "moodTrend": {
+      "title": "Tendencia de Ánimo del Equipo",
+      "description": "Promedio móvil de 4 semanas",
+      "tooltipLabel": "Ánimo"
+    },
+    "wellbeingDistribution": {
+      "title": "Distribución de Bienestar",
+      "description": "Índice WHO-5 · % de miembros",
+      "tooltipLabel": "Miembros",
+      "thriving": "Prosperando",
+      "moderate": "Moderado",
+      "atRisk": "En Riesgo"
+    },
+    "platformAdoption": {
+      "title": "Adopción de la Plataforma",
+      "description": "Cómo utiliza su equipo las funciones de Theralink",
+      "checkinRateLabel": "Tasa de Registro Semanal",
+      "checkinRateSub": "Miembros que registraron un check-in en los últimos 7 días",
+      "assessmentCompletionLabel": "Evaluaciones Completadas",
+      "assessmentCompletionSub": "Miembros que han completado al menos una evaluación clínica"
+    },
+    "riskSignal": {
+      "concernTitle": "Se Detectó una Preocupación de Bienestar",
+      "healthyTitle": "La Salud del Equipo se Ve Bien",
+      "concernBody": "El {{percent}}% de los miembros evaluados obtiene una puntuación por debajo del umbral WHO-5. Considere iniciativas de apoyo proactivas.",
+      "healthyBody": "La mayoría de los miembros supera el umbral de bienestar WHO-5. Sigan así."
+    },
+    "roiSummary": {
+      "title": "Resumen de ROI",
+      "body": "{{checkIns}} check-ins y {{modules}} módulos completados esta semana, lo que demuestra una inversión activa de los empleados en su bienestar mental."
+    },
+    "footerDisclaimer": "Todos los datos se agregan y anonimizan. Los registros individuales nunca se comparten."
   }
 }

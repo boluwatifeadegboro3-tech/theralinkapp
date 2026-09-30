@@ -14,7 +14,9 @@
       "checkIns": "चेक-इन",
       "modules": "मॉड्यूल",
       "circles": "मंडलियां"
-    }
+    },
+    "nicknameLabel": "उपयोगकर्ता नाम (वैकल्पिक)",
+    "unknownDate": "अज्ञात"
   },
   "subscription": {
     "title": "सदस्यता",
@@ -27,7 +29,12 @@
   "location": {
     "title": "स्थान और समय क्षेत्र",
     "country": "देश",
-    "timezone": "समय क्षेत्र"
+    "timezone": "समय क्षेत्र",
+    "cardTitle": "स्थान",
+    "cardDescription": "संबंधित संकट संसाधन और सत्र समय दिखाने के लिए उपयोग किया जाता है।",
+    "countryPlaceholder": "अपना देश चुनें",
+    "timezonePlaceholder": "अपना समय क्षेत्र चुनें",
+    "timezoneHint": "पीयर सर्कल सत्र समय आपके समय क्षेत्र में दिखाए जाएंगे।"
   },
   "notifications": {
     "title": "सूचनाएं",
@@ -512,5 +519,23 @@
     "toastPasswordUpdatedTitle": "पासवर्ड अपडेट हुआ",
     "toastPasswordUpdatedDescription": "आपका पासवर्ड सफलतापूर्वक बदल दिया गया है।",
     "toastUpdateFailedDescription": "पासवर्ड अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "थीम",
+    "themeCardDescription": "प्रकाश, गहरा, या अपने डिवाइस की सेटिंग के अनुसार।",
+    "themeLight": "प्रकाश",
+    "themeDark": "गहरा",
+    "themeSystem": "सिस्टम",
+    "voiceCardTitle": "आवाज़",
+    "voiceCardDescription": "जोर से पढ़ी जाने वाली सामग्री के लिए एक आवाज़ चुनें।",
+    "voiceSamplePhrase": "यह मेरी आवाज़ का एक नमूना है। मैं आपकी वेलनेस यात्रा में आपका मार्गदर्शन करने के लिए यहाँ हूँ।",
+    "voiceLaura": "लॉरा",
+    "voiceLauraDescription": "गर्मजोशी भरी, शांत महिला आवाज़",
+    "voiceBrian": "ब्रायन",
+    "voiceBrianDescription": "कोमल पुरुष आवाज़",
+    "loading": "लोड हो रहा है...",
+    "stop": "रोकें",
+    "preview": "पूर्वावलोकन",
+    "voiceDisclaimer": "AI आवाज़ें ElevenLabs द्वारा संचालित हैं। उपलब्ध न होने पर ब्राउज़र की आवाज़ का उपयोग किया जाएगा।"
   }
 }

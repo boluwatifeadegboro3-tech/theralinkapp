@@ -388,5 +388,61 @@
     "toastMemberAssignedDescription": "सदस्य को विभाग में असाइन कर दिया गया है",
     "toastMemberUnassignedDescription": "सदस्य को अनअसाइन कर दिया गया है",
     "toastAssignFailedDescription": "सदस्य को असाइन करने में विफल"
+  },
+  "wellnessDashboard": {
+    "insufficientDataTitle": "टीम इनसाइट्स के लिए अभी पर्याप्त सदस्य नहीं हैं",
+    "insufficientDataBody": "गोपनीयता सुनिश्चित करने के लिए, आपकी टीम में चेक-इन डेटा वाले 5 सक्रिय सदस्य होने पर एनालिटिक्स उपलब्ध हो जाएगा।",
+    "memberCountBadge": "{{count}} / 5 सदस्य",
+    "reportEyebrow": "वेलनेस इंटेलिजेंस रिपोर्ट",
+    "basedOnMembers": "{{count}} सदस्यों के आधार पर · इस सप्ताह अपडेट किया गया",
+    "engagementBadge": "{{label}} एंगेजमेंट",
+    "engagementLevels": {
+      "excellent": "उत्कृष्ट",
+      "good": "अच्छा",
+      "moderate": "मध्यम",
+      "needsAttention": "ध्यान देने की ज़रूरत है"
+    },
+    "metrics": {
+      "avgMoodLabel": "औसत मूड स्कोर",
+      "avgMoodSub": "जितना ज़्यादा, उतना बेहतर",
+      "avgStressLabel": "औसत तनाव स्तर",
+      "avgStressSub": "जितना कम, उतना बेहतर",
+      "weeklyActiveLabel": "साप्ताहिक सक्रिय",
+      "weeklyActiveSub": "{{count}} चेक-इन",
+      "modulesDoneLabel": "पूर्ण किए गए मॉड्यूल",
+      "modulesDoneSub": "इस सप्ताह"
+    },
+    "moodTrend": {
+      "title": "टीम मूड ट्रेंड",
+      "description": "4-सप्ताह का रोलिंग औसत",
+      "tooltipLabel": "मूड"
+    },
+    "wellbeingDistribution": {
+      "title": "वेलबीइंग डिस्ट्रीब्यूशन",
+      "description": "WHO-5 इंडेक्स · सदस्यों का %",
+      "tooltipLabel": "सदस्य",
+      "thriving": "फल-फूल रहे हैं",
+      "moderate": "मध्यम",
+      "atRisk": "जोखिम में"
+    },
+    "platformAdoption": {
+      "title": "प्लेटफ़ॉर्म अपनाव",
+      "description": "आपकी टीम Theralink की सुविधाओं का उपयोग कैसे कर रही है",
+      "checkinRateLabel": "साप्ताहिक चेक-इन दर",
+      "checkinRateSub": "वे सदस्य जिन्होंने पिछले 7 दिनों में चेक-इन किया",
+      "assessmentCompletionLabel": "असेसमेंट पूर्णता",
+      "assessmentCompletionSub": "वे सदस्य जिन्होंने कम से कम एक क्लिनिकल असेसमेंट पूरा किया है"
+    },
+    "riskSignal": {
+      "concernTitle": "वेलनेस संबंधी चिंता का पता चला",
+      "healthyTitle": "टीम की सेहत अच्छी दिख रही है",
+      "concernBody": "आंके गए सदस्यों में से {{percent}}% WHO-5 सीमा से नीचे स्कोर करते हैं। सक्रिय सहायता पहलों पर विचार करें।",
+      "healthyBody": "अधिकतर सदस्य WHO-5 वेलबीइंग सीमा से ऊपर स्कोर करते हैं। यह गति बनाए रखें।"
+    },
+    "roiSummary": {
+      "title": "ROI सारांश",
+      "body": "इस सप्ताह {{checkIns}} चेक-इन और {{modules}} मॉड्यूल पूर्ण हुए। यह मानसिक स्वास्थ्य में कर्मचारियों के सक्रिय निवेश को दर्शाता है।"
+    },
+    "footerDisclaimer": "सभी डेटा एकत्रित और अनाम है। व्यक्तिगत रिकॉर्ड कभी साझा नहीं किए जाते।"
   }
 }

@@ -77,7 +77,10 @@
     "engagementTitle": "Puntuación de compromiso",
     "engagementHigh": "Alto",
     "engagementMedium": "Medio",
-    "engagementLow": "Bajo"
+    "engagementLow": "Bajo",
+    "clientFallback": "Cliente",
+    "external": "Externo",
+    "assignExercise": "Asignar ejercicio"
   },
   "clientDetail": {
     "openWorkspace": "Espacio de Trabajo",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "Hora inválida",
     "toastInvalidTimeDescription": "Por favor selecciona una fecha y hora futuras",
     "toastScheduleFailedDescription": "No se pudo programar la sesión de video"
+  },
+  "taskManager": {
+    "title": "Tareas",
+    "subtitle": "Seguimiento de las tareas y pendientes de su consulta.",
+    "addPlaceholder": "Agregar una tarea...",
+    "add": "Agregar",
+    "suggested": "Sugeridas",
+    "suggestionRiskFlag": "Revise a {{name}}. alerta de riesgo",
+    "suggestionMoodDeclining": "Revise a {{name}}. ánimo en descenso",
+    "suggestionReply": "Responder a {{name}}",
+    "completedCount": "Completadas ({{count}})",
+    "empty": "Aún no hay tareas. Agregue una arriba o haga clic en una sugerencia."
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invitación en espera de respuesta",
+    "pendingInvitationsCount_other": "{{count}} invitaciones en espera de respuesta",
+    "emptyTitle": "Su espacio de trabajo de clientes",
+    "emptyBody": "Puede usar Theralink para organizar su consulta incluso sin clientes conectados. Las notas, tareas y disponibilidad funcionan de forma independiente. Invite a clientes cuando esté listo.",
+    "headerTitle": "Clientes",
+    "inviteButton": "Invitar a un cliente",
+    "needsAttentionTitle": "Necesita atención",
+    "needsAttentionCount_one": "{{count}} cliente con una señal de seguridad actual por revisar",
+    "needsAttentionCount_other": "{{count}} clientes con una señal de seguridad actual por revisar"
   }
 }

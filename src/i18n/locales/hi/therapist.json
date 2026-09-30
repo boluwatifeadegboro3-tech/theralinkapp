@@ -77,7 +77,10 @@
     "engagementTitle": "संलग्नता स्कोर",
     "engagementHigh": "उच्च",
     "engagementMedium": "मध्यम",
-    "engagementLow": "कम"
+    "engagementLow": "कम",
+    "clientFallback": "क्लाइंट",
+    "external": "बाहरी",
+    "assignExercise": "अभ्यास असाइन करें"
   },
   "clientDetail": {
     "openWorkspace": "कार्यस्थान",
@@ -2599,5 +2602,28 @@
     "toastInvalidTimeTitle": "अमान्य समय",
     "toastInvalidTimeDescription": "कृपया भविष्य की तारीख और समय चुनें",
     "toastScheduleFailedDescription": "वीडियो सेशन शेड्यूल करने में विफल"
+  },
+  "taskManager": {
+    "title": "कार्य",
+    "subtitle": "अपने प्रैक्टिस के लिए फ़ॉलो-अप और टू-डू ट्रैक करें।",
+    "addPlaceholder": "कार्य जोड़ें...",
+    "add": "जोड़ें",
+    "suggested": "सुझाए गए",
+    "suggestionRiskFlag": "{{name}} की जाँच करें। जोखिम फ़्लैग",
+    "suggestionMoodDeclining": "{{name}} की समीक्षा करें। मूड गिर रहा है",
+    "suggestionReply": "{{name}} को जवाब दें",
+    "completedCount": "पूर्ण ({{count}})",
+    "empty": "अभी तक कोई कार्य नहीं है। ऊपर एक जोड़ें या किसी सुझाव पर क्लिक करें।"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} आमंत्रण प्रतिक्रिया की प्रतीक्षा में है",
+    "pendingInvitationsCount_other": "{{count}} आमंत्रण प्रतिक्रिया की प्रतीक्षा में हैं",
+    "emptyTitle": "आपका क्लाइंट वर्कस्पेस",
+    "emptyBody": "आप बिना जुड़े हुए क्लाइंट्स के भी अपनी प्रैक्टिस को व्यवस्थित करने के लिए Theralink का उपयोग कर सकते हैं। नोट्स, कार्य और उपलब्धता सभी अलग से भी काम करते हैं। तैयार होने पर क्लाइंट्स को आमंत्रित करें।",
+    "headerTitle": "क्लाइंट्स",
+    "inviteButton": "क्लाइंट को आमंत्रित करें",
+    "needsAttentionTitle": "ध्यान देने की ज़रूरत है",
+    "needsAttentionCount_one": "{{count}} क्लाइंट जिसकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है",
+    "needsAttentionCount_other": "{{count}} क्लाइंट्स जिनकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है"
   }
 }
