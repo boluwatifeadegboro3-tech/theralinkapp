@@ -1001,5 +1001,116 @@
     },
     "footerLine": "Questions about this? Email info@theralinkapp.me. Full data terms live in our Privacy Policy and DPA. See also the <1>Trust Centre</1>."
   },
-  "securityPrivacy": {}
+  "securityPrivacy": {
+    "backToTrust": "Back to Trust Centre",
+    "pageTitle": "Security & Privacy",
+    "pageDescription": "How Theralink stores, encrypts and protects mental health information, who can access it, and how AI is used responsibly.",
+    "title": "Security & Privacy",
+    "lastReviewed": "Last reviewed: {{date}}",
+    "intro": "Mental health information deserves the highest level of protection. Theralink is designed with security and privacy at its core, so the information people trust us with stays private, controlled and safe. This page is maintained by the Theralink team and describes the controls we operate today.",
+    "section1": {
+      "title": "How your data is stored",
+      "body": "Client information is stored on managed cloud infrastructure (Supabase, via Lovable Cloud), protected by encryption in transit, encryption at rest, secure authentication, database-level access rules and industry standard operational practices."
+    },
+    "section2": {
+      "title": "Your information",
+      "bullet1": "We never sell personal information.",
+      "bullet2": "Your information is used only to provide the Theralink service.",
+      "bullet3": "Only authorised users can access their own information.",
+      "bullet4": "You remain in control of your personal data, including deletion."
+    },
+    "section3": {
+      "title": "AI and your data",
+      "body": "AI assists with personalised reflections, wellbeing exercises, administrative help and therapist productivity. AI never diagnoses mental illness, replaces a therapist, makes clinical decisions, prescribes treatment, or operates without human oversight. Clinical judgement always remains with the therapist.",
+      "readMore": "Read the full <1>AI Transparency</1> page."
+    },
+    "section4": {
+      "title": "Encryption",
+      "transit": "<1>In transit:</1> All traffic is served over HTTPS with HSTS enabled. There are no plaintext endpoints.",
+      "atRest": "<1>At rest:</1> Data is encrypted with AES-256 on managed infrastructure. Backups inherit the same encryption.",
+      "e2eeNote": "<1>A note on end-to-end encryption:</1> We do not use true end-to-end encryption, because doing so would prevent your therapist from reading what you choose to share with them, and would break the AI features that help you regulate between sessions. Instead, we keep platform-readable data under strict access control (see below)."
+    },
+    "section5": {
+      "title": "Access control",
+      "bullet1": "Row-Level Security is enforced on every table that holds user data, at the database level. A therapist literally cannot query another therapist's clients, even if there were a bug in our application code.",
+      "bullet2": "Roles live in a separate table from user profiles to prevent the most common privilege-escalation patterns.",
+      "bullet3": "Sensitive therapist actions (viewing a client's check ins, opening a before your session digest) write an entry to an audit log.",
+      "bullet4": "Edge functions validate session tokens explicitly. No implicit trust of any user-supplied identifier.",
+      "bullet5": "Therapist credentials and uploaded documents live in private storage buckets with explicit upload policies tied to the verification chain."
+    },
+    "section6": {
+      "title": "Account security",
+      "bullet1": "<1>Leaked-password protection:</1> New passwords are checked against the Have I Been Pwned database. Reused or breached passwords are rejected at signup and on password change.",
+      "bullet2": "<1>Two-step verification (TOTP):</1> Available to every account from the security section of the Profile page. Strongly recommended for any account that holds client data.",
+      "bullet3": "<1>No anonymous signups.</1> Email and password, or Google sign-in.",
+      "bullet4": "<1>Session control:</1> You can sign out of all other devices at any time from the security section of your Profile page.",
+      "bullet5": "<1>Sharing with a therapist:</1> Everything you write is private to you until you connect a therapist. When you accept a therapist, your check ins become visible to that therapist so they have context from the start. Journal entries and reflections stay private unless you share them one by one, and ending the connection stops the sharing.",
+      "bullet6": "<1>Inactive-account retention:</1> Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace period before permanent removal. Clients are emailed before either step."
+    },
+    "section7": {
+      "title": "Data residency",
+      "body": "Theralink is available internationally. Our infrastructure provider hosts the primary database and file storage in the European Union / United Kingdom, and support may be provided from other locations. Where a sub-processor processes data outside that region, we rely on Standard Contractual Clauses. If you need written confirmation of the current hosting region for a specific deployment, contact us and we will provide it."
+    },
+    "section8": {
+      "title": "What we never do",
+      "bullet1": "We do not sell or rent any personal data.",
+      "bullet2": "We do not use mental-health content (reflections, journals, chat) to train AI models. Conversations sent to the AI companion are not retained by the model provider for training.",
+      "bullet3": "We do not share data with advertisers or analytics vendors that build user profiles."
+    },
+    "section9": {
+      "title": "Your rights",
+      "intro": "Wherever you live, you can ask us to (these rights are guaranteed under UK/EU GDPR and we apply them to all users):",
+      "bullet1": "Access a copy of your data.",
+      "bullet2": "Correct anything that is wrong.",
+      "bullet3": "Delete your account. this cascades to remove your check ins, reflections, messages, assignments and audit history across the platform.",
+      "bullet4": "Restrict or object to processing.",
+      "bullet5": "Port your data to another service.",
+      "contactLine": "Contact <1>info@theralinkapp.me</1>. We respond within one month."
+    },
+    "section10": {
+      "title": "Sub-processors",
+      "intro": "These are the only third parties that ever touch user data, and only for the narrow purposes listed below."
+    },
+    "subprocessors": {
+      "headerProvider": "Provider",
+      "headerPurpose": "Purpose",
+      "headerRegion": "Region",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Database, authentication, file storage, edge functions",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Transactional and authentication email delivery",
+      "row2Region": "EU / US (SCCs in place)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Therapist subscription billing (no client data)",
+      "row3Region": "EU / US (SCCs in place)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "AI companion responses. No training on user data.",
+      "row4Region": "EU / US (SCCs in place)"
+    },
+    "section11": {
+      "title": "If something goes wrong",
+      "body": "We follow a documented incident response process. In the event of a personal data breach affecting users, we will notify the relevant supervisory authority (the UK ICO for our UK registration, and any other applicable regulator) within 72 hours where required and inform affected users directly.",
+      "linksLine": "Read the full <1>incident response policy</1>. To report a vulnerability, see <2>our responsible disclosure page</2>."
+    },
+    "section12": {
+      "title": "Compliance & documentation",
+      "linkPrivacyPolicy": "Privacy Policy",
+      "linkDpa": "Data Processing Agreement",
+      "linkDpia": "Data Protection Impact Assessment (DPIA)",
+      "linkSafeguarding": "Safeguarding Policy",
+      "linkAcceptableUse": "Acceptable Use Policy",
+      "linkTerms": "Terms of Use",
+      "icoLine": "UK ICO data controller registration: <1>{{number}}</1>",
+      "contactLabel": "Data Protection contact:"
+    },
+    "section13": {
+      "title": "Honest limitations",
+      "body": "We do not currently hold SOC 2 or ISO 27001 certification, and we have not yet commissioned an independent penetration test. We rely on our managed infrastructure provider's compliance posture and the security controls described on this page. As we grow, we will add those external attestations and publish them here."
+    },
+    "section14": {
+      "title": "Need help?",
+      "body": "Questions about privacy or security? Contact us at <1>info@theralinkapp.me</1>. You can also read the <2>Security FAQ</2>."
+    }
+  }
 }

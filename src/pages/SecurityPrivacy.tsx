@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, Shield, Lock, Server, Eye, Database, AlertTriangle, FileCheck, Users, KeyRound } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,12 +10,14 @@ import { useEffect } from 'react';
 const LAST_REVIEWED = 'May 12, 2026';
 const ICO_NUMBER = import.meta.env.VITE_ICO_REGISTRATION_NUMBER as string | undefined;
 
-const SUBPROCESSORS = [
-  { name: 'Lovable Cloud (Supabase)', purpose: 'Database, authentication, file storage, edge functions', region: 'EU / UK' },
-  { name: 'Resend', purpose: 'Transactional and authentication email delivery', region: 'EU / US (SCCs in place)' },
-  { name: 'Stripe', purpose: 'Therapist subscription billing (no client data)', region: 'EU / US (SCCs in place)' },
-  { name: 'Lovable AI Gateway (Google Gemini)', purpose: 'AI companion responses. No training on user data.', region: 'EU / US (SCCs in place)' },
-];
+function getSubprocessors(t: TFunction) {
+  return [
+    { name: t('securityPrivacy.subprocessors.row1Name'), purpose: t('securityPrivacy.subprocessors.row1Purpose'), region: t('securityPrivacy.subprocessors.row1Region') },
+    { name: t('securityPrivacy.subprocessors.row2Name'), purpose: t('securityPrivacy.subprocessors.row2Purpose'), region: t('securityPrivacy.subprocessors.row2Region') },
+    { name: t('securityPrivacy.subprocessors.row3Name'), purpose: t('securityPrivacy.subprocessors.row3Purpose'), region: t('securityPrivacy.subprocessors.row3Region') },
+    { name: t('securityPrivacy.subprocessors.row4Name'), purpose: t('securityPrivacy.subprocessors.row4Purpose'), region: t('securityPrivacy.subprocessors.row4Region') },
+  ];
+}
 
 const Section = ({
   icon: Icon,
@@ -34,14 +38,18 @@ const Section = ({
 );
 
 export default function SecurityPrivacy() {
+  const { t } = useTranslation('legal');
+
   usePageMeta({
-    title: 'Security & Privacy',
-    description: 'How Theralink stores, encrypts and protects mental health information, who can access it, and how AI is used responsibly.',
+    title: t('securityPrivacy.pageTitle'),
+    description: t('securityPrivacy.pageDescription'),
   });
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const subprocessors = getSubprocessors(t);
 
   return (
     <div className="min-h-screen bg-background">
@@ -50,7 +58,7 @@ export default function SecurityPrivacy() {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/trust">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Trust Centre
+              {t('securityPrivacy.backToTrust')}
             </Link>
           </Button>
         </div>
@@ -60,159 +68,123 @@ export default function SecurityPrivacy() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Shield className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Security &amp; Privacy</h1>
+                <h1 className="text-3xl font-bold text-foreground">{t('securityPrivacy.title')}</h1>
               </div>
-              <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
+              <p className="text-sm text-muted-foreground">{t('securityPrivacy.lastReviewed', { date: LAST_REVIEWED })}</p>
               <p className="text-muted-foreground leading-relaxed">
-                Mental health information deserves the highest level of protection. Theralink is
-                designed with security and privacy at its core, so the information people trust us
-                with stays private, controlled and safe. This page is maintained by the Theralink
-                team and describes the controls we operate today.
+                {t('securityPrivacy.intro')}
               </p>
             </div>
 
-            <Section icon={Database} title="How your data is stored">
+            <Section icon={Database} title={t('securityPrivacy.section1.title')}>
               <p>
-                Client information is stored on managed cloud infrastructure (Supabase, via Lovable
-                Cloud), protected by encryption in transit, encryption at rest, secure
-                authentication, database-level access rules and industry standard operational
-                practices.
+                {t('securityPrivacy.section1.body')}
               </p>
             </Section>
 
-            <Section icon={Eye} title="Your information">
+            <Section icon={Eye} title={t('securityPrivacy.section2.title')}>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li>We never sell personal information.</li>
-                <li>Your information is used only to provide the Theralink service.</li>
-                <li>Only authorised users can access their own information.</li>
-                <li>You remain in control of your personal data, including deletion.</li>
+                <li>{t('securityPrivacy.section2.bullet1')}</li>
+                <li>{t('securityPrivacy.section2.bullet2')}</li>
+                <li>{t('securityPrivacy.section2.bullet3')}</li>
+                <li>{t('securityPrivacy.section2.bullet4')}</li>
               </ul>
             </Section>
 
-            <Section icon={Shield} title="AI and your data">
+            <Section icon={Shield} title={t('securityPrivacy.section3.title')}>
               <p>
-                AI assists with personalised reflections, wellbeing exercises, administrative help
-                and therapist productivity. AI never diagnoses mental illness, replaces a therapist,
-                makes clinical decisions, prescribes treatment, or operates without human oversight.
-                Clinical judgement always remains with the therapist.
+                {t('securityPrivacy.section3.body')}
               </p>
               <p>
-                Read the full <Link to="/ai-transparency" className="text-primary hover:underline">AI Transparency</Link> page.
-              </p>
-            </Section>
-
-
-            <Section icon={Lock} title="Encryption">
-              <p>
-                <strong className="text-foreground">In transit:</strong> All traffic is served over
-                HTTPS with HSTS enabled. There are no plaintext endpoints.
-              </p>
-              <p>
-                <strong className="text-foreground">At rest:</strong> Data is encrypted with AES-256
-                on managed infrastructure. Backups inherit the same encryption.
-              </p>
-              <p>
-                <strong className="text-foreground">A note on end-to-end encryption:</strong> We do
-                not use true end-to-end encryption, because doing so would prevent your therapist
-                from reading what you choose to share with them, and would break the AI features
-                that help you regulate between sessions. Instead, we keep platform-readable data
-                under strict access control (see below).
+                <Trans
+                  t={t}
+                  i18nKey="securityPrivacy.section3.readMore"
+                  components={{ 1: <Link to="/ai-transparency" className="text-primary hover:underline" /> }}
+                />
               </p>
             </Section>
 
-            <Section icon={KeyRound} title="Access control">
+
+            <Section icon={Lock} title={t('securityPrivacy.section4.title')}>
+              <p>
+                <Trans t={t} i18nKey="securityPrivacy.section4.transit" components={{ 1: <strong className="text-foreground" /> }} />
+              </p>
+              <p>
+                <Trans t={t} i18nKey="securityPrivacy.section4.atRest" components={{ 1: <strong className="text-foreground" /> }} />
+              </p>
+              <p>
+                <Trans t={t} i18nKey="securityPrivacy.section4.e2eeNote" components={{ 1: <strong className="text-foreground" /> }} />
+              </p>
+            </Section>
+
+            <Section icon={KeyRound} title={t('securityPrivacy.section5.title')}>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li>Row-Level Security is enforced on every table that holds user data, at the
-                  database level. A therapist literally cannot query another therapist's clients,
-                  even if there were a bug in our application code.</li>
-                <li>Roles live in a separate table from user profiles to prevent the most common
-                  privilege-escalation patterns.</li>
-                <li>Sensitive therapist actions (viewing a client's check ins, opening a before your session
-                  digest) write an entry to an audit log.</li>
-                <li>Edge functions validate session tokens explicitly. No implicit trust of any
-                  user-supplied identifier.</li>
-                <li>Therapist credentials and uploaded documents live in private storage buckets
-                  with explicit upload policies tied to the verification chain.</li>
+                <li>{t('securityPrivacy.section5.bullet1')}</li>
+                <li>{t('securityPrivacy.section5.bullet2')}</li>
+                <li>{t('securityPrivacy.section5.bullet3')}</li>
+                <li>{t('securityPrivacy.section5.bullet4')}</li>
+                <li>{t('securityPrivacy.section5.bullet5')}</li>
               </ul>
             </Section>
 
-            <Section icon={Shield} title="Account security">
+            <Section icon={Shield} title={t('securityPrivacy.section6.title')}>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li><strong className="text-foreground">Leaked-password protection:</strong> New
-                  passwords are checked against the Have I Been Pwned database. Reused or breached
-                  passwords are rejected at signup and on password change.</li>
-                <li><strong className="text-foreground">Two-step verification (TOTP):</strong>
-                  Available to every account from the security section of the Profile page.
-                  Strongly recommended for any account that holds client data.</li>
-                <li><strong className="text-foreground">No anonymous signups.</strong> Email and
-                  password, or Google sign-in.</li>
-                <li><strong className="text-foreground">Session control:</strong> You can sign out
-                  of all other devices at any time from the security section of your Profile page.</li>
-                <li><strong className="text-foreground">Sharing with a therapist:</strong> Everything
-                  you write is private to you until you connect a therapist. When you accept a
-                  therapist, your check ins become visible to that therapist so they have context
-                  from the start. Journal entries and reflections stay private unless you share them
-                  one by one, and ending the connection stops the sharing.</li>
-                <li><strong className="text-foreground">Inactive-account retention:</strong>
-                  Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace
-                  period before permanent removal. Clients are emailed before either step.</li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet1" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet2" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet3" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet4" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet5" components={{ 1: <strong className="text-foreground" /> }} /></li>
+                <li><Trans t={t} i18nKey="securityPrivacy.section6.bullet6" components={{ 1: <strong className="text-foreground" /> }} /></li>
               </ul>
             </Section>
 
-            <Section icon={Server} title="Data residency">
+            <Section icon={Server} title={t('securityPrivacy.section7.title')}>
               <p>
-                Theralink is available internationally. Our infrastructure provider hosts the primary
-                database and file storage in the European Union / United Kingdom, and support may be
-                provided from other locations. Where a sub-processor processes data outside that
-                region, we rely on Standard Contractual Clauses. If you need written confirmation of
-                the current hosting region for a specific deployment, contact us and we will provide it.
+                {t('securityPrivacy.section7.body')}
               </p>
             </Section>
 
-            <Section icon={Eye} title="What we never do">
+            <Section icon={Eye} title={t('securityPrivacy.section8.title')}>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li>We do not sell or rent any personal data.</li>
-                <li>We do not use mental-health content (reflections, journals, chat) to train AI
-                  models. Conversations sent to the AI companion are not retained by the model
-                  provider for training.</li>
-                <li>We do not share data with advertisers or analytics vendors that build user
-                  profiles.</li>
+                <li>{t('securityPrivacy.section8.bullet1')}</li>
+                <li>{t('securityPrivacy.section8.bullet2')}</li>
+                <li>{t('securityPrivacy.section8.bullet3')}</li>
               </ul>
             </Section>
 
-            <Section icon={Users} title="Your rights">
-              <p>Wherever you live, you can ask us to (these rights are guaranteed under UK/EU GDPR and we
-                apply them to all users):</p>
+            <Section icon={Users} title={t('securityPrivacy.section9.title')}>
+              <p>{t('securityPrivacy.section9.intro')}</p>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li>Access a copy of your data.</li>
-                <li>Correct anything that is wrong.</li>
-                <li>Delete your account. this cascades to remove your check ins, reflections,
-                  messages, assignments and audit history across the platform.</li>
-                <li>Restrict or object to processing.</li>
-                <li>Port your data to another service.</li>
+                <li>{t('securityPrivacy.section9.bullet1')}</li>
+                <li>{t('securityPrivacy.section9.bullet2')}</li>
+                <li>{t('securityPrivacy.section9.bullet3')}</li>
+                <li>{t('securityPrivacy.section9.bullet4')}</li>
+                <li>{t('securityPrivacy.section9.bullet5')}</li>
               </ul>
               <p>
-                Contact <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">info@theralinkapp.me</a>.
-                We respond within one month.
+                <Trans
+                  t={t}
+                  i18nKey="securityPrivacy.section9.contactLine"
+                  components={{ 1: <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me" /> }}
+                />
               </p>
             </Section>
 
-            <Section icon={Database} title="Sub-processors">
+            <Section icon={Database} title={t('securityPrivacy.section10.title')}>
               <p>
-                These are the only third parties that ever touch user data, and only for the narrow
-                purposes listed below.
+                {t('securityPrivacy.section10.intro')}
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-card-border">
-                      <th className="text-left py-2 pr-3 font-medium text-foreground">Provider</th>
-                      <th className="text-left py-2 pr-3 font-medium text-foreground">Purpose</th>
-                      <th className="text-left py-2 font-medium text-foreground">Region</th>
+                      <th className="text-left py-2 pr-3 font-medium text-foreground">{t('securityPrivacy.subprocessors.headerProvider')}</th>
+                      <th className="text-left py-2 pr-3 font-medium text-foreground">{t('securityPrivacy.subprocessors.headerPurpose')}</th>
+                      <th className="text-left py-2 font-medium text-foreground">{t('securityPrivacy.subprocessors.headerRegion')}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {SUBPROCESSORS.map((s) => (
+                    {subprocessors.map((s) => (
                       <tr key={s.name} className="border-b border-card-border/50 last:border-0">
                         <td className="py-2 pr-3 font-medium text-foreground">{s.name}</td>
                         <td className="py-2 pr-3">{s.purpose}</td>
@@ -224,64 +196,65 @@ export default function SecurityPrivacy() {
               </div>
             </Section>
 
-            <Section icon={AlertTriangle} title="If something goes wrong">
+            <Section icon={AlertTriangle} title={t('securityPrivacy.section11.title')}>
               <p>
-                We follow a documented incident response process. In the event of a personal data
-                breach affecting users, we will notify the relevant supervisory authority (the UK ICO for our UK registration, and any other applicable regulator) within 72 hours where required
-                and inform affected users directly.
+                {t('securityPrivacy.section11.body')}
               </p>
               <p>
-                Read the full{' '}
-                <Link to="/security/incident-response" className="text-primary hover:underline">
-                  incident response policy
-                </Link>
-                . To report a vulnerability, see{' '}
-                <Link to="/security/responsible-disclosure" className="text-primary hover:underline">
-                  our responsible disclosure page
-                </Link>
-                .
+                <Trans
+                  t={t}
+                  i18nKey="securityPrivacy.section11.linksLine"
+                  components={{
+                    1: <Link to="/security/incident-response" className="text-primary hover:underline" />,
+                    2: <Link to="/security/responsible-disclosure" className="text-primary hover:underline" />,
+                  }}
+                />
               </p>
             </Section>
 
-            <Section icon={FileCheck} title="Compliance &amp; documentation">
+            <Section icon={FileCheck} title={t('securityPrivacy.section12.title')}>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li><Link to="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link></li>
-                <li><Link to="/dpa" className="text-primary hover:underline">Data Processing Agreement</Link></li>
-                <li><Link to="/dpia" className="text-primary hover:underline">Data Protection Impact Assessment (DPIA)</Link></li>
-                <li><Link to="/safeguarding" className="text-primary hover:underline">Safeguarding Policy</Link></li>
-                <li><Link to="/acceptable-use" className="text-primary hover:underline">Acceptable Use Policy</Link></li>
-                <li><Link to="/terms" className="text-primary hover:underline">Terms of Use</Link></li>
+                <li><Link to="/privacy-policy" className="text-primary hover:underline">{t('securityPrivacy.section12.linkPrivacyPolicy')}</Link></li>
+                <li><Link to="/dpa" className="text-primary hover:underline">{t('securityPrivacy.section12.linkDpa')}</Link></li>
+                <li><Link to="/dpia" className="text-primary hover:underline">{t('securityPrivacy.section12.linkDpia')}</Link></li>
+                <li><Link to="/safeguarding" className="text-primary hover:underline">{t('securityPrivacy.section12.linkSafeguarding')}</Link></li>
+                <li><Link to="/acceptable-use" className="text-primary hover:underline">{t('securityPrivacy.section12.linkAcceptableUse')}</Link></li>
+                <li><Link to="/terms" className="text-primary hover:underline">{t('securityPrivacy.section12.linkTerms')}</Link></li>
               </ul>
               {ICO_NUMBER && (
                 <p className="text-sm">
-                  UK ICO data controller registration: <strong className="text-foreground">{ICO_NUMBER}</strong>
+                  <Trans
+                    t={t}
+                    i18nKey="securityPrivacy.section12.icoLine"
+                    values={{ number: ICO_NUMBER }}
+                    components={{ 1: <strong className="text-foreground" /> }}
+                  />
                 </p>
               )}
               <p className="text-sm">
-                Data Protection contact:{' '}
+                {t('securityPrivacy.section12.contactLabel')}{' '}
                 <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
                   info@theralinkapp.me
                 </a>
               </p>
             </Section>
 
-            <Section icon={Shield} title="Honest limitations">
+            <Section icon={Shield} title={t('securityPrivacy.section13.title')}>
               <p>
-                We do not currently hold SOC 2 or ISO 27001 certification, and we have not yet
-                commissioned an independent penetration test. We rely on our managed infrastructure
-                provider's compliance posture and the security controls described on this page. As
-                we grow, we will add those external attestations and publish them here.
+                {t('securityPrivacy.section13.body')}
               </p>
             </Section>
 
-            <Section icon={Users} title="Need help?">
+            <Section icon={Users} title={t('securityPrivacy.section14.title')}>
               <p>
-                Questions about privacy or security? Contact us at{' '}
-                <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
-                  info@theralinkapp.me
-                </a>
-                . You can also read the{' '}
-                <Link to="/security-faq" className="text-primary hover:underline">Security FAQ</Link>.
+                <Trans
+                  t={t}
+                  i18nKey="securityPrivacy.section14.body"
+                  components={{
+                    1: <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me" />,
+                    2: <Link to="/security-faq" className="text-primary hover:underline" />,
+                  }}
+                />
               </p>
             </Section>
 
