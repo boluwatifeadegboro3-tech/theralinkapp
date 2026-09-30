@@ -897,7 +897,109 @@
       "footerLine": "Theralink. Therapist Agreement. Page {{page}} of {{total}}"
     }
   },
-  "securityFAQ": {},
-  "aiTransparency": {},
+  "securityFAQ": {
+    "pageTitle": "Security FAQ",
+    "pageDescription": "Answers to common questions about how Theralink stores, encrypts and protects your information.",
+    "backToTrust": "Back to Trust Centre",
+    "title": "Security FAQ",
+    "subtitle": "Straight answers to the questions clients, therapists and organisations ask most often.",
+    "faq1": {
+      "q": "Where is my data stored?",
+      "a": "Your information is stored on managed cloud infrastructure (Supabase, provided through Lovable Cloud), with primary data held in the UK and EU. Where a sub-processor operates outside the UK, we rely on Standard Contractual Clauses."
+    },
+    "faq2": {
+      "q": "Is my information encrypted?",
+      "a": "Yes. All traffic is encrypted in transit using TLS, and data is encrypted at rest on managed infrastructure. Backups inherit the same encryption. We do not use end-to-end encryption, because that would prevent the sharing and support features you choose to use."
+    },
+    "faq3": {
+      "q": "Who can access my information?",
+      "a": "Only you, and any therapist you explicitly choose to share with. Access rules are enforced at the database level, so one therapist cannot see another therapist’s clients. Sensitive therapist actions are written to an audit log."
+    },
+    "faq4": {
+      "q": "Does Theralink sell user data?",
+      "a": "No. We never sell or rent personal information, and we do not share data with advertisers or profiling vendors."
+    },
+    "faq5": {
+      "q": "Can AI read my information?",
+      "a": "AI features process only the content needed to generate what you asked for, such as a reflection or a summary. Your mental health content is never used to train AI models, and model providers do not retain it for training."
+    },
+    "faq6": {
+      "q": "How is my account protected?",
+      "a": "Accounts use secure authentication with leaked-password checking, optional two-step verification, and the ability to sign out of other devices at any time."
+    },
+    "faq7": {
+      "q": "Can therapists export their data?",
+      "a": "Yes. Therapists can export client progress reports and session documentation as PDFs, and can request a full export of their account data by emailing us."
+    },
+    "faq8": {
+      "q": "What happens if there is a security incident?",
+      "a": "We follow a documented incident response process. Where a personal data breach affects users, we notify the UK ICO within 72 hours where required and inform affected users directly."
+    },
+    "faq9": {
+      "q": "How can I contact the team regarding privacy?",
+      "a": "Email info@theralinkapp.me. We respond to data protection requests within one month."
+    },
+    "footerLine": "Still have a question? Email <1>info@theralinkapp.me</1> or read the <2>Security & Privacy</2> page."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Back",
+    "headerTitle": "How Theralink uses AI",
+    "introBanner": "Plain-English summary of where AI sits in Theralink, what it does, what it doesn't do, and where client text actually goes.",
+    "section1": {
+      "title": "What the AI does",
+      "item1": "<1>Before your session digest for therapists.</1> Only if you leave therapist AI summaries switched on in Settings. About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.",
+      "item2": "<1>Optional in-app helpers.</1> Post-check in reflections, regulation suggestions, focus insights, the \"Thera\" companion chat, and a draft session-note helper for therapists. Each only runs when the user explicitly triggers it."
+    },
+    "section2": {
+      "title": "Risk screening is not done by AI",
+      "para1": "Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. \"want to die\", \"kill myself\", \"hurt myself\"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client crisis resources for their country. If the client has a connected therapist, the match also creates a risk flag that is shown to that therapist inside their console.",
+      "para2": "<1>What a risk flag is and is not.</1> A flag is raised when the keyword scan matches, when a check in records a very low mood for several days running, or when a client selects an explicit crisis feeling tag. The flag appears in the therapist console and, where the therapist has email alerts on, in a notification email. It is a best-effort prompt to look, not real-time monitoring: no one is watching your entries as you write them, flags may be seen hours or days later depending on when the therapist next works, and Theralink never contacts emergency services for you.",
+      "para3": "Clinical responsibility for risk always remains with the therapist. Theralink is not an emergency or crisis service. If you may be in immediate danger, use your local emergency number or a crisis line for your country."
+    },
+    "section3": {
+      "title": "Where client text goes",
+      "item1": "AI requests are routed through the <1>Lovable AI Gateway</1>, a server-side proxy. From there, requests are sent to <3>Google Gemini</3> (Gemini models). Content is not sent to any other AI provider.",
+      "item2": "We do not use your content to train any model, and we do not permit our AI provider to do so under the enterprise API terms we rely on. We publish the current provider terms on request.",
+      "item3": "The original check in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.",
+      "item4": "<1>Direct messages</1> between client and therapist are <3>not sent to the AI</3>. They are stored, scanned locally for crisis keywords, and shown to the therapist.",
+      "item5": "<1>Journal entries and private reflections</1> are only sent to the AI when the user actively triggers an AI feature on them. They are never silently sent for analysis."
+    },
+    "section4": {
+      "title": "What AI doesn't do"
+    },
+    "doesNotDo": {
+      "item1": "Diagnose mental illness",
+      "item2": "Replace therapists",
+      "item3": "Make clinical decisions",
+      "item4": "Prescribe treatment",
+      "item5": "Replace emergency services",
+      "item6": "Share private information with other users",
+      "item7": "Assess or rate suicide or self-harm risk",
+      "item8": "Message clients on a therapist’s behalf",
+      "item9": "Learn from your data over time — each request is stateless"
+    },
+    "section5": {
+      "title": "Human oversight",
+      "body": "Therapists remain responsible for every clinical decision. AI drafts, summarises and suggests; a person reviews, edits and decides. Nothing generated by AI is sent to a client or added to a clinical record without a therapist choosing to do so. AI is an assistant, not a clinician."
+    },
+    "section6": {
+      "title": "Responsible AI principles"
+    },
+    "principles": {
+      "transparencyTitle": "Transparency",
+      "transparencyBody": "We say plainly where AI is used and what it sees.",
+      "privacyTitle": "Privacy",
+      "privacyBody": "We do not use mental health content to train models, and you can switch AI features off entirely in Settings.",
+      "oversightTitle": "Human oversight",
+      "oversightBody": "Clinical judgement always stays with the therapist.",
+      "fairnessTitle": "Fairness",
+      "fairnessBody": "Language and suggestions are reviewed to avoid stereotyping or exclusion.",
+      "improvementTitle": "Continuous improvement",
+      "improvementBody": "Outputs are reviewed and prompts refined as we learn.",
+      "safetyTitle": "Safety",
+      "safetyBody": "Risk detection is deterministic, and crisis resources are always one tap away."
+    },
+    "footerLine": "Questions about this? Email info@theralinkapp.me. Full data terms live in our Privacy Policy and DPA. See also the <1>Trust Centre</1>."
+  },
   "securityPrivacy": {}
 }
