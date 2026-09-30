@@ -118,7 +118,7 @@
     "assignToCount": "تعيين لـ {{count}} عميل",
     "bulkAssignSuccess": "تم إرسال المهمة إلى {{count}} عميل",
     "bulkAssignError": "فشل في إرسال بعض المهام",
-    "createHint": "Create homework assignments for your clients to work on between sessions.",
+    "createHint": "أنشئ مهام منزلية لعملائك للعمل عليها بين الجلسات.",
     "started": "Started",
     "filterAll": "All",
     "filterActive": "Active",
