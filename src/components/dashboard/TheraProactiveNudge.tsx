@@ -14,8 +14,15 @@ export function TheraProactiveNudge() {
   const [dismissed, setDismissed] = useState(false);
 
   // Hidden once used or dismissed, until the pattern itself changes or
-  // three days pass. Opening the suggestion counts as using it.
-  const signature = signal ? `${signal.level}|${signal.reasons.join(',')}` : '';
+  // three days pass. Opening the suggestion counts as using it. Built from
+  // stable reason keys, not the translated display text (which would
+  // invalidate the signature on a language switch) - and specifically
+  // excludes 'harderWindow', which is derived from the current hour/day and
+  // would otherwise make the signature change (and the card reappear)
+  // across a day boundary even though nothing about the user's actual
+  // pattern changed.
+  const stableReasonKeys = signal ? signal.reasonKeys.filter((k) => k !== 'harderWindow').sort() : [];
+  const signature = signal ? `${signal.level}|${stableReasonKeys.join(',')}` : '';
   useEffect(() => {
     if (!signal?.suggestion) return;
     try {

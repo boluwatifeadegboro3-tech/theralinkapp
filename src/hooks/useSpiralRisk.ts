@@ -7,6 +7,8 @@ export interface SpiralRiskSignal {
   level: 'low' | 'watch' | 'elevated';
   score: number; // 0-100
   reasons: string[];
+  /** Stable, untranslated identifiers for the reasons that fired (same order as `reasons`) - for building a dismissal signature that doesn't change with the UI language or (via 'harderWindow', which depends on the current hour/day) just from reloading the page later the same day. */
+  reasonKeys: string[];
   // A soft, Thera-initiated suggestion the UI can surface.
   suggestion: {
     title: string;
@@ -69,23 +71,28 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
       const spirals: any[] = (spiralRes.data as any) ?? [];
 
       const reasons: string[] = [];
+      const reasonKeys: string[] = [];
+      const pushReason = (key: string) => {
+        reasons.push(t(`spiralRisk.reasons.${key}`));
+        reasonKeys.push(key);
+      };
       let score = 0;
 
       // Signal 1: recent spirals in last 7d
       const recentSpirals = spirals.filter(s => new Date(s.started_at) >= new Date(sevenDaysAgo));
-      if (recentSpirals.length >= 3) { score += 35; reasons.push(t('spiralRisk.reasons.frequentGroundingSessions')); }
-      else if (recentSpirals.length === 2) { score += 18; reasons.push(t('spiralRisk.reasons.twoGroundingSessions')); }
+      if (recentSpirals.length >= 3) { score += 35; pushReason('frequentGroundingSessions'); }
+      else if (recentSpirals.length === 2) { score += 18; pushReason('twoGroundingSessions'); }
 
       // Signal 2: declining mood trend
-      if (profile.mood_trend_14d === 'declining') { score += 20; reasons.push(t('spiralRisk.reasons.moodTrendingLower')); }
-      if (profile.stress_trend_14d === 'rising') { score += 18; reasons.push(t('spiralRisk.reasons.stressTrendingUp')); }
-      if (profile.sleep_trend_14d === 'declining') { score += 12; reasons.push(t('spiralRisk.reasons.sleepLighter')); }
+      if (profile.mood_trend_14d === 'declining') { score += 20; pushReason('moodTrendingLower'); }
+      if (profile.stress_trend_14d === 'rising') { score += 18; pushReason('stressTrendingUp'); }
+      if (profile.sleep_trend_14d === 'declining') { score += 12; pushReason('sleepLighter'); }
 
       // Signal 3: last check-in below baseline
       const last = checkIns[0];
       if (last) {
-        if (typeof last.mood_int === 'number' && last.mood_int <= 3) { score += 18; reasons.push(t('spiralRisk.reasons.lastCheckInTender')); }
-        if (typeof last.stress_int === 'number' && last.stress_int >= 8) { score += 15; reasons.push(t('spiralRisk.reasons.stressHighLastCheckIn')); }
+        if (typeof last.mood_int === 'number' && last.mood_int <= 3) { score += 18; pushReason('lastCheckInTender'); }
+        if (typeof last.stress_int === 'number' && last.stress_int >= 8) { score += 15; pushReason('stressHighLastCheckIn'); }
       }
 
       // Signal 4: struggle window match (e.g. evenings, Sundays)
@@ -102,7 +109,7 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
         if (s.includes('monday') && dow === 1) return true;
         return false;
       });
-      if (matchesWindow) { score += 10; reasons.push(t('spiralRisk.reasons.harderWindow')); }
+      if (matchesWindow) { score += 10; pushReason('harderWindow'); }
 
       score = Math.min(100, score);
       const level: SpiralRiskSignal['level'] =
@@ -134,7 +141,7 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
         }
       }
 
-      setSignal({ level, score, reasons, suggestion });
+      setSignal({ level, score, reasons, reasonKeys, suggestion });
       setLoading(false);
     })();
     return () => { cancelled = true; };
