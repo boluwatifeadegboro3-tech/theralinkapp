@@ -1484,36 +1484,36 @@
   },
   "therapistSettingsView": {
     "title": "Settings",
-    "subtitle": "Manage your profile, availability, and notification preferences.",
+    "subtitle": "Kelola profil, ketersediaan, dan preferensi notifikasi Anda.",
     "sections": {
-      "availability": "Weekly availability",
-      "discoverability": "Public profile and discoverability",
-      "messaging": "Messaging and boundaries",
+      "availability": "Ketersediaan mingguan",
+      "discoverability": "Profil publik dan keterlihatan",
+      "messaging": "Perpesanan dan batasan",
       "notifications": "Notifications",
       "integrations": "Integrations",
-      "security": "Account security",
-      "data": "Data and privacy",
-      "tour": "Product tour",
-      "support": "Help and support",
-      "bug": "Report a bug",
-      "danger": "Danger zone"
+      "security": "Keamanan akun",
+      "data": "Data dan privasi",
+      "tour": "Tur produk",
+      "support": "Bantuan dan dukungan",
+      "bug": "Laporkan bug",
+      "danger": "Zona berbahaya"
     },
-    "availabilityDesc": "Set the times you're available for new sessions from your profile.",
-    "manageAvailabilityInProfile": "Manage availability in Profile",
-    "allowMessagingLabel": "Allow clients to message me between sessions",
-    "allowMessagingDesc": "Messages appear when you open Theralink. Crisis-language alerts always break through.",
+    "availabilityDesc": "Atur waktu Anda tersedia untuk sesi baru dari profil Anda.",
+    "manageAvailabilityInProfile": "Kelola ketersediaan di Profil",
+    "allowMessagingLabel": "Izinkan klien mengirim pesan kepada saya di antara sesi",
+    "allowMessagingDesc": "Pesan muncul saat Anda membuka Theralink. Peringatan bahasa krisis akan selalu tetap ditampilkan.",
     "messagingUpdateFailedTitle": "Error",
-    "messagingUpdateFailedDesc": "Failed to update messaging setting.",
-    "messagingOnTitle": "Between-session messaging on",
-    "messagingOffTitle": "Between-session messaging off",
-    "messagingOnDesc": "Clients can now message you between sessions. Messages appear when you open Theralink. no in real time notifications.",
-    "messagingOffDesc": "Clients see a notice that you communicate inside sessions only.",
-    "tourDesc": "Walk through clients, requests, sessions, notes, assignments and your public profile.",
-    "takeTourAgain": "Take the tour again",
+    "messagingUpdateFailedDesc": "Gagal memperbarui pengaturan perpesanan.",
+    "messagingOnTitle": "Perpesanan antar-sesi aktif",
+    "messagingOffTitle": "Perpesanan antar-sesi nonaktif",
+    "messagingOnDesc": "Klien kini dapat mengirim pesan kepada Anda di antara sesi. Pesan muncul saat Anda membuka Theralink. tidak ada notifikasi secara real-time.",
+    "messagingOffDesc": "Klien akan melihat pemberitahuan bahwa Anda hanya berkomunikasi di dalam sesi.",
+    "tourDesc": "Jelajahi klien, permintaan, sesi, catatan, penugasan, dan profil publik Anda.",
+    "takeTourAgain": "Ikuti tur lagi",
     "saveFailedTitle": "Error",
-    "saveFailedDesc": "Failed to save profile.",
+    "saveFailedDesc": "Gagal menyimpan profil.",
     "savedTitle": "Saved",
-    "savedDesc": "Profile updated successfully."
+    "savedDesc": "Profil berhasil diperbarui."
   },
   "therapistSidebar": {
     "groups": {
@@ -1708,73 +1708,73 @@
     }
   },
   "therapistDeleteAccountCard": {
-    "notAuthenticated": "Not authenticated",
-    "accountDeletedTitle": "Account deleted",
-    "accountDeletedDesc": "Your therapist account has been permanently deleted.",
+    "notAuthenticated": "Tidak terautentikasi",
+    "accountDeletedTitle": "Akun dihapus",
+    "accountDeletedDesc": "Akun terapis Anda telah dihapus secara permanen.",
     "errorTitle": "Error",
-    "somethingWentWrong": "Something went wrong.",
-    "deleteAccount": "Delete account",
-    "description": "Permanently delete your therapist account, application, credentials, and client records. Active clients will be notified. Safety-related logs may be retained for compliance. This cannot be undone.",
-    "deleteMyAccount": "Delete my account",
-    "permanentTitle": "This is permanent",
-    "confirmDesc": "Type <strong>DELETE</strong> below to confirm. Your account and all associated therapist data will be removed immediately.",
+    "somethingWentWrong": "Terjadi kesalahan.",
+    "deleteAccount": "Hapus akun",
+    "description": "Hapus permanen akun terapis, aplikasi, kredensial, dan catatan klien Anda. Klien aktif akan diberi tahu. Log terkait keamanan dapat tetap disimpan untuk kepatuhan. Tindakan ini tidak dapat dibatalkan.",
+    "deleteMyAccount": "Hapus akun saya",
+    "permanentTitle": "Tindakan ini bersifat permanen",
+    "confirmDesc": "Ketik <strong>DELETE</strong> di bawah ini untuk mengonfirmasi. Akun Anda dan semua data terapis terkait akan segera dihapus.",
     "confirmationLabel": "Confirmation",
-    "typeDeletePlaceholder": "Type DELETE",
+    "typeDeletePlaceholder": "Ketik DELETE",
     "cancel": "Cancel",
     "deleting": "Deleting…",
-    "deletePermanently": "Delete permanently"
+    "deletePermanently": "Hapus permanen"
   },
   "therapistHelpSupportCard": {
-    "title": "Help & support",
-    "emailSupport": "Email support",
-    "emailSupportDesc": "info@theralinkapp.me. we reply within one business day",
-    "contactForm": "Contact form",
-    "contactFormDesc": "Send us a message with attachments.",
-    "therapistAgreement": "Therapist agreement",
-    "therapistAgreementDesc": "Your terms of practice on Theralink.",
-    "signOut": "Sign out"
+    "title": "Bantuan & dukungan",
+    "emailSupport": "Dukungan email",
+    "emailSupportDesc": "info@theralinkapp.me. kami membalas dalam satu hari kerja",
+    "contactForm": "Formulir kontak",
+    "contactFormDesc": "Kirimkan pesan kepada kami beserta lampiran.",
+    "therapistAgreement": "Perjanjian terapis",
+    "therapistAgreementDesc": "Ketentuan praktik Anda di Theralink.",
+    "signOut": "Keluar"
   },
   "therapistIntegrationsCard": {
-    "title": "Connected integrations",
+    "title": "Integrasi yang terhubung",
     "googleCalendar": "Google Calendar",
-    "connectedAs": "Connected as {{email}}",
-    "syncSessions": "Sync sessions and availability.",
+    "connectedAs": "Terhubung sebagai {{email}}",
+    "syncSessions": "Sinkronkan sesi dan ketersediaan.",
     "disconnect": "Disconnect",
     "connect": "Connect",
     "zoom": "Zoom",
-    "generateMeetingLinks": "Generate meeting links for video sessions.",
+    "generateMeetingLinks": "Buat tautan pertemuan untuk sesi video.",
     "stripe": "Stripe",
-    "stripeDesc": "Billing for your Theralink subscription.",
+    "stripeDesc": "Penagihan untuk langganan Theralink Anda.",
     "connected": "Connected",
-    "loadingConnectionStatus": "Loading connection status…"
+    "loadingConnectionStatus": "Memuat status koneksi…"
   },
   "therapistNotificationPreferencesCard": {
-    "title": "Notification preferences",
-    "subtitle": "Choose what you'd like to be pinged about. Crisis-language alerts always break through.",
-    "saveFailedTitle": "Could not save",
+    "title": "Preferensi notifikasi",
+    "subtitle": "Pilih hal yang ingin Anda terima pemberitahuannya. Peringatan bahasa krisis akan selalu tetap ditampilkan.",
+    "saveFailedTitle": "Tidak dapat menyimpan",
     "email": "Email",
     "rows": {
       "clientActivity": {
-        "label": "Client activity",
-        "desc": "Invitation accepted/declined, new connections."
+        "label": "Aktivitas klien",
+        "desc": "Undangan diterima/ditolak, koneksi baru."
       },
       "messages": {
         "label": "Messages",
-        "desc": "Between-session messages from active clients."
+        "desc": "Pesan antar-sesi dari klien aktif."
       },
       "systemUpdates": {
-        "label": "System updates",
-        "desc": "Product changes, policy updates, maintenance notices."
+        "label": "Pembaruan sistem",
+        "desc": "Perubahan produk, pembaruan kebijakan, pemberitahuan pemeliharaan."
       }
     },
     "emailRows": {
       "clientRequests": {
-        "label": "New client requests",
-        "desc": "Email me when someone asks to connect. Recommended."
+        "label": "Permintaan klien baru",
+        "desc": "Kirim email kepada saya saat seseorang meminta untuk terhubung. Direkomendasikan."
       },
       "clientMessages": {
-        "label": "New client messages",
-        "desc": "Email me when an active client sends a message."
+        "label": "Pesan klien baru",
+        "desc": "Kirim email kepada saya saat klien aktif mengirim pesan."
       }
     }
   },
