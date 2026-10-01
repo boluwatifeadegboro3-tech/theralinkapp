@@ -1226,24 +1226,24 @@
       "alerts": "Alerts",
       "messages": "Messages",
       "sessions": "Sessions",
-      "insights": "Thera Insights",
+      "insights": "ข้อมูลเชิงลึกของ Thera",
       "profile": "Profile",
       "analytics": "Analytics",
       "tasks": "Tasks",
       "workspace": "Workspace",
-      "admin": "Billing & Plan",
+      "admin": "การเรียกเก็บเงินและแพ็กเกจ",
       "settings": "Settings"
     },
-    "navAriaLabel": "Therapist navigation",
+    "navAriaLabel": "การนำทางสำหรับนักบำบัด",
     "more": "More",
-    "navigateToWithBadge": "Navigate to {{label}}, {{count}} awaiting you",
-    "navigateTo": "Navigate to {{label}}"
+    "navigateToWithBadge": "ไปที่ {{label}} มี {{count}} รายการรอคุณอยู่",
+    "navigateTo": "ไปที่ {{label}}"
   },
   "therapistEmptyState": {
-    "heading": "Add your first client to see <1>Theralink</1> work.",
-    "subtitle": "Your dashboard fills in the moment a client checks in. One step.",
-    "addFirstClient": "Add your first client",
-    "browseAnyway": "Browse the console anyway"
+    "heading": "เพิ่มผู้รับบริการรายแรกของคุณเพื่อดู <1>Theralink</1> ทำงาน",
+    "subtitle": "แดชบอร์ดของคุณจะเต็มไปด้วยข้อมูลทันทีที่ผู้รับบริการเช็กอิน เพียงขั้นตอนเดียว",
+    "addFirstClient": "เพิ่มผู้รับบริการรายแรกของคุณ",
+    "browseAnyway": "เรียกดูคอนโซลต่อไป"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1254,8 +1254,8 @@
     },
     "customPrice": "Custom",
     "redirecting": "Redirecting...",
-    "upgradeToTier": "Upgrade to {{tier}}",
-    "upgradeBody": "You're on the <strong>{{current}}</strong> plan. Upgrade to <strong>{{target}}</strong> to unlock this feature."
+    "upgradeToTier": "อัปเกรดเป็น {{tier}}",
+    "upgradeBody": "คุณกำลังใช้แพ็กเกจ <strong>{{current}}</strong> อัปเกรดเป็น <strong>{{target}}</strong> เพื่อปลดล็อกฟีเจอร์นี้"
   },
   "therapistInsightsView": {
     "title": "ข้อมูลเชิงลึกของ Thera",
@@ -1307,35 +1307,35 @@
     "cardTitle": "ลิงก์เชิญผู้รับบริการของคุณ"
   },
   "therapistLayout": {
-    "clientDashboardAria": "Open client dashboard",
-    "clientDashboard": "Client dashboard"
+    "clientDashboardAria": "เปิดแดชบอร์ดของผู้รับบริการ",
+    "clientDashboard": "แดชบอร์ดผู้รับบริการ"
   },
   "therapistMessagesView": {
     "title": "Messages",
-    "subtitle": "Every conversation across your caseload, in one place.",
-    "noConnectedClients": "No connected clients yet.",
+    "subtitle": "ทุกบทสนทนาจากผู้รับบริการทั้งหมดของคุณ ในที่เดียว",
+    "noConnectedClients": "ยังไม่มีผู้รับบริการที่เชื่อมต่อ",
     "defaultClientName": "Client",
-    "noMessagesYet": "No messages yet",
-    "backAria": "Back to conversations",
-    "selectConversation": "Select a conversation to view messages."
+    "noMessagesYet": "ยังไม่มีข้อความ",
+    "backAria": "กลับไปที่บทสนทนา",
+    "selectConversation": "เลือกบทสนทนาเพื่อดูข้อความ"
   },
   "therapistNotificationsView": {
     "groups": {
       "today": "Today",
       "yesterday": "Yesterday",
-      "thisWeek": "Earlier this week",
-      "thisMonth": "Earlier this month",
+      "thisWeek": "ก่อนหน้านี้ในสัปดาห์นี้",
+      "thisMonth": "ก่อนหน้านี้ในเดือนนี้",
       "older": "Older"
     },
     "title": "Notifications",
-    "subtitleUnread_one": "{{count}} unread. Anything needing a reply is in Requests.",
-    "subtitleUnread_other": "{{count}} unread. Anything needing a reply is in Requests.",
-    "subtitleCaughtUp": "All caught up. Anything needing a reply is in Requests.",
-    "markAllRead": "Mark all read",
+    "subtitleUnread_one": "ยังไม่ได้อ่าน {{count}} รายการ สิ่งที่ต้องตอบกลับอยู่ในหน้าคำขอ",
+    "subtitleUnread_other": "ยังไม่ได้อ่าน {{count}} รายการ สิ่งที่ต้องตอบกลับอยู่ในหน้าคำขอ",
+    "subtitleCaughtUp": "อ่านครบทุกรายการแล้ว สิ่งที่ต้องตอบกลับอยู่ในหน้าคำขอ",
+    "markAllRead": "ทำเครื่องหมายว่าอ่านทั้งหมด",
     "loading": "Loading…",
-    "emptyTitle": "Nothing new",
-    "emptyDesc": "Client signals and platform updates show up here.",
-    "markRead": "Mark read",
+    "emptyTitle": "ไม่มีอะไรใหม่",
+    "emptyDesc": "สัญญาณจากผู้รับบริการและการอัปเดตแพลตฟอร์มจะแสดงที่นี่",
+    "markRead": "ทำเครื่องหมายว่าอ่านแล้ว",
     "dismiss": "Dismiss"
   },
   "therapistProfileView": {
@@ -1456,8 +1456,8 @@
     }
   },
   "therapistRequestsView": {
-    "title": "Requests needing a response",
-    "subtitle": "One inbox for every connection and session request — received or sent."
+    "title": "คำขอที่ต้องการการตอบกลับ",
+    "subtitle": "กล่องข้อความเดียวสำหรับคำขอเชื่อมต่อและคำขอเซสชันทั้งหมด — ทั้งที่ได้รับและที่ส่งไป"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1528,14 +1528,14 @@
       "messages": "Messages",
       "sessions": "Sessions",
       "workspace": "Workspace",
-      "insights": "Thera Insights",
+      "insights": "ข้อมูลเชิงลึกของ Thera",
       "notifications": "Notifications",
       "analytics": "Analytics",
       "profile": "Profile",
-      "admin": "Billing & Plan",
+      "admin": "การเรียกเก็บเงินและแพ็กเกจ",
       "settings": "Settings"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} needing attention"
+    "ariaNeedsAttention": "{{label}} มี {{count}} รายการต้องให้ความสนใจ"
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unlimited",
@@ -1659,8 +1659,8 @@
     "defaultClientName": "Client"
   },
   "sessionSavingsCard": {
-    "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",
-    "hero": "Therapists save <1>~10–15 minutes</1> per session by reading Theralink's before your session digest instead of asking clients to recap."
+    "footer": "การอ่านสรุปนี้ = <1>ประหยัดได้ ~{{minutes}} นาที</1> ในช่วงเริ่มต้นเซสชันของคุณ",
+    "hero": "นักบำบัดประหยัดเวลาได้ <1>~10–15 นาที</1> ต่อเซสชัน ด้วยการอ่านสรุปก่อนเซสชันของ Theralink แทนการขอให้ผู้รับบริการเล่าซ้ำ"
   },
   "submittedScreen": {
     "cardTitle": "ใบสมัครของคุณอยู่กับทีมตรวจสอบทางคลินิกของเราแล้ว",
