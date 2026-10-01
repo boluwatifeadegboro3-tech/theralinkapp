@@ -1339,99 +1339,99 @@
     "dismiss": "Dismiss"
   },
   "therapistProfileView": {
-    "title": "Professional profile",
-    "subtitle": "Edit what clients see. Clients see your years of experience, never your licence details.",
+    "title": "โปรไฟล์วิชาชีพ",
+    "subtitle": "แก้ไขสิ่งที่ผู้รับบริการเห็น ผู้รับบริการจะเห็นจำนวนปีประสบการณ์ของคุณ แต่จะไม่เห็นรายละเอียดใบอนุญาตของคุณเลย",
     "verified": "Verified",
     "save": "Save",
     "saving": "Saving…",
-    "saveFailedTitle": "Save failed",
+    "saveFailedTitle": "บันทึกไม่สำเร็จ",
     "savedTitle": "Saved",
-    "sectionSavedDesc": "{{label}} updated.",
+    "sectionSavedDesc": "อัปเดต {{label}} แล้ว",
     "sections": {
       "identity": {
-        "title": "Public identity",
-        "subtitle": "How clients see you in search and on your profile."
+        "title": "ตัวตนสาธารณะ",
+        "subtitle": "วิธีที่ผู้รับบริการเห็นคุณในผลการค้นหาและบนโปรไฟล์ของคุณ"
       },
       "clinical": {
-        "title": "How I work",
-        "subtitle": "Approach, modalities, specialities and languages. One entry per line if it contains a comma."
+        "title": "วิธีการทำงานของฉัน",
+        "subtitle": "แนวทาง รูปแบบการบำบัด ความเชี่ยวชาญ และภาษา กรอกทีละบรรทัดหากข้อความมีจุลภาค"
       },
       "fees": {
-        "title": "Fees & session details",
-        "subtitle": "Rate, sliding-scale note, formats, and typical response time."
+        "title": "ค่าบริการและรายละเอียดเซสชัน",
+        "subtitle": "อัตราค่าบริการ หมายเหตุค่าบริการแบบปรับตามรายได้ รูปแบบเซสชัน และเวลาตอบกลับโดยทั่วไป"
       },
       "availability": {
-        "title": "Weekly availability",
-        "subtitle": "Set the times you're available for new sessions."
+        "title": "เวลาว่างรายสัปดาห์",
+        "subtitle": "ตั้งค่าช่วงเวลาที่คุณว่างสำหรับเซสชันใหม่"
       },
       "fit": {
-        "title": "Fit & style",
-        "subtitle": "Help clients decide if you're the right therapist for them."
+        "title": "ความเหมาะสมและสไตล์",
+        "subtitle": "ช่วยให้ผู้รับบริการตัดสินใจว่าคุณเป็นนักบำบัดที่เหมาะกับพวกเขาหรือไม่"
       },
       "delete": {
-        "title": "Delete profile",
-        "subtitle": "Permanently remove your therapist account and all associated data."
+        "title": "ลบโปรไฟล์",
+        "subtitle": "ลบบัญชีนักบำบัดและข้อมูลที่เกี่ยวข้องทั้งหมดอย่างถาวร"
       }
     },
     "fields": {
-      "displayName": "Display name",
+      "displayName": "ชื่อที่แสดง",
       "pronouns": "Pronouns",
       "pronounsPlaceholder": "she/her",
-      "professionalTitle": "Professional title",
-      "professionalTitlePlaceholder": "e.g. Counsellor, Psychotherapist, Dr",
-      "professionalTitleHelp": "Used in greetings and on your profile. Leave blank to show your name on its own.",
-      "welcomeMessage": "Welcome message",
-      "welcomeMessagePlaceholder": "A short message clients see when they open your profile.",
+      "professionalTitle": "ตำแหน่งทางวิชาชีพ",
+      "professionalTitlePlaceholder": "เช่น ที่ปรึกษา นักจิตบำบัด นพ./พญ.",
+      "professionalTitleHelp": "ใช้ในคำทักทายและบนโปรไฟล์ของคุณ เว้นว่างไว้เพื่อแสดงเฉพาะชื่อของคุณ",
+      "welcomeMessage": "ข้อความต้อนรับ",
+      "welcomeMessagePlaceholder": "ข้อความสั้น ๆ ที่ผู้รับบริการเห็นเมื่อเปิดโปรไฟล์ของคุณ",
       "bio": "Bio",
-      "bannerUrl": "Banner image URL",
-      "introVideoUrl": "Intro video URL",
+      "bannerUrl": "ลิงก์รูปภาพแบนเนอร์",
+      "introVideoUrl": "ลิงก์วิดีโอแนะนำตัว",
       "introVideoUrlPlaceholder": "https://...",
-      "howIWork": "How I work",
-      "howIWorkPlaceholder": "Describe your therapeutic approach and what a typical session looks like.",
-      "modalities": "Modalities (one per line)",
-      "specialties": "Specialties (one per line)",
-      "therapyTypes": "Therapy types (one per line)",
-      "languages": "Languages (one per line)",
-      "yearsLicensed": "Years licensed",
-      "slidingScale": "Sliding scale",
-      "accessibilityNotes": "Accessibility notes",
-      "accessibilityNotesPlaceholder": "Wheelchair accessible, hearing-loop supported, etc.",
-      "lgbtqAffirming": "LGBTQ+ affirming practice",
-      "lgbtqAffirmingHelp": "Displayed as a badge on your public profile.",
-      "hourlyRate": "Hourly rate",
+      "howIWork": "วิธีการทำงานของฉัน",
+      "howIWorkPlaceholder": "อธิบายแนวทางการบำบัดของคุณและลักษณะของเซสชันทั่วไป",
+      "modalities": "รูปแบบการบำบัด (ทีละบรรทัด)",
+      "specialties": "ความเชี่ยวชาญ (ทีละบรรทัด)",
+      "therapyTypes": "ประเภทการบำบัด (ทีละบรรทัด)",
+      "languages": "ภาษา (ทีละบรรทัด)",
+      "yearsLicensed": "จำนวนปีที่มีใบอนุญาต",
+      "slidingScale": "ค่าบริการแบบปรับตามความสามารถในการจ่าย",
+      "accessibilityNotes": "หมายเหตุด้านการเข้าถึง",
+      "accessibilityNotesPlaceholder": "รองรับรถเข็น มีระบบช่วยฟัง (hearing loop) ฯลฯ",
+      "lgbtqAffirming": "การให้บริการที่ยอมรับกลุ่ม LGBTQ+",
+      "lgbtqAffirmingHelp": "แสดงเป็นตราสัญลักษณ์บนโปรไฟล์สาธารณะของคุณ",
+      "hourlyRate": "อัตราค่าบริการต่อชั่วโมง",
       "currency": "Currency",
       "currencyPlaceholder": "USD",
-      "sessionLengthMinutes": "Session length (min)",
-      "feesNote": "Fees note",
-      "feesNotePlaceholder": "Explain sliding-scale availability, insurance accepted, first-session pricing, cancellation policy, etc.",
-      "sessionFormats": "Session formats",
-      "timeZone": "Time zone",
+      "sessionLengthMinutes": "ระยะเวลาเซสชัน (นาที)",
+      "feesNote": "หมายเหตุค่าบริการ",
+      "feesNotePlaceholder": "อธิบายค่าบริการแบบปรับตามรายได้ ประกันที่รับ ราคาเซสชันแรก นโยบายการยกเลิก ฯลฯ",
+      "sessionFormats": "รูปแบบเซสชัน",
+      "timeZone": "เขตเวลา",
       "timeZonePlaceholder": "Europe/London",
-      "responseTime": "Typical response time",
+      "responseTime": "เวลาตอบกลับโดยทั่วไป",
       "responseTimeSelect": "Select…",
-      "responseTimeFewHours": "Within a few hours",
-      "responseTimeSameDay": "Same day",
-      "responseTime24h": "Within 24 hours",
-      "responseTime48h": "Within 48 hours",
-      "yearsOfExperience": "Years of experience",
+      "responseTimeFewHours": "ภายในไม่กี่ชั่วโมง",
+      "responseTimeSameDay": "ภายในวันเดียวกัน",
+      "responseTime24h": "ภายใน 24 ชั่วโมง",
+      "responseTime48h": "ภายใน 48 ชั่วโมง",
+      "yearsOfExperience": "ประสบการณ์ (ปี)",
       "city": "City",
       "cityPlaceholder": "London",
       "country": "Country",
-      "countryPlaceholder": "United Kingdom",
-      "acceptedCountries": "Countries / regions where you accept clients",
-      "acceptedCountriesHelp": "Clients will see this on your public profile and can filter by country.",
-      "clientLocationNote": "Client location note",
-      "clientLocationNotePlaceholder": "e.g. I work online with adults in the UK and Ireland, and internationally where local rules allow.",
-      "whoYouWorkWith": "Who you work with",
-      "therapeuticStyle": "Therapeutic style",
-      "whatToExpect": "What to expect from the first session",
-      "whatToExpectPlaceholder": "Describe what a first session with you looks like.",
-      "goodFitIf": "Good fit if… (one per line)",
-      "qualifications": "Qualifications (one per line)"
+      "countryPlaceholder": "สหราชอาณาจักร",
+      "acceptedCountries": "ประเทศ / ภูมิภาคที่คุณรับผู้รับบริการ",
+      "acceptedCountriesHelp": "ผู้รับบริการจะเห็นสิ่งนี้บนโปรไฟล์สาธารณะของคุณและสามารถกรองตามประเทศได้",
+      "clientLocationNote": "หมายเหตุที่ตั้งของผู้รับบริการ",
+      "clientLocationNotePlaceholder": "เช่น ฉันให้บริการออนไลน์กับผู้ใหญ่ในสหราชอาณาจักรและไอร์แลนด์ และในระดับนานาชาติตามที่กฎระเบียบท้องถิ่นอนุญาต",
+      "whoYouWorkWith": "ผู้ที่คุณทำงานด้วย",
+      "therapeuticStyle": "สไตล์การบำบัด",
+      "whatToExpect": "สิ่งที่คาดหวังได้จากเซสชันแรก",
+      "whatToExpectPlaceholder": "อธิบายลักษณะของเซสชันแรกกับคุณ",
+      "goodFitIf": "เหมาะสำหรับคุณถ้า… (ทีละบรรทัด)",
+      "qualifications": "วุฒิการศึกษา (ทีละบรรทัด)"
     },
     "sessionFormatOptions": {
       "online": "Online",
-      "inPerson": "In person",
+      "inPerson": "แบบพบหน้า",
       "hybrid": "Hybrid"
     },
     "clientTypes": {
@@ -1442,7 +1442,7 @@
       "families": "Families",
       "students": "Students",
       "professionals": "Professionals",
-      "olderAdults": "Older adults"
+      "olderAdults": "ผู้สูงอายุ"
     },
     "styleDescriptors": {
       "collaborative": "Collaborative",
