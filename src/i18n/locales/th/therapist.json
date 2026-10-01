@@ -1725,28 +1725,28 @@
     "deletePermanently": "ลบอย่างถาวร"
   },
   "therapistHelpSupportCard": {
-    "title": "Help & support",
-    "emailSupport": "Email support",
-    "emailSupportDesc": "info@theralinkapp.me. we reply within one business day",
-    "contactForm": "Contact form",
-    "contactFormDesc": "Send us a message with attachments.",
-    "therapistAgreement": "Therapist agreement",
-    "therapistAgreementDesc": "Your terms of practice on Theralink.",
-    "signOut": "Sign out"
+    "title": "ช่วยเหลือและสนับสนุน",
+    "emailSupport": "สนับสนุนทางอีเมล",
+    "emailSupportDesc": "info@theralinkapp.me เราจะตอบกลับภายในหนึ่งวันทำการ",
+    "contactForm": "แบบฟอร์มติดต่อ",
+    "contactFormDesc": "ส่งข้อความถึงเราพร้อมไฟล์แนบ",
+    "therapistAgreement": "ข้อตกลงนักบำบัด",
+    "therapistAgreementDesc": "ข้อกำหนดการปฏิบัติงานของคุณบน Theralink",
+    "signOut": "ออกจากระบบ"
   },
   "therapistIntegrationsCard": {
-    "title": "Connected integrations",
+    "title": "การเชื่อมต่อที่ใช้งาน",
     "googleCalendar": "Google Calendar",
-    "connectedAs": "Connected as {{email}}",
-    "syncSessions": "Sync sessions and availability.",
+    "connectedAs": "เชื่อมต่อในชื่อ {{email}}",
+    "syncSessions": "ซิงค์เซสชันและเวลาที่ว่าง",
     "disconnect": "Disconnect",
     "connect": "Connect",
     "zoom": "Zoom",
-    "generateMeetingLinks": "Generate meeting links for video sessions.",
+    "generateMeetingLinks": "สร้างลิงก์การประชุมสำหรับเซสชันวิดีโอ",
     "stripe": "Stripe",
-    "stripeDesc": "Billing for your Theralink subscription.",
+    "stripeDesc": "การเรียกเก็บเงินสำหรับการสมัครสมาชิก Theralink ของคุณ",
     "connected": "Connected",
-    "loadingConnectionStatus": "Loading connection status…"
+    "loadingConnectionStatus": "กำลังโหลดสถานะการเชื่อมต่อ…"
   },
   "therapistNotificationPreferencesCard": {
     "title": "การตั้งค่าการแจ้งเตือน",
@@ -1836,28 +1836,28 @@
   },
   "welcome": {
     "meta": {
-      "title": "Welcome to Theralink. Therapist",
-      "description": "See what Theralink helps you do."
+      "title": "ยินดีต้อนรับสู่ Theralink สำหรับนักบำบัด",
+      "description": "มาดูกันว่า Theralink ช่วยคุณทำอะไรได้บ้าง"
     },
-    "eyebrow": "Welcome to Theralink",
-    "heading": "Your console is ready.",
-    "body": "Take a moment when you're ready. Everything is set up for you.",
-    "openConsole": "Open my console"
+    "eyebrow": "ยินดีต้อนรับสู่ Theralink",
+    "heading": "แผงควบคุมของคุณพร้อมใช้งานแล้ว",
+    "body": "ใช้เวลาสักครู่เมื่อคุณพร้อม ทุกอย่างถูกจัดเตรียมไว้ให้คุณแล้ว",
+    "openConsole": "เปิดแผงควบคุมของฉัน"
   },
   "marketplace": {
     "therapistFallback": "Therapist",
     "therapistFallbackLabel": "Therapist",
-    "acceptingClients": "Accepting new clients",
-    "currentlyFull": "Currently full",
-    "requested": "Requested ✓",
-    "cancelRequest": "Cancel request",
-    "connected": "Connected ✓",
-    "requestSession": "Request session",
+    "acceptingClients": "กำลังรับลูกค้าใหม่",
+    "currentlyFull": "เต็มในขณะนี้",
+    "requested": "ส่งคำขอแล้ว ✓",
+    "cancelRequest": "ยกเลิกคำขอ",
+    "connected": "เชื่อมต่อแล้ว ✓",
+    "requestSession": "ขอเซสชัน",
     "back": "Back",
-    "badge": "Find a Therapist",
-    "heading": "Find Support",
-    "subtitle": "Browse vetted therapists and request a session.",
-    "viewPendingRequests": "View pending requests"
+    "badge": "ค้นหานักบำบัด",
+    "heading": "ค้นหาความช่วยเหลือ",
+    "subtitle": "เลือกดูนักบำบัดที่ผ่านการตรวจสอบและขอเซสชัน",
+    "viewPendingRequests": "ดูคำขอที่รอดำเนินการ"
   },
   "pending": {
     "signOut": "ออกจากระบบ",
