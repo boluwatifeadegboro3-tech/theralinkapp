@@ -116,7 +116,7 @@
     "users": "Gebruikers ({{count}})",
     "mods": "Moderators ({{count}})",
     "therapists": "Therapeuten ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Zakelijk ({{count}})",
     "partners": "Partners ({{count}})",
     "admins": "Beheerders ({{count}})"
   },

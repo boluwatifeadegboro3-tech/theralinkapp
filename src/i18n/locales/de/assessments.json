@@ -166,12 +166,12 @@
     },
     "ors": {
       "name": "ORS",
-      "fullName": "Outcome Rating Scale",
+      "fullName": "Ergebnis-Bewertungsskala",
       "description": "Eine kurze visuelle Analogskala mit 4 Items zur Klientenfunktion. für den Beginn jeder Sitzung konzipiert"
     },
     "srs": {
       "name": "SRS",
-      "fullName": "Session Rating Scale",
+      "fullName": "Sitzungs-Bewertungsskala",
       "description": "Eine kurze visuelle Analogskala mit 4 Items zur therapeutischen Allianz. für das Ende jeder Sitzung konzipiert"
     }
   },
