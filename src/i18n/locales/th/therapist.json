@@ -1979,67 +1979,67 @@
   },
   "onboarding": {
     "meta": {
-      "title": "Join Theralink · Therapist onboarding",
-      "description": "Complete your Theralink therapist profile."
+      "title": "เข้าร่วม Theralink · การเริ่มต้นใช้งานสำหรับนักบำบัด",
+      "description": "กรอกโปรไฟล์นักบำบัด Theralink ของคุณให้ครบถ้วน"
     },
     "milestones": [
       {
-        "label": "Professional profile",
-        "why": "So your future clients see the real practitioner behind the profile. Not a form entry."
+        "label": "โปรไฟล์วิชาชีพ",
+        "why": "เพื่อให้ผู้รับบริการในอนาคตเห็นตัวตนจริงของผู้ให้บริการเบื้องหลังโปรไฟล์ ไม่ใช่แค่ข้อมูลในแบบฟอร์ม"
       },
       {
-        "label": "Credential verification",
-        "why": "Every therapist on Theralink is verified. This step protects clients and protects your reputation."
+        "label": "การยืนยันคุณวุฒิ",
+        "why": "นักบำบัดทุกคนบน Theralink ได้รับการยืนยันตัวตน ขั้นตอนนี้ช่วยปกป้องทั้งผู้รับบริการและชื่อเสียงของคุณ"
       },
       {
-        "label": "Practice profile",
-        "why": "This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best."
+        "label": "โปรไฟล์การให้บริการ",
+        "why": "นี่คือสิ่งที่ผู้รับบริการใหม่ใช้ค้นพบคุณในหน้าค้นหานักบำบัด การเขียนอย่างอบอุ่น เจาะจง และจริงใจจะได้ผลดีที่สุด"
       },
       {
-        "label": "Education & training",
-        "why": "A richer picture of your training helps clients find the right fit."
+        "label": "การศึกษาและการฝึกอบรม",
+        "why": "ข้อมูลการฝึกอบรมที่ครบถ้วนช่วยให้ผู้รับบริการหาผู้ที่เหมาะกับตนได้ง่ายขึ้น"
       },
       {
-        "label": "Media & web",
-        "why": "A short intro video and a link to your practice site make profiles convert 3× better."
+        "label": "สื่อและเว็บไซต์",
+        "why": "วิดีโอแนะนำตัวสั้น ๆ และลิงก์ไปยังเว็บไซต์คลินิกของคุณช่วยให้โปรไฟล์มีอัตราการตัดสินใจเลือกดีขึ้นถึง 3 เท่า"
       },
       {
-        "label": "Practice details",
-        "why": "Session length, cancellation policy, insurance — the everyday details clients look for."
+        "label": "รายละเอียดการให้บริการ",
+        "why": "ระยะเวลาเซสชัน นโยบายการยกเลิก ประกัน — รายละเอียดที่ผู้รับบริการมองหาอยู่เสมอ"
       },
       {
-        "label": "Client experience",
-        "why": "What clients can expect in their first session with you, and how you use Theralink between sessions."
+        "label": "ประสบการณ์ของผู้รับบริการ",
+        "why": "สิ่งที่ผู้รับบริการจะได้พบในเซสชันแรกกับคุณ และวิธีที่คุณใช้ Theralink ระหว่างเซสชัน"
       },
       {
-        "label": "Inclusivity & specialisation",
-        "why": "Cultural competence and affirming practice help clients feel safe reaching out."
+        "label": "การยอมรับความหลากหลายและความเชี่ยวชาญเฉพาะทาง",
+        "why": "ความเข้าใจเชิงวัฒนธรรมและการให้บริการที่ยอมรับความหลากหลายช่วยให้ผู้รับบริการรู้สึกปลอดภัยที่จะติดต่อเข้ามา"
       },
       {
-        "label": "Review & submit",
-        "why": "Final look. You're joining a small, quality-led network of clinicians."
+        "label": "ตรวจทานและส่ง",
+        "why": "ตรวจสอบครั้งสุดท้าย คุณกำลังเข้าร่วมเครือข่ายผู้เชี่ยวชาญขนาดเล็กที่เน้นคุณภาพ"
       }
     ],
-    "milestoneProgress": "Milestone {{step}} of {{total}} ·",
+    "milestoneProgress": "ขั้นที่ {{step}} จาก {{total}} ·",
     "optional": "Optional",
-    "milestoneLabel": "Milestone {{step}}",
-    "whyWeAsk": "Why we ask ·",
-    "uploadFailedTitle": "Upload failed",
-    "couldNotSubmitTitle": "We couldn't submit your profile",
-    "couldNotSubmitDesc": "Please try again, or contact support if the problem continues.",
-    "applicationSavedWarningTitle": "Application saved with warning",
-    "applicationSavedWarningDescFallback": "Admins may not see this yet. Please contact support if you don't hear back.",
+    "milestoneLabel": "ขั้นที่ {{step}}",
+    "whyWeAsk": "เหตุผลที่เราถาม ·",
+    "uploadFailedTitle": "อัปโหลดไม่สำเร็จ",
+    "couldNotSubmitTitle": "เราไม่สามารถส่งโปรไฟล์ของคุณได้",
+    "couldNotSubmitDesc": "กรุณาลองใหม่อีกครั้ง หรือติดต่อฝ่ายสนับสนุนหากปัญหายังคงอยู่",
+    "applicationSavedWarningTitle": "บันทึกใบสมัครแล้ว แต่มีข้อควรระวัง",
+    "applicationSavedWarningDescFallback": "ผู้ดูแลระบบอาจยังไม่เห็นข้อมูลนี้ กรุณาติดต่อฝ่ายสนับสนุนหากไม่ได้รับการตอบกลับ",
     "arrays": {
       "challenges": [
-        "Admin & notes",
-        "Tracking client progress",
-        "Client engagement",
-        "Session prep",
+        "งานธุรการและบันทึก",
+        "การติดตามความคืบหน้าของผู้รับบริการ",
+        "การมีส่วนร่วมของผู้รับบริการ",
+        "การเตรียมตัวก่อนเซสชัน",
         "Other"
       ],
       "referralSources": [
         "Search",
-        "Social media",
+        "โซเชียลมีเดีย",
         "Colleague",
         "Conference",
         "Other"
@@ -2047,7 +2047,7 @@
       "sessionFormats": [
         {
           "v": "in_person",
-          "l": "In person"
+          "l": "แบบพบหน้า"
         },
         {
           "v": "online",
@@ -2059,162 +2059,162 @@
         }
       ],
       "availabilitySlots": [
-        "Weekday mornings",
-        "Weekday afternoons",
-        "Weekday evenings",
+        "เช้าวันธรรมดา",
+        "บ่ายวันธรรมดา",
+        "เย็นวันธรรมดา",
         "Weekends"
       ]
     },
     "step1": {
-      "titleLabel": "Title *",
+      "titleLabel": "คำนำหน้า *",
       "selectPlaceholder": "Select",
-      "fullNameLabel": "Full name *",
-      "fullNamePlaceholder": "e.g. Sarah Johnson",
-      "primaryModalityLabel": "Primary modality *",
-      "modalityOtherPlaceholder": "e.g. EMDR, Gestalt…",
-      "clientCountLabel": "Current active clients *",
-      "clientCountHint": "Helps us tailor your dashboard. Just an estimate is fine.",
-      "clientCountPlaceholder": "e.g. 12",
-      "challengeLabel": "Biggest challenge between sessions",
-      "challengeHint": "Optional. Pick one or more.",
-      "challengeOtherPlaceholder": "Tell us more",
-      "referralLabel": "How did you hear about Theralink? *"
+      "fullNameLabel": "ชื่อ-นามสกุล *",
+      "fullNamePlaceholder": "เช่น Sarah Johnson",
+      "primaryModalityLabel": "แนวทางการบำบัดหลัก *",
+      "modalityOtherPlaceholder": "เช่น EMDR, Gestalt…",
+      "clientCountLabel": "จำนวนผู้รับบริการที่ดูแลอยู่ในปัจจุบัน *",
+      "clientCountHint": "ช่วยให้เราปรับแดชบอร์ดให้เหมาะกับคุณ ประมาณการคร่าว ๆ ก็เพียงพอ",
+      "clientCountPlaceholder": "เช่น 12",
+      "challengeLabel": "ความท้าทายที่ใหญ่ที่สุดระหว่างเซสชัน",
+      "challengeHint": "ไม่บังคับ เลือกได้หนึ่งข้อขึ้นไป",
+      "challengeOtherPlaceholder": "บอกเราเพิ่มเติม",
+      "referralLabel": "คุณรู้จัก Theralink ได้อย่างไร? *"
     },
     "step2": {
-      "accreditationBodyLabel": "Accreditation body *",
-      "accreditationBodyHint": "Wherever you practise. Choose your local regulator or register.",
-      "accreditationBodyPlaceholder": "Select your registering body",
-      "accreditationBodyCustomPlaceholder": "Type your regulator or register",
-      "registrationNumberLabel": "Registration number *",
-      "registrationNumberPlaceholder": "e.g. 123456",
-      "showAccreditationLabel": "Show accreditation on my public profile",
+      "accreditationBodyLabel": "หน่วยงานรับรอง *",
+      "accreditationBodyHint": "ไม่ว่าคุณจะให้บริการที่ใด เลือกหน่วยงานกำกับดูแลหรือทะเบียนในพื้นที่ของคุณ",
+      "accreditationBodyPlaceholder": "เลือกหน่วยงานที่คุณขึ้นทะเบียน",
+      "accreditationBodyCustomPlaceholder": "พิมพ์ชื่อหน่วยงานกำกับดูแลหรือทะเบียนของคุณ",
+      "registrationNumberLabel": "หมายเลขทะเบียน *",
+      "registrationNumberPlaceholder": "เช่น 123456",
+      "showAccreditationLabel": "แสดงการรับรองบนโปรไฟล์สาธารณะของฉัน",
       "qualificationsLabel": "Qualifications",
-      "qualificationsHint": "Optional but recommended. Clients trust listed credentials.",
-      "qualificationsPlaceholder": "e.g. MSc Counselling Psychology",
+      "qualificationsHint": "ไม่บังคับแต่แนะนำให้กรอก ผู้รับบริการมักไว้วางใจคุณวุฒิที่ระบุไว้",
+      "qualificationsPlaceholder": "เช่น ปริญญาโทสาขาจิตวิทยาการให้คำปรึกษา",
       "add": "Add",
-      "yearsExperienceLabel": "Years of experience",
+      "yearsExperienceLabel": "ประสบการณ์ (ปี)",
       "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "e.g. 8"
+      "yearsExperiencePlaceholder": "เช่น 8"
     },
     "step3": {
-      "photoLabel": "Profile photo *",
-      "displayNameLabel": "Public display name *",
+      "photoLabel": "รูปโปรไฟล์ *",
+      "displayNameLabel": "ชื่อที่แสดงต่อสาธารณะ *",
       "pronounsLabel": "Pronouns",
       "pronounsHint": "Optional.",
-      "pronounsPlaceholder": "e.g. she/her, they/them",
-      "titleModalityLabel": "Professional title / modality *",
-      "titleModalityPlaceholder": "e.g. Integrative Psychotherapist",
-      "bioLabel": "Short bio *",
-      "bioHint": "{{count}}/280 · A warm 1–2 sentence intro.",
-      "bioPlaceholder": "A warm 1–2 sentence intro so clients know what it's like to work with you.",
-      "locationLabel": "Location *",
-      "locationPlaceholder": "e.g. London, UK",
-      "sessionFormatLabel": "Session format *",
-      "languagesLabel": "Languages I work in *",
-      "addLanguagePlaceholder": "Add another language",
-      "focusAreasLabel": "Specialties & focus areas *",
-      "focusAreasHint": "{{count}} selected · at least 1 required. Add your own if it isn't listed.",
-      "focusAreaPlaceholder": "Add your own focus area…",
-      "feeLabel": "Session fee",
+      "pronounsPlaceholder": "เช่น she/her, they/them",
+      "titleModalityLabel": "ตำแหน่งทางวิชาชีพ / แนวทางการบำบัด *",
+      "titleModalityPlaceholder": "เช่น นักจิตบำบัดแบบบูรณาการ",
+      "bioLabel": "ประวัติโดยย่อ *",
+      "bioHint": "{{count}}/280 · คำแนะนำตัวสั้น ๆ 1-2 ประโยคที่อบอุ่น",
+      "bioPlaceholder": "คำแนะนำตัวสั้น ๆ 1-2 ประโยคที่อบอุ่น เพื่อให้ผู้รับบริการรู้ว่าการทำงานกับคุณเป็นอย่างไร",
+      "locationLabel": "ที่ตั้ง *",
+      "locationPlaceholder": "เช่น ลอนดอน สหราชอาณาจักร",
+      "sessionFormatLabel": "รูปแบบเซสชัน *",
+      "languagesLabel": "ภาษาที่ใช้ในการให้บริการ *",
+      "addLanguagePlaceholder": "เพิ่มภาษาอื่น",
+      "focusAreasLabel": "ความเชี่ยวชาญและประเด็นที่เน้น *",
+      "focusAreasHint": "เลือกแล้ว {{count}} รายการ · ต้องเลือกอย่างน้อย 1 รายการ เพิ่มของคุณเองได้หากไม่มีในรายการ",
+      "focusAreaPlaceholder": "เพิ่มประเด็นที่เน้นของคุณเอง…",
+      "feeLabel": "ค่าบริการต่อเซสชัน",
       "optionalHint": "Optional.",
-      "feePlaceholder": "e.g. 60",
-      "slidingScaleLabel": "Sliding scale available",
-      "availabilityLabel": "Typical availability",
-      "acceptingClientsLabel": "Currently accepting new clients"
+      "feePlaceholder": "เช่น 60",
+      "slidingScaleLabel": "มีค่าบริการแบบปรับตามความสามารถในการจ่าย",
+      "availabilityLabel": "เวลาว่างโดยทั่วไป",
+      "acceptingClientsLabel": "กำลังรับผู้รับบริการใหม่ในขณะนี้"
     },
     "step4": {
-      "educationLabel": "Education & training",
-      "educationHint": "Your degrees, training institutions, and supervision history.",
-      "educationPlaceholder": "e.g. MSc Counselling Psychology, University of Edinburgh (2016). 2-year clinical placement at NHS Lothian.",
-      "certificationsLabel": "Additional certifications",
-      "certificationsHint": "EMDR, IFS, DBT-Linehan intensive, etc.",
-      "certificationsPlaceholder": "e.g. EMDR Level 2, Certified IFS Practitioner",
-      "membershipsLabel": "Professional memberships",
-      "membershipsPlaceholder": "e.g. BACP registered member, EMDR Association UK"
+      "educationLabel": "การศึกษาและการฝึกอบรม",
+      "educationHint": "วุฒิการศึกษา สถาบันฝึกอบรม และประวัติการได้รับการนิเทศ (supervision)",
+      "educationPlaceholder": "เช่น ปริญญาโทสาขาจิตวิทยาการให้คำปรึกษา มหาวิทยาลัย Edinburgh (2016) ฝึกปฏิบัติงานทางคลินิก 2 ปีที่ NHS Lothian",
+      "certificationsLabel": "ใบรับรองเพิ่มเติม",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan แบบเข้มข้น ฯลฯ",
+      "certificationsPlaceholder": "เช่น EMDR ระดับ 2, ผู้ปฏิบัติ IFS ที่ได้รับการรับรอง",
+      "membershipsLabel": "การเป็นสมาชิกวิชาชีพ",
+      "membershipsPlaceholder": "เช่น สมาชิกขึ้นทะเบียน BACP, EMDR Association UK"
     },
     "step5": {
-      "introVideoLabel": "Intro video URL",
-      "introVideoHint": "A 60–90 second video helps clients feel your presence before booking.",
-      "introVideoPlaceholder": "https://youtube.com/… or https://vimeo.com/…",
-      "bannerLabel": "Profile banner image URL",
-      "bannerHint": "Landscape image for the top of your public profile.",
+      "introVideoLabel": "ลิงก์วิดีโอแนะนำตัว",
+      "introVideoHint": "วิดีโอความยาว 60-90 วินาทีช่วยให้ผู้รับบริการรู้สึกถึงตัวตนของคุณก่อนทำการจอง",
+      "introVideoPlaceholder": "https://youtube.com/… หรือ https://vimeo.com/…",
+      "bannerLabel": "ลิงก์รูปภาพแบนเนอร์โปรไฟล์",
+      "bannerHint": "รูปภาพแนวนอนสำหรับด้านบนของโปรไฟล์สาธารณะของคุณ",
       "bannerPlaceholder": "https://…",
-      "websiteLabel": "Practice website",
+      "websiteLabel": "เว็บไซต์คลินิก",
       "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Social links",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "socialLinksLabel": "ลิงก์โซเชียลมีเดีย",
+      "linkedinPlaceholder": "ลิงก์ LinkedIn",
+      "instagramPlaceholder": "ลิงก์ Instagram",
+      "twitterPlaceholder": "ลิงก์ X / Twitter"
     },
     "step6": {
-      "officeAddressLabel": "Office address",
-      "officeAddressHint": "Shown only if you offer in-person sessions.",
-      "officeAddressPlaceholder": "e.g. 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Insurance accepted",
-      "insuranceHint": "Comma-separated. Leave blank if private-pay only.",
-      "insurancePlaceholder": "e.g. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Typical session length (minutes)",
-      "sessionLengthPlaceholder": "e.g. 50",
-      "cancellationPolicyLabel": "Cancellation policy",
-      "cancellationPolicyPlaceholder": "e.g. 24 hours notice required, full fee charged for late cancellations.",
-      "accessibilityLabel": "Accessibility information",
-      "accessibilityPlaceholder": "e.g. Step-free access, hearing loop available.",
-      "responseTimeLabel": "Average response time",
-      "responseTimePlaceholder": "e.g. within 24 hours",
-      "eveningWeekendLabel": "Evening / weekend sessions available",
-      "freeConsultationLabel": "Offer a free introductory consultation"
+      "officeAddressLabel": "ที่อยู่สำนักงาน",
+      "officeAddressHint": "แสดงเฉพาะเมื่อคุณให้บริการเซสชันแบบพบหน้าเท่านั้น",
+      "officeAddressPlaceholder": "เช่น 12 Marchmont Rd, Edinburgh EH9 1HR",
+      "insuranceLabel": "ประกันที่รับ",
+      "insuranceHint": "คั่นด้วยจุลภาค เว้นว่างไว้หากรับชำระเองเท่านั้น",
+      "insurancePlaceholder": "เช่น AXA, Bupa, Vitality",
+      "sessionLengthLabel": "ระยะเวลาเซสชันโดยทั่วไป (นาที)",
+      "sessionLengthPlaceholder": "เช่น 50",
+      "cancellationPolicyLabel": "นโยบายการยกเลิกนัดหมาย",
+      "cancellationPolicyPlaceholder": "เช่น ต้องแจ้งล่วงหน้า 24 ชั่วโมง มิฉะนั้นจะคิดค่าบริการเต็มจำนวนสำหรับการยกเลิกกะทันหัน",
+      "accessibilityLabel": "ข้อมูลด้านการเข้าถึง",
+      "accessibilityPlaceholder": "เช่น ทางเข้าไร้ขั้นบันได มีระบบช่วยฟัง (hearing loop)",
+      "responseTimeLabel": "เวลาตอบกลับโดยเฉลี่ย",
+      "responseTimePlaceholder": "เช่น ภายใน 24 ชั่วโมง",
+      "eveningWeekendLabel": "มีเซสชันช่วงเย็น / วันหยุดสุดสัปดาห์",
+      "freeConsultationLabel": "เสนอการปรึกษาเบื้องต้นฟรี"
     },
     "step7": {
-      "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
-      "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
-      "reviewCadenceLabel": "How often will you review what clients share? (required)",
-      "welcomeMessageLabel": "Welcome message",
-      "welcomeMessageHint": "The first thing prospective clients read on your profile.",
-      "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
-      "firstSessionLabel": "What to expect in the first session",
-      "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
-      "philosophyLabel": "Treatment philosophy",
-      "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
+      "betweenSessionLabel": "คุณใช้ Theralink ระหว่างเซสชันอย่างไร? (จำเป็น)",
+      "betweenSessionHint": "ผู้รับบริการของคุณจะเห็นข้อความนี้บนแดชบอร์ดของพวกเขา เพื่อให้รู้ว่าควรคาดหวังอะไร",
+      "reviewCadenceLabel": "คุณจะทบทวนสิ่งที่ผู้รับบริการแบ่งปันบ่อยแค่ไหน? (จำเป็น)",
+      "welcomeMessageLabel": "ข้อความต้อนรับ",
+      "welcomeMessageHint": "สิ่งแรกที่ผู้รับบริการที่มีศักยภาพจะอ่านบนโปรไฟล์ของคุณ",
+      "welcomeMessagePlaceholder": "เช่น ขอบคุณที่กล้าก้าวแรกมาถึงที่นี่ การเอื้อมมือขอความช่วยเหลือไม่ใช่เรื่องง่าย — ฉันดีใจที่คุณอยู่ที่นี่",
+      "firstSessionLabel": "สิ่งที่คาดหวังได้ในเซสชันแรก",
+      "firstSessionPlaceholder": "เช่น เราจะใช้เวลาส่วนใหญ่ของชั่วโมงแรกทำความเข้าใจว่าอะไรที่พาคุณมาที่นี่ และฉันจะตอบคำถามใด ๆ เกี่ยวกับวิธีการทำงานของฉัน",
+      "philosophyLabel": "ปรัชญาการบำบัด",
+      "philosophyPlaceholder": "เช่น ฉันเชื่อว่าการบำบัดได้ผลดีที่สุดเมื่อเป็นการทำงานร่วมกัน เปิดใจสำรวจ และคำนึงถึงทั้งร่างกายและจิตใจ"
     },
     "step8": {
-      "lgbtqLabel": "LGBTQ+ affirming practice",
-      "lgbtqHint": "Displayed as a badge on your public profile.",
-      "faithLabel": "Faith-based / spiritually integrated",
-      "faithHint": "For clients seeking faith-informed therapy.",
-      "culturalExpertiseLabel": "Cultural expertise",
-      "culturalExpertiseHint": "Communities you have specific training or lived experience with.",
-      "culturalExpertisePlaceholder": "e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families."
+      "lgbtqLabel": "การให้บริการที่ยอมรับกลุ่ม LGBTQ+",
+      "lgbtqHint": "แสดงเป็นตราสัญลักษณ์บนโปรไฟล์สาธารณะของคุณ",
+      "faithLabel": "เชิงความเชื่อศาสนา / บูรณาการจิตวิญญาณ",
+      "faithHint": "สำหรับผู้รับบริการที่ต้องการการบำบัดที่คำนึงถึงความเชื่อทางศาสนา",
+      "culturalExpertiseLabel": "ความเชี่ยวชาญด้านวัฒนธรรม",
+      "culturalExpertiseHint": "ชุมชนที่คุณได้รับการฝึกอบรมเฉพาะทางหรือมีประสบการณ์ตรงด้วย",
+      "culturalExpertisePlaceholder": "เช่น ชาวเอเชียใต้พลัดถิ่น ผู้อพยพรุ่นแรก ครอบครัวที่มีพื้นเพหลากหลายเชื้อชาติ"
     },
     "step9": {
-      "intro": "This is exactly how you'll appear in Find a Therapist. Tap any section to edit.",
-      "yourNameFallback": "Your name",
-      "accepting": "Accepting new clients",
-      "notAccepting": "Not currently accepting",
+      "intro": "นี่คือสิ่งที่คุณจะปรากฏในหน้าค้นหานักบำบัดอย่างแท้จริง แตะส่วนใดก็ได้เพื่อแก้ไข",
+      "yourNameFallback": "ชื่อของคุณ",
+      "accepting": "กำลังรับผู้รับบริการใหม่",
+      "notAccepting": "ไม่ได้รับผู้รับบริการใหม่ในขณะนี้",
       "edit": "Edit",
       "about": "About",
-      "aboutFallback": "Add a short introduction so clients know who you are.",
-      "areasICanHelpWith": "Areas I can help with",
-      "noAreasAdded": "No areas added yet.",
-      "howIWork": "How I work",
-      "howIWorkFallback": "Add how you work so clients know what to expect.",
+      "aboutFallback": "เพิ่มคำแนะนำตัวสั้น ๆ เพื่อให้ผู้รับบริการรู้จักคุณ",
+      "areasICanHelpWith": "ด้านที่ฉันสามารถช่วยได้",
+      "noAreasAdded": "ยังไม่ได้เพิ่มด้านใดไว้",
+      "howIWork": "วิธีการทำงานของฉัน",
+      "howIWorkFallback": "เพิ่มข้อมูลวิธีการทำงานของคุณ เพื่อให้ผู้รับบริการรู้ว่าควรคาดหวังอะไร",
       "credentials": "Credentials",
-      "yearsShort": "{{years}} yrs",
-      "practicalInformation": "Practical information",
-      "perSession": "{{currency}} {{amount}} per session",
-      "slidingScaleAvailable": "Sliding scale available",
-      "minutesValue": "{{minutes}} minutes",
-      "addFeeSessionLanguages": "Add your fee, session length and languages.",
-      "inclusivitySpecialisms": "Inclusivity & specialisms",
+      "yearsShort": "{{years}} ปี",
+      "practicalInformation": "ข้อมูลเชิงปฏิบัติ",
+      "perSession": "{{currency}} {{amount}} ต่อเซสชัน",
+      "slidingScaleAvailable": "มีค่าบริการแบบปรับตามความสามารถในการจ่าย",
+      "minutesValue": "{{minutes}} นาที",
+      "addFeeSessionLanguages": "เพิ่มค่าบริการ ระยะเวลาเซสชัน และภาษาของคุณ",
+      "inclusivitySpecialisms": "การยอมรับความหลากหลายและความเชี่ยวชาญเฉพาะทาง",
       "faithInformed": "Faith-informed",
-      "nothingAddedYet": "Nothing added yet.",
-      "reviewNotice": "When you submit, our clinical review team will verify your credentials. You'll receive an email decision usually within minutes, up to 24 hours."
+      "nothingAddedYet": "ยังไม่ได้เพิ่มข้อมูลใด ๆ",
+      "reviewNotice": "เมื่อคุณส่งใบสมัคร ทีมตรวจสอบทางคลินิกของเราจะยืนยันคุณวุฒิของคุณ คุณจะได้รับอีเมลแจ้งผลการพิจารณา โดยปกติภายในไม่กี่นาที สูงสุดไม่เกิน 24 ชั่วโมง"
     },
     "nav": {
       "back": "Back",
-      "skipForNow": "Skip for now",
+      "skipForNow": "ข้ามไปก่อน",
       "continue": "Continue",
       "submitting": "Submitting…",
-      "submitForReview": "Submit for review"
+      "submitForReview": "ส่งเพื่อตรวจสอบ"
     }
   },
   "signup": {
