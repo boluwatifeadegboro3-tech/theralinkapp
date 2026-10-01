@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useSpiralRisk } from '@/hooks/useSpiralRisk';
 
@@ -45,7 +46,10 @@ export function TheraProactiveNudge() {
   const accent = isElevated ? 'hsl(var(--sage))' : '#7a9b8c';
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
       className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-card"
       style={{ borderLeft: `3px solid ${accent}`, border: '1px solid rgba(74,124,106,0.18)', borderLeftWidth: 3, borderLeftColor: accent }}
     >
@@ -68,6 +72,6 @@ export function TheraProactiveNudge() {
       >
         <X className="h-3.5 w-3.5" />
       </button>
-    </div>
+    </motion.div>
   );
 }

@@ -4,6 +4,7 @@ import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Mi
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
@@ -109,21 +110,26 @@ export function ClientsTab({
   // inside the "zero clients at all" empty state, so a pending invite became
   // invisible the moment a therapist had one active client.
   const pendingStrip = (pendingInvitations.length > 0 || pendingClients.length > 0) && (
-    <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
-      <button
-        type="button"
-        onClick={() => setInvitesOpen((o) => !o)}
-        aria-expanded={invitesOpen}
-        className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
-      >
-        <span className="text-sm text-muted-foreground">
-          {t('clientsTab.pendingInvitationsCount', { count: pendingInvitations.length + pendingClients.length })}
-        </span>
-        <ChevronDown
-          className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
-        />
-      </button>
-      {invitesOpen && (
+    <Collapsible
+      open={invitesOpen}
+      onOpenChange={setInvitesOpen}
+      className="rounded-xl border border-border bg-muted/30 overflow-hidden"
+    >
+      <CollapsibleTrigger asChild>
+        <button
+          type="button"
+          aria-expanded={invitesOpen}
+          className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
+        >
+          <span className="text-sm text-muted-foreground">
+            {t('clientsTab.pendingInvitationsCount', { count: pendingInvitations.length + pendingClients.length })}
+          </span>
+          <ChevronDown
+            className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
         <div className="p-3 pt-0 space-y-2">
           {pendingInvitations.map((inv) => (
             <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
@@ -132,8 +138,8 @@ export function ClientsTab({
             <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
           ))}
         </div>
-      )}
-    </div>
+      </CollapsibleContent>
+    </Collapsible>
   );
 
   // If a client is selected, show inline detail panel

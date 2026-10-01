@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   BODY_ZONES, CONTEXT_OPTIONS_GOOD, CONTEXT_OPTIONS_HARD, CARD_BORDER, DURATION_OPTIONS,
   FOREST_DEEP, FUNCTIONING_AREAS, HELP_OPTIONS, INK, INK_SOFT, MANAGEABILITY_OPTIONS, MOOD_WORDS,
@@ -233,14 +234,24 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
           value={stress}
           onChange={setStress}
         />
-        {askSleep && (
-          <PickRow
-            label={t('checkInFlow.vitals.sleepLabel')}
-            options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
-            value={sleep}
-            onChange={setSleep}
-          />
-        )}
+        <AnimatePresence initial={false}>
+          {askSleep && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              style={{ overflow: 'hidden' }}
+            >
+              <PickRow
+                label={t('checkInFlow.vitals.sleepLabel')}
+                options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
+                value={sleep}
+                onChange={setSleep}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       {wellbeing === null && (
         <p className="mt-6 text-center text-[12.5px]" style={{ color: INK_SOFT }}>

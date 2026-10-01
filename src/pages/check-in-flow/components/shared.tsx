@@ -173,7 +173,7 @@ export function TextWithVoice({
               onSubmit();
             }
           }}
-          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow resize-none overflow-hidden"
+          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-[box-shadow,height] duration-150 resize-none overflow-hidden"
           style={{
             background: WHITE,
             borderColor: `${SAGE}55`,

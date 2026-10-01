@@ -164,6 +164,14 @@ export default {
   			'rise-in': {
   				from: { opacity: '0', transform: 'translateY(8px)' },
   				to: { opacity: '1', transform: 'translateY(0)' }
+  			},
+  			'collapsible-down': {
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-collapsible-content-height)' }
+  			},
+  			'collapsible-up': {
+  				from: { height: 'var(--radix-collapsible-content-height)' },
+  				to: { height: '0' }
   			}
   		},
   		animation: {
@@ -172,7 +180,9 @@ export default {
   			'fade-in': 'fade-in 0.5s ease-out forwards',
   			'slide-up': 'slide-up 0.5s ease-out forwards',
   			'scale-in': 'scale-in 0.3s ease-out forwards',
-  			'rise-in': 'rise-in 0.4s ease-out forwards'
+  			'rise-in': 'rise-in 0.4s ease-out forwards',
+  			'collapsible-down': 'collapsible-down 0.2s ease-out',
+  			'collapsible-up': 'collapsible-up 0.2s ease-out'
   		}
 
   	}
