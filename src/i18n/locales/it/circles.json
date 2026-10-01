@@ -11,7 +11,7 @@
   },
   "card": {
     "members": "{{count}} membri",
-    "maxSize": "Max {{count}}",
+    "maxSize": "Massimo {{count}}",
     "spotsLeft": "{{count}} posti rimasti",
     "full": "Pieno",
     "join": "Unisciti alla Cerchia",
@@ -81,10 +81,10 @@
       "title": "I Cerchi tra Pari sono una Funzionalità Premium",
       "description": "Connettiti con altri in percorsi simili al tuo in sessioni di gruppo moderate e sicure.",
       "features": [
-        "11 topic-based support groups",
-        "Weekly live sessions",
-        "Professional moderation",
-        "Structured agendas"
+        "11 gruppi di supporto tematici",
+        "Sessioni live settimanali",
+        "Moderazione professionale",
+        "Agende strutturate"
       ]
     },
     "toasts": {
@@ -114,12 +114,12 @@
   "communityRulesCard": {
     "title": "Regole della Comunità",
     "rules": [
-      "No self-harm instructions or graphic descriptions.",
-      "No diagnosis or medical advice.",
-      "Be respectful: no harassment, threats, hate, or coercion.",
-      "No solicitation, spam, or off-platform recruiting.",
-      "Follow session agendas and time limits.",
-      "Respect privacy. do not share personal details."
+      "Nessuna istruzione sull'autolesionismo o descrizione esplicita.",
+      "Nessuna diagnosi o consiglio medico.",
+      "Sii rispettoso: niente molestie, minacce, odio o coercizione.",
+      "Nessuna sollecitazione, spam o reclutamento fuori piattaforma.",
+      "Rispetta le agende delle sessioni e i limiti di tempo.",
+      "Rispetta la privacy. Non condividere dati personali."
     ]
   },
   "topicAgendaAccordion": {
