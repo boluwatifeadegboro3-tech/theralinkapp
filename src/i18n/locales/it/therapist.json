@@ -1145,10 +1145,10 @@
     "tryPrefix": "Prova: {{label}}",
     "journalPromptTitle": "Uno spunto per il diario per te",
     "journalPrompts": [
-      "What's been hardest to name this week?",
-      "When did you feel most like yourself recently?",
-      "What does your body know that your mind hasn't caught up to?",
-      "What would feel like a kindness to yourself today?"
+      "Cos'è stato più difficile da individuare questa settimana?",
+      "Quando ti sei sentito/a più te stesso/a di recente?",
+      "Cosa sa il tuo corpo che la tua mente non ha ancora capito?",
+      "Cosa potrebbe essere un gesto di gentilezza verso te stesso/a oggi?"
     ]
   },
   "therapistAdminView": {
@@ -1666,7 +1666,7 @@
     "cardTitle": "La tua candidatura è presso il nostro team di revisione clinica",
     "cardDescription": "Grazie per aver dedicato del tempo a candidarti. Ogni candidatura viene letta attentamente da un membro del nostro team.",
     "applicationReceived": "Candidatura ricevuta",
-    "signedInAs": "Signed in as <mono>{{email}}</mono>",
+    "signedInAs": "Accesso effettuato come <mono>{{email}}</mono>",
     "submissionOnFile": "Il tuo invio è archiviato in sicurezza.",
     "reviewTimeTitle": "Tempo di revisione tipico",
     "reviewTimeBody": "di solito entro pochi minuti, fino a 24 ore. Diamo priorità alla cura piuttosto che alla velocità. alcune candidature richiedono un po' più di tempo.",
@@ -1984,40 +1984,40 @@
     },
     "milestones": [
       {
-        "label": "Professional profile",
-        "why": "So your future clients see the real practitioner behind the profile. Not a form entry."
+        "label": "Profilo professionale",
+        "why": "Così i tuoi futuri clienti vedono il professionista reale dietro il profilo. Non una semplice scheda."
       },
       {
-        "label": "Credential verification",
-        "why": "Every therapist on Theralink is verified. This step protects clients and protects your reputation."
+        "label": "Verifica delle credenziali",
+        "why": "Ogni terapeuta su Theralink viene verificato. Questo passaggio protegge i clienti e protegge la tua reputazione."
       },
       {
-        "label": "Practice profile",
-        "why": "This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best."
+        "label": "Profilo dello studio",
+        "why": "È così che i nuovi clienti ti scoprono in \"Trova un Terapeuta\". Un tono caloroso, specifico e onesto funziona meglio."
       },
       {
-        "label": "Education & training",
-        "why": "A richer picture of your training helps clients find the right fit."
+        "label": "Formazione e istruzione",
+        "why": "Un quadro più completo della tua formazione aiuta i clienti a trovare la soluzione più adatta."
       },
       {
-        "label": "Media & web",
-        "why": "A short intro video and a link to your practice site make profiles convert 3× better."
+        "label": "Media e web",
+        "why": "Un breve video di presentazione e un link al sito del tuo studio fanno convertire i profili 3 volte meglio."
       },
       {
-        "label": "Practice details",
-        "why": "Session length, cancellation policy, insurance — the everyday details clients look for."
+        "label": "Dettagli dello studio",
+        "why": "Durata delle sedute, politica di cancellazione, assicurazione — i dettagli pratici che i clienti cercano."
       },
       {
-        "label": "Client experience",
-        "why": "What clients can expect in their first session with you, and how you use Theralink between sessions."
+        "label": "Esperienza del cliente",
+        "why": "Cosa possono aspettarsi i clienti dalla prima seduta con te, e come usi Theralink tra una seduta e l'altra."
       },
       {
-        "label": "Inclusivity & specialisation",
-        "why": "Cultural competence and affirming practice help clients feel safe reaching out."
+        "label": "Inclusività e specializzazione",
+        "why": "La competenza culturale e una pratica accogliente aiutano i clienti a sentirsi al sicuro nel rivolgersi a te."
       },
       {
-        "label": "Review & submit",
-        "why": "Final look. You're joining a small, quality-led network of clinicians."
+        "label": "Revisione e invio",
+        "why": "Ultimo sguardo. Stai entrando a far parte di una rete ristretta di professionisti orientata alla qualità."
       }
     ],
     "milestoneProgress": "Tappa {{step}} di {{total}} ·",
@@ -2031,23 +2031,23 @@
     "applicationSavedWarningDescFallback": "Gli amministratori potrebbero non vederla ancora. Contatta l'assistenza se non ricevi risposta.",
     "arrays": {
       "challenges": [
-        "Admin & notes",
-        "Tracking client progress",
-        "Client engagement",
-        "Session prep",
+        "Amministrazione e note",
+        "Monitoraggio dei progressi dei clienti",
+        "Coinvolgimento dei clienti",
+        "Preparazione delle sedute",
         "Other"
       ],
       "referralSources": [
-        "Search",
+        "Ricerca",
         "Social media",
-        "Colleague",
-        "Conference",
-        "Other"
+        "Collega",
+        "Conferenza",
+        "Altro"
       ],
       "sessionFormats": [
         {
           "v": "in_person",
-          "l": "In person"
+          "l": "In presenza"
         },
         {
           "v": "online",
@@ -2059,9 +2059,9 @@
         }
       ],
       "availabilitySlots": [
-        "Weekday mornings",
-        "Weekday afternoons",
-        "Weekday evenings",
+        "Mattine nei giorni feriali",
+        "Pomeriggi nei giorni feriali",
+        "Sere nei giorni feriali",
         "Weekends"
       ]
     },
@@ -2222,21 +2222,21 @@
       "specialties": [
         "Anxiety",
         "Depression",
-        "Trauma & PTSD",
-        "Relationship Issues",
-        "Family Therapy",
-        "Grief & Loss",
-        "Addiction & Recovery",
-        "Eating Disorders",
+        "Trauma e PTSD",
+        "Problemi relazionali",
+        "Terapia familiare",
+        "Lutto e perdita",
+        "Dipendenze e recupero",
+        "Disturbi alimentari",
         "OCD",
-        "Stress Management",
+        "Gestione dello stress",
         "Self-Esteem",
-        "Life Transitions",
-        "LGBTQ+ Issues",
-        "Anger Management",
-        "Career Counseling",
-        "Couples Therapy",
-        "Child & Adolescent",
+        "Transizioni di vita",
+        "Tematiche LGBTQ+",
+        "Gestione della rabbia",
+        "Orientamento professionale",
+        "Terapia di coppia",
+        "Infanzia e adolescenza",
         "Burnout"
       ],
       "languages": [
@@ -2252,16 +2252,16 @@
         "Mandarin"
       ],
       "clientCountries": [
-        "United Kingdom",
+        "Regno Unito",
         "Ireland",
-        "United States",
+        "Stati Uniti",
         "Canada",
         "Australia",
-        "New Zealand",
+        "Nuova Zelanda",
         "Nigeria",
-        "South Africa",
+        "Sudafrica",
         "India",
-        "Worldwide online"
+        "Online in tutto il mondo"
       ],
       "sessionFormats": [
         {
@@ -2270,11 +2270,11 @@
         },
         {
           "value": "in_person",
-          "label": "In person"
+          "label": "In presenza"
         },
         {
           "value": "both",
-          "label": "Online and in person"
+          "label": "Online e in presenza"
         }
       ],
       "therapyTypes": [
@@ -2296,21 +2296,21 @@
         }
       ],
       "safetyItems": [
-        "I understand Theralink is a support tool, not a crisis service",
-        "I accept clinical responsibility for clients I work with on this platform",
-        "I will not use the platform with high-risk clients without additional in-person support",
-        "I agree to maintain client confidentiality in line with my professional obligations",
-        "I acknowledge that Theralink may audit platform activity for safety compliance"
+        "Comprendo che Theralink è uno strumento di supporto, non un servizio per le emergenze",
+        "Accetto la responsabilità clinica per i clienti con cui lavoro su questa piattaforma",
+        "Non utilizzerò la piattaforma con clienti ad alto rischio senza un supporto aggiuntivo in presenza",
+        "Accetto di mantenere la riservatezza dei clienti in linea con i miei obblighi professionali",
+        "Riconosco che Theralink può verificare l'attività sulla piattaforma per garantire la conformità alla sicurezza"
       ],
       "agreementItems": [
-        "I confirm all credentials and information provided are accurate and can be verified",
-        "I agree to the Theralink Therapist Terms of Service",
-        "I understand my profile will only be visible to clients after approval",
-        "I agree to respond to client messages within 48 hours"
+        "Confermo che tutte le credenziali e le informazioni fornite sono accurate e verificabili",
+        "Accetto i Termini di Servizio per Terapeuti di Theralink",
+        "Comprendo che il mio profilo sarà visibile ai clienti solo dopo l'approvazione",
+        "Accetto di rispondere ai messaggi dei clienti entro 48 ore"
       ]
     },
     "schema": {
-      "invalidEmail": "Enter a valid email",
+      "invalidEmail": "Inserisci un'email valida",
       "passwordMin": "La password deve contenere almeno 8 caratteri",
       "passwordsDontMatch": "Le password non corrispondono",
       "fullNameRequired": "Il nome completo è obbligatorio",
@@ -2398,8 +2398,8 @@
       "govIdRequiredTitle": "Documento d'identità richiesto",
       "govIdRequiredDesc": "Carica un documento d'identità rilasciato da un ente governativo per la verifica.",
       "tooLargeTitle": "Troppo grande",
-      "max5mb": "Max 5 MB",
-      "max10mb": "Max 10 MB",
+      "max5mb": "Massimo 5 MB",
+      "max10mb": "Massimo 10 MB",
       "uploadFailedTitle": "Caricamento non riuscito",
       "fileTooLargeTitle": "File troppo grande",
       "fileTooLargeDesc": "{{name}} supera i 5 MB",

@@ -1417,7 +1417,7 @@
       "city": "도시",
       "cityPlaceholder": "London",
       "country": "국가",
-      "countryPlaceholder": "United Kingdom",
+      "countryPlaceholder": "영국",
       "acceptedCountries": "내담자를 받는 국가 / 지역",
       "acceptedCountriesHelp": "내담자가 공개 프로필에서 확인하고 국가별로 필터링할 수 있습니다.",
       "clientLocationNote": "내담자 위치 안내",
@@ -2142,9 +2142,9 @@
       "websiteLabel": "진료 웹사이트",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "소셜 링크",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "linkedinPlaceholder": "LinkedIn 링크",
+      "instagramPlaceholder": "Instagram 링크",
+      "twitterPlaceholder": "X / Twitter 링크"
     },
     "step6": {
       "officeAddressLabel": "사무실 주소",
@@ -2407,7 +2407,7 @@
       "invalidTypeDesc": "{{name}}은(는) PDF/JPG/PNG 형식이어야 합니다",
       "sub1": {
         "fullNameLabel": "전체 이름 *",
-        "fullNamePlaceholder": "Dr. Jane Smith",
+        "fullNamePlaceholder": "홍지민 원장",
         "emailLabel": "이메일",
         "emailHint": "계정에서 가져옴",
         "phoneLabel": "전화번호",
@@ -2493,7 +2493,7 @@
         "slidingScaleLabel": "슬라이딩 스케일 요금제",
         "slidingScaleNotePlaceholder": "슬라이딩 스케일 제공 내용을 간단히 설명해주세요",
         "insuranceLabel": "적용 가능한 보험 (쉼표로 구분)",
-        "insurancePlaceholder": "Aetna, BUPA, Cigna",
+        "insurancePlaceholder": "삼성화재, 현대해상, DB손해보험",
         "officeAddressLabel": "사무실 주소",
         "cancellationPolicyLabel": "취소 정책",
         "sessionLengthLabel": "세션 길이 (분)",

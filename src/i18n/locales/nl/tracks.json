@@ -37,9 +37,9 @@
     "returnToDashboard": "Terug naar Dashboard"
   },
   "intro": {
-    "startTrack": "Start Track",
-    "continueTrack": "Ga Verder met Track",
-    "about": "Over Deze Track",
+    "startTrack": "Start Traject",
+    "continueTrack": "Ga Verder met Traject",
+    "about": "Over Dit Traject",
     "whatYouWillLearn": "Wat Je Gaat Leren",
     "duration": "Duur",
     "difficulty": "Moeilijkheidsgraad"

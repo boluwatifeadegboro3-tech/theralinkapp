@@ -11,13 +11,13 @@
     "dailyQuote": "محتوى تحفيزي مخصص بناءً على ما تعمل عليه.",
     "favorites": "وصول سريع للمهارات والوحدات المفضلة.",
     "upcomingSession": "جلستك القادمة في دائرة الأقران. انضم للدعم الجماعي.",
-    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
-    "continueTrack": "Pick up where you left off in your current learning track.",
-    "referral": "Share your referral code with friends. Both of you get free premium days.",
-    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "weeklyProgress": "لمحة عن أسبوعك: متوسط المزاج، ومستويات التوتر، والوحدات المكتملة مقارنة بالأسبوع الماضي.",
+    "continueTrack": "تابع من حيث توقفت في مسارك التعليمي الحالي.",
+    "referral": "شارك رمز الإحالة الخاص بك مع أصدقائك. يحصل كلاكما على أيام مميزة مجانية.",
+    "therapistConnection": "تواصل مع معالج مرخّص للحصول على إرشاد احترافي إلى جانب رحلتك في مساعدة الذات.",
     "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
-    "therapistChat": "Send secure messages to your connected therapist.",
-    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "therapistChat": "أرسل رسائل آمنة إلى معالجك المرتبط بحسابك.",
+    "spiral": "أداة دعم فوري للأزمات. ترشدك عبر التنفس واحتواء الأفكار والتأريض في أقل من 7 دقائق.",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
   },
   "greeting": {
@@ -39,22 +39,22 @@
     "description": "كيف تشعر اليوم؟",
     "button": "سجل الآن",
     "buttonAgain": "سجل الآن",
-    "complete": "Complete Check-in",
+    "complete": "أكمل التسجيل",
     "saving": "Saving...",
-    "moodQuestion": "How is your mood?",
-    "stressQuestion": "How stressed are you?",
-    "feelingsQuestion": "What feelings are present?",
+    "moodQuestion": "كيف هو مزاجك؟",
+    "stressQuestion": "ما مدى توترك؟",
+    "feelingsQuestion": "ما المشاعر الحاضرة لديك؟",
     "feelingsOptional": "(optional)",
-    "reflectionPlaceholder": "Take a moment to reflect...",
-    "characters": "{{current}}/{{max}} characters",
-    "privacyNotice": "Please do not include names, addresses, or identifying details.",
-    "alreadyCheckedIn": "You've already checked in today",
+    "reflectionPlaceholder": "خذ لحظة للتأمل...",
+    "characters": "{{current}}/{{max}} حرف",
+    "privacyNotice": "يرجى عدم تضمين أسماء أو عناوين أو تفاصيل تكشف هويتك.",
+    "alreadyCheckedIn": "لقد سجّلت حالتك اليوم بالفعل",
     "alreadyCheckedInDesc": "Great job taking time for yourself! Come back tomorrow for your next check-in.",
     "nextCheckIn": "Next check-in available in {{time}}",
-    "checkInComplete": "Check-in Complete!",
-    "checkInCompleteDesc": "Great job taking time to reflect today. Consistency builds self-awareness.",
-    "toastComplete": "Check-in complete",
-    "toastCompleteDesc": "Great job taking time to reflect today."
+    "checkInComplete": "اكتمل التسجيل!",
+    "checkInCompleteDesc": "عمل رائع أن تخصص وقتًا للتأمل اليوم. الاستمرارية تبني الوعي الذاتي.",
+    "toastComplete": "اكتمل التسجيل",
+    "toastCompleteDesc": "عمل رائع أن تخصص وقتًا للتأمل اليوم."
   },
   "continueTrack": {
     "title": "تابع رحلتك",
@@ -264,159 +264,159 @@
   "feedback.thankYou": "شكراً!",
   "feedback.shareFeedback": "شارك رأيك",
   "prompts": {
-    "morning": "How are you feeling as you start your day?",
-    "evening": "How was your day overall?",
-    "default": "How are you feeling right now?",
-    "sunday": "What's one thing you'd like to let go of before the new week?",
-    "monday": "What's one small thing you'd like to accomplish this week?",
-    "tuesday": "What's been on your mind lately?",
-    "wednesday": "What's something that brought you a moment of peace recently?",
-    "thursday": "How are you feeling about the week so far?",
-    "friday": "What's one thing you're looking forward to?",
-    "saturday": "How did you take care of yourself this week?"
+    "morning": "كيف تشعر وأنت تبدأ يومك؟",
+    "evening": "كيف كان يومك بشكل عام؟",
+    "default": "كيف تشعر الآن؟",
+    "sunday": "ما الشيء الذي تود التخلي عنه قبل بداية الأسبوع الجديد؟",
+    "monday": "ما الشيء الصغير الذي تود إنجازه هذا الأسبوع؟",
+    "tuesday": "ما الذي شغل تفكيرك مؤخرًا؟",
+    "wednesday": "ما الذي منحك لحظة من السكينة مؤخرًا؟",
+    "thursday": "كيف تشعر حيال الأسبوع حتى الآن؟",
+    "friday": "ما الشيء الذي تتطلع إليه؟",
+    "saturday": "كيف اعتنيت بنفسك هذا الأسبوع؟"
   },
   "mood": {
-    "veryLow": "Very low",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "veryLow": "منخفض جدًا",
+    "low": "منخفض",
+    "neutral": "محايد",
+    "good": "جيد",
+    "great": "ممتاز"
   },
   "stress": {
-    "veryCalm": "Very calm",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
-    "veryStressed": "Very stressed"
+    "veryCalm": "هادئ جدًا",
+    "calm": "هادئ",
+    "neutral": "محايد",
+    "stressed": "متوتر",
+    "veryStressed": "متوتر جدًا"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "قلق",
+    "tired": "متعب",
+    "hopeful": "متفائل",
+    "overwhelmed": "مرهق",
+    "grateful": "ممتن",
+    "frustrated": "محبط",
+    "calm": "هادئ",
+    "lonely": "وحيد",
+    "sad": "حزين",
+    "focused": "مركّز"
   },
   "quickActions": {
-    "title": "What do you need right now?",
-    "anxious": "I'm anxious",
-    "anxiousDesc": "Grounding & calming",
-    "stressed": "I'm stressed",
-    "stressedDesc": "Breathing reset",
-    "sad": "I'm sad",
-    "sadDesc": "Talk to Thera",
-    "spiraling": "I'm spiraling",
-    "spiralingDesc": "Immediate support",
-    "exploreAll": "Explore all features",
-    "dismiss": "I'm okay"
+    "title": "ما الذي تحتاجه الآن؟",
+    "anxious": "أشعر بالقلق",
+    "anxiousDesc": "تأريض وتهدئة",
+    "stressed": "أشعر بالتوتر",
+    "stressedDesc": "إعادة ضبط التنفس",
+    "sad": "أشعر بالحزن",
+    "sadDesc": "تحدث مع ثيرا",
+    "spiraling": "أنا في دوامة",
+    "spiralingDesc": "دعم فوري",
+    "exploreAll": "استكشف جميع الميزات",
+    "dismiss": "أنا بخير"
   },
   "walkthrough": {
-    "step1Title": "Start with a Check-In",
-    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
-    "step2Title": "Get Support Anytime",
-    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
-    "step3Title": "Go Deeper with Tracks",
-    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
-    "next": "Next",
-    "getStarted": "Get Started"
+    "step1Title": "ابدأ بتسجيل حالتك",
+    "step1Desc": "خذ 30 ثانية لتسجيل شعورك. هذا يساعد في تتبع الأنماط وتخصيص تجربتك.",
+    "step2Title": "احصل على الدعم في أي وقت",
+    "step2Desc": "تحدث مع ثيرا للحصول على إرشاد فوري، أو جرّب مهارة من المكتبة عندما تحتاج إلى إعادة ضبط سريعة.",
+    "step3Title": "تعمّق أكثر مع المسارات",
+    "step3Desc": "ابدأ مسارًا موجهًا لبناء مهارات دائمة. يحتوي كل مسار على وحدات قصيرة صممها خبراء يمكنك إتمامها بوتيرتك الخاصة.",
+    "next": "التالي",
+    "getStarted": "ابدأ الآن"
   },
   "suggestions": {
-    "title": "Based on how you're feeling",
+    "title": "بناءً على شعورك",
     "talkToThera": {
-      "title": "Talk to Thera",
-      "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
-      "whyHelps": "Expressing emotions reduces their intensity.",
-      "action": "Start a conversation"
+      "title": "تحدث مع ثيرا",
+      "description": "أحيانًا يساعد أن تشارك ما تشعر به مع من يستمع دون حكم.",
+      "whyHelps": "التعبير عن المشاعر يقلل من حدتها.",
+      "action": "ابدأ محادثة"
     },
     "breathing": {
-      "title": "Quick Breathing Exercise",
-      "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
-      "whyHelps": "Slow breathing activates your parasympathetic nervous system.",
-      "action": "Try Now"
+      "title": "تمرين تنفس سريع",
+      "description": "توترك مرتفع. يمكن لإعادة ضبط التنفس لمدة 60 ثانية أن تساعد في تنشيط استجابة الهدوء لديك.",
+      "whyHelps": "التنفس البطيء ينشّط جهازك العصبي نظير الودي.",
+      "action": "جرّب الآن"
     },
     "bodyScan": {
-      "title": "Gentle Body Scan",
-      "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
-      "whyHelps": "Body awareness interrupts rumination loops.",
-      "action": "Start Scan"
+      "title": "مسح لطيف للجسم",
+      "description": "عندما يكون المزاج منخفضًا، قد يساعد إعادة الاتصال بجسدك. يستغرق هذا أقل من دقيقتين.",
+      "whyHelps": "الوعي الجسدي يقطع حلقات الاجترار الفكري.",
+      "action": "ابدأ المسح"
     },
     "grounding": {
-      "title": "5-4-3-2-1 Grounding",
-      "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
-      "whyHelps": "Engaging your senses pulls focus away from worry.",
-      "action": "Ground Yourself"
+      "title": "تأريض 5-4-3-2-1",
+      "description": "يبدو عقلك مشغولًا. يقطع هذا التمرين الحسي أنماط التفكير القلق.",
+      "whyHelps": "إشراك حواسك يسحب التركيز بعيدًا عن القلق.",
+      "action": "تأرّض"
     },
     "thoughtReset": {
-      "title": "Thought Reset",
-      "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
-      "whyHelps": "Creating space between thoughts reduces overwhelm.",
+      "title": "إعادة ضبط الأفكار",
+      "description": "عندما تتصاعد الأفكار، يمكن لتمرين تنفس منظم أن يساعد في خلق مساحة ذهنية.",
+      "whyHelps": "خلق مساحة بين الأفكار يقلل من الشعور بالإرهاق.",
       "action": "Reset"
     },
     "peerCircle": {
-      "title": "Connect with Others",
-      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
-      "whyHelps": "Social connection is a powerful buffer against loneliness.",
-      "action": "View Circles"
+      "title": "تواصل مع آخرين",
+      "description": "لست مضطرًا لمواجهة هذا وحدك. انضم إلى مجموعة مُدارة مع آخرين يتفهمون ما تمر به.",
+      "whyHelps": "التواصل الاجتماعي حاجز قوي ضد الشعور بالوحدة.",
+      "action": "عرض الدوائر"
     },
     "guidedTrack": {
-      "title": "Start a Guided Track",
-      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
-      "whyHelps": "Consistent practice builds emotional resilience over time.",
-      "action": "Browse Tracks"
+      "title": "ابدأ مسارًا موجهًا",
+      "description": "ابنِ مهارات دائمة من خلال وحدات منظمة صممها خبراء بوتيرتك الخاصة.",
+      "whyHelps": "الممارسة المستمرة تبني المرونة العاطفية بمرور الوقت.",
+      "action": "تصفح المسارات"
     },
-    "exploreTracks": "Explore Guided Tracks",
-    "continueDashboard": "Continue to Dashboard"
+    "exploreTracks": "استكشف المسارات الموجهة",
+    "continueDashboard": "المتابعة إلى لوحة التحكم"
   },
   "crisisModal": {
-    "title": "We're Here for You",
-    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
-    "recommendation": "We encourage you to reach out to someone who can help right now:",
-    "crisisResources": "Crisis Resources",
-    "close": "I understand"
+    "title": "نحن هنا من أجلك",
+    "description": "لاحظنا أن بعض ما شاركته يبدو صعبًا حقًا. سلامتك هي الأهم.",
+    "recommendation": "نشجعك على التواصل مع شخص يمكنه المساعدة الآن:",
+    "crisisResources": "موارد الأزمات",
+    "close": "فهمت"
   },
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.hitDescription": "كان متوسطك <strong>{{avgMood}}</strong> هذا الأسبوع، وهو عند هدفك {{goalTarget}} أو أعلى منه.",
+  "moodGoal.averaged": "بلغ متوسطك <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": "، وتبعد فقط <strong>{{gap}}</strong> عن هدفك {{goalTarget}}",
   "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.breathOf": "النفَس {{current}} من {{total}}",
+  "moodGoal.whatFeltHard": "ما الذي بدا صعبًا هذا الأسبوع؟",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "moodGoal.noJudgment": "بلا حكم. فقط لاحظ...",
+  "moodGoal.whatHelped": "ما الشيء الصغير الذي ساعد؟",
+  "moodGoal.smallestThing": "حتى أصغر شيء له قيمة...",
+  "moodGoal.adjustTo": "اضبط على {{value}}",
+  "reflection.description": "خذ لحظة للتأمل في يومك. ما الذي يشغل ذهنك؟",
   "reflection.loading": "Loading...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
+  "reflection.placeholder": "كيف تشعر؟ ماذا حدث اليوم؟ لماذا أنت ممتن؟",
+  "reflection.words": "{{count}} كلمة",
+  "reflection.startWriting": "ابدأ الكتابة...",
+  "reflection.saved": "تم حفظ التأمل",
+  "reflection.viewAll": "عرض الكل",
+  "reflection.saveFailed": "فشل حفظ التأمل",
+  "promo.premiumDescription": "الوصول إلى المسارات الموجهة ودوائر الأقران ورؤى الذكاء الاصطناعي والمزيد.",
+  "promo.viewPlans": "عرض الخطط",
+  "promo.theraDescription": "رفيقك الذكي للدعم جاهز للاستماع في أي وقت.",
+  "promo.startChat": "ابدأ المحادثة",
+  "promo.inviteDescription": "شارك ثيرالينك واكسب أيامًا مميزة مجانية معًا.",
+  "promo.shareLink": "شارك الرابط",
+  "therapistBanner.description": "أدر عملاءك، وحضّر الجلسات، وتابع التقدم. كل ذلك في مكان واحد.",
   "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.highestMood": "highest mood",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
+  "weekly.highestMood": "أعلى مزاج",
+  "feedback.bugReport": "🐛 الإبلاغ عن خلل",
+  "feedback.featureSuggestion": "💡 اقتراح ميزة",
+  "feedback.other": "💬 أخرى",
+  "feedback.yourMessage": "رسالتك",
+  "feedback.placeholder": "أخبرنا بما يدور في ذهنك...",
   "feedback.submitting": "Submitting...",
-  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.submitted": "تم إرسال ملاحظاتك.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
+  "feedback.errorDescription": "تعذّر إرسال الملاحظات.",
   "todaysFocus": {
     "carrying": {
       "eyebrow": "مرحبًا بك في Theralink",
@@ -1374,22 +1374,22 @@
       "quickCheckIn": {
         "title": "تسجيل الوصول السريع",
         "body": "يستغرق ثوانٍ: كيف تشعر، واختياريًا ما يدور في ذهنك. يمكنك إضافة مواضيعك الخاصة. كل شيء آخر في TheraLink يتعلم من هذه البيانات.",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "افتح التسجيل"
       },
       "todaysFocus": {
         "title": "تركيز اليوم",
         "body": "خطة قصيرة مبنية على ما أخبرتنا به — عادةً شيء داخل التطبيق وشيء في الحياة الواقعية. ضع علامة على الأشياء المنجزة؛ وتتكيف مع يومك ومزاجك والوقت.",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "أرني تركيزي"
       },
       "toolkit": {
         "title": "مجموعة الأدوات",
         "body": "تمارين عملية مجمّعة حسب الغرض منها: التأريض، تحدي الأفكار، TIPP، إعادة الضبط البارد، النوم، وقت القلق، الرأفة الذاتية والمزيد. كل واحد يرشدك خطوة بخطوة.",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "افتح مجموعة الأدوات"
       },
       "progress": {
         "title": "التقدم",
         "body": "إجابة واضحة على سؤال \"هل أتحسن؟\"، ثم قصتك: المزاج والتوتر عبر 7 أو 30 أو 90 يومًا، مقارنات بين الآن والماضي، أوقات التعافي، الانتصارات وتقدم المسارات.",
-        "actionLabel": "See my progress"
+        "actionLabel": "شاهد تقدمي"
       },
       "youreReady": {
         "title": "أنت جاهز",
@@ -1412,17 +1412,17 @@
       "clients": {
         "title": "العملاء",
         "body": "جميع العملاء المتصلين في قائمة واحدة، مرتبة حسب من يحتاجك أكثر. افتح ملف العميل للاطلاع على الجدول الزمني، تسجيلات الوصول، التأملات المشتركة، التقييمات، الملاحظات والمهام.",
-        "actionLabel": "Open my clients"
+        "actionLabel": "افتح عملائي"
       },
       "requests": {
         "title": "الطلبات",
         "body": "تصل طلبات الاتصال من العملاء وطلبات الجلسات إلى قسم الطلبات. اقبل أو ارفض؛ قبول جلسة يضعها مباشرة في جدولك ويُخبر العميل بأنها معتمدة.",
-        "actionLabel": "Open requests"
+        "actionLabel": "افتح الطلبات"
       },
       "sessions": {
         "title": "الجلسات",
         "body": "اليوم، القادمة، والسابقة في مكان واحد. جدول الجلسات، أجرِها عبر فيديو آمن من داخل TheraLink، وأعد الجدولة أو الإلغاء مع إخطار العميل تلقائيًا.",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "افتح جلساتي"
       },
       "publicProfile": {
         "title": "الملف الشخصي العام",

@@ -25,7 +25,7 @@
     "console": "控制台",
     "growth": "我的进步",
     "progress": "进展",
-    "applyTherapist": "Apply to be a Therapist",
+    "applyTherapist": "申请成为治疗师",
     "reflections": "Reflections",
     "history": "历史"
   },
@@ -61,209 +61,209 @@
     "text": "Theralink不能替代专业心理健康治疗。如果您处于危机中，请立即寻求帮助。"
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "其他...",
+    "tellUsMore": "请告诉我们更多...",
+    "selectAllThatApply": "选择所有适用项",
+    "continueToSignUp": "继续注册",
+    "applyAsTherapist": "申请成为治疗师",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{current}} / {{total}}",
+    "professionalPath": "🌿 你选择了专业人士的路径，我们会为你设置治疗师账户",
+    "alreadyHaveAccount": "已经有账户了？登录",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "发送反馈",
+    "dismissInstallPrompt": "关闭安装提示",
+    "mainNavigation": "主导航",
+    "circleActions": "小组操作",
+    "reportCircle": "举报此小组的问题",
+    "theralinkHome": "Theralink 主页",
+    "userActions": "用户操作",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "仪表盘洞察",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "关闭横幅",
+    "notificationList": "通知列表",
+    "toggleMenu": "切换菜单",
+    "featureInfo": "功能信息",
+    "toggleSidebar": "切换侧边栏",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "转到上一页",
+    "nextPage": "转到下一页",
     "breadcrumb": "breadcrumb",
     "closeNotification": "关闭通知"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink——现代治疗的操作系统",
+      "description": "一个统一的强大平台，既是个人的私密庇护所，也是治疗师的高性能客户管理系统。"
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "登录或创建账户",
+      "description": "登录你的Theralink账户，或创建一个新账户，开启通往情绪调节与心理清晰的旅程。"
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "你的仪表盘",
+      "description": "追踪你的进展，访问引导式学习路径，并通过个性化推荐管理你的情绪健康之旅。"
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "花60秒反思一下你的感受。追踪你的情绪和压力水平，逐步建立自我觉察。"
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "引导式学习路径",
+      "description": "探索12条涵盖焦虑、抑郁、倦怠、人际关系和情绪调节的系统化自助路径。"
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "同伴支持小组",
+      "description": "加入有主持引导的同伴支持小组，与经历相似旅程的人建立联系。安全、系统、充满支持。"
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "技能库",
+      "description": "浏览并练习呼吸、着地、情绪调节和认知重构等应对技能。"
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "立即获得帮助",
+      "description": "在你需要时，立即获取危机资源、紧急联系人和即时着地技巧。"
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "紧急平静",
+      "description": "通过引导式呼吸、着地和身体扫描练习，帮助你在痛苦时刻恢复平静。"
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "AI支持聊天",
+      "description": "与我们富有支持性的AI伙伴聊聊你心中所想，获得个性化指导和应对策略。"
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "你的个人资料与设置",
+      "description": "管理你的账户设置、偏好、目标和隐私选项。"
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "了解你",
+      "description": "回答几个问题，帮助我们为你个性化Theralink的体验。"
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "欢迎来到Theralink",
+      "description": "完成设置，开启你的个性化情绪健康之旅。"
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "你的日志",
+      "description": "通过个人笔记、情绪追踪历史和长期洞察，回顾你的旅程。"
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "我的反思",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "活动与连续记录",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "页面未找到",
+      "description": "你要查找的页面不存在。返回主页继续浏览。"
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "数据处理协议",
+      "description": "Theralink如何代表治疗师处理个人数据，并符合英国GDPR及2018年数据保护法。"
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "保护政策",
+      "description": "Theralink对面临伤害风险用户的保护方式，包括危机识别、升级流程和照护责任。"
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "治疗师协议",
+      "description": "规范治疗师与Theralink平台之间专业关系的条款。"
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "可接受使用政策",
+      "description": "适用于所有Theralink用户的平台规则和期望，包括禁止行为和执行措施。"
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "进展与洞察",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "以下哪项最能描述你？",
+      "therapist": "我是治疗师或临床工作者",
+      "counsellor": "我是心理咨询师或心理学家",
+      "coach": "我是教练或健康顾问",
+      "client": "我是正在寻求支持的客户",
+      "organisation": "我代表一家诊所或机构",
+      "exploring": "只是来了解一下Theralink"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "是什么让你来到Theralink？",
+      "anxiety": "焦虑与担忧",
+      "stress": "压力与倦怠",
+      "depression": "情绪低落或抑郁",
+      "relationships": "人际关系困扰",
+      "self_worth": "自我价值与自信",
+      "trauma": "创伤与过往经历",
+      "life_change": "人生转变与变化",
+      "general": "整体心理健康"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "你在寻找哪种支持？",
+      "therapist": "与治疗师或咨询师合作",
+      "self_guided": "自助工具与练习",
+      "peer_support": "同伴支持与小组活动",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "还不确定，正在了解中"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "你希望Theralink帮你解决什么问题？",
+      "client_engagement": "提升客户参与度与治疗效果",
+      "session_prep": "更快地准备会谈",
+      "emotional_support": "为客户提供情绪调节工具",
+      "between_sessions": "在会谈之间支持客户",
+      "group_work": "开展团体治疗或小组活动",
+      "marketplace": "通过市场平台获得新客户"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "你主要以什么方式执业？",
+      "solo": "独立私人执业",
+      "clinic": "诊所或团体执业",
+      "organisation": "机构或员工健康项目",
+      "remote": "完全远程／远程医疗"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "在开始之前，还有什么想让我们知道的吗？",
+      "placeholder": "可选填写。分享任何有助于我们为你个性化体验的信息。",
+      "therapistPlaceholder": "可选填写。介绍一下你的执业情况、客户群体或目标。"
     }
   },
   "myTherapist": {
-    "title": "My Therapist",
+    "title": "我的治疗师",
     "connected": "Connected",
-    "invitePending": "Invite Pending",
-    "connectionRequest": "Therapist Connection Request",
-    "wantsToConnect": "{{name}} wants to connect with you",
-    "aTherapist": "A therapist",
+    "invitePending": "邀请待处理",
+    "connectionRequest": "治疗师连接请求",
+    "wantsToConnect": "{{name}}想要与你建立联系",
+    "aTherapist": "一位治疗师",
     "accept": "Accept",
     "decline": "Decline",
-    "acceptInvite": "Accept Invite",
-    "connectionAccepted": "Therapist connection accepted!",
-    "inviteDeclined": "Invitation declined",
-    "inviteReceived": "Therapist invite received",
-    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
-    "viewDashboard": "View Therapist Dashboard",
-    "messageBtn": "Message Therapist",
-    "exercises": "My Exercises",
+    "acceptInvite": "接受邀请",
+    "connectionAccepted": "已接受治疗师连接！",
+    "inviteDeclined": "已拒绝邀请",
+    "inviteReceived": "收到治疗师邀请",
+    "inviteDesc": "{{name}}邀请你建立联系。接受邀请，开始你的治疗之旅。",
+    "viewDashboard": "查看治疗师仪表盘",
+    "messageBtn": "给治疗师发消息",
+    "exercises": "我的练习",
     "sessions": "Sessions",
-    "noExercises": "No exercises assigned yet",
-    "noSessions": "No video sessions scheduled",
-    "backToDashboard": "Back to Dashboard",
-    "noConnection": "No Therapist Connected",
-    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
-    "defaultName": "Your Therapist",
-    "connectedSince": "Connected since {{date}}",
-    "dueDate": "Due {{date}}",
+    "noExercises": "尚未分配任何练习",
+    "noSessions": "没有安排视频会谈",
+    "backToDashboard": "返回仪表盘",
+    "noConnection": "未连接治疗师",
+    "noConnectionDesc": "你目前没有有效的治疗师连接。请在仪表盘中接受邀请。",
+    "defaultName": "你的治疗师",
+    "connectedSince": "自{{date}}起已连接",
+    "dueDate": "截止日期：{{date}}",
     "statusCompleted": "Completed",
-    "statusInProgress": "In Progress",
+    "statusInProgress": "进行中",
     "statusPending": "Pending",
     "invitationPending": "邀请待处理",
     "invitationPendingDesc": "您与 {{name}} 建立连接的请求正等待对方接受。一旦对方接受，您就可以在此处发送消息和预约疗程。",

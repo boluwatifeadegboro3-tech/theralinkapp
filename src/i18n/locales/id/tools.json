@@ -53,7 +53,7 @@
             "time": "5 menit"
           },
           "urge-surfing": {
-            "title": "Urge surfing",
+            "title": "Menaklukkan Dorongan",
             "description": "Lewati keinginan mendesak tanpa bertindak sesuai dorongan itu",
             "time": "15 menit"
           },
@@ -127,7 +127,7 @@
             "time": "4 menit"
           },
           "window-of-tolerance": {
-            "title": "Window of tolerance",
+            "title": "Jendela toleransi",
             "description": "Zona hiper/hipoarousal dan cara tetap teregulasi",
             "time": "3 menit"
           }
@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "Pelacak Kebiasaan",
+    "description": "Bangun kebiasaan harian yang konsisten. Centang setiap hari untuk melihat kemajuan mingguan Anda.",
+    "addPlaceholder": "misalnya, Minum obat, Jalan kaki 15 menit...",
+    "emptyState": "Tambahkan kebiasaan pertama Anda di atas untuk mulai melacak",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "Kebiasaan ditambahkan",
+    "habitRemoved": "Kebiasaan dihapus"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "Tujuan Tugas Kecil",
+    "description": "Tetapkan tujuan, pecah menjadi langkah-langkah kecil. Kemenangan kecil membangun momentum.",
+    "goalPlaceholder": "misalnya, Memperbaiki rutinitas tidur",
+    "taskPlaceholder": "Tambahkan tugas kecil...",
+    "emptyState": "Buat tujuan pertama Anda untuk memulai",
+    "goalCompleted": "🎉 Tujuan tercapai!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "Tangga Eksposur",
+    "description": "Hadapi situasi yang ditakuti secara bertahap, dimulai dari yang paling ringan hingga paling memicu kecemasan.",
+    "addStep": "Tambah Langkah",
+    "placeholder": "Jelaskan situasi yang ditakuti...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "Tandai sebagai percobaan berhasil",
+    "recordAttempt": "Catat percobaan",
+    "emptyState": "Belum ada item. Tambahkan ketakutan pertama Anda untuk memulai.",
+    "overallProgress": "Kemajuan Keseluruhan",
+    "leastScary": "Paling tidak menakutkan",
+    "mostScary": "Paling menakutkan",
+    "howToUse": "Cara menggunakan:",
+    "added": "Ditambahkan ke tangga Anda",
+    "greatProgress": "Kemajuan luar biasa! 🎉",
+    "everyAttempt": "Setiap percobaan membangun kekuatan",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Gagal menambahkan item",
     "toastRecordFailedTitle": "Gagal mencatat percobaan",
     "toastDeleteFailedTitle": "Gagal menghapus"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "Tantang Pikiran",
+    "description": "Tantang pola pikir yang tidak membantu menggunakan teknik CBT.",
+    "emotionPlaceholder": "Atau ketik emosi Anda sendiri...",
+    "evidenceForPlaceholder": "Fakta atau pengalaman apa yang mendukung pikiran ini? Bersikaplah jujur...",
+    "evidenceAgainstPlaceholder": "Bukti apa yang bertentangan dengan pikiran ini? Pertimbangkan...",
+    "balancedPlaceholder": "Tulis versi pikiran yang lebih seimbang dan realistis...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "Tantangan Sebelumnya",
+    "guidingQuestions": "Pertanyaan Pemandu",
+    "saved": "Tantangan pikiran disimpan!",
+    "newChallenge": "Tantangan Baru",
+    "saveComplete": "Simpan & Selesai",
+    "howItWorks": "Cara kerjanya",
     "toastSaveFailedTitle": "Gagal menyimpan"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "Diproses ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "Audit Energi",
+    "description": "Lacak apa yang menguras dan mengisi ulang energi Anda sepanjang hari.",
+    "drains": "Penguras Energi",
+    "gains": "Penambah Energi",
+    "customDrainPlaceholder": "Penguras kustom...",
+    "customGainPlaceholder": "Penambah kustom...",
+    "saved": "Audit energi disimpan!",
+    "savedDesc": "Periksa pola Anda dari waktu ke waktu.",
+    "cognitiveLoad": "Beban Kognitif",
+    "decisions": "Keputusan yang Dibuat"
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -405,43 +405,43 @@
     "masteryHint": "Seberapa berhasil Anda merasakannya?"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "Penjadwal Blok Fokus",
+    "description": "Susun sesi fokus dengan jeda bawaan untuk mengelola perhatian.",
+    "completedPlaceholder": "Jelaskan apa yang Anda selesaikan…",
+    "distractionPlaceholder": "Apa yang mengalihkan perhatian Anda?",
+    "start": "Mulai Fokus",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "Waktu Fokus",
+    "breakTime": "Waktu Istirahat",
     "distractions": "Distractions",
     "toastSavedTitle": "Blok fokus disimpan",
     "toastSaveFailedTitle": "Tidak dapat menyimpan"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "Pengatur Waktu Ruminasi",
+    "description": "Tetapkan batas waktu untuk mengkhawatirkan sesuatu, lalu latih cara melepaskannya.",
+    "timesUp": "Waktu habis!",
+    "timesUpDesc": "Waktu khawatir khusus Anda telah berakhir.",
+    "addTopic": "Tambahkan topik",
+    "addTopicDesc": "Apa yang ingin Anda pikirkan selama waktu ini?",
+    "sessionSaved": "Sesi disimpan!",
+    "sessionSavedDesc": "Anda sedang membangun pola pikir yang lebih sehat.",
+    "insightPlaceholder": "Apakah Anda mendapatkan wawasan baru? Apakah kekhawatiran ini bisa ditindaklanjuti?",
+    "thoughtPlaceholder": "Tuliskan apa yang ada di pikiran Anda..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "Pohon Kekhawatiran",
+    "description": "Pohon keputusan untuk membantu Anda memproses kekhawatiran secara efektif.",
+    "worryPlaceholder": "Saya khawatir tentang...",
+    "actionableMessage": "Anda telah membuat rencana. Sekarang ambil langkah kecil pertama itu.",
+    "releaseMessage": "Anda memilih untuk melepaskan apa yang tidak bisa Anda kendalikan. Itu membutuhkan kekuatan.",
+    "isActionable": "Apakah ini bisa ditindaklanjuti?",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "Apa yang bisa Anda lakukan mengenai hal ini?",
+    "startOver": "Mulai Ulang",
     "identifyHeading": "Apa yang ada di pikiranmu?",
     "identifySubheading": "Tuliskan kekhawatiran yang memenuhi pikiranmu",
     "continueBtn": "Lanjutkan",
@@ -514,52 +514,52 @@
     "tryThoughtChallengerBtn": "Coba Thought Challenger →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "Panduan Distorsi Kognitif",
+    "description": "Belajar mengenali jebakan berpikir yang umum.",
     "distortions": [
       {
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum.",
-        "name": "All-or-nothing thinking"
+        "example": "\"Jika aku tidak sempurna, aku gagal total.\"",
+        "fix": "Carilah titik tengah. sebagian besar hal berada dalam sebuah spektrum.",
+        "name": "Berpikir semua-atau-tidak-sama-sekali"
       },
       {
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst.",
+        "example": "\"Aku membuat kesalahan di tempat kerja. Aku pasti akan dipecat.\"",
+        "fix": "Tanyakan: \"Apa kemungkinan hasil yang paling mungkin terjadi?\" bukan yang terburuk.",
         "name": "Catastrophising"
       },
       {
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence.",
-        "name": "Mind reading"
+        "example": "\"Mereka pikir aku membosankan dan aneh.\"",
+        "fix": "Kamu tidak bisa membaca pikiran orang lain. Periksa buktinya.",
+        "name": "Membaca pikiran"
       },
       {
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?",
-        "name": "Fortune telling"
+        "example": "\"Ini pasti akan menjadi buruk.\"",
+        "fix": "Prediksi bukanlah fakta. Apa yang terjadi pada situasi serupa sebelumnya?",
+        "name": "Meramal masa depan"
       },
       {
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger.",
-        "name": "Emotional reasoning"
+        "example": "\"Aku merasa cemas, jadi pasti ada sesuatu yang berbahaya.\"",
+        "fix": "Perasaan bukanlah fakta. Kecemasan bisa muncul tanpa bahaya yang nyata.",
+        "name": "Penalaran emosional"
       },
       {
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic.",
-        "name": "Should statements"
+        "example": "\"Aku seharusnya sudah melupakan ini sekarang.\"",
+        "fix": "Ganti \"seharusnya\" dengan \"aku ingin\". lebih lembut dan lebih realistis.",
+        "name": "Pernyataan 'seharusnya'"
       },
       {
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\"",
+        "example": "\"Aku benar-benar bodoh.\"",
+        "fix": "Gambarkan perilakunya, bukan orangnya: \"Aku membuat kesalahan.\"",
         "name": "Labelling"
       },
       {
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?",
-        "name": "Discounting the positive"
+        "example": "\"Pujian itu tidak berarti. mereka hanya bersikap baik.\"",
+        "fix": "Apakah kamu akan meremehkan pencapaian temanmu dengan cara yang sama?",
+        "name": "Meremehkan hal positif"
       },
       {
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame.",
+        "example": "\"Temanku membatalkan janji. pasti karena aku.\"",
+        "fix": "Pertimbangkan semua kemungkinan penjelasan, bukan hanya menyalahkan diri sendiri.",
         "name": "Personalisation"
       }
     ]
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "Skrip Komunikasi",
+    "description": "Skrip siap pakai untuk percakapan yang sulit.",
+    "customizePlaceholder": "Sesuaikan skrip Anda...",
+    "copied": "Disalin ke clipboard!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "Menolak dengan Anggun",
+        "script": "Terima kasih sudah memikirkan aku. Aku tidak bisa [permintaan] saat ini. Aku menghargai pengertianmu."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "Meminta Bantuan",
+        "script": "Aku sedang berjuang dengan [situasi] dan sangat membutuhkan dukungan. Bisakah kamu membantuku dengan [permintaan spesifik]? Itu akan sangat berarti bagiku."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "Memberikan Masukan Konstruktif",
+        "script": "Aku memperhatikan [perilaku spesifik] dan ingin membagikan pandanganku. Menurutku [pengamatan/dampak]. Bagaimana pendapatmu tentang ini? Aku terbuka untuk mendengar sudut pandangmu."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "Meminta Maaf dengan Tulus",
+        "script": "Aku ingin meminta maaf atas [tindakan spesifik]. Aku bisa melihat bagaimana hal itu memengaruhimu, dan aku bertanggung jawab atas bagianku. Aku berkomitmen untuk [perubahan spesifik]. Bisakah kita bicarakan cara untuk melangkah maju?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "Memulai Percakapan yang Sulit",
+        "script": "Ada sesuatu yang ingin aku sampaikan. Aku merasa [emosi] karena aku butuh lebih banyak [kebutuhan]. Apakah kamu terbuka untuk [permintaan spesifik]?"
       }
     },
     "toastCopiedTitle": "Disalin!",
     "toastCopiedDescription": "Skrip disalin ke clipboard."
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "Rencana Koping Krisis",
+    "description": "Buat rencana keselamatan yang dipersonalisasi untuk momen-momen sulit.",
+    "warningSigns": "Tanda Peringatan",
+    "copingStrategies": "Strategi Koping",
+    "trustedContacts": "Kontak Terpercaya",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "Lingkungan Aman",
+    "reasonsToLive": "Alasan untuk Hidup",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "Nama / Layanan",
+    "safeEnvironmentPlaceholder": "Langkah-langkah yang bisa Anda ambil untuk membuat lingkungan Anda lebih aman...",
+    "reasonsPlaceholder": "Apa yang paling berarti bagi Anda. orang-orang, tujuan, nilai-nilai...",
+    "saved": "Rencana disimpan!",
+    "savedDesc": "Rencana koping krisis Anda telah diperbarui.",
     "introText": "Rencana keselamatan terstruktur berdasarkan model Stanley-Brown. Selesaikan ini bersama terapis Anda atau sendiri.",
     "supportContactsTitle": "5. Orang yang bisa saya hubungi untuk meminta bantuan",
     "supportContactsSubtitle": "Orang yang bisa Anda hubungi saat membutuhkan dukungan",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "Penerjemah Kritik Batin",
+    "description": "Ubah kritik diri yang keras menjadi bahasa yang penuh kasih sayang.",
+    "criticPlaceholder": "Tuliskan hal keras yang Anda katakan pada diri sendiri...",
+    "compassionatePlaceholder": "Tulis ulang dengan kebaikan dan pengertian...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "Apa yang akan kamu katakan pada teman dalam situasi ini?",
+      "Apa ketakutan atau kebutuhan di balik kritik ini?",
+      "Bisakah kamu menambahkan konteks atau mengakui kesulitannya?"
     ],
     "examples": [
       {
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days.",
-        "critic": "You're so lazy."
+        "compassionate": "Kamu merasa lelah dan kesulitan dengan motivasi. Itu tidak apa-apa. semua orang punya hari-hari dengan energi rendah.",
+        "critic": "Kamu sangat malas."
       },
       {
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth.",
-        "critic": "You're a failure."
+        "compassionate": "Kamu sedang menghadapi tantangan sekarang. Berjuang tidak mendefinisikan nilaimu.",
+        "critic": "Kamu gagal total."
       },
       {
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage.",
-        "critic": "Nobody likes you."
+        "compassionate": "Kamu merasa kesepian dan terputus. Menjangkau orang lain membutuhkan keberanian.",
+        "critic": "Tidak ada yang menyukaimu."
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "Terjemahan disimpan!",
     "journal": "Journal",
     "innerCriticSays": "Kritikus batin berkata:",
     "compassionateTranslationLabel": "Terjemahan penuh kasih:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "Terjemahan dihapus."
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "Persiapan Sesi",
+    "description": "Persiapkan diri untuk sesi terapi Anda dengan pertanyaan pemandu.",
+    "weekHighlights": "Sorotan Minggu Ini",
+    "weekHighlightsPlaceholder": "Peristiwa, situasi, atau momen penting yang menonjol…",
+    "emotionalTone": "Suasana Emosional",
+    "emotionalTonePlaceholder": "Suasana emosional minggu ini. misalnya cemas, lebih penuh harapan, kelelahan…",
+    "topicToExplore": "Topik untuk Dibahas",
+    "topicToExplorePlaceholder": "Topik, tema, atau perasaan yang paling ingin Anda bahas…",
+    "questionsForTherapist": "Pertanyaan untuk Terapis",
+    "questionsPlaceholder": "Hal apa pun yang membuat Anda penasaran atau ingin ditanyakan…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "Persiapan sesi disimpan!",
     "digestHeading": "Ringkasan Pra-Sesi",
     "digestSubheading": "Bersiaplah untuk sesi terapi Anda. terapis Anda dapat melihat catatan ini",
     "lastSaved": "Terakhir disimpan {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda."
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "Refleksi Mingguan",
+    "description": "Renungkan minggu Anda untuk membangun kesadaran diri.",
+    "winsLabel": "Kemenangan & Kemajuan",
+    "winsPlaceholder": "Bahkan kemenangan kecil pun berarti. percakapan yang baik, mempertahankan kebiasaan, merasa bangga…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "Situasi, emosi, atau pola yang terasa sulit…",
+    "learningLabel": "Pembelajaran Utama",
+    "learningPlaceholder": "Bukan mengkritik diri sendiri. cukup satu pembelajaran yang jujur…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "Refleksi disimpan!",
     "subheading": "Tiga pertanyaan untuk mengakhiri minggu dengan niat",
     "lastReflection": "Refleksi terakhir {{time}}",
     "wentWellLabel": "✅ Apa yang berjalan baik minggu ini?",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda."
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "Pelacak Kepercayaan Diri Sosial",
+    "description": "Lacak dan bangun kepercayaan diri dalam situasi sosial.",
+    "challengePlaceholder": "Jelaskan tantangan sosial Anda…",
+    "reflectionPlaceholder": "Apa yang terjadi? Apa yang Anda perhatikan?",
+    "addChallenge": "Tambah Tantangan",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "Belum ada tantangan yang dilacak",
     "toastAddedTitle": "Tantangan ditambahkan",
     "toastAddFailedTitle": "Tidak dapat menyimpan tantangan",
     "toastRemovedTitle": "Tantangan dihapus"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "Lembar Kerja Kesiapan Berubah",
+    "description": "Nilai di mana posisi Anda dalam proses perubahan.",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "Belum memikirkan untuk berubah. atau merasa perubahan tidak mungkin dilakukan."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "Menyadari bahwa perubahan mungkin diperlukan. tetapi masih ragu atau belum berkomitmen."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "Bersiap-siap. membangun motivasi dan merencanakan langkah pertama."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "Secara aktif membuat perubahan. usaha tinggi, dukungan sangat penting."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "Mempertahankan kemajuan. mengelola kemunduran dan memperkuat pola baru."
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "Lembar kerja disimpan!",
     "history": "History",
     "toastSavedTitle": "Lembar kerja disimpan",
     "toastSaveFailedTitle": "Tidak dapat menyimpan"

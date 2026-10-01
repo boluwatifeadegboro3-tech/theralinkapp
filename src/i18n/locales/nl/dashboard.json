@@ -135,7 +135,7 @@
       "title": "Zachte Lichaamsscan",
       "description": "Wanneer de stemming laag is, kan opnieuw contact maken met uw lichaam helpen. Dit duurt minder dan 2 minuten.",
       "whyHelps": "Lichaamsbewustzijn onderbreekt ruminatie-loops.",
-      "action": "Start Scan"
+      "action": "Start scan"
     },
     "grounding": {
       "title": "5-4-3-2-1 Gronding",
@@ -211,7 +211,7 @@
     "recommended": "Voor u aanbevolen"
   },
   "circles": {
-    "title": "Peer Circles",
+    "title": "Peer-groepen",
     "description": "Maak contact met ondersteunende gemeenschappen",
     "viewAll": "Bekijk Groepen"
   },
@@ -362,61 +362,61 @@
   "insights.aiInsights": "AI-inzichten",
   "feedback.sendFeedback": "Feedback sturen",
   "feedback.thankYou": "Bedankt!",
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
-  "moodGoal.raiseGoal": "Raise it to {{value}}",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.hitDescription": "Je gemiddelde was deze week <strong>{{avgMood}}</strong>. dat is op of boven je doel van {{goalTarget}}.",
+  "moodGoal.raiseGoal": "Verhoog naar {{value}}",
+  "moodGoal.progressSubtitle": "En dat is oké. elke week is anders.",
+  "moodGoal.averaged": "Je gemiddelde was <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", nog maar <strong>{{gap}}</strong> verwijderd van je doel van {{goalTarget}}",
   "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
-  "moodGoal.startBreaths": "Start 3 breaths",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.startBreaths": "Start 3 ademhalingen",
+  "moodGoal.breathOf": "Ademhaling {{current}} van {{total}}",
+  "moodGoal.whatFeltHard": "Wat voelde deze week zwaar?",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "moodGoal.removeGoal": "Remove goal for now",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "moodGoal.noJudgment": "Geen oordeel. merk het gewoon op...",
+  "moodGoal.whatHelped": "Wat is één klein ding dat hielp?",
+  "moodGoal.smallestThing": "Zelfs het kleinste ding telt...",
+  "moodGoal.adjustTo": "Pas aan naar {{value}}",
+  "moodGoal.removeGoal": "Doel voorlopig verwijderen",
+  "reflection.description": "Neem een moment om terug te kijken op je dag. Wat houdt je bezig?",
   "reflection.loading": "Loading...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.chatThera": "Chat with Thera",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteFriend": "Invite a Friend",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
-  "therapistBanner.openConsole": "Open Therapist Console",
+  "reflection.placeholder": "Hoe voel je je? Wat gebeurde er vandaag? Waar ben je dankbaar voor?",
+  "reflection.words": "{{count}} woorden",
+  "reflection.startWriting": "Begin met schrijven...",
+  "reflection.saved": "Reflectie opgeslagen",
+  "reflection.viewAll": "Alles bekijken",
+  "reflection.saveFailed": "Reflectie opslaan mislukt",
+  "promo.premiumDescription": "Toegang tot begeleide trajecten, peer circles, AI-inzichten & meer.",
+  "promo.viewPlans": "Bekijk Abonnementen",
+  "promo.chatThera": "Chat met Thera",
+  "promo.theraDescription": "Je AI-ondersteuningsmaatje staat klaar om altijd te luisteren.",
+  "promo.startChat": "Begin met chatten",
+  "promo.inviteFriend": "Nodig een Vriend Uit",
+  "promo.inviteDescription": "Deel Theralink en verdien samen gratis Premium-dagen.",
+  "promo.shareLink": "Deel Link",
+  "therapistBanner.description": "Beheer cliënten, bereid sessies voor en volg voortgang. allemaal op één plek.",
+  "therapistBanner.openConsole": "Open Therapeutenconsole",
   "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.avgMood": "Avg mood",
-  "weekly.avgStress": "Avg stress",
-  "weekly.bestDay": "Best day",
-  "weekly.highestMood": "highest mood",
-  "weekly.vsLastWeek": "vs last week",
-  "insights.premiumFeature": "Premium Feature",
+  "weekly.avgMood": "Gem. stemming",
+  "weekly.avgStress": "Gem. stress",
+  "weekly.bestDay": "Beste dag",
+  "weekly.highestMood": "hoogste stemming",
+  "weekly.vsLastWeek": "vs vorige week",
+  "insights.premiumFeature": "Premium Functie",
   "insights.upgrade": "Upgrade",
-  "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.helpImprove": "Help ons Theralink te verbeteren",
+  "feedback.bugReport": "🐛 Bugmelding",
+  "feedback.featureSuggestion": "💡 Functiesuggestie",
+  "feedback.other": "💬 Overig",
+  "feedback.yourMessage": "Jouw bericht",
+  "feedback.placeholder": "Vertel ons wat er in je opkomt...",
   "feedback.submitting": "Submitting...",
-  "feedback.submitFeedback": "Submit Feedback",
-  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.submitFeedback": "Feedback Versturen",
+  "feedback.submitted": "Je feedback is verzonden.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback",
+  "feedback.errorDescription": "Feedback kon niet worden verzonden.",
+  "feedback.shareFeedback": "Deel je feedback",
   "todaysFocus": {
     "carrying": {
       "eyebrow": "Welkom bij Theralink",
@@ -1374,22 +1374,22 @@
       "quickCheckIn": {
         "title": "Snelle check-in",
         "body": "Duurt slechts seconden: hoe je je voelt, en optioneel wat er in je omgaat. Je kunt je eigen onderwerpen toevoegen. Al het andere in TheraLink leert hiervan.",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "Open de check-in"
       },
       "todaysFocus": {
         "title": "Focus van vandaag",
         "body": "Een kort plan opgebouwd uit wat je ons hebt verteld — meestal iets in de app en iets in het echte leven. Vink dingen af; het past zich aan je dag, je stemming en de tijd aan.",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "Toon mijn focus"
       },
       "toolkit": {
         "title": "De toolkit",
         "body": "Praktische oefeningen gegroepeerd op doel: gronding, gedachten uitdagen, TIPP, koude reset, slaap, piekertijd, zelfcompassie en meer. Elke oefening begeleidt je stap voor stap.",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "Open de toolkit"
       },
       "progress": {
         "title": "Voortgang",
         "body": "Een duidelijk antwoord op \"gaat het beter met me?\", en dan jouw verhaal: stemming en stress over 7, 30 of 90 dagen, vergelijkingen tussen toen en nu, hersteltijden, successen en voortgang van trajecten.",
-        "actionLabel": "See my progress"
+        "actionLabel": "Bekijk mijn voortgang"
       },
       "youreReady": {
         "title": "Je bent er klaar voor",
@@ -1412,17 +1412,17 @@
       "clients": {
         "title": "Cliënten",
         "body": "Alle verbonden cliënten in één lijst, gesorteerd op wie jou het meest nodig heeft. Open een cliënt voor tijdlijn, check-ins, gedeelde reflecties, beoordelingen, notities en opdrachten.",
-        "actionLabel": "Open my clients"
+        "actionLabel": "Open mijn cliënten"
       },
       "requests": {
         "title": "Aanvragen",
         "body": "Verbindingsverzoeken van cliënten en sessieverzoeken komen beide binnen bij Aanvragen. Accepteer of weiger; het accepteren van een sessie plaatst deze direct in je agenda en informeert de cliënt automatisch dat het is goedgekeurd.",
-        "actionLabel": "Open requests"
+        "actionLabel": "Open aanvragen"
       },
       "sessions": {
         "title": "Sessies",
         "body": "Vandaag, Aankomend en Verleden op één plek. Plan sessies, voer ze uit via beveiligde video vanuit TheraLink zelf, en verzet of annuleer met automatische melding aan de cliënt.",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "Open mijn sessies"
       },
       "publicProfile": {
         "title": "Openbaar profiel",
@@ -1805,7 +1805,7 @@
     "eyebrow": "Dagelijkse ondersteuning",
     "tiles": {
       "check-in": {
-        "label": "Check in",
+        "label": "Check-in",
         "description": "Leg vast hoe het nu met je gaat"
       },
       "check-in-history": {
@@ -2467,7 +2467,7 @@
         "reasonSteady": "Een goed moment om een vaardigheid op te bouwen nu je er de ruimte voor hebt"
       },
       "checkin": {
-        "title": "Check in",
+        "title": "Check-in",
         "body": "Twee minuten om vast te leggen hoe vandaag is gegaan, zodat je ondersteuning zich kan aanpassen.",
         "reason": "We leren van elke check-in",
         "reasonSteady": "Houdt het beeld accuraat terwijl het goed gaat"

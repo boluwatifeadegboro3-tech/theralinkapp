@@ -190,7 +190,7 @@
   },
   "enterprisePage": {
     "enterpriseShort": "Enterprise",
-    "accountType": "{{type}} Account",
+    "accountType": "Account {{type}}",
     "licenseType": "Licenza {{type}}",
     "seatsUsed": "{{used}} / {{total}} posti utilizzati (amministratore escluso)"
   },

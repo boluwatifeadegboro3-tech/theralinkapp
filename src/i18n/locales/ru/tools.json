@@ -518,49 +518,49 @@
     "description": "Научитесь распознавать распространённые ловушки мышления.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "Чёрно-белое мышление",
+        "example": "«Если я не идеален, я полный неудачник».",
+        "fix": "Ищите золотую середину. большинство вещей существует в широком спектре."
       },
       {
-        "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "name": "Катастрофизация",
+        "example": "«Я ошибся на работе. Меня точно уволят».",
+        "fix": "Спросите себя: «Какой исход наиболее вероятен?», а не самый худший."
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "Чтение мыслей",
+        "example": "«Они думают, что я скучный и странный».",
+        "fix": "Вы не умеете читать мысли. Проверьте факты."
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "Предсказание будущего",
+        "example": "«Это точно закончится плохо».",
+        "fix": "Прогнозы — не факты. Что происходило в похожих ситуациях раньше?"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "Эмоциональное обоснование",
+        "example": "«Я чувствую тревогу, значит, что-то действительно опасно».",
+        "fix": "Чувства — не факты. Тревога может возникать и без реальной опасности."
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "Долженствования",
+        "example": "«Мне уже давно пора это преодолеть».",
+        "fix": "Замените «должен» на «мне бы хотелось». это мягче и реалистичнее."
       },
       {
-        "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "name": "Навешивание ярлыков",
+        "example": "«Я такой идиот».",
+        "fix": "Опишите поступок, а не личность: «Я совершил ошибку»."
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "Обесценивание положительного",
+        "example": "«Этот комплимент не считается. они просто были вежливы».",
+        "fix": "Стали бы вы так же обесценивать достижение друга?"
       },
       {
-        "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "name": "Персонализация",
+        "example": "«Мой друг отменил встречу. наверное, это из-за меня».",
+        "fix": "Подумайте обо всех возможных объяснениях, а не только о самообвинении."
       }
     ]
   },
@@ -701,22 +701,22 @@
     "criticPlaceholder": "Запишите то резкое, что вы говорите себе...",
     "compassionatePlaceholder": "Перепишите с добротой и пониманием...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "Что бы вы сказали другу в этой ситуации?",
+      "Какой страх или потребность стоит за этой критикой?",
+      "Можете добавить контекст или признать, что это трудно?"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "Ты такой ленивый.",
+        "compassionate": "Ты устал и тебе сейчас трудно найти мотивацию. Это нормально. у всех бывают дни с низкой энергией."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "Ты неудачник.",
+        "compassionate": "Сейчас тебе трудно. Трудности не определяют твою ценность."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "Ты никому не нравишься.",
+        "compassionate": "Ты чувствуешь одиночество и оторванность от других. Обратиться за поддержкой — это смелость."
       }
     ],
     "saved": "Перевод сохранён!",

@@ -129,179 +129,179 @@
     "text": "THERAPINK is geen vervanging voor professionele geestelijke gezondheidszorg. Als je in crisis bent, zoek dan onmiddellijk hulp."
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "Iets anders...",
+    "tellUsMore": "Vertel ons meer...",
+    "selectAllThatApply": "Selecteer alles wat van toepassing is",
+    "continueToSignUp": "Doorgaan naar Registreren",
+    "applyAsTherapist": "Solliciteren als Therapeut",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{current}} van {{total}}",
+    "professionalPath": "🌿 Je bevindt je op het professionele pad. we zetten je op als therapeut",
+    "alreadyHaveAccount": "Heb je al een account? Inloggen",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "Feedback versturen",
+    "dismissInstallPrompt": "Installatiemelding sluiten",
+    "mainNavigation": "Hoofdnavigatie",
+    "circleActions": "Cirkelacties",
+    "reportCircle": "Meld een probleem met deze cirkel",
+    "theralinkHome": "Theralink startpagina",
+    "userActions": "Gebruikersacties",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "Dashboardinzichten",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "Banner sluiten",
+    "notificationList": "Meldingenlijst",
+    "toggleMenu": "Menu in-/uitschakelen",
+    "featureInfo": "Functie-informatie",
+    "toggleSidebar": "Zijbalk in-/uitschakelen",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "Ga naar vorige pagina",
+    "nextPage": "Ga naar volgende pagina",
     "breadcrumb": "breadcrumb",
     "closeNotification": "Melding sluiten"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - het besturingssysteem voor moderne therapie",
+      "description": "Een privétoevluchtsoord voor individuen en een krachtig cliëntbeheersysteem voor therapeuten, verenigd in één krachtig platform."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "Inloggen of Account Aanmaken",
+      "description": "Log in op je Theralink-account of maak een nieuw account aan om te beginnen aan je reis naar emotieregulatie en mentale helderheid."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "Jouw Dashboard",
+      "description": "Volg je voortgang, krijg toegang tot begeleide trajecten en beheer je emotionele welzijnsreis met gepersonaliseerde aanbevelingen."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "Neem 60 seconden de tijd om na te denken over hoe je je voelt. Volg je stemming, stressniveaus en bouw zelfbewustzijn op over tijd."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "Begeleide Trajecten",
+      "description": "Ontdek 12 gestructureerde zelfhulptrajecten over angst, depressie, burn-out, relaties en emotieregulatie."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "Peer-ondersteuningscirkels",
+      "description": "Sluit je aan bij gemodereerde peer-ondersteuningsgroepen om in contact te komen met anderen op een vergelijkbare reis. Veilig, gestructureerd en ondersteunend."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "Vaardighedenbibliotheek",
+      "description": "Blader door en oefen copingvaardigheden voor ademhaling, gronding, emotieregulatie en cognitieve herstructurering."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "Krijg Nu Hulp",
+      "description": "Krijg toegang tot crisismiddelen, noodcontacten en directe gronderingstechnieken wanneer je direct ondersteuning nodig hebt."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "Noodkalmte",
+      "description": "Begeleide ademhalings-, gronderings- en lichaamsscan-oefeningen om je te helpen reguleren tijdens momenten van nood."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "AI-ondersteuningschat",
+      "description": "Praat over wat er in je opkomt met onze ondersteunende AI-metgezel. Krijg gepersonaliseerde begeleiding en copingstrategieën."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "Jouw Profiel & Instellingen",
+      "description": "Beheer je accountinstellingen, voorkeuren, doelen en privacyopties."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "We Leren Je Kennen",
+      "description": "Beantwoord een paar vragen om ons te helpen je Theralink-ervaring te personaliseren."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Welkom bij Theralink",
+      "description": "Voltooi je installatie om te beginnen aan je gepersonaliseerde emotionele welzijnsreis."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "Jouw Dagboek",
+      "description": "Blik terug op je reis met persoonlijke notities, stemmingsgeschiedenis en inzichten over tijd."
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "Mijn Reflecties",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "Activiteit & Reeks",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "Pagina Niet Gevonden",
+      "description": "De pagina die je zoekt bestaat niet. Ga terug naar de startpagina om verder te gaan."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "Verwerkersovereenkomst",
+      "description": "Hoe Theralink persoonsgegevens verwerkt namens therapeuten, in overeenstemming met de UK GDPR en de Data Protection Act 2018."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "Beschermingsbeleid",
+      "description": "Theralinks aanpak voor het beschermen van gebruikers die risico lopen op schade, inclusief crisisdetectie, escalatieprocedures en zorgplicht."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "Therapeutenovereenkomst",
+      "description": "Voorwaarden die de professionele relatie tussen therapeuten en het Theralink-platform regelen."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "Beleid voor Aanvaardbaar Gebruik",
+      "description": "Platformregels en verwachtingen voor alle Theralink-gebruikers, inclusief verboden gedrag en handhaving."
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "Voortgang & Inzichten",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "Wat beschrijft je het best?",
+      "therapist": "Ik ben therapeut of clinicus",
+      "counsellor": "Ik ben counselor of psycholoog",
+      "coach": "Ik ben coach of welzijnsprofessional",
+      "client": "Ik ben een cliënt die op zoek is naar ondersteuning",
+      "organisation": "Ik vertegenwoordig een kliniek of organisatie",
+      "exploring": "Ik verken Theralink gewoon"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Wat brengt je naar Theralink?",
+      "anxiety": "Angst & bezorgdheid",
+      "stress": "Stress & burn-out",
+      "depression": "Lage stemming of depressie",
+      "relationships": "Relatie-uitdagingen",
+      "self_worth": "Eigenwaarde & zelfvertrouwen",
+      "trauma": "Trauma & gebeurtenissen uit het verleden",
+      "life_change": "Levensovergangen & verandering",
+      "general": "Algemeen mentaal welzijn"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "Welk soort ondersteuning zoek je?",
+      "therapist": "Werken met een therapeut of counselor",
+      "self_guided": "Zelfstandige tools & oefeningen",
+      "peer_support": "Peer-ondersteuning & groepscirkels",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "Nog niet zeker. ik ben aan het verkennen"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "Waarmee hoop je dat Theralink helpt?",
+      "client_engagement": "Betrokkenheid & resultaten van cliënten verbeteren",
+      "session_prep": "Snellere sessievoorbereiding & notities",
+      "emotional_support": "Emotieregulatietools bieden voor cliënten",
+      "between_sessions": "Cliënten ondersteunen tussen sessies",
+      "group_work": "Groepstherapie of cirkels leiden",
+      "marketplace": "Nieuwe cliënten bereiken via de marketplace"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "Hoe werk je voornamelijk?",
+      "solo": "Zelfstandige privépraktijk",
+      "clinic": "Kliniek of groepspraktijk",
+      "organisation": "Organisatie of medewerkerswelzijn",
+      "remote": "Volledig op afstand / telehealth"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "Is er nog iets dat je ons wilt laten weten voordat je begint?",
+      "placeholder": "Optioneel. deel alles wat ons kan helpen je ervaring te personaliseren.",
+      "therapistPlaceholder": "Optioneel. vertel ons over je praktijk, cliëntenbestand of doelen."
     }
   },
   "footer": {
@@ -603,7 +603,7 @@
       "secondaryAction": "Cognitieve vaardigheden"
     },
     "crisis": {
-      "feeling": "In crisis",
+      "feeling": "In een crisis",
       "primaryAction": "Noodkalmte-tools",
       "secondaryAction": "Hulp krijgen-middelen"
     }

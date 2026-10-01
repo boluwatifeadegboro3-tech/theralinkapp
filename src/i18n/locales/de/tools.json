@@ -257,12 +257,12 @@
             "time": "3 Min."
           },
           "ors": {
-            "title": "ORS. Outcome Rating Scale",
+            "title": "ORS. Ergebnis-Bewertungsskala",
             "description": "Kurzes 4-Item-Maß zum Sitzungsergebnis (zu Beginn der Sitzung)",
             "time": "1 Min."
           },
           "srs": {
-            "title": "SRS. Session Rating Scale",
+            "title": "SRS. Sitzungs-Bewertungsskala",
             "description": "Kurzes 4-Item-Maß zur therapeutischen Allianz (am Ende der Sitzung)",
             "time": "1 Min."
           },
@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "Gewohnheits-Tracker",
+    "description": "Baue beständige tägliche Gewohnheiten auf. Hake jeden Tag ab, um deinen wöchentlichen Fortschritt zu sehen.",
+    "addPlaceholder": "z. B. Medikamente nehmen, 15 Min. spazieren gehen...",
+    "emptyState": "Füge oben deine erste Gewohnheit hinzu, um mit dem Verfolgen zu beginnen",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "Gewohnheit hinzugefügt",
+    "habitRemoved": "Gewohnheit entfernt"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "Mikroziele",
+    "description": "Setze dir ein Ziel und teile es in kleine Schritte auf. Kleine Erfolge bauen Schwung auf.",
+    "goalPlaceholder": "z. B. Schlafroutine verbessern",
+    "taskPlaceholder": "Eine Mikroaufgabe hinzufügen...",
+    "emptyState": "Erstelle dein erstes Ziel, um loszulegen",
+    "goalCompleted": "🎉 Ziel erreicht!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "Expositionsleiter",
+    "description": "Stelle dich gefürchteten Situationen schrittweise, von der am wenigsten bis zur am meisten angstauslösenden.",
+    "addStep": "Schritt hinzufügen",
+    "placeholder": "Beschreibe die gefürchtete Situation...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "Als erfolgreichen Versuch markieren",
+    "recordAttempt": "Versuch aufzeichnen",
+    "emptyState": "Noch keine Einträge. Füge deine erste Angst hinzu, um zu beginnen.",
+    "overallProgress": "Gesamtfortschritt",
+    "leastScary": "Am wenigsten beängstigend",
+    "mostScary": "Am meisten beängstigend",
+    "howToUse": "So funktioniert's:",
+    "added": "Zu deiner Leiter hinzugefügt",
+    "greatProgress": "Toller Fortschritt! 🎉",
+    "everyAttempt": "Jeder Versuch stärkt deine Kraft",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Element konnte nicht hinzugefügt werden",
     "toastRecordFailedTitle": "Versuch konnte nicht erfasst werden",
     "toastDeleteFailedTitle": "Löschen fehlgeschlagen"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "Gedanken hinterfragen",
+    "description": "Hinterfrage wenig hilfreiche Gedankenmuster mit Techniken der kognitiven Verhaltenstherapie.",
+    "emotionPlaceholder": "Oder gib deine eigene Emotion ein...",
+    "evidenceForPlaceholder": "Welche Fakten oder Erfahrungen stützen diesen Gedanken? Sei ehrlich...",
+    "evidenceAgainstPlaceholder": "Welche Belege widersprechen diesem Gedanken? Bedenke...",
+    "balancedPlaceholder": "Schreibe eine ausgewogenere, realistischere Version des Gedankens...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "Frühere Hinterfragungen",
+    "guidingQuestions": "Leitfragen",
+    "saved": "Gedanken-Hinterfragung gespeichert!",
+    "newChallenge": "Neue Hinterfragung",
+    "saveComplete": "Speichern & abschließen",
+    "howItWorks": "So funktioniert's",
     "toastSaveFailedTitle": "Speichern fehlgeschlagen"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "Bearbeitet ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "Energie-Check",
+    "description": "Verfolge, was deine Energie im Laufe des Tages raubt und was sie wieder auflädt.",
+    "drains": "Energieräuber",
+    "gains": "Energiequellen",
+    "customDrainPlaceholder": "Eigener Energieräuber...",
+    "customGainPlaceholder": "Eigene Energiequelle...",
+    "saved": "Energie-Check gespeichert!",
+    "savedDesc": "Beobachte deine Muster über die Zeit.",
+    "cognitiveLoad": "Kognitive Belastung",
+    "decisions": "Getroffene Entscheidungen"
   },
   "behavioralActivation": {
     "title": "Verhaltensaktivierungs-Protokoll",
@@ -405,43 +405,43 @@
     "masteryHint": "Wie erfolgreich fühlst du dich?"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "Fokusblock-Planer",
+    "description": "Strukturiere Konzentrationsphasen mit eingebauten Pausen, um deine Aufmerksamkeit zu steuern.",
+    "completedPlaceholder": "Beschreibe, was du geschafft hast…",
+    "distractionPlaceholder": "Was lenkt dich ab?",
+    "start": "Fokus starten",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "Fokuszeit",
+    "breakTime": "Pausenzeit",
     "distractions": "Distractions",
     "toastSavedTitle": "Fokusblock gespeichert",
     "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "Grübel-Timer",
+    "description": "Setze ein Zeitlimit für Sorgen und übe dich dann im Loslassen.",
+    "timesUp": "Zeit ist um!",
+    "timesUpDesc": "Deine festgelegte Sorgenzeit ist zu Ende.",
+    "addTopic": "Ein Thema hinzufügen",
+    "addTopicDesc": "Worüber möchtest du in dieser Zeit nachdenken?",
+    "sessionSaved": "Sitzung gespeichert!",
+    "sessionSavedDesc": "Du entwickelst gesündere Denkmuster.",
+    "insightPlaceholder": "Hattest du neue Erkenntnisse? Ist diese Sorge handlungsrelevant?",
+    "thoughtPlaceholder": "Schreib auf, was dich beschäftigt..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "Sorgenbaum",
+    "description": "Ein Entscheidungsbaum, der dir hilft, Sorgen wirksam zu verarbeiten.",
+    "worryPlaceholder": "Ich mache mir Sorgen über...",
+    "actionableMessage": "Du hast einen Plan gemacht. Geh jetzt diesen ersten kleinen Schritt.",
+    "releaseMessage": "Du hast dich entschieden, loszulassen, was du nicht kontrollieren kannst. Das erfordert Stärke.",
+    "isActionable": "Ist das handlungsrelevant?",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "Was kannst du dagegen tun?",
+    "startOver": "Neu beginnen",
     "identifyHeading": "Was beschäftigt dich?",
     "identifySubheading": "Schreib die Sorge auf, die gerade Raum in deinem Kopf einnimmt",
     "continueBtn": "Weiter",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "Leitfaden zu kognitiven Verzerrungen",
+    "description": "Lerne, häufige Denkfallen zu erkennen.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "Alles-oder-nichts-Denken",
+        "example": "„Wenn ich nicht perfekt bin, bin ich ein totaler Versager.“",
+        "fix": "Suche nach dem Mittelweg. die meisten Dinge existieren auf einem Spektrum."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "„Ich habe bei der Arbeit einen Fehler gemacht. Ich werde bestimmt gefeuert.“",
+        "fix": "Frag dich: „Was ist das wahrscheinlichste Ergebnis?“ nicht das schlimmste."
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "Gedankenlesen",
+        "example": "„Sie finden mich langweilig und komisch.“",
+        "fix": "Du kannst keine Gedanken lesen. Überprüfe die Beweise."
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "Wahrsagerei",
+        "example": "„Das wird bestimmt schiefgehen.“",
+        "fix": "Vorhersagen sind keine Fakten. Was ist in ähnlichen Situationen bisher passiert?"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "Emotionale Beweisführung",
+        "example": "„Ich fühle mich ängstlich, also muss etwas gefährlich sein.“",
+        "fix": "Gefühle sind keine Fakten. Angst kann auch ohne echte Gefahr auftreten."
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "Sollte-Aussagen",
+        "example": "„Ich sollte das inzwischen überwunden haben.“",
+        "fix": "Ersetze „ich sollte“ durch „ich würde gerne“. das ist sanfter und realistischer."
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "„Ich bin so ein Idiot.“",
+        "fix": "Beschreibe das Verhalten, nicht die Person: „Ich habe einen Fehler gemacht.“"
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "Das Positive abwerten",
+        "example": "„Dieses Kompliment zählt nicht. sie waren nur nett.“",
+        "fix": "Würdest du die Leistung eines Freundes auf die gleiche Weise abtun?"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "„Meine Freundin hat abgesagt. es muss an mir liegen.“",
+        "fix": "Ziehe alle möglichen Erklärungen in Betracht, nicht nur Selbstvorwürfe."
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "Kommunikations-Skripte",
+    "description": "Fertige Skripte für schwierige Gespräche.",
+    "customizePlaceholder": "Passe dein Skript an...",
+    "copied": "In die Zwischenablage kopiert!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "Höflich Nein sagen",
+        "script": "Danke, dass du an mich gedacht hast. Ich kann [Anfrage] gerade nicht übernehmen. Ich weiß dein Verständnis zu schätzen."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "Um Hilfe bitten",
+        "script": "Ich kämpfe gerade mit [Situation] und könnte wirklich Unterstützung gebrauchen. Könntest du mir bei [konkrete Bitte] helfen? Es würde mir sehr viel bedeuten."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "Konstruktives Feedback geben",
+        "script": "Mir ist [konkretes Verhalten] aufgefallen, und ich wollte meine Sicht teilen. Ich denke [Beobachtung/Auswirkung]. Wie siehst du das? Ich bin offen für deine Sichtweise."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "Sich aufrichtig entschuldigen",
+        "script": "Ich möchte mich für [konkrete Handlung] entschuldigen. Ich sehe, wie dich das betroffen hat, und übernehme meinen Anteil an Verantwortung. Ich verpflichte mich zu [konkrete Veränderung]. Können wir darüber sprechen, wie es weitergeht?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "Ein schwieriges Gespräch beginnen",
+        "script": "Es gibt etwas, das ich ansprechen wollte. Ich fühle mich [Emotion], weil ich mehr [Bedürfnis] brauche. Wärst du offen für [konkrete Bitte]?"
       }
     },
     "toastCopiedTitle": "Kopiert!",
     "toastCopiedDescription": "Skript in die Zwischenablage kopiert."
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "Krisen-Bewältigungsplan",
+    "description": "Erstelle einen persönlichen Sicherheitsplan für schwierige Momente.",
+    "warningSigns": "Warnzeichen",
+    "copingStrategies": "Bewältigungsstrategien",
+    "trustedContacts": "Vertrauenspersonen",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "Sichere Umgebung",
+    "reasonsToLive": "Gründe zu leben",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "Name / Dienst",
+    "safeEnvironmentPlaceholder": "Schritte, die du unternehmen kannst, um deine Umgebung sicherer zu machen...",
+    "reasonsPlaceholder": "Was dir am wichtigsten ist. Menschen, Ziele, Werte...",
+    "saved": "Plan gespeichert!",
+    "savedDesc": "Dein Krisen-Bewältigungsplan wurde aktualisiert.",
     "introText": "Ein strukturierter Sicherheitsplan basierend auf dem Stanley-Brown-Modell. Fülle ihn mit deinem Therapeuten oder allein aus.",
     "supportContactsTitle": "5. Personen, die ich um Hilfe kontaktieren kann",
     "supportContactsSubtitle": "Personen, an die du dich wenden kannst, wenn du Unterstützung brauchst",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "Übersetzer für den inneren Kritiker",
+    "description": "Verwandle harten Selbst-Talk in mitfühlende Sprache.",
+    "criticPlaceholder": "Schreib das Harte auf, das du dir selbst sagst...",
+    "compassionatePlaceholder": "Formuliere es neu, mit Freundlichkeit und Verständnis...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "Was würdest du einem Freund in dieser Situation sagen?",
+      "Welche Angst oder welches Bedürfnis steckt hinter dieser Kritik?",
+      "Kannst du Kontext hinzufügen oder die Schwierigkeit anerkennen?"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "Du bist so faul.",
+        "compassionate": "Du fühlst dich müde und hast Mühe mit deiner Motivation. Das ist okay. jeder hat mal Tage mit wenig Energie."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "Du bist ein Versager.",
+        "compassionate": "Du stehst gerade vor Herausforderungen. Zu kämpfen definiert nicht deinen Wert."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "Niemand mag dich.",
+        "compassionate": "Du fühlst dich einsam und unverbunden. Auf andere zuzugehen erfordert Mut."
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "Übersetzung gespeichert!",
     "journal": "Journal",
     "innerCriticSays": "Der innere Kritiker sagt:",
     "compassionateTranslationLabel": "Mitfühlende Übersetzung:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "Übersetzung entfernt."
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "Sitzungsvorbereitung",
+    "description": "Bereite dich mit geführten Impulsen auf deine Therapiesitzung vor.",
+    "weekHighlights": "Highlights der Woche",
+    "weekHighlightsPlaceholder": "Wichtige Ereignisse, Situationen oder Momente, die herausstachen…",
+    "emotionalTone": "Emotionale Grundstimmung",
+    "emotionalTonePlaceholder": "Emotionale Grundstimmung der Woche. z. B. ängstlich, hoffnungsvoller, erschöpft…",
+    "topicToExplore": "Thema zum Erkunden",
+    "topicToExplorePlaceholder": "Das Thema, der Aspekt oder das Gefühl, das du am meisten erkunden möchtest…",
+    "questionsForTherapist": "Fragen für deinen Therapeuten",
+    "questionsPlaceholder": "Alles, worüber du dich gefragt hast oder was du wissen möchtest…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "Sitzungsvorbereitung gespeichert!",
     "digestHeading": "Sitzungsvorbereitung",
     "digestSubheading": "Bereite dich auf deine Therapiesitzung vor. dein Therapeut kann diese Notizen sehen",
     "lastSaved": "Zuletzt gespeichert {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten."
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "Wochenreflexion",
+    "description": "Reflektiere über deine Woche, um deine Selbstwahrnehmung zu stärken.",
+    "winsLabel": "Erfolge & Fortschritte",
+    "winsPlaceholder": "Selbst kleine Erfolge zählen. ein gutes Gespräch, eine Gewohnheit durchgehalten, Stolz gefühlt…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "Situationen, Emotionen oder Muster, die schwierig waren…",
+    "learningLabel": "Wichtigste Erkenntnis",
+    "learningPlaceholder": "Keine Selbstkritik. nur eine ehrliche Erkenntnis…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "Reflexion gespeichert!",
     "subheading": "Drei Fragen, um die Woche bewusst abzuschließen",
     "lastReflection": "Letzte Reflexion {{time}}",
     "wentWellLabel": "✅ Was ist diese Woche gut gelaufen?",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche."
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "Tracker für soziales Selbstvertrauen",
+    "description": "Verfolge und stärke dein Selbstvertrauen in sozialen Situationen.",
+    "challengePlaceholder": "Beschreibe deine soziale Herausforderung…",
+    "reflectionPlaceholder": "Was ist passiert? Was hast du bemerkt?",
+    "addChallenge": "Herausforderung hinzufügen",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "Noch keine Herausforderungen erfasst",
     "toastAddedTitle": "Herausforderung hinzugefügt",
     "toastAddFailedTitle": "Herausforderung konnte nicht gespeichert werden",
     "toastRemovedTitle": "Herausforderung entfernt"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "Arbeitsblatt zur Veränderungsbereitschaft",
+    "description": "Bewerte, wo du dich im Veränderungsprozess befindest.",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "Denkst noch nicht über Veränderung nach. oder hast das Gefühl, dass Veränderung nicht möglich ist."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "Bewusst, dass Veränderung nötig sein könnte. aber ambivalent oder noch nicht entschlossen."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "Machst dich bereit. baust Motivation auf und planst erste Schritte."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "Nimmst aktiv Veränderungen vor. der Einsatz ist hoch, Unterstützung ist entscheidend."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "Hältst den Fortschritt aufrecht. bewältigst Rückschläge und festigst neue Muster."
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "Arbeitsblatt gespeichert!",
     "history": "History",
     "toastSavedTitle": "Arbeitsblatt gespeichert",
     "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
@@ -1187,7 +1187,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Urge-Surfing-Timer",
-    "activeTitle": "Urge Surfing",
+    "activeTitle": "Verlangen aussitzen",
     "description": "Verlangen erreicht seinen Höhepunkt und lässt in 15–20 Minuten nach. Dieses Werkzeug führt Sie durch das Aussitzen der Welle, statt ihr nachzugeben.",
     "whatUrge": "Welches Verlangen erleben Sie gerade?",
     "urgePlaceholder": "z. B. Verlangen zu trinken, zu scrollen, mich zu isolieren…",

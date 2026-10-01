@@ -11,8 +11,8 @@
     "conversations": "المحادثات",
     "noConversations": "لا توجد محادثات بعد",
     "startChat": "ابدأ محادثة",
-    "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
-    "welcomeTitle": "How can I help you today?",
+    "limitReachedPlaceholder": "تم الوصول إلى الحد اليومي - قم بالترقية للمتابعة",
+    "welcomeTitle": "كيف يمكنني مساعدتك اليوم؟",
     "defaultGreeting": "أهلاً. بم تفكر؟"
   },
   "messages": {
@@ -20,7 +20,7 @@
     "error": "عذراً، حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "limit": "لقد وصلت لحد رسائلك اليومي.",
     "upgradePrompt": "ترقية للمميز لمحادثات غير محدودة معي",
-    "limitReached": "Daily limit reached",
+    "limitReached": "تم الوصول إلى الحد اليومي",
     "loadError": "خطأ في تحميل المحادثة",
     "tryAgain": "يرجى المحاولة مرة أخرى",
     "signInRequired": "سجّل الدخول للدردشة مع ثيرا",
@@ -43,9 +43,9 @@
     "sleep": "لا أستطيع النوم جيداً",
     "mood": "مزاجي منخفض",
     "relationships": "لدي مشاكل في العلاقات",
-    "moodPatterns": "Help me understand my mood patterns",
-    "groundingTechniques": "What are some grounding techniques?",
-    "stressManagement": "How can I manage stress better?"
+    "moodPatterns": "ساعدني في فهم أنماط مزاجي",
+    "groundingTechniques": "ما هي بعض تقنيات التأريض؟",
+    "stressManagement": "كيف يمكنني إدارة التوتر بشكل أفضل؟"
   },
   "disclaimer": {
     "title": "إخلاء مسؤولية",

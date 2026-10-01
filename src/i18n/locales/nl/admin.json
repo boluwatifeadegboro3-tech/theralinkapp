@@ -55,7 +55,7 @@
     "enterprise_admin": "Enterprise Beheerder"
   },
   "circles": {
-    "title": "Circle Management",
+    "title": "Cirkelbeheer",
     "create": "Circle aanmaken",
     "edit": "Circle bewerken",
     "delete": "Circle verwijderen",
@@ -63,7 +63,7 @@
     "viewMembers": "Leden bekijken"
   },
   "tracks": {
-    "title": "Track Management",
+    "title": "Trackbeheer",
     "create": "Track aanmaken",
     "edit": "Track bewerken",
     "publish": "Publiceren",
@@ -71,7 +71,7 @@
     "modules": "Modules"
   },
   "riskFlags": {
-    "title": "Risk Flag Management",
+    "title": "Beheer van risicomeldingen",
     "open": "Open",
     "resolved": "Opgelost",
     "review": "Beoordelen",
@@ -81,7 +81,7 @@
     "createdAt": "Aangemaakt"
   },
   "verifications": {
-    "title": "Credential Verifications",
+    "title": "Verificatie van kwalificaties",
     "pending": "In afwachting",
     "approved": "Goedgekeurd",
     "rejected": "Afgekeurd",
@@ -90,10 +90,10 @@
     "reject": "Afkeuren"
   },
   "analytics": {
-    "title": "Platform Analytics",
+    "title": "Platformanalyse",
     "userGrowth": "Gebruikersgroei",
     "engagement": "Betrokkenheidsstatistieken",
-    "circleAnalytics": "Circle Analytics",
+    "circleAnalytics": "Cirkelanalyse",
     "trackPopularity": "Track Populariteit",
     "funnelAnalysis": "Trechteranalyse"
   },
@@ -114,9 +114,9 @@
   "roleFilterBar": {
     "all": "Alle ({{count}})",
     "users": "Gebruikers ({{count}})",
-    "mods": "Mods ({{count}})",
+    "mods": "Moderators ({{count}})",
     "therapists": "Therapeuten ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Zakelijk ({{count}})",
     "partners": "Partners ({{count}})",
     "admins": "Beheerders ({{count}})"
   },

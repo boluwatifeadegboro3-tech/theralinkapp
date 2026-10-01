@@ -53,7 +53,7 @@
             "time": "5 min"
           },
           "urge-surfing": {
-            "title": "Urge surfing",
+            "title": "Surfen op de drang",
             "description": "Laat hunkeringen voorbijgaan zonder ernaar te handelen",
             "time": "15 min"
           },
@@ -257,12 +257,12 @@
             "time": "3 min"
           },
           "ors": {
-            "title": "ORS. Outcome Rating Scale",
+            "title": "ORS. Schaal voor uitkomstbeoordeling",
             "description": "Snelle meting van 4 items over het resultaat van de sessie (aan het begin)",
             "time": "1 min"
           },
           "srs": {
-            "title": "SRS. Session Rating Scale",
+            "title": "SRS. Schaal voor sessiebeoordeling",
             "description": "Snelle meting van 4 items over de therapeutische werkrelatie (aan het einde)",
             "time": "1 min"
           },
@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "Gewoontetracker",
+    "description": "Bouw consistente dagelijkse gewoontes op. Vink elke dag af om je wekelijkse voortgang te zien.",
+    "addPlaceholder": "bijv. Medicatie innemen, 15 min wandelen...",
+    "emptyState": "Voeg hierboven je eerste gewoonte toe om te beginnen met bijhouden",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "Gewoonte toegevoegd",
+    "habitRemoved": "Gewoonte verwijderd"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "Micro-taakdoelen",
+    "description": "Stel een doel, verdeel het in kleine stappen. Kleine overwinningen bouwen momentum op.",
+    "goalPlaceholder": "bijv. Slaaproutine verbeteren",
+    "taskPlaceholder": "Voeg een microtaak toe...",
+    "emptyState": "Maak je eerste doel aan om te beginnen",
+    "goalCompleted": "🎉 Doel behaald!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "Exposureladder",
+    "description": "Geleidelijk gevreesde situaties onder ogen zien, beginnend bij de minst naar de meest angstopwekkende.",
+    "addStep": "Stap Toevoegen",
+    "placeholder": "Beschrijf de gevreesde situatie...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "Markeer als geslaagde poging",
+    "recordAttempt": "Poging vastleggen",
+    "emptyState": "Nog geen items. Voeg je eerste angst toe om te beginnen.",
+    "overallProgress": "Totale Voortgang",
+    "leastScary": "Minst eng",
+    "mostScary": "Meest eng",
+    "howToUse": "Hoe te gebruiken:",
+    "added": "Toegevoegd aan je ladder",
+    "greatProgress": "Geweldige voortgang! 🎉",
+    "everyAttempt": "Elke poging bouwt kracht op",
     "cancel": "Cancel",
     "toastAddFailedTitle": "Item toevoegen mislukt",
     "toastRecordFailedTitle": "Poging registreren mislukt",
     "toastDeleteFailedTitle": "Verwijderen mislukt"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "Gedachte Uitdagen",
+    "description": "Daag onbehulpzame denkpatronen uit met CBT-technieken.",
+    "emotionPlaceholder": "Of typ je eigen emotie...",
+    "evidenceForPlaceholder": "Welke feiten of ervaringen ondersteunen deze gedachte? Wees eerlijk...",
+    "evidenceAgainstPlaceholder": "Welk bewijs spreekt deze gedachte tegen? Overweeg...",
+    "balancedPlaceholder": "Schrijf een evenwichtiger, realistischer versie van de gedachte...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "Eerdere Uitdagingen",
+    "guidingQuestions": "Sturende Vragen",
+    "saved": "Gedachte-uitdaging opgeslagen!",
+    "newChallenge": "Nieuwe Uitdaging",
+    "saveComplete": "Opslaan & Voltooien",
+    "howItWorks": "Hoe het werkt",
     "toastSaveFailedTitle": "Opslaan mislukt"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "Verwerkt ({{count}})"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "Energie-audit",
+    "description": "Houd bij wat je energie de dag door verbruikt en aanvult.",
+    "drains": "Energievreters",
+    "gains": "Energiebronnen",
+    "customDrainPlaceholder": "Aangepaste energievreter...",
+    "customGainPlaceholder": "Aangepaste energiebron...",
+    "saved": "Energie-audit opgeslagen!",
+    "savedDesc": "Bekijk je patronen na verloop van tijd.",
+    "cognitiveLoad": "Cognitieve Belasting",
+    "decisions": "Genomen Beslissingen"
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -405,43 +405,43 @@
     "masteryHint": "Hoeveel voldoening voel je?"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "Focusblokplanner",
+    "description": "Structureer focussessies met ingebouwde pauzes om je aandacht te beheren.",
+    "completedPlaceholder": "Beschrijf wat je hebt voltooid…",
+    "distractionPlaceholder": "Wat leidt je af?",
+    "start": "Start focussen",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "Focustijd",
+    "breakTime": "Pauzetijd",
     "distractions": "Distractions",
     "toastSavedTitle": "Focusblok opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "Piekertimer",
+    "description": "Stel een tijdslimiet in voor piekeren, en oefen daarna met loslaten.",
+    "timesUp": "Tijd is om!",
+    "timesUpDesc": "Je toegewezen piekertijd is afgelopen.",
+    "addTopic": "Voeg een onderwerp toe",
+    "addTopicDesc": "Waar wil je tijdens deze tijd over nadenken?",
+    "sessionSaved": "Sessie opgeslagen!",
+    "sessionSavedDesc": "Je bouwt aan gezondere denkpatronen.",
+    "insightPlaceholder": "Heb je nieuwe inzichten opgedaan? Is deze zorg bruikbaar?",
+    "thoughtPlaceholder": "Schrijf op wat er in je opkomt..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "Zorgenboom",
+    "description": "Een beslisboom om je te helpen zorgen effectief te verwerken.",
+    "worryPlaceholder": "Ik maak me zorgen over...",
+    "actionableMessage": "Je hebt een plan gemaakt. Zet nu die eerste kleine stap.",
+    "releaseMessage": "Je hebt ervoor gekozen los te laten wat je niet kunt beheersen. Dat vergt kracht.",
+    "isActionable": "Is dit iets waar je actie op kunt ondernemen?",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "Wat kun je hieraan doen?",
+    "startOver": "Opnieuw Beginnen",
     "identifyHeading": "Wat houdt je bezig?",
     "identifySubheading": "Schrijf de zorg op die je gedachten in beslag neemt",
     "continueBtn": "Doorgaan",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "Gids Cognitieve Vertekeningen",
+    "description": "Leer veelvoorkomende denkvalkuilen herkennen.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "Alles-of-niets-denken",
+        "example": "\"Als ik niet perfect ben, ben ik een totale mislukkeling.\"",
+        "fix": "Zoek de middenweg. de meeste dingen bevinden zich op een spectrum."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"Ik heb een fout gemaakt op mijn werk. Ik word zeker ontslagen.\"",
+        "fix": "Vraag jezelf af: \"Wat is de meest waarschijnlijke uitkomst?\" niet de ergste."
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "Gedachtelezen",
+        "example": "\"Ze vinden me saai en vreemd.\"",
+        "fix": "Je kunt geen gedachten lezen. Controleer het bewijs."
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "Waarzeggerij",
+        "example": "\"Dit zal zeker misgaan.\"",
+        "fix": "Voorspellingen zijn geen feiten. Wat is er in vergelijkbare situaties eerder gebeurd?"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "Emotioneel redeneren",
+        "example": "\"Ik voel me angstig, dus er moet iets gevaarlijks zijn.\"",
+        "fix": "Gevoelens zijn geen feiten. Angst kan opkomen zonder echt gevaar."
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "Moeten-uitspraken",
+        "example": "\"Ik zou hier nu overheen moeten zijn.\"",
+        "fix": "Vervang \"moet\" door \"ik zou graag willen\". dat is zachter en realistischer."
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"Ik ben zo'n idioot.\"",
+        "fix": "Beschrijf het gedrag, niet de persoon: \"Ik heb een fout gemaakt.\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "Het positieve bagatelliseren",
+        "example": "\"Dat compliment telt niet. ze waren gewoon aardig.\"",
+        "fix": "Zou je de prestatie van een vriend op dezelfde manier afwijzen?"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"Mijn vriend zegde af. het moet aan mij liggen.\"",
+        "fix": "Overweeg alle mogelijke verklaringen, niet alleen zelfverwijt."
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "Communicatiescripts",
+    "description": "Kant-en-klare scripts voor moeilijke gesprekken.",
+    "customizePlaceholder": "Pas je script aan...",
+    "copied": "Gekopieerd naar klembord!",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "Gracieus Nee Zeggen",
+        "script": "Bedankt dat je aan me dacht. Ik kan [verzoek] nu niet doen. Ik waardeer je begrip."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "Om Hulp Vragen",
+        "script": "Ik worstel met [situatie] en kan echt wat steun gebruiken. Zou je me kunnen helpen met [specifiek verzoek]? Het zou veel voor me betekenen."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "Constructieve Feedback Geven",
+        "script": "Ik heb [specifiek gedrag] opgemerkt en wilde mijn perspectief delen. Ik denk [observatie/impact]. Wat vind jij hiervan? Ik sta open om jouw kant te horen."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "Oprecht Excuses Aanbieden",
+        "script": "Ik wil me verontschuldigen voor [specifieke actie]. Ik zie hoe dat je heeft beïnvloed, en ik neem verantwoordelijkheid voor mijn aandeel. Ik zet me in voor [specifieke verandering]. Kunnen we bespreken hoe we verder gaan?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "Een Moeilijk Gesprek Beginnen",
+        "script": "Er is iets dat ik wilde bespreken. Ik voel me [emotie] omdat ik meer [behoefte] nodig heb. Zou je openstaan voor [specifiek verzoek]?"
       }
     },
     "toastCopiedTitle": "Gekopieerd!",
     "toastCopiedDescription": "Script gekopieerd naar klembord."
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "Crisis-copingplan",
+    "description": "Maak een persoonlijk veiligheidsplan voor moeilijke momenten.",
+    "warningSigns": "Waarschuwingssignalen",
+    "copingStrategies": "Copingstrategieën",
+    "trustedContacts": "Vertrouwde Contacten",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "Veilige Omgeving",
+    "reasonsToLive": "Redenen om te Leven",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "Naam / Dienst",
+    "safeEnvironmentPlaceholder": "Stappen die je kunt nemen om je omgeving veiliger te maken...",
+    "reasonsPlaceholder": "Wat is het belangrijkst voor je. mensen, doelen, waarden...",
+    "saved": "Plan opgeslagen!",
+    "savedDesc": "Je crisis-copingplan is bijgewerkt.",
     "introText": "Een gestructureerd veiligheidsplan gebaseerd op het Stanley-Brown-model. Vul dit in met je therapeut of alleen.",
     "supportContactsTitle": "5. Mensen die ik kan contacteren voor hulp",
     "supportContactsSubtitle": "Mensen naar wie je toe kunt gaan als je steun nodig hebt",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "Innerlijke Criticus Vertaler",
+    "description": "Zet harde zelfkritiek om in meelevende taal.",
+    "criticPlaceholder": "Schrijf het harde ding dat je tegen jezelf zegt...",
+    "compassionatePlaceholder": "Herschrijf met vriendelijkheid en begrip...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "Wat zou je tegen een vriend zeggen in deze situatie?",
+      "Wat is de angst of behoefte achter deze kritiek?",
+      "Kun je context toevoegen of de moeilijkheid erkennen?"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "Je bent zo lui.",
+        "compassionate": "Je voelt je moe en worstelt met motivatie. Dat is oké. iedereen heeft dagen met weinig energie."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "Je bent een mislukkeling.",
+        "compassionate": "Je staat nu voor uitdagingen. Worstelen bepaalt niet je waarde."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "Niemand mag jou.",
+        "compassionate": "Je voelt je eenzaam en losgekoppeld. Contact zoeken vergt moed."
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "Vertaling opgeslagen!",
     "journal": "Journal",
     "innerCriticSays": "De innerlijke criticus zegt:",
     "compassionateTranslationLabel": "Vriendelijke vertaling:",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "Vertaling verwijderd."
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "Sessievoorbereiding",
+    "description": "Bereid je voor op je therapiesessie met sturende vragen.",
+    "weekHighlights": "Hoogtepunten van de Week",
+    "weekHighlightsPlaceholder": "Belangrijke gebeurtenissen, situaties of momenten die opvielen…",
+    "emotionalTone": "Emotionele Toon",
+    "emotionalTonePlaceholder": "Emotionele toon van de week. bijv. angstig, hoopvoller, uitgeput…",
+    "topicToExplore": "Te Verkennen Onderwerp",
+    "topicToExplorePlaceholder": "Het onderwerp, thema of gevoel dat je het meest wilt verkennen…",
+    "questionsForTherapist": "Vragen voor Therapeut",
+    "questionsPlaceholder": "Alles waar je je over afvraagt of naar wilt vragen…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "Sessievoorbereiding opgeslagen!",
     "digestHeading": "Voorbereiding samenvatting",
     "digestSubheading": "Bereid je voor op je therapiesessie. je therapeut kan deze notities zien",
     "lastSaved": "Laatst opgeslagen {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut."
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "Wekelijkse Reflectie",
+    "description": "Reflecteer op je week om zelfbewustzijn op te bouwen.",
+    "winsLabel": "Successen & Voortgang",
+    "winsPlaceholder": "Zelfs kleine successen tellen. een goed gesprek, een gewoonte volhouden, trots voelen…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "Situaties, emoties of patronen die moeilijk waren…",
+    "learningLabel": "Belangrijkste Les",
+    "learningPlaceholder": "Geen zelfkritiek. gewoon één eerlijke les…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "Reflectie opgeslagen!",
     "subheading": "Drie vragen om de week met intentie af te sluiten",
     "lastReflection": "Laatste reflectie {{time}}",
     "wentWellLabel": "✅ Wat ging deze week goed?",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "Goed gedaan met het reflecteren op je week."
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "Sociale Zelfvertrouwentracker",
+    "description": "Volg en bouw zelfvertrouwen op in sociale situaties.",
+    "challengePlaceholder": "Beschrijf je sociale uitdaging…",
+    "reflectionPlaceholder": "Wat gebeurde er? Wat merkte je op?",
+    "addChallenge": "Uitdaging Toevoegen",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "Nog geen uitdagingen bijgehouden",
     "toastAddedTitle": "Uitdaging toegevoegd",
     "toastAddFailedTitle": "Kan uitdaging niet opslaan",
     "toastRemovedTitle": "Uitdaging verwijderd"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "Werkblad Veranderbereidheid",
+    "description": "Beoordeel waar je je bevindt in het veranderingsproces.",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "Denkt nog niet aan veranderen. of heeft het gevoel dat verandering niet mogelijk is."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "Beseft dat verandering nodig kan zijn. maar is nog ambivalent of niet toegewijd."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "Bereidt zich voor. bouwt motivatie op en plant eerste stappen."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "Brengt actief veranderingen aan. inspanning is hoog, steun is cruciaal."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "Behoudt voortgang. beheert terugvallen en versterkt nieuwe patronen."
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "Werkblad opgeslagen!",
     "history": "History",
     "toastSavedTitle": "Werkblad opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan"
@@ -1027,7 +1027,7 @@
     "helpsMeasure": "Dit helpt je te meten of de techniek {{label}} voor jou werkte.",
     "scaleNone": "0. Geen",
     "scaleUnbearable": "10. Ondraaglijk",
-    "begin": "Begin {{label}}",
+    "begin": "{{label}} beginnen",
     "pause": "Pauzeren",
     "start": "Start",
     "nextStep": "Volgende stap",
@@ -1187,7 +1187,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
-    "activeTitle": "Urge Surfing",
+    "activeTitle": "Surfen op de Drang",
     "description": "Hunkeringen bereiken hun piek en zakken weer weg binnen 15–20 minuten. Deze tool begeleidt je bij het surfen op de golf in plaats van ernaar te handelen.",
     "whatUrge": "Welke drang ervaar je?",
     "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",

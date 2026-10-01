@@ -76,8 +76,8 @@
     "engagementHigh": "Élevé",
     "engagementMedium": "Moyen",
     "engagementLow": "Faible",
-    "saveNameError": "Error",
-    "saveNameErrorDesc": "Could not save name.",
+    "saveNameError": "Erreur",
+    "saveNameErrorDesc": "Impossible d'enregistrer le nom.",
     "clientFallback": "Client",
     "external": "Externe",
     "assignExercise": "Attribuer un exercice"
@@ -527,10 +527,10 @@
     "clientLimit": "Limite de Clients",
     "upgrade": "Passer au Niveau Supérieur",
     "manage": "Gérer l'Abonnement",
-    "activatedTitle": "Subscription activated!",
-    "activatedDesc": "Your therapist subscription is now active.",
-    "cancelledTitle": "Subscription cancelled",
-    "cancelledDesc": "You can subscribe anytime from the Subscription tab."
+    "activatedTitle": "Abonnement activé !",
+    "activatedDesc": "Votre abonnement thérapeute est maintenant actif.",
+    "cancelledTitle": "Abonnement annulé",
+    "cancelledDesc": "Vous pouvez vous abonner à tout moment depuis l'onglet Abonnement."
   },
   "scheduling": {
     "proposeTitle": "Proposer des Créneaux de Séance",
