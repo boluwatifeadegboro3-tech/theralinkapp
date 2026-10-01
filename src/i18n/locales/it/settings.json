@@ -71,7 +71,7 @@
   },
   "security": {
     "title": "Sicurezza",
-    "description": "Password and account security",
+    "description": "Password e sicurezza dell'account",
     "changePassword": "Cambia password"
   },
   "moreFeatures": {
@@ -450,7 +450,7 @@
     },
     "toasts": {
       "verificationSentTitle": "Verifica inviata",
-      "verificationSentDescription": "Check {{email}} for the link.",
+      "verificationSentDescription": "Controlla {{email}} per il link.",
       "resendFailedTitle": "Impossibile reinviare"
     }
   },
