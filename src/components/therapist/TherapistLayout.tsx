@@ -1,7 +1,8 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LayoutDashboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
@@ -22,6 +23,15 @@ interface TherapistLayoutProps {
  */
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
   const { t } = useTranslation('therapist');
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  // Switching views (Clients -> Messages, etc.) previously kept whatever
+  // scroll position the old view was left at, landing a therapist
+  // mid-scroll in an unrelated panel - reset to the top on every switch.
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [activeView]);
+
   return (
     <SidebarProvider defaultOpen>
       <div className="min-h-screen flex w-full bg-background">
@@ -49,8 +59,15 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
             </Link>
 
           </header>
-          <main className="flex-1 overflow-y-auto pb-24 lg:pb-6">
-            {children}
+          <main ref={mainRef} className="flex-1 overflow-y-auto pb-24 lg:pb-6">
+            <motion.div
+              key={activeView}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.15 }}
+            >
+              {children}
+            </motion.div>
           </main>
         </div>
 

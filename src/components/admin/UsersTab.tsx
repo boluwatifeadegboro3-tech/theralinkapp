@@ -22,7 +22,9 @@ interface UsersTabProps {
   onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
   onRevokePremium: (userId: string) => void;
   onModerationChange?: () => void;
-
+  /** True while the initial fetch is still in flight - shows row
+      skeletons instead of claiming "no users found" before data arrives. */
+  loading?: boolean;
 }
 
 export function UsersTab({
@@ -41,6 +43,7 @@ export function UsersTab({
   onGrantPremium,
   onRevokePremium,
   onModerationChange,
+  loading,
 }: UsersTabProps) {
 
   const { t } = useTranslation('admin');
@@ -79,25 +82,32 @@ export function UsersTab({
 
         {/* User list */}
         <div className="space-y-3">
-          {filteredProfiles.map((profile) => (
-            <UserCard
-              key={profile.id}
-              profile={profile}
-              role={getUserRole(profile.id)}
-              hasGrant={getUserHasGrant(profile.id)}
-              onRoleChange={onRoleChange}
-              onAddStrike={onAddStrike}
-              onDeleteAccount={onDeleteAccount}
-              onGrantPremium={onGrantPremium}
-              onRevokePremium={onRevokePremium}
-              onModerationChange={onModerationChange}
-            />
-
-          ))}
-          {filteredProfiles.length === 0 && (
-            <p className="text-center text-muted-foreground py-8">
-              {t('usersTab.noUsersFound')}
-            </p>
+          {loading && profiles.length === 0 ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-16 rounded-lg bg-muted animate-pulse" aria-hidden />
+            ))
+          ) : (
+            <>
+              {filteredProfiles.map((profile) => (
+                <UserCard
+                  key={profile.id}
+                  profile={profile}
+                  role={getUserRole(profile.id)}
+                  hasGrant={getUserHasGrant(profile.id)}
+                  onRoleChange={onRoleChange}
+                  onAddStrike={onAddStrike}
+                  onDeleteAccount={onDeleteAccount}
+                  onGrantPremium={onGrantPremium}
+                  onRevokePremium={onRevokePremium}
+                  onModerationChange={onModerationChange}
+                />
+              ))}
+              {filteredProfiles.length === 0 && (
+                <p className="text-center text-muted-foreground py-8">
+                  {t('usersTab.noUsersFound')}
+                </p>
+              )}
+            </>
           )}
         </div>
       </CardContent>

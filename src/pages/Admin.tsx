@@ -329,7 +329,7 @@ export default function Admin() {
             <p className="text-muted-foreground">{t('adminPage.subtitle')}</p>
           </div>
 
-          <AdminStatsGrid stats={stats} />
+          <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
 
           <Tabs defaultValue="analytics" className="space-y-4">
             <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
@@ -406,7 +406,7 @@ export default function Admin() {
                 onGrantPremium={handleGrantPremium}
                 onRevokePremium={handleRevokePremium}
                 onModerationChange={fetchData}
-
+                loading={loading}
               />
             </TabsContent>
             <TabsContent value="flags" className="space-y-4">
