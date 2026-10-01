@@ -2022,7 +2022,7 @@
     "dismissAriaLabel": "ไม่ใช่ตอนนี้"
   },
   "theraPulseCard": {
-    "label": "Thera Pulse",
+    "label": "ชีพจรของ Thera",
     "dismissAriaLabel": "ปิด pulse",
     "scaleLow": "ต่ำ",
     "scaleHigh": "สูง",

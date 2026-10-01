@@ -10,15 +10,15 @@
     "ambulance": "الإسعاف",
     "fire": "الإطفاء",
     "crisis": "خط الأزمات",
-    "description": "Call your local emergency number for immediate help with life-threatening situations.",
+    "description": "اتصل برقم الطوارئ المحلي للحصول على مساعدة فورية في الحالات التي تهدد الحياة.",
     "international": "International",
-    "usCanada": "United States & Canada",
-    "uk": "United Kingdom",
+    "usCanada": "الولايات المتحدة وكندا",
+    "uk": "المملكة المتحدة",
     "australia": "Australia",
-    "worksInEU": "Works in EU, many other countries",
-    "policeFireMedical": "Police, Fire, Medical",
-    "emergencyServices": "Emergency services",
-    "tapToCall": "Tap a number to call. If you're unsure which to use, try 112 (works in many countries)."
+    "worksInEU": "يعمل في الاتحاد الأوروبي والعديد من الدول الأخرى",
+    "policeFireMedical": "الشرطة، الإطفاء، الإسعاف",
+    "emergencyServices": "خدمات الطوارئ",
+    "tapToCall": "اضغط على رقم للاتصال. إذا لم تكن متأكدًا من الرقم المناسب، جرّب 112 (يعمل في العديد من الدول)."
   },
   "crisis": {
     "title": "دعم الأزمات",
@@ -26,7 +26,7 @@
     "hotlines": "خطوط المساعدة",
     "text": "دعم نصي",
     "chat": "محادثة عبر الإنترنت",
-    "emergencyNotice": "If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services."
+    "emergencyNotice": "إذا شعرت بعدم الأمان، أو راودتك أفكار بإيذاء نفسك، أو قد تؤذي شخصًا آخر، فاتصل فورًا برقم الطوارئ المحلي. لا يمكن لثيرالينك تقديم خدمات الطوارئ."
   },
   "grounding": {
     "title": "تقنيات التأريض",
@@ -37,26 +37,26 @@
     "fiveSensesDesc": "لاحظ 5 أشياء تراها، 4 تسمعها، 3 تلمسها، 2 تشمها، 1 تتذوقها",
     "coldWater": "ماء بارد",
     "coldWaterDesc": "رش ماء بارد على وجهك أو امسك ثلجاً",
-    "tip1": "Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).",
-    "tip2": "Name 5 things you see, 4 you feel, 3 you hear.",
-    "tip3": "Move to a safer, brighter place if possible."
+    "tip1": "تنفّس ببطء: شهيق لمدة 4 ثوانٍ، وزفير لمدة 6 ثوانٍ (كرّر 5 مرات).",
+    "tip2": "سمِّ 5 أشياء تراها، و4 أشياء تشعر بها، و3 أشياء تسمعها.",
+    "tip3": "انتقل إلى مكان أكثر أمانًا وإضاءة إن أمكن."
   },
   "resources": {
     "title": "موارد مفيدة",
     "articles": "مقالات",
     "videos": "فيديوهات",
     "apps": "تطبيقات موصى بها",
-    "inCountry": "Resources in {{country}}",
-    "globalResources": "Global Resources",
-    "byCountry": "Resources by Country",
-    "visitWebsite": "Visit Website",
-    "varyByCountry": "Emergency services vary by country.",
-    "noResourcesNotice": "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.",
-    "howToFind": "How to find local help:",
-    "searchTip": "Search \"[your country] crisis hotline\" or \"mental health helpline\"",
-    "hospitalTip": "Contact local hospitals or health services for emergency mental health support",
-    "generalEmergencyTip": "In many countries, general emergency services (like 911, 999, or 112) can help",
-    "findHelpline": "Find a Helpline (findahelpline.com)"
+    "inCountry": "موارد في {{country}}",
+    "globalResources": "موارد عالمية",
+    "byCountry": "موارد حسب الدولة",
+    "visitWebsite": "زيارة الموقع الإلكتروني",
+    "varyByCountry": "تختلف خدمات الطوارئ باختلاف الدولة.",
+    "noResourcesNotice": "إذا كنت في خطر مباشر، اتصل برقم الطوارئ المحلي. لا تتوفر لدينا حاليًا موارد أزمات محددة لـ {{country}}.",
+    "howToFind": "كيفية إيجاد المساعدة المحلية:",
+    "searchTip": "ابحث عن \"خط أزمات [اسم بلدك]\" أو \"خط مساعدة الصحة النفسية\"",
+    "hospitalTip": "تواصل مع المستشفيات المحلية أو الخدمات الصحية للحصول على دعم طارئ للصحة النفسية",
+    "generalEmergencyTip": "في العديد من الدول، يمكن لخدمات الطوارئ العامة (مثل 911 أو 999 أو 112) تقديم المساعدة",
+    "findHelpline": "ابحث عن خط مساعدة (findahelpline.com)"
   },
   "calm": {
     "title": "هدوء الآن",

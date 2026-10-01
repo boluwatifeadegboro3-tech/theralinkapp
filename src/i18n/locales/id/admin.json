@@ -116,7 +116,7 @@
     "users": "Pengguna ({{count}})",
     "mods": "Mod ({{count}})",
     "therapists": "Terapis ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Perusahaan ({{count}})",
     "partners": "Mitra ({{count}})",
     "admins": "Admin ({{count}})"
   },

@@ -114,11 +114,11 @@
   "roleFilterBar": {
     "all": "Todos ({{count}})",
     "users": "Usuarios ({{count}})",
-    "mods": "Mods ({{count}})",
+    "mods": "Moderadores ({{count}})",
     "therapists": "Terapeutas ({{count}})",
     "enterprise": "Empresa ({{count}})",
     "partners": "Socios ({{count}})",
-    "admins": "Admins ({{count}})"
+    "admins": "Administradores ({{count}})"
   },
   "riskFlagsTab": {
     "title": "Alertas de Riesgo",
