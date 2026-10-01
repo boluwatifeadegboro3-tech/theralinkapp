@@ -974,13 +974,13 @@
     "cancel": "Cancel"
   },
   "perClientMessagingToggle": {
-    "title": "Allow between sessions messaging",
-    "description": "Overrides your global setting for this client only. Crisis alerts still come through.",
-    "updateError": "Could not update",
-    "disabledTitle": "Messaging disabled for this client",
-    "disabledDesc": "This client will see a notice that you communicate inside sessions only.",
-    "enabledTitle": "Messaging enabled for this client",
-    "enabledDesc": "This client can message you (if your global setting allows it)."
+    "title": "อนุญาตการส่งข้อความระหว่างเซสชัน",
+    "description": "แทนที่การตั้งค่าส่วนกลางของคุณสำหรับผู้รับบริการรายนี้เท่านั้น การแจ้งเตือนภาวะวิกฤตจะยังคงแสดงผ่านเสมอ",
+    "updateError": "ไม่สามารถอัปเดตได้",
+    "disabledTitle": "ปิดการส่งข้อความสำหรับผู้รับบริการรายนี้แล้ว",
+    "disabledDesc": "ผู้รับบริการรายนี้จะเห็นข้อความแจ้งว่าคุณสื่อสารเฉพาะภายในเซสชันเท่านั้น",
+    "enabledTitle": "เปิดการส่งข้อความสำหรับผู้รับบริการรายนี้แล้ว",
+    "enabledDesc": "ผู้รับบริการรายนี้สามารถส่งข้อความถึงคุณได้ (หากการตั้งค่าส่วนกลางของคุณอนุญาต)"
   },
   "practiceInsightsGrid": {
     "attentionTitle": "ผู้รับบริการที่ต้องให้ความสนใจ",
@@ -1030,8 +1030,8 @@
   },
   "riskFlagClientCard": {
     "clientFallback": "Client",
-    "activeRiskFlag": "Active risk flag",
-    "viewDetails": "View Details"
+    "activeRiskFlag": "มีการตั้งค่าสถานะความเสี่ยงที่ใช้งานอยู่",
+    "viewDetails": "ดูรายละเอียด"
   },
   "sessionRequestsCard": {
     "filterAll": "All",
@@ -1098,26 +1098,26 @@
     "cancelProposal": "ยกเลิกข้อเสนอ"
   },
   "sessionSnapshotStrip": {
-    "avgMood": "Avg Mood",
-    "avgStress": "Avg Stress",
+    "avgMood": "อารมณ์เฉลี่ย",
+    "avgStress": "ความเครียดเฉลี่ย",
     "checkIns": "Check-ins",
-    "distressSpikes": "Distress Spikes",
-    "avgSleep": "Avg Sleep",
-    "avgEnergy": "Avg Energy",
-    "noData": "No data",
-    "last7Days": "Last 7 days",
-    "thisWeek": "This week",
-    "spikesSub": "Mood ≤2 or Stress ≥8",
-    "topFeelings": "Top feelings:"
+    "distressSpikes": "ช่วงความทุกข์ใจพุ่งสูง",
+    "avgSleep": "การนอนหลับเฉลี่ย",
+    "avgEnergy": "พลังงานเฉลี่ย",
+    "noData": "ไม่มีข้อมูล",
+    "last7Days": "7 วันที่ผ่านมา",
+    "thisWeek": "สัปดาห์นี้",
+    "spikesSub": "อารมณ์ ≤2 หรือความเครียด ≥8",
+    "topFeelings": "ความรู้สึกยอดนิยม:"
   },
   "subscriptionStatusBanner": {
-    "tierFree": "Free (Early Access)",
+    "tierFree": "ฟรี (เข้าถึงก่อนใคร)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
     "tierEnterprise": "Enterprise",
-    "paymentFailed": "Payment failed. {{tier}} paused",
-    "accessLimited": "Access limited to 3 of your {{count}} clients. All client data is safe.",
-    "updateBilling": "Update billing",
+    "paymentFailed": "การชำระเงินไม่สำเร็จ แพ็กเกจ {{tier}} ถูกระงับชั่วคราว",
+    "accessLimited": "จำกัดการเข้าถึงเหลือ 3 จาก {{count}} ผู้รับบริการของคุณ ข้อมูลผู้รับบริการทั้งหมดปลอดภัย",
+    "updateBilling": "อัปเดตการเรียกเก็บเงิน",
     "upgrade": "Upgrade"
   },
   "suggestResourceDialog": {
@@ -1153,7 +1153,7 @@
   },
   "therapistAdminView": {
     "title": "Admin",
-    "description": "Manage your subscription and moderation settings."
+    "description": "จัดการการสมัครสมาชิกและการตั้งค่าการกลั่นกรองของคุณ"
   },
   "therapistAnalyticsView": {
     "title": "Analytics",
@@ -1171,22 +1171,22 @@
   },
   "therapistCard": {
     "defaultName": "Therapist",
-    "verified": "Verified therapist",
-    "review_one": "({{count}} review)",
-    "review_other": "({{count}} reviews)",
-    "newToPlatform": "New to platform",
-    "freeFirstConsultation": "Free first consultation",
+    "verified": "นักบำบัดที่ยืนยันตัวตนแล้ว",
+    "review_one": "({{count}} รีวิว)",
+    "review_other": "({{count}} รีวิว)",
+    "newToPlatform": "ใหม่บนแพลตฟอร์ม",
+    "freeFirstConsultation": "ปรึกษาครั้งแรกฟรี",
     "perSession": "{{amount}}/session",
-    "contactForPricing": "Contact for pricing",
+    "contactForPricing": "ติดต่อสอบถามราคา",
     "available": "Available",
-    "notTakingNewClients": "Not taking new clients",
-    "tapToViewProfile": "Tap to view full profile"
+    "notTakingNewClients": "ไม่รับผู้รับบริการใหม่",
+    "tapToViewProfile": "แตะเพื่อดูโปรไฟล์แบบเต็ม"
   },
   "therapistReviews": {
     "reviews": "Reviews",
-    "noReviews": "No reviews yet.",
-    "review_one": "({{count}} review)",
-    "review_other": "({{count}} reviews)",
+    "noReviews": "ยังไม่มีรีวิว",
+    "review_one": "({{count}} รีวิว)",
+    "review_other": "({{count}} รีวิว)",
     "anonymous": "Anonymous"
   },
   "therapistDiscoveryPanel": {
