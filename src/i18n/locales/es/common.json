@@ -627,7 +627,8 @@
       "revoked": "Esa invitación fue retirada. Pide a tu terapeuta que envíe una nueva.",
       "inviter_not_verified_therapist": "Ese terapeuta todavía está en revisión. Podrás conectarte una vez que su cuenta sea aprobada.",
       "unauthenticated": "Por favor inicia sesión de nuevo y luego añade el código.",
-      "empty": "Añade primero el código o el enlace."
+      "empty": "Añade primero el código o el enlace.",
+      "already_used": "Ese código ya ha sido usado por otra persona. Pídele a tu terapeuta que comparta uno nuevo."
     },
     "fallbackError": "Ese código no coincidió. Revísalo, o pide a tu terapeuta que lo reenvíe. También puedes añadirlo más tarde en Configuración."
   },

@@ -421,13 +421,16 @@ export function TherapistApplicationsTab() {
 
       if (updateError) throw updateError;
 
-      // Add therapist role
-      const { error: roleError } = await supabase
-        .from('user_roles')
-        .upsert({
-          user_id: application.user_id,
-          role: 'therapist',
-        });
+      // Add therapist role. Uses the admin_set_user_role RPC (delete then
+      // insert) rather than an upsert, since the default conflict target
+      // is the row's own id (always unique) and would never match the
+      // existing 'user' role row from signup - every approval would add a
+      // second user_roles row instead of replacing it, which then makes
+      // fetchProfile's own role lookup ambiguous and unreliable.
+      const { error: roleError } = await supabase.rpc('admin_set_user_role', {
+        p_user_id: application.user_id,
+        p_role: 'therapist',
+      });
 
       if (roleError) throw roleError;
 

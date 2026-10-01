@@ -627,7 +627,8 @@
       "revoked": "Lời mời đó đã bị thu hồi. Hãy nhờ nhà trị liệu gửi lời mời mới.",
       "inviter_not_verified_therapist": "Nhà trị liệu đó vẫn đang được xem xét. Bạn có thể kết nối ngay khi tài khoản của họ được duyệt.",
       "unauthenticated": "Vui lòng đăng nhập lại, sau đó thêm mã.",
-      "empty": "Hãy nhập mã hoặc liên kết trước."
+      "empty": "Hãy nhập mã hoặc liên kết trước.",
+      "already_used": "Mã này đã được người khác sử dụng. Hãy nhờ nhà trị liệu của bạn chia sẻ một mã mới."
     },
     "fallbackError": "Mã đó không khớp. Hãy kiểm tra lại, hoặc nhờ nhà trị liệu gửi lại. Bạn cũng có thể thêm sau trong Cài đặt."
   },

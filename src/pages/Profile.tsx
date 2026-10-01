@@ -610,7 +610,7 @@ export default function Profile() {
           {/* Replay the guided walkthrough. folded like the rest */}
           {isSettingsPage && (
             <CollapsibleSection title={t('tourReplayCard.title')} icon={<Compass className="h-5 w-5 text-primary" />}>
-              <TourReplayCard audience="client" />
+              <TourReplayCard audience={userRole === 'therapist' || userRole === 'admin' ? 'therapist' : 'client'} />
             </CollapsibleSection>
           )}
 

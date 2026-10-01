@@ -625,7 +625,8 @@
       "revoked": "Bu davet geri çekildi. Terapistinizden yeni bir tane göndermesini isteyin.",
       "inviter_not_verified_therapist": "Bu terapist hâlâ inceleniyor. Hesabı onaylandığında bağlanabilirsiniz.",
       "unauthenticated": "Lütfen tekrar giriş yapın, sonra kodu ekleyin.",
-      "empty": "Önce kodu veya bağlantıyı ekleyin."
+      "empty": "Önce kodu veya bağlantıyı ekleyin.",
+      "already_used": "Bu kod başka biri tarafından zaten kullanıldı. Terapistinizden yeni bir kod paylaşmasını isteyin."
     },
     "fallbackError": "Bu kod eşleşmedi. Kontrol edin veya terapistinizden yeniden göndermesini isteyin. Bunu daha sonra Ayarlar'dan da ekleyebilirsiniz.",
     "defaultTherapistName": "terapistiniz",
