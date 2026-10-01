@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  BODY_ZONES, CONTEXT_OPTIONS_GOOD, CONTEXT_OPTIONS_HARD, CREAM_DEEP, DURATION_OPTIONS,
+  BODY_ZONES, CONTEXT_OPTIONS_GOOD, CONTEXT_OPTIONS_HARD, CARD_BORDER, DURATION_OPTIONS,
   FOREST_DEEP, FUNCTIONING_AREAS, HELP_OPTIONS, INK, INK_SOFT, MANAGEABILITY_OPTIONS, MOOD_WORDS,
   SAGE, SAGE_PALE, WHITE, type AdaptiveFollowUp,
 } from '../constants';
@@ -86,7 +86,7 @@ export function Step2({
               className="px-4 py-2 rounded-full text-[14px] transition-colors"
               style={{
                 background: isOn ? SAGE_PALE : WHITE,
-                border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CREAM_DEEP}`,
+                border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CARD_BORDER}`,
                 color: isOn ? FOREST_DEEP : INK_SOFT,
                 fontFamily: "'Outfit', sans-serif",
               }}
@@ -283,7 +283,7 @@ export function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
               type="button"
               onClick={() => onAnswer(String(v))}
               className="rounded-xl py-3 text-[14px] transition-colors"
-              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+              style={{ border: `1px solid ${CARD_BORDER}`, color: INK }}
             >
               {v}
             </button>
@@ -297,7 +297,7 @@ export function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
               type="button"
               onClick={() => onAnswer(opt.label)}
               className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
-              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+              style={{ border: `1px solid ${CARD_BORDER}`, color: INK }}
             >
               {opt.label}
             </button>

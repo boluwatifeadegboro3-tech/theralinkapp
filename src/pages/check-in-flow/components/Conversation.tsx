@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CREAM_DEEP, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE_PALE, WHITE } from '../constants';
+import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE_PALE, WHITE } from '../constants';
 import { ContinueButton, TextWithVoice } from './shared';
 
 export interface Turn {
@@ -46,7 +46,7 @@ export function Conversation({
               </p>
               <div
                 className="rounded-2xl px-4 py-3 text-[14px]"
-                style={{ background: WHITE, color: INK, border: `1px solid ${CREAM_DEEP}`, fontFamily: "'Outfit', sans-serif" }}
+                style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}`, fontFamily: "'Outfit', sans-serif" }}
               >
                 {turn.answer}
               </div>

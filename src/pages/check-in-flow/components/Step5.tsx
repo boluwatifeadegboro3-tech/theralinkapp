@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { NextStep, NextStepsPlan } from '@/lib/checkin/nextSteps';
 import { whenLabel } from '@/lib/checkin/nextSteps';
-import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, WHITE } from '../constants';
+import { CARD_BORDER, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, WHITE } from '../constants';
 import { optionLabel } from '../logic';
 
 // --- Step 5 --------------------------------------------------------------
@@ -155,7 +155,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                   style={{
                     background: active ? FOREST : 'transparent',
                     color: active ? WHITE : INK,
-                    border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                    border: `1px solid ${active ? FOREST : CARD_BORDER}`,
                   }}
                 >
                   {optionLabel(t, opt)}
@@ -165,7 +165,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           </div>
 
           {feedback && (
-            <div className="mt-5 pt-4" style={{ borderTop: `1px solid ${CREAM_DEEP}` }}>
+            <div className="mt-5 pt-4" style={{ borderTop: `1px solid ${CARD_BORDER}` }}>
               {sameWorse && (
                 <p className="text-[13px] mb-3 leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
                   {t(
@@ -198,7 +198,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                     onClick={onGetOtherRecommendation}
                     disabled={loadingAlternatives || personalizing}
                     className="w-full rounded-xl px-4 py-3 text-[13.5px] disabled:opacity-50"
-                    style={{ border: `1px solid ${CREAM_DEEP}`, color: INK, fontFamily: "'Outfit', sans-serif" }}
+                    style={{ border: `1px solid ${CARD_BORDER}`, color: INK, fontFamily: "'Outfit', sans-serif" }}
                   >
                     {loadingAlternatives
                       ? t('checkInFlow.result.findingDifferent')
@@ -209,7 +209,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                   type="button"
                   onClick={onDone}
                   className="w-full rounded-xl px-4 py-3 text-[13.5px]"
-                  style={{ border: `1px solid ${CREAM_DEEP}`, color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+                  style={{ border: `1px solid ${CARD_BORDER}`, color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
                 >
                   {t('checkInFlow.result.comeBackTomorrow', 'Come back tomorrow')}
                 </button>

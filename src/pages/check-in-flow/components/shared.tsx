@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
-import { CREAM_DEEP, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
+import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
 import { transcribeAudio } from '../logic';
 
 // --- Header --------------------------------------------------------------
@@ -29,7 +29,7 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
             <span
               key={i}
               className="w-2 h-2 rounded-full transition-colors"
-              style={{ background: i === stepIdx ? SAGE : CREAM_DEEP }}
+              style={{ background: i === stepIdx ? SAGE : CARD_BORDER }}
             />
           ))}
         </div>
@@ -259,7 +259,7 @@ export function PickRow({ label, options, value, onChange }: {
               style={{
                 background: active ? FOREST : 'transparent',
                 color: active ? WHITE : INK_SOFT,
-                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                border: `1px solid ${active ? FOREST : CARD_BORDER}`,
                 fontWeight: active ? 600 : 400,
                 wordBreak: 'keep-all',
                 overflowWrap: 'break-word',
@@ -295,7 +295,7 @@ export function OptionList({ options, value, onPick, labelFor }: {
             style={{
               background: active ? FOREST : 'transparent',
               color: active ? WHITE : INK,
-              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              border: `1px solid ${active ? FOREST : CARD_BORDER}`,
             }}
           >
             {labelFor ? labelFor(opt) : opt}
@@ -330,7 +330,7 @@ export function MultiOptionList({ options, selected, onToggle, custom, setCustom
             style={{
               background: active ? FOREST : 'transparent',
               color: active ? WHITE : INK,
-              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              border: `1px solid ${active ? FOREST : CARD_BORDER}`,
             }}
           >
             {active ? '✓ ' : ''}{labelFor ? labelFor(opt) : opt}
@@ -342,7 +342,7 @@ export function MultiOptionList({ options, selected, onToggle, custom, setCustom
         onChange={(e) => setCustom(e.target.value)}
         placeholder={placeholder}
         className="rounded-xl px-4 py-3.5 text-[14px]"
-        style={{ background: WHITE, color: INK, border: `1px solid ${CREAM_DEEP}` }}
+        style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}` }}
       />
     </div>
   );

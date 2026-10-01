@@ -1,6 +1,12 @@
 // --- Design tokens (cream/forest/sage) -----------------------------------
 export const CREAM = 'hsl(var(--cream))';
 export const CREAM_DEEP = 'hsl(var(--cream-deep))';
+// Border color for inactive options on a card surface. --cream-deep and
+// --card happen to be the same value in dark mode, making CREAM_DEEP-bordered
+// elements invisible against a WHITE (--card) background; --card-border is
+// deliberately kept distinct from --card in both themes, so use it instead
+// for anything that needs to stay visible as a border/fill on a card.
+export const CARD_BORDER = 'hsl(var(--card-border))';
 export const FOREST = 'hsl(152 45% 38%)';
 export const FOREST_DEEP = 'hsl(var(--forest))';
 export const SAGE = 'hsl(var(--sage-soft))';
