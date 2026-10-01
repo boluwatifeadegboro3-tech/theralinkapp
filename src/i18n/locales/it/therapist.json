@@ -2038,11 +2038,11 @@
         "Other"
       ],
       "referralSources": [
-        "Search",
+        "Ricerca",
         "Social media",
-        "Colleague",
-        "Conference",
-        "Other"
+        "Collega",
+        "Conferenza",
+        "Altro"
       ],
       "sessionFormats": [
         {
@@ -2398,8 +2398,8 @@
       "govIdRequiredTitle": "Documento d'identità richiesto",
       "govIdRequiredDesc": "Carica un documento d'identità rilasciato da un ente governativo per la verifica.",
       "tooLargeTitle": "Troppo grande",
-      "max5mb": "Max 5 MB",
-      "max10mb": "Max 10 MB",
+      "max5mb": "Massimo 5 MB",
+      "max10mb": "Massimo 10 MB",
       "uploadFailedTitle": "Caricamento non riuscito",
       "fileTooLargeTitle": "File troppo grande",
       "fileTooLargeDesc": "{{name}} supera i 5 MB",
