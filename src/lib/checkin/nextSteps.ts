@@ -33,6 +33,8 @@ export interface CheckInSignals {
   /** Candidate ids (see NextStep.id) the user has previously marked helpful/unhelpful via action_completions.found_helpful, keyed by the stable rule-engine id (source_id), never by the AI-personalized title. */
   recentHelpful?: string[];
   recentUnhelpful?: string[];
+  /** Whether the check-in's overall signal reads as distressed (see distressSignal()). Defaults to true (show the generic fallback pool) when not provided, so an "okay" check-in that matched none of the specific rules below gets no coping/action step at all instead of a generic one — being okay isn't a problem to fix. */
+  distressed?: boolean;
 }
 
 export type StepWhen = 'Right now' | 'Today' | 'Tonight' | 'When you are ready';
@@ -79,7 +81,7 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
     moodInt, stressInt, bodyZones, themes, tone,
     openingText, oneSentence, lifeContext,
     wouldHelp, functioningAnswers, duration, manageability,
-    contextTags, recentHelpful, recentUnhelpful,
+    contextTags, recentHelpful, recentUnhelpful, distressed,
   } = signals;
 
   const c = (key: string) => t(`dashboard:checkInFlow.nextSteps.candidates.${key}`);
@@ -253,8 +255,11 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
     });
   }
 
-  // Fallback orientation pool when no specific signals.
-  if (candidates.length === 0) {
+  // Fallback orientation pool when no specific signals fired. Only offered
+  // when the overall check-in reads as distressed — an "okay" check-in that
+  // happens to match none of the rules above is genuinely okay, not a
+  // problem needing a coping step, and should fall through to an empty plan.
+  if (candidates.length === 0 && distressed !== false) {
     candidates.push(
       {
         id: 'ground_fallback',

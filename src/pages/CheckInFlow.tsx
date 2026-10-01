@@ -84,11 +84,11 @@ export default function CheckInFlow() {
   const [aiMoodInt, setAiMoodInt] = useState<number | null>(null);
   const [aiStressInt, setAiStressInt] = useState<number | null>(null);
   const [aiConcerns, setAiConcerns] = useState<Concern[]>([]);
-  // Which of their saved focus areas this check-in is about: Thera infers it,
-  // the person can correct it before it is saved.
+  // Which of their saved focus areas this check-in is about: Thera infers it
+  // from the conversation and it's saved as-is, with no separate step asking
+  // the person to categorize their own check-in.
   const [carryingTag, setCarryingTag] = useState<string | null>(null);
   const [carryingSource, setCarryingSource] = useState<'inferred' | 'user'>('inferred');
-  const [editingCarrying, setEditingCarrying] = useState(false);
   const [focusGateDismissed, setFocusGateDismissed] = useState(searchParams.get('focus') === 'updated');
   const startedRef = useRef(false);
 
@@ -383,6 +383,11 @@ export default function CheckInFlow() {
       recurringMoodWords,
       recentHelpful,
       recentUnhelpful,
+      // Computed fresh from currentAnalysis rather than reading the memoized
+      // `distressed` above, which is derived from the `analysis` state and
+      // would still reflect the previous render here (setAnalysis above
+      // hasn't committed yet).
+      distressed: distressSignal(allMoods, currentAnalysis),
     }, t);
 
     const payload: any = {
@@ -803,57 +808,6 @@ export default function CheckInFlow() {
                   >
                     {aiSummary || t('checkInFlow.closing.defaultSummary')}
                   </p>
-                  {lifeContext.length > 0 && (
-                    <div className="text-[13px]" style={{ color: INK_SOFT }}>
-                      {!editingCarrying ? (
-                        <p>
-                          {carryingTag
-                            ? <>{t('checkInFlow.closing.feltMostlyAbout')} <span style={{ color: FOREST_DEEP, fontWeight: 500 }}>{carryingTag.replace(/[_-]+/g, ' ')}</span>. </>
-                            : <>{t('checkInFlow.closing.notSureWhichArea')} </>}
-                          <button
-                            type="button"
-                            className="underline underline-offset-2"
-                            onClick={() => setEditingCarrying(true)}
-                          >
-                            {carryingTag ? t('checkInFlow.closing.change') : t('checkInFlow.closing.chooseOne')}
-                          </button>
-                        </p>
-                      ) : (
-                        <div className="flex flex-wrap justify-center gap-1.5">
-                          {lifeContext.slice(0, 12).map((area) => (
-                            <button
-                              key={area}
-                              type="button"
-                              onClick={() => {
-                                setCarryingTag(area);
-                                setCarryingSource('user');
-                                setEditingCarrying(false);
-                              }}
-                              className="rounded-full border px-3 py-1.5 text-[12px]"
-                              style={{
-                                borderColor: area === carryingTag ? FOREST : 'hsl(var(--border))',
-                                color: area === carryingTag ? FOREST : INK_SOFT,
-                              }}
-                            >
-                              {area.replace(/[_-]+/g, ' ')}
-                            </button>
-                          ))}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCarryingTag(null);
-                              setCarryingSource('user');
-                              setEditingCarrying(false);
-                            }}
-                            className="rounded-full border px-3 py-1.5 text-[12px]"
-                            style={{ borderColor: 'hsl(var(--border))', color: INK_SOFT }}
-                          >
-                            {t('checkInFlow.closing.noneOfThese')}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>
                     {t('checkInFlow.closing.twoQuickOnesLeft')}
                   </p>
@@ -961,6 +915,15 @@ export default function CheckInFlow() {
                       markCheckInStepDone(savedRowId, step.id);
                       setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
                       persistCompletion();
+                    }
+                    // Picking a step with a route navigates away immediately, so
+                    // the component may unmount before the auto-clear effect
+                    // above ever observes the updated completedStepIds. Check
+                    // completion (including this step) synchronously here too.
+                    const planSteps = nextPlan?.steps ?? [];
+                    const doneAfterThis = new Set([...completedStepIds, ...doneRealLifeIds, step.id]);
+                    if (planSteps.length > 0 && planSteps.every((s) => doneAfterThis.has(s.id))) {
+                      clearActiveCheckInPlan();
                     }
                     navigate(step.route);
                   }}
