@@ -14,7 +14,7 @@
       "modules": "Modules",
       "circles": "Cercles"
     },
-    "description": "Manage your account and preferences.",
+    "description": "Gérez votre compte et vos préférences.",
     "nicknameLabel": "Surnom (facultatif)",
     "unknownDate": "Inconnu"
   },
@@ -77,21 +77,21 @@
     "deleteWarning": "Cette action ne peut pas être annulée. Toutes vos données seront définitivement supprimées."
   },
   "subscription": {
-    "title": "Subscription",
-    "description": "Manage your Theralink subscription"
+    "title": "Abonnement",
+    "description": "Gérez votre abonnement Theralink"
   },
   "moreFeatures": {
-    "title": "More Features",
-    "description": "Explore additional support options",
-    "findTherapist": "Find a Therapist",
-    "enterprisePortal": "Enterprise Portal"
+    "title": "Plus de Fonctionnalités",
+    "description": "Explorez des options de soutien supplémentaires",
+    "findTherapist": "Trouver un Thérapeute",
+    "enterprisePortal": "Portail Entreprise"
   },
   "consoleAccess": {
-    "title": "Console Access",
-    "description": "You have professional access on this platform.",
-    "therapistPortal": "Therapist Portal",
-    "moderatorConsole": "Moderator Console",
-    "adminConsole": "Admin Console"
+    "title": "Accès Console",
+    "description": "Vous disposez d'un accès professionnel sur cette plateforme.",
+    "therapistPortal": "Portail Thérapeute",
+    "moderatorConsole": "Console de Modération",
+    "adminConsole": "Console Administrateur"
   },
   "tone": {
     "title": "Comment Thera vous parle",
