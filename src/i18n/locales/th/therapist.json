@@ -798,18 +798,18 @@
     "clientFallback": "Client"
   },
   "boundariesCard": {
-    "heading": "Boundaries & between-session model",
-    "description": "Clients see this on your profile and when they connect with you. Update it any time.",
-    "modelQuestion": "How would you like to use Theralink with your clients?",
-    "cadenceQuestion": "I review Theralink",
-    "noteLabel": "Public note (optional)",
-    "notePlaceholder": "Anything else clients should know about how you work between sessions?",
-    "saveBoundaries": "Save boundaries",
+    "heading": "ขอบเขตและรูปแบบการสื่อสารระหว่างเซสชัน",
+    "description": "ผู้รับบริการจะเห็นสิ่งนี้บนโปรไฟล์ของคุณและเมื่อพวกเขาเชื่อมต่อกับคุณ สามารถอัปเดตได้ทุกเมื่อ",
+    "modelQuestion": "คุณต้องการใช้ Theralink กับผู้รับบริการของคุณอย่างไร?",
+    "cadenceQuestion": "ฉันทบทวน Theralink",
+    "noteLabel": "หมายเหตุสาธารณะ (ไม่บังคับ)",
+    "notePlaceholder": "มีอะไรอีกไหมที่ผู้รับบริการควรรู้เกี่ยวกับวิธีที่คุณทำงานระหว่างเซสชัน?",
+    "saveBoundaries": "บันทึกขอบเขต",
     "saving": "Saving…",
-    "validationError": "Please choose both a between-session model and a review cadence.",
-    "saveError": "Could not save boundaries",
-    "saveSuccessTitle": "Boundaries updated",
-    "saveSuccessDesc": "Your clients will see the updated expectations.",
+    "validationError": "กรุณาเลือกทั้งรูปแบบการสื่อสารระหว่างเซสชันและความถี่ในการทบทวน",
+    "saveError": "ไม่สามารถบันทึกขอบเขตได้",
+    "saveSuccessTitle": "อัปเดตขอบเขตแล้ว",
+    "saveSuccessDesc": "ผู้รับบริการของคุณจะเห็นความคาดหวังที่อัปเดตแล้ว",
     "betweenSession": {
       "reflectionOnly": {
         "label": "เครื่องมือทบทวนใช้ก่อนเซสชันเท่านั้น",
@@ -855,31 +855,31 @@
     "disengaged": "Disengaged"
   },
   "clientNudgeCard": {
-    "title": "Send a nudge",
-    "triggerSuggested": "Suggested because their last check in showed {{trigger}}. Nothing sends until you press send.",
-    "defaultHint": "A short between-session note. It shows as a calm card on their home screen, not an alert.",
-    "placeholder": "I saw this, we'll talk about it in our next session.",
+    "title": "ส่งข้อความกระตุ้น",
+    "triggerSuggested": "แนะนำเพราะการเช็กอินล่าสุดของพวกเขาแสดง {{trigger}} จะยังไม่มีการส่งจนกว่าคุณจะกดส่ง",
+    "defaultHint": "ข้อความสั้น ๆ ระหว่างเซสชัน จะแสดงเป็นการ์ดที่ดูสงบบนหน้าแรกของพวกเขา ไม่ใช่การแจ้งเตือน",
+    "placeholder": "ฉันเห็นแล้ว เราจะพูดคุยเรื่องนี้กันในเซสชันถัดไปนะ",
     "sending": "Sending…",
-    "sendNudge": "Send nudge",
-    "suggestedMessage": "I saw your last check in ({{trigger}}). Nothing you need to do right now — we'll look at it together in our next session.",
-    "stressTrigger": "stress at {{value}}/10",
-    "moodTrigger": "mood at {{value}}/10",
-    "sendError": "Could not send",
-    "sentTitle": "Nudge sent",
-    "sentDesc": "It appears calmly on their home screen."
+    "sendNudge": "ส่งข้อความกระตุ้น",
+    "suggestedMessage": "ฉันเห็นการเช็กอินล่าสุดของคุณแล้ว ({{trigger}}) ตอนนี้ยังไม่ต้องทำอะไร — เราจะดูเรื่องนี้ด้วยกันในเซสชันถัดไปนะ",
+    "stressTrigger": "ความเครียดระดับ {{value}}/10",
+    "moodTrigger": "อารมณ์ระดับ {{value}}/10",
+    "sendError": "ไม่สามารถส่งได้",
+    "sentTitle": "ส่งข้อความกระตุ้นแล้ว",
+    "sentDesc": "ข้อความจะปรากฏอย่างสงบบนหน้าแรกของพวกเขา"
   },
   "clientOverviewInsights": {
-    "title": "Client Overview",
-    "noData": "No check-in data in the last {{range}} days.",
-    "moodAvg": "Mood avg",
-    "stressAvg": "Stress avg",
-    "vsPrior": "{{delta}} vs prior period",
-    "noPriorData": "No prior data",
-    "topThemes": "Top themes",
-    "riskSignals": "Risk signals",
-    "mentions": "{{count}} mentions",
-    "protectiveFactors": "Protective factors",
-    "basedOn": "Based on {{count}} shared check-in{{plural}} in the last {{range}} days."
+    "title": "ภาพรวมผู้รับบริการ",
+    "noData": "ไม่มีข้อมูลการเช็กอินใน {{range}} วันที่ผ่านมา",
+    "moodAvg": "อารมณ์เฉลี่ย",
+    "stressAvg": "ความเครียดเฉลี่ย",
+    "vsPrior": "{{delta}} เทียบกับช่วงก่อนหน้า",
+    "noPriorData": "ไม่มีข้อมูลช่วงก่อนหน้า",
+    "topThemes": "ประเด็นที่พบบ่อยที่สุด",
+    "riskSignals": "สัญญาณความเสี่ยง",
+    "mentions": "ถูกกล่าวถึง {{count}} ครั้ง",
+    "protectiveFactors": "ปัจจัยปกป้อง",
+    "basedOn": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง{{plural}} ใน {{range}} วันที่ผ่านมา"
   },
   "clientPatternDetection": {
     "title": "Detected Patterns",
@@ -1157,17 +1157,17 @@
   },
   "therapistAnalyticsView": {
     "title": "Analytics",
-    "description": "Aggregate signals across your caseload. Individual client detail lives in the Clients view.",
-    "activeClients": "Active clients",
-    "moodTrendingUp": "Mood trending up",
-    "moodTrendingDown": "Mood trending down",
-    "riskFlags": "Risk flags",
-    "homeworkCompletion": "Homework completion",
-    "sessionsThisWeek": "Sessions this week",
-    "highlyEngaged": "Highly engaged",
-    "avgLatestMood": "Avg latest mood",
-    "scaleHint": "1–10 scale",
-    "footerNote": "Aggregate view only. To dig into any single client, open their profile from the Clients view."
+    "description": "สัญญาณโดยรวมจากผู้รับบริการทั้งหมดของคุณ รายละเอียดเฉพาะรายอยู่ในหน้าผู้รับบริการ",
+    "activeClients": "ผู้รับบริการที่ดูแลอยู่",
+    "moodTrendingUp": "อารมณ์มีแนวโน้มดีขึ้น",
+    "moodTrendingDown": "อารมณ์มีแนวโน้มลดลง",
+    "riskFlags": "สัญญาณความเสี่ยง",
+    "homeworkCompletion": "การทำการบ้านสำเร็จ",
+    "sessionsThisWeek": "เซสชันในสัปดาห์นี้",
+    "highlyEngaged": "มีส่วนร่วมสูง",
+    "avgLatestMood": "อารมณ์เฉลี่ยล่าสุด",
+    "scaleHint": "มาตราส่วน 1–10",
+    "footerNote": "มุมมองภาพรวมเท่านั้น หากต้องการดูรายละเอียดของผู้รับบริการรายใดรายหนึ่ง ให้เปิดโปรไฟล์ของพวกเขาจากหน้าผู้รับบริการ"
   },
   "therapistCard": {
     "defaultName": "Therapist",
@@ -1708,21 +1708,21 @@
     }
   },
   "therapistDeleteAccountCard": {
-    "notAuthenticated": "Not authenticated",
-    "accountDeletedTitle": "Account deleted",
-    "accountDeletedDesc": "Your therapist account has been permanently deleted.",
+    "notAuthenticated": "ยังไม่ได้ยืนยันตัวตน",
+    "accountDeletedTitle": "ลบบัญชีแล้ว",
+    "accountDeletedDesc": "บัญชีนักบำบัดของคุณถูกลบอย่างถาวรแล้ว",
     "errorTitle": "Error",
-    "somethingWentWrong": "Something went wrong.",
-    "deleteAccount": "Delete account",
-    "description": "Permanently delete your therapist account, application, credentials, and client records. Active clients will be notified. Safety-related logs may be retained for compliance. This cannot be undone.",
-    "deleteMyAccount": "Delete my account",
-    "permanentTitle": "This is permanent",
-    "confirmDesc": "Type <strong>DELETE</strong> below to confirm. Your account and all associated therapist data will be removed immediately.",
+    "somethingWentWrong": "เกิดข้อผิดพลาดบางอย่าง",
+    "deleteAccount": "ลบบัญชี",
+    "description": "ลบบัญชีนักบำบัด ใบสมัคร คุณวุฒิ และข้อมูลผู้รับบริการของคุณอย่างถาวร ผู้รับบริการที่กำลังดูแลอยู่จะได้รับการแจ้งเตือน บันทึกที่เกี่ยวข้องกับความปลอดภัยอาจถูกเก็บไว้เพื่อการปฏิบัติตามข้อกำหนด การกระทำนี้ไม่สามารถย้อนกลับได้",
+    "deleteMyAccount": "ลบบัญชีของฉัน",
+    "permanentTitle": "การกระทำนี้ถาวร",
+    "confirmDesc": "พิมพ์ <strong>DELETE</strong> ด้านล่างเพื่อยืนยัน บัญชีและข้อมูลนักบำบัดทั้งหมดที่เกี่ยวข้องของคุณจะถูกลบทันที",
     "confirmationLabel": "Confirmation",
-    "typeDeletePlaceholder": "Type DELETE",
+    "typeDeletePlaceholder": "พิมพ์ DELETE",
     "cancel": "Cancel",
     "deleting": "Deleting…",
-    "deletePermanently": "Delete permanently"
+    "deletePermanently": "ลบอย่างถาวร"
   },
   "therapistHelpSupportCard": {
     "title": "Help & support",
@@ -1749,32 +1749,32 @@
     "loadingConnectionStatus": "Loading connection status…"
   },
   "therapistNotificationPreferencesCard": {
-    "title": "Notification preferences",
-    "subtitle": "Choose what you'd like to be pinged about. Crisis-language alerts always break through.",
-    "saveFailedTitle": "Could not save",
+    "title": "การตั้งค่าการแจ้งเตือน",
+    "subtitle": "เลือกสิ่งที่คุณต้องการให้แจ้งเตือน การแจ้งเตือนภาษาที่บ่งชี้ภาวะวิกฤตจะแสดงผ่านเสมอ",
+    "saveFailedTitle": "ไม่สามารถบันทึกได้",
     "email": "Email",
     "rows": {
       "clientActivity": {
-        "label": "Client activity",
-        "desc": "Invitation accepted/declined, new connections."
+        "label": "กิจกรรมของผู้รับบริการ",
+        "desc": "คำเชิญที่ยอมรับ/ปฏิเสธ การเชื่อมต่อใหม่"
       },
       "messages": {
         "label": "Messages",
-        "desc": "Between-session messages from active clients."
+        "desc": "ข้อความระหว่างเซสชันจากผู้รับบริการที่กำลังดูแลอยู่"
       },
       "systemUpdates": {
-        "label": "System updates",
-        "desc": "Product changes, policy updates, maintenance notices."
+        "label": "การอัปเดตระบบ",
+        "desc": "การเปลี่ยนแปลงผลิตภัณฑ์ การอัปเดตนโยบาย ประกาศการบำรุงรักษาระบบ"
       }
     },
     "emailRows": {
       "clientRequests": {
-        "label": "New client requests",
-        "desc": "Email me when someone asks to connect. Recommended."
+        "label": "คำขอจากผู้รับบริการใหม่",
+        "desc": "ส่งอีเมลแจ้งฉันเมื่อมีผู้ขอเชื่อมต่อ แนะนำให้เปิดใช้งาน"
       },
       "clientMessages": {
-        "label": "New client messages",
-        "desc": "Email me when an active client sends a message."
+        "label": "ข้อความใหม่จากผู้รับบริการ",
+        "desc": "ส่งอีเมลแจ้งฉันเมื่อผู้รับบริการที่กำลังดูแลอยู่ส่งข้อความ"
       }
     }
   },
