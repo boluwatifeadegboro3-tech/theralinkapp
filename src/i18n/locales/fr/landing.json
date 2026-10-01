@@ -5,7 +5,7 @@
     "subheadline": "Des outils basés sur des preuves pour surmonter l'anxiété, la dépression et l'épuisement.",
     "cta": "Commencer Gratuitement",
     "loginCta": "J'ai un Compte",
-    "trustLine": "Built with therapist feedback.",
+    "trustLine": "Conçu avec les retours de thérapeutes.",
     "osTagline": "Le système d'exploitation de la santé mentale moderne",
     "toggleTherapist": "Je suis thérapeute",
     "toggleClient": "Je suis client"
@@ -21,13 +21,13 @@
       "relationships": "Difficultés à se connecter avec les autres",
       "selfWorth": "Ne jamais se sentir assez bien",
       "overthinking": "Esprit qui s'emballe avec des 'et si'",
-      "regulation": "Clients struggle with emotional regulation",
-      "insights": "Important insights are forgotten between sessions",
-      "homework": "Homework isn't always followed through",
-      "context": "Sessions start without context",
-      "visibility": "Therapists lack visibility between appointments"
+      "regulation": "Les clients ont du mal à réguler leurs émotions",
+      "insights": "Des informations importantes sont oubliées entre les séances",
+      "homework": "Les devoirs ne sont pas toujours suivis",
+      "context": "Les séances commencent sans contexte",
+      "visibility": "Les thérapeutes manquent de visibilité entre les rendez-vous"
     },
-    "closing": "Theralink helps bridge this gap."
+    "closing": "Theralink aide à combler cet écart."
   },
   "triedMethods": {
     "title": "Vous Avez Déjà Essayé...",
@@ -72,16 +72,16 @@
         "description": "Connectez-vous avec d'autres qui comprennent"
       },
       "invite": {
-        "title": "Invite clients",
-        "description": "Therapists choose suitable clients who may benefit from between-session support."
+        "title": "Inviter des clients",
+        "description": "Les thérapeutes choisissent les clients susceptibles de bénéficier d'un soutien entre les séances."
       },
       "engage": {
-        "title": "Clients engage between sessions",
-        "description": "Clients use emotional regulation tools and guided reflections."
+        "title": "Les clients s'engagent entre les séances",
+        "description": "Les clients utilisent des outils de régulation émotionnelle et des réflexions guidées."
       },
       "prepare": {
-        "title": "Prepare more effectively",
-        "description": "Therapists review simple insights before sessions."
+        "title": "Se préparer plus efficacement",
+        "description": "Les thérapeutes consultent des informations simples avant les séances."
       }
     }
   },
@@ -106,7 +106,7 @@
       "Un soutien communautaire de pairs dans des parcours similaires",
       "Des outils pour les moments de crise quand vous en avez le plus besoin"
     ],
-    "subtitle": "Theralink helps therapists:"
+    "subtitle": "Theralink aide les thérapeutes à :"
   },
   "whoItsFor": {
     "title": "Pour Qui Est-Ce?",
@@ -140,45 +140,45 @@
     "title": "Prêt à Commencer?",
     "subtitle": "Faites le premier pas aujourd'hui.",
     "button": "Commencer Votre Parcours",
-    "secondary": "Explore therapist tools",
-    "trustLine": "For therapists supporting real change."
+    "secondary": "Découvrir les outils pour thérapeutes",
+    "trustLine": "Pour les thérapeutes qui soutiennent un vrai changement."
   },
   "solution": {
-    "title": "Designed to support real therapeutic work",
+    "title": "Conçu pour soutenir un vrai travail thérapeutique",
     "blocks": {
       "emotional": {
-        "title": "Emotional regulation support",
-        "description": "Clients access structured tools to help them manage difficult moments between sessions."
+        "title": "Soutien à la régulation émotionnelle",
+        "description": "Les clients accèdent à des outils structurés pour les aider à gérer les moments difficiles entre les séances."
       },
       "insights": {
-        "title": "Therapist insight tools",
-        "description": "Therapists can see engagement patterns and reflections to better understand progress."
+        "title": "Outils d'analyse pour thérapeutes",
+        "description": "Les thérapeutes peuvent observer les schémas d'engagement et les réflexions pour mieux comprendre les progrès."
       },
       "sessions": {
-        "title": "Better prepared sessions",
-        "description": "Clients arrive more aware and engaged, allowing deeper therapeutic work."
+        "title": "Des séances mieux préparées",
+        "description": "Les clients arrivent plus conscients et impliqués, ce qui permet un travail thérapeutique plus approfondi."
       }
     }
   },
   "trust": {
-    "title": "Designed with clinical responsibility in mind",
+    "title": "Conçu dans le respect de la responsabilité clinique",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "Les clients contrôlent ce qu'ils partagent",
+      "Aucun enregistrement des séances de thérapie",
+      "Ne remplace pas la thérapie",
+      "Une conception axée sur la confidentialité",
+      "Un développement conforme au RGPD"
     ]
   },
   "socialProof": {
-    "title": "Early therapist feedback",
+    "title": "Premiers retours de thérapeutes",
     "counter": "Rejoignez plus de {{count}} thérapeutes qui explorent Theralink",
     "quotesHeading": "Ce que disent nos premiers testeurs"
   },
   "founder": {
-    "title": "Why I built Theralink",
-    "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
-    "attribution": "Sam Tife, Founder"
+    "title": "Pourquoi j'ai créé Theralink",
+    "text": "J'ai créé Theralink après avoir constaté à quel point le travail thérapeutique se poursuit en dehors de la salle de thérapie. Mon objectif est simple : aider les thérapeutes à soutenir leurs clients entre les séances sans augmenter leur charge de travail.",
+    "attribution": "Sam Tife, Fondateur"
   },
   "nav": {
     "howItWorks": "Comment ça marche",

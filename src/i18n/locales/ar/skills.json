@@ -14,7 +14,7 @@
     "duration": "{{minutes}} دقيقة",
     "practiced": "تم التدرب {{count}} مرات",
     "lastPracticed": "آخر تدريب {{date}}",
-    "confidence": "Confidence: {{level}}/5"
+    "confidence": "الثقة: {{level}}/5"
   },
   "practice": {
     "start": "بدء التدريب",
@@ -25,17 +25,17 @@
     "instructions": "التعليمات",
     "listenAloud": "استمع بصوت عالٍ",
     "stopAudio": "إيقاف الصوت",
-    "beginPractice": "I'm Ready. Begin Practice",
-    "quickReference": "Step-by-Step Guide (follow along)",
-    "donePracticing": "I'm Done. Finish Practice",
-    "niceWork": "Great job completing your practice!",
-    "practicedFor": "You spent {{time}} on this skill. every moment counts toward building resilience.",
-    "confidenceQuestion": "On a scale of 1 to 5, how confident do you feel about using this skill on your own next time?",
-    "reflectionsQuestion": "Take a moment to reflect. what did you notice during this practice?",
-    "reflectionsPlaceholder": "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?",
-    "logPractice": "Save and Log This Practice",
-    "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush. go at your own pace.",
-    "timerHint": "The timer is just for tracking. take as long as you need. Pause anytime."
+    "beginPractice": "أنا مستعد. ابدأ التدريب",
+    "quickReference": "دليل خطوة بخطوة (اتبعه أثناء التدريب)",
+    "donePracticing": "انتهيت. أنهِ التدريب",
+    "niceWork": "عمل رائع! لقد أكملت تدريبك!",
+    "practicedFor": "لقد قضيت {{time}} في هذه المهارة. كل لحظة تُحتسب في بناء المرونة النفسية.",
+    "confidenceQuestion": "على مقياس من 1 إلى 5، ما مدى ثقتك في استخدام هذه المهارة بمفردك في المرة القادمة؟",
+    "reflectionsQuestion": "خذ لحظة للتأمل. ماذا لاحظت خلال هذا التدريب؟",
+    "reflectionsPlaceholder": "على سبيل المثال: كيف شعر جسدك؟ هل راودتك أي أفكار؟ هل كان هناك شيء مفاجئ أو صعب؟",
+    "logPractice": "احفظ وسجّل هذا التدريب",
+    "introHint": "اقرأ التعليمات أدناه، ثم اضغط على ابدأ عندما تكون مستعدًا. لا داعي للعجلة، سِر بوتيرتك الخاصة.",
+    "timerHint": "المؤقت مخصص للتتبع فقط. خذ الوقت الذي تحتاجه. يمكنك الإيقاف المؤقت في أي وقت."
   },
   "confidence": {
     "title": "ما مدى ثقتك؟",
@@ -48,8 +48,8 @@
     "title": "سلسلة التدريب",
     "days": "{{count}} أيام",
     "keepGoing": "استمر!",
-    "day": "day streak",
-    "startStreak": "Practice a skill today to start your streak!"
+    "day": "يوم متتالي",
+    "startStreak": "تدرّب على مهارة اليوم لتبدأ سلسلتك المتتالية!"
   },
   "categories": {
     "breathing": "التنفس",
@@ -61,18 +61,18 @@
     "all": "جميع الفئات",
     "behavioral": "Behavioral",
     "social": "Social",
-    "description": "Filter skills by category to find what works best for your current needs"
+    "description": "صنّف المهارات حسب الفئة لإيجاد ما يناسب احتياجاتك الحالية"
   },
   "daily": {
     "title": "مهارة اليوم المقترحة",
     "basedOn": "بناءً على تسجيلاتك الأخيرة",
     "tryThis": "جرب هذا"
   },
-  "description": "Your personal toolkit of {{count}} therapeutic skills. Each skill is a practical exercise you can use anytime to manage stress, regulate emotions, and build resilience. Tap any skill to learn more and start practicing.",
+  "description": "مجموعة أدواتك الشخصية المكوّنة من {{count}} مهارة علاجية. كل مهارة هي تمرين عملي يمكنك استخدامه في أي وقت لإدارة التوتر وتنظيم المشاعر وبناء المرونة النفسية. اضغط على أي مهارة لمعرفة المزيد وبدء التدريب.",
   "search": {
-    "placeholder": "Search by skill name, category, or what you need help with...",
-    "noResults": "We couldn't find any skills matching your search. Try a different keyword or browse by category above.",
-    "clearSearch": "Clear search"
+    "placeholder": "ابحث باسم المهارة أو الفئة أو ما تحتاج المساعدة فيه...",
+    "noResults": "لم نتمكن من العثور على أي مهارات تطابق بحثك. جرّب كلمة مفتاحية مختلفة أو تصفّح حسب الفئة أعلاه.",
+    "clearSearch": "مسح البحث"
   },
   "difficulty": {
     "beginner": "Beginner",

@@ -5,7 +5,7 @@
     "subheadline": "Herramientas basadas en evidencia para superar la ansiedad, depresión y agotamiento.",
     "cta": "Comienza Gratis",
     "loginCta": "Tengo una Cuenta",
-    "trustLine": "Built with therapist feedback.",
+    "trustLine": "Creado con la opinión de terapeutas.",
     "osTagline": "El sistema operativo para la salud mental moderna",
     "toggleTherapist": "Soy terapeuta",
     "toggleClient": "Soy cliente"
@@ -21,13 +21,13 @@
       "relationships": "Dificultad para conectar con otros",
       "selfWorth": "Nunca sentirse suficiente",
       "overthinking": "Mente acelerada con '¿y si...?'",
-      "regulation": "Clients struggle with emotional regulation",
-      "insights": "Important insights are forgotten between sessions",
-      "homework": "Homework isn't always followed through",
-      "context": "Sessions start without context",
-      "visibility": "Therapists lack visibility between appointments"
+      "regulation": "Los clientes tienen dificultades con la regulación emocional",
+      "insights": "Las ideas importantes se olvidan entre sesiones",
+      "homework": "Las tareas no siempre se cumplen",
+      "context": "Las sesiones empiezan sin contexto",
+      "visibility": "Los terapeutas carecen de visibilidad entre citas"
     },
-    "closing": "Theralink helps bridge this gap."
+    "closing": "Theralink ayuda a cerrar esta brecha."
   },
   "triedMethods": {
     "title": "Ya Has Intentado...",
@@ -72,16 +72,16 @@
         "description": "Conecta con otros que entienden"
       },
       "invite": {
-        "title": "Invite clients",
+        "title": "Invita a clientes",
         "description": "Therapists choose suitable clients who may benefit from between-session support."
       },
       "engage": {
-        "title": "Clients engage between sessions",
-        "description": "Clients use emotional regulation tools and guided reflections."
+        "title": "Los clientes participan entre sesiones",
+        "description": "Los clientes usan herramientas de regulación emocional y reflexiones guiadas."
       },
       "prepare": {
-        "title": "Prepare more effectively",
-        "description": "Therapists review simple insights before sessions."
+        "title": "Prepárate con más eficacia",
+        "description": "Los terapeutas revisan información sencilla antes de las sesiones."
       }
     }
   },
@@ -106,7 +106,7 @@
       "Apoyo comunitario de personas en viajes similares",
       "Herramientas para momentos de crisis cuando más las necesitas"
     ],
-    "subtitle": "Theralink helps therapists:"
+    "subtitle": "Theralink ayuda a los terapeutas a:"
   },
   "whoItsFor": {
     "title": "¿Para Quién Es Esto?",
@@ -140,34 +140,34 @@
     "title": "¿Listo Para Empezar?",
     "subtitle": "Da el primer paso hoy.",
     "button": "Comienza Tu Viaje",
-    "secondary": "Explore therapist tools",
-    "trustLine": "For therapists supporting real change."
+    "secondary": "Explorar herramientas para terapeutas",
+    "trustLine": "Para terapeutas que impulsan un cambio real."
   },
   "solution": {
-    "title": "Designed to support real therapeutic work",
+    "title": "Diseñado para apoyar el trabajo terapéutico real",
     "blocks": {
       "emotional": {
-        "title": "Emotional regulation support",
-        "description": "Clients access structured tools to help them manage difficult moments between sessions."
+        "title": "Apoyo a la regulación emocional",
+        "description": "Los clientes acceden a herramientas estructuradas que les ayudan a gestionar los momentos difíciles entre sesiones."
       },
       "insights": {
-        "title": "Therapist insight tools",
-        "description": "Therapists can see engagement patterns and reflections to better understand progress."
+        "title": "Herramientas de análisis para terapeutas",
+        "description": "Los terapeutas pueden ver patrones de participación y reflexiones para comprender mejor el progreso."
       },
       "sessions": {
-        "title": "Better prepared sessions",
-        "description": "Clients arrive more aware and engaged, allowing deeper therapeutic work."
+        "title": "Sesiones mejor preparadas",
+        "description": "Los clientes llegan más conscientes y comprometidos, lo que permite un trabajo terapéutico más profundo."
       }
     }
   },
   "trust": {
-    "title": "Designed with clinical responsibility in mind",
+    "title": "Diseñado pensando en la responsabilidad clínica",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "Los clientes controlan lo que comparten",
+      "Sin grabaciones de sesiones de terapia",
+      "No sustituye a la terapia",
+      "Diseño centrado en la privacidad",
+      "Desarrollo con conciencia del RGPD"
     ]
   },
   "socialProof": {
@@ -176,9 +176,9 @@
     "quotesHeading": "Lo que dicen nuestros primeros usuarios"
   },
   "founder": {
-    "title": "Why I built Theralink",
-    "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
-    "attribution": "Sam Tife, Founder"
+    "title": "Por qué creé Theralink",
+    "text": "Creé Theralink después de ver cuánto trabajo terapéutico ocurre fuera de la sala de terapia. Mi objetivo es simple: ayudar a los terapeutas a apoyar a sus clientes entre sesiones sin aumentar su carga de trabajo.",
+    "attribution": "Sam Tife, fundador"
   },
   "nav": {
     "howItWorks": "Cómo funciona",
