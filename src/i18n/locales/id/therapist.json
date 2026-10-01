@@ -1153,7 +1153,7 @@
   },
   "therapistAdminView": {
     "title": "Admin",
-    "description": "Manage your subscription and moderation settings."
+    "description": "Kelola langganan dan pengaturan moderasi Anda."
   },
   "therapistAnalyticsView": {
     "title": "Analytics",
@@ -1226,24 +1226,24 @@
       "alerts": "Alerts",
       "messages": "Messages",
       "sessions": "Sessions",
-      "insights": "Thera Insights",
+      "insights": "Wawasan Thera",
       "profile": "Profile",
       "analytics": "Analytics",
       "tasks": "Tasks",
       "workspace": "Workspace",
-      "admin": "Billing & Plan",
+      "admin": "Tagihan & Paket",
       "settings": "Settings"
     },
-    "navAriaLabel": "Therapist navigation",
+    "navAriaLabel": "Navigasi terapis",
     "more": "More",
-    "navigateToWithBadge": "Navigate to {{label}}, {{count}} awaiting you",
-    "navigateTo": "Navigate to {{label}}"
+    "navigateToWithBadge": "Buka {{label}}, {{count}} menunggu Anda",
+    "navigateTo": "Buka {{label}}"
   },
   "therapistEmptyState": {
-    "heading": "Add your first client to see <1>Theralink</1> work.",
-    "subtitle": "Your dashboard fills in the moment a client checks in. One step.",
-    "addFirstClient": "Add your first client",
-    "browseAnyway": "Browse the console anyway"
+    "heading": "Tambahkan klien pertama Anda untuk melihat <1>Theralink</1> bekerja.",
+    "subtitle": "Dasbor Anda akan terisi begitu seorang klien melakukan check-in. Hanya satu langkah.",
+    "addFirstClient": "Tambahkan klien pertama Anda",
+    "browseAnyway": "Jelajahi konsol meski begitu"
   },
   "therapistFeatureGate": {
     "tiers": {
@@ -1254,8 +1254,8 @@
     },
     "customPrice": "Custom",
     "redirecting": "Redirecting...",
-    "upgradeToTier": "Upgrade to {{tier}}",
-    "upgradeBody": "You're on the <strong>{{current}}</strong> plan. Upgrade to <strong>{{target}}</strong> to unlock this feature."
+    "upgradeToTier": "Tingkatkan ke {{tier}}",
+    "upgradeBody": "Anda menggunakan paket <strong>{{current}}</strong>. Tingkatkan ke <strong>{{target}}</strong> untuk membuka fitur ini."
   },
   "therapistInsightsView": {
     "title": "Wawasan Thera",
@@ -1307,35 +1307,35 @@
     "cardTitle": "Tautan undangan klien Anda"
   },
   "therapistLayout": {
-    "clientDashboardAria": "Open client dashboard",
-    "clientDashboard": "Client dashboard"
+    "clientDashboardAria": "Buka dasbor klien",
+    "clientDashboard": "Dasbor klien"
   },
   "therapistMessagesView": {
     "title": "Messages",
-    "subtitle": "Every conversation across your caseload, in one place.",
-    "noConnectedClients": "No connected clients yet.",
+    "subtitle": "Semua percakapan di seluruh daftar klien Anda, dalam satu tempat.",
+    "noConnectedClients": "Belum ada klien yang terhubung.",
     "defaultClientName": "Client",
-    "noMessagesYet": "No messages yet",
-    "backAria": "Back to conversations",
-    "selectConversation": "Select a conversation to view messages."
+    "noMessagesYet": "Belum ada pesan",
+    "backAria": "Kembali ke percakapan",
+    "selectConversation": "Pilih percakapan untuk melihat pesan."
   },
   "therapistNotificationsView": {
     "groups": {
       "today": "Today",
       "yesterday": "Yesterday",
-      "thisWeek": "Earlier this week",
-      "thisMonth": "Earlier this month",
+      "thisWeek": "Awal minggu ini",
+      "thisMonth": "Awal bulan ini",
       "older": "Older"
     },
     "title": "Notifications",
-    "subtitleUnread_one": "{{count}} unread. Anything needing a reply is in Requests.",
-    "subtitleUnread_other": "{{count}} unread. Anything needing a reply is in Requests.",
-    "subtitleCaughtUp": "All caught up. Anything needing a reply is in Requests.",
-    "markAllRead": "Mark all read",
+    "subtitleUnread_one": "{{count}} belum dibaca. Semua yang memerlukan balasan ada di Permintaan.",
+    "subtitleUnread_other": "{{count}} belum dibaca. Semua yang memerlukan balasan ada di Permintaan.",
+    "subtitleCaughtUp": "Semua sudah terbaca. Semua yang memerlukan balasan ada di Permintaan.",
+    "markAllRead": "Tandai semua dibaca",
     "loading": "Loading…",
-    "emptyTitle": "Nothing new",
-    "emptyDesc": "Client signals and platform updates show up here.",
-    "markRead": "Mark read",
+    "emptyTitle": "Tidak ada yang baru",
+    "emptyDesc": "Sinyal klien dan pembaruan platform akan muncul di sini.",
+    "markRead": "Tandai dibaca",
     "dismiss": "Dismiss"
   },
   "therapistProfileView": {
@@ -1456,8 +1456,8 @@
     }
   },
   "therapistRequestsView": {
-    "title": "Requests needing a response",
-    "subtitle": "One inbox for every connection and session request — received or sent."
+    "title": "Permintaan yang memerlukan tanggapan",
+    "subtitle": "Satu kotak masuk untuk semua permintaan koneksi dan sesi — yang diterima maupun dikirim."
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1528,14 +1528,14 @@
       "messages": "Messages",
       "sessions": "Sessions",
       "workspace": "Workspace",
-      "insights": "Thera Insights",
+      "insights": "Wawasan Thera",
       "notifications": "Notifications",
       "analytics": "Analytics",
       "profile": "Profile",
-      "admin": "Billing & Plan",
+      "admin": "Tagihan & Paket",
       "settings": "Settings"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} needing attention"
+    "ariaNeedsAttention": "{{label}}, {{count}} memerlukan perhatian"
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unlimited",
