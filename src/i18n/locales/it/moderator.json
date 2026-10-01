@@ -27,7 +27,7 @@
     "escalate": "Segnala all'Amministratore",
     "user": "Utente",
     "reason": "Motivo",
-    "createdAt": "Flagged At",
+    "createdAt": "Segnalato il",
     "cardLabel": "Flag di Rischio",
     "active": "Attivo",
     "userMeta": "Utente: {{id}}... • {{date}}",
