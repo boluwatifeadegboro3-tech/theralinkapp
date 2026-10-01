@@ -1979,242 +1979,242 @@
   },
   "onboarding": {
     "meta": {
-      "title": "Join Theralink · Therapist onboarding",
-      "description": "Complete your Theralink therapist profile."
+      "title": "Tham gia Theralink · Thiết lập hồ sơ nhà trị liệu",
+      "description": "Hoàn thiện hồ sơ nhà trị liệu Theralink của bạn."
     },
     "milestones": [
       {
-        "label": "Professional profile",
-        "why": "So your future clients see the real practitioner behind the profile. Not a form entry."
+        "label": "Hồ sơ chuyên môn",
+        "why": "Để khách hàng tương lai của bạn thấy được con người thật phía sau hồ sơ, chứ không chỉ là một mục nhập biểu mẫu."
       },
       {
-        "label": "Credential verification",
-        "why": "Every therapist on Theralink is verified. This step protects clients and protects your reputation."
+        "label": "Xác minh chứng chỉ",
+        "why": "Mọi nhà trị liệu trên Theralink đều được xác minh. Bước này bảo vệ khách hàng và bảo vệ uy tín của bạn."
       },
       {
-        "label": "Practice profile",
-        "why": "This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best."
+        "label": "Hồ sơ hành nghề",
+        "why": "Đây là cách khách hàng mới tìm thấy bạn trong mục Tìm nhà trị liệu. Sự ấm áp, cụ thể và chân thành sẽ hiệu quả nhất."
       },
       {
-        "label": "Education & training",
-        "why": "A richer picture of your training helps clients find the right fit."
+        "label": "Học vấn & đào tạo",
+        "why": "Một bức tranh đầy đủ hơn về quá trình đào tạo của bạn giúp khách hàng tìm được sự phù hợp."
       },
       {
-        "label": "Media & web",
-        "why": "A short intro video and a link to your practice site make profiles convert 3× better."
+        "label": "Hình ảnh & trang web",
+        "why": "Một video giới thiệu ngắn và liên kết đến trang web hành nghề giúp hồ sơ của bạn thu hút gấp 3 lần."
       },
       {
-        "label": "Practice details",
-        "why": "Session length, cancellation policy, insurance — the everyday details clients look for."
+        "label": "Chi tiết hành nghề",
+        "why": "Thời lượng buổi trị liệu, chính sách hủy lịch, bảo hiểm — những chi tiết thường ngày mà khách hàng tìm kiếm."
       },
       {
-        "label": "Client experience",
-        "why": "What clients can expect in their first session with you, and how you use Theralink between sessions."
+        "label": "Trải nghiệm khách hàng",
+        "why": "Những gì khách hàng có thể mong đợi trong buổi trị liệu đầu tiên với bạn, và cách bạn sử dụng Theralink giữa các buổi trị liệu."
       },
       {
-        "label": "Inclusivity & specialisation",
-        "why": "Cultural competence and affirming practice help clients feel safe reaching out."
+        "label": "Hòa nhập & chuyên môn hóa",
+        "why": "Năng lực văn hóa và thực hành khẳng định giúp khách hàng cảm thấy an toàn khi tìm đến bạn."
       },
       {
-        "label": "Review & submit",
-        "why": "Final look. You're joining a small, quality-led network of clinicians."
+        "label": "Xem lại & gửi",
+        "why": "Kiểm tra lần cuối. Bạn đang gia nhập một mạng lưới nhỏ, chú trọng chất lượng của các chuyên gia lâm sàng."
       }
     ],
-    "milestoneProgress": "Milestone {{step}} of {{total}} ·",
-    "optional": "Optional",
-    "milestoneLabel": "Milestone {{step}}",
-    "whyWeAsk": "Why we ask ·",
-    "uploadFailedTitle": "Upload failed",
-    "couldNotSubmitTitle": "We couldn't submit your profile",
-    "couldNotSubmitDesc": "Please try again, or contact support if the problem continues.",
-    "applicationSavedWarningTitle": "Application saved with warning",
-    "applicationSavedWarningDescFallback": "Admins may not see this yet. Please contact support if you don't hear back.",
+    "milestoneProgress": "Cột mốc {{step}}/{{total}} ·",
+    "optional": "Không bắt buộc",
+    "milestoneLabel": "Cột mốc {{step}}",
+    "whyWeAsk": "Vì sao chúng tôi hỏi ·",
+    "uploadFailedTitle": "Tải lên thất bại",
+    "couldNotSubmitTitle": "Chúng tôi không thể gửi hồ sơ của bạn",
+    "couldNotSubmitDesc": "Vui lòng thử lại, hoặc liên hệ hỗ trợ nếu sự cố vẫn tiếp diễn.",
+    "applicationSavedWarningTitle": "Đã lưu hồ sơ kèm cảnh báo",
+    "applicationSavedWarningDescFallback": "Quản trị viên có thể chưa thấy hồ sơ này. Vui lòng liên hệ hỗ trợ nếu bạn không nhận được phản hồi.",
     "arrays": {
       "challenges": [
-        "Admin & notes",
-        "Tracking client progress",
-        "Client engagement",
-        "Session prep",
-        "Other"
+        "Quản lý hành chính & ghi chú",
+        "Theo dõi tiến trình khách hàng",
+        "Mức độ gắn kết của khách hàng",
+        "Chuẩn bị buổi trị liệu",
+        "Khác"
       ],
       "referralSources": [
-        "Search",
-        "Social media",
-        "Colleague",
-        "Conference",
-        "Other"
+        "Tìm kiếm",
+        "Mạng xã hội",
+        "Đồng nghiệp",
+        "Hội nghị",
+        "Khác"
       ],
       "sessionFormats": [
         {
           "v": "in_person",
-          "l": "In person"
+          "l": "Trực tiếp"
         },
         {
           "v": "online",
-          "l": "Online"
+          "l": "Trực tuyến"
         },
         {
           "v": "both",
-          "l": "Both"
+          "l": "Cả hai"
         }
       ],
       "availabilitySlots": [
-        "Weekday mornings",
-        "Weekday afternoons",
-        "Weekday evenings",
-        "Weekends"
+        "Sáng các ngày trong tuần",
+        "Chiều các ngày trong tuần",
+        "Tối các ngày trong tuần",
+        "Cuối tuần"
       ]
     },
     "step1": {
-      "titleLabel": "Title *",
-      "selectPlaceholder": "Select",
-      "fullNameLabel": "Full name *",
-      "fullNamePlaceholder": "e.g. Sarah Johnson",
-      "primaryModalityLabel": "Primary modality *",
-      "modalityOtherPlaceholder": "e.g. EMDR, Gestalt…",
-      "clientCountLabel": "Current active clients *",
-      "clientCountHint": "Helps us tailor your dashboard. Just an estimate is fine.",
-      "clientCountPlaceholder": "e.g. 12",
-      "challengeLabel": "Biggest challenge between sessions",
-      "challengeHint": "Optional. Pick one or more.",
-      "challengeOtherPlaceholder": "Tell us more",
-      "referralLabel": "How did you hear about Theralink? *"
+      "titleLabel": "Danh xưng *",
+      "selectPlaceholder": "Chọn",
+      "fullNameLabel": "Họ và tên *",
+      "fullNamePlaceholder": "ví dụ: Sarah Johnson",
+      "primaryModalityLabel": "Phương pháp trị liệu chính *",
+      "modalityOtherPlaceholder": "ví dụ: EMDR, Gestalt…",
+      "clientCountLabel": "Số khách hàng đang hoạt động hiện tại *",
+      "clientCountHint": "Giúp chúng tôi tùy chỉnh bảng điều khiển của bạn. Chỉ cần ước tính là được.",
+      "clientCountPlaceholder": "ví dụ: 12",
+      "challengeLabel": "Thách thức lớn nhất giữa các buổi trị liệu",
+      "challengeHint": "Không bắt buộc. Chọn một hoặc nhiều.",
+      "challengeOtherPlaceholder": "Hãy cho chúng tôi biết thêm",
+      "referralLabel": "Bạn biết đến Theralink qua đâu? *"
     },
     "step2": {
-      "accreditationBodyLabel": "Accreditation body *",
-      "accreditationBodyHint": "Wherever you practise. Choose your local regulator or register.",
-      "accreditationBodyPlaceholder": "Select your registering body",
-      "accreditationBodyCustomPlaceholder": "Type your regulator or register",
-      "registrationNumberLabel": "Registration number *",
-      "registrationNumberPlaceholder": "e.g. 123456",
-      "showAccreditationLabel": "Show accreditation on my public profile",
-      "qualificationsLabel": "Qualifications",
-      "qualificationsHint": "Optional but recommended. Clients trust listed credentials.",
-      "qualificationsPlaceholder": "e.g. MSc Counselling Psychology",
-      "add": "Add",
-      "yearsExperienceLabel": "Years of experience",
-      "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "e.g. 8"
+      "accreditationBodyLabel": "Tổ chức cấp chứng chỉ *",
+      "accreditationBodyHint": "Dù bạn hành nghề ở đâu. Hãy chọn cơ quan quản lý hoặc cơ quan đăng ký tại địa phương của bạn.",
+      "accreditationBodyPlaceholder": "Chọn tổ chức đăng ký của bạn",
+      "accreditationBodyCustomPlaceholder": "Nhập tên cơ quan quản lý hoặc đăng ký của bạn",
+      "registrationNumberLabel": "Số đăng ký *",
+      "registrationNumberPlaceholder": "ví dụ: 123456",
+      "showAccreditationLabel": "Hiển thị chứng chỉ trên hồ sơ công khai của tôi",
+      "qualificationsLabel": "Bằng cấp",
+      "qualificationsHint": "Không bắt buộc nhưng được khuyến khích. Khách hàng tin tưởng các chứng chỉ được liệt kê.",
+      "qualificationsPlaceholder": "ví dụ: Thạc sĩ Tâm lý học Tư vấn",
+      "add": "Thêm",
+      "yearsExperienceLabel": "Số năm kinh nghiệm",
+      "yearsExperienceHint": "Không bắt buộc.",
+      "yearsExperiencePlaceholder": "ví dụ: 8"
     },
     "step3": {
-      "photoLabel": "Profile photo *",
-      "displayNameLabel": "Public display name *",
-      "pronounsLabel": "Pronouns",
-      "pronounsHint": "Optional.",
-      "pronounsPlaceholder": "e.g. she/her, they/them",
-      "titleModalityLabel": "Professional title / modality *",
-      "titleModalityPlaceholder": "e.g. Integrative Psychotherapist",
-      "bioLabel": "Short bio *",
-      "bioHint": "{{count}}/280 · A warm 1–2 sentence intro.",
-      "bioPlaceholder": "A warm 1–2 sentence intro so clients know what it's like to work with you.",
-      "locationLabel": "Location *",
-      "locationPlaceholder": "e.g. London, UK",
-      "sessionFormatLabel": "Session format *",
-      "languagesLabel": "Languages I work in *",
-      "addLanguagePlaceholder": "Add another language",
-      "focusAreasLabel": "Specialties & focus areas *",
-      "focusAreasHint": "{{count}} selected · at least 1 required. Add your own if it isn't listed.",
-      "focusAreaPlaceholder": "Add your own focus area…",
-      "feeLabel": "Session fee",
-      "optionalHint": "Optional.",
-      "feePlaceholder": "e.g. 60",
-      "slidingScaleLabel": "Sliding scale available",
-      "availabilityLabel": "Typical availability",
-      "acceptingClientsLabel": "Currently accepting new clients"
+      "photoLabel": "Ảnh hồ sơ *",
+      "displayNameLabel": "Tên hiển thị công khai *",
+      "pronounsLabel": "Đại từ nhân xưng",
+      "pronounsHint": "Không bắt buộc.",
+      "pronounsPlaceholder": "ví dụ: she/her, they/them",
+      "titleModalityLabel": "Chức danh chuyên môn / phương pháp trị liệu *",
+      "titleModalityPlaceholder": "ví dụ: Nhà tâm lý trị liệu tích hợp",
+      "bioLabel": "Giới thiệu ngắn *",
+      "bioHint": "{{count}}/280 · Một đoạn giới thiệu ấm áp dài 1–2 câu.",
+      "bioPlaceholder": "Một đoạn giới thiệu ấm áp dài 1–2 câu để khách hàng biết làm việc với bạn sẽ như thế nào.",
+      "locationLabel": "Địa điểm *",
+      "locationPlaceholder": "ví dụ: London, Vương quốc Anh",
+      "sessionFormatLabel": "Hình thức buổi trị liệu *",
+      "languagesLabel": "Ngôn ngữ tôi sử dụng để làm việc *",
+      "addLanguagePlaceholder": "Thêm ngôn ngữ khác",
+      "focusAreasLabel": "Chuyên môn & lĩnh vực trọng tâm *",
+      "focusAreasHint": "Đã chọn {{count}} · cần ít nhất 1. Thêm lĩnh vực của riêng bạn nếu chưa có trong danh sách.",
+      "focusAreaPlaceholder": "Thêm lĩnh vực trọng tâm của riêng bạn…",
+      "feeLabel": "Phí mỗi buổi trị liệu",
+      "optionalHint": "Không bắt buộc.",
+      "feePlaceholder": "ví dụ: 60",
+      "slidingScaleLabel": "Có mức phí linh hoạt",
+      "availabilityLabel": "Lịch trống thông thường",
+      "acceptingClientsLabel": "Hiện đang nhận khách hàng mới"
     },
     "step4": {
-      "educationLabel": "Education & training",
-      "educationHint": "Your degrees, training institutions, and supervision history.",
-      "educationPlaceholder": "e.g. MSc Counselling Psychology, University of Edinburgh (2016). 2-year clinical placement at NHS Lothian.",
-      "certificationsLabel": "Additional certifications",
-      "certificationsHint": "EMDR, IFS, DBT-Linehan intensive, etc.",
-      "certificationsPlaceholder": "e.g. EMDR Level 2, Certified IFS Practitioner",
-      "membershipsLabel": "Professional memberships",
-      "membershipsPlaceholder": "e.g. BACP registered member, EMDR Association UK"
+      "educationLabel": "Học vấn & đào tạo",
+      "educationHint": "Bằng cấp, cơ sở đào tạo và quá trình giám sát chuyên môn của bạn.",
+      "educationPlaceholder": "ví dụ: Thạc sĩ Tâm lý học Tư vấn, Đại học Edinburgh (2016). Thực tập lâm sàng 2 năm tại NHS Lothian.",
+      "certificationsLabel": "Chứng chỉ bổ sung",
+      "certificationsHint": "EMDR, IFS, khóa chuyên sâu DBT-Linehan, v.v.",
+      "certificationsPlaceholder": "ví dụ: EMDR Cấp độ 2, Chuyên gia IFS được chứng nhận",
+      "membershipsLabel": "Thành viên hiệp hội nghề nghiệp",
+      "membershipsPlaceholder": "ví dụ: Thành viên đăng ký BACP, Hiệp hội EMDR Vương quốc Anh"
     },
     "step5": {
-      "introVideoLabel": "Intro video URL",
-      "introVideoHint": "A 60–90 second video helps clients feel your presence before booking.",
-      "introVideoPlaceholder": "https://youtube.com/… or https://vimeo.com/…",
-      "bannerLabel": "Profile banner image URL",
-      "bannerHint": "Landscape image for the top of your public profile.",
+      "introVideoLabel": "URL video giới thiệu",
+      "introVideoHint": "Một video dài 60–90 giây giúp khách hàng cảm nhận được sự hiện diện của bạn trước khi đặt lịch.",
+      "introVideoPlaceholder": "https://youtube.com/… hoặc https://vimeo.com/…",
+      "bannerLabel": "URL ảnh bìa hồ sơ",
+      "bannerHint": "Ảnh ngang dùng cho phần đầu hồ sơ công khai của bạn.",
       "bannerPlaceholder": "https://…",
-      "websiteLabel": "Practice website",
+      "websiteLabel": "Trang web hành nghề",
       "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Social links",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "socialLinksLabel": "Liên kết mạng xã hội",
+      "linkedinPlaceholder": "URL LinkedIn",
+      "instagramPlaceholder": "URL Instagram",
+      "twitterPlaceholder": "URL X / Twitter"
     },
     "step6": {
-      "officeAddressLabel": "Office address",
-      "officeAddressHint": "Shown only if you offer in-person sessions.",
-      "officeAddressPlaceholder": "e.g. 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Insurance accepted",
-      "insuranceHint": "Comma-separated. Leave blank if private-pay only.",
-      "insurancePlaceholder": "e.g. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Typical session length (minutes)",
-      "sessionLengthPlaceholder": "e.g. 50",
-      "cancellationPolicyLabel": "Cancellation policy",
-      "cancellationPolicyPlaceholder": "e.g. 24 hours notice required, full fee charged for late cancellations.",
-      "accessibilityLabel": "Accessibility information",
-      "accessibilityPlaceholder": "e.g. Step-free access, hearing loop available.",
-      "responseTimeLabel": "Average response time",
-      "responseTimePlaceholder": "e.g. within 24 hours",
-      "eveningWeekendLabel": "Evening / weekend sessions available",
-      "freeConsultationLabel": "Offer a free introductory consultation"
+      "officeAddressLabel": "Địa chỉ văn phòng",
+      "officeAddressHint": "Chỉ hiển thị nếu bạn cung cấp buổi trị liệu trực tiếp.",
+      "officeAddressPlaceholder": "ví dụ: 12 Marchmont Rd, Edinburgh EH9 1HR",
+      "insuranceLabel": "Bảo hiểm được chấp nhận",
+      "insuranceHint": "Phân cách bằng dấu phẩy. Để trống nếu chỉ nhận thanh toán tư nhân.",
+      "insurancePlaceholder": "ví dụ: AXA, Bupa, Vitality",
+      "sessionLengthLabel": "Thời lượng buổi trị liệu thông thường (phút)",
+      "sessionLengthPlaceholder": "ví dụ: 50",
+      "cancellationPolicyLabel": "Chính sách hủy lịch",
+      "cancellationPolicyPlaceholder": "ví dụ: Cần báo trước 24 giờ, tính đủ phí nếu hủy muộn.",
+      "accessibilityLabel": "Thông tin về khả năng tiếp cận",
+      "accessibilityPlaceholder": "ví dụ: Lối vào không bậc thềm, có hệ thống trợ thính.",
+      "responseTimeLabel": "Thời gian phản hồi trung bình",
+      "responseTimePlaceholder": "ví dụ: trong vòng 24 giờ",
+      "eveningWeekendLabel": "Có buổi trị liệu buổi tối / cuối tuần",
+      "freeConsultationLabel": "Cung cấp buổi tư vấn giới thiệu miễn phí"
     },
     "step7": {
-      "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
-      "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
-      "reviewCadenceLabel": "How often will you review what clients share? (required)",
-      "welcomeMessageLabel": "Welcome message",
-      "welcomeMessageHint": "The first thing prospective clients read on your profile.",
-      "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
-      "firstSessionLabel": "What to expect in the first session",
-      "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
-      "philosophyLabel": "Treatment philosophy",
-      "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
+      "betweenSessionLabel": "Bạn sử dụng Theralink như thế nào giữa các buổi trị liệu? (bắt buộc)",
+      "betweenSessionHint": "Khách hàng của bạn sẽ thấy điều này trên bảng điều khiển của họ, để họ biết nên mong đợi điều gì.",
+      "reviewCadenceLabel": "Bạn sẽ xem lại những gì khách hàng chia sẻ với tần suất ra sao? (bắt buộc)",
+      "welcomeMessageLabel": "Lời chào mừng",
+      "welcomeMessageHint": "Điều đầu tiên khách hàng tiềm năng đọc được trên hồ sơ của bạn.",
+      "welcomeMessagePlaceholder": "ví dụ: Cảm ơn bạn đã thực hiện bước đầu tiên. Việc tìm đến không hề dễ dàng — tôi rất vui vì bạn đã ở đây.",
+      "firstSessionLabel": "Những gì mong đợi trong buổi trị liệu đầu tiên",
+      "firstSessionPlaceholder": "ví dụ: Chúng ta sẽ dành phần lớn thời gian để hiểu rõ điều đã đưa bạn đến đây, và tôi sẽ trả lời mọi câu hỏi về cách tôi làm việc.",
+      "philosophyLabel": "Triết lý điều trị",
+      "philosophyPlaceholder": "ví dụ: Tôi tin rằng trị liệu hiệu quả nhất khi mang tính hợp tác, tò mò tìm hiểu, và gắn kết cả cơ thể lẫn tâm trí."
     },
     "step8": {
-      "lgbtqLabel": "LGBTQ+ affirming practice",
-      "lgbtqHint": "Displayed as a badge on your public profile.",
-      "faithLabel": "Faith-based / spiritually integrated",
-      "faithHint": "For clients seeking faith-informed therapy.",
-      "culturalExpertiseLabel": "Cultural expertise",
-      "culturalExpertiseHint": "Communities you have specific training or lived experience with.",
-      "culturalExpertisePlaceholder": "e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families."
+      "lgbtqLabel": "Thực hành khẳng định cộng đồng LGBTQ+",
+      "lgbtqHint": "Hiển thị dưới dạng huy hiệu trên hồ sơ công khai của bạn.",
+      "faithLabel": "Dựa trên đức tin / tích hợp tâm linh",
+      "faithHint": "Dành cho khách hàng tìm kiếm liệu pháp dựa trên đức tin.",
+      "culturalExpertiseLabel": "Chuyên môn văn hóa",
+      "culturalExpertiseHint": "Những cộng đồng mà bạn có đào tạo chuyên biệt hoặc trải nghiệm thực tế.",
+      "culturalExpertisePlaceholder": "ví dụ: Cộng đồng người Nam Á hải ngoại, người nhập cư thế hệ đầu, gia đình đa văn hóa."
     },
     "step9": {
-      "intro": "This is exactly how you'll appear in Find a Therapist. Tap any section to edit.",
-      "yourNameFallback": "Your name",
-      "accepting": "Accepting new clients",
-      "notAccepting": "Not currently accepting",
-      "edit": "Edit",
-      "about": "About",
-      "aboutFallback": "Add a short introduction so clients know who you are.",
-      "areasICanHelpWith": "Areas I can help with",
-      "noAreasAdded": "No areas added yet.",
-      "howIWork": "How I work",
-      "howIWorkFallback": "Add how you work so clients know what to expect.",
-      "credentials": "Credentials",
-      "yearsShort": "{{years}} yrs",
-      "practicalInformation": "Practical information",
-      "perSession": "{{currency}} {{amount}} per session",
-      "slidingScaleAvailable": "Sliding scale available",
-      "minutesValue": "{{minutes}} minutes",
-      "addFeeSessionLanguages": "Add your fee, session length and languages.",
-      "inclusivitySpecialisms": "Inclusivity & specialisms",
-      "faithInformed": "Faith-informed",
-      "nothingAddedYet": "Nothing added yet.",
-      "reviewNotice": "When you submit, our clinical review team will verify your credentials. You'll receive an email decision usually within minutes, up to 24 hours."
+      "intro": "Đây chính xác là cách bạn sẽ xuất hiện trong mục Tìm nhà trị liệu. Nhấn vào bất kỳ phần nào để chỉnh sửa.",
+      "yourNameFallback": "Tên của bạn",
+      "accepting": "Đang nhận khách hàng mới",
+      "notAccepting": "Hiện không nhận khách hàng mới",
+      "edit": "Chỉnh sửa",
+      "about": "Giới thiệu",
+      "aboutFallback": "Thêm một đoạn giới thiệu ngắn để khách hàng biết bạn là ai.",
+      "areasICanHelpWith": "Các lĩnh vực tôi có thể hỗ trợ",
+      "noAreasAdded": "Chưa có lĩnh vực nào được thêm.",
+      "howIWork": "Cách tôi làm việc",
+      "howIWorkFallback": "Thêm cách bạn làm việc để khách hàng biết nên mong đợi điều gì.",
+      "credentials": "Chứng chỉ",
+      "yearsShort": "{{years}} năm",
+      "practicalInformation": "Thông tin thực tế",
+      "perSession": "{{currency}} {{amount}} mỗi buổi",
+      "slidingScaleAvailable": "Có mức phí linh hoạt",
+      "minutesValue": "{{minutes}} phút",
+      "addFeeSessionLanguages": "Thêm mức phí, thời lượng buổi trị liệu và ngôn ngữ của bạn.",
+      "inclusivitySpecialisms": "Hòa nhập & chuyên môn",
+      "faithInformed": "Dựa trên đức tin",
+      "nothingAddedYet": "Chưa có gì được thêm.",
+      "reviewNotice": "Khi bạn gửi, đội ngũ xét duyệt lâm sàng của chúng tôi sẽ xác minh chứng chỉ của bạn. Bạn sẽ nhận được quyết định qua email, thường trong vài phút, tối đa 24 giờ."
     },
     "nav": {
-      "back": "Back",
-      "skipForNow": "Skip for now",
-      "continue": "Continue",
-      "submitting": "Submitting…",
-      "submitForReview": "Submit for review"
+      "back": "Quay lại",
+      "skipForNow": "Bỏ qua lúc này",
+      "continue": "Tiếp tục",
+      "submitting": "Đang gửi…",
+      "submitForReview": "Gửi để xét duyệt"
     }
   },
   "signup": {
