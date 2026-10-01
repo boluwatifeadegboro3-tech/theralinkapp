@@ -116,7 +116,7 @@
     "users": "Utenti ({{count}})",
     "mods": "Moderatori ({{count}})",
     "therapists": "Terapeuti ({{count}})",
-    "enterprise": "Enterprise ({{count}})",
+    "enterprise": "Aziende ({{count}})",
     "partners": "Partner ({{count}})",
     "admins": "Amministratori ({{count}})"
   },
