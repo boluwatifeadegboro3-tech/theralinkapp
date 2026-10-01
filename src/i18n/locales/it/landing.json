@@ -60,21 +60,21 @@
     "title": "Costruito per supportare il tuo lavoro clinico",
     "subtitle": "Theralink aiuta i terapisti a:",
     "items": [
-      "Improve client engagement between sessions",
-      "Support emotional regulation between sessions",
-      "Reduce session catch-up time",
-      "Strengthen therapy continuity",
-      "Support therapeutic progress outside sessions"
+      "Migliora il coinvolgimento del cliente tra le sessioni",
+      "Supporta la regolazione emotiva tra le sessioni",
+      "Riduce il tempo di aggiornamento a inizio sessione",
+      "Rafforza la continuità terapeutica",
+      "Supporta il progresso terapeutico fuori dalle sessioni"
     ]
   },
   "trust": {
     "title": "Progettato tenendo conto della responsabilità clinica",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "I clienti controllano cosa condividono",
+      "Nessuna registrazione delle sessioni di terapia",
+      "Non sostituisce la terapia",
+      "Design orientato alla privacy",
+      "Sviluppo attento al GDPR"
     ]
   },
   "socialProof": {
