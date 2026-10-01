@@ -1779,59 +1779,59 @@
     }
   },
   "console": {
-    "welcomeBack": "Welcome back",
-    "defaultClientName": "Client {{number}}",
+    "welcomeBack": "ยินดีต้อนรับกลับมา",
+    "defaultClientName": "ผู้รับบริการ {{number}}",
     "defaultClientFallback": "Client",
     "freePlanBanner": {
-      "title": "You're on the Free plan",
-      "description": "View Starter and Pro pricing to unlock more clients and features.",
-      "cta": "View plans →"
+      "title": "คุณกำลังใช้แพ็กเกจฟรี",
+      "description": "ดูราคาแพ็กเกจ Starter และ Pro เพื่อปลดล็อกผู้รับบริการและฟีเจอร์เพิ่มเติม",
+      "cta": "ดูแพ็กเกจ →"
     },
     "billingBanner": {
-      "title": "Billing & Plan",
-      "description": "View pricing, manage your subscription, and see plan limits.",
-      "cta": "Open →"
+      "title": "การเรียกเก็บเงินและแพ็กเกจ",
+      "description": "ดูราคา จัดการการสมัครสมาชิกของคุณ และดูข้อจำกัดของแพ็กเกจ",
+      "cta": "เปิด →"
     },
     "addClient": {
-      "limitReachedTitle": "You've reached your plan's client limit",
-      "limitReachedDesc": "Upgrade your plan to invite more clients.",
+      "limitReachedTitle": "คุณถึงขีดจำกัดจำนวนผู้รับบริการของแพ็กเกจแล้ว",
+      "limitReachedDesc": "อัปเกรดแพ็กเกจของคุณเพื่อเชิญผู้รับบริการเพิ่มเติม",
       "errors": {
-        "already_pending": "That person already has an open invitation from you.",
-        "cannot_invite_self": "You cannot invite your own email address.",
-        "forbidden": "Your therapist account needs to be verified before inviting clients.",
-        "email_send_failed": "The invitation was created but the email could not be sent. Share your invite link instead."
+        "already_pending": "บุคคลนั้นมีคำเชิญที่คุณส่งไปแล้วและยังรอดำเนินการอยู่",
+        "cannot_invite_self": "คุณไม่สามารถเชิญที่อยู่อีเมลของตัวเองได้",
+        "forbidden": "บัญชีนักบำบัดของคุณต้องได้รับการยืนยันก่อนจึงจะเชิญผู้รับบริการได้",
+        "email_send_failed": "สร้างคำเชิญแล้ว แต่ไม่สามารถส่งอีเมลได้ กรุณาแชร์ลิงก์คำเชิญแทน"
       },
-      "genericError": "Could not send the invitation. Please try again.",
-      "alreadyConnectedTitle": "Already in your list",
-      "alreadyConnectedDesc": "{{name}} is already connected to you.",
-      "alreadyInvitedTitle": "Invitation already pending",
-      "alreadyInvitedDesc": "{{name}} has an open invitation from you. They can accept it any time.",
-      "invitationSentTitle": "Invitation sent",
-      "invitationSentDesc": "{{name}} will see the invitation in their Theralink app.",
-      "invitationSentDescWithEmail": "{{name}} will see the invitation in their Theralink app and inbox.",
-      "emailSentTitle": "Invitation on its way",
-      "clientAddedTitle": "Client added",
-      "emailSentDesc": "We emailed {{name}} a private invite. They'll be connected to you when they accept.",
-      "clientAddedDesc": "{{name}} is added. We couldn't send the invitation, you can try again from their profile.",
-      "failTitle": "Couldn't add client",
-      "failDesc": "Something went wrong. Please try again in a moment."
+      "genericError": "ไม่สามารถส่งคำเชิญได้ กรุณาลองใหม่อีกครั้ง",
+      "alreadyConnectedTitle": "อยู่ในรายชื่อของคุณแล้ว",
+      "alreadyConnectedDesc": "{{name}} เชื่อมต่อกับคุณอยู่แล้ว",
+      "alreadyInvitedTitle": "คำเชิญกำลังรอดำเนินการอยู่แล้ว",
+      "alreadyInvitedDesc": "{{name}} มีคำเชิญที่คุณส่งไปแล้วและยังเปิดอยู่ พวกเขาสามารถยอมรับได้ทุกเมื่อ",
+      "invitationSentTitle": "ส่งคำเชิญแล้ว",
+      "invitationSentDesc": "{{name}} จะเห็นคำเชิญในแอป Theralink ของพวกเขา",
+      "invitationSentDescWithEmail": "{{name}} จะเห็นคำเชิญในแอป Theralink และกล่องข้อความอีเมลของพวกเขา",
+      "emailSentTitle": "คำเชิญกำลังถูกส่ง",
+      "clientAddedTitle": "เพิ่มผู้รับบริการแล้ว",
+      "emailSentDesc": "เราได้ส่งอีเมลคำเชิญส่วนตัวให้ {{name}} แล้ว พวกเขาจะเชื่อมต่อกับคุณเมื่อยอมรับคำเชิญ",
+      "clientAddedDesc": "เพิ่ม {{name}} แล้ว แต่เราไม่สามารถส่งคำเชิญได้ คุณสามารถลองใหม่ได้จากโปรไฟล์ของพวกเขา",
+      "failTitle": "ไม่สามารถเพิ่มผู้รับบริการได้",
+      "failDesc": "เกิดข้อผิดพลาดบางอย่าง กรุณาลองใหม่อีกครั้งในอีกสักครู่"
     },
     "removeClient": {
-      "notFound": "Client not found",
-      "successTitle": "Client removed",
-      "successDesc": "The client has been removed from your list.",
+      "notFound": "ไม่พบผู้รับบริการ",
+      "successTitle": "ลบผู้รับบริการแล้ว",
+      "successDesc": "ผู้รับบริการถูกลบออกจากรายชื่อของคุณแล้ว",
       "errorTitle": "Error",
-      "errorDesc": "Failed to remove client."
+      "errorDesc": "ลบผู้รับบริการไม่สำเร็จ"
     },
     "createAssignment": {
       "errorTitle": "Error",
-      "errorDesc": "Failed to create assignment."
+      "errorDesc": "สร้างงานที่มอบหมายไม่สำเร็จ"
     },
     "sessionPrepGen": {
-      "unavailableTitle": "AI prep unavailable",
-      "unavailableDesc": "This client has turned off AI sharing with their therapist.",
+      "unavailableTitle": "ไม่สามารถใช้การเตรียมตัวด้วย AI ได้",
+      "unavailableDesc": "ผู้รับบริการรายนี้ได้ปิดการแชร์ข้อมูล AI กับนักบำบัดของตนแล้ว",
       "errorTitle": "Error",
-      "errorDesc": "Failed to generate session prep."
+      "errorDesc": "สร้างการเตรียมตัวก่อนเซสชันไม่สำเร็จ"
     }
   },
   "welcome": {
