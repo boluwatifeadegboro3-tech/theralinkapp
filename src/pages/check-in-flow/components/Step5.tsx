@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import type { NextStep, NextStepsPlan } from '@/lib/checkin/nextSteps';
 import { whenLabel } from '@/lib/checkin/nextSteps';
 import { CARD_BORDER, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, WHITE } from '../constants';
@@ -35,25 +36,40 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
     <div className="space-y-8 text-center">
       <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.result.whatIHeard')}</p>
 
-      {loading ? (
-        <p className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}>
-          {t('checkInFlow.result.oneMoment')}
-        </p>
-      ) : (
-        <p
-          className="italic px-2"
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            color: FOREST_DEEP,
-            fontSize: 22,
-            lineHeight: 1.5,
-            maxWidth: 520,
-            margin: '0 auto',
-          }}
-        >
-          {reflection}
-        </p>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        {loading ? (
+          <motion.p
+            key="loading"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="italic"
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}
+          >
+            {t('checkInFlow.result.oneMoment')}
+          </motion.p>
+        ) : (
+          <motion.p
+            key="reflection"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="italic px-2"
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              color: FOREST_DEEP,
+              fontSize: 22,
+              lineHeight: 1.5,
+              maxWidth: 520,
+              margin: '0 auto',
+            }}
+          >
+            {reflection}
+          </motion.p>
+        )}
+      </AnimatePresence>
 
       {!loading && (!plan || plan.steps.length === 0) && (
         <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
@@ -63,7 +79,13 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
 
 
       {plan && plan.steps.length > 0 && (
-        <div className="pt-2 space-y-3 text-left">
+        <motion.div
+          key={plan.steps.map((s) => s.id).join(',')}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="pt-2 space-y-3 text-left"
+        >
           <p
             className="text-center eyebrow"
             style={{ color: FOREST, opacity: personalizing || loadingAlternatives ? 0.6 : 1 }}
@@ -135,7 +157,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             </button>
             );
           })}
-        </div>
+        </motion.div>
       )}
 
       {showFeedback && (

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE_PALE, WHITE } from '../constants';
 import { ContinueButton, TextWithVoice } from './shared';
 
@@ -61,7 +62,21 @@ export function Conversation({
           style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
           aria-live="polite"
         >
-          {thinking ? t('checkInFlow.conversation.thinking', 'One moment…') : question}
+          {/* Every turn of every check-in swaps this text - without a
+              crossfade it was the single most-repeated raw instant
+              replacement in the whole flow. */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={thinking ? 'thinking' : question}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="inline-block"
+            >
+              {thinking ? t('checkInFlow.conversation.thinking', 'One moment…') : question}
+            </motion.span>
+          </AnimatePresence>
         </h1>
       </div>
 

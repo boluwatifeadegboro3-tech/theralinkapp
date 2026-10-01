@@ -834,6 +834,7 @@ export default function CheckInFlow() {
                   setStress={setStress}
                   askSleep={askSleep}
                   onContinue={() => void finishAndSave()}
+                  saving={saving}
                 />
               )}
 

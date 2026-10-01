@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
+import { X, Mic, Square, ArrowRight, ArrowLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
 import { transcribeAudio } from '../logic';
@@ -194,32 +195,56 @@ export function TextWithVoice({
           {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         </button>
       </div>
-      {busy && (
-        <p className="text-[12px] text-center italic" style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}>
-          {t('checkInFlow.voice.transcribing')}
-        </p>
-      )}
-      {recording && !busy && (
-        <p className="text-[12px] text-center italic" style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}>
-          {t('checkInFlow.voice.recordingCaption')}
-        </p>
-      )}
-      {micMessage && !busy && !recording && (
-        <p className="text-[12px] text-center" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-          {micMessage}
-        </p>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        {busy ? (
+          <motion.p
+            key="busy"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center italic"
+            style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {t('checkInFlow.voice.transcribing')}
+          </motion.p>
+        ) : recording ? (
+          <motion.p
+            key="recording"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center italic"
+            style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {t('checkInFlow.voice.recordingCaption')}
+          </motion.p>
+        ) : micMessage ? (
+          <motion.p
+            key="mic-message"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center"
+            style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+          >
+            {micMessage}
+          </motion.p>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
 
 // --- Continue button -----------------------------------------------------
-export function ContinueButton({ onClick, disabled, label }: { onClick: () => void; disabled?: boolean; label?: string }) {
+export function ContinueButton({ onClick, disabled, label, loading }: { onClick: () => void; disabled?: boolean; label?: string; loading?: boolean }) {
   const { t } = useTranslation('dashboard');
   return (
     <button
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || loading}
       className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
       style={{
         background: FOREST_DEEP,
@@ -230,7 +255,7 @@ export function ContinueButton({ onClick, disabled, label }: { onClick: () => vo
       }}
     >
       <span>{label ?? t('checkInFlow.continueButton')}</span>
-      <ArrowRight className="w-4 h-4" />
+      {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
     </button>
   );
 }

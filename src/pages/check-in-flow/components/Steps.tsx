@@ -197,7 +197,7 @@ export function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step: vitals (wellbeing, energy, sleep, stress) ---------------------
-export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue }: {
+export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue, saving }: {
   wellbeing: number | null;
   setWellbeing: (v: number) => void;
   energy: number | null;
@@ -208,6 +208,7 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
   setStress: (v: number) => void;
   askSleep: boolean;
   onContinue: () => void;
+  saving?: boolean;
 }) {
   const { t } = useTranslation('dashboard');
   return (
@@ -258,7 +259,7 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
           {t('checkInFlow.vitals.needOverall', 'Pick how you are doing to carry on.')}
         </p>
       )}
-      <ContinueButton onClick={onContinue} disabled={wellbeing === null} />
+      <ContinueButton onClick={onContinue} disabled={wellbeing === null} loading={saving} />
     </div>
   );
 }
