@@ -182,7 +182,7 @@
     "startNext": "เริ่ม: {{trackName}}",
     "recommendedNextStep": "ขั้นตอนถัดไปที่แนะนำ",
     "joinCircle": "เข้าร่วม {{circleName}}",
-    "circleLabel": "Circle {{label}}",
+    "circleLabel": "กลุ่ม {{label}}",
     "circleTime": "ทุกวัน{{day}} เวลา {{time}}",
     "spotsAvailable_one": "มีที่ว่าง {{count}} ที่",
     "spotsAvailable_other": "มีที่ว่าง {{count}} ที่",

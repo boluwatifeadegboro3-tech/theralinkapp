@@ -5,7 +5,7 @@
     "subheadline": "أدوات مبنية على الأدلة للتغلب على القلق والاكتئاب والإرهاق.",
     "cta": "ابدأ مجاناً",
     "loginCta": "لدي حساب",
-    "trustLine": "Built with therapist feedback.",
+    "trustLine": "صُمم بالتعاون مع ملاحظات المعالجين.",
     "osTagline": "نظام التشغيل للرعاية النفسية الحديثة",
     "toggleTherapist": "أنا معالج",
     "toggleClient": "أنا عميل"
@@ -21,13 +21,13 @@
       "relationships": "صعوبة في التواصل مع الآخرين",
       "selfWorth": "عدم الشعور بالكفاية أبداً",
       "overthinking": "عقل يتسابق مع 'ماذا لو'",
-      "regulation": "Clients struggle with emotional regulation",
-      "insights": "Important insights are forgotten between sessions",
-      "homework": "Homework isn't always followed through",
-      "context": "Sessions start without context",
-      "visibility": "Therapists lack visibility between appointments"
+      "regulation": "يواجه العملاء صعوبة في تنظيم المشاعر",
+      "insights": "تُنسى الرؤى المهمة بين الجلسات",
+      "homework": "لا يتم دائمًا إنجاز الواجبات المنزلية",
+      "context": "تبدأ الجلسات دون سياق",
+      "visibility": "يفتقر المعالجون للرؤية بين المواعيد"
     },
-    "closing": "Theralink helps bridge this gap."
+    "closing": "يساعد ثيرالينك على سد هذه الفجوة."
   },
   "triedMethods": {
     "title": "لقد جربت بالفعل...",
@@ -72,16 +72,16 @@
         "description": "تواصل مع آخرين يفهمون"
       },
       "invite": {
-        "title": "Invite clients",
+        "title": "دعوة العملاء",
         "description": "Therapists choose suitable clients who may benefit from between-session support."
       },
       "engage": {
-        "title": "Clients engage between sessions",
-        "description": "Clients use emotional regulation tools and guided reflections."
+        "title": "يتفاعل العملاء بين الجلسات",
+        "description": "يستخدم العملاء أدوات تنظيم المشاعر والتأملات الموجهة."
       },
       "prepare": {
-        "title": "Prepare more effectively",
-        "description": "Therapists review simple insights before sessions."
+        "title": "استعداد أكثر فعالية",
+        "description": "يراجع المعالجون رؤى بسيطة قبل الجلسات."
       }
     }
   },
@@ -106,7 +106,7 @@
       "دعم مجتمعي من أقران في رحلات مماثلة",
       "أدوات للحظات الأزمات عندما تحتاجها أكثر"
     ],
-    "subtitle": "Theralink helps therapists:"
+    "subtitle": "يساعد ثيرالينك المعالجين على:"
   },
   "whoItsFor": {
     "title": "لمن هذا؟",
@@ -140,34 +140,34 @@
     "title": "مستعد للبدء؟",
     "subtitle": "اتخذ الخطوة الأولى اليوم.",
     "button": "ابدأ رحلتك",
-    "secondary": "Explore therapist tools",
-    "trustLine": "For therapists supporting real change."
+    "secondary": "استكشف أدوات المعالج",
+    "trustLine": "للمعالجين الذين يدعمون تغييرًا حقيقيًا."
   },
   "solution": {
-    "title": "Designed to support real therapeutic work",
+    "title": "صُمم لدعم العمل العلاجي الحقيقي",
     "blocks": {
       "emotional": {
-        "title": "Emotional regulation support",
-        "description": "Clients access structured tools to help them manage difficult moments between sessions."
+        "title": "دعم تنظيم المشاعر",
+        "description": "يحصل العملاء على أدوات منظمة تساعدهم على التعامل مع اللحظات الصعبة بين الجلسات."
       },
       "insights": {
-        "title": "Therapist insight tools",
-        "description": "Therapists can see engagement patterns and reflections to better understand progress."
+        "title": "أدوات رؤية للمعالج",
+        "description": "يمكن للمعالجين رؤية أنماط التفاعل والتأملات لفهم التقدم بشكل أفضل."
       },
       "sessions": {
-        "title": "Better prepared sessions",
-        "description": "Clients arrive more aware and engaged, allowing deeper therapeutic work."
+        "title": "جلسات أفضل استعدادًا",
+        "description": "يصل العملاء وهم أكثر وعيًا وتفاعلًا، مما يتيح عملًا علاجيًا أعمق."
       }
     }
   },
   "trust": {
-    "title": "Designed with clinical responsibility in mind",
+    "title": "صُمم مع مراعاة المسؤولية السريرية",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "يتحكم العملاء بما يشاركونه",
+      "لا تُسجَّل جلسات العلاج",
+      "ليس بديلاً عن العلاج",
+      "تصميم يركز على الخصوصية",
+      "تطوير يراعي اللائحة العامة لحماية البيانات (GDPR)"
     ]
   },
   "socialProof": {
@@ -176,9 +176,9 @@
     "quotesHeading": "ما يقوله المختبرون الأوائل"
   },
   "founder": {
-    "title": "Why I built Theralink",
-    "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
-    "attribution": "Sam Tife, Founder"
+    "title": "لماذا بنيت ثيرالينك",
+    "text": "بنيت ثيرالينك بعد أن رأيت مقدار العمل العلاجي الذي يحدث خارج غرفة العلاج. هدفي بسيط: مساعدة المعالجين على دعم عملائهم بين الجلسات دون زيادة عبء العمل.",
+    "attribution": "سام تايف، المؤسس"
   },
   "nav": {
     "howItWorks": "كيف يعمل",
