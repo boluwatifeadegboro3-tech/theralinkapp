@@ -11,8 +11,8 @@
     "conversations": "Conversations",
     "noConversations": "Aucune conversation",
     "startChat": "Commencer une conversation",
-    "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
-    "welcomeTitle": "How can I help you today?",
+    "limitReachedPlaceholder": "Limite quotidienne atteinte - passez à un forfait supérieur pour continuer",
+    "welcomeTitle": "Comment puis-je vous aider aujourd'hui ?",
     "defaultGreeting": "Hey. À quoi tu penses ?"
   },
   "messages": {
@@ -20,7 +20,7 @@
     "error": "Désolé, quelque chose s'est mal passé. Veuillez réessayer.",
     "limit": "Vous avez atteint votre limite quotidienne de messages.",
     "upgradePrompt": "Passez à Premium pour des conversations illimitées avec moi",
-    "limitReached": "Daily limit reached",
+    "limitReached": "Limite quotidienne atteinte",
     "loadError": "Erreur lors du chargement de la conversation",
     "tryAgain": "Veuillez réessayer",
     "signInRequired": "Connecte-toi pour discuter avec Thera",
@@ -43,9 +43,9 @@
     "sleep": "Je n'arrive pas à bien dormir",
     "mood": "Mon humeur est basse",
     "relationships": "J'ai des problèmes relationnels",
-    "moodPatterns": "Help me understand my mood patterns",
-    "groundingTechniques": "What are some grounding techniques?",
-    "stressManagement": "How can I manage stress better?"
+    "moodPatterns": "Aidez-moi à comprendre mes schémas d'humeur",
+    "groundingTechniques": "Quelles sont les techniques d'ancrage ?",
+    "stressManagement": "Comment puis-je mieux gérer mon stress ?"
   },
   "disclaimer": {
     "title": "Avertissement",
