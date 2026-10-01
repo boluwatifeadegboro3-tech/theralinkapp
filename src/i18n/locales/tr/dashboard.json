@@ -1374,22 +1374,22 @@
       "quickCheckIn": {
         "title": "Hızlı check-in",
         "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. TheraLink'teki her şey buradan öğrenir.",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "Check-in'i aç"
       },
       "todaysFocus": {
         "title": "Bugünün odağı",
         "body": "Bize anlattıklarınızdan oluşturulan kısa bir plan — genellikle uygulamada bir şey ve gerçek hayatta bir şey. Yapılanları işaretleyin; gününüze, ruh halinize ve saate göre uyum sağlar.",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "Odağımı göster"
       },
       "toolkit": {
         "title": "Araç seti",
         "body": "Amaçlarına göre gruplandırılmış pratik alıştırmalar: topraklama, düşünceleri sorgulama, TIPP, soğuk sıfırlama, uyku, endişe zamanı, öz-şefkat ve daha fazlası. Her biri sizi adım adım yönlendirir.",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "Araç setini aç"
       },
       "progress": {
         "title": "İlerleme",
         "body": "\"Daha iyiye mi gidiyorum?\" sorusuna açık bir cevap, ardından hikayeniz: 7, 30 veya 90 gün boyunca ruh hali ve stres, o zaman ile şimdi karşılaştırmaları, toparlanma süreleri, kazanımlar ve program ilerlemesi.",
-        "actionLabel": "See my progress"
+        "actionLabel": "İlerlememi gör"
       },
       "youreReady": {
         "title": "Hazırsınız",
@@ -1412,17 +1412,17 @@
       "clients": {
         "title": "Danışanlar",
         "body": "Bağlı tüm danışanlar tek bir listede, size en çok ihtiyaç duyana göre sıralanır. Bir danışanı açarak zaman çizelgesini, check-in'lerini, paylaşılan yansımalarını, değerlendirmelerini, notlarını ve ödevlerini görebilirsiniz.",
-        "actionLabel": "Open my clients"
+        "actionLabel": "Danışanlarımı aç"
       },
       "requests": {
         "title": "İstekler",
         "body": "Danışanlardan gelen bağlantı istekleri ve seans istekleri İstekler bölümüne düşer. Kabul edin veya reddedin; bir seansı kabul etmek onu doğrudan programınıza yerleştirir ve danışana otomatik olarak onaylandığını bildirir.",
-        "actionLabel": "Open requests"
+        "actionLabel": "İstekleri aç"
       },
       "sessions": {
         "title": "Seanslar",
         "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, TheraLink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "Seanslarımı aç"
       },
       "publicProfile": {
         "title": "Herkese açık profil",

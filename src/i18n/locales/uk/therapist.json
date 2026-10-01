@@ -1348,7 +1348,7 @@
       "alerts": "Сповіщення",
       "messages": "Повідомлення",
       "sessions": "Сесії",
-      "insights": "Thera Insights",
+      "insights": "Thera Інсайти",
       "profile": "Профіль",
       "analytics": "Аналітика",
       "tasks": "Завдання",
@@ -1380,7 +1380,7 @@
     "upgradeBody": "Ви на плані <strong>{{current}}</strong>. Покращте до <strong>{{target}}</strong>, щоб розблокувати цю функцію."
   },
   "therapistInsightsView": {
-    "title": "Thera Insights",
+    "title": "Thera Інсайти",
     "subtitle": "Сигнали, які Thera помітила серед вашого активного навантаження. Позначте будь-який як приватну нотатку одним натисканням.",
     "filters": {
       "all": "Усі",
@@ -1650,7 +1650,7 @@
       "messages": "Повідомлення",
       "sessions": "Сесії",
       "workspace": "Робочий простір",
-      "insights": "Thera Insights",
+      "insights": "Thera Інсайти",
       "notifications": "Сповіщення",
       "analytics": "Аналітика",
       "profile": "Профіль",

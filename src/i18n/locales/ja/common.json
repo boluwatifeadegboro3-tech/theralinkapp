@@ -13,8 +13,8 @@
     "back": "戻る",
     "growth": "マイ進捗",
     "progress": "進捗",
-    "findTherapist": "Find a Therapist",
-    "therapistPortal": "Therapist Portal",
+    "findTherapist": "セラピストを探す",
+    "therapistPortal": "セラピストポータル",
     "moderation": "Moderation",
     "admin": "Admin",
     "enterprise": "Enterprise",
@@ -25,7 +25,7 @@
     "crisis": "Crisis",
     "resources": "Resources",
     "console": "Console",
-    "applyTherapist": "Apply to be a Therapist",
+    "applyTherapist": "セラピストとして応募する",
     "reflections": "Reflections",
     "history": "履歴"
   },
@@ -40,12 +40,12 @@
     "loading": "読み込み中...",
     "edit": "Edit",
     "delete": "Delete",
-    "tryAgain": "Try Again"
+    "tryAgain": "もう一度試す"
   },
   "errors": {
     "generic": "問題が発生しました",
     "networkError": "ネットワークエラー。接続を確認してください。",
-    "unauthorized": "You are not authorized to perform this action.",
+    "unauthorized": "この操作を行う権限がありません。",
     "completionNotSaved": "ウェルビーイング履歴に保存されませんでした — このアクションの進捗は引き続き記録されています。",
     "feedbackNotSaved": "そのフィードバックは保存されませんでした — もう一度お試しください。"
   },
@@ -54,209 +54,209 @@
     "text": "Theralinkは専門的なメンタルヘルス治療の代わりにはなりません。"
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "その他...",
+    "tellUsMore": "詳しく教えてください...",
+    "selectAllThatApply": "当てはまるものをすべて選択してください",
+    "continueToSignUp": "サインアップに進む",
+    "applyAsTherapist": "セラピストとして応募する",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{current}} / {{total}}",
+    "professionalPath": "🌿 専門家としての道を選ばれましたね。セラピストとして設定を進めます",
+    "alreadyHaveAccount": "すでにアカウントをお持ちですか？ログイン",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "フィードバックを送信",
+    "dismissInstallPrompt": "インストールプロンプトを閉じる",
+    "mainNavigation": "メインナビゲーション",
+    "circleActions": "サークルの操作",
+    "reportCircle": "このサークルの問題を報告",
+    "theralinkHome": "Theralinkホーム",
+    "userActions": "ユーザー操作",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "ダッシュボードのインサイト",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "バナーを閉じる",
+    "notificationList": "通知リスト",
+    "toggleMenu": "メニューを切り替え",
+    "featureInfo": "機能の説明",
+    "toggleSidebar": "サイドバーを切り替え",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "前のページに戻る",
+    "nextPage": "次のページに進む",
     "breadcrumb": "breadcrumb",
     "closeNotification": "通知を閉じる"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - 現代セラピーのためのオペレーティングシステム",
+      "description": "個人のためのプライベートな避難所であり、セラピストのための高性能なクライアント管理システムでもある、1つの強力なプラットフォームです。"
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "サインインまたはアカウント作成",
+      "description": "Theralinkアカウントにサインインするか、新規に作成して、感情の調整と心の明晰さへの旅を始めましょう。"
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "あなたのダッシュボード",
+      "description": "進捗を追跡し、ガイド付きトラックにアクセスして、パーソナライズされた推奨事項とともに心の健康の旅を管理しましょう。"
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "60秒で今の気分を振り返りましょう。気分やストレスレベルを記録し、時間をかけて自己理解を深めます。"
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "ガイド付きトラック",
+      "description": "不安、抑うつ、燃え尽き症候群、人間関係、感情の調整をカバーする12の体系的なセルフヘルプトラックを探索できます。"
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "ピアサポートサークル",
+      "description": "モデレート付きのピアサポートグループに参加し、同じような旅をしている人たちとつながりましょう。安全で、体系的で、支えあえる場です。"
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "スキルライブラリ",
+      "description": "呼吸法、グラウンディング、感情の調整、認知の再構成などの対処スキルを閲覧し、練習できます。"
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "今すぐ助けを得る",
+      "description": "危機時のリソース、緊急連絡先、すぐに使えるグラウンディングのテクニックに、必要なときにすぐアクセスできます。"
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "緊急時の落ち着き",
+      "description": "つらい瞬間に気持ちを整えるための、呼吸法、グラウンディング、ボディスキャンのガイド付きエクササイズです。"
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "AIサポートチャット",
+      "description": "心にあることを、サポートしてくれるAIコンパニオンと話してみましょう。パーソナライズされたガイダンスと対処法が得られます。"
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "プロフィールと設定",
+      "description": "アカウント設定、好み、目標、プライバシーオプションを管理できます。"
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "あなたについて教えてください",
+      "description": "いくつかの質問に答えて、Theralinkの体験をパーソナライズするのに役立ててください。"
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Theralinkへようこそ",
+      "description": "セットアップを完了して、パーソナライズされた心の健康の旅を始めましょう。"
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "あなたのジャーナル",
+      "description": "個人的なメモ、気分の記録履歴、時間をかけた気づきとともに、あなたの旅を振り返りましょう。"
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "マイリフレクション",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "アクティビティと継続記録",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "ページが見つかりません",
+      "description": "お探しのページは存在しません。ホームページに戻ってご利用を続けてください。"
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "データ処理契約",
+      "description": "Theralinkがセラピストに代わって個人データをどのように処理するか、英国GDPRおよび2018年データ保護法に準拠して説明します。"
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "セーフガーディングポリシー",
+      "description": "危機の検出、エスカレーション手順、ケアの義務を含む、危害のリスクにさらされているユーザーを保護するためのTheralinkの取り組みです。"
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "セラピスト契約",
+      "description": "セラピストとTheralinkプラットフォームとの専門的な関係を規定する条件です。"
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "利用規約（許容される利用ポリシー）",
+      "description": "禁止行為や執行措置を含む、すべてのTheralinkユーザーに適用されるプラットフォームのルールと期待事項です。"
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "進捗とインサイト",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "あなたについて最もよく当てはまるものは？",
+      "therapist": "セラピストまたは臨床家です",
+      "counsellor": "カウンセラーまたは心理士です",
+      "coach": "コーチまたはウェルネス専門家です",
+      "client": "サポートを求めているクライアントです",
+      "organisation": "クリニックや組織を代表しています",
+      "exploring": "Theralinkを見ているだけです"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Theralinkに何を求めていますか？",
+      "anxiety": "不安や心配",
+      "stress": "ストレスや燃え尽き症候群",
+      "depression": "気分の落ち込みやうつ",
+      "relationships": "人間関係の悩み",
+      "self_worth": "自己価値や自信",
+      "trauma": "トラウマや過去の出来事",
+      "life_change": "人生の転機や変化",
+      "general": "全般的な心の健康"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "どのようなサポートをお探しですか？",
+      "therapist": "セラピストやカウンセラーとの取り組み",
+      "self_guided": "セルフガイドのツールやエクササイズ",
+      "peer_support": "ピアサポートやグループサークル",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "まだ決めていません。探しているところです"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "Theralinkに何を期待していますか？",
+      "client_engagement": "クライアントのエンゲージメントと成果の向上",
+      "session_prep": "セッション準備の迅速化",
+      "emotional_support": "クライアントのための感情調整ツールの提供",
+      "between_sessions": "セッション間のクライアントサポート",
+      "group_work": "グループセラピーやサークルの運営",
+      "marketplace": "マーケットプレイスを通じた新規クライアントの獲得"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "主にどのように働いていますか？",
+      "solo": "個人開業",
+      "clinic": "クリニックまたはグループ診療",
+      "organisation": "組織や従業員のウェルネス",
+      "remote": "完全リモート／遠隔診療"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "始める前に、私たちに知っておいてほしいことはありますか？",
+      "placeholder": "任意です。あなたの体験をパーソナライズするのに役立つことがあれば教えてください。",
+      "therapistPlaceholder": "任意です。あなたの診療、クライアント層、目標について教えてください。"
     }
   },
   "myTherapist": {
-    "title": "My Therapist",
+    "title": "担当セラピスト",
     "connected": "Connected",
-    "invitePending": "Invite Pending",
-    "connectionRequest": "Therapist Connection Request",
-    "wantsToConnect": "{{name}} wants to connect with you",
-    "aTherapist": "A therapist",
+    "invitePending": "招待保留中",
+    "connectionRequest": "セラピスト接続リクエスト",
+    "wantsToConnect": "{{name}}さんがあなたとつながりたいと考えています",
+    "aTherapist": "セラピスト",
     "accept": "Accept",
     "decline": "Decline",
-    "acceptInvite": "Accept Invite",
-    "connectionAccepted": "Therapist connection accepted!",
-    "inviteDeclined": "Invitation declined",
-    "inviteReceived": "Therapist invite received",
-    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
-    "viewDashboard": "View Therapist Dashboard",
-    "messageBtn": "Message Therapist",
-    "exercises": "My Exercises",
+    "acceptInvite": "招待を承認",
+    "connectionAccepted": "セラピストとの接続が承認されました！",
+    "inviteDeclined": "招待を辞退しました",
+    "inviteReceived": "セラピストからの招待を受信しました",
+    "inviteDesc": "{{name}}さんがあなたを接続に招待しています。承認してセラピーの旅を始めましょう。",
+    "viewDashboard": "セラピストダッシュボードを表示",
+    "messageBtn": "セラピストにメッセージを送る",
+    "exercises": "自分のエクササイズ",
     "sessions": "Sessions",
-    "noExercises": "No exercises assigned yet",
-    "noSessions": "No video sessions scheduled",
-    "backToDashboard": "Back to Dashboard",
-    "noConnection": "No Therapist Connected",
-    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
-    "defaultName": "Your Therapist",
-    "connectedSince": "Connected since {{date}}",
-    "dueDate": "Due {{date}}",
+    "noExercises": "まだ割り当てられたエクササイズはありません",
+    "noSessions": "予定されているビデオセッションはありません",
+    "backToDashboard": "ダッシュボードに戻る",
+    "noConnection": "セラピストが接続されていません",
+    "noConnectionDesc": "有効なセラピスト接続がありません。ダッシュボードから招待を承認してください。",
+    "defaultName": "担当セラピスト",
+    "connectedSince": "{{date}}から接続中",
+    "dueDate": "期限：{{date}}",
     "statusCompleted": "Completed",
-    "statusInProgress": "In Progress",
+    "statusInProgress": "進行中",
     "statusPending": "Pending",
     "invitationPending": "招待は承認待ちです",
     "invitationPendingDesc": "{{name}}へのつながりリクエストは、相手の承認をお待ちしています。承認されると、こちらでメッセージのやり取りやセッションの予約ができるようになります。",
@@ -300,9 +300,9 @@
   "time": {
     "today": "Today",
     "yesterday": "Yesterday",
-    "daysAgo": "{{count}} days ago",
-    "weeksAgo": "{{count}} weeks ago",
-    "monthsAgo": "{{count}} months ago"
+    "daysAgo": "{{count}}日前",
+    "weeksAgo": "{{count}}週間前",
+    "monthsAgo": "{{count}}か月前"
   },
   "footer": {
     "brandTagline": "セッションとセッションの間のサポート",

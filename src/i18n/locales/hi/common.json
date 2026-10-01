@@ -13,8 +13,8 @@
     "back": "वापस",
     "growth": "मेरी प्रगति",
     "progress": "प्रगति",
-    "findTherapist": "Find a Therapist",
-    "therapistPortal": "Therapist Portal",
+    "findTherapist": "थेरेपिस्ट खोजें",
+    "therapistPortal": "थेरेपिस्ट पोर्टल",
     "moderation": "Moderation",
     "admin": "Admin",
     "enterprise": "Enterprise",
@@ -25,7 +25,7 @@
     "crisis": "Crisis",
     "resources": "Resources",
     "console": "Console",
-    "applyTherapist": "Apply to be a Therapist",
+    "applyTherapist": "थेरेपिस्ट बनने के लिए आवेदन करें",
     "reflections": "Reflections",
     "history": "इतिहास"
   },
@@ -40,12 +40,12 @@
     "loading": "लोड हो रहा है...",
     "edit": "Edit",
     "delete": "Delete",
-    "tryAgain": "Try Again"
+    "tryAgain": "पुनः प्रयास करें"
   },
   "errors": {
     "generic": "कुछ गलत हो गया",
     "networkError": "नेटवर्क त्रुटि। अपना कनेक्शन जांचें।",
-    "unauthorized": "You are not authorized to perform this action.",
+    "unauthorized": "आपको यह कार्रवाई करने की अनुमति नहीं है।",
     "completionNotSaved": "यह आपके कल्याण इतिहास में सहेजा नहीं गया — इस कार्रवाई पर आपकी प्रगति अभी भी दर्ज है।",
     "feedbackNotSaved": "वह फीडबैक सहेजा नहीं गया — कृपया पुनः प्रयास करें।"
   },
@@ -54,209 +54,209 @@
     "text": "Theralink पेशेवर मानसिक स्वास्थ्य उपचार का विकल्प नहीं है।"
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "कुछ और...",
+    "tellUsMore": "हमें और बताएं...",
+    "selectAllThatApply": "जो भी लागू हो उसे चुनें",
+    "continueToSignUp": "साइन अप जारी रखें",
+    "applyAsTherapist": "थेरेपिस्ट के रूप में आवेदन करें",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{total}} में से {{current}}",
+    "professionalPath": "🌿 आप पेशेवर पथ पर हैं। हम आपको एक थेरेपिस्ट के रूप में सेट करेंगे",
+    "alreadyHaveAccount": "पहले से खाता है? लॉग इन करें",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "फीडबैक भेजें",
+    "dismissInstallPrompt": "इंस्टॉल प्रॉम्प्ट खारिज करें",
+    "mainNavigation": "मुख्य नेविगेशन",
+    "circleActions": "सर्कल क्रियाएं",
+    "reportCircle": "इस सर्कल के साथ किसी समस्या की रिपोर्ट करें",
+    "theralinkHome": "Theralink होम",
+    "userActions": "उपयोगकर्ता क्रियाएं",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "डैशबोर्ड इनसाइट्स",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "बैनर खारिज करें",
+    "notificationList": "सूचना सूची",
+    "toggleMenu": "मेनू टॉगल करें",
+    "featureInfo": "फीचर जानकारी",
+    "toggleSidebar": "साइडबार टॉगल करें",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "पिछले पेज पर जाएं",
+    "nextPage": "अगले पेज पर जाएं",
     "breadcrumb": "breadcrumb",
     "closeNotification": "सूचना बंद करें"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - आधुनिक थेरेपी के लिए ऑपरेटिंग सिस्टम",
+      "description": "व्यक्तियों के लिए एक निजी शरणस्थल और थेरेपिस्ट के लिए एक उच्च-प्रदर्शन क्लाइंट प्रबंधन प्रणाली, एक शक्तिशाली प्लेटफॉर्म में एकीकृत।"
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "साइन इन करें या खाता बनाएं",
+      "description": "अपनी भावनात्मक नियमन और मानसिक स्पष्टता की यात्रा शुरू करने के लिए अपने Theralink खाते में साइन इन करें या एक नया खाता बनाएं।"
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "आपका डैशबोर्ड",
+      "description": "अपनी प्रगति ट्रैक करें, निर्देशित ट्रैक्स तक पहुंचें, और व्यक्तिगत सिफारिशों के साथ अपनी भावनात्मक कल्याण यात्रा प्रबंधित करें।"
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "आप कैसा महसूस कर रहे हैं इस पर विचार करने के लिए 60 सेकंड लें। अपना मूड, तनाव स्तर ट्रैक करें, और समय के साथ आत्म-जागरूकता बनाएं।"
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "निर्देशित ट्रैक्स",
+      "description": "चिंता, अवसाद, बर्नआउट, रिश्तों और भावनात्मक नियमन को कवर करने वाले 12 संरचित सेल्फ-हेल्प ट्रैक्स एक्सप्लोर करें।"
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "पीयर सपोर्ट सर्कल",
+      "description": "समान यात्राओं पर अन्य लोगों से जुड़ने के लिए संचालित पीयर सपोर्ट समूहों में शामिल हों। सुरक्षित, संरचित और सहायक।"
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "स्किल लाइब्रेरी",
+      "description": "सांस लेने, ग्राउंडिंग, भावनात्मक नियमन और संज्ञानात्मक पुनर्गठन के लिए मुकाबला कौशल ब्राउज़ करें और अभ्यास करें।"
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "अभी मदद पाएं",
+      "description": "जब आपको तुरंत सहायता की जरूरत हो तो संकट संसाधन, आपातकालीन संपर्क, और तत्काल ग्राउंडिंग तकनीकों तक पहुंचें।"
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "आपातकालीन शांति",
+      "description": "संकट के क्षणों के दौरान आपको नियमित करने में मदद के लिए निर्देशित श्वास, ग्राउंडिंग, और बॉडी स्कैन अभ्यास।"
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "AI सपोर्ट चैट",
+      "description": "हमारे सहायक AI साथी के साथ अपने मन की बात करें। व्यक्तिगत मार्गदर्शन और मुकाबला रणनीतियां प्राप्त करें।"
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "आपकी प्रोफ़ाइल और सेटिंग्स",
+      "description": "अपनी खाता सेटिंग्स, प्राथमिकताएं, लक्ष्य, और गोपनीयता विकल्प प्रबंधित करें।"
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "आपको जानना",
+      "description": "हमें आपके Theralink अनुभव को व्यक्तिगत बनाने में मदद करने के लिए कुछ सवालों के जवाब दें।"
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Theralink में आपका स्वागत है",
+      "description": "अपनी व्यक्तिगत भावनात्मक कल्याण यात्रा शुरू करने के लिए अपना सेटअप पूरा करें।"
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "आपकी डायरी",
+      "description": "व्यक्तिगत नोट्स, मूड ट्रैकिंग इतिहास, और समय के साथ इनसाइट्स के साथ अपनी यात्रा पर विचार करें।"
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "मेरे विचार",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "गतिविधि और स्ट्रीक",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "पृष्ठ नहीं मिला",
+      "description": "आप जिस पेज को खोज रहे हैं वह मौजूद नहीं है। जारी रखने के लिए होमपेज पर लौटें।"
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "डेटा प्रोसेसिंग समझौता",
+      "description": "Theralink थेरेपिस्ट की ओर से UK GDPR और डेटा प्रोटेक्शन एक्ट 2018 के अनुपालन में व्यक्तिगत डेटा को कैसे संसाधित करता है।"
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "सुरक्षा नीति",
+      "description": "नुकसान के जोखिम वाले उपयोगकर्ताओं की सुरक्षा के लिए Theralink का दृष्टिकोण, जिसमें संकट पहचान, एस्केलेशन प्रक्रियाएं, और देखभाल का कर्तव्य शामिल है।"
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "थेरेपिस्ट समझौता",
+      "description": "थेरेपिस्ट और Theralink प्लेटफॉर्म के बीच पेशेवर संबंध को नियंत्रित करने वाली शर्तें।"
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "स्वीकार्य उपयोग नीति",
+      "description": "निषिद्ध आचरण और प्रवर्तन सहित, सभी Theralink उपयोगकर्ताओं के लिए प्लेटफॉर्म नियम और अपेक्षाएं।"
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "प्रगति और इनसाइट्स",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "आपका सबसे अच्छा वर्णन क्या करता है?",
+      "therapist": "मैं एक थेरेपिस्ट या क्लिनिशियन हूं",
+      "counsellor": "मैं एक काउंसलर या साइकोलॉजिस्ट हूं",
+      "coach": "मैं एक कोच या वेलनेस प्रोफेशनल हूं",
+      "client": "मैं सहायता चाहने वाला क्लाइंट हूं",
+      "organisation": "मैं एक क्लिनिक या संगठन का प्रतिनिधित्व करता हूं",
+      "exploring": "बस Theralink एक्सप्लोर कर रहा हूं"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "आप Theralink पर क्यों आए हैं?",
+      "anxiety": "चिंता और बेचैनी",
+      "stress": "तनाव और बर्नआउट",
+      "depression": "कम मूड या अवसाद",
+      "relationships": "रिश्तों की चुनौतियां",
+      "self_worth": "आत्म-सम्मान और आत्मविश्वास",
+      "trauma": "ट्रॉमा और बीती घटनाएं",
+      "life_change": "जीवन परिवर्तन और बदलाव",
+      "general": "सामान्य मानसिक कल्याण"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "आप किस तरह की सहायता चाहते हैं?",
+      "therapist": "एक थेरेपिस्ट या काउंसलर के साथ काम करना",
+      "self_guided": "सेल्फ-गाइडेड टूल्स और अभ्यास",
+      "peer_support": "पीयर सपोर्ट और समूह सर्कल",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "अभी तक निश्चित नहीं। मैं एक्सप्लोर कर रहा हूं"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "आप Theralink से किस चीज़ में मदद की उम्मीद कर रहे हैं?",
+      "client_engagement": "क्लाइंट जुड़ाव और परिणामों में सुधार",
+      "session_prep": "तेज़ सत्र तैयारी और नोट्स",
+      "emotional_support": "क्लाइंट्स के लिए भावनात्मक नियमन उपकरण प्रदान करना",
+      "between_sessions": "सत्रों के बीच क्लाइंट्स की सहायता करना",
+      "group_work": "समूह थेरेपी या सर्कल चलाना",
+      "marketplace": "मार्केटप्लेस के माध्यम से नए क्लाइंट्स तक पहुंचना"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "आप मुख्य रूप से कैसे काम करते हैं?",
+      "solo": "एकल निजी प्रैक्टिस",
+      "clinic": "क्लिनिक या समूह प्रैक्टिस",
+      "organisation": "संगठन या कर्मचारी कल्याण",
+      "remote": "पूरी तरह से रिमोट / टेलीहेल्थ"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "क्या कुछ ऐसा है जो आप शुरू करने से पहले हमें बताना चाहेंगे?",
+      "placeholder": "वैकल्पिक। कुछ भी साझा करें जो हमें आपके अनुभव को व्यक्तिगत बनाने में मदद करे।",
+      "therapistPlaceholder": "वैकल्पिक। हमें अपनी प्रैक्टिस, क्लाइंट बेस, या लक्ष्यों के बारे में बताएं।"
     }
   },
   "myTherapist": {
-    "title": "My Therapist",
+    "title": "मेरा थेरेपिस्ट",
     "connected": "Connected",
-    "invitePending": "Invite Pending",
-    "connectionRequest": "Therapist Connection Request",
-    "wantsToConnect": "{{name}} wants to connect with you",
-    "aTherapist": "A therapist",
+    "invitePending": "आमंत्रण लंबित",
+    "connectionRequest": "थेरेपिस्ट कनेक्शन अनुरोध",
+    "wantsToConnect": "{{name}} आपसे जुड़ना चाहते हैं",
+    "aTherapist": "एक थेरेपिस्ट",
     "accept": "Accept",
     "decline": "Decline",
-    "acceptInvite": "Accept Invite",
-    "connectionAccepted": "Therapist connection accepted!",
-    "inviteDeclined": "Invitation declined",
-    "inviteReceived": "Therapist invite received",
-    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
-    "viewDashboard": "View Therapist Dashboard",
-    "messageBtn": "Message Therapist",
-    "exercises": "My Exercises",
+    "acceptInvite": "आमंत्रण स्वीकार करें",
+    "connectionAccepted": "थेरेपिस्ट कनेक्शन स्वीकार किया गया!",
+    "inviteDeclined": "आमंत्रण अस्वीकार किया गया",
+    "inviteReceived": "थेरेपिस्ट आमंत्रण प्राप्त हुआ",
+    "inviteDesc": "{{name}} ने आपको जुड़ने के लिए आमंत्रित किया है। अपनी थेरेपी यात्रा शुरू करने के लिए स्वीकार करें।",
+    "viewDashboard": "थेरेपिस्ट डैशबोर्ड देखें",
+    "messageBtn": "थेरेपिस्ट को संदेश भेजें",
+    "exercises": "मेरे अभ्यास",
     "sessions": "Sessions",
-    "noExercises": "No exercises assigned yet",
-    "noSessions": "No video sessions scheduled",
-    "backToDashboard": "Back to Dashboard",
-    "noConnection": "No Therapist Connected",
-    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
-    "defaultName": "Your Therapist",
-    "connectedSince": "Connected since {{date}}",
-    "dueDate": "Due {{date}}",
+    "noExercises": "अभी तक कोई अभ्यास निर्धारित नहीं किया गया",
+    "noSessions": "कोई वीडियो सत्र निर्धारित नहीं",
+    "backToDashboard": "डैशबोर्ड पर वापस जाएं",
+    "noConnection": "कोई थेरेपिस्ट जुड़ा नहीं है",
+    "noConnectionDesc": "आपके पास कोई सक्रिय थेरेपिस्ट कनेक्शन नहीं है। अपने डैशबोर्ड से एक आमंत्रण स्वीकार करें।",
+    "defaultName": "आपका थेरेपिस्ट",
+    "connectedSince": "{{date}} से जुड़े हुए",
+    "dueDate": "देय तिथि {{date}}",
     "statusCompleted": "Completed",
-    "statusInProgress": "In Progress",
+    "statusInProgress": "प्रगति में",
     "statusPending": "Pending",
     "addNotePlaceholder": "अपने थेरेपिस्ट के लिए एक नोट जोड़ें (वैकल्पिक)…",
     "assignmentCompleted": "असाइनमेंट पूरा हुआ!",
@@ -300,9 +300,9 @@
   "time": {
     "today": "Today",
     "yesterday": "Yesterday",
-    "daysAgo": "{{count}} days ago",
-    "weeksAgo": "{{count}} weeks ago",
-    "monthsAgo": "{{count}} months ago"
+    "daysAgo": "{{count}} दिन पहले",
+    "weeksAgo": "{{count}} सप्ताह पहले",
+    "monthsAgo": "{{count}} महीने पहले"
   },
   "addToHomeBanner": {
     "addToHomeScreen": "होम स्क्रीन पर जोड़ें",
