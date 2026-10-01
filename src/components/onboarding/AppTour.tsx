@@ -203,6 +203,9 @@ export function AppTour() {
 
   useEffect(() => {
     if (!profile?.id) return;
+    // Wait until the role is known — otherwise a therapist whose role is
+    // still loading would be shown (and marked as having seen) the client tour.
+    if (userRole == null) return;
     const key = `${storageKey}:${profile.id}`;
     // Fast local guard so the tour never flashes for someone who has seen it.
     if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
@@ -245,7 +248,7 @@ export function AppTour() {
       cancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [profile?.id, storageKey, isTherapist]);
+  }, [profile?.id, storageKey, isTherapist, userRole]);
 
   // Replay on demand from anywhere in the app.
   useEffect(() => {
@@ -267,7 +270,9 @@ export function AppTour() {
   }, [awaitingResume, steps.length]);
 
   // Replay via URL flag (?tour=1) so Settings can link here from another screen.
+  // Waits for the role so a therapist replaying gets the therapist steps.
   useEffect(() => {
+    if (userRole == null) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('tour') !== '1') return;
     setStep(0);
@@ -279,7 +284,7 @@ export function AppTour() {
       '',
       window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
     );
-  }, []);
+  }, [userRole]);
 
 
   const dismiss = () => {
