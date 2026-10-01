@@ -270,7 +270,9 @@ export function AppTour() {
   }, [awaitingResume, steps.length]);
 
   // Replay via URL flag (?tour=1) so Settings can link here from another screen.
+  // Waits for the role so a therapist replaying gets the therapist steps.
   useEffect(() => {
+    if (userRole == null) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('tour') !== '1') return;
     setStep(0);
@@ -282,7 +284,7 @@ export function AppTour() {
       '',
       window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
     );
-  }, []);
+  }, [userRole]);
 
 
   const dismiss = () => {
