@@ -171,7 +171,14 @@ export function useSupportChat() {
 
     let opening: { content: string; chips?: string[] } | undefined;
 
-    if (staticKeys[source]) {
+    if (source === 'carrying_update' && ref) {
+      // Carries the actual named concern through, instead of a generic
+      // "you updated what you're carrying" line with no specifics.
+      opening = {
+        content: t('contextualOpenings.carryingUpdateWithLabel', { label: ref }),
+        chips: t('contextualOpenings.carryingUpdate.chips', { returnObjects: true }) as string[],
+      };
+    } else if (staticKeys[source]) {
       opening = {
         content: t(`contextualOpenings.${staticKeys[source]}.content`),
         chips: t(`contextualOpenings.${staticKeys[source]}.chips`, { returnObjects: true }) as string[],
@@ -184,6 +191,14 @@ export function useSupportChat() {
       opening = {
         content: t('contextualOpenings.moment.content', { label }),
         chips: t('contextualOpenings.moment.chips', { returnObjects: true }) as string[],
+      };
+    } else if (ref) {
+      // No canned template for this source, but real content was passed
+      // through (e.g. a dashboard insight's own text) - use it directly
+      // instead of starting a blank conversation and discarding it.
+      opening = {
+        content: t('contextualOpenings.withRef.content', { ref: ref.slice(0, 200) }),
+        chips: t('contextualOpenings.withRef.chips', { returnObjects: true }) as string[],
       };
     }
 

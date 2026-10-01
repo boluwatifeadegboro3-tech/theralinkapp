@@ -319,9 +319,7 @@ export default function SupportPath() {
               navigate("/dashboard");
             }}
             onTalkToThera={() =>
-              navigate(
-                `/thera?seed=${encodeURIComponent(t("dashboard:supportPath.theraSeedMessage", { label: topLabel }))}`,
-              )
+              navigate(`/thera?from=carrying_update&ref=${encodeURIComponent(topLabel)}`)
             }
           />
         )}

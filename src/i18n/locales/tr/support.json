@@ -205,6 +205,15 @@
         "Hâlâ ağır",
         "İkisinin arasında bir yerde"
       ]
+    },
+    "carryingUpdateWithLabel": "Az önce \"{{label}}\" ifadesini en çok ağırlık veren şey olarak belirttin. Bunu konuşmak isterim.",
+    "withRef": {
+      "content": "Az önce üzerinde çalıştığın şeyi görebiliyorum: \"{{ref}}\". Oradan devam edelim.",
+      "chips": [
+        "Devam edelim",
+        "Bir şey değişti",
+        "Baştan başlayalım"
+      ]
     }
   },
   "checkInPrime": {

@@ -205,6 +205,15 @@
         "Noch schwer",
         "Irgendwo dazwischen"
       ]
+    },
+    "carryingUpdateWithLabel": "Du hast gerade „{{label}}\" als das Lauteste benannt. Ich würde gerne darüber sprechen.",
+    "withRef": {
+      "content": "Ich sehe, woran du gerade gearbeitet hast: „{{ref}}\". Lass uns dort weitermachen.",
+      "chips": [
+        "Weitermachen",
+        "Etwas hat sich geändert",
+        "Lieber neu beginnen"
+      ]
     }
   },
   "checkInPrime": {

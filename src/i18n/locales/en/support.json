@@ -109,10 +109,18 @@
     "emergencyLabel": "Emergency services",
     "hours24_7": "24 hours, every day",
     "lines": {
-      "lifeline988": { "description": "Free, confidential support for people in distress." },
-      "samaritans": { "description": "Someone to talk to, whatever you are going through." },
-      "shout": { "description": "Text-based support if talking out loud feels like too much." },
-      "nhs111": { "description": "Urgent medical and mental health help that is not life-threatening." }
+      "lifeline988": {
+        "description": "Free, confidential support for people in distress."
+      },
+      "samaritans": {
+        "description": "Someone to talk to, whatever you are going through."
+      },
+      "shout": {
+        "description": "Text-based support if talking out loud feels like too much."
+      },
+      "nhs111": {
+        "description": "Urgent medical and mental health help that is not life-threatening."
+      }
     }
   },
   "crisisSupportLink": {
@@ -209,6 +217,15 @@
         "Lighter",
         "Still heavy",
         "Somewhere in between"
+      ]
+    },
+    "carryingUpdateWithLabel": "I just named \"{{label}}\" as what's loudest. I'd like to talk through it.",
+    "withRef": {
+      "content": "I can see what you were just working through: \"{{ref}}\". Let's pick up from there.",
+      "chips": [
+        "Let's continue",
+        "Something's changed",
+        "Start fresh instead"
       ]
     }
   },
