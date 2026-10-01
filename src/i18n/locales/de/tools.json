@@ -257,12 +257,12 @@
             "time": "3 Min."
           },
           "ors": {
-            "title": "ORS. Outcome Rating Scale",
+            "title": "ORS. Ergebnis-Bewertungsskala",
             "description": "Kurzes 4-Item-Maß zum Sitzungsergebnis (zu Beginn der Sitzung)",
             "time": "1 Min."
           },
           "srs": {
-            "title": "SRS. Session Rating Scale",
+            "title": "SRS. Sitzungs-Bewertungsskala",
             "description": "Kurzes 4-Item-Maß zur therapeutischen Allianz (am Ende der Sitzung)",
             "time": "1 Min."
           },
@@ -1187,7 +1187,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Urge-Surfing-Timer",
-    "activeTitle": "Urge Surfing",
+    "activeTitle": "Verlangen aussitzen",
     "description": "Verlangen erreicht seinen Höhepunkt und lässt in 15–20 Minuten nach. Dieses Werkzeug führt Sie durch das Aussitzen der Welle, statt ihr nachzugeben.",
     "whatUrge": "Welches Verlangen erleben Sie gerade?",
     "urgePlaceholder": "z. B. Verlangen zu trinken, zu scrollen, mich zu isolieren…",

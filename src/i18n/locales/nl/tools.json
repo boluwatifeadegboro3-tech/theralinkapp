@@ -53,7 +53,7 @@
             "time": "5 min"
           },
           "urge-surfing": {
-            "title": "Urge surfing",
+            "title": "Surfen op de drang",
             "description": "Laat hunkeringen voorbijgaan zonder ernaar te handelen",
             "time": "15 min"
           },
@@ -257,12 +257,12 @@
             "time": "3 min"
           },
           "ors": {
-            "title": "ORS. Outcome Rating Scale",
+            "title": "ORS. Schaal voor uitkomstbeoordeling",
             "description": "Snelle meting van 4 items over het resultaat van de sessie (aan het begin)",
             "time": "1 min"
           },
           "srs": {
-            "title": "SRS. Session Rating Scale",
+            "title": "SRS. Schaal voor sessiebeoordeling",
             "description": "Snelle meting van 4 items over de therapeutische werkrelatie (aan het einde)",
             "time": "1 min"
           },
@@ -1027,7 +1027,7 @@
     "helpsMeasure": "Dit helpt je te meten of de techniek {{label}} voor jou werkte.",
     "scaleNone": "0. Geen",
     "scaleUnbearable": "10. Ondraaglijk",
-    "begin": "Begin {{label}}",
+    "begin": "{{label}} beginnen",
     "pause": "Pauzeren",
     "start": "Start",
     "nextStep": "Volgende stap",
@@ -1187,7 +1187,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
-    "activeTitle": "Urge Surfing",
+    "activeTitle": "Surfen op de Drang",
     "description": "Hunkeringen bereiken hun piek en zakken weer weg binnen 15–20 minuten. Deze tool begeleidt je bij het surfen op de golf in plaats van ernaar te handelen.",
     "whatUrge": "Welke drang ervaar je?",
     "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",
