@@ -1,6 +1,7 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ErrorFallback } from '@/components/ErrorFallback';
+import { logClientError } from '@/lib/logClientError';
 
 /**
  * errorElement for the router's root route. React Router's data routers
@@ -15,6 +16,7 @@ export function RouteErrorBoundary() {
   const { t } = useTranslation('common');
   const error = useRouteError();
   console.error('RouteErrorBoundary caught an error:', error);
+  logClientError('route', error);
 
   const message = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
