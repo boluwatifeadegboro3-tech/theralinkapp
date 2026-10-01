@@ -983,22 +983,22 @@
     "enabledDesc": "This client can message you (if your global setting allows it)."
   },
   "practiceInsightsGrid": {
-    "attentionTitle": "Clients Needing Attention",
-    "missedCheckIns": "↓ {{count}} missed check ins",
-    "decliningMood": "↓ {{count}} declining mood",
-    "riskFlags": "↓ {{count}} risk flags",
-    "allOnTrack": "All clients are on track ✓",
-    "viewClients": "View clients",
-    "engagementTitle": "Engagement Health",
+    "attentionTitle": "ผู้รับบริการที่ต้องให้ความสนใจ",
+    "missedCheckIns": "↓ ขาดการเช็กอิน {{count}} ครั้ง",
+    "decliningMood": "↓ อารมณ์ลดลง {{count}} ราย",
+    "riskFlags": "↓ สัญญาณความเสี่ยง {{count}} รายการ",
+    "allOnTrack": "ผู้รับบริการทุกคนอยู่ในแนวทางที่ดี ✓",
+    "viewClients": "ดูผู้รับบริการ",
+    "engagementTitle": "สุขภาพการมีส่วนร่วม",
     "active": "active",
-    "engagementHint": "Based on recent check ins and reflection completion.",
-    "progressTitle": "Progress Overview",
-    "improving": "Improving: {{count}}",
-    "stable": "Stable: {{count}}",
-    "review": "Review: {{count}}",
-    "activityTitle": "Between sessions Activity",
-    "reflectionsCompleted": "Reflections completed",
-    "pendingResponses": "Pending responses"
+    "engagementHint": "อิงจากการเช็กอินล่าสุดและการทำแบบทบทวนให้เสร็จสมบูรณ์",
+    "progressTitle": "ภาพรวมความคืบหน้า",
+    "improving": "ดีขึ้น: {{count}}",
+    "stable": "คงที่: {{count}}",
+    "review": "ควรทบทวน: {{count}}",
+    "activityTitle": "กิจกรรมระหว่างเซสชัน",
+    "reflectionsCompleted": "แบบทบทวนที่ทำเสร็จแล้ว",
+    "pendingResponses": "การตอบกลับที่รอดำเนินการ"
   },
   "quietModeCard": {
     "loading": "Loading Quiet Mode…",
@@ -1663,22 +1663,22 @@
     "hero": "Therapists save <1>~10–15 minutes</1> per session by reading Theralink's before your session digest instead of asking clients to recap."
   },
   "submittedScreen": {
-    "cardTitle": "Your application is with our clinical review team",
-    "cardDescription": "Thank you for taking the time to apply. Every application is read carefully by a member of our team.",
-    "applicationReceived": "Application received",
-    "signedInAs": "Signed in as <mono>{{email}}</mono>",
-    "submissionOnFile": "Your submission is safely on file.",
-    "reviewTimeTitle": "Typical review time",
-    "reviewTimeBody": "usually within minutes, up to 24 hours. We prioritise care over speed. some applications take a little longer.",
-    "whatsNextTitle": "What happens next",
-    "whatsNextBody": "A clinical reviewer verifies your credentials, then your Therapist Console unlocks automatically at next sign-in.",
-    "howWeReachYouTitle": "How we'll reach you",
-    "howWeReachYouBody": "You'll receive an email decision. If we need anything else, we'll write to you directly. please don't message support to check status.",
-    "whileYouWaitTitle": "While you wait",
-    "whileYouWaitBody": "You're welcome to experience Theralink the way clients do. It's the fastest way to understand what your future clients will feel.",
-    "exploreWhileYouWait": "Explore Theralink while you wait",
-    "contactSupport": "Contact support",
-    "orEmail": "Or email <mail>info@theralinkapp.me</mail>"
+    "cardTitle": "ใบสมัครของคุณอยู่กับทีมตรวจสอบทางคลินิกของเราแล้ว",
+    "cardDescription": "ขอบคุณที่สละเวลาสมัคร ใบสมัครทุกฉบับได้รับการอ่านอย่างละเอียดโดยสมาชิกในทีมของเรา",
+    "applicationReceived": "ได้รับใบสมัครแล้ว",
+    "signedInAs": "เข้าสู่ระบบในชื่อ <mono>{{email}}</mono>",
+    "submissionOnFile": "ใบสมัครของคุณถูกจัดเก็บไว้อย่างปลอดภัยแล้ว",
+    "reviewTimeTitle": "ระยะเวลาตรวจสอบโดยทั่วไป",
+    "reviewTimeBody": "โดยปกติภายในไม่กี่นาที สูงสุดไม่เกิน 24 ชั่วโมง เราให้ความสำคัญกับความใส่ใจมากกว่าความรวดเร็ว บางใบสมัครอาจใช้เวลานานกว่านั้นเล็กน้อย",
+    "whatsNextTitle": "ขั้นตอนถัดไป",
+    "whatsNextBody": "ผู้ตรวจสอบทางคลินิกจะยืนยันคุณวุฒิของคุณ จากนั้น Therapist Console ของคุณจะปลดล็อกโดยอัตโนมัติในการเข้าสู่ระบบครั้งถัดไป",
+    "howWeReachYouTitle": "วิธีที่เราจะติดต่อคุณ",
+    "howWeReachYouBody": "คุณจะได้รับผลการพิจารณาทางอีเมล หากเราต้องการข้อมูลเพิ่มเติม เราจะติดต่อคุณโดยตรง กรุณาอย่าส่งข้อความถึงฝ่ายสนับสนุนเพื่อสอบถามสถานะ",
+    "whileYouWaitTitle": "ระหว่างที่คุณรอ",
+    "whileYouWaitBody": "คุณสามารถสัมผัสประสบการณ์ Theralink ในแบบเดียวกับผู้รับบริการได้ตามสบาย นี่คือวิธีที่เร็วที่สุดในการเข้าใจสิ่งที่ผู้รับบริการในอนาคตของคุณจะรู้สึก",
+    "exploreWhileYouWait": "สำรวจ Theralink ระหว่างรอ",
+    "contactSupport": "ติดต่อฝ่ายสนับสนุน",
+    "orEmail": "หรืออีเมล <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "ดาวน์โหลดข้อมูลของฉัน",
@@ -1860,31 +1860,31 @@
     "viewPendingRequests": "View pending requests"
   },
   "pending": {
-    "signOut": "Sign out",
-    "reviewTitle": "Application under review",
-    "reviewDescription": "Thanks for applying to join Theralink as a clinician. Our team is reviewing your credentials.",
+    "signOut": "ออกจากระบบ",
+    "reviewTitle": "ใบสมัครอยู่ระหว่างการตรวจสอบ",
+    "reviewDescription": "ขอบคุณที่สมัครเข้าร่วม Theralink ในฐานะผู้ให้บริการทางคลินิก ทีมงานของเรากำลังตรวจสอบคุณวุฒิของคุณ",
     "received": {
-      "title": "Application received",
-      "signedInAsPrefix": "Signed in as"
+      "title": "ได้รับใบสมัครแล้ว",
+      "signedInAsPrefix": "เข้าสู่ระบบในชื่อ"
     },
     "reviewTime": {
-      "title": "Typical review time",
-      "body": "usually within minutes, up to 24 hours. We'll email you when a decision is made."
+      "title": "ระยะเวลาตรวจสอบโดยทั่วไป",
+      "body": "โดยปกติภายในไม่กี่นาที สูงสุดไม่เกิน 24 ชั่วโมง เราจะส่งอีเมลแจ้งเมื่อมีผลการพิจารณา"
     },
     "consoleUnlock": {
-      "title": "Your console unlocks once approved",
-      "body": "You'll automatically be routed to the Therapist Console at next sign-in."
+      "title": "คอนโซลของคุณจะปลดล็อกเมื่อได้รับการอนุมัติ",
+      "body": "คุณจะถูกนำไปยัง Therapist Console โดยอัตโนมัติในการเข้าสู่ระบบครั้งถัดไป"
     },
     "exploreWhileWait": {
-      "title": "Want to use the app while you wait?",
-      "body": "Try Theralink the way clients do. Check-ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.",
-      "cta": "Explore Theralink while you wait"
+      "title": "อยากใช้แอปในระหว่างที่รอไหม?",
+      "body": "ลองใช้ Theralink ในแบบเดียวกับผู้รับบริการ ทั้งการเช็กอิน Moments และเพื่อน AI นี่คือวิธีที่เร็วที่สุดในการเข้าใจประสบการณ์ที่ผู้รับบริการของคุณจะได้รับ",
+      "cta": "สำรวจ Theralink ระหว่างรอ"
     },
-    "contactSupport": "Contact support",
-    "emailPrompt": "Or email",
+    "contactSupport": "ติดต่อฝ่ายสนับสนุน",
+    "emailPrompt": "หรืออีเมล",
     "rejected": {
-      "title": "Application not approved",
-      "description": "We were unable to approve your application at this time.",
+      "title": "ใบสมัครไม่ได้รับการอนุมัติ",
+      "description": "เราไม่สามารถอนุมัติใบสมัครของคุณได้ในขณะนี้",
       "reasonLabel": "Reason",
       "reapply": "Re-apply"
     }
