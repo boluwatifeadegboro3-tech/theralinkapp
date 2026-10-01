@@ -1841,57 +1841,57 @@
     },
     "eyebrow": "Chào mừng đến với Theralink",
     "heading": "Bảng điều khiển của bạn đã sẵn sàng.",
-    "body": "Hãy dành một chút thời gian khi bạn sẵn sàng. Mọi thứ đã được chuẩn bị sẵn cho bạn.",
+    "body": "Hãy dành chút thời gian khi bạn sẵn sàng. Mọi thứ đã được thiết lập cho bạn.",
     "openConsole": "Mở bảng điều khiển của tôi"
   },
   "marketplace": {
-    "therapistFallback": "Therapist",
-    "therapistFallbackLabel": "Therapist",
+    "therapistFallback": "Nhà trị liệu",
+    "therapistFallbackLabel": "Nhà trị liệu",
     "acceptingClients": "Đang nhận khách hàng mới",
     "currentlyFull": "Hiện đã kín lịch",
     "requested": "Đã yêu cầu ✓",
     "cancelRequest": "Hủy yêu cầu",
     "connected": "Đã kết nối ✓",
     "requestSession": "Yêu cầu buổi trị liệu",
-    "back": "Back",
+    "back": "Quay lại",
     "badge": "Tìm nhà trị liệu",
-    "heading": "Tìm sự hỗ trợ",
-    "subtitle": "Duyệt qua danh sách nhà trị liệu đã được xác minh và yêu cầu một buổi trị liệu.",
-    "viewPendingRequests": "Xem yêu cầu đang chờ"
+    "heading": "Tìm kiếm hỗ trợ",
+    "subtitle": "Duyệt qua các nhà trị liệu đã được xác minh và yêu cầu một buổi trị liệu.",
+    "viewPendingRequests": "Xem các yêu cầu đang chờ"
   },
   "pending": {
     "signOut": "Đăng xuất",
     "reviewTitle": "Hồ sơ đang được xem xét",
-    "reviewDescription": "Cảm ơn bạn đã đăng ký tham gia Theralink với tư cách chuyên gia lâm sàng. Đội ngũ của chúng tôi đang xem xét chứng chỉ của bạn.",
+    "reviewDescription": "Cảm ơn bạn đã ứng tuyển để tham gia Theralink với tư cách chuyên gia lâm sàng. Đội ngũ của chúng tôi đang xem xét chứng chỉ của bạn.",
     "received": {
-      "title": "Đã nhận hồ sơ đăng ký",
-      "signedInAsPrefix": "Đã đăng nhập với"
+      "title": "Đã nhận hồ sơ",
+      "signedInAsPrefix": "Đã đăng nhập với tên"
     },
     "reviewTime": {
       "title": "Thời gian xem xét thông thường",
-      "body": "thường trong vài phút, tối đa 24 giờ. Chúng tôi sẽ gửi email khi có quyết định."
+      "body": "thường trong vài phút, tối đa 24 giờ. Chúng tôi sẽ gửi email cho bạn khi có quyết định."
     },
     "consoleUnlock": {
-      "title": "Bảng điều khiển của bạn sẽ mở khóa khi được duyệt",
-      "body": "Bạn sẽ tự động được chuyển đến Bảng điều khiển nhà trị liệu vào lần đăng nhập tiếp theo."
+      "title": "Bảng điều khiển của bạn sẽ mở khóa khi hồ sơ được duyệt",
+      "body": "Bạn sẽ tự động được chuyển đến Bảng điều khiển Nhà trị liệu vào lần đăng nhập tiếp theo."
     },
     "exploreWhileWait": {
-      "title": "Muốn dùng thử ứng dụng trong lúc chờ đợi?",
-      "body": "Hãy trải nghiệm Theralink theo cách khách hàng trải nghiệm. Kiểm tra cảm xúc, Khoảnh khắc, người bạn đồng hành AI. Đây là cách nhanh nhất để hiểu trải nghiệm mà khách hàng của bạn sẽ có.",
+      "title": "Muốn dùng ứng dụng trong lúc chờ đợi?",
+      "body": "Hãy trải nghiệm Theralink theo cách khách hàng của bạn trải nghiệm. Điểm danh, Khoảnh khắc, người bạn đồng hành AI. Đây là cách nhanh nhất để hiểu trải nghiệm mà khách hàng của bạn sẽ có.",
       "cta": "Khám phá Theralink trong lúc chờ đợi"
     },
     "contactSupport": "Liên hệ hỗ trợ",
     "emailPrompt": "Hoặc gửi email tới",
     "rejected": {
       "title": "Hồ sơ chưa được duyệt",
-      "description": "Chúng tôi chưa thể duyệt hồ sơ đăng ký của bạn vào lúc này.",
-      "reasonLabel": "Reason",
-      "reapply": "Re-apply"
+      "description": "Chúng tôi chưa thể duyệt hồ sơ của bạn vào lúc này.",
+      "reasonLabel": "Lý do",
+      "reapply": "Nộp lại hồ sơ"
     }
   },
   "profilePage": {
-    "back": "Back",
-    "therapistFallback": "Therapist",
+    "back": "Quay lại",
+    "therapistFallback": "Nhà trị liệu",
     "notFound": "Không tìm thấy nhà trị liệu.",
     "backToSearch": "Quay lại tìm kiếm",
     "responseTime": {
@@ -1901,81 +1901,81 @@
       "withinHours": "Thường trả lời trong vòng {{hours}} giờ"
     },
     "dayLabels": {
-      "mon": "Mon",
-      "tue": "Tue",
-      "wed": "Wed",
-      "thu": "Thu",
-      "fri": "Fri",
-      "sat": "Sat",
-      "sun": "Sun"
+      "mon": "T2",
+      "tue": "T3",
+      "wed": "T4",
+      "thu": "T5",
+      "fri": "T6",
+      "sat": "T7",
+      "sun": "CN"
     },
     "winLabels": {
-      "morning": "AM",
-      "afternoon": "PM",
-      "evening": "Eve"
+      "morning": "Sáng",
+      "afternoon": "Chiều",
+      "evening": "Tối"
     },
     "sessionFormat": {
       "inPerson": "Trực tiếp",
-      "online": "Online",
+      "online": "Trực tuyến",
       "both": "Trực tuyến & Trực tiếp"
     },
     "request": {
       "connectedWith": "Bạn đã kết nối với {{name}}",
       "openChat": "Mở trò chuyện",
-      "pending": "Yêu cầu kết nối đang chờ xử lý",
-      "cancelling": "Cancelling…",
+      "pending": "Yêu cầu kết nối đang chờ",
+      "cancelling": "Đang hủy…",
       "cancelRequest": "Hủy yêu cầu",
       "title": "Yêu cầu kết nối",
       "description": "Giới thiệu bản thân và chia sẻ điều bạn mong muốn được hỗ trợ.",
-      "placeholder": "Xin chào, tôi muốn trao đổi về…",
-      "sending": "Sending…",
+      "placeholder": "Xin chào, tôi muốn trò chuyện về…",
+      "sending": "Đang gửi…",
       "requestConnection": "Yêu cầu kết nối",
       "notAccepting": "Hiện không nhận khách hàng mới."
     },
     "toasts": {
       "requestSentTitle": "Đã gửi yêu cầu",
       "requestSentDesc": "Nhà trị liệu sẽ xem xét yêu cầu của bạn. Bạn có thể theo dõi trong mục Kết nối.",
-      "errorTitle": "Error",
-      "sendFailed": "Gửi yêu cầu không thành công.",
+      "errorTitle": "Lỗi",
+      "sendFailed": "Không thể gửi yêu cầu.",
       "cancelledTitle": "Đã hủy yêu cầu",
-      "cancelledDesc": "Bạn có thể gửi yêu cầu mới bất cứ lúc nào bạn muốn.",
-      "cancelFailed": "Hủy yêu cầu không thành công."
+      "cancelledDesc": "Bạn có thể gửi yêu cầu mới bất cứ khi nào bạn muốn.",
+      "cancelFailed": "Không thể hủy yêu cầu."
     },
-    "verifiedBadge": "Verified",
+    "verifiedBadge": "Đã xác minh",
     "yearsExperience": "{{years}}+ năm kinh nghiệm",
     "worksWithClientsIn": "Làm việc với khách hàng tại {{list}}",
     "accepting": "Đang nhận khách hàng mới",
-    "notCurrentlyAccepting": "Hiện không nhận thêm",
+    "notCurrentlyAccepting": "Hiện không nhận khách hàng mới",
     "aboutName": "Giới thiệu về {{firstName}}",
-    "shortIntroduction": "Giới thiệu ngắn",
+    "shortIntroduction": "Giới thiệu ngắn gọn",
     "areasICanHelpWith": "Các lĩnh vực tôi có thể hỗ trợ",
-    "whoIWorkWith": "Tôi làm việc với ai",
+    "whoIWorkWith": "Đối tượng tôi làm việc cùng",
     "goodFitIf": "Bạn có thể phù hợp nếu…",
     "howIWork": "Cách tôi làm việc",
-    "approachesIDrawOn": "Các phương pháp tôi áp dụng",
+    "approachesIDrawOn": "Phương pháp tôi áp dụng",
     "myStyle": "Phong cách của tôi",
-    "whatToExpect": "Những điều cần mong đợi",
-    "experience": "Experience",
+    "whatToExpect": "Những gì bạn có thể mong đợi",
+    "experience": "Kinh nghiệm",
     "yearsOfPractice": "{{years}}+ năm hành nghề",
     "verifiedByTheralink": "Được Theralink xác minh",
     "practicalInformation": "Thông tin thực tế",
-    "fee": "Fee",
+    "fee": "Phí",
     "perSession": "mỗi buổi",
     "sessionLength": "Thời lượng buổi trị liệu",
     "minutesValue": "{{minutes}} phút",
-    "formats": "Formats",
+    "formats": "Hình thức",
     "timeZone": "Múi giờ",
     "responseTimeLabel": "Thời gian phản hồi",
     "slidingScale": "Mức phí linh hoạt",
     "availableOnRequest": "Có sẵn khi được yêu cầu",
-    "languages": "Languages",
-    "accessibilityLabel": "Accessibility:",
+    "languages": "Ngôn ngữ",
+    "accessibilityLabel": "Khả năng tiếp cận:",
     "clientLocationsAccepted": "Khu vực khách hàng được chấp nhận",
-    "weeklyAvailability": "Lịch rảnh trong tuần",
-    "inclusivitySpecialisms": "Tính hòa nhập & chuyên môn",
+    "weeklyAvailability": "Lịch trống hàng tuần",
+    "inclusivitySpecialisms": "Hòa nhập & Chuyên môn",
     "worksInLanguages": "Làm việc bằng {{count}} ngôn ngữ",
     "clientReviews": "Đánh giá từ khách hàng",
-    "introVideoTitle": "Video giới thiệu nhà trị liệu"
+    "introVideoTitle": "Giới thiệu nhà trị liệu"
   },
   "onboarding": {
     "meta": {
