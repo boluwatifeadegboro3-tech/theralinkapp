@@ -276,58 +276,58 @@
     }
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
+    "title": "习惯追踪器",
+    "description": "养成稳定的日常习惯。每天打勾，查看每周的进展。",
+    "addPlaceholder": "例如：按时服药、步行15分钟...",
+    "emptyState": "在上方添加你的第一个习惯，开始追踪",
     "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitAdded": "已添加习惯",
+    "habitRemoved": "已移除习惯"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "微任务目标",
+    "description": "设定一个目标，把它拆解成小步骤。小小的成功会积累成动力。",
+    "goalPlaceholder": "例如：改善睡眠习惯",
+    "taskPlaceholder": "添加一个微任务...",
+    "emptyState": "创建你的第一个目标，开始行动",
+    "goalCompleted": "🎉 目标已完成！"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
+    "title": "暴露阶梯",
+    "description": "从最不焦虑到最焦虑，逐步面对你所害怕的情境。",
+    "addStep": "添加一级",
+    "placeholder": "描述你害怕的情境...",
     "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
+    "markSuccess": "标记为成功尝试",
+    "recordAttempt": "记录一次尝试",
+    "emptyState": "还没有项目。添加你的第一个恐惧，开始使用。",
+    "overallProgress": "整体进展",
+    "leastScary": "最不可怕",
+    "mostScary": "最可怕",
+    "howToUse": "使用方法：",
+    "added": "已添加到你的阶梯",
+    "greatProgress": "很棒的进展！🎉",
+    "everyAttempt": "每一次尝试都在积累力量",
     "cancel": "Cancel",
     "toastAddFailedTitle": "添加项目失败",
     "toastRecordFailedTitle": "记录尝试失败",
     "toastDeleteFailedTitle": "删除失败"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "title": "思维挑战者",
+    "description": "运用CBT（认知行为疗法）技巧，挑战无益的思维模式。",
+    "emotionPlaceholder": "或输入你自己的情绪...",
+    "evidenceForPlaceholder": "有哪些事实或经历支持这个想法？请诚实作答...",
+    "evidenceAgainstPlaceholder": "有哪些证据与这个想法相矛盾？想一想...",
+    "balancedPlaceholder": "写下一个更平衡、更符合现实的表述...",
     "prev": "Previous",
     "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works",
+    "history": "以往的挑战记录",
+    "guidingQuestions": "引导性问题",
+    "saved": "思维挑战已保存！",
+    "newChallenge": "新的挑战",
+    "saveComplete": "保存并完成",
+    "howItWorks": "使用原理",
     "toastSaveFailedTitle": "保存失败"
   },
   "worryTimeScheduler": {
@@ -354,16 +354,16 @@
     "processedCount": "已处理（{{count}}）"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "精力审查",
+    "description": "记录一天中什么在消耗你的精力，什么在补充你的精力。",
+    "drains": "精力消耗",
+    "gains": "精力补充",
+    "customDrainPlaceholder": "自定义消耗因素...",
+    "customGainPlaceholder": "自定义补充因素...",
+    "saved": "精力审查已保存！",
+    "savedDesc": "随时间关注你的模式变化。",
+    "cognitiveLoad": "认知负荷",
+    "decisions": "做出的决定数"
   },
   "behavioralActivation": {
     "title": "行为激活记录",
@@ -405,43 +405,43 @@
     "masteryHint": "你觉得自己有多大的成就感？"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
+    "title": "专注时段规划器",
+    "description": "通过内置休息的专注时段，管理你的注意力。",
+    "completedPlaceholder": "描述你完成的内容…",
+    "distractionPlaceholder": "是什么让你分心？",
+    "start": "开始专注",
     "pause": "Pause",
     "resume": "Resume",
     "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
+    "focusTime": "专注时间",
+    "breakTime": "休息时间",
     "distractions": "Distractions",
     "toastSavedTitle": "专注时段已保存",
     "toastSaveFailedTitle": "无法保存"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "反刍思维计时器",
+    "description": "为担忧设定一个时间限制，然后练习放下它。",
+    "timesUp": "时间到！",
+    "timesUpDesc": "你专属的担忧时间已经结束。",
+    "addTopic": "添加一个主题",
+    "addTopicDesc": "在这段时间里，你想思考什么？",
+    "sessionSaved": "记录已保存！",
+    "sessionSavedDesc": "你正在建立更健康的思维模式。",
+    "insightPlaceholder": "你有什么新的领悟吗？这个担忧是可以采取行动的吗？",
+    "thoughtPlaceholder": "写下你心中所想..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
+    "title": "忧虑决策树",
+    "description": "一个帮助你有效处理担忧的决策树。",
+    "worryPlaceholder": "我担心的是...",
+    "actionableMessage": "你已经制定了计划。现在迈出第一小步吧。",
+    "releaseMessage": "你选择了放下无法掌控的事情，这需要勇气。",
+    "isActionable": "这件事可以采取行动吗？",
     "yes": "Yes",
     "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over",
+    "whatCanYouDo": "你能做些什么？",
+    "startOver": "重新开始",
     "identifyHeading": "你在想什么？",
     "identifySubheading": "写下占据你心思的那个担忧",
     "continueBtn": "继续",
@@ -514,53 +514,53 @@
     "tryThoughtChallengerBtn": "试试思维挑战工具 →"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "认知扭曲指南",
+    "description": "学会识别常见的思维陷阱。",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "name": "非黑即白思维",
+        "example": "\"如果我不完美，我就是彻底的失败者。\"",
+        "fix": "寻找中间地带。大多数事情都处于一个光谱之中。"
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"我工作上犯了个错误，肯定会被解雇。\"",
+        "fix": "问问自己：\"最有可能发生的结果是什么？\"而不是最坏的结果。"
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "读心术",
+        "example": "\"他们觉得我无聊又古怪。\"",
+        "fix": "你无法读懂别人的想法，去核实证据吧。"
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "妄下断言",
+        "example": "\"这件事肯定会出问题。\"",
+        "fix": "预测不等于事实。在类似情况下，以前发生过什么？"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "情绪化推理",
+        "example": "\"我感到焦虑，所以一定有危险的事情在发生。\"",
+        "fix": "感受不等于事实。即使没有真正的危险，焦虑也会出现。"
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "应该式思维",
+        "example": "\"我现在应该已经走出来了。\"",
+        "fix": "把\"应该\"换成\"我希望\"，这样更温和、也更现实。"
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"我真是个笨蛋。\"",
+        "fix": "描述行为，而不是评价这个人：\"我犯了一个错误。\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "贬低积极面",
+        "example": "\"那句赞美不算数，他们只是客气而已。\"",
+        "fix": "你会用同样的方式否定朋友的成就吗？"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"朋友取消了约会，一定是因为我。\"",
+        "fix": "考虑所有可能的解释，而不只是自责。"
       }
     ]
   },
@@ -617,52 +617,52 @@
     }
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
+    "title": "沟通模板",
+    "description": "为困难对话准备的即用脚本。",
+    "customizePlaceholder": "自定义你的话术...",
+    "copied": "已复制到剪贴板！",
     "customize": "Customize",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "优雅地说不",
+        "script": "谢谢你想到我。我现在没办法[请求内容]，感谢你的理解。"
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "寻求帮助",
+        "script": "我在[情境]上遇到了困难，真的需要一些支持。你能帮我[具体请求]吗？这对我意义重大。"
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "给出建设性反馈",
+        "script": "我注意到了[具体行为]，想分享一下我的看法。我认为[观察/影响]。你怎么看？我也愿意听听你的想法。"
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "真诚地道歉",
+        "script": "我想为[具体行为]道歉。我明白这给你带来了影响，我愿意为我的部分承担责任。我会努力[具体改变]。我们可以聊聊接下来怎么做吗？"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "开启一段艰难的对话",
+        "script": "有件事我一直想跟你说。我感到[情绪]，因为我需要更多的[需求]。你愿意考虑[具体请求]吗？"
       }
     },
     "toastCopiedTitle": "已复制！",
     "toastCopiedDescription": "脚本已复制到剪贴板。"
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
+    "title": "危机应对计划",
+    "description": "为艰难时刻制定一份属于你自己的安全计划。",
+    "warningSigns": "预警信号",
+    "copingStrategies": "应对策略",
+    "trustedContacts": "可信赖的联系人",
     "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
+    "safeEnvironment": "安全的环境",
+    "reasonsToLive": "活下去的理由",
     "namePlaceholder": "Name",
     "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated.",
+    "serviceNamePlaceholder": "姓名／服务机构",
+    "safeEnvironmentPlaceholder": "让你的环境更安全的具体步骤...",
+    "reasonsPlaceholder": "对你来说最重要的东西。人、目标、价值观...",
+    "saved": "计划已保存！",
+    "savedDesc": "你的危机应对计划已更新。",
     "introText": "基于斯坦利-布朗模型的结构化安全计划。请与你的治疗师一起完成，或自行完成。",
     "supportContactsTitle": "5. 我可以联系求助的人",
     "supportContactsSubtitle": "在需要支持时可以联系的人",
@@ -696,30 +696,30 @@
     }
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "内在批评者转译器",
+    "description": "把苛刻的自我评判转化为富有同理心的语言。",
+    "criticPlaceholder": "写下你对自己说的苛刻的话...",
+    "compassionatePlaceholder": "用善意和理解重新表达...",
     "guidingPrompts": [
-      "What would you say to a friend in this situation?",
-      "What's the fear or need behind this criticism?",
-      "Can you add context or acknowledge difficulty?"
+      "如果是朋友遇到这种情况，你会对他们说什么？",
+      "这种批评背后的恐惧或需求是什么？",
+      "你能否加入一些背景，或承认当中的困难？"
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "critic": "你真懒。",
+        "compassionate": "你感到疲惫，正在与动力不足作斗争。没关系，每个人都会有精力低落的日子。"
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "critic": "你是个失败者。",
+        "compassionate": "你现在正面临挑战。挣扎并不能定义你的价值。"
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "critic": "没有人喜欢你。",
+        "compassionate": "你感到孤独、与人疏离。主动伸出手需要勇气。"
       }
     ],
-    "saved": "Translation saved!",
+    "saved": "转译已保存！",
     "journal": "Journal",
     "innerCriticSays": "内在批评者说：",
     "compassionateTranslationLabel": "慈悲的转译：",
@@ -736,18 +736,18 @@
     "toastDeletedDescription": "转译已移除。"
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "title": "会谈准备",
+    "description": "通过引导性提示，为你的治疗会谈做好准备。",
+    "weekHighlights": "本周要点",
+    "weekHighlightsPlaceholder": "让你印象深刻的关键事件、情境或时刻…",
+    "emotionalTone": "情绪基调",
+    "emotionalTonePlaceholder": "这周整体的情绪基调。例如：焦虑、更有希望、筋疲力尽…",
+    "topicToExplore": "想探讨的主题",
+    "topicToExplorePlaceholder": "你最想探讨的主题、话题或感受…",
+    "questionsForTherapist": "想问治疗师的问题",
+    "questionsPlaceholder": "任何你一直在想或想问的事情…",
     "save": "Save",
-    "saved": "Session prep saved!",
+    "saved": "会谈准备已保存！",
     "digestHeading": "会前摘要",
     "digestSubheading": "为你的治疗会话做好准备。你的治疗师可以看到这些笔记",
     "lastSaved": "上次保存于 {{time}}",
@@ -804,16 +804,16 @@
     "emptySubtitle": "追踪规律有助于你和你的治疗师。"
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "title": "每周反思",
+    "description": "回顾这一周，培养自我觉察。",
+    "winsLabel": "收获与进步",
+    "winsPlaceholder": "再小的收获也值得记录。一次好的对话、坚持了一个习惯、感到骄傲的时刻…",
     "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "challengesPlaceholder": "让你感到困难的情境、情绪或模式…",
+    "learningLabel": "关键收获",
+    "learningPlaceholder": "不是自我批评，只是一个真实的收获…",
     "save": "Save",
-    "saved": "Reflection saved!",
+    "saved": "反思已保存！",
     "subheading": "三个问题，带着意图结束这一周",
     "lastReflection": "上次反思于 {{time}}",
     "wentWellLabel": "✅ 这周什么进展顺利？",
@@ -827,46 +827,46 @@
     "toastSavedDescription": "很棒，你反思了这一周。"
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
+    "title": "社交自信追踪器",
+    "description": "记录并建立你在社交场合中的自信。",
+    "challengePlaceholder": "描述你面临的社交挑战…",
+    "reflectionPlaceholder": "发生了什么？你注意到了什么？",
+    "addChallenge": "添加挑战",
     "completed": "Completed",
     "skipped": "Skipped",
     "pending": "Pending",
-    "emptyState": "No challenges tracked yet",
+    "emptyState": "还没有记录任何挑战",
     "toastAddedTitle": "挑战已添加",
     "toastAddFailedTitle": "无法保存挑战",
     "toastRemovedTitle": "挑战已移除"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "改变准备度工作表",
+    "description": "评估你在改变过程中所处的阶段。",
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "还没有考虑改变，或者觉得改变是不可能的。"
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "意识到可能需要改变，但仍然犹豫，尚未下定决心。"
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "正在准备阶段：建立动力，规划最初的步骤。"
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "正在积极做出改变：需要投入大量努力，支持至关重要。"
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "维持已取得的进展：应对反复，巩固新的模式。"
       }
     },
     "save": "Save",
-    "saved": "Worksheet saved!",
+    "saved": "工作表已保存！",
     "history": "History",
     "toastSavedTitle": "工作表已保存",
     "toastSaveFailedTitle": "无法保存"

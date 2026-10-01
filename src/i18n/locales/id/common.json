@@ -146,127 +146,127 @@
     "badgeUk": "UK"
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
+    "somethingElse": "Hal lainnya...",
+    "tellUsMore": "Ceritakan lebih lanjut...",
+    "selectAllThatApply": "Pilih semua yang sesuai",
+    "continueToSignUp": "Lanjutkan ke Pendaftaran",
+    "applyAsTherapist": "Daftar sebagai Terapis",
     "continue": "Continue",
     "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "stepOf": "{{current}} dari {{total}}",
+    "professionalPath": "🌿 Anda berada di jalur profesional. kami akan menyiapkan Anda sebagai terapis",
+    "alreadyHaveAccount": "Sudah punya akun? Masuk",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
+    "sendFeedback": "Kirim masukan",
+    "dismissInstallPrompt": "Tutup perintah instalasi",
+    "mainNavigation": "Navigasi utama",
+    "circleActions": "Tindakan lingkaran",
+    "reportCircle": "Laporkan masalah dengan lingkaran ini",
+    "theralinkHome": "Beranda Theralink",
+    "userActions": "Tindakan pengguna",
     "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
+    "dashboardInsights": "Wawasan dasbor",
     "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
+    "dismissBanner": "Tutup spanduk",
+    "notificationList": "Daftar notifikasi",
+    "toggleMenu": "Alihkan menu",
+    "featureInfo": "Informasi fitur",
+    "toggleSidebar": "Alihkan bilah sisi",
     "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
+    "previousPage": "Ke halaman sebelumnya",
+    "nextPage": "Ke halaman berikutnya",
     "breadcrumb": "breadcrumb",
     "closeNotification": "Tutup notifikasi"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink - sistem operasi untuk terapi modern",
+      "description": "Tempat perlindungan pribadi bagi individu dan sistem manajemen klien berkinerja tinggi bagi terapis, disatukan dalam satu platform yang kuat."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "Masuk atau Buat Akun",
+      "description": "Masuk ke akun Theralink Anda atau buat akun baru untuk memulai perjalanan menuju regulasi emosi dan kejernihan mental."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "Dasbor Anda",
+      "description": "Pantau kemajuan Anda, akses jalur terpandu, dan kelola perjalanan kesehatan emosional Anda dengan rekomendasi yang dipersonalisasi."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "Luangkan 60 detik untuk merenungkan bagaimana perasaan Anda. Pantau suasana hati, tingkat stres, dan bangun kesadaran diri seiring waktu."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "Jalur Terpandu",
+      "description": "Jelajahi 12 jalur bantuan mandiri terstruktur yang mencakup kecemasan, depresi, kelelahan, hubungan, dan regulasi emosi."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "Lingkaran Dukungan Sebaya",
+      "description": "Bergabunglah dengan kelompok dukungan sebaya yang dimoderasi untuk terhubung dengan orang lain yang menjalani perjalanan serupa. Aman, terstruktur, dan suportif."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "Pustaka Keterampilan",
+      "description": "Jelajahi dan latih keterampilan mengatasi masalah untuk pernapasan, pembumian, regulasi emosi, dan pembingkaian ulang kognitif."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "Dapatkan Bantuan Sekarang",
+      "description": "Akses sumber daya krisis, kontak darurat, dan teknik pembumian segera saat Anda membutuhkan dukungan dengan cepat."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "Ketenangan Darurat",
+      "description": "Latihan pernapasan, pembumian, dan pemindaian tubuh terpandu untuk membantu Anda meregulasi diri saat momen sulit."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "Obrolan Dukungan AI",
+      "description": "Bicarakan apa yang ada di pikiran Anda dengan pendamping AI suportif kami. Dapatkan panduan personal dan strategi mengatasi masalah."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "Profil & Pengaturan Anda",
+      "description": "Kelola pengaturan akun, preferensi, target, dan opsi privasi Anda."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "Mengenal Anda",
+      "description": "Jawab beberapa pertanyaan untuk membantu kami mempersonalisasi pengalaman Theralink Anda."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Selamat Datang di Theralink",
+      "description": "Selesaikan pengaturan Anda untuk memulai perjalanan kesehatan emosional yang dipersonalisasi."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "Jurnal Anda",
+      "description": "Renungkan perjalanan Anda dengan catatan pribadi, riwayat pemantauan suasana hati, dan wawasan seiring waktu."
     },
     "reflections": {
-      "title": "My Reflections",
+      "title": "Refleksi Saya",
       "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
     },
     "activity": {
-      "title": "Activity & Streak",
+      "title": "Aktivitas & Rentetan",
       "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "Halaman Tidak Ditemukan",
+      "description": "Halaman yang Anda cari tidak ada. Kembali ke beranda untuk melanjutkan."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "Perjanjian Pemrosesan Data",
+      "description": "Bagaimana Theralink memproses data pribadi atas nama terapis, sesuai dengan UK GDPR dan Data Protection Act 2018."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "Kebijakan Perlindungan",
+      "description": "Pendekatan Theralink dalam melindungi pengguna yang berisiko mengalami bahaya, termasuk deteksi krisis, prosedur eskalasi, dan kewajiban perawatan."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "Perjanjian Terapis",
+      "description": "Ketentuan yang mengatur hubungan profesional antara terapis dan platform Theralink."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "Kebijakan Penggunaan yang Dapat Diterima",
+      "description": "Aturan platform dan ekspektasi untuk semua pengguna Theralink, termasuk perilaku yang dilarang dan penegakannya."
     },
     "progress": {
-      "title": "Progress & Insights",
+      "title": "Kemajuan & Wawasan",
       "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
@@ -465,53 +465,53 @@
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "Mana yang paling menggambarkan Anda?",
+      "therapist": "Saya seorang terapis atau klinisi",
+      "counsellor": "Saya seorang konselor atau psikolog",
+      "coach": "Saya seorang pelatih atau profesional kesehatan",
+      "client": "Saya klien yang mencari dukungan",
+      "organisation": "Saya mewakili klinik atau organisasi",
+      "exploring": "Hanya menjelajahi Theralink"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Apa yang membawa Anda ke Theralink?",
+      "anxiety": "Kecemasan & kekhawatiran",
+      "stress": "Stres & kelelahan",
+      "depression": "Suasana hati rendah atau depresi",
+      "relationships": "Tantangan hubungan",
+      "self_worth": "Harga diri & kepercayaan diri",
+      "trauma": "Trauma & peristiwa masa lalu",
+      "life_change": "Transisi & perubahan hidup",
+      "general": "Kesehatan mental secara umum"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
+      "question": "Jenis dukungan apa yang Anda cari?",
+      "therapist": "Bekerja dengan terapis atau konselor",
+      "self_guided": "Alat & latihan mandiri",
+      "peer_support": "Dukungan sebaya & lingkaran kelompok",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "not_sure": "Belum yakin. saya masih menjelajahi"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "Apa yang Anda harapkan dibantu oleh Theralink?",
+      "client_engagement": "Meningkatkan keterlibatan & hasil klien",
+      "session_prep": "Persiapan sesi & catatan yang lebih cepat",
+      "emotional_support": "Menyediakan alat regulasi emosi untuk klien",
+      "between_sessions": "Mendukung klien di antara sesi",
+      "group_work": "Menjalankan terapi kelompok atau lingkaran",
+      "marketplace": "Menjangkau klien baru melalui marketplace"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "Bagaimana Anda umumnya bekerja?",
+      "solo": "Praktik pribadi mandiri",
+      "clinic": "Klinik atau praktik kelompok",
+      "organisation": "Organisasi atau kesejahteraan karyawan",
+      "remote": "Sepenuhnya jarak jauh / telehealth"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "Ada hal lain yang ingin Anda sampaikan sebelum memulai?",
+      "placeholder": "Opsional. bagikan apa pun yang dapat membantu kami mempersonalisasi pengalaman Anda.",
+      "therapistPlaceholder": "Opsional. ceritakan tentang praktik, basis klien, atau tujuan Anda."
     }
   },
   "lensToggle": {

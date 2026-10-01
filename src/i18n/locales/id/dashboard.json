@@ -596,75 +596,75 @@
     }
   },
   "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
+  "moodGoal.hitDescription": "Rata-rata Anda adalah <strong>{{avgMood}}</strong> minggu ini. itu sudah mencapai atau melampaui target Anda sebesar {{goalTarget}}.",
   "moodGoal.keepGoal": "Pertahankan target",
-  "moodGoal.raiseGoal": "Raise it to {{value}}",
+  "moodGoal.raiseGoal": "Naikkan ke {{value}}",
   "moodGoal.progressTitle": "Kemajuan tidak selalu linear",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.progressSubtitle": "Dan itu tidak apa-apa. setiap minggu berbeda.",
+  "moodGoal.averaged": "Rata-rata Anda adalah <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", hanya <strong>{{gap}}</strong> lagi dari target Anda sebesar {{goalTarget}}",
   "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
   "moodGoal.breathe": "Luangkan waktu untuk bernapas",
-  "moodGoal.startBreaths": "Start 3 breaths",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.startBreaths": "Mulai 3 napas",
+  "moodGoal.breathOf": "Napas {{current}} dari {{total}}",
+  "moodGoal.whatFeltHard": "Apa yang terasa berat minggu ini?",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
+  "moodGoal.noJudgment": "Tanpa penilaian. cukup perhatikan...",
+  "moodGoal.whatHelped": "Apa satu hal kecil yang membantu?",
+  "moodGoal.smallestThing": "Bahkan hal terkecil pun berarti...",
   "moodGoal.keepTrying": "Terus mencoba",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "moodGoal.removeGoal": "Remove goal for now",
+  "moodGoal.adjustTo": "Sesuaikan ke {{value}}",
+  "moodGoal.removeGoal": "Hapus target untuk saat ini",
   "reflection.editTitle": "Edit Refleksi",
   "reflection.writeTitle": "Tulis Refleksi",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "reflection.description": "Luangkan waktu sejenak untuk merenungkan hari Anda. Apa yang ada di pikiran Anda?",
   "reflection.loading": "Loading...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
+  "reflection.placeholder": "Bagaimana perasaan Anda? Apa yang terjadi hari ini? Apa yang Anda syukuri?",
+  "reflection.words": "{{count}} kata",
+  "reflection.startWriting": "Mulai menulis...",
   "reflection.cancel": "Batal",
   "reflection.save": "Simpan",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
+  "reflection.saved": "Refleksi disimpan",
+  "reflection.viewAll": "Lihat semua",
+  "reflection.saveFailed": "Gagal menyimpan refleksi",
   "promo.unlockPremium": "Buka Premium",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.chatThera": "Chat with Thera",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteFriend": "Invite a Friend",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
+  "promo.premiumDescription": "Akses jalur terpandu, lingkaran sebaya, wawasan AI & lainnya.",
+  "promo.viewPlans": "Lihat Paket",
+  "promo.chatThera": "Mengobrol dengan Thera",
+  "promo.theraDescription": "Pendamping dukungan AI Anda siap mendengarkan kapan saja.",
+  "promo.startChat": "Mulai Obrolan",
+  "promo.inviteFriend": "Undang Teman",
+  "promo.inviteDescription": "Bagikan Theralink dan dapatkan hari Premium gratis bersama.",
+  "promo.shareLink": "Bagikan Tautan",
   "therapistBanner.title": "Konsol Terapis Anda siap",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
-  "therapistBanner.openConsole": "Open Therapist Console",
+  "therapistBanner.description": "Kelola klien, siapkan sesi, dan pantau kemajuan. semua di satu tempat.",
+  "therapistBanner.openConsole": "Buka Konsol Terapis",
   "weekly.title": "Minggu ini sekilas",
   "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.avgMood": "Avg mood",
-  "weekly.avgStress": "Avg stress",
-  "weekly.bestDay": "Best day",
-  "weekly.highestMood": "highest mood",
-  "weekly.vsLastWeek": "vs last week",
+  "weekly.avgMood": "Rata-rata suasana hati",
+  "weekly.avgStress": "Rata-rata stres",
+  "weekly.bestDay": "Hari terbaik",
+  "weekly.highestMood": "suasana hati tertinggi",
+  "weekly.vsLastWeek": "vs minggu lalu",
   "insights.aiInsights": "Wawasan AI",
-  "insights.premiumFeature": "Premium Feature",
+  "insights.premiumFeature": "Fitur Premium",
   "insights.upgrade": "Upgrade",
   "feedback.sendFeedback": "Kirim Umpan Balik",
-  "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.helpImprove": "Bantu kami meningkatkan Theralink",
+  "feedback.bugReport": "🐛 Laporan Bug",
+  "feedback.featureSuggestion": "💡 Saran Fitur",
+  "feedback.other": "💬 Lainnya",
+  "feedback.yourMessage": "Pesan Anda",
+  "feedback.placeholder": "Beri tahu kami apa yang ada di pikiran Anda...",
   "feedback.submitting": "Submitting...",
-  "feedback.submitFeedback": "Submit Feedback",
+  "feedback.submitFeedback": "Kirim Masukan",
   "feedback.thankYou": "Terima kasih!",
-  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.submitted": "Masukan Anda telah dikirim.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback",
+  "feedback.errorDescription": "Tidak dapat mengirim masukan.",
+  "feedback.shareFeedback": "Bagikan masukan Anda",
   "todaysFocus": {
     "carrying": {
       "eyebrow": "Selamat datang di Theralink",
@@ -1620,22 +1620,22 @@
       "quickCheckIn": {
         "title": "Check-in cepat",
         "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di TheraLink belajar dari ini.",
-        "actionLabel": "Open the check-in"
+        "actionLabel": "Buka check-in"
       },
       "todaysFocus": {
         "title": "Fokus Hari Ini",
         "body": "Rencana singkat yang dibangun dari apa yang telah Anda ceritakan — biasanya sesuatu di dalam aplikasi dan sesuatu di kehidupan nyata. Centang hal-hal yang selesai; ini menyesuaikan dengan hari Anda, suasana hati Anda, dan waktu.",
-        "actionLabel": "Show me my focus"
+        "actionLabel": "Tampilkan fokus saya"
       },
       "toolkit": {
         "title": "Perangkat alat",
         "body": "Latihan praktis yang dikelompokkan berdasarkan tujuannya: grounding, menantang pikiran, TIPP, cold reset, tidur, waktu khawatir, self-compassion, dan lainnya. Setiap alat memandu Anda langkah demi langkah.",
-        "actionLabel": "Open the toolkit"
+        "actionLabel": "Buka perangkat"
       },
       "progress": {
         "title": "Kemajuan",
         "body": "Jawaban jelas untuk \"apakah saya membaik?\", lalu kisah Anda: suasana hati dan stres selama 7, 30, atau 90 hari, perbandingan dulu-dan-sekarang, waktu pemulihan, pencapaian, dan kemajuan program.",
-        "actionLabel": "See my progress"
+        "actionLabel": "Lihat kemajuan saya"
       },
       "youreReady": {
         "title": "Anda siap",
@@ -1658,17 +1658,17 @@
       "clients": {
         "title": "Klien",
         "body": "Semua klien yang terhubung dalam satu daftar, diurutkan berdasarkan siapa yang paling membutuhkan Anda. Buka seorang klien untuk melihat linimasa, check-in, refleksi bersama, asesmen, catatan, dan tugas mereka.",
-        "actionLabel": "Open my clients"
+        "actionLabel": "Buka klien saya"
       },
       "requests": {
         "title": "Permintaan",
         "body": "Permintaan koneksi dari klien dan permintaan sesi sama-sama masuk ke Permintaan. Terima atau tolak; menerima sesi langsung menempatkannya di jadwal Anda dan memberi tahu klien secara otomatis bahwa sesi disetujui.",
-        "actionLabel": "Open requests"
+        "actionLabel": "Buka permintaan"
       },
       "sessions": {
         "title": "Sesi",
         "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari TheraLink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
-        "actionLabel": "Open my sessions"
+        "actionLabel": "Buka sesi saya"
       },
       "publicProfile": {
         "title": "Profil publik",
@@ -1803,7 +1803,7 @@
     "eyebrow": "Dukungan sehari-hari",
     "tiles": {
       "check-in": {
-        "label": "Check in",
+        "label": "Check-in",
         "description": "Catat bagaimana keadaan Anda sekarang"
       },
       "check-in-history": {
@@ -2465,7 +2465,7 @@
         "reasonSteady": "Waktu yang baik untuk membangun keterampilan saat Anda memiliki kapasitas"
       },
       "checkin": {
-        "title": "Check in",
+        "title": "Check-in",
         "body": "Dua menit untuk mencatat bagaimana hari ini berjalan, sehingga dukungan Anda dapat menyesuaikan diri.",
         "reason": "Kami belajar dari setiap check-in",
         "reasonSteady": "Menjaga gambaran tetap akurat saat keadaan baik"

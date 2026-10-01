@@ -1417,7 +1417,7 @@
       "city": "市区町村",
       "cityPlaceholder": "London",
       "country": "国",
-      "countryPlaceholder": "United Kingdom",
+      "countryPlaceholder": "イギリス",
       "acceptedCountries": "クライアントを受け入れている国・地域",
       "acceptedCountriesHelp": "公開プロフィールに表示され、クライアントは国で絞り込むことができます。",
       "clientLocationNote": "クライアントの所在地についてのメモ",
@@ -2142,9 +2142,9 @@
       "websiteLabel": "実践サイト",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "SNSリンク",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "linkedinPlaceholder": "LinkedInのURL",
+      "instagramPlaceholder": "InstagramのURL",
+      "twitterPlaceholder": "X（Twitter）のURL"
     },
     "step6": {
       "officeAddressLabel": "オフィスの住所",

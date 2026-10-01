@@ -2407,7 +2407,7 @@
       "invalidTypeDesc": "{{name}} 必须是 PDF/JPG/PNG 格式",
       "sub1": {
         "fullNameLabel": "全名 *",
-        "fullNamePlaceholder": "Dr. Jane Smith",
+        "fullNamePlaceholder": "张医生",
         "emailLabel": "邮箱",
         "emailHint": "来自您的账户",
         "phoneLabel": "电话号码",
