@@ -118,7 +118,7 @@
     "therapists": "Terapeutas ({{count}})",
     "enterprise": "Empresarial ({{count}})",
     "partners": "Parceiros ({{count}})",
-    "admins": "Admins ({{count}})"
+    "admins": "Administradores ({{count}})"
   },
   "riskFlagsTab": {
     "title": "Sinalizações de Risco",
