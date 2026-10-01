@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -607,12 +607,27 @@ export default function Profile() {
             </Collapsible>
           )}
 
-          {/* Replay the guided walkthrough */}
-          {isSettingsPage && <TourReplayCard audience="client" />}
+          {/* Replay the guided walkthrough. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection title={t('tourReplayCard.title')} icon={<Compass className="h-5 w-5 text-primary" />}>
+              <TourReplayCard audience="client" />
+            </CollapsibleSection>
+          )}
 
-          {/* Feedback Section */}
-          {isSettingsPage && <FeedbackCard />}
-          {isSettingsPage && <BugReportCard />}
+          {/* Feedback Section. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection
+              title={t('dashboard:feedback.sendFeedback', 'Send Feedback')}
+              icon={<MessageSquarePlus className="h-5 w-5 text-primary" />}
+            >
+              <FeedbackCard />
+            </CollapsibleSection>
+          )}
+          {isSettingsPage && (
+            <CollapsibleSection title={t('bugReportCard.title')} icon={<Bug className="h-5 w-5 text-primary" />}>
+              <BugReportCard />
+            </CollapsibleSection>
+          )}
 
           {/* Account Actions - Sign Out */}
           {isSettingsPage && <Card>

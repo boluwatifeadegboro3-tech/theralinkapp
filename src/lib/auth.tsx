@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import i18n from '@/i18n';
+import i18n, { ensureLocaleLoaded } from '@/i18n';
 import { consumePendingInvite } from '@/lib/invitation';
 import { toast as sonnerToast } from 'sonner';
 import { MfaGate } from '@/components/auth/MfaGate';
@@ -73,7 +73,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (currentUserIdRef.current !== userId) return;
       setUserRole(roleData?.role ?? 'client');
 
-      // Load language preference from user_preferences
+      // Load language preference from user_preferences. A language chosen on
+      // this device before signing in (e.g. on the landing page) wins over the
+      // saved account value and gets persisted back, instead of being
+      // silently overwritten by a stale/default DB value — mirrors the same
+      // local-wins logic in useLanguageSync.ts.
       const { data: prefsData } = await supabase
         .from('user_preferences')
         .select('language')
@@ -81,7 +85,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .maybeSingle();
 
       if (currentUserIdRef.current !== userId) return;
-      if (prefsData?.language && prefsData.language !== i18n.language) {
+      const localLanguage = localStorage.getItem('theralink_language');
+      if (localLanguage && localLanguage !== prefsData?.language) {
+        await supabase
+          .from('user_preferences')
+          .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' });
+      } else if (prefsData?.language && prefsData.language !== i18n.language) {
+        await ensureLocaleLoaded(prefsData.language);
         i18n.changeLanguage(prefsData.language);
       }
     } catch (e) {
