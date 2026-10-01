@@ -1339,99 +1339,99 @@
     "dismiss": "Dismiss"
   },
   "therapistProfileView": {
-    "title": "Professional profile",
-    "subtitle": "Edit what clients see. Clients see your years of experience, never your licence details.",
+    "title": "Profil profesional",
+    "subtitle": "Edit apa yang dilihat klien. Klien melihat tahun pengalaman Anda, tetapi tidak pernah detail lisensi Anda.",
     "verified": "Verified",
     "save": "Save",
     "saving": "Saving…",
-    "saveFailedTitle": "Save failed",
+    "saveFailedTitle": "Gagal menyimpan",
     "savedTitle": "Saved",
-    "sectionSavedDesc": "{{label}} updated.",
+    "sectionSavedDesc": "{{label}} diperbarui.",
     "sections": {
       "identity": {
-        "title": "Public identity",
-        "subtitle": "How clients see you in search and on your profile."
+        "title": "Identitas publik",
+        "subtitle": "Bagaimana klien melihat Anda di pencarian dan di profil Anda."
       },
       "clinical": {
-        "title": "How I work",
-        "subtitle": "Approach, modalities, specialities and languages. One entry per line if it contains a comma."
+        "title": "Cara saya bekerja",
+        "subtitle": "Pendekatan, modalitas, spesialisasi, dan bahasa. Satu entri per baris jika mengandung koma."
       },
       "fees": {
-        "title": "Fees & session details",
-        "subtitle": "Rate, sliding-scale note, formats, and typical response time."
+        "title": "Biaya & detail sesi",
+        "subtitle": "Tarif, catatan skala geser, format, dan waktu respons umum."
       },
       "availability": {
-        "title": "Weekly availability",
-        "subtitle": "Set the times you're available for new sessions."
+        "title": "Ketersediaan mingguan",
+        "subtitle": "Atur waktu Anda tersedia untuk sesi baru."
       },
       "fit": {
-        "title": "Fit & style",
-        "subtitle": "Help clients decide if you're the right therapist for them."
+        "title": "Kecocokan & gaya",
+        "subtitle": "Bantu klien memutuskan apakah Anda terapis yang tepat untuk mereka."
       },
       "delete": {
-        "title": "Delete profile",
-        "subtitle": "Permanently remove your therapist account and all associated data."
+        "title": "Hapus profil",
+        "subtitle": "Hapus permanen akun terapis Anda dan semua data terkait."
       }
     },
     "fields": {
-      "displayName": "Display name",
+      "displayName": "Nama tampilan",
       "pronouns": "Pronouns",
       "pronounsPlaceholder": "she/her",
-      "professionalTitle": "Professional title",
-      "professionalTitlePlaceholder": "e.g. Counsellor, Psychotherapist, Dr",
-      "professionalTitleHelp": "Used in greetings and on your profile. Leave blank to show your name on its own.",
-      "welcomeMessage": "Welcome message",
-      "welcomeMessagePlaceholder": "A short message clients see when they open your profile.",
+      "professionalTitle": "Gelar profesional",
+      "professionalTitlePlaceholder": "mis. Konselor, Psikoterapis, Dr",
+      "professionalTitleHelp": "Digunakan dalam sapaan dan di profil Anda. Biarkan kosong untuk menampilkan nama Anda saja.",
+      "welcomeMessage": "Pesan selamat datang",
+      "welcomeMessagePlaceholder": "Pesan singkat yang dilihat klien saat membuka profil Anda.",
       "bio": "Bio",
-      "bannerUrl": "Banner image URL",
-      "introVideoUrl": "Intro video URL",
+      "bannerUrl": "URL gambar banner",
+      "introVideoUrl": "URL video perkenalan",
       "introVideoUrlPlaceholder": "https://...",
-      "howIWork": "How I work",
-      "howIWorkPlaceholder": "Describe your therapeutic approach and what a typical session looks like.",
-      "modalities": "Modalities (one per line)",
-      "specialties": "Specialties (one per line)",
-      "therapyTypes": "Therapy types (one per line)",
-      "languages": "Languages (one per line)",
-      "yearsLicensed": "Years licensed",
-      "slidingScale": "Sliding scale",
-      "accessibilityNotes": "Accessibility notes",
-      "accessibilityNotesPlaceholder": "Wheelchair accessible, hearing-loop supported, etc.",
-      "lgbtqAffirming": "LGBTQ+ affirming practice",
-      "lgbtqAffirmingHelp": "Displayed as a badge on your public profile.",
-      "hourlyRate": "Hourly rate",
+      "howIWork": "Cara saya bekerja",
+      "howIWorkPlaceholder": "Jelaskan pendekatan terapeutik Anda dan gambaran sesi pada umumnya.",
+      "modalities": "Modalitas (satu per baris)",
+      "specialties": "Spesialisasi (satu per baris)",
+      "therapyTypes": "Jenis terapi (satu per baris)",
+      "languages": "Bahasa (satu per baris)",
+      "yearsLicensed": "Tahun berlisensi",
+      "slidingScale": "Skala geser",
+      "accessibilityNotes": "Catatan aksesibilitas",
+      "accessibilityNotesPlaceholder": "Dapat diakses kursi roda, mendukung hearing-loop, dll.",
+      "lgbtqAffirming": "Praktik yang mendukung LGBTQ+",
+      "lgbtqAffirmingHelp": "Ditampilkan sebagai lencana di profil publik Anda.",
+      "hourlyRate": "Tarif per jam",
       "currency": "Currency",
       "currencyPlaceholder": "USD",
-      "sessionLengthMinutes": "Session length (min)",
-      "feesNote": "Fees note",
-      "feesNotePlaceholder": "Explain sliding-scale availability, insurance accepted, first-session pricing, cancellation policy, etc.",
-      "sessionFormats": "Session formats",
-      "timeZone": "Time zone",
+      "sessionLengthMinutes": "Durasi sesi (menit)",
+      "feesNote": "Catatan biaya",
+      "feesNotePlaceholder": "Jelaskan ketersediaan tarif skala geser, asuransi yang diterima, harga sesi pertama, kebijakan pembatalan, dll.",
+      "sessionFormats": "Format sesi",
+      "timeZone": "Zona waktu",
       "timeZonePlaceholder": "Europe/London",
-      "responseTime": "Typical response time",
+      "responseTime": "Waktu respons umum",
       "responseTimeSelect": "Select…",
-      "responseTimeFewHours": "Within a few hours",
-      "responseTimeSameDay": "Same day",
-      "responseTime24h": "Within 24 hours",
-      "responseTime48h": "Within 48 hours",
-      "yearsOfExperience": "Years of experience",
+      "responseTimeFewHours": "Dalam beberapa jam",
+      "responseTimeSameDay": "Hari yang sama",
+      "responseTime24h": "Dalam 24 jam",
+      "responseTime48h": "Dalam 48 jam",
+      "yearsOfExperience": "Tahun pengalaman",
       "city": "City",
       "cityPlaceholder": "London",
       "country": "Country",
-      "countryPlaceholder": "United Kingdom",
-      "acceptedCountries": "Countries / regions where you accept clients",
-      "acceptedCountriesHelp": "Clients will see this on your public profile and can filter by country.",
-      "clientLocationNote": "Client location note",
-      "clientLocationNotePlaceholder": "e.g. I work online with adults in the UK and Ireland, and internationally where local rules allow.",
-      "whoYouWorkWith": "Who you work with",
-      "therapeuticStyle": "Therapeutic style",
-      "whatToExpect": "What to expect from the first session",
-      "whatToExpectPlaceholder": "Describe what a first session with you looks like.",
-      "goodFitIf": "Good fit if… (one per line)",
-      "qualifications": "Qualifications (one per line)"
+      "countryPlaceholder": "Inggris Raya",
+      "acceptedCountries": "Negara / wilayah tempat Anda menerima klien",
+      "acceptedCountriesHelp": "Klien akan melihat ini di profil publik Anda dan dapat menyaring berdasarkan negara.",
+      "clientLocationNote": "Catatan lokasi klien",
+      "clientLocationNotePlaceholder": "mis. Saya bekerja secara daring dengan orang dewasa di Inggris dan Irlandia, serta secara internasional jika aturan setempat mengizinkan.",
+      "whoYouWorkWith": "Dengan siapa Anda bekerja",
+      "therapeuticStyle": "Gaya terapeutik",
+      "whatToExpect": "Apa yang dapat diharapkan dari sesi pertama",
+      "whatToExpectPlaceholder": "Jelaskan gambaran sesi pertama bersama Anda.",
+      "goodFitIf": "Cocok jika… (satu per baris)",
+      "qualifications": "Kualifikasi (satu per baris)"
     },
     "sessionFormatOptions": {
       "online": "Online",
-      "inPerson": "In person",
+      "inPerson": "Tatap muka",
       "hybrid": "Hybrid"
     },
     "clientTypes": {
@@ -1442,7 +1442,7 @@
       "families": "Families",
       "students": "Students",
       "professionals": "Professionals",
-      "olderAdults": "Older adults"
+      "olderAdults": "Dewasa lanjut usia"
     },
     "styleDescriptors": {
       "collaborative": "Collaborative",
