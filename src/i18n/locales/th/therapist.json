@@ -772,29 +772,29 @@
     "submitCredentials": "ส่งเอกสารรับรอง"
   },
   "addClientDialog": {
-    "title": "Add a client",
-    "description": "We'll invite them by email. If they already use Theralink, they'll see a request to connect. If not, they'll get a private invite to sign up. no code needed.",
-    "nameLabel": "Their name",
-    "namePlaceholder": "e.g. Sam Taylor",
-    "emailLabel": "Their email",
+    "title": "เพิ่มผู้รับบริการ",
+    "description": "เราจะเชิญพวกเขาทางอีเมล หากพวกเขาใช้ Theralink อยู่แล้ว พวกเขาจะเห็นคำขอเชื่อมต่อ หากยังไม่มี พวกเขาจะได้รับคำเชิญส่วนตัวให้สมัครสมาชิก ไม่ต้องใช้รหัสใด ๆ",
+    "nameLabel": "ชื่อของพวกเขา",
+    "namePlaceholder": "เช่น Sam Taylor",
+    "emailLabel": "อีเมลของพวกเขา",
     "emailPlaceholder": "client@example.com",
-    "emailHint": "Required. this is how we reach them.",
-    "noteLabel": "A short note (optional)",
-    "notePlaceholder": "A one-liner they'll see in the invitation.",
-    "shareLinkLabel": "Or share your invite link",
+    "emailHint": "จำเป็นต้องกรอก นี่คือวิธีที่เราจะติดต่อพวกเขา",
+    "noteLabel": "ข้อความสั้น ๆ (ไม่บังคับ)",
+    "notePlaceholder": "ข้อความสั้น ๆ หนึ่งบรรทัดที่พวกเขาจะเห็นในคำเชิญ",
+    "shareLinkLabel": "หรือแชร์ลิงก์คำเชิญของคุณ",
     "cancel": "Cancel",
     "sending": "Sending…",
-    "sendInvitation": "Send invitation"
+    "sendInvitation": "ส่งคำเชิญ"
   },
   "betweenSessionActivity": {
     "statAssigned": "Assigned",
     "statCompleted": "Completed",
     "statPending": "Pending",
     "statOverdue": "Overdue",
-    "heading": "Between sessions Activity",
-    "subheading": "Track reflections, assignments, and engagement across your caseload.",
-    "recentAssignments": "Recent Assignments",
-    "noAssignments": "No assignments yet.",
+    "heading": "กิจกรรมระหว่างเซสชัน",
+    "subheading": "ติดตามแบบทบทวน งานที่มอบหมาย และการมีส่วนร่วมของผู้รับบริการทั้งหมดของคุณ",
+    "recentAssignments": "งานที่มอบหมายล่าสุด",
+    "noAssignments": "ยังไม่มีงานที่มอบหมาย",
     "clientFallback": "Client"
   },
   "boundariesCard": {
@@ -848,10 +848,10 @@
     }
   },
   "caseloadHealth": {
-    "heading": "Caseload Health",
+    "heading": "สุขภาพโดยรวมของผู้รับบริการ",
     "active": "Active",
     "improving": "Improving",
-    "atRisk": "At Risk",
+    "atRisk": "มีความเสี่ยง",
     "disengaged": "Disengaged"
   },
   "clientNudgeCard": {
@@ -882,55 +882,55 @@
     "basedOn": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง{{plural}} ใน {{range}} วันที่ผ่านมา"
   },
   "clientPatternDetection": {
-    "title": "Detected Patterns",
-    "needMoreCheckins": "Need at least 5 check ins to detect patterns. {{name}} has {{count}} so far.",
-    "noPatterns": "No significant patterns detected yet.",
-    "preferredTimePrefix": "Usually checks in during the",
-    "recurringFeelings": "Recurring feelings",
-    "highStressTriggers": "High-stress triggers"
+    "title": "รูปแบบที่ตรวจพบ",
+    "needMoreCheckins": "ต้องมีการเช็กอินอย่างน้อย 5 ครั้งเพื่อตรวจจับรูปแบบ {{name}} มีแล้ว {{count}} ครั้ง",
+    "noPatterns": "ยังไม่พบรูปแบบที่มีนัยสำคัญ",
+    "preferredTimePrefix": "มักเช็กอินในช่วง",
+    "recurringFeelings": "ความรู้สึกที่เกิดซ้ำ",
+    "highStressTriggers": "สิ่งกระตุ้นความเครียดสูง"
   },
   "clientRequestPreviewDialog": {
-    "defaultTitle": "Connection request",
-    "unavailable": "This request is no longer available.",
-    "onlySharedNote": "Only what this person chose to share. No contact details are shown before you accept.",
+    "defaultTitle": "คำขอเชื่อมต่อ",
+    "unavailable": "คำขอนี้ไม่สามารถใช้งานได้อีกต่อไป",
+    "onlySharedNote": "มีเพียงสิ่งที่บุคคลนี้เลือกแบ่งปันเท่านั้น จะไม่แสดงข้อมูลการติดต่อก่อนที่คุณจะยอมรับ",
     "pronounsLabel": "Pronouns",
-    "lookingForSupport": "Looking for support with",
-    "sessionFormatLabel": "Session format",
-    "typicalAvailabilityLabel": "Typical availability",
-    "supportPreferenceLabel": "Support preference",
-    "theirNote": "Their note",
+    "lookingForSupport": "กำลังมองหาการสนับสนุนด้าน",
+    "sessionFormatLabel": "รูปแบบเซสชัน",
+    "typicalAvailabilityLabel": "เวลาว่างโดยทั่วไป",
+    "supportPreferenceLabel": "ความต้องการด้านการสนับสนุน",
+    "theirNote": "ข้อความจากพวกเขา",
     "decline": "Decline",
     "accept": "Accept",
-    "statusLabel": "Status: {{status}}"
+    "statusLabel": "สถานะ: {{status}}"
   },
   "clientTimeline": {
-    "title": "Client Timeline",
-    "noActivity": "No activity yet"
+    "title": "ไทม์ไลน์ผู้รับบริการ",
+    "noActivity": "ยังไม่มีกิจกรรม"
   },
   "clientTriageList": {
-    "heading": "Requiring Attention",
-    "moreCount": "+{{count}} more",
+    "heading": "ต้องให้ความสนใจ",
+    "moreCount": "+อีก {{count}} ราย",
     "clientFallback": "Client",
-    "reasonRiskFlag": "High distress check in",
-    "reasonMoodDropped": "Mood dropped this week",
-    "reasonNoActivity": "No activity {{days}} days",
-    "reasonNeverCheckedIn": "Never checked in",
-    "reasonLowEngagement": "Low engagement",
-    "statusAtRisk": "At Risk",
+    "reasonRiskFlag": "การเช็กอินที่แสดงความทุกข์ใจสูง",
+    "reasonMoodDropped": "อารมณ์ลดลงในสัปดาห์นี้",
+    "reasonNoActivity": "ไม่มีกิจกรรม {{days}} วัน",
+    "reasonNeverCheckedIn": "ไม่เคยเช็กอิน",
+    "reasonLowEngagement": "มีส่วนร่วมต่ำ",
+    "statusAtRisk": "มีความเสี่ยง",
     "statusLow": "Low",
     "statusInactive": "Inactive",
     "lastActivityNever": "Never",
-    "lastActivityLine": "{{reason}} · Last activity {{time}}",
+    "lastActivityLine": "{{reason}} · กิจกรรมล่าสุด {{time}}",
     "view": "View"
   },
   "credentialReverificationBanner": {
-    "title": "Credentials under re-verification",
-    "onDate": " on {{date}}",
-    "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change — usually within minutes, up to 24 hours."
+    "title": "คุณวุฒิอยู่ระหว่างการยืนยันใหม่",
+    "onDate": " เมื่อ {{date}}",
+    "body": "คุณได้อัปเดตข้อมูลที่ยืนยันแล้ว{{dateSuffix}} โปรไฟล์ของคุณยังคงใช้งานได้ตามปกติในระหว่างที่ทีมคลินิกของเราตรวจสอบการเปลี่ยนแปลง โดยปกติภายในไม่กี่นาที สูงสุดไม่เกิน 24 ชั่วโมง"
   },
   "feelingTagCloud": {
-    "title": "Feeling Patterns",
-    "noData": "No feeling data yet"
+    "title": "รูปแบบความรู้สึก",
+    "noData": "ยังไม่มีข้อมูลความรู้สึก"
   },
   "firstClientGuide": {
     "eyebrow": "เพียงขั้นตอนเดียวเพื่อเริ่มต้น",
@@ -949,7 +949,7 @@
     "skip": "ข้ามไปก่อน"
   },
   "lgbtqAffirmingBadge": {
-    "label": "LGBTQ+ affirming"
+    "label": "ยอมรับกลุ่ม LGBTQ+"
   },
   "pendingInvitationCard": {
     "statusPending": "รอการตอบกลับ",
