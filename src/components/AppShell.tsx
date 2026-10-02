@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth";
 import { SubscriptionProvider } from "@/lib/subscription-context";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
+import { GlobalCrisisAffordance } from "@/components/shared/GlobalCrisisAffordance";
 
 const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
 
@@ -18,6 +19,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <SubscriptionProvider>
         <TooltipProvider>
           {children}
+          <GlobalCrisisAffordance />
           <Suspense fallback={null}>
             <AppShellAdornments />
           </Suspense>
