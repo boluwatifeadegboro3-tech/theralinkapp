@@ -18,15 +18,21 @@ export function TherapistDataExportCard() {
     try {
       const db = supabase as any;
       const grab = (table: string, col: string) => db.from(table).select('*').eq(col, user.id);
-      const [profile, application, credentials, clients, invitations, notes, sessions, availability, subscription] = await Promise.all([
+      // therapist_clients is needed up front: therapist_client_video_sessions
+      // has no therapist id column of its own, only therapist_client_id, so
+      // its rows have to be looked up via this table's ids.
+      const clients = await grab('therapist_clients', 'therapist_user_id');
+      const clientIds: string[] = (clients.data ?? []).map((c: { id: string }) => c.id);
+      const [profile, application, credentials, invitations, notes, sessions, availability, subscription] = await Promise.all([
         db.from('profiles').select('*').eq('id', user.id).maybeSingle(),
         grab('therapist_applications', 'user_id').maybeSingle(),
         grab('therapist_credentials', 'user_id'),
-        grab('therapist_clients', 'therapist_user_id'),
         grab('client_invitations', 'therapist_user_id'),
-        grab('therapist_session_notes', 'therapist_user_id'),
-        grab('therapist_client_video_sessions', 'therapist_user_id'),
-        grab('therapist_availability_slots', 'therapist_user_id'),
+        grab('therapist_session_notes', 'therapist_id'),
+        clientIds.length > 0
+          ? db.from('therapist_client_video_sessions').select('*').in('therapist_client_id', clientIds)
+          : Promise.resolve({ data: [] }),
+        grab('therapist_availability_slots', 'therapist_id'),
         grab('therapist_subscriptions', 'therapist_id').maybeSingle(),
       ]);
 
