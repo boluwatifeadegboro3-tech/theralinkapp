@@ -8,3 +8,4 @@ export { SecuritySettings } from './SecuritySettings';
 export { DangerZone } from './DangerZone';
 export { ToneSettings, TONE_OPTION_KEYS } from './ToneSettings';
 export { AiConsentSettings } from './AiConsentSettings';
+export { ClientDataExportCard } from './ClientDataExportCard';

@@ -190,6 +190,30 @@
     "title": "Privacy & Data",
     "description": "Control your data and privacy settings"
   },
+  "clientDataExportCard": {
+    "downloadMyData": "Download my data",
+    "description": "Get a copy of everything you've saved in Theralink - check-ins, assessments, Today's Focus history, completed actions and tool entries - as a PDF.",
+    "downloadPdf": "Download as PDF",
+    "preparing": "Preparing...",
+    "exportReadyTitle": "Your data is ready",
+    "exportReadyDesc": "The download should start automatically.",
+    "exportFailedTitle": "Couldn't prepare your data",
+    "exportFailedDesc": "Something went wrong. Please try again.",
+    "pdf": {
+      "title": "Your Theralink Data",
+      "exported": "Exported: {{date}}",
+      "account": "Account: {{account}}",
+      "noRecords": "No records.",
+      "sections": {
+        "profile": "Profile",
+        "checkIns": "Check-ins",
+        "assessments": "Clinical Assessments",
+        "focusRecommendations": "Today's Focus History",
+        "actionCompletions": "Completed Actions",
+        "toolEntries": "Tool Entries"
+      }
+    }
+  },
   "security": {
     "title": "Security",
     "description": "Password and account security",

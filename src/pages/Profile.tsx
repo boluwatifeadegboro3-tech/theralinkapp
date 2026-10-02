@@ -20,7 +20,8 @@ import {
   SecuritySettings,
   DangerZone,
   ToneSettings,
-  AiConsentSettings
+  AiConsentSettings,
+  ClientDataExportCard
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
@@ -502,6 +503,7 @@ export default function Profile() {
                 >
                   <div className="space-y-6">
                     <AiConsentSettings />
+                    <ClientDataExportCard />
                     <PrivacySettings userId={user.id} userEmail={profile.email} />
                   </div>
                 </CollapsibleSection>
