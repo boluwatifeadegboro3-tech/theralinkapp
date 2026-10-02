@@ -91,14 +91,14 @@ Deno.serve(async (req) => {
     const profile = profileRes.data as any;
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
 
-    const focusAreas: string[] = [
+    const focusAreas: string[] = [...new Set([
       ...(Array.isArray(profile?.life_experiences) ? profile.life_experiences : []),
       ...(Array.isArray(profile?.onboarding_goals) ? profile.onboarding_goals : []),
       ...(Array.isArray(profile?.custom_focus_areas) ? profile.custom_focus_areas : []),
     ]
       .map((v) => (typeof v === "string" ? v : v?.id ?? ""))
-      .filter(Boolean)
-      .slice(0, 8);
+      .map((f) => String(f).replace(/[_-]+/g, " ").trim())
+      .filter(Boolean))];
 
     const moods = recent
       .map((r) => r.mood_int)
@@ -108,8 +108,18 @@ Deno.serve(async (req) => {
     const lastWords = recent.find((r) => typeof r.reflection_text === "string" && r.reflection_text.trim())?.reflection_text ?? null;
     const asked = recent.map((r) => r.opening_question).filter(Boolean).slice(0, 5);
 
+    // Rotate through every focus area: pick the one least mentioned in
+    // recently asked questions so each area gets covered over time.
+    const askedText = asked.join(" ").toLowerCase();
+    const coverage = (f: string) =>
+      f.toLowerCase().split(/\s+/).filter((w) => w.length > 3 && askedText.includes(w)).length;
+    const todaysArea = focusAreas.length
+      ? [...focusAreas].sort((a, b) => coverage(a) - coverage(b))[0]
+      : null;
+
     const parts: string[] = [`Time of day: ${band.replace("_", " ")}.`];
-    if (focusAreas.length) parts.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
+    if (focusAreas.length) parts.push(`Everything they are working on: ${focusAreas.join(", ")}.`);
+    if (todaysArea) parts.push(`Today's question should be about: ${todaysArea}.`);
     if (trend) parts.push(`Mood over their last few check-ins: ${trend}.`);
     if (moods.length) parts.push(`Most recent mood (1-10): ${moods[0]}.`);
     if (tags.length) parts.push(`Recent feelings recorded: ${tags.join(", ")}.`);
@@ -118,10 +128,11 @@ Deno.serve(async (req) => {
 
     const system = `You write ONE opening question for a daily mental health check-in.
 Rules:
-- A single question, 5-16 words, ending in a question mark.
+- A single question, 5-18 words, ending in a question mark.
 - Second person, warm, plain English. No jargon, no emojis, no quotation marks.
+- The question must be about how they are FEELING right now in relation to the named focus area for today (emotionally or in their body), not about tasks or plans.
 - Open, never leading or assuming how they feel today.
-- Ground it in what they are working on and how things have been moving; if things are improving, ask about that rather than about struggle.
+- If things are improving, ask about that rather than about struggle.
 - Fit the time of day.
 - Must be different from the questions already asked recently.
 - Never mention the app, therapy, tools, or scores.
