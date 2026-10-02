@@ -202,6 +202,39 @@ export function useSupportChat() {
       };
     }
 
+    // Pick up what the person actually wrote in the feature they came from
+    // (last hour), so they never have to repeat themselves to Thera.
+    try {
+      const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      const [toolRes, spiralRes] = await Promise.all([
+        supabase.from('user_tool_entries').select('entry_data, created_at').eq('user_id', user.id)
+          .gte('created_at', since).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+        supabase.from('spiral_sessions').select('thought_dump, custom_trigger, created_at').eq('user_id', user.id)
+          .gte('created_at', since).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      const texts: string[] = [];
+      const collect = (v: unknown) => {
+        if (typeof v === 'string' && v.trim().length >= 8) texts.push(v.trim());
+        else if (Array.isArray(v)) v.forEach(collect);
+        else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+      };
+      const spiral = spiralRes.data as any;
+      const tool = toolRes.data as any;
+      const spiralNewer = spiral && (!tool || spiral.created_at > tool.created_at);
+      if (spiralNewer) { collect(spiral.custom_trigger); collect(spiral.thought_dump); }
+      else if (tool) collect(tool.entry_data);
+      const shared = texts.filter((s) => !/^[\w-]+$/.test(s)).join(' · ').slice(0, 300);
+      if (shared) {
+        const pickUp = t('contextualOpenings.pickUp', {
+          defaultValue: 'You shared: "{{text}}". We can pick up right from there, no need to repeat it.',
+          text: shared,
+        });
+        opening = opening
+          ? { ...opening, content: `${opening.content}\n\n${pickUp}` }
+          : { content: pickUp };
+      }
+    } catch { /* context is best-effort */ }
+
     if (!opening) return true;
 
     setMessages((prev) => {

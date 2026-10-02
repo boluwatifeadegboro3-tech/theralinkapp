@@ -929,7 +929,8 @@ export default function CheckInFlow() {
                     if (planSteps.length > 0 && planSteps.every((s) => doneAfterThis.has(s.id))) {
                       clearActiveCheckInPlan();
                     }
-                    navigate(step.route);
+                    const toThera = /^\/(thera|support-chat)(\?|$)/.test(step.route);
+                    navigate(toThera && savedRowId ? `/thera?context=checkin:${savedRowId}` : step.route);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
                    onTalkToTherapist={async () => {
