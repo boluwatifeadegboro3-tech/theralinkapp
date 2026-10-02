@@ -23,8 +23,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
       }}
     >
-      <div className="max-w-[1200px] mx-auto relative">
-        <div className="max-w-[620px] relative z-10">
+      <div className="max-w-[1200px] mx-auto lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-16">
+        <div className="max-w-[620px] lg:flex-1 lg:min-w-0">
           {/* Section heading */}
           <p
             className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up text-center md:text-left"
