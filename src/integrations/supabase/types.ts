@@ -1024,6 +1024,36 @@ export type Database = {
           },
         ]
       }
+      client_errors: {
+        Row: {
+          boundary: string
+          created_at: string
+          id: string
+          message: string | null
+          pathname: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          boundary: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          pathname?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          boundary?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          pathname?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       client_invitations: {
         Row: {
           created_at: string
