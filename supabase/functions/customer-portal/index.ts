@@ -54,7 +54,7 @@ serve(async (req) => {
         metadata: { supabase_user_id: user.id }
       });
       customerId = newCustomer.id;
-      await rememberStripeCustomerId(supabaseClient, user.id, customerId);
+      await rememberStripeCustomerId(supabaseClient, user.id, newCustomer.id);
       logStep("Created new Stripe customer", { customerId });
     } else {
       logStep("Found existing Stripe customer", { customerId });
