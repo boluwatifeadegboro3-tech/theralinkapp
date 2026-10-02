@@ -332,6 +332,7 @@ export default function Onboarding() {
                     </p>
                   </div>
                 )}
+                <p className="text-xs text-muted-foreground">{t('onboarding.step1.whatTheralinkIs')}</p>
               </motion.div>
             )}
 
