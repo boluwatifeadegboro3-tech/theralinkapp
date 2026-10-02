@@ -536,6 +536,12 @@
     "loading": "Wird geladen...",
     "stop": "Stopp",
     "preview": "Vorschau",
-    "voiceDisclaimer": "KI-Stimmen bereitgestellt von ElevenLabs. Bei Nichtverfügbarkeit wird auf die Browserstimme zurückgegriffen."
+    "voiceDisclaimer": "KI-Stimmen bereitgestellt von ElevenLabs. Bei Nichtverfügbarkeit wird auf die Browserstimme zurückgegriffen.",
+    "textSizeCardTitle": "Textgröße",
+    "textSizeCardDescription": "Mache den Text in der App kleiner oder größer, unabhängig vom Browser-Zoom.",
+    "textSizeSmall": "Klein",
+    "textSizeMedium": "Mittel",
+    "textSizeLarge": "Groß",
+    "textSizeSample": "Aa"
   }
 }

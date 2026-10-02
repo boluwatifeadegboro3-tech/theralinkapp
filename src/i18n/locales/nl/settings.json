@@ -536,6 +536,12 @@
     "loading": "Bezig met laden...",
     "stop": "Stoppen",
     "preview": "Voorbeeld beluisteren",
-    "voiceDisclaimer": "AI-stemmen worden aangedreven door ElevenLabs. Valt terug op de browserstem indien niet beschikbaar."
+    "voiceDisclaimer": "AI-stemmen worden aangedreven door ElevenLabs. Valt terug op de browserstem indien niet beschikbaar.",
+    "textSizeCardTitle": "Tekstgrootte",
+    "textSizeCardDescription": "Maak de tekst in de hele app kleiner of groter, onafhankelijk van de zoom van uw browser.",
+    "textSizeSmall": "Klein",
+    "textSizeMedium": "Gemiddeld",
+    "textSizeLarge": "Groot",
+    "textSizeSample": "Aa"
   }
 }

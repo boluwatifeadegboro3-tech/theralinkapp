@@ -536,6 +536,12 @@
     "loading": "جارٍ التحميل...",
     "stop": "إيقاف",
     "preview": "معاينة",
-    "voiceDisclaimer": "الأصوات المولَّدة بالذكاء الاصطناعي مقدَّمة من ElevenLabs. تعود إلى صوت المتصفح في حال عدم التوفر."
+    "voiceDisclaimer": "الأصوات المولَّدة بالذكاء الاصطناعي مقدَّمة من ElevenLabs. تعود إلى صوت المتصفح في حال عدم التوفر.",
+    "textSizeCardTitle": "حجم النص",
+    "textSizeCardDescription": "اجعل النص في التطبيق أصغر أو أكبر، بشكل مستقل عن تكبير المتصفح.",
+    "textSizeSmall": "صغير",
+    "textSizeMedium": "متوسط",
+    "textSizeLarge": "كبير",
+    "textSizeSample": "أب"
   }
 }

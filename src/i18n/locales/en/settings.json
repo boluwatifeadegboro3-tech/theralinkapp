@@ -130,7 +130,13 @@
     "loading": "Loading...",
     "stop": "Stop",
     "preview": "Preview",
-    "voiceDisclaimer": "AI voices powered by ElevenLabs. Falls back to browser voice if unavailable."
+    "voiceDisclaimer": "AI voices powered by ElevenLabs. Falls back to browser voice if unavailable.",
+    "textSizeCardTitle": "Text size",
+    "textSizeCardDescription": "Make text throughout the app smaller or larger, independent of your browser zoom.",
+    "textSizeSmall": "Small",
+    "textSizeMedium": "Medium",
+    "textSizeLarge": "Large",
+    "textSizeSample": "Aa"
   },
   "language": {
     "title": "Language",

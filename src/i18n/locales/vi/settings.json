@@ -536,6 +536,12 @@
     "loading": "Đang tải...",
     "stop": "Dừng",
     "preview": "Nghe thử",
-    "voiceDisclaimer": "Giọng nói AI được cung cấp bởi ElevenLabs. Sẽ chuyển về giọng đọc của trình duyệt nếu không khả dụng."
+    "voiceDisclaimer": "Giọng nói AI được cung cấp bởi ElevenLabs. Sẽ chuyển về giọng đọc của trình duyệt nếu không khả dụng.",
+    "textSizeCardTitle": "Kích thước văn bản",
+    "textSizeCardDescription": "Làm cho văn bản trong toàn bộ ứng dụng nhỏ hơn hoặc lớn hơn, không phụ thuộc vào mức thu phóng trình duyệt của bạn.",
+    "textSizeSmall": "Nhỏ",
+    "textSizeMedium": "Trung bình",
+    "textSizeLarge": "Lớn",
+    "textSizeSample": "Aa"
   }
 }

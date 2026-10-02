@@ -536,6 +536,12 @@
     "loading": "Загрузка...",
     "stop": "Остановить",
     "preview": "Прослушать",
-    "voiceDisclaimer": "Голоса на основе ИИ предоставлены ElevenLabs. Если недоступны, используется голос браузера."
+    "voiceDisclaimer": "Голоса на основе ИИ предоставлены ElevenLabs. Если недоступны, используется голос браузера.",
+    "textSizeCardTitle": "Размер текста",
+    "textSizeCardDescription": "Сделайте текст во всём приложении меньше или больше, независимо от масштаба браузера.",
+    "textSizeSmall": "Маленький",
+    "textSizeMedium": "Средний",
+    "textSizeLarge": "Большой",
+    "textSizeSample": "Аа"
   }
 }

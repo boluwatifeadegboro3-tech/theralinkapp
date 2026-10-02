@@ -536,6 +536,12 @@
     "loading": "불러오는 중...",
     "stop": "정지",
     "preview": "미리 듣기",
-    "voiceDisclaimer": "AI 음성은 ElevenLabs가 제공합니다. 사용할 수 없는 경우 브라우저 음성으로 대체됩니다."
+    "voiceDisclaimer": "AI 음성은 ElevenLabs가 제공합니다. 사용할 수 없는 경우 브라우저 음성으로 대체됩니다.",
+    "textSizeCardTitle": "글자 크기",
+    "textSizeCardDescription": "브라우저 확대/축소와 별개로 앱 전체의 글자를 더 작게 또는 더 크게 만드세요.",
+    "textSizeSmall": "작게",
+    "textSizeMedium": "중간",
+    "textSizeLarge": "크게",
+    "textSizeSample": "Aa"
   }
 }

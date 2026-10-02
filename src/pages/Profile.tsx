@@ -40,9 +40,11 @@ import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
 import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
+import { useTextSize, type TextSize } from '@/hooks/useTextSize';
 
 interface UserPreferences {
   theme: string;
+  text_size: TextSize;
   checkin_reminder_enabled: boolean;
   email_circle_reminders: boolean;
   email_weekly_summary: boolean;
@@ -56,6 +58,7 @@ interface UserPreferences {
 
 const defaultPreferences: UserPreferences = {
   theme: 'system',
+  text_size: 'medium',
   checkin_reminder_enabled: true,
   email_circle_reminders: true,
   email_weekly_summary: true,
@@ -126,6 +129,7 @@ export default function Profile() {
   const location = useLocation();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
+  const { textSize, setTextSize } = useTextSize();
   const isSettingsPage = location.pathname === '/settings';
 
   // What the Focus Areas screen actually saves: chosen experiences plus any
@@ -232,8 +236,11 @@ export default function Profile() {
 
       if (data) {
         const nextTheme = data.theme || 'system';
+        const rawTextSize = (data as Record<string, unknown>).text_size;
+        const nextTextSize: TextSize = rawTextSize === 'small' || rawTextSize === 'large' ? rawTextSize : 'medium';
         setPreferences({
           theme: nextTheme,
+          text_size: nextTextSize,
           checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
@@ -249,6 +256,10 @@ export default function Profile() {
         // choice — a never-set preference (data.theme null) must not push
         // 'system' over the app's light default (App.tsx's ThemeProvider).
         if (data.theme && data.theme !== theme) setTheme(data.theme);
+        // Same idea for text size: sync the server-stored value into the
+        // localStorage-backed hook so it persists across devices, without
+        // overriding a choice already applied from this device's cache.
+        if (rawTextSize && rawTextSize !== textSize) setTextSize(nextTextSize);
       }
     };
 
@@ -485,6 +496,11 @@ export default function Profile() {
                   <AppearanceSettings
                     theme={preferences.theme}
                     onThemeChange={(value) => handlePreferenceChange('theme', value)}
+                    textSize={preferences.text_size}
+                    onTextSizeChange={(value) => {
+                      setTextSize(value);
+                      handlePreferenceChange('text_size', value);
+                    }}
                   />
                 </CollapsibleSection>
 

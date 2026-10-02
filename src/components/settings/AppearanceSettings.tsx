@@ -1,18 +1,21 @@
 import { useState } from 'react';
-import { Palette, Sun, Moon, Monitor, Volume2, Loader2 } from 'lucide-react';
+import { Palette, Sun, Moon, Monitor, Volume2, Loader2, Type } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useTranslation } from 'react-i18next';
+import type { TextSize } from '@/hooks/useTextSize';
 
 interface AppearanceSettingsProps {
   theme: string;
   onThemeChange: (value: string) => void;
+  textSize: TextSize;
+  onTextSizeChange: (value: TextSize) => void;
 }
 
-export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsProps) {
+export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeChange }: AppearanceSettingsProps) {
   const { t } = useTranslation('settings');
   const { setTheme } = useTheme();
   const [selectedVoice, setSelectedVoice] = useState<'laura' | 'brian'>('laura');
@@ -42,6 +45,12 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
   const voices = [
     { value: 'laura' as const, label: t('appearanceSettings.voiceLaura'), description: t('appearanceSettings.voiceLauraDescription') },
     { value: 'brian' as const, label: t('appearanceSettings.voiceBrian'), description: t('appearanceSettings.voiceBrianDescription') },
+  ];
+
+  const textSizes: { value: TextSize; label: string }[] = [
+    { value: 'small', label: t('appearanceSettings.textSizeSmall') },
+    { value: 'medium', label: t('appearanceSettings.textSizeMedium') },
+    { value: 'large', label: t('appearanceSettings.textSizeLarge') },
   ];
 
   return (
@@ -80,7 +89,41 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
         </CardContent>
       </Card>
 
-
+      {/* Text Size */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Type className="h-5 w-5 text-primary" />
+            {t('appearanceSettings.textSizeCardTitle')}
+          </CardTitle>
+          <CardDescription>
+            {t('appearanceSettings.textSizeCardDescription')}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-3 gap-3">
+            {textSizes.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => onTextSizeChange(value)}
+                aria-pressed={textSize === value}
+                className={cn(
+                  'flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all',
+                  textSize === value
+                    ? 'border-primary bg-primary/5 text-primary'
+                    : 'border-border text-muted-foreground hover:text-foreground',
+                )}
+              >
+                <span className={cn('font-medium', value === 'small' ? 'text-sm' : value === 'large' ? 'text-xl' : 'text-base')}>
+                  {t('appearanceSettings.textSizeSample')}
+                </span>
+                <span className="text-sm font-medium">{label}</span>
+              </button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
 
       {/* Voice Selection */}
