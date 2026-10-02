@@ -194,22 +194,22 @@ const RouteTransition = () => {
         {/* The waiting state lives inside the animated frame, so arriving on a
             screen is one continuous fade rather than a loader replacing the
             whole page and the page then popping in. */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 0 }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.26,
-              ease: [0.22, 0.61, 0.36, 1],
-            }}
-          >
-            <Suspense fallback={<DelayedPageLoader />}>
-              <Outlet />
-            </Suspense>
-          </motion.div>
-        </AnimatePresence>
+        {/* Enter-only fade. An exit animation around <Outlet /> made the NEW
+            page flash inside the old page's fading frame before fading in
+            again, which read as a jump. */}
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.32,
+            ease: [0.22, 0.61, 0.36, 1],
+          }}
+        >
+          <Suspense fallback={<DelayedPageLoader />}>
+            <Outlet />
+          </Suspense>
+        </motion.div>
       </ErrorBoundary>
     </div>
   );
