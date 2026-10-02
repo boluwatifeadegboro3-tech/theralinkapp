@@ -37,6 +37,7 @@ Deno.serve(async (req) => {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${SERVICE_ROLE}`,
+          'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
           apikey: SERVICE_ROLE,
         },
         body: JSON.stringify({
