@@ -2,7 +2,7 @@
 // Given the user's most recent pulse answer, returns either a follow-up
 // question (with dynamic controls) or a closing action CTA. Uses Lovable AI
 // Gateway with a deterministic fallback so the card is never a dead end.
-import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildLanguageInstruction } from '../_shared/language-names.ts';
 
 const corsHeaders = {
