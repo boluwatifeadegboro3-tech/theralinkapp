@@ -13,6 +13,14 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   console.log(`[VERIFY-ENTERPRISE-PAYMENT] ${step}${detailsStr}`);
 };
 
+// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
+// from the top-level Subscription object - it now only lives per item. We
+// never mix billing intervals on one subscription, so the first item's
+// value is the subscription's period end.
+function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
+  return subscription.items.data[0]?.current_period_end;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -160,8 +168,9 @@ serve(async (req) => {
 
     // Get subscription details for license
     const subscription = session.subscription as Stripe.Subscription;
-    const subscriptionEndDate = subscription 
-      ? new Date(subscription.current_period_end * 1000).toISOString()
+    const periodEnd = subscription ? subscriptionPeriodEnd(subscription) : undefined;
+    const subscriptionEndDate = periodEnd
+      ? new Date(periodEnd * 1000).toISOString()
       : null;
 
     // Get customer ID from session

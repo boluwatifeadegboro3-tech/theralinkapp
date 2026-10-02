@@ -25,6 +25,14 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   console.log(`[STRIPE-WEBHOOK] ${step}${detailsStr}`);
 };
 
+// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
+// from the top-level Subscription object - it now only lives per item. We
+// never mix billing intervals on one subscription, so the first item's
+// value is the subscription's period end.
+function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
+  return subscription.items.data[0]?.current_period_end;
+}
+
 // Mirrors check-therapist-subscription's product->tier map.
 const PRODUCT_TIERS: Record<string, string> = {
   'prod_UFe0KEDqhSaIi8': 'starter',
@@ -135,6 +143,7 @@ async function syncTherapistSubscription(
 
   const subscribed = subscription.status === "active" || subscription.status === "trialing";
   const clientLimit = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+  const periodEnd = subscriptionPeriodEnd(subscription);
 
   await supabaseAdmin
     .from("therapist_subscriptions")
@@ -143,7 +152,7 @@ async function syncTherapistSubscription(
       client_limit: clientLimit,
       stripe_customer_id: customerId,
       stripe_subscription_id: subscription.id,
-      current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+      ...(periodEnd ? { current_period_end: new Date(periodEnd * 1000).toISOString() } : {}),
       status: subscribed ? "active" : subscription.status,
       updated_at: new Date().toISOString(),
     })
@@ -170,8 +179,15 @@ async function syncEnterpriseLicense(
   if (!license?.id) return; // Not an enterprise subscription.
 
   const isActive = subscription.status === "active" || subscription.status === "trialing";
-  const expiresAt = isActive
-    ? new Date(subscription.current_period_end * 1000).toISOString()
+  const periodEnd = subscriptionPeriodEnd(subscription);
+  if (isActive && !periodEnd) {
+    // Active but Stripe gave us no period end this time - leave the existing
+    // expiry alone rather than guessing.
+    logStep("Enterprise license: no period end on active subscription, skipping", { licenseId: license.id });
+    return;
+  }
+  const expiresAt = isActive && periodEnd
+    ? new Date(periodEnd * 1000).toISOString()
     : new Date().toISOString(); // Cancelled/unpaid: expire immediately rather than at a stale future date.
 
   await supabaseAdmin

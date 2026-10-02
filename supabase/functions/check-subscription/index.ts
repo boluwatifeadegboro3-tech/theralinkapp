@@ -13,6 +13,14 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
+// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
+// from the top-level Subscription object - it now only lives per item. We
+// never mix billing intervals on one subscription, so the first item's
+// value is the subscription's period end.
+function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
+  return subscription.items.data[0]?.current_period_end;
+}
+
 // Product IDs for tier identification - Updated to new products
 const PRODUCT_TIERS: Record<string, string> = {
   "prod_TtcxySl6vSRZFZ": "premium",           // Monthly premium (£7.99)
@@ -101,9 +109,10 @@ serve(async (req) => {
     if (hasActiveSub) {
       const subscription = subscriptions.data[0];
       
-      // Safely handle current_period_end - it might be undefined in some API responses
-      if (subscription.current_period_end && typeof subscription.current_period_end === 'number') {
-        subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
+      // Basil moved current_period_end off the subscription object onto its items.
+      const periodEnd = subscriptionPeriodEnd(subscription);
+      if (periodEnd) {
+        subscriptionEnd = new Date(periodEnd * 1000).toISOString();
       }
       logStep("Active subscription found", { subscriptionId: subscription.id, endDate: subscriptionEnd });
       
