@@ -775,7 +775,13 @@
     "approve": "Onayla",
     "back": "Geri",
     "confirmRejection": "Reddi Onayla",
-    "close": "Kapat"
+    "close": "Kapat",
+    "verifyRegisterTitle": "Resmi sicilde doğrula",
+    "verifyRegisterBody": "Bunun için otomatik bir kontrol yoktur - onaylamadan önce, yukarıdaki kayıt numarasını ilgili mesleki sicilde arayın.",
+    "checkBacpRegister": "BACP sicilini kontrol et",
+    "checkHcpcRegister": "HCPC sicilini kontrol et",
+    "registerCheckedLabel": "Bu kayıt numarasını resmi sicilde kontrol ettim",
+    "registerCheckedRequired": "Onaylamadan önce sicili kontrol etmelisiniz."
   },
   "usersTab": {
     "description": "Kullanıcı rollerini, aboneliklerini ve ihtarlarını yönet.",

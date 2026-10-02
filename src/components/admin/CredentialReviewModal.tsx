@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2, Lock } from 'lucide-react';
+import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2, Lock, ShieldCheck } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { Checkbox } from '@/components/ui/checkbox';
 import { TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { useAuth } from '@/lib/auth';
 import { format } from '@/lib/dateFormat';
@@ -34,6 +35,7 @@ export function CredentialReviewModal({
   const [processing, setProcessing] = useState(false);
   const [signedUrls, setSignedUrls] = useState<Record<string, string>>({});
   const [loadingUrls, setLoadingUrls] = useState(false);
+  const [registerChecked, setRegisterChecked] = useState(false);
 
   // Generate signed URLs for documents on mount
   useEffect(() => {
@@ -58,7 +60,7 @@ export function CredentialReviewModal({
   }, [credential.document_urls, getSignedDocumentUrl]);
 
   const handleApprove = async () => {
-    if (!user) return;
+    if (!user || !registerChecked) return;
     setProcessing(true);
     const result = await onApprove(credential.id, user.id);
     setProcessing(false);
@@ -140,6 +142,49 @@ export function CredentialReviewModal({
               </div>
             </div>
           </div>
+
+          {isPending && (
+            <div className="rounded-lg border border-border bg-secondary/30 p-3 space-y-3">
+              <div className="flex items-start gap-2">
+                <ShieldCheck className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+                <div>
+                  <p className="text-sm font-medium">{t('credentialReview.verifyRegisterTitle')}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{t('credentialReview.verifyRegisterBody')}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="https://www.bacpregister.org.uk/public-register"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                >
+                  {t('credentialReview.checkBacpRegister')}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href="https://www.hcpc-uk.org/check-the-register/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                >
+                  {t('credentialReview.checkHcpcRegister')}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+              <div className="flex items-start gap-2 pt-1">
+                <Checkbox
+                  id="register-checked"
+                  checked={registerChecked}
+                  onCheckedChange={(checked) => setRegisterChecked(checked === true)}
+                  className="mt-0.5"
+                />
+                <Label htmlFor="register-checked" className="text-sm font-normal leading-5 cursor-pointer">
+                  {t('credentialReview.registerCheckedLabel')}
+                </Label>
+              </div>
+            </div>
+          )}
 
           <Separator />
 
@@ -300,7 +345,8 @@ export function CredentialReviewModal({
               </Button>
               <Button
                 onClick={handleApprove}
-                disabled={processing}
+                disabled={processing || !registerChecked}
+                title={!registerChecked ? t('credentialReview.registerCheckedRequired') : undefined}
                 className="bg-success hover:bg-success/90"
               >
                 {processing ? (

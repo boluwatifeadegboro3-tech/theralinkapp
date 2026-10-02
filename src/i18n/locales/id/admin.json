@@ -775,7 +775,13 @@
     "approve": "Setujui",
     "back": "Kembali",
     "confirmRejection": "Konfirmasi Penolakan",
-    "close": "Tutup"
+    "close": "Tutup",
+    "verifyRegisterTitle": "Verifikasi dengan register resmi",
+    "verifyRegisterBody": "Tidak ada pemeriksaan otomatis untuk ini - sebelum menyetujui, cari nomor registrasi di atas pada register profesional yang relevan.",
+    "checkBacpRegister": "Periksa register BACP",
+    "checkHcpcRegister": "Periksa register HCPC",
+    "registerCheckedLabel": "Saya telah memeriksa nomor registrasi ini pada register resmi",
+    "registerCheckedRequired": "Anda harus memeriksa register sebelum menyetujui."
   },
   "usersTab": {
     "description": "Kelola peran pengguna, langganan, dan peringatan.",

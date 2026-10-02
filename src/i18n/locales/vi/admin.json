@@ -775,7 +775,13 @@
     "approve": "Phê duyệt",
     "back": "Quay lại",
     "confirmRejection": "Xác Nhận Từ Chối",
-    "close": "Đóng"
+    "close": "Đóng",
+    "verifyRegisterTitle": "Xác minh với sổ đăng ký chính thức",
+    "verifyRegisterBody": "Không có kiểm tra tự động cho việc này - trước khi phê duyệt, hãy tìm số đăng ký ở trên trong sổ đăng ký chuyên môn liên quan.",
+    "checkBacpRegister": "Kiểm tra sổ đăng ký BACP",
+    "checkHcpcRegister": "Kiểm tra sổ đăng ký HCPC",
+    "registerCheckedLabel": "Tôi đã kiểm tra số đăng ký này với sổ đăng ký chính thức",
+    "registerCheckedRequired": "Bạn phải kiểm tra sổ đăng ký trước khi phê duyệt."
   },
   "usersTab": {
     "description": "Quản lý vai trò người dùng, gói đăng ký và các lượt cảnh cáo.",

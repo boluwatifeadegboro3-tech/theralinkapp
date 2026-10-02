@@ -775,7 +775,13 @@
     "approve": "قبول",
     "back": "رجوع",
     "confirmRejection": "تأكيد الرفض",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "verifyRegisterTitle": "التحقق من السجل الرسمي",
+    "verifyRegisterBody": "لا يوجد فحص تلقائي لهذا - قبل الموافقة، ابحث عن رقم التسجيل أعلاه في السجل المهني المعني.",
+    "checkBacpRegister": "فحص سجل BACP",
+    "checkHcpcRegister": "فحص سجل HCPC",
+    "registerCheckedLabel": "تحققت من رقم التسجيل هذا في السجل الرسمي",
+    "registerCheckedRequired": "يجب عليك التحقق من السجل قبل الموافقة."
   },
   "usersTab": {
     "description": "إدارة أدوار المستخدمين والاشتراكات والإنذارات.",

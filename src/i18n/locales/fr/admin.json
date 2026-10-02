@@ -775,7 +775,13 @@
     "approve": "Approuver",
     "back": "Retour",
     "confirmRejection": "Confirmer le Rejet",
-    "close": "Fermer"
+    "close": "Fermer",
+    "verifyRegisterTitle": "Vérifier dans le registre officiel",
+    "verifyRegisterBody": "Aucune vérification automatique n'existe pour cela - avant d'approuver, recherchez le numéro d'enregistrement ci-dessus dans le registre professionnel concerné.",
+    "checkBacpRegister": "Vérifier le registre BACP",
+    "checkHcpcRegister": "Vérifier le registre HCPC",
+    "registerCheckedLabel": "J'ai vérifié ce numéro d'enregistrement dans le registre officiel",
+    "registerCheckedRequired": "Vous devez vérifier le registre avant d'approuver."
   },
   "usersTab": {
     "description": "Gérez les rôles des utilisateurs, les abonnements et les avertissements.",

@@ -775,7 +775,13 @@
     "approve": "Goedkeuren",
     "back": "Terug",
     "confirmRejection": "Afwijzing bevestigen",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "verifyRegisterTitle": "Verifiëren in het officiële register",
+    "verifyRegisterBody": "Hiervoor bestaat geen geautomatiseerde controle - zoek vóór goedkeuring het hierboven vermelde registratienummer op in het betreffende beroepsregister.",
+    "checkBacpRegister": "BACP-register controleren",
+    "checkHcpcRegister": "HCPC-register controleren",
+    "registerCheckedLabel": "Ik heb dit registratienummer gecontroleerd in het officiële register",
+    "registerCheckedRequired": "U moet het register controleren voordat u goedkeurt."
   },
   "usersTab": {
     "description": "Beheer gebruikersrollen, abonnementen en waarschuwingen.",

@@ -775,7 +775,13 @@
     "approve": "승인",
     "back": "뒤로",
     "confirmRejection": "거부 확인",
-    "close": "닫기"
+    "close": "닫기",
+    "verifyRegisterTitle": "공식 등록부에서 확인",
+    "verifyRegisterBody": "이에 대한 자동 확인은 존재하지 않습니다 - 승인하기 전에 위의 등록 번호를 관련 전문 등록부에서 검색하세요.",
+    "checkBacpRegister": "BACP 등록부 확인",
+    "checkHcpcRegister": "HCPC 등록부 확인",
+    "registerCheckedLabel": "이 등록 번호를 공식 등록부에서 확인했습니다",
+    "registerCheckedRequired": "승인하기 전에 등록부를 확인해야 합니다."
   },
   "usersTab": {
     "description": "사용자 역할, 구독, 경고를 관리합니다.",
