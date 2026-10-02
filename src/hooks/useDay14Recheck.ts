@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
-const DISMISS_KEY = 'theralink_day14_recheck_dismissed';
+const dismissKey = (userId: string) => `theralink_day14_recheck_dismissed:${userId}`;
 
 export function useDay14Recheck() {
   const { user } = useAuth();
@@ -11,7 +11,7 @@ export function useDay14Recheck() {
 
   useEffect(() => {
     if (!user) return;
-    if (typeof window !== 'undefined' && localStorage.getItem(DISMISS_KEY) === '1') return;
+    if (typeof window !== 'undefined' && localStorage.getItem(dismissKey(user.id)) === '1') return;
 
     (async () => {
       const { data } = await supabase
@@ -31,7 +31,7 @@ export function useDay14Recheck() {
 
   const dismiss = () => {
     setShow(false);
-    if (typeof window !== 'undefined') localStorage.setItem(DISMISS_KEY, '1');
+    if (typeof window !== 'undefined' && user) localStorage.setItem(dismissKey(user.id), '1');
   };
 
   const complete = async () => {
