@@ -1,7 +1,5 @@
--- The client-request preview UI (ClientRequestPreviewDialog.tsx) already has
--- fields for age and country, but the RPC backing it never selected them, so
--- a therapist reviewing a connection request never saw either.
-CREATE OR REPLACE FUNCTION public.get_client_request_preview(_request_id uuid)
+DROP FUNCTION IF EXISTS public.get_client_request_preview(uuid);
+CREATE FUNCTION public.get_client_request_preview(_request_id uuid)
 RETURNS TABLE (
   request_id uuid,
   status text,
@@ -45,3 +43,5 @@ AS $$
   WHERE cr.id = _request_id
     AND cr.therapist_user_id = auth.uid();
 $$;
+REVOKE EXECUTE ON FUNCTION public.get_client_request_preview(uuid) FROM anon, public;
+GRANT EXECUTE ON FUNCTION public.get_client_request_preview(uuid) TO authenticated;

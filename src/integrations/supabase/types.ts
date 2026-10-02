@@ -7170,6 +7170,8 @@ export type Database = {
       get_client_request_preview: {
         Args: { _request_id: string }
         Returns: {
+          age_range: string
+          country: string
           created_at: string
           custom_goals: string[]
           display_name: string
