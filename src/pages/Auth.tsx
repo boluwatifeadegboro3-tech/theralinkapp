@@ -70,7 +70,8 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [passwordUpdated, setPasswordUpdated] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string; terms?: string }>({});
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode, setReferralCode] = useState('');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
@@ -173,6 +174,10 @@ export default function Auth() {
       if (mode === 'reset') emailSchema.parse({ email });
       else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
       else authSchema.parse({ email, password });
+      if (mode === 'signup' && !agreedToTerms) {
+        setErrors({ terms: t('authPage.mustAgreeToTerms') });
+        return false;
+      }
       setErrors({});
       return true;
     } catch (error) {
@@ -593,6 +598,35 @@ export default function Auth() {
               </div>
             )}
 
+            {mode === 'signup' && (
+              <div className="space-y-1.5">
+                <div className="flex items-start space-x-2">
+                  <Checkbox
+                    id="agree-to-terms"
+                    checked={agreedToTerms}
+                    onCheckedChange={(checked) => {
+                      setAgreedToTerms(checked === true);
+                      if (checked === true) setErrors((prev) => ({ ...prev, terms: undefined }));
+                    }}
+                    className="mt-0.5"
+                  />
+                  <Label htmlFor="agree-to-terms" className="text-xs font-normal leading-5 cursor-pointer text-muted-foreground">
+                    <Trans
+                      t={t}
+                      i18nKey="authPage.termsAgreement"
+                      components={{
+                        terms: <Link to="/terms" className="text-primary hover:underline" />,
+                        privacy: <Link to="/privacy-policy" className="text-primary hover:underline" />,
+                        aup: <Link to="/acceptable-use" className="text-primary hover:underline" />,
+                        therapistAgreement: <Link to="/therapist-agreement" className="text-primary hover:underline" />,
+                      }}
+                    />
+                  </Label>
+                </div>
+                {errors.terms && <p className="text-sm text-destructive">{errors.terms}</p>}
+              </div>
+            )}
+
             <Button type="submit" variant="hero" className="w-full" disabled={loading}>
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
@@ -627,20 +661,6 @@ export default function Auth() {
                       ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
                       : t('login.noAccount') + ' ' + t('login.signupLink')}
                   </button>
-                  {mode === 'signup' && (
-                    <p className="text-xs text-muted-foreground">
-                      <Trans
-                        t={t}
-                        i18nKey="authPage.termsAgreement"
-                        components={{
-                          terms: <Link to="/terms" className="text-primary hover:underline" />,
-                          privacy: <Link to="/privacy-policy" className="text-primary hover:underline" />,
-                          aup: <Link to="/acceptable-use" className="text-primary hover:underline" />,
-                          therapistAgreement: <Link to="/therapist-agreement" className="text-primary hover:underline" />,
-                        }}
-                      />
-                    </p>
-                  )}
                   {/* Therapist sign-up link */}
                   {mode === 'signup' && (
                     <div className="pt-2 border-t border-border">
