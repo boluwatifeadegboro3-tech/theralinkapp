@@ -62,7 +62,12 @@ Deno.serve(async (req) => {
         templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
       },
     })
-    if (sendErr) { console.error('send failed', n.id, sendErr.message); continue }
+    if (sendErr) {
+      let detail = ''
+      try { detail = await (sendErr as any).context?.text?.() } catch { /* ignore */ }
+      console.error('send failed', n.id, sendErr.message, detail)
+      continue
+    }
     await mark(n.id)
     sent++
   }
