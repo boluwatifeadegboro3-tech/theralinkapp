@@ -11,6 +11,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -69,6 +70,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    const gcqConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (gcqConsentDenied) return gcqConsentDenied;
 
     const [profileRes, checkinRes] = await Promise.all([
       admin

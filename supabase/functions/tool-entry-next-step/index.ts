@@ -7,6 +7,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -113,6 +114,18 @@ Deno.serve(async (req) => {
       severity: 1,
     };
     if (!key || !text.trim()) {
+      return new Response(JSON.stringify(fallback), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // This function's response shape is always {reflection, next_step,
+    // severity} - the caller doesn't check a "declined"/"source" marker
+    // like other AI endpoints do - so a declined consent must resolve
+    // through the same deterministic fallback used for "no key", not
+    // requireAiConsent()'s differently-shaped response.
+    const consent = await getAiConsent(supabase, userId);
+    if (!consentAllows(consent, "personalization")) {
       return new Response(JSON.stringify(fallback), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

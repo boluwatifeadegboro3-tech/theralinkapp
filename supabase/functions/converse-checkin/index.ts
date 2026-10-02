@@ -14,6 +14,7 @@ import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -75,6 +76,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    const ccConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (ccConsentDenied) return ccConsentDenied;
 
     const [profileRes, checkinRes] = await Promise.all([
       admin

@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -98,6 +99,28 @@ serve(async (req) => {
           ...corsHeaders, "Content-Type": "application/json",
           "Retry-After": String(ssRlDaily.retryAfter),
         },
+      });
+    }
+
+    // Response is always the fixed {insight, steps, technique,
+    // encouragement} shape with no "declined" marker the caller checks, so
+    // a declined consent resolves through the same deterministic fallback
+    // used when the AI gateway errors below. There is no keyword/crisis
+    // short-circuit in this function to protect - spiral-support only runs
+    // after the user already completed a regulation exercise.
+    const consent = await getAiConsent(supabaseClient, userData.user.id);
+    if (!consentAllows(consent, "ai")) {
+      return new Response(JSON.stringify({
+        insight: "You paused when your mind was racing. That takes real strength. Whatever is weighing on you, you've already proven you can handle it.",
+        steps: [
+          { step: 1, title: "Stay grounded", instruction: "Keep your feet pressed to the floor for another moment." },
+          { step: 2, title: "Soften", instruction: "Let your shoulders drop and unclench your jaw." },
+          { step: 3, title: "Breathe once more", instruction: "One more slow breath before you move on." }
+        ],
+        technique: null,
+        encouragement: "You interrupted the spiral. That's not nothing.that's everything. Take your time."
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

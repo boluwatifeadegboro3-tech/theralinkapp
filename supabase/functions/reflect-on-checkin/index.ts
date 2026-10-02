@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -225,6 +226,22 @@ Deno.serve(async (req) => {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
     if (!LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ reflection: fallback(body) }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // authClient above has no RLS-authenticated session (persistSession:
+    // false, no forwarded Authorization header), so the consent read needs
+    // its own service-role client. Response is always the fixed
+    // {reflection} shape with no "declined" marker the caller checks, so a
+    // declined consent resolves through the same fallback() used above.
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const consent = await getAiConsent(admin, userId);
+    if (!consentAllows(consent, "personalization")) {
       return new Response(JSON.stringify({ reflection: fallback(body) }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

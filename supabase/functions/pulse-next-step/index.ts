@@ -5,6 +5,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { buildLanguageInstruction } from '../_shared/language-names.ts';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
+import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -765,7 +766,14 @@ Deno.serve(async (req) => {
     const lovableKey = Deno.env.get('LOVABLE_API_KEY');
     let next: NextStep | null = null;
 
-    if (lovableKey && step < 2) {
+    // Response shape is always {followUp, closingAction} with no
+    // "declined"/"source" marker the caller checks - declining consent just
+    // skips the AI branch so the deterministic fallback below takes over,
+    // same as "no key" already does.
+    const pnsConsent = await getAiConsent(admin, userId);
+    const pnsConsentAllowed = consentAllows(pnsConsent, 'personalization');
+
+    if (lovableKey && pnsConsentAllowed && step < 2) {
       const system = `You are Thera Pulse, a warm micro check-in inside a mental health app. You just received one answer from the user; decide the next step in this short conversation (max 2 follow-ups total).
 
 Return STRICT JSON with this shape:

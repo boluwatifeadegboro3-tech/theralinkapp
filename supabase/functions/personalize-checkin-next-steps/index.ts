@@ -14,6 +14,7 @@ import {
 } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 
 const corsHeaders = {
@@ -75,6 +76,17 @@ serve(async (req) => {
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ theme, steps }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // This function's response is always {theme, steps} with no
+    // "declined"/"source" marker the caller checks - a declined consent
+    // degrades the same way "no AI key" already does: the un-personalized
+    // rule-based steps pass through unchanged.
+    const pcnsConsent = await getAiConsent(authClient, pcnsUserId);
+    if (!consentAllows(pcnsConsent, "personalization")) {
       return new Response(JSON.stringify({ theme, steps }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

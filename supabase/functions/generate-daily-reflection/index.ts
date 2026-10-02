@@ -8,6 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -149,6 +150,9 @@ Deno.serve(async (req) => {
     }
 
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE);
+
+    const gdrConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (gdrConsentDenied) return gdrConsentDenied;
 
     const [profileRes, checkinRes, focusRes, dimRes, intelRes] = await Promise.all([
       admin.from("profiles").select("life_experiences, custom_focus_areas, pronouns, tone_preferences").eq("id", user.id).maybeSingle(),
