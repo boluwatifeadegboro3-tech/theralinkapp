@@ -1,11 +1,14 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// Reflection Mode prompt generator.
+import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+// Reflection Mode prompt generator.
 // Handles three stages: initial question, follow-up, and title.
 // Stage 'question' reads life_context + recent check-ins.
 // Stage 'followup' reads q1+a1 and goes one layer deeper.
 // Stage 'title' produces a short Cormorant-italic title for the saved entry.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,9 +79,25 @@ Deno.serve(async (req) => {
       });
     }
 
+    const grpIp = ipPrefixFromRequest(req);
+    const grpRlUser = await checkRateLimit(`generate-reflection-prompts:user:${user.id}`, 30, 60);
+    const grpRlIp = await checkRateLimit(`generate-reflection-prompts:ip:${grpIp}`, 80, 60);
+    if (!grpRlUser.allowed || !grpRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const body = await req.json().catch(() => ({}));
     const stage = body?.stage as 'question' | 'followup' | 'title';
     const admin = createClient(SUPABASE_URL, SERVICE);
+
+    // Every stage below already falls back to a deterministic question/title
+    // when the AI call returns null (no key, gateway error, bad JSON) - a
+    // declined consent is routed through that exact same path instead of a
+    // "declined" marker, since none of these responses carry one.
+    const grpConsent = await getAiConsent(admin, user.id);
+    const grpAiAllowed = consentAllows(grpConsent, "personalization");
 
     if (stage === 'question') {
       const { data: profile } = await admin
@@ -128,7 +147,7 @@ Rules:
         recent_check_ins: checkIns ?? [],
       }, null, 2);
 
-      const out = await callLLM(sys, usr, `{"question": "the question"}`);
+      const out = grpAiAllowed ? await callLLM(sys, usr, `{"question": "the question"}`) : null;
       const question = typeof out?.question === 'string' && out.question.trim().length > 0
         ? out.question.trim()
         : fallbackQuestion([...lifeFlat, ...customAreas]);
@@ -147,7 +166,7 @@ Rules:
 - Do NOT repeat the original question. Do NOT offer advice or interpretation.
 - Reference what they actually wrote (a person, a feeling, a moment), without quoting them.
 - 6–14 words. Warm, curious, second person. Plain English.`;
-      const out = await callLLM(sys, `Q1: ${q1}\nA1: ${a1}`, `{"question": "the question"}`);
+      const out = grpAiAllowed ? await callLLM(sys, `Q1: ${q1}\nA1: ${a1}`, `{"question": "the question"}`) : null;
       const question = typeof out?.question === 'string' && out.question.trim().length > 0
         ? out.question.trim()
         : 'What part of that feels most alive right now?';
@@ -159,7 +178,7 @@ Rules:
     if (stage === 'title') {
       const sys = `You are Theralink. Write a short, evocative title for a private reflection. 2–5 words. No quotes. No emoji. Sentence case. Not generic ("Reflection", "Entry"). Examples: "A Tuesday thought", "Before bed", "The thing about work".`;
       const usr = `Q1: ${String(body?.q1 ?? '').slice(0, 200)}\nA1: ${String(body?.a1 ?? '').slice(0, 1200)}\nQ2: ${String(body?.q2 ?? '').slice(0, 200)}\nA2: ${String(body?.a2 ?? '').slice(0, 1200)}`;
-      const out = await callLLM(sys, usr, `{"title": "the title"}`);
+      const out = grpAiAllowed ? await callLLM(sys, usr, `{"title": "the title"}`) : null;
       const title = typeof out?.title === 'string' && out.title.trim().length > 0
         ? out.title.trim().replace(/^["']|["']$/g, '').slice(0, 60)
         : 'A reflection';

@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban } from 'lucide-react';
+import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -26,8 +26,8 @@ interface UserCardProps {
   profile: Profile;
   role: string;
   hasGrant: boolean;
-  onRoleChange: (userId: string, newRole: string) => void;
-  onAddStrike: (userId: string, currentStrikes: number) => void;
+  onRoleChange: (userId: string, newRole: string) => void | Promise<void>;
+  onAddStrike: (userId: string, currentStrikes: number) => void | Promise<void>;
   onDeleteAccount?: (userId: string) => void;
   onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
   onRevokePremium: (userId: string) => void;
@@ -56,6 +56,26 @@ export const UserCard = memo(function UserCard({
   const [moderateReason, setModerateReason] = useState('');
   const [customDays, setCustomDays] = useState('');
   const [moderating, setModerating] = useState(false);
+  const [savingRole, setSavingRole] = useState(false);
+  const [addingStrike, setAddingStrike] = useState(false);
+
+  const handleRoleChange = async (value: string) => {
+    setSavingRole(true);
+    try {
+      await onRoleChange(profile.id, value);
+    } finally {
+      setSavingRole(false);
+    }
+  };
+
+  const handleAddStrike = async () => {
+    setAddingStrike(true);
+    try {
+      await onAddStrike(profile.id, profile.strikes_count);
+    } finally {
+      setAddingStrike(false);
+    }
+  };
 
   const isBanned = !!profile.is_banned;
   const isSuspended = profile.suspended_until && new Date(profile.suspended_until) > new Date();
@@ -162,10 +182,11 @@ export const UserCard = memo(function UserCard({
       <div className="flex items-center gap-2 pt-2 border-t border-border flex-wrap">
         <Select
           value={role}
-          onValueChange={(value) => onRoleChange(profile.id, value)}
+          onValueChange={handleRoleChange}
+          disabled={savingRole}
         >
           <SelectTrigger className="w-32">
-            <SelectValue />
+            {savingRole ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <SelectValue />}
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="user">{t('userCard.selectRoleUser')}</SelectItem>
@@ -179,8 +200,10 @@ export const UserCard = memo(function UserCard({
         <Button
           variant="outline"
           size="sm"
-          onClick={() => onAddStrike(profile.id, profile.strikes_count)}
+          onClick={handleAddStrike}
+          disabled={addingStrike}
         >
+          {addingStrike && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t('userCard.addStrike')}
         </Button>
 

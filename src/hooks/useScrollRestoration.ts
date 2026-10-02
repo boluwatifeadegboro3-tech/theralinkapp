@@ -56,12 +56,21 @@ export function useScrollRestoration() {
     const y = Number.isNaN(stored) ? memoryOffsets.get(key) ?? 0 : stored;
     const hasSaved = y > 0;
 
+    // If the user tries to scroll/tap/drag themselves, stop forcing the
+    // restore immediately — fighting their input for up to 6s is exactly
+    // what made the page feel frozen until they happened to scroll to the
+    // spot the loop was forcing them toward.
+    const stopRestoring = () => { restoring = false; };
+
     if (navType === 'POP' || flagged) {
       if (hasSaved) {
         restoring = true;
+        window.addEventListener('touchstart', stopRestoring, { passive: true, once: true });
+        window.addEventListener('pointerdown', stopRestoring, { once: true });
+        window.addEventListener('wheel', stopRestoring, { passive: true, once: true });
         const start = Date.now();
         const attempt = () => {
-          if (cancelled) return;
+          if (cancelled || !restoring) return;
           window.scrollTo(0, y);
           const reached = Math.abs(window.scrollY - y) < 4;
           // Cards mount progressively; keep trying briefly until the page is
@@ -97,6 +106,9 @@ export function useScrollRestoration() {
       save();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pagehide', save);
+      window.removeEventListener('touchstart', stopRestoring);
+      window.removeEventListener('pointerdown', stopRestoring);
+      window.removeEventListener('wheel', stopRestoring);
     };
   }, [location.pathname, navType]);
 }

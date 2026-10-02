@@ -202,6 +202,7 @@ export default function PrivacyPolicy() {
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>{t('privacyPolicy.section8Hosting')}</li>
                 <li>{t('privacyPolicy.section8Analytics')}</li>
+                <li>{t('privacyPolicy.section8Ai')}</li>
                 <li>{t('privacyPolicy.section8Legal')}</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed">

@@ -205,6 +205,15 @@
         "Vẫn còn nặng nề",
         "Ở giữa cả hai"
       ]
+    },
+    "carryingUpdateWithLabel": "Bạn vừa nêu tên \"{{label}}\" là điều đáng lo nhất. Tôi muốn trò chuyện về điều đó.",
+    "withRef": {
+      "content": "Tôi thấy điều bạn vừa đang xử lý: \"{{ref}}\". Hãy tiếp tục từ đó nhé.",
+      "chips": [
+        "Tiếp tục",
+        "Có điều gì đó đã thay đổi",
+        "Bắt đầu lại từ đầu"
+      ]
     }
   },
   "checkInPrime": {

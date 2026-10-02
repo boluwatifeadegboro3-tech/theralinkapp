@@ -13,6 +13,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -46,6 +48,13 @@ Deno.serve(async (req) => {
     if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
     const user = userData.user;
 
+    const ccIp = ipPrefixFromRequest(req);
+    const ccRlUser = await checkRateLimit(`converse-checkin:user:${user.id}`, 20, 60);
+    const ccRlIp = await checkRateLimit(`converse-checkin:ip:${ccIp}`, 60, 60);
+    if (!ccRlUser.allowed || !ccRlIp.allowed) {
+      return json({ error: "Too many requests." }, 429);
+    }
+
     const body = await req.json().catch(() => ({}));
     const rawTurns = Array.isArray(body?.turns) ? body.turns : [];
     const turns: Turn[] = rawTurns
@@ -67,6 +76,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    const ccConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (ccConsentDenied) return ccConsentDenied;
 
     const [profileRes, checkinRes] = await Promise.all([
       admin

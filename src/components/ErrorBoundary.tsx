@@ -1,9 +1,12 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 import { ErrorFallback } from '@/components/ErrorFallback';
+import { logClientError } from '@/lib/logClientError';
 
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
+  /** Which mount site this is, for crash reporting - defaults to 'page' (the per-route usage in RouteTransition). */
+  boundaryLabel?: 'page' | 'root';
 }
 
 interface State {
@@ -20,6 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
+    logClientError(this.props.boundaryLabel ?? 'page', error);
   }
 
   private handleReset = () => {

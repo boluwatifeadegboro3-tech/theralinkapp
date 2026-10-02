@@ -205,6 +205,15 @@
         "Wciąż ciężko",
         "Gdzieś pomiędzy"
       ]
+    },
+    "carryingUpdateWithLabel": "Właśnie nazwałeś/aś \"{{label}}\" jako to, co ciąży najbardziej. Chciałabym o tym porozmawiać.",
+    "withRef": {
+      "content": "Widzę, nad czym właśnie pracowałeś/aś: \"{{ref}}\". Kontynuujmy od tego miejsca.",
+      "chips": [
+        "Kontynuujmy",
+        "Coś się zmieniło",
+        "Zacznijmy od nowa"
+      ]
     }
   },
   "checkInPrime": {

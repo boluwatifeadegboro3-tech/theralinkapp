@@ -775,7 +775,13 @@
     "approve": "Approva",
     "back": "Indietro",
     "confirmRejection": "Confermare il rifiuto",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "verifyRegisterTitle": "Verifica nel registro ufficiale",
+    "verifyRegisterBody": "Non esiste un controllo automatico per questo: prima di approvare, cerca il numero di registrazione indicato sopra nel registro professionale pertinente.",
+    "checkBacpRegister": "Controlla il registro BACP",
+    "checkHcpcRegister": "Controlla il registro HCPC",
+    "registerCheckedLabel": "Ho verificato questo numero di registrazione nel registro ufficiale",
+    "registerCheckedRequired": "Devi verificare il registro prima di approvare."
   },
   "usersTab": {
     "description": "Gestisci ruoli utente, abbonamenti e richiami.",

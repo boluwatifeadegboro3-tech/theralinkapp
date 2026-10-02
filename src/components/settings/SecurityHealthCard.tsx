@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Loader2, Mail, KeyRound, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,6 +25,7 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 export function SecurityHealthCard() {
   const { t } = useTranslation('settings');
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [checks, setChecks] = useState<Check[]>([]);
   const [resending, setResending] = useState(false);
@@ -52,7 +54,7 @@ export function SecurityHealthCard() {
 
   const reAuthenticate = async () => {
     await supabase.auth.signOut();
-    window.location.href = '/auth?redirect=/settings';
+    navigate('/auth?redirect=/settings');
   };
 
   const runChecks = async () => {

@@ -13,6 +13,8 @@ import {
   isKnownRoute,
 } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 
 const corsHeaders = {
@@ -50,6 +52,16 @@ serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const pcnsUserId = claimsData.claims.sub as string;
+
+    const pcnsIp = ipPrefixFromRequest(req);
+    const pcnsRlUser = await checkRateLimit(`personalize-checkin-next-steps:user:${pcnsUserId}`, 20, 60);
+    const pcnsRlIp = await checkRateLimit(`personalize-checkin-next-steps:ip:${pcnsIp}`, 60, 60);
+    if (!pcnsRlUser.allowed || !pcnsRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const body = await req.json();
     const { theme, steps, signals, exclude_ids, feeling_state, concerns } = body || {};
@@ -64,6 +76,17 @@ serve(async (req) => {
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ theme, steps }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // This function's response is always {theme, steps} with no
+    // "declined"/"source" marker the caller checks - a declined consent
+    // degrades the same way "no AI key" already does: the un-personalized
+    // rule-based steps pass through unchanged.
+    const pcnsConsent = await getAiConsent(authClient, pcnsUserId);
+    if (!consentAllows(pcnsConsent, "personalization")) {
       return new Response(JSON.stringify({ theme, steps }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

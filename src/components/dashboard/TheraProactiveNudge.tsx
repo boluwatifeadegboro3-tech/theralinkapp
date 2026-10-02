@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useSpiralRisk } from '@/hooks/useSpiralRisk';
 
@@ -14,8 +15,15 @@ export function TheraProactiveNudge() {
   const [dismissed, setDismissed] = useState(false);
 
   // Hidden once used or dismissed, until the pattern itself changes or
-  // three days pass. Opening the suggestion counts as using it.
-  const signature = signal ? `${signal.level}|${signal.reasons.join(',')}` : '';
+  // three days pass. Opening the suggestion counts as using it. Built from
+  // stable reason keys, not the translated display text (which would
+  // invalidate the signature on a language switch) - and specifically
+  // excludes 'harderWindow', which is derived from the current hour/day and
+  // would otherwise make the signature change (and the card reappear)
+  // across a day boundary even though nothing about the user's actual
+  // pattern changed.
+  const stableReasonKeys = signal ? signal.reasonKeys.filter((k) => k !== 'harderWindow').sort() : [];
+  const signature = signal ? `${signal.level}|${stableReasonKeys.join(',')}` : '';
   useEffect(() => {
     if (!signal?.suggestion) return;
     try {
@@ -38,7 +46,10 @@ export function TheraProactiveNudge() {
   const accent = isElevated ? 'hsl(var(--sage))' : '#7a9b8c';
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
       className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-card"
       style={{ borderLeft: `3px solid ${accent}`, border: '1px solid rgba(74,124,106,0.18)', borderLeftWidth: 3, borderLeftColor: accent }}
     >
@@ -61,6 +72,6 @@ export function TheraProactiveNudge() {
       >
         <X className="h-3.5 w-3.5" />
       </button>
-    </div>
+    </motion.div>
   );
 }

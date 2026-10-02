@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
+import { X, Mic, Square, ArrowRight, ArrowLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
-import { CREAM_DEEP, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
+import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
 import { transcribeAudio } from '../logic';
 
 // --- Header --------------------------------------------------------------
@@ -29,7 +30,7 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
             <span
               key={i}
               className="w-2 h-2 rounded-full transition-colors"
-              style={{ background: i === stepIdx ? SAGE : CREAM_DEEP }}
+              style={{ background: i === stepIdx ? SAGE : CARD_BORDER }}
             />
           ))}
         </div>
@@ -173,7 +174,7 @@ export function TextWithVoice({
               onSubmit();
             }
           }}
-          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow resize-none overflow-hidden"
+          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-[box-shadow,height] duration-150 resize-none overflow-hidden"
           style={{
             background: WHITE,
             borderColor: `${SAGE}55`,
@@ -194,32 +195,56 @@ export function TextWithVoice({
           {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         </button>
       </div>
-      {busy && (
-        <p className="text-[12px] text-center italic" style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}>
-          {t('checkInFlow.voice.transcribing')}
-        </p>
-      )}
-      {recording && !busy && (
-        <p className="text-[12px] text-center italic" style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}>
-          {t('checkInFlow.voice.recordingCaption')}
-        </p>
-      )}
-      {micMessage && !busy && !recording && (
-        <p className="text-[12px] text-center" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-          {micMessage}
-        </p>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        {busy ? (
+          <motion.p
+            key="busy"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center italic"
+            style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {t('checkInFlow.voice.transcribing')}
+          </motion.p>
+        ) : recording ? (
+          <motion.p
+            key="recording"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center italic"
+            style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {t('checkInFlow.voice.recordingCaption')}
+          </motion.p>
+        ) : micMessage ? (
+          <motion.p
+            key="mic-message"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="text-[12px] text-center"
+            style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+          >
+            {micMessage}
+          </motion.p>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
 
 // --- Continue button -----------------------------------------------------
-export function ContinueButton({ onClick, disabled, label }: { onClick: () => void; disabled?: boolean; label?: string }) {
+export function ContinueButton({ onClick, disabled, label, loading }: { onClick: () => void; disabled?: boolean; label?: string; loading?: boolean }) {
   const { t } = useTranslation('dashboard');
   return (
     <button
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || loading}
       className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
       style={{
         background: FOREST_DEEP,
@@ -230,7 +255,7 @@ export function ContinueButton({ onClick, disabled, label }: { onClick: () => vo
       }}
     >
       <span>{label ?? t('checkInFlow.continueButton')}</span>
-      <ArrowRight className="w-4 h-4" />
+      {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
     </button>
   );
 }
@@ -259,7 +284,7 @@ export function PickRow({ label, options, value, onChange }: {
               style={{
                 background: active ? FOREST : 'transparent',
                 color: active ? WHITE : INK_SOFT,
-                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                border: `1px solid ${active ? FOREST : CARD_BORDER}`,
                 fontWeight: active ? 600 : 400,
                 wordBreak: 'keep-all',
                 overflowWrap: 'break-word',
@@ -295,7 +320,7 @@ export function OptionList({ options, value, onPick, labelFor }: {
             style={{
               background: active ? FOREST : 'transparent',
               color: active ? WHITE : INK,
-              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              border: `1px solid ${active ? FOREST : CARD_BORDER}`,
             }}
           >
             {labelFor ? labelFor(opt) : opt}
@@ -330,7 +355,7 @@ export function MultiOptionList({ options, selected, onToggle, custom, setCustom
             style={{
               background: active ? FOREST : 'transparent',
               color: active ? WHITE : INK,
-              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              border: `1px solid ${active ? FOREST : CARD_BORDER}`,
             }}
           >
             {active ? '✓ ' : ''}{labelFor ? labelFor(opt) : opt}
@@ -342,7 +367,7 @@ export function MultiOptionList({ options, selected, onToggle, custom, setCustom
         onChange={(e) => setCustom(e.target.value)}
         placeholder={placeholder}
         className="rounded-xl px-4 py-3.5 text-[14px]"
-        style={{ background: WHITE, color: INK, border: `1px solid ${CREAM_DEEP}` }}
+        style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}` }}
       />
     </div>
   );

@@ -293,6 +293,12 @@
     min-height: 100dvh;
   }
 
+  /* Accessibility text-size control (Settings > Appearance). Scales the
+     root font-size so every rem-based measurement in the app (most
+     spacing and type) scales with it, independent of browser zoom. */
+  html[data-text-size="small"] { font-size: 14px; }
+  html[data-text-size="large"] { font-size: 18px; }
+
   body {
     @apply bg-background text-foreground antialiased;
     background-color: hsl(var(--cream));

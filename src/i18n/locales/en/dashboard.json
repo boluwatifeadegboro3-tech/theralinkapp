@@ -2339,7 +2339,11 @@
     "learning": {
       "changes": "A few more check-ins with mood, sleep, stress or energy will make changes visible here.",
       "patterns": "Recurring themes will appear after the same thing shows up more than once.",
-      "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it."
+      "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it.",
+      "carrying": "Once you've logged a few check-ins about the same thing you're carrying, this will show how it's been changing."
+    },
+    "carrying": {
+      "title": "What's changed for what you're carrying"
     },
     "doItNow": "Do it now"
   },
@@ -2796,6 +2800,12 @@
       "journal": "Journal",
       "reflection": "Reflection",
       "eveningRitual": "Evening ritual"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-ins logged for \"{{label}}\" this period.",
+      "sentenceEasing": "{{count}} check-ins logged for \"{{label}}\" this period — mood has been easing compared with before.",
+      "sentenceHarder": "{{count}} check-ins logged for \"{{label}}\" this period — it's felt harder than before.",
+      "sentenceFlat": "{{count}} check-ins logged for \"{{label}}\" this period — broadly similar to before."
     }
   },
   "notices": {

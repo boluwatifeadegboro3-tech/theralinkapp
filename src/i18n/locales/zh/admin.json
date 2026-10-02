@@ -775,7 +775,13 @@
     "approve": "批准",
     "back": "返回",
     "confirmRejection": "确认拒绝",
-    "close": "关闭"
+    "close": "关闭",
+    "verifyRegisterTitle": "在官方注册名录中核实",
+    "verifyRegisterBody": "目前没有针对此项的自动核查 - 在批准之前，请在相关的专业注册名录中查找上面的注册号。",
+    "checkBacpRegister": "查看 BACP 注册名录",
+    "checkHcpcRegister": "查看 HCPC 注册名录",
+    "registerCheckedLabel": "我已在官方注册名录中核实了此注册号",
+    "registerCheckedRequired": "您必须在批准之前核实注册名录。"
   },
   "usersTab": {
     "description": "管理用户角色、订阅和警告记录。",

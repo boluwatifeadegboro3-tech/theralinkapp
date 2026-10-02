@@ -775,7 +775,13 @@
     "approve": "Aprovar",
     "back": "Voltar",
     "confirmRejection": "Confirmar Rejeição",
-    "close": "Fechar"
+    "close": "Fechar",
+    "verifyRegisterTitle": "Verificar no registro oficial",
+    "verifyRegisterBody": "Não existe uma verificação automática para isso - antes de aprovar, pesquise o número de registro acima no registro profissional correspondente.",
+    "checkBacpRegister": "Verificar registro BACP",
+    "checkHcpcRegister": "Verificar registro HCPC",
+    "registerCheckedLabel": "Verifiquei este número de registro no registro oficial",
+    "registerCheckedRequired": "Você deve verificar o registro antes de aprovar."
   },
   "usersTab": {
     "description": "Gerencie funções de usuário, assinaturas e advertências.",

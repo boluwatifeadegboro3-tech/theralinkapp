@@ -3,6 +3,7 @@
 // (OpenAI-compatible /v1/audio/transcriptions) for speech-to-text.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -68,6 +69,16 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // authClient above has no RLS-authenticated session (persistSession:
+    // false, no forwarded Authorization header), so the consent read needs
+    // its own service-role client.
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const consentDenied = await requireAiConsent(admin, userId, "ai", corsHeaders);
+    if (consentDenied) return consentDenied;
 
     const body = await req.json().catch(() => ({}));
     const b64 = String(body?.audio_base64 || "");

@@ -215,7 +215,16 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         }
 
         if (inserted) {
-          setMessages((prev) => prev.map((m) => (m.id === tempId ? inserted as ChatMessage : m)));
+          // The realtime INSERT subscription can race this response and add the
+          // real row (by its real id) before we get here. If that already
+          // happened, just drop our temp placeholder instead of replacing it -
+          // otherwise both the realtime-added row and this replacement end up
+          // in the list under the same id, rendering the message twice.
+          setMessages((prev) =>
+            prev.some((m) => m.id === inserted.id)
+              ? prev.filter((m) => m.id !== tempId)
+              : prev.map((m) => (m.id === tempId ? (inserted as ChatMessage) : m))
+          );
         }
 
         if (risk.flagged && inserted?.id) {

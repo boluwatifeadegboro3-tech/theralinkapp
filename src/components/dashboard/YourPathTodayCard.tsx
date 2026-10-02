@@ -15,6 +15,7 @@ import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
+import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 
 
@@ -59,10 +60,11 @@ export function YourPathTodayCard() {
   const [overrideStage, setOverrideStage] = useState<Stage | null>(null);
   const stage: Stage = overrideStage ?? baseStage;
 
-  if (faLoading) return null;
+  if (faLoading) return <DashboardCardSkeleton lines={3} />;
 
   return (
-    <section
+    <motion.section
+      layout
       aria-label={t('todaysFocus.path.eyebrow')}
       className="rounded-2xl p-5 text-foreground"
       style={{
@@ -74,6 +76,9 @@ export function YourPathTodayCard() {
         boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
       }}
     >
+      {/* `layout` on this section animates its height smoothly when the
+          stage below switches between the short CarryingStage and the
+          much taller PathStage, instead of snapping. */}
       <AnimatePresence mode="wait">
         {stage === 'life_context' && (
           <CarryingStage
@@ -93,7 +98,7 @@ export function YourPathTodayCard() {
           />
         )}
       </AnimatePresence>
-    </section>
+    </motion.section>
   );
 }
 

@@ -536,6 +536,12 @@
     "loading": "Yükleniyor...",
     "stop": "Durdur",
     "preview": "Önizle",
-    "voiceDisclaimer": "AI sesler ElevenLabs tarafından sağlanır. Kullanılamadığında tarayıcı sesine geri döner."
+    "voiceDisclaimer": "AI sesler ElevenLabs tarafından sağlanır. Kullanılamadığında tarayıcı sesine geri döner.",
+    "textSizeCardTitle": "Metin boyutu",
+    "textSizeCardDescription": "Tarayıcı yakınlaştırmanızdan bağımsız olarak uygulamadaki metni daha küçük veya daha büyük yapın.",
+    "textSizeSmall": "Küçük",
+    "textSizeMedium": "Orta",
+    "textSizeLarge": "Büyük",
+    "textSizeSample": "Aa"
   }
 }

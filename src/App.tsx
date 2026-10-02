@@ -220,13 +220,22 @@ const RootLayout = () => {
   useIdlePrefetch();
   useIsScrolling();
   return (
-    <Suspense fallback={<InitialLoader />}>
-      <AppShell>
-        <SkipLink />
-        <RouteTransition />
-        <ResumeCheckInBanner />
-      </AppShell>
-    </Suspense>
+    // AppShell is itself lazy-loaded; without a boundary here a failed chunk
+    // load (e.g. a stale cached page referencing assets from before a
+    // deploy) has nowhere to go but the router's root errorElement, taking
+    // down every route for every user with no retry option. Catching it
+    // here instead gives the normal retry-or-go-home fallback a chance -
+    // "go home" is a hard navigation, which (unlike a soft retry) actually
+    // re-fetches a fresh chunk manifest and recovers.
+    <ErrorBoundary boundaryLabel="root">
+      <Suspense fallback={<InitialLoader />}>
+        <AppShell>
+          <SkipLink />
+          <RouteTransition />
+          <ResumeCheckInBanner />
+        </AppShell>
+      </Suspense>
+    </ErrorBoundary>
   );
 };
 

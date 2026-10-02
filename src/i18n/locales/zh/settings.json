@@ -536,6 +536,12 @@
     "loading": "加载中...",
     "stop": "停止",
     "preview": "试听",
-    "voiceDisclaimer": "AI 语音由 ElevenLabs 提供支持，不可用时将回退到浏览器语音。"
+    "voiceDisclaimer": "AI 语音由 ElevenLabs 提供支持，不可用时将回退到浏览器语音。",
+    "textSizeCardTitle": "文字大小",
+    "textSizeCardDescription": "独立于浏览器缩放，让应用中的文字变小或变大。",
+    "textSizeSmall": "小",
+    "textSizeMedium": "中",
+    "textSizeLarge": "大",
+    "textSizeSample": "Aa"
   }
 }

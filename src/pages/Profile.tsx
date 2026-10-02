@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -20,7 +20,8 @@ import {
   SecuritySettings,
   DangerZone,
   ToneSettings,
-  AiConsentSettings
+  AiConsentSettings,
+  ClientDataExportCard
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
@@ -39,9 +40,11 @@ import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
 import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
+import { useTextSize, type TextSize } from '@/hooks/useTextSize';
 
 interface UserPreferences {
   theme: string;
+  text_size: TextSize;
   checkin_reminder_enabled: boolean;
   email_circle_reminders: boolean;
   email_weekly_summary: boolean;
@@ -55,6 +58,7 @@ interface UserPreferences {
 
 const defaultPreferences: UserPreferences = {
   theme: 'system',
+  text_size: 'medium',
   checkin_reminder_enabled: true,
   email_circle_reminders: true,
   email_weekly_summary: true,
@@ -125,6 +129,7 @@ export default function Profile() {
   const location = useLocation();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
+  const { textSize, setTextSize } = useTextSize();
   const isSettingsPage = location.pathname === '/settings';
 
   // What the Focus Areas screen actually saves: chosen experiences plus any
@@ -231,8 +236,11 @@ export default function Profile() {
 
       if (data) {
         const nextTheme = data.theme || 'system';
+        const rawTextSize = (data as Record<string, unknown>).text_size;
+        const nextTextSize: TextSize = rawTextSize === 'small' || rawTextSize === 'large' ? rawTextSize : 'medium';
         setPreferences({
           theme: nextTheme,
+          text_size: nextTextSize,
           checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
@@ -248,6 +256,10 @@ export default function Profile() {
         // choice — a never-set preference (data.theme null) must not push
         // 'system' over the app's light default (App.tsx's ThemeProvider).
         if (data.theme && data.theme !== theme) setTheme(data.theme);
+        // Same idea for text size: sync the server-stored value into the
+        // localStorage-backed hook so it persists across devices, without
+        // overriding a choice already applied from this device's cache.
+        if (rawTextSize && rawTextSize !== textSize) setTextSize(nextTextSize);
       }
     };
 
@@ -484,6 +496,11 @@ export default function Profile() {
                   <AppearanceSettings
                     theme={preferences.theme}
                     onThemeChange={(value) => handlePreferenceChange('theme', value)}
+                    textSize={preferences.text_size}
+                    onTextSizeChange={(value) => {
+                      setTextSize(value);
+                      handlePreferenceChange('text_size', value);
+                    }}
                   />
                 </CollapsibleSection>
 
@@ -502,6 +519,7 @@ export default function Profile() {
                 >
                   <div className="space-y-6">
                     <AiConsentSettings />
+                    <ClientDataExportCard />
                     <PrivacySettings userId={user.id} userEmail={profile.email} />
                   </div>
                 </CollapsibleSection>
@@ -607,12 +625,27 @@ export default function Profile() {
             </Collapsible>
           )}
 
-          {/* Replay the guided walkthrough */}
-          {isSettingsPage && <TourReplayCard audience="client" />}
+          {/* Replay the guided walkthrough. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection title={t('tourReplayCard.title')} icon={<Compass className="h-5 w-5 text-primary" />}>
+              <TourReplayCard audience={userRole === 'therapist' || userRole === 'admin' ? 'therapist' : 'client'} />
+            </CollapsibleSection>
+          )}
 
-          {/* Feedback Section */}
-          {isSettingsPage && <FeedbackCard />}
-          {isSettingsPage && <BugReportCard />}
+          {/* Feedback Section. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection
+              title={t('dashboard:feedback.sendFeedback', 'Send Feedback')}
+              icon={<MessageSquarePlus className="h-5 w-5 text-primary" />}
+            >
+              <FeedbackCard />
+            </CollapsibleSection>
+          )}
+          {isSettingsPage && (
+            <CollapsibleSection title={t('bugReportCard.title')} icon={<Bug className="h-5 w-5 text-primary" />}>
+              <BugReportCard />
+            </CollapsibleSection>
+          )}
 
           {/* Account Actions - Sign Out */}
           {isSettingsPage && <Card>

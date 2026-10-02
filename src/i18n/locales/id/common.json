@@ -627,7 +627,8 @@
       "revoked": "Undangan itu telah dibatalkan. Minta terapis Anda mengirim yang baru.",
       "inviter_not_verified_therapist": "Terapis tersebut masih dalam proses peninjauan. Anda dapat terhubung setelah akunnya disetujui.",
       "unauthenticated": "Silakan masuk kembali, lalu tambahkan kodenya.",
-      "empty": "Tambahkan kode atau tautan terlebih dahulu."
+      "empty": "Tambahkan kode atau tautan terlebih dahulu.",
+      "already_used": "Kode itu sudah digunakan oleh orang lain. Minta terapis Anda membagikan kode baru."
     },
     "fallbackError": "Kode tersebut tidak cocok. Periksa kembali, atau minta terapis Anda mengirim ulang. Anda juga dapat menambahkannya nanti di Pengaturan."
   },

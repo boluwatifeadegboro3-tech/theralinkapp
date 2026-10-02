@@ -205,6 +205,15 @@
         "Todavía pesado",
         "En un punto intermedio"
       ]
+    },
+    "carryingUpdateWithLabel": "Acabas de nombrar \"{{label}}\" como lo más urgente. Me gustaría que habláramos de ello.",
+    "withRef": {
+      "content": "Puedo ver en qué estabas trabajando: \"{{ref}}\". Sigamos desde ahí.",
+      "chips": [
+        "Sigamos",
+        "Algo ha cambiado",
+        "Empezar de nuevo"
+      ]
     }
   },
   "checkInPrime": {

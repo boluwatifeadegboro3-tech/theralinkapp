@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,6 +51,27 @@ serve(async (req) => {
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+
+    // authClient above has no RLS-authenticated session, so the consent
+    // read needs its own service-role client. This function's response is
+    // always the fixed {primaryEmotion, intensity, suggestions,
+    // shouldEscalate, escalationReason} shape with no "declined" marker
+    // checked by the caller, so a declined consent resolves through the
+    // same neutral fallback used when the AI reply fails to parse.
+    const admin = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const consent = await getAiConsent(admin, userId);
+    if (!consentAllows(consent, "personalization")) {
+      return new Response(
+        JSON.stringify({
+          primaryEmotion: "neutral",
+          intensity: 5,
+          suggestions: ["Log how you're feeling", "Try a breathing exercise"],
+          shouldEscalate: false,
+          escalationReason: null,
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
 
     const { messages } = await req.json();
 

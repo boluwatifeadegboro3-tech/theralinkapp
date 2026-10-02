@@ -7,6 +7,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -136,7 +138,21 @@ Deno.serve(async (req) => {
       });
     }
     const user = userData.user;
+
+    const gdrIp = ipPrefixFromRequest(req);
+    const gdrRlUser = await checkRateLimit(`generate-daily-reflection:user:${user.id}`, 20, 60);
+    const gdrRlIp = await checkRateLimit(`generate-daily-reflection:ip:${gdrIp}`, 60, 60);
+    if (!gdrRlUser.allowed || !gdrRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE);
+
+    const gdrConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (gdrConsentDenied) return gdrConsentDenied;
 
     const [profileRes, checkinRes, focusRes, dimRes, intelRes] = await Promise.all([
       admin.from("profiles").select("life_experiences, custom_focus_areas, pronouns, tone_preferences").eq("id", user.id).maybeSingle(),

@@ -627,7 +627,8 @@
       "revoked": "Diese Einladung wurde zurückgezogen. Bitten Sie Ihren Therapeuten, eine neue zu senden.",
       "inviter_not_verified_therapist": "Dieser Therapeut wird noch geprüft. Sie können sich verbinden, sobald das Konto genehmigt ist.",
       "unauthenticated": "Bitte melden Sie sich erneut an und fügen Sie dann den Code hinzu.",
-      "empty": "Fügen Sie zuerst den Code oder Link hinzu."
+      "empty": "Fügen Sie zuerst den Code oder Link hinzu.",
+      "already_used": "Dieser Code wurde bereits von jemand anderem verwendet. Bitten Sie Ihre:n Therapeut:in, einen neuen zu teilen."
     },
     "fallbackError": "Dieser Code hat nicht funktioniert. Überprüfen Sie ihn, oder bitten Sie Ihren Therapeuten, ihn erneut zu senden. Sie können ihn auch später in den Einstellungen hinzufügen."
   },

@@ -627,7 +627,8 @@
       "revoked": "Die uitnodiging is ingetrokken. Vraag je therapeut om een nieuwe te sturen.",
       "inviter_not_verified_therapist": "Die therapeut wordt nog beoordeeld. Je kunt verbinden zodra het account is goedgekeurd.",
       "unauthenticated": "Log opnieuw in en voeg dan de code toe.",
-      "empty": "Voeg eerst de code of link toe."
+      "empty": "Voeg eerst de code of link toe.",
+      "already_used": "Deze code is al door iemand anders gebruikt. Vraag uw therapeut om een nieuwe code te delen."
     },
     "fallbackError": "Die code kwam niet overeen. Controleer hem, of vraag je therapeut om hem opnieuw te sturen. Je kunt hem ook later toevoegen in Instellingen."
   },

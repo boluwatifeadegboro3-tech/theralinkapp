@@ -243,15 +243,25 @@ export default function Onboarding() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2 }}
+        className="min-h-screen flex items-center justify-center bg-background"
+      >
         <div className="animate-pulse text-muted-foreground">{t('onboarding.loading')}</div>
-      </div>
+      </motion.div>
     );
   }
 
   if (done) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+        className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center"
+      >
         <div className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mb-6">
           <TheralinkLogo size="lg" />
         </div>
@@ -261,12 +271,17 @@ export default function Onboarding() {
         <p className="text-muted-foreground mt-3 max-w-sm">
           {t('onboarding.takingYouToYourSpace')}
         </p>
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background py-8 px-5">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="min-h-screen bg-background py-8 px-5"
+    >
       <div className="max-w-md mx-auto">
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
@@ -317,6 +332,7 @@ export default function Onboarding() {
                     </p>
                   </div>
                 )}
+                <p className="text-xs text-muted-foreground">{t('onboarding.step1.whatTheralinkIs')}</p>
               </motion.div>
             )}
 
@@ -644,6 +660,6 @@ export default function Onboarding() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

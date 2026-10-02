@@ -536,6 +536,12 @@
     "loading": "Caricamento...",
     "stop": "Ferma",
     "preview": "Anteprima",
-    "voiceDisclaimer": "Le voci AI sono fornite da ElevenLabs. Se non disponibile, viene usata la voce del browser."
+    "voiceDisclaimer": "Le voci AI sono fornite da ElevenLabs. Se non disponibile, viene usata la voce del browser.",
+    "textSizeCardTitle": "Dimensione del testo",
+    "textSizeCardDescription": "Rendi il testo dell'app più piccolo o più grande, indipendentemente dallo zoom del browser.",
+    "textSizeSmall": "Piccolo",
+    "textSizeMedium": "Medio",
+    "textSizeLarge": "Grande",
+    "textSizeSample": "Aa"
   }
 }

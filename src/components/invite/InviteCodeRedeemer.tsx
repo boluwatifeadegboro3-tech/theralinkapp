@@ -26,6 +26,7 @@ const REASON_KEYS = [
   'inviter_not_verified_therapist',
   'unauthenticated',
   'empty',
+  'already_used',
 ] as const;
 
 export function InviteCodeRedeemer({

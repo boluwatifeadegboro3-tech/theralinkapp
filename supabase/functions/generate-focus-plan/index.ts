@@ -11,6 +11,7 @@ import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 
 const corsHeaders = {
@@ -1088,6 +1089,16 @@ Deno.serve(async (req) => {
       });
     }
     const user = userData.user;
+
+    const gfpIp = ipPrefixFromRequest(req);
+    const gfpRlUser = await checkRateLimit(`generate-focus-plan:user:${user.id}`, 20, 60);
+    const gfpRlIp = await checkRateLimit(`generate-focus-plan:ip:${gfpIp}`, 60, 60);
+    if (!gfpRlUser.allowed || !gfpRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const body = await req.json().catch(() => ({}));
     const force: boolean = !!body?.force;

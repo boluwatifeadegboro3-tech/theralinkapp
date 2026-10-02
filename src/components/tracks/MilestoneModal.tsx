@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Trophy, Star, Sparkles, PartyPopper } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useTranslation } from 'react-i18next';
 
 interface MilestoneModalProps {
   milestone: 25 | 50 | 75 | 100;
@@ -47,6 +48,10 @@ const milestoneConfig = {
   },
 };
 
+// Built on the shared Dialog primitive (same fade+zoom timing every other
+// modal in the app uses) instead of a hand-rolled overlay with its own
+// animation curve, which previously made this one celebratory popup feel
+// inconsistent next to the rest of the app.
 export function MilestoneModal({
   milestone,
   trackName,
@@ -54,124 +59,89 @@ export function MilestoneModal({
   totalModules,
   onClose,
 }: MilestoneModalProps) {
-  const { t } = useTranslation('tracks');
-  const [isVisible, setIsVisible] = useState(false);
-  const [confetti, setConfetti] = useState<Array<{ id: number; left: number; delay: number; duration: number }>>([]);
-  
   const config = milestoneConfig[milestone];
   const Icon = config.icon;
 
+  const confetti = useMemo(
+    () =>
+      Array.from({ length: 16 }, (_, i) => ({
+        id: i,
+        color: ['hsl(var(--primary))', 'hsl(var(--success))', '#f59e0b', '#ec4899'][i % 4],
+      })),
+    []
+  );
+
+  // Auto-close after 4 seconds.
   useEffect(() => {
-    // Animate in
-    requestAnimationFrame(() => setIsVisible(true));
-    
-    // Generate confetti particles
-    const particles = Array.from({ length: 30 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 0.5,
-      duration: 2 + Math.random() * 2,
-    }));
-    setConfetti(particles);
-
-    // Auto-close after 4 seconds
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-      setTimeout(onClose, 300);
-    }, 4000);
-
+    const timer = setTimeout(onClose, 4000);
     return () => clearTimeout(timer);
   }, [onClose]);
 
-
-  const handleClose = () => {
-    setIsVisible(false);
-    setTimeout(onClose, 300);
-  };
-
   return (
-    <div 
-      className={cn(
-        'fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm transition-opacity duration-300',
-        isVisible ? 'opacity-100' : 'opacity-0'
-      )}
-      onClick={handleClose}
-    >
-      {/* Confetti */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        {confetti.map((particle) => (
-          <div
-            key={particle.id}
-            className="absolute top-0 w-2 h-2 rounded-full animate-[confetti-fall_linear_forwards]"
-            style={{
-              left: `${particle.left}%`,
-              animationDelay: `${particle.delay}s`,
-              animationDuration: `${particle.duration}s`,
-              backgroundColor: ['hsl(var(--primary))', 'hsl(var(--success))', '#f59e0b', '#ec4899'][particle.id % 4],
-            }}
-          />
-        ))}
-      </div>
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-sm text-center overflow-hidden">
+        <AnimatePresence>
+          <motion.div
+            initial={{ scale: 0.92, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className={cn('relative py-2')}
+          >
+            {/* Confetti */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              {confetti.map((particle, i) => (
+                <motion.div
+                  key={particle.id}
+                  className="absolute w-2 h-2 rounded-full"
+                  style={{ left: '50%', top: '10%', backgroundColor: particle.color }}
+                  initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
+                  animate={{
+                    x: `${(Math.random() - 0.5) * 240}%`,
+                    y: `${Math.random() * 220}%`,
+                    scale: [0, 1, 0.6],
+                    opacity: [0, 1, 0],
+                    rotate: Math.random() * 360,
+                  }}
+                  transition={{ duration: 1.8, delay: i * 0.03, ease: 'easeOut' }}
+                />
+              ))}
+            </div>
 
-      {/* Modal content */}
-      <div 
-        className={cn(
-          'relative max-w-sm w-full p-8 rounded-2xl border-2 text-center transition-all duration-300',
-          config.bgColor,
-          config.borderColor,
-          isVisible ? 'scale-100 translate-y-0' : 'scale-95 translate-y-4'
-        )}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Icon */}
-        <div className={cn(
-          'mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4',
-          config.bgColor,
-          'ring-4 ring-background'
-        )}>
-          <Icon className={cn('h-8 w-8', config.color)} />
-        </div>
+            {/* Icon */}
+            <div
+              className={cn(
+                'relative mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4 ring-4 ring-background',
+                config.bgColor
+              )}
+            >
+              <Icon className={cn('h-8 w-8', config.color)} />
+            </div>
 
-        {/* Milestone badge */}
-        <div className={cn(
-          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold mb-3',
-          config.bgColor,
-          config.color
-        )}>
-          {milestone}% Complete
-        </div>
+            {/* Milestone badge */}
+            <div
+              className={cn(
+                'relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold mb-3',
+                config.bgColor,
+                config.color
+              )}
+            >
+              {milestone}% Complete
+            </div>
 
-        {/* Text content */}
-        <h2 className="text-xl font-bold text-foreground mb-2">{config.title}</h2>
-        <p className="text-muted-foreground mb-2">{config.subtitle}</p>
-        <p className="text-sm text-muted-foreground mb-6">
-          <span className="font-medium text-foreground">{trackName}</span>
-          <br />
-          {completedModules} of {totalModules} modules completed
-        </p>
+            {/* Text content */}
+            <h2 className="relative text-xl font-bold text-foreground mb-2">{config.title}</h2>
+            <p className="relative text-muted-foreground mb-2">{config.subtitle}</p>
+            <p className="relative text-sm text-muted-foreground mb-6">
+              <span className="font-medium text-foreground">{trackName}</span>
+              <br />
+              {completedModules} of {totalModules} modules completed
+            </p>
 
-        <Button 
-          variant="outline" 
-          onClick={handleClose}
-          className="min-w-[120px]"
-        >
-          Continue
-        </Button>
-      </div>
-
-      {/* CSS for confetti animation */}
-      <style>{`
-        @keyframes confetti-fall {
-          0% {
-            transform: translateY(-10px) rotate(0deg);
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(100vh) rotate(720deg);
-            opacity: 0;
-          }
-        }
-      `}</style>
-    </div>
+            <Button variant="outline" onClick={onClose} className="relative min-w-[120px]">
+              Continue
+            </Button>
+          </motion.div>
+        </AnimatePresence>
+      </DialogContent>
+    </Dialog>
   );
 }

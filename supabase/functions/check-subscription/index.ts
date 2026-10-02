@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { verifyJwt } from "../_shared/auth.ts";
+import { resolveStripeCustomerId } from "../_shared/stripe-customer.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,6 +13,14 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
+
+// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
+// from the top-level Subscription object - it now only lives per item. We
+// never mix billing intervals on one subscription, so the first item's
+// value is the subscription's period end.
+function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
+  return subscription.items.data[0]?.current_period_end;
+}
 
 // Product IDs for tier identification - Updated to new products
 const PRODUCT_TIERS: Record<string, string> = {
@@ -69,11 +78,11 @@ serve(async (req) => {
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-    
-    if (customers.data.length === 0) {
+    const customerId = await resolveStripeCustomerId(supabaseClient, stripe, user.id, user.email);
+
+    if (!customerId) {
       logStep("No customer found, returning unsubscribed state");
-      return new Response(JSON.stringify({ 
+      return new Response(JSON.stringify({
         subscribed: false,
         tier: "free",
         subscription_end: null,
@@ -84,7 +93,6 @@ serve(async (req) => {
       });
     }
 
-    const customerId = customers.data[0].id;
     logStep("Found Stripe customer", { customerId });
 
     const subscriptions = await stripe.subscriptions.list({
@@ -101,9 +109,10 @@ serve(async (req) => {
     if (hasActiveSub) {
       const subscription = subscriptions.data[0];
       
-      // Safely handle current_period_end - it might be undefined in some API responses
-      if (subscription.current_period_end && typeof subscription.current_period_end === 'number') {
-        subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
+      // Basil moved current_period_end off the subscription object onto its items.
+      const periodEnd = subscriptionPeriodEnd(subscription);
+      if (periodEnd) {
+        subscriptionEnd = new Date(periodEnd * 1000).toISOString();
       }
       logStep("Active subscription found", { subscriptionId: subscription.id, endDate: subscriptionEnd });
       

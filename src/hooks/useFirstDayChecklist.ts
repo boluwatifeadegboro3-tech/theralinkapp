@@ -16,7 +16,7 @@ export interface ChecklistItem {
 }
 
 const CIRCLE_VISITED_KEY = 'theralink_circle_visited';
-const DISMISSED_KEY = 'theralink_start_here_dismissed';
+const dismissedKey = (userId: string) => `theralink_start_here_dismissed:${userId}`;
 /** Durable key marking the whole card as finished with. */
 const CARD_KEY = '__card__';
 
@@ -35,12 +35,13 @@ export function useFirstDayChecklist() {
   const [dismissed, setDismissedState] = useState(false);
 
   useEffect(() => {
+    if (!user?.id) return;
     try {
       // Local value is only a fast first paint; the server record below is
       // the source of truth and never comes back once set.
-      setDismissedState(localStorage.getItem(DISMISSED_KEY) === 'true');
+      setDismissedState(localStorage.getItem(dismissedKey(user.id)) === 'true');
     } catch {}
-  }, []);
+  }, [user?.id]);
 
   const refresh = useCallback(async () => {
     if (!user?.id) { setLoading(false); return; }
@@ -57,10 +58,11 @@ export function useFirstDayChecklist() {
     const hasTool = ((tools ?? []) as any[]).length > 0;
     const toneSet = Array.isArray(prof?.tone_preferences) && prof.tone_preferences.length > 0;
 
-    if (marks.has(CARD_KEY)) {
-      setDismissedState(true);
-      try { localStorage.setItem(DISMISSED_KEY, 'true'); } catch {}
-    }
+    setDismissedState(marks.has(CARD_KEY));
+    try {
+      if (marks.has(CARD_KEY)) localStorage.setItem(dismissedKey(user.id), 'true');
+      else localStorage.removeItem(dismissedKey(user.id));
+    } catch {}
 
     setDone({
       focus_today: marks.has('focus_today'),
@@ -125,7 +127,7 @@ export function useFirstDayChecklist() {
   };
 
   const dismiss = () => {
-    try { localStorage.setItem(DISMISSED_KEY, 'true'); } catch {}
+    try { if (user?.id) localStorage.setItem(dismissedKey(user.id), 'true'); } catch {}
     setDismissedState(true);
     void recordDismissal('first_journey', CARD_KEY, 'dismissed');
   };

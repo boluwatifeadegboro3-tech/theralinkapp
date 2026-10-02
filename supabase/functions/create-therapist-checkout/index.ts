@@ -43,6 +43,11 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? ""
     );
+    const supabaseAdmin = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } }
+    );
 
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) throw new Error("No authorization header provided");
@@ -71,11 +76,29 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    // Check for existing Stripe customer
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+    // Prefer the customer ID already stored from a prior check — email
+    // lookup alone breaks silently for a subscriber who has since changed
+    // their account email (mirrors check-therapist-subscription).
+    const { data: storedSub } = await supabaseAdmin
+      .from('therapist_subscriptions')
+      .select('stripe_customer_id')
+      .eq('therapist_id', user.id)
+      .maybeSingle();
+
     let customerId: string | undefined;
-    if (customers.data.length > 0) {
-      customerId = customers.data[0].id;
+    if (storedSub?.stripe_customer_id) {
+      try {
+        const existingCustomer = await stripe.customers.retrieve(storedSub.stripe_customer_id);
+        if (!existingCustomer.deleted) customerId = existingCustomer.id;
+      } catch {
+        // Stored ID no longer resolves; fall through to the email lookup below.
+      }
+    }
+    if (!customerId) {
+      const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+      customerId = customers.data[0]?.id;
+    }
+    if (customerId) {
       logStep("Found existing Stripe customer", { customerId });
     } else {
       logStep("No existing customer found, will create during checkout");

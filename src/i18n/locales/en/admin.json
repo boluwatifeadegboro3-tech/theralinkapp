@@ -37,7 +37,13 @@
     "approve": "Approve",
     "back": "Back",
     "confirmRejection": "Confirm Rejection",
-    "close": "Close"
+    "close": "Close",
+    "verifyRegisterTitle": "Verify against the official register",
+    "verifyRegisterBody": "No automated check exists for this - before approving, search the registration number above on the relevant professional register.",
+    "checkBacpRegister": "Check BACP register",
+    "checkHcpcRegister": "Check HCPC register",
+    "registerCheckedLabel": "I checked this registration number against the official register",
+    "registerCheckedRequired": "You must check the register before approving."
   },
   "credentials": {
     "error": "Error",

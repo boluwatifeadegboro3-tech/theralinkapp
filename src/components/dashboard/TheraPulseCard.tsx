@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 import { useActivePulsePrompt } from '@/hooks/useActivePulsePrompt';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -154,6 +155,7 @@ export default function TheraPulseCard() {
   };
 
   return (
+    <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: 'easeOut' }}>
     <Card className="border-primary/30 bg-primary/[0.03]">
       <CardContent className="p-4 sm:p-5 space-y-3">
         <div className="flex items-start justify-between gap-3">
@@ -259,5 +261,6 @@ export default function TheraPulseCard() {
         )}
       </CardContent>
     </Card>
+    </motion.div>
   );
 }

@@ -25,11 +25,17 @@ export function ConnectTherapistCard() {
     if (!user || !hasTherapist) return;
     let cancelled = false;
     (async () => {
+      // A client can have more than one active therapist connection (see
+      // MyTherapist.tsx) - order + limit so this never hits a
+      // "multiple rows" PostgREST error that .maybeSingle() would
+      // otherwise swallow, silently leaving the therapist's name unshown.
       const { data: link } = await supabase
         .from('therapist_clients')
         .select('therapist_user_id')
         .eq('client_user_id', user.id)
         .eq('status', 'active')
+        .order('connected_at', { ascending: true })
+        .limit(1)
         .maybeSingle();
       const therapistId = (link as any)?.therapist_user_id;
       if (cancelled || !therapistId) return;

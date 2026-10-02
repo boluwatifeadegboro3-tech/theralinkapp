@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
+import { rememberStripeCustomerId } from "../_shared/stripe-customer.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,6 +13,14 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[VERIFY-ENTERPRISE-PAYMENT] ${step}${detailsStr}`);
 };
+
+// Stripe's Basil API version (2025-03-31+) removed current_period_end/start
+// from the top-level Subscription object - it now only lives per item. We
+// never mix billing intervals on one subscription, so the first item's
+// value is the subscription's period end.
+function subscriptionPeriodEnd(subscription: Stripe.Subscription): number | undefined {
+  return subscription.items.data[0]?.current_period_end;
+}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -160,8 +169,9 @@ serve(async (req) => {
 
     // Get subscription details for license
     const subscription = session.subscription as Stripe.Subscription;
-    const subscriptionEndDate = subscription 
-      ? new Date(subscription.current_period_end * 1000).toISOString()
+    const periodEnd = subscription ? subscriptionPeriodEnd(subscription) : undefined;
+    const subscriptionEndDate = periodEnd
+      ? new Date(periodEnd * 1000).toISOString()
       : null;
 
     // Get customer ID from session
@@ -183,6 +193,10 @@ serve(async (req) => {
 
     if (licenseError) throw new Error(`Failed to create license: ${licenseError.message}`);
     logStep("License created", { seatCount, subscriptionId: subscription?.id, customerId });
+
+    if (customerId) {
+      await rememberStripeCustomerId(supabaseAdmin, user.id, customerId);
+    }
 
     return new Response(JSON.stringify({ 
       success: true, 

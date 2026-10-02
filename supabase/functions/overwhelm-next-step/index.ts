@@ -3,8 +3,10 @@
 // ONE thing to start with plus ONE small next step. The point is to remove
 // decisions from an already overwhelmed person, so the model never asks a
 // question back. Deterministic fallback so it always resolves.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,6 +155,19 @@ Deno.serve(async (req) => {
 
     const key = Deno.env.get("LOVABLE_API_KEY");
     if (!key) {
+      return new Response(JSON.stringify(fallback(items, language)), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // This function's response shape is always {pick, step, why} - the
+    // caller doesn't check a "declined"/"source" marker like other AI
+    // endpoints do - so a declined consent must resolve through the same
+    // deterministic fallback() used for "no key", not requireAiConsent()'s
+    // differently-shaped response.
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const consent = await getAiConsent(admin, authData.user.id);
+    if (!consentAllows(consent, "personalization")) {
       return new Response(JSON.stringify(fallback(items, language)), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

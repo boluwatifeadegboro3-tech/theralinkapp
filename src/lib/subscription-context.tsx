@@ -11,7 +11,6 @@ interface SubscriptionContextType extends ExtendedSubscriptionStatus {
   loading: boolean;
   error: string | null;
   checkSubscription: () => Promise<void>;
-  createCheckout: (priceType?: 'monthly' | 'annual') => Promise<any>;
   openCustomerPortal: () => Promise<any>;
   isPremium: boolean;
   isAdmin: boolean;
@@ -193,37 +192,6 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     }
   }, [user, session]);
 
-  const createCheckout = useCallback(async (priceType: 'monthly' | 'annual' = 'monthly') => {
-    if (!session) throw new Error('Not authenticated');
-
-    const newWindow = window.open('about:blank', '_blank');
-
-    try {
-      const { data, error } = await supabase.functions.invoke('create-checkout', {
-        body: { priceType },
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
-
-      if (error) {
-        newWindow?.close();
-        throw error;
-      }
-
-      if (data?.url && newWindow) {
-        newWindow.location.href = data.url;
-      } else if (data?.url) {
-        window.location.href = data.url;
-      }
-
-      return data;
-    } catch (err) {
-      newWindow?.close();
-      throw err;
-    }
-  }, [session]);
-
   const openCustomerPortal = useCallback(async () => {
     if (!session) throw new Error('Not authenticated');
 
@@ -276,7 +244,6 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       loading,
       error,
       checkSubscription,
-      createCheckout,
       openCustomerPortal,
       isPremium: isPremiumFinal,
       isAdmin,

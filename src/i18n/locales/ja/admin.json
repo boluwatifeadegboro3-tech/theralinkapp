@@ -775,7 +775,13 @@
     "approve": "承認する",
     "back": "戻る",
     "confirmRejection": "却下を確定する",
-    "close": "閉じる"
+    "close": "閉じる",
+    "verifyRegisterTitle": "公式登録簿で確認する",
+    "verifyRegisterBody": "これに対する自動チェックはありません。承認前に、上記の登録番号を該当する専門家登録簿で検索してください。",
+    "checkBacpRegister": "BACP登録簿を確認",
+    "checkHcpcRegister": "HCPC登録簿を確認",
+    "registerCheckedLabel": "この登録番号を公式登録簿で確認しました",
+    "registerCheckedRequired": "承認する前に登録簿を確認する必要があります。"
   },
   "usersTab": {
     "description": "ユーザーの役割、サブスクリプション、ストライクを管理します。",

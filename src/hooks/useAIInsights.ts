@@ -33,8 +33,8 @@ interface UseAIInsightsReturn {
   refreshInsights: () => Promise<void>;
 }
 
-const GENERATION_COOLDOWN_KEY = 'ai_insights_last_generated';
 const COOLDOWN_HOURS = 12; // Only generate new insights every 12 hours
+const cooldownKey = (userId: string) => `ai_insights_last_generated:${userId}`;
 
 export function useAIInsights(): UseAIInsightsReturn {
   const { user } = useAuth();
@@ -99,7 +99,7 @@ export function useAIInsights(): UseAIInsightsReturn {
     if (!user) return;
 
     // Check cooldown
-    const lastGenerated = localStorage.getItem(GENERATION_COOLDOWN_KEY);
+    const lastGenerated = localStorage.getItem(cooldownKey(user.id));
     if (lastGenerated) {
       const hoursSinceGenerated = (Date.now() - parseInt(lastGenerated, 10)) / (1000 * 60 * 60);
       if (hoursSinceGenerated < COOLDOWN_HOURS) {
@@ -133,7 +133,7 @@ export function useAIInsights(): UseAIInsightsReturn {
       const result = await response.json();
       
       if (!result.skipped) {
-        localStorage.setItem(GENERATION_COOLDOWN_KEY, Date.now().toString());
+        localStorage.setItem(cooldownKey(user.id), Date.now().toString());
         await fetchInsights(); // Refresh after generation
       }
     } catch (err) {

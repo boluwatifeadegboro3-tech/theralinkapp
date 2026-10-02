@@ -536,6 +536,12 @@
     "loading": "Завантаження...",
     "stop": "Зупинити",
     "preview": "Прослухати",
-    "voiceDisclaimer": "Голоси на основі ШІ від ElevenLabs. За недоступності перемикається на голос браузера."
+    "voiceDisclaimer": "Голоси на основі ШІ від ElevenLabs. За недоступності перемикається на голос браузера.",
+    "textSizeCardTitle": "Розмір тексту",
+    "textSizeCardDescription": "Зробіть текст у всьому застосунку меншим або більшим, незалежно від масштабу браузера.",
+    "textSizeSmall": "Маленький",
+    "textSizeMedium": "Середній",
+    "textSizeLarge": "Великий",
+    "textSizeSample": "Аа"
   }
 }

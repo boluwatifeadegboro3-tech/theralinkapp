@@ -205,6 +205,15 @@
         "Toujours lourd",
         "Entre les deux"
       ]
+    },
+    "carryingUpdateWithLabel": "Vous venez de nommer « {{label}} » comme ce qui pèse le plus. J'aimerais qu'on en parle.",
+    "withRef": {
+      "content": "Je vois sur quoi vous travailliez : « {{ref}} ». Reprenons à partir de là.",
+      "chips": [
+        "Continuons",
+        "Quelque chose a changé",
+        "Recommencer plutôt"
+      ]
     }
   },
   "checkInPrime": {

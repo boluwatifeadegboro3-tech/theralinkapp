@@ -75,6 +75,7 @@
     "section8Intro": "We may share data only with:",
     "section8Hosting": "Infrastructure hosting providers",
     "section8Analytics": "Analytics providers (if applicable)",
+    "section8Ai": "An AI processing provider (currently the Lovable AI Gateway), used to generate check-in questions, reflections, and Thera's chat replies - your check-in and chat content is sent to this provider to produce those responses, under a data processing agreement, and is not used to train its models",
     "section8Legal": "Legal authorities if required by law",
     "section8ThirdParties": "All third parties are required to maintain data security standards.",
     "section9Title": "9. International Transfers",

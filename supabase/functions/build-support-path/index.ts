@@ -9,6 +9,7 @@ import {
   type PathPlan,
 } from "../_shared/focusPathFallback.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,6 +66,12 @@ serve(async (req) => {
     const fallback = buildFallbackPlan({ topItem, topItemLabel, intensity, needType });
 
     if (!LOVABLE_API_KEY) return json(fallback);
+
+    // Response is always the fixed PathPlan shape with no "declined" marker
+    // the caller checks, so a declined consent resolves through the same
+    // deterministic fallback used when the AI gateway is unavailable.
+    const consent = await getAiConsent(supabaseClient, userData.user.id);
+    if (!consentAllows(consent, "personalization")) return json(fallback);
 
     // Ask the model to refine the human copy. Structure stays fixed.
     const systemPrompt = `You are Theralink, a clinical mental health app. Tone: warm, plain English, second person, no emojis, no hustle language, no exclamation marks. Be physiological and grounded.

@@ -6,6 +6,8 @@
 import { verifyJwt } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -60,6 +62,16 @@ Deno.serve(async (req) => {
     }
     const userId = authData.user.id;
 
+    const tensIp = ipPrefixFromRequest(req);
+    const tensRlUser = await checkRateLimit(`tool-entry-next-step:user:${userId}`, 20, 60);
+    const tensRlIp = await checkRateLimit(`tool-entry-next-step:ip:${tensIp}`, 60, 60);
+    if (!tensRlUser.allowed || !tensRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const body = await req.json().catch(() => ({}));
     const entryId = typeof body.entry_id === "string" ? body.entry_id : null;
     if (!entryId) {
@@ -102,6 +114,18 @@ Deno.serve(async (req) => {
       severity: 1,
     };
     if (!key || !text.trim()) {
+      return new Response(JSON.stringify(fallback), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // This function's response shape is always {reflection, next_step,
+    // severity} - the caller doesn't check a "declined"/"source" marker
+    // like other AI endpoints do - so a declined consent must resolve
+    // through the same deterministic fallback used for "no key", not
+    // requireAiConsent()'s differently-shaped response.
+    const consent = await getAiConsent(supabase, userId);
+    if (!consentAllows(consent, "personalization")) {
       return new Response(JSON.stringify(fallback), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

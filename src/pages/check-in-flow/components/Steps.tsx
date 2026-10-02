@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  BODY_ZONES, CONTEXT_OPTIONS_GOOD, CONTEXT_OPTIONS_HARD, CREAM_DEEP, DURATION_OPTIONS,
+  BODY_ZONES, CONTEXT_OPTIONS_GOOD, CONTEXT_OPTIONS_HARD, CARD_BORDER, DURATION_OPTIONS,
   FOREST_DEEP, FUNCTIONING_AREAS, HELP_OPTIONS, INK, INK_SOFT, MANAGEABILITY_OPTIONS, MOOD_WORDS,
   SAGE, SAGE_PALE, WHITE, type AdaptiveFollowUp,
 } from '../constants';
@@ -86,7 +87,7 @@ export function Step2({
               className="px-4 py-2 rounded-full text-[14px] transition-colors"
               style={{
                 background: isOn ? SAGE_PALE : WHITE,
-                border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CREAM_DEEP}`,
+                border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CARD_BORDER}`,
                 color: isOn ? FOREST_DEEP : INK_SOFT,
                 fontFamily: "'Outfit', sans-serif",
               }}
@@ -196,7 +197,7 @@ export function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step: vitals (wellbeing, energy, sleep, stress) ---------------------
-export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue }: {
+export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue, saving }: {
   wellbeing: number | null;
   setWellbeing: (v: number) => void;
   energy: number | null;
@@ -207,6 +208,7 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
   setStress: (v: number) => void;
   askSleep: boolean;
   onContinue: () => void;
+  saving?: boolean;
 }) {
   const { t } = useTranslation('dashboard');
   return (
@@ -233,21 +235,31 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
           value={stress}
           onChange={setStress}
         />
-        {askSleep && (
-          <PickRow
-            label={t('checkInFlow.vitals.sleepLabel')}
-            options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
-            value={sleep}
-            onChange={setSleep}
-          />
-        )}
+        <AnimatePresence initial={false}>
+          {askSleep && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              style={{ overflow: 'hidden' }}
+            >
+              <PickRow
+                label={t('checkInFlow.vitals.sleepLabel')}
+                options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
+                value={sleep}
+                onChange={setSleep}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       {wellbeing === null && (
         <p className="mt-6 text-center text-[12.5px]" style={{ color: INK_SOFT }}>
           {t('checkInFlow.vitals.needOverall', 'Pick how you are doing to carry on.')}
         </p>
       )}
-      <ContinueButton onClick={onContinue} disabled={wellbeing === null} />
+      <ContinueButton onClick={onContinue} disabled={wellbeing === null} loading={saving} />
     </div>
   );
 }
@@ -283,7 +295,7 @@ export function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
               type="button"
               onClick={() => onAnswer(String(v))}
               className="rounded-xl py-3 text-[14px] transition-colors"
-              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+              style={{ border: `1px solid ${CARD_BORDER}`, color: INK }}
             >
               {v}
             </button>
@@ -297,7 +309,7 @@ export function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
               type="button"
               onClick={() => onAnswer(opt.label)}
               className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
-              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+              style={{ border: `1px solid ${CARD_BORDER}`, color: INK }}
             >
               {opt.label}
             </button>

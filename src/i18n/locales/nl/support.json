@@ -205,6 +205,15 @@
         "Nog steeds zwaar",
         "Ergens ertussenin"
       ]
+    },
+    "carryingUpdateWithLabel": "Je noemde net \"{{label}}\" als wat het zwaarst weegt. Ik zou daar graag met je over praten.",
+    "withRef": {
+      "content": "Ik zie waar je net mee bezig was: \"{{ref}}\". Laten we daar verdergaan.",
+      "chips": [
+        "Verdergaan",
+        "Er is iets veranderd",
+        "Liever opnieuw beginnen"
+      ]
     }
   },
   "checkInPrime": {

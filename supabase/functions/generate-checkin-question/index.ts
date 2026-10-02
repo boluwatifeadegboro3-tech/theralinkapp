@@ -10,6 +10,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -42,6 +44,16 @@ Deno.serve(async (req) => {
     }
     const user = userData.user;
 
+    const gcqIp = ipPrefixFromRequest(req);
+    const gcqRlUser = await checkRateLimit(`generate-checkin-question:user:${user.id}`, 20, 60);
+    const gcqRlIp = await checkRateLimit(`generate-checkin-question:ip:${gcqIp}`, 60, 60);
+    if (!gcqRlUser.allowed || !gcqRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const body = await req.json().catch(() => ({}));
     const band: Band = ["morning", "afternoon", "evening", "late_night"].includes(body?.time_band)
       ? body.time_band
@@ -58,6 +70,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    const gcqConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
+    if (gcqConsentDenied) return gcqConsentDenied;
 
     const [profileRes, checkinRes] = await Promise.all([
       admin

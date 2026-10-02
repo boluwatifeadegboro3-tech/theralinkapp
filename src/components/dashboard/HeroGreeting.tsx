@@ -10,6 +10,10 @@ interface CheckInLite { created_at: string; mood_int?: number | null }
 interface HeroGreetingProps {
   nickname: string | null;
   checkIns: CheckInLite[];
+  /** True while the dashboard's check-in data is still loading. Prevents
+      showing "no check-ins yet" and an all-unchecked streak strip for a
+      beat before the real data arrives and replaces it. */
+  loading?: boolean;
 }
 
 // Focus-area ids that have a soft, acknowledgement-only subline (no clinical
@@ -61,7 +65,7 @@ function greetingFor(t: TFunction): string {
   return t('heroGreeting.goodEvening');
 }
 
-export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
+export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps) {
   const { t } = useTranslation('dashboard');
   const { ids: focusIds } = useFocusAreas();
   const today = new Date();
@@ -103,7 +107,7 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
           )}
         </h1>
 
-        {(() => {
+        {!loading && (() => {
           const sub = adaptiveSubline(checkIns, focusIds, t);
           return sub ? (
             <p className="mt-3 text-sm text-foreground/80 font-display italic">{sub}</p>
@@ -111,25 +115,37 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
         })()}
 
         <p className="mt-2 text-xs text-muted-foreground font-sans">
-          {t('heroGreeting.checkedInPrefix')} <span className="text-foreground font-medium">{weekCount}</span>{' '}
-          {t('heroGreeting.timeUnit', { count: weekCount })} {t('heroGreeting.thisWeek')}
+          {loading ? (
+            <span className="inline-block h-3 w-40 rounded bg-foreground/10 animate-pulse align-middle" />
+          ) : (
+            <>
+              {t('heroGreeting.checkedInPrefix')} <span className="text-foreground font-medium">{weekCount}</span>{' '}
+              {t('heroGreeting.timeUnit', { count: weekCount })} {t('heroGreeting.thisWeek')}
+            </>
+          )}
         </p>
 
-        {/* Streak strip */}
+        {/* Streak strip - a neutral pulse while loading, since an
+            all-unchecked strip would otherwise read as definitive (and
+            wrong) data rather than a loading state. */}
         <div className="mt-5 flex items-center gap-2">
           {days.map((d, i) => (
             <div key={i} className="flex flex-col items-center gap-1.5">
-              <div
-                className={`w-8 h-8 rounded-[10px] flex items-center justify-center text-[11px] font-medium transition-colors ${
-                  d.checked
-                    ? 'bg-primary text-primary-foreground'
-                    : d.isToday
-                      ? 'bg-card border-[1.5px] border-primary/40 text-primary'
-                      : 'bg-card/60 border border-card-border text-muted-foreground'
-                }`}
-              >
-                {d.checked ? '✓' : labels[i]}
-              </div>
+              {loading ? (
+                <div className="w-8 h-8 rounded-[10px] bg-foreground/10 animate-pulse" aria-hidden />
+              ) : (
+                <div
+                  className={`w-8 h-8 rounded-[10px] flex items-center justify-center text-[11px] font-medium transition-colors ${
+                    d.checked
+                      ? 'bg-primary text-primary-foreground'
+                      : d.isToday
+                        ? 'bg-card border-[1.5px] border-primary/40 text-primary'
+                        : 'bg-card/60 border border-card-border text-muted-foreground'
+                  }`}
+                >
+                  {d.checked ? '✓' : labels[i]}
+                </div>
+              )}
             </div>
           ))}
         </div>

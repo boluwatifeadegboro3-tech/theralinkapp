@@ -205,6 +205,15 @@
         "Masih berat",
         "Di antara keduanya"
       ]
+    },
+    "carryingUpdateWithLabel": "Anda baru saja menyebut \"{{label}}\" sebagai yang paling mengganggu. Saya ingin membahasnya.",
+    "withRef": {
+      "content": "Saya bisa melihat apa yang baru saja Anda kerjakan: \"{{ref}}\". Mari kita lanjutkan dari situ.",
+      "chips": [
+        "Lanjutkan",
+        "Ada yang berubah",
+        "Mulai dari awal saja"
+      ]
     }
   },
   "checkInPrime": {

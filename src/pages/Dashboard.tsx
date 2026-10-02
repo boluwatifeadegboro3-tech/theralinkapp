@@ -58,7 +58,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
 
-  const { data: dashboardData } = useDashboardData();
+  const { data: dashboardData, isLoading: dashboardLoading } = useDashboardData();
   const checkIns = dashboardData?.checkIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
@@ -223,7 +223,7 @@ export default function Dashboard() {
           <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-3xl xl:max-w-none">
             <div className="space-y-6 min-w-0">
               <PageErrorBoundary>
-                <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+                <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 

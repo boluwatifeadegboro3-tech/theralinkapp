@@ -205,6 +205,15 @@
         "Ancora pesante",
         "Da qualche parte nel mezzo"
       ]
+    },
+    "carryingUpdateWithLabel": "Hai appena indicato \"{{label}}\" come ciò che pesa di più. Vorrei parlarne con te.",
+    "withRef": {
+      "content": "Vedo su cosa stavi lavorando: \"{{ref}}\". Riprendiamo da lì.",
+      "chips": [
+        "Continuiamo",
+        "Qualcosa è cambiato",
+        "Ricominciamo"
+      ]
     }
   },
   "checkInPrime": {

@@ -68,27 +68,6 @@ export function useOfflineSync() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
 
-  // Track online status
-  useEffect(() => {
-    const handleOnline = () => {
-      setIsOnline(true);
-      // Trigger sync when coming back online
-      syncPendingData();
-    };
-    
-    const handleOffline = () => {
-      setIsOnline(false);
-    };
-
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
-
   // Check for pending items
   useEffect(() => {
     checkPendingItems();
@@ -156,6 +135,31 @@ export function useOfflineSync() {
       setIsSyncing(false);
     }
   }, [user, isOnline, isSyncing, toast, t]);
+
+  // Track online status
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      // Trigger sync when coming back online
+      syncPendingData();
+    };
+
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+    // syncPendingData closes over `user`, which starts null and only
+    // resolves after the session loads - an empty dep array here would
+    // permanently bind handleOnline to that first, pre-login closure, so
+    // syncing on reconnect would silently never fire for a signed-in user.
+  }, [syncPendingData]);
 
   // Prefetch and cache data for offline use
   const prefetchForOffline = useCallback(async () => {

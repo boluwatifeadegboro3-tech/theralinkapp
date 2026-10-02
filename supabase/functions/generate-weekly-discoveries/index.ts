@@ -11,6 +11,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,6 +46,13 @@ serve(async (req) => {
     const { data: claims, error: userErr } = await supaAuth.auth.getClaims(token);
     if (userErr || !claims?.claims?.sub) return json({ error: "Invalid token" }, 401);
     const user = { id: claims.claims.sub as string };
+
+    const gwdIp = ipPrefixFromRequest(req);
+    const gwdRlUser = await checkRateLimit(`generate-weekly-discoveries:user:${user.id}`, 10, 60);
+    const gwdRlIp = await checkRateLimit(`generate-weekly-discoveries:ip:${gwdIp}`, 40, 60);
+    if (!gwdRlUser.allowed || !gwdRlIp.allowed) {
+      return json({ error: "Too many requests." }, 429);
+    }
 
     const supa = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -113,6 +122,14 @@ serve(async (req) => {
 
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) return json({ error: "AI not configured" }, 500);
+
+    // The client only cares that the call resolved, not the response shape -
+    // decline through the same "skipped" response already used when there
+    // isn't enough signal to generate from.
+    const consent = await getAiConsent(supa, user.id);
+    if (!consentAllows(consent, "personalization")) {
+      return json({ skipped: "ai_consent_disabled" });
+    }
 
     const system = `You are Thera, a gentle, observant mental-health companion.
 Write 1–3 short weekly "discoveries" about this user based ONLY on the data below.

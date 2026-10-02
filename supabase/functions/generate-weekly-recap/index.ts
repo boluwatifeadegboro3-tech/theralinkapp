@@ -3,6 +3,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -165,7 +166,15 @@ Deno.serve(async (req) => {
 
       const focusAreas = (profRes.data?.public_focus_areas as string[] | null) || []
       const topThemeGuess = focusAreas[0] ?? null
-      const { insight, topTheme } = await generateInsight(reflections, topThemeGuess)
+      // This runs as a batch job under the cron/service-role trigger, not a
+      // per-request user JWT - but the AI call inside it is still generating
+      // content from this specific person's reflections, so their own
+      // consent setting still applies, checked per-user here instead of via
+      // the single-request requireAiConsent() helper.
+      const consent = await getAiConsent(sb, userId)
+      const { insight, topTheme } = consentAllows(consent, 'personalization')
+        ? await generateInsight(reflections, topThemeGuess)
+        : { insight: '', topTheme: topThemeGuess }
 
       const payload = {
         mood_avg: moodAvg,

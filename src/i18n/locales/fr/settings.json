@@ -536,6 +536,12 @@
     "loading": "Chargement...",
     "stop": "Arrêter",
     "preview": "Aperçu",
-    "voiceDisclaimer": "Voix IA propulsées par ElevenLabs. Utilise la voix du navigateur en cas d'indisponibilité."
+    "voiceDisclaimer": "Voix IA propulsées par ElevenLabs. Utilise la voix du navigateur en cas d'indisponibilité.",
+    "textSizeCardTitle": "Taille du texte",
+    "textSizeCardDescription": "Rendez le texte de l'application plus petit ou plus grand, indépendamment du zoom de votre navigateur.",
+    "textSizeSmall": "Petit",
+    "textSizeMedium": "Moyen",
+    "textSizeLarge": "Grand",
+    "textSizeSample": "Aa"
   }
 }

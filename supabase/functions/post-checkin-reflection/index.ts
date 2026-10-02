@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
+import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -44,6 +45,16 @@ Deno.serve(async (req) => {
           ...corsHeaders, 'Content-Type': 'application/json',
           'Retry-After': String(Math.max(pcrRlUser.retryAfter, pcrRlIp.retryAfter)),
         },
+      });
+    }
+
+    // This function's response shape is always {message} - a declined
+    // consent degrades the same way an AI gateway failure already does
+    // (message: null), not requireAiConsent()'s differently-shaped response.
+    const pcrConsent = await getAiConsent(anonClient, userId);
+    if (!consentAllows(pcrConsent, 'personalization')) {
+      return new Response(JSON.stringify({ message: null }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 

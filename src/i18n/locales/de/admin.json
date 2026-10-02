@@ -775,7 +775,13 @@
     "approve": "Genehmigen",
     "back": "Zurück",
     "confirmRejection": "Ablehnung Bestätigen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "verifyRegisterTitle": "Im offiziellen Register überprüfen",
+    "verifyRegisterBody": "Dafür gibt es keine automatische Prüfung – überprüfen Sie vor der Genehmigung die oben angegebene Registrierungsnummer im zuständigen Berufsregister.",
+    "checkBacpRegister": "BACP-Register prüfen",
+    "checkHcpcRegister": "HCPC-Register prüfen",
+    "registerCheckedLabel": "Ich habe diese Registrierungsnummer im offiziellen Register überprüft",
+    "registerCheckedRequired": "Sie müssen das Register vor der Genehmigung überprüfen."
   },
   "usersTab": {
     "description": "Verwalten Sie Benutzerrollen, Abonnements und Verwarnungen.",

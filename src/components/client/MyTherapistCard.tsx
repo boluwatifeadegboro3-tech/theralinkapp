@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
+import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 
 
 interface TherapistInfo {
@@ -130,7 +131,8 @@ export function MyTherapistCard() {
     setActing(false);
   };
 
-  if (loading || !therapist) return null;
+  if (loading) return <DashboardCardSkeleton lines={2} />;
+  if (!therapist) return null;
 
   const initials = therapist.therapistName
     .split(/\s+/)

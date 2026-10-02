@@ -62,16 +62,42 @@ Deno.serve(async (req) => {
 
     // Step 1: Clear profiles.organization_id FIRST (before any deletes)
     // This prevents the FK constraint violation when deleting the org
-    await supabaseAdmin
+    const { error: clearProfilesError } = await supabaseAdmin
       .from('profiles')
       .update({ organization_id: null })
       .eq('organization_id', organization_id)
+    if (clearProfilesError) {
+      console.error('Failed to clear profiles.organization_id:', clearProfilesError)
+      return new Response(JSON.stringify({ error: 'Failed to delete organization' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
 
-    // Step 2: Delete in order: members → departments → licenses → invite codes → org
-    await supabaseAdmin.from('organization_members').delete().eq('organization_id', organization_id)
-    await supabaseAdmin.from('organization_departments').delete().eq('organization_id', organization_id)
-    await supabaseAdmin.from('organization_licenses').delete().eq('organization_id', organization_id)
-    await supabaseAdmin.from('org_invite_codes').delete().eq('organization_id', organization_id)
+    // Step 2: Delete in order: members → departments → licenses → invite codes → org.
+    // Each step is checked and bails out immediately on error - continuing past
+    // a failed delete here would either corrupt the FK chain for the final org
+    // delete, or silently leave orphaned rows (e.g. departments) referencing an
+    // organization_id that no longer exists once the org row is gone.
+    const cleanupSteps: [string, string][] = [
+      ['organization_members', 'members'],
+      ['organization_departments', 'departments'],
+      ['organization_licenses', 'licenses'],
+      ['org_invite_codes', 'invite codes'],
+    ]
+    for (const [table, label] of cleanupSteps) {
+      const { error: stepError } = await supabaseAdmin
+        .from(table)
+        .delete()
+        .eq('organization_id', organization_id)
+      if (stepError) {
+        console.error(`Failed to delete organization ${label}:`, stepError)
+        return new Response(JSON.stringify({ error: 'Failed to delete organization' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+    }
 
     // Delete the organization itself
     const { error: deleteError } = await supabaseAdmin

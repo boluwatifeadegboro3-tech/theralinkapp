@@ -536,6 +536,12 @@
     "loading": "Wczytywanie...",
     "stop": "Zatrzymaj",
     "preview": "Odsłuchaj",
-    "voiceDisclaimer": "Głosy AI dostarczane przez ElevenLabs. W razie niedostępności następuje przełączenie na głos przeglądarki."
+    "voiceDisclaimer": "Głosy AI dostarczane przez ElevenLabs. W razie niedostępności następuje przełączenie na głos przeglądarki.",
+    "textSizeCardTitle": "Rozmiar tekstu",
+    "textSizeCardDescription": "Zmniejsz lub zwiększ tekst w całej aplikacji, niezależnie od powiększenia w przeglądarce.",
+    "textSizeSmall": "Mały",
+    "textSizeMedium": "Średni",
+    "textSizeLarge": "Duży",
+    "textSizeSample": "Aa"
   }
 }

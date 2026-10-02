@@ -627,7 +627,8 @@
       "revoked": "To zaproszenie zostało wycofane. Poproś terapeutę o wysłanie nowego.",
       "inviter_not_verified_therapist": "Ten terapeuta jest wciąż w trakcie weryfikacji. Będziesz mógł/mogła się połączyć, gdy jego/jej konto zostanie zatwierdzone.",
       "unauthenticated": "Zaloguj się ponownie, a następnie dodaj kod.",
-      "empty": "Najpierw dodaj kod lub link."
+      "empty": "Najpierw dodaj kod lub link.",
+      "already_used": "Ten kod został już wykorzystany przez kogoś innego. Poproś swojego terapeutę o udostępnienie nowego."
     },
     "fallbackError": "Ten kod nie pasuje. Sprawdź go lub poproś terapeutę o ponowne wysłanie. Możesz też dodać go później w Ustawieniach."
   },

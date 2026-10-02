@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -69,6 +70,14 @@ serve(async (req) => {
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+
+    // Response is always the fixed {observation, suggestion} shape with no
+    // "declined" marker the caller checks, so a declined consent is routed
+    // through the same catch-block fallback used for any other AI failure.
+    const consent = await getAiConsent(supabaseClient, userData.user.id);
+    if (!consentAllows(consent, "personalization")) {
+      throw new Error("ai_consent_disabled");
+    }
 
     const body: RequestBody = await req.json();
     const { goals, struggles, moodTrend, weeklyStats, language } = body;

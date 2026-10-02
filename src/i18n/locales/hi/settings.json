@@ -536,6 +536,12 @@
     "loading": "लोड हो रहा है...",
     "stop": "रोकें",
     "preview": "पूर्वावलोकन",
-    "voiceDisclaimer": "AI आवाज़ें ElevenLabs द्वारा संचालित हैं। उपलब्ध न होने पर ब्राउज़र की आवाज़ का उपयोग किया जाएगा।"
+    "voiceDisclaimer": "AI आवाज़ें ElevenLabs द्वारा संचालित हैं। उपलब्ध न होने पर ब्राउज़र की आवाज़ का उपयोग किया जाएगा।",
+    "textSizeCardTitle": "टेक्स्ट का आकार",
+    "textSizeCardDescription": "ऐप में टेक्स्ट को छोटा या बड़ा करें, आपके ब्राउज़र ज़ूम से अलग।",
+    "textSizeSmall": "छोटा",
+    "textSizeMedium": "मध्यम",
+    "textSizeLarge": "बड़ा",
+    "textSizeSample": "अब"
   }
 }

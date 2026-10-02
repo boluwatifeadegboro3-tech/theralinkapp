@@ -308,14 +308,20 @@ export function QuickCheckInCard() {
     return <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px] animate-pulse" aria-hidden />;
   }
 
-  if (saved) {
-    // Once today's check-in exists, the dashboard moves on: nothing renders here.
-    return null;
-  }
-
-
   return (
-    <section className="rounded-2xl p-5 bg-card border border-card-border">
+    // Once today's check-in exists, the card leaves the dashboard - but it
+    // animates its own exit (height/opacity) first instead of vanishing via
+    // a bare `return null`, so everything below it slides up smoothly
+    // rather than jumping.
+    <AnimatePresence>
+      {!saved && (
+        <motion.section
+          key="quick-check-in-card"
+          initial={false}
+          exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+          className="rounded-2xl p-5 bg-card border border-card-border overflow-hidden"
+        >
       <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
 
       {/* 1. Mood */}
@@ -529,7 +535,8 @@ export function QuickCheckInCard() {
       </motion.div>
         )}
       </AnimatePresence>
-    </section>
-
+        </motion.section>
+      )}
+    </AnimatePresence>
   );
 }

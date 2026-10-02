@@ -536,6 +536,12 @@
     "loading": "กำลังโหลด...",
     "stop": "หยุด",
     "preview": "ฟังตัวอย่าง",
-    "voiceDisclaimer": "เสียง AI ขับเคลื่อนโดย ElevenLabs หากใช้งานไม่ได้จะเปลี่ยนไปใช้เสียงของเบราว์เซอร์แทน"
+    "voiceDisclaimer": "เสียง AI ขับเคลื่อนโดย ElevenLabs หากใช้งานไม่ได้จะเปลี่ยนไปใช้เสียงของเบราว์เซอร์แทน",
+    "textSizeCardTitle": "ขนาดตัวอักษร",
+    "textSizeCardDescription": "ปรับขนาดตัวอักษรทั่วทั้งแอปให้เล็กลงหรือใหญ่ขึ้น โดยไม่เกี่ยวข้องกับการซูมของเบราว์เซอร์",
+    "textSizeSmall": "เล็ก",
+    "textSizeMedium": "กลาง",
+    "textSizeLarge": "ใหญ่",
+    "textSizeSample": "Aa"
   }
 }

@@ -649,7 +649,8 @@
       "revoked": "That invitation was withdrawn. Ask your therapist to send a new one.",
       "inviter_not_verified_therapist": "That therapist is still being reviewed. You can connect once their account is approved.",
       "unauthenticated": "Please sign in again, then add the code.",
-      "empty": "Add the code or link first."
+      "empty": "Add the code or link first.",
+      "already_used": "That code has already been used by someone else. Ask your therapist to share a new one."
     },
     "fallbackError": "That code didn't match. Check it, or ask your therapist to resend it. You can also add it later in Settings."
   },

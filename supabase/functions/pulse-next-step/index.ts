@@ -4,6 +4,8 @@
 // Gateway with a deterministic fallback so the card is never a dead end.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildLanguageInstruction } from '../_shared/language-names.ts';
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
+import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -742,6 +744,13 @@ Deno.serve(async (req) => {
     const userId = claimsData?.claims?.sub as string | undefined;
     if (!userId) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
+    const pnsIp = ipPrefixFromRequest(req);
+    const pnsRlUser = await checkRateLimit(`pulse-next-step:user:${userId}`, 20, 60);
+    const pnsRlIp = await checkRateLimit(`pulse-next-step:ip:${pnsIp}`, 60, 60);
+    if (!pnsRlUser.allowed || !pnsRlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+
     const body = await req.json().catch(() => ({}));
     const last: LastResponse = body?.lastResponse ?? {};
     const step: number = Number(body?.step ?? 0);
@@ -757,7 +766,14 @@ Deno.serve(async (req) => {
     const lovableKey = Deno.env.get('LOVABLE_API_KEY');
     let next: NextStep | null = null;
 
-    if (lovableKey && step < 2) {
+    // Response shape is always {followUp, closingAction} with no
+    // "declined"/"source" marker the caller checks - declining consent just
+    // skips the AI branch so the deterministic fallback below takes over,
+    // same as "no key" already does.
+    const pnsConsent = await getAiConsent(admin, userId);
+    const pnsConsentAllowed = consentAllows(pnsConsent, 'personalization');
+
+    if (lovableKey && pnsConsentAllowed && step < 2) {
       const system = `You are Thera Pulse, a warm micro check-in inside a mental health app. You just received one answer from the user; decide the next step in this short conversation (max 2 follow-ups total).
 
 Return STRICT JSON with this shape:

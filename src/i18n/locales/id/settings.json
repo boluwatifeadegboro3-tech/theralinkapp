@@ -536,6 +536,12 @@
     "loading": "Memuat...",
     "stop": "Berhenti",
     "preview": "Pratinjau",
-    "voiceDisclaimer": "Suara AI didukung oleh ElevenLabs. Akan beralih ke suara peramban jika tidak tersedia."
+    "voiceDisclaimer": "Suara AI didukung oleh ElevenLabs. Akan beralih ke suara peramban jika tidak tersedia.",
+    "textSizeCardTitle": "Ukuran teks",
+    "textSizeCardDescription": "Buat teks di seluruh aplikasi lebih kecil atau lebih besar, terlepas dari zoom browser Anda.",
+    "textSizeSmall": "Kecil",
+    "textSizeMedium": "Sedang",
+    "textSizeLarge": "Besar",
+    "textSizeSample": "Aa"
   }
 }

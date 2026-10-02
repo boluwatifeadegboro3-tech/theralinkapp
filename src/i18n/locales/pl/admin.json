@@ -775,7 +775,13 @@
     "approve": "Zatwierdź",
     "back": "Wstecz",
     "confirmRejection": "Potwierdź odrzucenie",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "verifyRegisterTitle": "Zweryfikuj w oficjalnym rejestrze",
+    "verifyRegisterBody": "Nie istnieje do tego automatyczna kontrola - przed zatwierdzeniem wyszukaj podany powyżej numer rejestracyjny w odpowiednim rejestrze zawodowym.",
+    "checkBacpRegister": "Sprawdź rejestr BACP",
+    "checkHcpcRegister": "Sprawdź rejestr HCPC",
+    "registerCheckedLabel": "Zweryfikowałem/-am ten numer rejestracyjny w oficjalnym rejestrze",
+    "registerCheckedRequired": "Musisz zweryfikować rejestr przed zatwierdzeniem."
   },
   "usersTab": {
     "description": "Zarządzaj rolami użytkowników, subskrypcjami i upomnieniami.",
