@@ -9,7 +9,7 @@
 // reused directly: pulse-next-step is scoped to the separate "Thera
 // Pulse" mini-flow and its own pulse_responses table, a different data
 // model from the main check-in's check_in_dimensions.
-import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 import { verifyJwt } from '../_shared/auth.ts';
 import { requireAiConsent } from '../_shared/ai-consent.ts';
 
