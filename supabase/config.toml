@@ -7,8 +7,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.check-therapist-subscription]
     verify_jwt = false
-  [functions.create-checkout]
-    verify_jwt = false
   [functions.create-enterprise-checkout]
     verify_jwt = false
   [functions.create-therapist-checkout]

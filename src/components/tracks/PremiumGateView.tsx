@@ -51,7 +51,7 @@ export function PremiumGateView({ title, description, features }: PremiumGateVie
                 </li>
               ))}
             </ul>
-            <SubscriptionCard compact />
+            <SubscriptionCard />
           </CardContent>
         </Card>
       </main>

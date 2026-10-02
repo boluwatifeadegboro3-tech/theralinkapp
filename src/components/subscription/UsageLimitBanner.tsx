@@ -14,7 +14,7 @@ interface UsageLimitBannerProps {
 export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
   const { t } = useTranslation('subscription');
   const { usage, limit, remaining, canSend, loading } = useAIChatUsage();
-  const { isPremium, createCheckout } = useSubscription();
+  const { isPremium } = useSubscription();
 
   // Don't show for premium users or while loading
   if (isPremium || loading) return null;
@@ -42,7 +42,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             <Button
               size="sm"
               className="mt-3"
-              onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly')}
+              onClick={() => onUpgradeClick?.()}
             >
               <Sparkles className="w-4 h-4 mr-2" />
               {t('usageLimitBanner.upgradeToPremium')}
@@ -71,7 +71,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             size="sm"
             variant="outline"
             className="h-7 text-xs"
-            onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly')}
+            onClick={() => onUpgradeClick?.()}
           >
             <Sparkles className="w-3 h-3 mr-1" />
             {t('usageLimitBanner.upgrade')}

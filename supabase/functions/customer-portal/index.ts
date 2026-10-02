@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
+import { resolveStripeCustomerId, rememberStripeCustomerId } from "../_shared/stripe-customer.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -43,10 +44,9 @@ serve(async (req) => {
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-    
-    let customerId: string;
-    if (customers.data.length === 0) {
+    let customerId = await resolveStripeCustomerId(supabaseClient, stripe, user.id, user.email);
+
+    if (!customerId) {
       // Create a new Stripe customer for users who don't have one yet (e.g., admin with free org)
       logStep("No customer found, creating new Stripe customer");
       const newCustomer = await stripe.customers.create({
@@ -54,9 +54,9 @@ serve(async (req) => {
         metadata: { supabase_user_id: user.id }
       });
       customerId = newCustomer.id;
+      await rememberStripeCustomerId(supabaseClient, user.id, customerId);
       logStep("Created new Stripe customer", { customerId });
     } else {
-      customerId = customers.data[0].id;
       logStep("Found existing Stripe customer", { customerId });
     }
 

@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
+import { rememberStripeCustomerId } from "../_shared/stripe-customer.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -192,6 +193,10 @@ serve(async (req) => {
 
     if (licenseError) throw new Error(`Failed to create license: ${licenseError.message}`);
     logStep("License created", { seatCount, subscriptionId: subscription?.id, customerId });
+
+    if (customerId) {
+      await rememberStripeCustomerId(supabaseAdmin, user.id, customerId);
+    }
 
     return new Response(JSON.stringify({ 
       success: true, 
