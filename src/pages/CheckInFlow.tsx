@@ -207,6 +207,9 @@ export default function CheckInFlow() {
   const transcriptText = useMemo(() => turns.map((x) => x.answer).filter(Boolean).join('\n'), [turns]);
   const allMoods = useMemo(() => unique(aiTags.filter(Boolean)), [aiTags]);
   const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
+  // A check-in that says the person is okay ends with acknowledgement, not tasks.
+  const feelingOkay = !distressed && ((aiMoodInt ?? (analysis as any)?.moodInt ?? 5) >= 6);
+  const [wantsStepsAnyway, setWantsStepsAnyway] = useState(false);
   const wouldHelp = wouldHelpAnswers.join(', ') || null;
 
   // --- Conversation -------------------------------------------------------
@@ -864,7 +867,7 @@ export default function CheckInFlow() {
                 <Step5
                   reflection={reflection}
                   loading={reflectionLoading}
-                  plan={nextPlan}
+                  plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}
                   personalizing={planPersonalizing}
                   showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
