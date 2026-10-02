@@ -22,6 +22,8 @@ export function useActivityFeed(dateRange: DateRange = 30, filter: ActivityType 
   useEffect(() => {
     if (!user) { setLoading(false); return; }
 
+    let cancelled = false;
+
     const fetchAll = async () => {
       setLoading(true);
       const cutoff = dateRange === 'all' ? undefined : new Date(Date.now() - dateRange * 86400000).toISOString();
@@ -91,11 +93,13 @@ export function useActivityFeed(dateRange: DateRange = 30, filter: ActivityType 
       });
 
       items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      if (cancelled) return;
       setActivities(items);
       setLoading(false);
     };
 
     fetchAll();
+    return () => { cancelled = true; };
   }, [user, dateRange]);
 
   const filtered = useMemo(() => {

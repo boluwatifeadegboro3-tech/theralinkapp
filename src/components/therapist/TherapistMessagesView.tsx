@@ -62,23 +62,30 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
     setLoading(false);
   };
 
+  const tcIdsKey = activeClients
+    .map((c) => c.therapistClientId)
+    .filter((id): id is string => !!id)
+    .sort()
+    .join(',');
+
   useEffect(() => {
     if (!user) return;
     load();
     // therapist_client_messages has no therapist_id column directly — scope by
     // the set of this therapist's own relationship ids instead of subscribing
-    // unfiltered to every therapist's messages.
-    const tcIds = activeClients.map((c) => c.therapistClientId).filter((id): id is string => !!id);
-    if (tcIds.length === 0) return;
+    // unfiltered to every therapist's messages. Keyed on the actual id set
+    // (not just activeClients.length) so swapping one client for another of
+    // the same caseload size still re-subscribes with the right filter.
+    if (!tcIdsKey) return;
     const channel = supabase
       .channel(`therapist-messages-inbox-${user.id}-${channelId()}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${tcIds.join(',')})` }, () => load())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${tcIdsKey})` }, () => load())
       .subscribe();
     return () => {
       supabase.removeChannel(channel);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, activeClients.length]);
+  }, [user, tcIdsKey]);
 
   const conversations = useMemo(() => {
     return [...activeClients]
