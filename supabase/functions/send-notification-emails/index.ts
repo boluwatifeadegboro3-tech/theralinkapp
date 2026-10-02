@@ -54,6 +54,7 @@ Deno.serve(async (req) => {
 
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
     const { error: sendErr } = await supabase.functions.invoke('send-transactional-email', {
+      headers: { Authorization: auth },
       body: {
         templateName: 'app-notification',
         recipientEmail: prof.email,
