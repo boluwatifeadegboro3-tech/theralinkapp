@@ -202,7 +202,8 @@ Deno.serve(async (req) => {
       if (prof && !prof.unsubscribed && prof.email) {
         try {
           await sb.functions.invoke('send-transactional-email', {
-            body: {
+            headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
               templateName: 'weekly-recap',
               recipientEmail: prof.email,
               idempotencyKey: `weekly-recap-${userId}-${weekStart}`,

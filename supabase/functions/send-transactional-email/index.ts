@@ -103,7 +103,14 @@ Deno.serve(async (req) => {
   // Tiered auth check (see PUBLIC_TEMPLATES note above).
   const _authHeader = req.headers.get('Authorization') || ''
   const _serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
-  const _isService = !!_serviceKey && _authHeader === `Bearer ${_serviceKey}`
+  // verify_jwt=true validates the signature, so a service_role claim is trusted.
+  let _role: unknown = null
+  try {
+    const p = _authHeader.replace(/^Bearer\s+/i, '').split('.')[1] || ''
+    _role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
+  } catch { /* not a JWT */ }
+  const _cron = Deno.env.get('CRON_SECRET')
+  const _isService = (!!_serviceKey && _authHeader === `Bearer ${_serviceKey}`) || _role === 'service_role' || (!!_cron && req.headers.get('x-cron-secret') === _cron)
   if (!_isService) {
     if (PUBLIC_TEMPLATES.has(templateName)) {
       // Public templates: anyone may invoke (used by landing-page forms).

@@ -168,7 +168,8 @@ Deno.serve(async (req) => {
       const { error: invokeErr } = await supabase.functions.invoke(
         'send-transactional-email',
         {
-          body: {
+          headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
             templateName: 'therapist-application-submitted',
             recipientEmail: email,
             idempotencyKey: `therapist-app-${app.id}-${row.user_id}`,

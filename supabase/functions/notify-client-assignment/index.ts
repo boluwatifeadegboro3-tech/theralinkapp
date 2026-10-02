@@ -61,6 +61,7 @@ Deno.serve(async (req) => {
       if (!client?.email) continue
 
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-new-assignment',
           recipientEmail: client.email,

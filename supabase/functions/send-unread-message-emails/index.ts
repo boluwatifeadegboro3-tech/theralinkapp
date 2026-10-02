@@ -109,7 +109,8 @@ Deno.serve(async (req) => {
       const { error: invokeError } = await supabase.functions.invoke(
         'send-transactional-email',
         {
-          body: {
+          headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
             templateName: 'unread-message-notification',
             recipientEmail: recipient.email,
             idempotencyKey: `unread-msg-${msg.id}`,

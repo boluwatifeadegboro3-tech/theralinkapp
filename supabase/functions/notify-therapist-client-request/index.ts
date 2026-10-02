@@ -62,7 +62,8 @@ Deno.serve(async (req) => {
       .join(' ') || 'there'
 
     const { error: sendError } = await admin.functions.invoke('send-transactional-email', {
-      body: {
+      headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
         templateName: 'therapist-new-connection-request',
         recipientEmail: therapist.email,
         idempotencyKey: `connection-request-${request.id}`,

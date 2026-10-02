@@ -62,6 +62,7 @@ Deno.serve(async (req) => {
 
     if (parsed.data.action === 'accepted') {
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-connection-request-accepted',
           recipientEmail: client.email,
@@ -71,6 +72,7 @@ Deno.serve(async (req) => {
       })
     } else {
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-connection-request-declined',
           recipientEmail: client.email,

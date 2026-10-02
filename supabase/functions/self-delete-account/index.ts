@@ -69,7 +69,8 @@ Deno.serve(async (req) => {
       if (email) {
         const { data: prof } = await adminClient.from('profiles').select('nickname').eq('id', userId).maybeSingle();
         await adminClient.functions.invoke('send-transactional-email', {
-          body: {
+          headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
             templateName: 'account-deleted',
             recipientEmail: email,
             idempotencyKey: `account-deleted-${userId}`,
