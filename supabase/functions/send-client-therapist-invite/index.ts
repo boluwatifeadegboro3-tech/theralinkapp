@@ -124,7 +124,8 @@ Deno.serve(async (req) => {
     const joinUrl = `https://theralinkapp.me/join-therapist?invite=${invite.token}`
 
     const { data: sendData, error: sendErr } = await admin.functions.invoke('send-transactional-email', {
-      body: {
+      headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
         templateName: 'client-invites-therapist',
         recipientEmail: therapistEmail,
         idempotencyKey: `client-invites-therapist-${invite.id}`,

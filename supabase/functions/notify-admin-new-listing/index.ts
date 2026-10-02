@@ -40,7 +40,8 @@ Deno.serve(async (req) => {
 
     const therapistName = profile.public_display_name || profile.nickname || profile.email
     await admin.functions.invoke('send-transactional-email', {
-      body: {
+      headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
         templateName: 'admin-new-listing',
         recipientEmail: adminEmail,
         idempotencyKey: `listing-${profile.id}-${Date.now()}`,

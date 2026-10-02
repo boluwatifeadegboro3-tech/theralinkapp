@@ -74,7 +74,8 @@ Deno.serve(async (req) => {
     const openUrl = `https://theralinkapp.me/therapist?tab=requests&request=${reqRow.id}`
 
     await admin.functions.invoke('send-transactional-email', {
-      body: {
+      headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
         templateName: 'therapist-new-session-request',
         recipientEmail: therapist.email,
         idempotencyKey: `psr-therapist-${reqRow.id}`,
@@ -91,6 +92,7 @@ Deno.serve(async (req) => {
 
     if (cc) {
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'therapist-new-session-request',
           recipientEmail: cc,

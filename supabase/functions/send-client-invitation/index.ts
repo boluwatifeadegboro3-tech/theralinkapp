@@ -222,7 +222,8 @@ Deno.serve(async (req) => {
 
     // Send the email (best-effort. invitation stays in DB either way).
     const { error: emailErr } = await admin.functions.invoke('send-transactional-email', {
-      body: {
+      headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
+        body: {
         templateName: 'therapist-client-invite',
         recipientEmail: email,
         idempotencyKey: `client-invite-${inserted.id}`,

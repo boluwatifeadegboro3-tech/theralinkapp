@@ -102,6 +102,7 @@ Deno.serve(async (req) => {
     const { error: emailErr } = await admin.functions.invoke(
       'send-transactional-email',
       {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'external-client-invite',
           recipientEmail: extClient.email,

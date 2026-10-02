@@ -50,6 +50,7 @@ Deno.serve(async (req) => {
       }).eq('id', reqRow.id)
 
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-session-request-accepted',
           recipientEmail: reqRow.requester_email,
@@ -63,6 +64,7 @@ Deno.serve(async (req) => {
       }).eq('id', reqRow.id)
 
       await admin.functions.invoke('send-transactional-email', {
+        headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-session-request-declined',
           recipientEmail: reqRow.requester_email,
