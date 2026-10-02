@@ -13,6 +13,7 @@ import {
   isKnownRoute,
 } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 
 const corsHeaders = {
@@ -48,6 +49,16 @@ serve(async (req) => {
     if (claimsError || !claimsData?.claims?.sub) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const pcnsUserId = claimsData.claims.sub as string;
+
+    const pcnsIp = ipPrefixFromRequest(req);
+    const pcnsRlUser = await checkRateLimit(`personalize-checkin-next-steps:user:${pcnsUserId}`, 20, 60);
+    const pcnsRlIp = await checkRateLimit(`personalize-checkin-next-steps:ip:${pcnsIp}`, 60, 60);
+    if (!pcnsRlUser.allowed || !pcnsRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

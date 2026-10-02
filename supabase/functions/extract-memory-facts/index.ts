@@ -15,6 +15,7 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -54,6 +55,13 @@ serve(async (req) => {
     });
     const { data: { user }, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !user) return json({ error: "Invalid token" }, 401);
+
+    const emfIp = ipPrefixFromRequest(req);
+    const emfRlUser = await checkRateLimit(`extract-memory-facts:user:${user.id}`, 20, 60);
+    const emfRlIp = await checkRateLimit(`extract-memory-facts:ip:${emfIp}`, 60, 60);
+    if (!emfRlUser.allowed || !emfRlIp.allowed) {
+      return json({ error: "Too many requests." }, 429);
+    }
 
     const body = await req.json().catch(() => ({}));
     const text: string = String(body.text ?? "").slice(0, MAX_TEXT).trim();

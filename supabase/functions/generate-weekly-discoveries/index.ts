@@ -11,6 +11,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,6 +45,13 @@ serve(async (req) => {
     const { data: claims, error: userErr } = await supaAuth.auth.getClaims(token);
     if (userErr || !claims?.claims?.sub) return json({ error: "Invalid token" }, 401);
     const user = { id: claims.claims.sub as string };
+
+    const gwdIp = ipPrefixFromRequest(req);
+    const gwdRlUser = await checkRateLimit(`generate-weekly-discoveries:user:${user.id}`, 10, 60);
+    const gwdRlIp = await checkRateLimit(`generate-weekly-discoveries:ip:${gwdIp}`, 40, 60);
+    if (!gwdRlUser.allowed || !gwdRlIp.allowed) {
+      return json({ error: "Too many requests." }, 429);
+    }
 
     const supa = createClient(supabaseUrl, supabaseServiceKey);
 

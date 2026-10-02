@@ -12,6 +12,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { verifyJwt } from '../_shared/auth.ts';
 import { requireAiConsent } from '../_shared/ai-consent.ts';
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -129,6 +130,16 @@ Deno.serve(async (req) => {
     if (authError || !user?.id) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const cafIp = ipPrefixFromRequest(req);
+    const cafRlUser = await checkRateLimit(`checkin-adaptive-followup:user:${user.id}`, 20, 60);
+    const cafRlIp = await checkRateLimit(`checkin-adaptive-followup:ip:${cafIp}`, 60, 60);
+    if (!cafRlUser.allowed || !cafRlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), {
+        status: 429,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }

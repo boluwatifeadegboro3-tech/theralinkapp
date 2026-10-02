@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { verifyJwt } from '../_shared/auth.ts';
+import { checkRateLimit } from '../_shared/rate-limit.ts';
 
 const FOUNDER_EMAIL = 'boluwatifeadegboro3@gmail.com';
 
@@ -14,6 +15,14 @@ Deno.serve(async (req) => {
     if (authError || !user?.id || email !== FOUNDER_EMAIL) {
       return new Response(JSON.stringify({ error: 'Not authorised' }), {
         status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const fcbRl = await checkRateLimit(`founder-copilot-briefing:user:${user.id}`, 20, 60);
+    if (!fcbRl.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), {
+        status: 429,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }

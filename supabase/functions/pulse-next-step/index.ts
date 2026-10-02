@@ -4,6 +4,7 @@
 // Gateway with a deterministic fallback so the card is never a dead end.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { buildLanguageInstruction } from '../_shared/language-names.ts';
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -741,6 +742,13 @@ Deno.serve(async (req) => {
     const { data: claimsData } = await authClient.auth.getClaims(jwt);
     const userId = claimsData?.claims?.sub as string | undefined;
     if (!userId) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+
+    const pnsIp = ipPrefixFromRequest(req);
+    const pnsRlUser = await checkRateLimit(`pulse-next-step:user:${userId}`, 20, 60);
+    const pnsRlIp = await checkRateLimit(`pulse-next-step:ip:${pnsIp}`, 60, 60);
+    if (!pnsRlUser.allowed || !pnsRlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
 
     const body = await req.json().catch(() => ({}));
     const last: LastResponse = body?.lastResponse ?? {};

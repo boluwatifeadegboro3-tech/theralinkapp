@@ -1,5 +1,7 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// Reflection Mode prompt generator.
+import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+// Reflection Mode prompt generator.
 // Handles three stages: initial question, follow-up, and title.
 // Stage 'question' reads life_context + recent check-ins.
 // Stage 'followup' reads q1+a1 and goes one layer deeper.
@@ -73,6 +75,15 @@ Deno.serve(async (req) => {
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const grpIp = ipPrefixFromRequest(req);
+    const grpRlUser = await checkRateLimit(`generate-reflection-prompts:user:${user.id}`, 30, 60);
+    const grpRlIp = await checkRateLimit(`generate-reflection-prompts:ip:${grpIp}`, 80, 60);
+    if (!grpRlUser.allowed || !grpRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

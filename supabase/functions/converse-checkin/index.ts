@@ -13,6 +13,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -45,6 +46,13 @@ Deno.serve(async (req) => {
     const { data: userData, error: userErr } = await verifyJwt(req.headers.get("Authorization"));
     if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
     const user = userData.user;
+
+    const ccIp = ipPrefixFromRequest(req);
+    const ccRlUser = await checkRateLimit(`converse-checkin:user:${user.id}`, 20, 60);
+    const ccRlIp = await checkRateLimit(`converse-checkin:ip:${ccIp}`, 60, 60);
+    if (!ccRlUser.allowed || !ccRlIp.allowed) {
+      return json({ error: "Too many requests." }, 429);
+    }
 
     const body = await req.json().catch(() => ({}));
     const rawTurns = Array.isArray(body?.turns) ? body.turns : [];
