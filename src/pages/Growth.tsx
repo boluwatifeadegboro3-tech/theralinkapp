@@ -11,8 +11,10 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -148,6 +150,7 @@ export default function Growth() {
   usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
   const [range, setRange] = useState<StoryRange>('30d');
   const { data, isLoading } = useProgressStory(range);
+  const { therapistClientId } = useLinkedTherapist();
   const ranges = getRanges(t);
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
@@ -159,6 +162,7 @@ export default function Growth() {
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <AtAGlance summary={data.summary} helps={data.helps} checkInCount={data.checkInCount} />
+        <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
         <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <section><SectionHeading number="01" title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}</section>
