@@ -995,6 +995,8 @@ Rules:
 - If a concern genuinely has no useful step today, still include one action for it that says so honestly and offers the smallest possible thing (for example noticing it, or leaving it for now). Never silently skip a concern.
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
+- Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
+- Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
 - At least one action must be a real-life step, and at least one must be a Theralink candidate when candidates exist.
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
@@ -1107,7 +1109,7 @@ Deno.serve(async (req) => {
       ? body.life_experiences.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 20)
       : null;
     const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
-      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 5)
+      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 10)
       : null;
     // The user's own local hour. UTC on the server is not the user's day.
     const rawHour = Number(body?.local_hour);
