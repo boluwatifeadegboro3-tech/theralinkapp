@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Heart, ArrowRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { DashboardCardSkeleton } from './DashboardCardSkeleton';
 
 function routeForSuggestion(type: string | null, target: string | null) {
   if (!target) return '/dashboard';
@@ -27,7 +28,8 @@ export function TherapistSuggestionCard() {
   const { user } = useAuth();
   const { suggestions, loading, markDone } = useTherapistSuggestions(user?.id);
 
-  if (loading || !suggestions.length) return null;
+  if (loading) return <DashboardCardSkeleton lines={2} />;
+  if (!suggestions.length) return null;
 
   return (
     <div className="space-y-3">

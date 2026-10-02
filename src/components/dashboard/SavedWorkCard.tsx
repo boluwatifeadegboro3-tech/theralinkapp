@@ -5,6 +5,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import { BookmarkCheck, Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
 import { Button } from '@/components/ui/button';
+import { DashboardCardSkeleton } from './DashboardCardSkeleton';
 
 const OPEN_KEY = 'theralink:saved_work_open';
 
@@ -27,7 +28,8 @@ export function SavedWorkCard() {
     });
   };
 
-  if (loading || items.length === 0) return null;
+  if (loading) return <DashboardCardSkeleton lines={1} />;
+  if (items.length === 0) return null;
 
   return (
     <section className="rounded-xl border border-border/60 bg-card p-4 shadow-sm">
