@@ -109,7 +109,8 @@ Deno.serve(async (req) => {
     const p = _authHeader.replace(/^Bearer\s+/i, '').split('.')[1] || ''
     _role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
   } catch { /* not a JWT */ }
-  const _isService = (!!_serviceKey && _authHeader === `Bearer ${_serviceKey}`) || _role === 'service_role'
+  const _cron = Deno.env.get('CRON_SECRET')
+  const _isService = (!!_serviceKey && _authHeader === `Bearer ${_serviceKey}`) || _role === 'service_role' || (!!_cron && req.headers.get('x-cron-secret') === _cron)
   if (!_isService) {
     if (PUBLIC_TEMPLATES.has(templateName)) {
       // Public templates: anyone may invoke (used by landing-page forms).
