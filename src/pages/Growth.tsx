@@ -8,7 +8,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem } from '@/hooks/useProgressStory';
+import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
@@ -109,6 +109,19 @@ function PatternCard({ item }: { item: PatternItem }) {
   );
 }
 
+function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
+  const dot = item.trend === 'easing' ? 'bg-emerald-600' : item.trend === 'harder' ? 'bg-destructive' : 'bg-muted-foreground/45';
+  return (
+    <div className="rounded-lg border border-border bg-card p-4">
+      <div className="flex items-center gap-2.5">
+        <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+        <p className="flex-1 font-medium capitalize">{item.label}</p>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
+    </div>
+  );
+}
+
 function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
   return (
@@ -163,6 +176,12 @@ export default function Growth() {
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <AtAGlance summary={data.summary} helps={data.helps} checkInCount={data.checkInCount} />
         <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
+        <section>
+          <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
+          {data.carryingTrends.length > 0
+            ? <div className="mt-4 space-y-3">{data.carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
+            : <Learning text={t('growthPage.learning.carrying')} />}
+        </section>
         <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <section><SectionHeading number="01" title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}</section>

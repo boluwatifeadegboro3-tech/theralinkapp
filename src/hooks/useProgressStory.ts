@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { flattenItemIds } from '@/lib/lifeExperiences';
+import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 import { format } from '@/lib/dateFormat';
@@ -16,10 +16,15 @@ export interface PatternOccurrence { date: string; href: string | null }
 export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[] }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
+export interface CarryingTrendItem {
+  id: string; label: string; count: number; previousCount: number;
+  avgMood: number | null; previousAvgMood: number | null;
+  trend: 'easing' | 'harder' | 'flat' | 'new' | null; sentence: string;
+}
 export interface ProgressStory {
   hasAnyCheckIn: boolean; checkInCount: number; previousCheckInCount: number; summary: string;
   daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; helps: HelpItem[];
-  focusAreas: string[]; journey: JourneyItem[];
+  focusAreas: string[]; journey: JourneyItem[]; carryingTrends: CarryingTrendItem[];
   wellbeingScore: number | null; previousWellbeingScore: number | null;
 }
 
@@ -73,7 +78,7 @@ export function useProgressStory(range: StoryRange) {
       const start = new Date(now); start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0);
       const previousStart = new Date(start); previousStart.setDate(previousStart.getDate() - days);
       const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes] = await Promise.all([
-        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
@@ -301,6 +306,38 @@ export function useProgressStory(range: StoryRange) {
 
       const profile = profileRes.data as any;
       const focusAreas = [...flattenItemIds(profile?.life_experiences), ...((profile?.custom_focus_areas as string[] | null) ?? [])].map(readable).filter(Boolean);
+
+      // What's changed for the specific things the person said they're
+      // carrying — check_ins.carrying_tag links each entry back to one of
+      // their own Focus Areas/custom tags, but nothing read it until now.
+      const carryingIds = [...new Set([...flattenItemIds(profile?.life_experiences), ...((profile?.custom_focus_areas as string[] | null) ?? [])])];
+      const MIN_TAGGED_FOR_TREND = 3;
+      const carryingTrends: CarryingTrendItem[] = carryingIds.flatMap((id) => {
+        const currentRows = current.filter((row) => row.carrying_tag === id);
+        if (currentRows.length < MIN_TAGGED_FOR_TREND) return [];
+        const previousRows = previous.filter((row) => row.carrying_tag === id);
+        const avgMood = mean(currentRows.map((row) => row.mood_int).filter((value: unknown): value is number => typeof value === 'number'));
+        const previousAvgMood = previousRows.length >= MIN_TAGGED_FOR_TREND
+          ? mean(previousRows.map((row) => row.mood_int).filter((value: unknown): value is number => typeof value === 'number'))
+          : null;
+        const label = focusAreaLabel(t, id);
+        let trend: CarryingTrendItem['trend'] = null;
+        let sentence: string;
+        if (previousAvgMood == null || avgMood == null) {
+          trend = 'new';
+          sentence = t('progressStory.carrying.sentenceCount', { label, count: currentRows.length });
+        } else {
+          const difference = avgMood - previousAvgMood;
+          trend = Math.abs(difference) < .4 ? 'flat' : difference > 0 ? 'easing' : 'harder';
+          sentence = t(
+            trend === 'flat' ? 'progressStory.carrying.sentenceFlat'
+              : trend === 'easing' ? 'progressStory.carrying.sentenceEasing'
+              : 'progressStory.carrying.sentenceHarder',
+            { label, count: currentRows.length },
+          );
+        }
+        return [{ id, label, count: currentRows.length, previousCount: previousRows.length, avgMood, previousAvgMood, trend, sentence }];
+      });
       const entryJourney: JourneyItem[] = current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
@@ -308,7 +345,7 @@ export function useProgressStory(range: StoryRange) {
       const wellbeingScore = wellbeingScoreFor(current);
       const previousWellbeingScore = wellbeingScoreFor(previous);
 
-      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey, wellbeingScore, previousWellbeingScore };
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey, carryingTrends, wellbeingScore, previousWellbeingScore };
     },
   });
 }
