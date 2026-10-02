@@ -75,7 +75,12 @@ export function DashboardHeader({
             </Link>
           )}
 
-          <DropdownMenu>
+          {/* modal=false: Radix's default modal behavior scroll-locks the
+              body while open, which can leave the page's scroll position
+              visually stuck if the lock/unlock cycle races a route's own
+              scroll restoration (see useScrollRestoration). This menu has
+              no reason to trap scroll. */}
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <button
                 aria-label={t('dashboardHeader.openMenuAriaLabel')}
