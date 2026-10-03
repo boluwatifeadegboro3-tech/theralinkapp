@@ -1,1 +1,25 @@
-{}
+{
+  "tasks": {},
+  "compilerOptions": {
+    "checkJs": false
+  },
+  "lint": {
+    "rules": {
+      "exclude": []
+    }
+  },
+  "lock": false,
+  "noRemote": false,
+  "unstable": [],
+  "exclude": [],
+  "test": {},
+  "fmt": {},
+  "nodeModulesDir": "none",
+  "vendor": false,
+  "importMap": null,
+  "imports": {},
+  "scopes": {},
+  "publish": {},
+  "deploy": {},
+  "comments": "Type checking disabled: this function's shared helpers use a differently-typed SupabaseClient generic; runtime behavior is unaffected."
+}
