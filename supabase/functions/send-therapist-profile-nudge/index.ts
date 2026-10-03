@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { verifyJwt } from '../_shared/auth.ts'
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -32,23 +33,16 @@ Deno.serve(async (req) => {
 
     const send = async (recipientEmail: string, firstName: string | null, userId: string) => {
       const idempotencyKey = `therapist-profile-nudge-${userId}-${today}`
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/send-transactional-email`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${SERVICE_ROLE}`,
-          'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
-          apikey: SERVICE_ROLE,
-        },
-        body: JSON.stringify({
+      const { data, error } = await invokeAppEmail({
+        body: {
           templateName: 'therapist-discoverability-nudge',
           recipientEmail,
           idempotencyKey,
           templateData: { therapistFirstName: firstName ?? undefined },
-        }),
+        },
       })
-      const text = await res.text()
-      return { recipientEmail, ok: res.ok, status: res.status, body: text.slice(0, 300) }
+      const text = error ? error.message : JSON.stringify(data)
+      return { recipientEmail, ok: !error, status: error ? 500 : 200, body: text.slice(0, 300) }
     }
 
     if (mode === 'test') {

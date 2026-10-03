@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
@@ -73,7 +74,7 @@ Deno.serve(async (req) => {
     const therapistName = therapist.public_display_name || therapist.nickname || 'there'
     const openUrl = `https://theralinkapp.me/therapist?tab=requests&request=${reqRow.id}`
 
-    await admin.functions.invoke('send-transactional-email', {
+    await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
         templateName: 'therapist-new-session-request',
@@ -91,7 +92,7 @@ Deno.serve(async (req) => {
     })
 
     if (cc) {
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'therapist-new-session-request',

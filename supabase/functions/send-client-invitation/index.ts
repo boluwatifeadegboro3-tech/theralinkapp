@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 import { verifyJwt } from "../_shared/auth.ts";// Send (or resend) a client invitation.
 //
@@ -221,7 +222,7 @@ Deno.serve(async (req) => {
     }
 
     // Send the email (best-effort. invitation stays in DB either way).
-    const { error: emailErr } = await admin.functions.invoke('send-transactional-email', {
+    const { error: emailErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
         templateName: 'therapist-client-invite',

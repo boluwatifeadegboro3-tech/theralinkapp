@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 
 const corsHeaders = {
@@ -65,7 +66,7 @@ Deno.serve(async (req) => {
 
     for (const t of eligible) {
       try {
-        const { error: invokeErr } = await admin.functions.invoke("send-transactional-email", {
+        const { error: invokeErr } = await invokeAppEmail({
           body: {
             templateName: TEMPLATE,
             recipientEmail: t.email,

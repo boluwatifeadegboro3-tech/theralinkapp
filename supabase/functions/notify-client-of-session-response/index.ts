@@ -3,6 +3,7 @@
 // status update happens client-side (SessionRequestsCard.tsx, which
 // already has RLS-permitted direct write access) — this function only
 // sends the notification, verified against the same relationship.
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
@@ -71,7 +72,7 @@ Deno.serve(async (req) => {
       : ''
 
     if (parsed.data.action === 'confirmed') {
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-existing-session-request-accepted',
@@ -81,7 +82,7 @@ Deno.serve(async (req) => {
         },
       })
     } else {
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-existing-session-request-declined',

@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 // Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -123,7 +124,7 @@ Deno.serve(async (req) => {
 
     const joinUrl = `https://theralinkapp.me/join-therapist?invite=${invite.token}`
 
-    const { data: sendData, error: sendErr } = await admin.functions.invoke('send-transactional-email', {
+    const { data: sendData, error: sendErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
         templateName: 'client-invites-therapist',

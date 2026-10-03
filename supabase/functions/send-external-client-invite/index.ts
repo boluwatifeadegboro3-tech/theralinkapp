@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 import { verifyJwt } from "../_shared/auth.ts";import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
@@ -99,9 +100,7 @@ Deno.serve(async (req) => {
 
     const connectUrl = `https://theralinkapp.me/invite/${tok.token}`
 
-    const { error: emailErr } = await admin.functions.invoke(
-      'send-transactional-email',
-      {
+    const { error: emailErr } = await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'external-client-invite',

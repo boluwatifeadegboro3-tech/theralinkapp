@@ -66,13 +66,8 @@ export default function AdminModeration() {
   const approve = async (l: Listing) => {
     setBusy(l.id);
     await supabase.from('profiles').update({ discoverable_status: 'approved', discoverable_rejection_reason: null } as any).eq('id', l.id);
-    await supabase.functions.invoke('send-transactional-email', {
-      body: {
-        templateName: 'therapist-listing-approved',
-        recipientEmail: l.email,
-        idempotencyKey: `listing-approved-${l.id}-${Date.now()}`,
-        templateData: { therapistName: l.public_display_name || l.nickname || 'there', publicUrl: 'https://theralinkapp.me/find-support' },
-      },
+    await supabase.functions.invoke('notify-therapist-listing-decision', {
+      body: { therapistId: l.id, decision: 'approved' },
     });
     toast({ title: t('moderationPage.toasts.approvedTitle'), description: t('moderationPage.toasts.approvedDesc', { name: l.public_display_name }) });
     setBusy(null);
@@ -83,13 +78,8 @@ export default function AdminModeration() {
     if (!rejectFor || !rejectReason.trim()) return;
     setBusy(rejectFor.id);
     await supabase.from('profiles').update({ discoverable_status: 'rejected', discoverable_rejection_reason: rejectReason.trim() } as any).eq('id', rejectFor.id);
-    await supabase.functions.invoke('send-transactional-email', {
-      body: {
-        templateName: 'therapist-listing-rejected',
-        recipientEmail: rejectFor.email,
-        idempotencyKey: `listing-rejected-${rejectFor.id}-${Date.now()}`,
-        templateData: { therapistName: rejectFor.public_display_name || rejectFor.nickname || 'there', reason: rejectReason.trim(), editUrl: 'https://theralinkapp.me/profile' },
-      },
+    await supabase.functions.invoke('notify-therapist-listing-decision', {
+      body: { therapistId: rejectFor.id, decision: 'rejected', reason: rejectReason.trim() },
     });
     toast({ title: t('moderationPage.toasts.rejectedTitle'), description: t('moderationPage.toasts.rejectedDesc') });
     setRejectFor(null);

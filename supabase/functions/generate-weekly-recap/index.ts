@@ -1,5 +1,6 @@
 // generate-weekly-recap: builds last-7-day Between Sessions recap for active clients.
 // Runs hourly via pg_cron; only fires generation logic between Sun 17:00 and Mon 02:00 UTC.
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
@@ -201,7 +202,7 @@ Deno.serve(async (req) => {
       const prof = profRes.data
       if (prof && !prof.unsubscribed && prof.email) {
         try {
-          await sb.functions.invoke('send-transactional-email', {
+          await invokeAppEmail({
             headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
               templateName: 'weekly-recap',

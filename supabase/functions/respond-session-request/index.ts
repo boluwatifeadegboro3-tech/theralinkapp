@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 import { verifyJwt } from "../_shared/auth.ts";import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
@@ -49,7 +50,7 @@ Deno.serve(async (req) => {
         status: 'accepted', responded_at: new Date().toISOString(),
       }).eq('id', reqRow.id)
 
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-session-request-accepted',
@@ -63,7 +64,7 @@ Deno.serve(async (req) => {
         status: 'declined', responded_at: new Date().toISOString(), decline_reason: parsed.data.note ?? null,
       }).eq('id', reqRow.id)
 
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-session-request-declined',

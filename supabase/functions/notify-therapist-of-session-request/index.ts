@@ -2,6 +2,7 @@
 // time (the internal session_requests flow — distinct from
 // notify-therapist-session-request, which handles the public/marketplace
 // "request a session with a therapist you're not yet connected to" flow).
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
@@ -77,7 +78,7 @@ Deno.serve(async (req) => {
       ? new Date(reqRow.proposed_time).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
       : ''
 
-    await admin.functions.invoke('send-transactional-email', {
+    await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
         templateName: 'therapist-existing-client-session-request',
