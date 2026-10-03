@@ -206,6 +206,22 @@
         "İkisinin arasında bir yerde"
       ]
     },
+    "pulse": {
+      "content": "Az önce hızlı bir nabız kontrolü yaptın. Şu anda bunun ardında gerçekten ne var?",
+      "chips": [
+        "Konuşalım",
+        "Yardıma ihtiyacım var",
+        "Sadece kontrol ediyordum"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Bir topraklama egzersizinden geliyorsun. Yardımcı olsun ya da olmasın, buradayım - neler olduğunu anlat.",
+      "chips": [
+        "Hâlâ zorlanıyorum",
+        "Biraz yardımcı oldu",
+        "Konuşmam gerek"
+      ]
+    },
     "carryingUpdateWithLabel": "Az önce \"{{label}}\" ifadesini en çok ağırlık veren şey olarak belirttin. Bunu konuşmak isterim.",
     "withRef": {
       "content": "Az önce üzerinde çalıştığın şeyi görebiliyorum: \"{{ref}}\". Oradan devam edelim.",

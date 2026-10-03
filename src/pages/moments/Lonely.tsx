@@ -178,7 +178,7 @@ export default function Lonely() {
 
           <button
             type="button"
-            onClick={() => { markDone('thera'); navigate('/thera?from=moment_lonely'); }}
+            onClick={() => { markDone('thera'); navigate(letter.trim() ? `/thera?from=moment_lonely&ref=${encodeURIComponent(letter.trim())}` : '/thera?from=moment_lonely'); }}
             className="w-full rounded-2xl px-4 py-4 mt-2.5 text-left flex items-start gap-3"
             style={{ ...card, ...stepRing('thera') }}
           >

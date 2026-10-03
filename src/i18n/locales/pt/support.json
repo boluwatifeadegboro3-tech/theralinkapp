@@ -206,6 +206,22 @@
         "Em algum ponto no meio"
       ]
     },
+    "pulse": {
+      "content": "Você acabou de fazer uma verificação rápida. O que realmente está por trás disso agora?",
+      "chips": [
+        "Vamos conversar",
+        "Preciso de ajuda",
+        "Só estava verificando"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Você veio de um exercício de aterramento. Tenha ajudado ou não, estou aqui, conte-me o que está acontecendo.",
+      "chips": [
+        "Ainda estou lutando",
+        "Ajudou um pouco",
+        "Preciso conversar"
+      ]
+    },
     "carryingUpdateWithLabel": "Acabou de nomear \"{{label}}\" como o mais urgente. Gostaria de falar sobre isso.",
     "withRef": {
       "content": "Vejo no que estava a trabalhar: \"{{ref}}\". Vamos continuar a partir daí.",

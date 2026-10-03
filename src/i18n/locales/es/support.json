@@ -206,6 +206,22 @@
         "En un punto intermedio"
       ]
     },
+    "pulse": {
+      "content": "Acabas de hacer un chequeo rápido. ¿Qué hay detrás de eso ahora mismo?",
+      "chips": [
+        "Hablemos de ello",
+        "Necesito ayuda",
+        "Solo estaba comprobando"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Vienes de un ejercicio de conexión a tierra. Te haya ayudado o no, estoy aquí, cuéntame qué está pasando.",
+      "chips": [
+        "Sigo luchando",
+        "Ayudó un poco",
+        "Necesito hablar"
+      ]
+    },
     "carryingUpdateWithLabel": "Acabas de nombrar \"{{label}}\" como lo más urgente. Me gustaría que habláramos de ello.",
     "withRef": {
       "content": "Puedo ver en qué estabas trabajando: \"{{ref}}\". Sigamos desde ahí.",

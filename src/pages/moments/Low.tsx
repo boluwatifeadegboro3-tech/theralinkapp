@@ -163,7 +163,7 @@ export default function Low() {
           </p>
 
           <div className="flex items-center justify-center gap-3 mt-5">
-            <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => navigate([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ') ? `/thera?from=moment_low&ref=${encodeURIComponent([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · '))}` : '/thera?from=moment_low')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('low.talkToThera')}
             </button>
             <button type="button" onClick={finish} disabled={saving} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
@@ -201,7 +201,7 @@ export default function Low() {
             <button type="button" onClick={() => navigate('/tools/tipp')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('low.twoMinuteReset')}
             </button>
-            <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => navigate([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ') ? `/thera?from=moment_low&ref=${encodeURIComponent([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · '))}` : '/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('low.talkToThera')}
             </button>
             <button type="button" onClick={() => navigate('/history')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>

@@ -167,6 +167,8 @@ export function useSupportChat() {
       notification: 'notification',
       mood_insight: 'moodInsight',
       focus_complete: 'focusComplete',
+      pulse: 'pulse',
+      emergency_calm: 'emergencyCalm',
     };
 
     let opening: { content: string; chips?: string[] } | undefined;

@@ -89,7 +89,7 @@ export default function Overthinking() {
           </button>
 
           <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-3 mt-6">
-            <button type="button" onClick={() => navigate('/thera?from=moment_overthinking')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
+            <button type="button" onClick={() => navigate(thought.trim() ? `/thera?from=moment_overthinking&ref=${encodeURIComponent(thought.trim())}` : '/thera?from=moment_overthinking')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
               {t('overthinking.talkToThera')}
             </button>
             <button

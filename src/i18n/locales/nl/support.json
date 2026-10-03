@@ -206,6 +206,22 @@
         "Ergens ertussenin"
       ]
     },
+    "pulse": {
+      "content": "Je hebt net een snelle pulse-check gedaan. Wat zit daar nu echt achter?",
+      "chips": [
+        "Laten we erover praten",
+        "Ik heb hulp nodig",
+        "Ik checkte alleen even"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Je komt van een grondingsoefening. Of het nu hielp of niet, ik ben er - vertel me wat er aan de hand is.",
+      "chips": [
+        "Worstel nog steeds",
+        "Hielp een beetje",
+        "Ik moet praten"
+      ]
+    },
     "carryingUpdateWithLabel": "Je noemde net \"{{label}}\" als wat het zwaarst weegt. Ik zou daar graag met je over praten.",
     "withRef": {
       "content": "Ik zie waar je net mee bezig was: \"{{ref}}\". Laten we daar verdergaan.",

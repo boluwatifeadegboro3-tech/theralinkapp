@@ -129,7 +129,7 @@
   "customSituationAI": {
     "analysing": "Analyse de votre situation...",
     "hereIsWhatISee": "Voici ce que je vois",
-    "talkToThera": "Parler à Thera de cela",
+    "talkToThera": "En parler maintenant",
     "continue": "Continuer",
     "fallbackAnalysis": "Je vois que vous traversez quelque chose de difficile. Voici ce qui pourrait aider en ce moment :\n\n1. **Ancrez-vous**. Posez les deux pieds bien à plat sur le sol, prenez trois respirations lentes\n2. **Nommez ce que vous ressentez**. Dites-le à voix haute : « Je me sens... »\n3. **Une petite action**. Buvez de l'eau, sortez, ou envoyez un message à quelqu'un en qui vous avez confiance\n\nVous n'avez pas à tout résoudre maintenant."
   },
