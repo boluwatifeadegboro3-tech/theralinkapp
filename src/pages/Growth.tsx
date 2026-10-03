@@ -10,6 +10,7 @@ import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory, STORY_RANGE_DAYS, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
+import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
@@ -206,25 +207,38 @@ function AtAGlance({ summary, helps, checkInCount }: { summary: string; helps: H
   </section>;
 }
 
-/** The wellbeing score for the selected range, surfaced directly on the page body (previously only visible inside Month in Review, which needs last-calendar-month data). */
-function WellbeingScoreCard({ score, previousScore, rangeLabel }: { score: number | null; previousScore: number | null; rangeLabel: string }) {
+/**
+ * The headline "see your progress" visual: the wellbeing score for the
+ * selected range alongside a real trend line of mood over the same period —
+ * previously the only trend-like visual on this page was a grid of colored
+ * squares (Rhythm, further down), which reads as activity/cadence, not an
+ * actual readable trend.
+ */
+function WellbeingScoreCard({ score, previousScore, rangeLabel, daily }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[] }) {
   const { t } = useTranslation('dashboard');
-  if (score == null) {
-    return <div className="rounded-xl border border-dashed border-border bg-card/50 p-4 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</div>;
-  }
-  const delta = previousScore != null ? score - previousScore : null;
+  const delta = score != null && previousScore != null ? score - previousScore : null;
   return (
     <div className="rounded-xl border border-border bg-card p-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.scoreCard.title')}</p>
-      <div className="mt-2 flex items-baseline gap-3">
-        <span className="font-display text-4xl">{score}</span>
-        {delta !== null && delta !== 0 && (
-          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
-            {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
-          </span>
-        )}
+      {score == null ? (
+        <p className="mt-3 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</p>
+      ) : (
+        <>
+          <div className="mt-2 flex items-baseline gap-3">
+            <span className="font-display text-4xl">{score}</span>
+            {delta !== null && delta !== 0 && (
+              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
+                {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
+              </span>
+            )}
+          </div>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{t('growthPage.scoreCard.description')}</p>
+        </>
+      )}
+      <div className="mt-5">
+        <p className="mb-2 text-xs font-medium text-muted-foreground">{t('growthPage.moodTrend.title')}</p>
+        <MoodTrendChart daily={daily} />
       </div>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{t('growthPage.scoreCard.description')}</p>
     </div>
   );
 }
@@ -245,7 +259,7 @@ export default function Growth() {
       <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('growthPage.eyebrow')}</p><h1 className="mt-2 font-display text-3xl">{t('growthPage.title')}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p></div>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <WellbeingScoreCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} />
+        <WellbeingScoreCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} />
         <AtAGlance summary={data.summary} helps={data.helps} checkInCount={data.checkInCount} />
         <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
         <section>

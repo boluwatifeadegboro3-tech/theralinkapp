@@ -2345,6 +2345,11 @@
       "notEnoughData": "Bu aralıkta puan göstermek için henüz yeterli check-in yok — ruh hali, uyku, stres ya da enerji değerlendirmesi olan en az 3 check-in gerekiyor.",
       "vsPrevious": "önceki {{range}} ile karşılaştırıldığında",
       "description": "Bu aralıkta ortalaması alınan ruh hali, stres, uyku ve enerjinin 0–100 arası bir ölçümü."
+    },
+    "moodTrend": {
+      "title": "Zaman içinde ruh hali",
+      "notEnoughData": "Bir eğilim göstermek için henüz yeterli ruh hali kaydı yok.",
+      "tooltip": "Ruh hali: {{score}}/10"
     }
   },
   "historyPage": {

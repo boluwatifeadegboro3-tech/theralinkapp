@@ -2346,6 +2346,11 @@
       "notEnoughData": "Noch nicht genug Check-ins in diesem Zeitraum für einen Score — mindestens 3 mit Stimmungs-, Schlaf-, Stress- oder Energiewert sind nötig.",
       "vsPrevious": "ggü. den vorherigen {{range}}",
       "description": "Ein Wert von 0–100 aus Stimmung, Stress, Schlaf und Energie, gemittelt über diesen Zeitraum."
+    },
+    "moodTrend": {
+      "title": "Stimmung im Zeitverlauf",
+      "notEnoughData": "Noch nicht genug Stimmungs-Check-ins für einen Trend.",
+      "tooltip": "Stimmung: {{score}}/10"
     }
   },
   "historyPage": {

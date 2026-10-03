@@ -2343,6 +2343,11 @@
       "notEnoughData": "Belum cukup check-in dalam rentang ini untuk menampilkan skor — perlu setidaknya 3 dengan penilaian suasana hati, tidur, stres, atau energi.",
       "vsPrevious": "vs {{range}} sebelumnya",
       "description": "Pembacaan 0–100 dari suasana hati, stres, tidur, dan energi, dirata-ratakan selama rentang ini."
+    },
+    "moodTrend": {
+      "title": "Suasana hati dari waktu ke waktu",
+      "notEnoughData": "Belum cukup catatan suasana hati untuk menunjukkan tren.",
+      "tooltip": "Suasana hati: {{score}}/10"
     }
   },
   "historyPage": {

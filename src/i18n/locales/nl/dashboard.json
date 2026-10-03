@@ -2345,6 +2345,11 @@
       "notEnoughData": "Nog niet genoeg check-ins in deze periode voor een score — minstens 3 met een stemming-, slaap-, stress- of energiebeoordeling zijn nodig.",
       "vsPrevious": "t.o.v. de vorige {{range}}",
       "description": "Een score van 0–100 voor stemming, stress, slaap en energie, gemiddeld over deze periode."
+    },
+    "moodTrend": {
+      "title": "Stemming in de tijd",
+      "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
+      "tooltip": "Stemming: {{score}}/10"
     }
   },
   "historyPage": {

@@ -2343,6 +2343,11 @@
       "notEnoughData": "Chưa đủ lượt check-in trong khoảng thời gian này để hiển thị điểm số — cần ít nhất 3 lượt có đánh giá tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng.",
       "vsPrevious": "so với {{range}} trước đó",
       "description": "Một chỉ số từ 0–100 về tâm trạng, căng thẳng, giấc ngủ và năng lượng, lấy trung bình trong khoảng thời gian này."
+    },
+    "moodTrend": {
+      "title": "Tâm trạng theo thời gian",
+      "notEnoughData": "Chưa đủ lượt ghi tâm trạng để hiển thị xu hướng.",
+      "tooltip": "Tâm trạng: {{score}}/10"
     }
   },
   "historyPage": {

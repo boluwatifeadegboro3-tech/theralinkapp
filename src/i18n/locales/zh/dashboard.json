@@ -2346,6 +2346,11 @@
       "notEnoughData": "此区间内的签到还不够，无法显示评分——至少需要3次包含心情、睡眠、压力或精力评分的签到。",
       "vsPrevious": "与上一个{{range}}相比",
       "description": "基于心情、压力、睡眠和精力，在此区间内取平均得出的0–100分数。"
+    },
+    "moodTrend": {
+      "title": "情绪变化趋势",
+      "notEnoughData": "情绪记录还不够多，暂时无法显示趋势。",
+      "tooltip": "情绪：{{score}}/10"
     }
   },
   "historyPage": {

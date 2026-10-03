@@ -2346,6 +2346,11 @@
       "notEnoughData": "Ainda não há check-ins suficientes neste período para mostrar uma pontuação — são necessários pelo menos 3 com avaliação de humor, sono, estresse ou energia.",
       "vsPrevious": "em relação aos {{range}} anteriores",
       "description": "Uma leitura de 0 a 100 de humor, estresse, sono e energia, em média neste período."
+    },
+    "moodTrend": {
+      "title": "Humor ao longo do tempo",
+      "notEnoughData": "Ainda não há check-ins de humor suficientes para mostrar uma tendência.",
+      "tooltip": "Humor: {{score}}/10"
     }
   },
   "historyPage": {

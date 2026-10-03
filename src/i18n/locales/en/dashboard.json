@@ -2402,6 +2402,11 @@
       "notEnoughData": "Not enough check-ins in this range yet to show a score — it needs at least 3 with a mood, sleep, stress or energy rating.",
       "vsPrevious": "vs. the previous {{range}}",
       "description": "A 0–100 read of mood, stress, sleep and energy, averaged over this range."
+    },
+    "moodTrend": {
+      "title": "Mood over time",
+      "notEnoughData": "Not enough mood check-ins yet to draw a trend.",
+      "tooltip": "Mood: {{score}}/10"
     }
   },
   "historyPage": {
