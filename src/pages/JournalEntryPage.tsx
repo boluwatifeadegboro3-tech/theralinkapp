@@ -151,12 +151,12 @@ function JournalReader({ entry, body, tags, t }: { entry: Entry; body: string; t
 
 /** What the person actually did after this check-in, and how it felt. */
 function useCheckInCompletions(checkInId: string) {
-  const [rows, setRows] = useState<{ id: string; action_title: string; found_helpful: boolean | null; response_text: string | null }[]>([]);
+  const [rows, setRows] = useState<{ id: string; action_title: string; source_id: string | null; found_helpful: boolean | null; response_text: string | null }[]>([]);
   useEffect(() => {
     let cancelled = false;
     void supabase
       .from('action_completions')
-      .select('id, action_title, found_helpful, response_text')
+      .select('id, action_title, source_id, found_helpful, response_text')
       .eq('checkin_id', checkInId)
       .order('completed_at', { ascending: true })
       .then(({ data }) => { if (!cancelled) setRows(data ?? []); });
@@ -187,6 +187,7 @@ function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
 function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[]; tags: string[]; t: TFunction }) {
   const steps = entry.next_steps?.steps ?? [];
   const completions = useCheckInCompletions(entry.id);
+  const stepById = new Map(steps.map((step) => [step.id, step]));
   const merged = mergeTurns(turns);
   const helpedLabel = entry.helped_response === 'yes'
     ? t('journalEntryPage.helpfulOutcome')
@@ -209,7 +210,10 @@ function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[];
       {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>}
     </section>}
     {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatWasSuggested')}</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}</section>}
-    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatYouDid')}</p><div className="mt-3 divide-y divide-border">{completions.map((item) => <div key={item.id} className="py-3"><p className="font-medium">{item.action_title}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>)}</div></section>}
+    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatYouDid')}</p><div className="mt-3 divide-y divide-border">{completions.map((item) => {
+      const currentTitle = (item.source_id && stepById.get(item.source_id)?.title) || item.action_title;
+      return <div key={item.id} className="py-3"><p className="font-medium">{currentTitle}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>;
+    })}</div></section>}
   </article>;
 }
 
