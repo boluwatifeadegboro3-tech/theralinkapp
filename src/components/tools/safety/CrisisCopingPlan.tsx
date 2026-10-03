@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface CrisisPlan {
   warningSignals: string[];
@@ -121,6 +122,10 @@ export function CrisisCopingPlan() {
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
+          <ToolHowToCard howTo={{
+            summary: t('crisisCopingPlan.howToSummary'),
+            steps: t('crisisCopingPlan.howToSteps', { returnObjects: true }) as string[],
+          }} />
           {/* List sections */}
           {SECTIONS.map(({ key, title, subtitle, placeholder }) => (
             <div key={key} className="space-y-2">

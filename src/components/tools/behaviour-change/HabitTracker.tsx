@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface Habit {
   id: string;
@@ -143,6 +144,10 @@ export function HabitTracker() {
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
+          <ToolHowToCard howTo={{
+            summary: t('habitTracker.howToSummary'),
+            steps: t('habitTracker.howToSteps', { returnObjects: true }) as string[],
+          }} />
           {/* Add habit */}
           <div className="flex gap-2">
             <Input

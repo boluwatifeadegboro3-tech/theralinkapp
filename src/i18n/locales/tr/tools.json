@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Alışkanlık eklendi",
     "habitRemoved": "Alışkanlık kaldırıldı",
-    "toastSaveFailedTitle": "Bu değişiklik kaydedilemedi"
+    "toastSaveFailedTitle": "Bu değişiklik kaydedilemedi",
+    "howToSummary": "Küçük günlük alışkanlıkları takip edin ve tutarlılığınızın hafta boyunca nasıl geliştiğini görün — ızgara serinizi görünür kılar, böylece devam etmek daha kolay olur.",
+    "howToSteps": [
+      "Geliştirmek istediğiniz bir alışkanlık ekleyin — küçük ve spesifik tutun.",
+      "Her yaptığınızda bugünün kutusuna dokunun.",
+      "Sadece bugünü değil, tüm haftaya bakarak kalıbınızı görün.",
+      "İhtiyacınıza artık uymuyorsa alışkanlığı istediğiniz zaman kaldırın."
+    ]
   },
   "microTaskGoals": {
     "title": "Mikro Görev Hedefleri",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "örn. Uyku düzenini iyileştirmek",
     "taskPlaceholder": "Bir mikro görev ekleyin...",
     "emptyState": "Başlamak için ilk hedefinizi oluşturun",
-    "goalCompleted": "🎉 Hedef tamamlandı!"
+    "goalCompleted": "🎉 Hedef tamamlandı!",
+    "howToSummary": "Daha büyük bir hedefi gerçekten işaretleyebileceğiniz küçük görevlere bölün — ivme, küçük şeyleri bitirmekten gelir, hedefin büyüklüğünden değil.",
+    "howToSteps": [
+      "Üzerinde çalıştığınız bir hedefi adlandırın.",
+      "Bir oturumda bitirecek kadar küçük, birkaç somut göreve bölün.",
+      "Görevleri tamamladığınızda işaretleyin ve ilerleme çubuğunun dolmasını izleyin.",
+      "Hedef geliştikçe daha fazla görev ekleyin; yol boyunca ayarlamak sorun değil."
+    ]
   },
   "exposureLadder": {
     "title": "Maruz Kalma Merdiveni",
@@ -501,7 +515,14 @@
     "breakTime": "Mola Süresi",
     "distractions": "Distractions",
     "toastSavedTitle": "Odaklanma bloğu kaydedildi",
-    "toastSaveFailedTitle": "Kaydedilemedi"
+    "toastSaveFailedTitle": "Kaydedilemedi",
+    "howToSummary": "Bir görev ve bir zaman bloğu seçin, ardından o zamanı koruyun. Dikkat dağıtıcılar üzerinde hareket edilmek yerine kaydedilir, böylece sizi akıştan çıkarmazlar.",
+    "howToSteps": [
+      "Odaklanacağınız tek görevi adlandırın ve bir süre seçin.",
+      "Bloğu başlatın ve sadece o görev üzerinde çalışın.",
+      "Bir şey dikkatinizi dağıttığında, onunla ilgilenmek için durmak yerine yakalayıcıya kaydedin.",
+      "Sonunda, odaklanmanızı değerlendirin ve ne yaptığınızı not edin."
+    ]
   },
   "ruminationTimer": {
     "title": "Geviş Getirme Zamanlayıcısı",
@@ -810,7 +831,14 @@
         "subtitle": "Daha güvende hissetmek için gidebileceğin yerler",
         "placeholder": "örn., kütüphane, bir arkadaşın evi..."
       }
-    }
+    },
+    "howToSummary": "Güvenlik planınızı şimdi, sakinken oluşturun, böylece ona en çok ihtiyacınız olduğunda tam olarak hazır olur.",
+    "howToSteps": [
+      "Uyarı sinyallerinizi ve baş etme stratejilerinizi dürüstçe doldurun — bu plan sadece sizin için.",
+      "Dikkatinizi dağıtmanıza veya köklenmiş hissetmenize yardımcı olan insanları ve yerleri ekleyin.",
+      "Destek kişilerini ve profesyonelleri listeleyin, böylece numaralar zaten tek bir yerde olsun.",
+      "Kaydedin ve durumunuz değiştiğinde güncellemek için her zaman geri dönün."
+    ]
   },
   "innerCriticTranslator": {
     "title": "İç Eleştirmen Çevirmeni",
@@ -1103,7 +1131,14 @@
         "Bir ruh sağlığı uzmanıyla konuşmayı düşünün",
         "Bu, önemli değişiklikler yapmanız gerektiğine dair bir sinyal. tek başınıza zorlamayın"
       ]
-    }
+    },
+    "howToSummary": "Bu değerlendirme, sadece tükendiğinizi hissettiğinizi değil, gerçekten neyin buna sebep olduğunu görebilmeniz için tükenmişliği üç boyutta ölçer.",
+    "howToSteps": [
+      "Nasıl hissetmeniz gerektiğine değil, son zamanlarda gerçekte nasıl hissettiğinize göre dürüstçe cevap verin.",
+      "Dokuz sorunun hepsinden geçin — her biri aşağıdaki üç boyuttan birine katkıda bulunur.",
+      "Sonuçlarınızı ve ana boyutunuz için önerilen sonraki adımları gözden geçirin.",
+      "Periyodik olarak tekrar yapın ve işlerin iyileşip iyileşmediğini görmek için geçmişinizi kontrol edin."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP Becerisi. DDT Düzenleme",
@@ -1414,7 +1449,14 @@
         "placeholder": "örn. Terapistim, en iyi arkadaşım Sarah..."
       }
     },
-    "toastSavedTitle": "Plan kaydedildi"
+    "toastSavedTitle": "Plan kaydedildi",
+    "howToSummary": "Riskleriniz bir gerilemeye dönüşmeden önce belirleyin ve ihtiyacınız olduğu an için bir plan hazır tutun.",
+    "howToSteps": [
+      "Tetikleyicilerinizi ve erken uyarı işaretlerinizi dürüstçe listeleyin, küçük olanları bile.",
+      "Sadece teoride değil, o anda gerçekten kullanabileceğiniz baş etme stratejileri yazın.",
+      "İletişime geçebileceğiniz insanları ekleyin ve işler kötüleşmeden bunu yapmaya söz verin.",
+      "Bu planı terapistinizle düzenli olarak gözden geçirin ve kendiniz hakkında daha fazla öğrendikçe güncelleyin."
+    ]
   },
   "needFinder": {
     "showMe": "Bana göster",

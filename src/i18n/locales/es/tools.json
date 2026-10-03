@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Hábito agregado",
     "habitRemoved": "Hábito eliminado",
-    "toastSaveFailedTitle": "No se pudo guardar ese cambio"
+    "toastSaveFailedTitle": "No se pudo guardar ese cambio",
+    "howToSummary": "Registra pequeños hábitos diarios y observa cómo tu constancia se construye a lo largo de la semana — la cuadrícula hace visible tu racha para que sea más fácil continuar.",
+    "howToSteps": [
+      "Añade un hábito que quieras construir — mantenlo pequeño y específico.",
+      "Toca la casilla de hoy cada vez que lo hagas.",
+      "Mira la semana completa para ver tu patrón, no solo hoy.",
+      "Elimina un hábito en cualquier momento si ya no se ajusta a lo que necesitas."
+    ]
   },
   "microTaskGoals": {
     "title": "Metas de Microtareas",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "p. ej., mejorar la rutina de sueño",
     "taskPlaceholder": "Agrega una microtarea...",
     "emptyState": "Crea tu primera meta para comenzar",
-    "goalCompleted": "🎉 ¡Meta completada!"
+    "goalCompleted": "🎉 ¡Meta completada!",
+    "howToSummary": "Divide una meta más grande en tareas pequeñas que realmente puedas marcar — el impulso viene de terminar cosas pequeñas, no del tamaño de la meta.",
+    "howToSteps": [
+      "Nombra una meta en la que estés trabajando.",
+      "Divídela en algunas tareas pequeñas y concretas — lo suficientemente pequeñas para terminarlas en una sesión.",
+      "Marca las tareas al completarlas y observa cómo se llena la barra de progreso.",
+      "Añade más tareas a medida que la meta evoluciona; está bien ajustar sobre la marcha."
+    ]
   },
   "exposureLadder": {
     "title": "Escalera de Exposición",
@@ -501,7 +515,14 @@
     "breakTime": "Tiempo de Descanso",
     "distractions": "Distractions",
     "toastSavedTitle": "Bloque de enfoque guardado",
-    "toastSaveFailedTitle": "No se pudo guardar"
+    "toastSaveFailedTitle": "No se pudo guardar",
+    "howToSummary": "Elige una tarea y un bloque de tiempo, luego protege ese tiempo. Las distracciones se registran en lugar de atenderse, para que no te saquen del estado de concentración.",
+    "howToSteps": [
+      "Nombra la única tarea en la que te enfocarás y elige una duración.",
+      "Inicia el bloque y trabaja solo en esa tarea.",
+      "Cuando algo te distraiga, regístralo en el capturador en lugar de detenerte a atenderlo.",
+      "Al final, califica tu concentración y anota lo que lograste."
+    ]
   },
   "ruminationTimer": {
     "title": "Temporizador de Rumiación",
@@ -810,7 +831,14 @@
         "subtitle": "Lugares a los que puedes ir para sentirte más seguro",
         "placeholder": "p. ej., la biblioteca, la casa de un amigo..."
       }
-    }
+    },
+    "howToSummary": "Construye tu plan de seguridad ahora, mientras estás en calma, para que esté listo justo cuando más lo necesites.",
+    "howToSteps": [
+      "Completa tus señales de advertencia y estrategias de afrontamiento con honestidad — este plan es solo para ti.",
+      "Añade personas y lugares que te ayuden a sentirte distraído o conectado a tierra.",
+      "Enumera contactos de apoyo y profesionales para tener los números ya en un solo lugar.",
+      "Guárdalo y vuelve a actualizarlo cuando tu situación cambie."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Traductor del Crítico Interno",
@@ -1103,7 +1131,14 @@
         "Considera hablar con un profesional de salud mental",
         "Esto es una señal para hacer cambios importantes. no sigas empujando solo/a"
       ]
-    }
+    },
+    "howToSummary": "Esta evaluación mide el agotamiento en tres dimensiones para que puedas ver qué lo está causando realmente, no solo que te sientes agotado.",
+    "howToSteps": [
+      "Responde con honestidad según cómo te has sentido recientemente, no cómo crees que deberías sentirte.",
+      "Completa las nueve preguntas — cada una alimenta una de las tres dimensiones de abajo.",
+      "Revisa tus resultados y los próximos pasos recomendados para tu dimensión principal.",
+      "Retómalo periódicamente y revisa tu historial para ver si las cosas están mejorando."
+    ]
   },
   "tippSkillTool": {
     "title": "Habilidad TIPP. Regulación TDC",
@@ -1414,7 +1449,14 @@
         "subtitle": "Personas que pueden ayudar cuando las cosas se ponen difíciles",
         "placeholder": "ej., Mi terapeuta, mi mejor amiga Sara..."
       }
-    }
+    },
+    "howToSummary": "Identifica tus riesgos antes de que se conviertan en un retroceso, y ten un plan listo para el momento en que lo necesites.",
+    "howToSteps": [
+      "Enumera tus desencadenantes y señales de alerta temprana con honestidad, incluso las pequeñas.",
+      "Escribe estrategias de afrontamiento que realmente puedas usar en el momento, no solo en teoría.",
+      "Añade personas a las que puedas contactar, y comprométete a hacerlo antes de que las cosas empeoren.",
+      "Revisa este plan regularmente con tu terapeuta y actualízalo a medida que aprendes más sobre ti mismo."
+    ]
   },
   "needFinder": {
     "showMe": "Muéstrame",

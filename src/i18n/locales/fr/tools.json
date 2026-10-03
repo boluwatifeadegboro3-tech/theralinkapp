@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Habitude ajoutée",
     "habitRemoved": "Habitude supprimée",
-    "toastSaveFailedTitle": "Impossible d'enregistrer ce changement"
+    "toastSaveFailedTitle": "Impossible d'enregistrer ce changement",
+    "howToSummary": "Suivez de petites habitudes quotidiennes et observez votre régularité se construire au fil de la semaine — la grille rend votre série visible, ce qui facilite la continuité.",
+    "howToSteps": [
+      "Ajoutez une habitude que vous voulez construire — gardez-la petite et précise.",
+      "Cochez la case du jour chaque fois que vous la faites.",
+      "Regardez la semaine entière pour voir votre schéma, pas seulement aujourd'hui.",
+      "Retirez une habitude à tout moment si elle ne correspond plus à vos besoins."
+    ]
   },
   "microTaskGoals": {
     "title": "Objectifs en micro-tâches",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "ex. : Améliorer ma routine de sommeil",
     "taskPlaceholder": "Ajoute une micro-tâche...",
     "emptyState": "Crée ton premier objectif pour commencer",
-    "goalCompleted": "🎉 Objectif atteint !"
+    "goalCompleted": "🎉 Objectif atteint !",
+    "howToSummary": "Divisez un objectif plus grand en petites tâches que vous pouvez réellement cocher — l'élan vient de l'achèvement de petites choses, pas de la taille de l'objectif.",
+    "howToSteps": [
+      "Nommez un objectif vers lequel vous travaillez.",
+      "Divisez-le en quelques petites tâches concrètes — suffisamment petites pour être terminées en une session.",
+      "Cochez les tâches au fur et à mesure et regardez la barre de progression se remplir.",
+      "Ajoutez d'autres tâches à mesure que l'objectif évolue ; il est normal d'ajuster en cours de route."
+    ]
   },
   "exposureLadder": {
     "title": "Échelle d'exposition",
@@ -501,7 +515,14 @@
     "breakTime": "Temps de pause",
     "distractions": "Distractions",
     "toastSavedTitle": "Bloc de concentration enregistré",
-    "toastSaveFailedTitle": "Impossible d'enregistrer"
+    "toastSaveFailedTitle": "Impossible d'enregistrer",
+    "howToSummary": "Choisissez une tâche et un bloc de temps, puis protégez ce temps. Les distractions sont enregistrées plutôt que suivies, pour qu'elles ne vous sortent pas du flux.",
+    "howToSteps": [
+      "Nommez l'unique tâche sur laquelle vous vous concentrerez et choisissez une durée.",
+      "Démarrez le bloc et travaillez uniquement sur cette tâche.",
+      "Quand quelque chose vous distrait, enregistrez-le dans l'attrapeur au lieu de vous arrêter pour y faire face.",
+      "À la fin, évaluez votre concentration et notez ce que vous avez accompli."
+    ]
   },
   "ruminationTimer": {
     "title": "Minuteur de ruminations",
@@ -810,7 +831,14 @@
         "subtitle": "Endroits où tu peux aller pour te sentir plus en sécurité",
         "placeholder": "ex. : la bibliothèque, chez un ami..."
       }
-    }
+    },
+    "howToSummary": "Construisez votre plan de sécurité maintenant, pendant que vous êtes calme, pour qu'il soit prêt exactement quand vous en aurez le plus besoin.",
+    "howToSteps": [
+      "Remplissez vos signaux d'alerte et stratégies d'adaptation honnêtement — ce plan est juste pour vous.",
+      "Ajoutez des personnes et des lieux qui vous aident à vous sentir distrait ou ancré.",
+      "Listez les contacts de soutien et les professionnels pour avoir les numéros déjà au même endroit.",
+      "Sauvegardez-le et revenez le mettre à jour chaque fois que votre situation change."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Traducteur de critique intérieure",
@@ -1103,7 +1131,14 @@
         "Envisagez de parler à un professionnel de la santé mentale",
         "C'est un signal pour faire des changements significatifs, ne persévérez pas seul"
       ]
-    }
+    },
+    "howToSummary": "Cette évaluation mesure l'épuisement professionnel sur trois dimensions afin que vous puissiez voir ce qui le cause réellement, pas seulement que vous vous sentez épuisé.",
+    "howToSteps": [
+      "Répondez honnêtement selon ce que vous avez ressenti récemment, pas selon ce que vous pensez devoir ressentir.",
+      "Parcourez les neuf questions — chacune alimente une des trois dimensions ci-dessous.",
+      "Examinez vos résultats et les prochaines étapes recommandées pour votre dimension principale.",
+      "Reprenez-le périodiquement et consultez votre historique pour voir si les choses s'améliorent."
+    ]
   },
   "tippSkillTool": {
     "title": "Compétence TIPP. Régulation TCD",
@@ -1414,7 +1449,14 @@
         "subtitle": "Des personnes qui peuvent aider quand les choses se compliquent",
         "placeholder": "ex. Mon thérapeute, ma meilleure amie Sarah..."
       }
-    }
+    },
+    "howToSummary": "Identifiez vos risques avant qu'ils ne deviennent une rechute, et ayez un plan prêt pour le moment où vous en aurez besoin.",
+    "howToSteps": [
+      "Listez vos déclencheurs et signes d'alerte précoce honnêtement, même les petits.",
+      "Écrivez des stratégies d'adaptation que vous pouvez réellement utiliser sur le moment, pas seulement en théorie.",
+      "Ajoutez des personnes que vous pouvez contacter, et engagez-vous à le faire avant que les choses ne s'aggravent.",
+      "Révisez ce plan régulièrement avec votre thérapeute et mettez-le à jour à mesure que vous en apprenez plus sur vous-même."
+    ]
   },
   "needFinder": {
     "showMe": "Montrez-moi",

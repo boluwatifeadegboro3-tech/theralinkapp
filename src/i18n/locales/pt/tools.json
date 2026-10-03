@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Hábito adicionado",
     "habitRemoved": "Hábito removido",
-    "toastSaveFailedTitle": "Não foi possível salvar essa alteração"
+    "toastSaveFailedTitle": "Não foi possível salvar essa alteração",
+    "howToSummary": "Acompanhe pequenos hábitos diários e veja sua consistência se construir ao longo da semana — a grade torna sua sequência visível, facilitando continuar.",
+    "howToSteps": [
+      "Adicione um hábito que você quer construir — mantenha-o pequeno e específico.",
+      "Toque na caixa de hoje cada vez que você o faz.",
+      "Olhe para a semana completa para ver seu padrão, não apenas hoje.",
+      "Remova um hábito a qualquer momento se ele não se encaixar mais no que você precisa."
+    ]
   },
   "microTaskGoals": {
     "title": "Metas de Microtarefas",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "ex.: Melhorar a rotina de sono",
     "taskPlaceholder": "Adicionar uma microtarefa...",
     "emptyState": "Crie sua primeira meta para começar",
-    "goalCompleted": "🎉 Meta concluída!"
+    "goalCompleted": "🎉 Meta concluída!",
+    "howToSummary": "Divida uma meta maior em pequenas tarefas que você pode realmente marcar — o impulso vem de terminar coisas pequenas, não do tamanho da meta.",
+    "howToSteps": [
+      "Nomeie uma meta na qual você está trabalhando.",
+      "Divida-a em algumas tarefas pequenas e concretas — pequenas o suficiente para terminar em uma sessão.",
+      "Marque as tarefas conforme as completa e veja a barra de progresso se enchendo.",
+      "Adicione mais tarefas conforme a meta evolui; está tudo bem ajustar ao longo do caminho."
+    ]
   },
   "exposureLadder": {
     "title": "Escada de Exposição",
@@ -501,7 +515,14 @@
     "breakTime": "Tempo de Pausa",
     "distractions": "Distractions",
     "toastSavedTitle": "Bloco de foco salvo",
-    "toastSaveFailedTitle": "Não foi possível salvar"
+    "toastSaveFailedTitle": "Não foi possível salvar",
+    "howToSummary": "Escolha uma tarefa e um bloco de tempo, depois proteja esse tempo. Distrações são registradas em vez de atendidas, para que não te tirem do fluxo.",
+    "howToSteps": [
+      "Nomeie a única tarefa em que você vai focar e escolha uma duração.",
+      "Inicie o bloco e trabalhe apenas nessa tarefa.",
+      "Quando algo te distrair, registre no capturador em vez de parar para lidar com isso.",
+      "No final, avalie seu foco e anote o que você conseguiu fazer."
+    ]
   },
   "ruminationTimer": {
     "title": "Temporizador de Ruminação",
@@ -810,7 +831,14 @@
         "subtitle": "Lugares onde você pode ir para se sentir mais seguro",
         "placeholder": "ex.: a biblioteca, a casa de um amigo..."
       }
-    }
+    },
+    "howToSummary": "Construa seu plano de segurança agora, enquanto está calmo, para que esteja pronto exatamente quando você mais precisar.",
+    "howToSteps": [
+      "Preencha seus sinais de alerta e estratégias de enfrentamento com honestidade — este plano é só para você.",
+      "Adicione pessoas e lugares que ajudam você a se sentir distraído ou centrado.",
+      "Liste contatos de apoio e profissionais para que os números já estejam em um só lugar.",
+      "Salve-o, e volte para atualizá-lo sempre que sua situação mudar."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Tradutor do Crítico Interno",
@@ -1103,7 +1131,14 @@
         "Considere conversar com um profissional de saúde mental",
         "Este é um sinal para fazer mudanças significativas. não tente superar isso sozinho(a)"
       ]
-    }
+    },
+    "howToSummary": "Esta avaliação mede o esgotamento em três dimensões para que você veja o que realmente está causando isso, não apenas que você se sente esgotado.",
+    "howToSteps": [
+      "Responda com honestidade com base em como você tem se sentido recentemente, não como você acha que deveria se sentir.",
+      "Percorra as nove perguntas — cada uma alimenta uma das três dimensões abaixo.",
+      "Revise seus resultados e os próximos passos recomendados para sua dimensão principal.",
+      "Refaça periodicamente e confira seu histórico para ver se as coisas estão melhorando."
+    ]
   },
   "tippSkillTool": {
     "title": "Habilidade TIPP. Regulação DBT",
@@ -1414,7 +1449,14 @@
         "subtitle": "Pessoas que podem ajudar quando as coisas ficam difíceis",
         "placeholder": "ex.: Meu terapeuta, minha melhor amiga Sarah..."
       }
-    }
+    },
+    "howToSummary": "Identifique seus riscos antes que se transformem em uma recaída, e tenha um plano pronto para o momento em que precisar dele.",
+    "howToSteps": [
+      "Liste seus gatilhos e sinais de alerta precoces com honestidade, até os pequenos.",
+      "Escreva estratégias de enfrentamento que você realmente pode usar no momento, não apenas na teoria.",
+      "Adicione pessoas que você pode contatar, e comprometa-se a fazê-lo antes que as coisas piorem.",
+      "Revise este plano regularmente com seu terapeuta e atualize-o conforme aprende mais sobre si mesmo."
+    ]
   },
   "needFinder": {
     "showMe": "Me mostre",
