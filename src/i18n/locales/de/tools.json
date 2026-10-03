@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Gewohnheit hinzugefügt",
     "habitRemoved": "Gewohnheit entfernt",
-    "toastSaveFailedTitle": "Diese Änderung konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Diese Änderung konnte nicht gespeichert werden",
+    "howToSummary": "Verfolge kleine tägliche Gewohnheiten und beobachte, wie sich deine Beständigkeit über die Woche aufbaut — das Raster macht deine Serie sichtbar, damit es leichter fällt, weiterzumachen.",
+    "howToSteps": [
+      "Füge eine Gewohnheit hinzu, die du aufbauen möchtest — halte sie klein und konkret.",
+      "Tippe jedes Mal auf das heutige Kästchen, wenn du sie tust.",
+      "Schau auf die ganze Woche zurück, um dein Muster zu sehen, nicht nur heute.",
+      "Entferne eine Gewohnheit jederzeit, wenn sie nicht mehr zu deinem Bedarf passt."
+    ]
   },
   "microTaskGoals": {
     "title": "Mikroziele",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "z. B. Schlafroutine verbessern",
     "taskPlaceholder": "Eine Mikroaufgabe hinzufügen...",
     "emptyState": "Erstelle dein erstes Ziel, um loszulegen",
-    "goalCompleted": "🎉 Ziel erreicht!"
+    "goalCompleted": "🎉 Ziel erreicht!",
+    "howToSummary": "Teile ein größeres Ziel in kleine Aufgaben auf, die du tatsächlich abhaken kannst — Schwung entsteht durch das Abschließen kleiner Dinge, nicht durch die Größe des Ziels.",
+    "howToSteps": [
+      "Benenne ein Ziel, auf das du hinarbeitest.",
+      "Teile es in ein paar kleine, konkrete Aufgaben auf — klein genug, um sie in einer Sitzung zu erledigen.",
+      "Hake Aufgaben ab, sobald du sie erledigt hast, und beobachte, wie sich der Fortschrittsbalken füllt.",
+      "Füge weitere Aufgaben hinzu, wenn sich das Ziel entwickelt; es ist in Ordnung, unterwegs anzupassen."
+    ]
   },
   "exposureLadder": {
     "title": "Expositionsleiter",
@@ -348,6 +362,13 @@
     "leastScary": "Am wenigsten beängstigend",
     "mostScary": "Am meisten beängstigend",
     "howToUse": "So funktioniert's:",
+    "howToSummary": "Baue deine Angst-Hierarchie vom leichtesten zum schwersten auf und arbeite dich dann hoch.",
+    "howToSteps": [
+      "Füge Situationen hinzu, die Angst auslösen, bewertet von 1-10.",
+      "Beginne mit den Items mit der niedrigsten Intensität zu üben.",
+      "Erfasse jeden Versuch, ob erfolgreich oder nicht.",
+      "Steige die Leiter hoch, während du Selbstvertrauen aufbaust."
+    ],
     "added": "Zu deiner Leiter hinzugefügt",
     "greatProgress": "Toller Fortschritt! 🎉",
     "everyAttempt": "Jeder Versuch stärkt deine Kraft",
@@ -371,7 +392,15 @@
     "newChallenge": "Neue Hinterfragung",
     "saveComplete": "Speichern & abschließen",
     "howItWorks": "So funktioniert's",
-    "toastSaveFailedTitle": "Speichern fehlgeschlagen"
+    "toastSaveFailedTitle": "Speichern fehlgeschlagen",
+    "howToSummary": "Wenn ein ängstlicher Gedanke überwältigend wirkt, führt dich dieses Tool dabei, ihn objektiv zu untersuchen – Beweise dafür und dagegen zu finden – um eine ausgewogenere Sichtweise zu entwickeln.",
+    "howToSteps": [
+      "Schreibe die Situation und den automatischen Gedanken genau so auf, wie er dir kam.",
+      "Benenne die Emotion und wie intensiv sie war.",
+      "Liste Beweise auf, die den Gedanken stützen, dann Beweise dagegen.",
+      "Schreibe eine ausgewogenere, realistischere Version des Gedankens.",
+      "Bewerte, wie intensiv das Gefühl jetzt ist, nachdem du es hinterfragt hast."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Sorgenzeit-Planer",
@@ -404,7 +433,14 @@
     },
     "revisitAt": "Erneut ansehen: {{date}}",
     "notUntil": "Erst {{date}} — du kannst es aber auch früher bearbeiten, wenn du möchtest.",
-    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden",
+    "howToSummary": "Statt eine Sorge wegzudrängen oder darin festzustecken, parke sie für eine bestimmte Zeit. Das erlaubt deinem Geist, jetzt aufzuhören, weil er weiß, dass du später zurückkommst.",
+    "howToSteps": [
+      "Schreibe die Sorge auf und wähle, wann du sie wieder aufgreifen möchtest.",
+      "Lass sie los, bis diese Zeit kommt — du hast sie bereits eingeplant.",
+      "Wenn die Zeit kommt, öffne sie und entscheide, was zu tun ist, wenn überhaupt.",
+      "Markiere sie als bearbeitet, sobald du sie durchdacht hast."
+    ]
   },
   "energyAudit": {
     "title": "Energie-Check",
@@ -417,7 +453,14 @@
     "savedDesc": "Beobachte deine Muster über die Zeit.",
     "cognitiveLoad": "Kognitive Belastung",
     "decisions": "Getroffene Entscheidungen",
-    "toastSaveFailedTitle": "Dein Audit konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Dein Audit konnte nicht gespeichert werden",
+    "howToSummary": "Ein schneller Weg zu sehen, was dir heute Energie entzieht und was sie dir zurückgibt.",
+    "howToSteps": [
+      "Liste auf, was dir gerade Energie entzieht, ob groß oder klein.",
+      "Liste auf, was dir Energie zurückgibt oder gibt.",
+      "Speichere die heutige Auswertung, um deine Energiebilanz zu sehen.",
+      "Komm täglich zurück, um Muster zu erkennen, was dir Energie entzieht oder hilft."
+    ]
   },
   "behavioralActivation": {
     "title": "Verhaltensaktivierungs-Protokoll",
@@ -457,7 +500,14 @@
     "howDidItGo": "Wie ist es gelaufen?",
     "pleasureHint": "Wie angenehm war es?",
     "masteryHint": "Wie erfolgreich fühlst du dich?",
-    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden",
+    "howToSummary": "Verhaltensaktivierung bekämpft gedrückte Stimmung, indem sie Aktivitäten plant, die Freude oder ein Erfolgserlebnis bringen — noch bevor du dich motiviert fühlst.",
+    "howToSteps": [
+      "Wähle eine Aktivität aus den Schnellauswahlen oder füge eine eigene hinzu — auch Kleines zählt.",
+      "Mach die Aktivität auch ohne Motivation — Handeln kommt meist vor der Motivation, nicht danach.",
+      "Bewerte danach, wie viel Freude und Erfolg sie dir gebracht hat — das schafft echte Beweise dafür, was hilft.",
+      "Schau in deine erledigte Liste, wenn dir die Ideen fehlen."
+    ]
   },
   "focusBlock": {
     "title": "Fokusblock-Planer",
@@ -472,7 +522,14 @@
     "breakTime": "Pausenzeit",
     "distractions": "Distractions",
     "toastSavedTitle": "Fokusblock gespeichert",
-    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden",
+    "howToSummary": "Wähle eine Aufgabe und einen Zeitblock, und schütze diese Zeit dann. Ablenkungen werden protokolliert statt befolgt, damit sie dich nicht aus dem Flow reißen.",
+    "howToSteps": [
+      "Benenne die eine Aufgabe, auf die du dich konzentrieren wirst, und wähle eine Dauer.",
+      "Starte den Block und arbeite nur an dieser Aufgabe.",
+      "Wenn dich etwas ablenkt, protokolliere es im Fänger, statt aufzuhören, um dich damit zu befassen.",
+      "Am Ende bewerte deinen Fokus und notiere, was du geschafft hast."
+    ]
   },
   "ruminationTimer": {
     "title": "Grübel-Timer",
@@ -484,7 +541,14 @@
     "sessionSaved": "Sitzung gespeichert!",
     "sessionSavedDesc": "Du entwickelst gesündere Denkmuster.",
     "insightPlaceholder": "Hattest du neue Erkenntnisse? Ist diese Sorge handlungsrelevant?",
-    "thoughtPlaceholder": "Schreib auf, was dich beschäftigt..."
+    "thoughtPlaceholder": "Schreib auf, was dich beschäftigt...",
+    "howToSummary": "Erlaube dir, eine Sorge zu durchdenken — aber nur für eine festgelegte Zeit. Das begrenzt das Grübeln, statt es deinen ganzen Tag übernehmen zu lassen.",
+    "howToSteps": [
+      "Benenne den konkreten Gedanken oder die Sorge, auf die du dich konzentrieren willst.",
+      "Starte den Timer und denke die Sorge vollständig durch — ohne zu bewerten oder zu lösen, nur denken.",
+      "Wenn die Zeit abgelaufen ist, höre auf und halte eine Erkenntnis fest, bevor du weitermachst.",
+      "Kommt die Sorge später zurück, erinnere dich, dass du ihr schon ihre Zeit gegeben hast."
+    ]
   },
   "worryTree": {
     "title": "Sorgenbaum",
@@ -534,7 +598,14 @@
         "label": "Sorgenzeit einplanen",
         "description": "Lege eine bestimmte Zeit fest, um diese Sorge erneut zu betrachten"
       }
-    }
+    },
+    "howToSummary": "Sortiere eine Sorge in etwas, auf das du reagieren kannst, oder etwas, das du loslassen musst, mit der klassischen Sorgenbaum-Methode.",
+    "howToSteps": [
+      "Benenne die Sorge, bei der du feststeckst.",
+      "Frag dich: Kann ich hier wirklich etwas tun?",
+      "Wenn ja, erstelle einen kleinen Aktionsplan. Wenn nein, übe, sie loszulassen.",
+      "Beachte, wie es sich anfühlt, sie auf die eine oder andere Weise eingeordnet zu haben."
+    ]
   },
   "anxietyCycle": {
     "title": "Der Angstkreislauf",
@@ -566,7 +637,13 @@
     "cycleRepeatsNote": "↻ Der Kreislauf wiederholt sich und verstärkt sich mit der Zeit",
     "keyTakeawayLabel": "Wichtige Erkenntnis",
     "keyTakeawayText": "Vermeidung bringt kurzfristige Erleichterung, aber langfristigen Schaden. Den Kreislauf zu durchbrechen bedeutet, sich seinen Ängsten schrittweise zu stellen, statt sie zu vermeiden. das ist die Grundlage der Expositionstherapie.",
-    "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →"
+    "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →",
+    "howToSummary": "Angst nährt sich selbst durch einen Kreislauf. Tippe auf jede Stufe, um zu sehen, was passiert und warum es weitergeht.",
+    "howToSteps": [
+      "Tippe auf jede Stufe des Kreislaufs, um zu lesen, was an diesem Punkt passiert.",
+      "Beachte, wo in dem Kreislauf du normalerweise hängen bleibst.",
+      "Nutze das verlinkte Tool unten, um das Durchbrechen des Kreislaufs an dieser Stelle zu üben."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Leitfaden zu kognitiven Verzerrungen",
@@ -617,6 +694,12 @@
         "example": "„Meine Freundin hat abgesagt. es muss an mir liegen.“",
         "fix": "Ziehe alle möglichen Erklärungen in Betracht, nicht nur Selbstvorwürfe."
       }
+    ],
+    "howToSummary": "Denkfallen lassen Situationen schlimmer erscheinen, als sie sind. Tippe auf jede, um ein Beispiel und eine Gegenstrategie zu sehen.",
+    "howToSteps": [
+      "Tippe auf eine Denkverzerrung, um ein reales Beispiel zu sehen, wie sie sich in deinem Kopf anhört.",
+      "Lies die vorgeschlagene Umdeutung daneben.",
+      "Beachte, welche bei dir am häufigsten vorkommen — dort solltest du zuerst ansetzen."
     ]
   },
   "boundaryBuilder": {
@@ -669,7 +752,14 @@
       "emotional": "Emotional",
       "physical": "Körperlich",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "Eine Grenze funktioniert nur, wenn du die Worte schon bereit hast, bevor du sie brauchst. Schreibe die Grenze und ein Antwortskript jetzt, während du ruhig bist.",
+    "howToSteps": [
+      "Wähle den Lebensbereich, in dem du eine Grenze brauchst.",
+      "Formuliere die Grenze selbst in klaren, einfachen Worten.",
+      "Entwerfe ein kurzes Antwortskript, das du im Moment laut sagen kannst.",
+      "Markiere es als \"verwendet\", jedes Mal wenn du es sagst — das baut Vertrauen auf, dass es leichter wird."
+    ]
   },
   "communicationTemplates": {
     "title": "Kommunikations-Skripte",
@@ -700,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Kopiert!",
-    "toastCopiedDescription": "Skript in die Zwischenablage kopiert."
+    "toastCopiedDescription": "Skript in die Zwischenablage kopiert.",
+    "howToSummary": "Vorformulierte Texte für schwierige Gespräche — wähle einen aus, fülle die Lücken für deine Situation und verwende ihn wörtlich oder als Ausgangspunkt.",
+    "howToSteps": [
+      "Durchsuche nach Kategorie oder schaue dir alle Vorlagen für das Gespräch an, das du brauchst.",
+      "Tippe auf eine Vorlage, um sie zu öffnen, und fülle die Klammerteile mit deinen eigenen Details.",
+      "Bearbeite den Wortlaut frei, bis er sich anhört, wie du es tatsächlich sagen würdest.",
+      "Kopiere ihn, um ihn sofort zu verwenden, oder speichere ihn als Favorit für später."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Krisen-Bewältigungsplan",
@@ -748,7 +845,14 @@
         "subtitle": "Orte, an die du gehen kannst, um dich sicherer zu fühlen",
         "placeholder": "z. B. die Bibliothek, das Haus eines Freundes..."
       }
-    }
+    },
+    "howToSummary": "Erstelle deinen Sicherheitsplan jetzt, während du ruhig bist, damit er genau dann bereit ist, wenn du ihn am meisten brauchst.",
+    "howToSteps": [
+      "Trage deine Warnzeichen und Bewältigungsstrategien ehrlich ein — dieser Plan ist nur für dich.",
+      "Füge Menschen und Orte hinzu, die dir helfen, dich abgelenkt oder geerdet zu fühlen.",
+      "Liste Unterstützungskontakte und Fachleute auf, damit die Nummern schon an einem Ort sind.",
+      "Speichere ihn und komm jederzeit zurück, um ihn zu aktualisieren, wenn sich deine Situation ändert."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Übersetzer für den inneren Kritiker",
@@ -788,7 +892,14 @@
     "toastSavedTitle": "Übersetzung gespeichert",
     "toastSavedDescription": "Zu deiner Bibliothek freundlicher Worte hinzugefügt.",
     "toastDeletedTitle": "Gelöscht",
-    "toastDeletedDescription": "Übersetzung entfernt."
+    "toastDeletedDescription": "Übersetzung entfernt.",
+    "howToSummary": "Wenn dein innerer Kritiker laut wird, hilft dir dieses Tool, den harten Gedanken zu erkennen und ihn in einer freundlicheren, ehrlicheren Stimme neu zu formulieren.",
+    "howToSteps": [
+      "Schreibe genau auf, was dein innerer Kritiker sagt.",
+      "Nutze einen Leitimpuls, wenn du nicht weiterweißt, wie du antworten sollst.",
+      "Schreibe eine mitfühlendere, ausgewogenere Übersetzung dieses Gedankens.",
+      "Speichere sie in deiner Bibliothek, damit du später darauf zurückkommen kannst."
+    ]
   },
   "sessionPrep": {
     "title": "Sitzungsvorbereitung",
@@ -818,7 +929,14 @@
     "fillInPrompt": "Schreibe auf, was dich vor deiner nächsten Sitzung beschäftigt.",
     "toastSavedTitle": "Sitzungsvorbereitung gespeichert",
     "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung.",
-    "toastSaveFailedTitle": "Deine Notizen konnten nicht gespeichert werden"
+    "toastSaveFailedTitle": "Deine Notizen konnten nicht gespeichert werden",
+    "howToSummary": "Halte fest, was diese Woche passiert ist und was du ansprechen möchtest, damit du gut vorbereitet in deine nächste Sitzung gehst, statt alles spontan zusammenzusuchen.",
+    "howToSteps": [
+      "Notiere die Ereignisse der Woche und wie sie sich angefühlt haben, solange sie noch frisch sind.",
+      "Schreibe das eine Thema auf, das du am meisten ansprechen möchtest.",
+      "Füge Fragen hinzu, die du deinem Therapeuten stellen möchtest.",
+      "Speichere es und rufe es direkt vor deiner Sitzung auf."
+    ]
   },
   "triggerTracker": {
     "title": "Auslöser-Tracker",
@@ -857,7 +975,14 @@
     "recentTriggersHeading": "Kürzliche Auslöser",
     "entryIntensity": "{{emotion}} · Intensität {{intensity}}/10",
     "emptyTitle": "Noch keine Auslöser erfasst.",
-    "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten."
+    "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten.",
+    "howToSummary": "Verfolge, was starke Gefühle auslöst, wie intensiv sie waren und wie du reagiert hast — Muster werden sichtbar, sobald du mehrere Einträge vergleichst.",
+    "howToSteps": [
+      "Notiere die Situation so schnell wie möglich danach, solange die Details noch frisch sind.",
+      "Wähle das Gefühl aus, das sie ausgelöst hat, und bewerte, wie stark es war.",
+      "Halte fest, wie du tatsächlich reagiert hast — nicht, wie du es dir gewünscht hättest.",
+      "Schau dir frühere Einträge gelegentlich an, um wiederkehrende Auslöser oder hilfreiche Reaktionen zu entdecken."
+    ]
   },
   "weeklyReflection": {
     "title": "Wochenreflexion",
@@ -880,7 +1005,14 @@
     "noReflectionsYet": "Noch keine Reflexionen.",
     "habitHint": "Eine 5-minütige wöchentliche Gewohnheit, die sich schnell auszahlt.",
     "toastSavedTitle": "Reflexion gespeichert",
-    "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche."
+    "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche.",
+    "howToSummary": "Ein kurzer wöchentlicher Check-in mit dir selbst — was gut lief, was schwer war, was du anders machen würdest — baut mit der Zeit Selbstbewusstsein auf.",
+    "howToSteps": [
+      "Schreibe ein oder zwei Dinge auf, die diese Woche gut liefen.",
+      "Notiere, was herausfordernd oder schwierig war.",
+      "Denke an eine Sache, die du nächstes Mal anders machen würdest.",
+      "Speichere es und komm nächste Woche zurück, um die Gewohnheit aufzubauen."
+    ]
   },
   "socialConfidence": {
     "title": "Tracker für soziales Selbstvertrauen",
@@ -894,7 +1026,14 @@
     "emptyState": "Noch keine Herausforderungen erfasst",
     "toastAddedTitle": "Herausforderung hinzugefügt",
     "toastAddFailedTitle": "Herausforderung konnte nicht gespeichert werden",
-    "toastRemovedTitle": "Herausforderung entfernt"
+    "toastRemovedTitle": "Herausforderung entfernt",
+    "howToSummary": "Setze kleine soziale Herausforderungen, verfolge deine Versuche und baue Schritt für Schritt Selbstvertrauen auf — das Ziel ist Übung, nicht Perfektion.",
+    "howToSteps": [
+      "Füge eine kleine soziale Herausforderung hinzu — wähle ein Beispiel oder schreibe deine eigene.",
+      "Bewerte, wie schwierig sie sich anfühlt, bevor du sie versuchst.",
+      "Nach dem Versuch, halte fest, ob du es getan hast, teilweise getan hast oder vermieden hast, und warum.",
+      "Beginne mit leichteren Herausforderungen und arbeite dich zu schwierigeren vor, während dein Selbstvertrauen wächst."
+    ]
   },
   "changeReadiness": {
     "title": "Arbeitsblatt zur Veränderungsbereitschaft",
@@ -925,14 +1064,22 @@
     "saved": "Arbeitsblatt gespeichert!",
     "history": "History",
     "toastSavedTitle": "Arbeitsblatt gespeichert",
-    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden",
+    "howToSummary": "Basierend auf dem Stufenmodell der Veränderung hilft dir dieses Arbeitsblatt zu erkennen, wo du bei einem Übergang genau stehst, damit du den nächsten realistischen Schritt machst, statt auf einen zu weit entfernten zuzusteuern.",
+    "howToSteps": [
+      "Beschreibe die konkrete Veränderung oder den Übergang, den du durchlebst.",
+      "Wähle die Stufe, die ehrlich zu deiner jetzigen Situation passt — nicht die, in der du gerne wärst.",
+      "Beantworte die Reflexionsfragen für diese Stufe.",
+      "Speichere es und schau später nach, wie sich deine Stufe im Lauf der Zeit verändert hat."
+    ]
   },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "So funktioniert's"
   },
   "burnoutDiagnostic": {
     "title": "Burnout-Diagnostik",
@@ -1026,7 +1173,14 @@
         "Erwägen Sie ein Gespräch mit einer Fachperson für psychische Gesundheit",
         "Das ist ein Signal für größere Veränderungen. kämpfen Sie sich nicht allein durch"
       ]
-    }
+    },
+    "howToSummary": "Diese Bewertung misst Burnout anhand von drei Dimensionen, damit du siehst, was ihn tatsächlich verursacht, nicht nur, dass du dich ausgebrannt fühlst.",
+    "howToSteps": [
+      "Antworte ehrlich basierend darauf, wie du dich in letzter Zeit gefühlt hast, nicht wie du glaubst, dass du dich fühlen solltest.",
+      "Gehe alle neun Fragen durch — jede fließt in eine der drei Dimensionen unten ein.",
+      "Überprüfe deine Ergebnisse und die empfohlenen nächsten Schritte für deine Hauptdimension.",
+      "Wiederhole sie regelmäßig und sieh in deiner Historie nach, ob sich die Dinge verbessern."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP-Fertigkeit. DBT-Regulation",
@@ -1096,7 +1250,14 @@
     "savedGeneric": "Gespeichert. Regelmäßiges Üben baut die Fähigkeit zur Regulation über die Zeit auf.",
     "useAnotherTechnique": "Eine andere Technik verwenden",
     "toastSaved": "TIPP-Sitzung gespeichert",
-    "toastSaveFailed": "Konnte nicht gespeichert werden. versuchen Sie es erneut"
+    "toastSaveFailed": "Konnte nicht gespeichert werden. versuchen Sie es erneut",
+    "howToSummary": "TIPP nutzt die Physiologie deines Körpers, um überwältigende Emotionen schnell zu senken – wähle eine Technik und führe sie durch.",
+    "howToSteps": [
+      "Wähle die Technik, die zu dem passt, was dir gerade zur Verfügung steht.",
+      "Bewerte, wie intensiv das Gefühl ist, bevor du beginnst.",
+      "Folge den Schritten für diese Technik.",
+      "Bewerte die Intensität danach erneut, um zu sehen, was sich verändert hat."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Bindungsstile",
@@ -1144,7 +1305,13 @@
           "Oft mit frühen traumatischen Erfahrungen verbunden"
         ]
       }
-    }
+    },
+    "howToSummary": "Wie du früh im Leben gelernt hast, dich zu verbinden, prägt deine heutigen Beziehungsmuster. Tippe auf jeden Stil, um seine Merkmale zu sehen.",
+    "howToSteps": [
+      "Tippe auf jeden Bindungsstil, um sein Kernmuster und seine Merkmale zu lesen.",
+      "Beachte, welcher Stil (oder welche Stile) am ehesten zu dir passt — die meisten Menschen sind eine Mischung, je nach Beziehung.",
+      "Nutze dies als Ausgangspunkt für Selbstverständnis, nicht als festes Etikett."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Die Stressreaktion",
@@ -1194,7 +1361,13 @@
           "Verlust des eigenen Selbstgefühls"
         ]
       }
-    }
+    },
+    "howToSummary": "Dein Nervensystem hat vier automatische Reaktionen auf wahrgenommene Bedrohung. Tippe auf jede, um ihre Anzeichen zu sehen und zu erfahren, welche bei dir typisch ist.",
+    "howToSteps": [
+      "Tippe auf jede Reaktion, um ihre Anzeichen zu sehen.",
+      "Beachte, welche dir unter Stress am vertrautesten vorkommt.",
+      "Probiere die vorgeschlagene Regulationstechnik aus, wenn du diese Reaktion bemerkst."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Das Toleranzfenster",
@@ -1239,7 +1412,13 @@
         ],
         "regulation": "Bewegung, sensorische Stimulation, Temperaturwechsel"
       }
-    }
+    },
+    "howToSummary": "Dein Nervensystem hat eine Zone, in der du mit Stress gut zurechtkommst. Lies jede Zone, um zu erkennen, wann du sie verlassen hast und was dir hilft zurückzukehren.",
+    "howToSteps": [
+      "Lies alle drei Zonen durch, um die ganze Bandbreite zu verstehen.",
+      "Beachte, in welcher Zone du gerade bist.",
+      "Probiere die vorgeschlagene Regulationstechnik für diese Zone aus, um in dein Fenster zurückzukehren."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge-Surfing-Timer",
@@ -1275,7 +1454,12 @@
       "p3": "Beobachten Sie das Verlangen, ohne es zu bewerten. Es ist eine Information, kein Befehl.",
       "p4": "Sie sind über die Hälfte. Viele Verlangen erreichen ihren Höhepunkt zwischen 5–10 Minuten. Achten Sie darauf, ob es sich verändert.",
       "p5": "Sie sind nicht Ihr Verlangen. Es gibt Raum zwischen dem Gefühl und der Handlung. Sie sind in diesem Raum."
-    }
+    },
+    "howToSteps": [
+      "Nimm den Drang wahr, ohne ihm nachzugeben.",
+      "Beobachte, wie er wie eine Welle steigt, seinen Höhepunkt erreicht und vorbeizieht.",
+      "Bleib präsent – die meisten Drangzustände verlieren ihre Spitzenintensität innerhalb von etwa 15 Minuten."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Rückfallpräventionsplan",
@@ -1307,7 +1491,14 @@
         "subtitle": "Menschen, die helfen können, wenn es schwierig wird",
         "placeholder": "z. B. Mein Therapeut, meine beste Freundin Sarah..."
       }
-    }
+    },
+    "howToSummary": "Erkenne deine Risiken, bevor sie zu einem Rückfall werden, und halte einen Plan bereit für den Moment, in dem du ihn brauchst.",
+    "howToSteps": [
+      "Liste deine Auslöser und frühen Warnzeichen ehrlich auf, auch die kleinen.",
+      "Schreibe Bewältigungsstrategien, die du tatsächlich im Moment nutzen kannst, nicht nur theoretisch.",
+      "Füge Menschen hinzu, die du kontaktieren kannst, und verpflichte dich, es zu tun, bevor es schlimmer wird.",
+      "Überprüfe diesen Plan regelmäßig mit deinem Therapeuten und aktualisiere ihn, während du mehr über dich lernst."
+    ]
   },
   "needFinder": {
     "showMe": "Zeig es mir",

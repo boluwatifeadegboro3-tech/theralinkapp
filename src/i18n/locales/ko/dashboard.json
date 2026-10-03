@@ -318,7 +318,12 @@
       "tasteDefault3": "민트 사탕 빨기",
       "smellDefault1": "향초 켜기",
       "smellDefault2": "에센셜 오일 (라벤더)",
-      "smellDefault3": "갓 내린 커피"
+      "smellDefault3": "갓 내린 커피",
+      "howToSteps": [
+        "다섯 감각 각각을 달래줄 것들을 추가하세요.",
+        "아이디어가 떠오르지 않으면 제안된 기본값을 사용하세요.",
+        "그라운딩이 필요할 때 바로 쓸 수 있도록 키트를 저장하세요."
+      ]
     },
     "safePlace": {
       "title": "안전한 장소 시각화",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "예: 따뜻한 바람...",
       "smell": "맡기",
       "smellQ": "무슨 냄새가 나나요?",
-      "smellPlaceholder": "예: 신선한 비, 꽃..."
+      "smellPlaceholder": "예: 신선한 비, 꽃...",
+      "howToSteps": [
+        "차분하고 안전하게 느껴지는 장소를 떠올려보세요 — 실제든 상상이든요.",
+        "그곳에서 보고, 듣고, 느끼고, 냄새 맡을 것들을 떠올려보세요.",
+        "압도감을 느낄 때 언제든 돌아갈 수 있도록 저장하세요."
+      ]
     }
   },
   "moodGoal.hitTitle": "기분 목표를 달성했습니다! 🎉",
@@ -2274,11 +2284,15 @@
     "savedEntry": "이 기간 저장된 항목 {{count}}개",
     "mentionedOn": "언급된 날짜",
     "timesCount": "{{count}}회",
+    "seeMorePatterns_one": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
+    "seeMorePatterns_other": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
     "sections": {
       "changesTitle": "달라지고 있는 것",
       "changesSubtitle": "이 기간을 오직 자신의 이전 기간과만 비교합니다.",
       "patternsTitle": "패턴",
       "patternsSubtitle": "체크인할 때 계속 나타나는 것 — 힘든 날이 오기 직전에 나타나는 경향까지 포함해서요.",
+      "goingWellTitle": "잘 되고 있는 것",
+      "goingWellSubtitle": "함께 계속 나타나는, 더 차분하고 안정적인 것들이에요.",
       "helpsTitle": "도움이 되는 것",
       "helpsSubtitle": "당신 자신의 피드백이 뒷받침하는 것만 표시해요 — 일반적인 제안은 없어요."
     },
@@ -2290,6 +2304,7 @@
     "learning": {
       "changes": "기분, 수면, 스트레스, 에너지에 대한 체크인이 몇 번 더 쌓이면 변화가 여기 나타날 거예요.",
       "patterns": "같은 일이 두 번 이상 나타나면 반복되는 주제가 표시돼요.",
+      "goingWell": "같은 차분한 순간이 두 번 이상 나타나면 여기에 표시돼요.",
       "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요."
     },
     "doItNow": "지금 하기",
@@ -2697,7 +2712,9 @@
       "defaultActionLabel": "어떤 행동",
       "helpedBefore": "최근 {{total}}번 시도한 것 중 {{helpful}}번 도움이 되었어요.",
       "worthTrying": "{{label}}은(는) 적어도 한 번은 도움이 되었어요.",
-      "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
+      "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요.",
+      "momentWorthTrying": "\"{{label}}\"을(를) 다루는 것이 적어도 한 번은 도움이 되었어요.",
+      "momentNotEnoughEvidence": "\"{{label}}\"을(를) 다뤘어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
     },
     "action": {
       "markedHelpful": "도움이 됨으로 표시됨",

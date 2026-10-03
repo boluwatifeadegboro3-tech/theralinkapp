@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Kebiasaan ditambahkan",
     "habitRemoved": "Kebiasaan dihapus",
-    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan",
+    "howToSummary": "Lacak kebiasaan kecil harian dan lihat konsistensimu terbangun sepanjang minggu — grid membuat rangkaianmu terlihat sehingga lebih mudah untuk terus melanjutkannya.",
+    "howToSteps": [
+      "Tambahkan kebiasaan yang ingin kamu bangun — buat kecil dan spesifik.",
+      "Ketuk kotak hari ini setiap kali kamu melakukannya.",
+      "Lihat kembali seminggu penuh untuk melihat pola, bukan hanya hari ini.",
+      "Hapus kebiasaan kapan saja jika sudah tidak sesuai dengan kebutuhanmu."
+    ]
   },
   "microTaskGoals": {
     "title": "Tujuan Tugas Kecil",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "misalnya, Memperbaiki rutinitas tidur",
     "taskPlaceholder": "Tambahkan tugas kecil...",
     "emptyState": "Buat tujuan pertama Anda untuk memulai",
-    "goalCompleted": "🎉 Tujuan tercapai!"
+    "goalCompleted": "🎉 Tujuan tercapai!",
+    "howToSummary": "Pecah tujuan yang lebih besar menjadi tugas-tugas kecil yang bisa benar-benar kamu centang — momentum datang dari menyelesaikan hal-hal kecil, bukan dari besarnya tujuan.",
+    "howToSteps": [
+      "Beri nama tujuan yang sedang kamu kerjakan.",
+      "Pecah menjadi beberapa tugas kecil dan konkret — cukup kecil untuk diselesaikan dalam satu sesi.",
+      "Centang tugas saat kamu menyelesaikannya dan lihat bar kemajuan terisi.",
+      "Tambahkan lebih banyak tugas saat tujuan berkembang; tidak masalah untuk menyesuaikan di sepanjang jalan."
+    ]
   },
   "exposureLadder": {
     "title": "Tangga Eksposur",
@@ -348,6 +362,13 @@
     "leastScary": "Paling tidak menakutkan",
     "mostScary": "Paling menakutkan",
     "howToUse": "Cara menggunakan:",
+    "howToSummary": "Bangun hierarki ketakutan Anda dari yang paling mudah ke yang paling sulit, lalu berlatih menaikinya.",
+    "howToSteps": [
+      "Tambahkan situasi yang memicu kecemasan, dinilai 1-10.",
+      "Mulai berlatih dengan item intensitas terendah.",
+      "Catat setiap percobaan, berhasil atau tidak.",
+      "Naik tangga saat Anda membangun kepercayaan diri."
+    ],
     "added": "Ditambahkan ke tangga Anda",
     "greatProgress": "Kemajuan luar biasa! 🎉",
     "everyAttempt": "Setiap percobaan membangun kekuatan",
@@ -371,7 +392,15 @@
     "newChallenge": "Tantangan Baru",
     "saveComplete": "Simpan & Selesai",
     "howItWorks": "Cara kerjanya",
-    "toastSaveFailedTitle": "Gagal menyimpan"
+    "toastSaveFailedTitle": "Gagal menyimpan",
+    "howToSummary": "Ketika pikiran cemas terasa berat, alat ini membantu Anda memeriksanya secara objektif — mencari bukti yang mendukung dan menentang — untuk mengembangkan perspektif yang lebih seimbang.",
+    "howToSteps": [
+      "Tulis situasi dan pikiran otomatis persis seperti yang muncul.",
+      "Beri nama emosi dan seberapa intens rasanya.",
+      "Daftar bukti yang mendukung pikiran tersebut, lalu bukti yang menentangnya.",
+      "Tulis versi pikiran yang lebih seimbang dan realistis.",
+      "Nilai seberapa intens perasaan itu sekarang, setelah menantangnya."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",
@@ -404,7 +433,14 @@
     },
     "revisitAt": "Tinjau kembali {{date}}",
     "notUntil": "Belum sampai {{date}} — Anda tetap bisa memprosesnya lebih awal jika perlu.",
-    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan",
+    "howToSummary": "Daripada menyingkirkan kekhawatiran atau terjebak di dalamnya, simpan untuk waktu tertentu. Ini memberi pikiranmu izin untuk berhenti sekarang, mengetahui kamu akan kembali padanya.",
+    "howToSteps": [
+      "Tulis kekhawatiran dan pilih kapan kamu akan meninjaunya kembali.",
+      "Lepaskan sampai waktu itu tiba — kamu sudah menjadwalkannya.",
+      "Saat waktunya tiba, buka dan putuskan apa yang harus dilakukan, jika ada.",
+      "Tandai sebagai diproses setelah kamu memikirkannya dengan baik."
+    ]
   },
   "energyAudit": {
     "title": "Audit Energi",
@@ -417,7 +453,14 @@
     "savedDesc": "Periksa pola Anda dari waktu ke waktu.",
     "cognitiveLoad": "Beban Kognitif",
     "decisions": "Keputusan yang Dibuat",
-    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan"
+    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan",
+    "howToSummary": "Cara cepat untuk melihat apa yang menguras energi Anda hari ini dan apa yang mengembalikannya.",
+    "howToSteps": [
+      "Daftar apa yang menguras energi Anda saat ini, besar atau kecil.",
+      "Daftar apa yang memulihkan atau memberi Anda energi.",
+      "Simpan audit hari ini untuk melihat keseimbangan energi Anda.",
+      "Kembali setiap hari untuk melihat pola tentang apa yang menguras atau membantu Anda."
+    ]
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -457,7 +500,14 @@
     "howDidItGo": "Bagaimana hasilnya?",
     "pleasureHint": "Seberapa menyenangkan itu?",
     "masteryHint": "Seberapa berhasil Anda merasakannya?",
-    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan",
+    "howToSummary": "Aktivasi perilaku melawan mood rendah dengan menjadwalkan aktivitas yang memberi kesenangan atau rasa pencapaian — bahkan sebelum kamu merasa termotivasi untuk melakukannya.",
+    "howToSteps": [
+      "Pilih aktivitas dari pilihan cepat, atau tambahkan sendiri — hal kecil pun tetap berarti.",
+      "Lakukan aktivitas itu meski tanpa motivasi — tindakan biasanya datang sebelum motivasi, bukan sesudahnya.",
+      "Setelahnya, beri nilai seberapa besar kesenangan dan pencapaian yang didapat — ini membangun bukti nyata tentang apa yang membantu.",
+      "Lihat daftar yang sudah selesai saat kamu kehabisan ide."
+    ]
   },
   "focusBlock": {
     "title": "Penjadwal Blok Fokus",
@@ -472,7 +522,14 @@
     "breakTime": "Waktu Istirahat",
     "distractions": "Distractions",
     "toastSavedTitle": "Blok fokus disimpan",
-    "toastSaveFailedTitle": "Tidak dapat menyimpan"
+    "toastSaveFailedTitle": "Tidak dapat menyimpan",
+    "howToSummary": "Pilih satu tugas dan blok waktu, lalu lindungi waktu itu. Distraksi dicatat bukan ditindaklanjuti, agar tidak menarikmu keluar dari fokus.",
+    "howToSteps": [
+      "Sebutkan satu tugas yang akan kamu fokuskan dan pilih durasinya.",
+      "Mulai blok dan kerjakan hanya tugas itu.",
+      "Saat ada yang mengalihkan perhatianmu, catat di penangkap distraksi daripada berhenti untuk menanganinya.",
+      "Di akhir, nilai fokusmu dan catat apa yang kamu selesaikan."
+    ]
   },
   "ruminationTimer": {
     "title": "Pengatur Waktu Ruminasi",
@@ -484,7 +541,14 @@
     "sessionSaved": "Sesi disimpan!",
     "sessionSavedDesc": "Anda sedang membangun pola pikir yang lebih sehat.",
     "insightPlaceholder": "Apakah Anda mendapatkan wawasan baru? Apakah kekhawatiran ini bisa ditindaklanjuti?",
-    "thoughtPlaceholder": "Tuliskan apa yang ada di pikiran Anda..."
+    "thoughtPlaceholder": "Tuliskan apa yang ada di pikiran Anda...",
+    "howToSummary": "Beri dirimu izin untuk memikirkan kekhawatiran — tapi hanya untuk waktu yang ditentukan. Ini membatasi perenungan agar tidak menguasai seluruh harimu.",
+    "howToSteps": [
+      "Sebutkan pikiran atau kekhawatiran spesifik yang ingin kamu fokuskan.",
+      "Mulai timer dan biarkan dirimu benar-benar memikirkannya — tanpa menghakimi, tanpa menyelesaikan, hanya berpikir.",
+      "Saat waktu habis, berhenti dan catat wawasan apa pun sebelum melanjutkan.",
+      "Jika kekhawatiran itu kembali nanti, ingatkan dirimu bahwa kamu sudah memberinya waktu."
+    ]
   },
   "worryTree": {
     "title": "Pohon Kekhawatiran",
@@ -534,7 +598,14 @@
         "label": "Jadwalkan waktu khawatir",
         "description": "Tetapkan waktu tertentu untuk meninjau kembali kekhawatiran ini"
       }
-    }
+    },
+    "howToSummary": "Kelompokkan kekhawatiran menjadi sesuatu yang bisa Anda tindaklanjuti atau sesuatu yang perlu Anda lepaskan, menggunakan metode worry-tree klasik.",
+    "howToSteps": [
+      "Beri nama kekhawatiran yang membuat Anda terjebak.",
+      "Tanyakan pada diri sendiri: apakah ada yang benar-benar bisa saya lakukan tentang ini?",
+      "Jika ya, buat rencana tindakan kecil. Jika tidak, berlatihlah melepaskannya.",
+      "Perhatikan bagaimana rasanya setelah mengelompokkannya dengan cara apa pun."
+    ]
   },
   "anxietyCycle": {
     "title": "Siklus Kecemasan",
@@ -566,7 +637,13 @@
     "cycleRepeatsNote": "↻ Siklus ini berulang dan semakin intensif seiring waktu",
     "keyTakeawayLabel": "Poin penting",
     "keyTakeawayText": "Penghindaran memberikan kelegaan jangka pendek tetapi merugikan dalam jangka panjang. Memutus siklus ini berarti secara bertahap menghadapi rasa takut alih-alih menghindarinya. inilah dasar dari terapi eksposur.",
-    "tryThoughtChallengerBtn": "Coba Thought Challenger →"
+    "tryThoughtChallengerBtn": "Coba Thought Challenger →",
+    "howToSummary": "Kecemasan memberi makan dirinya sendiri melalui sebuah lingkaran. Ketuk setiap tahap untuk melihat apa yang terjadi dan mengapa itu terus berlanjut.",
+    "howToSteps": [
+      "Ketuk setiap tahap siklus untuk membaca apa yang terjadi pada titik itu.",
+      "Perhatikan di bagian mana dalam lingkaran kamu biasanya terjebak.",
+      "Gunakan alat terkait di bawah untuk berlatih memutus siklus pada tahap itu."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Panduan Distorsi Kognitif",
@@ -617,6 +694,12 @@
         "fix": "Pertimbangkan semua kemungkinan penjelasan, bukan hanya menyalahkan diri sendiri.",
         "name": "Personalisation"
       }
+    ],
+    "howToSummary": "Jebakan pikiran membuat situasi terasa lebih buruk dari yang sebenarnya. Ketuk masing-masing untuk melihat contoh dan cara melawannya.",
+    "howToSteps": [
+      "Ketuk sebuah distorsi untuk melihat contoh nyata bagaimana rasanya di kepalamu.",
+      "Baca pembingkaian ulang yang disarankan di sampingnya.",
+      "Perhatikan mana yang paling sering muncul pada dirimu — itulah yang perlu difokuskan dulu."
     ]
   },
   "boundaryBuilder": {
@@ -669,7 +752,14 @@
       "emotional": "Emosional",
       "physical": "Fisik",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "Sebuah batasan hanya berhasil jika kamu sudah menyiapkan kata-katanya sebelum membutuhkannya. Tulis batasan dan skrip respons sekarang, saat kamu tenang.",
+    "howToSteps": [
+      "Pilih area kehidupan di mana kamu perlu menetapkan batasan.",
+      "Tulis batasan itu sendiri dengan kata-kata yang sederhana dan jelas.",
+      "Susun skrip respons singkat yang bisa kamu ucapkan saat momennya tiba.",
+      "Tandai sebagai \"digunakan\" setiap kali kamu mengucapkannya — ini membangun keyakinan bahwa itu semakin mudah."
+    ]
   },
   "communicationTemplates": {
     "title": "Skrip Komunikasi",
@@ -700,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Disalin!",
-    "toastCopiedDescription": "Skrip disalin ke clipboard."
+    "toastCopiedDescription": "Skrip disalin ke clipboard.",
+    "howToSummary": "Skrip yang sudah ditulis untuk percakapan sulit — pilih satu, isi bagian kosong untuk situasimu, dan gunakan apa adanya atau sebagai titik awal.",
+    "howToSteps": [
+      "Jelajahi berdasarkan kategori atau lihat semua templat untuk percakapan yang kamu butuhkan.",
+      "Ketuk templat untuk membukanya dan isi bagian dalam kurung dengan detailmu sendiri.",
+      "Edit kata-katanya dengan bebas sampai terdengar seperti sesuatu yang benar-benar akan kamu katakan.",
+      "Salin untuk digunakan segera, atau simpan sebagai favorit untuk lain kali."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Rencana Koping Krisis",
@@ -748,7 +845,14 @@
         "subtitle": "Tempat yang bisa Anda tuju agar merasa lebih aman",
         "placeholder": "mis., perpustakaan, rumah teman..."
       }
-    }
+    },
+    "howToSummary": "Buat rencana keselamatanmu sekarang, saat kamu tenang, agar siap tepat saat kamu paling membutuhkannya.",
+    "howToSteps": [
+      "Isi tanda peringatan dan strategi koping kamu dengan jujur — rencana ini hanya untukmu.",
+      "Tambahkan orang dan tempat yang membantu kamu merasa teralihkan atau tenang.",
+      "Daftarkan kontak pendukung dan profesional agar nomornya sudah ada di satu tempat.",
+      "Simpan, dan kembali untuk memperbaruinya kapan pun situasimu berubah."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Penerjemah Kritik Batin",
@@ -788,7 +892,14 @@
     "toastSavedTitle": "Terjemahan disimpan",
     "toastSavedDescription": "Ditambahkan ke pustaka kosakata lembutmu.",
     "toastDeletedTitle": "Dihapus",
-    "toastDeletedDescription": "Terjemahan dihapus."
+    "toastDeletedDescription": "Terjemahan dihapus.",
+    "howToSummary": "Saat kritikus batin Anda semakin keras, alat ini membantu Anda menangkap pikiran keras itu dan menulisnya ulang dengan suara yang lebih lembut dan lebih jujur.",
+    "howToSteps": [
+      "Tulis persis apa yang dikatakan kritikus batin Anda.",
+      "Gunakan petunjuk pemandu jika Anda bingung bagaimana merespons.",
+      "Tulis terjemahan yang lebih penuh kasih dan seimbang dari pikiran itu.",
+      "Simpan di perpustakaan Anda agar bisa kembali ke sana nanti."
+    ]
   },
   "sessionPrep": {
     "title": "Persiapan Sesi",
@@ -818,7 +929,14 @@
     "fillInPrompt": "Isi apa yang ada di pikiran Anda sebelum sesi berikutnya.",
     "toastSavedTitle": "Persiapan sesi disimpan",
     "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya.",
-    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan"
+    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan",
+    "howToSummary": "Catat apa yang terjadi minggu ini dan apa yang ingin kamu bahas, agar kamu memasuki sesi berikutnya dengan siap daripada mencoba mengingat semuanya saat itu juga.",
+    "howToSteps": [
+      "Catat peristiwa minggu ini dan bagaimana rasanya selagi masih segar.",
+      "Tulis satu hal yang paling ingin kamu bahas.",
+      "Tambahkan pertanyaan apa pun yang ingin kamu tanyakan kepada terapismu.",
+      "Simpan, dan buka tepat sebelum sesimu dimulai."
+    ]
   },
   "triggerTracker": {
     "title": "Pelacak Pemicu",
@@ -857,7 +975,14 @@
     "recentTriggersHeading": "Pemicu terbaru",
     "entryIntensity": "{{emotion}} · Intensitas {{intensity}}/10",
     "emptyTitle": "Belum ada pemicu yang dicatat.",
-    "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda."
+    "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda.",
+    "howToSummary": "Lacak apa yang memicu emosi kuat, seberapa intens, dan bagaimana kamu bereaksi — pola akan terlihat begitu kamu membandingkan beberapa catatan.",
+    "howToSteps": [
+      "Catat situasinya secepat mungkin setelah terjadi, selagi detailnya masih segar.",
+      "Pilih perasaan yang muncul dan beri nilai intensitasnya.",
+      "Catat bagaimana kamu benar-benar bereaksi — bukan bagaimana kamu ingin bereaksi.",
+      "Tinjau catatan lama sesekali untuk menemukan pemicu berulang atau respons yang berguna."
+    ]
   },
   "weeklyReflection": {
     "title": "Refleksi Mingguan",
@@ -880,7 +1005,14 @@
     "noReflectionsYet": "Belum ada refleksi.",
     "habitHint": "Kebiasaan mingguan 5 menit yang cepat terakumulasi.",
     "toastSavedTitle": "Refleksi disimpan",
-    "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda."
+    "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda.",
+    "howToSummary": "Check-in singkat mingguan dengan dirimu sendiri — apa yang berjalan baik, apa yang sulit, dan apa yang akan kamu lakukan berbeda — membangun kesadaran diri dari waktu ke waktu.",
+    "howToSteps": [
+      "Tulis satu atau dua hal yang berjalan baik minggu ini.",
+      "Catat apa yang terasa menantang atau sulit.",
+      "Pikirkan satu hal yang akan kamu lakukan berbeda lain kali.",
+      "Simpan dan kembali minggu depan untuk membangun kebiasaan."
+    ]
   },
   "socialConfidence": {
     "title": "Pelacak Kepercayaan Diri Sosial",
@@ -894,7 +1026,14 @@
     "emptyState": "Belum ada tantangan yang dilacak",
     "toastAddedTitle": "Tantangan ditambahkan",
     "toastAddFailedTitle": "Tidak dapat menyimpan tantangan",
-    "toastRemovedTitle": "Tantangan dihapus"
+    "toastRemovedTitle": "Tantangan dihapus",
+    "howToSummary": "Tetapkan tantangan sosial kecil, lacak usahamu, dan bangun kepercayaan diri selangkah demi selangkah — tujuannya adalah berlatih, bukan menjadi sempurna.",
+    "howToSteps": [
+      "Tambahkan tantangan sosial kecil — pilih contoh atau tulis sendiri.",
+      "Nilai seberapa sulit itu terasa sebelum mencobanya.",
+      "Setelah mencoba, catat apakah kamu melakukannya, melakukannya sebagian, atau menghindarinya, dan mengapa.",
+      "Mulai dengan tantangan yang lebih mudah dan tingkatkan ke yang lebih sulit saat kepercayaan dirimu tumbuh."
+    ]
   },
   "changeReadiness": {
     "title": "Lembar Kerja Kesiapan Berubah",
@@ -925,14 +1064,22 @@
     "saved": "Lembar kerja disimpan!",
     "history": "History",
     "toastSavedTitle": "Lembar kerja disimpan",
-    "toastSaveFailedTitle": "Tidak dapat menyimpan"
+    "toastSaveFailedTitle": "Tidak dapat menyimpan",
+    "howToSummary": "Berdasarkan model Tahapan Perubahan, lembar kerja ini membantumu mengetahui dengan tepat di mana posisimu dalam sebuah transisi, sehingga kamu bisa mengambil langkah realistis selanjutnya daripada memaksakan langkah yang terlalu jauh.",
+    "howToSteps": [
+      "Jelaskan perubahan atau transisi spesifik yang kamu jalani.",
+      "Pilih tahap yang benar-benar sesuai dengan posisimu sekarang — bukan yang kamu harapkan.",
+      "Jawab pertanyaan refleksi untuk tahap itu.",
+      "Simpan dan tinjau kembali nanti untuk melihat bagaimana tahapmu berubah dari waktu ke waktu."
+    ]
   },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Cara kerjanya"
   },
   "burnoutDiagnostic": {
     "title": "Diagnostik Kelelahan",
@@ -1026,7 +1173,14 @@
         "Pertimbangkan untuk berbicara dengan profesional kesehatan mental",
         "Ini adalah sinyal untuk membuat perubahan signifikan. jangan memaksakan diri sendirian"
       ]
-    }
+    },
+    "howToSummary": "Penilaian ini mengukur burnout di tiga dimensi sehingga kamu bisa melihat apa yang sebenarnya menyebabkannya, bukan hanya bahwa kamu merasa lelah.",
+    "howToSteps": [
+      "Jawab dengan jujur berdasarkan bagaimana perasaanmu belakangan ini, bukan bagaimana menurutmu seharusnya kamu merasa.",
+      "Lalui semua sembilan pertanyaan — masing-masing berkontribusi ke salah satu dari tiga dimensi di bawah.",
+      "Tinjau hasilmu dan langkah selanjutnya yang disarankan untuk dimensi utamamu.",
+      "Ulangi secara berkala dan cek riwayatmu untuk melihat apakah keadaan membaik."
+    ]
   },
   "tippSkillTool": {
     "title": "Keterampilan TIPP. Regulasi DBT",
@@ -1096,7 +1250,14 @@
     "savedGeneric": "Tersimpan. Latihan yang konsisten membangun kapasitas regulasi seiring waktu.",
     "useAnotherTechnique": "Gunakan teknik lain",
     "toastSaved": "Sesi TIPP disimpan",
-    "toastSaveFailed": "Tidak dapat menyimpan. coba lagi"
+    "toastSaveFailed": "Tidak dapat menyimpan. coba lagi",
+    "howToSummary": "TIPP menggunakan fisiologi tubuh Anda untuk menurunkan emosi yang luar biasa dengan cepat — pilih satu teknik dan ikuti sampai selesai.",
+    "howToSteps": [
+      "Pilih teknik yang sesuai dengan apa yang Anda miliki saat ini.",
+      "Nilai seberapa intens perasaan itu sebelum Anda mulai.",
+      "Ikuti langkah-langkah untuk teknik itu.",
+      "Nilai kembali intensitasnya setelahnya untuk melihat apa yang berubah."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Gaya Kelekatan",
@@ -1144,7 +1305,13 @@
           "Sering terkait dengan trauma masa kecil"
         ]
       }
-    }
+    },
+    "howToSummary": "Cara kamu belajar terhubung di awal kehidupan membentuk pola hubunganmu sekarang. Ketuk setiap gaya untuk melihat ciri-cirinya.",
+    "howToSteps": [
+      "Ketuk setiap gaya kelekatan untuk membaca pola inti dan ciri-cirinya.",
+      "Perhatikan gaya mana yang paling mirip denganmu — kebanyakan orang adalah campuran tergantung hubungannya.",
+      "Gunakan ini sebagai titik awal untuk memahami diri, bukan label yang tetap."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Respons Stres",
@@ -1194,7 +1361,13 @@
           "Kehilangan jati diri"
         ]
       }
-    }
+    },
+    "howToSummary": "Sistem sarafmu memiliki empat respons otomatis terhadap ancaman yang dirasakan. Ketuk masing-masing untuk melihat tandanya dan mengetahui mana yang biasa kamu gunakan.",
+    "howToSteps": [
+      "Ketuk setiap respons untuk melihat tandanya.",
+      "Perhatikan mana yang paling terasa familier saat kamu stres.",
+      "Coba teknik regulasi yang disarankan saat kamu menyadari respons itu terjadi."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Jendela Toleransi",
@@ -1239,7 +1412,13 @@
         ],
         "regulation": "Gerakan, stimulasi sensorik, perubahan suhu"
       }
-    }
+    },
+    "howToSummary": "Sistem sarafmu memiliki zona di mana kamu bisa mengatasi stres dengan baik. Baca setiap zona untuk mengenali kapan kamu keluar darinya dan apa yang membantu kamu kembali.",
+    "howToSteps": [
+      "Baca ketiga zona untuk memahami keseluruhan rentangnya.",
+      "Perhatikan zona mana yang sedang kamu alami sekarang.",
+      "Coba teknik regulasi yang disarankan untuk zona itu agar kamu bisa kembali ke jendelamu."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Pengatur Waktu Menaklukkan Dorongan",
@@ -1275,7 +1454,12 @@
       "p3": "Amati dorongan itu tanpa menghakiminya. Itu adalah informasi, bukan perintah.",
       "p4": "Anda telah melewati separuh waktu. Banyak dorongan memuncak antara 5–10 menit. Perhatikan apakah itu sedang berubah.",
       "p5": "Anda bukanlah dorongan Anda. Ada ruang antara perasaan dan tindakan. Anda berada dalam ruang itu."
-    }
+    },
+    "howToSteps": [
+      "Perhatikan dorongan itu tanpa bertindak sesuai dengannya.",
+      "Lihat dorongan itu naik, memuncak, dan berlalu seperti gelombang.",
+      "Tetap hadir — sebagian besar dorongan kehilangan intensitas puncaknya dalam sekitar 15 menit."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Rencana Pencegahan Kekambuhan",
@@ -1307,7 +1491,14 @@
         "subtitle": "Orang-orang yang dapat membantu saat keadaan menjadi sulit",
         "placeholder": "mis., Terapis saya, sahabat saya Sarah..."
       }
-    }
+    },
+    "howToSummary": "Kenali risikomu sebelum berubah menjadi kemunduran, dan siapkan rencana untuk saat kamu membutuhkannya.",
+    "howToSteps": [
+      "Daftarkan pemicu dan tanda peringatan awal kamu dengan jujur, bahkan yang kecil.",
+      "Tulis strategi koping yang benar-benar bisa kamu gunakan pada saatnya, bukan hanya secara teori.",
+      "Tambahkan orang yang bisa kamu hubungi, dan berkomitmen untuk melakukannya sebelum keadaan memburuk.",
+      "Tinjau rencana ini secara teratur dengan terapismu dan perbarui seiring kamu lebih mengenal dirimu."
+    ]
   },
   "needFinder": {
     "showMe": "Tunjukkan pada saya",

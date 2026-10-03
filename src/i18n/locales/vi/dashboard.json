@@ -318,7 +318,12 @@
       "tasteDefault3": "Ngậm một viên kẹo bạc hà",
       "smellDefault1": "Thắp một cây nến thơm",
       "smellDefault2": "Tinh dầu (oải hương)",
-      "smellDefault3": "Cà phê mới pha"
+      "smellDefault3": "Cà phê mới pha",
+      "howToSteps": [
+        "Thêm những thứ làm dịu từng giác quan trong năm giác quan của bạn.",
+        "Sử dụng các gợi ý mặc định nếu bạn không có ý tưởng.",
+        "Lưu bộ công cụ của bạn để nó sẵn sàng bất cứ khi nào bạn cần sự neo giữ."
+      ]
     },
     "safePlace": {
       "title": "Hình dung nơi an toàn",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "ví dụ: Làn gió ấm, cỏ mềm dưới chân, chăn ấm cúng...",
       "smell": "Ngửi thấy",
       "smellQ": "Bạn ngửi thấy gì?",
-      "smellPlaceholder": "ví dụ: Mưa mới, hoa, biển cả..."
+      "smellPlaceholder": "ví dụ: Mưa mới, hoa, biển cả...",
+      "howToSteps": [
+        "Hình dung một nơi cảm thấy yên bình và an toàn — có thật hoặc tưởng tượng.",
+        "Đi qua những gì bạn sẽ thấy, nghe, cảm nhận và ngửi thấy ở đó.",
+        "Lưu lại để bạn có thể quay lại bất cứ khi nào cảm thấy quá tải."
+      ]
     }
   },
   "moodGoal.hitTitle": "Bạn đã đạt được mục tiêu tâm trạng của mình! 🎉",
@@ -2272,11 +2282,15 @@
     "savedEntry": "{{count}} bài viết đã lưu trong giai đoạn này",
     "mentionedOn": "Được nhắc đến vào",
     "timesCount": "{{count}} lần",
+    "seeMorePatterns_one": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
+    "seeMorePatterns_other": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
     "sections": {
       "changesTitle": "Điều đang thay đổi",
       "changesSubtitle": "Giai đoạn này chỉ được so sánh với giai đoạn trước đó của chính bạn.",
       "patternsTitle": "Khuôn mẫu",
       "patternsSubtitle": "Điều gì tiếp tục xuất hiện khi bạn điểm danh — bao gồm cả điều thường xảy ra ngay trước một ngày khó khăn hơn.",
+      "goingWellTitle": "Điều đang diễn ra tốt",
+      "goingWellSubtitle": "Những điều bình yên, ổn định hơn cũng tiếp tục xuất hiện.",
       "helpsTitle": "Điều giúp ích",
       "helpsSubtitle": "Chỉ những gì phản hồi của chính bạn xác nhận — không bao giờ là một gợi ý chung chung."
     },
@@ -2288,6 +2302,7 @@
     "learning": {
       "changes": "Thêm vài lượt điểm danh với tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng sẽ giúp những thay đổi hiển thị ở đây.",
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
+      "goingWell": "Những khoảnh khắc bình yên, ổn định hơn sẽ xuất hiện ở đây sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
     "doItNow": "Làm ngay",
@@ -2695,7 +2710,9 @@
       "defaultActionLabel": "Một hành động",
       "helpedBefore": "Đã hữu ích {{helpful}} trong số {{total}} lần gần nhất bạn thử.",
       "worthTrying": "{{label}} đã hữu ích ít nhất một lần.",
-      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
+      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không.",
+      "momentWorthTrying": "Vượt qua \"{{label}}\" đã hữu ích ít nhất một lần.",
+      "momentNotEnoughEvidence": "Bạn đã vượt qua \"{{label}}\"; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
     },
     "action": {
       "markedHelpful": "Đánh dấu là hữu ích",

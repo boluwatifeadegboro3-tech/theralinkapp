@@ -10,6 +10,14 @@ export interface LogCompletionInput {
   actionTitle: string;
   actionSource: ActionSource;
   sourceId?: string;
+  /**
+   * The check-in this action's plan actually came from, or null when the
+   * action isn't tied to any specific check-in (a moment tile, a standalone
+   * tool, a track module, a skill practice, Today's Focus). Required so a
+   * caller can't silently fall back to "whichever check-in is most recent" —
+   * that guess is what used to misattribute completions across check-ins.
+   */
+  checkinId: string | null;
   focusArea?: string | null;
   route?: string | null;
   responseText?: string;
@@ -52,9 +60,12 @@ export function useActionCompletion() {
     async (input: LogCompletionInput): Promise<string | null> => {
       if (!user?.id) return null;
 
+      // Only used for "before" mood context, which legitimately wants the
+      // user's latest check-in regardless of which check-in (if any) this
+      // action's plan came from — checkin_id itself comes from the caller.
       const { data: lastCheckIn } = await supabase
         .from('check_ins')
-        .select('id, mood_int, stress_int, energy_level_int, feeling_tags')
+        .select('mood_int, stress_int, energy_level_int, feeling_tags')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(1)
@@ -67,7 +78,7 @@ export function useActionCompletion() {
         action_source: input.actionSource,
         source_id: input.sourceId ?? null,
         route: input.route ?? null,
-        checkin_id: lastCheckIn?.id ?? null,
+        checkin_id: input.checkinId,
         mood_before: lastCheckIn?.mood_int ?? null,
         stress_before: lastCheckIn?.stress_int ?? null,
         energy_before: lastCheckIn?.energy_level_int ?? null,

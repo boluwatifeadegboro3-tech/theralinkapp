@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Brain, ChevronRight, ChevronLeft, Plus, History, Lightbulb } from 'lucide-react';
+import { Brain, ChevronRight, ChevronLeft, Plus, History } from 'lucide-react';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -321,26 +322,17 @@ export function ThoughtChallenger() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            Thought Challenger
+            {t('thoughtChallenger.title')}
           </CardTitle>
           <CardDescription>
-            Use CBT techniques to examine and reframe anxious thoughts.
+            {t('thoughtChallenger.description')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="p-4 bg-muted/50 rounded-lg">
-            <div className="flex items-start gap-3">
-              <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-              <div className="text-sm">
-                <p className="font-medium mb-1">How it works</p>
-                <p className="text-muted-foreground">
-                  When anxious thoughts feel overwhelming, this tool guides you through 
-                  examining them objectively.finding evidence for and against.to develop 
-                  a more balanced perspective.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ToolHowToCard howTo={{
+            summary: t('thoughtChallenger.howToSummary'),
+            steps: t('thoughtChallenger.howToSteps', { returnObjects: true }) as string[],
+          }} />
 
           <div className="flex gap-2">
             <Button className="flex-1 gap-2" onClick={() => setIsActive(true)}>

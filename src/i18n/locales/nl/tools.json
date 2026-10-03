@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Gewoonte toegevoegd",
     "habitRemoved": "Gewoonte verwijderd",
-    "toastSaveFailedTitle": "Die wijziging kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Die wijziging kon niet worden opgeslagen",
+    "howToSummary": "Volg kleine dagelijkse gewoonten en zie je consistentie door de week heen opbouwen — het raster maakt je reeks zichtbaar, waardoor het makkelijker is om door te gaan.",
+    "howToSteps": [
+      "Voeg een gewoonte toe die je wilt opbouwen — houd het klein en specifiek.",
+      "Tik op het vakje van vandaag elke keer dat je het doet.",
+      "Kijk terug op de hele week om je patroon te zien, niet alleen vandaag.",
+      "Verwijder een gewoonte op elk moment als die niet meer past bij wat je nodig hebt."
+    ]
   },
   "microTaskGoals": {
     "title": "Micro-taakdoelen",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "bijv. Slaaproutine verbeteren",
     "taskPlaceholder": "Voeg een microtaak toe...",
     "emptyState": "Maak je eerste doel aan om te beginnen",
-    "goalCompleted": "🎉 Doel behaald!"
+    "goalCompleted": "🎉 Doel behaald!",
+    "howToSummary": "Splits een groter doel op in kleine taken die je echt kunt afvinken — momentum komt van het afronden van kleine dingen, niet van de grootte van het doel.",
+    "howToSteps": [
+      "Noem een doel waar je aan werkt.",
+      "Splits het op in een paar kleine, concrete taken — klein genoeg om in één sessie af te ronden.",
+      "Vink taken af zodra je ze voltooit en kijk de voortgangsbalk vullen.",
+      "Voeg meer taken toe als het doel evolueert; het is oké om tussentijds aan te passen."
+    ]
   },
   "exposureLadder": {
     "title": "Exposureladder",
@@ -348,6 +362,13 @@
     "leastScary": "Minst eng",
     "mostScary": "Meest eng",
     "howToUse": "Hoe te gebruiken:",
+    "howToSummary": "Bouw je angsthiërarchie op van makkelijkst naar moeilijkst en oefen dan om hem te beklimmen.",
+    "howToSteps": [
+      "Voeg situaties toe die angst veroorzaken, beoordeeld van 1-10.",
+      "Begin met oefenen met de items met de laagste intensiteit.",
+      "Noteer elke poging, succesvol of niet.",
+      "Klim de ladder op terwijl je zelfvertrouwen opbouwt."
+    ],
     "added": "Toegevoegd aan je ladder",
     "greatProgress": "Geweldige voortgang! 🎉",
     "everyAttempt": "Elke poging bouwt kracht op",
@@ -371,7 +392,15 @@
     "newChallenge": "Nieuwe Uitdaging",
     "saveComplete": "Opslaan & Voltooien",
     "howItWorks": "Hoe het werkt",
-    "toastSaveFailedTitle": "Opslaan mislukt"
+    "toastSaveFailedTitle": "Opslaan mislukt",
+    "howToSummary": "Wanneer een angstige gedachte overweldigend aanvoelt, begeleidt deze tool je bij het objectief onderzoeken ervan — door bewijs voor en tegen te vinden — om een evenwichtiger perspectief te ontwikkelen.",
+    "howToSteps": [
+      "Schrijf de situatie en de automatische gedachte precies op zoals die bij je opkwam.",
+      "Benoem de emotie en hoe intens die was.",
+      "Noteer bewijs dat de gedachte ondersteunt, daarna bewijs dat ertegen spreekt.",
+      "Schrijf een evenwichtigere, realistischere versie van de gedachte.",
+      "Beoordeel hoe intens het gevoel nu is, nadat je het hebt uitgedaagd."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Zorgentijd Planner",
@@ -404,7 +433,14 @@
     },
     "revisitAt": "Terugkijken op {{date}}",
     "notUntil": "Niet voor {{date}} — je kunt het eerder verwerken als dat nodig is.",
-    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
+    "howToSummary": "In plaats van een zorg weg te duwen of erin vast te zitten, parkeer het voor een specifiek moment. Dit geeft je geest toestemming om nu te stoppen, wetende dat je erop terugkomt.",
+    "howToSteps": [
+      "Schrijf de zorg op en kies wanneer je erop terugkomt.",
+      "Laat het los tot dat moment komt — je hebt het al ingepland.",
+      "Als het moment komt, open het en besluit wat te doen, als er iets te doen is.",
+      "Markeer het als verwerkt zodra je er goed over hebt nagedacht."
+    ]
   },
   "energyAudit": {
     "title": "Energie-audit",
@@ -417,7 +453,14 @@
     "savedDesc": "Bekijk je patronen na verloop van tijd.",
     "cognitiveLoad": "Cognitieve Belasting",
     "decisions": "Genomen Beslissingen",
-    "toastSaveFailedTitle": "Je overzicht kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Je overzicht kon niet worden opgeslagen",
+    "howToSummary": "Een snelle manier om te zien wat je energie vandaag uitput en wat die teruggeeft.",
+    "howToSteps": [
+      "Noteer wat je energie nu uitput, groot of klein.",
+      "Noteer wat je energie herstelt of geeft.",
+      "Sla de audit van vandaag op om je energiebalans te zien.",
+      "Kom dagelijks terug om patronen op te merken in wat je energie uitput of helpt."
+    ]
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -457,7 +500,14 @@
     "howDidItGo": "Hoe ging het?",
     "pleasureHint": "Hoe leuk was het?",
     "masteryHint": "Hoeveel voldoening voel je?",
-    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
+    "howToSummary": "Gedragsactivatie bestrijdt een lage stemming door activiteiten te plannen die plezier of een gevoel van prestatie geven — zelfs voordat je je gemotiveerd voelt om ze te doen.",
+    "howToSteps": [
+      "Kies een activiteit uit de snelkeuzes, of voeg je eigen toe — iets kleins telt ook.",
+      "Doe de activiteit ook zonder motivatie — actie komt meestal vóór motivatie, niet erna.",
+      "Beoordeel daarna hoeveel plezier en succes het je gaf — dit levert echt bewijs op van wat helpt.",
+      "Bekijk je lijst met voltooide activiteiten wanneer je geen ideeën meer hebt."
+    ]
   },
   "focusBlock": {
     "title": "Focusblokplanner",
@@ -472,7 +522,14 @@
     "breakTime": "Pauzetijd",
     "distractions": "Distractions",
     "toastSavedTitle": "Focusblok opgeslagen",
-    "toastSaveFailedTitle": "Kan niet opslaan"
+    "toastSaveFailedTitle": "Kan niet opslaan",
+    "howToSummary": "Kies één taak en een tijdsblok, en bescherm die tijd dan. Afleidingen worden genoteerd in plaats van opgevolgd, zodat ze je niet uit je flow halen.",
+    "howToSteps": [
+      "Noem de ene taak waarop je je zult richten en kies een duur.",
+      "Start het blok en werk alleen aan die taak.",
+      "Als iets je afleidt, noteer het in de vanger in plaats van te stoppen om het aan te pakken.",
+      "Beoordeel aan het einde je focus en noteer wat je hebt gedaan."
+    ]
   },
   "ruminationTimer": {
     "title": "Piekertimer",
@@ -484,7 +541,14 @@
     "sessionSaved": "Sessie opgeslagen!",
     "sessionSavedDesc": "Je bouwt aan gezondere denkpatronen.",
     "insightPlaceholder": "Heb je nieuwe inzichten opgedaan? Is deze zorg bruikbaar?",
-    "thoughtPlaceholder": "Schrijf op wat er in je opkomt..."
+    "thoughtPlaceholder": "Schrijf op wat er in je opkomt...",
+    "howToSummary": "Geef jezelf toestemming om over een zorg na te denken — maar alleen voor een vastgestelde tijd. Dit beperkt piekeren in plaats van het je hele dag te laten overnemen.",
+    "howToSteps": [
+      "Benoem de specifieke gedachte of zorg waarop je je wilt richten.",
+      "Start de timer en laat jezelf er volledig over nadenken — niet oordelen of oplossen, alleen denken.",
+      "Stop wanneer de tijd om is en schrijf eventuele inzichten op voordat je verdergaat.",
+      "Komt de zorg later terug, herinner jezelf eraan dat je er al tijd aan hebt gegeven."
+    ]
   },
   "worryTree": {
     "title": "Zorgenboom",
@@ -534,7 +598,14 @@
         "label": "Zorgtijd inplannen",
         "description": "Stel een specifiek moment vast om op deze zorg terug te komen"
       }
-    }
+    },
+    "howToSummary": "Sorteer een zorg in iets waarop je kunt handelen of iets dat je moet loslaten, met de klassieke zorgenboom-methode.",
+    "howToSteps": [
+      "Benoem de zorg waarbij je vastloopt.",
+      "Vraag jezelf af: is er iets wat ik hier echt aan kan doen?",
+      "Als ja, maak een klein actieplan. Als nee, oefen met loslaten.",
+      "Merk op hoe het voelt om het op een van beide manieren te hebben gesorteerd."
+    ]
   },
   "anxietyCycle": {
     "title": "De Angstkringloop",
@@ -566,7 +637,13 @@
     "cycleRepeatsNote": "↻ De kringloop herhaalt zich en wordt sterker na verloop van tijd",
     "keyTakeawayLabel": "Belangrijkste inzicht",
     "keyTakeawayText": "Vermijding geeft kortetermijnverlichting maar langetermijnschade. De kringloop doorbreken betekent geleidelijk je angsten onder ogen zien in plaats van ze te vermijden. dit is de basis van exposuretherapie.",
-    "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →"
+    "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →",
+    "howToSummary": "Angst voedt zichzelf via een kringloop. Tik op elke fase om te zien wat er gebeurt en waarom het doorgaat.",
+    "howToSteps": [
+      "Tik op elke fase van de cyclus om te lezen wat er op dat moment gebeurt.",
+      "Let op waar in de cyclus je meestal vast komt te zitten.",
+      "Gebruik de gekoppelde tool hieronder om te oefenen met het doorbreken van de cyclus op dat punt."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Gids Cognitieve Vertekeningen",
@@ -617,6 +694,12 @@
         "example": "\"Mijn vriend zegde af. het moet aan mij liggen.\"",
         "fix": "Overweeg alle mogelijke verklaringen, niet alleen zelfverwijt."
       }
+    ],
+    "howToSummary": "Denkfouten laten situaties erger aanvoelen dan ze werkelijk zijn. Tik op elke om een voorbeeld en een manier om het tegen te gaan te zien.",
+    "howToSteps": [
+      "Tik op een denkfout om een praktisch voorbeeld te zien van hoe het in je hoofd klinkt.",
+      "Lees de voorgestelde herformulering erbij.",
+      "Let op welke bij jou het meest voorkomen — daar begin je het beste."
     ]
   },
   "boundaryBuilder": {
@@ -669,7 +752,14 @@
       "emotional": "Emotioneel",
       "physical": "Fysiek",
       "digital": "Digitaal"
-    }
+    },
+    "howToSummary": "Een grens werkt alleen als je de woorden al klaar hebt voordat je ze nodig hebt. Schrijf de grens en een reactiescript nu, terwijl je rustig bent.",
+    "howToSteps": [
+      "Kies het levensgebied waar je een grens nodig hebt.",
+      "Schrijf de grens zelf op in eenvoudige, duidelijke woorden.",
+      "Schrijf een kort reactiescript dat je op het moment zelf hardop kunt uitspreken.",
+      "Markeer het als \"gebruikt\" elke keer dat je het zegt — dat bouwt vertrouwen op dat het makkelijker wordt."
+    ]
   },
   "communicationTemplates": {
     "title": "Communicatiescripts",
@@ -700,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Gekopieerd!",
-    "toastCopiedDescription": "Script gekopieerd naar klembord."
+    "toastCopiedDescription": "Script gekopieerd naar klembord.",
+    "howToSummary": "Voorgeschreven scripts voor moeilijke gesprekken — kies er een, vul de blanco's in voor jouw situatie, en gebruik het zoals het is of als startpunt.",
+    "howToSteps": [
+      "Blader op categorie of bekijk alle sjablonen voor het gesprek dat je nodig hebt.",
+      "Tik op een sjabloon om het te openen en vul de delen tussen haakjes met je eigen details.",
+      "Bewerk de tekst vrij totdat het klinkt als iets wat je daadwerkelijk zou zeggen.",
+      "Kopieer het om direct te gebruiken, of bewaar het als favoriet voor de volgende keer."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Crisis-copingplan",
@@ -748,7 +845,14 @@
         "subtitle": "Plekken waar je heen kunt gaan om je veiliger te voelen",
         "placeholder": "bijv. de bibliotheek, het huis van een vriend..."
       }
-    }
+    },
+    "howToSummary": "Stel je veiligheidsplan nu op, terwijl je rustig bent, zodat het klaar is precies wanneer je het het meest nodig hebt.",
+    "howToSteps": [
+      "Vul je waarschuwingssignalen en copingstrategieën eerlijk in — dit plan is alleen voor jou.",
+      "Voeg mensen en plekken toe die je helpen afgeleid of geaard te voelen.",
+      "Vermeld steuncontacten en professionals zodat de nummers al op één plek staan.",
+      "Bewaar het, en kom terug om het bij te werken wanneer je situatie verandert."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Innerlijke Criticus Vertaler",
@@ -788,7 +892,14 @@
     "toastSavedTitle": "Vertaling opgeslagen",
     "toastSavedDescription": "Toegevoegd aan je bibliotheek met vriendelijke taal.",
     "toastDeletedTitle": "Verwijderd",
-    "toastDeletedDescription": "Vertaling verwijderd."
+    "toastDeletedDescription": "Vertaling verwijderd.",
+    "howToSummary": "Wanneer je innerlijke criticus luid wordt, helpt deze tool je de harde gedachte op te merken en die om te schrijven met een vriendelijkere, eerlijkere stem.",
+    "howToSteps": [
+      "Schrijf precies op wat je innerlijke criticus zegt.",
+      "Gebruik een leidende prompt als je vastloopt op hoe te reageren.",
+      "Schrijf een meer compassievolle, evenwichtigere vertaling van die gedachte.",
+      "Sla het op in je bibliotheek zodat je er later op kunt terugkomen."
+    ]
   },
   "sessionPrep": {
     "title": "Sessievoorbereiding",
@@ -818,7 +929,14 @@
     "fillInPrompt": "Schrijf op wat je bezighoudt vóór je volgende sessie.",
     "toastSavedTitle": "Sessievoorbereiding opgeslagen",
     "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie.",
-    "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen"
+    "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen",
+    "howToSummary": "Noteer wat er deze week is gebeurd en wat je wilt aankaarten, zodat je voorbereid je volgende sessie ingaat in plaats van te proberen alles ter plekke te onthouden.",
+    "howToSteps": [
+      "Noteer de gebeurtenissen van de week en hoe ze aanvoelden terwijl ze nog vers zijn.",
+      "Schrijf het ene ding op dat je het meest wilt aankaarten.",
+      "Voeg vragen toe die je aan je therapeut wilt stellen.",
+      "Bewaar het, en haal het op net voordat je sessie begint."
+    ]
   },
   "triggerTracker": {
     "title": "Triggertracker",
@@ -857,7 +975,14 @@
     "recentTriggersHeading": "Recente Triggers",
     "entryIntensity": "{{emotion}} · Intensiteit {{intensity}}/10",
     "emptyTitle": "Nog geen triggers vastgelegd.",
-    "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut."
+    "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut.",
+    "howToSummary": "Houd bij wat sterke emoties oproept, hoe intens ze waren en hoe je reageerde — patronen worden zichtbaar zodra je een paar items vergelijkt.",
+    "howToSteps": [
+      "Noteer de situatie zo snel mogelijk erna, terwijl de details nog vers zijn.",
+      "Kies het gevoel dat het opriep en beoordeel hoe intens het was.",
+      "Noteer hoe je daadwerkelijk reageerde — niet hoe je had willen reageren.",
+      "Bekijk eerdere items af en toe om terugkerende triggers of nuttige reacties te ontdekken."
+    ]
   },
   "weeklyReflection": {
     "title": "Wekelijkse Reflectie",
@@ -880,7 +1005,14 @@
     "noReflectionsYet": "Nog geen reflecties.",
     "habitHint": "Een wekelijkse gewoonte van 5 minuten die snel effect heeft.",
     "toastSavedTitle": "Reflectie opgeslagen",
-    "toastSavedDescription": "Goed gedaan met het reflecteren op je week."
+    "toastSavedDescription": "Goed gedaan met het reflecteren op je week.",
+    "howToSummary": "Een korte wekelijkse check-in met jezelf — wat ging goed, wat was moeilijk, en wat zou je anders doen — bouwt zelfbewustzijn op in de tijd.",
+    "howToSteps": [
+      "Schrijf een of twee dingen op die deze week goed gingen.",
+      "Noteer wat uitdagend of moeilijk aanvoelde.",
+      "Denk aan één ding dat je de volgende keer anders zou doen.",
+      "Bewaar het en kom volgende week terug om de gewoonte op te bouwen."
+    ]
   },
   "socialConfidence": {
     "title": "Sociale Zelfvertrouwentracker",
@@ -894,7 +1026,14 @@
     "emptyState": "Nog geen uitdagingen bijgehouden",
     "toastAddedTitle": "Uitdaging toegevoegd",
     "toastAddFailedTitle": "Kan uitdaging niet opslaan",
-    "toastRemovedTitle": "Uitdaging verwijderd"
+    "toastRemovedTitle": "Uitdaging verwijderd",
+    "howToSummary": "Stel kleine sociale uitdagingen, volg je pogingen, en bouw stap voor stap zelfvertrouwen op — het doel is oefenen, niet perfectie.",
+    "howToSteps": [
+      "Voeg een kleine sociale uitdaging toe — kies een voorbeeld of schrijf je eigen.",
+      "Beoordeel hoe moeilijk het aanvoelt voordat je het probeert.",
+      "Na het proberen, noteer of je het deed, deels deed, of vermeed, en waarom.",
+      "Begin met gemakkelijkere uitdagingen en werk naar moeilijkere toe terwijl je zelfvertrouwen groeit."
+    ]
   },
   "changeReadiness": {
     "title": "Werkblad Veranderbereidheid",
@@ -925,14 +1064,22 @@
     "saved": "Werkblad opgeslagen!",
     "history": "History",
     "toastSavedTitle": "Werkblad opgeslagen",
-    "toastSaveFailedTitle": "Kan niet opslaan"
+    "toastSaveFailedTitle": "Kan niet opslaan",
+    "howToSummary": "Gebaseerd op het Stages of Change-model helpt dit werkblad je precies te bepalen waar je staat met een overgang, zodat je de volgende realistische stap kunt zetten in plaats van naar een te verre stap te streven.",
+    "howToSteps": [
+      "Beschrijf de specifieke verandering of overgang die je doormaakt.",
+      "Kies de fase die eerlijk overeenkomt met waar je nu bent — niet waar je zou willen zijn.",
+      "Beantwoord de reflectievragen voor die fase.",
+      "Bewaar het en kijk later terug om te zien hoe je fase in de tijd is veranderd."
+    ]
   },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Hoe het werkt"
   },
   "burnoutDiagnostic": {
     "title": "Burn-outdiagnose",
@@ -1026,7 +1173,14 @@
         "Overweeg om met een professional in de geestelijke gezondheidszorg te praten",
         "Dit is een signaal om ingrijpende veranderingen te maken. probeer er niet alleen doorheen te bijten"
       ]
-    }
+    },
+    "howToSummary": "Deze beoordeling meet burn-out over drie dimensies, zodat je kunt zien wat het echt veroorzaakt, niet alleen dat je je opgebrand voelt.",
+    "howToSteps": [
+      "Beantwoord eerlijk op basis van hoe je je de laatste tijd hebt gevoeld, niet hoe je denkt dat je je zou moeten voelen.",
+      "Doorloop alle negen vragen — elke draagt bij aan een van de drie dimensies hieronder.",
+      "Bekijk je resultaten en de aanbevolen volgende stappen voor je primaire dimensie.",
+      "Herhaal het periodiek en controleer je geschiedenis om te zien of dingen verbeteren."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP-vaardigheid. DBT-regulatie",
@@ -1096,7 +1250,14 @@
     "savedGeneric": "Opgeslagen. Consistent oefenen bouwt in de loop van de tijd regulatievermogen op.",
     "useAnotherTechnique": "Gebruik een andere techniek",
     "toastSaved": "TIPP-sessie opgeslagen",
-    "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw"
+    "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw",
+    "howToSummary": "TIPP gebruikt de fysiologie van je lichaam om overweldigende emoties snel te verlagen — kies één techniek en voer die volledig uit.",
+    "howToSteps": [
+      "Kies de techniek die past bij wat je nu beschikbaar hebt.",
+      "Beoordeel hoe intens het gevoel is voordat je begint.",
+      "Volg de stappen voor die techniek.",
+      "Beoordeel de intensiteit daarna opnieuw om te zien wat er veranderd is."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Hechtingsstijlen",
@@ -1144,7 +1305,13 @@
           "Vaak gekoppeld aan vroege trauma's"
         ]
       }
-    }
+    },
+    "howToSummary": "Hoe je vroeg in je leven leerde om je te verbinden, vormt je huidige relatiepatronen. Tik op elke stijl om de kenmerken te zien.",
+    "howToSteps": [
+      "Tik op elke hechtingsstijl om het kernpatroon en de kenmerken te lezen.",
+      "Let op welke stijl(en) het meest op jou lijken — de meeste mensen zijn een mix, afhankelijk van de relatie.",
+      "Gebruik dit als startpunt voor zelfinzicht, niet als een vast label."
+    ]
   },
   "stressResponseExplainer": {
     "title": "De stressreactie",
@@ -1194,7 +1361,13 @@
           "Verlies van gevoel van eigen identiteit"
         ]
       }
-    }
+    },
+    "howToSummary": "Je zenuwstelsel heeft vier automatische reacties op een waargenomen dreiging. Tik op elke om de signalen te zien en te leren welke jij standaard gebruikt.",
+    "howToSteps": [
+      "Tik op elke reactie om de signalen te zien.",
+      "Let op welke het meest herkenbaar voelt onder stress.",
+      "Probeer de voorgestelde regulatietechniek wanneer je merkt dat die reactie optreedt."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Het tolerantievenster",
@@ -1239,7 +1412,13 @@
           "Gebrek aan energie of motivatie"
         ]
       }
-    }
+    },
+    "howToSummary": "Je zenuwstelsel heeft een zone waarin je goed met stress kunt omgaan. Lees elke zone om te herkennen wanneer je die hebt verlaten en wat helpt om terug te keren.",
+    "howToSteps": [
+      "Lees alle drie de zones om het volledige bereik te begrijpen.",
+      "Let op in welke zone je je nu bevindt.",
+      "Probeer de voorgestelde regulatietechniek voor die zone om terug te keren naar je venster."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
@@ -1275,7 +1454,12 @@
       "p3": "Observeer de hunkering zonder erover te oordelen. Het is informatie, geen bevel.",
       "p4": "Je bent voorbij het halverwege punt. Veel hunkeringen pieken tussen de 5–10 minuten. Merk op of het verandert.",
       "p5": "Jij bent niet je hunkering. Er is ruimte tussen het gevoel en de actie. Jij bevindt je in die ruimte."
-    }
+    },
+    "howToSteps": [
+      "Merk de drang op zonder erop te reageren.",
+      "Zie hem opkomen, een piek bereiken en voorbijgaan als een golf.",
+      "Blijf aanwezig — de meeste drangen verliezen hun piekintensiteit binnen ongeveer 15 minuten."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Terugvalpreventieplan",
@@ -1307,7 +1491,14 @@
         "subtitle": "Mensen die kunnen helpen als het moeilijk wordt",
         "placeholder": "bijv. Mijn therapeut, mijn beste vriendin Sarah..."
       }
-    }
+    },
+    "howToSummary": "Identificeer je risico's voordat ze een terugval worden, en heb een plan klaar voor het moment dat je het nodig hebt.",
+    "howToSteps": [
+      "Vermeld je triggers en vroege waarschuwingssignalen eerlijk, ook de kleine.",
+      "Schrijf copingstrategieën die je daadwerkelijk op het moment kunt gebruiken, niet alleen in theorie.",
+      "Voeg mensen toe die je kunt bereiken, en beloof dit te doen voordat dingen erger worden.",
+      "Bekijk dit plan regelmatig met je therapeut en werk het bij terwijl je meer over jezelf leert."
+    ]
   },
   "needFinder": {
     "showMe": "Laat zien",

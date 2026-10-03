@@ -203,7 +203,12 @@
       "tasteDefault3": "Sucez un bonbon à la menthe",
       "smellDefault1": "Allumez une bougie parfumée",
       "smellDefault2": "Huiles essentielles (lavande)",
-      "smellDefault3": "Café frais"
+      "smellDefault3": "Café frais",
+      "howToSteps": [
+        "Ajoutez des choses qui apaisent chacun de vos cinq sens.",
+        "Utilisez les suggestions par défaut si vous manquez d'idées.",
+        "Enregistrez votre kit pour qu'il soit prêt chaque fois que vous avez besoin de vous ancrer."
+      ]
     },
     "safePlace": {
       "title": "Visualisation du lieu sûr",
@@ -229,7 +234,12 @@
       "feelPlaceholder": "ex., Brise chaude, herbe douce...",
       "smell": "Sentir",
       "smellQ": "Que sentez-vous ?",
-      "smellPlaceholder": "ex., Pluie fraîche, fleurs, l'océan..."
+      "smellPlaceholder": "ex., Pluie fraîche, fleurs, l'océan...",
+      "howToSteps": [
+        "Imaginez un lieu qui vous semble calme et sûr — réel ou imaginaire.",
+        "Parcourez ce que vous y verriez, entendriez, ressentiriez et sentiriez.",
+        "Enregistrez-le pour pouvoir y revenir chaque fois que vous vous sentez dépassé."
+      ]
     }
   },
   "moodGoal.hitTitle": "Vous avez atteint votre objectif ! 🎉",
@@ -2274,11 +2284,15 @@
     "savedEntry": "{{count}} entrée enregistrée sur cette période",
     "mentionedOn": "Mentionné le",
     "timesCount": "{{count}} fois",
+    "seeMorePatterns_one": "{{count}} autre chose est revenue au moins deux fois : {{labels}}",
+    "seeMorePatterns_other": "{{count}} autres choses sont revenues au moins deux fois : {{labels}}",
     "sections": {
       "changesTitle": "Ce qui change",
       "changesSubtitle": "Cette période comparée uniquement à votre propre période précédente.",
       "patternsTitle": "Schémas",
       "patternsSubtitle": "Ce qui revient sans cesse lors de vos bilans — y compris ce qui tend à précéder une journée plus difficile.",
+      "goingWellTitle": "Ce qui va bien",
+      "goingWellSubtitle": "Les choses plus calmes et plus stables qui reviennent aussi.",
       "helpsTitle": "Ce qui aide",
       "helpsSubtitle": "Uniquement ce que vos propres retours confirment — jamais une suggestion générique."
     },
@@ -2290,6 +2304,7 @@
     "learning": {
       "changes": "Quelques bilans de plus avec humeur, sommeil, stress ou énergie rendront les changements visibles ici.",
       "patterns": "Les thèmes récurrents apparaîtront après que la même chose se soit manifestée plus d'une fois.",
+      "goingWell": "Les moments plus calmes et plus stables apparaîtront ici après que le même se soit manifesté plus d'une fois.",
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
     "doItNow": "Le faire maintenant",
@@ -2697,7 +2712,9 @@
       "defaultActionLabel": "Une action",
       "helpedBefore": "A aidé {{helpful}} des {{total}} dernières fois où vous l'avez essayé.",
       "worthTrying": "{{label}} a aidé au moins une fois.",
-      "notEnoughEvidence": "Vous avez essayé {{label}} ; Theralink apprend encore comment cela s'intègre."
+      "notEnoughEvidence": "Vous avez essayé {{label}} ; Theralink apprend encore comment cela s'intègre.",
+      "momentWorthTrying": "Travailler sur « {{label}} » a aidé au moins une fois.",
+      "momentNotEnoughEvidence": "Vous avez travaillé sur « {{label}} » ; Theralink apprend encore comment cela s'intègre."
     },
     "action": {
       "markedHelpful": "Marqué comme utile",

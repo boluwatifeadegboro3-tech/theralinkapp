@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface TriggerEntry {
   id: string;
@@ -89,6 +90,11 @@ export function TriggerTracker() {
           {t('triggerTracker.subtitle')}
         </p>
       </div>
+
+      <ToolHowToCard howTo={{
+        summary: t('triggerTracker.howToSummary'),
+        steps: t('triggerTracker.howToSteps', { returnObjects: true }) as string[],
+      }} />
 
       {!adding ? (
         <Button

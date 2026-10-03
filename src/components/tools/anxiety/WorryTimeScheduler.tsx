@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type WorryEntry = {
   id: string;
@@ -188,6 +189,10 @@ export function WorryTimeScheduler() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('worryTimeScheduler.howToSummary'),
+          steps: t('worryTimeScheduler.howToSteps', { returnObjects: true }) as string[],
+        }} />
         {/* Add new worry */}
         {isAddingWorry ? (
           <div className="space-y-2">

@@ -192,7 +192,12 @@
       "tasteDefault3": "Chupe uma bala de menta",
       "smellDefault1": "Acenda uma vela aromática",
       "smellDefault2": "Óleos essenciais (lavanda)",
-      "smellDefault3": "Café fresco"
+      "smellDefault3": "Café fresco",
+      "howToSteps": [
+        "Adicione coisas que acalmam cada um dos seus cinco sentidos.",
+        "Use as sugestões padrão se você não tiver ideias.",
+        "Salve seu kit para que esteja pronto sempre que precisar de ancoragem."
+      ]
     },
     "safePlace": {
       "title": "Visualização do Lugar Seguro",
@@ -218,7 +223,12 @@
       "feelPlaceholder": "ex., Brisa quente...",
       "smell": "Cheirar",
       "smellQ": "O que você cheira?",
-      "smellPlaceholder": "ex., Chuva fresca, flores..."
+      "smellPlaceholder": "ex., Chuva fresca, flores...",
+      "howToSteps": [
+        "Imagine um lugar que pareça calmo e seguro — real ou imaginado.",
+        "Percorra o que você veria, ouviria, sentiria e cheiraria lá.",
+        "Salve-o para poder voltar sempre que se sentir sobrecarregado."
+      ]
     }
   },
   "moodGoal.hitTitle": "Você atingiu sua meta! 🎉",
@@ -2275,11 +2285,15 @@
     "savedEntry": "{{count}} entrada salva neste período",
     "mentionedOn": "Mencionado em",
     "timesCount": "{{count}} vezes",
+    "seeMorePatterns_one": "Mais {{count}} coisa apareceu pelo menos duas vezes: {{labels}}",
+    "seeMorePatterns_other": "Mais {{count}} coisas apareceram pelo menos duas vezes: {{labels}}",
     "sections": {
       "changesTitle": "O que está mudando",
       "changesSubtitle": "Este período comparado apenas com seu próprio período anterior.",
       "patternsTitle": "Padrões",
       "patternsSubtitle": "O que continua aparecendo quando você faz check-in — incluindo o que tende a vir logo antes de um dia mais difícil.",
+      "goingWellTitle": "O que está indo bem",
+      "goingWellSubtitle": "As coisas mais calmas e estáveis que também continuam aparecendo.",
       "helpsTitle": "O que ajuda",
       "helpsSubtitle": "Só o que seu próprio feedback confirma — nunca uma sugestão genérica."
     },
@@ -2291,6 +2305,7 @@
     "learning": {
       "changes": "Mais alguns check-ins com humor, sono, estresse ou energia vão tornar as mudanças visíveis aqui.",
       "patterns": "Temas recorrentes vão aparecer depois que a mesma coisa acontecer mais de uma vez.",
+      "goingWell": "Momentos mais calmos e estáveis vão aparecer aqui depois que o mesmo acontecer mais de uma vez.",
       "helps": "Conclua uma ação e diga como você se sentiu. O Theralink só vai chamar algo de útil quando seu feedback confirmar isso."
     },
     "doItNow": "Fazer agora",
@@ -2698,7 +2713,9 @@
       "defaultActionLabel": "Uma ação",
       "helpedBefore": "Ajudou {{helpful}} das últimas {{total}} vezes que você tentou.",
       "worthTrying": "{{label}} ajudou pelo menos uma vez.",
-      "notEnoughEvidence": "Você tentou {{label}}; o Theralink ainda está aprendendo como isso se encaixa."
+      "notEnoughEvidence": "Você tentou {{label}}; o Theralink ainda está aprendendo como isso se encaixa.",
+      "momentWorthTrying": "Trabalhar em \"{{label}}\" ajudou pelo menos uma vez.",
+      "momentNotEnoughEvidence": "Você trabalhou em \"{{label}}\"; o Theralink ainda está aprendendo como isso se encaixa."
     },
     "action": {
       "markedHelpful": "Marcado como útil",

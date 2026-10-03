@@ -23,7 +23,7 @@ export interface CarryingTrendItem {
 }
 export interface ProgressStory {
   hasAnyCheckIn: boolean; checkInCount: number; previousCheckInCount: number; summary: string;
-  daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; helps: HelpItem[];
+  daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; goingWell: PatternItem[]; helps: HelpItem[];
   focusAreas: string[]; journey: JourneyItem[]; carryingTrends: CarryingTrendItem[];
   wellbeingScore: number | null; previousWellbeingScore: number | null;
 }
@@ -81,7 +81,7 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
-        supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
+        supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
         supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
       ]);
       const all = (entriesRes.data ?? []) as any[];
@@ -185,6 +185,13 @@ export function useProgressStory(range: StoryRange) {
       changes.push(...topicChanges.slice(0, 3));
 
       const counts = new Map<string, number>();
+      // Positive/neutral feeling tags are reinforcement ("what's going
+      // well"), not a risk signal, so they're tracked separately from the
+      // "what tends to come before a harder day" patterns list. Matched on
+      // the raw tag slug (locale-independent) before it's translated into
+      // a label.
+      const POSITIVE_TAGS = new Set(['calm', 'calm_my_body', 'calm_body', 'steady', 'neutral', 'grateful', 'hopeful', 'lighter', 'proud', 'relieved']);
+      const valence = new Map<string, boolean>();
       // When each theme tends to show up, taken from the hour it was saved.
       const bands = new Map<string, Map<string, number>>();
       // How often each theme's own check-in was also a harder day (mood < 5)
@@ -213,6 +220,9 @@ export function useProgressStory(range: StoryRange) {
         const wordCount = value.split(/\s+/).filter(Boolean).length;
         if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') return;
         counts.set(value, (counts.get(value) ?? 0) + 1);
+        if (!valence.has(value)) {
+          valence.set(value, typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase()));
+        }
         const band = bandOf(at);
         if (band) {
           const inner = bands.get(value) ?? new Map<string, number>();
@@ -251,7 +261,8 @@ export function useProgressStory(range: StoryRange) {
         bump(row.entry_data?.focus_area, row.created_at);
         bump(row.entry_data?.emotion, row.created_at);
       }
-      const patterns: PatternItem[] = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, count]) => {
+      const allPatternEntries = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]);
+      const buildPatternItem = ([label, count]: [string, number], isPositive: boolean): PatternItem => {
         const inner = [...(bands.get(label)?.entries() ?? [])].sort((a, b) => b[1] - a[1]);
         const top = inner[0];
         // Only claim a time of day when most of the mentions actually cluster there.
@@ -259,10 +270,13 @@ export function useProgressStory(range: StoryRange) {
         const when = bandKey ? t(`progressStory.pattern.band.${bandKey}`) : null;
         const confidence = count >= 3 ? 'pattern' as const : 'early observation' as const;
 
+        // Positive/neutral tags are reinforcement, not a risk signal — they
+        // never get the "comes before a harder day" framing, regardless of
+        // how they happen to correlate with mood/stress.
         const corr = correlation.get(label);
-        const hardRatio = corr && corr.withMoodData >= 2 ? corr.hardDay / corr.withMoodData : 0;
-        const stressRatio = corr && corr.withMoodData >= 2 ? corr.highStress / corr.withMoodData : 0;
-        const notices = confidence === 'pattern' && (hardRatio >= 0.6 || stressRatio >= 0.6);
+        const hardRatio = !isPositive && corr && corr.withMoodData >= 2 ? corr.hardDay / corr.withMoodData : 0;
+        const stressRatio = !isPositive && corr && corr.withMoodData >= 2 ? corr.highStress / corr.withMoodData : 0;
+        const notices = !isPositive && confidence === 'pattern' && (hardRatio >= 0.6 || stressRatio >= 0.6);
         const signal: PatternItem['signal'] = confidence === 'early observation' ? 'early' : notices ? 'notice' : 'steady';
 
         const plural = count !== 1;
@@ -282,12 +296,14 @@ export function useProgressStory(range: StoryRange) {
           .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null }));
 
         return { label, count, confidence, when, signal, why, occurredOn };
-      });
+      };
+      const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
+      const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));
 
-      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();
+      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null; isMoment: boolean }>();
       for (const action of actions) {
         const label = String(action.action_title || t('progressStory.help.defaultActionLabel'));
-        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null };
+        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null, isMoment: action.action_source === 'moment' };
         item.total += 1;
         if (action.found_helpful === true) item.helpful += 1;
         // Most recent completion's route wins — actions are iterated newest-first.
@@ -297,10 +313,14 @@ export function useProgressStory(range: StoryRange) {
       const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {
         const ratio = value.helpful / value.total;
         const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
+        // A moment-tile label (e.g. "Anxious") names the feeling being worked
+        // through, not a technique — "X helped at least once" reads as
+        // nonsense for it, so it gets its own phrasing.
         const sentence = status === 'helped before'
           ? t('progressStory.help.helpedBefore', { helpful: value.helpful, total: value.total })
-          : status === 'worth trying again' ? t('progressStory.help.worthTrying', { label })
-          : t('progressStory.help.notEnoughEvidence', { label });
+          : status === 'worth trying again'
+            ? t(value.isMoment ? 'progressStory.help.momentWorthTrying' : 'progressStory.help.worthTrying', { label })
+            : t(value.isMoment ? 'progressStory.help.momentNotEnoughEvidence' : 'progressStory.help.notEnoughEvidence', { label });
         return { label, occurrences: value.total, status, sentence, href: value.route };
       });
 
@@ -345,7 +365,7 @@ export function useProgressStory(range: StoryRange) {
       const wellbeingScore = wellbeingScoreFor(current);
       const previousWellbeingScore = wellbeingScoreFor(previous);
 
-      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey, carryingTrends, wellbeingScore, previousWellbeingScore };
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, wellbeingScore, previousWellbeingScore };
     },
   });
 }

@@ -13,6 +13,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface Assessment {
   id: string;
@@ -270,6 +271,15 @@ export function BurnoutDiagnostic() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <ToolHowToCard howTo={{
+            summary: t('burnoutDiagnostic.howToSummary', 'This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.'),
+            steps: t('burnoutDiagnostic.howToSteps', { returnObjects: true, defaultValue: [
+              'Answer honestly based on how you have felt recently, not how you think you should feel.',
+              'Go through all nine questions — each one feeds into one of the three dimensions below.',
+              'Review your results and the recommended next steps for your primary dimension.',
+              'Retake it periodically and check your history to see whether things are improving.',
+            ] }) as string[],
+          }} />
           <div className="p-4 bg-muted/50 rounded-lg text-sm">
             <p className="font-medium mb-2">{t('burnoutDiagnostic.introListLabel', 'This assessment evaluates three burnout dimensions:')}</p>
             <ul className="space-y-1 text-muted-foreground">

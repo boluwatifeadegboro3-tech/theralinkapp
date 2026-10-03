@@ -318,7 +318,12 @@
       "tasteDefault3": "Zuig op een muntje",
       "smellDefault1": "Steek een geurkaars aan",
       "smellDefault2": "Etherische oliën (lavendel)",
-      "smellDefault3": "Verse koffie"
+      "smellDefault3": "Verse koffie",
+      "howToSteps": [
+        "Voeg dingen toe die elk van je vijf zintuigen kalmeren.",
+        "Gebruik de voorgestelde standaardwaarden als je geen ideeën hebt.",
+        "Sla je set op zodat die klaar is wanneer je grounding nodig hebt."
+      ]
     },
     "safePlace": {
       "title": "Veilige Plek Visualisatie",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "bijv., Warme bries...",
       "smell": "Ruiken",
       "smellQ": "Wat ruik je?",
-      "smellPlaceholder": "bijv., Frisse regen, bloemen..."
+      "smellPlaceholder": "bijv., Frisse regen, bloemen...",
+      "howToSteps": [
+        "Stel je een plek voor die rustig en veilig aanvoelt — echt of verbeeld.",
+        "Loop door wat je daar zou zien, horen, voelen en ruiken.",
+        "Sla het op zodat je er altijd naar kunt terugkeren als je je overweldigd voelt."
+      ]
     }
   },
   "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt! 🎉",
@@ -2274,11 +2284,15 @@
     "savedEntry": "{{count}} opgeslagen item in deze periode",
     "mentionedOn": "Genoemd op",
     "timesCount": "{{count}} keer",
+    "seeMorePatterns_one": "Nog {{count}} ding dat minstens twee keer voorkwam: {{labels}}",
+    "seeMorePatterns_other": "Nog {{count}} dingen die minstens twee keer voorkwamen: {{labels}}",
     "sections": {
       "changesTitle": "Wat er verandert",
       "changesSubtitle": "Deze periode alleen vergeleken met je eigen vorige periode.",
       "patternsTitle": "Patronen",
       "patternsSubtitle": "Wat steeds terugkomt bij je check-ins — inclusief wat vaak vlak voor een zwaardere dag opduikt.",
+      "goingWellTitle": "Wat goed gaat",
+      "goingWellSubtitle": "De rustigere, stabielere dingen die ook steeds terugkomen.",
       "helpsTitle": "Wat helpt",
       "helpsSubtitle": "Alleen wat je eigen feedback bevestigt — nooit een algemene suggestie."
     },
@@ -2290,6 +2304,7 @@
     "learning": {
       "changes": "Nog een paar check-ins met stemming, slaap, stress of energie maken veranderingen hier zichtbaar.",
       "patterns": "Terugkerende thema's verschijnen zodra hetzelfde meer dan één keer voorkomt.",
+      "goingWell": "Rustigere, stabielere momenten verschijnen hier zodra hetzelfde meer dan één keer voorkomt.",
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
     },
     "doItNow": "Doe het nu",
@@ -2697,7 +2712,9 @@
       "defaultActionLabel": "Een actie",
       "helpedBefore": "Hielp {{helpful}} van de laatste {{total}} keer dat je het probeerde.",
       "worthTrying": "{{label}} heeft minstens één keer geholpen.",
-      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past."
+      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past.",
+      "momentWorthTrying": "Werken aan \"{{label}}\" heeft minstens één keer geholpen.",
+      "momentNotEnoughEvidence": "Je hebt gewerkt aan \"{{label}}\"; Theralink leert nog hoe dit bij je past."
     },
     "action": {
       "markedHelpful": "Gemarkeerd als nuttig",

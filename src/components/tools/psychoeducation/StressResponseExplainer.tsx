@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const RESPONSES = [
   {
@@ -55,6 +56,14 @@ export function StressResponseExplainer() {
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
+          <ToolHowToCard howTo={{
+            summary: t('stressResponseExplainer.howToSummary', 'Your nervous system has four automatic responses to perceived threat. Tap each one to see its signs and learn which one you default to.'),
+            steps: t('stressResponseExplainer.howToSteps', { returnObjects: true, defaultValue: [
+              'Tap each response to see its signs.',
+              'Notice which one feels most familiar to you under stress.',
+              'Try the suggested regulation technique when you notice that response happening.',
+            ] }) as string[],
+          }} />
           <div className="grid grid-cols-2 gap-2">
             {RESPONSES.map((r, i) => (
               <button

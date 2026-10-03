@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const STEP_KEYS = ['trigger', 'anxiousThought', 'physicalResponse', 'avoidance', 'reinforcement'] as const;
 const STEP_COLORS = [
@@ -34,6 +35,10 @@ export function AnxietyCycleExplainer() {
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
+          <ToolHowToCard howTo={{
+            summary: t('anxietyCycle.howToSummary'),
+            steps: t('anxietyCycle.howToSteps', { returnObjects: true }) as string[],
+          }} />
           {/* Visual cycle */}
           <div className="relative">
             <div className="space-y-2">

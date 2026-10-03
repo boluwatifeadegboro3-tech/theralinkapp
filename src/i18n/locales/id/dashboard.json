@@ -566,7 +566,12 @@
       "tasteDefault3": "Hisap permen mint",
       "smellDefault1": "Nyalakan lilin aromaterapi",
       "smellDefault2": "Minyak esensial (lavender)",
-      "smellDefault3": "Kopi segar"
+      "smellDefault3": "Kopi segar",
+      "howToSteps": [
+        "Tambahkan hal-hal yang menenangkan masing-masing dari lima indra Anda.",
+        "Gunakan default yang disarankan jika Anda kehabisan ide.",
+        "Simpan kit Anda agar siap kapan pun Anda membutuhkan grounding."
+      ]
     },
     "safePlace": {
       "title": "Visualisasi Tempat Aman",
@@ -592,7 +597,12 @@
       "feelPlaceholder": "cth., Angin hangat...",
       "smell": "Mencium",
       "smellQ": "Apa yang kamu cium?",
-      "smellPlaceholder": "cth., Hujan segar, bunga..."
+      "smellPlaceholder": "cth., Hujan segar, bunga...",
+      "howToSteps": [
+        "Bayangkan tempat yang terasa tenang dan aman — nyata atau imajinasi.",
+        "Pikirkan apa yang akan Anda lihat, dengar, rasakan, dan cium di sana.",
+        "Simpan agar Anda bisa kembali ke sana kapan pun Anda merasa kewalahan."
+      ]
     }
   },
   "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
@@ -2272,11 +2282,15 @@
     "savedEntry": "{{count}} entri tersimpan dalam periode ini",
     "mentionedOn": "Disebutkan pada",
     "timesCount": "{{count}} kali",
+    "seeMorePatterns_one": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
+    "seeMorePatterns_other": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
     "sections": {
       "changesTitle": "Apa yang berubah",
       "changesSubtitle": "Periode ini hanya dibandingkan dengan periode sebelumnya Anda sendiri.",
       "patternsTitle": "Pola",
       "patternsSubtitle": "Apa yang terus muncul saat Anda check-in — termasuk apa yang cenderung muncul tepat sebelum hari yang lebih sulit.",
+      "goingWellTitle": "Yang berjalan baik",
+      "goingWellSubtitle": "Hal-hal yang lebih tenang dan stabil yang juga terus muncul.",
       "helpsTitle": "Apa yang membantu",
       "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum."
     },
@@ -2288,6 +2302,7 @@
     "learning": {
       "changes": "Beberapa check-in lagi dengan suasana hati, tidur, stres, atau energi akan membuat perubahan terlihat di sini.",
       "patterns": "Tema yang berulang akan muncul setelah hal yang sama terjadi lebih dari sekali.",
+      "goingWell": "Momen yang lebih tenang dan stabil akan muncul di sini setelah hal yang sama terjadi lebih dari sekali.",
       "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
     },
     "doItNow": "Lakukan sekarang",
@@ -2695,7 +2710,9 @@
       "defaultActionLabel": "Sebuah tindakan",
       "helpedBefore": "Membantu {{helpful}} dari {{total}} kali terakhir kamu mencobanya.",
       "worthTrying": "{{label}} membantu setidaknya sekali.",
-      "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu."
+      "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu.",
+      "momentWorthTrying": "Mengatasi \"{{label}}\" membantu setidaknya sekali.",
+      "momentNotEnoughEvidence": "Kamu mengatasi \"{{label}}\"; Theralink masih mempelajari seberapa cocok ini untukmu."
     },
     "action": {
       "markedHelpful": "Ditandai membantu",

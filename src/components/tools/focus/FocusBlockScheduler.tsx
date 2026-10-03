@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type BlockPhase = 'setup' | 'running' | 'done';
 
@@ -263,6 +264,10 @@ export function FocusBlockScheduler() {
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
+        <ToolHowToCard howTo={{
+          summary: t('focusBlock.howToSummary'),
+          steps: t('focusBlock.howToSteps', { returnObjects: true }) as string[],
+        }} />
         <div className="space-y-2">
           <label className="text-sm font-medium">What are you working on?</label>
           <Input

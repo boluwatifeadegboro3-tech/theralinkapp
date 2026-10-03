@@ -177,7 +177,12 @@
       "tasteDefault3": "含一颗薄荷糖",
       "smellDefault1": "点燃香薰蜡烛",
       "smellDefault2": "精油（薰衣草）",
-      "smellDefault3": "新鲜咖啡"
+      "smellDefault3": "新鲜咖啡",
+      "howToSteps": [
+        "为你的五种感官分别添加能安抚它们的事物。",
+        "如果想不出主意，可以使用建议的默认选项。",
+        "保存你的工具包，以便在需要安定时随时可用。"
+      ]
     },
     "safePlace": {
       "title": "安全空间可视化",
@@ -203,7 +208,12 @@
       "feelPlaceholder": "例如：温暖的微风...",
       "smell": "闻",
       "smellQ": "你闻到了什么？",
-      "smellPlaceholder": "例如：新鲜的雨水，花朵..."
+      "smellPlaceholder": "例如：新鲜的雨水，花朵...",
+      "howToSteps": [
+        "想象一个让你感觉平静安全的地方——真实的或想象的。",
+        "回想一下你在那里会看到、听到、感受到和闻到什么。",
+        "保存它，以便你在感到不堪重负时随时可以回去。"
+      ]
     }
   },
   "moodGoal.hitTitle": "你达到了心情目标！🎉",
@@ -2275,11 +2285,15 @@
     "savedEntry": "此时段内共保存了 {{count}} 条记录",
     "mentionedOn": "提及于",
     "timesCount": "{{count}} 次",
+    "seeMorePatterns_one": "还有 {{count}} 件事至少出现了两次：{{labels}}",
+    "seeMorePatterns_other": "还有 {{count}} 件事至少出现了两次：{{labels}}",
     "sections": {
       "changesTitle": "正在发生的变化",
       "changesSubtitle": "此时段仅与你自己之前的时段进行比较。",
       "patternsTitle": "规律",
       "patternsSubtitle": "你在签到时反复提到的内容——包括通常在艰难的一天来临之前出现的迹象。",
+      "goingWellTitle": "进展顺利的事",
+      "goingWellSubtitle": "同样反复出现的、更平静、更稳定的事情。",
       "helpsTitle": "有帮助的方法",
       "helpsSubtitle": "只呈现有你自己反馈支持的内容——绝不是泛泛的建议。"
     },
@@ -2291,6 +2305,7 @@
     "learning": {
       "changes": "再多几次记录心情、睡眠、压力或精力的签到，变化就会在这里显现出来。",
       "patterns": "当同一件事出现不止一次时，反复出现的主题就会显示在这里。",
+      "goingWell": "当同一个平静时刻出现不止一次时，它就会显示在这里。",
       "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。"
     },
     "doItNow": "立即执行",
@@ -2698,7 +2713,9 @@
       "defaultActionLabel": "一项行动",
       "helpedBefore": "在你最近尝试的 {{total}} 次中，有 {{helpful}} 次有帮助。",
       "worthTrying": "{{label}}至少帮助过一次。",
-      "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。"
+      "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。",
+      "momentWorthTrying": "处理\"{{label}}\"至少帮助过一次。",
+      "momentNotEnoughEvidence": "你处理了\"{{label}}\"；Theralink 还在了解这对你的适用情况。"
     },
     "action": {
       "markedHelpful": "标记为有帮助",

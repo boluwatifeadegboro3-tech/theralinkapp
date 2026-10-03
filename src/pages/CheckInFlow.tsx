@@ -251,7 +251,7 @@ export default function CheckInFlow() {
       if (error || d.source !== 'ai') throw new Error('unavailable');
 
       if (Array.isArray(d.feeling_tags) && d.feeling_tags.length) {
-        setAiTags((prev) => unique([...prev, ...d.feeling_tags]).slice(0, 8));
+        setAiTags(unique(d.feeling_tags as string[]).slice(0, 8));
       }
       if (Array.isArray(d.themes) && d.themes.length) setAiThemes(d.themes);
       if (Array.isArray(d.body_zones) && d.body_zones.length) setAiZones(d.body_zones);
@@ -693,7 +693,7 @@ export default function CheckInFlow() {
       if (!error && (data as any)?.reflection) {
         const r = cleanAiText((data as any).reflection);
         setReflection(r);
-        if (rowId) await supabase.from('check_ins').update({ reflection: r, reflection_text: r }).eq('id', rowId);
+        if (rowId) await supabase.from('check_ins').update({ reflection: r }).eq('id', rowId);
       } else {
         setReflection(fallbackReflection());
       }
@@ -901,6 +901,7 @@ export default function CheckInFlow() {
                         actionTitle: step.title,
                         actionSource: 'focus_recommendation',
                         sourceId: step.id,
+                        checkinId: savedRowId ?? resumeId ?? null,
                         focusArea,
                         route: step.route || null,
                       }).then((completionId) => {

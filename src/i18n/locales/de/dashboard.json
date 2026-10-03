@@ -181,7 +181,12 @@
       "tasteDefault3": "Pfefferminzbonbon lutschen",
       "smellDefault1": "Duftkerze anzünden",
       "smellDefault2": "Ätherische Öle (Lavendel)",
-      "smellDefault3": "Frischer Kaffee"
+      "smellDefault3": "Frischer Kaffee",
+      "howToSteps": [
+        "Füge Dinge hinzu, die jeden deiner fünf Sinne beruhigen.",
+        "Nutze die vorgeschlagenen Standardwerte, wenn dir keine Ideen einfallen.",
+        "Speichere dein Set, damit es bereit ist, wann immer du Erdung brauchst."
+      ]
     },
     "safePlace": {
       "title": "Sichere-Ort-Visualisierung",
@@ -207,7 +212,12 @@
       "feelPlaceholder": "z.B. Warme Brise, weiches Gras...",
       "smell": "Riechen",
       "smellQ": "Was riechst du?",
-      "smellPlaceholder": "z.B. Frischer Regen, Blumen..."
+      "smellPlaceholder": "z.B. Frischer Regen, Blumen...",
+      "howToSteps": [
+        "Stelle dir einen Ort vor, der sich ruhig und sicher anfühlt – echt oder vorgestellt.",
+        "Geh durch, was du dort sehen, hören, fühlen und riechen würdest.",
+        "Speichere ihn, damit du jederzeit zurückkehren kannst, wenn du überwältigt bist."
+      ]
     }
   },
   "moodGoal.hitTitle": "Du hast dein Stimmungsziel erreicht! 🎉",
@@ -2275,11 +2285,15 @@
     "savedEntry": "{{count}} gespeicherter Eintrag in diesem Zeitraum",
     "mentionedOn": "Erwähnt am",
     "timesCount": "{{count}} Mal",
+    "seeMorePatterns_one": "Noch {{count}} weitere Sache, die mindestens zweimal aufgetaucht ist: {{labels}}",
+    "seeMorePatterns_other": "Noch {{count}} weitere Dinge, die mindestens zweimal aufgetaucht sind: {{labels}}",
     "sections": {
       "changesTitle": "Was sich verändert",
       "changesSubtitle": "Dieser Zeitraum nur mit Ihrem eigenen vorherigen Zeitraum verglichen.",
       "patternsTitle": "Muster",
       "patternsSubtitle": "Was bei Ihren Check-ins immer wieder auftaucht — einschließlich dessen, was tendenziell kurz vor einem schwereren Tag auftritt.",
+      "goingWellTitle": "Was gut läuft",
+      "goingWellSubtitle": "Die ruhigeren, stabileren Dinge, die ebenfalls immer wieder auftauchen.",
       "helpsTitle": "Was hilft",
       "helpsSubtitle": "Nur das, was Ihr eigenes Feedback bestätigt — nie ein allgemeiner Vorschlag."
     },
@@ -2291,6 +2305,7 @@
     "learning": {
       "changes": "Ein paar weitere Check-ins mit Stimmung, Schlaf, Stress oder Energie machen Veränderungen hier sichtbar.",
       "patterns": "Wiederkehrende Themen erscheinen, sobald dieselbe Sache mehr als einmal auftaucht.",
+      "goingWell": "Ruhigere, stabilere Momente erscheinen hier, sobald derselbe mehr als einmal auftaucht.",
       "helps": "Schließen Sie eine Aktion ab und sagen Sie, wie sie sich angefühlt hat. Theralink nennt etwas nur dann hilfreich, wenn Ihr Feedback das bestätigt."
     },
     "doItNow": "Jetzt machen",
@@ -2698,7 +2713,9 @@
       "defaultActionLabel": "Eine Aktion",
       "helpedBefore": "Hat {{helpful}} der letzten {{total}} Male geholfen, als du es versucht hast.",
       "worthTrying": "{{label}} hat mindestens einmal geholfen.",
-      "notEnoughEvidence": "Du hast {{label}} ausprobiert; Theralink lernt noch, wie das zu dir passt."
+      "notEnoughEvidence": "Du hast {{label}} ausprobiert; Theralink lernt noch, wie das zu dir passt.",
+      "momentWorthTrying": "Die Arbeit an „{{label}}“ hat mindestens einmal geholfen.",
+      "momentNotEnoughEvidence": "Du hast an „{{label}}“ gearbeitet; Theralink lernt noch, wie das zu dir passt."
     },
     "action": {
       "markedHelpful": "Als hilfreich markiert",

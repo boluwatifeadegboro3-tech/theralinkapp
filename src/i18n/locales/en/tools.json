@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Habit added",
     "habitRemoved": "Habit removed",
-    "toastSaveFailedTitle": "Could not save that change"
+    "toastSaveFailedTitle": "Could not save that change",
+    "howToSummary": "Track small daily habits and watch your consistency build over the week — the grid makes your streak visible so it is easier to keep going.",
+    "howToSteps": [
+      "Add a habit you want to build — keep it small and specific.",
+      "Tap the box for today each time you do it.",
+      "Look back at the week to see your pattern, not just today.",
+      "Remove a habit anytime it no longer fits what you need."
+    ]
   },
   "microTaskGoals": {
     "title": "Micro-Task Goals",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "e.g., Improve sleep routine",
     "taskPlaceholder": "Add a micro-task...",
     "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "goalCompleted": "🎉 Goal completed!",
+    "howToSummary": "Break a bigger goal into small tasks you can actually check off — momentum comes from finishing small things, not from the size of the goal.",
+    "howToSteps": [
+      "Name a goal you are working toward.",
+      "Break it into a few small, concrete tasks — small enough to finish in one sitting.",
+      "Check off tasks as you complete them and watch the progress bar fill.",
+      "Add more tasks as the goal evolves; it is fine to adjust as you go."
+    ]
   },
   "exposureLadder": {
     "title": "Exposure Ladder",
@@ -348,6 +362,13 @@
     "leastScary": "Least scary",
     "mostScary": "Most scary",
     "howToUse": "How to use:",
+    "howToSummary": "Build your fear hierarchy from easiest to hardest, then practice working up it.",
+    "howToSteps": [
+      "Add situations that trigger anxiety, rated 1-10.",
+      "Start practicing with the lowest-intensity items.",
+      "Record each attempt, whether successful or not.",
+      "Move up the ladder as you build confidence."
+    ],
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
@@ -371,7 +392,15 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively — finding evidence for and against it — to develop a more balanced perspective.",
+    "howToSteps": [
+      "Write down the situation and the automatic thought exactly as it came to you.",
+      "Name the emotion and how intense it felt.",
+      "List evidence that supports the thought, then evidence against it.",
+      "Write a more balanced, realistic version of the thought.",
+      "Rate how intense the feeling is now, after challenging it."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -404,7 +433,14 @@
     },
     "revisitAt": "Revisit {{date}}",
     "notUntil": "Not until {{date}} — you can still process it early if you need to.",
-    "toastSaveFailedTitle": "Could not save that"
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Instead of pushing a worry away or getting stuck in it, park it for a specific time. This gives your mind permission to stop right now, knowing you'll come back to it.",
+    "howToSteps": [
+      "Write down the worry and pick when you'll revisit it.",
+      "Let it go until that time comes — you've already scheduled it.",
+      "When the time arrives, open it and decide what to do, if anything.",
+      "Mark it processed once you've thought it through."
+    ]
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -417,7 +453,14 @@
     "savedDesc": "Check your patterns over time.",
     "cognitiveLoad": "Cognitive Load",
     "decisions": "Decisions Made",
-    "toastSaveFailedTitle": "Could not save your audit"
+    "toastSaveFailedTitle": "Could not save your audit",
+    "howToSummary": "A quick way to see what's draining your energy today and what's giving it back.",
+    "howToSteps": [
+      "List what's draining your energy right now, big or small.",
+      "List what's restoring or giving you energy.",
+      "Save today's audit to see your energy balance.",
+      "Come back daily to notice patterns in what drains or helps you."
+    ]
   },
   "behavioralActivation": {
     "title": "Behavioral Activation Log",
@@ -457,7 +500,14 @@
     "howDidItGo": "How did it go?",
     "pleasureHint": "How enjoyable was it?",
     "masteryHint": "How accomplished do you feel?",
-    "toastSaveFailedTitle": "Could not save that"
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment — even before you feel motivated to do them.",
+    "howToSteps": [
+      "Pick an activity from the quick picks, or add your own — something small still counts.",
+      "Do the activity even without motivation — action usually comes before motivation, not after.",
+      "Afterward, rate how much pleasure and mastery it gave you — this builds real evidence of what helps.",
+      "Check your completed list when you're stuck for ideas on what to try next."
+    ]
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -472,7 +522,14 @@
     "breakTime": "Break Time",
     "distractions": "Distractions",
     "toastSavedTitle": "Focus block saved",
-    "toastSaveFailedTitle": "Could not save"
+    "toastSaveFailedTitle": "Could not save",
+    "howToSummary": "Pick one task and a time block, then protect that time. Distractions get logged instead of acted on, so they don't pull you out of flow.",
+    "howToSteps": [
+      "Name the single task you'll focus on and choose a duration.",
+      "Start the block and work only on that task.",
+      "When something distracts you, log it in the catcher instead of stopping to deal with it.",
+      "At the end, rate your focus and note what you got done."
+    ]
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -484,7 +541,14 @@
     "sessionSaved": "Session saved!",
     "sessionSavedDesc": "You're building healthier thinking patterns.",
     "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "thoughtPlaceholder": "Write down what's on your mind...",
+    "howToSummary": "Give yourself permission to think through a worry — but only for a set time. This contains rumination instead of letting it take over your whole day.",
+    "howToSteps": [
+      "Name the specific thought or worry you want to focus on.",
+      "Start the timer and let yourself fully think it through — no judging, no solving, just thinking.",
+      "When time's up, stop and jot down any insight before moving on.",
+      "If the worry comes back later, remind yourself you already gave it its time."
+    ]
   },
   "worryTree": {
     "title": "Worry Tree",
@@ -534,7 +598,14 @@
     "wellDone": "Well done!",
     "workThroughAnother": "Work through another worry",
     "toastSavedTitle": "Session saved",
-    "toastSavedDescription": "Your worry tree reflection has been saved."
+    "toastSavedDescription": "Your worry tree reflection has been saved.",
+    "howToSummary": "Sort a worry into something you can act on or something you need to let go of, using the classic worry-tree method.",
+    "howToSteps": [
+      "Name the worry you're stuck on.",
+      "Ask yourself: is there anything I can actually do about this?",
+      "If yes, make a small action plan. If no, practice letting it go.",
+      "Notice how it feels to have sorted it either way."
+    ]
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -566,7 +637,13 @@
     "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
     "keyTakeawayLabel": "Key takeaway",
     "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.",
-    "tryThoughtChallengerBtn": "Try the Thought Challenger →"
+    "tryThoughtChallengerBtn": "Try the Thought Challenger →",
+    "howToSummary": "Anxiety feeds itself through a loop. Tap each stage to see what's happening and why it keeps going.",
+    "howToSteps": [
+      "Tap each stage of the cycle to read what happens at that point.",
+      "Notice where in the loop you usually get caught.",
+      "Use the related tool below to practice breaking the cycle at that stage."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -617,6 +694,12 @@
         "example": "\"My friend cancelled. it must be because of me.\"",
         "fix": "Consider all possible explanations, not just self-blame."
       }
+    ],
+    "howToSummary": "Thinking traps make situations feel worse than they really are. Tap each one to see an example and a way to counter it.",
+    "howToSteps": [
+      "Tap a distortion to see a real-world example of how it sounds in your head.",
+      "Read the suggested reframe next to it.",
+      "Notice which ones show up most for you — that's where to focus first."
     ]
   },
   "boundaryBuilder": {
@@ -669,7 +752,14 @@
       "emotional": "Emotional",
       "physical": "Physical",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "A boundary only works if you have the words ready before you need them. Write the boundary and a response script now, while you're calm.",
+    "howToSteps": [
+      "Pick the area of life where you need a boundary.",
+      "Write the boundary itself in plain, simple terms.",
+      "Draft a short response script you can say out loud in the moment.",
+      "Mark it \"used\" each time you say it — that builds confidence it gets easier."
+    ]
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -700,7 +790,14 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "howToSummary": "Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
+    "howToSteps": [
+      "Browse by category or look through all templates for the conversation you need.",
+      "Tap a template to open it and fill in the bracketed parts with your own details.",
+      "Edit the wording freely until it sounds like something you would actually say.",
+      "Copy it to use right away, or save it as a favorite for next time."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -748,7 +845,14 @@
     "environmentSafetyTitle": "7. Making the environment safe",
     "reasonsForLivingTitle": "8. My reasons for living",
     "saveSafetyPlanBtn": "Save safety plan",
-    "toastSavedTitle": "Safety plan saved"
+    "toastSavedTitle": "Safety plan saved",
+    "howToSummary": "Build your safety plan now, while you are calm, so it is ready exactly when you need it most.",
+    "howToSteps": [
+      "Fill in your warning signs and coping strategies honestly — this plan is just for you.",
+      "Add people and places that help you feel distracted or grounded.",
+      "List support contacts and professionals so the numbers are already in one place.",
+      "Save it, and come back to update it any time your situation changes."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -788,7 +892,14 @@
     "toastSavedTitle": "Translation saved",
     "toastSavedDescription": "Added to your kinder vocabulary library.",
     "toastDeletedTitle": "Deleted",
-    "toastDeletedDescription": "Translation removed."
+    "toastDeletedDescription": "Translation removed.",
+    "howToSummary": "When your inner critic gets loud, this tool helps you catch the harsh thought and rewrite it in a kinder, more honest voice.",
+    "howToSteps": [
+      "Write down exactly what your inner critic is saying.",
+      "Use a guiding prompt if you're stuck on how to respond.",
+      "Write a compassionate, more balanced translation of that thought.",
+      "Save it to your library so you can return to it later."
+    ]
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -818,7 +929,14 @@
     "fillInPrompt": "Fill in what's on your mind before your next session.",
     "toastSavedTitle": "Session prep saved",
     "toastSavedDescription": "Your notes are ready for your next session.",
-    "toastSaveFailedTitle": "Could not save your notes"
+    "toastSaveFailedTitle": "Could not save your notes",
+    "howToSummary": "Jot down what happened this week and what you want to bring up, so you walk into your next session ready instead of trying to remember it all on the spot.",
+    "howToSteps": [
+      "Note the week's events and how they felt while they're still fresh.",
+      "Write down the one thing you most want to bring up.",
+      "Add any questions you want to ask your therapist.",
+      "Save it, and pull it up right before your session starts."
+    ]
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -857,7 +975,14 @@
     "recentTriggersHeading": "Recent triggers",
     "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
     "emptyTitle": "No triggers logged yet.",
-    "emptySubtitle": "Tracking patterns helps you and your therapist."
+    "emptySubtitle": "Tracking patterns helps you and your therapist.",
+    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded — patterns become visible once you compare a few entries.",
+    "howToSteps": [
+      "Log the situation as soon as you can afterward, while details are fresh.",
+      "Pick the feeling it brought up and rate how intense it was.",
+      "Note how you actually responded — not how you wish you had.",
+      "Review past entries every so often to spot recurring triggers or useful responses."
+    ]
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -880,7 +1005,14 @@
     "noReflectionsYet": "No reflections yet.",
     "habitHint": "A 5-minute weekly habit that compounds fast.",
     "toastSavedTitle": "Reflection saved",
-    "toastSavedDescription": "Great work reflecting on your week."
+    "toastSavedDescription": "Great work reflecting on your week.",
+    "howToSummary": "A short weekly check-in with yourself — what went well, what was hard, and what you'd do differently — builds self-awareness over time.",
+    "howToSteps": [
+      "Write one or two things that went well this week.",
+      "Note what felt challenging or difficult.",
+      "Think of one thing you'd do differently next time.",
+      "Save it and come back next week to build the habit."
+    ]
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -894,7 +1026,14 @@
     "emptyState": "No challenges tracked yet",
     "toastAddedTitle": "Challenge added",
     "toastAddFailedTitle": "Could not save challenge",
-    "toastRemovedTitle": "Challenge removed"
+    "toastRemovedTitle": "Challenge removed",
+    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step — the goal is practice, not perfection.",
+    "howToSteps": [
+      "Add a small social challenge — pick an example or write your own.",
+      "Rate how difficult it feels before you attempt it.",
+      "After trying, log whether you did it, did it partially, or avoided it, and why.",
+      "Start with easier challenges and work up to harder ones as your confidence builds."
+    ]
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",
@@ -933,14 +1072,22 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "howToSummary": "Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.",
+    "howToSteps": [
+      "Describe the specific change or transition you are navigating.",
+      "Pick the stage that honestly matches where you are right now — not where you wish you were.",
+      "Answer the reflection prompts for that stage.",
+      "Save it and revisit later to see how your stage has shifted over time."
+    ]
   },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "How it works"
   },
   "burnoutDiagnostic": {
     "title": "Burnout Diagnostic",
@@ -1034,7 +1181,14 @@
         "Consider speaking with a mental health professional",
         "This is a signal to make significant changes.don't push through alone"
       ]
-    }
+    },
+    "howToSummary": "This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.",
+    "howToSteps": [
+      "Answer honestly based on how you have felt recently, not how you think you should feel.",
+      "Go through all nine questions — each one feeds into one of the three dimensions below.",
+      "Review your results and the recommended next steps for your primary dimension.",
+      "Retake it periodically and check your history to see whether things are improving."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP Skill. DBT Regulation",
@@ -1104,7 +1258,14 @@
     "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
-    "toastSaveFailed": "Could not save. try again"
+    "toastSaveFailed": "Could not save. try again",
+    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast — pick one technique and follow it through.",
+    "howToSteps": [
+      "Choose the technique that fits what you have available right now.",
+      "Rate how intense the feeling is before you start.",
+      "Follow the steps for that technique.",
+      "Rate the intensity again afterward to see what shifted."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Attachment Styles",
@@ -1152,7 +1313,13 @@
           "Often linked to early trauma"
         ]
       }
-    }
+    },
+    "howToSummary": "How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.",
+    "howToSteps": [
+      "Tap each attachment style to read its core pattern and traits.",
+      "Notice which style(s) sound most like you — most people are a mix depending on the relationship.",
+      "Use this as a starting point for self-understanding, not a fixed label."
+    ]
   },
   "stressResponseExplainer": {
     "title": "The Stress Response",
@@ -1202,7 +1369,13 @@
           "Losing sense of self"
         ]
       }
-    }
+    },
+    "howToSummary": "Your nervous system has four automatic responses to perceived threat. Tap each one to see its signs and learn which one you default to.",
+    "howToSteps": [
+      "Tap each response to see its signs.",
+      "Notice which one feels most familiar to you under stress.",
+      "Try the suggested regulation technique when you notice that response happening."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "The Window of Tolerance",
@@ -1247,7 +1420,13 @@
         ],
         "regulation": "Movement, sensory stimulation, temperature change"
       }
-    }
+    },
+    "howToSummary": "Your nervous system has a zone where you can cope well with stress. Read each zone to recognize when you have left it and what helps you return.",
+    "howToSteps": [
+      "Read through all three zones to understand the full range.",
+      "Notice which zone you're in right now.",
+      "Try the suggested regulation technique for that zone to help you return to your window."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing Timer",
@@ -1283,7 +1462,12 @@
       "p3": "Observe the urge without judging it. It is information, not a command.",
       "p4": "You're past the halfway point. Many urges peak between 5–10 minutes. Notice if it's shifting.",
       "p5": "You are not your urge. There is space between the feeling and the action. You are in that space."
-    }
+    },
+    "howToSteps": [
+      "Notice the urge without acting on it.",
+      "Watch it rise, peak, and pass like a wave.",
+      "Stay present — most urges lose their peak intensity within about 15 minutes."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Relapse Prevention Plan",
@@ -1315,7 +1499,14 @@
         "subtitle": "People who can help when things get tough",
         "placeholder": "e.g., My therapist, my best friend Sarah..."
       }
-    }
+    },
+    "howToSummary": "Identify your risks before they turn into a setback, and have a plan ready for the moment you need it.",
+    "howToSteps": [
+      "List your triggers and early warning signs honestly, even the small ones.",
+      "Write coping strategies you can actually use in the moment, not just in theory.",
+      "Add people you can reach out to, and commit to doing it before things get worse.",
+      "Review this plan regularly with your therapist and update it as you learn more about yourself."
+    ]
   },
   "needFinder": {
     "showMe": "Show me",

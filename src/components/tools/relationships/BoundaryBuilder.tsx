@@ -12,6 +12,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type Boundary = {
   id: string;
@@ -144,6 +145,10 @@ export function BoundaryBuilder() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('boundaryBuilder.howToSummary'),
+          steps: t('boundaryBuilder.howToSteps', { returnObjects: true }) as string[],
+        }} />
         {/* Add new boundary */}
         {isAdding ? (
           <div className="space-y-4 p-4 bg-muted/30 rounded-lg">

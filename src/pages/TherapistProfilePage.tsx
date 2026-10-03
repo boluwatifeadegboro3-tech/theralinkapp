@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
   Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
-  PlayCircle, Heart, GraduationCap, DollarSign, X,
+  PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen,
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -360,6 +360,9 @@ export default function TherapistProfilePage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start gap-2 flex-wrap">
                       <h1 className="text-2xl font-bold text-foreground leading-tight">{displayName}</h1>
+                      {t.public_pronouns && (
+                        <span className="text-sm text-muted-foreground self-end mb-0.5">{t.public_pronouns}</span>
+                      )}
                       {verified && (
                         <Badge className="bg-success text-success-foreground gap-1 mt-1">
                           <Check className="h-3 w-3" /> {tr('profilePage.verifiedBadge')}
@@ -401,12 +404,27 @@ export default function TherapistProfilePage() {
                     </Badge>
                   ))}
                 </div>
+                {t.website_url && (
+                  <a
+                    href={t.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
+                  >
+                    <Globe className="h-3.5 w-3.5" /> {tr('profilePage.visitWebsite')}
+                  </a>
+                )}
               </CardContent>
             </Card>
 
             {/* 2. ABOUT */}
-            {(t.public_bio || t.intro_video_url) && (
+            {(t.short_bio || t.public_bio || t.intro_video_url) && (
               <SectionCard title={tr('profilePage.aboutName', { firstName: displayName.split(' ')[0] })} icon={Heart}>
+                {t.short_bio && (
+                  <p className="text-sm font-medium text-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                    {t.short_bio}
+                  </p>
+                )}
                 {t.public_bio && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
                     {t.public_bio}
@@ -424,7 +442,7 @@ export default function TherapistProfilePage() {
             )}
 
             {/* 3. AREAS I CAN HELP WITH */}
-            {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0) && (
+            {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0 || t.who_i_work_with || t.min_client_age || t.max_client_age || t.faith_based || (t.cultural_expertise && t.cultural_expertise.length > 0)) && (
               <SectionCard title={tr('profilePage.areasICanHelpWith')} icon={Sparkles}>
                 <TagRow items={focusAreas} variant="secondary" />
                 {clientTypes.length > 0 && (
@@ -434,6 +452,32 @@ export default function TherapistProfilePage() {
                     </div>
                     <TagRow items={clientTypes} variant="outline" />
                   </div>
+                )}
+                {t.who_i_work_with && (
+                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
+                    {t.who_i_work_with}
+                  </p>
+                )}
+                {(t.min_client_age || t.max_client_age) && (
+                  <p className="text-sm text-muted-foreground pt-1">
+                    <span className="font-medium text-foreground">{tr('profilePage.clientAgeRangeLabel')} </span>
+                    {t.min_client_age && t.max_client_age
+                      ? tr('profilePage.clientAgeRangeValue', { min: t.min_client_age, max: t.max_client_age })
+                      : t.min_client_age
+                        ? tr('profilePage.clientAgeMinOnly', { min: t.min_client_age })
+                        : tr('profilePage.clientAgeMaxOnly', { max: t.max_client_age })}
+                  </p>
+                )}
+                {t.cultural_expertise && t.cultural_expertise.length > 0 && (
+                  <div className="pt-2">
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.culturalExpertise')}</div>
+                    <TagRow items={t.cultural_expertise} variant="outline" />
+                  </div>
+                )}
+                {t.faith_based && (
+                  <Badge variant="outline" className="gap-1 mt-1">
+                    <Heart className="h-3 w-3" /> {tr('profilePage.faithBasedPractice')}
+                  </Badge>
                 )}
                 {goodFit.length > 0 && (
                   <div className="pt-2">
@@ -482,6 +526,35 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
+            {/* 4b. GETTING STARTED */}
+            {(t.welcome_message || t.treatment_philosophy || t.first_session_expectations) && (
+              <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
+                {t.welcome_message && (
+                  <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3">
+                    <p className="text-sm text-foreground whitespace-pre-line leading-relaxed italic">
+                      "{t.welcome_message}"
+                    </p>
+                  </div>
+                )}
+                {t.treatment_philosophy && (
+                  <div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.treatmentPhilosophyLabel')}</div>
+                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                      {t.treatment_philosophy}
+                    </p>
+                  </div>
+                )}
+                {t.first_session_expectations && (
+                  <div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.firstSessionExpectationsLabel')}</div>
+                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                      {t.first_session_expectations}
+                    </p>
+                  </div>
+                )}
+              </SectionCard>
+            )}
+
             {/* 5. EXPERIENCE */}
             {t.public_years_experience ? (
               <SectionCard title={tr('profilePage.experience')} icon={Award}>
@@ -499,8 +572,30 @@ export default function TherapistProfilePage() {
             ) : null}
 
             {/* 5b. CREDENTIALS & BACKGROUND */}
-            {(t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.practice_website || socialLinkEntries.length > 0) && (
+            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
               <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
+                {(t.accreditation_body || t.accreditation_number || t.years_licensed) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    {t.accreditation_body && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationBody')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_body}</span>
+                      </div>
+                    )}
+                    {t.accreditation_number && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationNumber')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_number}</span>
+                      </div>
+                    )}
+                    {t.years_licensed && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.yearsLicensedLabel')}</span>{' '}
+                        <span className="font-medium">{t.years_licensed}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {t.education_details && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
                 )}
@@ -514,6 +609,18 @@ export default function TherapistProfilePage() {
                   <div>
                     <span className="text-xs text-muted-foreground">{tr('profilePage.additionalCertifications')}</span>
                     <p className="text-sm whitespace-pre-line leading-relaxed">{t.additional_certifications}</p>
+                  </div>
+                )}
+                {t.awards && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.awardsLabel')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.awards}</p>
+                  </div>
+                )}
+                {t.publications && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.publicationsLabel')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.publications}</p>
                   </div>
                 )}
                 {(t.practice_website || socialLinkEntries.length > 0) && (
@@ -561,6 +668,17 @@ export default function TherapistProfilePage() {
                 {t.sliding_scale ? (
                   <div><span className="text-muted-foreground">{tr('profilePage.slidingScale')}</span><div className="font-medium">{tr('profilePage.availableOnRequest')}</div></div>
                 ) : null}
+                {(t.session_fee_min || t.session_fee_max) ? (
+                  <div>
+                    <span className="text-muted-foreground">{tr('profilePage.feeRangeLabel')}</span>
+                    <div className="font-medium text-primary">
+                      {t.session_fee_min && t.session_fee_max
+                        ? `${formatRate(t.session_fee_min, t.therapist_currency ?? undefined)} – ${formatRate(t.session_fee_max, t.therapist_currency ?? undefined)}`
+                        : formatRate((t.session_fee_min || t.session_fee_max) ?? 0, t.therapist_currency ?? undefined)}
+                      {' '}<span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
+                    </div>
+                  </div>
+                ) : null}
                 {languages.length > 0 ? (
                   <div><span className="text-muted-foreground">{tr('profilePage.languages')}</span><div className="font-medium">{languages.join(', ')}</div></div>
                 ) : null}
@@ -584,6 +702,12 @@ export default function TherapistProfilePage() {
               {t.therapist_fees_note && (
                 <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
                   {t.therapist_fees_note}
+                </p>
+              )}
+
+              {t.sliding_scale_note && (
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
+                  <span className="font-medium text-foreground">{tr('profilePage.slidingScale')} </span>{t.sliding_scale_note}
                 </p>
               )}
 
