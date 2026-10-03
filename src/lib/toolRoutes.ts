@@ -68,6 +68,17 @@ const MAP: Record<string, ToolRouteEntry> = {
   self_soothing: { itemKey: 'selfSoothing', route: '/tools?tool=self-soothing', category: 'emotions', isTool: true },
   tipp: { toolsKey: 'tippSkillTool', route: '/tools?tool=tipp', category: 'emotions', isTool: true },
   boundary_examination: { itemKey: 'beliefExamination', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
+  // The keys below are aliases for tool_type strings that tool components
+  // actually write, which drifted from the keys above (worry_time,
+  // self_soothing, tipp, communication_templates, crisis_plan). Fixing the
+  // lookup side rather than the write side avoids orphaning any rows
+  // already saved under the original tool_type.
+  worry_scheduler: { toolsKey: 'worryTimeScheduler', route: '/tools?tool=worry-time', category: 'thinking', isTool: true },
+  self_soothing_kit: { itemKey: 'selfSoothing', route: '/tools?tool=self-soothing', category: 'emotions', isTool: true },
+  tipp_skill: { toolsKey: 'tippSkillTool', route: '/tools?tool=tipp', category: 'emotions', isTool: true },
+  communication_template_favorite: { toolsKey: 'communicationTemplates', route: '/tools?tool=communication-templates', category: 'relationships', isTool: true },
+  crisis_coping_plan: { toolsKey: 'crisisCopingPlan', route: '/tools?tool=crisis-plan', category: 'safetyPlanning', isTool: true },
+  inner_critic_translator: { toolsKey: 'innerCriticTranslator', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
