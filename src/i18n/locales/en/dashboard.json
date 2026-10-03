@@ -620,7 +620,12 @@
       "tasteDefault3": "Suck on a mint",
       "smellDefault1": "Light a scented candle",
       "smellDefault2": "Essential oils (lavender)",
-      "smellDefault3": "Fresh coffee"
+      "smellDefault3": "Fresh coffee",
+      "howToSteps": [
+        "Add things that soothe each of your five senses.",
+        "Use the suggested defaults if you're stuck for ideas.",
+        "Save your kit so it's ready whenever you need grounding."
+      ]
     },
     "safePlace": {
       "title": "Safe Place Visualization",
@@ -646,7 +651,12 @@
       "feelPlaceholder": "e.g., Warm breeze, soft grass under my feet, cosy blanket...",
       "smell": "Smell",
       "smellQ": "What do you smell?",
-      "smellPlaceholder": "e.g., Fresh rain, flowers, the ocean..."
+      "smellPlaceholder": "e.g., Fresh rain, flowers, the ocean...",
+      "howToSteps": [
+        "Picture a place that feels calm and safe — real or imagined.",
+        "Walk through what you'd see, hear, feel, and smell there.",
+        "Save it so you can return to it any time you feel overwhelmed."
+      ]
     }
   },
   "moodGoal.hitTitle": "You hit your mood goal! 🎉",

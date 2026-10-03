@@ -566,7 +566,12 @@
       "tasteDefault3": "Hisap permen mint",
       "smellDefault1": "Nyalakan lilin aromaterapi",
       "smellDefault2": "Minyak esensial (lavender)",
-      "smellDefault3": "Kopi segar"
+      "smellDefault3": "Kopi segar",
+      "howToSteps": [
+        "Tambahkan hal-hal yang menenangkan masing-masing dari lima indra Anda.",
+        "Gunakan default yang disarankan jika Anda kehabisan ide.",
+        "Simpan kit Anda agar siap kapan pun Anda membutuhkan grounding."
+      ]
     },
     "safePlace": {
       "title": "Visualisasi Tempat Aman",
@@ -592,7 +597,12 @@
       "feelPlaceholder": "cth., Angin hangat...",
       "smell": "Mencium",
       "smellQ": "Apa yang kamu cium?",
-      "smellPlaceholder": "cth., Hujan segar, bunga..."
+      "smellPlaceholder": "cth., Hujan segar, bunga...",
+      "howToSteps": [
+        "Bayangkan tempat yang terasa tenang dan aman — nyata atau imajinasi.",
+        "Pikirkan apa yang akan Anda lihat, dengar, rasakan, dan cium di sana.",
+        "Simpan agar Anda bisa kembali ke sana kapan pun Anda merasa kewalahan."
+      ]
     }
   },
   "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",

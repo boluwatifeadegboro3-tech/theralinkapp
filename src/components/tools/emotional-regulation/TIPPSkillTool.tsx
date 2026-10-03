@@ -8,6 +8,7 @@ import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type TIPPTechnique = 'temperature' | 'intense-exercise' | 'paced-breathing' | 'progressive-muscle';
 type Phase = 'select' | 'pre-rate' | 'active' | 'post-rate' | 'saved';
@@ -308,6 +309,10 @@ export function TIPPSkillTool() {
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
+        <ToolHowToCard howTo={{
+          summary: t('tippSkillTool.howToSummary'),
+          steps: t('tippSkillTool.howToSteps', { returnObjects: true }) as string[],
+        }} />
         {TECHNIQUES.map(technique => (
           <button
             key={technique.id}

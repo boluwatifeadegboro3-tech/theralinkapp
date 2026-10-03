@@ -556,7 +556,14 @@
         "label": "Programmer un moment d'inquiétude",
         "description": "Fixe un moment précis pour revenir sur cette inquiétude"
       }
-    }
+    },
+    "howToSummary": "Classez une inquiétude comme quelque chose sur lequel vous pouvez agir ou quelque chose que vous devez lâcher, selon la méthode classique de l'arbre des soucis.",
+    "howToSteps": [
+      "Nommez l'inquiétude qui vous bloque.",
+      "Demandez-vous : y a-t-il quelque chose que je peux vraiment faire à ce sujet ?",
+      "Si oui, établissez un petit plan d'action. Si non, entraînez-vous à la lâcher.",
+      "Remarquez ce que ça fait de l'avoir classée, quelle que soit la façon."
+    ]
   },
   "anxietyCycle": {
     "title": "Le cycle de l'anxiété",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Traduction enregistrée",
     "toastSavedDescription": "Ajoutée à ta bibliothèque de vocabulaire bienveillant.",
     "toastDeletedTitle": "Supprimé",
-    "toastDeletedDescription": "Traduction supprimée."
+    "toastDeletedDescription": "Traduction supprimée.",
+    "howToSummary": "Lorsque votre critique intérieur se fait entendre, cet outil vous aide à repérer la pensée dure et à la reformuler d'une voix plus douce et plus honnête.",
+    "howToSteps": [
+      "Notez exactement ce que dit votre critique intérieur.",
+      "Utilisez une amorce guidée si vous ne savez pas comment répondre.",
+      "Écrivez une traduction plus compatissante et équilibrée de cette pensée.",
+      "Enregistrez-la dans votre bibliothèque pour pouvoir y revenir plus tard."
+    ]
   },
   "sessionPrep": {
     "title": "Préparation de séance",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Enregistré. Une pratique régulière renforce votre capacité de régulation avec le temps.",
     "useAnotherTechnique": "Utiliser une autre technique",
     "toastSaved": "Session TIPP enregistrée",
-    "toastSaveFailed": "Impossible d'enregistrer. réessayez"
+    "toastSaveFailed": "Impossible d'enregistrer. réessayez",
+    "howToSummary": "TIPP utilise la physiologie de votre corps pour réduire rapidement une émotion accablante — choisissez une technique et allez jusqu'au bout.",
+    "howToSteps": [
+      "Choisissez la technique qui correspond à ce que vous avez à disposition maintenant.",
+      "Évaluez l'intensité du sentiment avant de commencer.",
+      "Suivez les étapes de cette technique.",
+      "Réévaluez l'intensité après coup pour voir ce qui a changé."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Styles d'Attachement",
@@ -1298,7 +1319,12 @@
       "p3": "Observez l'envie sans la juger. C'est une information, pas un ordre.",
       "p4": "Vous avez passé la moitié du parcours. Beaucoup d'envies culminent entre 5 et 10 minutes. Remarquez si elle change.",
       "p5": "Vous n'êtes pas votre envie. Il y a un espace entre la sensation et l'action. Vous êtes dans cet espace."
-    }
+    },
+    "howToSteps": [
+      "Observez l'envie sans agir en conséquence.",
+      "Regardez-la monter, atteindre son pic et passer comme une vague.",
+      "Restez présent — la plupart des envies perdent leur intensité maximale en environ 15 minutes."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Plan de Prévention des Rechutes",

@@ -203,7 +203,12 @@
       "tasteDefault3": "Sucez un bonbon à la menthe",
       "smellDefault1": "Allumez une bougie parfumée",
       "smellDefault2": "Huiles essentielles (lavande)",
-      "smellDefault3": "Café frais"
+      "smellDefault3": "Café frais",
+      "howToSteps": [
+        "Ajoutez des choses qui apaisent chacun de vos cinq sens.",
+        "Utilisez les suggestions par défaut si vous manquez d'idées.",
+        "Enregistrez votre kit pour qu'il soit prêt chaque fois que vous avez besoin de vous ancrer."
+      ]
     },
     "safePlace": {
       "title": "Visualisation du lieu sûr",
@@ -229,7 +234,12 @@
       "feelPlaceholder": "ex., Brise chaude, herbe douce...",
       "smell": "Sentir",
       "smellQ": "Que sentez-vous ?",
-      "smellPlaceholder": "ex., Pluie fraîche, fleurs, l'océan..."
+      "smellPlaceholder": "ex., Pluie fraîche, fleurs, l'océan...",
+      "howToSteps": [
+        "Imaginez un lieu qui vous semble calme et sûr — réel ou imaginaire.",
+        "Parcourez ce que vous y verriez, entendriez, ressentiriez et sentiriez.",
+        "Enregistrez-le pour pouvoir y revenir chaque fois que vous vous sentez dépassé."
+      ]
     }
   },
   "moodGoal.hitTitle": "Vous avez atteint votre objectif ! 🎉",

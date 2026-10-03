@@ -556,7 +556,14 @@
         "label": "Pianifica un momento per preoccuparti",
         "description": "Fissa un momento specifico per riprendere questa preoccupazione"
       }
-    }
+    },
+    "howToSummary": "Classifica una preoccupazione come qualcosa su cui puoi agire o qualcosa che devi lasciar andare, usando il classico metodo dell'albero delle preoccupazioni.",
+    "howToSteps": [
+      "Nomina la preoccupazione in cui sei bloccato.",
+      "Chiediti: c'è davvero qualcosa che posso fare al riguardo?",
+      "Se sì, crea un piccolo piano d'azione. Se no, esercitati a lasciarla andare.",
+      "Nota come ci si sente ad averla classificata in entrambi i modi."
+    ]
   },
   "anxietyCycle": {
     "title": "Il ciclo dell'ansia",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Traduzione salvata",
     "toastSavedDescription": "Aggiunta alla tua libreria di vocabolario gentile.",
     "toastDeletedTitle": "Eliminato",
-    "toastDeletedDescription": "Traduzione rimossa."
+    "toastDeletedDescription": "Traduzione rimossa.",
+    "howToSummary": "Quando il tuo critico interiore si fa sentire, questo strumento ti aiuta a cogliere il pensiero duro e a riscriverlo con una voce più gentile e onesta.",
+    "howToSteps": [
+      "Scrivi esattamente cosa dice il tuo critico interiore.",
+      "Usa un suggerimento guida se non sai come rispondere.",
+      "Scrivi una traduzione più compassionevole ed equilibrata di quel pensiero.",
+      "Salvala nella tua libreria per poterci tornare più avanti."
+    ]
   },
   "sessionPrep": {
     "title": "Preparazione alla seduta",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Salvato. La pratica costante costruisce capacità di regolazione nel tempo.",
     "useAnotherTechnique": "Usa un'altra tecnica",
     "toastSaved": "Sessione TIPP salvata",
-    "toastSaveFailed": "Impossibile salvare. riprova"
+    "toastSaveFailed": "Impossibile salvare. riprova",
+    "howToSummary": "TIPP usa la fisiologia del tuo corpo per abbassare rapidamente un'emozione travolgente — scegli una tecnica e seguila fino alla fine.",
+    "howToSteps": [
+      "Scegli la tecnica che si adatta a ciò che hai disponibile in questo momento.",
+      "Valuta quanto è intensa la sensazione prima di iniziare.",
+      "Segui i passaggi per quella tecnica.",
+      "Valuta di nuovo l'intensità dopo per vedere cosa è cambiato."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Stili di Attaccamento",
@@ -1298,7 +1319,12 @@
       "p3": "Osserva l'impulso senza giudicarlo. È un'informazione, non un ordine.",
       "p4": "Hai superato la metà. Molti impulsi raggiungono il picco tra 5 e 10 minuti. Nota se sta cambiando.",
       "p5": "Tu non sei il tuo impulso. C'è spazio tra la sensazione e l'azione. Tu sei in quello spazio."
-    }
+    },
+    "howToSteps": [
+      "Osserva l'impulso senza agire di conseguenza.",
+      "Guardalo salire, raggiungere il picco e passare come un'onda.",
+      "Resta presente — la maggior parte degli impulsi perde la sua intensità massima in circa 15 minuti."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Piano di Prevenzione delle Ricadute",

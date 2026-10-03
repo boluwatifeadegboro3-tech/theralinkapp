@@ -11,6 +11,7 @@ import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface Translation {
   id: string;
@@ -147,6 +148,12 @@ export function InnerCriticTranslator() {
         </div>
       </CardHeader>
       <CardContent>
+        <div className="mb-4">
+          <ToolHowToCard howTo={{
+            summary: t('innerCriticTranslator.howToSummary'),
+            steps: t('innerCriticTranslator.howToSteps', { returnObjects: true }) as string[],
+          }} />
+        </div>
         <AnimatePresence mode="wait">
           {showLibrary ? (
             <motion.div

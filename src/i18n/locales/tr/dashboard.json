@@ -318,7 +318,12 @@
       "tasteDefault3": "Nane şekeri em",
       "smellDefault1": "Kokulu mum yak",
       "smellDefault2": "Uçucu yağlar (lavanta)",
-      "smellDefault3": "Taze kahve"
+      "smellDefault3": "Taze kahve",
+      "howToSteps": [
+        "Beş duyunuzun her birini yatıştıran şeyler ekleyin.",
+        "Fikir bulamıyorsanız önerilen varsayılanları kullanın.",
+        "Topraklanmaya ihtiyaç duyduğunuzda hazır olması için kitinizi kaydedin."
+      ]
     },
     "safePlace": {
       "title": "Güvenli Yer Görselleştirmesi",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "örn., Sıcak esinti...",
       "smell": "Koklamak",
       "smellQ": "Ne kokusu alıyorsun?",
-      "smellPlaceholder": "örn., Taze yağmur, çiçekler..."
+      "smellPlaceholder": "örn., Taze yağmur, çiçekler...",
+      "howToSteps": [
+        "Sakin ve güvenli hissettiren bir yer hayal edin — gerçek veya hayali.",
+        "Orada ne göreceğinizi, işiteceğinizi, hissedeceğinizi ve koklayacağınızı düşünün.",
+        "Bunaltıldığınızda her zaman geri dönebilmek için kaydedin."
+      ]
     }
   },
   "moodGoal.hitTitle": "Ruh hali hedefinize ulaştınız! 🎉",

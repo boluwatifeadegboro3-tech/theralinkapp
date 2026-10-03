@@ -181,7 +181,12 @@
       "tasteDefault3": "Pfefferminzbonbon lutschen",
       "smellDefault1": "Duftkerze anzünden",
       "smellDefault2": "Ätherische Öle (Lavendel)",
-      "smellDefault3": "Frischer Kaffee"
+      "smellDefault3": "Frischer Kaffee",
+      "howToSteps": [
+        "Füge Dinge hinzu, die jeden deiner fünf Sinne beruhigen.",
+        "Nutze die vorgeschlagenen Standardwerte, wenn dir keine Ideen einfallen.",
+        "Speichere dein Set, damit es bereit ist, wann immer du Erdung brauchst."
+      ]
     },
     "safePlace": {
       "title": "Sichere-Ort-Visualisierung",
@@ -207,7 +212,12 @@
       "feelPlaceholder": "z.B. Warme Brise, weiches Gras...",
       "smell": "Riechen",
       "smellQ": "Was riechst du?",
-      "smellPlaceholder": "z.B. Frischer Regen, Blumen..."
+      "smellPlaceholder": "z.B. Frischer Regen, Blumen...",
+      "howToSteps": [
+        "Stelle dir einen Ort vor, der sich ruhig und sicher anfühlt – echt oder vorgestellt.",
+        "Geh durch, was du dort sehen, hören, fühlen und riechen würdest.",
+        "Speichere ihn, damit du jederzeit zurückkehren kannst, wenn du überwältigt bist."
+      ]
     }
   },
   "moodGoal.hitTitle": "Du hast dein Stimmungsziel erreicht! 🎉",

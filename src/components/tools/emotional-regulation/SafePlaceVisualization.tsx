@@ -7,6 +7,7 @@ import { Eye, Save, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const SENSE_KEYS = ['see', 'hear', 'feel', 'smell'] as const;
 
@@ -96,8 +97,11 @@ export function SafePlaceVisualization() {
         </CardHeader>
         <CardContent className="space-y-4">
           {step === 0 && (
-            <div className="text-center space-y-4 py-4">
-              <p className="text-sm text-muted-foreground">{t('tools.safePlace.introText')}</p>
+            <div className="space-y-4 py-4 text-center">
+              <ToolHowToCard howTo={{
+                summary: t('tools.safePlace.introText'),
+                steps: t('tools.safePlace.howToSteps', { returnObjects: true }) as string[],
+              }} />
               <Button onClick={() => setStep(1)}>
                 {t('tools.safePlace.begin')} <ChevronRight className="h-4 w-4 ml-1" />
               </Button>

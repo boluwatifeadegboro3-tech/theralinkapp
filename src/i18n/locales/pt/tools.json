@@ -556,7 +556,14 @@
         "label": "Agendar horário de preocupação",
         "description": "Defina um horário específico para revisitar essa preocupação"
       }
-    }
+    },
+    "howToSummary": "Classifique uma preocupação em algo sobre o qual você pode agir ou algo que precisa deixar ir, usando o método clássico da árvore de preocupações.",
+    "howToSteps": [
+      "Nomeie a preocupação na qual você está travado.",
+      "Pergunte a si mesmo: há algo que eu realmente possa fazer sobre isso?",
+      "Se sim, faça um pequeno plano de ação. Se não, pratique deixar ir.",
+      "Observe como é sentir-se tendo classificado isso de qualquer forma."
+    ]
   },
   "anxietyCycle": {
     "title": "O Ciclo da Ansiedade",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Tradução salva",
     "toastSavedDescription": "Adicionada à sua biblioteca de vocabulário gentil.",
     "toastDeletedTitle": "Excluído",
-    "toastDeletedDescription": "Tradução removida."
+    "toastDeletedDescription": "Tradução removida.",
+    "howToSummary": "Quando seu crítico interno fica alto, esta ferramenta ajuda você a perceber o pensamento duro e reescrevê-lo com uma voz mais gentil e honesta.",
+    "howToSteps": [
+      "Escreva exatamente o que seu crítico interno está dizendo.",
+      "Use uma dica orientadora se você estiver travado em como responder.",
+      "Escreva uma tradução mais compassiva e equilibrada desse pensamento.",
+      "Salve na sua biblioteca para poder voltar a ela depois."
+    ]
   },
   "sessionPrep": {
     "title": "Preparação para a Sessão",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Salvo. A prática constante desenvolve sua capacidade de regulação ao longo do tempo.",
     "useAnotherTechnique": "Usar outra técnica",
     "toastSaved": "Sessão de TIPP salva",
-    "toastSaveFailed": "Não foi possível salvar. tente novamente"
+    "toastSaveFailed": "Não foi possível salvar. tente novamente",
+    "howToSummary": "O TIPP usa a fisiologia do seu corpo para reduzir rapidamente uma emoção avassaladora — escolha uma técnica e siga até o fim.",
+    "howToSteps": [
+      "Escolha a técnica que se encaixa no que você tem disponível agora.",
+      "Avalie quão intenso é o sentimento antes de começar.",
+      "Siga os passos dessa técnica.",
+      "Avalie a intensidade novamente depois para ver o que mudou."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Estilos de Apego",
@@ -1298,7 +1319,12 @@
       "p3": "Observe o impulso sem julgá-lo. É uma informação, não uma ordem.",
       "p4": "Você já passou da metade. Muitos impulsos atingem o pico entre 5–10 minutos. Perceba se ele está mudando.",
       "p5": "Você não é o seu impulso. Existe um espaço entre o sentimento e a ação. Você está nesse espaço."
-    }
+    },
+    "howToSteps": [
+      "Observe o impulso sem agir de acordo com ele.",
+      "Veja-o subir, atingir o pico e passar como uma onda.",
+      "Permaneça presente — a maioria dos impulsos perde sua intensidade máxima em cerca de 15 minutos."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Plano de Prevenção de Recaída",

@@ -556,7 +556,14 @@
         "label": "Endişe zamanı planla",
         "description": "Bu endişeyi tekrar ele almak için belirli bir zaman belirle"
       }
-    }
+    },
+    "howToSummary": "Klasik kaygı ağacı yöntemini kullanarak bir kaygıyı harekete geçebileceğiniz bir şey veya bırakmanız gereken bir şey olarak sınıflandırın.",
+    "howToSteps": [
+      "Takıldığınız kaygıya bir ad verin.",
+      "Kendinize sorun: bu konuda gerçekten yapabileceğim bir şey var mı?",
+      "Varsa küçük bir eylem planı yapın. Yoksa bırakma pratiği yapın.",
+      "Herhangi bir şekilde sınıflandırmanın nasıl hissettirdiğine dikkat edin."
+    ]
   },
   "anxietyCycle": {
     "title": "Kaygı Döngüsü",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Çeviri kaydedildi",
     "toastSavedDescription": "Nazik kelime kütüphanene eklendi.",
     "toastDeletedTitle": "Silindi",
-    "toastDeletedDescription": "Çeviri kaldırıldı."
+    "toastDeletedDescription": "Çeviri kaldırıldı.",
+    "howToSummary": "İç eleştirmeniniz yükseldiğinde, bu araç sert düşünceyi fark etmenize ve onu daha nazik, daha dürüst bir sesle yeniden yazmanıza yardımcı olur.",
+    "howToSteps": [
+      "İç eleştirmeninizin söylediği şeyi tam olarak yazın.",
+      "Nasıl yanıt vereceğinizi bilmiyorsanız yönlendirici bir ipucu kullanın.",
+      "O düşüncenin daha şefkatli, daha dengeli bir çevirisini yazın.",
+      "Daha sonra geri dönebilmek için kitaplığınıza kaydedin."
+    ]
   },
   "sessionPrep": {
     "title": "Seans Hazırlığı",
@@ -1119,7 +1133,14 @@
     "pause": "Duraklat",
     "saving": "Kaydediliyor…",
     "sessionRecorded": "Oturum kaydedildi",
-    "toastSaveFailed": "Kaydedilemedi. tekrar deneyin"
+    "toastSaveFailed": "Kaydedilemedi. tekrar deneyin",
+    "howToSummary": "TIPP, bunaltıcı bir duyguyu hızla düşürmek için vücudunuzun fizyolojisini kullanır — bir teknik seçin ve sonuna kadar uygulayın.",
+    "howToSteps": [
+      "Şu anda elinizde olana uyan tekniği seçin.",
+      "Başlamadan önce hissin ne kadar yoğun olduğunu değerlendirin.",
+      "O tekniğin adımlarını takip edin.",
+      "Sonrasında ne değiştiğini görmek için yoğunluğu yeniden değerlendirin."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Bağlanma Stilleri",
@@ -1298,7 +1319,12 @@
     "endEarly": "Erken bitir",
     "saving": "Kaydediliyor…",
     "toastSaved": "Oturum kaydedildi. tebrikler",
-    "toastSaveFailed": "Kaydedilemedi"
+    "toastSaveFailed": "Kaydedilemedi",
+    "howToSteps": [
+      "Dürtüyü fark edin, ona göre hareket etmeden.",
+      "Onun bir dalga gibi yükselip, zirveye ulaşıp geçmesini izleyin.",
+      "Mevcut kalın — dürtülerin çoğu zirve yoğunluğunu yaklaşık 15 dakika içinde kaybeder."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Nüksü Önleme Planı",

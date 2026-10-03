@@ -556,7 +556,14 @@
     "wellDone": "Well done!",
     "workThroughAnother": "Work through another worry",
     "toastSavedTitle": "Session saved",
-    "toastSavedDescription": "Your worry tree reflection has been saved."
+    "toastSavedDescription": "Your worry tree reflection has been saved.",
+    "howToSummary": "Sort a worry into something you can act on or something you need to let go of, using the classic worry-tree method.",
+    "howToSteps": [
+      "Name the worry you're stuck on.",
+      "Ask yourself: is there anything I can actually do about this?",
+      "If yes, make a small action plan. If no, practice letting it go.",
+      "Notice how it feels to have sorted it either way."
+    ]
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Translation saved",
     "toastSavedDescription": "Added to your kinder vocabulary library.",
     "toastDeletedTitle": "Deleted",
-    "toastDeletedDescription": "Translation removed."
+    "toastDeletedDescription": "Translation removed.",
+    "howToSummary": "When your inner critic gets loud, this tool helps you catch the harsh thought and rewrite it in a kinder, more honest voice.",
+    "howToSteps": [
+      "Write down exactly what your inner critic is saying.",
+      "Use a guiding prompt if you're stuck on how to respond.",
+      "Write a compassionate, more balanced translation of that thought.",
+      "Save it to your library so you can return to it later."
+    ]
   },
   "sessionPrep": {
     "title": "Session Prep",
@@ -1127,7 +1141,14 @@
     "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
-    "toastSaveFailed": "Could not save. try again"
+    "toastSaveFailed": "Could not save. try again",
+    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast — pick one technique and follow it through.",
+    "howToSteps": [
+      "Choose the technique that fits what you have available right now.",
+      "Rate how intense the feeling is before you start.",
+      "Follow the steps for that technique.",
+      "Rate the intensity again afterward to see what shifted."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Attachment Styles",
@@ -1306,7 +1327,12 @@
       "p3": "Observe the urge without judging it. It is information, not a command.",
       "p4": "You're past the halfway point. Many urges peak between 5–10 minutes. Notice if it's shifting.",
       "p5": "You are not your urge. There is space between the feeling and the action. You are in that space."
-    }
+    },
+    "howToSteps": [
+      "Notice the urge without acting on it.",
+      "Watch it rise, peak, and pass like a wave.",
+      "Stay present — most urges lose their peak intensity within about 15 minutes."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Relapse Prevention Plan",

@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -88,6 +89,11 @@ export function WorryTree() {
                 {t('worryTree.identifySubheading')}
               </p>
             </div>
+
+            <ToolHowToCard howTo={{
+              summary: t('worryTree.howToSummary'),
+              steps: t('worryTree.howToSteps', { returnObjects: true }) as string[],
+            }} />
 
             <Textarea
               placeholder={t('worryTree.worryPlaceholder')}

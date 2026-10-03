@@ -8,6 +8,7 @@ import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type Phase = 'setup' | 'surfing' | 'post-rate' | 'saved';
 
@@ -259,6 +260,11 @@ export function UrgeSurfingTimer() {
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
+        <ToolHowToCard howTo={{
+          summary: t('urgeSurfingTimer.howItWorksDesc', 'You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.'),
+          steps: t('urgeSurfingTimer.howToSteps', { returnObjects: true }) as string[],
+        }} />
+
         <div className="space-y-2">
           <label className="text-sm font-medium">{t('urgeSurfingTimer.whatUrge', 'What urge are you experiencing?')}</label>
           <Input
@@ -274,11 +280,6 @@ export function UrgeSurfingTimer() {
             <span>{t('urgeSurfingTimer.barelyNoticeable', '0. Barely noticeable')}</span><span>{t('urgeSurfingTimer.overwhelming', '10. Overwhelming')}</span>
           </div>
           <Slider value={[preIntensity]} onValueChange={([v]) => setPreIntensity(v)} min={0} max={10} step={1} className="py-2" />
-        </div>
-
-        <div className="bg-blue-50/50 border border-blue-200/60 rounded-lg p-3 text-xs text-muted-foreground space-y-1">
-          <p className="font-medium text-foreground">{t('urgeSurfingTimer.howItWorksLabel', 'How urge surfing works:')}</p>
-          <p>{t('urgeSurfingTimer.howItWorksDesc', 'You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.')}</p>
         </div>
 
         <Button onClick={startSurfing} disabled={!urgeDescription.trim()} className="w-full gap-2">
