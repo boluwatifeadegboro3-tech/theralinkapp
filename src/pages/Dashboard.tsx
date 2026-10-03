@@ -78,19 +78,26 @@ export default function Dashboard() {
     if (!authLoading && profile && !profile.onboarding_completed && !previewing) {
       let cancelled = false;
       (async () => {
-        const { data } = await supabase
-          .from('therapist_applications')
-          .select('status')
-          .eq('user_id', user!.id)
-          .order('submitted_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        if (cancelled) return;
-        if (data) {
-          if (data.status === 'approved') navigate('/therapist');
-          else navigate('/therapist-pending');
-        } else {
-          navigate('/onboarding');
+        try {
+          const { data } = await supabase
+            .from('therapist_applications')
+            .select('status')
+            .eq('user_id', user!.id)
+            .order('submitted_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (cancelled) return;
+          if (data) {
+            if (data.status === 'approved') navigate('/therapist');
+            else navigate('/therapist-pending');
+          } else {
+            navigate('/onboarding');
+          }
+        } catch (e) {
+          // A stalled/failed lookup must never leave the render gate open
+          // forever — fall back to the same "no application" path.
+          console.warn('therapist_applications lookup failed', e);
+          if (!cancelled) navigate('/onboarding');
         }
       })();
       return () => { cancelled = true; };
@@ -118,17 +125,22 @@ export default function Dashboard() {
 
       let cancelled = false;
       (async () => {
-        const { data } = await supabase
-          .from('therapist_applications')
-          .select('status')
-          .eq('user_id', user!.id)
-          .order('submitted_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        if (cancelled) return;
-        if (data?.status === 'approved') navigate('/therapist', { replace: true });
-        else if (data) navigate('/therapist-pending', { replace: true });
-        else navigate('/become-therapist', { replace: true });
+        try {
+          const { data } = await supabase
+            .from('therapist_applications')
+            .select('status')
+            .eq('user_id', user!.id)
+            .order('submitted_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (cancelled) return;
+          if (data?.status === 'approved') navigate('/therapist', { replace: true });
+          else if (data) navigate('/therapist-pending', { replace: true });
+          else navigate('/become-therapist', { replace: true });
+        } catch (e) {
+          console.warn('therapist_applications lookup failed', e);
+          if (!cancelled) navigate('/become-therapist', { replace: true });
+        }
       })();
       return () => { cancelled = true; };
     }
@@ -188,14 +200,33 @@ export default function Dashboard() {
     try { return sessionStorage.getItem('therapist_preview_client') === '1'; } catch { return false; }
   })();
 
-  if (
+  const splashGateStuck =
     authLoading ||
     !profile ||
     userRole === null ||
     (isTherapistRole && !therapistPreviewingClient) ||
     (intentIsTherapist && !therapistPreviewingClient) ||
-    (onboardingIncomplete && !therapistPreviewingClient)
-  ) {
+    (onboardingIncomplete && !therapistPreviewingClient);
+
+  // Defense in depth: if the gate above is still open after 10s, something in
+  // the auth/role/onboarding chain has stalled rather than erred (the usual
+  // cause is a hung network request). Never leave the user staring at the
+  // branded splash indefinitely — if even the profile never arrived, bounce
+  // back to sign-in instead of spinning forever.
+  useEffect(() => {
+    if (!splashGateStuck) return;
+    const id = setTimeout(() => {
+      if (!profile) {
+        console.warn('Dashboard splash gate timed out waiting on profile — returning to sign-in');
+        navigate('/auth', { replace: true });
+      } else {
+        console.warn('Dashboard splash gate timed out past 10s with profile resolved — a role/onboarding redirect may be stuck');
+      }
+    }, 10000);
+    return () => clearTimeout(id);
+  }, [splashGateStuck, profile, navigate]);
+
+  if (splashGateStuck) {
     return <SplashScreen />;
   }
 
