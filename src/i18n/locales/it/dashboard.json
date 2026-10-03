@@ -2029,6 +2029,20 @@
     "removeTitle": "Rimuovi dal lavoro salvato",
     "seeAll": "Vedi tutto"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Torna alla dashboard",
+    "heading": "Il tuo lavoro salvato",
+    "subtitle": "Tutto ciò che hai iniziato, per riprendere esattamente da dove avevi lasciato.",
+    "loading": "Caricamento del lavoro salvato...",
+    "emptyState": "Non hai ancora salvato nulla. Quando inizi uno strumento, un percorso o una voce di diario, comparirà qui così potrai riprenderlo.",
+    "done": "Fatto",
+    "removeAriaLabel": "Rimuovi {{label}}",
+    "removeTitle": "Rimuovi dal lavoro salvato",
+    "meta": {
+      "title": "Lavoro salvato",
+      "description": "Tutto ciò che hai iniziato e salvato — riprendi da dove avevi lasciato."
+    }
+  },
   "sectionHeader": {
     "showLess": "Mostra meno",
     "all": "Tutto"

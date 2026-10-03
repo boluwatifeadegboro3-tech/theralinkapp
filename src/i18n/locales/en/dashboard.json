@@ -2082,6 +2082,20 @@
     "removeTitle": "Remove from saved work",
     "seeAll": "See all"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Back to dashboard",
+    "heading": "Your saved work",
+    "subtitle": "Everything you started and can pick back up, right where you left off.",
+    "loading": "Loading your saved work...",
+    "emptyState": "Nothing saved yet. When you start a tool, track, or journal entry, it'll show up here so you can pick it back up.",
+    "done": "Done",
+    "removeAriaLabel": "Remove {{label}}",
+    "removeTitle": "Remove from saved work",
+    "meta": {
+      "title": "Saved work",
+      "description": "Everything you started and saved — pick back up where you left off."
+    }
+  },
   "sectionHeader": {
     "showLess": "Show less",
     "all": "All"

@@ -2039,6 +2039,20 @@
     "removeTitle": "Usuń z zapisanych prac",
     "seeAll": "Zobacz wszystko"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Powrót do panelu",
+    "heading": "Twoja zapisana praca",
+    "subtitle": "Wszystko, co zacząłeś/zaczęłaś, kontynuuj dokładnie tam, gdzie skończyłeś/skończyłaś.",
+    "loading": "Wczytywanie zapisanej pracy...",
+    "emptyState": "Nic jeszcze nie zapisano. Gdy zaczniesz korzystać z narzędzia, ścieżki lub wpisu w dzienniku, pojawi się tutaj, abyś mógł/mogła do niego wrócić.",
+    "done": "Gotowe",
+    "removeAriaLabel": "Usuń {{label}}",
+    "removeTitle": "Usuń z zapisanej pracy",
+    "meta": {
+      "title": "Zapisana praca",
+      "description": "Wszystko, co zacząłeś/zaczęłaś i zapisałeś/zapisałaś — wróć dokładnie tam, gdzie skończyłeś/skończyłaś."
+    }
+  },
   "sectionHeader": {
     "showLess": "Pokaż mniej",
     "all": "Wszystko"

@@ -2029,6 +2029,20 @@
     "removeTitle": "Quitar del trabajo guardado",
     "seeAll": "Ver todo"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Volver al panel",
+    "heading": "Tu trabajo guardado",
+    "subtitle": "Todo lo que has comenzado y puedes retomar justo donde lo dejaste.",
+    "loading": "Cargando tu trabajo guardado...",
+    "emptyState": "Aún no hay nada guardado. Cuando empieces una herramienta, un recorrido o una entrada de diario, aparecerá aquí para que puedas retomarlo.",
+    "done": "Hecho",
+    "removeAriaLabel": "Quitar {{label}}",
+    "removeTitle": "Quitar de trabajo guardado",
+    "meta": {
+      "title": "Trabajo guardado",
+      "description": "Todo lo que has comenzado y guardado — retómalo justo donde lo dejaste."
+    }
+  },
   "sectionHeader": {
     "showLess": "Mostrar menos",
     "all": "Todo"

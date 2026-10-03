@@ -2029,6 +2029,20 @@
     "seeAll": "Tümünü gör",
     "done": "Bitti"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Panele dön",
+    "heading": "Kaydedilen çalışman",
+    "subtitle": "Başladığın her şeye tam kaldığın yerden devam et.",
+    "loading": "Kaydedilen çalışman yükleniyor...",
+    "emptyState": "Henüz kaydedilen bir şey yok. Bir araç, parkur ya da günlük kaydı başlattığında burada görünecek, böylece kaldığın yerden devam edebilirsin.",
+    "done": "Tamamlandı",
+    "removeAriaLabel": "{{label}} öğesini kaldır",
+    "removeTitle": "Kaydedilen çalışmadan kaldır",
+    "meta": {
+      "title": "Kaydedilen çalışma",
+      "description": "Başlayıp kaydettiğin her şey — kaldığın yerden devam et."
+    }
+  },
   "sectionHeader": {
     "showLess": "Daha az göster",
     "all": "Tümü"

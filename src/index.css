@@ -309,8 +309,14 @@
     min-height: 100dvh;
   }
 
-  /* Isolate sticky headers so URL-bar collapse doesn't trigger their repaint. */
-  header[role="banner"] {
+  /* Isolate sticky headers so URL-bar collapse doesn't trigger their repaint.
+     Covers every sticky+blurred header, not just role="banner" ones, since
+     that's the combination that actually repaints on scroll. */
+  header[role="banner"],
+  .sticky.backdrop-blur,
+  .sticky.backdrop-blur-sm,
+  .sticky.backdrop-blur-md,
+  .sticky.backdrop-blur-xl {
     contain: layout paint;
   }
 

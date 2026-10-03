@@ -2030,6 +2030,20 @@
     "removeTitle": "Aus gespeicherter Arbeit entfernen",
     "seeAll": "Alle ansehen"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Zurück zum Dashboard",
+    "heading": "Deine gespeicherten Einträge",
+    "subtitle": "Alles, was du begonnen hast, genau dort weitermachen, wo du aufgehört hast.",
+    "loading": "Deine gespeicherten Einträge werden geladen...",
+    "emptyState": "Noch nichts gespeichert. Wenn du ein Tool, einen Track oder einen Tagebucheintrag beginnst, erscheint er hier, damit du weitermachen kannst.",
+    "done": "Erledigt",
+    "removeAriaLabel": "{{label}} entfernen",
+    "removeTitle": "Aus gespeicherten Einträgen entfernen",
+    "meta": {
+      "title": "Gespeicherte Einträge",
+      "description": "Alles, was du begonnen und gespeichert hast — mach dort weiter, wo du aufgehört hast."
+    }
+  },
   "sectionHeader": {
     "showLess": "Weniger anzeigen",
     "all": "Alle"

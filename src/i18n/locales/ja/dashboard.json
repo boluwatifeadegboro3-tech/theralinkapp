@@ -2030,6 +2030,20 @@
     "removeTitle": "保存済みの取り組みから削除",
     "seeAll": "すべて見る"
   },
+  "savedWorkPage": {
+    "backToDashboard": "ダッシュボードに戻る",
+    "heading": "保存した作業",
+    "subtitle": "これまでに始めたことを、中断したところから続けられます。",
+    "loading": "保存した作業を読み込んでいます...",
+    "emptyState": "まだ何も保存されていません。ツール、トラック、日記を始めると、ここに表示されて続きから再開できます。",
+    "done": "完了",
+    "removeAriaLabel": "{{label}}を削除",
+    "removeTitle": "保存した作業から削除",
+    "meta": {
+      "title": "保存した作業",
+      "description": "これまでに始めて保存したものすべて — 中断したところから再開できます。"
+    }
+  },
   "sectionHeader": {
     "showLess": "表示を減らす",
     "all": "すべて"

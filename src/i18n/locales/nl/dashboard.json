@@ -2029,6 +2029,20 @@
     "removeTitle": "Verwijderen uit opgeslagen werk",
     "seeAll": "Bekijk alles"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Terug naar dashboard",
+    "heading": "Je opgeslagen werk",
+    "subtitle": "Alles wat je bent begonnen, precies oppakken waar je gebleven was.",
+    "loading": "Je opgeslagen werk wordt geladen...",
+    "emptyState": "Nog niets opgeslagen. Zodra je een tool, traject of dagboeknotitie start, verschijnt het hier zodat je het kunt oppakken.",
+    "done": "Klaar",
+    "removeAriaLabel": "{{label}} verwijderen",
+    "removeTitle": "Verwijderen uit opgeslagen werk",
+    "meta": {
+      "title": "Opgeslagen werk",
+      "description": "Alles wat je bent begonnen en hebt opgeslagen — ga verder waar je gebleven was."
+    }
+  },
   "sectionHeader": {
     "showLess": "Minder tonen",
     "all": "Alle"

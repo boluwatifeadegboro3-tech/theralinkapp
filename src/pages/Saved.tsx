@@ -13,8 +13,8 @@ export default function Saved() {
   const navigate = useNavigate();
 
   usePageMeta({
-    title: t('savedWork.meta.title'),
-    description: t('savedWork.meta.description'),
+    title: t('savedWorkPage.meta.title'),
+    description: t('savedWorkPage.meta.description'),
   });
 
   return (
@@ -25,23 +25,23 @@ export default function Saved() {
           onClick={() => navigate('/dashboard')}
           className="mb-4 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> {t('savedWork.backToDashboard')}
+          <ArrowLeft className="h-4 w-4" /> {t('savedWorkPage.backToDashboard')}
         </Button>
 
         <h1 className="text-xl font-semibold text-foreground flex items-center gap-2 mb-1">
           <BookmarkCheck className="h-5 w-5 text-primary" />
-          {t('savedWork.heading')}
+          {t('savedWorkPage.heading')}
         </h1>
         <p className="text-sm text-muted-foreground mb-5">
-          {t('savedWork.subtitle')}
+          {t('savedWorkPage.subtitle')}
         </p>
 
-        {loading && <p className="text-sm text-muted-foreground">{t('savedWork.loading')}</p>}
+        {loading && <p className="text-sm text-muted-foreground">{t('savedWorkPage.loading')}</p>}
 
         {!loading && items.length === 0 && (
           <div className="bg-card border border-border/50 rounded-xl p-6 text-center">
             <p className="text-sm text-muted-foreground">
-              {t('savedWork.emptyState')}
+              {t('savedWorkPage.emptyState')}
             </p>
           </div>
         )}
@@ -77,9 +77,9 @@ export default function Saved() {
                 </span>
                 <div className="ml-auto flex items-center gap-1">
                   <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
-                    <Check className="h-3.5 w-3.5" /> {t('savedWork.done')}
+                    <Check className="h-3.5 w-3.5" /> {t('savedWorkPage.done')}
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWork.removeAriaLabel', { label: item.label })} title={t('savedWork.removeTitle')} className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })} title={t('savedWorkPage.removeTitle')} className="h-8 w-8 text-muted-foreground hover:text-destructive">
                     <X className="h-4 w-4" />
                   </Button>
                 </div>

@@ -2027,6 +2027,20 @@
     "removeTitle": "Xóa khỏi công việc đã lưu",
     "seeAll": "Xem tất cả"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Quay lại bảng điều khiển",
+    "heading": "Công việc đã lưu của bạn",
+    "subtitle": "Mọi thứ bạn đã bắt đầu, tiếp tục đúng từ chỗ bạn đã dừng lại.",
+    "loading": "Đang tải công việc đã lưu của bạn...",
+    "emptyState": "Chưa có gì được lưu. Khi bạn bắt đầu một công cụ, lộ trình hoặc mục nhật ký, nó sẽ xuất hiện ở đây để bạn tiếp tục.",
+    "done": "Xong",
+    "removeAriaLabel": "Xóa {{label}}",
+    "removeTitle": "Xóa khỏi công việc đã lưu",
+    "meta": {
+      "title": "Công việc đã lưu",
+      "description": "Mọi thứ bạn đã bắt đầu và lưu lại — tiếp tục từ chỗ bạn đã dừng."
+    }
+  },
   "sectionHeader": {
     "showLess": "Thu gọn",
     "all": "Tất cả"

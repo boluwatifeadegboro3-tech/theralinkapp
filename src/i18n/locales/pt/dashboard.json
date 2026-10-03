@@ -2030,6 +2030,20 @@
     "removeTitle": "Remover do trabalho salvo",
     "seeAll": "Ver tudo"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Voltar ao painel",
+    "heading": "Seu trabalho salvo",
+    "subtitle": "Tudo o que você começou, para retomar exatamente de onde parou.",
+    "loading": "Carregando seu trabalho salvo...",
+    "emptyState": "Ainda não há nada salvo. Quando você começar uma ferramenta, uma trilha ou uma entrada de diário, ela aparecerá aqui para você retomar.",
+    "done": "Concluído",
+    "removeAriaLabel": "Remover {{label}}",
+    "removeTitle": "Remover do trabalho salvo",
+    "meta": {
+      "title": "Trabalho salvo",
+      "description": "Tudo o que você começou e salvou — retome de onde parou."
+    }
+  },
   "sectionHeader": {
     "showLess": "Mostrar menos",
     "all": "Tudo"

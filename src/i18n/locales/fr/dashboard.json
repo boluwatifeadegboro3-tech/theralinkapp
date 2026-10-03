@@ -2029,6 +2029,20 @@
     "removeTitle": "Retirer du travail enregistré",
     "seeAll": "Tout voir"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Retour au tableau de bord",
+    "heading": "Votre travail enregistré",
+    "subtitle": "Tout ce que vous avez commencé, pour reprendre exactement là où vous vous êtes arrêté·e.",
+    "loading": "Chargement de votre travail enregistré...",
+    "emptyState": "Rien d'enregistré pour l'instant. Lorsque vous commencez un outil, un parcours ou une entrée de journal, il apparaîtra ici pour que vous puissiez le reprendre.",
+    "done": "Terminé",
+    "removeAriaLabel": "Supprimer {{label}}",
+    "removeTitle": "Supprimer du travail enregistré",
+    "meta": {
+      "title": "Travail enregistré",
+      "description": "Tout ce que vous avez commencé et enregistré — reprenez là où vous vous êtes arrêté·e."
+    }
+  },
   "sectionHeader": {
     "showLess": "Afficher moins",
     "all": "Tout"

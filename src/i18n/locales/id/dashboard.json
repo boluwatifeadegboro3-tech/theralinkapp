@@ -2027,6 +2027,20 @@
     "removeTitle": "Hapus dari pekerjaan tersimpan",
     "seeAll": "Lihat semua"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Kembali ke dasbor",
+    "heading": "Pekerjaan tersimpan Anda",
+    "subtitle": "Semua yang telah Anda mulai, lanjutkan persis dari tempat Anda berhenti.",
+    "loading": "Memuat pekerjaan tersimpan Anda...",
+    "emptyState": "Belum ada yang disimpan. Saat Anda memulai alat, jalur, atau entri jurnal, itu akan muncul di sini agar Anda bisa melanjutkannya.",
+    "done": "Selesai",
+    "removeAriaLabel": "Hapus {{label}}",
+    "removeTitle": "Hapus dari pekerjaan tersimpan",
+    "meta": {
+      "title": "Pekerjaan tersimpan",
+      "description": "Semua yang telah Anda mulai dan simpan — lanjutkan dari tempat Anda berhenti."
+    }
+  },
   "sectionHeader": {
     "showLess": "Tampilkan lebih sedikit",
     "all": "Semua"

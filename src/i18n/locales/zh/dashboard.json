@@ -2030,6 +2030,20 @@
     "removeTitle": "从保存内容中移除",
     "seeAll": "查看全部"
   },
+  "savedWorkPage": {
+    "backToDashboard": "返回仪表盘",
+    "heading": "你保存的内容",
+    "subtitle": "你开始的一切，都能从上次停下的地方继续。",
+    "loading": "正在加载你保存的内容...",
+    "emptyState": "目前还没有保存任何内容。当你开始使用某个工具、训练路径或日记时，它会显示在这里，方便你继续。",
+    "done": "完成",
+    "removeAriaLabel": "删除{{label}}",
+    "removeTitle": "从已保存内容中删除",
+    "meta": {
+      "title": "已保存内容",
+      "description": "你开始并保存的一切 —— 从上次停下的地方继续。"
+    }
+  },
   "sectionHeader": {
     "showLess": "收起",
     "all": "全部"
