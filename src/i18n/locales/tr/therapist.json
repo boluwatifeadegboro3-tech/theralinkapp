@@ -2002,7 +2002,20 @@
     "clientReviews": "Danışan değerlendirmeleri",
     "introVideoTitle": "Terapist tanıtımı",
     "accreditationBody": "Akreditasyon kurumu",
-    "accreditationNumber": "Kayıt numarası"
+    "accreditationNumber": "Kayıt numarası",
+    "gettingStarted": "Başlarken",
+    "treatmentPhilosophyLabel": "Terapiye yaklaşımım",
+    "firstSessionExpectationsLabel": "İlk seansınızda ne bekleyebileceğiniz",
+    "clientAgeRangeLabel": "Danışan yaş aralığı:",
+    "clientAgeRangeValue": "{{min}}–{{max}} yaş",
+    "clientAgeMinOnly": "{{min}}+ yaş",
+    "clientAgeMaxOnly": "{{max}} yaşa kadar",
+    "culturalExpertise": "Kültürel uzmanlık",
+    "faithBasedPractice": "İnanç temelli uygulama mevcut",
+    "yearsLicensedLabel": "Lisanslı yıl sayısı",
+    "awardsLabel": "Ödüller",
+    "publicationsLabel": "Yayınlar",
+    "feeRangeLabel": "Ücret aralığı"
   },
   "onboarding": {
     "meta": {

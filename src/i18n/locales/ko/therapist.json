@@ -2002,7 +2002,20 @@
     "clientReviews": "내담자 리뷰",
     "introVideoTitle": "치료사 소개",
     "accreditationBody": "인증 기관",
-    "accreditationNumber": "등록 번호"
+    "accreditationNumber": "등록 번호",
+    "gettingStarted": "시작하기",
+    "treatmentPhilosophyLabel": "치료에 대한 저의 접근 방식",
+    "firstSessionExpectationsLabel": "첫 세션에서 기대할 수 있는 것",
+    "clientAgeRangeLabel": "클라이언트 연령대:",
+    "clientAgeRangeValue": "{{min}}~{{max}}세",
+    "clientAgeMinOnly": "{{min}}세 이상",
+    "clientAgeMaxOnly": "{{max}}세까지",
+    "culturalExpertise": "문화적 전문성",
+    "faithBasedPractice": "신앙 기반 치료 제공",
+    "yearsLicensedLabel": "면허 취득 연수",
+    "awardsLabel": "수상",
+    "publicationsLabel": "출판물",
+    "feeRangeLabel": "요금 범위"
   },
   "onboarding": {
     "meta": {

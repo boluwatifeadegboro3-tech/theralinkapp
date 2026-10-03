@@ -2242,7 +2242,20 @@
     "clientReviews": "Opinie klientów",
     "introVideoTitle": "Przedstawienie się terapeuty",
     "accreditationBody": "Organ akredytujący",
-    "accreditationNumber": "Numer rejestracyjny"
+    "accreditationNumber": "Numer rejestracyjny",
+    "gettingStarted": "Na początek",
+    "treatmentPhilosophyLabel": "Moje podejście do terapii",
+    "firstSessionExpectationsLabel": "Czego się spodziewać na pierwszej sesji",
+    "clientAgeRangeLabel": "Przedział wiekowy klientów:",
+    "clientAgeRangeValue": "{{min}}–{{max}} lat",
+    "clientAgeMinOnly": "{{min}}+ lat",
+    "clientAgeMaxOnly": "Do {{max}} lat",
+    "culturalExpertise": "Kompetencje kulturowe",
+    "faithBasedPractice": "Dostępna praktyka oparta na wierze",
+    "yearsLicensedLabel": "Lata licencji",
+    "awardsLabel": "Nagrody",
+    "publicationsLabel": "Publikacje",
+    "feeRangeLabel": "Zakres opłat"
   },
   "signup": {
     "arrays": {

@@ -1373,7 +1373,20 @@
     "clientReviews": "Beoordelingen van cliënten",
     "introVideoTitle": "Introductie van de therapeut",
     "accreditationBody": "Accreditatie-instantie",
-    "accreditationNumber": "Registratienummer"
+    "accreditationNumber": "Registratienummer",
+    "gettingStarted": "Aan de slag",
+    "treatmentPhilosophyLabel": "Mijn benadering van therapie",
+    "firstSessionExpectationsLabel": "Wat je kunt verwachten tijdens je eerste sessie",
+    "clientAgeRangeLabel": "Leeftijdsbereik cliënten:",
+    "clientAgeRangeValue": "{{min}}–{{max}} jaar",
+    "clientAgeMinOnly": "{{min}}+ jaar",
+    "clientAgeMaxOnly": "Tot {{max}} jaar",
+    "culturalExpertise": "Culturele expertise",
+    "faithBasedPractice": "Geloofsgebaseerde praktijk beschikbaar",
+    "yearsLicensedLabel": "Jaren erkend",
+    "awardsLabel": "Prijzen",
+    "publicationsLabel": "Publicaties",
+    "feeRangeLabel": "Tariefbereik"
   },
   "sessionRequestsCard": {
     "filterAll": "Alle",

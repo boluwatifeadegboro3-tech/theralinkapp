@@ -2002,7 +2002,20 @@
     "clientReviews": "Đánh giá từ khách hàng",
     "introVideoTitle": "Giới thiệu nhà trị liệu",
     "accreditationBody": "Cơ quan công nhận",
-    "accreditationNumber": "Số đăng ký"
+    "accreditationNumber": "Số đăng ký",
+    "gettingStarted": "Bắt đầu",
+    "treatmentPhilosophyLabel": "Cách tiếp cận trị liệu của tôi",
+    "firstSessionExpectationsLabel": "Những gì bạn có thể mong đợi trong buổi đầu tiên",
+    "clientAgeRangeLabel": "Độ tuổi khách hàng:",
+    "clientAgeRangeValue": "{{min}}–{{max}} tuổi",
+    "clientAgeMinOnly": "{{min}}+ tuổi",
+    "clientAgeMaxOnly": "Đến {{max}} tuổi",
+    "culturalExpertise": "Chuyên môn văn hóa",
+    "faithBasedPractice": "Có hỗ trợ thực hành dựa trên tín ngưỡng",
+    "yearsLicensedLabel": "Số năm có giấy phép",
+    "awardsLabel": "Giải thưởng",
+    "publicationsLabel": "Ấn phẩm",
+    "feeRangeLabel": "Khoảng phí"
   },
   "onboarding": {
     "meta": {
