@@ -450,6 +450,7 @@
       "defaultTitle": "今日は自分自身に戻る",
       "safetyMessage": "こんなに重いことを共有してくださりありがとうございます。今日はただ安全とサポートのためだけです。",
       "carryingLabel": "抱えていること",
+      "manyFocusAreasNote": "ステップは一度に{{count}}件まで表示されます。「すべて表示」で最も重要な{{count}}件を選んでください。",
       "progressLabel": "進捗",
       "actionsLabel": "件",
       "completedCopy": "今日のプランを完了しました。また明日。",

@@ -449,6 +449,7 @@
       "defaultTitle": "Volviendo a ti mismo hoy",
       "safetyMessage": "Gracias por compartir algo tan difícil. Hoy se trata de seguridad y apoyo, nada más.",
       "carryingLabel": "Cargando",
+      "manyFocusAreasNote": "Los pasos se muestran para {{count}} cosas a la vez. Elige tus {{count}} más urgentes en Ver todo.",
       "progressLabel": "Progreso",
       "actionsLabel": "acciones",
       "completedCopy": "Has terminado el plan de hoy. Nos vemos mañana.",

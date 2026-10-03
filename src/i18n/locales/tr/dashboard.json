@@ -449,6 +449,7 @@
       "defaultTitle": "Bugün kendine dönmek",
       "safetyMessage": "Bu kadar ağır bir şeyi paylaştığın için teşekkürler. Bugün sadece güvenlik ve destekle ilgili, başka hiçbir şeyle değil.",
       "carryingLabel": "Taşıdıkların",
+      "manyFocusAreasNote": "Adımlar aynı anda {{count}} şey için gösterilir. \"Tümünü Görüntüle\" bölümünde en acil {{count}} tanesini seçin.",
       "progressLabel": "İlerleme",
       "actionsLabel": "eylem",
       "completedCopy": "Bugünkü planı tamamladın. Yarın görüşürüz.",

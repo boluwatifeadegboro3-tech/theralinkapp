@@ -449,6 +449,7 @@
       "defaultTitle": "Tornare a te stesso oggi",
       "safetyMessage": "Grazie per aver condiviso qualcosa di così pesante. Oggi si tratta solo di sicurezza e supporto, nient'altro.",
       "carryingLabel": "Stai portando",
+      "manyFocusAreasNote": "I passaggi vengono mostrati per {{count}} cose alla volta. Scegli le tue {{count}} priorità più urgenti in Vedi tutto.",
       "progressLabel": "Progresso",
       "actionsLabel": "azioni",
       "completedCopy": "Hai completato il piano di oggi. Ci vediamo domani.",

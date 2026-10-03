@@ -449,6 +449,7 @@
       "defaultTitle": "Revenir à vous-même aujourd'hui",
       "safetyMessage": "Merci d'avoir partagé quelque chose d'aussi lourd. Aujourd'hui, il s'agit de sécurité et de soutien, rien d'autre.",
       "carryingLabel": "Vous portez",
+      "manyFocusAreasNote": "Les étapes sont affichées pour {{count}} éléments à la fois. Choisissez vos {{count}} priorités dans Tout afficher.",
       "progressLabel": "Progression",
       "actionsLabel": "actions",
       "completedCopy": "Vous avez terminé le plan d'aujourd'hui. À demain.",

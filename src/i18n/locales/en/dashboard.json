@@ -751,6 +751,7 @@
       "defaultTitle": "Coming back to yourself today",
       "safetyMessage": "Thank you for sharing something this heavy. Today is about safety and support, nothing else.",
       "carryingLabel": "Carrying",
+      "manyFocusAreasNote": "Steps are shown for {{count}} things at a time. Pick your {{count}} most pressing in View all.",
       "progressLabel": "Progress",
       "actionsLabel": "actions",
       "completedCopy": "You've done today's plan. See you tomorrow.",

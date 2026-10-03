@@ -23,8 +23,13 @@ type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_
 const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 // Plans are no longer capped at 4 actions: every selected concern gets at
 // least one action. Plans can grow past the named slots into numbered extras.
-const MAX_ACTIONS = 20;
-const MAX_CONCERNS = 10;
+// These are not meant to be a product-facing limit — they exist only as a
+// sane technical ceiling against unbounded prompt size/latency for someone
+// who selects an extreme number of focus areas. MAX_ACTIONS must stay >=
+// MAX_CONCERNS or the round-robin slot assignment would under-represent the
+// tail end of a large concern list.
+const MAX_ACTIONS = 25;
+const MAX_CONCERNS = 25;
 
 interface LibraryAction {
   id: string;
@@ -965,6 +970,7 @@ interface ComposedAction {
   route: string | null;
   category: string | null;
   concern: string | null;
+  reason: string | null;
 }
 
 async function composePlanActions(args: {
@@ -979,6 +985,7 @@ async function composePlanActions(args: {
   hour: number;
   feelingSameOrWorse: boolean;
   tonePrompt: string;
+  traumaHonestyNote?: string;
   language?: string | null;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
@@ -987,7 +994,7 @@ async function composePlanActions(args: {
   const system = `You build one person's plan for today inside Theralink, a mental health app.
 
 Reply with ONLY JSON:
-{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null}]}
+{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null,"reason":string}]}
 
 Rules:
 - Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
@@ -996,13 +1003,16 @@ Rules:
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
+- Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
+- Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
 - At least one action must be a real-life step, and at least one must be a Theralink candidate when candidates exist.
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
 - title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
 - concern: the short label of the concern this action answers, copied from the concern list, or null.
-- Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.${buildLanguageInstruction(args.language, "\"title\" and \"body\" are shown to the user and must be in that language. Keep \"action_id\", \"route\", and \"category\" exactly as given from the candidate list — never translate those.")}`;
+- reason: one short sentence explaining why THIS action fits THEIR situation specifically (not a generic justification for the category), plain English, starting with "This", second person ("you", "your"). Never use he/she/they or "the client", never restate a diagnosis or label back at them, warm and specific, no emojis.${args.traumaHonestyNote ?? ""}
+- Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.${buildLanguageInstruction(args.language, "\"title\", \"body\", and \"reason\" are shown to the user and must be in that language. Keep \"action_id\", \"route\", and \"category\" exactly as given from the candidate list — never translate those.")}`;
 
   const user = `The person wrote: ${args.situationText || "(nothing written)"}
 Carrying: ${args.carrying.join(", ") || "none"}
@@ -1052,6 +1062,7 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
         route,
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
         concern: typeof raw?.concern === "string" && raw.concern.trim() ? raw.concern.trim().slice(0, 60) : null,
+        reason: typeof raw?.reason === "string" && raw.reason.trim() ? raw.reason.trim().slice(0, 180) : null,
       });
       if (out.length >= MAX_ACTIONS) break;
     }
@@ -1511,6 +1522,7 @@ Deno.serve(async (req) => {
           hour: signals.hour,
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
+          traumaHonestyNote,
           language: body?.language,
         });
 
@@ -1519,15 +1531,13 @@ Deno.serve(async (req) => {
     const rows: any[] = [];
 
     if (composed.length >= 3) {
+      // composePlanActions now writes each action's "reason" in the same AI
+      // call that authors the action itself — a separate writeReasons round
+      // trip used to follow here, adding a full extra AI call (and latency)
+      // to the most common path for no real quality gain, since the
+      // composer already has full context on why it chose each action.
       const composedSlots: Slot[] = composed.map((_, i) =>
         i < SLOTS.length ? SLOTS[i] : (`extra_${i - SLOTS.length + 1}` as Slot),
-      );
-      const aiReasons = await writeReasons(
-        composed.map((c, i) => ({ slot: composedSlots[i], title: c.title, body: c.body })),
-        planContext,
-        buildTonePrompt(profile as any),
-        traumaHonestyNote,
-        body?.language,
       );
       composed.forEach((c, i) => {
         const slot = composedSlots[i];
@@ -1540,8 +1550,8 @@ Deno.serve(async (req) => {
           title: c.title,
           body: c.body,
           category: c.category,
-          reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
-            ? aiReasons[slot]
+          reason: (c.reason && !THIRD_PERSON.test(c.reason))
+            ? c.reason
             : "This is here for what you told us today.",
           route: c.route,
           status: "pending",
