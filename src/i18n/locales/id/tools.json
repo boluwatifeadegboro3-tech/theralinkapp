@@ -352,7 +352,17 @@
     "parkWorryBtn": "Simpan Kekhawatiran",
     "pendingCount": "Tertunda ({{count}})",
     "addedOn": "Ditambahkan {{date}}",
-    "processedCount": "Diproses ({{count}})"
+    "processedCount": "Diproses ({{count}})",
+    "revisitLabel": "Kapan Anda ingin kembali ke ini?",
+    "revisitOption": {
+      "in1Hour": "Dalam 1 jam",
+      "in2Hours": "Dalam 2 jam",
+      "thisEvening": "Nanti malam",
+      "tomorrowMorning": "Besok pagi"
+    },
+    "revisitAt": "Tinjau kembali {{date}}",
+    "notUntil": "Belum sampai {{date}} — Anda tetap bisa memprosesnya lebih awal jika perlu.",
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
   },
   "energyAudit": {
     "title": "Audit Energi",

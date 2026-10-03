@@ -352,7 +352,17 @@
     "parkWorryBtn": "Відкласти хвилювання",
     "pendingCount": "Очікує ({{count}})",
     "addedOn": "Додано {{date}}",
-    "processedCount": "Опрацьовано ({{count}})"
+    "processedCount": "Опрацьовано ({{count}})",
+    "revisitLabel": "Коли ви хочете повернутися до цього?",
+    "revisitOption": {
+      "in1Hour": "Через 1 годину",
+      "in2Hours": "Через 2 години",
+      "thisEvening": "Сьогодні ввечері",
+      "tomorrowMorning": "Завтра вранці"
+    },
+    "revisitAt": "Повернутися {{date}}",
+    "notUntil": "Не раніше {{date}} — та за потреби ви можете опрацювати це раніше.",
+    "toastSaveFailedTitle": "Не вдалося зберегти це"
   },
   "energyAudit": {
     "title": "Аудит енергії",

@@ -352,7 +352,17 @@
     "parkWorryBtn": "Endişeyi Beklet",
     "pendingCount": "Bekleyen ({{count}})",
     "addedOn": "{{date}} tarihinde eklendi",
-    "processedCount": "İşlenen ({{count}})"
+    "processedCount": "İşlenen ({{count}})",
+    "revisitLabel": "Buna ne zaman geri dönmek istersiniz?",
+    "revisitOption": {
+      "in1Hour": "1 saat sonra",
+      "in2Hours": "2 saat sonra",
+      "thisEvening": "Bu akşam",
+      "tomorrowMorning": "Yarın sabah"
+    },
+    "revisitAt": "{{date}} tarihinde tekrar bak",
+    "notUntil": "{{date}}'e kadar değil — gerekirse daha erken de işleyebilirsiniz.",
+    "toastSaveFailedTitle": "Bu kaydedilemedi"
   },
   "energyAudit": {
     "title": "Enerji Denetimi",

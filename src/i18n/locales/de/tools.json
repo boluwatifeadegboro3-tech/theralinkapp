@@ -352,7 +352,17 @@
     "parkWorryBtn": "Sorge parken",
     "pendingCount": "Ausstehend ({{count}})",
     "addedOn": "Hinzugefügt am {{date}}",
-    "processedCount": "Bearbeitet ({{count}})"
+    "processedCount": "Bearbeitet ({{count}})",
+    "revisitLabel": "Wann möchtest du darauf zurückkommen?",
+    "revisitOption": {
+      "in1Hour": "In 1 Stunde",
+      "in2Hours": "In 2 Stunden",
+      "thisEvening": "Heute Abend",
+      "tomorrowMorning": "Morgen früh"
+    },
+    "revisitAt": "Erneut ansehen: {{date}}",
+    "notUntil": "Erst {{date}} — du kannst es aber auch früher bearbeiten, wenn du möchtest.",
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
   },
   "energyAudit": {
     "title": "Energie-Check",

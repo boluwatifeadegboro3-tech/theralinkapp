@@ -352,7 +352,17 @@
     "parkWorryBtn": "Отложить тревогу",
     "pendingCount": "Ожидают ({{count}})",
     "addedOn": "Добавлено {{date}}",
-    "processedCount": "Проработано ({{count}})"
+    "processedCount": "Проработано ({{count}})",
+    "revisitLabel": "Когда вы хотите вернуться к этому?",
+    "revisitOption": {
+      "in1Hour": "Через 1 час",
+      "in2Hours": "Через 2 часа",
+      "thisEvening": "Сегодня вечером",
+      "tomorrowMorning": "Завтра утром"
+    },
+    "revisitAt": "Вернуться {{date}}",
+    "notUntil": "Не раньше {{date}} — но вы можете обработать это раньше, если нужно.",
+    "toastSaveFailedTitle": "Не удалось сохранить это"
   },
   "energyAudit": {
     "title": "Аудит энергии",

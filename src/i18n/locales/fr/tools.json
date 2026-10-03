@@ -352,7 +352,17 @@
     "parkWorryBtn": "Mettre de côté",
     "pendingCount": "En attente ({{count}})",
     "addedOn": "Ajouté le {{date}}",
-    "processedCount": "Traitées ({{count}})"
+    "processedCount": "Traitées ({{count}})",
+    "revisitLabel": "Quand voulez-vous y revenir ?",
+    "revisitOption": {
+      "in1Hour": "Dans 1 heure",
+      "in2Hours": "Dans 2 heures",
+      "thisEvening": "Ce soir",
+      "tomorrowMorning": "Demain matin"
+    },
+    "revisitAt": "Revenir le {{date}}",
+    "notUntil": "Pas avant {{date}} — vous pouvez toujours le traiter plus tôt si besoin.",
+    "toastSaveFailedTitle": "Impossible d'enregistrer cela"
   },
   "energyAudit": {
     "title": "Bilan d'énergie",

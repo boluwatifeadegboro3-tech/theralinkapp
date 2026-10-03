@@ -352,7 +352,17 @@
     "parkWorryBtn": "先搁置",
     "pendingCount": "待处理（{{count}}）",
     "addedOn": "添加于 {{date}}",
-    "processedCount": "已处理（{{count}}）"
+    "processedCount": "已处理（{{count}}）",
+    "revisitLabel": "您想什么时候回来处理这个?",
+    "revisitOption": {
+      "in1Hour": "1小时后",
+      "in2Hours": "2小时后",
+      "thisEvening": "今晚",
+      "tomorrowMorning": "明天早上"
+    },
+    "revisitAt": "于{{date}}重新查看",
+    "notUntil": "要到{{date}}才到时间——如果需要，您仍可以提前处理。",
+    "toastSaveFailedTitle": "无法保存"
   },
   "energyAudit": {
     "title": "精力审查",

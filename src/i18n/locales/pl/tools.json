@@ -352,7 +352,17 @@
     "parkWorryBtn": "Odłóż zmartwienie",
     "pendingCount": "Oczekujące ({{count}})",
     "addedOn": "Dodano {{date}}",
-    "processedCount": "Przetworzone ({{count}})"
+    "processedCount": "Przetworzone ({{count}})",
+    "revisitLabel": "Kiedy chcesz do tego wrócić?",
+    "revisitOption": {
+      "in1Hour": "Za 1 godzinę",
+      "in2Hours": "Za 2 godziny",
+      "thisEvening": "Dziś wieczorem",
+      "tomorrowMorning": "Jutro rano"
+    },
+    "revisitAt": "Wróć do tego {{date}}",
+    "notUntil": "Nie wcześniej niż {{date}} — możesz to przetworzyć wcześniej, jeśli potrzebujesz.",
+    "toastSaveFailedTitle": "Nie udało się tego zapisać"
   },
   "energyAudit": {
     "title": "Audyt energii",
