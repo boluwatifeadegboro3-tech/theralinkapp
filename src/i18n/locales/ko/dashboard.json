@@ -2572,7 +2572,8 @@
       "noGoalsYet": "아직 목표가 없어요",
       "goalCountOne": "목표 {{count}}개",
       "goalCountOther": "목표 {{count}}개",
-      "savedEntry": "저장된 기록"
+      "savedEntry": "저장된 기록",
+      "burnoutType": "번아웃 유형: {{type}}"
     },
     "continueModule": "계속하기: {{module}}",
     "continueWhereLeftOff": "멈췄던 곳에서 계속하기",

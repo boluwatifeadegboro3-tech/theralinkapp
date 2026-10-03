@@ -2572,7 +2572,8 @@
       "noGoalsYet": "Pas encore d'objectifs",
       "goalCountOne": "{{count}} objectif",
       "goalCountOther": "{{count}} objectifs",
-      "savedEntry": "Entrée enregistrée"
+      "savedEntry": "Entrée enregistrée",
+      "burnoutType": "Type d'épuisement : {{type}}"
     },
     "continueModule": "Continuer : {{module}}",
     "continueWhereLeftOff": "Continuer là où vous vous étiez arrêté(e)",

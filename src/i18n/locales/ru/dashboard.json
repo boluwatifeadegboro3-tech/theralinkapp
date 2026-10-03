@@ -2572,7 +2572,8 @@
       "noGoalsYet": "Пока нет целей",
       "goalCountOne": "{{count}} цель",
       "goalCountOther": "{{count}} целей",
-      "savedEntry": "Сохранённая запись"
+      "savedEntry": "Сохранённая запись",
+      "burnoutType": "Тип выгорания: {{type}}"
     },
     "continueModule": "Продолжить: {{module}}",
     "continueWhereLeftOff": "Продолжить с того места, где остановились",

@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface Assessment {
   id: string;
@@ -65,12 +66,24 @@ export function BurnoutDiagnostic() {
   const [history, setHistory] = useState<Assessment[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { entryId, register, tryHighlight } = useEntryIdHighlight();
 
   useEffect(() => {
     if (user) {
       fetchHistory();
     }
   }, [user]);
+
+  useEffect(() => {
+    if (entryId && history.some((h) => h.id === entryId)) {
+      setShowHistory(true);
+    }
+  }, [entryId, history]);
+
+  useEffect(() => {
+    if (showHistory) tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHistory, history]);
 
   const fetchHistory = async () => {
     if (!user) return;
@@ -210,7 +223,7 @@ export function BurnoutDiagnostic() {
               {history.map((assessment) => {
                 const level = getBurnoutLevel(assessment.total_score, t);
                 return (
-                  <div key={assessment.id} className="p-4 rounded-lg border bg-card">
+                  <div key={assessment.id} ref={register(assessment.id)} className="p-4 rounded-lg border bg-card">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm text-muted-foreground">
                         {new Date(assessment.created_at).toLocaleDateString()}

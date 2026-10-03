@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ArrowRight, Sparkles, Save, Book, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -10,6 +10,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslation } from 'react-i18next';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface Translation {
   id: string;
@@ -29,6 +30,7 @@ export function InnerCriticTranslator() {
   const [translation, setTranslation] = useState('');
   const [showLibrary, setShowLibrary] = useState(false);
   const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
+  const { entryId, register, tryHighlight } = useEntryIdHighlight();
 
   const { data: savedTranslations = [] } = useQuery({
     queryKey: ['inner-critic-translations', user?.id],
@@ -51,6 +53,17 @@ export function InnerCriticTranslator() {
     },
     enabled: !!user,
   });
+
+  useEffect(() => {
+    if (entryId && savedTranslations.some((item) => item.id === entryId)) {
+      setShowLibrary(true);
+    }
+  }, [entryId, savedTranslations]);
+
+  useEffect(() => {
+    if (showLibrary) tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showLibrary, savedTranslations]);
 
   const saveTranslation = useMutation({
     mutationFn: async () => {
@@ -162,6 +175,7 @@ export function InnerCriticTranslator() {
                     {savedTranslations.map((t) => (
                       <div
                         key={t.id}
+                        ref={register(t.id)}
                         className="p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors group"
                       >
                         <div className="flex justify-between items-start gap-2">

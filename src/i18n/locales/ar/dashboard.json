@@ -2572,7 +2572,8 @@
       "noGoalsYet": "لا توجد أهداف بعد",
       "goalCountOne": "هدف واحد",
       "goalCountOther": "{{count}} أهداف",
-      "savedEntry": "إدخال محفوظ"
+      "savedEntry": "إدخال محفوظ",
+      "burnoutType": "نوع الاحتراق: {{type}}"
     },
     "continueModule": "متابعة: {{module}}",
     "continueWhereLeftOff": "المتابعة من حيث توقفت",

@@ -2573,7 +2573,8 @@
       "noGoalsYet": "まだ目標がありません",
       "goalCountOne": "{{count}}件の目標",
       "goalCountOther": "{{count}}件の目標",
-      "savedEntry": "保存された記録"
+      "savedEntry": "保存された記録",
+      "burnoutType": "バーンアウトのタイプ: {{type}}"
     },
     "continueModule": "続ける：{{module}}",
     "continueWhereLeftOff": "前回の続きから",
