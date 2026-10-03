@@ -89,6 +89,13 @@ export function TherapistProfileView({
       if (p.therapist_available === null || p.therapist_available === undefined) {
         p.therapist_available = true;
       }
+      // welcome_message, treatment_philosophy, and cultural_expertise are
+      // admin-approval-gated: show the therapist's own latest submitted
+      // draft (the _pending twin) if one is awaiting review, else the live
+      // value. Saving always writes back to the _pending column, never live.
+      if (p.welcome_message_pending !== null && p.welcome_message_pending !== undefined) p.welcome_message = p.welcome_message_pending;
+      if (p.treatment_philosophy_pending !== null && p.treatment_philosophy_pending !== undefined) p.treatment_philosophy = p.treatment_philosophy_pending;
+      if (p.cultural_expertise_pending !== null && p.cultural_expertise_pending !== undefined) p.cultural_expertise = p.cultural_expertise_pending;
       setProfile(p);
       setLoading(false);
     })();
@@ -138,10 +145,18 @@ export function TherapistProfileView({
       nickname: profile.nickname ?? null,
       professional_title: profile.professional_title?.trim() || null,
       pronouns: profile.pronouns ?? null,
+      public_pronouns: profile.public_pronouns?.trim() || null,
       therapist_bio: profile.therapist_bio ?? null,
-      welcome_message: profile.welcome_message ?? null,
+      short_bio: profile.short_bio?.trim() || null,
+      first_session_expectations: profile.first_session_expectations?.trim() || null,
       banner_url: profile.banner_url ?? null,
+      website_url: profile.website_url?.trim() || null,
       intro_video_url: profile.intro_video_url ?? null,
+      // welcome_message and treatment_philosophy are admin-approval-gated:
+      // write only to the _pending twin, never the live column, so a draft
+      // never reaches the public profile before an admin approves it.
+      welcome_message_pending: profile.welcome_message?.trim() || null,
+      treatment_philosophy_pending: profile.treatment_philosophy?.trim() || null,
     });
 
   const saveClinical = () =>
@@ -152,6 +167,7 @@ export function TherapistProfileView({
       therapist_how_i_work: profile.therapist_how_i_work?.trim() || null,
       sliding_scale: !!profile.sliding_scale,
       lgbtq_affirming: !!profile.lgbtq_affirming,
+      faith_based: !!profile.faith_based,
       accessibility_notes: profile.accessibility_notes ?? null,
       years_licensed: profile.years_licensed ?? null,
     });
@@ -161,6 +177,9 @@ export function TherapistProfileView({
       therapist_hourly_rate: profile.therapist_hourly_rate ?? null,
       therapist_currency: profile.therapist_currency ?? null,
       therapist_fees_note: profile.therapist_fees_note?.trim() || null,
+      session_fee_min: profile.session_fee_min ?? null,
+      session_fee_max: profile.session_fee_max ?? null,
+      sliding_scale_note: profile.sliding_scale_note?.trim() || null,
       therapist_available: !!profile.therapist_available,
       session_length_minutes: profile.session_length_minutes ?? null,
       timezone: profile.timezone ?? null,
@@ -173,6 +192,8 @@ export function TherapistProfileView({
       education_details: profile.education_details?.trim() || null,
       professional_memberships: toArr(profile.professional_memberships),
       additional_certifications: profile.additional_certifications?.trim() || null,
+      awards: profile.awards?.trim() || null,
+      publications: profile.publications?.trim() || null,
       practice_website: profile.practice_website?.trim() || null,
       insurance_accepted: toArr(profile.insurance_accepted),
       cancellation_policy: profile.cancellation_policy?.trim() || null,
@@ -195,6 +216,11 @@ export function TherapistProfileView({
       public_country: profile.public_country ?? null,
       accepted_client_countries: toArr(profile.accepted_client_countries),
       client_location_note: profile.client_location_note?.trim() || null,
+      who_i_work_with: profile.who_i_work_with?.trim() || null,
+      min_client_age: profile.min_client_age ?? null,
+      max_client_age: profile.max_client_age ?? null,
+      // Admin-approval-gated: write only to the _pending twin, never live.
+      cultural_expertise_pending: toArr(profile.cultural_expertise),
     });
 
 
@@ -245,8 +271,13 @@ export function TherapistProfileView({
             </p>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.welcomeMessage')}</Label>
-            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder={t('therapistProfileView.fields.welcomeMessagePlaceholder')} />
+            <Label className="text-xs">{t('therapistProfileView.fields.publicPronouns')}</Label>
+            <Input value={profile.public_pronouns || ''} onChange={(e) => set('public_pronouns', e.target.value)} placeholder={t('therapistProfileView.fields.publicPronounsPlaceholder')} />
+            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.publicPronounsHelp')}</p>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.shortBio')}</Label>
+            <Textarea rows={2} value={profile.short_bio || ''} onChange={(e) => set('short_bio', e.target.value)} placeholder={t('therapistProfileView.fields.shortBioPlaceholder')} />
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.bio')}</Label>
@@ -261,6 +292,24 @@ export function TherapistProfileView({
               <Label className="text-xs">{t('therapistProfileView.fields.introVideoUrl')}</Label>
               <Input value={profile.intro_video_url || ''} onChange={(e) => set('intro_video_url', e.target.value)} placeholder={t('therapistProfileView.fields.introVideoUrlPlaceholder')} />
             </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.websiteUrl')}</Label>
+            <Input value={profile.website_url || ''} onChange={(e) => set('website_url', e.target.value)} placeholder="https://..." />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.firstSessionExpectations')}</Label>
+            <Textarea rows={3} value={profile.first_session_expectations || ''} onChange={(e) => set('first_session_expectations', e.target.value)} placeholder={t('therapistProfileView.fields.firstSessionExpectationsPlaceholder')} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.welcomeMessage')}</Label>
+            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder={t('therapistProfileView.fields.welcomeMessagePlaceholder')} />
+            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.treatmentPhilosophy')}</Label>
+            <Textarea rows={3} value={profile.treatment_philosophy || ''} onChange={(e) => set('treatment_philosophy', e.target.value)} placeholder={t('therapistProfileView.fields.treatmentPhilosophyPlaceholder')} />
+            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
           </div>
           <Button size="sm" onClick={saveIdentity} disabled={saving === 'identity'}>
             {saveLabel('identity')}
@@ -320,6 +369,13 @@ export function TherapistProfileView({
             </div>
             <Switch checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
           </div>
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+            <div className="space-y-1">
+              <Label className="text-xs">{t('therapistProfileView.fields.faithBased')}</Label>
+              <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.faithBasedHelp')}</p>
+            </div>
+            <Switch checked={!!profile.faith_based} onCheckedChange={(v) => set('faith_based', v)} />
+          </div>
           <Button size="sm" onClick={saveClinical} disabled={saving === 'clinical'}>
             {saveLabel('clinical')}
           </Button>
@@ -349,6 +405,23 @@ export function TherapistProfileView({
               onChange={(e) => set('therapist_fees_note', e.target.value)}
               placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
             />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMin')}</Label>
+              <Input type="number" value={profile.session_fee_min || ''} onChange={(e) => set('session_fee_min', parseFloat(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMax')}</Label>
+              <Input type="number" value={profile.session_fee_max || ''} onChange={(e) => set('session_fee_max', parseFloat(e.target.value) || null)} />
+            </div>
+          </div>
+          <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.feeRangeHelp')}</p>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.slidingScaleNote')}</Label>
+            <Textarea rows={2} value={profile.sliding_scale_note || ''} onChange={(e) => set('sliding_scale_note', e.target.value)} placeholder={t('therapistProfileView.fields.slidingScaleNotePlaceholder')} />
           </div>
 
           <div className="space-y-1.5">
@@ -453,6 +526,33 @@ export function TherapistProfileView({
           </div>
 
           <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.whoIWorkWith')}</Label>
+            <Textarea rows={2} value={profile.who_i_work_with || ''} onChange={(e) => set('who_i_work_with', e.target.value)} placeholder={t('therapistProfileView.fields.whoIWorkWithPlaceholder')} />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.minClientAge')}</Label>
+              <Input type="number" value={profile.min_client_age || ''} onChange={(e) => set('min_client_age', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.maxClientAge')}</Label>
+              <Input type="number" value={profile.max_client_age || ''} onChange={(e) => set('max_client_age', parseInt(e.target.value) || null)} />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.culturalExpertise')}</Label>
+            <Textarea
+              rows={2}
+              value={(profile.cultural_expertise || []).join('\n')}
+              onChange={(e) => set('cultural_expertise', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
+              placeholder={t('therapistProfileView.fields.culturalExpertisePlaceholder')}
+            />
+            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
+          </div>
+
+          <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.therapeuticStyle')}</Label>
             <div className="flex flex-wrap gap-2">
               {STYLE_DESCRIPTORS.map(({ value: s, labelKey }) => {
@@ -509,6 +609,14 @@ export function TherapistProfileView({
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.additionalCertifications')}</Label>
             <Textarea rows={2} value={profile.additional_certifications || ''} onChange={(e) => set('additional_certifications', e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.awards')}</Label>
+            <Textarea rows={2} value={profile.awards || ''} onChange={(e) => set('awards', e.target.value)} placeholder={t('therapistProfileView.fields.awardsPlaceholder')} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.publications')}</Label>
+            <Textarea rows={2} value={profile.publications || ''} onChange={(e) => set('publications', e.target.value)} placeholder={t('therapistProfileView.fields.publicationsPlaceholder')} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
