@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { sendLovableEmail } from 'npm:@lovable.dev/email-js'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
