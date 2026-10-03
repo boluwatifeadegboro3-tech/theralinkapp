@@ -2066,6 +2066,7 @@
     "title": "Your saved work",
     "itemsWaiting_one": "{{count}} item waiting",
     "itemsWaiting_other": "{{count}} items waiting",
+    "mostRecent": "Most recent: {{label}}",
     "done": "Done",
     "removeAriaLabel": "Remove {{label}} from saved work",
     "removeTitle": "Remove from saved work",
