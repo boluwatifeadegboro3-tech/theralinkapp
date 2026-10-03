@@ -33,6 +33,11 @@ const ROUTE_PATTERNS: string[] = [
   '/admin/moderation', '/tools/cold-reset', '/tools/tipp', '/notifications',
   '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
   '/connections', '/integrations/:provider/callback',
+  '/moments/anxious', '/moments/cant-sleep', '/moments/lonely', '/moments/low',
+  '/moments/numb', '/moments/overthinking', '/moments/panicky',
+  '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps',
+  '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
+  '/official-theralink', '/security/responsible-disclosure', '/insights',
 ];
 
 /**
