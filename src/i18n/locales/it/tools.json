@@ -325,7 +325,14 @@
     "habitColumn": "Abitudine",
     "habitAdded": "Abitudine aggiunta",
     "habitRemoved": "Abitudine rimossa",
-    "toastSaveFailedTitle": "Impossibile salvare quella modifica"
+    "toastSaveFailedTitle": "Impossibile salvare quella modifica",
+    "howToSummary": "Tieni traccia di piccole abitudini quotidiane e osserva la tua costanza crescere durante la settimana — la griglia rende visibile la tua striscia, rendendo più facile continuare.",
+    "howToSteps": [
+      "Aggiungi un'abitudine che vuoi costruire — mantienila piccola e specifica.",
+      "Tocca la casella di oggi ogni volta che la fai.",
+      "Guarda indietro all'intera settimana per vedere il tuo schema, non solo oggi.",
+      "Rimuovi un'abitudine in qualsiasi momento se non corrisponde più a ciò di cui hai bisogno."
+    ]
   },
   "microTaskGoals": {
     "title": "Obiettivi a micro-passi",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "es. Migliorare la routine del sonno",
     "taskPlaceholder": "Aggiungi un micro-compito...",
     "emptyState": "Crea il tuo primo obiettivo per iniziare",
-    "goalCompleted": "🎉 Obiettivo raggiunto!"
+    "goalCompleted": "🎉 Obiettivo raggiunto!",
+    "howToSummary": "Scomponi un obiettivo più grande in piccoli compiti che puoi davvero spuntare — lo slancio viene dal completare piccole cose, non dalla dimensione dell'obiettivo.",
+    "howToSteps": [
+      "Nomina un obiettivo verso cui stai lavorando.",
+      "Scomponilo in alcuni compiti piccoli e concreti — abbastanza piccoli da finire in una sola seduta.",
+      "Spunta i compiti mentre li completi e guarda la barra di avanzamento riempirsi.",
+      "Aggiungi altri compiti mentre l'obiettivo evolve; va bene aggiustare lungo il percorso."
+    ]
   },
   "exposureLadder": {
     "title": "Scala dell'esposizione",
@@ -501,7 +515,14 @@
     "breakTime": "Tempo di pausa",
     "distractions": "Distrazioni",
     "toastSavedTitle": "Blocco di concentrazione salvato",
-    "toastSaveFailedTitle": "Impossibile salvare"
+    "toastSaveFailedTitle": "Impossibile salvare",
+    "howToSummary": "Scegli un compito e un blocco di tempo, poi proteggi quel tempo. Le distrazioni vengono registrate invece che seguite, così non ti tirano fuori dal flusso.",
+    "howToSteps": [
+      "Nomina l'unico compito su cui ti concentrerai e scegli una durata.",
+      "Avvia il blocco e lavora solo su quel compito.",
+      "Quando qualcosa ti distrae, registralo nel raccoglitore invece di fermarti per affrontarlo.",
+      "Alla fine, valuta la tua concentrazione e annota cosa hai realizzato."
+    ]
   },
   "ruminationTimer": {
     "title": "Timer per la ruminazione",
@@ -810,7 +831,14 @@
         "subtitle": "Luoghi dove puoi andare per sentirti più al sicuro",
         "placeholder": "es. la biblioteca, casa di un amico..."
       }
-    }
+    },
+    "howToSummary": "Costruisci il tuo piano di sicurezza ora, mentre sei calmo, così è pronto esattamente quando ne hai più bisogno.",
+    "howToSteps": [
+      "Compila onestamente i tuoi segnali d'allarme e strategie di coping — questo piano è solo per te.",
+      "Aggiungi persone e luoghi che ti aiutano a sentirti distratto o radicato.",
+      "Elenca contatti di supporto e professionisti così i numeri sono già in un unico posto.",
+      "Salvalo, e torna ad aggiornarlo ogni volta che la tua situazione cambia."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Traduttore del critico interiore",
@@ -1103,7 +1131,14 @@
         "Valuta di parlare con un professionista della salute mentale",
         "Questo è un segnale per apportare cambiamenti significativi: non affrontarlo da solo/a"
       ]
-    }
+    },
+    "howToSummary": "Questa valutazione misura il burnout attraverso tre dimensioni così puoi vedere cosa lo sta davvero causando, non solo che ti senti esausto.",
+    "howToSteps": [
+      "Rispondi onestamente in base a come ti sei sentito ultimamente, non a come pensi di doverti sentire.",
+      "Passa attraverso tutte le nove domande — ciascuna alimenta una delle tre dimensioni sotto.",
+      "Rivedi i tuoi risultati e i prossimi passi raccomandati per la tua dimensione principale.",
+      "Ripetilo periodicamente e controlla la tua cronologia per vedere se le cose stanno migliorando."
+    ]
   },
   "tippSkillTool": {
     "title": "Abilità TIPP. Regolazione DBT",
@@ -1414,7 +1449,14 @@
         "subtitle": "Persone che possono aiutare quando le cose si complicano",
         "placeholder": "es., Il mio terapeuta, la mia migliore amica Sara..."
       }
-    }
+    },
+    "howToSummary": "Identifica i tuoi rischi prima che si trasformino in una ricaduta, e tieni pronto un piano per il momento in cui ne avrai bisogno.",
+    "howToSteps": [
+      "Elenca i tuoi fattori scatenanti e segnali di allarme precoce onestamente, anche quelli piccoli.",
+      "Scrivi strategie di coping che puoi davvero usare nel momento, non solo in teoria.",
+      "Aggiungi persone che puoi contattare, e impegnati a farlo prima che le cose peggiorino.",
+      "Rivedi questo piano regolarmente con il tuo terapeuta e aggiornalo man mano che impari di più su te stesso."
+    ]
   },
   "needFinder": {
     "showMe": "Mostrami",

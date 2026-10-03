@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Gewohnheit hinzugefügt",
     "habitRemoved": "Gewohnheit entfernt",
-    "toastSaveFailedTitle": "Diese Änderung konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Diese Änderung konnte nicht gespeichert werden",
+    "howToSummary": "Verfolge kleine tägliche Gewohnheiten und beobachte, wie sich deine Beständigkeit über die Woche aufbaut — das Raster macht deine Serie sichtbar, damit es leichter fällt, weiterzumachen.",
+    "howToSteps": [
+      "Füge eine Gewohnheit hinzu, die du aufbauen möchtest — halte sie klein und konkret.",
+      "Tippe jedes Mal auf das heutige Kästchen, wenn du sie tust.",
+      "Schau auf die ganze Woche zurück, um dein Muster zu sehen, nicht nur heute.",
+      "Entferne eine Gewohnheit jederzeit, wenn sie nicht mehr zu deinem Bedarf passt."
+    ]
   },
   "microTaskGoals": {
     "title": "Mikroziele",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "z. B. Schlafroutine verbessern",
     "taskPlaceholder": "Eine Mikroaufgabe hinzufügen...",
     "emptyState": "Erstelle dein erstes Ziel, um loszulegen",
-    "goalCompleted": "🎉 Ziel erreicht!"
+    "goalCompleted": "🎉 Ziel erreicht!",
+    "howToSummary": "Teile ein größeres Ziel in kleine Aufgaben auf, die du tatsächlich abhaken kannst — Schwung entsteht durch das Abschließen kleiner Dinge, nicht durch die Größe des Ziels.",
+    "howToSteps": [
+      "Benenne ein Ziel, auf das du hinarbeitest.",
+      "Teile es in ein paar kleine, konkrete Aufgaben auf — klein genug, um sie in einer Sitzung zu erledigen.",
+      "Hake Aufgaben ab, sobald du sie erledigt hast, und beobachte, wie sich der Fortschrittsbalken füllt.",
+      "Füge weitere Aufgaben hinzu, wenn sich das Ziel entwickelt; es ist in Ordnung, unterwegs anzupassen."
+    ]
   },
   "exposureLadder": {
     "title": "Expositionsleiter",
@@ -501,7 +515,14 @@
     "breakTime": "Pausenzeit",
     "distractions": "Distractions",
     "toastSavedTitle": "Fokusblock gespeichert",
-    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden",
+    "howToSummary": "Wähle eine Aufgabe und einen Zeitblock, und schütze diese Zeit dann. Ablenkungen werden protokolliert statt befolgt, damit sie dich nicht aus dem Flow reißen.",
+    "howToSteps": [
+      "Benenne die eine Aufgabe, auf die du dich konzentrieren wirst, und wähle eine Dauer.",
+      "Starte den Block und arbeite nur an dieser Aufgabe.",
+      "Wenn dich etwas ablenkt, protokolliere es im Fänger, statt aufzuhören, um dich damit zu befassen.",
+      "Am Ende bewerte deinen Fokus und notiere, was du geschafft hast."
+    ]
   },
   "ruminationTimer": {
     "title": "Grübel-Timer",
@@ -810,7 +831,14 @@
         "subtitle": "Orte, an die du gehen kannst, um dich sicherer zu fühlen",
         "placeholder": "z. B. die Bibliothek, das Haus eines Freundes..."
       }
-    }
+    },
+    "howToSummary": "Erstelle deinen Sicherheitsplan jetzt, während du ruhig bist, damit er genau dann bereit ist, wenn du ihn am meisten brauchst.",
+    "howToSteps": [
+      "Trage deine Warnzeichen und Bewältigungsstrategien ehrlich ein — dieser Plan ist nur für dich.",
+      "Füge Menschen und Orte hinzu, die dir helfen, dich abgelenkt oder geerdet zu fühlen.",
+      "Liste Unterstützungskontakte und Fachleute auf, damit die Nummern schon an einem Ort sind.",
+      "Speichere ihn und komm jederzeit zurück, um ihn zu aktualisieren, wenn sich deine Situation ändert."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Übersetzer für den inneren Kritiker",
@@ -1103,7 +1131,14 @@
         "Erwägen Sie ein Gespräch mit einer Fachperson für psychische Gesundheit",
         "Das ist ein Signal für größere Veränderungen. kämpfen Sie sich nicht allein durch"
       ]
-    }
+    },
+    "howToSummary": "Diese Bewertung misst Burnout anhand von drei Dimensionen, damit du siehst, was ihn tatsächlich verursacht, nicht nur, dass du dich ausgebrannt fühlst.",
+    "howToSteps": [
+      "Antworte ehrlich basierend darauf, wie du dich in letzter Zeit gefühlt hast, nicht wie du glaubst, dass du dich fühlen solltest.",
+      "Gehe alle neun Fragen durch — jede fließt in eine der drei Dimensionen unten ein.",
+      "Überprüfe deine Ergebnisse und die empfohlenen nächsten Schritte für deine Hauptdimension.",
+      "Wiederhole sie regelmäßig und sieh in deiner Historie nach, ob sich die Dinge verbessern."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP-Fertigkeit. DBT-Regulation",
@@ -1414,7 +1449,14 @@
         "subtitle": "Menschen, die helfen können, wenn es schwierig wird",
         "placeholder": "z. B. Mein Therapeut, meine beste Freundin Sarah..."
       }
-    }
+    },
+    "howToSummary": "Erkenne deine Risiken, bevor sie zu einem Rückfall werden, und halte einen Plan bereit für den Moment, in dem du ihn brauchst.",
+    "howToSteps": [
+      "Liste deine Auslöser und frühen Warnzeichen ehrlich auf, auch die kleinen.",
+      "Schreibe Bewältigungsstrategien, die du tatsächlich im Moment nutzen kannst, nicht nur theoretisch.",
+      "Füge Menschen hinzu, die du kontaktieren kannst, und verpflichte dich, es zu tun, bevor es schlimmer wird.",
+      "Überprüfe diesen Plan regelmäßig mit deinem Therapeuten und aktualisiere ihn, während du mehr über dich lernst."
+    ]
   },
   "needFinder": {
     "showMe": "Zeig es mir",

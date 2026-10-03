@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Habit added",
     "habitRemoved": "Habit removed",
-    "toastSaveFailedTitle": "Could not save that change"
+    "toastSaveFailedTitle": "Could not save that change",
+    "howToSummary": "Track small daily habits and watch your consistency build over the week — the grid makes your streak visible so it is easier to keep going.",
+    "howToSteps": [
+      "Add a habit you want to build — keep it small and specific.",
+      "Tap the box for today each time you do it.",
+      "Look back at the week to see your pattern, not just today.",
+      "Remove a habit anytime it no longer fits what you need."
+    ]
   },
   "microTaskGoals": {
     "title": "Micro-Task Goals",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "e.g., Improve sleep routine",
     "taskPlaceholder": "Add a micro-task...",
     "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "goalCompleted": "🎉 Goal completed!",
+    "howToSummary": "Break a bigger goal into small tasks you can actually check off — momentum comes from finishing small things, not from the size of the goal.",
+    "howToSteps": [
+      "Name a goal you are working toward.",
+      "Break it into a few small, concrete tasks — small enough to finish in one sitting.",
+      "Check off tasks as you complete them and watch the progress bar fill.",
+      "Add more tasks as the goal evolves; it is fine to adjust as you go."
+    ]
   },
   "exposureLadder": {
     "title": "Exposure Ladder",
@@ -501,7 +515,14 @@
     "breakTime": "Break Time",
     "distractions": "Distractions",
     "toastSavedTitle": "Focus block saved",
-    "toastSaveFailedTitle": "Could not save"
+    "toastSaveFailedTitle": "Could not save",
+    "howToSummary": "Pick one task and a time block, then protect that time. Distractions get logged instead of acted on, so they don't pull you out of flow.",
+    "howToSteps": [
+      "Name the single task you'll focus on and choose a duration.",
+      "Start the block and work only on that task.",
+      "When something distracts you, log it in the catcher instead of stopping to deal with it.",
+      "At the end, rate your focus and note what you got done."
+    ]
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -810,7 +831,14 @@
     "environmentSafetyTitle": "7. Making the environment safe",
     "reasonsForLivingTitle": "8. My reasons for living",
     "saveSafetyPlanBtn": "Save safety plan",
-    "toastSavedTitle": "Safety plan saved"
+    "toastSavedTitle": "Safety plan saved",
+    "howToSummary": "Build your safety plan now, while you are calm, so it is ready exactly when you need it most.",
+    "howToSteps": [
+      "Fill in your warning signs and coping strategies honestly — this plan is just for you.",
+      "Add people and places that help you feel distracted or grounded.",
+      "List support contacts and professionals so the numbers are already in one place.",
+      "Save it, and come back to update it any time your situation changes."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Inner Critic Translator",
@@ -1111,7 +1139,14 @@
         "Consider speaking with a mental health professional",
         "This is a signal to make significant changes.don't push through alone"
       ]
-    }
+    },
+    "howToSummary": "This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.",
+    "howToSteps": [
+      "Answer honestly based on how you have felt recently, not how you think you should feel.",
+      "Go through all nine questions — each one feeds into one of the three dimensions below.",
+      "Review your results and the recommended next steps for your primary dimension.",
+      "Retake it periodically and check your history to see whether things are improving."
+    ]
   },
   "tippSkillTool": {
     "title": "TIPP Skill. DBT Regulation",
@@ -1422,7 +1457,14 @@
         "subtitle": "People who can help when things get tough",
         "placeholder": "e.g., My therapist, my best friend Sarah..."
       }
-    }
+    },
+    "howToSummary": "Identify your risks before they turn into a setback, and have a plan ready for the moment you need it.",
+    "howToSteps": [
+      "List your triggers and early warning signs honestly, even the small ones.",
+      "Write coping strategies you can actually use in the moment, not just in theory.",
+      "Add people you can reach out to, and commit to doing it before things get worse.",
+      "Review this plan regularly with your therapist and update it as you learn more about yourself."
+    ]
   },
   "needFinder": {
     "showMe": "Show me",

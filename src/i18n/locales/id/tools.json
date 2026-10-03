@@ -325,7 +325,14 @@
     "habitColumn": "Habit",
     "habitAdded": "Kebiasaan ditambahkan",
     "habitRemoved": "Kebiasaan dihapus",
-    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan",
+    "howToSummary": "Lacak kebiasaan kecil harian dan lihat konsistensimu terbangun sepanjang minggu — grid membuat rangkaianmu terlihat sehingga lebih mudah untuk terus melanjutkannya.",
+    "howToSteps": [
+      "Tambahkan kebiasaan yang ingin kamu bangun — buat kecil dan spesifik.",
+      "Ketuk kotak hari ini setiap kali kamu melakukannya.",
+      "Lihat kembali seminggu penuh untuk melihat pola, bukan hanya hari ini.",
+      "Hapus kebiasaan kapan saja jika sudah tidak sesuai dengan kebutuhanmu."
+    ]
   },
   "microTaskGoals": {
     "title": "Tujuan Tugas Kecil",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "misalnya, Memperbaiki rutinitas tidur",
     "taskPlaceholder": "Tambahkan tugas kecil...",
     "emptyState": "Buat tujuan pertama Anda untuk memulai",
-    "goalCompleted": "🎉 Tujuan tercapai!"
+    "goalCompleted": "🎉 Tujuan tercapai!",
+    "howToSummary": "Pecah tujuan yang lebih besar menjadi tugas-tugas kecil yang bisa benar-benar kamu centang — momentum datang dari menyelesaikan hal-hal kecil, bukan dari besarnya tujuan.",
+    "howToSteps": [
+      "Beri nama tujuan yang sedang kamu kerjakan.",
+      "Pecah menjadi beberapa tugas kecil dan konkret — cukup kecil untuk diselesaikan dalam satu sesi.",
+      "Centang tugas saat kamu menyelesaikannya dan lihat bar kemajuan terisi.",
+      "Tambahkan lebih banyak tugas saat tujuan berkembang; tidak masalah untuk menyesuaikan di sepanjang jalan."
+    ]
   },
   "exposureLadder": {
     "title": "Tangga Eksposur",
@@ -501,7 +515,14 @@
     "breakTime": "Waktu Istirahat",
     "distractions": "Distractions",
     "toastSavedTitle": "Blok fokus disimpan",
-    "toastSaveFailedTitle": "Tidak dapat menyimpan"
+    "toastSaveFailedTitle": "Tidak dapat menyimpan",
+    "howToSummary": "Pilih satu tugas dan blok waktu, lalu lindungi waktu itu. Distraksi dicatat bukan ditindaklanjuti, agar tidak menarikmu keluar dari fokus.",
+    "howToSteps": [
+      "Sebutkan satu tugas yang akan kamu fokuskan dan pilih durasinya.",
+      "Mulai blok dan kerjakan hanya tugas itu.",
+      "Saat ada yang mengalihkan perhatianmu, catat di penangkap distraksi daripada berhenti untuk menanganinya.",
+      "Di akhir, nilai fokusmu dan catat apa yang kamu selesaikan."
+    ]
   },
   "ruminationTimer": {
     "title": "Pengatur Waktu Ruminasi",
@@ -810,7 +831,14 @@
         "subtitle": "Tempat yang bisa Anda tuju agar merasa lebih aman",
         "placeholder": "mis., perpustakaan, rumah teman..."
       }
-    }
+    },
+    "howToSummary": "Buat rencana keselamatanmu sekarang, saat kamu tenang, agar siap tepat saat kamu paling membutuhkannya.",
+    "howToSteps": [
+      "Isi tanda peringatan dan strategi koping kamu dengan jujur — rencana ini hanya untukmu.",
+      "Tambahkan orang dan tempat yang membantu kamu merasa teralihkan atau tenang.",
+      "Daftarkan kontak pendukung dan profesional agar nomornya sudah ada di satu tempat.",
+      "Simpan, dan kembali untuk memperbaruinya kapan pun situasimu berubah."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Penerjemah Kritik Batin",
@@ -1103,7 +1131,14 @@
         "Pertimbangkan untuk berbicara dengan profesional kesehatan mental",
         "Ini adalah sinyal untuk membuat perubahan signifikan. jangan memaksakan diri sendirian"
       ]
-    }
+    },
+    "howToSummary": "Penilaian ini mengukur burnout di tiga dimensi sehingga kamu bisa melihat apa yang sebenarnya menyebabkannya, bukan hanya bahwa kamu merasa lelah.",
+    "howToSteps": [
+      "Jawab dengan jujur berdasarkan bagaimana perasaanmu belakangan ini, bukan bagaimana menurutmu seharusnya kamu merasa.",
+      "Lalui semua sembilan pertanyaan — masing-masing berkontribusi ke salah satu dari tiga dimensi di bawah.",
+      "Tinjau hasilmu dan langkah selanjutnya yang disarankan untuk dimensi utamamu.",
+      "Ulangi secara berkala dan cek riwayatmu untuk melihat apakah keadaan membaik."
+    ]
   },
   "tippSkillTool": {
     "title": "Keterampilan TIPP. Regulasi DBT",
@@ -1414,7 +1449,14 @@
         "subtitle": "Orang-orang yang dapat membantu saat keadaan menjadi sulit",
         "placeholder": "mis., Terapis saya, sahabat saya Sarah..."
       }
-    }
+    },
+    "howToSummary": "Kenali risikomu sebelum berubah menjadi kemunduran, dan siapkan rencana untuk saat kamu membutuhkannya.",
+    "howToSteps": [
+      "Daftarkan pemicu dan tanda peringatan awal kamu dengan jujur, bahkan yang kecil.",
+      "Tulis strategi koping yang benar-benar bisa kamu gunakan pada saatnya, bukan hanya secara teori.",
+      "Tambahkan orang yang bisa kamu hubungi, dan berkomitmen untuk melakukannya sebelum keadaan memburuk.",
+      "Tinjau rencana ini secara teratur dengan terapismu dan perbarui seiring kamu lebih mengenal dirimu."
+    ]
   },
   "needFinder": {
     "showMe": "Tunjukkan pada saya",

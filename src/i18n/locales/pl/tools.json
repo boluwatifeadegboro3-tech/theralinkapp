@@ -325,7 +325,14 @@
     "habitColumn": "Nawyk",
     "habitAdded": "Nawyk dodany",
     "habitRemoved": "Nawyk usunięty",
-    "toastSaveFailedTitle": "Nie udało się zapisać tej zmiany"
+    "toastSaveFailedTitle": "Nie udało się zapisać tej zmiany",
+    "howToSummary": "Śledź małe codzienne nawyki i obserwuj, jak twoja regularność buduje się w ciągu tygodnia — siatka sprawia, że twoja seria jest widoczna, dzięki czemu łatwiej jest kontynuować.",
+    "howToSteps": [
+      "Dodaj nawyk, który chcesz zbudować — zachowaj go małym i konkretnym.",
+      "Dotknij pola dnia każdym razem, gdy go wykonujesz.",
+      "Spójrz na cały tydzień, aby zobaczyć swój wzorzec, nie tylko dzisiaj.",
+      "Usuń nawyk w każdej chwili, gdy już nie odpowiada twoim potrzebom."
+    ]
   },
   "microTaskGoals": {
     "title": "Cele w mikro-zadaniach",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "np. Poprawić rutynę snu",
     "taskPlaceholder": "Dodaj mikro-zadanie...",
     "emptyState": "Stwórz swój pierwszy cel, by zacząć",
-    "goalCompleted": "🎉 Cel ukończony!"
+    "goalCompleted": "🎉 Cel ukończony!",
+    "howToSummary": "Podziel większy cel na małe zadania, które możesz faktycznie odhaczyć — rozmach pochodzi z kończenia małych rzeczy, nie z rozmiaru celu.",
+    "howToSteps": [
+      "Nazwij cel, nad którym pracujesz.",
+      "Podziel go na kilka małych, konkretnych zadań — wystarczająco małych, by zakończyć je za jednym razem.",
+      "Odhaczaj zadania w miarę ich wykonywania i obserwuj, jak wypełnia się pasek postępu.",
+      "Dodawaj kolejne zadania, gdy cel się rozwija; można dostosowywać w trakcie."
+    ]
   },
   "exposureLadder": {
     "title": "Drabina ekspozycji",
@@ -501,7 +515,14 @@
     "breakTime": "Czas przerwy",
     "distractions": "Rozproszenia",
     "toastSavedTitle": "Blok skupienia zapisany",
-    "toastSaveFailedTitle": "Nie udało się zapisać"
+    "toastSaveFailedTitle": "Nie udało się zapisać",
+    "howToSummary": "Wybierz jedno zadanie i blok czasu, a potem chroń ten czas. Rozpraszacze są zapisywane, a nie realizowane, więc nie wyciągają cię ze stanu skupienia.",
+    "howToSteps": [
+      "Nazwij jedyne zadanie, na którym się skoncentrujesz, i wybierz czas trwania.",
+      "Uruchom blok i pracuj tylko nad tym zadaniem.",
+      "Gdy coś cię rozprasza, zapisz to w łapaczu, zamiast przerywać, by się tym zająć.",
+      "Na końcu oceń swoje skupienie i zanotuj, co udało się zrobić."
+    ]
   },
   "ruminationTimer": {
     "title": "Stoper rozmyślań",
@@ -810,7 +831,14 @@
         "subtitle": "Miejsca, do których możesz pójść, by poczuć się bezpieczniej",
         "placeholder": "np. biblioteka, dom przyjaciela..."
       }
-    }
+    },
+    "howToSummary": "Zbuduj swój plan bezpieczeństwa teraz, gdy jesteś spokojny, aby był gotowy właśnie wtedy, gdy będziesz go najbardziej potrzebować.",
+    "howToSteps": [
+      "Wypełnij szczerze swoje sygnały ostrzegawcze i strategie radzenia sobie — ten plan jest tylko dla ciebie.",
+      "Dodaj ludzi i miejsca, które pomagają ci poczuć się rozproszonym lub ugruntowanym.",
+      "Wymień kontakty wsparcia i specjalistów, aby numery były już w jednym miejscu.",
+      "Zapisz go i wracaj, aby go aktualizować, kiedy twoja sytuacja się zmieni."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Tłumacz wewnętrznego krytyka",
@@ -1103,7 +1131,14 @@
         "Rozważ rozmowę ze specjalistą ds. zdrowia psychicznego",
         "To sygnał, by wprowadzić znaczące zmiany — nie próbuj przez to przebrnąć samodzielnie"
       ]
-    }
+    },
+    "howToSummary": "Ta ocena mierzy wypalenie w trzech wymiarach, dzięki czemu widzisz, co faktycznie je powoduje, nie tylko że czujesz się wypalony.",
+    "howToSteps": [
+      "Odpowiadaj szczerze na podstawie tego, jak się ostatnio czułeś, nie tego, jak myślisz, że powinieneś się czuć.",
+      "Przejdź przez wszystkie dziewięć pytań — każde zasila jeden z trzech wymiarów poniżej.",
+      "Przejrzyj swoje wyniki i rekomendowane następne kroki dla swojego głównego wymiaru.",
+      "Powtarzaj okresowo i sprawdzaj swoją historię, aby zobaczyć, czy sytuacja się poprawia."
+    ]
   },
   "tippSkillTool": {
     "title": "Umiejętność TIPP. Regulacja DBT",
@@ -1414,7 +1449,14 @@
         "subtitle": "Osoby, które mogą pomóc, gdy zrobi się trudno",
         "placeholder": "np. Mój terapeuta, moja najlepsza przyjaciółka Sara..."
       }
-    }
+    },
+    "howToSummary": "Rozpoznaj swoje ryzyka, zanim przekształcą się w nawrót, i miej gotowy plan na moment, w którym go potrzebujesz.",
+    "howToSteps": [
+      "Wymień szczerze swoje wyzwalacze i wczesne sygnały ostrzegawcze, nawet te małe.",
+      "Napisz strategie radzenia sobie, które naprawdę możesz wykorzystać w danym momencie, a nie tylko w teorii.",
+      "Dodaj ludzi, z którymi możesz się skontaktować, i zobowiąż się do tego, zanim sytuacja się pogorszy.",
+      "Przeglądaj ten plan regularnie ze swoim terapeutą i aktualizuj go, ucząc się więcej o sobie."
+    ]
   },
   "needFinder": {
     "showMe": "Pokaż mi",

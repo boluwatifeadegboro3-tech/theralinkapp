@@ -325,7 +325,14 @@
     "habitColumn": "Thói quen",
     "habitAdded": "Đã thêm thói quen",
     "habitRemoved": "Đã xóa thói quen",
-    "toastSaveFailedTitle": "Không thể lưu thay đổi đó"
+    "toastSaveFailedTitle": "Không thể lưu thay đổi đó",
+    "howToSummary": "Theo dõi những thói quen nhỏ hàng ngày và xem sự kiên định của bạn được xây dựng trong suốt tuần — lưới giúp chuỗi liên tục của bạn hiển thị để dễ dàng tiếp tục hơn.",
+    "howToSteps": [
+      "Thêm một thói quen bạn muốn xây dựng — giữ nó nhỏ và cụ thể.",
+      "Chạm vào ô của hôm nay mỗi khi bạn thực hiện nó.",
+      "Nhìn lại cả tuần để thấy mô hình của bạn, không chỉ hôm nay.",
+      "Xóa một thói quen bất cứ khi nào nó không còn phù hợp với nhu cầu của bạn."
+    ]
   },
   "microTaskGoals": {
     "title": "Mục tiêu nhiệm vụ nhỏ",
@@ -333,7 +340,14 @@
     "goalPlaceholder": "ví dụ: Cải thiện thói quen ngủ",
     "taskPlaceholder": "Thêm một nhiệm vụ nhỏ...",
     "emptyState": "Tạo mục tiêu đầu tiên của bạn để bắt đầu",
-    "goalCompleted": "🎉 Đã hoàn thành mục tiêu!"
+    "goalCompleted": "🎉 Đã hoàn thành mục tiêu!",
+    "howToSummary": "Chia một mục tiêu lớn hơn thành những nhiệm vụ nhỏ mà bạn thực sự có thể đánh dấu hoàn thành — động lực đến từ việc hoàn thành những việc nhỏ, không phải từ kích thước của mục tiêu.",
+    "howToSteps": [
+      "Đặt tên cho mục tiêu bạn đang hướng tới.",
+      "Chia nó thành vài nhiệm vụ nhỏ, cụ thể — đủ nhỏ để hoàn thành trong một lần.",
+      "Đánh dấu các nhiệm vụ khi bạn hoàn thành chúng và xem thanh tiến trình được lấp đầy.",
+      "Thêm nhiều nhiệm vụ hơn khi mục tiêu phát triển; việc điều chỉnh dọc đường là bình thường."
+    ]
   },
   "exposureLadder": {
     "title": "Thang phơi nhiễm",
@@ -501,7 +515,14 @@
     "breakTime": "Thời gian nghỉ",
     "distractions": "Yếu tố gây xao nhãng",
     "toastSavedTitle": "Đã lưu khối tập trung",
-    "toastSaveFailedTitle": "Không thể lưu"
+    "toastSaveFailedTitle": "Không thể lưu",
+    "howToSummary": "Chọn một nhiệm vụ và một khoảng thời gian, sau đó bảo vệ thời gian đó. Những điều gây xao nhãng được ghi lại thay vì được xử lý ngay, để chúng không kéo bạn ra khỏi trạng thái tập trung.",
+    "howToSteps": [
+      "Đặt tên cho nhiệm vụ duy nhất bạn sẽ tập trung vào và chọn thời lượng.",
+      "Bắt đầu khoảng thời gian và chỉ làm việc với nhiệm vụ đó.",
+      "Khi điều gì đó làm bạn xao nhãng, ghi lại vào bộ bắt thay vì ngừng lại để xử lý nó.",
+      "Cuối cùng, đánh giá sự tập trung của bạn và ghi chú lại những gì bạn đã hoàn thành."
+    ]
   },
   "ruminationTimer": {
     "title": "Bộ đếm giờ suy nghĩ lặp lại",
@@ -810,7 +831,14 @@
         "subtitle": "Những nơi bạn có thể đến để cảm thấy an toàn hơn",
         "placeholder": "vd: thư viện, nhà bạn bè..."
       }
-    }
+    },
+    "howToSummary": "Xây dựng kế hoạch an toàn của bạn ngay bây giờ, khi bạn đang bình tĩnh, để nó sẵn sàng đúng lúc bạn cần nhất.",
+    "howToSteps": [
+      "Điền vào các dấu hiệu cảnh báo và chiến lược đối phó của bạn một cách trung thực — kế hoạch này chỉ dành cho bạn.",
+      "Thêm những người và địa điểm giúp bạn cảm thấy được phân tâm hoặc vững vàng.",
+      "Liệt kê các liên hệ hỗ trợ và chuyên gia để các số điện thoại đã ở cùng một nơi.",
+      "Lưu nó lại, và quay lại cập nhật bất cứ khi nào tình huống của bạn thay đổi."
+    ]
   },
   "innerCriticTranslator": {
     "title": "Bộ chuyển đổi lời tự phê phán",
@@ -1103,7 +1131,14 @@
         "Hãy cân nhắc trò chuyện với một chuyên gia sức khỏe tinh thần",
         "Đây là dấu hiệu cần thay đổi đáng kể. Đừng cố gắng vượt qua một mình"
       ]
-    }
+    },
+    "howToSummary": "Đánh giá này đo lường sự kiệt sức trên ba khía cạnh để bạn có thể thấy điều gì thực sự gây ra nó, không chỉ là bạn cảm thấy kiệt sức.",
+    "howToSteps": [
+      "Trả lời trung thực dựa trên cảm giác thực tế của bạn gần đây, không phải cách bạn nghĩ mình nên cảm thấy.",
+      "Hoàn thành cả chín câu hỏi — mỗi câu đóng góp vào một trong ba khía cạnh dưới đây.",
+      "Xem lại kết quả của bạn và các bước tiếp theo được đề xuất cho khía cạnh chính của bạn.",
+      "Làm lại định kỳ và kiểm tra lịch sử của bạn để xem liệu mọi thứ có đang cải thiện không."
+    ]
   },
   "tippSkillTool": {
     "title": "Kỹ năng TIPP. Điều hòa DBT",
@@ -1414,7 +1449,14 @@
         "subtitle": "Những người có thể giúp đỡ khi mọi thứ trở nên khó khăn",
         "placeholder": "ví dụ: Chuyên gia trị liệu của tôi, bạn thân của tôi Sarah..."
       }
-    }
+    },
+    "howToSummary": "Xác định rủi ro của bạn trước khi chúng trở thành một sự thất bại, và chuẩn bị sẵn kế hoạch cho thời điểm bạn cần nó.",
+    "howToSteps": [
+      "Liệt kê các yếu tố kích hoạt và dấu hiệu cảnh báo sớm của bạn một cách trung thực, dù là nhỏ nhất.",
+      "Viết ra các chiến lược đối phó mà bạn thực sự có thể sử dụng vào thời điểm đó, không chỉ về lý thuyết.",
+      "Thêm những người bạn có thể liên hệ, và cam kết làm điều đó trước khi tình hình trở nên tồi tệ hơn.",
+      "Xem lại kế hoạch này thường xuyên với nhà trị liệu của bạn và cập nhật nó khi bạn hiểu rõ hơn về bản thân."
+    ]
   },
   "needFinder": {
     "showMe": "Cho tôi xem",

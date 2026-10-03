@@ -8,6 +8,7 @@ import { ShieldCheck, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface RelapsePlan {
   triggers: string[];
@@ -103,6 +104,15 @@ export function RelapsePreventionPlan() {
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
+          <ToolHowToCard howTo={{
+            summary: t('relapsePreventionPlan.howToSummary', 'Identify your risks before they turn into a setback, and have a plan ready for the moment you need it.'),
+            steps: t('relapsePreventionPlan.howToSteps', { returnObjects: true, defaultValue: [
+              'List your triggers and early warning signs honestly, even the small ones.',
+              'Write coping strategies you can actually use in the moment, not just in theory.',
+              'Add people you can reach out to, and commit to doing it before things get worse.',
+              'Review this plan regularly with your therapist and update it as you learn more about yourself.',
+            ] }) as string[],
+          }} />
           {LIST_SECTIONS.map(({ key, title, subtitle, placeholder }) => (
             <div key={key} className="space-y-2">
               <div>
