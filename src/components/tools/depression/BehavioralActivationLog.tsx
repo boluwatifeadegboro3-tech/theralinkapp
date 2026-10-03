@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type ActivityEntry = {
   id: string;
@@ -135,6 +136,10 @@ export function BehavioralActivationLog() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('behavioralActivation.howToSummary'),
+          steps: t('behavioralActivation.howToSteps', { returnObjects: true }) as string[],
+        }} />
         {/* Add activity */}
         {isAdding ? (
           <div className="space-y-3 p-3 bg-muted/30 rounded-lg">

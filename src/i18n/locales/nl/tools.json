@@ -479,7 +479,14 @@
     "howDidItGo": "Hoe ging het?",
     "pleasureHint": "Hoe leuk was het?",
     "masteryHint": "Hoeveel voldoening voel je?",
-    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
+    "howToSummary": "Gedragsactivatie bestrijdt een lage stemming door activiteiten te plannen die plezier of een gevoel van prestatie geven — zelfs voordat je je gemotiveerd voelt om ze te doen.",
+    "howToSteps": [
+      "Kies een activiteit uit de snelkeuzes, of voeg je eigen toe — iets kleins telt ook.",
+      "Doe de activiteit ook zonder motivatie — actie komt meestal vóór motivatie, niet erna.",
+      "Beoordeel daarna hoeveel plezier en succes het je gaf — dit levert echt bewijs op van wat helpt.",
+      "Bekijk je lijst met voltooide activiteiten wanneer je geen ideeën meer hebt."
+    ]
   },
   "focusBlock": {
     "title": "Focusblokplanner",
@@ -506,7 +513,14 @@
     "sessionSaved": "Sessie opgeslagen!",
     "sessionSavedDesc": "Je bouwt aan gezondere denkpatronen.",
     "insightPlaceholder": "Heb je nieuwe inzichten opgedaan? Is deze zorg bruikbaar?",
-    "thoughtPlaceholder": "Schrijf op wat er in je opkomt..."
+    "thoughtPlaceholder": "Schrijf op wat er in je opkomt...",
+    "howToSummary": "Geef jezelf toestemming om over een zorg na te denken — maar alleen voor een vastgestelde tijd. Dit beperkt piekeren in plaats van het je hele dag te laten overnemen.",
+    "howToSteps": [
+      "Benoem de specifieke gedachte of zorg waarop je je wilt richten.",
+      "Start de timer en laat jezelf er volledig over nadenken — niet oordelen of oplossen, alleen denken.",
+      "Stop wanneer de tijd om is en schrijf eventuele inzichten op voordat je verdergaat.",
+      "Komt de zorg later terug, herinner jezelf eraan dat je er al tijd aan hebt gegeven."
+    ]
   },
   "worryTree": {
     "title": "Zorgenboom",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ De kringloop herhaalt zich en wordt sterker na verloop van tijd",
     "keyTakeawayLabel": "Belangrijkste inzicht",
     "keyTakeawayText": "Vermijding geeft kortetermijnverlichting maar langetermijnschade. De kringloop doorbreken betekent geleidelijk je angsten onder ogen zien in plaats van ze te vermijden. dit is de basis van exposuretherapie.",
-    "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →"
+    "tryThoughtChallengerBtn": "Probeer de Gedachte-uitdager →",
+    "howToSummary": "Angst voedt zichzelf via een kringloop. Tik op elke fase om te zien wat er gebeurt en waarom het doorgaat.",
+    "howToSteps": [
+      "Tik op elke fase van de cyclus om te lezen wat er op dat moment gebeurt.",
+      "Let op waar in de cyclus je meestal vast komt te zitten.",
+      "Gebruik de gekoppelde tool hieronder om te oefenen met het doorbreken van de cyclus op dat punt."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Gids Cognitieve Vertekeningen",
@@ -646,6 +666,12 @@
         "example": "\"Mijn vriend zegde af. het moet aan mij liggen.\"",
         "fix": "Overweeg alle mogelijke verklaringen, niet alleen zelfverwijt."
       }
+    ],
+    "howToSummary": "Denkfouten laten situaties erger aanvoelen dan ze werkelijk zijn. Tik op elke om een voorbeeld en een manier om het tegen te gaan te zien.",
+    "howToSteps": [
+      "Tik op een denkfout om een praktisch voorbeeld te zien van hoe het in je hoofd klinkt.",
+      "Lees de voorgestelde herformulering erbij.",
+      "Let op welke bij jou het meest voorkomen — daar begin je het beste."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emotioneel",
       "physical": "Fysiek",
       "digital": "Digitaal"
-    }
+    },
+    "howToSummary": "Een grens werkt alleen als je de woorden al klaar hebt voordat je ze nodig hebt. Schrijf de grens en een reactiescript nu, terwijl je rustig bent.",
+    "howToSteps": [
+      "Kies het levensgebied waar je een grens nodig hebt.",
+      "Schrijf de grens zelf op in eenvoudige, duidelijke woorden.",
+      "Schrijf een kort reactiescript dat je op het moment zelf hardop kunt uitspreken.",
+      "Markeer het als \"gebruikt\" elke keer dat je het zegt — dat bouwt vertrouwen op dat het makkelijker wordt."
+    ]
   },
   "communicationTemplates": {
     "title": "Communicatiescripts",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Recente Triggers",
     "entryIntensity": "{{emotion}} · Intensiteit {{intensity}}/10",
     "emptyTitle": "Nog geen triggers vastgelegd.",
-    "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut."
+    "emptySubtitle": "Patronen bijhouden helpt jou en je therapeut.",
+    "howToSummary": "Houd bij wat sterke emoties oproept, hoe intens ze waren en hoe je reageerde — patronen worden zichtbaar zodra je een paar items vergelijkt.",
+    "howToSteps": [
+      "Noteer de situatie zo snel mogelijk erna, terwijl de details nog vers zijn.",
+      "Kies het gevoel dat het opriep en beoordeel hoe intens het was.",
+      "Noteer hoe je daadwerkelijk reageerde — niet hoe je had willen reageren.",
+      "Bekijk eerdere items af en toe om terugkerende triggers of nuttige reacties te ontdekken."
+    ]
   },
   "weeklyReflection": {
     "title": "Wekelijkse Reflectie",
@@ -1188,7 +1228,13 @@
           "Vaak gekoppeld aan vroege trauma's"
         ]
       }
-    }
+    },
+    "howToSummary": "Hoe je vroeg in je leven leerde om je te verbinden, vormt je huidige relatiepatronen. Tik op elke stijl om de kenmerken te zien.",
+    "howToSteps": [
+      "Tik op elke hechtingsstijl om het kernpatroon en de kenmerken te lezen.",
+      "Let op welke stijl(en) het meest op jou lijken — de meeste mensen zijn een mix, afhankelijk van de relatie.",
+      "Gebruik dit als startpunt voor zelfinzicht, niet als een vast label."
+    ]
   },
   "stressResponseExplainer": {
     "title": "De stressreactie",
@@ -1238,7 +1284,13 @@
           "Verlies van gevoel van eigen identiteit"
         ]
       }
-    }
+    },
+    "howToSummary": "Je zenuwstelsel heeft vier automatische reacties op een waargenomen dreiging. Tik op elke om de signalen te zien en te leren welke jij standaard gebruikt.",
+    "howToSteps": [
+      "Tik op elke reactie om de signalen te zien.",
+      "Let op welke het meest herkenbaar voelt onder stress.",
+      "Probeer de voorgestelde regulatietechniek wanneer je merkt dat die reactie optreedt."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Het tolerantievenster",
@@ -1283,7 +1335,13 @@
           "Gebrek aan energie of motivatie"
         ]
       }
-    }
+    },
+    "howToSummary": "Je zenuwstelsel heeft een zone waarin je goed met stress kunt omgaan. Lees elke zone om te herkennen wanneer je die hebt verlaten en wat helpt om terug te keren.",
+    "howToSteps": [
+      "Lees alle drie de zones om het volledige bereik te begrijpen.",
+      "Let op in welke zone je je nu bevindt.",
+      "Probeer de voorgestelde regulatietechniek voor die zone om terug te keren naar je venster."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",

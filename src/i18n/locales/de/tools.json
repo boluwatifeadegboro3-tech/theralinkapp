@@ -479,7 +479,14 @@
     "howDidItGo": "Wie ist es gelaufen?",
     "pleasureHint": "Wie angenehm war es?",
     "masteryHint": "Wie erfolgreich fühlst du dich?",
-    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden",
+    "howToSummary": "Verhaltensaktivierung bekämpft gedrückte Stimmung, indem sie Aktivitäten plant, die Freude oder ein Erfolgserlebnis bringen — noch bevor du dich motiviert fühlst.",
+    "howToSteps": [
+      "Wähle eine Aktivität aus den Schnellauswahlen oder füge eine eigene hinzu — auch Kleines zählt.",
+      "Mach die Aktivität auch ohne Motivation — Handeln kommt meist vor der Motivation, nicht danach.",
+      "Bewerte danach, wie viel Freude und Erfolg sie dir gebracht hat — das schafft echte Beweise dafür, was hilft.",
+      "Schau in deine erledigte Liste, wenn dir die Ideen fehlen."
+    ]
   },
   "focusBlock": {
     "title": "Fokusblock-Planer",
@@ -506,7 +513,14 @@
     "sessionSaved": "Sitzung gespeichert!",
     "sessionSavedDesc": "Du entwickelst gesündere Denkmuster.",
     "insightPlaceholder": "Hattest du neue Erkenntnisse? Ist diese Sorge handlungsrelevant?",
-    "thoughtPlaceholder": "Schreib auf, was dich beschäftigt..."
+    "thoughtPlaceholder": "Schreib auf, was dich beschäftigt...",
+    "howToSummary": "Erlaube dir, eine Sorge zu durchdenken — aber nur für eine festgelegte Zeit. Das begrenzt das Grübeln, statt es deinen ganzen Tag übernehmen zu lassen.",
+    "howToSteps": [
+      "Benenne den konkreten Gedanken oder die Sorge, auf die du dich konzentrieren willst.",
+      "Starte den Timer und denke die Sorge vollständig durch — ohne zu bewerten oder zu lösen, nur denken.",
+      "Wenn die Zeit abgelaufen ist, höre auf und halte eine Erkenntnis fest, bevor du weitermachst.",
+      "Kommt die Sorge später zurück, erinnere dich, dass du ihr schon ihre Zeit gegeben hast."
+    ]
   },
   "worryTree": {
     "title": "Sorgenbaum",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ Der Kreislauf wiederholt sich und verstärkt sich mit der Zeit",
     "keyTakeawayLabel": "Wichtige Erkenntnis",
     "keyTakeawayText": "Vermeidung bringt kurzfristige Erleichterung, aber langfristigen Schaden. Den Kreislauf zu durchbrechen bedeutet, sich seinen Ängsten schrittweise zu stellen, statt sie zu vermeiden. das ist die Grundlage der Expositionstherapie.",
-    "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →"
+    "tryThoughtChallengerBtn": "Probiere den Gedanken-Herausforderer →",
+    "howToSummary": "Angst nährt sich selbst durch einen Kreislauf. Tippe auf jede Stufe, um zu sehen, was passiert und warum es weitergeht.",
+    "howToSteps": [
+      "Tippe auf jede Stufe des Kreislaufs, um zu lesen, was an diesem Punkt passiert.",
+      "Beachte, wo in dem Kreislauf du normalerweise hängen bleibst.",
+      "Nutze das verlinkte Tool unten, um das Durchbrechen des Kreislaufs an dieser Stelle zu üben."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Leitfaden zu kognitiven Verzerrungen",
@@ -646,6 +666,12 @@
         "example": "„Meine Freundin hat abgesagt. es muss an mir liegen.“",
         "fix": "Ziehe alle möglichen Erklärungen in Betracht, nicht nur Selbstvorwürfe."
       }
+    ],
+    "howToSummary": "Denkfallen lassen Situationen schlimmer erscheinen, als sie sind. Tippe auf jede, um ein Beispiel und eine Gegenstrategie zu sehen.",
+    "howToSteps": [
+      "Tippe auf eine Denkverzerrung, um ein reales Beispiel zu sehen, wie sie sich in deinem Kopf anhört.",
+      "Lies die vorgeschlagene Umdeutung daneben.",
+      "Beachte, welche bei dir am häufigsten vorkommen — dort solltest du zuerst ansetzen."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emotional",
       "physical": "Körperlich",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "Eine Grenze funktioniert nur, wenn du die Worte schon bereit hast, bevor du sie brauchst. Schreibe die Grenze und ein Antwortskript jetzt, während du ruhig bist.",
+    "howToSteps": [
+      "Wähle den Lebensbereich, in dem du eine Grenze brauchst.",
+      "Formuliere die Grenze selbst in klaren, einfachen Worten.",
+      "Entwerfe ein kurzes Antwortskript, das du im Moment laut sagen kannst.",
+      "Markiere es als \"verwendet\", jedes Mal wenn du es sagst — das baut Vertrauen auf, dass es leichter wird."
+    ]
   },
   "communicationTemplates": {
     "title": "Kommunikations-Skripte",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Kürzliche Auslöser",
     "entryIntensity": "{{emotion}} · Intensität {{intensity}}/10",
     "emptyTitle": "Noch keine Auslöser erfasst.",
-    "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten."
+    "emptySubtitle": "Muster zu verfolgen hilft dir und deiner Therapeutin/deinem Therapeuten.",
+    "howToSummary": "Verfolge, was starke Gefühle auslöst, wie intensiv sie waren und wie du reagiert hast — Muster werden sichtbar, sobald du mehrere Einträge vergleichst.",
+    "howToSteps": [
+      "Notiere die Situation so schnell wie möglich danach, solange die Details noch frisch sind.",
+      "Wähle das Gefühl aus, das sie ausgelöst hat, und bewerte, wie stark es war.",
+      "Halte fest, wie du tatsächlich reagiert hast — nicht, wie du es dir gewünscht hättest.",
+      "Schau dir frühere Einträge gelegentlich an, um wiederkehrende Auslöser oder hilfreiche Reaktionen zu entdecken."
+    ]
   },
   "weeklyReflection": {
     "title": "Wochenreflexion",
@@ -1188,7 +1228,13 @@
           "Oft mit frühen traumatischen Erfahrungen verbunden"
         ]
       }
-    }
+    },
+    "howToSummary": "Wie du früh im Leben gelernt hast, dich zu verbinden, prägt deine heutigen Beziehungsmuster. Tippe auf jeden Stil, um seine Merkmale zu sehen.",
+    "howToSteps": [
+      "Tippe auf jeden Bindungsstil, um sein Kernmuster und seine Merkmale zu lesen.",
+      "Beachte, welcher Stil (oder welche Stile) am ehesten zu dir passt — die meisten Menschen sind eine Mischung, je nach Beziehung.",
+      "Nutze dies als Ausgangspunkt für Selbstverständnis, nicht als festes Etikett."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Die Stressreaktion",
@@ -1238,7 +1284,13 @@
           "Verlust des eigenen Selbstgefühls"
         ]
       }
-    }
+    },
+    "howToSummary": "Dein Nervensystem hat vier automatische Reaktionen auf wahrgenommene Bedrohung. Tippe auf jede, um ihre Anzeichen zu sehen und zu erfahren, welche bei dir typisch ist.",
+    "howToSteps": [
+      "Tippe auf jede Reaktion, um ihre Anzeichen zu sehen.",
+      "Beachte, welche dir unter Stress am vertrautesten vorkommt.",
+      "Probiere die vorgeschlagene Regulationstechnik aus, wenn du diese Reaktion bemerkst."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Das Toleranzfenster",
@@ -1283,7 +1335,13 @@
         ],
         "regulation": "Bewegung, sensorische Stimulation, Temperaturwechsel"
       }
-    }
+    },
+    "howToSummary": "Dein Nervensystem hat eine Zone, in der du mit Stress gut zurechtkommst. Lies jede Zone, um zu erkennen, wann du sie verlassen hast und was dir hilft zurückzukehren.",
+    "howToSteps": [
+      "Lies alle drei Zonen durch, um die ganze Bandbreite zu verstehen.",
+      "Beachte, in welcher Zone du gerade bist.",
+      "Probiere die vorgeschlagene Regulationstechnik für diese Zone aus, um in dein Fenster zurückzukehren."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge-Surfing-Timer",

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const DISTORTIONS = [
   { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground. most things exist on a spectrum.' },
@@ -20,6 +21,7 @@ const DISTORTIONS = [
 export function CognitiveDistortionsGuide() {
   const { t } = useTranslation('tools');
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const howToSteps = t('cognitiveDistortions.howToSteps', { returnObjects: true }) as string[];
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
@@ -31,6 +33,10 @@ export function CognitiveDistortionsGuide() {
           </p>
         </CardHeader>
         <CardContent className="space-y-2">
+          <ToolHowToCard howTo={{
+            summary: t('cognitiveDistortions.howToSummary'),
+            steps: howToSteps,
+          }} />
           {DISTORTIONS.map((d, i) => (
             <button
               key={d.name}

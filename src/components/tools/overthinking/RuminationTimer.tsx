@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const DEFAULT_DURATION = 10 * 60; // 10 minutes in seconds
 
@@ -168,6 +169,10 @@ export function RuminationTimer() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('ruminationTimer.howToSummary'),
+          steps: t('ruminationTimer.howToSteps', { returnObjects: true }) as string[],
+        }} />
         {/* Timer display */}
         <div className="text-center py-6">
           <motion.div

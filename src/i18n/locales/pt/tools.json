@@ -479,7 +479,14 @@
     "howDidItGo": "Como foi?",
     "pleasureHint": "O quanto foi agradável?",
     "masteryHint": "O quanto você se sente realizado?",
-    "toastSaveFailedTitle": "Não foi possível salvar isso"
+    "toastSaveFailedTitle": "Não foi possível salvar isso",
+    "howToSummary": "A ativação comportamental combate o humor baixo ao programar atividades que trazem prazer ou sensação de realização — mesmo antes de você se sentir motivado a fazê-las.",
+    "howToSteps": [
+      "Escolha uma atividade entre as sugestões rápidas, ou adicione a sua própria — algo pequeno também conta.",
+      "Faça a atividade mesmo sem motivação — a ação geralmente vem antes da motivação, não depois.",
+      "Depois, avalie o quanto de prazer e realização ela te deu — isso gera evidência real do que ajuda.",
+      "Veja sua lista de atividades concluídas quando faltar ideias."
+    ]
   },
   "focusBlock": {
     "title": "Planejador de Blocos de Foco",
@@ -506,7 +513,14 @@
     "sessionSaved": "Sessão salva!",
     "sessionSavedDesc": "Você está construindo padrões de pensamento mais saudáveis.",
     "insightPlaceholder": "Você obteve alguma percepção? Essa preocupação é algo sobre o qual você pode agir?",
-    "thoughtPlaceholder": "Escreva o que está em sua mente..."
+    "thoughtPlaceholder": "Escreva o que está em sua mente...",
+    "howToSummary": "Dê a si mesmo permissão para pensar em uma preocupação — mas apenas por um tempo determinado. Isso contém a ruminação em vez de deixá-la tomar conta do seu dia todo.",
+    "howToSteps": [
+      "Nomeie o pensamento ou preocupação específica no qual quer se concentrar.",
+      "Inicie o cronômetro e deixe-se pensar completamente nisso — sem julgar, sem resolver, só pensando.",
+      "Quando o tempo acabar, pare e anote qualquer percepção antes de seguir adiante.",
+      "Se a preocupação voltar depois, lembre-se de que você já deu a ela seu tempo."
+    ]
   },
   "worryTree": {
     "title": "Árvore de Preocupações",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ O ciclo se repete e se intensifica com o tempo",
     "keyTakeawayLabel": "Ponto-chave",
     "keyTakeawayText": "A evitação traz alívio a curto prazo, mas prejudica a longo prazo. Romper o ciclo significa enfrentar gradualmente os medos em vez de evitá-los. essa é a base da terapia de exposição.",
-    "tryThoughtChallengerBtn": "Experimente o Desafiador de Pensamentos →"
+    "tryThoughtChallengerBtn": "Experimente o Desafiador de Pensamentos →",
+    "howToSummary": "A ansiedade se alimenta através de um ciclo. Toque em cada etapa para ver o que acontece e por que continua.",
+    "howToSteps": [
+      "Toque em cada etapa do ciclo para ler o que acontece naquele ponto.",
+      "Observe em que ponto do ciclo você costuma ficar preso.",
+      "Use a ferramenta relacionada abaixo para praticar como romper o ciclo nessa etapa."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Guia de Distorções Cognitivas",
@@ -646,6 +666,12 @@
         "example": "\"Meu(minha) amigo(a) cancelou. deve ser por minha causa.\"",
         "fix": "Considere todas as explicações possíveis, não apenas a autoculpa."
       }
+    ],
+    "howToSummary": "Armadilhas de pensamento fazem as situações parecerem piores do que realmente são. Toque em cada uma para ver um exemplo e uma forma de combatê-la.",
+    "howToSteps": [
+      "Toque em uma distorção para ver um exemplo real de como ela soa na sua cabeça.",
+      "Leia a reformulação sugerida ao lado.",
+      "Observe quais aparecem mais em você — é por aí que deve começar."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emocional",
       "physical": "Físico",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "Um limite só funciona se você já tiver as palavras prontas antes de precisar delas. Escreva o limite e um roteiro de resposta agora, enquanto está calmo.",
+    "howToSteps": [
+      "Escolha a área da vida onde você precisa de um limite.",
+      "Escreva o limite em termos simples e claros.",
+      "Elabore um pequeno roteiro de resposta que você possa dizer em voz alta no momento certo.",
+      "Marque como \"usado\" cada vez que disser — isso gera confiança de que fica mais fácil."
+    ]
   },
   "communicationTemplates": {
     "title": "Modelos de Comunicação",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Gatilhos recentes",
     "entryIntensity": "{{emotion}} · Intensidade {{intensity}}/10",
     "emptyTitle": "Nenhum gatilho registrado ainda.",
-    "emptySubtitle": "Acompanhar padrões ajuda você e seu terapeuta."
+    "emptySubtitle": "Acompanhar padrões ajuda você e seu terapeuta.",
+    "howToSummary": "Acompanhe o que desencadeia emoções fortes, a intensidade delas e como você reagiu — padrões se tornam visíveis ao comparar algumas entradas.",
+    "howToSteps": [
+      "Registre a situação o mais rápido possível depois que ela ocorrer, enquanto os detalhes estão frescos.",
+      "Escolha o sentimento que ela provocou e avalie sua intensidade.",
+      "Anote como você realmente reagiu — não como gostaria de ter reagido.",
+      "Revise entradas antigas de vez em quando para identificar gatilhos recorrentes ou respostas úteis."
+    ]
   },
   "weeklyReflection": {
     "title": "Reflexão Semanal",
@@ -1188,7 +1228,13 @@
           "Frequentemente ligado a traumas na infância"
         ]
       }
-    }
+    },
+    "howToSummary": "A forma como você aprendeu a se conectar no início da vida molda seus padrões de relacionamento de hoje. Toque em cada estilo para ver suas características.",
+    "howToSteps": [
+      "Toque em cada estilo de apego para ler seu padrão central e características.",
+      "Observe qual estilo (ou estilos) mais se parece com você — a maioria das pessoas é uma mistura, dependendo do relacionamento.",
+      "Use isso como ponto de partida para o autoconhecimento, não como um rótulo fixo."
+    ]
   },
   "stressResponseExplainer": {
     "title": "A Resposta ao Estresse",
@@ -1238,7 +1284,13 @@
           "Perder o senso de si mesmo(a)"
         ]
       }
-    }
+    },
+    "howToSummary": "Seu sistema nervoso tem quatro respostas automáticas a uma ameaça percebida. Toque em cada uma para ver seus sinais e saber qual você usa por padrão.",
+    "howToSteps": [
+      "Toque em cada resposta para ver seus sinais.",
+      "Observe qual parece mais familiar para você sob estresse.",
+      "Experimente a técnica de regulação sugerida quando notar essa resposta acontecendo."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "A Janela de Tolerância",
@@ -1283,7 +1335,13 @@
         ],
         "regulation": "Movimento, estimulação sensorial, mudança de temperatura"
       }
-    }
+    },
+    "howToSummary": "Seu sistema nervoso tem uma zona onde você lida bem com o estresse. Leia cada zona para reconhecer quando você saiu dela e o que ajuda a voltar.",
+    "howToSteps": [
+      "Leia as três zonas para entender toda a extensão.",
+      "Observe em qual zona você está agora.",
+      "Experimente a técnica de regulação sugerida para essa zona para ajudar a voltar para sua janela."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Cronômetro de Surfar no Impulso",
