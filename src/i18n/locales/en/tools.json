@@ -352,7 +352,17 @@
     "parkWorryBtn": "Park Worry",
     "pendingCount": "Pending ({{count}})",
     "addedOn": "Added {{date}}",
-    "processedCount": "Processed ({{count}})"
+    "processedCount": "Processed ({{count}})",
+    "revisitLabel": "When do you want to come back to this?",
+    "revisitOption": {
+      "in1Hour": "In 1 hour",
+      "in2Hours": "In 2 hours",
+      "thisEvening": "This evening",
+      "tomorrowMorning": "Tomorrow morning"
+    },
+    "revisitAt": "Revisit {{date}}",
+    "notUntil": "Not until {{date}} — you can still process it early if you need to.",
+    "toastSaveFailedTitle": "Could not save that"
   },
   "energyAudit": {
     "title": "Energy Audit",

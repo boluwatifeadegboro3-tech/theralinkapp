@@ -352,7 +352,17 @@
     "parkWorryBtn": "心配事を保留にする",
     "pendingCount": "保留中（{{count}}）",
     "addedOn": "{{date}}に追加",
-    "processedCount": "処理済み（{{count}}）"
+    "processedCount": "処理済み（{{count}}）",
+    "revisitLabel": "いつこれに戻りたいですか?",
+    "revisitOption": {
+      "in1Hour": "1時間後",
+      "in2Hours": "2時間後",
+      "thisEvening": "今日の夜",
+      "tomorrowMorning": "明日の朝"
+    },
+    "revisitAt": "{{date}}に振り返る",
+    "notUntil": "{{date}}まで待ちます — 必要なら早めに処理しても構いません。",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "energyAudit": {
     "title": "エネルギー監査",

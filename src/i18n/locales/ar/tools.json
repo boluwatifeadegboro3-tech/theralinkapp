@@ -352,7 +352,17 @@
     "parkWorryBtn": "تأجيل القلق",
     "pendingCount": "قيد الانتظار ({{count}})",
     "addedOn": "أُضيف في {{date}}",
-    "processedCount": "تمت معالجته ({{count}})"
+    "processedCount": "تمت معالجته ({{count}})",
+    "revisitLabel": "متى تريد العودة إلى هذا؟",
+    "revisitOption": {
+      "in1Hour": "بعد ساعة واحدة",
+      "in2Hours": "بعد ساعتين",
+      "thisEvening": "هذا المساء",
+      "tomorrowMorning": "صباح الغد"
+    },
+    "revisitAt": "إعادة النظر {{date}}",
+    "notUntil": "ليس قبل {{date}} — يمكنك معالجته مبكرًا إذا احتجت.",
+    "toastSaveFailedTitle": "تعذّر حفظ ذلك"
   },
   "energyAudit": {
     "title": "تدقيق الطاقة",

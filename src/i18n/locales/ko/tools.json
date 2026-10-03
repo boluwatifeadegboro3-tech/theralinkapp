@@ -352,7 +352,17 @@
     "parkWorryBtn": "걱정 보류하기",
     "pendingCount": "대기 중 ({{count}})",
     "addedOn": "{{date}}에 추가됨",
-    "processedCount": "처리됨 ({{count}})"
+    "processedCount": "처리됨 ({{count}})",
+    "revisitLabel": "언제 다시 돌아오고 싶으세요?",
+    "revisitOption": {
+      "in1Hour": "1시간 후",
+      "in2Hours": "2시간 후",
+      "thisEvening": "오늘 저녁",
+      "tomorrowMorning": "내일 아침"
+    },
+    "revisitAt": "{{date}}에 다시 보기",
+    "notUntil": "{{date}}까지 기다려요 — 필요하면 더 일찍 처리해도 됩니다.",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "energyAudit": {
     "title": "에너지 점검",

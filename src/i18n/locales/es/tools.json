@@ -352,7 +352,17 @@
     "parkWorryBtn": "Aparcar Preocupación",
     "pendingCount": "Pendientes ({{count}})",
     "addedOn": "Añadido {{date}}",
-    "processedCount": "Procesadas ({{count}})"
+    "processedCount": "Procesadas ({{count}})",
+    "revisitLabel": "¿Cuándo quieres volver a esto?",
+    "revisitOption": {
+      "in1Hour": "En 1 hora",
+      "in2Hours": "En 2 horas",
+      "thisEvening": "Esta noche",
+      "tomorrowMorning": "Mañana por la mañana"
+    },
+    "revisitAt": "Revisar {{date}}",
+    "notUntil": "No hasta {{date}} — puedes procesarlo antes si lo necesitas.",
+    "toastSaveFailedTitle": "No se pudo guardar eso"
   },
   "energyAudit": {
     "title": "Auditoría de Energía",

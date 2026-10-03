@@ -352,7 +352,17 @@
     "parkWorryBtn": "चिंता को पार्क करें",
     "pendingCount": "लंबित ({{count}})",
     "addedOn": "{{date}} को जोड़ा गया",
-    "processedCount": "संसाधित ({{count}})"
+    "processedCount": "संसाधित ({{count}})",
+    "revisitLabel": "आप इस पर कब वापस आना चाहते हैं?",
+    "revisitOption": {
+      "in1Hour": "1 घंटे में",
+      "in2Hours": "2 घंटे में",
+      "thisEvening": "आज शाम",
+      "tomorrowMorning": "कल सुबह"
+    },
+    "revisitAt": "{{date}} पर फिर देखें",
+    "notUntil": "{{date}} तक नहीं — ज़रूरत हो तो आप इसे पहले भी निपटा सकते हैं।",
+    "toastSaveFailedTitle": "वह सहेजा नहीं जा सका"
   },
   "energyAudit": {
     "title": "ऊर्जा ऑडिट",

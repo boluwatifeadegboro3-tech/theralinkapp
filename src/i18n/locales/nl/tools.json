@@ -352,7 +352,17 @@
     "parkWorryBtn": "Zorg Parkeren",
     "pendingCount": "In afwachting ({{count}})",
     "addedOn": "Toegevoegd op {{date}}",
-    "processedCount": "Verwerkt ({{count}})"
+    "processedCount": "Verwerkt ({{count}})",
+    "revisitLabel": "Wanneer wil je hier op terugkomen?",
+    "revisitOption": {
+      "in1Hour": "Over 1 uur",
+      "in2Hours": "Over 2 uur",
+      "thisEvening": "Vanavond",
+      "tomorrowMorning": "Morgenochtend"
+    },
+    "revisitAt": "Terugkijken op {{date}}",
+    "notUntil": "Niet voor {{date}} — je kunt het eerder verwerken als dat nodig is.",
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
   },
   "energyAudit": {
     "title": "Energie-audit",

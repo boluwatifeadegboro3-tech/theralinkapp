@@ -352,7 +352,17 @@
     "parkWorryBtn": "Gác lại lo lắng",
     "pendingCount": "Đang chờ ({{count}})",
     "addedOn": "Đã thêm {{date}}",
-    "processedCount": "Đã xử lý ({{count}})"
+    "processedCount": "Đã xử lý ({{count}})",
+    "revisitLabel": "Bạn muốn quay lại điều này khi nào?",
+    "revisitOption": {
+      "in1Hour": "Trong 1 giờ",
+      "in2Hours": "Trong 2 giờ",
+      "thisEvening": "Tối nay",
+      "tomorrowMorning": "Sáng mai"
+    },
+    "revisitAt": "Xem lại {{date}}",
+    "notUntil": "Chưa đến {{date}} — bạn vẫn có thể xử lý sớm hơn nếu cần.",
+    "toastSaveFailedTitle": "Không thể lưu điều đó"
   },
   "energyAudit": {
     "title": "Kiểm tra năng lượng",

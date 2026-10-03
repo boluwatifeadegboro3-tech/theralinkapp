@@ -352,7 +352,17 @@
     "parkWorryBtn": "Metti da Parte la Preoccupazione",
     "pendingCount": "In sospeso ({{count}})",
     "addedOn": "Aggiunta il {{date}}",
-    "processedCount": "Elaborate ({{count}})"
+    "processedCount": "Elaborate ({{count}})",
+    "revisitLabel": "Quando vuoi tornare su questo?",
+    "revisitOption": {
+      "in1Hour": "In 1 ora",
+      "in2Hours": "In 2 ore",
+      "thisEvening": "Stasera",
+      "tomorrowMorning": "Domani mattina"
+    },
+    "revisitAt": "Rivedi {{date}}",
+    "notUntil": "Non prima di {{date}} — puoi comunque gestirlo prima se ne hai bisogno.",
+    "toastSaveFailedTitle": "Impossibile salvare questo"
   },
   "energyAudit": {
     "title": "Bilancio energetico",
