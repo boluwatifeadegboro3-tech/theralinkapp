@@ -1810,6 +1810,7 @@ export type Database = {
           created_at: string
           focus_date: string
           id: string
+          language: string
           note: string | null
           plan_summary: string | null
           plan_title: string | null
@@ -1832,6 +1833,7 @@ export type Database = {
           created_at?: string
           focus_date?: string
           id?: string
+          language?: string
           note?: string | null
           plan_summary?: string | null
           plan_title?: string | null
@@ -1854,6 +1856,7 @@ export type Database = {
           created_at?: string
           focus_date?: string
           id?: string
+          language?: string
           note?: string | null
           plan_summary?: string | null
           plan_title?: string | null
@@ -7406,6 +7409,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_rate_limit: {
+        Args: { p_key: string; p_window_start: string }
+        Returns: number
       }
       is_active_circle_member: {
         Args: { _circle_id: string; _user_id: string }

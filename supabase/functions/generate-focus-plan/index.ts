@@ -1636,7 +1636,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error("generate-focus-plan error", err);
     return new Response(
-      JSON.stringify({ error: err instanceof Error ? err.message : String(err) }),
+      JSON.stringify({ error: err instanceof Error ? err.message : (err as any)?.message ?? String(err) }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   }
