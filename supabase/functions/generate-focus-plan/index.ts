@@ -998,7 +998,7 @@ Reply with ONLY JSON:
 
 Rules:
 - Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
-- Give each concern one action, or two when that concern clearly needs more than one step. Never more than two for the same concern.
+- Give each concern as many actions as it genuinely needs: usually one, sometimes two or three when there's a natural next-step sequence (e.g. "name it" then "do the thing" then "check in afterward"). Only go beyond three for a single concern in a rare, clearly-justified case. Never pad a concern with steps it doesn't need just to fill space, and never let one concern's steps crowd out another concern having at least one of its own.
 - If a concern genuinely has no useful step today, still include one action for it that says so honestly and offers the smallest possible thing (for example noticing it, or leaving it for now). Never silently skip a concern.
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
