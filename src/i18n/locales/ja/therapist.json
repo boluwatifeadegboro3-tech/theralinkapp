@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "働き方",
-        "subtitle": "アプローチ、モダリティ、専門分野、対応言語。カンマを含む場合は1行につき1項目で入力してください。"
+        "subtitle": "アプローチ、手法、専門分野。カンマを含む場合は1行に1項目。"
       },
       "fees": {
         "title": "料金・セッションの詳細",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "相性とスタイル",
         "subtitle": "クライアントが、あなたが自分に合うセラピストかどうかを判断する助けになります。"
+      },
+      "credentials": {
+        "title": "資格と経歴",
+        "subtitle": "学歴、所属団体、資格、クライアントが連絡前に確認する実用的な追加情報。"
       },
       "delete": {
         "title": "プロフィールを削除",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "こんな方に向いています…（1行に1つ）",
       "qualifications": "資格（1行に1つ）",
       "languagesMovedNote": "公開プロフィールに表示される言語は、設定の「公開プロフィールと検索性」で管理されます。",
-      "languagesMovedCta": "設定を開く"
+      "languagesMovedCta": "設定を開く",
+      "educationDetails": "学歴",
+      "educationDetailsPlaceholder": "学位、研修プログラム、学んだ場所。",
+      "professionalMemberships": "所属する専門団体（1行に1つ）",
+      "additionalCertifications": "追加の資格・認定",
+      "practiceWebsite": "ウェブサイト",
+      "insuranceAccepted": "対応可能な保険（カンマ区切り）",
+      "cancellationPolicy": "キャンセルポリシー",
+      "cancellationPolicyPlaceholder": "セッションの変更・キャンセルについてクライアントが知っておくべきこと。",
+      "freeConsultation": "無料相談を提供する",
+      "eveningWeekendAvailability": "夜間・週末の対応"
     },
     "sessionFormatOptions": {
       "online": "オンライン",
@@ -1960,6 +1974,10 @@
     "experience": "経験",
     "yearsOfPractice": "臨床経験{{years}}年以上",
     "verifiedByTheralink": "Theralinkによる認証済み",
+    "credentialsBackground": "資格と経歴",
+    "professionalMemberships": "所属する専門団体",
+    "additionalCertifications": "追加の資格・認定",
+    "visitWebsite": "ウェブサイトを見る",
     "practicalInformation": "実用的な情報",
     "fee": "料金",
     "perSession": "／セッション",
@@ -1971,6 +1989,11 @@
     "slidingScale": "応相談",
     "availableOnRequest": "ご相談に応じます",
     "languages": "対応言語",
+    "insuranceAccepted": "対応可能な保険",
+    "freeConsultation": "無料相談",
+    "eveningWeekendAvailability": "夜間・週末の対応",
+    "offered": "対応可",
+    "cancellationPolicyLabel": "キャンセルポリシー：",
     "accessibilityLabel": "アクセシビリティ：",
     "clientLocationsAccepted": "対応可能な地域",
     "weeklyAvailability": "週間の空き状況",

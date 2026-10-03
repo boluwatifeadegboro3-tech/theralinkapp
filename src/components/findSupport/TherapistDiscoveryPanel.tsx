@@ -48,6 +48,15 @@ export interface DiscoverableTherapist {
   sliding_scale?: boolean | null;
   accessibility_notes?: string | null;
   avg_response_time_label?: string | null;
+  education_details?: string | null;
+  professional_memberships?: string[] | null;
+  additional_certifications?: string | null;
+  practice_website?: string | null;
+  insurance_accepted?: string[] | null;
+  cancellation_policy?: string | null;
+  social_links?: { linkedin?: string; instagram?: string; twitter?: string } | null;
+  free_consultation?: boolean | null;
+  evening_weekend_availability?: boolean | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.

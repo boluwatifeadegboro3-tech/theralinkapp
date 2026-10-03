@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "كيف أعمل",
-        "subtitle": "المنهج، الأساليب، التخصصات واللغات. إدخال واحد لكل سطر إذا كان يحتوي على فاصلة."
+        "subtitle": "النهج والأساليب والتخصصات. أدخل عنصرًا واحدًا في كل سطر إذا كان يحتوي على فاصلة."
       },
       "fees": {
         "title": "الأتعاب وتفاصيل الجلسة",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "التوافق والأسلوب",
         "subtitle": "ساعد العملاء على تحديد ما إذا كنت المعالج المناسب لهم."
+      },
+      "credentials": {
+        "title": "الاعتماد والخلفية",
+        "subtitle": "التعليم والعضويات والشهادات، والتفاصيل العملية الإضافية التي يراها العملاء قبل التواصل."
       },
       "delete": {
         "title": "حذف الملف",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "توافق جيد إذا… (واحد لكل سطر)",
       "qualifications": "المؤهلات (واحد لكل سطر)",
       "languagesMovedNote": "اللغات المعروضة في ملفك الشخصي العام تتم إدارتها من الإعدادات، ضمن الملف الشخصي العام وإمكانية الاكتشاف.",
-      "languagesMovedCta": "الانتقال إلى الإعدادات"
+      "languagesMovedCta": "الانتقال إلى الإعدادات",
+      "educationDetails": "التعليم",
+      "educationDetailsPlaceholder": "الشهادات وبرامج التدريب ومكان الدراسة.",
+      "professionalMemberships": "العضويات المهنية (واحدة في كل سطر)",
+      "additionalCertifications": "شهادات إضافية",
+      "practiceWebsite": "الموقع الإلكتروني",
+      "insuranceAccepted": "التأمين المقبول (مفصول بفواصل)",
+      "cancellationPolicy": "سياسة الإلغاء",
+      "cancellationPolicyPlaceholder": "ما يجب أن يعرفه العملاء عن إعادة الجدولة أو إلغاء الجلسة.",
+      "freeConsultation": "تقديم استشارة مجانية",
+      "eveningWeekendAvailability": "متاح مساءً وفي عطلة نهاية الأسبوع"
     },
     "sessionFormatOptions": {
       "online": "عبر الإنترنت",
@@ -1960,6 +1974,10 @@
     "experience": "الخبرة",
     "yearsOfPractice": "أكثر من {{years}} سنوات ممارسة",
     "verifiedByTheralink": "موثّق من ثيرالينك",
+    "credentialsBackground": "اعتماد وخلفية",
+    "professionalMemberships": "عضويات مهنية",
+    "additionalCertifications": "شهادات إضافية",
+    "visitWebsite": "زيارة الموقع الإلكتروني",
     "practicalInformation": "معلومات عملية",
     "fee": "الأتعاب",
     "perSession": "لكل جلسة",
@@ -1971,6 +1989,11 @@
     "slidingScale": "تسعير متدرج",
     "availableOnRequest": "متاح عند الطلب",
     "languages": "اللغات",
+    "insuranceAccepted": "التأمين المقبول",
+    "freeConsultation": "استشارة مجانية",
+    "eveningWeekendAvailability": "متاح مساءً وفي عطلة نهاية الأسبوع",
+    "offered": "متوفر",
+    "cancellationPolicyLabel": "سياسة الإلغاء:",
     "accessibilityLabel": "إمكانية الوصول:",
     "clientLocationsAccepted": "مواقع العملاء المقبولة",
     "weeklyAvailability": "التوفر الأسبوعي",

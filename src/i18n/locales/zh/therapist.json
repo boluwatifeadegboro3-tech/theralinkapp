@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "我的工作方式",
-        "subtitle": "治疗方式、流派、专长和语言。若某项包含逗号，请每行填写一条。"
+        "subtitle": "方法、治疗方式和专长。若内容含逗号，请每行填写一项。"
       },
       "fees": {
         "title": "费用与疗程详情",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "契合度与风格",
         "subtitle": "帮助客户判断您是否适合他们。"
+      },
+      "credentials": {
+        "title": "资历背景",
+        "subtitle": "教育背景、会员资格、资格证书，以及客户在联系前会看到的其他实用信息。"
       },
       "delete": {
         "title": "删除档案",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "适合的情况……（每行一条）",
       "qualifications": "资质证书（每行一条）",
       "languagesMovedNote": "您公开资料中显示的语言可在\"设置\"里的\"公开资料与可发现性\"中管理。",
-      "languagesMovedCta": "前往设置"
+      "languagesMovedCta": "前往设置",
+      "educationDetails": "教育背景",
+      "educationDetailsPlaceholder": "学位、培训项目、就读院校。",
+      "professionalMemberships": "专业会员资格（每行一条）",
+      "additionalCertifications": "其他资格证书",
+      "practiceWebsite": "网站",
+      "insuranceAccepted": "接受的保险（以逗号分隔）",
+      "cancellationPolicy": "取消政策",
+      "cancellationPolicyPlaceholder": "客户应了解的关于改期或取消会谈的信息。",
+      "freeConsultation": "提供免费咨询",
+      "eveningWeekendAvailability": "晚间及周末可预约"
     },
     "sessionFormatOptions": {
       "online": "线上",
@@ -1960,6 +1974,10 @@
     "experience": "经验",
     "yearsOfPractice": "{{years}}+ 年执业经验",
     "verifiedByTheralink": "已通过 Theralink 验证",
+    "credentialsBackground": "资历背景",
+    "professionalMemberships": "专业会员资格",
+    "additionalCertifications": "其他资格证书",
+    "visitWebsite": "访问网站",
     "practicalInformation": "实用信息",
     "fee": "费用",
     "perSession": "每次疗程",
@@ -1971,6 +1989,11 @@
     "slidingScale": "浮动收费",
     "availableOnRequest": "可应要求提供",
     "languages": "语言",
+    "insuranceAccepted": "接受的保险",
+    "freeConsultation": "免费咨询",
+    "eveningWeekendAvailability": "晚间及周末可预约",
+    "offered": "提供",
+    "cancellationPolicyLabel": "取消政策：",
     "accessibilityLabel": "无障碍设施：",
     "clientLocationsAccepted": "接受的客户地区",
     "weeklyAvailability": "每周可预约时间",

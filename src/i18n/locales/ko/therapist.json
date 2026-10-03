@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "저의 상담 방식",
-        "subtitle": "접근 방식, 치료 기법, 전문 분야, 언어를 입력하세요. 쉼표가 포함된 경우 한 줄에 하나씩 입력합니다."
+        "subtitle": "접근 방식, 기법, 전문 분야. 쉼표가 포함된 경우 한 줄에 하나씩 입력하세요."
       },
       "fees": {
         "title": "요금 및 세션 정보",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "적합성 및 상담 스타일",
         "subtitle": "내담자가 자신에게 맞는 치료사인지 판단하는 데 도움을 줍니다."
+      },
+      "credentials": {
+        "title": "자격 및 배경",
+        "subtitle": "학력, 소속 단체, 자격증 및 연결 전 클라이언트가 확인하는 실용 정보."
       },
       "delete": {
         "title": "프로필 삭제",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "다음과 같은 경우 잘 맞아요… (한 줄에 하나씩)",
       "qualifications": "자격 사항 (한 줄에 하나씩)",
       "languagesMovedNote": "공개 프로필에 표시되는 언어는 설정의 '공개 프로필 및 검색 노출'에서 관리됩니다.",
-      "languagesMovedCta": "설정으로 이동"
+      "languagesMovedCta": "설정으로 이동",
+      "educationDetails": "학력",
+      "educationDetailsPlaceholder": "학위, 교육 프로그램, 수학한 곳.",
+      "professionalMemberships": "전문 단체 회원 (한 줄에 하나씩)",
+      "additionalCertifications": "추가 자격증",
+      "practiceWebsite": "웹사이트",
+      "insuranceAccepted": "수용 가능한 보험 (쉼표로 구분)",
+      "cancellationPolicy": "취소 정책",
+      "cancellationPolicyPlaceholder": "일정 변경이나 세션 취소에 대해 클라이언트가 알아야 할 사항.",
+      "freeConsultation": "무료 상담 제공",
+      "eveningWeekendAvailability": "저녁 및 주말 상담 가능"
     },
     "sessionFormatOptions": {
       "online": "온라인",
@@ -1960,6 +1974,10 @@
     "experience": "경력",
     "yearsOfPractice": "{{years}}년 이상의 임상 경력",
     "verifiedByTheralink": "Theralink 인증 완료",
+    "credentialsBackground": "자격 및 배경",
+    "professionalMemberships": "전문 단체 회원",
+    "additionalCertifications": "추가 자격증",
+    "visitWebsite": "웹사이트 방문",
     "practicalInformation": "실용 정보",
     "fee": "요금",
     "perSession": "세션당",
@@ -1971,6 +1989,11 @@
     "slidingScale": "슬라이딩 스케일",
     "availableOnRequest": "요청 시 가능",
     "languages": "언어",
+    "insuranceAccepted": "수용 가능한 보험",
+    "freeConsultation": "무료 상담",
+    "eveningWeekendAvailability": "저녁 및 주말 상담 가능",
+    "offered": "제공됨",
+    "cancellationPolicyLabel": "취소 정책:",
     "accessibilityLabel": "접근성:",
     "clientLocationsAccepted": "상담 가능 지역",
     "weeklyAvailability": "주간 상담 가능 시간",

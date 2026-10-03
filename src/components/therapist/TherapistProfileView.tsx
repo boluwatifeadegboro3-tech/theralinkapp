@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2, Globe } from 'lucide-react';
+import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2, Globe, GraduationCap } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -166,6 +166,21 @@ export function TherapistProfileView({
       timezone: profile.timezone ?? null,
       response_time_hours: profile.response_time_hours ?? null,
       session_formats: Array.isArray(profile.session_formats) ? profile.session_formats : [],
+    });
+
+  const saveCredentials = () =>
+    saveSection('credentials', {
+      education_details: profile.education_details?.trim() || null,
+      professional_memberships: toArr(profile.professional_memberships),
+      additional_certifications: profile.additional_certifications?.trim() || null,
+      practice_website: profile.practice_website?.trim() || null,
+      insurance_accepted: toArr(profile.insurance_accepted),
+      cancellation_policy: profile.cancellation_policy?.trim() || null,
+      free_consultation: !!profile.free_consultation,
+      evening_weekend_availability: !!profile.evening_weekend_availability,
+      social_links: (profile.social_links && (profile.social_links.linkedin || profile.social_links.instagram || profile.social_links.twitter))
+        ? profile.social_links
+        : null,
     });
 
   const saveFit = () =>
@@ -479,6 +494,51 @@ export function TherapistProfileView({
 
           <Button size="sm" onClick={saveFit} disabled={saving === 'fit'}>
             {saveLabel('fit')}
+          </Button>
+        </Section>
+
+        <Section value="credentials" icon={GraduationCap} title={t('therapistProfileView.sections.credentials.title')} subtitle={t('therapistProfileView.sections.credentials.subtitle')}>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.educationDetails')}</Label>
+            <Textarea rows={3} value={profile.education_details || ''} onChange={(e) => set('education_details', e.target.value)} placeholder={t('therapistProfileView.fields.educationDetailsPlaceholder')} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.professionalMemberships')}</Label>
+            <Textarea rows={2} value={(profile.professional_memberships || []).join('\n')} onChange={(e) => set('professional_memberships', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'BACP\nUKCP'} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.additionalCertifications')}</Label>
+            <Textarea rows={2} value={profile.additional_certifications || ''} onChange={(e) => set('additional_certifications', e.target.value)} />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.practiceWebsite')}</Label>
+              <Input value={profile.practice_website || ''} onChange={(e) => set('practice_website', e.target.value)} placeholder="https://..." />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">{t('therapistProfileView.fields.insuranceAccepted')}</Label>
+              <Input value={(profile.insurance_accepted || []).join(', ')} onChange={(e) => set('insurance_accepted', e.target.value.split(/[,;]+/).map((s: string) => s.trim()).filter(Boolean))} />
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Input value={profile.social_links?.linkedin || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), linkedin: e.target.value })} placeholder="LinkedIn" />
+            <Input value={profile.social_links?.instagram || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), instagram: e.target.value })} placeholder="Instagram" />
+            <Input value={profile.social_links?.twitter || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), twitter: e.target.value })} placeholder="Twitter / X" />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">{t('therapistProfileView.fields.cancellationPolicy')}</Label>
+            <Textarea rows={2} value={profile.cancellation_policy || ''} onChange={(e) => set('cancellation_policy', e.target.value)} placeholder={t('therapistProfileView.fields.cancellationPolicyPlaceholder')} />
+          </div>
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+            <Label className="text-xs">{t('therapistProfileView.fields.freeConsultation')}</Label>
+            <Switch checked={!!profile.free_consultation} onCheckedChange={(v) => set('free_consultation', v)} />
+          </div>
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+            <Label className="text-xs">{t('therapistProfileView.fields.eveningWeekendAvailability')}</Label>
+            <Switch checked={!!profile.evening_weekend_availability} onCheckedChange={(v) => set('evening_weekend_availability', v)} />
+          </div>
+          <Button size="sm" onClick={saveCredentials} disabled={saving === 'credentials'}>
+            {saveLabel('credentials')}
           </Button>
         </Section>
 

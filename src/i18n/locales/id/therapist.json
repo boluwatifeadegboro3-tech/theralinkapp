@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Cara saya bekerja",
-        "subtitle": "Pendekatan, modalitas, spesialisasi, dan bahasa. Satu entri per baris jika mengandung koma."
+        "subtitle": "Pendekatan, modalitas, dan spesialisasi. Satu entri per baris jika mengandung koma."
       },
       "fees": {
         "title": "Biaya & detail sesi",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Kecocokan & gaya",
         "subtitle": "Bantu klien memutuskan apakah Anda terapis yang tepat untuk mereka."
+      },
+      "credentials": {
+        "title": "Kredensial & latar belakang",
+        "subtitle": "Pendidikan, keanggotaan, sertifikasi, dan detail praktis tambahan yang dilihat klien sebelum terhubung."
       },
       "delete": {
         "title": "Hapus profil",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Cocok jika… (satu per baris)",
       "qualifications": "Kualifikasi (satu per baris)",
       "languagesMovedNote": "Bahasa yang ditampilkan di profil publik Anda dikelola di Pengaturan, pada bagian Profil publik dan keterlihatan.",
-      "languagesMovedCta": "Buka Pengaturan"
+      "languagesMovedCta": "Buka Pengaturan",
+      "educationDetails": "Pendidikan",
+      "educationDetailsPlaceholder": "Gelar, program pelatihan, tempat Anda belajar.",
+      "professionalMemberships": "Keanggotaan profesional (satu per baris)",
+      "additionalCertifications": "Sertifikasi tambahan",
+      "practiceWebsite": "Situs web",
+      "insuranceAccepted": "Asuransi yang diterima (dipisahkan koma)",
+      "cancellationPolicy": "Kebijakan pembatalan",
+      "cancellationPolicyPlaceholder": "Hal yang perlu diketahui klien tentang penjadwalan ulang atau pembatalan sesi.",
+      "freeConsultation": "Tawarkan konsultasi gratis",
+      "eveningWeekendAvailability": "Ketersediaan malam & akhir pekan"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1960,6 +1974,10 @@
     "experience": "Pengalaman",
     "yearsOfPractice": "{{years}}+ tahun praktik",
     "verifiedByTheralink": "Diverifikasi oleh Theralink",
+    "credentialsBackground": "Kredensial & latar belakang",
+    "professionalMemberships": "Keanggotaan profesional",
+    "additionalCertifications": "Sertifikasi tambahan",
+    "visitWebsite": "Kunjungi situs web",
     "practicalInformation": "Informasi praktis",
     "fee": "Tarif",
     "perSession": "per sesi",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Skala fleksibel",
     "availableOnRequest": "Tersedia atas permintaan",
     "languages": "Bahasa",
+    "insuranceAccepted": "Asuransi yang diterima",
+    "freeConsultation": "Konsultasi gratis",
+    "eveningWeekendAvailability": "Ketersediaan malam & akhir pekan",
+    "offered": "Tersedia",
+    "cancellationPolicyLabel": "Kebijakan pembatalan:",
     "accessibilityLabel": "Aksesibilitas:",
     "clientLocationsAccepted": "Lokasi klien yang diterima",
     "weeklyAvailability": "Ketersediaan mingguan",

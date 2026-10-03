@@ -239,6 +239,8 @@ export default function TherapistProfilePage() {
   const goodFit = t.public_good_fit_if || [];
   const qualifications = t.public_qualifications || [];
   const acceptedCountries = t.accepted_client_countries || [];
+  const socialLinkEntries = Object.entries(t.social_links || {}).filter(([, url]) => !!url) as [string, string][];
+  const insuranceAccepted = t.insurance_accepted || [];
   const sessionFormats = t.session_formats || (t.public_session_format ? [
     t.public_session_format === 'in_person' ? tr('profilePage.sessionFormat.inPerson')
       : t.public_session_format === 'online' ? tr('profilePage.sessionFormat.online')
@@ -496,6 +498,40 @@ export default function TherapistProfilePage() {
               </SectionCard>
             ) : null}
 
+            {/* 5b. CREDENTIALS & BACKGROUND */}
+            {(t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.practice_website || socialLinkEntries.length > 0) && (
+              <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
+                {t.education_details && (
+                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
+                )}
+                {t.professional_memberships && t.professional_memberships.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.professionalMemberships')}</span>
+                    <TagRow items={t.professional_memberships} variant="outline" />
+                  </div>
+                )}
+                {t.additional_certifications && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.additionalCertifications')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.additional_certifications}</p>
+                  </div>
+                )}
+                {(t.practice_website || socialLinkEntries.length > 0) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
+                    {t.practice_website && (
+                      <a href={t.practice_website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
+                        {tr('profilePage.visitWebsite')}
+                      </a>
+                    )}
+                    {socialLinkEntries.map(([platform, url]) => (
+                      <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline capitalize">
+                        {platform}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </SectionCard>
+            )}
 
             {/* 6. PRACTICAL INFORMATION */}
             <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
@@ -528,6 +564,15 @@ export default function TherapistProfilePage() {
                 {languages.length > 0 ? (
                   <div><span className="text-muted-foreground">{tr('profilePage.languages')}</span><div className="font-medium">{languages.join(', ')}</div></div>
                 ) : null}
+                {insuranceAccepted.length > 0 ? (
+                  <div><span className="text-muted-foreground">{tr('profilePage.insuranceAccepted')}</span><div className="font-medium">{insuranceAccepted.join(', ')}</div></div>
+                ) : null}
+                {t.free_consultation ? (
+                  <div><span className="text-muted-foreground">{tr('profilePage.freeConsultation')}</span><div className="font-medium">{tr('profilePage.offered')}</div></div>
+                ) : null}
+                {t.evening_weekend_availability ? (
+                  <div><span className="text-muted-foreground">{tr('profilePage.eveningWeekendAvailability')}</span><div className="font-medium">{tr('profilePage.offered')}</div></div>
+                ) : null}
               </div>
 
               {t.accessibility_notes && (
@@ -539,6 +584,12 @@ export default function TherapistProfilePage() {
               {t.therapist_fees_note && (
                 <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
                   {t.therapist_fees_note}
+                </p>
+              )}
+
+              {t.cancellation_policy && (
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
+                  <span className="font-medium text-foreground">{tr('profilePage.cancellationPolicyLabel')} </span>{t.cancellation_policy}
                 </p>
               )}
 

@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Nasıl çalışıyorum",
-        "subtitle": "Yaklaşım, yöntemler, uzmanlık alanları ve diller. Virgül içeriyorsa her satıra bir tane yazın."
+        "subtitle": "Yaklaşım, yöntemler ve uzmanlık alanları. Virgül içeriyorsa her satıra bir giriş yazın."
       },
       "fees": {
         "title": "Ücretler ve seans ayrıntıları",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Uyum ve tarz",
         "subtitle": "Danışanların sizin doğru terapist olup olmadığınıza karar vermesine yardımcı olun."
+      },
+      "credentials": {
+        "title": "Yeterlilikler ve geçmiş",
+        "subtitle": "Eğitim, üyelikler, sertifikalar ve müşterilerin bağlantı kurmadan önce gördüğü pratik ek bilgiler."
       },
       "delete": {
         "title": "Profili sil",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Şu durumlarda iyi bir uyum… (her satıra bir tane)",
       "qualifications": "Nitelikler (her satıra bir tane)",
       "languagesMovedNote": "Herkese açık profilinizde gösterilen diller, Ayarlar içindeki Herkese açık profil ve bulunabilirlik bölümünden yönetilir.",
-      "languagesMovedCta": "Ayarlara git"
+      "languagesMovedCta": "Ayarlara git",
+      "educationDetails": "Eğitim",
+      "educationDetailsPlaceholder": "Dereceler, eğitim programları, eğitim aldığınız yer.",
+      "professionalMemberships": "Mesleki üyelikler (her satıra bir tane)",
+      "additionalCertifications": "Ek sertifikalar",
+      "practiceWebsite": "Web sitesi",
+      "insuranceAccepted": "Kabul edilen sigortalar (virgülle ayrılmış)",
+      "cancellationPolicy": "İptal politikası",
+      "cancellationPolicyPlaceholder": "Müşterilerin bir seansı yeniden planlama veya iptal etme konusunda bilmesi gerekenler.",
+      "freeConsultation": "Ücretsiz ön görüşme sun",
+      "eveningWeekendAvailability": "Akşam ve hafta sonu uygunluğu"
     },
     "sessionFormatOptions": {
       "online": "Çevrimiçi",
@@ -1960,6 +1974,10 @@
     "experience": "Deneyim",
     "yearsOfPractice": "{{years}}+ yıllık uygulama",
     "verifiedByTheralink": "Theralink tarafından doğrulandı",
+    "credentialsBackground": "Yeterlilikler ve geçmiş",
+    "professionalMemberships": "Mesleki üyelikler",
+    "additionalCertifications": "Ek sertifikalar",
+    "visitWebsite": "Web sitesini ziyaret et",
     "practicalInformation": "Pratik bilgiler",
     "fee": "Ücret",
     "perSession": "seans başına",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Kademeli ücretlendirme",
     "availableOnRequest": "Talep üzerine mevcut",
     "languages": "Diller",
+    "insuranceAccepted": "Kabul edilen sigortalar",
+    "freeConsultation": "Ücretsiz ön görüşme",
+    "eveningWeekendAvailability": "Akşam ve hafta sonu uygunluğu",
+    "offered": "Sunuluyor",
+    "cancellationPolicyLabel": "İptal politikası:",
     "accessibilityLabel": "Erişilebilirlik:",
     "clientLocationsAccepted": "Kabul edilen danışan konumları",
     "weeklyAvailability": "Haftalık uygunluk",
