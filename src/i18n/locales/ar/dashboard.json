@@ -453,6 +453,9 @@
       "progressLabel": "التقدم",
       "actionsLabel": "إجراءات",
       "completedCopy": "لقد أنجزت خطة اليوم. أراك غدًا.",
+      "completedCopyWithConcerns": "لقد تناولت {{concerns}} اليوم. أراك غدًا.",
+      "completedConcernsTwo": "{{first}} و{{second}}",
+      "completedConcernsMany": "{{first}} و{{second}} و{{count}} أمور أخرى",
       "done": "تم",
       "open": "فتح",
       "completed": "مكتمل",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "لا توجد أهداف بعد",
       "goalCountOne": "هدف واحد",
       "goalCountOther": "{{count}} أهداف",
-      "savedEntry": "إدخال محفوظ"
+      "savedEntry": "إدخال محفوظ",
+      "burnoutType": "نوع الاحتراق: {{type}}"
     },
     "continueModule": "متابعة: {{module}}",
     "continueWhereLeftOff": "المتابعة من حيث توقفت",

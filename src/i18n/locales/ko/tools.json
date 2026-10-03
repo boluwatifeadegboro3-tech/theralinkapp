@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "지금 불안해요",
+        "subtitle": "몸과 마음을 가라앉히기",
+        "info": "불안이나 공황이 밀려올 때를 위한 호흡, 그라운딩, 조절 도구."
+      },
+      "thought-loop": {
+        "label": "생각에 갇혀 있어요",
+        "subtitle": "살펴보고 다시 바라보기",
+        "info": "도움이 되지 않거나 반복되는 생각을 포착하고 검토하는 CBT 기반 도구."
+      },
+      "running-empty": {
+        "label": "에너지가 바닥났어요",
+        "subtitle": "에너지를 알아차리고 다시 채우기",
+        "info": "번아웃을 알아채고, 무엇이 에너지를 소모시키고 회복시키는지 기록하며, 집중 시간을 지키는 도구."
+      },
+      "new-habit": {
+        "label": "새로운 습관 만들기",
+        "subtitle": "작고 꾸준한 변화",
+        "info": "습관과 목표를 기록하고, 진행 중인 변화에 얼마나 준비되었는지 확인하기."
+      },
+      "relationships": {
+        "label": "관계와 의견 표현하기",
+        "subtitle": "경계와 소통",
+        "info": "경계를 세우고, 어려운 대화를 준비하고, 사회적 자신감을 키우는 도구."
+      },
+      "therapy-prep": {
+        "label": "상담 준비하기",
+        "subtitle": "회기 사이의 인식",
+        "info": "상담을 준비하고, 한 주를 돌아보고, 방문 사이의 계기와 걱정을 기록하기."
+      },
+      "safety-planning": {
+        "label": "안전 계획",
+        "subtitle": "힘든 순간을 위해",
+        "info": "상황이 어려워지기 전에 준비해 둘 대처 계획과 재발 방지 계획."
+      },
+      "check-in-self": {
+        "label": "나를 점검하기",
+        "subtitle": "짧고 검증된 평가",
+        "info": "PHQ-9, GAD-7 같은 빠른 임상 평가로 시간에 따른 변화를 추적하기."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "추적을 시작하려면 위에 첫 번째 습관을 추가하세요",
     "habitColumn": "Habit",
     "habitAdded": "습관이 추가되었어요",
-    "habitRemoved": "습관이 삭제되었어요"
+    "habitRemoved": "습관이 삭제되었어요",
+    "toastSaveFailedTitle": "변경 내용을 저장할 수 없습니다"
   },
   "microTaskGoals": {
     "title": "마이크로 태스크 목표",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "걱정 보류하기",
     "pendingCount": "대기 중 ({{count}})",
     "addedOn": "{{date}}에 추가됨",
-    "processedCount": "처리됨 ({{count}})"
+    "processedCount": "처리됨 ({{count}})",
+    "revisitLabel": "언제 다시 돌아오고 싶으세요?",
+    "revisitOption": {
+      "in1Hour": "1시간 후",
+      "in2Hours": "2시간 후",
+      "thisEvening": "오늘 저녁",
+      "tomorrowMorning": "내일 아침"
+    },
+    "revisitAt": "{{date}}에 다시 보기",
+    "notUntil": "{{date}}까지 기다려요 — 필요하면 더 일찍 처리해도 됩니다.",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "energyAudit": {
     "title": "에너지 점검",
@@ -363,7 +416,8 @@
     "saved": "에너지 점검이 저장되었어요!",
     "savedDesc": "시간이 지나면서 패턴을 확인해보세요.",
     "cognitiveLoad": "인지 부하",
-    "decisions": "내린 결정"
+    "decisions": "내린 결정",
+    "toastSaveFailedTitle": "오디트를 저장할 수 없습니다"
   },
   "behavioralActivation": {
     "title": "행동 활성화 기록",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "평가하기: {{activity}}",
     "howDidItGo": "어땠나요?",
     "pleasureHint": "얼마나 즐거웠나요?",
-    "masteryHint": "얼마나 성취감을 느꼈나요?"
+    "masteryHint": "얼마나 성취감을 느꼈나요?",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "focusBlock": {
     "title": "집중 블록 스케줄러",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "아직 저장된 것이 없습니다.",
     "fillInPrompt": "다음 세션 전에 마음에 있는 것을 적어보세요.",
     "toastSavedTitle": "세션 준비가 저장되었습니다",
-    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다."
+    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다.",
+    "toastSaveFailedTitle": "메모를 저장할 수 없습니다"
   },
   "triggerTracker": {
     "title": "트리거 트래커",

@@ -453,6 +453,9 @@
       "progressLabel": "Прогресс",
       "actionsLabel": "действий",
       "completedCopy": "Вы выполнили сегодняшний план. До завтра.",
+      "completedCopyWithConcerns": "Сегодня вы поработали над: {{concerns}}. До завтра.",
+      "completedConcernsTwo": "{{first}} и {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} и еще {{count}}",
       "done": "Готово",
       "open": "Открыть",
       "completed": "Выполнено",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "Пока нет целей",
       "goalCountOne": "{{count}} цель",
       "goalCountOther": "{{count}} целей",
-      "savedEntry": "Сохранённая запись"
+      "savedEntry": "Сохранённая запись",
+      "burnoutType": "Тип выгорания: {{type}}"
     },
     "continueModule": "Продолжить: {{module}}",
     "continueWhereLeftOff": "Продолжить с того места, где остановились",

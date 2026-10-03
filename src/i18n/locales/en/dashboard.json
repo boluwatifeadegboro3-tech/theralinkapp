@@ -755,6 +755,9 @@
       "progressLabel": "Progress",
       "actionsLabel": "actions",
       "completedCopy": "You've done today's plan. See you tomorrow.",
+      "completedCopyWithConcerns": "You covered {{concerns}} today. See you tomorrow.",
+      "completedConcernsTwo": "{{first}} and {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} and {{count}} other things",
       "done": "Done",
       "open": "Open",
       "completed": "Completed",
@@ -2668,7 +2671,8 @@
       "noGoalsYet": "No goals yet",
       "goalCountOne": "{{count}} goal",
       "goalCountOther": "{{count}} goals",
-      "savedEntry": "Saved entry"
+      "savedEntry": "Saved entry",
+      "burnoutType": "Burnout type: {{type}}"
     },
     "continueModule": "Continue: {{module}}",
     "continueWhereLeftOff": "Continue where you left off",

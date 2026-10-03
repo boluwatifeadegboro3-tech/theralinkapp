@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Anxieux en ce moment",
+        "subtitle": "Calmez votre corps et votre esprit",
+        "info": "Des outils de respiration, d'ancrage et de régulation pour les moments d'anxiété ou de panique."
+      },
+      "thought-loop": {
+        "label": "Coincé dans une pensée",
+        "subtitle": "Examinez-la et reformulez-la",
+        "info": "Des outils issus de la TCC pour repérer, remettre en question et travailler les pensées inutiles ou répétitives."
+      },
+      "running-empty": {
+        "label": "À bout d'énergie",
+        "subtitle": "Repérez et reconstruisez votre énergie",
+        "info": "Des outils pour repérer l'épuisement, suivre ce qui vous épuise ou vous ressource, et protéger vos moments de concentration."
+      },
+      "new-habit": {
+        "label": "Créer une nouvelle habitude",
+        "subtitle": "Des changements petits et constants",
+        "info": "Suivez vos habitudes et objectifs, et évaluez votre degré de préparation à un changement en cours."
+      },
+      "relationships": {
+        "label": "Relations et affirmation de soi",
+        "subtitle": "Limites et communication",
+        "info": "Des outils pour poser des limites, préparer des conversations difficiles et gagner en confiance sociale."
+      },
+      "therapy-prep": {
+        "label": "Se préparer pour la thérapie",
+        "subtitle": "Conscience entre les séances",
+        "info": "Préparez vos séances, faites le point sur votre semaine et suivez déclencheurs et inquiétudes entre les visites."
+      },
+      "safety-planning": {
+        "label": "Plan de sécurité",
+        "subtitle": "Pour les moments plus difficiles",
+        "info": "Un plan de gestion de crise et un plan de prévention des rechutes, prêts avant que les choses ne se compliquent."
+      },
+      "check-in-self": {
+        "label": "Faire le point sur soi",
+        "subtitle": "Des évaluations courtes et validées",
+        "info": "Des évaluations cliniques rapides comme le PHQ-9 et le GAD-7 pour suivre votre évolution dans le temps."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Ajoute ta première habitude ci-dessus pour commencer le suivi",
     "habitColumn": "Habit",
     "habitAdded": "Habitude ajoutée",
-    "habitRemoved": "Habitude supprimée"
+    "habitRemoved": "Habitude supprimée",
+    "toastSaveFailedTitle": "Impossible d'enregistrer ce changement"
   },
   "microTaskGoals": {
     "title": "Objectifs en micro-tâches",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Mettre de côté",
     "pendingCount": "En attente ({{count}})",
     "addedOn": "Ajouté le {{date}}",
-    "processedCount": "Traitées ({{count}})"
+    "processedCount": "Traitées ({{count}})",
+    "revisitLabel": "Quand voulez-vous y revenir ?",
+    "revisitOption": {
+      "in1Hour": "Dans 1 heure",
+      "in2Hours": "Dans 2 heures",
+      "thisEvening": "Ce soir",
+      "tomorrowMorning": "Demain matin"
+    },
+    "revisitAt": "Revenir le {{date}}",
+    "notUntil": "Pas avant {{date}} — vous pouvez toujours le traiter plus tôt si besoin.",
+    "toastSaveFailedTitle": "Impossible d'enregistrer cela"
   },
   "energyAudit": {
     "title": "Bilan d'énergie",
@@ -363,7 +416,8 @@
     "saved": "Bilan d'énergie enregistré !",
     "savedDesc": "Observe tes schémas au fil du temps.",
     "cognitiveLoad": "Charge cognitive",
-    "decisions": "Décisions prises"
+    "decisions": "Décisions prises",
+    "toastSaveFailedTitle": "Impossible d'enregistrer votre bilan"
   },
   "behavioralActivation": {
     "title": "Journal d'activation comportementale",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Évalue : {{activity}}",
     "howDidItGo": "Comment ça s'est passé ?",
     "pleasureHint": "À quel point c'était agréable ?",
-    "masteryHint": "À quel point te sens-tu accompli(e) ?"
+    "masteryHint": "À quel point te sens-tu accompli(e) ?",
+    "toastSaveFailedTitle": "Impossible d'enregistrer cela"
   },
   "focusBlock": {
     "title": "Planificateur de blocs de concentration",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Rien d'enregistré pour l'instant.",
     "fillInPrompt": "Note ce qui te préoccupe avant ta prochaine séance.",
     "toastSavedTitle": "Préparation de séance enregistrée",
-    "toastSavedDescription": "Tes notes sont prêtes pour ta prochaine séance."
+    "toastSavedDescription": "Tes notes sont prêtes pour ta prochaine séance.",
+    "toastSaveFailedTitle": "Impossible d'enregistrer vos notes"
   },
   "triggerTracker": {
     "title": "Suivi des déclencheurs",

@@ -454,6 +454,9 @@
       "progressLabel": "进度",
       "actionsLabel": "项行动",
       "completedCopy": "你已完成今天的计划，明天见。",
+      "completedCopyWithConcerns": "今天你处理了{{concerns}}。明天见。",
+      "completedConcernsTwo": "{{first}}和{{second}}",
+      "completedConcernsMany": "{{first}}、{{second}}和另外{{count}}件事",
       "done": "完成",
       "open": "打开",
       "completed": "已完成",
@@ -2573,7 +2576,8 @@
       "noGoalsYet": "暂无目标",
       "goalCountOne": "{{count}} 个目标",
       "goalCountOther": "{{count}} 个目标",
-      "savedEntry": "已保存的记录"
+      "savedEntry": "已保存的记录",
+      "burnoutType": "职业倦怠类型：{{type}}"
     },
     "continueModule": "继续：{{module}}",
     "continueWhereLeftOff": "从上次停下的地方继续",

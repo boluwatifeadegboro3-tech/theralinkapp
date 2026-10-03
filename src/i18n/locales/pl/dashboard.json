@@ -453,6 +453,9 @@
       "progressLabel": "Postęp",
       "actionsLabel": "działania",
       "completedCopy": "Wykonałeś/aś dzisiejszy plan. Do zobaczenia jutro.",
+      "completedCopyWithConcerns": "Dzisiaj zająłeś się {{concerns}}. Do zobaczenia jutro.",
+      "completedConcernsTwo": "{{first}} i {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} i {{count}} innych rzeczy",
       "done": "Zrobione",
       "open": "Otwórz",
       "completed": "Ukończone",
@@ -2582,7 +2585,8 @@
       "noGoalsYet": "Brak celów na razie",
       "goalCountOne": "{{count}} cel",
       "goalCountOther": "{{count}} celów",
-      "savedEntry": "Zapisany wpis"
+      "savedEntry": "Zapisany wpis",
+      "burnoutType": "Typ wypalenia: {{type}}"
     },
     "continueModule": "Kontynuuj: {{module}}",
     "continueWhereLeftOff": "Kontynuuj od miejsca, w którym skończyłeś/aś",

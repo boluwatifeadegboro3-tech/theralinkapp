@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Ansioso ahora mismo",
+        "subtitle": "Calma tu cuerpo y tu mente",
+        "info": "Herramientas de respiración, enraizamiento y regulación para cuando llega la ansiedad o el pánico."
+      },
+      "thought-loop": {
+        "label": "Atrapado en un pensamiento",
+        "subtitle": "Examínalo y replantéalo",
+        "info": "Herramientas basadas en TCC para detectar, cuestionar y trabajar pensamientos inútiles o repetitivos."
+      },
+      "running-empty": {
+        "label": "Sin energía",
+        "subtitle": "Nota y reconstruye tu energía",
+        "info": "Herramientas para detectar el agotamiento, rastrear qué te drena y te restaura, y proteger tu tiempo de concentración."
+      },
+      "new-habit": {
+        "label": "Crear un nuevo hábito",
+        "subtitle": "Cambios pequeños y constantes",
+        "info": "Registra hábitos y metas, y comprueba cuán preparado te sientes para un cambio en el que estás trabajando."
+      },
+      "relationships": {
+        "label": "Relaciones y hacerte oír",
+        "subtitle": "Límites y comunicación",
+        "info": "Herramientas para poner límites, prepararte para conversaciones difíciles y ganar confianza social."
+      },
+      "therapy-prep": {
+        "label": "Prepararte para terapia",
+        "subtitle": "Conciencia entre sesiones",
+        "info": "Prepárate para tus sesiones, reflexiona sobre tu semana y registra desencadenantes y preocupaciones entre visitas."
+      },
+      "safety-planning": {
+        "label": "Plan de seguridad",
+        "subtitle": "Para los momentos más difíciles",
+        "info": "Un plan de afrontamiento y un plan de prevención de recaídas listos antes de que las cosas se pongan difíciles."
+      },
+      "check-in-self": {
+        "label": "Revisar cómo estás",
+        "subtitle": "Evaluaciones breves y validadas",
+        "info": "Evaluaciones clínicas rápidas como PHQ-9 y GAD-7 para seguir tu evolución con el tiempo."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Agrega tu primer hábito arriba para empezar a registrar",
     "habitColumn": "Habit",
     "habitAdded": "Hábito agregado",
-    "habitRemoved": "Hábito eliminado"
+    "habitRemoved": "Hábito eliminado",
+    "toastSaveFailedTitle": "No se pudo guardar ese cambio"
   },
   "microTaskGoals": {
     "title": "Metas de Microtareas",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Aparcar Preocupación",
     "pendingCount": "Pendientes ({{count}})",
     "addedOn": "Añadido {{date}}",
-    "processedCount": "Procesadas ({{count}})"
+    "processedCount": "Procesadas ({{count}})",
+    "revisitLabel": "¿Cuándo quieres volver a esto?",
+    "revisitOption": {
+      "in1Hour": "En 1 hora",
+      "in2Hours": "En 2 horas",
+      "thisEvening": "Esta noche",
+      "tomorrowMorning": "Mañana por la mañana"
+    },
+    "revisitAt": "Revisar {{date}}",
+    "notUntil": "No hasta {{date}} — puedes procesarlo antes si lo necesitas.",
+    "toastSaveFailedTitle": "No se pudo guardar eso"
   },
   "energyAudit": {
     "title": "Auditoría de Energía",
@@ -363,7 +416,8 @@
     "saved": "¡Auditoría de energía guardada!",
     "savedDesc": "Revisa tus patrones con el tiempo.",
     "cognitiveLoad": "Carga Cognitiva",
-    "decisions": "Decisiones Tomadas"
+    "decisions": "Decisiones Tomadas",
+    "toastSaveFailedTitle": "No se pudo guardar tu registro"
   },
   "behavioralActivation": {
     "title": "Registro de Activación Conductual",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Valora: {{activity}}",
     "howDidItGo": "¿Cómo te fue?",
     "pleasureHint": "¿Qué tan agradable fue?",
-    "masteryHint": "¿Qué tan logrado te sientes?"
+    "masteryHint": "¿Qué tan logrado te sientes?",
+    "toastSaveFailedTitle": "No se pudo guardar eso"
   },
   "focusBlock": {
     "title": "Planificador de Bloques de Enfoque",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Nada guardado aún.",
     "fillInPrompt": "Completa lo que tienes en mente antes de tu próxima sesión.",
     "toastSavedTitle": "Preparación de sesión guardada",
-    "toastSavedDescription": "Tus notas están listas para tu próxima sesión."
+    "toastSavedDescription": "Tus notas están listas para tu próxima sesión.",
+    "toastSaveFailedTitle": "No se pudieron guardar tus notas"
   },
   "triggerTracker": {
     "title": "Rastreador de Desencadenantes",

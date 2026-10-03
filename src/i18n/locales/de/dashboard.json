@@ -454,6 +454,9 @@
       "progressLabel": "Fortschritt",
       "actionsLabel": "Aktionen",
       "completedCopy": "Sie haben den heutigen Plan geschafft. Bis morgen.",
+      "completedCopyWithConcerns": "Du hast dich heute mit {{concerns}} beschäftigt. Bis morgen.",
+      "completedConcernsTwo": "{{first}} und {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} und {{count}} weiteren Dingen",
       "done": "Erledigt",
       "open": "Öffnen",
       "completed": "Erledigt",
@@ -2573,7 +2576,8 @@
       "noGoalsYet": "Noch keine Ziele",
       "goalCountOne": "{{count}} Ziel",
       "goalCountOther": "{{count}} Ziele",
-      "savedEntry": "Gespeicherter Eintrag"
+      "savedEntry": "Gespeicherter Eintrag",
+      "burnoutType": "Burnout-Typ: {{type}}"
     },
     "continueModule": "Weiter: {{module}}",
     "continueWhereLeftOff": "Dort weitermachen, wo du aufgehört hast",

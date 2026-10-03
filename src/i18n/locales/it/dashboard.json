@@ -453,6 +453,9 @@
       "progressLabel": "Progresso",
       "actionsLabel": "azioni",
       "completedCopy": "Hai completato il piano di oggi. Ci vediamo domani.",
+      "completedCopyWithConcerns": "Oggi hai affrontato {{concerns}}. Ci vediamo domani.",
+      "completedConcernsTwo": "{{first}} e {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} e altre {{count}} cose",
       "done": "Fatto",
       "open": "Apri",
       "completed": "Completato",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "Ancora nessun obiettivo",
       "goalCountOne": "{{count}} obiettivo",
       "goalCountOther": "{{count}} obiettivi",
-      "savedEntry": "Voce salvata"
+      "savedEntry": "Voce salvata",
+      "burnoutType": "Tipo di burnout: {{type}}"
     },
     "continueModule": "Continua: {{module}}",
     "continueWhereLeftOff": "Continua da dove avevi interrotto",

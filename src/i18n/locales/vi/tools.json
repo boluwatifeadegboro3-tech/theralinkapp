@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Đang lo lắng ngay bây giờ",
+        "subtitle": "Làm dịu cơ thể và tâm trí",
+        "info": "Các công cụ thở, định hình và điều chỉnh cho lúc lo lắng hoặc hoảng loạn xuất hiện."
+      },
+      "thought-loop": {
+        "label": "Mắc kẹt trong một suy nghĩ",
+        "subtitle": "Xem xét và nhìn lại nó",
+        "info": "Các công cụ dựa trên CBT để nhận ra và thử thách những suy nghĩ không hữu ích hoặc lặp lại."
+      },
+      "running-empty": {
+        "label": "Hết năng lượng",
+        "subtitle": "Nhận ra và xây dựng lại năng lượng của bạn",
+        "info": "Các công cụ để nhận biết kiệt sức, theo dõi điều gì làm cạn kiệt và phục hồi năng lượng, và bảo vệ thời gian tập trung."
+      },
+      "new-habit": {
+        "label": "Xây dựng một thói quen mới",
+        "subtitle": "Những thay đổi nhỏ, ổn định",
+        "info": "Theo dõi thói quen và mục tiêu, kiểm tra mức độ sẵn sàng của bạn cho một thay đổi đang thực hiện."
+      },
+      "relationships": {
+        "label": "Mối quan hệ và nói lên tiếng nói",
+        "subtitle": "Ranh giới và giao tiếp",
+        "info": "Các công cụ để đặt ranh giới, chuẩn bị cho các cuộc trò chuyện khó khăn, và xây dựng sự tự tin xã hội."
+      },
+      "therapy-prep": {
+        "label": "Chuẩn bị cho buổi trị liệu",
+        "subtitle": "Nhận thức giữa các buổi",
+        "info": "Chuẩn bị cho các buổi trị liệu, nhìn lại tuần của bạn, và theo dõi các yếu tố kích hoạt và lo lắng giữa các lần gặp."
+      },
+      "safety-planning": {
+        "label": "Kế hoạch an toàn",
+        "subtitle": "Cho những thời điểm khó khăn hơn",
+        "info": "Một kế hoạch đối phó và kế hoạch phòng ngừa tái phát, sẵn sàng trước khi mọi thứ trở nên khó khăn."
+      },
+      "check-in-self": {
+        "label": "Kiểm tra bản thân",
+        "subtitle": "Các đánh giá ngắn, đã được xác nhận",
+        "info": "Các đánh giá lâm sàng nhanh như PHQ-9 và GAD-7 để theo dõi tình trạng của bạn theo thời gian."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Thêm thói quen đầu tiên của bạn ở trên để bắt đầu theo dõi",
     "habitColumn": "Thói quen",
     "habitAdded": "Đã thêm thói quen",
-    "habitRemoved": "Đã xóa thói quen"
+    "habitRemoved": "Đã xóa thói quen",
+    "toastSaveFailedTitle": "Không thể lưu thay đổi đó"
   },
   "microTaskGoals": {
     "title": "Mục tiêu nhiệm vụ nhỏ",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Gác lại lo lắng",
     "pendingCount": "Đang chờ ({{count}})",
     "addedOn": "Đã thêm {{date}}",
-    "processedCount": "Đã xử lý ({{count}})"
+    "processedCount": "Đã xử lý ({{count}})",
+    "revisitLabel": "Bạn muốn quay lại điều này khi nào?",
+    "revisitOption": {
+      "in1Hour": "Trong 1 giờ",
+      "in2Hours": "Trong 2 giờ",
+      "thisEvening": "Tối nay",
+      "tomorrowMorning": "Sáng mai"
+    },
+    "revisitAt": "Xem lại {{date}}",
+    "notUntil": "Chưa đến {{date}} — bạn vẫn có thể xử lý sớm hơn nếu cần.",
+    "toastSaveFailedTitle": "Không thể lưu điều đó"
   },
   "energyAudit": {
     "title": "Kiểm tra năng lượng",
@@ -363,7 +416,8 @@
     "saved": "Đã lưu kiểm tra năng lượng!",
     "savedDesc": "Theo dõi các mẫu hình của bạn theo thời gian.",
     "cognitiveLoad": "Tải trọng nhận thức",
-    "decisions": "Quyết định đã đưa ra"
+    "decisions": "Quyết định đã đưa ra",
+    "toastSaveFailedTitle": "Không thể lưu bản kiểm tra của bạn"
   },
   "behavioralActivation": {
     "title": "Nhật ký kích hoạt hành vi",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Đánh giá: {{activity}}",
     "howDidItGo": "Nó diễn ra thế nào?",
     "pleasureHint": "Bạn thấy nó thú vị đến mức nào?",
-    "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?"
+    "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?",
+    "toastSaveFailedTitle": "Không thể lưu điều đó"
   },
   "focusBlock": {
     "title": "Lên lịch khối tập trung",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Chưa có gì được lưu.",
     "fillInPrompt": "Điền vào những gì đang trong tâm trí bạn trước phiên tiếp theo.",
     "toastSavedTitle": "Đã lưu chuẩn bị phiên",
-    "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo."
+    "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo.",
+    "toastSaveFailedTitle": "Không thể lưu ghi chú của bạn"
   },
   "triggerTracker": {
     "title": "Theo dõi yếu tố kích hoạt",

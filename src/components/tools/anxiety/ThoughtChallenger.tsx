@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface ThoughtChallenge {
   id: string;
@@ -46,7 +47,8 @@ export function ThoughtChallenger() {
   const [isActive, setIsActive] = useState(false);
   const [history, setHistory] = useState<ThoughtChallenge[]>([]);
   const [showHistory, setShowHistory] = useState(false);
-  
+  const { entryId, register, tryHighlight } = useEntryIdHighlight();
+
   // Form state
   const [situation, setSituation] = useState('');
   const [automaticThought, setAutomaticThought] = useState('');
@@ -62,6 +64,17 @@ export function ThoughtChallenger() {
       fetchHistory();
     }
   }, [user]);
+
+  useEffect(() => {
+    if (entryId && history.some((h) => h.id === entryId)) {
+      setShowHistory(true);
+    }
+  }, [entryId, history]);
+
+  useEffect(() => {
+    if (showHistory) tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHistory, history]);
 
   const fetchHistory = async () => {
     if (!user) return;
@@ -277,7 +290,7 @@ export function ThoughtChallenger() {
           ) : (
             <div className="space-y-4">
               {history.map((challenge) => (
-                <div key={challenge.id} className="p-4 rounded-lg border bg-card space-y-2">
+                <div key={challenge.id} ref={register(challenge.id)} className="p-4 rounded-lg border bg-card space-y-2">
                   <p className="text-sm text-muted-foreground">
                     {new Date(challenge.created_at).toLocaleDateString()}
                   </p>

@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Ansioso in questo momento",
+        "subtitle": "Calma il corpo e la mente",
+        "info": "Strumenti di respirazione, grounding e regolazione per quando arrivano ansia o panico."
+      },
+      "thought-loop": {
+        "label": "Bloccato in un pensiero",
+        "subtitle": "Esaminalo e riformulalo",
+        "info": "Strumenti basati sulla CBT per individuare, metter in discussione e lavorare su pensieri inutili o ripetitivi."
+      },
+      "running-empty": {
+        "label": "Energie a terra",
+        "subtitle": "Nota e ricostruisci la tua energia",
+        "info": "Strumenti per riconoscere il burnout, monitorare cosa ti prosciuga e cosa ti ricarica, e proteggere il tempo di concentrazione."
+      },
+      "new-habit": {
+        "label": "Costruire una nuova abitudine",
+        "subtitle": "Piccoli cambiamenti costanti",
+        "info": "Monitora abitudini e obiettivi, e verifica quanto ti senti pronto per un cambiamento su cui stai lavorando."
+      },
+      "relationships": {
+        "label": "Relazioni e farsi sentire",
+        "subtitle": "Confini e comunicazione",
+        "info": "Strumenti per stabilire confini, prepararsi a conversazioni difficili e costruire fiducia sociale."
+      },
+      "therapy-prep": {
+        "label": "Prepararsi alla terapia",
+        "subtitle": "Consapevolezza tra le sedute",
+        "info": "Preparati per le sedute, rifletti sulla tua settimana e monitora trigger e preoccupazioni tra una visita e l'altra."
+      },
+      "safety-planning": {
+        "label": "Pianificazione della sicurezza",
+        "subtitle": "Per i momenti più difficili",
+        "info": "Un piano di coping e un piano di prevenzione delle ricadute, pronti prima che le cose si complichino."
+      },
+      "check-in-self": {
+        "label": "Fare il punto su di te",
+        "subtitle": "Valutazioni brevi e validate",
+        "info": "Valutazioni cliniche rapide come PHQ-9 e GAD-7 per monitorare il tuo andamento nel tempo."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Aggiungi la tua prima abitudine qui sopra per iniziare a monitorarla",
     "habitColumn": "Abitudine",
     "habitAdded": "Abitudine aggiunta",
-    "habitRemoved": "Abitudine rimossa"
+    "habitRemoved": "Abitudine rimossa",
+    "toastSaveFailedTitle": "Impossibile salvare quella modifica"
   },
   "microTaskGoals": {
     "title": "Obiettivi a micro-passi",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Metti da Parte la Preoccupazione",
     "pendingCount": "In sospeso ({{count}})",
     "addedOn": "Aggiunta il {{date}}",
-    "processedCount": "Elaborate ({{count}})"
+    "processedCount": "Elaborate ({{count}})",
+    "revisitLabel": "Quando vuoi tornare su questo?",
+    "revisitOption": {
+      "in1Hour": "In 1 ora",
+      "in2Hours": "In 2 ore",
+      "thisEvening": "Stasera",
+      "tomorrowMorning": "Domani mattina"
+    },
+    "revisitAt": "Rivedi {{date}}",
+    "notUntil": "Non prima di {{date}} — puoi comunque gestirlo prima se ne hai bisogno.",
+    "toastSaveFailedTitle": "Impossibile salvare questo"
   },
   "energyAudit": {
     "title": "Bilancio energetico",
@@ -363,7 +416,8 @@
     "saved": "Bilancio energetico salvato!",
     "savedDesc": "Controlla i tuoi schemi nel tempo.",
     "cognitiveLoad": "Carico cognitivo",
-    "decisions": "Decisioni prese"
+    "decisions": "Decisioni prese",
+    "toastSaveFailedTitle": "Impossibile salvare il tuo bilancio"
   },
   "behavioralActivation": {
     "title": "Diario di attivazione comportamentale",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Valuta: {{activity}}",
     "howDidItGo": "Com'è andata?",
     "pleasureHint": "Quanto è stato piacevole?",
-    "masteryHint": "Quanto ti senti realizzato/a?"
+    "masteryHint": "Quanto ti senti realizzato/a?",
+    "toastSaveFailedTitle": "Impossibile salvare questo"
   },
   "focusBlock": {
     "title": "Pianificatore di blocchi di concentrazione",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Ancora nulla salvato.",
     "fillInPrompt": "Scrivi cosa hai in mente prima della tua prossima sessione.",
     "toastSavedTitle": "Preparazione sessione salvata",
-    "toastSavedDescription": "Le tue note sono pronte per la tua prossima sessione."
+    "toastSavedDescription": "Le tue note sono pronte per la tua prossima sessione.",
+    "toastSaveFailedTitle": "Impossibile salvare le tue note"
   },
   "triggerTracker": {
     "title": "Tracciamento dei trigger",

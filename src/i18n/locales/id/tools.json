@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Cemas sekarang",
+        "subtitle": "Tenangkan tubuh dan pikiran Anda",
+        "info": "Alat pernapasan, grounding, dan regulasi untuk saat kecemasan atau panik muncul."
+      },
+      "thought-loop": {
+        "label": "Terjebak dalam satu pikiran",
+        "subtitle": "Periksa dan bentuk ulang",
+        "info": "Alat berbasis CBT untuk menangkap, menantang, dan mengatasi pikiran yang tidak membantu atau berulang."
+      },
+      "running-empty": {
+        "label": "Energi hampir habis",
+        "subtitle": "Sadari dan bangun kembali energi Anda",
+        "info": "Alat untuk mengenali kelelahan, melacak apa yang menguras dan memulihkan energi Anda, serta melindungi waktu fokus."
+      },
+      "new-habit": {
+        "label": "Membangun kebiasaan baru",
+        "subtitle": "Perubahan kecil dan stabil",
+        "info": "Lacak kebiasaan dan tujuan, serta periksa seberapa siap Anda untuk perubahan yang sedang Anda kerjakan."
+      },
+      "relationships": {
+        "label": "Hubungan & menyuarakan diri",
+        "subtitle": "Batasan dan komunikasi",
+        "info": "Alat untuk menetapkan batasan, mempersiapkan percakapan sulit, dan membangun kepercayaan sosial."
+      },
+      "therapy-prep": {
+        "label": "Bersiap untuk terapi",
+        "subtitle": "Kesadaran antar sesi",
+        "info": "Siapkan sesi Anda, renungkan minggu Anda, dan lacak pemicu serta kekhawatiran di antara pertemuan."
+      },
+      "safety-planning": {
+        "label": "Perencanaan keselamatan",
+        "subtitle": "Untuk momen yang lebih berat",
+        "info": "Rencana mengatasi masalah dan rencana pencegahan kekambuhan yang siap sebelum keadaan menjadi sulit."
+      },
+      "check-in-self": {
+        "label": "Memeriksa diri sendiri",
+        "subtitle": "Penilaian singkat dan tervalidasi",
+        "info": "Penilaian klinis cepat seperti PHQ-9 dan GAD-7 untuk melacak kondisi Anda dari waktu ke waktu."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Tambahkan kebiasaan pertama Anda di atas untuk mulai melacak",
     "habitColumn": "Habit",
     "habitAdded": "Kebiasaan ditambahkan",
-    "habitRemoved": "Kebiasaan dihapus"
+    "habitRemoved": "Kebiasaan dihapus",
+    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan"
   },
   "microTaskGoals": {
     "title": "Tujuan Tugas Kecil",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Simpan Kekhawatiran",
     "pendingCount": "Tertunda ({{count}})",
     "addedOn": "Ditambahkan {{date}}",
-    "processedCount": "Diproses ({{count}})"
+    "processedCount": "Diproses ({{count}})",
+    "revisitLabel": "Kapan Anda ingin kembali ke ini?",
+    "revisitOption": {
+      "in1Hour": "Dalam 1 jam",
+      "in2Hours": "Dalam 2 jam",
+      "thisEvening": "Nanti malam",
+      "tomorrowMorning": "Besok pagi"
+    },
+    "revisitAt": "Tinjau kembali {{date}}",
+    "notUntil": "Belum sampai {{date}} — Anda tetap bisa memprosesnya lebih awal jika perlu.",
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
   },
   "energyAudit": {
     "title": "Audit Energi",
@@ -363,7 +416,8 @@
     "saved": "Audit energi disimpan!",
     "savedDesc": "Periksa pola Anda dari waktu ke waktu.",
     "cognitiveLoad": "Beban Kognitif",
-    "decisions": "Keputusan yang Dibuat"
+    "decisions": "Keputusan yang Dibuat",
+    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan"
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Nilai: {{activity}}",
     "howDidItGo": "Bagaimana hasilnya?",
     "pleasureHint": "Seberapa menyenangkan itu?",
-    "masteryHint": "Seberapa berhasil Anda merasakannya?"
+    "masteryHint": "Seberapa berhasil Anda merasakannya?",
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
   },
   "focusBlock": {
     "title": "Penjadwal Blok Fokus",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Belum ada yang disimpan.",
     "fillInPrompt": "Isi apa yang ada di pikiran Anda sebelum sesi berikutnya.",
     "toastSavedTitle": "Persiapan sesi disimpan",
-    "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya."
+    "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya.",
+    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan"
   },
   "triggerTracker": {
     "title": "Pelacak Pemicu",

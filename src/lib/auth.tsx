@@ -40,6 +40,12 @@ export const MFA_PENDING_KEY = 'theralink:mfa-pending';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/** Races a promise against a timeout, resolving to `null` if the timeout
+ * wins — a stalled (not just failed) network request must never hang a
+ * caller that's awaiting it forever. */
+const withTimeout = <T,>(p: PromiseLike<T>, ms: number) =>
+  Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))]);
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -55,11 +61,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchProfile = async (userId: string) => {
     try {
-      const { data: profileData } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
+      const profileRes = await withTimeout(
+        supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
+        5000,
+      );
+      const profileData = profileRes?.data ?? null;
 
       if (currentUserIdRef.current !== userId) return;
       if (profileData) setProfile(profileData as Profile);
@@ -71,10 +77,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // single-row query error and silently fall back to the 'client'
       // default. Pick by priority instead so the highest-privilege role
       // always wins regardless of how many rows exist.
-      const { data: roleRows } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', userId);
+      const roleRes = await withTimeout(
+        supabase.from('user_roles').select('role').eq('user_id', userId),
+        5000,
+      );
+      const roleRows = roleRes?.data ?? null;
 
       if (currentUserIdRef.current !== userId) return;
       const roles = (roleRows ?? []).map((r) => r.role);
@@ -87,11 +94,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // saved account value and gets persisted back, instead of being
       // silently overwritten by a stale/default DB value — mirrors the same
       // local-wins logic in useLanguageSync.ts.
-      const { data: prefsData } = await supabase
-        .from('user_preferences')
-        .select('language')
-        .eq('user_id', userId)
-        .maybeSingle();
+      const prefsRes = await withTimeout(
+        supabase.from('user_preferences').select('language').eq('user_id', userId).maybeSingle(),
+        5000,
+      );
+      const prefsData = prefsRes?.data ?? null;
 
       if (currentUserIdRef.current !== userId) return;
       const localLanguage = localStorage.getItem('theralink_language');
@@ -185,9 +192,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // can never leave the branded loader on screen indefinitely.
     const settle = () => { if (isMounted) setLoading(false); };
     const startupTimeout = setTimeout(settle, 8000);
-
-    const withTimeout = <T,>(p: Promise<T>, ms: number) =>
-      Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
 
     (async () => {
       try {

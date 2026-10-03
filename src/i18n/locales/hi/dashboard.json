@@ -454,6 +454,9 @@
       "progressLabel": "प्रगति",
       "actionsLabel": "कार्य",
       "completedCopy": "आपने आज की योजना पूरी कर ली है। कल मिलते हैं।",
+      "completedCopyWithConcerns": "आज आपने {{concerns}} पर काम किया। कल फिर मिलते हैं।",
+      "completedConcernsTwo": "{{first}} और {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} और {{count}} अन्य चीज़ें",
       "done": "पूर्ण",
       "open": "खोलें",
       "completed": "पूर्ण हुआ",
@@ -2378,7 +2381,8 @@
       "noGoalsYet": "अभी तक कोई लक्ष्य नहीं",
       "goalCountOne": "{{count}} लक्ष्य",
       "goalCountOther": "{{count}} लक्ष्य",
-      "savedEntry": "सहेजी गई एंट्री"
+      "savedEntry": "सहेजी गई एंट्री",
+      "burnoutType": "बर्नआउट प्रकार: {{type}}"
     },
     "continueModule": "जारी रखें: {{module}}",
     "continueWhereLeftOff": "जहां छोड़ा था वहां से जारी रखें",

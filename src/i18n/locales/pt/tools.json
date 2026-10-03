@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Ansioso agora",
+        "subtitle": "Calme seu corpo e mente",
+        "info": "Ferramentas de respiração, ancoragem e regulação para quando a ansiedade ou o pânico surgem."
+      },
+      "thought-loop": {
+        "label": "Preso em um pensamento",
+        "subtitle": "Examine e reformule",
+        "info": "Ferramentas baseadas em TCC para identificar, questionar e trabalhar pensamentos inúteis ou repetitivos."
+      },
+      "running-empty": {
+        "label": "Sem energia",
+        "subtitle": "Note e reconstrua sua energia",
+        "info": "Ferramentas para identificar o esgotamento, rastrear o que drena e restaura sua energia, e proteger o tempo de foco."
+      },
+      "new-habit": {
+        "label": "Construindo um novo hábito",
+        "subtitle": "Mudanças pequenas e constantes",
+        "info": "Acompanhe hábitos e metas, e veja o quanto você está pronto para uma mudança em que está trabalhando."
+      },
+      "relationships": {
+        "label": "Relacionamentos e se expressar",
+        "subtitle": "Limites e comunicação",
+        "info": "Ferramentas para estabelecer limites, se preparar para conversas difíceis e construir confiança social."
+      },
+      "therapy-prep": {
+        "label": "Se preparando para a terapia",
+        "subtitle": "Consciência entre sessões",
+        "info": "Prepare-se para suas sessões, reflita sobre sua semana e acompanhe gatilhos e preocupações entre as visitas."
+      },
+      "safety-planning": {
+        "label": "Planejamento de segurança",
+        "subtitle": "Para momentos mais difíceis",
+        "info": "Um plano de enfrentamento e um plano de prevenção de recaída, prontos antes que as coisas fiquem difíceis."
+      },
+      "check-in-self": {
+        "label": "Verificando como você está",
+        "subtitle": "Avaliações curtas e validadas",
+        "info": "Avaliações clínicas rápidas como PHQ-9 e GAD-7 para acompanhar sua evolução ao longo do tempo."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Adicione seu primeiro hábito acima para começar a rastrear",
     "habitColumn": "Habit",
     "habitAdded": "Hábito adicionado",
-    "habitRemoved": "Hábito removido"
+    "habitRemoved": "Hábito removido",
+    "toastSaveFailedTitle": "Não foi possível salvar essa alteração"
   },
   "microTaskGoals": {
     "title": "Metas de Microtarefas",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Guardar Preocupação",
     "pendingCount": "Pendentes ({{count}})",
     "addedOn": "Adicionado em {{date}}",
-    "processedCount": "Processadas ({{count}})"
+    "processedCount": "Processadas ({{count}})",
+    "revisitLabel": "Quando você quer voltar a isso?",
+    "revisitOption": {
+      "in1Hour": "Em 1 hora",
+      "in2Hours": "Em 2 horas",
+      "thisEvening": "Hoje à noite",
+      "tomorrowMorning": "Amanhã de manhã"
+    },
+    "revisitAt": "Revisitar {{date}}",
+    "notUntil": "Não antes de {{date}} — você ainda pode processá-lo antes, se precisar.",
+    "toastSaveFailedTitle": "Não foi possível salvar isso"
   },
   "energyAudit": {
     "title": "Auditoria de Energia",
@@ -363,7 +416,8 @@
     "saved": "Auditoria de energia salva!",
     "savedDesc": "Observe seus padrões ao longo do tempo.",
     "cognitiveLoad": "Carga Cognitiva",
-    "decisions": "Decisões Tomadas"
+    "decisions": "Decisões Tomadas",
+    "toastSaveFailedTitle": "Não foi possível salvar sua auditoria"
   },
   "behavioralActivation": {
     "title": "Registro de Ativação Comportamental",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Avalie: {{activity}}",
     "howDidItGo": "Como foi?",
     "pleasureHint": "O quanto foi agradável?",
-    "masteryHint": "O quanto você se sente realizado?"
+    "masteryHint": "O quanto você se sente realizado?",
+    "toastSaveFailedTitle": "Não foi possível salvar isso"
   },
   "focusBlock": {
     "title": "Planejador de Blocos de Foco",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Nada salvo ainda.",
     "fillInPrompt": "Anote o que está em sua mente antes da próxima sessão.",
     "toastSavedTitle": "Preparação de sessão salva",
-    "toastSavedDescription": "Suas notas estão prontas para sua próxima sessão."
+    "toastSavedDescription": "Suas notas estão prontas para sua próxima sessão.",
+    "toastSaveFailedTitle": "Não foi possível salvar suas notas"
   },
   "triggerTracker": {
     "title": "Rastreador de Gatilhos",

@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface LadderItem {
   id: string;
@@ -30,12 +31,18 @@ export function ExposureLadder() {
   const [newFear, setNewFear] = useState('');
   const [newIntensity, setNewIntensity] = useState([5]);
   const [isAdding, setIsAdding] = useState(false);
+  const { register, tryHighlight } = useEntryIdHighlight();
 
   useEffect(() => {
     if (user) {
       fetchItems();
     }
   }, [user]);
+
+  useEffect(() => {
+    tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items]);
 
   const fetchItems = async () => {
     if (!user) return;
@@ -175,6 +182,7 @@ export function ExposureLadder() {
           {items.map((item, index) => (
             <div
               key={item.id}
+              ref={register(item.id)}
               className="p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
             >
               <div className="flex items-start justify-between gap-3">

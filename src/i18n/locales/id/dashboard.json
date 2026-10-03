@@ -701,6 +701,9 @@
       "progressLabel": "Kemajuan",
       "actionsLabel": "tindakan",
       "completedCopy": "Kamu telah menyelesaikan rencana hari ini. Sampai jumpa besok.",
+      "completedCopyWithConcerns": "Hari ini Anda menangani {{concerns}}. Sampai besok.",
+      "completedConcernsTwo": "{{first}} dan {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}}, dan {{count}} hal lainnya",
       "done": "Selesai",
       "open": "Buka",
       "completed": "Selesai",
@@ -2570,7 +2573,8 @@
       "noGoalsYet": "Belum ada tujuan",
       "goalCountOne": "{{count}} tujuan",
       "goalCountOther": "{{count}} tujuan",
-      "savedEntry": "Catatan tersimpan"
+      "savedEntry": "Catatan tersimpan",
+      "burnoutType": "Jenis burnout: {{type}}"
     },
     "continueModule": "Lanjutkan: {{module}}",
     "continueWhereLeftOff": "Lanjutkan dari terakhir kali berhenti",

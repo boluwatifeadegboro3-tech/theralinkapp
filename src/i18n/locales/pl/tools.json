@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Niepokój teraz",
+        "subtitle": "Uspokój ciało i umysł",
+        "info": "Narzędzia oddechowe, uziemiające i regulujące na chwile niepokoju lub paniki."
+      },
+      "thought-loop": {
+        "label": "Utknięcie w myśli",
+        "subtitle": "Przyjrzyj się jej i przeformułuj",
+        "info": "Narzędzia oparte na CBT do wychwytywania i podważania nieprzydatnych lub powtarzających się myśli."
+      },
+      "running-empty": {
+        "label": "Energia na wyczerpaniu",
+        "subtitle": "Zauważ i odbuduj swoją energię",
+        "info": "Narzędzia do rozpoznawania wypalenia, śledzenia co wyczerpuje a co odbudowuje energię, i ochrony czasu skupienia."
+      },
+      "new-habit": {
+        "label": "Budowanie nowego nawyku",
+        "subtitle": "Małe, stałe zmiany",
+        "info": "Śledź nawyki i cele oraz sprawdź, jak gotowy jesteś na zmianę, nad którą pracujesz."
+      },
+      "relationships": {
+        "label": "Relacje i wyrażanie siebie",
+        "subtitle": "Granice i komunikacja",
+        "info": "Narzędzia do wyznaczania granic, przygotowania do trudnych rozmów i budowania pewności społecznej."
+      },
+      "therapy-prep": {
+        "label": "Przygotowanie do terapii",
+        "subtitle": "Świadomość między sesjami",
+        "info": "Przygotuj się do sesji, podsumuj tydzień i śledź wyzwalacze i zmartwienia między wizytami."
+      },
+      "safety-planning": {
+        "label": "Planowanie bezpieczeństwa",
+        "subtitle": "Na trudniejsze chwile",
+        "info": "Plan radzenia sobie i plan zapobiegania nawrotom, gotowe zanim sytuacja się skomplikuje."
+      },
+      "check-in-self": {
+        "label": "Sprawdzenie siebie",
+        "subtitle": "Krótkie, zwalidowane oceny",
+        "info": "Szybkie oceny kliniczne, takie jak PHQ-9 i GAD-7, do śledzenia swojego stanu w czasie."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Dodaj swój pierwszy nawyk powyżej, by zacząć śledzenie",
     "habitColumn": "Nawyk",
     "habitAdded": "Nawyk dodany",
-    "habitRemoved": "Nawyk usunięty"
+    "habitRemoved": "Nawyk usunięty",
+    "toastSaveFailedTitle": "Nie udało się zapisać tej zmiany"
   },
   "microTaskGoals": {
     "title": "Cele w mikro-zadaniach",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Odłóż zmartwienie",
     "pendingCount": "Oczekujące ({{count}})",
     "addedOn": "Dodano {{date}}",
-    "processedCount": "Przetworzone ({{count}})"
+    "processedCount": "Przetworzone ({{count}})",
+    "revisitLabel": "Kiedy chcesz do tego wrócić?",
+    "revisitOption": {
+      "in1Hour": "Za 1 godzinę",
+      "in2Hours": "Za 2 godziny",
+      "thisEvening": "Dziś wieczorem",
+      "tomorrowMorning": "Jutro rano"
+    },
+    "revisitAt": "Wróć do tego {{date}}",
+    "notUntil": "Nie wcześniej niż {{date}} — możesz to przetworzyć wcześniej, jeśli potrzebujesz.",
+    "toastSaveFailedTitle": "Nie udało się tego zapisać"
   },
   "energyAudit": {
     "title": "Audyt energii",
@@ -363,7 +416,8 @@
     "saved": "Audyt energii zapisany!",
     "savedDesc": "Sprawdzaj swoje wzorce w czasie.",
     "cognitiveLoad": "Obciążenie poznawcze",
-    "decisions": "Podjęte decyzje"
+    "decisions": "Podjęte decyzje",
+    "toastSaveFailedTitle": "Nie udało się zapisać Twojego audytu"
   },
   "behavioralActivation": {
     "title": "Dziennik aktywacji behawioralnej",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Oceń: {{activity}}",
     "howDidItGo": "Jak poszło?",
     "pleasureHint": "Jak bardzo było to przyjemne?",
-    "masteryHint": "Jak bardzo czujesz się spełniony/a?"
+    "masteryHint": "Jak bardzo czujesz się spełniony/a?",
+    "toastSaveFailedTitle": "Nie udało się tego zapisać"
   },
   "focusBlock": {
     "title": "Planer bloków skupienia",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Nic jeszcze nie zapisano.",
     "fillInPrompt": "Zapisz, co masz na myśli przed następną sesją.",
     "toastSavedTitle": "Zapisano przygotowanie do sesji",
-    "toastSavedDescription": "Twoje notatki są gotowe na następną sesję."
+    "toastSavedDescription": "Twoje notatki są gotowe na następną sesję.",
+    "toastSaveFailedTitle": "Nie udało się zapisać Twoich notatek"
   },
   "triggerTracker": {
     "title": "Śledzenie wyzwalaczy",

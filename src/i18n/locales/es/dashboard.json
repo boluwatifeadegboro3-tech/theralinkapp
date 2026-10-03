@@ -453,6 +453,9 @@
       "progressLabel": "Progreso",
       "actionsLabel": "acciones",
       "completedCopy": "Has terminado el plan de hoy. Nos vemos mañana.",
+      "completedCopyWithConcerns": "Hoy abordaste {{concerns}}. Nos vemos mañana.",
+      "completedConcernsTwo": "{{first}} y {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} y {{count}} cosas más",
       "done": "Hecho",
       "open": "Abrir",
       "completed": "Completado",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "Aún no hay metas",
       "goalCountOne": "{{count}} meta",
       "goalCountOther": "{{count}} metas",
-      "savedEntry": "Entrada guardada"
+      "savedEntry": "Entrada guardada",
+      "burnoutType": "Tipo de agotamiento: {{type}}"
     },
     "continueModule": "Continuar: {{module}}",
     "continueWhereLeftOff": "Continuar donde lo dejaste",

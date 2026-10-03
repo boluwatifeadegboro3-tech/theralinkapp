@@ -453,6 +453,9 @@
       "progressLabel": "Tiến trình",
       "actionsLabel": "hành động",
       "completedCopy": "Bạn đã hoàn thành kế hoạch hôm nay. Hẹn gặp lại vào ngày mai.",
+      "completedCopyWithConcerns": "Hôm nay bạn đã giải quyết {{concerns}}. Hẹn gặp lại vào ngày mai.",
+      "completedConcernsTwo": "{{first}} và {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} và {{count}} điều khác",
       "done": "Xong",
       "open": "Mở",
       "completed": "Đã hoàn thành",
@@ -2570,7 +2573,8 @@
       "noGoalsYet": "Chưa có mục tiêu nào",
       "goalCountOne": "{{count}} mục tiêu",
       "goalCountOther": "{{count}} mục tiêu",
-      "savedEntry": "Mục đã lưu"
+      "savedEntry": "Mục đã lưu",
+      "burnoutType": "Loại kiệt sức: {{type}}"
     },
     "continueModule": "Tiếp tục: {{module}}",
     "continueWhereLeftOff": "Tiếp tục từ nơi bạn đã dừng lại",

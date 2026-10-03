@@ -453,6 +453,9 @@
       "progressLabel": "İlerleme",
       "actionsLabel": "eylem",
       "completedCopy": "Bugünkü planı tamamladın. Yarın görüşürüz.",
+      "completedCopyWithConcerns": "Bugün {{concerns}} ile ilgilendin. Yarın görüşürüz.",
+      "completedConcernsTwo": "{{first}} ve {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} ve {{count}} şey daha",
       "done": "Tamamlandı",
       "open": "Aç",
       "completed": "Tamamlandı",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "Henüz hedef yok",
       "goalCountOne": "{{count}} hedef",
       "goalCountOther": "{{count}} hedef",
-      "savedEntry": "Kaydedilmiş giriş"
+      "savedEntry": "Kaydedilmiş giriş",
+      "burnoutType": "Tükenmişlik türü: {{type}}"
     },
     "continueModule": "Devam et: {{module}}",
     "continueWhereLeftOff": "Kaldığın yerden devam et",

@@ -453,6 +453,9 @@
       "progressLabel": "Прогрес",
       "actionsLabel": "дій",
       "completedCopy": "Ти виконав(-ла) сьогоднішній план. До завтра.",
+      "completedCopyWithConcerns": "Сьогодні ви попрацювали над: {{concerns}}. До завтра.",
+      "completedConcernsTwo": "{{first}} і {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} і ще {{count}}",
       "done": "Виконано",
       "open": "Відкрити",
       "completed": "Завершено",
@@ -2582,7 +2585,8 @@
       "noGoalsYet": "Поки що немає цілей",
       "goalCountOne": "{{count}} ціль",
       "goalCountOther": "{{count}} цілей",
-      "savedEntry": "Збережений запис"
+      "savedEntry": "Збережений запис",
+      "burnoutType": "Тип вигорання: {{type}}"
     },
     "continueModule": "Продовжити: {{module}}",
     "continueWhereLeftOff": "Продовжити з того місця, де зупинилися",

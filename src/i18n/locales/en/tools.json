@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Anxious right now",
+        "subtitle": "Calm your body and mind",
+        "info": "Breathing, grounding, and regulation tools for when anxiety or panic hits in the moment."
+      },
+      "thought-loop": {
+        "label": "Stuck in a thought",
+        "subtitle": "Examine and reframe it",
+        "info": "CBT-based tools to catch, challenge, and work through unhelpful or repetitive thoughts."
+      },
+      "running-empty": {
+        "label": "Running on empty",
+        "subtitle": "Notice and rebuild your energy",
+        "info": "Tools to spot burnout, track what drains and restores you, and protect focused time."
+      },
+      "new-habit": {
+        "label": "Building a new habit",
+        "subtitle": "Small, steady changes",
+        "info": "Track habits and goals, and check how ready you feel for a change you're working on."
+      },
+      "relationships": {
+        "label": "Relationships & speaking up",
+        "subtitle": "Boundaries and communication",
+        "info": "Tools to set boundaries, prepare for hard conversations, and build social confidence."
+      },
+      "therapy-prep": {
+        "label": "Getting ready for therapy",
+        "subtitle": "Between-session awareness",
+        "info": "Prepare for sessions, reflect on your week, and track triggers and worries between visits."
+      },
+      "safety-planning": {
+        "label": "Safety planning",
+        "subtitle": "For harder moments",
+        "info": "A coping plan and relapse-prevention plan to have ready before things get hard."
+      },
+      "check-in-self": {
+        "label": "Checking in with yourself",
+        "subtitle": "Short, validated assessments",
+        "info": "Quick clinical assessments like PHQ-9 and GAD-7 to track how you're doing over time."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "Add your first habit above to start tracking",
     "habitColumn": "Habit",
     "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitRemoved": "Habit removed",
+    "toastSaveFailedTitle": "Could not save that change"
   },
   "microTaskGoals": {
     "title": "Micro-Task Goals",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "Park Worry",
     "pendingCount": "Pending ({{count}})",
     "addedOn": "Added {{date}}",
-    "processedCount": "Processed ({{count}})"
+    "processedCount": "Processed ({{count}})",
+    "revisitLabel": "When do you want to come back to this?",
+    "revisitOption": {
+      "in1Hour": "In 1 hour",
+      "in2Hours": "In 2 hours",
+      "thisEvening": "This evening",
+      "tomorrowMorning": "Tomorrow morning"
+    },
+    "revisitAt": "Revisit {{date}}",
+    "notUntil": "Not until {{date}} — you can still process it early if you need to.",
+    "toastSaveFailedTitle": "Could not save that"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -363,7 +416,8 @@
     "saved": "Energy audit saved!",
     "savedDesc": "Check your patterns over time.",
     "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "decisions": "Decisions Made",
+    "toastSaveFailedTitle": "Could not save your audit"
   },
   "behavioralActivation": {
     "title": "Behavioral Activation Log",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "Rate: {{activity}}",
     "howDidItGo": "How did it go?",
     "pleasureHint": "How enjoyable was it?",
-    "masteryHint": "How accomplished do you feel?"
+    "masteryHint": "How accomplished do you feel?",
+    "toastSaveFailedTitle": "Could not save that"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "Nothing saved yet.",
     "fillInPrompt": "Fill in what's on your mind before your next session.",
     "toastSavedTitle": "Session prep saved",
-    "toastSavedDescription": "Your notes are ready for your next session."
+    "toastSavedDescription": "Your notes are ready for your next session.",
+    "toastSaveFailedTitle": "Could not save your notes"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",

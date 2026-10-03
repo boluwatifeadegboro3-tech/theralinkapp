@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "现在很焦虑",
+        "subtitle": "让身心平静下来",
+        "info": "在焦虑或恐慌来袭时使用的呼吸、着地和调节工具。"
+      },
+      "thought-loop": {
+        "label": "陷入某个想法",
+        "subtitle": "审视并重新看待它",
+        "info": "基于CBT的工具，用于发现并挑战无益或反复出现的想法。"
+      },
+      "running-empty": {
+        "label": "精力耗尽",
+        "subtitle": "察觉并重建你的精力",
+        "info": "用于识别倦怠、追踪消耗与恢复精力的因素，并保护专注时间的工具。"
+      },
+      "new-habit": {
+        "label": "养成新习惯",
+        "subtitle": "小而稳定的改变",
+        "info": "追踪习惯和目标，并查看你为正在进行的改变做好了多少准备。"
+      },
+      "relationships": {
+        "label": "人际关系与表达自己",
+        "subtitle": "界限与沟通",
+        "info": "用于设立界限、为困难对话做准备、建立社交自信的工具。"
+      },
+      "therapy-prep": {
+        "label": "为治疗做准备",
+        "subtitle": "疗程之间的觉察",
+        "info": "为疗程做准备，回顾这一周，并在两次就诊之间追踪诱因和担忧。"
+      },
+      "safety-planning": {
+        "label": "安全计划",
+        "subtitle": "应对更艰难的时刻",
+        "info": "在情况变得困难之前准备好的应对计划和预防复发计划。"
+      },
+      "check-in-self": {
+        "label": "检查自己的状态",
+        "subtitle": "简短且经过验证的评估",
+        "info": "PHQ-9和GAD-7等快速临床评估，用于随时间追踪你的状态。"
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "在上方添加你的第一个习惯，开始追踪",
     "habitColumn": "Habit",
     "habitAdded": "已添加习惯",
-    "habitRemoved": "已移除习惯"
+    "habitRemoved": "已移除习惯",
+    "toastSaveFailedTitle": "无法保存该更改"
   },
   "microTaskGoals": {
     "title": "微任务目标",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "先搁置",
     "pendingCount": "待处理（{{count}}）",
     "addedOn": "添加于 {{date}}",
-    "processedCount": "已处理（{{count}}）"
+    "processedCount": "已处理（{{count}}）",
+    "revisitLabel": "您想什么时候回来处理这个?",
+    "revisitOption": {
+      "in1Hour": "1小时后",
+      "in2Hours": "2小时后",
+      "thisEvening": "今晚",
+      "tomorrowMorning": "明天早上"
+    },
+    "revisitAt": "于{{date}}重新查看",
+    "notUntil": "要到{{date}}才到时间——如果需要，您仍可以提前处理。",
+    "toastSaveFailedTitle": "无法保存"
   },
   "energyAudit": {
     "title": "精力审查",
@@ -363,7 +416,8 @@
     "saved": "精力审查已保存！",
     "savedDesc": "随时间关注你的模式变化。",
     "cognitiveLoad": "认知负荷",
-    "decisions": "做出的决定数"
+    "decisions": "做出的决定数",
+    "toastSaveFailedTitle": "无法保存您的能量审计"
   },
   "behavioralActivation": {
     "title": "行为激活记录",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "评价：{{activity}}",
     "howDidItGo": "感觉怎么样？",
     "pleasureHint": "这件事有多让你感到愉悦？",
-    "masteryHint": "你觉得自己有多大的成就感？"
+    "masteryHint": "你觉得自己有多大的成就感？",
+    "toastSaveFailedTitle": "无法保存"
   },
   "focusBlock": {
     "title": "专注时段规划器",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "尚未保存任何内容。",
     "fillInPrompt": "在下次会话前，写下你心中所想。",
     "toastSavedTitle": "会前准备已保存",
-    "toastSavedDescription": "你的笔记已为下次会话做好准备。"
+    "toastSavedDescription": "你的笔记已为下次会话做好准备。",
+    "toastSaveFailedTitle": "无法保存您的笔记"
   },
   "triggerTracker": {
     "title": "触发因素追踪器",

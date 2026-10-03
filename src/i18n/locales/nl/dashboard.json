@@ -453,6 +453,9 @@
       "progressLabel": "Voortgang",
       "actionsLabel": "acties",
       "completedCopy": "Je hebt het plan van vandaag afgerond. Tot morgen.",
+      "completedCopyWithConcerns": "Je hebt vandaag {{concerns}} aangepakt. Tot morgen.",
+      "completedConcernsTwo": "{{first}} en {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} en {{count}} andere dingen",
       "done": "Klaar",
       "open": "Openen",
       "completed": "Voltooid",
@@ -2572,7 +2575,8 @@
       "noGoalsYet": "Nog geen doelen",
       "goalCountOne": "{{count}} doel",
       "goalCountOther": "{{count}} doelen",
-      "savedEntry": "Opgeslagen item"
+      "savedEntry": "Opgeslagen item",
+      "burnoutType": "Burnout-type: {{type}}"
     },
     "continueModule": "Doorgaan: {{module}}",
     "continueWhereLeftOff": "Verdergaan waar je was gebleven",

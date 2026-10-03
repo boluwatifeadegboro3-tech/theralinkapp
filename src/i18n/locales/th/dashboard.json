@@ -701,6 +701,9 @@
       "progressLabel": "ความก้าวหน้า",
       "actionsLabel": "การกระทำ",
       "completedCopy": "คุณทำตามแผนของวันนี้เสร็จแล้ว พบกันใหม่พรุ่งนี้",
+      "completedCopyWithConcerns": "วันนี้คุณจัดการกับ {{concerns}} แล้ว พบกันใหม่พรุ่งนี้",
+      "completedConcernsTwo": "{{first}}และ{{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} และอีก {{count}} อย่าง",
       "done": "เสร็จแล้ว",
       "open": "เปิด",
       "completed": "เสร็จสิ้นแล้ว",
@@ -2570,7 +2573,8 @@
       "noGoalsYet": "ยังไม่มีเป้าหมาย",
       "goalCountOne": "{{count}} เป้าหมาย",
       "goalCountOther": "{{count}} เป้าหมาย",
-      "savedEntry": "รายการที่บันทึกไว้"
+      "savedEntry": "รายการที่บันทึกไว้",
+      "burnoutType": "ประเภทภาวะหมดไฟ: {{type}}"
     },
     "continueModule": "ดำเนินการต่อ: {{module}}",
     "continueWhereLeftOff": "ดำเนินการต่อจากจุดที่ค้างไว้",

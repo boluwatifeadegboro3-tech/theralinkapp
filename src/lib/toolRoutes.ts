@@ -68,6 +68,17 @@ const MAP: Record<string, ToolRouteEntry> = {
   self_soothing: { itemKey: 'selfSoothing', route: '/tools?tool=self-soothing', category: 'emotions', isTool: true },
   tipp: { toolsKey: 'tippSkillTool', route: '/tools?tool=tipp', category: 'emotions', isTool: true },
   boundary_examination: { itemKey: 'beliefExamination', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
+  // The keys below are aliases for tool_type strings that tool components
+  // actually write, which drifted from the keys above (worry_time,
+  // self_soothing, tipp, communication_templates, crisis_plan). Fixing the
+  // lookup side rather than the write side avoids orphaning any rows
+  // already saved under the original tool_type.
+  worry_scheduler: { toolsKey: 'worryTimeScheduler', route: '/tools?tool=worry-time', category: 'thinking', isTool: true },
+  self_soothing_kit: { itemKey: 'selfSoothing', route: '/tools?tool=self-soothing', category: 'emotions', isTool: true },
+  tipp_skill: { toolsKey: 'tippSkillTool', route: '/tools?tool=tipp', category: 'emotions', isTool: true },
+  communication_template_favorite: { toolsKey: 'communicationTemplates', route: '/tools?tool=communication-templates', category: 'relationships', isTool: true },
+  crisis_coping_plan: { toolsKey: 'crisisCopingPlan', route: '/tools?tool=crisis-plan', category: 'safetyPlanning', isTool: true },
+  inner_critic_translator: { toolsKey: 'innerCriticTranslator', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
@@ -126,11 +137,15 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
         ? titles.slice(0, 3).join(', ')
         : t(goals.length === 1 ? 'dashboard:savedWork.preview.goalCountOne' : 'dashboard:savedWork.preview.goalCountOther', { count: goals.length });
     }
+    case 'burnout_check':
+      return typeof d.primary_type === 'string' && d.primary_type.trim()
+        ? t('dashboard:savedWork.preview.burnoutType', { type: d.primary_type.trim() })
+        : t('dashboard:savedWork.preview.savedEntry');
     default:
       break;
   }
 
-  const text = [d.thought, d.situation, d.title, d.note, d.notes, d.reflection, d.answer]
+  const text = [d.thought, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer]
     .find((v) => typeof v === 'string' && v.trim());
   if (text) return String(text).trim();
 

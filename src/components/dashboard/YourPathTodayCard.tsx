@@ -439,7 +439,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     () => Array.from(new Set(recs.map((r) => r.concern).filter(Boolean) as string[])),
     [recs],
   );
-  void concerns;
+  // What today's completion message references: the concerns behind the
+  // actions actually shown and completed today, not every concern the AI
+  // ever generated a step for (some of which may be hidden behind "View
+  // more steps" and never reached allDone in the first place).
+  const completedConcerns = useMemo(
+    () => Array.from(new Set(actions.map((r) => r.concern).filter(Boolean) as string[])),
+    [actions],
+  );
 
   const severity = recs.reduce((max, r) => Math.max(max, r.severity ?? 1), 1);
   const safetyMode = severity >= 4;
@@ -587,7 +594,25 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           >
             <Check className="h-4 w-4 text-primary-foreground" />
           </span>
-          <p className="text-sm leading-snug text-foreground">{t('todaysFocus.path.completedCopy')}</p>
+          <p className="text-sm leading-snug text-foreground">
+            {completedConcerns.length === 0
+              ? t('todaysFocus.path.completedCopy')
+              : t('todaysFocus.path.completedCopyWithConcerns', {
+                  concerns:
+                    completedConcerns.length === 1
+                      ? completedConcerns[0]
+                      : completedConcerns.length === 2
+                        ? t('todaysFocus.path.completedConcernsTwo', {
+                            first: completedConcerns[0],
+                            second: completedConcerns[1],
+                          })
+                        : t('todaysFocus.path.completedConcernsMany', {
+                            first: completedConcerns[0],
+                            second: completedConcerns[1],
+                            count: completedConcerns.length - 2,
+                          }),
+                })}
+          </p>
         </div>
       )}
 

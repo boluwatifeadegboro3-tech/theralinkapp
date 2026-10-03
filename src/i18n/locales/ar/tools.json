@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "قلق الآن",
+        "subtitle": "اهدئ جسدك وعقلك",
+        "info": "أدوات تنفس وتأريض وتنظيم للحظات القلق أو الهلع."
+      },
+      "thought-loop": {
+        "label": "عالق في فكرة",
+        "subtitle": "فحصها وإعادة صياغتها",
+        "info": "أدوات قائمة على العلاج المعرفي السلوكي لرصد الأفكار غير المفيدة أو المتكررة والتعامل معها."
+      },
+      "running-empty": {
+        "label": "طاقتك تنضب",
+        "subtitle": "لاحظ طاقتك وأعد بنائها",
+        "info": "أدوات لرصد الاحتراق، وتتبع ما يستهلك طاقتك وما يعيدها، وحماية وقت التركيز."
+      },
+      "new-habit": {
+        "label": "بناء عادة جديدة",
+        "subtitle": "تغييرات صغيرة وثابتة",
+        "info": "تتبع العادات والأهداف، وتحقق من مدى استعدادك لتغيير تعمل عليه."
+      },
+      "relationships": {
+        "label": "العلاقات والتعبير عن رأيك",
+        "subtitle": "الحدود والتواصل",
+        "info": "أدوات لوضع الحدود، والاستعداد للمحادثات الصعبة، وبناء الثقة الاجتماعية."
+      },
+      "therapy-prep": {
+        "label": "الاستعداد للجلسة العلاجية",
+        "subtitle": "وعي بين الجلسات",
+        "info": "استعد لجلساتك، وتأمل أسبوعك، وتتبع المحفزات والمخاوف بين الزيارات."
+      },
+      "safety-planning": {
+        "label": "التخطيط للأمان",
+        "subtitle": "للحظات الأصعب",
+        "info": "خطة تأقلم وخطة للوقاية من الانتكاس لتكون جاهزة قبل أن تصعب الأمور."
+      },
+      "check-in-self": {
+        "label": "تحقق من حالتك",
+        "subtitle": "تقييمات قصيرة وموثقة",
+        "info": "تقييمات سريرية سريعة مثل PHQ-9 وGAD-7 لتتبع حالتك بمرور الوقت."
+      }
     }
   },
   "habitTracker": {
@@ -282,7 +324,8 @@
     "emptyState": "أضف عادتك الأولى أعلاه لبدء التتبع",
     "habitColumn": "Habit",
     "habitAdded": "تمت إضافة العادة",
-    "habitRemoved": "تمت إزالة العادة"
+    "habitRemoved": "تمت إزالة العادة",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ هذا التغيير"
   },
   "microTaskGoals": {
     "title": "أهداف المهام الصغيرة",
@@ -351,7 +394,17 @@
     "parkWorryBtn": "تأجيل القلق",
     "pendingCount": "قيد الانتظار ({{count}})",
     "addedOn": "أُضيف في {{date}}",
-    "processedCount": "تمت معالجته ({{count}})"
+    "processedCount": "تمت معالجته ({{count}})",
+    "revisitLabel": "متى تريد العودة إلى هذا؟",
+    "revisitOption": {
+      "in1Hour": "بعد ساعة واحدة",
+      "in2Hours": "بعد ساعتين",
+      "thisEvening": "هذا المساء",
+      "tomorrowMorning": "صباح الغد"
+    },
+    "revisitAt": "إعادة النظر {{date}}",
+    "notUntil": "ليس قبل {{date}} — يمكنك معالجته مبكرًا إذا احتجت.",
+    "toastSaveFailedTitle": "تعذّر حفظ ذلك"
   },
   "energyAudit": {
     "title": "تدقيق الطاقة",
@@ -363,7 +416,8 @@
     "saved": "تم حفظ تدقيق الطاقة!",
     "savedDesc": "راجع أنماطك بمرور الوقت.",
     "cognitiveLoad": "الحمل المعرفي",
-    "decisions": "القرارات المتخذة"
+    "decisions": "القرارات المتخذة",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ تدقيقك"
   },
   "behavioralActivation": {
     "title": "سجل التنشيط السلوكي",
@@ -402,7 +456,8 @@
     "rateActivityHeading": "قيِّم: {{activity}}",
     "howDidItGo": "كيف سارت الأمور؟",
     "pleasureHint": "ما مدى استمتاعك بها؟",
-    "masteryHint": "ما مدى شعورك بالإنجاز؟"
+    "masteryHint": "ما مدى شعورك بالإنجاز؟",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ ذلك"
   },
   "focusBlock": {
     "title": "مجدول فترات التركيز",
@@ -762,7 +817,8 @@
     "nothingSavedYet": "لا شيء محفوظ بعد.",
     "fillInPrompt": "اكتب ما يدور في ذهنك قبل جلستك القادمة.",
     "toastSavedTitle": "تم حفظ تحضير الجلسة",
-    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة."
+    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة.",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ ملاحظاتك"
   },
   "triggerTracker": {
     "title": "متتبّع المحفزات",
