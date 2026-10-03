@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft, Check, Moon, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Moon, Trash2, MessageCircle, Sparkles, HeartPulse, ListChecks, CheckCircle2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -46,7 +48,6 @@ interface Entry {
   next_steps?: NextStepsPlan | null;
 }
 
-const BORDER = 'hsl(var(--border))';
 const MUTED = 'hsl(var(--muted-foreground))';
 const FOREST = 'hsl(var(--forest))';
 
@@ -193,6 +194,25 @@ function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
   return out;
 }
 
+/**
+ * A distinct, visually separated panel per section — replaces the old plain
+ * "uppercase label over a thin top border" layout, which read as one long
+ * scroll of continuous text (a "note pad") rather than a designed screen.
+ */
+function SectionCard({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+  return (
+    <section className="rounded-2xl p-5" style={{ background: '#f7f4ee', border: '1px solid rgba(74,124,106,0.16)' }}>
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: 'rgba(74,124,106,0.12)' }}>
+          <Icon className="h-3.5 w-3.5" style={{ color: FOREST }} />
+        </span>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{label}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry; turns: Turn[]; feelings: string[]; bodyZones: string[]; t: TFunction }) {
   const steps = entry.next_steps?.steps ?? [];
   const completions = useCheckInCompletions(entry.id);
@@ -203,30 +223,43 @@ function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry;
     : entry.helped_response === 'no'
       ? t('journalEntryPage.notDifferentOutcome')
       : t('journalEntryPage.aLittleHelpfulOutcome');
-  return <article className="mt-4 space-y-9">
+  return <article className="mt-4 space-y-5">
     <div><h1 className="font-display text-3xl">{t('journalEntryPage.yourCheckIn')}</h1><p className="mt-2 text-sm text-muted-foreground">{t('journalEntryPage.conversationAsItHappened')}</p></div>
-    {merged.length > 0 ? <section className="space-y-7" aria-label={t('journalEntryPage.conversationAriaLabel')}>{merged.map((item, index) => <div key={`${index}-${item.question}`}>
-      <p className="text-[19px] font-semibold leading-7 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
-      {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
-    </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
-    {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.whatIHeard')}</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
-    {(feelings.length > 0 || bodyZones.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.howItFelt')}</p>
-      {(entry.mood_int != null || entry.stress_int != null) && <p className="mt-3 text-[16px] leading-7">{moodStressSentence(entry.mood_int, entry.stress_int, t)}</p>}
+
+    <SectionCard icon={MessageCircle} label={t('journalEntryPage.conversationAriaLabel')}>
+      {merged.length > 0 ? <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{merged.map((item, index) => <div key={`${index}-${item.question}`} className={index === 0 ? 'pb-4' : 'py-4'}>
+        <p className="text-[16px] font-semibold leading-6 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
+        {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap text-[15px] leading-7 text-foreground/85">{answer}</p>)}
+      </div>)}</div> : <p className="whitespace-pre-wrap text-[15px] leading-7 text-foreground/85">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
+    </SectionCard>
+
+    {entry.reflection && <SectionCard icon={Sparkles} label={t('journalEntryPage.whatIHeard')}>
+      <p className="font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p>
+    </SectionCard>}
+
+    {(feelings.length > 0 || bodyZones.length > 0 || entry.mood_int != null || entry.stress_int != null) && <SectionCard icon={HeartPulse} label={t('journalEntryPage.howItFelt')}>
+      {(entry.mood_int != null || entry.stress_int != null) && <p className="text-[15px] leading-7">{moodStressSentence(entry.mood_int, entry.stress_int, t)}</p>}
       {feelings.length > 0 && <div className="mt-3">
         <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.alsoCameUp')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">{feelings.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>
+        <div className="mt-2 flex flex-wrap gap-2">{feelings.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid rgba(74,124,106,0.18)' }}>{tag}</span>)}</div>
       </div>}
       {bodyZones.length > 0 && <div className="mt-3">
         <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.noticedInBody')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">{bodyZones.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>
+        <div className="mt-2 flex flex-wrap gap-2">{bodyZones.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid rgba(74,124,106,0.18)' }}>{tag}</span>)}</div>
       </div>}
-    </section>}
-    {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatWasSuggested')}</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}</section>}
-    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatYouDid')}</p><div className="mt-3 divide-y divide-border">{completions.map((item) => {
-      const currentTitle = (item.source_id && stepById.get(item.source_id)?.title) || item.action_title;
-      return <div key={item.id} className="py-3"><p className="font-medium">{currentTitle}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>;
-    })}</div></section>}
+    </SectionCard>}
+
+    {steps.length > 0 && <SectionCard icon={ListChecks} label={t('journalEntryPage.whatWasSuggested')}>
+      <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{steps.map((step, index) => <div key={step.id} className={index === 0 ? 'pb-3' : 'py-3'}><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>
+      {entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}
+    </SectionCard>}
+
+    {completions.length > 0 && <SectionCard icon={CheckCircle2} label={t('journalEntryPage.whatYouDid')}>
+      <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{completions.map((item, index) => {
+        const currentTitle = (item.source_id && stepById.get(item.source_id)?.title) || item.action_title;
+        return <div key={item.id} className={index === 0 ? 'pb-3' : 'py-3'}><p className="font-medium">{currentTitle}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>;
+      })}</div>
+    </SectionCard>}
   </article>;
 }
 
