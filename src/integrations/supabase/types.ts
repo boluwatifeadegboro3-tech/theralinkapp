@@ -7255,14 +7255,24 @@ export type Database = {
         Args: never
         Returns: {
           accepted_client_countries: string[]
+          accessibility_notes: string
           accreditation_body: string
           accreditation_number: string
+          additional_certifications: string
           availability_windows: Json
+          avg_response_time_label: string
+          cancellation_policy: string
           client_location_note: string
+          education_details: string
+          evening_weekend_availability: boolean
+          free_consultation: boolean
           id: string
+          insurance_accepted: string[]
           intro_video_url: string
           lgbtq_affirming: boolean
           nickname: string
+          practice_website: string
+          professional_memberships: string[]
           professional_title: string
           public_accepting_clients: boolean
           public_bio: string
@@ -7284,6 +7294,8 @@ export type Database = {
           response_time_hours: number
           session_formats: string[]
           session_length_minutes: number
+          sliding_scale: boolean
+          social_links: Json
           therapist_avatar_url: string
           therapist_currency: string
           therapist_fees_note: string
