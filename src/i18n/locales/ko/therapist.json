@@ -1391,7 +1391,7 @@
       "modalities": "치료 기법 (한 줄에 하나씩)",
       "specialties": "전문 분야 (한 줄에 하나씩)",
       "therapyTypes": "치료 유형 (한 줄에 하나씩)",
-      "languages": "언어 (한 줄에 하나씩)",
+      "languages": "언어",
       "yearsLicensed": "면허 취득 연수",
       "slidingScale": "슬라이딩 스케일 요금제",
       "accessibilityNotes": "접근성 안내",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "첫 세션에서 기대할 수 있는 것",
       "whatToExpectPlaceholder": "회원님과의 첫 세션이 어떻게 진행되는지 설명해주세요.",
       "goodFitIf": "다음과 같은 경우 잘 맞아요… (한 줄에 하나씩)",
-      "qualifications": "자격 사항 (한 줄에 하나씩)"
+      "qualifications": "자격 사항 (한 줄에 하나씩)",
+      "languagesMovedNote": "공개 프로필에 표시되는 언어는 설정의 '공개 프로필 및 검색 노출'에서 관리됩니다.",
+      "languagesMovedCta": "설정으로 이동"
     },
     "sessionFormatOptions": {
       "online": "온라인",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "상담 가능 지역",
     "weeklyAvailability": "주간 상담 가능 시간",
     "inclusivitySpecialisms": "포용성 및 전문 분야",
-    "worksInLanguages": "{{count}}개 언어로 상담 가능",
     "clientReviews": "내담자 리뷰",
     "introVideoTitle": "치료사 소개"
   },

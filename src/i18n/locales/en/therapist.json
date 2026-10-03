@@ -1391,7 +1391,9 @@
       "modalities": "Modalities (one per line)",
       "specialties": "Specialties (one per line)",
       "therapyTypes": "Therapy types (one per line)",
-      "languages": "Languages (one per line)",
+      "languages": "Languages",
+      "languagesMovedNote": "The languages shown on your public profile are managed in Settings, under Public profile and discoverability.",
+      "languagesMovedCta": "Go to Settings",
       "yearsLicensed": "Years licensed",
       "slidingScale": "Sliding scale",
       "accessibilityNotes": "Accessibility notes",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Client locations accepted",
     "weeklyAvailability": "Weekly availability",
     "inclusivitySpecialisms": "Inclusivity & specialisms",
-    "worksInLanguages": "Works in {{count}} languages",
     "clientReviews": "Client reviews",
     "introVideoTitle": "Therapist introduction"
   },

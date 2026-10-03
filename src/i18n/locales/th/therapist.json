@@ -1391,7 +1391,7 @@
       "modalities": "รูปแบบการบำบัด (ทีละบรรทัด)",
       "specialties": "ความเชี่ยวชาญ (ทีละบรรทัด)",
       "therapyTypes": "ประเภทการบำบัด (ทีละบรรทัด)",
-      "languages": "ภาษา (ทีละบรรทัด)",
+      "languages": "ภาษา",
       "yearsLicensed": "จำนวนปีที่มีใบอนุญาต",
       "slidingScale": "ค่าบริการแบบปรับตามความสามารถในการจ่าย",
       "accessibilityNotes": "หมายเหตุด้านการเข้าถึง",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "สิ่งที่คาดหวังได้จากเซสชันแรก",
       "whatToExpectPlaceholder": "อธิบายลักษณะของเซสชันแรกกับคุณ",
       "goodFitIf": "เหมาะสำหรับคุณถ้า… (ทีละบรรทัด)",
-      "qualifications": "วุฒิการศึกษา (ทีละบรรทัด)"
+      "qualifications": "วุฒิการศึกษา (ทีละบรรทัด)",
+      "languagesMovedNote": "ภาษาที่แสดงในโปรไฟล์สาธารณะของคุณจะจัดการได้ที่การตั้งค่า ในส่วนโปรไฟล์สาธารณะและการค้นพบ",
+      "languagesMovedCta": "ไปที่การตั้งค่า"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "สถานที่ของผู้รับบริการที่รับได้",
     "weeklyAvailability": "เวลาว่างรายสัปดาห์",
     "inclusivitySpecialisms": "การยอมรับความหลากหลายและความเชี่ยวชาญเฉพาะทาง",
-    "worksInLanguages": "ให้บริการใน {{count}} ภาษา",
     "clientReviews": "รีวิวจากผู้รับบริการ",
     "introVideoTitle": "วิดีโอแนะนำตัวนักบำบัด"
   },

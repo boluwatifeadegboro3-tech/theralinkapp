@@ -1391,7 +1391,7 @@
       "modalities": "Modalidades (uma por linha)",
       "specialties": "Especialidades (uma por linha)",
       "therapyTypes": "Tipos de terapia (um por linha)",
-      "languages": "Idiomas (um por linha)",
+      "languages": "Idiomas",
       "yearsLicensed": "Anos com licença",
       "slidingScale": "Escala de valores flexível",
       "accessibilityNotes": "Notas de acessibilidade",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "O que esperar da primeira sessão",
       "whatToExpectPlaceholder": "Descreva como é uma primeira sessão com você.",
       "goodFitIf": "Boa combinação se… (um por linha)",
-      "qualifications": "Qualificações (uma por linha)"
+      "qualifications": "Qualificações (uma por linha)",
+      "languagesMovedNote": "Os idiomas exibidos no seu perfil público são gerenciados em Configurações, em Perfil público e visibilidade.",
+      "languagesMovedCta": "Ir para Configurações"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Localizações de clientes aceitas",
     "weeklyAvailability": "Disponibilidade semanal",
     "inclusivitySpecialisms": "Inclusão e especializações",
-    "worksInLanguages": "Atende em {{count}} idiomas",
     "clientReviews": "Avaliações de clientes",
     "introVideoTitle": "Apresentação do terapeuta"
   },

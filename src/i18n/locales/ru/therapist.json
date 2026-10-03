@@ -1390,7 +1390,7 @@
       "modalities": "Направления терапии (по одному в строке)",
       "specialties": "Специализации (по одной в строке)",
       "therapyTypes": "Типы терапии (по одному в строке)",
-      "languages": "Языки (по одному в строке)",
+      "languages": "Языки",
       "yearsLicensed": "Лет с получения лицензии",
       "slidingScale": "Гибкая шкала оплаты",
       "accessibilityNotes": "Заметки о доступности",
@@ -1427,7 +1427,9 @@
       "qualifications": "Квалификации (по одной в строке)",
       "introVideoUrlPlaceholder": "https://...",
       "currencyPlaceholder": "USD",
-      "timeZonePlaceholder": "Europe/London"
+      "timeZonePlaceholder": "Europe/London",
+      "languagesMovedNote": "Языки, отображаемые в вашем публичном профиле, настраиваются в Настройках, в разделе «Публичный профиль и видимость».",
+      "languagesMovedCta": "Перейти в настройки"
     },
     "sessionFormatOptions": {
       "online": "Онлайн",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Принимаемые местоположения клиентов",
     "weeklyAvailability": "Еженедельная доступность",
     "inclusivitySpecialisms": "Инклюзивность и специализации",
-    "worksInLanguages": "Работает на {{count}} языках",
     "clientReviews": "Отзывы клиентов",
     "introVideoTitle": "Знакомство с терапевтом"
   },
