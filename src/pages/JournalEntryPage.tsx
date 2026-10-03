@@ -10,7 +10,7 @@ import { markRouteGone } from '@/lib/navStack';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { cleanAiText } from '@/lib/text/cleanAiText';
-import { visibleTags } from '@/lib/checkin/tagLabels';
+import { visibleTags, splitVisibleTags } from '@/lib/checkin/tagLabels';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -82,6 +82,7 @@ export default function JournalEntryPage() {
   const time = entry ? new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase() : '';
   const body = cleanAiText(entry?.reflection_text || entry?.free_text || '');
   const tags = visibleTags(t, entry?.feeling_tags);
+  const tagGroups = useMemo(() => splitVisibleTags(t, entry?.feeling_tags), [entry, t]);
   const turns = useMemo(() => {
     if (entry?.additional_notes?.turns?.length) return entry.additional_notes.turns.filter((turn) => turn.question && turn.answer);
     if (entry?.opening_question && entry?.opening_answer) return [{ question: entry.opening_question, answer: entry.opening_answer }];
@@ -129,7 +130,7 @@ export default function JournalEntryPage() {
               <p className="mt-1 text-sm text-muted-foreground">{date} <span aria-hidden="true">·</span> {time}</p>
             </div>
             {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} t={t} />}
-            {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} tags={tags} t={t} />}
+            {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} feelings={tagGroups.feelings} bodyZones={tagGroups.bodyZones} t={t} />}
             {kind === 'evening_ritual' && <RitualReader entry={entry} t={t} />}
             {kind === 'reflection' && <ReflectionReader entry={entry} body={body} t={t} />}
           </>
@@ -173,6 +174,14 @@ function scaleWord(value: number, kind: 'mood' | 'stress', t: TFunction): string
   return value <= 3 ? t('journalEntryPage.stressLow') : value <= 6 ? t('journalEntryPage.stressNoticeable') : t('journalEntryPage.stressHigh');
 }
 
+/** Mood + stress as one readable line instead of two disconnected rows. */
+function moodStressSentence(mood: number | null | undefined, stress: number | null | undefined, t: TFunction): string {
+  const parts: string[] = [];
+  if (mood != null) parts.push(t('journalEntryPage.moodSummary', { word: scaleWord(mood, 'mood', t), score: mood }));
+  if (stress != null) parts.push(t('journalEntryPage.stressSummary', { word: scaleWord(stress, 'stress', t), score: stress }));
+  return parts.join(t('journalEntryPage.summarySeparator'));
+}
+
 /** The same question asked twice in one check-in reads once, with both answers. */
 function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
   const out: { question: string; answers: string[] }[] = [];
@@ -184,7 +193,7 @@ function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
   return out;
 }
 
-function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[]; tags: string[]; t: TFunction }) {
+function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry; turns: Turn[]; feelings: string[]; bodyZones: string[]; t: TFunction }) {
   const steps = entry.next_steps?.steps ?? [];
   const completions = useCheckInCompletions(entry.id);
   const stepById = new Map(steps.map((step) => [step.id, step]));
@@ -201,13 +210,17 @@ function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[];
       {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
     </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
     {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.whatIHeard')}</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
-    {(tags.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6">
+    {(feelings.length > 0 || bodyZones.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6">
       <p className="text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.howItFelt')}</p>
-      <div className="mt-3 space-y-2">
-        {entry.mood_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">{t('journalEntryPage.mood')}</span> · {scaleWord(entry.mood_int, 'mood', t)} <span className="text-muted-foreground">({entry.mood_int} {t('journalEntryPage.outOf10')})</span></p>}
-        {entry.stress_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">{t('journalEntryPage.stress')}</span> · {scaleWord(entry.stress_int, 'stress', t)} <span className="text-muted-foreground">({entry.stress_int} {t('journalEntryPage.outOf10')})</span></p>}
-      </div>
-      {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>}
+      {(entry.mood_int != null || entry.stress_int != null) && <p className="mt-3 text-[16px] leading-7">{moodStressSentence(entry.mood_int, entry.stress_int, t)}</p>}
+      {feelings.length > 0 && <div className="mt-3">
+        <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.alsoCameUp')}</p>
+        <div className="mt-2 flex flex-wrap gap-2">{feelings.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>
+      </div>}
+      {bodyZones.length > 0 && <div className="mt-3">
+        <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.noticedInBody')}</p>
+        <div className="mt-2 flex flex-wrap gap-2">{bodyZones.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>
+      </div>}
     </section>}
     {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatWasSuggested')}</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}</section>}
     {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatYouDid')}</p><div className="mt-3 divide-y divide-border">{completions.map((item) => {

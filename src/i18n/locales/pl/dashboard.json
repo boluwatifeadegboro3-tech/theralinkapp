@@ -1600,7 +1600,12 @@
     "momentYouChose": "Chwila, którą postanowiłeś/aś zachować",
     "reflectionDefaultTitle": "Refleksja",
     "nothingWrittenReflection": "W tej refleksji nic nie napisano.",
-    "conversationAriaLabel": "Rozmowa w ramach check-inu"
+    "conversationAriaLabel": "Rozmowa w ramach check-inu",
+    "moodSummary": "Nastrój był {{word}} ({{score}}/10)",
+    "stressSummary": "Stres był odczuwany jako {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Pojawiło się też",
+    "noticedInBody": "Odczute w ciele"
   },
   "reflectionsPage": {
     "writeReflection": "Napisz refleksję",

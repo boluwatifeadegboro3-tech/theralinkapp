@@ -58,7 +58,12 @@
     "momentYouChose": "ช่วงเวลาที่คุณเลือกเก็บไว้",
     "reflectionDefaultTitle": "การทบทวน",
     "nothingWrittenReflection": "ไม่มีสิ่งใดเขียนไว้ในการทบทวนนี้",
-    "conversationAriaLabel": "บทสนทนาการเช็คอิน"
+    "conversationAriaLabel": "บทสนทนาการเช็คอิน",
+    "moodSummary": "อารมณ์รู้สึก{{word}} ({{score}}/10)",
+    "stressSummary": "ความเครียดรู้สึก{{word}} ({{score}}/10)",
+    "summarySeparator": " · ",
+    "alsoCameUp": "สิ่งที่เกิดขึ้นด้วย",
+    "noticedInBody": "สิ่งที่รู้สึกในร่างกาย"
   },
   "reflectionsPage": {
     "writeReflection": "เขียนการทบทวน",

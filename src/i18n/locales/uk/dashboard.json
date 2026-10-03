@@ -1600,7 +1600,12 @@
     "momentYouChose": "Момент, який ви обрали зберегти",
     "reflectionDefaultTitle": "Рефлексія",
     "nothingWrittenReflection": "У цій рефлексії нічого не написано.",
-    "conversationAriaLabel": "Розмова чек-іну"
+    "conversationAriaLabel": "Розмова чек-іну",
+    "moodSummary": "Настрій був {{word}} ({{score}}/10)",
+    "stressSummary": "Стрес відчувався як {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Також помітили",
+    "noticedInBody": "Відчуто в тілі"
   },
   "reflectionsPage": {
     "writeReflection": "Написати рефлексію",

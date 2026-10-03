@@ -1591,7 +1591,12 @@
     "momentYouChose": "Ein Moment, den Sie festhalten wollten",
     "reflectionDefaultTitle": "Reflexion",
     "nothingWrittenReflection": "In dieser Reflexion wurde nichts geschrieben.",
-    "conversationAriaLabel": "Check-in-Gespräch"
+    "conversationAriaLabel": "Check-in-Gespräch",
+    "moodSummary": "Die Stimmung war {{word}} ({{score}}/10)",
+    "stressSummary": "Der Stress fühlte sich {{word}} an ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Außerdem kam auf",
+    "noticedInBody": "Im Körper bemerkt"
   },
   "reflectionsPage": {
     "writeReflection": "Reflexion schreiben",

@@ -1591,7 +1591,12 @@
     "momentYouChose": "您选择保留的一个瞬间",
     "reflectionDefaultTitle": "反思",
     "nothingWrittenReflection": "这条反思中没有写入任何内容。",
-    "conversationAriaLabel": "打卡对话"
+    "conversationAriaLabel": "打卡对话",
+    "moodSummary": "心情{{word}}（{{score}}/10）",
+    "stressSummary": "压力感觉{{word}}（{{score}}/10）",
+    "summarySeparator": "；",
+    "alsoCameUp": "同时出现的",
+    "noticedInBody": "身体上感受到的"
   },
   "reflectionsPage": {
     "writeReflection": "写反思",

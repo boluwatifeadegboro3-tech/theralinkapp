@@ -1590,7 +1590,12 @@
     "momentYouChose": "لحظة اخترت الاحتفاظ بها",
     "reflectionDefaultTitle": "تأمل",
     "nothingWrittenReflection": "لم يُكتب شيء في هذا التأمل.",
-    "conversationAriaLabel": "محادثة تسجيل الحالة"
+    "conversationAriaLabel": "محادثة تسجيل الحالة",
+    "moodSummary": "كان المزاج {{word}} ({{score}}/10)",
+    "stressSummary": "كان التوتر {{word}} ({{score}}/10)",
+    "summarySeparator": "؛ ",
+    "alsoCameUp": "كما ظهر",
+    "noticedInBody": "لوحظ في الجسم"
   },
   "reflectionsPage": {
     "writeReflection": "اكتب تأملاً",

@@ -58,7 +58,12 @@
     "momentYouChose": "Sebuah momen yang Anda pilih untuk disimpan",
     "reflectionDefaultTitle": "Refleksi",
     "nothingWrittenReflection": "Tidak ada yang ditulis pada refleksi ini.",
-    "conversationAriaLabel": "Percakapan check-in"
+    "conversationAriaLabel": "Percakapan check-in",
+    "moodSummary": "Suasana hati terasa {{word}} ({{score}}/10)",
+    "stressSummary": "Stres terasa {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Juga muncul",
+    "noticedInBody": "Terasa di tubuh"
   },
   "reflectionsPage": {
     "writeReflection": "Tulis refleksi",

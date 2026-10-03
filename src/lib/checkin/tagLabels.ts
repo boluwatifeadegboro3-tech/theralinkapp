@@ -70,3 +70,23 @@ export function visibleTags(t: TFunction, tags?: string[] | null): string[] {
   return (tags ?? []).filter((tag) => !isSystemTag(tag)).map((tag) => formatFeelingTag(t, tag));
 }
 
+/**
+ * The 6 body-scan zones (src/pages/check-in-flow/constants.ts) read very
+ * differently from feeling/topic tags — "Throat / chest" isn't a feeling,
+ * it's where something was noticed physically — so surfaces that show both
+ * should group them separately rather than mixing them into one pile.
+ */
+const BODY_ZONE_TAGS = new Set(['head', 'throat_chest', 'stomach', 'shoulders', 'hands', 'legs']);
+
+export function isBodyZoneTag(tag: string): boolean {
+  return BODY_ZONE_TAGS.has(tag);
+}
+
+/** Visible tags split into feelings/topics vs. body-scan zones, each translated. */
+export function splitVisibleTags(t: TFunction, tags?: string[] | null): { feelings: string[]; bodyZones: string[] } {
+  const visible = (tags ?? []).filter((tag) => !isSystemTag(tag));
+  const feelings = visible.filter((tag) => !isBodyZoneTag(tag)).map((tag) => formatFeelingTag(t, tag));
+  const bodyZones = visible.filter((tag) => isBodyZoneTag(tag)).map((tag) => formatFeelingTag(t, tag));
+  return { feelings, bodyZones };
+}
+

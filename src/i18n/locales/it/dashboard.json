@@ -1590,7 +1590,12 @@
     "momentYouChose": "Un momento che hai scelto di conservare",
     "reflectionDefaultTitle": "Riflessione",
     "nothingWrittenReflection": "Non è stato scritto nulla in questa riflessione.",
-    "conversationAriaLabel": "Conversazione del check-in"
+    "conversationAriaLabel": "Conversazione del check-in",
+    "moodSummary": "L'umore era {{word}} ({{score}}/10)",
+    "stressSummary": "Lo stress era {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "È emerso anche",
+    "noticedInBody": "Notato nel corpo"
   },
   "reflectionsPage": {
     "writeReflection": "Scrivi riflessione",

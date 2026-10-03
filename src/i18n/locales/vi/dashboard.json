@@ -1588,7 +1588,12 @@
     "momentYouChose": "Một khoảnh khắc bạn chọn giữ lại",
     "reflectionDefaultTitle": "Suy ngẫm",
     "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này.",
-    "conversationAriaLabel": "Cuộc trò chuyện check-in"
+    "conversationAriaLabel": "Cuộc trò chuyện check-in",
+    "moodSummary": "Tâm trạng cảm thấy {{word}} ({{score}}/10)",
+    "stressSummary": "Căng thẳng cảm thấy {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Cũng xuất hiện",
+    "noticedInBody": "Cảm nhận trên cơ thể"
   },
   "reflectionsPage": {
     "writeReflection": "Viết suy ngẫm",

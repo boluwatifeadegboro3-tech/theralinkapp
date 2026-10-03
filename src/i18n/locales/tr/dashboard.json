@@ -1590,7 +1590,12 @@
     "moodSteady": "sabit",
     "stressNoticeable": "belirgin",
     "notDifferentOutcome": "fark etmedi",
-    "conversationAriaLabel": "Check-in sohbeti"
+    "conversationAriaLabel": "Check-in sohbeti",
+    "moodSummary": "Ruh hali {{word}} ({{score}}/10)",
+    "stressSummary": "Stres {{word}} hissedildi ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Ayrıca ortaya çıkanlar",
+    "noticedInBody": "Vücutta fark edilenler"
   },
   "reflectionsPage": {
     "writeReflection": "Yansıma yaz",
