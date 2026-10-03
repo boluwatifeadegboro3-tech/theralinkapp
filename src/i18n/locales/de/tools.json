@@ -282,7 +282,8 @@
     "emptyState": "Füge oben deine erste Gewohnheit hinzu, um mit dem Verfolgen zu beginnen",
     "habitColumn": "Habit",
     "habitAdded": "Gewohnheit hinzugefügt",
-    "habitRemoved": "Gewohnheit entfernt"
+    "habitRemoved": "Gewohnheit entfernt",
+    "toastSaveFailedTitle": "Diese Änderung konnte nicht gespeichert werden"
   },
   "microTaskGoals": {
     "title": "Mikroziele",
@@ -363,7 +364,8 @@
     "saved": "Energie-Check gespeichert!",
     "savedDesc": "Beobachte deine Muster über die Zeit.",
     "cognitiveLoad": "Kognitive Belastung",
-    "decisions": "Getroffene Entscheidungen"
+    "decisions": "Getroffene Entscheidungen",
+    "toastSaveFailedTitle": "Dein Audit konnte nicht gespeichert werden"
   },
   "behavioralActivation": {
     "title": "Verhaltensaktivierungs-Protokoll",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Bewerte: {{activity}}",
     "howDidItGo": "Wie ist es gelaufen?",
     "pleasureHint": "Wie angenehm war es?",
-    "masteryHint": "Wie erfolgreich fühlst du dich?"
+    "masteryHint": "Wie erfolgreich fühlst du dich?",
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
   },
   "focusBlock": {
     "title": "Fokusblock-Planer",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Noch nichts gespeichert.",
     "fillInPrompt": "Schreibe auf, was dich vor deiner nächsten Sitzung beschäftigt.",
     "toastSavedTitle": "Sitzungsvorbereitung gespeichert",
-    "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung."
+    "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung.",
+    "toastSaveFailedTitle": "Deine Notizen konnten nicht gespeichert werden"
   },
   "triggerTracker": {
     "title": "Auslöser-Tracker",

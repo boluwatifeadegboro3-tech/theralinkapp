@@ -282,7 +282,8 @@
     "emptyState": "Dodaj swój pierwszy nawyk powyżej, by zacząć śledzenie",
     "habitColumn": "Nawyk",
     "habitAdded": "Nawyk dodany",
-    "habitRemoved": "Nawyk usunięty"
+    "habitRemoved": "Nawyk usunięty",
+    "toastSaveFailedTitle": "Nie udało się zapisać tej zmiany"
   },
   "microTaskGoals": {
     "title": "Cele w mikro-zadaniach",
@@ -363,7 +364,8 @@
     "saved": "Audyt energii zapisany!",
     "savedDesc": "Sprawdzaj swoje wzorce w czasie.",
     "cognitiveLoad": "Obciążenie poznawcze",
-    "decisions": "Podjęte decyzje"
+    "decisions": "Podjęte decyzje",
+    "toastSaveFailedTitle": "Nie udało się zapisać Twojego audytu"
   },
   "behavioralActivation": {
     "title": "Dziennik aktywacji behawioralnej",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Oceń: {{activity}}",
     "howDidItGo": "Jak poszło?",
     "pleasureHint": "Jak bardzo było to przyjemne?",
-    "masteryHint": "Jak bardzo czujesz się spełniony/a?"
+    "masteryHint": "Jak bardzo czujesz się spełniony/a?",
+    "toastSaveFailedTitle": "Nie udało się tego zapisać"
   },
   "focusBlock": {
     "title": "Planer bloków skupienia",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Nic jeszcze nie zapisano.",
     "fillInPrompt": "Zapisz, co masz na myśli przed następną sesją.",
     "toastSavedTitle": "Zapisano przygotowanie do sesji",
-    "toastSavedDescription": "Twoje notatki są gotowe na następną sesję."
+    "toastSavedDescription": "Twoje notatki są gotowe na następną sesję.",
+    "toastSaveFailedTitle": "Nie udało się zapisać Twoich notatek"
   },
   "triggerTracker": {
     "title": "Śledzenie wyzwalaczy",

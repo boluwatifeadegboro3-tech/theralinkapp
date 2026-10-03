@@ -282,7 +282,8 @@
     "emptyState": "Добавьте свою первую привычку выше, чтобы начать отслеживание",
     "habitColumn": "Привычка",
     "habitAdded": "Привычка добавлена",
-    "habitRemoved": "Привычка удалена"
+    "habitRemoved": "Привычка удалена",
+    "toastSaveFailedTitle": "Не удалось сохранить это изменение"
   },
   "microTaskGoals": {
     "title": "Цели из микро-задач",
@@ -363,7 +364,8 @@
     "saved": "Аудит энергии сохранён!",
     "savedDesc": "Следите за своими паттернами с течением времени.",
     "cognitiveLoad": "Когнитивная нагрузка",
-    "decisions": "Принятые решения"
+    "decisions": "Принятые решения",
+    "toastSaveFailedTitle": "Не удалось сохранить ваш аудит"
   },
   "behavioralActivation": {
     "title": "Журнал поведенческой активации",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Оцените: {{activity}}",
     "howDidItGo": "Как всё прошло?",
     "pleasureHint": "Насколько это было приятно?",
-    "masteryHint": "Насколько успешным вы себя чувствуете?"
+    "masteryHint": "Насколько успешным вы себя чувствуете?",
+    "toastSaveFailedTitle": "Не удалось сохранить это"
   },
   "focusBlock": {
     "title": "Планировщик блоков фокусировки",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Пока ничего не сохранено.",
     "fillInPrompt": "Запиши то, что у тебя на уме, перед следующей сессией.",
     "toastSavedTitle": "Подготовка к сессии сохранена",
-    "toastSavedDescription": "Твои заметки готовы к следующей сессии."
+    "toastSavedDescription": "Твои заметки готовы к следующей сессии.",
+    "toastSaveFailedTitle": "Не удалось сохранить ваши заметки"
   },
   "triggerTracker": {
     "title": "Трекер триггеров",

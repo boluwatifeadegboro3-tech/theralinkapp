@@ -84,6 +84,9 @@ export function BehavioralActivationLog() {
       setNewActivity('');
       setIsAdding(false);
       toast({ title: t('behavioralActivation.activityAdded'), description: t('behavioralActivation.activityAddedDesc') });
+    },
+    onError: (error: Error) => {
+      toast({ title: t('behavioralActivation.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
     }
   });
 
@@ -111,6 +114,9 @@ export function BehavioralActivationLog() {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
       setRatingActivity(null);
       toast({ title: t('behavioralActivation.niceWork'), description: t('behavioralActivation.activityLogged') });
+    },
+    onError: (error: Error) => {
+      toast({ title: t('behavioralActivation.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
     }
   });
 

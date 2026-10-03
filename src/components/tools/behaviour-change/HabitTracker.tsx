@@ -57,36 +57,55 @@ export function HabitTracker() {
     setLoading(false);
   }
 
-  async function saveData(updatedHabits: Habit[], updatedEntries: HabitEntry[]) {
-    if (!user) return;
-    await supabase.from('user_tool_entries').insert([{
+  async function saveData(updatedHabits: Habit[], updatedEntries: HabitEntry[]): Promise<boolean> {
+    if (!user) return false;
+    const { error } = await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'habit_tracker',
       entry_data: { habits: updatedHabits, entries: updatedEntries } as any,
     }]);
+    if (error) {
+      console.warn('habit tracker save failed', error);
+      return false;
+    }
+    return true;
   }
 
-  function addHabit() {
+  async function addHabit() {
     if (!newHabit.trim()) return;
     const habit: Habit = { id: crypto.randomUUID(), name: newHabit.trim() };
     const updated = [...habits, habit];
+    const previousHabits = habits;
     setHabits(updated);
     setNewHabit('');
-    saveData(updated, entries);
-    toast({ title: t('habitTracker.habitAdded'), description: habit.name });
+    const ok = await saveData(updated, entries);
+    if (ok) {
+      toast({ title: t('habitTracker.habitAdded'), description: habit.name });
+    } else {
+      setHabits(previousHabits);
+      toast({ title: t('habitTracker.toastSaveFailedTitle'), variant: 'destructive' });
+    }
   }
 
-  function removeHabit(id: string) {
+  async function removeHabit(id: string) {
+    const previousHabits = habits;
+    const previousEntries = entries;
     const updated = habits.filter(h => h.id !== id);
     const updatedEntries = entries.filter(e => e.habit_id !== id);
     setHabits(updated);
     setEntries(updatedEntries);
-    saveData(updated, updatedEntries);
+    const ok = await saveData(updated, updatedEntries);
+    if (!ok) {
+      setHabits(previousHabits);
+      setEntries(previousEntries);
+      toast({ title: t('habitTracker.toastSaveFailedTitle'), variant: 'destructive' });
+    }
   }
 
-  function toggleEntry(habitId: string, date: Date) {
+  async function toggleEntry(habitId: string, date: Date) {
     const dateStr = format(date, 'yyyy-MM-dd');
     const existing = entries.find(e => e.habit_id === habitId && e.date === dateStr);
+    const previousEntries = entries;
     let updatedEntries: HabitEntry[];
     if (existing) {
       updatedEntries = entries.map(e =>
@@ -98,7 +117,11 @@ export function HabitTracker() {
       updatedEntries = [...entries, { habit_id: habitId, date: dateStr, completed: true }];
     }
     setEntries(updatedEntries);
-    saveData(habits, updatedEntries);
+    const ok = await saveData(habits, updatedEntries);
+    if (!ok) {
+      setEntries(previousEntries);
+      toast({ title: t('habitTracker.toastSaveFailedTitle'), variant: 'destructive' });
+    }
   }
 
   function isCompleted(habitId: string, date: Date): boolean {

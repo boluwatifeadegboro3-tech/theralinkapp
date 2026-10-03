@@ -282,7 +282,8 @@
     "emptyState": "Tambahkan kebiasaan pertama Anda di atas untuk mulai melacak",
     "habitColumn": "Habit",
     "habitAdded": "Kebiasaan ditambahkan",
-    "habitRemoved": "Kebiasaan dihapus"
+    "habitRemoved": "Kebiasaan dihapus",
+    "toastSaveFailedTitle": "Perubahan itu tidak dapat disimpan"
   },
   "microTaskGoals": {
     "title": "Tujuan Tugas Kecil",
@@ -363,7 +364,8 @@
     "saved": "Audit energi disimpan!",
     "savedDesc": "Periksa pola Anda dari waktu ke waktu.",
     "cognitiveLoad": "Beban Kognitif",
-    "decisions": "Keputusan yang Dibuat"
+    "decisions": "Keputusan yang Dibuat",
+    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan"
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Nilai: {{activity}}",
     "howDidItGo": "Bagaimana hasilnya?",
     "pleasureHint": "Seberapa menyenangkan itu?",
-    "masteryHint": "Seberapa berhasil Anda merasakannya?"
+    "masteryHint": "Seberapa berhasil Anda merasakannya?",
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
   },
   "focusBlock": {
     "title": "Penjadwal Blok Fokus",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Belum ada yang disimpan.",
     "fillInPrompt": "Isi apa yang ada di pikiran Anda sebelum sesi berikutnya.",
     "toastSavedTitle": "Persiapan sesi disimpan",
-    "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya."
+    "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya.",
+    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan"
   },
   "triggerTracker": {
     "title": "Pelacak Pemicu",

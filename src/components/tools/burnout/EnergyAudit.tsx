@@ -56,7 +56,13 @@ export function EnergyAudit() {
   const saveAudit = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error('Must be logged in');
-      
+
+      // cognitive_load is a 1-10 DB constraint. It must never derive from the
+      // net balance (gains - drains), which is 0 or positive on the common,
+      // good-outcome day — that used to compute 0 and get silently rejected
+      // by the CHECK constraint. Base it on total drain load instead, which
+      // is always >= 0 and only 0 when there are no drains at all.
+      const totalDrainLoad = drains.reduce((sum, d) => sum + d.impact, 0);
       const { error } = await supabase
         .from('energy_audit_entries')
         .insert({
@@ -64,7 +70,7 @@ export function EnergyAudit() {
           entry_date: new Date().toISOString().split('T')[0],
           energy_drains: drains,
           energy_gains: gains,
-          cognitive_load: Math.abs(Math.min(0, balance)),
+          cognitive_load: Math.min(10, Math.max(1, totalDrainLoad)),
           notes: `Balance: ${balance > 0 ? '+' : ''}${balance}`
         });
 
@@ -73,7 +79,10 @@ export function EnergyAudit() {
     onSuccess: () => {
       toast({ title: t('energyAudit.saved'), description: t('energyAudit.savedDesc') });
       setEntries([]);
-    }
+    },
+    onError: (error: Error) => {
+      toast({ title: t('energyAudit.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
+    },
   });
 
   const getBatteryIcon = () => {

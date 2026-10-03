@@ -59,7 +59,7 @@ export function SessionPrep() {
     if (!user) return;
     setSaving(true);
     try {
-      await supabase.from('user_tool_entries').insert({
+      const { error } = await supabase.from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'session_prep',
         entry_data: {
@@ -69,8 +69,11 @@ export function SessionPrep() {
           questions_for_therapist: questionsForTherapist,
         },
       });
+      if (error) throw error;
       toast({ title: t('sessionPrep.toastSavedTitle'), description: t('sessionPrep.toastSavedDescription') });
       loadDraft();
+    } catch (e) {
+      toast({ title: t('sessionPrep.toastSaveFailedTitle'), description: e instanceof Error ? e.message : undefined, variant: 'destructive' });
     } finally {
       setSaving(false);
     }

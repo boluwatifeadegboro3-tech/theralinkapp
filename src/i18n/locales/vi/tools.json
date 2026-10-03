@@ -282,7 +282,8 @@
     "emptyState": "Thêm thói quen đầu tiên của bạn ở trên để bắt đầu theo dõi",
     "habitColumn": "Thói quen",
     "habitAdded": "Đã thêm thói quen",
-    "habitRemoved": "Đã xóa thói quen"
+    "habitRemoved": "Đã xóa thói quen",
+    "toastSaveFailedTitle": "Không thể lưu thay đổi đó"
   },
   "microTaskGoals": {
     "title": "Mục tiêu nhiệm vụ nhỏ",
@@ -363,7 +364,8 @@
     "saved": "Đã lưu kiểm tra năng lượng!",
     "savedDesc": "Theo dõi các mẫu hình của bạn theo thời gian.",
     "cognitiveLoad": "Tải trọng nhận thức",
-    "decisions": "Quyết định đã đưa ra"
+    "decisions": "Quyết định đã đưa ra",
+    "toastSaveFailedTitle": "Không thể lưu bản kiểm tra của bạn"
   },
   "behavioralActivation": {
     "title": "Nhật ký kích hoạt hành vi",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Đánh giá: {{activity}}",
     "howDidItGo": "Nó diễn ra thế nào?",
     "pleasureHint": "Bạn thấy nó thú vị đến mức nào?",
-    "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?"
+    "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?",
+    "toastSaveFailedTitle": "Không thể lưu điều đó"
   },
   "focusBlock": {
     "title": "Lên lịch khối tập trung",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Chưa có gì được lưu.",
     "fillInPrompt": "Điền vào những gì đang trong tâm trí bạn trước phiên tiếp theo.",
     "toastSavedTitle": "Đã lưu chuẩn bị phiên",
-    "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo."
+    "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo.",
+    "toastSaveFailedTitle": "Không thể lưu ghi chú của bạn"
   },
   "triggerTracker": {
     "title": "Theo dõi yếu tố kích hoạt",
