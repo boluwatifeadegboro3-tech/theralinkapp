@@ -348,6 +348,13 @@
     "leastScary": "Meno spaventoso",
     "mostScary": "Più spaventoso",
     "howToUse": "Come usarlo:",
+    "howToSummary": "Costruisci la tua gerarchia delle paure dalla più facile alla più difficile, poi esercitati a risalirla.",
+    "howToSteps": [
+      "Aggiungi situazioni che scatenano ansia, valutate da 1 a 10.",
+      "Inizia a praticare con gli elementi a intensità più bassa.",
+      "Registra ogni tentativo, riuscito o no.",
+      "Sali la scala man mano che costruisci sicurezza."
+    ],
     "added": "Aggiunto alla tua scala",
     "greatProgress": "Ottimo progresso! 🎉",
     "everyAttempt": "Ogni tentativo costruisce forza",
@@ -371,7 +378,15 @@
     "newChallenge": "Nuova sfida",
     "saveComplete": "Salva e completa",
     "howItWorks": "Come funziona",
-    "toastSaveFailedTitle": "Salvataggio non riuscito"
+    "toastSaveFailedTitle": "Salvataggio non riuscito",
+    "howToSummary": "Quando un pensiero ansioso sembra travolgente, questo strumento ti guida nell'esaminarlo oggettivamente — trovando prove a favore e contro — per sviluppare una prospettiva più equilibrata.",
+    "howToSteps": [
+      "Scrivi la situazione e il pensiero automatico esattamente come ti è venuto.",
+      "Nomina l'emozione e quanto intensa è stata.",
+      "Elenca le prove a favore del pensiero, poi le prove contrarie.",
+      "Scrivi una versione più equilibrata e realistica del pensiero.",
+      "Valuta quanto è intensa la sensazione ora, dopo averla messa in discussione."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Pianificatore del tempo per le preoccupazioni",
@@ -417,7 +432,14 @@
     "savedDesc": "Controlla i tuoi schemi nel tempo.",
     "cognitiveLoad": "Carico cognitivo",
     "decisions": "Decisioni prese",
-    "toastSaveFailedTitle": "Impossibile salvare il tuo bilancio"
+    "toastSaveFailedTitle": "Impossibile salvare il tuo bilancio",
+    "howToSummary": "Un modo rapido per vedere cosa sta esaurendo la tua energia oggi e cosa te la sta restituendo.",
+    "howToSteps": [
+      "Elenca cosa sta esaurendo la tua energia in questo momento, grande o piccolo.",
+      "Elenca cosa sta ripristinando o dandoti energia.",
+      "Salva l'audit di oggi per vedere il tuo bilancio energetico.",
+      "Torna ogni giorno per notare i modelli di ciò che esaurisce o aiuta la tua energia."
+    ]
   },
   "behavioralActivation": {
     "title": "Diario di attivazione comportamentale",
@@ -932,7 +954,8 @@
     "save": "Salva",
     "back": "Indietro",
     "next": "Successivo",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "howItWorks": "Come funziona"
   },
   "burnoutDiagnostic": {
     "title": "Diagnostica del Burnout",

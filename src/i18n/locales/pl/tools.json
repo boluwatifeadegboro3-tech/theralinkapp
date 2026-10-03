@@ -348,6 +348,13 @@
     "leastScary": "Najmniej straszne",
     "mostScary": "Najbardziej straszne",
     "howToUse": "Jak korzystać:",
+    "howToSummary": "Zbuduj swoją hierarchię strachu od najłatwiejszego do najtrudniejszego, a potem ćwicz wspinanie się po niej.",
+    "howToSteps": [
+      "Dodaj sytuacje, które wywołują niepokój, oceniane w skali 1-10.",
+      "Zacznij praktykować od elementów o najniższej intensywności.",
+      "Zapisuj każdą próbę, udaną lub nie.",
+      "Wspinaj się po schodach, budując swoją pewność siebie."
+    ],
     "added": "Dodano do Twojej drabiny",
     "greatProgress": "Świetny postęp! 🎉",
     "everyAttempt": "Każda próba buduje siłę",
@@ -371,7 +378,15 @@
     "newChallenge": "Nowa konfrontacja",
     "saveComplete": "Zapisz i zakończ",
     "howItWorks": "Jak to działa",
-    "toastSaveFailedTitle": "Zapisywanie nie powiodło się"
+    "toastSaveFailedTitle": "Zapisywanie nie powiodło się",
+    "howToSummary": "Kiedy niespokojna myśl wydaje się przytłaczająca, to narzędzie prowadzi Cię przez obiektywne jej badanie — znajdowanie dowodów za i przeciw — aby rozwinąć bardziej zrównoważoną perspektywę.",
+    "howToSteps": [
+      "Zapisz sytuację i automatyczną myśl dokładnie tak, jak się pojawiła.",
+      "Nazwij emocję i określ, jak intensywna była.",
+      "Wypisz dowody, które potwierdzają tę myśl, a potem dowody przeciwne.",
+      "Napisz bardziej zrównoważoną, realistyczną wersję tej myśli.",
+      "Oceń, jak intensywne jest to uczucie teraz, po podważeniu myśli."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Planer czasu na zmartwienia",
@@ -417,7 +432,14 @@
     "savedDesc": "Sprawdzaj swoje wzorce w czasie.",
     "cognitiveLoad": "Obciążenie poznawcze",
     "decisions": "Podjęte decyzje",
-    "toastSaveFailedTitle": "Nie udało się zapisać Twojego audytu"
+    "toastSaveFailedTitle": "Nie udało się zapisać Twojego audytu",
+    "howToSummary": "Szybki sposób, by zobaczyć, co dziś wyczerpuje Twoją energię, a co ją oddaje.",
+    "howToSteps": [
+      "Wypisz, co w tej chwili wyczerpuje Twoją energię, duże czy małe.",
+      "Wypisz, co odbudowuje lub dodaje Ci energii.",
+      "Zapisz dzisiejszy przegląd, aby zobaczyć swój bilans energii.",
+      "Wracaj codziennie, aby zauważyć wzorce tego, co wyczerpuje lub pomaga Twojej energii."
+    ]
   },
   "behavioralActivation": {
     "title": "Dziennik aktywacji behawioralnej",
@@ -932,7 +954,8 @@
     "save": "Zapisz",
     "back": "Wstecz",
     "next": "Dalej",
-    "delete": "Usuń"
+    "delete": "Usuń",
+    "howItWorks": "Jak to działa"
   },
   "burnoutDiagnostic": {
     "title": "Diagnostyka wypalenia",

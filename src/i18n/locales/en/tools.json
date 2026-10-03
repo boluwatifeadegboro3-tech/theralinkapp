@@ -348,6 +348,13 @@
     "leastScary": "Least scary",
     "mostScary": "Most scary",
     "howToUse": "How to use:",
+    "howToSummary": "Build your fear hierarchy from easiest to hardest, then practice working up it.",
+    "howToSteps": [
+      "Add situations that trigger anxiety, rated 1-10.",
+      "Start practicing with the lowest-intensity items.",
+      "Record each attempt, whether successful or not.",
+      "Move up the ladder as you build confidence."
+    ],
     "added": "Added to your ladder",
     "greatProgress": "Great progress! 🎉",
     "everyAttempt": "Every attempt builds strength",
@@ -371,7 +378,15 @@
     "saved": "Thought challenge saved!",
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively — finding evidence for and against it — to develop a more balanced perspective.",
+    "howToSteps": [
+      "Write down the situation and the automatic thought exactly as it came to you.",
+      "Name the emotion and how intense it felt.",
+      "List evidence that supports the thought, then evidence against it.",
+      "Write a more balanced, realistic version of the thought.",
+      "Rate how intense the feeling is now, after challenging it."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -417,7 +432,14 @@
     "savedDesc": "Check your patterns over time.",
     "cognitiveLoad": "Cognitive Load",
     "decisions": "Decisions Made",
-    "toastSaveFailedTitle": "Could not save your audit"
+    "toastSaveFailedTitle": "Could not save your audit",
+    "howToSummary": "A quick way to see what's draining your energy today and what's giving it back.",
+    "howToSteps": [
+      "List what's draining your energy right now, big or small.",
+      "List what's restoring or giving you energy.",
+      "Save today's audit to see your energy balance.",
+      "Come back daily to notice patterns in what drains or helps you."
+    ]
   },
   "behavioralActivation": {
     "title": "Behavioral Activation Log",
@@ -940,7 +962,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "How it works"
   },
   "burnoutDiagnostic": {
     "title": "Burnout Diagnostic",

@@ -348,6 +348,13 @@
     "leastScary": "最不可怕",
     "mostScary": "最可怕",
     "howToUse": "使用方法：",
+    "howToSummary": "从最容易到最难，建立你的恐惧层级，然后练习一级一级往上爬。",
+    "howToSteps": [
+      "添加会引发焦虑的情境，按1-10评分。",
+      "从强度最低的项目开始练习。",
+      "记录每一次尝试，无论成功与否。",
+      "随着自信心的增强，逐级向上。"
+    ],
     "added": "已添加到你的阶梯",
     "greatProgress": "很棒的进展！🎉",
     "everyAttempt": "每一次尝试都在积累力量",
@@ -371,7 +378,15 @@
     "newChallenge": "新的挑战",
     "saveComplete": "保存并完成",
     "howItWorks": "使用原理",
-    "toastSaveFailedTitle": "保存失败"
+    "toastSaveFailedTitle": "保存失败",
+    "howToSummary": "当一个焦虑的想法让你感到不堪重负时，这个工具会引导你客观地审视它——寻找支持和反对的证据——以形成更平衡的看法。",
+    "howToSteps": [
+      "把情境和自动出现的想法原样写下来。",
+      "给情绪命名，并说明它有多强烈。",
+      "列出支持这个想法的证据，然后列出反对的证据。",
+      "写出一个更平衡、更现实的想法版本。",
+      "在质疑这个想法后，评估现在这种感觉有多强烈。"
+    ]
   },
   "worryTimeScheduler": {
     "title": "忧虑时间安排器",
@@ -417,7 +432,14 @@
     "savedDesc": "随时间关注你的模式变化。",
     "cognitiveLoad": "认知负荷",
     "decisions": "做出的决定数",
-    "toastSaveFailedTitle": "无法保存您的能量审计"
+    "toastSaveFailedTitle": "无法保存您的能量审计",
+    "howToSummary": "一个快速了解今天什么在消耗你的精力、什么又在补充精力的方法。",
+    "howToSteps": [
+      "列出现在正在消耗你精力的事情，无论大小。",
+      "列出能恢复或给予你精力的事情。",
+      "保存今天的记录以查看你的精力平衡。",
+      "每天回来，留意哪些事情消耗或帮助你的精力的规律。"
+    ]
   },
   "behavioralActivation": {
     "title": "行为激活记录",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "使用原理"
   },
   "burnoutDiagnostic": {
     "title": "职业倦怠自评",

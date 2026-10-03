@@ -348,6 +348,13 @@
     "leastScary": "Am wenigsten beängstigend",
     "mostScary": "Am meisten beängstigend",
     "howToUse": "So funktioniert's:",
+    "howToSummary": "Baue deine Angst-Hierarchie vom leichtesten zum schwersten auf und arbeite dich dann hoch.",
+    "howToSteps": [
+      "Füge Situationen hinzu, die Angst auslösen, bewertet von 1-10.",
+      "Beginne mit den Items mit der niedrigsten Intensität zu üben.",
+      "Erfasse jeden Versuch, ob erfolgreich oder nicht.",
+      "Steige die Leiter hoch, während du Selbstvertrauen aufbaust."
+    ],
     "added": "Zu deiner Leiter hinzugefügt",
     "greatProgress": "Toller Fortschritt! 🎉",
     "everyAttempt": "Jeder Versuch stärkt deine Kraft",
@@ -371,7 +378,15 @@
     "newChallenge": "Neue Hinterfragung",
     "saveComplete": "Speichern & abschließen",
     "howItWorks": "So funktioniert's",
-    "toastSaveFailedTitle": "Speichern fehlgeschlagen"
+    "toastSaveFailedTitle": "Speichern fehlgeschlagen",
+    "howToSummary": "Wenn ein ängstlicher Gedanke überwältigend wirkt, führt dich dieses Tool dabei, ihn objektiv zu untersuchen – Beweise dafür und dagegen zu finden – um eine ausgewogenere Sichtweise zu entwickeln.",
+    "howToSteps": [
+      "Schreibe die Situation und den automatischen Gedanken genau so auf, wie er dir kam.",
+      "Benenne die Emotion und wie intensiv sie war.",
+      "Liste Beweise auf, die den Gedanken stützen, dann Beweise dagegen.",
+      "Schreibe eine ausgewogenere, realistischere Version des Gedankens.",
+      "Bewerte, wie intensiv das Gefühl jetzt ist, nachdem du es hinterfragt hast."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Sorgenzeit-Planer",
@@ -417,7 +432,14 @@
     "savedDesc": "Beobachte deine Muster über die Zeit.",
     "cognitiveLoad": "Kognitive Belastung",
     "decisions": "Getroffene Entscheidungen",
-    "toastSaveFailedTitle": "Dein Audit konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Dein Audit konnte nicht gespeichert werden",
+    "howToSummary": "Ein schneller Weg zu sehen, was dir heute Energie entzieht und was sie dir zurückgibt.",
+    "howToSteps": [
+      "Liste auf, was dir gerade Energie entzieht, ob groß oder klein.",
+      "Liste auf, was dir Energie zurückgibt oder gibt.",
+      "Speichere die heutige Auswertung, um deine Energiebilanz zu sehen.",
+      "Komm täglich zurück, um Muster zu erkennen, was dir Energie entzieht oder hilft."
+    ]
   },
   "behavioralActivation": {
     "title": "Verhaltensaktivierungs-Protokoll",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "So funktioniert's"
   },
   "burnoutDiagnostic": {
     "title": "Burnout-Diagnostik",

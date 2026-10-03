@@ -348,6 +348,13 @@
     "leastScary": "Ít đáng sợ nhất",
     "mostScary": "Đáng sợ nhất",
     "howToUse": "Cách sử dụng:",
+    "howToSummary": "Xây dựng hệ thống thang đo sợ hãi của bạn từ dễ nhất đến khó nhất, sau đó luyện tập leo lên nó.",
+    "howToSteps": [
+      "Thêm các tình huống gây lo lắng, được đánh giá từ 1-10.",
+      "Bắt đầu luyện tập với các mục có mức độ thấp nhất.",
+      "Ghi lại mỗi lần thử, thành công hay không.",
+      "Leo lên thang khi bạn xây dựng sự tự tin."
+    ],
     "added": "Đã thêm vào thang của bạn",
     "greatProgress": "Tiến bộ tuyệt vời! 🎉",
     "everyAttempt": "Mỗi lần thử đều xây dựng sức mạnh",
@@ -371,7 +378,15 @@
     "newChallenge": "Thử thách mới",
     "saveComplete": "Lưu & Hoàn thành",
     "howItWorks": "Cách hoạt động",
-    "toastSaveFailedTitle": "Lưu thất bại"
+    "toastSaveFailedTitle": "Lưu thất bại",
+    "howToSummary": "Khi một suy nghĩ lo lắng cảm thấy quá tải, công cụ này hướng dẫn bạn xem xét nó một cách khách quan — tìm bằng chứng ủng hộ và phản đối — để phát triển một góc nhìn cân bằng hơn.",
+    "howToSteps": [
+      "Viết ra tình huống và suy nghĩ tự động đúng như nó xuất hiện.",
+      "Đặt tên cho cảm xúc và mức độ mạnh của nó.",
+      "Liệt kê bằng chứng ủng hộ suy nghĩ đó, sau đó bằng chứng phản đối.",
+      "Viết một phiên bản suy nghĩ cân bằng, thực tế hơn.",
+      "Đánh giá mức độ mạnh của cảm giác bây giờ, sau khi đã thử thách suy nghĩ đó."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",
@@ -417,7 +432,14 @@
     "savedDesc": "Theo dõi các mẫu hình của bạn theo thời gian.",
     "cognitiveLoad": "Tải trọng nhận thức",
     "decisions": "Quyết định đã đưa ra",
-    "toastSaveFailedTitle": "Không thể lưu bản kiểm tra của bạn"
+    "toastSaveFailedTitle": "Không thể lưu bản kiểm tra của bạn",
+    "howToSummary": "Một cách nhanh để xem điều gì đang làm cạn kiệt năng lượng của bạn hôm nay và điều gì đang trả lại nó.",
+    "howToSteps": [
+      "Liệt kê điều gì đang làm cạn kiệt năng lượng của bạn ngay bây giờ, lớn hay nhỏ.",
+      "Liệt kê điều gì đang phục hồi hoặc mang lại năng lượng cho bạn.",
+      "Lưu bản kiểm tra hôm nay để xem sự cân bằng năng lượng của bạn.",
+      "Trở lại hàng ngày để nhận ra các mô hình về những gì làm cạn kiệt hoặc giúp năng lượng của bạn."
+    ]
   },
   "behavioralActivation": {
     "title": "Nhật ký kích hoạt hành vi",
@@ -932,7 +954,8 @@
     "save": "Lưu",
     "back": "Quay lại",
     "next": "Tiếp theo",
-    "delete": "Xóa"
+    "delete": "Xóa",
+    "howItWorks": "Cách hoạt động"
   },
   "burnoutDiagnostic": {
     "title": "Chẩn đoán Kiệt sức",

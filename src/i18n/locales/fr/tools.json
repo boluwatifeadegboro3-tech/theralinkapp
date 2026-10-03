@@ -348,6 +348,13 @@
     "leastScary": "Le moins effrayant",
     "mostScary": "Le plus effrayant",
     "howToUse": "Comment utiliser :",
+    "howToSummary": "Construisez votre hiérarchie des peurs du plus facile au plus difficile, puis entraînez-vous à la gravir.",
+    "howToSteps": [
+      "Ajoutez des situations qui déclenchent de l'anxiété, notées de 1 à 10.",
+      "Commencez à pratiquer avec les éléments de plus faible intensité.",
+      "Enregistrez chaque tentative, réussie ou non.",
+      "Montez l'échelle au fur et à mesure que vous gagnez en confiance."
+    ],
     "added": "Ajouté à ton échelle",
     "greatProgress": "Excellente progression ! 🎉",
     "everyAttempt": "Chaque tentative renforce ta force",
@@ -371,7 +378,15 @@
     "newChallenge": "Nouvelle remise en question",
     "saveComplete": "Enregistrer et terminer",
     "howItWorks": "Comment ça marche",
-    "toastSaveFailedTitle": "Échec de l'enregistrement"
+    "toastSaveFailedTitle": "Échec de l'enregistrement",
+    "howToSummary": "Lorsqu'une pensée anxieuse semble accablante, cet outil vous guide pour l'examiner objectivement — en trouvant des preuves pour et contre — afin de développer une perspective plus équilibrée.",
+    "howToSteps": [
+      "Notez la situation et la pensée automatique exactement comme elle vous est venue.",
+      "Nommez l'émotion et son intensité.",
+      "Listez les preuves qui soutiennent la pensée, puis les preuves contre.",
+      "Écrivez une version plus équilibrée et réaliste de la pensée.",
+      "Évaluez l'intensité du sentiment maintenant, après l'avoir remis en question."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Planificateur d'inquiétude",
@@ -417,7 +432,14 @@
     "savedDesc": "Observe tes schémas au fil du temps.",
     "cognitiveLoad": "Charge cognitive",
     "decisions": "Décisions prises",
-    "toastSaveFailedTitle": "Impossible d'enregistrer votre bilan"
+    "toastSaveFailedTitle": "Impossible d'enregistrer votre bilan",
+    "howToSummary": "Un moyen rapide de voir ce qui épuise votre énergie aujourd'hui et ce qui vous la redonne.",
+    "howToSteps": [
+      "Listez ce qui épuise votre énergie en ce moment, petit ou grand.",
+      "Listez ce qui restaure ou vous donne de l'énergie.",
+      "Enregistrez le bilan d'aujourd'hui pour voir votre balance d'énergie.",
+      "Revenez chaque jour pour remarquer les tendances de ce qui vous épuise ou vous aide."
+    ]
   },
   "behavioralActivation": {
     "title": "Journal d'activation comportementale",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Comment ça marche"
   },
   "burnoutDiagnostic": {
     "title": "Diagnostic d'Épuisement",

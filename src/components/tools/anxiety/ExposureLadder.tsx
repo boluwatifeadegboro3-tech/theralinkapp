@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface LadderItem {
   id: string;
@@ -152,13 +153,18 @@ export function ExposureLadder() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          Exposure Ladder
+          {t('exposureLadder.title')}
         </CardTitle>
         <CardDescription>
-          Build your fear hierarchy from easiest to hardest. Start small and work your way up.
+          {t('exposureLadder.description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('exposureLadder.howToSummary'),
+          steps: t('exposureLadder.howToSteps', { returnObjects: true }) as string[],
+        }} />
+
         {/* Progress overview */}
         {items.length > 0 && (
           <div className="space-y-2">
@@ -290,17 +296,6 @@ export function ExposureLadder() {
             Add Item to Ladder
           </Button>
         )}
-
-        {/* Guidance */}
-        <div className="p-3 rounded-lg bg-muted/50 text-sm text-muted-foreground">
-          <p className="font-medium mb-1">How to use:</p>
-          <ol className="list-decimal list-inside space-y-1">
-            <li>Add situations that trigger anxiety, rated 1-10</li>
-            <li>Start practicing with the lowest-intensity items</li>
-            <li>Record each attempt, whether successful or not</li>
-            <li>Move up the ladder as you build confidence</li>
-          </ol>
-        </div>
       </CardContent>
     </Card>
   );
