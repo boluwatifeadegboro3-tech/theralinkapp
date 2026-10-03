@@ -339,6 +339,7 @@ export default function Tracks() {
         actionTitle: selectedModule.title,
         actionSource: 'track_module',
         sourceId: selectedModule.id,
+        checkinId: null,
         focusArea: selectedTrack?.name ?? null,
         route: selectedTrack ? `/tracks?trackId=${selectedTrack.id}` : null,
       });

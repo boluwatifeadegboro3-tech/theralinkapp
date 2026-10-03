@@ -78,6 +78,7 @@ export default function ColdReset() {
       actionTitle: `Cold reset · ${selected.label}`,
       actionSource: 'tool',
       sourceId: selected.id,
+      checkinId: null,
       focusArea: 'Emotional regulation',
       route: '/tools/cold-reset',
     });

@@ -128,6 +128,7 @@ export function useSkillPractice() {
         actionTitle: skill?.name ?? 'Skill practice',
         actionSource: 'skill',
         sourceId: skillId,
+        checkinId: null,
         focusArea: skill?.category ?? null,
       }).then((completionId) => {
         if (completionId && typeof confidenceRating === 'number') {

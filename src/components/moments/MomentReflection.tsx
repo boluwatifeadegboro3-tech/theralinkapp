@@ -198,6 +198,7 @@ export function MomentReflection({
           actionTitle: momentLabel,
           actionSource: 'moment',
           sourceId: momentId,
+          checkinId: null,
           focusArea: momentId,
           route: `/moments/${momentId}`,
         });
