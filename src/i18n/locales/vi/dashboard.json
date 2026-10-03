@@ -2361,7 +2361,11 @@
     "loadingMore": "Đang tải…",
     "viewAllEntries": "Xem tất cả bài viết",
     "today": "HÔM NAY",
-    "yesterday": "HÔM QUA"
+    "yesterday": "HÔM QUA",
+    "savedFromToolkit": {
+      "title": "Đã lưu từ Bộ công cụ",
+      "seeAll": "Xem tất cả"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Một suy ngẫm",
@@ -2634,7 +2638,9 @@
     "fromTracks": "Từ: Lộ trình",
     "fromJournal": "Từ: Nhật ký",
     "journalDraft": "Bản nháp nhật ký",
-    "trackFallback": "Lộ trình"
+    "trackFallback": "Lộ trình",
+    "fromSkills": "Từ: Bộ công cụ > Kỹ năng",
+    "practiceAgainPreview": "Luyện tập lại điều này"
   },
   "timeline": {
     "kindLabels": {

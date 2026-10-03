@@ -2420,7 +2420,11 @@
     "loadingMore": "Loading…",
     "viewAllEntries": "View all entries",
     "today": "TODAY",
-    "yesterday": "YESTERDAY"
+    "yesterday": "YESTERDAY",
+    "savedFromToolkit": {
+      "title": "Saved from Toolkit",
+      "seeAll": "See all"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "A reflection",
@@ -2733,7 +2737,9 @@
     "fromTracks": "From: Tracks",
     "fromJournal": "From: Journal",
     "journalDraft": "Journal draft",
-    "trackFallback": "Track"
+    "trackFallback": "Track",
+    "fromSkills": "From: Toolkit > Skills",
+    "practiceAgainPreview": "Practice this again"
   },
   "timeline": {
     "kindLabels": {

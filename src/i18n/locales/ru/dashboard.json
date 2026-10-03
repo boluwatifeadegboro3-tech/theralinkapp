@@ -2363,7 +2363,11 @@
     "loadingMore": "Загрузка…",
     "viewAllEntries": "Смотреть все записи",
     "today": "СЕГОДНЯ",
-    "yesterday": "ВЧЕРА"
+    "yesterday": "ВЧЕРА",
+    "savedFromToolkit": {
+      "title": "Сохранено из инструментов",
+      "seeAll": "Показать все"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Размышление",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Из: Треков",
     "fromJournal": "Из: Дневника",
     "journalDraft": "Черновик дневника",
-    "trackFallback": "Трек"
+    "trackFallback": "Трек",
+    "fromSkills": "Из: Инструменты > Навыки",
+    "practiceAgainPreview": "Потренироваться снова"
   },
   "timeline": {
     "kindLabels": {

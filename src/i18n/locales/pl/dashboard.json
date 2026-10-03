@@ -2373,7 +2373,11 @@
     "loadingMore": "Wczytywanie…",
     "viewAllEntries": "Zobacz wszystkie wpisy",
     "today": "DZISIAJ",
-    "yesterday": "WCZORAJ"
+    "yesterday": "WCZORAJ",
+    "savedFromToolkit": {
+      "title": "Zapisane z Narzędzi",
+      "seeAll": "Zobacz wszystko"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Refleksja",
@@ -2646,7 +2650,9 @@
     "fromTracks": "Z: Ścieżek",
     "fromJournal": "Z: Dziennika",
     "journalDraft": "Wersja robocza dziennika",
-    "trackFallback": "Ścieżka"
+    "trackFallback": "Ścieżka",
+    "fromSkills": "Z: Narzędzia > Umiejętności",
+    "practiceAgainPreview": "Poćwicz to ponownie"
   },
   "timeline": {
     "kindLabels": {

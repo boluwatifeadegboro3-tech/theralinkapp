@@ -2373,7 +2373,11 @@
     "loadingMore": "Завантаження…",
     "viewAllEntries": "Переглянути всі записи",
     "today": "СЬОГОДНІ",
-    "yesterday": "ВЧОРА"
+    "yesterday": "ВЧОРА",
+    "savedFromToolkit": {
+      "title": "Збережено з набору інструментів",
+      "seeAll": "Показати все"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Рефлексія",
@@ -2646,7 +2650,9 @@
     "fromTracks": "З: Треків",
     "fromJournal": "З: Щоденника",
     "journalDraft": "Чернетка щоденника",
-    "trackFallback": "Трек"
+    "trackFallback": "Трек",
+    "fromSkills": "Із: Набір інструментів > Навички",
+    "practiceAgainPreview": "Потренуватися знову"
   },
   "timeline": {
     "kindLabels": {

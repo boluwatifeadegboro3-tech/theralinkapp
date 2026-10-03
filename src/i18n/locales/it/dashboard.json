@@ -2363,7 +2363,11 @@
     "loadingMore": "Caricamento…",
     "viewAllEntries": "Vedi tutte le voci",
     "today": "OGGI",
-    "yesterday": "IERI"
+    "yesterday": "IERI",
+    "savedFromToolkit": {
+      "title": "Salvato dagli Strumenti",
+      "seeAll": "Vedi tutto"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Una riflessione",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Da: Percorsi",
     "fromJournal": "Da: Diario",
     "journalDraft": "Bozza del diario",
-    "trackFallback": "Percorso"
+    "trackFallback": "Percorso",
+    "fromSkills": "Da: Strumenti > Abilità",
+    "practiceAgainPreview": "Esercitati di nuovo"
   },
   "timeline": {
     "kindLabels": {

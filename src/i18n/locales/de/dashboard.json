@@ -2364,7 +2364,11 @@
     "loadingMore": "Wird geladen…",
     "viewAllEntries": "Alle Einträge ansehen",
     "today": "HEUTE",
-    "yesterday": "GESTERN"
+    "yesterday": "GESTERN",
+    "savedFromToolkit": {
+      "title": "Aus dem Toolkit gespeichert",
+      "seeAll": "Alle anzeigen"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Eine Reflexion",
@@ -2637,7 +2641,9 @@
     "fromTracks": "Von: Programme",
     "fromJournal": "Von: Journal",
     "journalDraft": "Journal-Entwurf",
-    "trackFallback": "Programm"
+    "trackFallback": "Programm",
+    "fromSkills": "Von: Toolkit > Fähigkeiten",
+    "practiceAgainPreview": "Das noch einmal üben"
   },
   "timeline": {
     "kindLabels": {

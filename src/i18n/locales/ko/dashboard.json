@@ -2363,7 +2363,11 @@
     "loadingMore": "불러오는 중…",
     "viewAllEntries": "전체 항목 보기",
     "today": "오늘",
-    "yesterday": "어제"
+    "yesterday": "어제",
+    "savedFromToolkit": {
+      "title": "도구 모음에서 저장됨",
+      "seeAll": "모두 보기"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "성찰",
@@ -2636,7 +2640,9 @@
     "fromTracks": "출처: 트랙",
     "fromJournal": "출처: 저널",
     "journalDraft": "저널 초안",
-    "trackFallback": "트랙"
+    "trackFallback": "트랙",
+    "fromSkills": "출처: 도구 모음 > 스킬",
+    "practiceAgainPreview": "다시 연습하기"
   },
   "timeline": {
     "kindLabels": {

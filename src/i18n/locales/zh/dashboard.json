@@ -2364,7 +2364,11 @@
     "loadingMore": "正在加载…",
     "viewAllEntries": "查看全部条目",
     "today": "今天",
-    "yesterday": "昨天"
+    "yesterday": "昨天",
+    "savedFromToolkit": {
+      "title": "从工具包保存",
+      "seeAll": "查看全部"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "一篇反思",
@@ -2637,7 +2641,9 @@
     "fromTracks": "来自：课程",
     "fromJournal": "来自：日记",
     "journalDraft": "日记草稿",
-    "trackFallback": "课程"
+    "trackFallback": "课程",
+    "fromSkills": "来自：工具包 > 技能",
+    "practiceAgainPreview": "再次练习这个"
   },
   "timeline": {
     "kindLabels": {

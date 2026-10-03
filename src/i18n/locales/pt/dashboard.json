@@ -2364,7 +2364,11 @@
     "loadingMore": "Carregando…",
     "viewAllEntries": "Ver todas as entradas",
     "today": "HOJE",
-    "yesterday": "ONTEM"
+    "yesterday": "ONTEM",
+    "savedFromToolkit": {
+      "title": "Salvo das Ferramentas",
+      "seeAll": "Ver tudo"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Uma reflexão",
@@ -2637,7 +2641,9 @@
     "fromTracks": "De: Trilhas",
     "fromJournal": "De: Diário",
     "journalDraft": "Rascunho do diário",
-    "trackFallback": "Trilha"
+    "trackFallback": "Trilha",
+    "fromSkills": "De: Ferramentas > Habilidades",
+    "practiceAgainPreview": "Pratique isso de novo"
   },
   "timeline": {
     "kindLabels": {

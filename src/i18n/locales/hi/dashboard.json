@@ -1925,7 +1925,11 @@
     "title": "आपने जो देखा उसका एक शांत रिकॉर्ड।",
     "today": "आज",
     "viewAllEntries": "सभी प्रविष्टियां देखें",
-    "yesterday": "कल"
+    "yesterday": "कल",
+    "savedFromToolkit": {
+      "title": "टूलकिट से सहेजा गया",
+      "seeAll": "सभी देखें"
+    }
   },
   "insightReflectionPage": {
     "answerPlaceholder": "अपना समय लें…",
@@ -2428,7 +2432,9 @@
     "fromTracks": "से: ट्रैक्स",
     "fromJournal": "से: जर्नल",
     "journalDraft": "जर्नल ड्राफ्ट",
-    "trackFallback": "ट्रैक"
+    "trackFallback": "ट्रैक",
+    "fromSkills": "से: टूलकिट > कौशल",
+    "practiceAgainPreview": "इसे फिर से अभ्यास करें"
   },
   "savedWorkCard": {
     "done": "हो गया",

@@ -2361,7 +2361,11 @@
     "loadingMore": "Memuat…",
     "viewAllEntries": "Lihat semua entri",
     "today": "HARI INI",
-    "yesterday": "KEMARIN"
+    "yesterday": "KEMARIN",
+    "savedFromToolkit": {
+      "title": "Disimpan dari Toolkit",
+      "seeAll": "Lihat semua"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Sebuah refleksi",
@@ -2634,7 +2638,9 @@
     "fromTracks": "Dari: Jalur",
     "fromJournal": "Dari: Jurnal",
     "journalDraft": "Draf jurnal",
-    "trackFallback": "Jalur"
+    "trackFallback": "Jalur",
+    "fromSkills": "Dari: Toolkit > Keterampilan",
+    "practiceAgainPreview": "Latih ini lagi"
   },
   "timeline": {
     "kindLabels": {

@@ -7,7 +7,7 @@ import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export interface SavedWorkItem {
   id: string;
-  kind: 'tool' | 'track' | 'journal' | 'energy_audit' | 'exposure_ladder' | 'thought_challenge' | 'burnout_check';
+  kind: 'tool' | 'track' | 'journal' | 'energy_audit' | 'exposure_ladder' | 'thought_challenge' | 'burnout_check' | 'skill';
   label: string;
   preview: string;
   source: string;
@@ -133,6 +133,43 @@ export function useSavedWork(limit = 50) {
       }
     }
 
+
+    // 1c. Recently practiced skills — not "unfinished" in the same sense as
+    // the items above, but the Toolkit's skills are meant to be repeated,
+    // and this is the only place a practiced skill can be found again and
+    // redone, so it belongs in "saved work" too. One entry per skill
+    // (the most recent practice), not one per log row.
+    const { data: practiceLogRows } = await (supabase as any)
+      .from('skill_practice_log')
+      .select('id, skill_id, practiced_at, notes')
+      .eq('user_id', user.id)
+      .order('practiced_at', { ascending: false })
+      .limit(limit * 4);
+    const latestPracticeBySkill = new Map<string, { id: string; practiced_at: string; notes: string | null }>();
+    for (const row of (practiceLogRows ?? []) as any[]) {
+      if (!row.skill_id || !row.practiced_at || latestPracticeBySkill.has(row.skill_id)) continue;
+      latestPracticeBySkill.set(row.skill_id, row);
+    }
+    if (latestPracticeBySkill.size) {
+      const { data: practicedSkills } = await (supabase as any)
+        .from('skill_library')
+        .select('id, name')
+        .in('id', [...latestPracticeBySkill.keys()]);
+      const skillNameById = new Map<string, string>((practicedSkills ?? []).map((row: any) => [row.id as string, row.name as string]));
+      for (const [skillId, log] of latestPracticeBySkill.entries()) {
+        const name = skillNameById.get(skillId);
+        if (!name) continue;
+        merged.push({
+          id: `skill-${log.id}`,
+          kind: 'skill',
+          label: name,
+          preview: typeof log.notes === 'string' && log.notes.trim() ? log.notes.trim().slice(0, 90) : t('savedWork.practiceAgainPreview'),
+          source: t('savedWork.fromSkills'),
+          createdAt: log.practiced_at,
+          route: `/toolkit?view=skills&openSkill=${skillId}`,
+        });
+      }
+    }
 
     // 2. Tracks/modules started but not completed.
     const { data: trackProgress } = await (supabase as any)
@@ -270,10 +307,11 @@ export function useSavedWork(limit = 50) {
         item.kind === 'energy_audit' ||
         item.kind === 'exposure_ladder' ||
         item.kind === 'thought_challenge' ||
-        item.kind === 'burnout_check'
+        item.kind === 'burnout_check' ||
+        item.kind === 'skill'
       ) {
-        // These 4 dedicated tables have no completed_at/dismissed_at column —
-        // the dismissal record above is the only thing that needs to happen.
+        // These have no completed_at/dismissed_at column to update — the
+        // dismissal record above is the only thing that needs to happen.
         return;
       }
       const id = item.id.replace(/^tool-/, '');

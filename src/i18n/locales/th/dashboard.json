@@ -2361,7 +2361,11 @@
     "loadingMore": "กำลังโหลด…",
     "viewAllEntries": "ดูรายการทั้งหมด",
     "today": "วันนี้",
-    "yesterday": "เมื่อวาน"
+    "yesterday": "เมื่อวาน",
+    "savedFromToolkit": {
+      "title": "บันทึกจากชุดเครื่องมือ",
+      "seeAll": "ดูทั้งหมด"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "การทบทวน",
@@ -2634,7 +2638,9 @@
     "fromTracks": "จาก: คอร์ส",
     "fromJournal": "จาก: บันทึกประจำวัน",
     "journalDraft": "ฉบับร่างบันทึกประจำวัน",
-    "trackFallback": "คอร์ส"
+    "trackFallback": "คอร์ส",
+    "fromSkills": "จาก: ชุดเครื่องมือ > ทักษะ",
+    "practiceAgainPreview": "ฝึกสิ่งนี้อีกครั้ง"
   },
   "timeline": {
     "kindLabels": {

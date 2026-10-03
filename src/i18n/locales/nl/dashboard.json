@@ -2363,7 +2363,11 @@
     "loadingMore": "Laden…",
     "viewAllEntries": "Bekijk alle items",
     "today": "VANDAAG",
-    "yesterday": "GISTEREN"
+    "yesterday": "GISTEREN",
+    "savedFromToolkit": {
+      "title": "Opgeslagen vanuit Toolkit",
+      "seeAll": "Alles bekijken"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Een reflectie",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Van: Trajecten",
     "fromJournal": "Van: Dagboek",
     "journalDraft": "Dagboekconcept",
-    "trackFallback": "Traject"
+    "trackFallback": "Traject",
+    "fromSkills": "Van: Toolkit > Vaardigheden",
+    "practiceAgainPreview": "Dit nog eens oefenen"
   },
   "timeline": {
     "kindLabels": {

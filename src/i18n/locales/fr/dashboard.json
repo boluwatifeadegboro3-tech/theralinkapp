@@ -2363,7 +2363,11 @@
     "loadingMore": "Chargement…",
     "viewAllEntries": "Voir toutes les entrées",
     "today": "AUJOURD'HUI",
-    "yesterday": "HIER"
+    "yesterday": "HIER",
+    "savedFromToolkit": {
+      "title": "Enregistré depuis la boîte à outils",
+      "seeAll": "Tout voir"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Une réflexion",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Depuis : Parcours",
     "fromJournal": "Depuis : Journal",
     "journalDraft": "Brouillon du journal",
-    "trackFallback": "Parcours"
+    "trackFallback": "Parcours",
+    "fromSkills": "Depuis : Boîte à outils > Compétences",
+    "practiceAgainPreview": "Pratiquer à nouveau"
   },
   "timeline": {
     "kindLabels": {

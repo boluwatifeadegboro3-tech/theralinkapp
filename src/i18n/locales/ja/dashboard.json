@@ -2364,7 +2364,11 @@
     "loadingMore": "読み込んでいます…",
     "viewAllEntries": "すべてのエントリーを見る",
     "today": "今日",
-    "yesterday": "昨日"
+    "yesterday": "昨日",
+    "savedFromToolkit": {
+      "title": "ツールキットから保存",
+      "seeAll": "すべて見る"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "振り返り",
@@ -2637,7 +2641,9 @@
     "fromTracks": "トラックより",
     "fromJournal": "ジャーナルより",
     "journalDraft": "ジャーナルの下書き",
-    "trackFallback": "トラック"
+    "trackFallback": "トラック",
+    "fromSkills": "元: ツールキット > スキル",
+    "practiceAgainPreview": "もう一度練習する"
   },
   "timeline": {
     "kindLabels": {

@@ -2363,7 +2363,11 @@
     "loadingMore": "جارٍ التحميل…",
     "viewAllEntries": "عرض جميع المدخلات",
     "today": "اليوم",
-    "yesterday": "أمس"
+    "yesterday": "أمس",
+    "savedFromToolkit": {
+      "title": "محفوظ من مجموعة الأدوات",
+      "seeAll": "عرض الكل"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "تأمل",
@@ -2636,7 +2640,9 @@
     "fromTracks": "من: المسارات",
     "fromJournal": "من: اليوميات",
     "journalDraft": "مسودة اليوميات",
-    "trackFallback": "مسار"
+    "trackFallback": "مسار",
+    "fromSkills": "من: مجموعة الأدوات > المهارات",
+    "practiceAgainPreview": "مارس هذا مرة أخرى"
   },
   "timeline": {
     "kindLabels": {

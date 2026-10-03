@@ -2363,7 +2363,11 @@
     "today": "BUGÜN",
     "yesterday": "DÜN",
     "back": "Geri",
-    "filterAria": "Girdileri filtrele"
+    "filterAria": "Girdileri filtrele",
+    "savedFromToolkit": {
+      "title": "Araç Setinden Kaydedildi",
+      "seeAll": "Tümünü gör"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Bir yansıma",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Kaynak: Programlar",
     "fromJournal": "Kaynak: Günlük",
     "journalDraft": "Günlük taslağı",
-    "trackFallback": "Program"
+    "trackFallback": "Program",
+    "fromSkills": "Kaynak: Araç Seti > Beceriler",
+    "practiceAgainPreview": "Bunu tekrar pratik yap"
   },
   "timeline": {
     "kindLabels": {

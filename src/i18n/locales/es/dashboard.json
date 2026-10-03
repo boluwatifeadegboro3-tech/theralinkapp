@@ -2363,7 +2363,11 @@
     "loadingMore": "Cargando…",
     "viewAllEntries": "Ver todas las entradas",
     "today": "HOY",
-    "yesterday": "AYER"
+    "yesterday": "AYER",
+    "savedFromToolkit": {
+      "title": "Guardado desde Herramientas",
+      "seeAll": "Ver todo"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Una reflexión",
@@ -2636,7 +2640,9 @@
     "fromTracks": "Desde: Rutas",
     "fromJournal": "Desde: Diario",
     "journalDraft": "Borrador del diario",
-    "trackFallback": "Ruta"
+    "trackFallback": "Ruta",
+    "fromSkills": "De: Herramientas > Habilidades",
+    "practiceAgainPreview": "Practica esto de nuevo"
   },
   "timeline": {
     "kindLabels": {
