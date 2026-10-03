@@ -251,7 +251,7 @@ export default function CheckInFlow() {
       if (error || d.source !== 'ai') throw new Error('unavailable');
 
       if (Array.isArray(d.feeling_tags) && d.feeling_tags.length) {
-        setAiTags((prev) => unique([...prev, ...d.feeling_tags]).slice(0, 8));
+        setAiTags(unique(d.feeling_tags as string[]).slice(0, 8));
       }
       if (Array.isArray(d.themes) && d.themes.length) setAiThemes(d.themes);
       if (Array.isArray(d.body_zones) && d.body_zones.length) setAiZones(d.body_zones);
