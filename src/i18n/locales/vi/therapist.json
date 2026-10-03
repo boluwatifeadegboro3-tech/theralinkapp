@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "Lịch trống hàng tuần",
     "inclusivitySpecialisms": "Hòa nhập & Chuyên môn",
     "clientReviews": "Đánh giá từ khách hàng",
-    "introVideoTitle": "Giới thiệu nhà trị liệu"
+    "introVideoTitle": "Giới thiệu nhà trị liệu",
+    "accreditationBody": "Cơ quan công nhận",
+    "accreditationNumber": "Số đăng ký"
   },
   "onboarding": {
     "meta": {

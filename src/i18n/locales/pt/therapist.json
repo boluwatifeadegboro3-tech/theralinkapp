@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "Disponibilidade semanal",
     "inclusivitySpecialisms": "Inclusão e especializações",
     "clientReviews": "Avaliações de clientes",
-    "introVideoTitle": "Apresentação do terapeuta"
+    "introVideoTitle": "Apresentação do terapeuta",
+    "accreditationBody": "Órgão de credenciamento",
+    "accreditationNumber": "Número de registro"
   },
   "onboarding": {
     "meta": {

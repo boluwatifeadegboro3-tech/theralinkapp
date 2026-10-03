@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "週間の空き状況",
     "inclusivitySpecialisms": "インクルーシビティと専門分野",
     "clientReviews": "クライアントのレビュー",
-    "introVideoTitle": "セラピスト紹介動画"
+    "introVideoTitle": "セラピスト紹介動画",
+    "accreditationBody": "認定機関",
+    "accreditationNumber": "登録番号"
   },
   "onboarding": {
     "meta": {

@@ -1371,7 +1371,9 @@
     "weeklyAvailability": "Wekelijkse beschikbaarheid",
     "inclusivitySpecialisms": "Inclusiviteit & specialismen",
     "clientReviews": "Beoordelingen van cliënten",
-    "introVideoTitle": "Introductie van de therapeut"
+    "introVideoTitle": "Introductie van de therapeut",
+    "accreditationBody": "Accreditatie-instantie",
+    "accreditationNumber": "Registratienummer"
   },
   "sessionRequestsCard": {
     "filterAll": "Alle",

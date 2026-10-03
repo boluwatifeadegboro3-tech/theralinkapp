@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "Еженедельная доступность",
     "inclusivitySpecialisms": "Инклюзивность и специализации",
     "clientReviews": "Отзывы клиентов",
-    "introVideoTitle": "Знакомство с терапевтом"
+    "introVideoTitle": "Знакомство с терапевтом",
+    "accreditationBody": "Аккредитующий орган",
+    "accreditationNumber": "Регистрационный номер"
   },
   "onboarding": {
     "meta": {

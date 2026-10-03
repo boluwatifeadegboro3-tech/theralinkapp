@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "เวลาว่างรายสัปดาห์",
     "inclusivitySpecialisms": "การยอมรับความหลากหลายและความเชี่ยวชาญเฉพาะทาง",
     "clientReviews": "รีวิวจากผู้รับบริการ",
-    "introVideoTitle": "วิดีโอแนะนำตัวนักบำบัด"
+    "introVideoTitle": "วิดีโอแนะนำตัวนักบำบัด",
+    "accreditationBody": "หน่วยงานรับรอง",
+    "accreditationNumber": "หมายเลขทะเบียน"
   },
   "onboarding": {
     "meta": {

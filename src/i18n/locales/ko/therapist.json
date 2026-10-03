@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "주간 상담 가능 시간",
     "inclusivitySpecialisms": "포용성 및 전문 분야",
     "clientReviews": "내담자 리뷰",
-    "introVideoTitle": "치료사 소개"
+    "introVideoTitle": "치료사 소개",
+    "accreditationBody": "인증 기관",
+    "accreditationNumber": "등록 번호"
   },
   "onboarding": {
     "meta": {

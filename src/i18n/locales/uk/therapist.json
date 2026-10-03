@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "Тижнева доступність",
     "inclusivitySpecialisms": "Інклюзивність і спеціалізації",
     "clientReviews": "Відгуки клієнтів",
-    "introVideoTitle": "Знайомство з терапевтом"
+    "introVideoTitle": "Знайомство з терапевтом",
+    "accreditationBody": "Орган акредитації",
+    "accreditationNumber": "Реєстраційний номер"
   },
   "onboarding": {
     "meta": {
