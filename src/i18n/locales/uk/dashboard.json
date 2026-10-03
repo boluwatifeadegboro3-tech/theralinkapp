@@ -2707,7 +2707,9 @@
       "defaultActionLabel": "Певна дія",
       "helpedBefore": "Допомогло {{helpful}} з останніх {{total}} разів, коли ви це пробували.",
       "worthTrying": "{{label}} допомогло принаймні один раз.",
-      "notEnoughEvidence": "Ви спробували {{label}}; Theralink досі вчиться, наскільки це вам підходить."
+      "notEnoughEvidence": "Ви спробували {{label}}; Theralink досі вчиться, наскільки це вам підходить.",
+      "momentWorthTrying": "Робота з «{{label}}» допомогла принаймні один раз.",
+      "momentNotEnoughEvidence": "Ви попрацювали з «{{label}}»; Theralink досі вчиться, наскільки це вам підходить."
     },
     "action": {
       "markedHelpful": "Позначено як корисне",

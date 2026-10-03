@@ -2707,7 +2707,9 @@
       "defaultActionLabel": "Pewne działanie",
       "helpedBefore": "Pomogło {{helpful}} z ostatnich {{total}} razy, gdy tego próbowałeś/aś.",
       "worthTrying": "{{label}} pomogło przynajmniej raz.",
-      "notEnoughEvidence": "Wypróbowałeś/aś {{label}}; Theralink wciąż uczy się, jak to do Ciebie pasuje."
+      "notEnoughEvidence": "Wypróbowałeś/aś {{label}}; Theralink wciąż uczy się, jak to do Ciebie pasuje.",
+      "momentWorthTrying": "Radzenie sobie z „{{label}}” pomogło przynajmniej raz.",
+      "momentNotEnoughEvidence": "Poradziłeś/aś sobie z „{{label}}”; Theralink wciąż uczy się, jak to do Ciebie pasuje."
     },
     "action": {
       "markedHelpful": "Oznaczone jako pomocne",

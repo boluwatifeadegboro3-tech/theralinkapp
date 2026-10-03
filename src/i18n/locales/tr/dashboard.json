@@ -2697,7 +2697,9 @@
       "defaultActionLabel": "Bir eylem",
       "helpedBefore": "Son {{total}} denemenin {{helpful}} tanesinde yardımcı oldu.",
       "worthTrying": "{{label}} en az bir kez yardımcı oldu.",
-      "notEnoughEvidence": "{{label}} denedin; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
+      "notEnoughEvidence": "{{label}} denedin; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor.",
+      "momentWorthTrying": "\"{{label}}\" ile başa çıkmak en az bir kez yardımcı oldu.",
+      "momentNotEnoughEvidence": "\"{{label}}\" ile başa çıktın; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
     },
     "action": {
       "markedHelpful": "Yardımcı olarak işaretlendi",

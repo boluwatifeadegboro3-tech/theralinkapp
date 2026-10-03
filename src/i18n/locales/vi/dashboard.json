@@ -2695,7 +2695,9 @@
       "defaultActionLabel": "Một hành động",
       "helpedBefore": "Đã hữu ích {{helpful}} trong số {{total}} lần gần nhất bạn thử.",
       "worthTrying": "{{label}} đã hữu ích ít nhất một lần.",
-      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
+      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không.",
+      "momentWorthTrying": "Vượt qua \"{{label}}\" đã hữu ích ít nhất một lần.",
+      "momentNotEnoughEvidence": "Bạn đã vượt qua \"{{label}}\"; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
     },
     "action": {
       "markedHelpful": "Đánh dấu là hữu ích",

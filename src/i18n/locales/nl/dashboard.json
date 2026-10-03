@@ -2697,7 +2697,9 @@
       "defaultActionLabel": "Een actie",
       "helpedBefore": "Hielp {{helpful}} van de laatste {{total}} keer dat je het probeerde.",
       "worthTrying": "{{label}} heeft minstens één keer geholpen.",
-      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past."
+      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past.",
+      "momentWorthTrying": "Werken aan \"{{label}}\" heeft minstens één keer geholpen.",
+      "momentNotEnoughEvidence": "Je hebt gewerkt aan \"{{label}}\"; Theralink leert nog hoe dit bij je past."
     },
     "action": {
       "markedHelpful": "Gemarkeerd als nuttig",

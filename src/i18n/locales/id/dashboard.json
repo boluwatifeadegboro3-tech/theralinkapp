@@ -2695,7 +2695,9 @@
       "defaultActionLabel": "Sebuah tindakan",
       "helpedBefore": "Membantu {{helpful}} dari {{total}} kali terakhir kamu mencobanya.",
       "worthTrying": "{{label}} membantu setidaknya sekali.",
-      "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu."
+      "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu.",
+      "momentWorthTrying": "Mengatasi \"{{label}}\" membantu setidaknya sekali.",
+      "momentNotEnoughEvidence": "Kamu mengatasi \"{{label}}\"; Theralink masih mempelajari seberapa cocok ini untukmu."
     },
     "action": {
       "markedHelpful": "Ditandai membantu",
