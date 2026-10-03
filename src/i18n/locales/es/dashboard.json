@@ -182,7 +182,12 @@
       "tasteDefault3": "Chupa un caramelo de menta",
       "smellDefault1": "Enciende una vela aromática",
       "smellDefault2": "Aceites esenciales (lavanda)",
-      "smellDefault3": "Café recién hecho"
+      "smellDefault3": "Café recién hecho",
+      "howToSteps": [
+        "Agrega cosas que calmen cada uno de tus cinco sentidos.",
+        "Usa las sugerencias predeterminadas si te quedas sin ideas.",
+        "Guarda tu kit para que esté listo cuando necesites conectar con el presente."
+      ]
     },
     "safePlace": {
       "title": "Visualización de Lugar Seguro",
@@ -208,7 +213,12 @@
       "feelPlaceholder": "ej., Brisa cálida, hierba suave...",
       "smell": "Oler",
       "smellQ": "¿Qué hueles?",
-      "smellPlaceholder": "ej., Lluvia fresca, flores, el océano..."
+      "smellPlaceholder": "ej., Lluvia fresca, flores, el océano...",
+      "howToSteps": [
+        "Imagina un lugar que se sienta tranquilo y seguro, real o imaginado.",
+        "Recorre lo que verías, oirías, sentirías y olerías allí.",
+        "Guárdalo para poder volver a él siempre que te sientas abrumado."
+      ]
     }
   },
   "moodGoal.hitTitle": "¡Alcanzaste tu meta de ánimo! 🎉",

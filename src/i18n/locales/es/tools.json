@@ -556,7 +556,14 @@
         "label": "Programar tiempo de preocupación",
         "description": "Fija un momento específico para retomar esta preocupación"
       }
-    }
+    },
+    "howToSummary": "Clasifica una preocupación en algo sobre lo que puedes actuar o algo que necesitas soltar, usando el método clásico del árbol de preocupaciones.",
+    "howToSteps": [
+      "Nombra la preocupación en la que estás atascado.",
+      "Pregúntate: ¿hay algo que realmente pueda hacer al respecto?",
+      "Si es sí, haz un pequeño plan de acción. Si es no, practica soltarla.",
+      "Nota cómo se siente haberla clasificado de cualquiera de las dos formas."
+    ]
   },
   "anxietyCycle": {
     "title": "El Ciclo de la Ansiedad",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Traducción guardada",
     "toastSavedDescription": "Añadida a tu biblioteca de vocabulario amable.",
     "toastDeletedTitle": "Eliminado",
-    "toastDeletedDescription": "Traducción eliminada."
+    "toastDeletedDescription": "Traducción eliminada.",
+    "howToSummary": "Cuando tu crítico interno se alza, esta herramienta te ayuda a notar el pensamiento duro y reescribirlo con una voz más amable y honesta.",
+    "howToSteps": [
+      "Escribe exactamente lo que dice tu crítico interno.",
+      "Usa una pista orientadora si no sabes cómo responder.",
+      "Escribe una traducción compasiva y más equilibrada de ese pensamiento.",
+      "Guárdala en tu biblioteca para poder volver a ella más tarde."
+    ]
   },
   "sessionPrep": {
     "title": "Preparación para la Sesión",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Guardado. La práctica constante construye capacidad de regulación con el tiempo.",
     "useAnotherTechnique": "Usar otra técnica",
     "toastSaved": "Sesión TIPP guardada",
-    "toastSaveFailed": "No se pudo guardar. inténtalo de nuevo"
+    "toastSaveFailed": "No se pudo guardar. inténtalo de nuevo",
+    "howToSummary": "TIPP usa la fisiología de tu cuerpo para bajar rápidamente una emoción abrumadora — elige una técnica y síguela hasta el final.",
+    "howToSteps": [
+      "Elige la técnica que se ajuste a lo que tienes disponible ahora mismo.",
+      "Califica qué tan intenso es el sentimiento antes de empezar.",
+      "Sigue los pasos de esa técnica.",
+      "Califica la intensidad de nuevo después para ver qué cambió."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Estilos de Apego",
@@ -1298,7 +1319,12 @@
       "p3": "Observa el impulso sin juzgarlo. Es información, no una orden.",
       "p4": "Ya pasaste la mitad. Muchos impulsos alcanzan su punto máximo entre 5 y 10 minutos. Nota si está cambiando.",
       "p5": "Tú no eres tu impulso. Hay espacio entre el sentimiento y la acción. Estás en ese espacio."
-    }
+    },
+    "howToSteps": [
+      "Observa el impulso sin actuar sobre él.",
+      "Mira cómo sube, alcanza su punto máximo y pasa como una ola.",
+      "Mantente presente — la mayoría de los impulsos pierden su intensidad máxima en unos 15 minutos."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Plan de Prevención de Recaídas",

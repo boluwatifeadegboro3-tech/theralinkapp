@@ -556,7 +556,14 @@
         "label": "Zorgtijd inplannen",
         "description": "Stel een specifiek moment vast om op deze zorg terug te komen"
       }
-    }
+    },
+    "howToSummary": "Sorteer een zorg in iets waarop je kunt handelen of iets dat je moet loslaten, met de klassieke zorgenboom-methode.",
+    "howToSteps": [
+      "Benoem de zorg waarbij je vastloopt.",
+      "Vraag jezelf af: is er iets wat ik hier echt aan kan doen?",
+      "Als ja, maak een klein actieplan. Als nee, oefen met loslaten.",
+      "Merk op hoe het voelt om het op een van beide manieren te hebben gesorteerd."
+    ]
   },
   "anxietyCycle": {
     "title": "De Angstkringloop",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Vertaling opgeslagen",
     "toastSavedDescription": "Toegevoegd aan je bibliotheek met vriendelijke taal.",
     "toastDeletedTitle": "Verwijderd",
-    "toastDeletedDescription": "Vertaling verwijderd."
+    "toastDeletedDescription": "Vertaling verwijderd.",
+    "howToSummary": "Wanneer je innerlijke criticus luid wordt, helpt deze tool je de harde gedachte op te merken en die om te schrijven met een vriendelijkere, eerlijkere stem.",
+    "howToSteps": [
+      "Schrijf precies op wat je innerlijke criticus zegt.",
+      "Gebruik een leidende prompt als je vastloopt op hoe te reageren.",
+      "Schrijf een meer compassievolle, evenwichtigere vertaling van die gedachte.",
+      "Sla het op in je bibliotheek zodat je er later op kunt terugkomen."
+    ]
   },
   "sessionPrep": {
     "title": "Sessievoorbereiding",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Opgeslagen. Consistent oefenen bouwt in de loop van de tijd regulatievermogen op.",
     "useAnotherTechnique": "Gebruik een andere techniek",
     "toastSaved": "TIPP-sessie opgeslagen",
-    "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw"
+    "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw",
+    "howToSummary": "TIPP gebruikt de fysiologie van je lichaam om overweldigende emoties snel te verlagen — kies één techniek en voer die volledig uit.",
+    "howToSteps": [
+      "Kies de techniek die past bij wat je nu beschikbaar hebt.",
+      "Beoordeel hoe intens het gevoel is voordat je begint.",
+      "Volg de stappen voor die techniek.",
+      "Beoordeel de intensiteit daarna opnieuw om te zien wat er veranderd is."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Hechtingsstijlen",
@@ -1298,7 +1319,12 @@
       "p3": "Observeer de hunkering zonder erover te oordelen. Het is informatie, geen bevel.",
       "p4": "Je bent voorbij het halverwege punt. Veel hunkeringen pieken tussen de 5–10 minuten. Merk op of het verandert.",
       "p5": "Jij bent niet je hunkering. Er is ruimte tussen het gevoel en de actie. Jij bevindt je in die ruimte."
-    }
+    },
+    "howToSteps": [
+      "Merk de drang op zonder erop te reageren.",
+      "Zie hem opkomen, een piek bereiken en voorbijgaan als een golf.",
+      "Blijf aanwezig — de meeste drangen verliezen hun piekintensiteit binnen ongeveer 15 minuten."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Terugvalpreventieplan",

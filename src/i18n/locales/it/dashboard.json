@@ -318,7 +318,12 @@
       "tasteDefault3": "Succhia una caramella alla menta",
       "smellDefault1": "Accendi una candela profumata",
       "smellDefault2": "Oli essenziali (lavanda)",
-      "smellDefault3": "Caffè fresco"
+      "smellDefault3": "Caffè fresco",
+      "howToSteps": [
+        "Aggiungi cose che calmano ciascuno dei tuoi cinque sensi.",
+        "Usa i suggerimenti predefiniti se non hai idee.",
+        "Salva il tuo kit così è pronto ogni volta che hai bisogno di radicamento."
+      ]
     },
     "safePlace": {
       "title": "Visualizzazione del Luogo Sicuro",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "es., Brezza calda...",
       "smell": "Annusare",
       "smellQ": "Cosa annusi?",
-      "smellPlaceholder": "es., Pioggia fresca, fiori..."
+      "smellPlaceholder": "es., Pioggia fresca, fiori...",
+      "howToSteps": [
+        "Immagina un luogo che ti sembri calmo e sicuro — reale o immaginario.",
+        "Ripercorri cosa vedresti, sentiresti e annuseresti lì.",
+        "Salvalo così puoi tornarci ogni volta che ti senti sopraffatto."
+      ]
     }
   },
   "moodGoal.hitTitle": "Hai raggiunto il tuo obiettivo! 🎉",

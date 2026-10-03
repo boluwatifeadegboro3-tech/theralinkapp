@@ -556,7 +556,14 @@
         "label": "Lên lịch thời gian lo lắng",
         "description": "Đặt một thời điểm cụ thể để xem lại nỗi lo này"
       }
-    }
+    },
+    "howToSummary": "Phân loại một lo lắng thành thứ bạn có thể hành động hoặc thứ bạn cần buông bỏ, sử dụng phương pháp cây lo lắng cổ điển.",
+    "howToSteps": [
+      "Đặt tên cho lo lắng mà bạn đang bị kẹt.",
+      "Hỏi bản thân: có điều gì tôi thực sự có thể làm về việc này không?",
+      "Nếu có, hãy lập một kế hoạch hành động nhỏ. Nếu không, hãy thực hành buông bỏ.",
+      "Nhận biết cảm giác thế nào sau khi đã phân loại nó theo cách nào đó."
+    ]
   },
   "anxietyCycle": {
     "title": "Vòng lặp lo âu",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Đã lưu bản dịch",
     "toastSavedDescription": "Đã thêm vào thư viện từ vựng dịu dàng của bạn.",
     "toastDeletedTitle": "Đã xóa",
-    "toastDeletedDescription": "Đã xóa bản dịch."
+    "toastDeletedDescription": "Đã xóa bản dịch.",
+    "howToSummary": "Khi nhà phê bình nội tâm của bạn lớn tiếng, công cụ này giúp bạn nhận ra suy nghĩ khắc nghiệt đó và viết lại bằng một giọng điệu tử tế, trung thực hơn.",
+    "howToSteps": [
+      "Viết ra chính xác những gì nhà phê bình nội tâm của bạn đang nói.",
+      "Sử dụng một gợi ý hướng dẫn nếu bạn không biết phải phản hồi thế nào.",
+      "Viết một bản dịch nhân từ, cân bằng hơn của suy nghĩ đó.",
+      "Lưu vào thư viện của bạn để có thể quay lại sau."
+    ]
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Đã lưu. Luyện tập đều đặn xây dựng khả năng điều hòa theo thời gian.",
     "useAnotherTechnique": "Dùng kỹ thuật khác",
     "toastSaved": "Đã lưu buổi TIPP",
-    "toastSaveFailed": "Không thể lưu. Hãy thử lại"
+    "toastSaveFailed": "Không thể lưu. Hãy thử lại",
+    "howToSummary": "TIPP sử dụng sinh lý cơ thể của bạn để giảm nhanh cảm xúc quá tải — chọn một kỹ thuật và thực hiện đến cùng.",
+    "howToSteps": [
+      "Chọn kỹ thuật phù hợp với những gì bạn có sẵn ngay bây giờ.",
+      "Đánh giá mức độ mạnh của cảm giác trước khi bạn bắt đầu.",
+      "Làm theo các bước của kỹ thuật đó.",
+      "Đánh giá lại mức độ mạnh sau đó để xem điều gì đã thay đổi."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Kiểu gắn bó",
@@ -1298,7 +1319,12 @@
       "p3": "Hãy quan sát cơn thèm mà không phán xét nó. Đó là thông tin, không phải mệnh lệnh.",
       "p4": "Bạn đã qua nửa chặng đường. Nhiều cơn thèm đạt đỉnh trong khoảng 5-10 phút. Hãy để ý xem nó có đang thay đổi không.",
       "p5": "Bạn không phải là cơn thèm của bạn. Có một khoảng cách giữa cảm giác và hành động. Bạn đang ở trong khoảng cách đó."
-    }
+    },
+    "howToSteps": [
+      "Nhận biết sự thôi thúc mà không hành động theo nó.",
+      "Quan sát nó dâng lên, đạt đỉnh và trôi qua như một con sóng.",
+      "Giữ sự hiện diện — hầu hết các cơn thôi thúc mất đi cường độ cao nhất trong khoảng 15 phút."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Kế hoạch Phòng ngừa Tái phát",

@@ -318,7 +318,12 @@
       "tasteDefault3": "Ngậm một viên kẹo bạc hà",
       "smellDefault1": "Thắp một cây nến thơm",
       "smellDefault2": "Tinh dầu (oải hương)",
-      "smellDefault3": "Cà phê mới pha"
+      "smellDefault3": "Cà phê mới pha",
+      "howToSteps": [
+        "Thêm những thứ làm dịu từng giác quan trong năm giác quan của bạn.",
+        "Sử dụng các gợi ý mặc định nếu bạn không có ý tưởng.",
+        "Lưu bộ công cụ của bạn để nó sẵn sàng bất cứ khi nào bạn cần sự neo giữ."
+      ]
     },
     "safePlace": {
       "title": "Hình dung nơi an toàn",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "ví dụ: Làn gió ấm, cỏ mềm dưới chân, chăn ấm cúng...",
       "smell": "Ngửi thấy",
       "smellQ": "Bạn ngửi thấy gì?",
-      "smellPlaceholder": "ví dụ: Mưa mới, hoa, biển cả..."
+      "smellPlaceholder": "ví dụ: Mưa mới, hoa, biển cả...",
+      "howToSteps": [
+        "Hình dung một nơi cảm thấy yên bình và an toàn — có thật hoặc tưởng tượng.",
+        "Đi qua những gì bạn sẽ thấy, nghe, cảm nhận và ngửi thấy ở đó.",
+        "Lưu lại để bạn có thể quay lại bất cứ khi nào cảm thấy quá tải."
+      ]
     }
   },
   "moodGoal.hitTitle": "Bạn đã đạt được mục tiêu tâm trạng của mình! 🎉",

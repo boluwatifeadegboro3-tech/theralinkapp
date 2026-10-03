@@ -556,7 +556,14 @@
         "label": "Jadwalkan waktu khawatir",
         "description": "Tetapkan waktu tertentu untuk meninjau kembali kekhawatiran ini"
       }
-    }
+    },
+    "howToSummary": "Kelompokkan kekhawatiran menjadi sesuatu yang bisa Anda tindaklanjuti atau sesuatu yang perlu Anda lepaskan, menggunakan metode worry-tree klasik.",
+    "howToSteps": [
+      "Beri nama kekhawatiran yang membuat Anda terjebak.",
+      "Tanyakan pada diri sendiri: apakah ada yang benar-benar bisa saya lakukan tentang ini?",
+      "Jika ya, buat rencana tindakan kecil. Jika tidak, berlatihlah melepaskannya.",
+      "Perhatikan bagaimana rasanya setelah mengelompokkannya dengan cara apa pun."
+    ]
   },
   "anxietyCycle": {
     "title": "Siklus Kecemasan",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Terjemahan disimpan",
     "toastSavedDescription": "Ditambahkan ke pustaka kosakata lembutmu.",
     "toastDeletedTitle": "Dihapus",
-    "toastDeletedDescription": "Terjemahan dihapus."
+    "toastDeletedDescription": "Terjemahan dihapus.",
+    "howToSummary": "Saat kritikus batin Anda semakin keras, alat ini membantu Anda menangkap pikiran keras itu dan menulisnya ulang dengan suara yang lebih lembut dan lebih jujur.",
+    "howToSteps": [
+      "Tulis persis apa yang dikatakan kritikus batin Anda.",
+      "Gunakan petunjuk pemandu jika Anda bingung bagaimana merespons.",
+      "Tulis terjemahan yang lebih penuh kasih dan seimbang dari pikiran itu.",
+      "Simpan di perpustakaan Anda agar bisa kembali ke sana nanti."
+    ]
   },
   "sessionPrep": {
     "title": "Persiapan Sesi",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Tersimpan. Latihan yang konsisten membangun kapasitas regulasi seiring waktu.",
     "useAnotherTechnique": "Gunakan teknik lain",
     "toastSaved": "Sesi TIPP disimpan",
-    "toastSaveFailed": "Tidak dapat menyimpan. coba lagi"
+    "toastSaveFailed": "Tidak dapat menyimpan. coba lagi",
+    "howToSummary": "TIPP menggunakan fisiologi tubuh Anda untuk menurunkan emosi yang luar biasa dengan cepat — pilih satu teknik dan ikuti sampai selesai.",
+    "howToSteps": [
+      "Pilih teknik yang sesuai dengan apa yang Anda miliki saat ini.",
+      "Nilai seberapa intens perasaan itu sebelum Anda mulai.",
+      "Ikuti langkah-langkah untuk teknik itu.",
+      "Nilai kembali intensitasnya setelahnya untuk melihat apa yang berubah."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Gaya Kelekatan",
@@ -1298,7 +1319,12 @@
       "p3": "Amati dorongan itu tanpa menghakiminya. Itu adalah informasi, bukan perintah.",
       "p4": "Anda telah melewati separuh waktu. Banyak dorongan memuncak antara 5–10 menit. Perhatikan apakah itu sedang berubah.",
       "p5": "Anda bukanlah dorongan Anda. Ada ruang antara perasaan dan tindakan. Anda berada dalam ruang itu."
-    }
+    },
+    "howToSteps": [
+      "Perhatikan dorongan itu tanpa bertindak sesuai dengannya.",
+      "Lihat dorongan itu naik, memuncak, dan berlalu seperti gelombang.",
+      "Tetap hadir — sebagian besar dorongan kehilangan intensitas puncaknya dalam sekitar 15 menit."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Rencana Pencegahan Kekambuhan",

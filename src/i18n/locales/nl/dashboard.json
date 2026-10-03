@@ -318,7 +318,12 @@
       "tasteDefault3": "Zuig op een muntje",
       "smellDefault1": "Steek een geurkaars aan",
       "smellDefault2": "Etherische oliën (lavendel)",
-      "smellDefault3": "Verse koffie"
+      "smellDefault3": "Verse koffie",
+      "howToSteps": [
+        "Voeg dingen toe die elk van je vijf zintuigen kalmeren.",
+        "Gebruik de voorgestelde standaardwaarden als je geen ideeën hebt.",
+        "Sla je set op zodat die klaar is wanneer je grounding nodig hebt."
+      ]
     },
     "safePlace": {
       "title": "Veilige Plek Visualisatie",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "bijv., Warme bries...",
       "smell": "Ruiken",
       "smellQ": "Wat ruik je?",
-      "smellPlaceholder": "bijv., Frisse regen, bloemen..."
+      "smellPlaceholder": "bijv., Frisse regen, bloemen...",
+      "howToSteps": [
+        "Stel je een plek voor die rustig en veilig aanvoelt — echt of verbeeld.",
+        "Loop door wat je daar zou zien, horen, voelen en ruiken.",
+        "Sla het op zodat je er altijd naar kunt terugkeren als je je overweldigd voelt."
+      ]
     }
   },
   "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt! 🎉",

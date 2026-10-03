@@ -556,7 +556,14 @@
         "label": "Sorgenzeit einplanen",
         "description": "Lege eine bestimmte Zeit fest, um diese Sorge erneut zu betrachten"
       }
-    }
+    },
+    "howToSummary": "Sortiere eine Sorge in etwas, auf das du reagieren kannst, oder etwas, das du loslassen musst, mit der klassischen Sorgenbaum-Methode.",
+    "howToSteps": [
+      "Benenne die Sorge, bei der du feststeckst.",
+      "Frag dich: Kann ich hier wirklich etwas tun?",
+      "Wenn ja, erstelle einen kleinen Aktionsplan. Wenn nein, übe, sie loszulassen.",
+      "Beachte, wie es sich anfühlt, sie auf die eine oder andere Weise eingeordnet zu haben."
+    ]
   },
   "anxietyCycle": {
     "title": "Der Angstkreislauf",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Übersetzung gespeichert",
     "toastSavedDescription": "Zu deiner Bibliothek freundlicher Worte hinzugefügt.",
     "toastDeletedTitle": "Gelöscht",
-    "toastDeletedDescription": "Übersetzung entfernt."
+    "toastDeletedDescription": "Übersetzung entfernt.",
+    "howToSummary": "Wenn dein innerer Kritiker laut wird, hilft dir dieses Tool, den harten Gedanken zu erkennen und ihn in einer freundlicheren, ehrlicheren Stimme neu zu formulieren.",
+    "howToSteps": [
+      "Schreibe genau auf, was dein innerer Kritiker sagt.",
+      "Nutze einen Leitimpuls, wenn du nicht weiterweißt, wie du antworten sollst.",
+      "Schreibe eine mitfühlendere, ausgewogenere Übersetzung dieses Gedankens.",
+      "Speichere sie in deiner Bibliothek, damit du später darauf zurückkommen kannst."
+    ]
   },
   "sessionPrep": {
     "title": "Sitzungsvorbereitung",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Gespeichert. Regelmäßiges Üben baut die Fähigkeit zur Regulation über die Zeit auf.",
     "useAnotherTechnique": "Eine andere Technik verwenden",
     "toastSaved": "TIPP-Sitzung gespeichert",
-    "toastSaveFailed": "Konnte nicht gespeichert werden. versuchen Sie es erneut"
+    "toastSaveFailed": "Konnte nicht gespeichert werden. versuchen Sie es erneut",
+    "howToSummary": "TIPP nutzt die Physiologie deines Körpers, um überwältigende Emotionen schnell zu senken – wähle eine Technik und führe sie durch.",
+    "howToSteps": [
+      "Wähle die Technik, die zu dem passt, was dir gerade zur Verfügung steht.",
+      "Bewerte, wie intensiv das Gefühl ist, bevor du beginnst.",
+      "Folge den Schritten für diese Technik.",
+      "Bewerte die Intensität danach erneut, um zu sehen, was sich verändert hat."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Bindungsstile",
@@ -1298,7 +1319,12 @@
       "p3": "Beobachten Sie das Verlangen, ohne es zu bewerten. Es ist eine Information, kein Befehl.",
       "p4": "Sie sind über die Hälfte. Viele Verlangen erreichen ihren Höhepunkt zwischen 5–10 Minuten. Achten Sie darauf, ob es sich verändert.",
       "p5": "Sie sind nicht Ihr Verlangen. Es gibt Raum zwischen dem Gefühl und der Handlung. Sie sind in diesem Raum."
-    }
+    },
+    "howToSteps": [
+      "Nimm den Drang wahr, ohne ihm nachzugeben.",
+      "Beobachte, wie er wie eine Welle steigt, seinen Höhepunkt erreicht und vorbeizieht.",
+      "Bleib präsent – die meisten Drangzustände verlieren ihre Spitzenintensität innerhalb von etwa 15 Minuten."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Rückfallpräventionsplan",

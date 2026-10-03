@@ -7,6 +7,7 @@ import { Heart, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const SENSES = ['sight', 'sound', 'touch', 'taste', 'smell'] as const;
 const SENSE_EMOJIS: Record<string, string> = { sight: '👁️', sound: '🎵', touch: '🤚', taste: '👅', smell: '👃' };
@@ -74,6 +75,10 @@ export function SelfSoothingKit() {
           <p className="text-sm text-muted-foreground">{t('tools.selfSoothing.description')}</p>
         </CardHeader>
         <CardContent className="space-y-5">
+          <ToolHowToCard howTo={{
+            summary: t('tools.selfSoothing.description'),
+            steps: t('tools.selfSoothing.howToSteps', { returnObjects: true }) as string[],
+          }} />
           {SENSES.map((key) => {
             const label = t(`tools.selfSoothing.${key}`);
             const defaults = getDefaults(key);

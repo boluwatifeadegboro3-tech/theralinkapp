@@ -556,7 +556,14 @@
         "label": "Zaplanuj czas na zmartwienie",
         "description": "Ustal konkretny czas, by wrócić do tego zmartwienia"
       }
-    }
+    },
+    "howToSummary": "Rozdziel zmartwienie na coś, na co możesz zareagować, lub coś, co musisz puścić, korzystając z klasycznej metody drzewa zmartwień.",
+    "howToSteps": [
+      "Nazwij zmartwienie, przy którym jesteś zablokowany/a.",
+      "Zadaj sobie pytanie: czy jest coś, co naprawdę mogę z tym zrobić?",
+      "Jeśli tak, stwórz mały plan działania. Jeśli nie, poćwicz puszczenie tego.",
+      "Zwróć uwagę, jak to się czuje po uporządkowaniu tego w ten czy inny sposób."
+    ]
   },
   "anxietyCycle": {
     "title": "Cykl lęku",
@@ -810,7 +817,14 @@
     "toastSavedTitle": "Tłumaczenie zapisane",
     "toastSavedDescription": "Dodano do twojej biblioteki łagodnego słownictwa.",
     "toastDeletedTitle": "Usunięto",
-    "toastDeletedDescription": "Tłumaczenie zostało usunięte."
+    "toastDeletedDescription": "Tłumaczenie zostało usunięte.",
+    "howToSummary": "Kiedy twój wewnętrzny krytyk staje się głośny, to narzędzie pomaga Ci zauważyć surową myśl i przepisać ją bardziej życzliwym, szczerym głosem.",
+    "howToSteps": [
+      "Zapisz dokładnie, co mówi Twój wewnętrzny krytyk.",
+      "Skorzystaj z podsuwanej wskazówki, jeśli nie wiesz, jak odpowiedzieć.",
+      "Napisz bardziej współczujące, zrównoważone tłumaczenie tej myśli.",
+      "Zapisz to w swojej bibliotece, aby móc wrócić do tego później."
+    ]
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji",
@@ -1119,7 +1133,14 @@
     "savedGeneric": "Zapisano. Regularna praktyka z czasem buduje zdolność regulacji.",
     "useAnotherTechnique": "Użyj innej techniki",
     "toastSaved": "Sesja TIPP zapisana",
-    "toastSaveFailed": "Nie udało się zapisać, spróbuj ponownie"
+    "toastSaveFailed": "Nie udało się zapisać, spróbuj ponownie",
+    "howToSummary": "TIPP wykorzystuje fizjologię Twojego ciała, aby szybko zmniejszyć przytłaczającą emocję — wybierz jedną technikę i przejdź przez nią do końca.",
+    "howToSteps": [
+      "Wybierz technikę, która odpowiada temu, co masz teraz do dyspozycji.",
+      "Oceń, jak intensywne jest to uczucie przed rozpoczęciem.",
+      "Postępuj zgodnie z krokami tej techniki.",
+      "Oceń intensywność ponownie potem, aby zobaczyć, co się zmieniło."
+    ]
   },
   "attachmentStylesGuide": {
     "title": "Style przywiązania",
@@ -1298,7 +1319,12 @@
       "p3": "Obserwuj impuls bez oceniania go. To informacja, nie polecenie.",
       "p4": "Jesteś już za połową drogi. Wiele impulsów osiąga szczyt między 5. a 10. minutą. Zauważ, czy coś się zmienia.",
       "p5": "Nie jesteś swoim impulsem. Jest przestrzeń między uczuciem a działaniem. Jesteś w tej przestrzeni."
-    }
+    },
+    "howToSteps": [
+      "Zauważ chęć, nie reagując na nią.",
+      "Obserwuj, jak narasta, osiąga szczyt i przemija jak fala.",
+      "Pozostań obecny/a — większość chęci traci swoją szczytową intensywność w ciągu około 15 minut."
+    ]
   },
   "relapsePreventionPlan": {
     "title": "Plan zapobiegania nawrotom",

@@ -318,7 +318,12 @@
       "tasteDefault3": "Possij miętową cukierek",
       "smellDefault1": "Zapal pachnącą świecę",
       "smellDefault2": "Olejki eteryczne (lawenda)",
-      "smellDefault3": "Świeżo zaparzona kawa"
+      "smellDefault3": "Świeżo zaparzona kawa",
+      "howToSteps": [
+        "Dodaj rzeczy, które koją każdy z Twoich pięciu zmysłów.",
+        "Skorzystaj z podanych domyślnych propozycji, jeśli brakuje Ci pomysłów.",
+        "Zapisz swój zestaw, aby był gotowy, gdy potrzebujesz ugruntowania."
+      ]
     },
     "safePlace": {
       "title": "Wizualizacja bezpiecznego miejsca",
@@ -344,7 +349,12 @@
       "feelPlaceholder": "np. ciepły wiatr, miękką trawę pod stopami, przytulny koc...",
       "smell": "Wącham",
       "smellQ": "Co czujesz w zapachu?",
-      "smellPlaceholder": "np. świeży deszcz, kwiaty, ocean..."
+      "smellPlaceholder": "np. świeży deszcz, kwiaty, ocean...",
+      "howToSteps": [
+        "Wyobraź sobie miejsce, które wydaje się spokojne i bezpieczne — rzeczywiste lub wyobrażone.",
+        "Przejdź przez to, co byś tam widział/a, słyszał/a, czuł/a i wąchał/a.",
+        "Zapisz je, abyś mógł/mogła do niego wracać, gdy poczujesz się przytłoczony/a."
+      ]
     }
   },
   "moodGoal.hitTitle": "Osiągnąłeś/aś swój cel nastroju! 🎉",

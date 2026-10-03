@@ -177,7 +177,12 @@
       "tasteDefault3": "含一颗薄荷糖",
       "smellDefault1": "点燃香薰蜡烛",
       "smellDefault2": "精油（薰衣草）",
-      "smellDefault3": "新鲜咖啡"
+      "smellDefault3": "新鲜咖啡",
+      "howToSteps": [
+        "为你的五种感官分别添加能安抚它们的事物。",
+        "如果想不出主意，可以使用建议的默认选项。",
+        "保存你的工具包，以便在需要安定时随时可用。"
+      ]
     },
     "safePlace": {
       "title": "安全空间可视化",
@@ -203,7 +208,12 @@
       "feelPlaceholder": "例如：温暖的微风...",
       "smell": "闻",
       "smellQ": "你闻到了什么？",
-      "smellPlaceholder": "例如：新鲜的雨水，花朵..."
+      "smellPlaceholder": "例如：新鲜的雨水，花朵...",
+      "howToSteps": [
+        "想象一个让你感觉平静安全的地方——真实的或想象的。",
+        "回想一下你在那里会看到、听到、感受到和闻到什么。",
+        "保存它，以便你在感到不堪重负时随时可以回去。"
+      ]
     }
   },
   "moodGoal.hitTitle": "你达到了心情目标！🎉",
