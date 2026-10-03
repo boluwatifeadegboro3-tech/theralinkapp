@@ -129,7 +129,7 @@
   "customSituationAI": {
     "analysing": "Đang phân tích tình huống của bạn...",
     "hereIsWhatISee": "Đây là những gì tôi nhận thấy",
-    "talkToThera": "Trò chuyện với Thera về điều này",
+    "talkToThera": "Nói về điều này ngay",
     "continue": "Tiếp tục",
     "fallbackAnalysis": "Tôi thấy bạn đang trải qua điều gì đó khó khăn. Đây là những gì có thể giúp ích ngay bây giờ:\n\n1. **Hãy neo mình lại**. Đặt hai bàn chân phẳng xuống sàn, hít thở chậm ba lần\n2. **Gọi tên cảm xúc của bạn**. Nói to lên: \"Mình đang cảm thấy...\"\n3. **Một hành động nhỏ**. Uống nước, bước ra ngoài, hoặc nhắn tin cho ai đó bạn tin tưởng\n\nBạn không cần phải giải quyết hết mọi thứ ngay bây giờ."
   },

@@ -206,6 +206,22 @@
         "Entre les deux"
       ]
     },
+    "pulse": {
+      "content": "Vous venez de faire un point rapide. Qu'y a-t-il vraiment derrière ça en ce moment ?",
+      "chips": [
+        "Parlons-en",
+        "J'ai besoin d'aide",
+        "Je faisais juste un point"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Vous venez d'un exercice d'ancrage. Qu'il vous ait aidé ou non, je suis là, dites-moi ce qui se passe.",
+      "chips": [
+        "Je lutte toujours",
+        "Ça a un peu aidé",
+        "J'ai besoin de parler"
+      ]
+    },
     "carryingUpdateWithLabel": "Vous venez de nommer « {{label}} » comme ce qui pèse le plus. J'aimerais qu'on en parle.",
     "withRef": {
       "content": "Je vois sur quoi vous travailliez : « {{ref}} ». Reprenons à partir de là.",

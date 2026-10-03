@@ -206,6 +206,22 @@
         "Irgendwo dazwischen"
       ]
     },
+    "pulse": {
+      "content": "Du hast gerade kurz eingecheckt. Was steckt gerade wirklich dahinter?",
+      "chips": [
+        "Lass uns reden",
+        "Ich brauche Hilfe",
+        "Nur ein Check-in"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Du kommst gerade von einer Erdungsübung. Egal ob sie geholfen hat oder nicht, ich bin hier - erzähl mir, was los ist.",
+      "chips": [
+        "Kämpfe noch",
+        "Hat ein wenig geholfen",
+        "Ich muss reden"
+      ]
+    },
     "carryingUpdateWithLabel": "Du hast gerade „{{label}}\" als das Lauteste benannt. Ich würde gerne darüber sprechen.",
     "withRef": {
       "content": "Ich sehe, woran du gerade gearbeitet hast: „{{ref}}\". Lass uns dort weitermachen.",

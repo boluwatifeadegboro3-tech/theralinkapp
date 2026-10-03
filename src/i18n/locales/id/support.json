@@ -206,6 +206,22 @@
         "Di antara keduanya"
       ]
     },
+    "pulse": {
+      "content": "Anda baru saja melakukan pulse check cepat. Apa yang sebenarnya ada di baliknya sekarang?",
+      "chips": [
+        "Bicarakan",
+        "Saya butuh bantuan",
+        "Hanya mengecek"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Anda datang dari latihan grounding. Membantu atau tidak, saya di sini, ceritakan apa yang terjadi.",
+      "chips": [
+        "Masih kesulitan",
+        "Sedikit membantu",
+        "Saya perlu bicara"
+      ]
+    },
     "carryingUpdateWithLabel": "Anda baru saja menyebut \"{{label}}\" sebagai yang paling mengganggu. Saya ingin membahasnya.",
     "withRef": {
       "content": "Saya bisa melihat apa yang baru saja Anda kerjakan: \"{{ref}}\". Mari kita lanjutkan dari situ.",

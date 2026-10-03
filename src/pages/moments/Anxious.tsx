@@ -169,7 +169,7 @@ export default function Anxious() {
             <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('anxious.tryGrounding')}
             </button>
-            <button type="button" onClick={() => navigate('/thera?from=moment_anxious')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('anxious.talkToThera')}
             </button>
           </div>

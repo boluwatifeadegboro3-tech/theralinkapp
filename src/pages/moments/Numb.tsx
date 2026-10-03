@@ -101,7 +101,7 @@ export default function Numb() {
           <div className="flex items-center justify-center gap-3 mt-6">
             <button
               type="button"
-              onClick={() => navigate('/thera?from=moment_numb')}
+              onClick={() => navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb')}
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{ background: 'rgba(255,255,255,0.45)', border: '1px solid rgba(47,43,38,0.14)', color: INK }}
             >

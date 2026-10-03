@@ -206,6 +206,22 @@
         "Ở giữa cả hai"
       ]
     },
+    "pulse": {
+      "content": "Bạn vừa check-in nhanh. Điều gì thực sự ẩn sau đó ngay bây giờ?",
+      "chips": [
+        "Hãy nói về điều đó",
+        "Tôi cần giúp đỡ",
+        "Chỉ đang kiểm tra thôi"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Bạn vừa đến từ một bài tập grounding. Dù nó có giúp ích hay không, tôi ở đây, hãy cho tôi biết chuyện gì đang xảy ra.",
+      "chips": [
+        "Vẫn đang vật lộn",
+        "Có giúp ích một chút",
+        "Tôi cần nói chuyện"
+      ]
+    },
     "carryingUpdateWithLabel": "Bạn vừa nêu tên \"{{label}}\" là điều đáng lo nhất. Tôi muốn trò chuyện về điều đó.",
     "withRef": {
       "content": "Tôi thấy điều bạn vừa đang xử lý: \"{{ref}}\". Hãy tiếp tục từ đó nhé.",

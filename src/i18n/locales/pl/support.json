@@ -206,6 +206,22 @@
         "Gdzieś pomiędzy"
       ]
     },
+    "pulse": {
+      "content": "Właśnie zrobiłeś szybki puls-check. Co tak naprawdę za tym stoi?",
+      "chips": [
+        "Porozmawiajmy o tym",
+        "Potrzebuję pomocy",
+        "Tylko sprawdzałem"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Przychodzisz z ćwiczenia uziemiającego. Niezależnie, czy pomogło, czy nie, jestem tutaj - powiedz mi, co się dzieje.",
+      "chips": [
+        "Nadal się zmagam",
+        "Trochę pomogło",
+        "Muszę porozmawiać"
+      ]
+    },
     "carryingUpdateWithLabel": "Właśnie nazwałeś/aś \"{{label}}\" jako to, co ciąży najbardziej. Chciałabym o tym porozmawiać.",
     "withRef": {
       "content": "Widzę, nad czym właśnie pracowałeś/aś: \"{{ref}}\". Kontynuujmy od tego miejsca.",

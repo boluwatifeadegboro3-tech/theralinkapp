@@ -128,7 +128,7 @@
   },
   "customSituationAI": {
     "hereIsWhatISee": "İşte gördüklerim",
-    "talkToThera": "Bunu Thera ile konuş",
+    "talkToThera": "Şimdi konuş",
     "fallbackAnalysis": "Zor bir şey yaşadığını görebiliyorum. İşte şu anda yardımcı olabilecek şeyler:\n\n1. **Kendini topraklara bağla**. Her iki ayağını da yere düz bas, üç yavaş nefes al\n2. **Hissettiğini adlandır**. Yüksek sesle söyle: \"...hissediyorum\"\n3. **Küçük bir adım at**. Su iç, dışarı çık veya güvendiğin birine mesaj at\n\nHer şeyi şimdi çözmek zorunda değilsin.",
     "analysing": "Durumun analiz ediliyor...",
     "continue": "Devam Et"

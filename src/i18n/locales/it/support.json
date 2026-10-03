@@ -206,6 +206,22 @@
         "Da qualche parte nel mezzo"
       ]
     },
+    "pulse": {
+      "content": "Hai appena fatto un rapido check-in. Cosa c'è davvero dietro in questo momento?",
+      "chips": [
+        "Parliamone",
+        "Ho bisogno di aiuto",
+        "Stavo solo controllando"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Vieni da un esercizio di radicamento. Che ti abbia aiutato o no, sono qui, dimmi cosa sta succedendo.",
+      "chips": [
+        "Sto ancora lottando",
+        "Ha aiutato un po'",
+        "Ho bisogno di parlare"
+      ]
+    },
     "carryingUpdateWithLabel": "Hai appena indicato \"{{label}}\" come ciò che pesa di più. Vorrei parlarne con te.",
     "withRef": {
       "content": "Vedo su cosa stavi lavorando: \"{{ref}}\". Riprendiamo da lì.",

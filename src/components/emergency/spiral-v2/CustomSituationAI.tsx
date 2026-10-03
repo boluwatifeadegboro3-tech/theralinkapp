@@ -103,7 +103,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
       <div className="mt-auto flex flex-col gap-2">
         <Button onClick={onTalkToThera} className="w-full gap-2">
           <MessageCircle className="h-4 w-4" />
-          {t('customSituationAI.talkToThera', 'Talk to Thera about this')}
+          {t('customSituationAI.talkToThera', 'Talk it through now')}
         </Button>
         <Button variant="ghost" onClick={onContinue} className="w-full text-muted-foreground gap-2">
           <ArrowRight className="h-4 w-4" />
