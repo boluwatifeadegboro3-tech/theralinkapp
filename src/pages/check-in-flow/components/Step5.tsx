@@ -165,19 +165,20 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           <p className="eyebrow mb-1" style={{ color: FOREST }}>{t('checkInFlow.result.doneForTodayEyebrow')}</p>
           <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>{t('checkInFlow.result.howDidThatFeel')}</p>
           <div className="grid grid-cols-2 gap-2">
-            {FEEL_NOW_OPTIONS.map((opt) => {
+            {FEEL_NOW_OPTIONS.map((opt, i) => {
               const active = feedback === opt;
+              const isTrailingOdd = FEEL_NOW_OPTIONS.length % 2 === 1 && i === FEEL_NOW_OPTIONS.length - 1;
               return (
                 <button
                   key={opt}
                   type="button"
                   onClick={() => onFeedback(opt)}
                   aria-pressed={active}
-                  className="rounded-xl px-3 py-3 text-[13px] transition-colors"
+                  className={`rounded-xl px-3 py-3 text-[13px] font-medium transition-colors hover:bg-black/5 active:scale-[0.98] ${isTrailingOdd ? 'col-span-2' : ''}`}
                   style={{
                     background: active ? FOREST : 'transparent',
                     color: active ? WHITE : INK,
-                    border: `1px solid ${active ? FOREST : CARD_BORDER}`,
+                    border: `1px solid ${active ? FOREST : `${INK_SOFT}66`}`,
                   }}
                 >
                   {optionLabel(t, opt)}
