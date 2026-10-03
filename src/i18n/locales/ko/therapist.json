@@ -1044,6 +1044,7 @@
     "filterDeclined": "거절됨",
     "filterCancelled": "취소됨",
     "waiting": "{{count}}건 대기 중",
+    "requestTypeAriaLabel": "요청 유형",
     "connectionRequestsTitle": "연결 요청",
     "connectionRequestsDesc": "함께하길 원하는 분들과, 회원님이 보낸 초대입니다.",
     "noConnectionRequests": "대기 중인 요청이 없습니다.",

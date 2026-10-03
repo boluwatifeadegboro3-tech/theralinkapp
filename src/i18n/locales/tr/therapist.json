@@ -1044,6 +1044,7 @@
     "filterDeclined": "Reddedilen",
     "filterCancelled": "İptal Edilen",
     "waiting": "{{count}} bekliyor",
+    "requestTypeAriaLabel": "İstek türü",
     "connectionRequestsTitle": "Bağlantı istekleri",
     "connectionRequestsDesc": "Sizinle çalışmak isteyen kişiler ve gönderdiğiniz davetler.",
     "noConnectionRequests": "Burada sizi bekleyen bir şey yok.",

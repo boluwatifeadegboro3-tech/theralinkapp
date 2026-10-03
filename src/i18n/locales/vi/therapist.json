@@ -1044,6 +1044,7 @@
     "filterDeclined": "Đã từ chối",
     "filterCancelled": "Đã hủy",
     "waiting": "{{count}} đang chờ",
+    "requestTypeAriaLabel": "Loại yêu cầu",
     "connectionRequestsTitle": "Yêu cầu kết nối",
     "connectionRequestsDesc": "Những người muốn làm việc với bạn, và các lời mời bạn đã gửi.",
     "noConnectionRequests": "Không có gì đang chờ bạn ở đây.",

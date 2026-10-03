@@ -1044,6 +1044,7 @@
     "filterDeclined": "المرفوضة",
     "filterCancelled": "الملغاة",
     "waiting": "{{count}} بانتظار",
+    "requestTypeAriaLabel": "نوع الطلب",
     "connectionRequestsTitle": "طلبات الاتصال",
     "connectionRequestsDesc": "أشخاص يطلبون العمل معك، ودعوات أرسلتها.",
     "noConnectionRequests": "لا شيء ينتظرك هنا.",

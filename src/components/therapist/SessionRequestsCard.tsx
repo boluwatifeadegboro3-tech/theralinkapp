@@ -63,6 +63,7 @@ export function SessionRequestsCard() {
   const [declineNote, setDeclineNote] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [pastOpen, setPastOpen] = useState(false);
+  const [requestTab, setRequestTab] = useState<'connection' | 'session'>('connection');
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [chat, setChat] = useState<{ id: string; name: string } | null>(null);
   // This therapist's own therapist_clients ids — session_requests and
@@ -500,39 +501,56 @@ export function SessionRequestsCard() {
   const openConnections = rows.filter((r) => r.kind === 'connection' && isOpen(r));
   const openSessions = rows.filter((r) => r.kind === 'session' && isOpen(r));
   const pastRows = rows.filter((r) => !isOpen(r));
+  const activeOpen = requestTab === 'connection' ? openConnections : openSessions;
 
   return (
     <div className="space-y-6">
       {openCount > 0 && <Badge variant="secondary">{t('sessionRequestsCard.waiting', { count: openCount })}</Badge>}
-        {/* Connection requests — a separate, clearly-labelled block */}
-        <section className="space-y-2">
-          <div className="flex items-center gap-2">
-            <UserPlus className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">{t('sessionRequestsCard.connectionRequestsTitle')}</h3>
-            <span className="text-xs text-muted-foreground">({openConnections.length})</span>
-          </div>
-          <p className="text-xs text-muted-foreground">{t('sessionRequestsCard.connectionRequestsDesc')}</p>
-          {openConnections.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-1">{t('sessionRequestsCard.noConnectionRequests')}</p>
-          ) : (
-            <div className="space-y-2">{openConnections.map(renderRow)}</div>
-          )}
-        </section>
+        {/* Connection vs session requests — a two-option switch instead of
+            always showing both stacked sections at once. */}
+        <div
+          className="grid grid-cols-2 gap-1 rounded-full border border-border bg-muted/40 p-1"
+          role="tablist"
+          aria-label={t('sessionRequestsCard.requestTypeAriaLabel')}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={requestTab === 'connection'}
+            onClick={() => setRequestTab('connection')}
+            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+              requestTab === 'connection' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            {t('sessionRequestsCard.connectionRequestsTitle')}
+            <span className={requestTab === 'connection' ? 'opacity-90' : 'text-muted-foreground'}>({openConnections.length})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={requestTab === 'session'}
+            onClick={() => setRequestTab('session')}
+            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+              requestTab === 'session' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <CalendarClock className="h-3.5 w-3.5" />
+            {t('sessionRequestsCard.sessionRequestsTitle')}
+            <span className={requestTab === 'session' ? 'opacity-90' : 'text-muted-foreground'}>({openSessions.length})</span>
+          </button>
+        </div>
 
-        <div className="h-px bg-border" />
-
-        {/* Session requests — kept well away from connection requests */}
         <section className="space-y-2">
-          <div className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">{t('sessionRequestsCard.sessionRequestsTitle')}</h3>
-            <span className="text-xs text-muted-foreground">({openSessions.length})</span>
-          </div>
-          <p className="text-xs text-muted-foreground">{t('sessionRequestsCard.sessionRequestsDesc')}</p>
-          {openSessions.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-1">{t('sessionRequestsCard.noSessionRequests')}</p>
+          <p className="text-xs text-muted-foreground">
+            {requestTab === 'connection' ? t('sessionRequestsCard.connectionRequestsDesc') : t('sessionRequestsCard.sessionRequestsDesc')}
+          </p>
+          {activeOpen.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-1">
+              {requestTab === 'connection' ? t('sessionRequestsCard.noConnectionRequests') : t('sessionRequestsCard.noSessionRequests')}
+            </p>
           ) : (
-            <div className="space-y-2">{openSessions.map(renderRow)}</div>
+            <div className="space-y-2">{activeOpen.map(renderRow)}</div>
           )}
         </section>
 

@@ -1044,6 +1044,7 @@
     "filterDeclined": "辞退済み",
     "filterCancelled": "キャンセル済み",
     "waiting": "{{count}}件が待機中",
+    "requestTypeAriaLabel": "リクエストの種類",
     "connectionRequestsTitle": "つながりのリクエスト",
     "connectionRequestsDesc": "あなたと一緒に取り組みたいという人からのリクエストと、あなたが送った招待です。",
     "noConnectionRequests": "対応が必要なものはありません。",

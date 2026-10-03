@@ -1044,6 +1044,7 @@
     "filterDeclined": "Declined",
     "filterCancelled": "Cancelled",
     "waiting": "รอดำเนินการ {{count}} รายการ",
+    "requestTypeAriaLabel": "ประเภทคำขอ",
     "connectionRequestsTitle": "คำขอเชื่อมต่อ",
     "connectionRequestsDesc": "ผู้ที่ขอทำงานร่วมกับคุณ และคำเชิญที่คุณได้ส่งไป",
     "noConnectionRequests": "ไม่มีอะไรรอคุณอยู่ที่นี่",

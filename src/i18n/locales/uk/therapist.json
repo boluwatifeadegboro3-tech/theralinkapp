@@ -1166,6 +1166,7 @@
     "filterDeclined": "Відхилені",
     "filterCancelled": "Скасовані",
     "waiting": "{{count}} очікує(ють)",
+    "requestTypeAriaLabel": "Тип запиту",
     "connectionRequestsTitle": "Запити на зв'язок",
     "connectionRequestsDesc": "Люди, які просять попрацювати з вами, та запрошення, які ви надіслали.",
     "noConnectionRequests": "Тут немає нічого, що потребує вашої уваги.",

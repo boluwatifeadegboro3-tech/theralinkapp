@@ -1421,6 +1421,7 @@
     "filterDeclined": "Odrzucone",
     "filterCancelled": "Anulowane",
     "waiting": "{{count}} oczekuje",
+    "requestTypeAriaLabel": "Typ żądania",
     "connectionRequestsTitle": "Prośby o połączenie",
     "connectionRequestsDesc": "Osoby proszące o współpracę z Tobą oraz zaproszenia, które wysłałeś/aś.",
     "noConnectionRequests": "Nic tu na Ciebie nie czeka.",
