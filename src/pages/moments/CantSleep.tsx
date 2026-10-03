@@ -202,6 +202,16 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
   const [round, setRound] = useState(1);
   const startRef = useRef(performance.now());
   const total = BREATH_PHASES.reduce((s, p) => s + p.secs, 0);
+  // The circle must be visibly animating the instant this screen opens — no
+  // dead first frame. It mounts at a neutral scale, then on the very next
+  // paint we flip to the phase's target scale so the CSS transition kicks
+  // off immediately instead of the browser just painting the end state.
+  const [animateIn, setAnimateIn] = useState(false);
+
+  useEffect(() => {
+    const raf1 = requestAnimationFrame(() => setAnimateIn(true));
+    return () => cancelAnimationFrame(raf1);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -225,7 +235,8 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
   }, [onDone, total]);
 
   const phaseLabel = idx === 0 ? t('cant_sleep.breatheIn') : idx === 1 ? t('cant_sleep.hold') : t('cant_sleep.breatheOut');
-  const scale = idx === 2 ? 0.72 : 1.16;
+  const targetScale = idx === 2 ? 0.72 : 1.16;
+  const scale = animateIn ? targetScale : 1;
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center min-h-[420px]">
