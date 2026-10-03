@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 const corsHeaders = {
@@ -106,9 +107,7 @@ Deno.serve(async (req) => {
       : 'https://theralinkapp.me/my-therapist'
 
     try {
-      const { error: invokeError } = await supabase.functions.invoke(
-        'send-transactional-email',
-        {
+      const { error: invokeError } = await invokeAppEmail({
           headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
             templateName: 'unread-message-notification',

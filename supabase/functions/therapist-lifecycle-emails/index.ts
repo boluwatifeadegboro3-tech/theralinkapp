@@ -3,6 +3,7 @@
 //   - therapist-walkthrough-offer ~24h after signup, if no client invited
 //   - therapist-stuck-checkin     ~7 days after signup, if no client invited
 // Idempotent: marks profiles.lifecycle_email_state so each template is sent once.
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 
@@ -79,9 +80,7 @@ Deno.serve(async (req) => {
           | "therapist-discoverability-nudge",
       ) => {
         if (state[template]) return false;
-        const { error: invokeErr } = await supabase.functions.invoke(
-          "send-transactional-email",
-          {
+        const { error: invokeErr } = await invokeAppEmail({
             headers: { "x-cron-secret": Deno.env.get("CRON_SECRET") ?? "" },
             body: {
               templateName: template,

@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
 
@@ -165,9 +166,7 @@ Deno.serve(async (req) => {
       const email = u?.user?.email
       if (!email) continue
 
-      const { error: invokeErr } = await supabase.functions.invoke(
-        'send-transactional-email',
-        {
+      const { error: invokeErr } = await invokeAppEmail({
           headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
             templateName: 'therapist-application-submitted',

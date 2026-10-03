@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { verifyJwt } from "../_shared/auth.ts";
 
@@ -80,7 +81,7 @@ Deno.serve(async (req) => {
       const email = target?.user?.email;
       if (email) {
         const { data: prof } = await adminClient.from('profiles').select('nickname').eq('id', userId).maybeSingle();
-        await adminClient.functions.invoke('send-transactional-email', {
+        await invokeAppEmail({
           headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
             templateName: 'account-deleted',
