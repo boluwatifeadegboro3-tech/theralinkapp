@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?",
     "logPractice": "Save and Log This Practice",
     "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush. go at your own pace.",
-    "timerHint": "The timer is just for tracking. take as long as you need. Pause anytime."
+    "timerHint": "The timer is just for tracking. take as long as you need. Pause anytime.",
+    "hearAgain": "Hear the instructions again",
+    "doItAgain": "Do it again"
   },
   "confidence": {
     "title": "How confident do you feel?",

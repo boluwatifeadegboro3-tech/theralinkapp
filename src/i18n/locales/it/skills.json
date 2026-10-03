@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Ad esempio: Come si sentiva il tuo corpo? Sono emersi pensieri? C'è stato qualcosa di sorprendente o difficile?",
     "logPractice": "Salva e registra questa pratica",
     "introHint": "Leggi le istruzioni qui sotto, quindi tocca Inizia quando sei pronto. Non c'è fretta. vai al tuo ritmo.",
-    "timerHint": "Il timer serve solo per il tracciamento. prenditi tutto il tempo necessario. Pausa in qualsiasi momento."
+    "timerHint": "Il timer serve solo per il tracciamento. prenditi tutto il tempo necessario. Pausa in qualsiasi momento.",
+    "hearAgain": "Riascolta le istruzioni",
+    "doItAgain": "Rifallo"
   },
   "confidence": {
     "title": "Quanto ti senti sicuro?",

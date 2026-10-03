@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Na przykład: Jak czuło się Twoje ciało? Pojawiły się jakieś myśli? Czy coś było zaskakujące lub trudne?",
     "logPractice": "Zapisz to ćwiczenie",
     "introHint": "Przeczytaj poniższe instrukcje, a następnie dotknij Zacznij, gdy będziesz gotowy/a. Nie ma pośpiechu. rób to we własnym tempie.",
-    "timerHint": "Stoper służy tylko do śledzenia czasu. poświęć tyle czasu, ile potrzebujesz. Możesz wstrzymać w każdej chwili."
+    "timerHint": "Stoper służy tylko do śledzenia czasu. poświęć tyle czasu, ile potrzebujesz. Możesz wstrzymać w każdej chwili.",
+    "hearAgain": "Posłuchaj instrukcji ponownie",
+    "doItAgain": "Zrób to jeszcze raz"
   },
   "confidence": {
     "title": "Jak bardzo jesteś pewny/a siebie?",

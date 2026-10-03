@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -16,10 +16,29 @@ function pickSoftVoice(): SpeechSynthesisVoice | undefined {
   const lang = document.documentElement.lang || 'en';
   const same = voices.filter((v) => v.lang?.toLowerCase().startsWith(lang.slice(0, 2)));
   const pool = same.length ? same : voices;
+  // Prefer the higher-quality "Natural"/"Neural"/"Online" voices Chrome and
+  // Edge expose where available — they sound noticeably less robotic than
+  // the platform default — before falling back to the old name heuristic.
   return (
-    pool.find((v) => /samantha|serena|karen|moira|female|google uk english female|natural/i.test(v.name)) ??
+    pool.find((v) => /natural|neural|online|premium|enhanced/i.test(v.name)) ??
+    pool.find((v) => /samantha|serena|karen|moira|female|google uk english female/i.test(v.name)) ??
     pool[0]
   );
+}
+
+/** Splits a step's text into sentence-sized chunks so narration reads as a
+ * sequence of short, separately-paced utterances with a breath between
+ * them, instead of one flat run-on line — the biggest single thing that
+ * makes browser TTS sound mechanical. */
+function sentenceChunks(text: string): string[] {
+  const parts = text.split(/(?<=[.!?:])\s+/).map((part) => part.trim()).filter(Boolean);
+  return parts.length ? parts : [text];
+}
+
+/** A touch of per-utterance variation so consecutive lines don't sound
+ * identically metronomic. */
+function jitter(base: number, amount: number): number {
+  return base + (Math.random() * 2 - 1) * amount;
 }
 
 /**
@@ -39,6 +58,7 @@ export function GuidedSteps({
   const [voiceOn, setVoiceOn] = useState(true);
   const [playing, setPlaying] = useState(true);
   const [pace, setPace] = useState<Pace>('gentle');
+  const [replayTick, setReplayTick] = useState(0);
   const timer = useRef<number | null>(null);
   const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
   const last = index >= steps.length - 1;
@@ -49,6 +69,11 @@ export function GuidedSteps({
     if (supported) window.speechSynthesis.cancel();
   }, [supported]);
 
+  const replay = useCallback(() => {
+    setPlaying(true);
+    setReplayTick((value) => value + 1);
+  }, []);
+
   useEffect(() => {
     clear();
     if (!playing || !steps[index]) return;
@@ -57,15 +82,24 @@ export function GuidedSteps({
       if (!last) timer.current = window.setTimeout(() => setIndex((i) => i + 1), cfg.pauseMs);
     };
     if (voiceOn && supported) {
-      const u = new SpeechSynthesisUtterance(steps[index]);
-      u.rate = cfg.rate;
-      u.pitch = 0.95;
-      u.volume = 0.9;
-      const v = pickSoftVoice();
-      if (v) u.voice = v;
-      u.onend = advance;
+      // Spoken as a sequence of short, separately-paced sentences (with a
+      // brief pause between each) rather than one long utterance — that's
+      // what keeps even a multi-sentence step from sounding like a flat,
+      // rushed monotone read-through.
+      const chunks = sentenceChunks(steps[index]);
+      const voice = pickSoftVoice();
+      const speakChunk = (chunkIndex: number) => {
+        if (chunkIndex >= chunks.length) { advance(); return; }
+        const u = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+        u.rate = jitter(cfg.rate, 0.03);
+        u.pitch = jitter(0.97, 0.04);
+        u.volume = 0.9;
+        if (voice) u.voice = voice;
+        u.onend = () => { timer.current = window.setTimeout(() => speakChunk(chunkIndex + 1), 220); };
+        window.speechSynthesis.speak(u);
+      };
       // A short breath before speaking so it never feels rushed.
-      timer.current = window.setTimeout(() => window.speechSynthesis.speak(u), 700);
+      timer.current = window.setTimeout(() => speakChunk(0), 700);
     } else {
       timer.current = window.setTimeout(
         () => { if (!last) setIndex((i) => i + 1); },
@@ -73,7 +107,7 @@ export function GuidedSteps({
       );
     }
     return clear;
-  }, [index, playing, voiceOn, pace, steps, last, supported, clear]);
+  }, [index, playing, voiceOn, pace, steps, last, supported, clear, replayTick]);
 
   useEffect(() => clear, [clear]);
 
@@ -127,6 +161,9 @@ export function GuidedSteps({
         </Button>
         <Button variant="outline" size="icon" aria-label={playing ? 'Pause guide' : 'Resume guide'} onClick={() => setPlaying((p) => !p)}>
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        </Button>
+        <Button variant="ghost" size="icon" aria-label="Replay this step" onClick={replay}>
+          <RotateCcw className="h-4 w-4" />
         </Button>
         {supported && (
           <Button variant="ghost" size="icon" aria-label={voiceOn ? 'Turn voice off' : 'Turn voice on'} onClick={() => setVoiceOn((v) => !v)}>
