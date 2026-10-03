@@ -2345,6 +2345,11 @@
       "notEnoughData": "Nog niet genoeg check-ins in deze periode voor een score — minstens 3 met een stemming-, slaap-, stress- of energiebeoordeling zijn nodig.",
       "vsPrevious": "t.o.v. de vorige {{range}}",
       "description": "Een score van 0–100 voor stemming, stress, slaap en energie, gemiddeld over deze periode."
+    },
+    "moodTrend": {
+      "title": "Stemming in de tijd",
+      "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
+      "tooltip": "Stemming: {{score}}/10"
     }
   },
   "historyPage": {
@@ -2356,7 +2361,8 @@
       "all": "Alle",
       "checkins": "Check-ins",
       "journal": "Dagboek",
-      "ritual": "Avondritueel"
+      "ritual": "Avondritueel",
+      "toolkit": "Toolkit"
     },
     "gathering": "Je check-ins worden verzameld…",
     "emptyState": "Jouw verhaal begint met één check-in. Neem een moment wanneer je er klaar voor bent.",

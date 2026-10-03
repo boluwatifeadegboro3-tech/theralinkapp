@@ -19,6 +19,13 @@ const corsHeaders = {
 
 const WEEKLY_HOUR_OFFSET = 9; // weekly progress nudge lands Sunday 9am local
 
+// Maps Settings > "preferred nudge time" (profiles.preferred_nudge_time,
+// set via NudgeTimeCard.tsx) to a local hour for the daily check-in
+// reminder specifically — this is the one setting users can actually see
+// and change for "the nudge". push_reminder_hour remains the fallback for
+// anyone who hasn't set a preference, and still drives the focus reminder.
+const NUDGE_HOUR: Record<string, number> = { morning: 9, lunchtime: 13, evening: 19 };
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -65,7 +72,7 @@ serve(async (req) => {
 
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, timezone, nickname")
+      .select("id, timezone, nickname, preferred_nudge_time")
       .in("id", userIds);
     const profileById = new Map((profiles || []).map((p: any) => [p.id, p]));
 
@@ -97,12 +104,24 @@ serve(async (req) => {
 
     // Plan one message per person, highest value first.
     const planned = new Map<string, PushMessage>();
+    // Users due a daily check-in nudge this run — tracked separately from
+    // `planned` so the in-app notification + email (sent regardless of push
+    // subscription, same as every other notification) doesn't accidentally
+    // widen to the weekly-progress/focus-reminder messages too.
+    const dailyReminderUserIds = new Set<string>();
     for (const pref of prefs || []) {
       const profile: any = profileById.get(pref.user_id);
       const tz = profile?.timezone as string | null;
       const hour = localHour(tz, now);
       const weekday = localWeekday(tz, now);
       const targetHour = Math.min(23, Math.max(0, pref.push_reminder_hour ?? 9));
+
+      // Daily check-in reminder goes out at the person's own preferred nudge
+      // time when they've set one; "off" mutes just this reminder, not the
+      // weekly/focus ones below. Unset falls back to the existing hour.
+      const nudgePref = profile?.preferred_nudge_time as string | null | undefined;
+      const nudgeOff = nudgePref === "off";
+      const nudgeHour = nudgePref && NUDGE_HOUR[nudgePref] != null ? NUDGE_HOUR[nudgePref] : targetHour;
 
       const goal: any = goalByUser.get(pref.user_id);
       const daysLeft = goal?.ends_on
@@ -143,13 +162,16 @@ serve(async (req) => {
         continue;
       }
 
-      // 3. Daily check-in reminder — only if they have not checked in.
+      // 3. Daily check-in reminder — only if they have not checked in, and
+      // "off" mutes it even if push_daily_reminder is otherwise on.
       if (
         pref.push_daily_reminder &&
-        hour === targetHour &&
+        !nudgeOff &&
+        hour === nudgeHour &&
         !checkedInSinceYesterday.has(pref.user_id)
       ) {
         const name = profile?.nickname ? `${profile.nickname}, ` : "";
+        dailyReminderUserIds.add(pref.user_id);
         planned.set(pref.user_id, {
           title: "Time to check in",
           body: `${name}two minutes to record how today has been.`,
@@ -185,9 +207,30 @@ serve(async (req) => {
       }
     }
 
-    console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}`);
+    // The daily check-in nudge also goes through the shared in-app
+    // notification table, same as every other notification kind — this is
+    // what lets send-notification-emails pick it up and email it to anyone
+    // with email_all_notifications on, regardless of whether they have a
+    // push subscription (push-only delivery meant email-only users, or
+    // anyone without a push sub yet, never got nudged at all).
+    if (dailyReminderUserIds.size > 0) {
+      const rows = [...dailyReminderUserIds].map((userId) => {
+        const message = planned.get(userId)!;
+        return {
+          user_id: userId,
+          kind: "self_reminder",
+          title: message.title,
+          body: message.body,
+          route: message.url,
+        };
+      });
+      const { error: notifyError } = await supabase.from("notifications").insert(rows);
+      if (notifyError) console.error("daily reminder notification insert failed:", notifyError);
+    }
+
+    console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size}`);
     return new Response(
-      JSON.stringify({ success: true, planned: planned.size, sent, staleRemoved: stale }),
+      JSON.stringify({ success: true, planned: planned.size, sent, staleRemoved: stale, notified: dailyReminderUserIds.size }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error) {

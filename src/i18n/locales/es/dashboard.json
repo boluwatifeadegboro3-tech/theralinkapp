@@ -2345,6 +2345,11 @@
       "notEnoughData": "Aún no hay suficientes registros en este período para mostrar una puntuación — se necesitan al menos 3 con una calificación de ánimo, sueño, estrés o energía.",
       "vsPrevious": "frente a {{range}} anteriores",
       "description": "Una lectura de 0 a 100 de ánimo, estrés, sueño y energía, promediada en este período."
+    },
+    "moodTrend": {
+      "title": "Estado de ánimo a lo largo del tiempo",
+      "notEnoughData": "Aún no hay suficientes registros de ánimo para mostrar una tendencia.",
+      "tooltip": "Ánimo: {{score}}/10"
     }
   },
   "historyPage": {
@@ -2356,7 +2361,8 @@
       "all": "Todo",
       "checkins": "Registros",
       "journal": "Diario",
-      "ritual": "Ritual nocturno"
+      "ritual": "Ritual nocturno",
+      "toolkit": "Herramientas"
     },
     "gathering": "Reuniendo tus registros…",
     "emptyState": "Tu historia empieza con un solo registro. Tómate un momento cuando estés listo/a.",

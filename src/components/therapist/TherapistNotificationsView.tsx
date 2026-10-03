@@ -26,6 +26,26 @@ const GROUP_ORDER: Array<'today' | 'yesterday' | 'thisWeek' | 'thisMonth' | 'old
   'today', 'yesterday', 'thisWeek', 'thisMonth', 'older',
 ];
 
+// Deterministic fallback routes so every kind lands somewhere concrete, even
+// when a notification's own `route` is null — previously a null route meant
+// the tap was a silent no-op (mirrors the fallback already used by the
+// client-facing Notifications.tsx).
+const FALLBACK_ROUTE: Record<string, string> = {
+  session_request: '/therapist?tab=requests',
+  session_request_accepted: '/therapist?tab=requests',
+  session_request_declined: '/therapist?tab=requests',
+  client_connected: '/therapist?tab=clients',
+  connection_accepted: '/therapist?tab=clients',
+  therapist_message: '/therapist?tab=messages',
+  client_message: '/therapist?tab=messages',
+  shared_entry: '/therapist?tab=clients',
+  discoverability_decision: '/therapist?tab=settings',
+  therapist_invitation: '/therapist?tab=settings',
+  system_update: '/therapist?tab=settings',
+};
+
+const routeFor = (n: NotificationRow) => n.route || FALLBACK_ROUTE[n.kind] || '/therapist';
+
 export function TherapistNotificationsView() {
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
@@ -99,7 +119,7 @@ export function TherapistNotificationsView() {
                       type="button"
                       onClick={() => {
                         if (!n.read_at) markRead(n.id);
-                        if (n.route) navigate(n.route);
+                        navigate(routeFor(n));
                       }}
                       className="flex-1 text-left block w-full"
                     >

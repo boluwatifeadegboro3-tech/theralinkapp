@@ -2355,6 +2355,11 @@
       "notEnoughData": "Za mało check-inów w tym okresie, by pokazać wynik — potrzeba co najmniej 3 z oceną nastroju, snu, stresu lub energii.",
       "vsPrevious": "względem poprzednich {{range}}",
       "description": "Wynik 0–100 na podstawie nastroju, stresu, snu i energii, uśredniony w tym okresie."
+    },
+    "moodTrend": {
+      "title": "Nastrój w czasie",
+      "notEnoughData": "Za mało zapisów nastroju, by pokazać trend.",
+      "tooltip": "Nastrój: {{score}}/10"
     }
   },
   "historyPage": {
@@ -2366,7 +2371,8 @@
       "all": "Wszystko",
       "checkins": "Check-iny",
       "journal": "Dziennik",
-      "ritual": "Rytuał wieczorny"
+      "ritual": "Rytuał wieczorny",
+      "toolkit": "Narzędzia"
     },
     "gathering": "Zbieranie Twoich check-inów…",
     "emptyState": "Twoja historia zaczyna się od jednego check-inu. Poświęć chwilę, kiedy będziesz gotowy/a.",

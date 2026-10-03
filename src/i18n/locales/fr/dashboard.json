@@ -2345,6 +2345,11 @@
       "notEnoughData": "Pas encore assez de check-ins sur cette période pour afficher un score — il en faut au moins 3 avec une évaluation d'humeur, de sommeil, de stress ou d'énergie.",
       "vsPrevious": "vs les {{range}} précédents",
       "description": "Une mesure de 0 à 100 de l'humeur, du stress, du sommeil et de l'énergie, moyennée sur cette période."
+    },
+    "moodTrend": {
+      "title": "Humeur au fil du temps",
+      "notEnoughData": "Pas encore assez de suivis d'humeur pour tracer une tendance.",
+      "tooltip": "Humeur : {{score}}/10"
     }
   },
   "historyPage": {
@@ -2356,7 +2361,8 @@
       "all": "Tout",
       "checkins": "Bilans",
       "journal": "Journal",
-      "ritual": "Rituel du soir"
+      "ritual": "Rituel du soir",
+      "toolkit": "Boîte à outils"
     },
     "gathering": "Rassemblement de vos bilans…",
     "emptyState": "Votre histoire commence par un simple bilan. Prenez un moment quand vous serez prêt.",

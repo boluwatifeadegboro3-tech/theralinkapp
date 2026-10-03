@@ -2345,6 +2345,11 @@
       "notEnoughData": "Non ci sono ancora abbastanza check-in in questo periodo per mostrare un punteggio — ne servono almeno 3 con una valutazione di umore, sonno, stress o energia.",
       "vsPrevious": "rispetto ai {{range}} precedenti",
       "description": "Una lettura da 0 a 100 di umore, stress, sonno ed energia, mediata su questo periodo."
+    },
+    "moodTrend": {
+      "title": "Umore nel tempo",
+      "notEnoughData": "Non ci sono ancora abbastanza check-in sull'umore per mostrare una tendenza.",
+      "tooltip": "Umore: {{score}}/10"
     }
   },
   "historyPage": {
@@ -2356,7 +2361,8 @@
       "all": "Tutto",
       "checkins": "Check-in",
       "journal": "Diario",
-      "ritual": "Rituale serale"
+      "ritual": "Rituale serale",
+      "toolkit": "Strumenti"
     },
     "gathering": "Raccolta dei tuoi check-in…",
     "emptyState": "La tua storia inizia con un singolo check-in. Prenditi un momento quando sei pronto.",

@@ -5,6 +5,8 @@ import { useSavedWork } from '@/hooks/useSavedWork';
 import { Button } from '@/components/ui/button';
 import { DashboardCardSkeleton } from './DashboardCardSkeleton';
 
+const SAGE = 'hsl(var(--sage))';
+
 /** Recent saved work from the therapeutic tools — a single link into the full saved-work list. */
 export function SavedWorkCard() {
   const { t } = useTranslation('dashboard');
@@ -15,7 +17,15 @@ export function SavedWorkCard() {
   if (items.length === 0) return null;
 
   return (
-    <section className="rounded-xl border border-border/60 bg-card p-4 shadow-sm">
+    <section
+      className="rounded-2xl p-5 text-foreground"
+      style={{
+        borderLeft: `3px solid ${SAGE}`,
+        border: '1px solid rgba(74,124,106,0.14)',
+        borderLeftColor: SAGE,
+        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+      }}
+    >
       <Button
         type="button"
         variant="ghost"
@@ -23,10 +33,12 @@ export function SavedWorkCard() {
         className="h-auto w-full justify-between gap-3 p-0 text-left hover:bg-transparent"
       >
         <span className="flex min-w-0 items-center gap-3">
-          <BookmarkCheck className="h-5 w-5 shrink-0 text-primary" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+            <BookmarkCheck className="h-5 w-5 text-primary" />
+          </span>
           <span className="min-w-0">
-            <span className="block text-[15px] font-semibold text-foreground">{t('savedWorkCard.title')}</span>
-            <span className="block text-xs font-normal text-muted-foreground">
+            <span className="font-display block text-lg font-light leading-tight text-foreground">{t('savedWorkCard.title')}</span>
+            <span className="mt-1 block text-xs font-medium" style={{ color: SAGE }}>
               {t('savedWorkCard.itemsWaiting', { count: items.length })}
             </span>
             <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">

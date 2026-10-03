@@ -2346,6 +2346,11 @@
       "notEnoughData": "此区间内的签到还不够，无法显示评分——至少需要3次包含心情、睡眠、压力或精力评分的签到。",
       "vsPrevious": "与上一个{{range}}相比",
       "description": "基于心情、压力、睡眠和精力，在此区间内取平均得出的0–100分数。"
+    },
+    "moodTrend": {
+      "title": "情绪变化趋势",
+      "notEnoughData": "情绪记录还不够多，暂时无法显示趋势。",
+      "tooltip": "情绪：{{score}}/10"
     }
   },
   "historyPage": {
@@ -2357,7 +2362,8 @@
       "all": "全部",
       "checkins": "签到",
       "journal": "日记",
-      "ritual": "晚间仪式"
+      "ritual": "晚间仪式",
+      "toolkit": "工具包"
     },
     "gathering": "正在收集您的签到记录…",
     "emptyState": "你的故事从第一次签到开始。准备好时，花一点时间记录下来吧。",
