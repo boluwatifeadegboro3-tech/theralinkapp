@@ -2272,11 +2272,15 @@
     "savedEntry": "{{count}} bài viết đã lưu trong giai đoạn này",
     "mentionedOn": "Được nhắc đến vào",
     "timesCount": "{{count}} lần",
+    "seeMorePatterns_one": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
+    "seeMorePatterns_other": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
     "sections": {
       "changesTitle": "Điều đang thay đổi",
       "changesSubtitle": "Giai đoạn này chỉ được so sánh với giai đoạn trước đó của chính bạn.",
       "patternsTitle": "Khuôn mẫu",
       "patternsSubtitle": "Điều gì tiếp tục xuất hiện khi bạn điểm danh — bao gồm cả điều thường xảy ra ngay trước một ngày khó khăn hơn.",
+      "goingWellTitle": "Điều đang diễn ra tốt",
+      "goingWellSubtitle": "Những điều bình yên, ổn định hơn cũng tiếp tục xuất hiện.",
       "helpsTitle": "Điều giúp ích",
       "helpsSubtitle": "Chỉ những gì phản hồi của chính bạn xác nhận — không bao giờ là một gợi ý chung chung."
     },
@@ -2288,6 +2292,7 @@
     "learning": {
       "changes": "Thêm vài lượt điểm danh với tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng sẽ giúp những thay đổi hiển thị ở đây.",
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
+      "goingWell": "Những khoảnh khắc bình yên, ổn định hơn sẽ xuất hiện ở đây sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
     "doItNow": "Làm ngay",

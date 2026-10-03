@@ -2274,11 +2274,15 @@
     "savedEntry": "{{count}} entrada guardada en este período",
     "mentionedOn": "Mencionado el",
     "timesCount": "{{count}} veces",
+    "seeMorePatterns_one": "{{count}} cosa más apareció al menos dos veces: {{labels}}",
+    "seeMorePatterns_other": "{{count}} cosas más aparecieron al menos dos veces: {{labels}}",
     "sections": {
       "changesTitle": "Qué está cambiando",
       "changesSubtitle": "Este período comparado solo con tu propio período anterior.",
       "patternsTitle": "Patrones",
       "patternsSubtitle": "Lo que sigue apareciendo cuando te registras — incluyendo lo que tiende a aparecer justo antes de un día más difícil.",
+      "goingWellTitle": "Lo que va bien",
+      "goingWellSubtitle": "Las cosas más tranquilas y estables que también siguen apareciendo.",
       "helpsTitle": "Qué ayuda",
       "helpsSubtitle": "Solo lo que tu propio comentario respalda — nunca una sugerencia genérica."
     },
@@ -2290,6 +2294,7 @@
     "learning": {
       "changes": "Unos cuantos registros más con ánimo, sueño, estrés o energía harán visibles los cambios aquí.",
       "patterns": "Los temas recurrentes aparecerán después de que lo mismo aparezca más de una vez.",
+      "goingWell": "Los momentos más tranquilos y estables aparecerán aquí después de que el mismo se repita más de una vez.",
       "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
     },
     "doItNow": "Hazlo ahora",

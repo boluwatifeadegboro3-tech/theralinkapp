@@ -2272,11 +2272,15 @@
     "savedEntry": "{{count}} entri tersimpan dalam periode ini",
     "mentionedOn": "Disebutkan pada",
     "timesCount": "{{count}} kali",
+    "seeMorePatterns_one": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
+    "seeMorePatterns_other": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
     "sections": {
       "changesTitle": "Apa yang berubah",
       "changesSubtitle": "Periode ini hanya dibandingkan dengan periode sebelumnya Anda sendiri.",
       "patternsTitle": "Pola",
       "patternsSubtitle": "Apa yang terus muncul saat Anda check-in — termasuk apa yang cenderung muncul tepat sebelum hari yang lebih sulit.",
+      "goingWellTitle": "Yang berjalan baik",
+      "goingWellSubtitle": "Hal-hal yang lebih tenang dan stabil yang juga terus muncul.",
       "helpsTitle": "Apa yang membantu",
       "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum."
     },
@@ -2288,6 +2292,7 @@
     "learning": {
       "changes": "Beberapa check-in lagi dengan suasana hati, tidur, stres, atau energi akan membuat perubahan terlihat di sini.",
       "patterns": "Tema yang berulang akan muncul setelah hal yang sama terjadi lebih dari sekali.",
+      "goingWell": "Momen yang lebih tenang dan stabil akan muncul di sini setelah hal yang sama terjadi lebih dari sekali.",
       "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
     },
     "doItNow": "Lakukan sekarang",

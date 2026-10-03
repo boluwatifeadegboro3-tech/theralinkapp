@@ -2274,11 +2274,15 @@
     "savedEntry": "{{count}} entrée enregistrée sur cette période",
     "mentionedOn": "Mentionné le",
     "timesCount": "{{count}} fois",
+    "seeMorePatterns_one": "{{count}} autre chose est revenue au moins deux fois : {{labels}}",
+    "seeMorePatterns_other": "{{count}} autres choses sont revenues au moins deux fois : {{labels}}",
     "sections": {
       "changesTitle": "Ce qui change",
       "changesSubtitle": "Cette période comparée uniquement à votre propre période précédente.",
       "patternsTitle": "Schémas",
       "patternsSubtitle": "Ce qui revient sans cesse lors de vos bilans — y compris ce qui tend à précéder une journée plus difficile.",
+      "goingWellTitle": "Ce qui va bien",
+      "goingWellSubtitle": "Les choses plus calmes et plus stables qui reviennent aussi.",
       "helpsTitle": "Ce qui aide",
       "helpsSubtitle": "Uniquement ce que vos propres retours confirment — jamais une suggestion générique."
     },
@@ -2290,6 +2294,7 @@
     "learning": {
       "changes": "Quelques bilans de plus avec humeur, sommeil, stress ou énergie rendront les changements visibles ici.",
       "patterns": "Les thèmes récurrents apparaîtront après que la même chose se soit manifestée plus d'une fois.",
+      "goingWell": "Les moments plus calmes et plus stables apparaîtront ici après que le même se soit manifesté plus d'une fois.",
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
     "doItNow": "Le faire maintenant",

@@ -2275,11 +2275,15 @@
     "savedEntry": "{{count}} gespeicherter Eintrag in diesem Zeitraum",
     "mentionedOn": "Erwähnt am",
     "timesCount": "{{count}} Mal",
+    "seeMorePatterns_one": "Noch {{count}} weitere Sache, die mindestens zweimal aufgetaucht ist: {{labels}}",
+    "seeMorePatterns_other": "Noch {{count}} weitere Dinge, die mindestens zweimal aufgetaucht sind: {{labels}}",
     "sections": {
       "changesTitle": "Was sich verändert",
       "changesSubtitle": "Dieser Zeitraum nur mit Ihrem eigenen vorherigen Zeitraum verglichen.",
       "patternsTitle": "Muster",
       "patternsSubtitle": "Was bei Ihren Check-ins immer wieder auftaucht — einschließlich dessen, was tendenziell kurz vor einem schwereren Tag auftritt.",
+      "goingWellTitle": "Was gut läuft",
+      "goingWellSubtitle": "Die ruhigeren, stabileren Dinge, die ebenfalls immer wieder auftauchen.",
       "helpsTitle": "Was hilft",
       "helpsSubtitle": "Nur das, was Ihr eigenes Feedback bestätigt — nie ein allgemeiner Vorschlag."
     },
@@ -2291,6 +2295,7 @@
     "learning": {
       "changes": "Ein paar weitere Check-ins mit Stimmung, Schlaf, Stress oder Energie machen Veränderungen hier sichtbar.",
       "patterns": "Wiederkehrende Themen erscheinen, sobald dieselbe Sache mehr als einmal auftaucht.",
+      "goingWell": "Ruhigere, stabilere Momente erscheinen hier, sobald derselbe mehr als einmal auftaucht.",
       "helps": "Schließen Sie eine Aktion ab und sagen Sie, wie sie sich angefühlt hat. Theralink nennt etwas nur dann hilfreich, wenn Ihr Feedback das bestätigt."
     },
     "doItNow": "Jetzt machen",

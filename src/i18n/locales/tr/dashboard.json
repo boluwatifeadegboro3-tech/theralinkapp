@@ -2277,6 +2277,8 @@
       "changesSubtitle": "Bu dönem yalnızca kendi önceki döneminle karşılaştırılır.",
       "patternsTitle": "Örüntüler",
       "patternsSubtitle": "Check-in yaptığında sürekli ortaya çıkan şeyler — daha zor bir günden hemen önce gelme eğiliminde olanlar da dahil.",
+      "goingWellTitle": "İyi gidenler",
+      "goingWellSubtitle": "Sürekli ortaya çıkan daha sakin, daha dengeli şeyler.",
       "helpsTitle": "Ne yardımcı oluyor",
       "helpsSubtitle": "Yalnızca kendi geri bildiriminin desteklediği şeyler — asla genel bir öneri değil."
     },
@@ -2288,11 +2290,14 @@
     "learning": {
       "changes": "Ruh hali, uyku, stres veya enerjiyle birkaç check-in daha, değişiklikleri burada görünür kılacak.",
       "patterns": "Tekrarlayan temalar, aynı şey birden fazla kez ortaya çıktıktan sonra görünecek.",
+      "goingWell": "Daha sakin, dengeli anlar, aynısı birden fazla kez ortaya çıktıktan sonra burada görünecek.",
       "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak."
     },
     "doItNow": "Şimdi yap",
     "lastPeriod": "Son {{range}}",
     "timesCount": "{{count}} kez",
+    "seeMorePatterns_one": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
+    "seeMorePatterns_other": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
     "timeRangeAriaLabel": "Zaman aralığı"
   },
   "historyPage": {
