@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "How I work",
-        "subtitle": "Approach, modalities, specialities and languages. One entry per line if it contains a comma."
+        "subtitle": "Approach, modalities and specialities. One entry per line if it contains a comma."
       },
       "fees": {
         "title": "Fees & session details",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Fit & style",
         "subtitle": "Help clients decide if you're the right therapist for them."
+      },
+      "credentials": {
+        "title": "Credentials & background",
+        "subtitle": "Education, memberships, certifications, and practical extras clients see before connecting."
       },
       "delete": {
         "title": "Delete profile",
@@ -1394,6 +1398,16 @@
       "languages": "Languages",
       "languagesMovedNote": "The languages shown on your public profile are managed in Settings, under Public profile and discoverability.",
       "languagesMovedCta": "Go to Settings",
+      "educationDetails": "Education",
+      "educationDetailsPlaceholder": "Degrees, training programmes, where you studied.",
+      "professionalMemberships": "Professional memberships (one per line)",
+      "additionalCertifications": "Additional certifications",
+      "practiceWebsite": "Website",
+      "insuranceAccepted": "Insurance accepted (comma separated)",
+      "cancellationPolicy": "Cancellation policy",
+      "cancellationPolicyPlaceholder": "What clients should know about rescheduling or cancelling a session.",
+      "freeConsultation": "Offer a free consultation",
+      "eveningWeekendAvailability": "Evening & weekend availability",
       "yearsLicensed": "Years licensed",
       "slidingScale": "Sliding scale",
       "accessibilityNotes": "Accessibility notes",
@@ -1960,6 +1974,10 @@
     "experience": "Experience",
     "yearsOfPractice": "{{years}}+ years of practice",
     "verifiedByTheralink": "Verified by Theralink",
+    "credentialsBackground": "Credentials & background",
+    "professionalMemberships": "Professional memberships",
+    "additionalCertifications": "Additional certifications",
+    "visitWebsite": "Visit website",
     "practicalInformation": "Practical information",
     "fee": "Fee",
     "perSession": "per session",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Sliding scale",
     "availableOnRequest": "Available on request",
     "languages": "Languages",
+    "insuranceAccepted": "Insurance accepted",
+    "freeConsultation": "Free consultation",
+    "eveningWeekendAvailability": "Evening & weekend availability",
+    "offered": "Offered",
+    "cancellationPolicyLabel": "Cancellation policy:",
     "accessibilityLabel": "Accessibility:",
     "clientLocationsAccepted": "Client locations accepted",
     "weeklyAvailability": "Weekly availability",

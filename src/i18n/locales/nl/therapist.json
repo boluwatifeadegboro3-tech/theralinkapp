@@ -1160,7 +1160,7 @@
       },
       "clinical": {
         "title": "Hoe ik werk",
-        "subtitle": "Aanpak, modaliteiten, specialismen en talen. Eén item per regel als het een komma bevat."
+        "subtitle": "Aanpak, methodieken en specialisaties. Eén item per regel als het een komma bevat."
       },
       "fees": {
         "title": "Tarieven & sessiegegevens",
@@ -1173,6 +1173,10 @@
       "fit": {
         "title": "Match & stijl",
         "subtitle": "Help cliënten beslissen of u de juiste therapeut voor hen bent."
+      },
+      "credentials": {
+        "title": "Kwalificaties en achtergrond",
+        "subtitle": "Opleiding, lidmaatschappen, certificeringen en praktische extra's die cliënten zien voordat ze contact opnemen."
       },
       "delete": {
         "title": "Profiel verwijderen",
@@ -1235,7 +1239,17 @@
       "goodFitIf": "Goede match als… (één per regel)",
       "qualifications": "Kwalificaties (één per regel)",
       "languagesMovedNote": "De talen die op je openbare profiel worden getoond, beheer je in Instellingen, onder Openbaar profiel en vindbaarheid.",
-      "languagesMovedCta": "Naar instellingen"
+      "languagesMovedCta": "Naar instellingen",
+      "educationDetails": "Opleiding",
+      "educationDetailsPlaceholder": "Diploma's, opleidingstrajecten, waar je hebt gestudeerd.",
+      "professionalMemberships": "Beroepslidmaatschappen (één per regel)",
+      "additionalCertifications": "Aanvullende certificeringen",
+      "practiceWebsite": "Website",
+      "insuranceAccepted": "Geaccepteerde verzekeringen (gescheiden door komma's)",
+      "cancellationPolicy": "Annuleringsbeleid",
+      "cancellationPolicyPlaceholder": "Wat cliënten moeten weten over het verzetten of annuleren van een sessie.",
+      "freeConsultation": "Bied een gratis kennismakingsgesprek aan",
+      "eveningWeekendAvailability": "Avond- en weekendbeschikbaarheid"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1332,6 +1346,10 @@
     "experience": "Ervaring",
     "yearsOfPractice": "{{years}}+ jaar praktijkervaring",
     "verifiedByTheralink": "Geverifieerd door Theralink",
+    "credentialsBackground": "Kwalificaties en achtergrond",
+    "professionalMemberships": "Beroepslidmaatschappen",
+    "additionalCertifications": "Aanvullende certificeringen",
+    "visitWebsite": "Website bezoeken",
     "practicalInformation": "Praktische informatie",
     "fee": "Tarief",
     "perSession": "per sessie",
@@ -1343,6 +1361,11 @@
     "slidingScale": "Variabel tarief",
     "availableOnRequest": "Op aanvraag beschikbaar",
     "languages": "Talen",
+    "insuranceAccepted": "Geaccepteerde verzekeringen",
+    "freeConsultation": "Gratis kennismakingsgesprek",
+    "eveningWeekendAvailability": "Avond- en weekendbeschikbaarheid",
+    "offered": "Beschikbaar",
+    "cancellationPolicyLabel": "Annuleringsbeleid:",
     "accessibilityLabel": "Toegankelijkheid:",
     "clientLocationsAccepted": "Geaccepteerde locaties van cliënten",
     "weeklyAvailability": "Wekelijkse beschikbaarheid",

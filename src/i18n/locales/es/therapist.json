@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Cómo trabajo",
-        "subtitle": "Enfoque, modalidades, especialidades e idiomas. Una entrada por línea si contiene una coma."
+        "subtitle": "Enfoque, modalidades y especialidades. Una entrada por línea si contiene una coma."
       },
       "fees": {
         "title": "Tarifas y detalles de sesión",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Compatibilidad y estilo",
         "subtitle": "Ayuda a los clientes a decidir si eres el/la terapeuta adecuado/a para ellos."
+      },
+      "credentials": {
+        "title": "Credenciales y trayectoria",
+        "subtitle": "Formación, membresías, certificaciones y detalles prácticos adicionales que los clientes ven antes de conectar."
       },
       "delete": {
         "title": "Eliminar perfil",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Encaja bien si… (uno por línea)",
       "qualifications": "Cualificaciones (una por línea)",
       "languagesMovedNote": "Los idiomas que se muestran en tu perfil público se gestionan en Configuración, en Perfil público y visibilidad.",
-      "languagesMovedCta": "Ir a Configuración"
+      "languagesMovedCta": "Ir a Configuración",
+      "educationDetails": "Formación",
+      "educationDetailsPlaceholder": "Títulos, programas de formación, dónde estudiaste.",
+      "professionalMemberships": "Membresías profesionales (una por línea)",
+      "additionalCertifications": "Certificaciones adicionales",
+      "practiceWebsite": "Sitio web",
+      "insuranceAccepted": "Seguros aceptados (separados por comas)",
+      "cancellationPolicy": "Política de cancelación",
+      "cancellationPolicyPlaceholder": "Qué deben saber los clientes sobre reprogramar o cancelar una sesión.",
+      "freeConsultation": "Ofrecer una consulta gratuita",
+      "eveningWeekendAvailability": "Disponibilidad por las tardes y fines de semana"
     },
     "sessionFormatOptions": {
       "online": "En línea",
@@ -1960,6 +1974,10 @@
     "experience": "Experiencia",
     "yearsOfPractice": "{{years}}+ años de práctica",
     "verifiedByTheralink": "Verificado por Theralink",
+    "credentialsBackground": "Credenciales y trayectoria",
+    "professionalMemberships": "Membresías profesionales",
+    "additionalCertifications": "Certificaciones adicionales",
+    "visitWebsite": "Visitar sitio web",
     "practicalInformation": "Información práctica",
     "fee": "Tarifa",
     "perSession": "por sesión",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Escala variable",
     "availableOnRequest": "Disponible bajo solicitud",
     "languages": "Idiomas",
+    "insuranceAccepted": "Seguros aceptados",
+    "freeConsultation": "Consulta gratuita",
+    "eveningWeekendAvailability": "Disponibilidad por las tardes y fines de semana",
+    "offered": "Disponible",
+    "cancellationPolicyLabel": "Política de cancelación:",
     "accessibilityLabel": "Accesibilidad:",
     "clientLocationsAccepted": "Ubicaciones de clientes aceptadas",
     "weeklyAvailability": "Disponibilidad semanal",

@@ -1731,7 +1731,7 @@
       },
       "clinical": {
         "title": "Jak pracuję",
-        "subtitle": "Podejście, modalności, specjalizacje i języki. Jeden wpis na wiersz, jeśli zawiera przecinek."
+        "subtitle": "Podejście, metody i specjalizacje. Jeden wpis w wierszu, jeśli zawiera przecinek."
       },
       "fees": {
         "title": "Opłaty i szczegóły sesji",
@@ -1744,6 +1744,10 @@
       "fit": {
         "title": "Dopasowanie i styl",
         "subtitle": "Pomóż klientom zdecydować, czy jesteś dla nich odpowiednim terapeutą."
+      },
+      "credentials": {
+        "title": "Kwalifikacje i doświadczenie",
+        "subtitle": "Wykształcenie, przynależność zawodowa, certyfikaty i dodatkowe informacje praktyczne widoczne dla klientów przed kontaktem."
       },
       "delete": {
         "title": "Usuń profil",
@@ -1806,7 +1810,17 @@
       "goodFitIf": "Może być dobrym dopasowaniem, jeśli… (jedno na wiersz)",
       "qualifications": "Kwalifikacje (jedna na wiersz)",
       "languagesMovedNote": "Języki widoczne na Twoim publicznym profilu są zarządzane w Ustawieniach, w sekcji Profil publiczny i widoczność.",
-      "languagesMovedCta": "Przejdź do ustawień"
+      "languagesMovedCta": "Przejdź do ustawień",
+      "educationDetails": "Wykształcenie",
+      "educationDetailsPlaceholder": "Stopnie naukowe, programy szkoleniowe, miejsce studiów.",
+      "professionalMemberships": "Przynależność zawodowa (jedna w wierszu)",
+      "additionalCertifications": "Dodatkowe certyfikaty",
+      "practiceWebsite": "Strona internetowa",
+      "insuranceAccepted": "Akceptowane ubezpieczenia (oddzielone przecinkami)",
+      "cancellationPolicy": "Polityka anulowania",
+      "cancellationPolicyPlaceholder": "Co klienci powinni wiedzieć o zmianie terminu lub odwołaniu sesji.",
+      "freeConsultation": "Zaoferuj bezpłatną konsultację",
+      "eveningWeekendAvailability": "Dostępność wieczorami i w weekendy"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -2200,6 +2214,10 @@
     "experience": "Doświadczenie",
     "yearsOfPractice": "{{years}}+ lat praktyki",
     "verifiedByTheralink": "Zweryfikowany/a przez Theralink",
+    "credentialsBackground": "Kwalifikacje i doświadczenie",
+    "professionalMemberships": "Przynależność zawodowa",
+    "additionalCertifications": "Dodatkowe certyfikaty",
+    "visitWebsite": "Odwiedź stronę internetową",
     "practicalInformation": "Informacje praktyczne",
     "fee": "Opłata",
     "perSession": "za sesję",
@@ -2211,6 +2229,11 @@
     "slidingScale": "Ruchoma skala opłat",
     "availableOnRequest": "Dostępne na życzenie",
     "languages": "Języki",
+    "insuranceAccepted": "Akceptowane ubezpieczenia",
+    "freeConsultation": "Bezpłatna konsultacja",
+    "eveningWeekendAvailability": "Dostępność wieczorami i w weekendy",
+    "offered": "Oferowane",
+    "cancellationPolicyLabel": "Polityka anulowania:",
     "accessibilityLabel": "Dostępność:",
     "clientLocationsAccepted": "Akceptowane lokalizacje klientów",
     "weeklyAvailability": "Cotygodniowa dostępność",

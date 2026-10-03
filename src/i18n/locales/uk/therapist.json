@@ -1476,7 +1476,7 @@
       },
       "clinical": {
         "title": "Як я працюю",
-        "subtitle": "Підхід, модальності, спеціалізації та мови. Один запис на рядок, якщо він містить кому."
+        "subtitle": "Підхід, методи та спеціалізації. По одному пункту в рядку, якщо містить кому."
       },
       "fees": {
         "title": "Оплата та деталі сесій",
@@ -1489,6 +1489,10 @@
       "fit": {
         "title": "Відповідність і стиль",
         "subtitle": "Допоможіть клієнтам вирішити, чи підходите ви їм як терапевт."
+      },
+      "credentials": {
+        "title": "Кваліфікація та досвід",
+        "subtitle": "Освіта, членства, сертифікати та додаткові практичні відомості, які клієнти бачать перед зверненням."
       },
       "delete": {
         "title": "Видалити профіль",
@@ -1551,7 +1555,17 @@
       "goodFitIf": "Вам підійде, якщо… (по одному на рядок)",
       "qualifications": "Кваліфікації (по одній на рядок)",
       "languagesMovedNote": "Мови, що відображаються у вашому публічному профілі, керуються в Налаштуваннях, у розділі «Публічний профіль і видимість».",
-      "languagesMovedCta": "Перейти до налаштувань"
+      "languagesMovedCta": "Перейти до налаштувань",
+      "educationDetails": "Освіта",
+      "educationDetailsPlaceholder": "Ступені, програми навчання, де ви навчалися.",
+      "professionalMemberships": "Професійні членства (по одному в рядку)",
+      "additionalCertifications": "Додаткові сертифікати",
+      "practiceWebsite": "Сайт",
+      "insuranceAccepted": "Прийняте страхування (через кому)",
+      "cancellationPolicy": "Політика скасування",
+      "cancellationPolicyPlaceholder": "Що клієнтам слід знати про перенесення або скасування сесії.",
+      "freeConsultation": "Запропонувати безкоштовну консультацію",
+      "eveningWeekendAvailability": "Доступність увечері та у вихідні"
     },
     "sessionFormatOptions": {
       "online": "Онлайн",
@@ -1960,6 +1974,10 @@
     "experience": "Досвід",
     "yearsOfPractice": "{{years}}+ років практики",
     "verifiedByTheralink": "Підтверджено Theralink",
+    "credentialsBackground": "Кваліфікація та досвід",
+    "professionalMemberships": "Професійні членства",
+    "additionalCertifications": "Додаткові сертифікати",
+    "visitWebsite": "Відвідати сайт",
     "practicalInformation": "Практична інформація",
     "fee": "Вартість",
     "perSession": "за сесію",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Гнучка оплата",
     "availableOnRequest": "Доступно за запитом",
     "languages": "Мови",
+    "insuranceAccepted": "Прийняте страхування",
+    "freeConsultation": "Безкоштовна консультація",
+    "eveningWeekendAvailability": "Доступність увечері та у вихідні",
+    "offered": "Надається",
+    "cancellationPolicyLabel": "Політика скасування:",
     "accessibilityLabel": "Доступність:",
     "clientLocationsAccepted": "Прийняті місцезнаходження клієнтів",
     "weeklyAvailability": "Тижнева доступність",

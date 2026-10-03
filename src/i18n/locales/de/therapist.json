@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Wie ich arbeite",
-        "subtitle": "Ansatz, Methoden, Spezialgebiete und Sprachen. Ein Eintrag pro Zeile, wenn er ein Komma enthält."
+        "subtitle": "Ansatz, Methoden und Spezialisierungen. Ein Eintrag pro Zeile, wenn er ein Komma enthält."
       },
       "fees": {
         "title": "Honorare & Sitzungsdetails",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Passung & Stil",
         "subtitle": "Helfen Sie Klienten zu entscheiden, ob Sie der richtige Therapeut für sie sind."
+      },
+      "credentials": {
+        "title": "Qualifikationen & Hintergrund",
+        "subtitle": "Ausbildung, Mitgliedschaften, Zertifizierungen und praktische Zusatzinfos, die Klient:innen vor der Kontaktaufnahme sehen."
       },
       "delete": {
         "title": "Profil löschen",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Gut geeignet, wenn… (eines pro Zeile)",
       "qualifications": "Qualifikationen (eine pro Zeile)",
       "languagesMovedNote": "Die auf deinem öffentlichen Profil angezeigten Sprachen werden in den Einstellungen unter „Öffentliches Profil und Auffindbarkeit\" verwaltet.",
-      "languagesMovedCta": "Zu den Einstellungen"
+      "languagesMovedCta": "Zu den Einstellungen",
+      "educationDetails": "Ausbildung",
+      "educationDetailsPlaceholder": "Abschlüsse, Fortbildungen, Studienort.",
+      "professionalMemberships": "Berufliche Mitgliedschaften (eine pro Zeile)",
+      "additionalCertifications": "Zusätzliche Zertifizierungen",
+      "practiceWebsite": "Website",
+      "insuranceAccepted": "Akzeptierte Versicherungen (durch Komma getrennt)",
+      "cancellationPolicy": "Stornierungsbedingungen",
+      "cancellationPolicyPlaceholder": "Was Klient:innen über Terminverschiebung oder -absage wissen sollten.",
+      "freeConsultation": "Kostenloses Erstgespräch anbieten",
+      "eveningWeekendAvailability": "Abend- & Wochenendtermine"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1960,6 +1974,10 @@
     "experience": "Erfahrung",
     "yearsOfPractice": "{{years}}+ Jahre Praxiserfahrung",
     "verifiedByTheralink": "Von Theralink verifiziert",
+    "credentialsBackground": "Qualifikationen & Hintergrund",
+    "professionalMemberships": "Berufliche Mitgliedschaften",
+    "additionalCertifications": "Zusätzliche Zertifizierungen",
+    "visitWebsite": "Website besuchen",
     "practicalInformation": "Praktische Informationen",
     "fee": "Honorar",
     "perSession": "pro Sitzung",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Gestaffelte Preise",
     "availableOnRequest": "Auf Anfrage verfügbar",
     "languages": "Sprachen",
+    "insuranceAccepted": "Akzeptierte Versicherungen",
+    "freeConsultation": "Kostenloses Erstgespräch",
+    "eveningWeekendAvailability": "Abend- & Wochenendtermine",
+    "offered": "Verfügbar",
+    "cancellationPolicyLabel": "Stornierungsbedingungen:",
     "accessibilityLabel": "Barrierefreiheit:",
     "clientLocationsAccepted": "Angenommene Klientenstandorte",
     "weeklyAvailability": "Wöchentliche Verfügbarkeit",

@@ -24,6 +24,8 @@ interface Row {
   status: Status;
   displayName: string;
   meta: string | null;         // e.g. email, session time
+  ageRange?: string | null;    // connection requests only — triage preview
+  topGoal?: string | null;     // connection requests only — triage preview
   note: string | null;         // client message
   createdAt: string;
   raw: any;                    // original row for action handlers
@@ -141,11 +143,16 @@ export function SessionRequestsCard() {
       .order('created_at', { ascending: false })
       .limit(50);
     const crUserIds = ((crRows || []) as any[]).map(r => r.client_user_id);
+    const crInfoMap = new Map<string, { ageRange: string | null; topGoal: string | null }>();
     if (crUserIds.length > 0) {
       // Requester profiles are not directly readable before acceptance, so the
-      // real name comes from a scoped function instead of falling back to "Client".
+      // real name (and a brief triage preview) comes from a scoped function
+      // instead of falling back to "Client" / requiring the full dialog.
       const { data: names } = await supabase.rpc('get_requester_display_names' as never, { _client_ids: crUserIds } as never);
-      ((names || []) as any[]).forEach((n: any) => userNameMap.set(n.id, n.display_name || 'Client'));
+      ((names || []) as any[]).forEach((n: any) => {
+        userNameMap.set(n.id, n.display_name || 'Client');
+        crInfoMap.set(n.id, { ageRange: n.age_range || null, topGoal: n.top_goal || null });
+      });
       const missing = crUserIds.filter(id => !userNameMap.get(id));
       if (missing.length > 0) {
         const { data: crProfs } = await supabase.from('profiles')
@@ -173,6 +180,8 @@ export function SessionRequestsCard() {
         status: (r.status === 'pending' ? 'pending' : r.status) as Status,
         displayName: userNameMap.get(r.client_user_id) || t('sessionRequestsCard.clientFallback'),
         meta: t('sessionRequestsCard.wantsToConnect'),
+        ageRange: crInfoMap.get(r.client_user_id)?.ageRange ?? null,
+        topGoal: crInfoMap.get(r.client_user_id)?.topGoal ?? null,
         note: r.message,
         createdAt: r.created_at,
         raw: r,
@@ -651,6 +660,8 @@ function RequestRow(p: RowProps) {
             <span>·</span>
             <span>{row.kind === 'connection' ? t('sessionRequestsCard.connectionLabel') : t('sessionRequestsCard.sessionLabel')} {t('sessionRequestsCard.requestSuffix')}</span>
             {row.meta && <><span>·</span><span className="truncate">{row.meta}</span></>}
+            {row.ageRange && <><span>·</span><span>{row.ageRange}</span></>}
+            {row.topGoal && <><span>·</span><span className="truncate">{row.topGoal}</span></>}
             <span>·</span>
             <span>{formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })}</span>
           </p>

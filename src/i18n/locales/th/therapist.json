@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "วิธีการทำงานของฉัน",
-        "subtitle": "แนวทาง รูปแบบการบำบัด ความเชี่ยวชาญ และภาษา กรอกทีละบรรทัดหากข้อความมีจุลภาค"
+        "subtitle": "แนวทาง วิธีการ และความเชี่ยวชาญเฉพาะทาง ใส่หนึ่งรายการต่อบรรทัดหากมีเครื่องหมายจุลภาค"
       },
       "fees": {
         "title": "ค่าบริการและรายละเอียดเซสชัน",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "ความเหมาะสมและสไตล์",
         "subtitle": "ช่วยให้ผู้รับบริการตัดสินใจว่าคุณเป็นนักบำบัดที่เหมาะกับพวกเขาหรือไม่"
+      },
+      "credentials": {
+        "title": "ข้อมูลประกอบวิชาชีพ",
+        "subtitle": "การศึกษา การเป็นสมาชิก ใบรับรอง และรายละเอียดเชิงปฏิบัติเพิ่มเติมที่ลูกค้าจะเห็นก่อนติดต่อ"
       },
       "delete": {
         "title": "ลบโปรไฟล์",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "เหมาะสำหรับคุณถ้า… (ทีละบรรทัด)",
       "qualifications": "วุฒิการศึกษา (ทีละบรรทัด)",
       "languagesMovedNote": "ภาษาที่แสดงในโปรไฟล์สาธารณะของคุณจะจัดการได้ที่การตั้งค่า ในส่วนโปรไฟล์สาธารณะและการค้นพบ",
-      "languagesMovedCta": "ไปที่การตั้งค่า"
+      "languagesMovedCta": "ไปที่การตั้งค่า",
+      "educationDetails": "การศึกษา",
+      "educationDetailsPlaceholder": "วุฒิการศึกษา โปรแกรมฝึกอบรม สถานที่เรียน",
+      "professionalMemberships": "การเป็นสมาชิกวิชาชีพ (หนึ่งรายการต่อบรรทัด)",
+      "additionalCertifications": "ใบรับรองเพิ่มเติม",
+      "practiceWebsite": "เว็บไซต์",
+      "insuranceAccepted": "ประกันที่รับ (คั่นด้วยจุลภาค)",
+      "cancellationPolicy": "นโยบายการยกเลิก",
+      "cancellationPolicyPlaceholder": "สิ่งที่ลูกค้าควรทราบเกี่ยวกับการเลื่อนนัดหรือยกเลิกเซสชัน",
+      "freeConsultation": "เสนอการให้คำปรึกษาฟรี",
+      "eveningWeekendAvailability": "ให้บริการช่วงเย็นและวันหยุดสุดสัปดาห์"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1960,6 +1974,10 @@
     "experience": "Experience",
     "yearsOfPractice": "ให้บริการมา {{years}}+ ปี",
     "verifiedByTheralink": "ยืนยันตัวตนโดย Theralink",
+    "credentialsBackground": "ข้อมูลประกอบวิชาชีพ",
+    "professionalMemberships": "การเป็นสมาชิกวิชาชีพ",
+    "additionalCertifications": "ใบรับรองเพิ่มเติม",
+    "visitWebsite": "เยี่ยมชมเว็บไซต์",
     "practicalInformation": "ข้อมูลเชิงปฏิบัติ",
     "fee": "Fee",
     "perSession": "ต่อเซสชัน",
@@ -1971,6 +1989,11 @@
     "slidingScale": "ค่าบริการแบบปรับตามความสามารถในการจ่าย",
     "availableOnRequest": "มีให้ตามคำขอ",
     "languages": "Languages",
+    "insuranceAccepted": "ประกันที่รับ",
+    "freeConsultation": "ให้คำปรึกษาฟรี",
+    "eveningWeekendAvailability": "ให้บริการช่วงเย็นและวันหยุดสุดสัปดาห์",
+    "offered": "มีให้บริการ",
+    "cancellationPolicyLabel": "นโยบายการยกเลิก:",
     "accessibilityLabel": "Accessibility:",
     "clientLocationsAccepted": "สถานที่ของผู้รับบริการที่รับได้",
     "weeklyAvailability": "เวลาว่างรายสัปดาห์",

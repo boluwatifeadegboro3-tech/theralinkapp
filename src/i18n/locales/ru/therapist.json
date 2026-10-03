@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Как я работаю",
-        "subtitle": "Подход, направления, специализации и языки. По одной записи в строке, если она содержит запятую."
+        "subtitle": "Подход, методы и специализации. По одному пункту в строке, если содержит запятую."
       },
       "fees": {
         "title": "Тарифы и детали сессий",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Соответствие и стиль",
         "subtitle": "Помогите клиентам понять, подходите ли вы им как терапевт."
+      },
+      "credentials": {
+        "title": "Квалификация и опыт",
+        "subtitle": "Образование, членства, сертификаты и дополнительные практические сведения, которые клиенты видят перед обращением."
       },
       "delete": {
         "title": "Удалить профиль",
@@ -1429,7 +1433,17 @@
       "currencyPlaceholder": "USD",
       "timeZonePlaceholder": "Europe/London",
       "languagesMovedNote": "Языки, отображаемые в вашем публичном профиле, настраиваются в Настройках, в разделе «Публичный профиль и видимость».",
-      "languagesMovedCta": "Перейти в настройки"
+      "languagesMovedCta": "Перейти в настройки",
+      "educationDetails": "Образование",
+      "educationDetailsPlaceholder": "Степени, программы обучения, где вы учились.",
+      "professionalMemberships": "Профессиональные членства (по одному в строке)",
+      "additionalCertifications": "Дополнительные сертификаты",
+      "practiceWebsite": "Сайт",
+      "insuranceAccepted": "Принимаемые страховки (через запятую)",
+      "cancellationPolicy": "Политика отмены",
+      "cancellationPolicyPlaceholder": "Что клиентам следует знать о переносе или отмене сессии.",
+      "freeConsultation": "Предложить бесплатную консультацию",
+      "eveningWeekendAvailability": "Доступность по вечерам и выходным"
     },
     "sessionFormatOptions": {
       "online": "Онлайн",
@@ -1960,6 +1974,10 @@
     "experience": "Опыт",
     "yearsOfPractice": "{{years}}+ лет практики",
     "verifiedByTheralink": "Проверено Theralink",
+    "credentialsBackground": "Квалификация и опыт",
+    "professionalMemberships": "Профессиональные членства",
+    "additionalCertifications": "Дополнительные сертификаты",
+    "visitWebsite": "Посетить сайт",
     "practicalInformation": "Практическая информация",
     "fee": "Стоимость",
     "perSession": "за сессию",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Гибкая шкала оплаты",
     "availableOnRequest": "Доступно по запросу",
     "languages": "Языки",
+    "insuranceAccepted": "Принимаемые страховки",
+    "freeConsultation": "Бесплатная консультация",
+    "eveningWeekendAvailability": "Доступность по вечерам и выходным",
+    "offered": "Предоставляется",
+    "cancellationPolicyLabel": "Политика отмены:",
     "accessibilityLabel": "Доступность:",
     "clientLocationsAccepted": "Принимаемые местоположения клиентов",
     "weeklyAvailability": "Еженедельная доступность",

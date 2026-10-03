@@ -1410,6 +1410,7 @@
   "profilePage": {
     "aboutName": "{{firstName}} के बारे में",
     "accepting": "नए क्लाइंट स्वीकार कर रहे हैं",
+    "cancellationPolicyLabel": "रद्दीकरण नीति:",
     "accessibilityLabel": "सुगम्यता:",
     "approachesIDrawOn": "जिन तरीकों का मैं उपयोग करता/करती हूं",
     "areasICanHelpWith": "मैं इनमें मदद कर सकता/सकती हूं",
@@ -1435,6 +1436,10 @@
     "inclusivitySpecialisms": "समावेशिता और विशेषज्ञता",
     "introVideoTitle": "थेरेपिस्ट परिचय",
     "languages": "भाषाएं",
+    "insuranceAccepted": "स्वीकृत बीमा",
+    "freeConsultation": "निःशुल्क परामर्श",
+    "eveningWeekendAvailability": "शाम और सप्ताहांत में उपलब्धता",
+    "offered": "उपलब्ध",
     "minutesValue": "{{minutes}} मिनट",
     "myStyle": "मेरी शैली",
     "notCurrentlyAccepting": "फ़िलहाल स्वीकार नहीं कर रहे",
@@ -1482,6 +1487,10 @@
     },
     "verifiedBadge": "सत्यापित",
     "verifiedByTheralink": "Theralink द्वारा सत्यापित",
+    "credentialsBackground": "योग्यता और पृष्ठभूमि",
+    "professionalMemberships": "व्यावसायिक सदस्यताएं",
+    "additionalCertifications": "अतिरिक्त प्रमाणपत्र",
+    "visitWebsite": "वेबसाइट देखें",
     "weeklyAvailability": "साप्ताहिक उपलब्धता",
     "whatToExpect": "क्या उम्मीद करें",
     "whoIWorkWith": "मैं किनके साथ काम करता/करती हूं",
@@ -2354,7 +2363,17 @@
       "yearsLicensed": "लाइसेंस के वर्ष",
       "yearsOfExperience": "अनुभव के वर्ष",
       "languagesMovedNote": "आपकी सार्वजनिक प्रोफ़ाइल पर दिखने वाली भाषाएं सेटिंग्स में, 'सार्वजनिक प्रोफ़ाइल और खोज योग्यता' के अंतर्गत प्रबंधित की जाती हैं।",
-      "languagesMovedCta": "सेटिंग्स पर जाएं"
+      "languagesMovedCta": "सेटिंग्स पर जाएं",
+      "educationDetails": "शिक्षा",
+      "educationDetailsPlaceholder": "डिग्रियां, प्रशिक्षण कार्यक्रम, आपने कहां पढ़ाई की।",
+      "professionalMemberships": "व्यावसायिक सदस्यताएं (प्रति पंक्ति एक)",
+      "additionalCertifications": "अतिरिक्त प्रमाणपत्र",
+      "practiceWebsite": "वेबसाइट",
+      "insuranceAccepted": "स्वीकृत बीमा (अल्पविराम से अलग)",
+      "cancellationPolicy": "रद्दीकरण नीति",
+      "cancellationPolicyPlaceholder": "पुनर्निर्धारण या सत्र रद्द करने के बारे में क्लाइंट को क्या पता होना चाहिए।",
+      "freeConsultation": "निःशुल्क परामर्श प्रदान करें",
+      "eveningWeekendAvailability": "शाम और सप्ताहांत में उपलब्धता"
     },
     "save": "सहेजें",
     "saveFailedTitle": "सहेजना विफल",
@@ -2367,7 +2386,7 @@
         "title": "साप्ताहिक उपलब्धता"
       },
       "clinical": {
-        "subtitle": "तरीका, विधियां, विशेषज्ञता और भाषाएं। अगर इसमें अल्पविराम है तो प्रति पंक्ति एक प्रविष्टि।",
+        "subtitle": "दृष्टिकोण, विधियां और विशेषज्ञताएं। यदि इसमें अल्पविराम है तो प्रति पंक्ति एक प्रविष्टि।",
         "title": "मैं कैसे काम करता/करती हूं"
       },
       "delete": {
@@ -2381,6 +2400,10 @@
       "fit": {
         "subtitle": "क्लाइंट को यह तय करने में मदद करें कि आप उनके लिए सही थेरेपिस्ट हैं या नहीं।",
         "title": "फ़िट और शैली"
+      },
+      "credentials": {
+        "title": "योग्यता और पृष्ठभूमि",
+        "subtitle": "शिक्षा, सदस्यताएं, प्रमाणपत्र और व्यावहारिक अतिरिक्त जानकारी जो क्लाइंट जुड़ने से पहले देखते हैं।"
       },
       "identity": {
         "subtitle": "खोज में और आपकी प्रोफ़ाइल पर क्लाइंट आपको कैसे देखते हैं।",

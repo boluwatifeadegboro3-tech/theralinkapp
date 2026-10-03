@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Comment je travaille",
-        "subtitle": "Approche, modalités, spécialités et langues. Une entrée par ligne si elle contient une virgule."
+        "subtitle": "Approche, modalités et spécialités. Une entrée par ligne si elle contient une virgule."
       },
       "fees": {
         "title": "Tarifs et détails de séance",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Adéquation et style",
         "subtitle": "Aidez les clients à décider si vous êtes le bon thérapeute pour eux."
+      },
+      "credentials": {
+        "title": "Qualifications et parcours",
+        "subtitle": "Formation, adhésions, certifications et détails pratiques supplémentaires que les clients voient avant de vous contacter."
       },
       "delete": {
         "title": "Supprimer le profil",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Une bonne adéquation si… (une par ligne)",
       "qualifications": "Qualifications (une par ligne)",
       "languagesMovedNote": "Les langues affichées sur votre profil public sont gérées dans les Paramètres, sous Profil public et visibilité.",
-      "languagesMovedCta": "Aller aux paramètres"
+      "languagesMovedCta": "Aller aux paramètres",
+      "educationDetails": "Formation",
+      "educationDetailsPlaceholder": "Diplômes, formations suivies, lieu d'études.",
+      "professionalMemberships": "Adhésions professionnelles (une par ligne)",
+      "additionalCertifications": "Certifications supplémentaires",
+      "practiceWebsite": "Site web",
+      "insuranceAccepted": "Assurances acceptées (séparées par des virgules)",
+      "cancellationPolicy": "Politique d'annulation",
+      "cancellationPolicyPlaceholder": "Ce que les clients doivent savoir sur le report ou l'annulation d'une séance.",
+      "freeConsultation": "Proposer une consultation gratuite",
+      "eveningWeekendAvailability": "Disponibilité en soirée et le week-end"
     },
     "sessionFormatOptions": {
       "online": "En ligne",
@@ -1960,6 +1974,10 @@
     "experience": "Expérience",
     "yearsOfPractice": "{{years}}+ années de pratique",
     "verifiedByTheralink": "Vérifié par Theralink",
+    "credentialsBackground": "Qualifications et parcours",
+    "professionalMemberships": "Adhésions professionnelles",
+    "additionalCertifications": "Certifications supplémentaires",
+    "visitWebsite": "Visiter le site web",
     "practicalInformation": "Informations pratiques",
     "fee": "Tarif",
     "perSession": "par séance",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Tarif dégressif",
     "availableOnRequest": "Disponible sur demande",
     "languages": "Langues",
+    "insuranceAccepted": "Assurances acceptées",
+    "freeConsultation": "Consultation gratuite",
+    "eveningWeekendAvailability": "Disponibilité en soirée et le week-end",
+    "offered": "Proposé",
+    "cancellationPolicyLabel": "Politique d'annulation :",
     "accessibilityLabel": "Accessibilité :",
     "clientLocationsAccepted": "Localisations de clients acceptées",
     "weeklyAvailability": "Disponibilités hebdomadaires",

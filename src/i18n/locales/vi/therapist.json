@@ -1354,7 +1354,7 @@
       },
       "clinical": {
         "title": "Cách tôi làm việc",
-        "subtitle": "Phương pháp tiếp cận, phương thức trị liệu, chuyên môn và ngôn ngữ. Mỗi dòng một mục nếu có chứa dấu phẩy."
+        "subtitle": "Cách tiếp cận, phương pháp và chuyên môn. Mỗi dòng một mục nếu có dấu phẩy."
       },
       "fees": {
         "title": "Phí & chi tiết buổi trị liệu",
@@ -1367,6 +1367,10 @@
       "fit": {
         "title": "Sự phù hợp & phong cách",
         "subtitle": "Giúp khách hàng quyết định bạn có phải chuyên gia trị liệu phù hợp với họ hay không."
+      },
+      "credentials": {
+        "title": "Bằng cấp và nền tảng",
+        "subtitle": "Học vấn, thành viên tổ chức, chứng chỉ và thông tin thực tế bổ sung mà khách hàng thấy trước khi kết nối."
       },
       "delete": {
         "title": "Xóa hồ sơ",
@@ -1429,7 +1433,17 @@
       "goodFitIf": "Phù hợp nếu… (mỗi dòng một mục)",
       "qualifications": "Bằng cấp (mỗi dòng một mục)",
       "languagesMovedNote": "Các ngôn ngữ hiển thị trên hồ sơ công khai của bạn được quản lý trong Cài đặt, ở mục Hồ sơ công khai và khả năng hiển thị.",
-      "languagesMovedCta": "Đi tới Cài đặt"
+      "languagesMovedCta": "Đi tới Cài đặt",
+      "educationDetails": "Học vấn",
+      "educationDetailsPlaceholder": "Bằng cấp, chương trình đào tạo, nơi bạn đã học.",
+      "professionalMemberships": "Thành viên tổ chức nghề nghiệp (mỗi dòng một mục)",
+      "additionalCertifications": "Chứng chỉ bổ sung",
+      "practiceWebsite": "Trang web",
+      "insuranceAccepted": "Bảo hiểm được chấp nhận (cách nhau bằng dấu phẩy)",
+      "cancellationPolicy": "Chính sách hủy lịch",
+      "cancellationPolicyPlaceholder": "Những điều khách hàng nên biết về việc dời lịch hoặc hủy buổi gặp.",
+      "freeConsultation": "Cung cấp tư vấn miễn phí",
+      "eveningWeekendAvailability": "Có thể hẹn vào buổi tối & cuối tuần"
     },
     "sessionFormatOptions": {
       "online": "Trực tuyến",
@@ -1960,6 +1974,10 @@
     "experience": "Kinh nghiệm",
     "yearsOfPractice": "{{years}}+ năm hành nghề",
     "verifiedByTheralink": "Được Theralink xác minh",
+    "credentialsBackground": "Bằng cấp và nền tảng",
+    "professionalMemberships": "Thành viên tổ chức nghề nghiệp",
+    "additionalCertifications": "Chứng chỉ bổ sung",
+    "visitWebsite": "Truy cập trang web",
     "practicalInformation": "Thông tin thực tế",
     "fee": "Phí",
     "perSession": "mỗi buổi",
@@ -1971,6 +1989,11 @@
     "slidingScale": "Mức phí linh hoạt",
     "availableOnRequest": "Có sẵn khi được yêu cầu",
     "languages": "Ngôn ngữ",
+    "insuranceAccepted": "Bảo hiểm được chấp nhận",
+    "freeConsultation": "Tư vấn miễn phí",
+    "eveningWeekendAvailability": "Có thể hẹn vào buổi tối & cuối tuần",
+    "offered": "Có cung cấp",
+    "cancellationPolicyLabel": "Chính sách hủy lịch:",
     "accessibilityLabel": "Khả năng tiếp cận:",
     "clientLocationsAccepted": "Khu vực khách hàng được chấp nhận",
     "weeklyAvailability": "Lịch trống hàng tuần",
