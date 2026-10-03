@@ -1598,6 +1598,7 @@
     "timesProposed": "{{count}} समय{{plural}} प्रस्तावित",
     "viewRequest": "अनुरोध देखें",
     "waiting": "{{count}} प्रतीक्षा में",
+    "requestTypeAriaLabel": "अनुरोध प्रकार",
     "wantsToConnect": "जुड़ना चाहते हैं"
   },
   "sessionSavingsCard": {

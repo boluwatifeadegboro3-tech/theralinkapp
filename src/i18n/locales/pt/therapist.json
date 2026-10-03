@@ -1044,6 +1044,7 @@
     "filterDeclined": "Recusados",
     "filterCancelled": "Cancelados",
     "waiting": "{{count}} aguardando",
+    "requestTypeAriaLabel": "Tipo de solicitação",
     "connectionRequestsTitle": "Solicitações de conexão",
     "connectionRequestsDesc": "Pessoas pedindo para trabalhar com você, e convites que você enviou.",
     "noConnectionRequests": "Nada esperando por você aqui.",

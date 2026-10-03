@@ -1044,6 +1044,7 @@
     "filterDeclined": "Ditolak",
     "filterCancelled": "Dibatalkan",
     "waiting": "{{count}} menunggu",
+    "requestTypeAriaLabel": "Jenis permintaan",
     "connectionRequestsTitle": "Permintaan koneksi",
     "connectionRequestsDesc": "Orang-orang yang meminta untuk bekerja dengan Anda, dan undangan yang telah Anda kirim.",
     "noConnectionRequests": "Tidak ada yang menunggu Anda di sini.",

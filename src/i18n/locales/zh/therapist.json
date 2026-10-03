@@ -1044,6 +1044,7 @@
     "filterDeclined": "已拒绝",
     "filterCancelled": "已取消",
     "waiting": "{{count}} 项等待处理",
+    "requestTypeAriaLabel": "请求类型",
     "connectionRequestsTitle": "连接请求",
     "connectionRequestsDesc": "请求与您合作的人，以及您发送的邀请。",
     "noConnectionRequests": "目前没有需要您处理的请求。",

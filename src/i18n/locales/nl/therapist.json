@@ -1384,6 +1384,7 @@
     "filterDeclined": "Afgewezen",
     "filterCancelled": "Geannuleerd",
     "waiting": "{{count}} wachtend",
+    "requestTypeAriaLabel": "Type aanvraag",
     "connectionRequestsTitle": "Verbindingsverzoeken",
     "connectionRequestsDesc": "Mensen die vragen om met u te werken, en uitnodigingen die u heeft verstuurd.",
     "noConnectionRequests": "Er wacht hier niets op u.",

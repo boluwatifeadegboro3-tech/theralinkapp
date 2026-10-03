@@ -1044,6 +1044,7 @@
     "filterDeclined": "Отклонено",
     "filterCancelled": "Отменено",
     "waiting": "Ожидает: {{count}}",
+    "requestTypeAriaLabel": "Тип запроса",
     "connectionRequestsTitle": "Запросы на подключение",
     "connectionRequestsDesc": "Люди, желающие работать с вами, и приглашения, которые вы отправили.",
     "noConnectionRequests": "Здесь ничего не ждёт вашего внимания.",
