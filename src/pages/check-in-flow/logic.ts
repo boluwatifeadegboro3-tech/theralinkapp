@@ -126,32 +126,43 @@ export function getTimeBand(): TimeBand {
 }
 
 // --- Adaptive opening question ------------------------------------------
+// Deterministic fallback used only when the AI-driven converse-checkin call
+// errors or times out; the primary flow is already focus-area-aware. The
+// unused edge function generate-checkin-question rotates through every
+// stored focus area and composes a real question via AI - it could replace
+// this keyword-bucket approach entirely, but hasn't been wired in or tested
+// against a live backend. Left as a known follow-up rather than swapped in
+// blind.
 export function openingQuestionFor(t: TFunction, lifeContext: string[], band: TimeBand): string {
   const ctx = lifeContext.map((s) => s.toLowerCase()).join(' ');
   const has = (kw: string[]) => kw.some((k) => ctx.includes(k));
   const q = (key: string) => t(`checkInFlow.openingQuestions.${key}`);
 
-  if (has(['grief', 'loss', 'bereave', 'missing'])) {
+  if (has(['grief', 'loss', 'bereave', 'missing', 'passed away', 'died', 'death'])) {
     if (band === 'morning') return q('griefMorning');
     if (band === 'afternoon') return q('griefAfternoon');
     if (band === 'late_night') return q('griefLateNight');
     return q('griefDefault');
   }
-  if (has(['burnout', 'exhaust', 'overwhelm', 'tired'])) {
+  if (has(['burnout', 'burnt out', 'exhaust', 'overwhelm', 'tired', 'drained', 'no energy'])) {
     if (band === 'morning') return q('burnoutMorning');
     if (band === 'evening' || band === 'late_night') return q('burnoutEveningLateNight');
     return q('burnoutDefault');
   }
-  if (has(['anxiet', 'panic', 'worry', 'scared', 'fear'])) {
+  if (has(['anxiet', 'panic', 'worry', 'scared', 'fear', 'nervous', 'stressed', 'stress'])) {
     if (band === 'late_night') return q('anxietyLateNight');
     if (band === 'morning') return q('anxietyMorning');
     return q('anxietyDefault');
   }
-  if (has(['relationship', 'family', 'partner', 'lonely', 'friend'])) {
+  if (has([
+    'relationship', 'family', 'partner', 'lonely', 'friend',
+    'girlfriend', 'boyfriend', 'husband', 'wife', 'spouse', 'fiance', 'fiancee',
+    'marriage', 'breakup', 'break up', 'dating',
+  ])) {
     if (band === 'afternoon' || band === 'evening') return q('relationshipAfternoonEvening');
     return q('relationshipDefault');
   }
-  if (has(['work', 'career', 'job'])) {
+  if (has(['work', 'career', 'job', 'boss', 'manager', 'coworker', 'colleague', 'workplace', 'deadline'])) {
     if (band === 'morning') return q('workMorning');
     return q('workDefault');
   }
