@@ -2698,7 +2698,9 @@
       "defaultActionLabel": "あるアクション",
       "helpedBefore": "直近{{total}}回試したうち{{helpful}}回役に立ちました。",
       "worthTrying": "{{label}}は少なくとも一度は役に立ちました。",
-      "notEnoughEvidence": "{{label}}を試しましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。"
+      "notEnoughEvidence": "{{label}}を試しましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。",
+      "momentWorthTrying": "「{{label}}」に向き合ったことが少なくとも一度は役に立ちました。",
+      "momentNotEnoughEvidence": "「{{label}}」に向き合いましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。"
     },
     "action": {
       "markedHelpful": "役に立ったとマーク済み",

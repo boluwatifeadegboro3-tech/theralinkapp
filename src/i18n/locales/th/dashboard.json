@@ -2695,7 +2695,9 @@
       "defaultActionLabel": "กิจกรรมหนึ่งอย่าง",
       "helpedBefore": "ช่วยได้ {{helpful}} จาก {{total}} ครั้งล่าสุดที่คุณลอง",
       "worthTrying": "{{label}} ช่วยได้อย่างน้อยหนึ่งครั้ง",
-      "notEnoughEvidence": "คุณลอง {{label}} แล้ว Theralink ยังคงเรียนรู้ว่าสิ่งนี้เหมาะกับคุณอย่างไร"
+      "notEnoughEvidence": "คุณลอง {{label}} แล้ว Theralink ยังคงเรียนรู้ว่าสิ่งนี้เหมาะกับคุณอย่างไร",
+      "momentWorthTrying": "การจัดการกับ \"{{label}}\" ช่วยได้อย่างน้อยหนึ่งครั้ง",
+      "momentNotEnoughEvidence": "คุณจัดการกับ \"{{label}}\" แล้ว Theralink ยังคงเรียนรู้ว่าสิ่งนี้เหมาะกับคุณอย่างไร"
     },
     "action": {
       "markedHelpful": "ทำเครื่องหมายว่าช่วยได้",

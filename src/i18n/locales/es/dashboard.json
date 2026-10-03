@@ -2697,7 +2697,9 @@
       "defaultActionLabel": "Una acción",
       "helpedBefore": "Ayudó {{helpful}} de las últimas {{total}} veces que lo intentaste.",
       "worthTrying": "{{label}} ayudó al menos una vez.",
-      "notEnoughEvidence": "Probaste {{label}}; Theralink todavía está aprendiendo cómo encaja."
+      "notEnoughEvidence": "Probaste {{label}}; Theralink todavía está aprendiendo cómo encaja.",
+      "momentWorthTrying": "Trabajar en «{{label}}» ayudó al menos una vez.",
+      "momentNotEnoughEvidence": "Trabajaste en «{{label}}»; Theralink todavía está aprendiendo cómo encaja."
     },
     "action": {
       "markedHelpful": "Marcado como útil",

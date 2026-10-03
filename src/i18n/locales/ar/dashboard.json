@@ -2697,7 +2697,9 @@
       "defaultActionLabel": "إجراء ما",
       "helpedBefore": "ساعد {{helpful}} من آخر {{total}} مرة جربته فيها.",
       "worthTrying": "ساعد {{label}} مرة واحدة على الأقل.",
-      "notEnoughEvidence": "جربت {{label}}؛ ما زال Theralink يتعلم كيف يناسبك هذا."
+      "notEnoughEvidence": "جربت {{label}}؛ ما زال Theralink يتعلم كيف يناسبك هذا.",
+      "momentWorthTrying": "العمل على \"{{label}}\" ساعد مرة واحدة على الأقل.",
+      "momentNotEnoughEvidence": "تعاملت مع \"{{label}}\"؛ ما زال Theralink يتعلم كيف يناسبك هذا."
     },
     "action": {
       "markedHelpful": "تم تصنيفه كمفيد",

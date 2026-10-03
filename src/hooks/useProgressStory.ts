@@ -81,7 +81,7 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
-        supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
+        supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
         supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
       ]);
       const all = (entriesRes.data ?? []) as any[];
@@ -284,10 +284,10 @@ export function useProgressStory(range: StoryRange) {
         return { label, count, confidence, when, signal, why, occurredOn };
       });
 
-      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();
+      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null; isMoment: boolean }>();
       for (const action of actions) {
         const label = String(action.action_title || t('progressStory.help.defaultActionLabel'));
-        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null };
+        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null, isMoment: action.action_source === 'moment' };
         item.total += 1;
         if (action.found_helpful === true) item.helpful += 1;
         // Most recent completion's route wins — actions are iterated newest-first.
@@ -297,10 +297,14 @@ export function useProgressStory(range: StoryRange) {
       const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {
         const ratio = value.helpful / value.total;
         const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
+        // A moment-tile label (e.g. "Anxious") names the feeling being worked
+        // through, not a technique — "X helped at least once" reads as
+        // nonsense for it, so it gets its own phrasing.
         const sentence = status === 'helped before'
           ? t('progressStory.help.helpedBefore', { helpful: value.helpful, total: value.total })
-          : status === 'worth trying again' ? t('progressStory.help.worthTrying', { label })
-          : t('progressStory.help.notEnoughEvidence', { label });
+          : status === 'worth trying again'
+            ? t(value.isMoment ? 'progressStory.help.momentWorthTrying' : 'progressStory.help.worthTrying', { label })
+            : t(value.isMoment ? 'progressStory.help.momentNotEnoughEvidence' : 'progressStory.help.notEnoughEvidence', { label });
         return { label, occurrences: value.total, status, sentence, href: value.route };
       });
 

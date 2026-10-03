@@ -2697,7 +2697,9 @@
       "defaultActionLabel": "어떤 행동",
       "helpedBefore": "최근 {{total}}번 시도한 것 중 {{helpful}}번 도움이 되었어요.",
       "worthTrying": "{{label}}은(는) 적어도 한 번은 도움이 되었어요.",
-      "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
+      "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요.",
+      "momentWorthTrying": "\"{{label}}\"을(를) 다루는 것이 적어도 한 번은 도움이 되었어요.",
+      "momentNotEnoughEvidence": "\"{{label}}\"을(를) 다뤘어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
     },
     "action": {
       "markedHelpful": "도움이 됨으로 표시됨",

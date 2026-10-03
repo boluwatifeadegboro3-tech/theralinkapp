@@ -2698,7 +2698,9 @@
       "defaultActionLabel": "एक क्रिया",
       "helpedBefore": "आपके आखिरी {{total}} बार आज़माने में से {{helpful}} बार मदद मिली।",
       "worthTrying": "{{label}} ने कम से कम एक बार मदद की।",
-      "notEnoughEvidence": "आपने {{label}} आज़माया; Theralink अभी भी सीख रहा है कि यह आपके लिए कैसे फिट बैठता है।"
+      "notEnoughEvidence": "आपने {{label}} आज़माया; Theralink अभी भी सीख रहा है कि यह आपके लिए कैसे फिट बैठता है।",
+      "momentWorthTrying": "\"{{label}}\" पर काम करने से कम से कम एक बार मदद मिली।",
+      "momentNotEnoughEvidence": "आपने \"{{label}}\" पर काम किया; Theralink अभी भी सीख रहा है कि यह आपके लिए कैसे फिट बैठता है।"
     },
     "action": {
       "markedHelpful": "मददगार के रूप में चिह्नित",

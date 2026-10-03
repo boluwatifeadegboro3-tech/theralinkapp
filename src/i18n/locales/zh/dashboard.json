@@ -2698,7 +2698,9 @@
       "defaultActionLabel": "一项行动",
       "helpedBefore": "在你最近尝试的 {{total}} 次中，有 {{helpful}} 次有帮助。",
       "worthTrying": "{{label}}至少帮助过一次。",
-      "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。"
+      "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。",
+      "momentWorthTrying": "处理\"{{label}}\"至少帮助过一次。",
+      "momentNotEnoughEvidence": "你处理了\"{{label}}\"；Theralink 还在了解这对你的适用情况。"
     },
     "action": {
       "markedHelpful": "标记为有帮助",
