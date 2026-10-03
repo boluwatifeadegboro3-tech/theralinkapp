@@ -92,17 +92,21 @@ export default function FocusAreas() {
     try {
       localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
     } catch { /* storage unavailable */ }
-    supabase.functions
-      .invoke('generate-focus-plan', {
-        body: {
-          force: true,
-          local_hour: new Date().getHours(),
-          life_experiences: grouped.flatMap((g) => g.items),
-          custom_focus_areas: customs,
-          language: i18n.language,
-        },
-      })
-      .catch(() => {});
+    // Debounced: rapid taps each autosave, but only the final selection
+    // should regenerate the plan (otherwise the server rate limit trips).
+    const w = window as unknown as { __focusPlanTimer?: number };
+    if (w.__focusPlanTimer) window.clearTimeout(w.__focusPlanTimer);
+    const body = {
+      force: true,
+      local_hour: new Date().getHours(),
+      life_experiences: grouped.flatMap((g) => g.items),
+      custom_focus_areas: customs,
+      language: i18n.language,
+    };
+    w.__focusPlanTimer = window.setTimeout(() => {
+      w.__focusPlanTimer = undefined;
+      supabase.functions.invoke('generate-focus-plan', { body }).catch(() => {});
+    }, 3000);
   }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
 
 
