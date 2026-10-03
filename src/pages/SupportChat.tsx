@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
+import { RouteTransitionFallback } from '@/components/RouteTransitionFallback';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -23,8 +24,8 @@ export default function SupportChat() {
 
   if (loading) {
     return (
-      <div className="h-[100dvh] bg-background flex items-center justify-center" role="status">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      <div role="status">
+        <RouteTransitionFallback />
         <span className="sr-only">{t('actions.loading')}</span>
       </div>
     );
