@@ -2002,7 +2002,20 @@
     "clientReviews": "Отзывы клиентов",
     "introVideoTitle": "Знакомство с терапевтом",
     "accreditationBody": "Аккредитующий орган",
-    "accreditationNumber": "Регистрационный номер"
+    "accreditationNumber": "Регистрационный номер",
+    "gettingStarted": "Начало работы",
+    "treatmentPhilosophyLabel": "Мой подход к терапии",
+    "firstSessionExpectationsLabel": "Чего ожидать на первой сессии",
+    "clientAgeRangeLabel": "Возрастной диапазон клиентов:",
+    "clientAgeRangeValue": "{{min}}–{{max}} лет",
+    "clientAgeMinOnly": "{{min}}+ лет",
+    "clientAgeMaxOnly": "До {{max}} лет",
+    "culturalExpertise": "Культурная компетентность",
+    "faithBasedPractice": "Доступна практика на основе веры",
+    "yearsLicensedLabel": "Лет с лицензией",
+    "awardsLabel": "Награды",
+    "publicationsLabel": "Публикации",
+    "feeRangeLabel": "Диапазон стоимости"
   },
   "onboarding": {
     "meta": {

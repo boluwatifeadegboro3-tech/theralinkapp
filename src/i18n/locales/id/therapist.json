@@ -2002,7 +2002,20 @@
     "clientReviews": "Ulasan klien",
     "introVideoTitle": "Perkenalan terapis",
     "accreditationBody": "Badan akreditasi",
-    "accreditationNumber": "Nomor registrasi"
+    "accreditationNumber": "Nomor registrasi",
+    "gettingStarted": "Mulai",
+    "treatmentPhilosophyLabel": "Pendekatan saya terhadap terapi",
+    "firstSessionExpectationsLabel": "Apa yang diharapkan pada sesi pertama Anda",
+    "clientAgeRangeLabel": "Rentang usia klien:",
+    "clientAgeRangeValue": "{{min}}–{{max}} tahun",
+    "clientAgeMinOnly": "{{min}}+ tahun",
+    "clientAgeMaxOnly": "Hingga {{max}} tahun",
+    "culturalExpertise": "Keahlian budaya",
+    "faithBasedPractice": "Praktik berbasis keyakinan tersedia",
+    "yearsLicensedLabel": "Tahun berlisensi",
+    "awardsLabel": "Penghargaan",
+    "publicationsLabel": "Publikasi",
+    "feeRangeLabel": "Kisaran biaya"
   },
   "onboarding": {
     "meta": {

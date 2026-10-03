@@ -1503,7 +1503,20 @@
     "yearsExperience": "{{years}}+ वर्षों का अनुभव",
     "yearsOfPractice": "{{years}}+ वर्षों का अभ्यास",
     "accreditationBody": "मान्यता निकाय",
-    "accreditationNumber": "पंजीकरण संख्या"
+    "accreditationNumber": "पंजीकरण संख्या",
+    "gettingStarted": "शुरुआत करना",
+    "treatmentPhilosophyLabel": "थेरेपी के प्रति मेरा दृष्टिकोण",
+    "firstSessionExpectationsLabel": "अपने पहले सेशन में क्या उम्मीद करें",
+    "clientAgeRangeLabel": "क्लाइंट आयु सीमा:",
+    "clientAgeRangeValue": "{{min}}–{{max}} वर्ष",
+    "clientAgeMinOnly": "{{min}}+ वर्ष",
+    "clientAgeMaxOnly": "{{max}} वर्ष तक",
+    "culturalExpertise": "सांस्कृतिक विशेषज्ञता",
+    "faithBasedPractice": "धर्म-आधारित अभ्यास उपलब्ध है",
+    "yearsLicensedLabel": "लाइसेंस प्राप्त वर्ष",
+    "awardsLabel": "पुरस्कार",
+    "publicationsLabel": "प्रकाशन",
+    "feeRangeLabel": "शुल्क सीमा"
   },
   "quietModeCard": {
     "add": "जोड़ें",

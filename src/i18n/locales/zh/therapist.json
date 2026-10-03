@@ -2002,7 +2002,20 @@
     "clientReviews": "客户评价",
     "introVideoTitle": "治疗师介绍",
     "accreditationBody": "认证机构",
-    "accreditationNumber": "注册号"
+    "accreditationNumber": "注册号",
+    "gettingStarted": "入门须知",
+    "treatmentPhilosophyLabel": "我的治疗方式",
+    "firstSessionExpectationsLabel": "你的第一次治疗会谈中可以期待什么",
+    "clientAgeRangeLabel": "客户年龄范围:",
+    "clientAgeRangeValue": "{{min}}–{{max}} 岁",
+    "clientAgeMinOnly": "{{min}} 岁以上",
+    "clientAgeMaxOnly": "最多 {{max}} 岁",
+    "culturalExpertise": "文化专长",
+    "faithBasedPractice": "提供基于信仰的实践",
+    "yearsLicensedLabel": "持证年数",
+    "awardsLabel": "奖项",
+    "publicationsLabel": "出版物",
+    "feeRangeLabel": "费用范围"
   },
   "onboarding": {
     "meta": {

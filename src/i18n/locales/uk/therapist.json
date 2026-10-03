@@ -2002,7 +2002,20 @@
     "clientReviews": "Відгуки клієнтів",
     "introVideoTitle": "Знайомство з терапевтом",
     "accreditationBody": "Орган акредитації",
-    "accreditationNumber": "Реєстраційний номер"
+    "accreditationNumber": "Реєстраційний номер",
+    "gettingStarted": "Початок роботи",
+    "treatmentPhilosophyLabel": "Мій підхід до терапії",
+    "firstSessionExpectationsLabel": "Чого очікувати на першій сесії",
+    "clientAgeRangeLabel": "Віковий діапазон клієнтів:",
+    "clientAgeRangeValue": "{{min}}–{{max}} років",
+    "clientAgeMinOnly": "{{min}}+ років",
+    "clientAgeMaxOnly": "До {{max}} років",
+    "culturalExpertise": "Культурна компетентність",
+    "faithBasedPractice": "Доступна практика на основі віри",
+    "yearsLicensedLabel": "Років з ліцензією",
+    "awardsLabel": "Нагороди",
+    "publicationsLabel": "Публікації",
+    "feeRangeLabel": "Діапазон вартості"
   },
   "onboarding": {
     "meta": {

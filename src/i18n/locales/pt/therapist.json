@@ -2002,7 +2002,20 @@
     "clientReviews": "Avaliações de clientes",
     "introVideoTitle": "Apresentação do terapeuta",
     "accreditationBody": "Órgão de credenciamento",
-    "accreditationNumber": "Número de registro"
+    "accreditationNumber": "Número de registro",
+    "gettingStarted": "Primeiros passos",
+    "treatmentPhilosophyLabel": "Minha abordagem à terapia",
+    "firstSessionExpectationsLabel": "O que esperar na sua primeira sessão",
+    "clientAgeRangeLabel": "Faixa de idade dos clientes:",
+    "clientAgeRangeValue": "{{min}}–{{max}} anos",
+    "clientAgeMinOnly": "{{min}}+ anos",
+    "clientAgeMaxOnly": "Até {{max}} anos",
+    "culturalExpertise": "Experiência cultural",
+    "faithBasedPractice": "Prática baseada na fé disponível",
+    "yearsLicensedLabel": "Anos licenciado",
+    "awardsLabel": "Premiações",
+    "publicationsLabel": "Publicações",
+    "feeRangeLabel": "Faixa de valores"
   },
   "onboarding": {
     "meta": {

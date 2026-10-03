@@ -2002,7 +2002,20 @@
     "clientReviews": "Client reviews",
     "introVideoTitle": "Therapist introduction",
     "accreditationBody": "Accreditation body",
-    "accreditationNumber": "Registration number"
+    "accreditationNumber": "Registration number",
+    "gettingStarted": "Getting started",
+    "treatmentPhilosophyLabel": "My approach to therapy",
+    "firstSessionExpectationsLabel": "What to expect in your first session",
+    "clientAgeRangeLabel": "Client age range:",
+    "clientAgeRangeValue": "{{min}}–{{max}} years",
+    "clientAgeMinOnly": "{{min}}+ years",
+    "clientAgeMaxOnly": "Up to {{max}} years",
+    "culturalExpertise": "Cultural expertise",
+    "faithBasedPractice": "Faith-based practice available",
+    "yearsLicensedLabel": "Years licensed",
+    "awardsLabel": "Awards",
+    "publicationsLabel": "Publications",
+    "feeRangeLabel": "Fee range"
   },
   "onboarding": {
     "meta": {

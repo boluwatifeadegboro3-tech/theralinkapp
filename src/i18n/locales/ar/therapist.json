@@ -2002,7 +2002,20 @@
     "clientReviews": "تقييمات العملاء",
     "introVideoTitle": "تعريف بالمعالج",
     "accreditationBody": "هيئة الاعتماد",
-    "accreditationNumber": "رقم التسجيل"
+    "accreditationNumber": "رقم التسجيل",
+    "gettingStarted": "البدء",
+    "treatmentPhilosophyLabel": "نهجي في العلاج",
+    "firstSessionExpectationsLabel": "ما يمكن توقعه في جلستك الأولى",
+    "clientAgeRangeLabel": "نطاق أعمار العملاء:",
+    "clientAgeRangeValue": "{{min}}–{{max}} سنة",
+    "clientAgeMinOnly": "{{min}}+ سنة",
+    "clientAgeMaxOnly": "حتى {{max}} سنة",
+    "culturalExpertise": "الخبرة الثقافية",
+    "faithBasedPractice": "الممارسة القائمة على الإيمان متاحة",
+    "yearsLicensedLabel": "سنوات الترخيص",
+    "awardsLabel": "الجوائز",
+    "publicationsLabel": "المنشورات",
+    "feeRangeLabel": "نطاق الرسوم"
   },
   "onboarding": {
     "meta": {

@@ -2002,7 +2002,20 @@
     "clientReviews": "クライアントのレビュー",
     "introVideoTitle": "セラピスト紹介動画",
     "accreditationBody": "認定機関",
-    "accreditationNumber": "登録番号"
+    "accreditationNumber": "登録番号",
+    "gettingStarted": "はじめに",
+    "treatmentPhilosophyLabel": "私のセラピーへのアプローチ",
+    "firstSessionExpectationsLabel": "最初のセッションで期待できること",
+    "clientAgeRangeLabel": "クライアントの年齢層:",
+    "clientAgeRangeValue": "{{min}}〜{{max}}歳",
+    "clientAgeMinOnly": "{{min}}歳以上",
+    "clientAgeMaxOnly": "{{max}}歳まで",
+    "culturalExpertise": "文化的専門知識",
+    "faithBasedPractice": "信仰に基づく実践を提供",
+    "yearsLicensedLabel": "資格取得からの年数",
+    "awardsLabel": "受賞歴",
+    "publicationsLabel": "出版物",
+    "feeRangeLabel": "料金範囲"
   },
   "onboarding": {
     "meta": {
