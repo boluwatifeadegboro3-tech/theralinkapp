@@ -11,6 +11,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type EnergyEntry = {
   type: 'drain' | 'gain';
@@ -96,13 +97,18 @@ export function EnergyAudit() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Battery className="w-5 h-5" />
-          Energy Audit
+          {t('energyAudit.title')}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Track what drains and restores your energy today.
+          {t('energyAudit.description')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('energyAudit.howToSummary'),
+          steps: t('energyAudit.howToSteps', { returnObjects: true }) as string[],
+        }} />
+
         {/* Energy balance display */}
         <div className="flex items-center justify-center gap-4 p-4 rounded-lg bg-muted/30">
           {getBatteryIcon()}

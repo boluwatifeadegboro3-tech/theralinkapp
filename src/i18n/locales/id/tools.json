@@ -348,6 +348,13 @@
     "leastScary": "Paling tidak menakutkan",
     "mostScary": "Paling menakutkan",
     "howToUse": "Cara menggunakan:",
+    "howToSummary": "Bangun hierarki ketakutan Anda dari yang paling mudah ke yang paling sulit, lalu berlatih menaikinya.",
+    "howToSteps": [
+      "Tambahkan situasi yang memicu kecemasan, dinilai 1-10.",
+      "Mulai berlatih dengan item intensitas terendah.",
+      "Catat setiap percobaan, berhasil atau tidak.",
+      "Naik tangga saat Anda membangun kepercayaan diri."
+    ],
     "added": "Ditambahkan ke tangga Anda",
     "greatProgress": "Kemajuan luar biasa! 🎉",
     "everyAttempt": "Setiap percobaan membangun kekuatan",
@@ -371,7 +378,15 @@
     "newChallenge": "Tantangan Baru",
     "saveComplete": "Simpan & Selesai",
     "howItWorks": "Cara kerjanya",
-    "toastSaveFailedTitle": "Gagal menyimpan"
+    "toastSaveFailedTitle": "Gagal menyimpan",
+    "howToSummary": "Ketika pikiran cemas terasa berat, alat ini membantu Anda memeriksanya secara objektif — mencari bukti yang mendukung dan menentang — untuk mengembangkan perspektif yang lebih seimbang.",
+    "howToSteps": [
+      "Tulis situasi dan pikiran otomatis persis seperti yang muncul.",
+      "Beri nama emosi dan seberapa intens rasanya.",
+      "Daftar bukti yang mendukung pikiran tersebut, lalu bukti yang menentangnya.",
+      "Tulis versi pikiran yang lebih seimbang dan realistis.",
+      "Nilai seberapa intens perasaan itu sekarang, setelah menantangnya."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",
@@ -417,7 +432,14 @@
     "savedDesc": "Periksa pola Anda dari waktu ke waktu.",
     "cognitiveLoad": "Beban Kognitif",
     "decisions": "Keputusan yang Dibuat",
-    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan"
+    "toastSaveFailedTitle": "Audit Anda tidak dapat disimpan",
+    "howToSummary": "Cara cepat untuk melihat apa yang menguras energi Anda hari ini dan apa yang mengembalikannya.",
+    "howToSteps": [
+      "Daftar apa yang menguras energi Anda saat ini, besar atau kecil.",
+      "Daftar apa yang memulihkan atau memberi Anda energi.",
+      "Simpan audit hari ini untuk melihat keseimbangan energi Anda.",
+      "Kembali setiap hari untuk melihat pola tentang apa yang menguras atau membantu Anda."
+    ]
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Cara kerjanya"
   },
   "burnoutDiagnostic": {
     "title": "Diagnostik Kelelahan",

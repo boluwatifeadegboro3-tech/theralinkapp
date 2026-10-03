@@ -348,6 +348,13 @@
     "leastScary": "Minst eng",
     "mostScary": "Meest eng",
     "howToUse": "Hoe te gebruiken:",
+    "howToSummary": "Bouw je angsthiërarchie op van makkelijkst naar moeilijkst en oefen dan om hem te beklimmen.",
+    "howToSteps": [
+      "Voeg situaties toe die angst veroorzaken, beoordeeld van 1-10.",
+      "Begin met oefenen met de items met de laagste intensiteit.",
+      "Noteer elke poging, succesvol of niet.",
+      "Klim de ladder op terwijl je zelfvertrouwen opbouwt."
+    ],
     "added": "Toegevoegd aan je ladder",
     "greatProgress": "Geweldige voortgang! 🎉",
     "everyAttempt": "Elke poging bouwt kracht op",
@@ -371,7 +378,15 @@
     "newChallenge": "Nieuwe Uitdaging",
     "saveComplete": "Opslaan & Voltooien",
     "howItWorks": "Hoe het werkt",
-    "toastSaveFailedTitle": "Opslaan mislukt"
+    "toastSaveFailedTitle": "Opslaan mislukt",
+    "howToSummary": "Wanneer een angstige gedachte overweldigend aanvoelt, begeleidt deze tool je bij het objectief onderzoeken ervan — door bewijs voor en tegen te vinden — om een evenwichtiger perspectief te ontwikkelen.",
+    "howToSteps": [
+      "Schrijf de situatie en de automatische gedachte precies op zoals die bij je opkwam.",
+      "Benoem de emotie en hoe intens die was.",
+      "Noteer bewijs dat de gedachte ondersteunt, daarna bewijs dat ertegen spreekt.",
+      "Schrijf een evenwichtigere, realistischere versie van de gedachte.",
+      "Beoordeel hoe intens het gevoel nu is, nadat je het hebt uitgedaagd."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Zorgentijd Planner",
@@ -417,7 +432,14 @@
     "savedDesc": "Bekijk je patronen na verloop van tijd.",
     "cognitiveLoad": "Cognitieve Belasting",
     "decisions": "Genomen Beslissingen",
-    "toastSaveFailedTitle": "Je overzicht kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Je overzicht kon niet worden opgeslagen",
+    "howToSummary": "Een snelle manier om te zien wat je energie vandaag uitput en wat die teruggeeft.",
+    "howToSteps": [
+      "Noteer wat je energie nu uitput, groot of klein.",
+      "Noteer wat je energie herstelt of geeft.",
+      "Sla de audit van vandaag op om je energiebalans te zien.",
+      "Kom dagelijks terug om patronen op te merken in wat je energie uitput of helpt."
+    ]
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Hoe het werkt"
   },
   "burnoutDiagnostic": {
     "title": "Burn-outdiagnose",

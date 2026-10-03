@@ -348,6 +348,13 @@
     "leastScary": "Menos assustador",
     "mostScary": "Mais assustador",
     "howToUse": "Como usar:",
+    "howToSummary": "Construa sua hierarquia de medos do mais fácil ao mais difícil, depois pratique subindo por ela.",
+    "howToSteps": [
+      "Adicione situações que provocam ansiedade, avaliadas de 1 a 10.",
+      "Comece a praticar com os itens de menor intensidade.",
+      "Registre cada tentativa, bem-sucedida ou não.",
+      "Suba a escada à medida que ganha confiança."
+    ],
     "added": "Adicionado à sua escada",
     "greatProgress": "Ótimo progresso! 🎉",
     "everyAttempt": "Cada tentativa constrói força",
@@ -371,7 +378,15 @@
     "newChallenge": "Novo Desafio",
     "saveComplete": "Salvar e Concluir",
     "howItWorks": "Como funciona",
-    "toastSaveFailedTitle": "Falha ao salvar"
+    "toastSaveFailedTitle": "Falha ao salvar",
+    "howToSummary": "Quando um pensamento ansioso parece avassalador, esta ferramenta o guia para examiná-lo objetivamente — encontrando evidências a favor e contra — para desenvolver uma perspectiva mais equilibrada.",
+    "howToSteps": [
+      "Escreva a situação e o pensamento automático exatamente como veio a você.",
+      "Nomeie a emoção e quão intensa ela foi.",
+      "Liste evidências que apoiam o pensamento, depois evidências contra.",
+      "Escreva uma versão mais equilibrada e realista do pensamento.",
+      "Avalie quão intenso é o sentimento agora, depois de questioná-lo."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Agendador de Tempo de Preocupação",
@@ -417,7 +432,14 @@
     "savedDesc": "Observe seus padrões ao longo do tempo.",
     "cognitiveLoad": "Carga Cognitiva",
     "decisions": "Decisões Tomadas",
-    "toastSaveFailedTitle": "Não foi possível salvar sua auditoria"
+    "toastSaveFailedTitle": "Não foi possível salvar sua auditoria",
+    "howToSummary": "Uma forma rápida de ver o que está drenando sua energia hoje e o que está devolvendo-a.",
+    "howToSteps": [
+      "Liste o que está drenando sua energia agora, grande ou pequeno.",
+      "Liste o que está restaurando ou dando energia a você.",
+      "Salve a auditoria de hoje para ver seu balanço de energia.",
+      "Volte diariamente para notar padrões no que drena ou ajuda sua energia."
+    ]
   },
   "behavioralActivation": {
     "title": "Registro de Ativação Comportamental",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Como funciona"
   },
   "burnoutDiagnostic": {
     "title": "Diagnóstico de Esgotamento",

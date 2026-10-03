@@ -348,6 +348,13 @@
     "leastScary": "En az korkutucu",
     "mostScary": "En çok korkutucu",
     "howToUse": "Nasıl kullanılır:",
+    "howToSummary": "Korku hiyerarşinizi en kolaydan en zora kadar oluşturun, sonra onu tırmanma pratiği yapın.",
+    "howToSteps": [
+      "Kaygı tetikleyen durumları ekleyin, 1-10 arasında puanlayın.",
+      "En düşük yoğunluktaki öğelerle pratik yapmaya başlayın.",
+      "Başarılı olsun olmasın her denemeyi kaydedin.",
+      "Güven kazandıkça merdiveni tırmanın."
+    ],
     "added": "Merdiveninize eklendi",
     "greatProgress": "Harika ilerleme! 🎉",
     "everyAttempt": "Her deneme güç katar",
@@ -371,7 +378,15 @@
     "newChallenge": "Yeni Sorgulama",
     "saveComplete": "Kaydet ve Tamamla",
     "howItWorks": "Nasıl çalışır",
-    "toastSaveFailedTitle": "Kaydetme başarısız"
+    "toastSaveFailedTitle": "Kaydetme başarısız",
+    "howToSummary": "Kaygılı bir düşünce bunaltıcı hissettirdiğinde, bu araç onu nesnel olarak incelemenize yardımcı olur — lehte ve aleyhte kanıt bularak — daha dengeli bir bakış açısı geliştirmeniz için.",
+    "howToSteps": [
+      "Durumu ve otomatik düşünceyi geldiği gibi tam olarak yazın.",
+      "Duyguyu adlandırın ve ne kadar yoğun olduğunu belirtin.",
+      "Düşünceyi destekleyen kanıtları, ardından karşıt kanıtları listeleyin.",
+      "Düşüncenin daha dengeli, gerçekçi bir versiyonunu yazın.",
+      "Düşünceye itiraz ettikten sonra şimdi hissin ne kadar yoğun olduğunu değerlendirin."
+    ]
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",
@@ -417,7 +432,14 @@
     "savedDesc": "Örüntülerinizi zaman içinde kontrol edin.",
     "cognitiveLoad": "Bilişsel Yük",
     "decisions": "Alınan Kararlar",
-    "toastSaveFailedTitle": "Denetiminiz kaydedilemedi"
+    "toastSaveFailedTitle": "Denetiminiz kaydedilemedi",
+    "howToSummary": "Bugün enerjinizi neyin tükettiğini ve neyin geri verdiğini görmenin hızlı bir yolu.",
+    "howToSteps": [
+      "Şu anda enerjinizi tüketen şeyleri, büyük veya küçük, listeleyin.",
+      "Enerjinizi yenileyen veya size enerji veren şeyleri listeleyin.",
+      "Enerji dengenizi görmek için bugünün denetimini kaydedin.",
+      "Enerjinizi neyin tükettiğini veya neyin yardımcı olduğunu fark etmek için her gün geri dönün."
+    ]
   },
   "behavioralActivation": {
     "title": "Davranışsal Aktivasyon Günlüğü",
@@ -932,7 +954,8 @@
     "save": "Save",
     "back": "Back",
     "next": "Next",
-    "delete": "Delete"
+    "delete": "Delete",
+    "howItWorks": "Nasıl çalışır"
   },
   "burnoutDiagnostic": {
     "title": "Tükenmişlik Tanılaması",
