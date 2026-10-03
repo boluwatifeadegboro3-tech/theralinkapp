@@ -2570,7 +2570,8 @@
       "noGoalsYet": "Chưa có mục tiêu nào",
       "goalCountOne": "{{count}} mục tiêu",
       "goalCountOther": "{{count}} mục tiêu",
-      "savedEntry": "Mục đã lưu"
+      "savedEntry": "Mục đã lưu",
+      "burnoutType": "Loại kiệt sức: {{type}}"
     },
     "continueModule": "Tiếp tục: {{module}}",
     "continueWhereLeftOff": "Tiếp tục từ nơi bạn đã dừng lại",

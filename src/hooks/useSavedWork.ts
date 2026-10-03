@@ -7,13 +7,29 @@ import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export interface SavedWorkItem {
   id: string;
-  kind: 'tool' | 'track' | 'journal';
+  kind: 'tool' | 'track' | 'journal' | 'energy_audit' | 'exposure_ladder' | 'thought_challenge' | 'burnout_check';
   label: string;
   preview: string;
   source: string;
   createdAt: string;
   route: string;
 }
+
+/**
+ * Tools that save to their own dedicated table instead of the shared
+ * user_tool_entries table. toolRoutes.ts already has correct MAP entries
+ * for these tool_type keys (they're only "dead" from user_tool_entries'
+ * point of view) — reused here to resolve each row's label/route/section.
+ * None of these tables has a completed_at/dismissed_at column, so every
+ * recent row is a candidate; retiring one relies entirely on the existing
+ * dismissal-key mechanism below, same as it would for any other item.
+ */
+const DEDICATED_SOURCES = [
+  { table: 'energy_audit_entries', toolTypeKey: 'energy_audit', prefix: 'energy' },
+  { table: 'exposure_ladder_items', toolTypeKey: 'exposure_ladder', prefix: 'exposure' },
+  { table: 'thought_challenges', toolTypeKey: 'thought_challenge', prefix: 'thought' },
+  { table: 'burnout_assessments', toolTypeKey: 'burnout_check', prefix: 'burnout' },
+] as const;
 
 /**
  * Stable identity for an item, independent of the underlying row id *and* of
@@ -83,6 +99,38 @@ export function useSavedWork(limit = 50) {
           ? `${info.route}&entryId=${row.id}`
           : `${info.route}?entryId=${row.id}`,
       });
+    }
+
+    // 1b. Tools that save to their own dedicated table (see DEDICATED_SOURCES).
+    for (const src of DEDICATED_SOURCES) {
+      let query = (supabase as any)
+        .from(src.table)
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(limit);
+      // Only two of the four dedicated tables have a natural "not finished"
+      // signal; the other two (energy audits, burnout assessments) are
+      // complete the moment they're saved, so every recent row is shown.
+      if (src.table === 'thought_challenges') query = query.is('balanced_thought', null);
+      if (src.table === 'exposure_ladder_items') query = query.eq('successful_attempts', 0);
+
+      const { data: dedicatedRows } = await query;
+      const info = toolRouteInfo(t, src.toolTypeKey);
+      for (const row of (dedicatedRows ?? []) as any[]) {
+        if (!row.created_at) continue;
+        const preview = toolEntryPreview(t, src.toolTypeKey, row).slice(0, 90);
+        if (!preview.trim()) continue;
+        merged.push({
+          id: `${src.prefix}-${row.id}`,
+          kind: src.toolTypeKey,
+          label: info.label,
+          preview,
+          source: t('savedWork.fromSection', { section: info.section }),
+          createdAt: row.created_at,
+          route: info.route.includes('?') ? `${info.route}&entryId=${row.id}` : `${info.route}?entryId=${row.id}`,
+        });
+      }
     }
 
 
@@ -216,6 +264,16 @@ export function useSavedWork(limit = 50) {
       }
       if (item.kind === 'track') {
         // The track itself stays active; only this saved-work entry is retired.
+        return;
+      }
+      if (
+        item.kind === 'energy_audit' ||
+        item.kind === 'exposure_ladder' ||
+        item.kind === 'thought_challenge' ||
+        item.kind === 'burnout_check'
+      ) {
+        // These 4 dedicated tables have no completed_at/dismissed_at column —
+        // the dismissal record above is the only thing that needs to happen.
         return;
       }
       const id = item.id.replace(/^tool-/, '');

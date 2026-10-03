@@ -2572,7 +2572,8 @@
       "noGoalsYet": "Henüz hedef yok",
       "goalCountOne": "{{count}} hedef",
       "goalCountOther": "{{count}} hedef",
-      "savedEntry": "Kaydedilmiş giriş"
+      "savedEntry": "Kaydedilmiş giriş",
+      "burnoutType": "Tükenmişlik türü: {{type}}"
     },
     "continueModule": "Devam et: {{module}}",
     "continueWhereLeftOff": "Kaldığın yerden devam et",

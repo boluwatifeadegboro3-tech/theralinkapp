@@ -2570,7 +2570,8 @@
       "noGoalsYet": "Belum ada tujuan",
       "goalCountOne": "{{count}} tujuan",
       "goalCountOther": "{{count}} tujuan",
-      "savedEntry": "Catatan tersimpan"
+      "savedEntry": "Catatan tersimpan",
+      "burnoutType": "Jenis burnout: {{type}}"
     },
     "continueModule": "Lanjutkan: {{module}}",
     "continueWhereLeftOff": "Lanjutkan dari terakhir kali berhenti",

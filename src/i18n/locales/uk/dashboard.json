@@ -2582,7 +2582,8 @@
       "noGoalsYet": "Поки що немає цілей",
       "goalCountOne": "{{count}} ціль",
       "goalCountOther": "{{count}} цілей",
-      "savedEntry": "Збережений запис"
+      "savedEntry": "Збережений запис",
+      "burnoutType": "Тип вигорання: {{type}}"
     },
     "continueModule": "Продовжити: {{module}}",
     "continueWhereLeftOff": "Продовжити з того місця, де зупинилися",

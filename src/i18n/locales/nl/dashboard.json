@@ -2572,7 +2572,8 @@
       "noGoalsYet": "Nog geen doelen",
       "goalCountOne": "{{count}} doel",
       "goalCountOther": "{{count}} doelen",
-      "savedEntry": "Opgeslagen item"
+      "savedEntry": "Opgeslagen item",
+      "burnoutType": "Burnout-type: {{type}}"
     },
     "continueModule": "Doorgaan: {{module}}",
     "continueWhereLeftOff": "Verdergaan waar je was gebleven",

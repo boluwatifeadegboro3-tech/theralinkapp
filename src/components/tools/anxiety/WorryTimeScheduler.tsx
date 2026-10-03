@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Plus, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 type WorryEntry = {
   id: string;
@@ -58,6 +59,7 @@ export function WorryTimeScheduler() {
   const [revisitOption, setRevisitOption] = useState<RevisitOption>('in2Hours');
   const [processingWorry, setProcessingWorry] = useState<WorryEntry | null>(null);
   const [resolution, setResolution] = useState('');
+  const { register, tryHighlight } = useEntryIdHighlight();
 
   // Fetch worry entries
   const { data: worries = [], isLoading } = useQuery({
@@ -82,6 +84,11 @@ export function WorryTimeScheduler() {
     },
     enabled: !!user
   });
+
+  useEffect(() => {
+    tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [worries]);
 
   // Add worry mutation
   const addWorry = useMutation({
@@ -254,6 +261,7 @@ export function WorryTimeScheduler() {
               return (
               <motion.div
                 key={worry.id}
+                ref={register(worry.id)}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="p-3 rounded-lg border border-border bg-muted/30 flex items-start justify-between gap-2"
@@ -308,6 +316,7 @@ export function WorryTimeScheduler() {
             {processedWorries.slice(0, 3).map((worry) => (
               <div
                 key={worry.id}
+                ref={register(worry.id)}
                 className="p-3 rounded-lg border border-green-500/20 bg-green-500/5"
               >
                 <p className="text-sm line-through text-muted-foreground">{worry.worry}</p>

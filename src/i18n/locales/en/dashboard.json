@@ -2668,7 +2668,8 @@
       "noGoalsYet": "No goals yet",
       "goalCountOne": "{{count}} goal",
       "goalCountOther": "{{count}} goals",
-      "savedEntry": "Saved entry"
+      "savedEntry": "Saved entry",
+      "burnoutType": "Burnout type: {{type}}"
     },
     "continueModule": "Continue: {{module}}",
     "continueWhereLeftOff": "Continue where you left off",

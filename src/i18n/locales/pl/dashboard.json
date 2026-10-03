@@ -2582,7 +2582,8 @@
       "noGoalsYet": "Brak celów na razie",
       "goalCountOne": "{{count}} cel",
       "goalCountOther": "{{count}} celów",
-      "savedEntry": "Zapisany wpis"
+      "savedEntry": "Zapisany wpis",
+      "burnoutType": "Typ wypalenia: {{type}}"
     },
     "continueModule": "Kontynuuj: {{module}}",
     "continueWhereLeftOff": "Kontynuuj od miejsca, w którym skończyłeś/aś",

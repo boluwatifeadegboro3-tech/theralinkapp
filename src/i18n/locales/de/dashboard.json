@@ -2573,7 +2573,8 @@
       "noGoalsYet": "Noch keine Ziele",
       "goalCountOne": "{{count}} Ziel",
       "goalCountOther": "{{count}} Ziele",
-      "savedEntry": "Gespeicherter Eintrag"
+      "savedEntry": "Gespeicherter Eintrag",
+      "burnoutType": "Burnout-Typ: {{type}}"
     },
     "continueModule": "Weiter: {{module}}",
     "continueWhereLeftOff": "Dort weitermachen, wo du aufgehört hast",

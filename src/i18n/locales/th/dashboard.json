@@ -2570,7 +2570,8 @@
       "noGoalsYet": "ยังไม่มีเป้าหมาย",
       "goalCountOne": "{{count}} เป้าหมาย",
       "goalCountOther": "{{count}} เป้าหมาย",
-      "savedEntry": "รายการที่บันทึกไว้"
+      "savedEntry": "รายการที่บันทึกไว้",
+      "burnoutType": "ประเภทภาวะหมดไฟ: {{type}}"
     },
     "continueModule": "ดำเนินการต่อ: {{module}}",
     "continueWhereLeftOff": "ดำเนินการต่อจากจุดที่ค้างไว้",

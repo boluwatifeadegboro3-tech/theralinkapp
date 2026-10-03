@@ -137,11 +137,15 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
         ? titles.slice(0, 3).join(', ')
         : t(goals.length === 1 ? 'dashboard:savedWork.preview.goalCountOne' : 'dashboard:savedWork.preview.goalCountOther', { count: goals.length });
     }
+    case 'burnout_check':
+      return typeof d.primary_type === 'string' && d.primary_type.trim()
+        ? t('dashboard:savedWork.preview.burnoutType', { type: d.primary_type.trim() })
+        : t('dashboard:savedWork.preview.savedEntry');
     default:
       break;
   }
 
-  const text = [d.thought, d.situation, d.title, d.note, d.notes, d.reflection, d.answer]
+  const text = [d.thought, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer]
     .find((v) => typeof v === 'string' && v.trim());
   if (text) return String(text).trim();
 

@@ -2572,7 +2572,8 @@
       "noGoalsYet": "Aún no hay metas",
       "goalCountOne": "{{count}} meta",
       "goalCountOther": "{{count}} metas",
-      "savedEntry": "Entrada guardada"
+      "savedEntry": "Entrada guardada",
+      "burnoutType": "Tipo de agotamiento: {{type}}"
     },
     "continueModule": "Continuar: {{module}}",
     "continueWhereLeftOff": "Continuar donde lo dejaste",

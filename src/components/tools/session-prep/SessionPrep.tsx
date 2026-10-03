@@ -8,8 +8,10 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
+import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface PrepEntry {
+  id: string;
   week_events: string;
   how_felt: string;
   bring_to_session: string;
@@ -29,12 +31,13 @@ export function SessionPrep() {
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState<PrepEntry[]>([]);
+  const { entryId, register, tryHighlight } = useEntryIdHighlight();
 
   const loadDraft = useCallback(async () => {
     if (!user) return;
     const { data } = await supabase
       .from('user_tool_entries')
-      .select('entry_data, created_at')
+      .select('id, entry_data, created_at')
       .eq('user_id', user.id)
       .eq('tool_type', 'session_prep')
       .order('created_at', { ascending: false })
@@ -48,12 +51,22 @@ export function SessionPrep() {
       setQuestionsForTherapist(latest.questions_for_therapist ?? '');
       setLastSaved(data[0].created_at);
       setHistory(
-        data.map((d) => ({ ...(d.entry_data as object), saved_at: d.created_at ?? '' })) as PrepEntry[]
+        data.map((d) => ({ id: d.id, ...(d.entry_data as object), saved_at: d.created_at ?? '' })) as PrepEntry[]
       );
     }
   }, [user]);
 
   useEffect(() => { loadDraft(); }, [loadDraft]);
+
+  // Open the right section of history (or none, if it's the one already
+  // shown at the top) once the saved-work deep link's entry id is known.
+  useEffect(() => {
+    if (entryId && history.some((h, i) => i > 0 && h.id === entryId)) {
+      setShowHistory(true);
+    }
+    tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [history]);
 
   const handleSave = async () => {
     if (!user) return;
@@ -158,7 +171,7 @@ export function SessionPrep() {
           {showHistory && (
             <div className="mt-3 space-y-3">
               {history.slice(1).map((h, i) => (
-                <div key={i} className="bg-muted/40 border border-border rounded-xl p-3 text-xs text-muted-foreground space-y-1">
+                <div key={i} ref={register(h.id)} className="bg-muted/40 border border-border rounded-xl p-3 text-xs text-muted-foreground space-y-1">
                   <p className="font-medium text-foreground">
                     {formatDistanceToNow(new Date(h.saved_at), { addSuffix: true })}
                   </p>
