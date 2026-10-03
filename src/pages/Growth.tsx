@@ -109,6 +109,34 @@ function PatternCard({ item }: { item: PatternItem }) {
   );
 }
 
+/**
+ * Caps the always-visible list to a handful of cards and collapses the rest
+ * into one compact row — several tags tied at the same minimum count would
+ * otherwise read as a wall of near-identical boilerplate sentences.
+ */
+function PatternList({ items, maxVisible = 3 }: { items: PatternItem[]; maxVisible?: number }) {
+  const { t } = useTranslation('dashboard');
+  const [showAll, setShowAll] = useState(false);
+  const rest = items.slice(maxVisible);
+  const visible = showAll ? items : items.slice(0, maxVisible);
+
+  return (
+    <div className="mt-5 space-y-3">
+      {visible.map((item) => <PatternCard key={item.label} item={item} />)}
+      {!showAll && rest.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-dashed border-border px-4 py-3 text-left text-sm text-muted-foreground hover:border-foreground/30"
+        >
+          <span>{t('growthPage.seeMorePatterns', { count: rest.length, labels: rest.map((item) => item.label).join(', ') })}</span>
+          <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   const dot = item.trend === 'easing' ? 'bg-emerald-600' : item.trend === 'harder' ? 'bg-destructive' : 'bg-muted-foreground/45';
   return (
@@ -189,7 +217,7 @@ export default function Growth() {
         <section>
           <SectionHeading number="02" title={t('growthPage.sections.patternsTitle')} subtitle={t('growthPage.sections.patternsSubtitle')} />
           {data.patterns.length ? <>
-            <div className="mt-5 space-y-3">{data.patterns.map((item) => <PatternCard key={item.label} item={item} />)}</div>
+            <PatternList items={data.patterns} />
             <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />{t('growthPage.legend.worthNoticing')}</span>
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />{t('growthPage.legend.recurring')}</span>
@@ -199,7 +227,12 @@ export default function Growth() {
         </section>
 
         <section>
-          <SectionHeading number="03" title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
+          <SectionHeading number="03" title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} />
+          {data.goingWell.length ? <PatternList items={data.goingWell} /> : <Learning text={t('growthPage.learning.goingWell')} />}
+        </section>
+
+        <section>
+          <SectionHeading number="04" title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
           {data.helps.length ? <div className="mt-5 divide-y divide-border border-y border-border">{data.helps.map((item) => <HelpRow key={item.label} item={item} />)}</div> : <Learning text={t('growthPage.learning.helps')} />}
         </section>
 

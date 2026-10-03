@@ -2274,11 +2274,15 @@
     "savedEntry": "이 기간 저장된 항목 {{count}}개",
     "mentionedOn": "언급된 날짜",
     "timesCount": "{{count}}회",
+    "seeMorePatterns_one": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
+    "seeMorePatterns_other": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
     "sections": {
       "changesTitle": "달라지고 있는 것",
       "changesSubtitle": "이 기간을 오직 자신의 이전 기간과만 비교합니다.",
       "patternsTitle": "패턴",
       "patternsSubtitle": "체크인할 때 계속 나타나는 것 — 힘든 날이 오기 직전에 나타나는 경향까지 포함해서요.",
+      "goingWellTitle": "잘 되고 있는 것",
+      "goingWellSubtitle": "함께 계속 나타나는, 더 차분하고 안정적인 것들이에요.",
       "helpsTitle": "도움이 되는 것",
       "helpsSubtitle": "당신 자신의 피드백이 뒷받침하는 것만 표시해요 — 일반적인 제안은 없어요."
     },
@@ -2290,6 +2294,7 @@
     "learning": {
       "changes": "기분, 수면, 스트레스, 에너지에 대한 체크인이 몇 번 더 쌓이면 변화가 여기 나타날 거예요.",
       "patterns": "같은 일이 두 번 이상 나타나면 반복되는 주제가 표시돼요.",
+      "goingWell": "같은 차분한 순간이 두 번 이상 나타나면 여기에 표시돼요.",
       "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요."
     },
     "doItNow": "지금 하기",

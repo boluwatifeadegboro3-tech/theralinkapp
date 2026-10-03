@@ -2275,11 +2275,15 @@
     "savedEntry": "この期間に{{count}}件のエントリーが保存されました",
     "mentionedOn": "言及された日",
     "timesCount": "{{count}}回",
+    "seeMorePatterns_one": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
+    "seeMorePatterns_other": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
     "sections": {
       "changesTitle": "変化していること",
       "changesSubtitle": "この期間は、あなた自身の前回の期間とだけ比較されています。",
       "patternsTitle": "パターン",
       "patternsSubtitle": "チェックインのたびに繰り返し現れること — つらい日の直前によく起きることも含みます。",
+      "goingWellTitle": "うまくいっていること",
+      "goingWellSubtitle": "繰り返し現れる、より穏やかで安定したこと。",
       "helpsTitle": "役に立っていること",
       "helpsSubtitle": "あなた自身のフィードバックに裏付けられたものだけです — 一般的な提案は表示されません。"
     },
@@ -2291,6 +2295,7 @@
     "learning": {
       "changes": "気分、睡眠、ストレス、エネルギーのチェックインをもう少し重ねると、ここに変化が見えるようになります。",
       "patterns": "同じことが2回以上現れると、繰り返しのテーマとして表示されます。",
+      "goingWell": "同じ穏やかな出来事が2回以上現れると、ここに表示されます。",
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
     },
     "doItNow": "今すぐ行う",

@@ -2275,11 +2275,15 @@
     "savedEntry": "{{count}} entrada salva neste período",
     "mentionedOn": "Mencionado em",
     "timesCount": "{{count}} vezes",
+    "seeMorePatterns_one": "Mais {{count}} coisa apareceu pelo menos duas vezes: {{labels}}",
+    "seeMorePatterns_other": "Mais {{count}} coisas apareceram pelo menos duas vezes: {{labels}}",
     "sections": {
       "changesTitle": "O que está mudando",
       "changesSubtitle": "Este período comparado apenas com seu próprio período anterior.",
       "patternsTitle": "Padrões",
       "patternsSubtitle": "O que continua aparecendo quando você faz check-in — incluindo o que tende a vir logo antes de um dia mais difícil.",
+      "goingWellTitle": "O que está indo bem",
+      "goingWellSubtitle": "As coisas mais calmas e estáveis que também continuam aparecendo.",
       "helpsTitle": "O que ajuda",
       "helpsSubtitle": "Só o que seu próprio feedback confirma — nunca uma sugestão genérica."
     },
@@ -2291,6 +2295,7 @@
     "learning": {
       "changes": "Mais alguns check-ins com humor, sono, estresse ou energia vão tornar as mudanças visíveis aqui.",
       "patterns": "Temas recorrentes vão aparecer depois que a mesma coisa acontecer mais de uma vez.",
+      "goingWell": "Momentos mais calmos e estáveis vão aparecer aqui depois que o mesmo acontecer mais de uma vez.",
       "helps": "Conclua uma ação e diga como você se sentiu. O Theralink só vai chamar algo de útil quando seu feedback confirmar isso."
     },
     "doItNow": "Fazer agora",
