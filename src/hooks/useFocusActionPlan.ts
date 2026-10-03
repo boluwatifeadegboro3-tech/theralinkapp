@@ -30,10 +30,13 @@ export interface FocusRecommendation {
  * Ensure "write / journal / reflect" style actions always open the
  * journal composer rather than the check-in history page.
  */
-function remapRoute(rec: FocusRecommendation): FocusRecommendation {
+export function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
-  const bad = !rec.route || /check-?in\/history|checkin\/history|\/history/i.test(rec.route);
+  // Only catch the nonexistent "/checkin/history" / "/check-in/history"
+  // variants an AI suggestion might fabricate — never the real, registered
+  // "/history" route, which is a legitimate destination on its own.
+  const bad = !rec.route || /^\/(check-?in\/history|checkin\/history)(\?|$)/i.test(rec.route);
   if (looksLikeWriting && (bad || /^\/journal(\?|$)/.test(rec.route ?? ""))) {
     return { ...rec, route: "/journal/new" };
   }
