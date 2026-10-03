@@ -149,7 +149,6 @@ export function TherapistProfileView({
       therapist_specialties: toArr(profile.therapist_specialties),
       therapy_types: toArr(profile.therapy_types),
       therapist_modalities: toArr(profile.therapist_modalities),
-      therapist_languages: toArr(profile.therapist_languages),
       therapist_how_i_work: profile.therapist_how_i_work?.trim() || null,
       sliding_scale: !!profile.sliding_scale,
       lgbtq_affirming: !!profile.lgbtq_affirming,
@@ -275,9 +274,14 @@ export function TherapistProfileView({
             <Label className="text-xs">{t('therapistProfileView.fields.therapyTypes')}</Label>
             <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'Individual\nCouples\nFamily'} />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 rounded-lg border border-border p-3">
             <Label className="text-xs">{t('therapistProfileView.fields.languages')}</Label>
-            <Textarea rows={2} value={(profile.therapist_languages || []).join('\n')} onChange={(e) => set('therapist_languages', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
+            <p className="text-xs text-muted-foreground">
+              {t('therapistProfileView.fields.languagesMovedNote')}
+            </p>
+            <Button size="sm" variant="outline" onClick={() => onNavigate?.('settings')} disabled={!onNavigate}>
+              {t('therapistProfileView.fields.languagesMovedCta')}
+            </Button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">

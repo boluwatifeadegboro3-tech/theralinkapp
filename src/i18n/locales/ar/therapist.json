@@ -1391,7 +1391,7 @@
       "modalities": "الأساليب (واحد لكل سطر)",
       "specialties": "التخصصات (واحد لكل سطر)",
       "therapyTypes": "أنواع العلاج (واحد لكل سطر)",
-      "languages": "اللغات (واحدة لكل سطر)",
+      "languages": "اللغات",
       "yearsLicensed": "سنوات الترخيص",
       "slidingScale": "تسعير متدرج",
       "accessibilityNotes": "ملاحظات إمكانية الوصول",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "ما يمكن توقعه من الجلسة الأولى",
       "whatToExpectPlaceholder": "صف كيف تبدو الجلسة الأولى معك.",
       "goodFitIf": "توافق جيد إذا… (واحد لكل سطر)",
-      "qualifications": "المؤهلات (واحد لكل سطر)"
+      "qualifications": "المؤهلات (واحد لكل سطر)",
+      "languagesMovedNote": "اللغات المعروضة في ملفك الشخصي العام تتم إدارتها من الإعدادات، ضمن الملف الشخصي العام وإمكانية الاكتشاف.",
+      "languagesMovedCta": "الانتقال إلى الإعدادات"
     },
     "sessionFormatOptions": {
       "online": "عبر الإنترنت",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "مواقع العملاء المقبولة",
     "weeklyAvailability": "التوفر الأسبوعي",
     "inclusivitySpecialisms": "الشمولية والتخصصات",
-    "worksInLanguages": "يعمل بـ {{count}} لغات",
     "clientReviews": "تقييمات العملاء",
     "introVideoTitle": "تعريف بالمعالج"
   },

@@ -1768,7 +1768,7 @@
       "modalities": "Modalności (jedna na wiersz)",
       "specialties": "Specjalizacje (jedna na wiersz)",
       "therapyTypes": "Rodzaje terapii (jeden na wiersz)",
-      "languages": "Języki (jeden na wiersz)",
+      "languages": "Języki",
       "yearsLicensed": "Lata z licencją",
       "slidingScale": "Ruchoma skala opłat",
       "accessibilityNotes": "Informacje o dostępności",
@@ -1804,7 +1804,9 @@
       "whatToExpect": "Czego się spodziewać na pierwszej sesji",
       "whatToExpectPlaceholder": "Opisz, jak wygląda pierwsza sesja z Tobą.",
       "goodFitIf": "Może być dobrym dopasowaniem, jeśli… (jedno na wiersz)",
-      "qualifications": "Kwalifikacje (jedna na wiersz)"
+      "qualifications": "Kwalifikacje (jedna na wiersz)",
+      "languagesMovedNote": "Języki widoczne na Twoim publicznym profilu są zarządzane w Ustawieniach, w sekcji Profil publiczny i widoczność.",
+      "languagesMovedCta": "Przejdź do ustawień"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -2213,7 +2215,6 @@
     "clientLocationsAccepted": "Akceptowane lokalizacje klientów",
     "weeklyAvailability": "Cotygodniowa dostępność",
     "inclusivitySpecialisms": "Inkluzywność i specjalizacje",
-    "worksInLanguages": "Pracuje w {{count}} językach",
     "clientReviews": "Opinie klientów",
     "introVideoTitle": "Przedstawienie się terapeuty"
   },

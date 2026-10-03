@@ -1391,7 +1391,7 @@
       "modalities": "Modalitas (satu per baris)",
       "specialties": "Spesialisasi (satu per baris)",
       "therapyTypes": "Jenis terapi (satu per baris)",
-      "languages": "Bahasa (satu per baris)",
+      "languages": "Bahasa",
       "yearsLicensed": "Tahun berlisensi",
       "slidingScale": "Skala geser",
       "accessibilityNotes": "Catatan aksesibilitas",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "Apa yang dapat diharapkan dari sesi pertama",
       "whatToExpectPlaceholder": "Jelaskan gambaran sesi pertama bersama Anda.",
       "goodFitIf": "Cocok jika… (satu per baris)",
-      "qualifications": "Kualifikasi (satu per baris)"
+      "qualifications": "Kualifikasi (satu per baris)",
+      "languagesMovedNote": "Bahasa yang ditampilkan di profil publik Anda dikelola di Pengaturan, pada bagian Profil publik dan keterlihatan.",
+      "languagesMovedCta": "Buka Pengaturan"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Lokasi klien yang diterima",
     "weeklyAvailability": "Ketersediaan mingguan",
     "inclusivitySpecialisms": "Inklusivitas & spesialisasi",
-    "worksInLanguages": "Bekerja dalam {{count}} bahasa",
     "clientReviews": "Ulasan klien",
     "introVideoTitle": "Perkenalan terapis"
   },

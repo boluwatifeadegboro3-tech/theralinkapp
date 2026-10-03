@@ -1391,7 +1391,7 @@
       "modalities": "治疗流派（每行一条）",
       "specialties": "专长（每行一条）",
       "therapyTypes": "治疗类型（每行一条）",
-      "languages": "语言（每行一条）",
+      "languages": "语言",
       "yearsLicensed": "执照年限",
       "slidingScale": "浮动收费",
       "accessibilityNotes": "无障碍信息",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "首次疗程会是什么样",
       "whatToExpectPlaceholder": "描述与您的首次疗程会是什么样子。",
       "goodFitIf": "适合的情况……（每行一条）",
-      "qualifications": "资质证书（每行一条）"
+      "qualifications": "资质证书（每行一条）",
+      "languagesMovedNote": "您公开资料中显示的语言可在\"设置\"里的\"公开资料与可发现性\"中管理。",
+      "languagesMovedCta": "前往设置"
     },
     "sessionFormatOptions": {
       "online": "线上",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "接受的客户地区",
     "weeklyAvailability": "每周可预约时间",
     "inclusivitySpecialisms": "包容性与专长",
-    "worksInLanguages": "可使用 {{count}} 种语言提供服务",
     "clientReviews": "客户评价",
     "introVideoTitle": "治疗师介绍"
   },

@@ -1391,7 +1391,7 @@
       "modalities": "Yöntemler (her satıra bir tane)",
       "specialties": "Uzmanlık alanları (her satıra bir tane)",
       "therapyTypes": "Terapi türleri (her satıra bir tane)",
-      "languages": "Diller (her satıra bir tane)",
+      "languages": "Diller",
       "yearsLicensed": "Lisanslı olduğu yıl sayısı",
       "slidingScale": "Kademeli ücretlendirme",
       "accessibilityNotes": "Erişilebilirlik notları",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "İlk seanstan ne beklenmeli",
       "whatToExpectPlaceholder": "Sizinle ilk seansın nasıl göründüğünü anlatın.",
       "goodFitIf": "Şu durumlarda iyi bir uyum… (her satıra bir tane)",
-      "qualifications": "Nitelikler (her satıra bir tane)"
+      "qualifications": "Nitelikler (her satıra bir tane)",
+      "languagesMovedNote": "Herkese açık profilinizde gösterilen diller, Ayarlar içindeki Herkese açık profil ve bulunabilirlik bölümünden yönetilir.",
+      "languagesMovedCta": "Ayarlara git"
     },
     "sessionFormatOptions": {
       "online": "Çevrimiçi",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Kabul edilen danışan konumları",
     "weeklyAvailability": "Haftalık uygunluk",
     "inclusivitySpecialisms": "Kapsayıcılık ve uzmanlık alanları",
-    "worksInLanguages": "{{count}} dilde çalışıyor",
     "clientReviews": "Danışan değerlendirmeleri",
     "introVideoTitle": "Terapist tanıtımı"
   },

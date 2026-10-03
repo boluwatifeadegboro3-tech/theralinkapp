@@ -1513,7 +1513,7 @@
       "modalities": "Модальності (по одній на рядок)",
       "specialties": "Спеціалізації (по одній на рядок)",
       "therapyTypes": "Типи терапії (по одному на рядок)",
-      "languages": "Мови (по одній на рядок)",
+      "languages": "Мови",
       "yearsLicensed": "Років із ліцензією",
       "slidingScale": "Гнучка оплата",
       "accessibilityNotes": "Примітки щодо доступності",
@@ -1549,7 +1549,9 @@
       "whatToExpect": "Чого очікувати від першої сесії",
       "whatToExpectPlaceholder": "Опишіть, як виглядає перша сесія з вами.",
       "goodFitIf": "Вам підійде, якщо… (по одному на рядок)",
-      "qualifications": "Кваліфікації (по одній на рядок)"
+      "qualifications": "Кваліфікації (по одній на рядок)",
+      "languagesMovedNote": "Мови, що відображаються у вашому публічному профілі, керуються в Налаштуваннях, у розділі «Публічний профіль і видимість».",
+      "languagesMovedCta": "Перейти до налаштувань"
     },
     "sessionFormatOptions": {
       "online": "Онлайн",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Прийняті місцезнаходження клієнтів",
     "weeklyAvailability": "Тижнева доступність",
     "inclusivitySpecialisms": "Інклюзивність і спеціалізації",
-    "worksInLanguages": "Працює {{count}} мовами",
     "clientReviews": "Відгуки клієнтів",
     "introVideoTitle": "Знайомство з терапевтом"
   },

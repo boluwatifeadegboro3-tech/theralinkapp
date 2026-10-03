@@ -1391,7 +1391,7 @@
       "modalities": "モダリティ（1行に1つ）",
       "specialties": "専門分野（1行に1つ）",
       "therapyTypes": "セラピーの種類（1行に1つ）",
-      "languages": "対応言語（1行に1つ）",
+      "languages": "対応言語",
       "yearsLicensed": "資格取得からの年数",
       "slidingScale": "応相談",
       "accessibilityNotes": "アクセシビリティについてのメモ",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "初回セッションで期待できること",
       "whatToExpectPlaceholder": "あなたとの初回セッションがどのようなものか説明してください。",
       "goodFitIf": "こんな方に向いています…（1行に1つ）",
-      "qualifications": "資格（1行に1つ）"
+      "qualifications": "資格（1行に1つ）",
+      "languagesMovedNote": "公開プロフィールに表示される言語は、設定の「公開プロフィールと検索性」で管理されます。",
+      "languagesMovedCta": "設定を開く"
     },
     "sessionFormatOptions": {
       "online": "オンライン",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "対応可能な地域",
     "weeklyAvailability": "週間の空き状況",
     "inclusivitySpecialisms": "インクルーシビティと専門分野",
-    "worksInLanguages": "{{count}}言語に対応",
     "clientReviews": "クライアントのレビュー",
     "introVideoTitle": "セラピスト紹介動画"
   },

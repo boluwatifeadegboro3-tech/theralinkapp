@@ -1197,7 +1197,7 @@
       "modalities": "Modaliteiten (één per regel)",
       "specialties": "Specialisaties (één per regel)",
       "therapyTypes": "Therapievormen (één per regel)",
-      "languages": "Talen (één per regel)",
+      "languages": "Talen",
       "yearsLicensed": "Jaren gelicentieerd",
       "slidingScale": "Variabel tarief",
       "accessibilityNotes": "Toegankelijkheidsnotities",
@@ -1233,7 +1233,9 @@
       "whatToExpect": "Wat te verwachten van de eerste sessie",
       "whatToExpectPlaceholder": "Beschrijf hoe een eerste sessie met u eruitziet.",
       "goodFitIf": "Goede match als… (één per regel)",
-      "qualifications": "Kwalificaties (één per regel)"
+      "qualifications": "Kwalificaties (één per regel)",
+      "languagesMovedNote": "De talen die op je openbare profiel worden getoond, beheer je in Instellingen, onder Openbaar profiel en vindbaarheid.",
+      "languagesMovedCta": "Naar instellingen"
     },
     "sessionFormatOptions": {
       "online": "Online",
@@ -1345,7 +1347,6 @@
     "clientLocationsAccepted": "Geaccepteerde locaties van cliënten",
     "weeklyAvailability": "Wekelijkse beschikbaarheid",
     "inclusivitySpecialisms": "Inclusiviteit & specialismen",
-    "worksInLanguages": "Werkt in {{count}} talen",
     "clientReviews": "Beoordelingen van cliënten",
     "introVideoTitle": "Introductie van de therapeut"
   },

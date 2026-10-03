@@ -379,7 +379,7 @@ export default function TherapistProfilePage() {
                         <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> {tr('profilePage.worksWithClientsIn', { list: acceptedCountries.slice(0, 2).join(', ') + (acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : '') })}</span>
                       )}
                       {languages.length > 0 && (
-                        <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.slice(0, 2).join(', ')}{languages.length > 2 ? ` +${languages.length - 2}` : ''}</span>
+                        <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.join(', ')}</span>
                       )}
                     </div>
                   </div>

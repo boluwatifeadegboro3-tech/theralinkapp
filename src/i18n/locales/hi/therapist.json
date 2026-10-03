@@ -1490,7 +1490,6 @@
       "evening": "शाम",
       "morning": "सुबह"
     },
-    "worksInLanguages": "{{count}} भाषाओं में काम करते हैं",
     "worksWithClientsIn": "{{list}} में क्लाइंट के साथ काम करते हैं",
     "yearsExperience": "{{years}}+ वर्षों का अनुभव",
     "yearsOfPractice": "{{years}}+ वर्षों का अभ्यास"
@@ -2323,7 +2322,7 @@
       "howIWorkPlaceholder": "अपने चिकित्सीय तरीके और एक सामान्य सत्र कैसा दिखता है इसका वर्णन करें।",
       "introVideoUrl": "परिचय वीडियो URL",
       "introVideoUrlPlaceholder": "https://...",
-      "languages": "भाषाएं (प्रति पंक्ति एक)",
+      "languages": "भाषाएं",
       "lgbtqAffirming": "LGBTQ+ समर्थक अभ्यास",
       "lgbtqAffirmingHelp": "आपकी सार्वजनिक प्रोफ़ाइल पर एक बैज के रूप में दिखाया जाता है।",
       "modalities": "विधियां (प्रति पंक्ति एक)",
@@ -2353,7 +2352,9 @@
       "whatToExpectPlaceholder": "बताएं कि आपके साथ पहला सत्र कैसा दिखता है।",
       "whoYouWorkWith": "आप किनके साथ काम करते हैं",
       "yearsLicensed": "लाइसेंस के वर्ष",
-      "yearsOfExperience": "अनुभव के वर्ष"
+      "yearsOfExperience": "अनुभव के वर्ष",
+      "languagesMovedNote": "आपकी सार्वजनिक प्रोफ़ाइल पर दिखने वाली भाषाएं सेटिंग्स में, 'सार्वजनिक प्रोफ़ाइल और खोज योग्यता' के अंतर्गत प्रबंधित की जाती हैं।",
+      "languagesMovedCta": "सेटिंग्स पर जाएं"
     },
     "save": "सहेजें",
     "saveFailedTitle": "सहेजना विफल",

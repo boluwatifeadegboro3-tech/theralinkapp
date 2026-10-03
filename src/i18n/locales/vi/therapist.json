@@ -1391,7 +1391,7 @@
       "modalities": "Phương thức trị liệu (mỗi dòng một mục)",
       "specialties": "Chuyên môn (mỗi dòng một mục)",
       "therapyTypes": "Loại hình trị liệu (mỗi dòng một mục)",
-      "languages": "Ngôn ngữ (mỗi dòng một mục)",
+      "languages": "Ngôn ngữ",
       "yearsLicensed": "Số năm có giấy phép hành nghề",
       "slidingScale": "Mức phí linh hoạt",
       "accessibilityNotes": "Ghi chú khả năng tiếp cận",
@@ -1427,7 +1427,9 @@
       "whatToExpect": "Điều nên mong đợi từ buổi trị liệu đầu tiên",
       "whatToExpectPlaceholder": "Mô tả một buổi trị liệu đầu tiên với bạn diễn ra như thế nào.",
       "goodFitIf": "Phù hợp nếu… (mỗi dòng một mục)",
-      "qualifications": "Bằng cấp (mỗi dòng một mục)"
+      "qualifications": "Bằng cấp (mỗi dòng một mục)",
+      "languagesMovedNote": "Các ngôn ngữ hiển thị trên hồ sơ công khai của bạn được quản lý trong Cài đặt, ở mục Hồ sơ công khai và khả năng hiển thị.",
+      "languagesMovedCta": "Đi tới Cài đặt"
     },
     "sessionFormatOptions": {
       "online": "Trực tuyến",
@@ -1973,7 +1975,6 @@
     "clientLocationsAccepted": "Khu vực khách hàng được chấp nhận",
     "weeklyAvailability": "Lịch trống hàng tuần",
     "inclusivitySpecialisms": "Hòa nhập & Chuyên môn",
-    "worksInLanguages": "Làm việc bằng {{count}} ngôn ngữ",
     "clientReviews": "Đánh giá từ khách hàng",
     "introVideoTitle": "Giới thiệu nhà trị liệu"
   },
