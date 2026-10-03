@@ -499,8 +499,24 @@ export default function TherapistProfilePage() {
             ) : null}
 
             {/* 5b. CREDENTIALS & BACKGROUND */}
-            {(t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.practice_website || socialLinkEntries.length > 0) && (
+            {(t.accreditation_body || t.accreditation_number || t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.practice_website || socialLinkEntries.length > 0) && (
               <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
+                {(t.accreditation_body || t.accreditation_number) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    {t.accreditation_body && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationBody')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_body}</span>
+                      </div>
+                    )}
+                    {t.accreditation_number && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationNumber')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_number}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {t.education_details && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
                 )}

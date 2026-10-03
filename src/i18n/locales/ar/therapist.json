@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "التوفر الأسبوعي",
     "inclusivitySpecialisms": "الشمولية والتخصصات",
     "clientReviews": "تقييمات العملاء",
-    "introVideoTitle": "تعريف بالمعالج"
+    "introVideoTitle": "تعريف بالمعالج",
+    "accreditationBody": "هيئة الاعتماد",
+    "accreditationNumber": "رقم التسجيل"
   },
   "onboarding": {
     "meta": {

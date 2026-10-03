@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "每周可预约时间",
     "inclusivitySpecialisms": "包容性与专长",
     "clientReviews": "客户评价",
-    "introVideoTitle": "治疗师介绍"
+    "introVideoTitle": "治疗师介绍",
+    "accreditationBody": "认证机构",
+    "accreditationNumber": "注册号"
   },
   "onboarding": {
     "meta": {

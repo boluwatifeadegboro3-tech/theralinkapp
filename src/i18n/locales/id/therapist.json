@@ -2000,7 +2000,9 @@
     "weeklyAvailability": "Ketersediaan mingguan",
     "inclusivitySpecialisms": "Inklusivitas & spesialisasi",
     "clientReviews": "Ulasan klien",
-    "introVideoTitle": "Perkenalan terapis"
+    "introVideoTitle": "Perkenalan terapis",
+    "accreditationBody": "Badan akreditasi",
+    "accreditationNumber": "Nomor registrasi"
   },
   "onboarding": {
     "meta": {

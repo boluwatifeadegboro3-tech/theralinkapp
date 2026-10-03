@@ -2240,7 +2240,9 @@
     "weeklyAvailability": "Cotygodniowa dostępność",
     "inclusivitySpecialisms": "Inkluzywność i specjalizacje",
     "clientReviews": "Opinie klientów",
-    "introVideoTitle": "Przedstawienie się terapeuty"
+    "introVideoTitle": "Przedstawienie się terapeuty",
+    "accreditationBody": "Organ akredytujący",
+    "accreditationNumber": "Numer rejestracyjny"
   },
   "signup": {
     "arrays": {

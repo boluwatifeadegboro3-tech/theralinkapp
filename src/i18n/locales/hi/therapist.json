@@ -1501,7 +1501,9 @@
     },
     "worksWithClientsIn": "{{list}} में क्लाइंट के साथ काम करते हैं",
     "yearsExperience": "{{years}}+ वर्षों का अनुभव",
-    "yearsOfPractice": "{{years}}+ वर्षों का अभ्यास"
+    "yearsOfPractice": "{{years}}+ वर्षों का अभ्यास",
+    "accreditationBody": "मान्यता निकाय",
+    "accreditationNumber": "पंजीकरण संख्या"
   },
   "quietModeCard": {
     "add": "जोड़ें",
