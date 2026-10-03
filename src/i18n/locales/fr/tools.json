@@ -433,7 +433,14 @@
     },
     "revisitAt": "Revenir le {{date}}",
     "notUntil": "Pas avant {{date}} — vous pouvez toujours le traiter plus tôt si besoin.",
-    "toastSaveFailedTitle": "Impossible d'enregistrer cela"
+    "toastSaveFailedTitle": "Impossible d'enregistrer cela",
+    "howToSummary": "Plutôt que de repousser une inquiétude ou de vous y enliser, mettez-la de côté pour un moment précis. Cela donne à votre esprit la permission de s'arrêter maintenant, sachant que vous y reviendrez.",
+    "howToSteps": [
+      "Notez l'inquiétude et choisissez quand vous y reviendrez.",
+      "Laissez-la de côté jusqu'à ce moment — vous l'avez déjà planifié.",
+      "Quand le moment arrive, ouvrez-la et décidez quoi faire, si nécessaire.",
+      "Marquez-la comme traitée une fois que vous y avez bien réfléchi."
+    ]
   },
   "energyAudit": {
     "title": "Bilan d'énergie",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Copié !",
-    "toastCopiedDescription": "Script copié dans le presse-papiers."
+    "toastCopiedDescription": "Script copié dans le presse-papiers.",
+    "howToSummary": "Des scripts préécrits pour les conversations difficiles — choisissez-en un, remplissez les blancs pour votre situation, et utilisez-le tel quel ou comme point de départ.",
+    "howToSteps": [
+      "Parcourez par catégorie ou regardez tous les modèles pour la conversation dont vous avez besoin.",
+      "Touchez un modèle pour l'ouvrir et remplissez les parties entre crochets avec vos propres détails.",
+      "Modifiez le texte librement jusqu'à ce qu'il ressemble à quelque chose que vous diriez réellement.",
+      "Copiez-le pour l'utiliser immédiatement, ou enregistrez-le en favori pour la prochaine fois."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Plan de gestion de crise",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Note ce qui te préoccupe avant ta prochaine séance.",
     "toastSavedTitle": "Préparation de séance enregistrée",
     "toastSavedDescription": "Tes notes sont prêtes pour ta prochaine séance.",
-    "toastSaveFailedTitle": "Impossible d'enregistrer vos notes"
+    "toastSaveFailedTitle": "Impossible d'enregistrer vos notes",
+    "howToSummary": "Notez ce qui s'est passé cette semaine et ce que vous voulez aborder, pour arriver à votre prochaine séance préparé plutôt que d'essayer de tout vous rappeler sur le moment.",
+    "howToSteps": [
+      "Notez les événements de la semaine et comment ils se sont ressentis tant qu'ils sont encore frais.",
+      "Écrivez la seule chose que vous voulez le plus aborder.",
+      "Ajoutez toute question que vous voulez poser à votre thérapeute.",
+      "Enregistrez-le, et consultez-le juste avant le début de votre séance."
+    ]
   },
   "triggerTracker": {
     "title": "Suivi des déclencheurs",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Pas encore de réflexions.",
     "habitHint": "Une habitude hebdomadaire de 5 minutes qui porte vite ses fruits.",
     "toastSavedTitle": "Réflexion enregistrée",
-    "toastSavedDescription": "Bon travail pour avoir réfléchi à ta semaine."
+    "toastSavedDescription": "Bon travail pour avoir réfléchi à ta semaine.",
+    "howToSummary": "Un court bilan hebdomadaire avec vous-même — ce qui s'est bien passé, ce qui a été difficile, et ce que vous feriez différemment — construit la conscience de soi avec le temps.",
+    "howToSteps": [
+      "Écrivez une ou deux choses qui se sont bien passées cette semaine.",
+      "Notez ce qui a semblé difficile ou compliqué.",
+      "Pensez à une chose que vous feriez différemment la prochaine fois.",
+      "Enregistrez-le et revenez la semaine prochaine pour construire l'habitude."
+    ]
   },
   "socialConfidence": {
     "title": "Suivi de confiance sociale",
@@ -998,7 +1026,14 @@
     "emptyState": "Aucun défi suivi pour l'instant",
     "toastAddedTitle": "Défi ajouté",
     "toastAddFailedTitle": "Impossible d'enregistrer le défi",
-    "toastRemovedTitle": "Défi supprimé"
+    "toastRemovedTitle": "Défi supprimé",
+    "howToSummary": "Fixez-vous de petits défis sociaux, suivez vos tentatives, et construisez votre confiance étape par étape — l'objectif est la pratique, pas la perfection.",
+    "howToSteps": [
+      "Ajoutez un petit défi social — choisissez un exemple ou écrivez le vôtre.",
+      "Évaluez à quel point il semble difficile avant de le tenter.",
+      "Après l'avoir essayé, notez si vous l'avez fait, partiellement fait, ou évité, et pourquoi.",
+      "Commencez par des défis plus faciles et progressez vers des défis plus difficiles à mesure que votre confiance grandit."
+    ]
   },
   "changeReadiness": {
     "title": "Feuille de travail sur la disposition au changement",
@@ -1029,7 +1064,14 @@
     "saved": "Feuille de travail enregistrée !",
     "history": "History",
     "toastSavedTitle": "Feuille de travail enregistrée",
-    "toastSaveFailedTitle": "Impossible d'enregistrer"
+    "toastSaveFailedTitle": "Impossible d'enregistrer",
+    "howToSummary": "Basé sur le modèle des Étapes du Changement, cette fiche vous aide à identifier exactement où vous en êtes avec une transition, afin de prendre la prochaine étape réaliste plutôt que de viser une étape trop éloignée.",
+    "howToSteps": [
+      "Décrivez le changement ou la transition spécifique que vous traversez.",
+      "Choisissez l'étape qui correspond honnêtement à où vous en êtes maintenant, pas à où vous souhaiteriez être.",
+      "Répondez aux questions de réflexion pour cette étape.",
+      "Enregistrez-le et revenez plus tard pour voir comment votre étape a évolué avec le temps."
+    ]
   },
   "common": {
     "cancel": "Cancel",

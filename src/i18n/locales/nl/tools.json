@@ -433,7 +433,14 @@
     },
     "revisitAt": "Terugkijken op {{date}}",
     "notUntil": "Niet voor {{date}} — je kunt het eerder verwerken als dat nodig is.",
-    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen",
+    "howToSummary": "In plaats van een zorg weg te duwen of erin vast te zitten, parkeer het voor een specifiek moment. Dit geeft je geest toestemming om nu te stoppen, wetende dat je erop terugkomt.",
+    "howToSteps": [
+      "Schrijf de zorg op en kies wanneer je erop terugkomt.",
+      "Laat het los tot dat moment komt — je hebt het al ingepland.",
+      "Als het moment komt, open het en besluit wat te doen, als er iets te doen is.",
+      "Markeer het als verwerkt zodra je er goed over hebt nagedacht."
+    ]
   },
   "energyAudit": {
     "title": "Energie-audit",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Gekopieerd!",
-    "toastCopiedDescription": "Script gekopieerd naar klembord."
+    "toastCopiedDescription": "Script gekopieerd naar klembord.",
+    "howToSummary": "Voorgeschreven scripts voor moeilijke gesprekken — kies er een, vul de blanco's in voor jouw situatie, en gebruik het zoals het is of als startpunt.",
+    "howToSteps": [
+      "Blader op categorie of bekijk alle sjablonen voor het gesprek dat je nodig hebt.",
+      "Tik op een sjabloon om het te openen en vul de delen tussen haakjes met je eigen details.",
+      "Bewerk de tekst vrij totdat het klinkt als iets wat je daadwerkelijk zou zeggen.",
+      "Kopieer het om direct te gebruiken, of bewaar het als favoriet voor de volgende keer."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Crisis-copingplan",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Schrijf op wat je bezighoudt vóór je volgende sessie.",
     "toastSavedTitle": "Sessievoorbereiding opgeslagen",
     "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie.",
-    "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen"
+    "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen",
+    "howToSummary": "Noteer wat er deze week is gebeurd en wat je wilt aankaarten, zodat je voorbereid je volgende sessie ingaat in plaats van te proberen alles ter plekke te onthouden.",
+    "howToSteps": [
+      "Noteer de gebeurtenissen van de week en hoe ze aanvoelden terwijl ze nog vers zijn.",
+      "Schrijf het ene ding op dat je het meest wilt aankaarten.",
+      "Voeg vragen toe die je aan je therapeut wilt stellen.",
+      "Bewaar het, en haal het op net voordat je sessie begint."
+    ]
   },
   "triggerTracker": {
     "title": "Triggertracker",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Nog geen reflecties.",
     "habitHint": "Een wekelijkse gewoonte van 5 minuten die snel effect heeft.",
     "toastSavedTitle": "Reflectie opgeslagen",
-    "toastSavedDescription": "Goed gedaan met het reflecteren op je week."
+    "toastSavedDescription": "Goed gedaan met het reflecteren op je week.",
+    "howToSummary": "Een korte wekelijkse check-in met jezelf — wat ging goed, wat was moeilijk, en wat zou je anders doen — bouwt zelfbewustzijn op in de tijd.",
+    "howToSteps": [
+      "Schrijf een of twee dingen op die deze week goed gingen.",
+      "Noteer wat uitdagend of moeilijk aanvoelde.",
+      "Denk aan één ding dat je de volgende keer anders zou doen.",
+      "Bewaar het en kom volgende week terug om de gewoonte op te bouwen."
+    ]
   },
   "socialConfidence": {
     "title": "Sociale Zelfvertrouwentracker",
@@ -998,7 +1026,14 @@
     "emptyState": "Nog geen uitdagingen bijgehouden",
     "toastAddedTitle": "Uitdaging toegevoegd",
     "toastAddFailedTitle": "Kan uitdaging niet opslaan",
-    "toastRemovedTitle": "Uitdaging verwijderd"
+    "toastRemovedTitle": "Uitdaging verwijderd",
+    "howToSummary": "Stel kleine sociale uitdagingen, volg je pogingen, en bouw stap voor stap zelfvertrouwen op — het doel is oefenen, niet perfectie.",
+    "howToSteps": [
+      "Voeg een kleine sociale uitdaging toe — kies een voorbeeld of schrijf je eigen.",
+      "Beoordeel hoe moeilijk het aanvoelt voordat je het probeert.",
+      "Na het proberen, noteer of je het deed, deels deed, of vermeed, en waarom.",
+      "Begin met gemakkelijkere uitdagingen en werk naar moeilijkere toe terwijl je zelfvertrouwen groeit."
+    ]
   },
   "changeReadiness": {
     "title": "Werkblad Veranderbereidheid",
@@ -1029,7 +1064,14 @@
     "saved": "Werkblad opgeslagen!",
     "history": "History",
     "toastSavedTitle": "Werkblad opgeslagen",
-    "toastSaveFailedTitle": "Kan niet opslaan"
+    "toastSaveFailedTitle": "Kan niet opslaan",
+    "howToSummary": "Gebaseerd op het Stages of Change-model helpt dit werkblad je precies te bepalen waar je staat met een overgang, zodat je de volgende realistische stap kunt zetten in plaats van naar een te verre stap te streven.",
+    "howToSteps": [
+      "Beschrijf de specifieke verandering of overgang die je doormaakt.",
+      "Kies de fase die eerlijk overeenkomt met waar je nu bent — niet waar je zou willen zijn.",
+      "Beantwoord de reflectievragen voor die fase.",
+      "Bewaar het en kijk later terug om te zien hoe je fase in de tijd is veranderd."
+    ]
   },
   "common": {
     "cancel": "Cancel",

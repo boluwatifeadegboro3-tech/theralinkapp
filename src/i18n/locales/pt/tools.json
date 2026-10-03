@@ -433,7 +433,14 @@
     },
     "revisitAt": "Revisitar {{date}}",
     "notUntil": "Não antes de {{date}} — você ainda pode processá-lo antes, se precisar.",
-    "toastSaveFailedTitle": "Não foi possível salvar isso"
+    "toastSaveFailedTitle": "Não foi possível salvar isso",
+    "howToSummary": "Em vez de empurrar uma preocupação para longe ou ficar presa a ela, guarde-a para um momento específico. Isso dá à sua mente permissão para parar agora, sabendo que você voltará a ela.",
+    "howToSteps": [
+      "Escreva a preocupação e escolha quando você vai revisitá-la.",
+      "Deixe-a ir até que esse momento chegue — você já a agendou.",
+      "Quando o momento chegar, abra-a e decida o que fazer, se houver algo a fazer.",
+      "Marque como processada depois de pensar bem sobre ela."
+    ]
   },
   "energyAudit": {
     "title": "Auditoria de Energia",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Copiado!",
-    "toastCopiedDescription": "Roteiro copiado para a área de transferência."
+    "toastCopiedDescription": "Roteiro copiado para a área de transferência.",
+    "howToSummary": "Roteiros pré-escritos para conversas difíceis — escolha um, preencha os espaços para sua situação, e use como está ou como ponto de partida.",
+    "howToSteps": [
+      "Navegue por categoria ou veja todos os modelos para a conversa que você precisa.",
+      "Toque em um modelo para abri-lo e preencha as partes entre colchetes com seus próprios detalhes.",
+      "Edite o texto livremente até que pareça algo que você realmente diria.",
+      "Copie para usar imediatamente, ou salve como favorito para a próxima vez."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Plano de Enfrentamento de Crise",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Anote o que está em sua mente antes da próxima sessão.",
     "toastSavedTitle": "Preparação de sessão salva",
     "toastSavedDescription": "Suas notas estão prontas para sua próxima sessão.",
-    "toastSaveFailedTitle": "Não foi possível salvar suas notas"
+    "toastSaveFailedTitle": "Não foi possível salvar suas notas",
+    "howToSummary": "Anote o que aconteceu esta semana e o que você quer trazer, para chegar à próxima sessão preparado em vez de tentar lembrar de tudo na hora.",
+    "howToSteps": [
+      "Anote os eventos da semana e como se sentiram enquanto ainda estão frescos.",
+      "Escreva a única coisa que você mais quer trazer.",
+      "Adicione quaisquer perguntas que queira fazer ao seu terapeuta.",
+      "Salve, e abra pouco antes de sua sessão começar."
+    ]
   },
   "triggerTracker": {
     "title": "Rastreador de Gatilhos",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Ainda não há reflexões.",
     "habitHint": "Um hábito semanal de 5 minutos que se acumula rápido.",
     "toastSavedTitle": "Reflexão salva",
-    "toastSavedDescription": "Bom trabalho refletindo sobre sua semana."
+    "toastSavedDescription": "Bom trabalho refletindo sobre sua semana.",
+    "howToSummary": "Um breve check-in semanal consigo mesmo — o que foi bem, o que foi difícil, e o que você faria diferente — constrói autoconsciência com o tempo.",
+    "howToSteps": [
+      "Escreva uma ou duas coisas que foram bem esta semana.",
+      "Anote o que pareceu desafiador ou difícil.",
+      "Pense em uma coisa que você faria diferente na próxima vez.",
+      "Salve e volte na próxima semana para construir o hábito."
+    ]
   },
   "socialConfidence": {
     "title": "Rastreador de Confiança Social",
@@ -998,7 +1026,14 @@
     "emptyState": "Nenhum desafio rastreado ainda",
     "toastAddedTitle": "Desafio adicionado",
     "toastAddFailedTitle": "Não foi possível salvar o desafio",
-    "toastRemovedTitle": "Desafio removido"
+    "toastRemovedTitle": "Desafio removido",
+    "howToSummary": "Defina pequenos desafios sociais, acompanhe suas tentativas, e construa confiança passo a passo — o objetivo é praticar, não ser perfeito.",
+    "howToSteps": [
+      "Adicione um pequeno desafio social — escolha um exemplo ou escreva o seu próprio.",
+      "Avalie o quão difícil parece antes de tentá-lo.",
+      "Depois de tentar, registre se você fez, fez parcialmente, ou evitou, e por quê.",
+      "Comece com desafios mais fáceis e avance para os mais difíceis conforme sua confiança cresce."
+    ]
   },
   "changeReadiness": {
     "title": "Planilha de Prontidão para Mudança",
@@ -1029,7 +1064,14 @@
     "saved": "Planilha salva!",
     "history": "History",
     "toastSavedTitle": "Planilha salva",
-    "toastSaveFailedTitle": "Não foi possível salvar"
+    "toastSaveFailedTitle": "Não foi possível salvar",
+    "howToSummary": "Baseada no modelo de Estágios de Mudança, esta ficha ajuda você a identificar exatamente onde está em uma transição, para que possa dar o próximo passo realista em vez de forçar um que está muito distante.",
+    "howToSteps": [
+      "Descreva a mudança ou transição específica que você está enfrentando.",
+      "Escolha o estágio que corresponde honestamente a onde você está agora — não a onde gostaria de estar.",
+      "Responda as perguntas de reflexão para esse estágio.",
+      "Salve e revisite mais tarde para ver como seu estágio mudou com o tempo."
+    ]
   },
   "common": {
     "cancel": "Cancel",

@@ -433,7 +433,14 @@
     },
     "revisitAt": "Revisit {{date}}",
     "notUntil": "Not until {{date}} — you can still process it early if you need to.",
-    "toastSaveFailedTitle": "Could not save that"
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Instead of pushing a worry away or getting stuck in it, park it for a specific time. This gives your mind permission to stop right now, knowing you'll come back to it.",
+    "howToSteps": [
+      "Write down the worry and pick when you'll revisit it.",
+      "Let it go until that time comes — you've already scheduled it.",
+      "When the time arrives, open it and decide what to do, if anything.",
+      "Mark it processed once you've thought it through."
+    ]
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -783,7 +790,14 @@
         "title": "Starting a Difficult Conversation",
         "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    }
+    },
+    "howToSummary": "Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
+    "howToSteps": [
+      "Browse by category or look through all templates for the conversation you need.",
+      "Tap a template to open it and fill in the bracketed parts with your own details.",
+      "Edit the wording freely until it sounds like something you would actually say.",
+      "Copy it to use right away, or save it as a favorite for next time."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Fill in what's on your mind before your next session.",
     "toastSavedTitle": "Session prep saved",
     "toastSavedDescription": "Your notes are ready for your next session.",
-    "toastSaveFailedTitle": "Could not save your notes"
+    "toastSaveFailedTitle": "Could not save your notes",
+    "howToSummary": "Jot down what happened this week and what you want to bring up, so you walk into your next session ready instead of trying to remember it all on the spot.",
+    "howToSteps": [
+      "Note the week's events and how they felt while they're still fresh.",
+      "Write down the one thing you most want to bring up.",
+      "Add any questions you want to ask your therapist.",
+      "Save it, and pull it up right before your session starts."
+    ]
   },
   "triggerTracker": {
     "title": "Trigger Tracker",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "No reflections yet.",
     "habitHint": "A 5-minute weekly habit that compounds fast.",
     "toastSavedTitle": "Reflection saved",
-    "toastSavedDescription": "Great work reflecting on your week."
+    "toastSavedDescription": "Great work reflecting on your week.",
+    "howToSummary": "A short weekly check-in with yourself — what went well, what was hard, and what you'd do differently — builds self-awareness over time.",
+    "howToSteps": [
+      "Write one or two things that went well this week.",
+      "Note what felt challenging or difficult.",
+      "Think of one thing you'd do differently next time.",
+      "Save it and come back next week to build the habit."
+    ]
   },
   "socialConfidence": {
     "title": "Social Confidence Tracker",
@@ -998,7 +1026,14 @@
     "emptyState": "No challenges tracked yet",
     "toastAddedTitle": "Challenge added",
     "toastAddFailedTitle": "Could not save challenge",
-    "toastRemovedTitle": "Challenge removed"
+    "toastRemovedTitle": "Challenge removed",
+    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step — the goal is practice, not perfection.",
+    "howToSteps": [
+      "Add a small social challenge — pick an example or write your own.",
+      "Rate how difficult it feels before you attempt it.",
+      "After trying, log whether you did it, did it partially, or avoided it, and why.",
+      "Start with easier challenges and work up to harder ones as your confidence builds."
+    ]
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",
@@ -1037,7 +1072,14 @@
     },
     "save": "Save",
     "saved": "Worksheet saved!",
-    "history": "History"
+    "history": "History",
+    "howToSummary": "Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.",
+    "howToSteps": [
+      "Describe the specific change or transition you are navigating.",
+      "Pick the stage that honestly matches where you are right now — not where you wish you were.",
+      "Answer the reflection prompts for that stage.",
+      "Save it and revisit later to see how your stage has shifted over time."
+    ]
   },
   "common": {
     "cancel": "Cancel",

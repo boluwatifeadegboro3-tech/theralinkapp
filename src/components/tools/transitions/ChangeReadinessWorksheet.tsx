@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type Stage =
   | 'pre-contemplation'
@@ -196,6 +197,15 @@ export function ChangeReadinessWorksheet() {
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
+        <ToolHowToCard howTo={{
+          summary: t('changeReadiness.howToSummary', 'Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.'),
+          steps: t('changeReadiness.howToSteps', { returnObjects: true, defaultValue: [
+            'Describe the specific change or transition you are navigating.',
+            'Pick the stage that honestly matches where you are right now — not where you wish you were.',
+            'Answer the reflection prompts for that stage.',
+            'Save it and revisit later to see how your stage has shifted over time.',
+          ] }) as string[],
+        }} />
         {/* History panel */}
         {showHistory && (
           <div className="border border-border rounded-lg divide-y divide-border">

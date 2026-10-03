@@ -433,7 +433,14 @@
     },
     "revisitAt": "于{{date}}重新查看",
     "notUntil": "要到{{date}}才到时间——如果需要，您仍可以提前处理。",
-    "toastSaveFailedTitle": "无法保存"
+    "toastSaveFailedTitle": "无法保存",
+    "howToSummary": "与其把担忧推开或陷在其中,不如把它留到specific的时间再处理。这让你的大脑可以安心地现在停下来,因为你知道自己会回头再想它。",
+    "howToSteps": [
+      "写下担忧,选择你将在何时重新审视它。",
+      "放下它,直到那个时刻到来——你已经安排好了。",
+      "时间到了,打开它,决定该怎么做(如果需要做什么)。",
+      "认真思考过后,标记为已处理。"
+    ]
   },
   "energyAudit": {
     "title": "精力审查",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "已复制！",
-    "toastCopiedDescription": "脚本已复制到剪贴板。"
+    "toastCopiedDescription": "脚本已复制到剪贴板。",
+    "howToSummary": "为困难对话预先写好的话术——选一个,根据你的情况填空,然后原样使用或作为起点。",
+    "howToSteps": [
+      "按类别浏览,或查看所有模板来找到你需要的对话。",
+      "点击一个模板打开它,用你自己的细节填入括号部分。",
+      "自由编辑措辞,直到它听起来像你真的会说的话。",
+      "复制它立即使用,或将其收藏以备下次使用。"
+    ]
   },
   "crisisCopingPlan": {
     "title": "危机应对计划",
@@ -915,7 +929,14 @@
     "fillInPrompt": "在下次会话前，写下你心中所想。",
     "toastSavedTitle": "会前准备已保存",
     "toastSavedDescription": "你的笔记已为下次会话做好准备。",
-    "toastSaveFailedTitle": "无法保存您的笔记"
+    "toastSaveFailedTitle": "无法保存您的笔记",
+    "howToSummary": "记下本周发生的事情以及你想提出的话题,这样你进入下一次治疗时是有准备的,而不是当场努力回忆一切。",
+    "howToSteps": [
+      "趁记忆还新鲜时,记下这一周发生的事以及当时的感受。",
+      "写下你最想提出的那一件事。",
+      "加上任何你想问治疗师的问题。",
+      "保存它,在治疗开始前打开查看。"
+    ]
   },
   "triggerTracker": {
     "title": "触发因素追踪器",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "尚无反思记录。",
     "habitHint": "一个每周5分钟的习惯，效果会迅速累积。",
     "toastSavedTitle": "反思已保存",
-    "toastSavedDescription": "很棒，你反思了这一周。"
+    "toastSavedDescription": "很棒，你反思了这一周。",
+    "howToSummary": "每周与自己进行一次简短的回顾——什么顺利、什么困难、下次会怎么做不同——随着时间推移建立自我意识。",
+    "howToSteps": [
+      "写下这周顺利的一两件事。",
+      "记下感觉有挑战或困难的地方。",
+      "想一件下次你会做得不同的事情。",
+      "保存它,下周再回来以养成习惯。"
+    ]
   },
   "socialConfidence": {
     "title": "社交自信追踪器",
@@ -998,7 +1026,14 @@
     "emptyState": "还没有记录任何挑战",
     "toastAddedTitle": "挑战已添加",
     "toastAddFailedTitle": "无法保存挑战",
-    "toastRemovedTitle": "挑战已移除"
+    "toastRemovedTitle": "挑战已移除",
+    "howToSummary": "设定小的社交挑战,追踪你的尝试,一步步建立自信——目标是练习,不是完美。",
+    "howToSteps": [
+      "添加一个小的社交挑战——选一个例子或写下你自己的。",
+      "在尝试之前评估它感觉有多难。",
+      "尝试后,记录你是做到了、部分做到了,还是回避了,以及原因。",
+      "从较容易的挑战开始,随着自信增长逐渐挑战更难的。"
+    ]
   },
   "changeReadiness": {
     "title": "改变准备度工作表",
@@ -1029,7 +1064,14 @@
     "saved": "工作表已保存！",
     "history": "History",
     "toastSavedTitle": "工作表已保存",
-    "toastSaveFailedTitle": "无法保存"
+    "toastSaveFailedTitle": "无法保存",
+    "howToSummary": "基于改变阶段模型,这份工作表帮助你准确了解自己在某个转变中的实际位置,这样你就能迈出切合实际的下一步,而不是强行迈向一个太遥远的阶段。",
+    "howToSteps": [
+      "描述你正在经历的具体变化或转变。",
+      "诚实地选择符合你当前实际状况的阶段——而不是你希望自己所处的阶段。",
+      "回答该阶段的反思问题。",
+      "保存它,稍后回顾,看看你的阶段随时间如何变化。"
+    ]
   },
   "common": {
     "cancel": "Cancel",

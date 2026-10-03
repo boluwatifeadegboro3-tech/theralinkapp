@@ -433,7 +433,14 @@
     },
     "revisitAt": "Erneut ansehen: {{date}}",
     "notUntil": "Erst {{date}} — du kannst es aber auch früher bearbeiten, wenn du möchtest.",
-    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Das konnte nicht gespeichert werden",
+    "howToSummary": "Statt eine Sorge wegzudrängen oder darin festzustecken, parke sie für eine bestimmte Zeit. Das erlaubt deinem Geist, jetzt aufzuhören, weil er weiß, dass du später zurückkommst.",
+    "howToSteps": [
+      "Schreibe die Sorge auf und wähle, wann du sie wieder aufgreifen möchtest.",
+      "Lass sie los, bis diese Zeit kommt — du hast sie bereits eingeplant.",
+      "Wenn die Zeit kommt, öffne sie und entscheide, was zu tun ist, wenn überhaupt.",
+      "Markiere sie als bearbeitet, sobald du sie durchdacht hast."
+    ]
   },
   "energyAudit": {
     "title": "Energie-Check",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Kopiert!",
-    "toastCopiedDescription": "Skript in die Zwischenablage kopiert."
+    "toastCopiedDescription": "Skript in die Zwischenablage kopiert.",
+    "howToSummary": "Vorformulierte Texte für schwierige Gespräche — wähle einen aus, fülle die Lücken für deine Situation und verwende ihn wörtlich oder als Ausgangspunkt.",
+    "howToSteps": [
+      "Durchsuche nach Kategorie oder schaue dir alle Vorlagen für das Gespräch an, das du brauchst.",
+      "Tippe auf eine Vorlage, um sie zu öffnen, und fülle die Klammerteile mit deinen eigenen Details.",
+      "Bearbeite den Wortlaut frei, bis er sich anhört, wie du es tatsächlich sagen würdest.",
+      "Kopiere ihn, um ihn sofort zu verwenden, oder speichere ihn als Favorit für später."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Krisen-Bewältigungsplan",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Schreibe auf, was dich vor deiner nächsten Sitzung beschäftigt.",
     "toastSavedTitle": "Sitzungsvorbereitung gespeichert",
     "toastSavedDescription": "Deine Notizen sind bereit für deine nächste Sitzung.",
-    "toastSaveFailedTitle": "Deine Notizen konnten nicht gespeichert werden"
+    "toastSaveFailedTitle": "Deine Notizen konnten nicht gespeichert werden",
+    "howToSummary": "Halte fest, was diese Woche passiert ist und was du ansprechen möchtest, damit du gut vorbereitet in deine nächste Sitzung gehst, statt alles spontan zusammenzusuchen.",
+    "howToSteps": [
+      "Notiere die Ereignisse der Woche und wie sie sich angefühlt haben, solange sie noch frisch sind.",
+      "Schreibe das eine Thema auf, das du am meisten ansprechen möchtest.",
+      "Füge Fragen hinzu, die du deinem Therapeuten stellen möchtest.",
+      "Speichere es und rufe es direkt vor deiner Sitzung auf."
+    ]
   },
   "triggerTracker": {
     "title": "Auslöser-Tracker",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Noch keine Reflexionen.",
     "habitHint": "Eine 5-minütige wöchentliche Gewohnheit, die sich schnell auszahlt.",
     "toastSavedTitle": "Reflexion gespeichert",
-    "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche."
+    "toastSavedDescription": "Gute Arbeit beim Reflektieren deiner Woche.",
+    "howToSummary": "Ein kurzer wöchentlicher Check-in mit dir selbst — was gut lief, was schwer war, was du anders machen würdest — baut mit der Zeit Selbstbewusstsein auf.",
+    "howToSteps": [
+      "Schreibe ein oder zwei Dinge auf, die diese Woche gut liefen.",
+      "Notiere, was herausfordernd oder schwierig war.",
+      "Denke an eine Sache, die du nächstes Mal anders machen würdest.",
+      "Speichere es und komm nächste Woche zurück, um die Gewohnheit aufzubauen."
+    ]
   },
   "socialConfidence": {
     "title": "Tracker für soziales Selbstvertrauen",
@@ -998,7 +1026,14 @@
     "emptyState": "Noch keine Herausforderungen erfasst",
     "toastAddedTitle": "Herausforderung hinzugefügt",
     "toastAddFailedTitle": "Herausforderung konnte nicht gespeichert werden",
-    "toastRemovedTitle": "Herausforderung entfernt"
+    "toastRemovedTitle": "Herausforderung entfernt",
+    "howToSummary": "Setze kleine soziale Herausforderungen, verfolge deine Versuche und baue Schritt für Schritt Selbstvertrauen auf — das Ziel ist Übung, nicht Perfektion.",
+    "howToSteps": [
+      "Füge eine kleine soziale Herausforderung hinzu — wähle ein Beispiel oder schreibe deine eigene.",
+      "Bewerte, wie schwierig sie sich anfühlt, bevor du sie versuchst.",
+      "Nach dem Versuch, halte fest, ob du es getan hast, teilweise getan hast oder vermieden hast, und warum.",
+      "Beginne mit leichteren Herausforderungen und arbeite dich zu schwierigeren vor, während dein Selbstvertrauen wächst."
+    ]
   },
   "changeReadiness": {
     "title": "Arbeitsblatt zur Veränderungsbereitschaft",
@@ -1029,7 +1064,14 @@
     "saved": "Arbeitsblatt gespeichert!",
     "history": "History",
     "toastSavedTitle": "Arbeitsblatt gespeichert",
-    "toastSaveFailedTitle": "Konnte nicht gespeichert werden"
+    "toastSaveFailedTitle": "Konnte nicht gespeichert werden",
+    "howToSummary": "Basierend auf dem Stufenmodell der Veränderung hilft dir dieses Arbeitsblatt zu erkennen, wo du bei einem Übergang genau stehst, damit du den nächsten realistischen Schritt machst, statt auf einen zu weit entfernten zuzusteuern.",
+    "howToSteps": [
+      "Beschreibe die konkrete Veränderung oder den Übergang, den du durchlebst.",
+      "Wähle die Stufe, die ehrlich zu deiner jetzigen Situation passt — nicht die, in der du gerne wärst.",
+      "Beantworte die Reflexionsfragen für diese Stufe.",
+      "Speichere es und schau später nach, wie sich deine Stufe im Lauf der Zeit verändert hat."
+    ]
   },
   "common": {
     "cancel": "Cancel",

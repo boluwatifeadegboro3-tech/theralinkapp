@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type Outcome = 'done' | 'avoided' | 'partial';
 
@@ -163,6 +164,15 @@ export function SocialConfidenceTracker() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <ToolHowToCard howTo={{
+          summary: t('socialConfidence.howToSummary', 'Set small social challenges, track your attempts, and build confidence step by step — the goal is practice, not perfection.'),
+          steps: t('socialConfidence.howToSteps', { returnObjects: true, defaultValue: [
+            'Add a small social challenge — pick an example or write your own.',
+            'Rate how difficult it feels before you attempt it.',
+            'After trying, log whether you did it, did it partially, or avoided it, and why.',
+            'Start with easier challenges and work up to harder ones as your confidence builds.',
+          ] }) as string[],
+        }} />
         {/* Add new */}
         {addingNew ? (
           <div className="border border-border rounded-lg p-4 space-y-3 bg-muted/30">
