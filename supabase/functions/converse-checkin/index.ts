@@ -80,7 +80,8 @@ Deno.serve(async (req) => {
     const ccConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
     if (ccConsentDenied) return ccConsentDenied;
 
-    const [profileRes, checkinRes] = await Promise.all([
+    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const [profileRes, checkinRes, chatConvRes] = await Promise.all([
       admin
         .from("profiles")
         .select("nickname, life_experiences, custom_focus_areas, focus_areas_updated_at, pronouns, tone_preferences")
@@ -92,10 +93,35 @@ Deno.serve(async (req) => {
         .eq("user_id", user.id)
         .order("created_at", { ascending: false })
         .limit(8),
+      // Recent Thera-chat conversations — used below to pull in what they
+      // actually told Thera, same signal support-chat already reads for
+      // its own context.
+      admin
+        .from("chat_conversations")
+        .select("id, updated_at")
+        .eq("user_id", user.id)
+        .gte("updated_at", sevenDaysAgo)
+        .order("updated_at", { ascending: false })
+        .limit(5),
     ]);
 
     const profile = (profileRes.data ?? {}) as any;
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
+
+    const recentConvIds = ((chatConvRes.data as any[]) ?? []).map((c) => c?.id).filter(Boolean);
+    let recentChatMessages: string[] = [];
+    if (recentConvIds.length) {
+      const { data: msgRows } = await admin
+        .from("chat_messages")
+        .select("role, content, created_at")
+        .in("conversation_id", recentConvIds)
+        .eq("role", "user")
+        .order("created_at", { ascending: false })
+        .limit(8);
+      recentChatMessages = ((msgRows as any[]) ?? [])
+        .map((m) => (typeof m?.content === "string" ? m.content.trim() : ""))
+        .filter(Boolean);
+    }
 
     const selectedFocus = (Array.isArray(profile?.life_experiences) ? profile.life_experiences : [])
       .flatMap((group: any) => {
@@ -154,6 +180,9 @@ Deno.serve(async (req) => {
     if (recentSnippets.length) {
       context.push(`Things they wrote in recent check-ins, most relevant first:\n${recentSnippets.map((s) => `- "${s.slice(0, 220)}"`).join("\n")}`);
     }
+    if (recentChatMessages.length) {
+      context.push(`Things they've told Thera-chat recently, most relevant first:\n${recentChatMessages.map((s) => `- "${s.slice(0, 220)}"`).join("\n")}`);
+    }
     context.push(
       turns.length
         ? `Conversation so far:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
@@ -170,7 +199,8 @@ Asking:
 - Treat what they say today as the strongest signal. Saved focus areas are starting context, not assumptions.
 - Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
 - 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
-- If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme or a recent check-in snippet, so it reads as a real continuation ("Since you've been focusing on X, how's that felt lately?") rather than a generic prompt. Never fabricate a detail that was not actually given to you.
+- If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme, a recent check-in snippet, or something they told Thera-chat recently, so it reads as a real continuation ("Since you've been focusing on X, how's that felt lately?") rather than a generic prompt. Never fabricate a detail that was not actually given to you.
+- Things they've told Thera-chat recently are the same kind of signal as a recurring check-in theme — weave them in naturally when relevant, the way you'd remember a real conversation, never as "I see in our records" or similar.
 - Write every question like a specific, curious follow-up a person who has actually been listening would ask — never a generic template question that could apply to anyone.
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
