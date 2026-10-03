@@ -693,7 +693,7 @@ export default function CheckInFlow() {
       if (!error && (data as any)?.reflection) {
         const r = cleanAiText((data as any).reflection);
         setReflection(r);
-        if (rowId) await supabase.from('check_ins').update({ reflection: r, reflection_text: r }).eq('id', rowId);
+        if (rowId) await supabase.from('check_ins').update({ reflection: r }).eq('id', rowId);
       } else {
         setReflection(fallbackReflection());
       }
