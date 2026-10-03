@@ -433,7 +433,14 @@
     },
     "revisitAt": "{{date}} tarihinde tekrar bak",
     "notUntil": "{{date}}'e kadar değil — gerekirse daha erken de işleyebilirsiniz.",
-    "toastSaveFailedTitle": "Bu kaydedilemedi"
+    "toastSaveFailedTitle": "Bu kaydedilemedi",
+    "howToSummary": "Bir kaygıyı uzağa itmek veya ona sıkışmak yerine, belirli bir zaman için bekletin. Bu, zihninize şimdi durma izni verir, çünkü ona geri döneceğinizi bilirsiniz.",
+    "howToSteps": [
+      "Kaygıyı yazın ve ona ne zaman geri döneceğinizi seçin.",
+      "O zaman gelene kadar bırakın — zaten planladınız.",
+      "Zaman geldiğinde açın ve gerekiyorsa ne yapacağınıza karar verin.",
+      "Üzerinde iyice düşündükten sonra işlendi olarak işaretleyin."
+    ]
   },
   "energyAudit": {
     "title": "Enerji Denetimi",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Kopyalandı!",
-    "toastCopiedDescription": "Senaryo panoya kopyalandı."
+    "toastCopiedDescription": "Senaryo panoya kopyalandı.",
+    "howToSummary": "Zor konuşmalar için önceden yazılmış senaryolar — birini seçin, durumunuz için boşlukları doldurun ve olduğu gibi veya başlangıç noktası olarak kullanın.",
+    "howToSteps": [
+      "Kategoriye göre göz atın veya ihtiyacınız olan konuşma için tüm şablonlara bakın.",
+      "Bir şablona dokunarak açın ve köşeli parantez içindeki kısımları kendi detaylarınızla doldurun.",
+      "Gerçekten söyleyeceğiniz bir şey gibi görünene kadar ifadeyi serbestçe düzenleyin.",
+      "Hemen kullanmak için kopyalayın veya bir dahaki sefere favori olarak kaydedin."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Kriz Başa Çıkma Planı",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Bir sonraki seansından önce aklındakileri yaz.",
     "toastSavedTitle": "Seans hazırlığı kaydedildi",
     "toastSavedDescription": "Notların bir sonraki seansın için hazır.",
-    "toastSaveFailedTitle": "Notlarınız kaydedilemedi"
+    "toastSaveFailedTitle": "Notlarınız kaydedilemedi",
+    "howToSummary": "Bu hafta ne olduğunu ve ne konuşmak istediğinizi not edin, böylece bir sonraki seansınıza her şeyi anında hatırlamaya çalışmak yerine hazırlıklı girersiniz.",
+    "howToSteps": [
+      "Haftanın olaylarını ve bunların nasıl hissettirdiğini henüz tazeyken not edin.",
+      "En çok konuşmak istediğiniz tek şeyi yazın.",
+      "Terapistinize sormak istediğiniz soruları ekleyin.",
+      "Kaydedin ve seansınız başlamadan hemen önce açın."
+    ]
   },
   "triggerTracker": {
     "title": "Tetikleyici Takipçisi",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Henüz yansıma yok.",
     "habitHint": "Hızla birikim sağlayan 5 dakikalık haftalık bir alışkanlık.",
     "toastSavedTitle": "Yansıma kaydedildi",
-    "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş."
+    "toastSavedDescription": "Haftanı değerlendirdiğin için harika bir iş.",
+    "howToSummary": "Kendinizle kısa bir haftalık kontrol — ne iyi gitti, ne zordu, ve ne farklı yapardınız — zamanla öz farkındalık inşa eder.",
+    "howToSteps": [
+      "Bu hafta iyi giden bir veya iki şeyi yazın.",
+      "Zorlayıcı veya zor hissettiren şeyi not edin.",
+      "Bir dahaki sefere farklı yapacağınız bir şeyi düşünün.",
+      "Kaydedin ve alışkanlık oluşturmak için bir sonraki hafta geri gelin."
+    ]
   },
   "socialConfidence": {
     "title": "Sosyal Özgüven Takipçisi",
@@ -998,7 +1026,14 @@
     "emptyState": "Henüz takip edilen zorluk yok",
     "toastAddedTitle": "Meydan okuma eklendi",
     "toastAddFailedTitle": "Meydan okuma kaydedilemedi",
-    "toastRemovedTitle": "Meydan okuma kaldırıldı"
+    "toastRemovedTitle": "Meydan okuma kaldırıldı",
+    "howToSummary": "Küçük sosyal zorluklar belirleyin, girişimlerinizi takip edin ve adım adım özgüven inşa edin — hedef mükemmellik değil pratik yapmaktır.",
+    "howToSteps": [
+      "Küçük bir sosyal zorluk ekleyin — bir örnek seçin veya kendi yazın.",
+      "Denemeden önce ne kadar zor hissettirdiğini değerlendirin.",
+      "Denedikten sonra, yapıp yapmadığınızı, kısmen yapıp yapmadığınızı veya kaçındığınızı ve nedenini kaydedin.",
+      "Daha kolay zorluklarla başlayın ve özgüveniniz arttıkça daha zor olanlara geçin."
+    ]
   },
   "changeReadiness": {
     "title": "Değişime Hazır Olma Çalışma Sayfası",
@@ -1029,7 +1064,14 @@
     "saved": "Çalışma sayfası kaydedildi!",
     "history": "History",
     "toastSavedTitle": "Çalışma sayfası kaydedildi",
-    "toastSaveFailedTitle": "Kaydedilemedi"
+    "toastSaveFailedTitle": "Kaydedilemedi",
+    "howToSummary": "Değişim Aşamaları modeline dayanarak, bu çalışma sayfası bir geçişte tam olarak nerede olduğunuzu anlamanıza yardımcı olur, böylece çok ileride olan bir adımı zorlamak yerine gerçekçi bir sonraki adımı atabilirsiniz.",
+    "howToSteps": [
+      "İçinden geçtiğiniz belirli değişimi veya geçişi tanımlayın.",
+      "Şu anda gerçekten bulunduğunuz aşamayı seçin — olmayı diledeğiniz aşamayı değil.",
+      "O aşama için yansıma sorularını cevaplayın.",
+      "Kaydedin ve aşamanızın zamanla nasıl değiştiğini görmek için sonra geri dönün."
+    ]
   },
   "common": {
     "cancel": "Cancel",

@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface PrepEntry {
   id: string;
@@ -107,6 +108,11 @@ export function SessionPrep() {
           </p>
         )}
       </div>
+
+      <ToolHowToCard howTo={{
+        summary: t('sessionPrep.howToSummary'),
+        steps: t('sessionPrep.howToSteps', { returnObjects: true }) as string[],
+      }} />
 
       <div className="space-y-4">
         <div className="space-y-1.5">

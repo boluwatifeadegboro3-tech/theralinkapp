@@ -433,7 +433,14 @@
     },
     "revisitAt": "Tinjau kembali {{date}}",
     "notUntil": "Belum sampai {{date}} — Anda tetap bisa memprosesnya lebih awal jika perlu.",
-    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan",
+    "howToSummary": "Daripada menyingkirkan kekhawatiran atau terjebak di dalamnya, simpan untuk waktu tertentu. Ini memberi pikiranmu izin untuk berhenti sekarang, mengetahui kamu akan kembali padanya.",
+    "howToSteps": [
+      "Tulis kekhawatiran dan pilih kapan kamu akan meninjaunya kembali.",
+      "Lepaskan sampai waktu itu tiba — kamu sudah menjadwalkannya.",
+      "Saat waktunya tiba, buka dan putuskan apa yang harus dilakukan, jika ada.",
+      "Tandai sebagai diproses setelah kamu memikirkannya dengan baik."
+    ]
   },
   "energyAudit": {
     "title": "Audit Energi",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Disalin!",
-    "toastCopiedDescription": "Skrip disalin ke clipboard."
+    "toastCopiedDescription": "Skrip disalin ke clipboard.",
+    "howToSummary": "Skrip yang sudah ditulis untuk percakapan sulit — pilih satu, isi bagian kosong untuk situasimu, dan gunakan apa adanya atau sebagai titik awal.",
+    "howToSteps": [
+      "Jelajahi berdasarkan kategori atau lihat semua templat untuk percakapan yang kamu butuhkan.",
+      "Ketuk templat untuk membukanya dan isi bagian dalam kurung dengan detailmu sendiri.",
+      "Edit kata-katanya dengan bebas sampai terdengar seperti sesuatu yang benar-benar akan kamu katakan.",
+      "Salin untuk digunakan segera, atau simpan sebagai favorit untuk lain kali."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Rencana Koping Krisis",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Isi apa yang ada di pikiran Anda sebelum sesi berikutnya.",
     "toastSavedTitle": "Persiapan sesi disimpan",
     "toastSavedDescription": "Catatan Anda siap untuk sesi berikutnya.",
-    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan"
+    "toastSaveFailedTitle": "Catatan Anda tidak dapat disimpan",
+    "howToSummary": "Catat apa yang terjadi minggu ini dan apa yang ingin kamu bahas, agar kamu memasuki sesi berikutnya dengan siap daripada mencoba mengingat semuanya saat itu juga.",
+    "howToSteps": [
+      "Catat peristiwa minggu ini dan bagaimana rasanya selagi masih segar.",
+      "Tulis satu hal yang paling ingin kamu bahas.",
+      "Tambahkan pertanyaan apa pun yang ingin kamu tanyakan kepada terapismu.",
+      "Simpan, dan buka tepat sebelum sesimu dimulai."
+    ]
   },
   "triggerTracker": {
     "title": "Pelacak Pemicu",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Belum ada refleksi.",
     "habitHint": "Kebiasaan mingguan 5 menit yang cepat terakumulasi.",
     "toastSavedTitle": "Refleksi disimpan",
-    "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda."
+    "toastSavedDescription": "Kerja bagus merefleksikan minggu Anda.",
+    "howToSummary": "Check-in singkat mingguan dengan dirimu sendiri — apa yang berjalan baik, apa yang sulit, dan apa yang akan kamu lakukan berbeda — membangun kesadaran diri dari waktu ke waktu.",
+    "howToSteps": [
+      "Tulis satu atau dua hal yang berjalan baik minggu ini.",
+      "Catat apa yang terasa menantang atau sulit.",
+      "Pikirkan satu hal yang akan kamu lakukan berbeda lain kali.",
+      "Simpan dan kembali minggu depan untuk membangun kebiasaan."
+    ]
   },
   "socialConfidence": {
     "title": "Pelacak Kepercayaan Diri Sosial",
@@ -998,7 +1026,14 @@
     "emptyState": "Belum ada tantangan yang dilacak",
     "toastAddedTitle": "Tantangan ditambahkan",
     "toastAddFailedTitle": "Tidak dapat menyimpan tantangan",
-    "toastRemovedTitle": "Tantangan dihapus"
+    "toastRemovedTitle": "Tantangan dihapus",
+    "howToSummary": "Tetapkan tantangan sosial kecil, lacak usahamu, dan bangun kepercayaan diri selangkah demi selangkah — tujuannya adalah berlatih, bukan menjadi sempurna.",
+    "howToSteps": [
+      "Tambahkan tantangan sosial kecil — pilih contoh atau tulis sendiri.",
+      "Nilai seberapa sulit itu terasa sebelum mencobanya.",
+      "Setelah mencoba, catat apakah kamu melakukannya, melakukannya sebagian, atau menghindarinya, dan mengapa.",
+      "Mulai dengan tantangan yang lebih mudah dan tingkatkan ke yang lebih sulit saat kepercayaan dirimu tumbuh."
+    ]
   },
   "changeReadiness": {
     "title": "Lembar Kerja Kesiapan Berubah",
@@ -1029,7 +1064,14 @@
     "saved": "Lembar kerja disimpan!",
     "history": "History",
     "toastSavedTitle": "Lembar kerja disimpan",
-    "toastSaveFailedTitle": "Tidak dapat menyimpan"
+    "toastSaveFailedTitle": "Tidak dapat menyimpan",
+    "howToSummary": "Berdasarkan model Tahapan Perubahan, lembar kerja ini membantumu mengetahui dengan tepat di mana posisimu dalam sebuah transisi, sehingga kamu bisa mengambil langkah realistis selanjutnya daripada memaksakan langkah yang terlalu jauh.",
+    "howToSteps": [
+      "Jelaskan perubahan atau transisi spesifik yang kamu jalani.",
+      "Pilih tahap yang benar-benar sesuai dengan posisimu sekarang — bukan yang kamu harapkan.",
+      "Jawab pertanyaan refleksi untuk tahap itu.",
+      "Simpan dan tinjau kembali nanti untuk melihat bagaimana tahapmu berubah dari waktu ke waktu."
+    ]
   },
   "common": {
     "cancel": "Cancel",

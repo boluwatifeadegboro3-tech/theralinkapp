@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 export function WeeklyReflection() {
   const { t } = useTranslation('tools');
@@ -76,6 +77,11 @@ export function WeeklyReflection() {
           </p>
         )}
       </div>
+
+      <ToolHowToCard howTo={{
+        summary: t('weeklyReflection.howToSummary'),
+        steps: t('weeklyReflection.howToSteps', { returnObjects: true }) as string[],
+      }} />
 
       <div className="space-y-4">
         <div className="space-y-1.5">

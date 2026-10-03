@@ -433,7 +433,14 @@
     },
     "revisitAt": "Xem lại {{date}}",
     "notUntil": "Chưa đến {{date}} — bạn vẫn có thể xử lý sớm hơn nếu cần.",
-    "toastSaveFailedTitle": "Không thể lưu điều đó"
+    "toastSaveFailedTitle": "Không thể lưu điều đó",
+    "howToSummary": "Thay vì đẩy một nỗi lo đi xa hoặc mắc kẹt trong đó, hãy tạm gác nó lại cho một thời điểm cụ thể. Điều này cho phép tâm trí bạn ngừng lại ngay bây giờ, biết rằng bạn sẽ trở lại với nó.",
+    "howToSteps": [
+      "Viết ra nỗi lo và chọn thời điểm bạn sẽ xem lại nó.",
+      "Hãy để nó qua đi cho đến khi thời điểm đó đến — bạn đã lên lịch cho nó.",
+      "Khi thời điểm đến, mở nó ra và quyết định làm gì, nếu cần.",
+      "Đánh dấu là đã xử lý khi bạn đã suy nghĩ thấu đáo về nó."
+    ]
   },
   "energyAudit": {
     "title": "Kiểm tra năng lượng",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Đã sao chép!",
-    "toastCopiedDescription": "Đã sao chép kịch bản vào bộ nhớ tạm."
+    "toastCopiedDescription": "Đã sao chép kịch bản vào bộ nhớ tạm.",
+    "howToSummary": "Các kịch bản được viết sẵn cho những cuộc trò chuyện khó khăn — chọn một, điền vào các khoảng trống cho tình huống của bạn, và sử dụng nguyên văn hoặc như một điểm khởi đầu.",
+    "howToSteps": [
+      "Duyệt theo danh mục hoặc xem tất cả các mẫu cho cuộc trò chuyện bạn cần.",
+      "Chạm vào một mẫu để mở nó và điền các phần trong ngoặc với chi tiết của riêng bạn.",
+      "Chỉnh sửa từ ngữ một cách tự do cho đến khi nó nghe như điều bạn thực sự sẽ nói.",
+      "Sao chép để sử dụng ngay, hoặc lưu lại làm mục yêu thích cho lần sau."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Kế hoạch ứng phó khủng hoảng",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Điền vào những gì đang trong tâm trí bạn trước phiên tiếp theo.",
     "toastSavedTitle": "Đã lưu chuẩn bị phiên",
     "toastSavedDescription": "Ghi chú của bạn đã sẵn sàng cho phiên tiếp theo.",
-    "toastSaveFailedTitle": "Không thể lưu ghi chú của bạn"
+    "toastSaveFailedTitle": "Không thể lưu ghi chú của bạn",
+    "howToSummary": "Ghi lại những gì đã xảy ra trong tuần này và những gì bạn muốn nói đến, để bạn bước vào buổi tiếp theo đã chuẩn bị sẵn thay vì cố gắng nhớ hết mọi thứ ngay lúc đó.",
+    "howToSteps": [
+      "Ghi lại các sự kiện trong tuần và cảm giác của bạn khi chúng vẫn còn mới.",
+      "Viết ra điều duy nhất mà bạn muốn nói đến nhất.",
+      "Thêm bất kỳ câu hỏi nào bạn muốn hỏi nhà trị liệu của mình.",
+      "Lưu lại, và mở ra ngay trước khi buổi trị liệu của bạn bắt đầu."
+    ]
   },
   "triggerTracker": {
     "title": "Theo dõi yếu tố kích hoạt",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Chưa có suy ngẫm nào.",
     "habitHint": "Một thói quen hàng tuần 5 phút tích lũy nhanh chóng.",
     "toastSavedTitle": "Đã lưu suy ngẫm",
-    "toastSavedDescription": "Làm tốt lắm khi suy ngẫm về tuần của bạn."
+    "toastSavedDescription": "Làm tốt lắm khi suy ngẫm về tuần của bạn.",
+    "howToSummary": "Một buổi kiểm tra ngắn hàng tuần với chính mình — điều gì đã diễn ra tốt, điều gì khó khăn, và điều gì bạn sẽ làm khác đi — xây dựng sự tự nhận thức theo thời gian.",
+    "howToSteps": [
+      "Viết một hoặc hai điều đã diễn ra tốt trong tuần này.",
+      "Ghi lại điều gì cảm thấy khó khăn hoặc thử thách.",
+      "Nghĩ về một điều bạn sẽ làm khác đi vào lần sau.",
+      "Lưu lại và trở lại vào tuần sau để xây dựng thói quen."
+    ]
   },
   "socialConfidence": {
     "title": "Theo dõi sự tự tin xã hội",
@@ -998,7 +1026,14 @@
     "emptyState": "Chưa có thử thách nào được theo dõi",
     "toastAddedTitle": "Đã thêm thử thách",
     "toastAddFailedTitle": "Không thể lưu thử thách",
-    "toastRemovedTitle": "Đã xóa thử thách"
+    "toastRemovedTitle": "Đã xóa thử thách",
+    "howToSummary": "Đặt ra những thử thách xã hội nhỏ, theo dõi những lần thử của bạn, và xây dựng sự tự tin từng bước — mục tiêu là luyện tập, không phải sự hoàn hảo.",
+    "howToSteps": [
+      "Thêm một thử thách xã hội nhỏ — chọn một ví dụ hoặc viết thử thách của riêng bạn.",
+      "Đánh giá mức độ khó của nó trước khi bạn thử.",
+      "Sau khi thử, ghi lại xem bạn đã làm được, làm được một phần, hoặc đã tránh, và tại sao.",
+      "Bắt đầu với những thử thách dễ hơn và tiến tới những thử thách khó hơn khi sự tự tin của bạn tăng lên."
+    ]
   },
   "changeReadiness": {
     "title": "Bảng đánh giá sự sẵn sàng thay đổi",
@@ -1029,7 +1064,14 @@
     "saved": "Đã lưu bảng đánh giá!",
     "history": "Lịch sử",
     "toastSavedTitle": "Đã lưu bảng tính",
-    "toastSaveFailedTitle": "Không thể lưu"
+    "toastSaveFailedTitle": "Không thể lưu",
+    "howToSummary": "Dựa trên mô hình Các Giai Đoạn Thay Đổi, bảng công việc này giúp bạn xác định chính xác bạn đang ở đâu trong một sự chuyển đổi, để bạn có thể thực hiện bước tiếp theo thực tế thay vì cố gắng đạt tới một bước quá xa.",
+    "howToSteps": [
+      "Mô tả sự thay đổi hoặc chuyển đổi cụ thể mà bạn đang trải qua.",
+      "Chọn giai đoạn trung thực phù hợp với vị trí hiện tại của bạn — không phải nơi bạn muốn ở.",
+      "Trả lời các câu hỏi suy ngẫm cho giai đoạn đó.",
+      "Lưu lại và xem lại sau để thấy giai đoạn của bạn đã thay đổi như thế nào theo thời gian."
+    ]
   },
   "common": {
     "cancel": "Hủy",

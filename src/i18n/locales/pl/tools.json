@@ -433,7 +433,14 @@
     },
     "revisitAt": "Wróć do tego {{date}}",
     "notUntil": "Nie wcześniej niż {{date}} — możesz to przetworzyć wcześniej, jeśli potrzebujesz.",
-    "toastSaveFailedTitle": "Nie udało się tego zapisać"
+    "toastSaveFailedTitle": "Nie udało się tego zapisać",
+    "howToSummary": "Zamiast odpychać zmartwienie lub w nim utkwić, odłóż je na konkretny moment. To daje umysłowi pozwolenie na zatrzymanie się teraz, wiedząc, że wrócisz do niego.",
+    "howToSteps": [
+      "Napisz zmartwienie i wybierz, kiedy do niego wrócisz.",
+      "Odpuść je, aż nadejdzie ten czas — już go zaplanowałeś.",
+      "Gdy nadejdzie czas, otwórz je i zdecyduj, co zrobić, jeśli coś trzeba zrobić.",
+      "Oznacz jako przetworzone, gdy już dobrze je przemyślisz."
+    ]
   },
   "energyAudit": {
     "title": "Audyt energii",
@@ -783,7 +790,14 @@
       }
     },
     "toastCopiedTitle": "Skopiowano!",
-    "toastCopiedDescription": "Skrypt skopiowany do schowka."
+    "toastCopiedDescription": "Skrypt skopiowany do schowka.",
+    "howToSummary": "Gotowe scenariusze na trudne rozmowy — wybierz jeden, wypełnij puste miejsca dla swojej sytuacji, i użyj go w takiej formie lub jako punktu wyjścia.",
+    "howToSteps": [
+      "Przeglądaj według kategorii lub zobacz wszystkie szablony dla potrzebnej rozmowy.",
+      "Dotknij szablonu, aby go otworzyć, i wypełnij części w nawiasach własnymi szczegółami.",
+      "Swobodnie edytuj słownictwo, aż będzie brzmieć jak coś, co faktycznie byś powiedział.",
+      "Skopiuj go, by użyć od razu, albo zapisz jako ulubiony na następny raz."
+    ]
   },
   "crisisCopingPlan": {
     "title": "Kryzysowy plan radzenia sobie",
@@ -915,7 +929,14 @@
     "fillInPrompt": "Zapisz, co masz na myśli przed następną sesją.",
     "toastSavedTitle": "Zapisano przygotowanie do sesji",
     "toastSavedDescription": "Twoje notatki są gotowe na następną sesję.",
-    "toastSaveFailedTitle": "Nie udało się zapisać Twoich notatek"
+    "toastSaveFailedTitle": "Nie udało się zapisać Twoich notatek",
+    "howToSummary": "Zapisz, co wydarzyło się w tym tygodniu i co chcesz poruszyć, aby wejść na następną sesję przygotowanym, a nie próbować wszystkiego przypomnieć na miejscu.",
+    "howToSteps": [
+      "Zanotuj wydarzenia tygodnia i jak się czułeś, póki są jeszcze świeże.",
+      "Napisz tę jedną rzecz, którą najbardziej chcesz poruszyć.",
+      "Dodaj pytania, które chcesz zadać swojemu terapeucie.",
+      "Zapisz i otwórz to tuż przed rozpoczęciem sesji."
+    ]
   },
   "triggerTracker": {
     "title": "Śledzenie wyzwalaczy",
@@ -984,7 +1005,14 @@
     "noReflectionsYet": "Brak jeszcze refleksji.",
     "habitHint": "5-minutowy cotygodniowy nawyk, który szybko się sumuje.",
     "toastSavedTitle": "Zapisano refleksję",
-    "toastSavedDescription": "Dobra robota z refleksją nad swoim tygodniem."
+    "toastSavedDescription": "Dobra robota z refleksją nad swoim tygodniem.",
+    "howToSummary": "Krótkie tygodniowe spotkanie ze sobą — co poszło dobrze, co było trudne, i co zrobiłbyś inaczej — buduje samoświadomość z czasem.",
+    "howToSteps": [
+      "Napisz jedną lub dwie rzeczy, które poszły dobrze w tym tygodniu.",
+      "Zanotuj, co było trudne lub wyzwaniem.",
+      "Pomyśl o jednej rzeczy, którą zrobiłbyś inaczej następnym razem.",
+      "Zapisz to i wróć następnym tydzień, by zbudować nawyk."
+    ]
   },
   "socialConfidence": {
     "title": "Śledzenie pewności społecznej",
@@ -998,7 +1026,14 @@
     "emptyState": "Brak jeszcze śledzonych wyzwań",
     "toastAddedTitle": "Wyzwanie dodane",
     "toastAddFailedTitle": "Nie udało się zapisać wyzwania",
-    "toastRemovedTitle": "Wyzwanie usunięte"
+    "toastRemovedTitle": "Wyzwanie usunięte",
+    "howToSummary": "Ustalaj małe społeczne wyzwania, śledź swoje próby i buduj pewność siebie krok po kroku — celem jest praktyka, nie perfekcja.",
+    "howToSteps": [
+      "Dodaj małe społeczne wyzwanie — wybierz przykład lub napisz własne.",
+      "Oceń, jak trudne wydaje się, zanim je podejmiesz.",
+      "Po spróbowaniu zapisz, czy to zrobiłeś, zrobiłeś częściowo, czy tego unikałeś, i czemu.",
+      "Zacznij od łatwiejszych wyzwań i przechodź do trudniejszych, gdy rośnie twoja pewność siebie."
+    ]
   },
   "changeReadiness": {
     "title": "Arkusz gotowości do zmiany",
@@ -1029,7 +1064,14 @@
     "saved": "Arkusz zapisany!",
     "history": "Historia",
     "toastSavedTitle": "Arkusz zapisany",
-    "toastSaveFailedTitle": "Nie udało się zapisać"
+    "toastSaveFailedTitle": "Nie udało się zapisać",
+    "howToSummary": "Oparty na modelu Etapów Zmiany, ten arkusz pomaga dokładnie określić, w którym miejscu jesteś podczas przejścia, dzięki czemu możesz podjąć realistyczny następny krok, a nie pchać się ku takiemu, który jest za daleko.",
+    "howToSteps": [
+      "Opisz konkretną zmianę lub przejście, przez które przechodzisz.",
+      "Wybierz etap, który szczerze odpowiada temu, gdzie jesteś teraz — nie temu, gdzie chciałbyś być.",
+      "Odpowiedz na pytania refleksyjne dla tego etapu.",
+      "Zapisz i wróć później, aby zobaczyć, jak twój etap zmienił się z czasem."
+    ]
   },
   "common": {
     "cancel": "Anuluj",

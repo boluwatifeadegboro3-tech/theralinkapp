@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useTranslation } from 'react-i18next';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface Template {
   id: string;
@@ -273,6 +274,15 @@ export function CommunicationTemplates() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-4"
             >
+              <ToolHowToCard howTo={{
+                summary: t('communicationTemplates.howToSummary', 'Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.'),
+                steps: t('communicationTemplates.howToSteps', { returnObjects: true, defaultValue: [
+                  'Browse by category or look through all templates for the conversation you need.',
+                  'Tap a template to open it and fill in the bracketed parts with your own details.',
+                  'Edit the wording freely until it sounds like something you would actually say.',
+                  'Copy it to use right away, or save it as a favorite for next time.',
+                ] }) as string[],
+              }} />
               {/* Category filters */}
               <div className="flex flex-wrap gap-1.5">
                 <Button
