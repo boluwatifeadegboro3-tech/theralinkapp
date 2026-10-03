@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
+import { RouteTransitionFallback } from "@/components/RouteTransitionFallback";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
@@ -140,19 +141,18 @@ const queryClient = new QueryClient({
 
 // Neutral cream surface for in-app route transitions — prevents the
 // full Theralink splash from flashing on every lazy navigation. The
-// initial-load splash (inline HTML in index.html) is the only branded loader.
+// initial-load splash (inline HTML in index.html, mirrored by SplashScreen
+// below) is the only place the branded wordmark+sweep loader appears.
 // Fades in on a short delay rather than popping in instantly, so a route
 // whose chunk is already warm never shows it at all, and one that genuinely
 // has to wait doesn't look like a broken blank frame appearing out of nowhere.
-// One loading state everywhere: the Theralink wordmark with the line
-// sweeping beneath it. Every Suspense boundary uses it, so loading never
-// changes character between screens.
-const PageLoader = () => <SplashScreen />;
-const InitialLoader = () => <PageLoader />;
+const PageLoader = () => <RouteTransitionFallback />;
+const InitialLoader = () => <SplashScreen />;
 
 // Most route chunks resolve in a few frames. Showing a loader for those reads
 // as a flash, so hold an empty frame briefly and only reveal the loader when
 // the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
+// Matches PageLoader's min-h-[60vh] exactly so revealing it causes no jump.
 const DelayedPageLoader = () => {
   const [show, setShow] = useState(false);
   useEffect(() => {
