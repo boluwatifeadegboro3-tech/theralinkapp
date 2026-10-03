@@ -2296,7 +2296,8 @@
       "savedNoMood": "Guardado, sin ánimo registrado",
       "worthNoticing": "Vale la pena notar",
       "recurring": "Recurrente",
-      "earlyWatching": "Temprano — aún observando"
+      "earlyWatching": "Temprano — aún observando",
+      "goingWellShowingUp": "Sigue apareciendo"
     },
     "lastPeriod": "Últimos {{range}}",
     "savedEntries": "{{count}} entradas guardadas en este período",
@@ -2327,7 +2328,24 @@
       "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
     },
     "doItNow": "Hazlo ahora",
-    "timeRangeAriaLabel": "Intervalo de tiempo"
+    "timeRangeAriaLabel": "Intervalo de tiempo",
+    "rhythmTruncatedNote": "Mostrando los últimos {{shown}} de {{total}} días de este período.",
+    "atAGlance": {
+      "whatsHappening": "Qué está pasando",
+      "whatHelpsYou": "Qué te ayuda",
+      "whatToDoNext": "Qué hacer ahora",
+      "doItAgain": "Hacer \"{{label}}\" de nuevo",
+      "tryItAgain": "Probar \"{{label}}\" de nuevo",
+      "doACheckIn": "Hacer un check-in",
+      "notEnoughYet": "Aún no hay suficiente para saberlo. Califica cómo te sentiste tras un ejercicio y esto se completará.",
+      "nothingStandsOut": "Nada destaca todavía de lo que has calificado."
+    },
+    "scoreCard": {
+      "title": "Puntuación de bienestar",
+      "notEnoughData": "Aún no hay suficientes registros en este período para mostrar una puntuación — se necesitan al menos 3 con una calificación de ánimo, sueño, estrés o energía.",
+      "vsPrevious": "frente a {{range}} anteriores",
+      "description": "Una lectura de 0 a 100 de ánimo, estrés, sueño y energía, promediada en este período."
+    }
   },
   "historyPage": {
     "eyebrow": "Historial",

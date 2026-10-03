@@ -1814,7 +1814,8 @@
       "mixedDay": "मिला-जुला दिन",
       "recurring": "दोहराया जाने वाला",
       "savedNoMood": "सहेजा गया, कोई मूड दर्ज नहीं",
-      "worthNoticing": "ध्यान देने लायक"
+      "worthNoticing": "ध्यान देने लायक",
+      "goingWellShowingUp": "बार-बार सामने आता है"
     },
     "mentionedOn": "इस पर बताया गया",
     "ranges": {
@@ -1847,7 +1848,24 @@
     "seeMorePatterns_one": "{{count}} और चीज़ कम से कम दो बार सामने आई: {{labels}}",
     "seeMorePatterns_other": "{{count}} और चीज़ें कम से कम दो बार सामने आईं: {{labels}}",
     "title": "आप कैसे रहे हैं इसका एक स्पष्ट दृश्य",
-    "timeRangeAriaLabel": "समय सीमा"
+    "timeRangeAriaLabel": "समय सीमा",
+    "rhythmTruncatedNote": "इस अवधि के {{total}} दिनों में से हाल के {{shown}} दिन दिखाए जा रहे हैं।",
+    "atAGlance": {
+      "whatsHappening": "क्या हो रहा है",
+      "whatHelpsYou": "आपकी क्या मदद करता है",
+      "whatToDoNext": "आगे क्या करें",
+      "doItAgain": "\"{{label}}\" फिर से करें",
+      "tryItAgain": "\"{{label}}\" फिर से आज़माएं",
+      "doACheckIn": "चेक-इन करें",
+      "notEnoughYet": "अभी बताने के लिए पर्याप्त नहीं है। किसी अभ्यास के बाद आपको कैसा महसूस हुआ, यह रेट करें और यह यहां दिखने लगेगा।",
+      "nothingStandsOut": "आपकी रेटिंग से अभी तक कुछ खास सामने नहीं आया है।"
+    },
+    "scoreCard": {
+      "title": "वेलबीइंग स्कोर",
+      "notEnoughData": "स्कोर दिखाने के लिए इस अवधि में अभी पर्याप्त चेक-इन नहीं हैं — मूड, नींद, तनाव या ऊर्जा रेटिंग के साथ कम से कम 3 चाहिए।",
+      "vsPrevious": "पिछले {{range}} की तुलना में",
+      "description": "मूड, तनाव, नींद और ऊर्जा का 0–100 का रीडिंग, इस अवधि के औसत पर आधारित।"
+    }
   },
   "heroGreeting": {
     "checkedInPrefix": "आपने चेक-इन किया है",

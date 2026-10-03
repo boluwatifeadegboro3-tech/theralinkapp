@@ -2297,7 +2297,8 @@
       "savedNoMood": "已保存，未记录心情",
       "worthNoticing": "值得留意",
       "recurring": "反复出现",
-      "earlyWatching": "早期阶段——仍在观察中"
+      "earlyWatching": "早期阶段——仍在观察中",
+      "goingWellShowingUp": "反复出现"
     },
     "lastPeriod": "过去{{range}}",
     "savedEntries": "此时段内共保存了 {{count}} 条记录",
@@ -2328,7 +2329,24 @@
       "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。"
     },
     "doItNow": "立即执行",
-    "timeRangeAriaLabel": "时间范围"
+    "timeRangeAriaLabel": "时间范围",
+    "rhythmTruncatedNote": "正在显示此区间 {{total}} 天中最近的 {{shown}} 天。",
+    "atAGlance": {
+      "whatsHappening": "正在发生的事",
+      "whatHelpsYou": "对你有帮助的事",
+      "whatToDoNext": "接下来可以做的事",
+      "doItAgain": "再做一次「{{label}}」",
+      "tryItAgain": "再试一次「{{label}}」",
+      "doACheckIn": "做一次签到",
+      "notEnoughYet": "现在还不足以判断。给一次练习后的感受打分，这里就会显示出来。",
+      "nothingStandsOut": "从你的打分来看，目前还没有特别突出的。"
+    },
+    "scoreCard": {
+      "title": "幸福感评分",
+      "notEnoughData": "此区间内的签到还不够，无法显示评分——至少需要3次包含心情、睡眠、压力或精力评分的签到。",
+      "vsPrevious": "与上一个{{range}}相比",
+      "description": "基于心情、压力、睡眠和精力，在此区间内取平均得出的0–100分数。"
+    }
   },
   "historyPage": {
     "eyebrow": "历史记录",

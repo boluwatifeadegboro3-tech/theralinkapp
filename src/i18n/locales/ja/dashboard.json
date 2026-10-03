@@ -2297,7 +2297,8 @@
       "savedNoMood": "保存済み、気分の記録なし",
       "worthNoticing": "気づいておく価値がある",
       "recurring": "繰り返し",
-      "earlyWatching": "まだ様子見の段階"
+      "earlyWatching": "まだ様子見の段階",
+      "goingWellShowingUp": "繰り返し現れている"
     },
     "lastPeriod": "過去{{range}}",
     "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
@@ -2328,7 +2329,24 @@
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
     },
     "doItNow": "今すぐ行う",
-    "timeRangeAriaLabel": "期間"
+    "timeRangeAriaLabel": "期間",
+    "rhythmTruncatedNote": "この期間の{{total}}日のうち、直近の{{shown}}日を表示しています。",
+    "atAGlance": {
+      "whatsHappening": "今起きていること",
+      "whatHelpsYou": "あなたに役立つこと",
+      "whatToDoNext": "次にすること",
+      "doItAgain": "「{{label}}」をもう一度行う",
+      "tryItAgain": "「{{label}}」をもう一度試す",
+      "doACheckIn": "チェックインする",
+      "notEnoughYet": "まだ判断するには十分ではありません。エクササイズ後の感じ方を評価すると、ここに表示されます。",
+      "nothingStandsOut": "評価からはまだ際立ったものがありません。"
+    },
+    "scoreCard": {
+      "title": "ウェルビーイングスコア",
+      "notEnoughData": "この期間にはスコアを表示するのに十分なチェックインがまだありません — 気分・睡眠・ストレス・エネルギーの評価が少なくとも3件必要です。",
+      "vsPrevious": "前の{{range}}との比較",
+      "description": "気分・ストレス・睡眠・エネルギーをこの期間で平均した0〜100の数値です。"
+    }
   },
   "historyPage": {
     "eyebrow": "履歴",

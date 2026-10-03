@@ -2294,7 +2294,8 @@
       "savedNoMood": "Đã lưu, không ghi tâm trạng",
       "worthNoticing": "Đáng chú ý",
       "recurring": "Lặp lại",
-      "earlyWatching": "Còn sớm — vẫn đang theo dõi"
+      "earlyWatching": "Còn sớm — vẫn đang theo dõi",
+      "goingWellShowingUp": "Liên tục xuất hiện"
     },
     "lastPeriod": "{{range}} qua",
     "savedEntries": "{{count}} bài viết đã lưu trong giai đoạn này",
@@ -2325,7 +2326,24 @@
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
     "doItNow": "Làm ngay",
-    "timeRangeAriaLabel": "Khoảng thời gian"
+    "timeRangeAriaLabel": "Khoảng thời gian",
+    "rhythmTruncatedNote": "Đang hiển thị {{shown}} trong số {{total}} ngày gần nhất của khoảng thời gian này.",
+    "atAGlance": {
+      "whatsHappening": "Điều gì đang xảy ra",
+      "whatHelpsYou": "Điều gì giúp ích cho bạn",
+      "whatToDoNext": "Việc cần làm tiếp theo",
+      "doItAgain": "Làm lại \"{{label}}\"",
+      "tryItAgain": "Thử lại \"{{label}}\"",
+      "doACheckIn": "Thực hiện check-in",
+      "notEnoughYet": "Chưa đủ dữ liệu để kết luận. Hãy đánh giá cảm giác sau một bài tập và mục này sẽ được lấp đầy.",
+      "nothingStandsOut": "Chưa có gì nổi bật từ các đánh giá của bạn."
+    },
+    "scoreCard": {
+      "title": "Điểm sức khỏe tinh thần",
+      "notEnoughData": "Chưa đủ lượt check-in trong khoảng thời gian này để hiển thị điểm số — cần ít nhất 3 lượt có đánh giá tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng.",
+      "vsPrevious": "so với {{range}} trước đó",
+      "description": "Một chỉ số từ 0–100 về tâm trạng, căng thẳng, giấc ngủ và năng lượng, lấy trung bình trong khoảng thời gian này."
+    }
   },
   "historyPage": {
     "eyebrow": "Lịch sử",

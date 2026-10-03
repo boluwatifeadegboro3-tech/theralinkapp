@@ -2296,7 +2296,8 @@
       "worthNoticing": "Fark edilmeye değer",
       "savedNoMood": "Kaydedildi, ruh hali girilmedi",
       "recurring": "Tekrarlayan",
-      "earlyWatching": "Erken — hâlâ izleniyor"
+      "earlyWatching": "Erken — hâlâ izleniyor",
+      "goingWellShowingUp": "Tekrar tekrar ortaya çıkıyor"
     },
     "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
     "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
@@ -2327,7 +2328,24 @@
     "timesCount": "{{count}} kez",
     "seeMorePatterns_one": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
     "seeMorePatterns_other": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
-    "timeRangeAriaLabel": "Zaman aralığı"
+    "timeRangeAriaLabel": "Zaman aralığı",
+    "rhythmTruncatedNote": "Bu aralıktaki {{total}} günün en son {{shown}} günü gösteriliyor.",
+    "atAGlance": {
+      "whatsHappening": "Neler oluyor",
+      "whatHelpsYou": "Sana ne yardımcı oluyor",
+      "whatToDoNext": "Sırada ne var",
+      "doItAgain": "\"{{label}}\" tekrar yap",
+      "tryItAgain": "\"{{label}}\" tekrar dene",
+      "doACheckIn": "Check-in yap",
+      "notEnoughYet": "Henüz söylemek için yeterli değil. Bir egzersizden sonra nasıl hissettiğini değerlendir, burası dolacak.",
+      "nothingStandsOut": "Değerlendirmelerinden henüz öne çıkan bir şey yok."
+    },
+    "scoreCard": {
+      "title": "İyi oluş puanı",
+      "notEnoughData": "Bu aralıkta puan göstermek için henüz yeterli check-in yok — ruh hali, uyku, stres ya da enerji değerlendirmesi olan en az 3 check-in gerekiyor.",
+      "vsPrevious": "önceki {{range}} ile karşılaştırıldığında",
+      "description": "Bu aralıkta ortalaması alınan ruh hali, stres, uyku ve enerjinin 0–100 arası bir ölçümü."
+    }
   },
   "historyPage": {
     "eyebrow": "Geçmiş",

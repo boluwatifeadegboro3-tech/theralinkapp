@@ -2296,7 +2296,8 @@
       "savedNoMood": "محفوظ، بلا مزاج مسجَّل",
       "worthNoticing": "يستحق الملاحظة",
       "recurring": "متكرر",
-      "earlyWatching": "مبكر — لا نزال نراقب"
+      "earlyWatching": "مبكر — لا نزال نراقب",
+      "goingWellShowingUp": "يستمر بالظهور"
     },
     "lastPeriod": "آخر {{range}}",
     "savedEntries": "{{count}} مدخلات محفوظة في هذه الفترة",
@@ -2327,7 +2328,24 @@
       "helps": "أكمل إجراءً وأخبرنا كيف شعرت به. سيصف ثيرالينك شيئاً بأنه مفيد فقط عندما تدعمه ملاحظاتك."
     },
     "doItNow": "افعلها الآن",
-    "timeRangeAriaLabel": "النطاق الزمني"
+    "timeRangeAriaLabel": "النطاق الزمني",
+    "rhythmTruncatedNote": "عرض آخر {{shown}} يومًا من أصل {{total}} يومًا في هذه الفترة.",
+    "atAGlance": {
+      "whatsHappening": "ما يحدث",
+      "whatHelpsYou": "ما الذي يساعدك",
+      "whatToDoNext": "ما التالي",
+      "doItAgain": "جرّب \"{{label}}\" مرة أخرى",
+      "tryItAgain": "جرّب \"{{label}}\" مرة أخرى",
+      "doACheckIn": "قم بتسجيل حالتك",
+      "notEnoughYet": "لا يوجد ما يكفي بعد لمعرفة ذلك. قيّم شعورك بعد تمرين وسيظهر هنا.",
+      "nothingStandsOut": "لا شيء بارز بعد مما قيّمته."
+    },
+    "scoreCard": {
+      "title": "درجة الرفاهية",
+      "notEnoughData": "لا توجد تسجيلات كافية في هذه الفترة لعرض درجة — يلزم 3 على الأقل مع تقييم للمزاج أو النوم أو التوتر أو الطاقة.",
+      "vsPrevious": "مقارنة بـ {{range}} السابقة",
+      "description": "قراءة من 0 إلى 100 للمزاج والتوتر والنوم والطاقة، بمعدل هذه الفترة."
+    }
   },
   "historyPage": {
     "eyebrow": "السجل",

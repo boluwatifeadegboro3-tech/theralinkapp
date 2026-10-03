@@ -2306,7 +2306,8 @@
       "savedNoMood": "Zapisano, bez nastroju",
       "worthNoticing": "Warto zauważyć",
       "recurring": "Powtarzające się",
-      "earlyWatching": "Wcześnie — wciąż obserwujemy"
+      "earlyWatching": "Wcześnie — wciąż obserwujemy",
+      "goingWellShowingUp": "Wciąż się pojawia"
     },
     "lastPeriod": "Ostatnie {{range}}",
     "savedEntries": "{{count}} zapisanych wpisów w tym okresie",
@@ -2337,7 +2338,24 @@
       "helps": "Ukończ działanie i powiedz, jak się z nim czułeś/aś. Theralink nazwie coś pomocnym tylko wtedy, gdy potwierdzi to Twoja opinia."
     },
     "doItNow": "Zrób to teraz",
-    "timeRangeAriaLabel": "Zakres czasu"
+    "timeRangeAriaLabel": "Zakres czasu",
+    "rhythmTruncatedNote": "Pokazuje ostatnie {{shown}} z {{total}} dni w tym okresie.",
+    "atAGlance": {
+      "whatsHappening": "Co się dzieje",
+      "whatHelpsYou": "Co ci pomaga",
+      "whatToDoNext": "Co dalej",
+      "doItAgain": "Zrób \"{{label}}\" ponownie",
+      "tryItAgain": "Spróbuj \"{{label}}\" ponownie",
+      "doACheckIn": "Zrób check-in",
+      "notEnoughYet": "Jeszcze za mało, by to stwierdzić. Oceń, jak się czułeś/czułaś po ćwiczeniu, a to się uzupełni.",
+      "nothingStandsOut": "Nic jeszcze nie wyróżnia się z twoich ocen."
+    },
+    "scoreCard": {
+      "title": "Wskaźnik dobrostanu",
+      "notEnoughData": "Za mało check-inów w tym okresie, by pokazać wynik — potrzeba co najmniej 3 z oceną nastroju, snu, stresu lub energii.",
+      "vsPrevious": "względem poprzednich {{range}}",
+      "description": "Wynik 0–100 na podstawie nastroju, stresu, snu i energii, uśredniony w tym okresie."
+    }
   },
   "historyPage": {
     "eyebrow": "Historia",

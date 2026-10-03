@@ -191,6 +191,15 @@ export function useProgressStory(range: StoryRange) {
       // the raw tag slug (locale-independent) before it's translated into
       // a label.
       const POSITIVE_TAGS = new Set(['calm', 'calm_my_body', 'calm_body', 'steady', 'neutral', 'grateful', 'hopeful', 'lighter', 'proud', 'relieved']);
+      // Exact-slug matching only catches feeling_tags (a controlled
+      // vocabulary). Themes/concerns/tool fields are free text or a
+      // different vocabulary entirely, so they can never match a raw slug —
+      // this word-level check is a second pass against the already-
+      // translated label so an obviously positive theme from one of those
+      // sources isn't automatically dumped into "Patterns".
+      const POSITIVE_WORDS = ['calm', 'grateful', 'hopeful', 'proud', 'relieved', 'lighter', 'steadier', 'rested', 'energized', 'confident', 'accomplished', 'connected', 'better', 'improving', 'improved', 'motivated', 'encouraged', 'safe', 'supported'];
+      const POSITIVE_WORD_PATTERN = new RegExp(`\\b(${POSITIVE_WORDS.join('|')})\\b`, 'i');
+      const looksPositive = (value: string) => POSITIVE_WORD_PATTERN.test(value);
       const valence = new Map<string, boolean>();
       // When each theme tends to show up, taken from the hour it was saved.
       const bands = new Map<string, Map<string, number>>();
@@ -221,7 +230,8 @@ export function useProgressStory(range: StoryRange) {
         if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') return;
         counts.set(value, (counts.get(value) ?? 0) + 1);
         if (!valence.has(value)) {
-          valence.set(value, typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase()));
+          const positiveBySlug = typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase());
+          valence.set(value, positiveBySlug || looksPositive(value));
         }
         const band = bandOf(at);
         if (band) {

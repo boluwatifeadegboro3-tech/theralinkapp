@@ -2350,7 +2350,8 @@
       "savedNoMood": "Saved, no mood logged",
       "worthNoticing": "Worth noticing",
       "recurring": "Recurring",
-      "earlyWatching": "Early — still watching"
+      "earlyWatching": "Early — still watching",
+      "goingWellShowingUp": "Keeps showing up"
     },
     "lastPeriod": "Last {{range}}",
     "savedEntries": "{{count}} saved entries in this period",
@@ -2384,7 +2385,24 @@
     "carrying": {
       "title": "What's changed for what you're carrying"
     },
-    "doItNow": "Do it now"
+    "doItNow": "Do it now",
+    "rhythmTruncatedNote": "Showing the most recent {{shown}} of {{total}} days in this range.",
+    "atAGlance": {
+      "whatsHappening": "What's happening",
+      "whatHelpsYou": "What helps you",
+      "whatToDoNext": "What to do next",
+      "doItAgain": "Do \"{{label}}\" again",
+      "tryItAgain": "Try \"{{label}}\" again",
+      "doACheckIn": "Do a check-in",
+      "notEnoughYet": "Not enough yet to say. Rate how things felt after an exercise and this will fill in.",
+      "nothingStandsOut": "Nothing stands out yet from what you've rated."
+    },
+    "scoreCard": {
+      "title": "Wellbeing score",
+      "notEnoughData": "Not enough check-ins in this range yet to show a score — it needs at least 3 with a mood, sleep, stress or energy rating.",
+      "vsPrevious": "vs. the previous {{range}}",
+      "description": "A 0–100 read of mood, stress, sleep and energy, averaged over this range."
+    }
   },
   "historyPage": {
     "eyebrow": "History",

@@ -2296,7 +2296,8 @@
       "savedNoMood": "Enregistré, sans humeur notée",
       "worthNoticing": "À remarquer",
       "recurring": "Récurrent",
-      "earlyWatching": "Débuts — encore en observation"
+      "earlyWatching": "Débuts — encore en observation",
+      "goingWellShowingUp": "Revient souvent"
     },
     "lastPeriod": "{{range}} précédent(e)s",
     "savedEntries": "{{count}} entrées enregistrées sur cette période",
@@ -2327,7 +2328,24 @@
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
     "doItNow": "Le faire maintenant",
-    "timeRangeAriaLabel": "Période"
+    "timeRangeAriaLabel": "Période",
+    "rhythmTruncatedNote": "Affiche les {{shown}} derniers jours sur {{total}} pour cette période.",
+    "atAGlance": {
+      "whatsHappening": "Ce qui se passe",
+      "whatHelpsYou": "Ce qui vous aide",
+      "whatToDoNext": "Quoi faire ensuite",
+      "doItAgain": "Refaire « {{label}} »",
+      "tryItAgain": "Réessayer « {{label}} »",
+      "doACheckIn": "Faire un check-in",
+      "notEnoughYet": "Pas encore assez d'éléments pour le dire. Évaluez comment vous vous êtes senti·e après un exercice et cela se remplira.",
+      "nothingStandsOut": "Rien ne ressort encore de vos évaluations."
+    },
+    "scoreCard": {
+      "title": "Score de bien-être",
+      "notEnoughData": "Pas encore assez de check-ins sur cette période pour afficher un score — il en faut au moins 3 avec une évaluation d'humeur, de sommeil, de stress ou d'énergie.",
+      "vsPrevious": "vs les {{range}} précédents",
+      "description": "Une mesure de 0 à 100 de l'humeur, du stress, du sommeil et de l'énergie, moyennée sur cette période."
+    }
   },
   "historyPage": {
     "eyebrow": "Historique",

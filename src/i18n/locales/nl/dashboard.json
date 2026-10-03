@@ -2296,7 +2296,8 @@
       "savedNoMood": "Opgeslagen, geen stemming vastgelegd",
       "worthNoticing": "De moeite waard om op te merken",
       "recurring": "Terugkerend",
-      "earlyWatching": "Vroeg — nog aan het observeren"
+      "earlyWatching": "Vroeg — nog aan het observeren",
+      "goingWellShowingUp": "Komt steeds terug"
     },
     "lastPeriod": "Afgelopen {{range}}",
     "savedEntries": "{{count}} opgeslagen items in deze periode",
@@ -2327,7 +2328,24 @@
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
     },
     "doItNow": "Doe het nu",
-    "timeRangeAriaLabel": "Periode"
+    "timeRangeAriaLabel": "Periode",
+    "rhythmTruncatedNote": "Toont de meest recente {{shown}} van {{total}} dagen in deze periode.",
+    "atAGlance": {
+      "whatsHappening": "Wat er speelt",
+      "whatHelpsYou": "Wat jou helpt",
+      "whatToDoNext": "Wat nu te doen",
+      "doItAgain": "\"{{label}}\" nog eens doen",
+      "tryItAgain": "\"{{label}}\" nog eens proberen",
+      "doACheckIn": "Doe een check-in",
+      "notEnoughYet": "Nog niet genoeg om te zeggen. Beoordeel hoe een oefening voelde en dit vult zich aan.",
+      "nothingStandsOut": "Nog niets dat opvalt uit je beoordelingen."
+    },
+    "scoreCard": {
+      "title": "Welzijnsscore",
+      "notEnoughData": "Nog niet genoeg check-ins in deze periode voor een score — minstens 3 met een stemming-, slaap-, stress- of energiebeoordeling zijn nodig.",
+      "vsPrevious": "t.o.v. de vorige {{range}}",
+      "description": "Een score van 0–100 voor stemming, stress, slaap en energie, gemiddeld over deze periode."
+    }
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",
