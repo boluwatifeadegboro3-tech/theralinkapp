@@ -449,6 +449,7 @@
       "defaultTitle": "Vandaag terug bij jezelf komen",
       "safetyMessage": "Bedankt dat je iets zo zwaars hebt gedeeld. Vandaag draait alles om veiligheid en steun, niets anders.",
       "carryingLabel": "Je draagt mee",
+      "manyFocusAreasNote": "Stappen worden getoond voor {{count}} dingen tegelijk. Kies je {{count}} belangrijkste in Alles bekijken.",
       "progressLabel": "Voortgang",
       "actionsLabel": "acties",
       "completedCopy": "Je hebt het plan van vandaag afgerond. Tot morgen.",

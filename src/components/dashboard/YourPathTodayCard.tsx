@@ -51,6 +51,10 @@ const CHIPS: Chip[] = [
 ];
 
 const SAGE = 'hsl(var(--sage))';
+// Mirrors generate-focus-plan's MAX_CONCERNS — a technical ceiling, not a
+// product-facing limit, so the warning only ever appears in the rare case
+// someone selects an extreme number of focus areas.
+const MAX_FOCUS_AREAS = 25;
 
 export function YourPathTodayCard() {
   const { t } = useTranslation('dashboard');
@@ -422,10 +426,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     }
     return out;
   }, [allActions]);
-  // Long plans (several focus areas) stay readable: first four, then the rest
-  // behind a "Show more" — nothing is dropped.
+  // Long plans (several focus areas) stay readable: first three, then the
+  // rest behind "View more steps" (which opens /focus/steps) — nothing is
+  // dropped, every concern's steps are still there, just one tap away.
   const [showAllActions, setShowAllActions] = useState(false);
-  const actions = showAllActions ? allActions : previewActions.slice(0, 4);
+  const actions = showAllActions ? allActions : previewActions.slice(0, 3);
   const hiddenActionCount = allActions.length - actions.length;
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
@@ -536,9 +541,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       )}
 
-      {carryingLabels.length > 10 && (
+      {carryingLabels.length > MAX_FOCUS_AREAS && (
         <p className="mb-3 text-[12px] leading-5 text-muted-foreground">
-          Steps are shown for 10 things at a time. Pick your 10 most pressing in View all.
+          {t('todaysFocus.path.manyFocusAreasNote', { count: MAX_FOCUS_AREAS })}
         </p>
       )}
 
@@ -723,7 +728,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
         {recsLoading && actions.length === 0 && (
           <>
-            {[0, 1, 2, 3].map((i) => (
+            {[0, 1, 2].map((i) => (
               <li
                 key={`sk-${i}`}
                 className="rounded-xl px-3 py-3.5 flex items-center gap-3 animate-pulse"

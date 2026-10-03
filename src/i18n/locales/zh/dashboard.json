@@ -450,6 +450,7 @@
       "defaultTitle": "今天重新找回自己",
       "safetyMessage": "谢谢你分享了这么沉重的事情。今天只关乎安全和支持，别无其他。",
       "carryingLabel": "正在承受",
+      "manyFocusAreasNote": "一次最多显示 {{count}} 件事的步骤。请在\"查看全部\"中选择最紧迫的 {{count}} 件事。",
       "progressLabel": "进度",
       "actionsLabel": "项行动",
       "completedCopy": "你已完成今天的计划，明天见。",

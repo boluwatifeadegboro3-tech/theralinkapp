@@ -697,6 +697,7 @@
       "defaultTitle": "Kembali pada dirimu sendiri hari ini",
       "safetyMessage": "Terima kasih sudah berbagi sesuatu yang berat. Hari ini hanya tentang keamanan dan dukungan, tidak ada yang lain.",
       "carryingLabel": "Sedang dipikirkan",
+      "manyFocusAreasNote": "Langkah ditampilkan untuk {{count}} hal sekaligus. Pilih {{count}} hal paling mendesak di Lihat semua.",
       "progressLabel": "Kemajuan",
       "actionsLabel": "tindakan",
       "completedCopy": "Kamu telah menyelesaikan rencana hari ini. Sampai jumpa besok.",

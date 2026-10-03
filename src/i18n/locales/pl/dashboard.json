@@ -449,6 +449,7 @@
       "defaultTitle": "Powrót do siebie dzisiaj",
       "safetyMessage": "Dziękujemy, że podzieliłeś/aś się czymś tak ciężkim. Dzisiaj chodzi o bezpieczeństwo i wsparcie, nic więcej.",
       "carryingLabel": "Niesiesz",
+      "manyFocusAreasNote": "Kroki są wyświetlane dla {{count}} rzeczy naraz. Wybierz swoje {{count}} najpilniejszych w Zobacz wszystko.",
       "progressLabel": "Postęp",
       "actionsLabel": "działania",
       "completedCopy": "Wykonałeś/aś dzisiejszy plan. Do zobaczenia jutro.",

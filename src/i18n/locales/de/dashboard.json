@@ -450,6 +450,7 @@
       "defaultTitle": "Heute zu sich selbst zurückfinden",
       "safetyMessage": "Danke, dass Sie etwas so Schweres geteilt haben. Heute geht es nur um Sicherheit und Unterstützung, um nichts anderes.",
       "carryingLabel": "Beschäftigt Sie",
+      "manyFocusAreasNote": "Schritte werden für {{count}} Dinge gleichzeitig angezeigt. Wähle deine {{count}} dringendsten unter „Alle anzeigen\" aus.",
       "progressLabel": "Fortschritt",
       "actionsLabel": "Aktionen",
       "completedCopy": "Sie haben den heutigen Plan geschafft. Bis morgen.",

@@ -450,6 +450,7 @@
       "defaultTitle": "Voltando a si mesmo hoje",
       "safetyMessage": "Obrigado por compartilhar algo tão pesado. Hoje é sobre segurança e apoio, nada mais.",
       "carryingLabel": "Carregando",
+      "manyFocusAreasNote": "As etapas são exibidas para {{count}} itens de cada vez. Escolha seus {{count}} mais urgentes em Ver tudo.",
       "progressLabel": "Progresso",
       "actionsLabel": "ações",
       "completedCopy": "Você concluiu o plano de hoje. Até amanhã.",
