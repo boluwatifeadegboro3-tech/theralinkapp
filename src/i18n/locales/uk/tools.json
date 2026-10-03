@@ -282,7 +282,8 @@
     "emptyState": "Додай свою першу звичку вище, щоб почати відстеження",
     "habitColumn": "Звичка",
     "habitAdded": "Звичку додано",
-    "habitRemoved": "Звичку видалено"
+    "habitRemoved": "Звичку видалено",
+    "toastSaveFailedTitle": "Не вдалося зберегти цю зміну"
   },
   "microTaskGoals": {
     "title": "Цілі з мікрозавдань",
@@ -363,7 +364,8 @@
     "saved": "Аудит енергії збережено!",
     "savedDesc": "Перевіряй свої патерни з часом.",
     "cognitiveLoad": "Когнітивне навантаження",
-    "decisions": "Прийнято рішень"
+    "decisions": "Прийнято рішень",
+    "toastSaveFailedTitle": "Не вдалося зберегти ваш аудит"
   },
   "behavioralActivation": {
     "title": "Журнал поведінкової активації",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Оціни: {{activity}}",
     "howDidItGo": "Як усе пройшло?",
     "pleasureHint": "Наскільки це було приємно?",
-    "masteryHint": "Наскільки успішним(-ою) ти себе почуваєш?"
+    "masteryHint": "Наскільки успішним(-ою) ти себе почуваєш?",
+    "toastSaveFailedTitle": "Не вдалося зберегти це"
   },
   "focusBlock": {
     "title": "Планувальник блоків фокусу",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Поки що нічого не збережено.",
     "fillInPrompt": "Запиши те, що в тебе на думці, перед наступною сесією.",
     "toastSavedTitle": "Підготовку до сесії збережено",
-    "toastSavedDescription": "Твої нотатки готові до наступної сесії."
+    "toastSavedDescription": "Твої нотатки готові до наступної сесії.",
+    "toastSaveFailedTitle": "Не вдалося зберегти ваші нотатки"
   },
   "triggerTracker": {
     "title": "Трекер тригерів",

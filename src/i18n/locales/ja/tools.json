@@ -282,7 +282,8 @@
     "emptyState": "上のボックスに最初の習慣を追加して、記録を始めましょう",
     "habitColumn": "Habit",
     "habitAdded": "習慣を追加しました",
-    "habitRemoved": "習慣を削除しました"
+    "habitRemoved": "習慣を削除しました",
+    "toastSaveFailedTitle": "その変更を保存できませんでした"
   },
   "microTaskGoals": {
     "title": "マイクロタスク目標",
@@ -363,7 +364,8 @@
     "saved": "エネルギー監査を保存しました！",
     "savedDesc": "自分のパターンを時間をかけて確認してみましょう。",
     "cognitiveLoad": "認知的負荷",
-    "decisions": "決断した回数"
+    "decisions": "決断した回数",
+    "toastSaveFailedTitle": "振り返りを保存できませんでした"
   },
   "behavioralActivation": {
     "title": "行動活性化ログ",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "評価する：{{activity}}",
     "howDidItGo": "どうでしたか？",
     "pleasureHint": "どのくらい楽しめましたか？",
-    "masteryHint": "どのくらい達成感を感じましたか？"
+    "masteryHint": "どのくらい達成感を感じましたか？",
+    "toastSaveFailedTitle": "保存できませんでした"
   },
   "focusBlock": {
     "title": "フォーカスブロック・スケジューラー",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "まだ何も保存されていません。",
     "fillInPrompt": "次のセッションの前に、気になっていることを書いてください。",
     "toastSavedTitle": "セッション準備を保存しました",
-    "toastSavedDescription": "次のセッションに向けてメモの準備ができました。"
+    "toastSavedDescription": "次のセッションに向けてメモの準備ができました。",
+    "toastSaveFailedTitle": "メモを保存できませんでした"
   },
   "triggerTracker": {
     "title": "トリガートラッカー",

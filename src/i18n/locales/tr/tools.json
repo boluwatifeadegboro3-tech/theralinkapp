@@ -282,7 +282,8 @@
     "emptyState": "Takibe başlamak için yukarıya ilk alışkanlığınızı ekleyin",
     "habitColumn": "Habit",
     "habitAdded": "Alışkanlık eklendi",
-    "habitRemoved": "Alışkanlık kaldırıldı"
+    "habitRemoved": "Alışkanlık kaldırıldı",
+    "toastSaveFailedTitle": "Bu değişiklik kaydedilemedi"
   },
   "microTaskGoals": {
     "title": "Mikro Görev Hedefleri",
@@ -363,7 +364,8 @@
     "saved": "Enerji denetimi kaydedildi!",
     "savedDesc": "Örüntülerinizi zaman içinde kontrol edin.",
     "cognitiveLoad": "Bilişsel Yük",
-    "decisions": "Alınan Kararlar"
+    "decisions": "Alınan Kararlar",
+    "toastSaveFailedTitle": "Denetiminiz kaydedilemedi"
   },
   "behavioralActivation": {
     "title": "Davranışsal Aktivasyon Günlüğü",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Değerlendir: {{activity}}",
     "howDidItGo": "Nasıl geçti?",
     "pleasureHint": "Ne kadar keyif aldın?",
-    "masteryHint": "Kendini ne kadar başarılı hissediyorsun?"
+    "masteryHint": "Kendini ne kadar başarılı hissediyorsun?",
+    "toastSaveFailedTitle": "Bu kaydedilemedi"
   },
   "focusBlock": {
     "title": "Odak Bloğu Planlayıcısı",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Henüz bir şey kaydedilmedi.",
     "fillInPrompt": "Bir sonraki seansından önce aklındakileri yaz.",
     "toastSavedTitle": "Seans hazırlığı kaydedildi",
-    "toastSavedDescription": "Notların bir sonraki seansın için hazır."
+    "toastSavedDescription": "Notların bir sonraki seansın için hazır.",
+    "toastSaveFailedTitle": "Notlarınız kaydedilemedi"
   },
   "triggerTracker": {
     "title": "Tetikleyici Takipçisi",

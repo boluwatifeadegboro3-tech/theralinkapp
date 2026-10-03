@@ -282,7 +282,8 @@
     "emptyState": "Aggiungi la tua prima abitudine qui sopra per iniziare a monitorarla",
     "habitColumn": "Abitudine",
     "habitAdded": "Abitudine aggiunta",
-    "habitRemoved": "Abitudine rimossa"
+    "habitRemoved": "Abitudine rimossa",
+    "toastSaveFailedTitle": "Impossibile salvare quella modifica"
   },
   "microTaskGoals": {
     "title": "Obiettivi a micro-passi",
@@ -363,7 +364,8 @@
     "saved": "Bilancio energetico salvato!",
     "savedDesc": "Controlla i tuoi schemi nel tempo.",
     "cognitiveLoad": "Carico cognitivo",
-    "decisions": "Decisioni prese"
+    "decisions": "Decisioni prese",
+    "toastSaveFailedTitle": "Impossibile salvare il tuo bilancio"
   },
   "behavioralActivation": {
     "title": "Diario di attivazione comportamentale",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Valuta: {{activity}}",
     "howDidItGo": "Com'è andata?",
     "pleasureHint": "Quanto è stato piacevole?",
-    "masteryHint": "Quanto ti senti realizzato/a?"
+    "masteryHint": "Quanto ti senti realizzato/a?",
+    "toastSaveFailedTitle": "Impossibile salvare questo"
   },
   "focusBlock": {
     "title": "Pianificatore di blocchi di concentrazione",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Ancora nulla salvato.",
     "fillInPrompt": "Scrivi cosa hai in mente prima della tua prossima sessione.",
     "toastSavedTitle": "Preparazione sessione salvata",
-    "toastSavedDescription": "Le tue note sono pronte per la tua prossima sessione."
+    "toastSavedDescription": "Le tue note sono pronte per la tua prossima sessione.",
+    "toastSaveFailedTitle": "Impossibile salvare le tue note"
   },
   "triggerTracker": {
     "title": "Tracciamento dei trigger",

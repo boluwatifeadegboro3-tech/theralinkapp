@@ -282,7 +282,8 @@
     "emptyState": "Voeg hierboven je eerste gewoonte toe om te beginnen met bijhouden",
     "habitColumn": "Habit",
     "habitAdded": "Gewoonte toegevoegd",
-    "habitRemoved": "Gewoonte verwijderd"
+    "habitRemoved": "Gewoonte verwijderd",
+    "toastSaveFailedTitle": "Die wijziging kon niet worden opgeslagen"
   },
   "microTaskGoals": {
     "title": "Micro-taakdoelen",
@@ -363,7 +364,8 @@
     "saved": "Energie-audit opgeslagen!",
     "savedDesc": "Bekijk je patronen na verloop van tijd.",
     "cognitiveLoad": "Cognitieve Belasting",
-    "decisions": "Genomen Beslissingen"
+    "decisions": "Genomen Beslissingen",
+    "toastSaveFailedTitle": "Je overzicht kon niet worden opgeslagen"
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Beoordeel: {{activity}}",
     "howDidItGo": "Hoe ging het?",
     "pleasureHint": "Hoe leuk was het?",
-    "masteryHint": "Hoeveel voldoening voel je?"
+    "masteryHint": "Hoeveel voldoening voel je?",
+    "toastSaveFailedTitle": "Dat kon niet worden opgeslagen"
   },
   "focusBlock": {
     "title": "Focusblokplanner",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Nog niets opgeslagen.",
     "fillInPrompt": "Schrijf op wat je bezighoudt vóór je volgende sessie.",
     "toastSavedTitle": "Sessievoorbereiding opgeslagen",
-    "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie."
+    "toastSavedDescription": "Je notities zijn klaar voor je volgende sessie.",
+    "toastSaveFailedTitle": "Je notities konden niet worden opgeslagen"
   },
   "triggerTracker": {
     "title": "Triggertracker",

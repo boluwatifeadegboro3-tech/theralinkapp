@@ -282,7 +282,8 @@
     "emptyState": "Add your first habit above to start tracking",
     "habitColumn": "Habit",
     "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "habitRemoved": "Habit removed",
+    "toastSaveFailedTitle": "Could not save that change"
   },
   "microTaskGoals": {
     "title": "Micro-Task Goals",
@@ -363,7 +364,8 @@
     "saved": "Energy audit saved!",
     "savedDesc": "Check your patterns over time.",
     "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "decisions": "Decisions Made",
+    "toastSaveFailedTitle": "Could not save your audit"
   },
   "behavioralActivation": {
     "title": "Behavioral Activation Log",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Rate: {{activity}}",
     "howDidItGo": "How did it go?",
     "pleasureHint": "How enjoyable was it?",
-    "masteryHint": "How accomplished do you feel?"
+    "masteryHint": "How accomplished do you feel?",
+    "toastSaveFailedTitle": "Could not save that"
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Nothing saved yet.",
     "fillInPrompt": "Fill in what's on your mind before your next session.",
     "toastSavedTitle": "Session prep saved",
-    "toastSavedDescription": "Your notes are ready for your next session."
+    "toastSavedDescription": "Your notes are ready for your next session.",
+    "toastSaveFailedTitle": "Could not save your notes"
   },
   "triggerTracker": {
     "title": "Trigger Tracker",

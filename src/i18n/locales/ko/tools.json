@@ -282,7 +282,8 @@
     "emptyState": "추적을 시작하려면 위에 첫 번째 습관을 추가하세요",
     "habitColumn": "Habit",
     "habitAdded": "습관이 추가되었어요",
-    "habitRemoved": "습관이 삭제되었어요"
+    "habitRemoved": "습관이 삭제되었어요",
+    "toastSaveFailedTitle": "변경 내용을 저장할 수 없습니다"
   },
   "microTaskGoals": {
     "title": "마이크로 태스크 목표",
@@ -363,7 +364,8 @@
     "saved": "에너지 점검이 저장되었어요!",
     "savedDesc": "시간이 지나면서 패턴을 확인해보세요.",
     "cognitiveLoad": "인지 부하",
-    "decisions": "내린 결정"
+    "decisions": "내린 결정",
+    "toastSaveFailedTitle": "오디트를 저장할 수 없습니다"
   },
   "behavioralActivation": {
     "title": "행동 활성화 기록",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "평가하기: {{activity}}",
     "howDidItGo": "어땠나요?",
     "pleasureHint": "얼마나 즐거웠나요?",
-    "masteryHint": "얼마나 성취감을 느꼈나요?"
+    "masteryHint": "얼마나 성취감을 느꼈나요?",
+    "toastSaveFailedTitle": "저장할 수 없습니다"
   },
   "focusBlock": {
     "title": "집중 블록 스케줄러",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "아직 저장된 것이 없습니다.",
     "fillInPrompt": "다음 세션 전에 마음에 있는 것을 적어보세요.",
     "toastSavedTitle": "세션 준비가 저장되었습니다",
-    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다."
+    "toastSavedDescription": "다음 세션을 위한 메모가 준비되었습니다.",
+    "toastSaveFailedTitle": "메모를 저장할 수 없습니다"
   },
   "triggerTracker": {
     "title": "트리거 트래커",

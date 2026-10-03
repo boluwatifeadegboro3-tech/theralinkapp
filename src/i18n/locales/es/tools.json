@@ -282,7 +282,8 @@
     "emptyState": "Agrega tu primer hábito arriba para empezar a registrar",
     "habitColumn": "Habit",
     "habitAdded": "Hábito agregado",
-    "habitRemoved": "Hábito eliminado"
+    "habitRemoved": "Hábito eliminado",
+    "toastSaveFailedTitle": "No se pudo guardar ese cambio"
   },
   "microTaskGoals": {
     "title": "Metas de Microtareas",
@@ -363,7 +364,8 @@
     "saved": "¡Auditoría de energía guardada!",
     "savedDesc": "Revisa tus patrones con el tiempo.",
     "cognitiveLoad": "Carga Cognitiva",
-    "decisions": "Decisiones Tomadas"
+    "decisions": "Decisiones Tomadas",
+    "toastSaveFailedTitle": "No se pudo guardar tu registro"
   },
   "behavioralActivation": {
     "title": "Registro de Activación Conductual",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "Valora: {{activity}}",
     "howDidItGo": "¿Cómo te fue?",
     "pleasureHint": "¿Qué tan agradable fue?",
-    "masteryHint": "¿Qué tan logrado te sientes?"
+    "masteryHint": "¿Qué tan logrado te sientes?",
+    "toastSaveFailedTitle": "No se pudo guardar eso"
   },
   "focusBlock": {
     "title": "Planificador de Bloques de Enfoque",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "Nada guardado aún.",
     "fillInPrompt": "Completa lo que tienes en mente antes de tu próxima sesión.",
     "toastSavedTitle": "Preparación de sesión guardada",
-    "toastSavedDescription": "Tus notas están listas para tu próxima sesión."
+    "toastSavedDescription": "Tus notas están listas para tu próxima sesión.",
+    "toastSaveFailedTitle": "No se pudieron guardar tus notas"
   },
   "triggerTracker": {
     "title": "Rastreador de Desencadenantes",

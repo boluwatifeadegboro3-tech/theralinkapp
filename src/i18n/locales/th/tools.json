@@ -282,7 +282,8 @@
     "emptyState": "เพิ่มนิสัยแรกของคุณด้านบนเพื่อเริ่มติดตาม",
     "habitColumn": "นิสัย",
     "habitAdded": "เพิ่มนิสัยแล้ว",
-    "habitRemoved": "ลบนิสัยแล้ว"
+    "habitRemoved": "ลบนิสัยแล้ว",
+    "toastSaveFailedTitle": "บันทึกการเปลี่ยนแปลงนั้นไม่ได้"
   },
   "microTaskGoals": {
     "title": "เป้าหมายแบบก้าวเล็กๆ",
@@ -363,7 +364,8 @@
     "saved": "บันทึกการตรวจสอบพลังงานแล้ว!",
     "savedDesc": "ตรวจดูรูปแบบของคุณไปตามเวลา",
     "cognitiveLoad": "ภาระทางความคิด",
-    "decisions": "การตัดสินใจที่เกิดขึ้น"
+    "decisions": "การตัดสินใจที่เกิดขึ้น",
+    "toastSaveFailedTitle": "บันทึกการตรวจสอบของคุณไม่ได้"
   },
   "behavioralActivation": {
     "title": "บันทึกการกระตุ้นพฤติกรรม",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "ให้คะแนน: {{activity}}",
     "howDidItGo": "เป็นอย่างไรบ้าง?",
     "pleasureHint": "มันสนุกแค่ไหน?",
-    "masteryHint": "คุณรู้สึกว่าทำสำเร็จมากแค่ไหน?"
+    "masteryHint": "คุณรู้สึกว่าทำสำเร็จมากแค่ไหน?",
+    "toastSaveFailedTitle": "บันทึกสิ่งนั้นไม่ได้"
   },
   "focusBlock": {
     "title": "ตัวจัดตารางช่วงเวลาโฟกัส",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "ยังไม่มีการบันทึก",
     "fillInPrompt": "กรอกสิ่งที่อยู่ในใจคุณก่อนเซสชันถัดไป",
     "toastSavedTitle": "บันทึกการเตรียมเซสชันแล้ว",
-    "toastSavedDescription": "โน้ตของคุณพร้อมสำหรับเซสชันถัดไปแล้ว"
+    "toastSavedDescription": "โน้ตของคุณพร้อมสำหรับเซสชันถัดไปแล้ว",
+    "toastSaveFailedTitle": "บันทึกบันทึกย่อของคุณไม่ได้"
   },
   "triggerTracker": {
     "title": "ตัวติดตามตัวกระตุ้น",

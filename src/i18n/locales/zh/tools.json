@@ -282,7 +282,8 @@
     "emptyState": "在上方添加你的第一个习惯，开始追踪",
     "habitColumn": "Habit",
     "habitAdded": "已添加习惯",
-    "habitRemoved": "已移除习惯"
+    "habitRemoved": "已移除习惯",
+    "toastSaveFailedTitle": "无法保存该更改"
   },
   "microTaskGoals": {
     "title": "微任务目标",
@@ -363,7 +364,8 @@
     "saved": "精力审查已保存！",
     "savedDesc": "随时间关注你的模式变化。",
     "cognitiveLoad": "认知负荷",
-    "decisions": "做出的决定数"
+    "decisions": "做出的决定数",
+    "toastSaveFailedTitle": "无法保存您的能量审计"
   },
   "behavioralActivation": {
     "title": "行为激活记录",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "评价：{{activity}}",
     "howDidItGo": "感觉怎么样？",
     "pleasureHint": "这件事有多让你感到愉悦？",
-    "masteryHint": "你觉得自己有多大的成就感？"
+    "masteryHint": "你觉得自己有多大的成就感？",
+    "toastSaveFailedTitle": "无法保存"
   },
   "focusBlock": {
     "title": "专注时段规划器",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "尚未保存任何内容。",
     "fillInPrompt": "在下次会话前，写下你心中所想。",
     "toastSavedTitle": "会前准备已保存",
-    "toastSavedDescription": "你的笔记已为下次会话做好准备。"
+    "toastSavedDescription": "你的笔记已为下次会话做好准备。",
+    "toastSaveFailedTitle": "无法保存您的笔记"
   },
   "triggerTracker": {
     "title": "触发因素追踪器",

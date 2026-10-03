@@ -282,7 +282,8 @@
     "emptyState": "أضف عادتك الأولى أعلاه لبدء التتبع",
     "habitColumn": "Habit",
     "habitAdded": "تمت إضافة العادة",
-    "habitRemoved": "تمت إزالة العادة"
+    "habitRemoved": "تمت إزالة العادة",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ هذا التغيير"
   },
   "microTaskGoals": {
     "title": "أهداف المهام الصغيرة",
@@ -363,7 +364,8 @@
     "saved": "تم حفظ تدقيق الطاقة!",
     "savedDesc": "راجع أنماطك بمرور الوقت.",
     "cognitiveLoad": "الحمل المعرفي",
-    "decisions": "القرارات المتخذة"
+    "decisions": "القرارات المتخذة",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ تدقيقك"
   },
   "behavioralActivation": {
     "title": "سجل التنشيط السلوكي",
@@ -402,7 +404,8 @@
     "rateActivityHeading": "قيِّم: {{activity}}",
     "howDidItGo": "كيف سارت الأمور؟",
     "pleasureHint": "ما مدى استمتاعك بها؟",
-    "masteryHint": "ما مدى شعورك بالإنجاز؟"
+    "masteryHint": "ما مدى شعورك بالإنجاز؟",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ ذلك"
   },
   "focusBlock": {
     "title": "مجدول فترات التركيز",
@@ -762,7 +765,8 @@
     "nothingSavedYet": "لا شيء محفوظ بعد.",
     "fillInPrompt": "اكتب ما يدور في ذهنك قبل جلستك القادمة.",
     "toastSavedTitle": "تم حفظ تحضير الجلسة",
-    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة."
+    "toastSavedDescription": "ملاحظاتك جاهزة لجلستك القادمة.",
+    "toastSaveFailedTitle": "لم نتمكن من حفظ ملاحظاتك"
   },
   "triggerTracker": {
     "title": "متتبّع المحفزات",
