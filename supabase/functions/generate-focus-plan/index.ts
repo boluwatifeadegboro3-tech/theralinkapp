@@ -1552,6 +1552,12 @@ Deno.serve(async (req) => {
         });
       });
     } else {
+      // Rule-based fallback when the AI composer returns fewer than 3 actions.
+      // Per-concern coverage is still guaranteed here: `chosen` was built by
+      // iterating `slotList` (extended with extra_N slots for every concern
+      // beyond the named ones, up to MAX_ACTIONS) against `assignment`, which
+      // round-robins concerns[i % concerns.length] across every slot — so no
+      // concern is silently dropped just because the AI path fell through.
       const picked = slotList
         .filter((slot) => chosen.has(slot))
         .map((slot) => ({
