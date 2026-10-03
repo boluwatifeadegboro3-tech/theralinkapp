@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Cemas sekarang",
+        "subtitle": "Tenangkan tubuh dan pikiran Anda",
+        "info": "Alat pernapasan, grounding, dan regulasi untuk saat kecemasan atau panik muncul."
+      },
+      "thought-loop": {
+        "label": "Terjebak dalam satu pikiran",
+        "subtitle": "Periksa dan bentuk ulang",
+        "info": "Alat berbasis CBT untuk menangkap, menantang, dan mengatasi pikiran yang tidak membantu atau berulang."
+      },
+      "running-empty": {
+        "label": "Energi hampir habis",
+        "subtitle": "Sadari dan bangun kembali energi Anda",
+        "info": "Alat untuk mengenali kelelahan, melacak apa yang menguras dan memulihkan energi Anda, serta melindungi waktu fokus."
+      },
+      "new-habit": {
+        "label": "Membangun kebiasaan baru",
+        "subtitle": "Perubahan kecil dan stabil",
+        "info": "Lacak kebiasaan dan tujuan, serta periksa seberapa siap Anda untuk perubahan yang sedang Anda kerjakan."
+      },
+      "relationships": {
+        "label": "Hubungan & menyuarakan diri",
+        "subtitle": "Batasan dan komunikasi",
+        "info": "Alat untuk menetapkan batasan, mempersiapkan percakapan sulit, dan membangun kepercayaan sosial."
+      },
+      "therapy-prep": {
+        "label": "Bersiap untuk terapi",
+        "subtitle": "Kesadaran antar sesi",
+        "info": "Siapkan sesi Anda, renungkan minggu Anda, dan lacak pemicu serta kekhawatiran di antara pertemuan."
+      },
+      "safety-planning": {
+        "label": "Perencanaan keselamatan",
+        "subtitle": "Untuk momen yang lebih berat",
+        "info": "Rencana mengatasi masalah dan rencana pencegahan kekambuhan yang siap sebelum keadaan menjadi sulit."
+      },
+      "check-in-self": {
+        "label": "Memeriksa diri sendiri",
+        "subtitle": "Penilaian singkat dan tervalidasi",
+        "info": "Penilaian klinis cepat seperti PHQ-9 dan GAD-7 untuk melacak kondisi Anda dari waktu ke waktu."
+      }
     }
   },
   "habitTracker": {

@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Şu anda kaygılı",
+        "subtitle": "Bedenini ve zihnini sakinleştir",
+        "info": "Kaygı veya panik anında nefes, topraklama ve düzenleme araçları."
+      },
+      "thought-loop": {
+        "label": "Bir düşüncede sıkışıp kalmak",
+        "subtitle": "İncele ve yeniden çerçevele",
+        "info": "Yardımcı olmayan veya tekrarlayan düşünceleri fark etmek ve sorgulamak için BDT temelli araçlar."
+      },
+      "running-empty": {
+        "label": "Enerjin tükeniyor",
+        "subtitle": "Enerjini fark et ve yeniden inşa et",
+        "info": "Tükenmişliği fark etmek, seni yoran ve yenileyen şeyleri takip etmek ve odaklanma zamanını korumak için araçlar."
+      },
+      "new-habit": {
+        "label": "Yeni bir alışkanlık oluşturmak",
+        "subtitle": "Küçük, istikrarlı değişiklikler",
+        "info": "Alışkanlıkları ve hedefleri takip et, üzerinde çalıştığın bir değişikliğe ne kadar hazır olduğunu kontrol et."
+      },
+      "relationships": {
+        "label": "İlişkiler ve kendini ifade etmek",
+        "subtitle": "Sınırlar ve iletişim",
+        "info": "Sınır koymak, zor konuşmalara hazırlanmak ve sosyal özgüven oluşturmak için araçlar."
+      },
+      "therapy-prep": {
+        "label": "Terapiye hazırlanmak",
+        "subtitle": "Seanslar arası farkındalık",
+        "info": "Seanslarına hazırlan, haftanı değerlendir ve ziyaretler arasında tetikleyicileri ve kaygılarını takip et."
+      },
+      "safety-planning": {
+        "label": "Güvenlik planlaması",
+        "subtitle": "Daha zor anlar için",
+        "info": "İşler zorlaşmadan önce hazır olacak bir başa çıkma planı ve nüksü önleme planı."
+      },
+      "check-in-self": {
+        "label": "Kendini kontrol etmek",
+        "subtitle": "Kısa, doğrulanmış değerlendirmeler",
+        "info": "PHQ-9 ve GAD-7 gibi hızlı klinik değerlendirmelerle zaman içindeki durumunu takip et."
+      }
     }
   },
   "habitTracker": {

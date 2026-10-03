@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "现在很焦虑",
+        "subtitle": "让身心平静下来",
+        "info": "在焦虑或恐慌来袭时使用的呼吸、着地和调节工具。"
+      },
+      "thought-loop": {
+        "label": "陷入某个想法",
+        "subtitle": "审视并重新看待它",
+        "info": "基于CBT的工具，用于发现并挑战无益或反复出现的想法。"
+      },
+      "running-empty": {
+        "label": "精力耗尽",
+        "subtitle": "察觉并重建你的精力",
+        "info": "用于识别倦怠、追踪消耗与恢复精力的因素，并保护专注时间的工具。"
+      },
+      "new-habit": {
+        "label": "养成新习惯",
+        "subtitle": "小而稳定的改变",
+        "info": "追踪习惯和目标，并查看你为正在进行的改变做好了多少准备。"
+      },
+      "relationships": {
+        "label": "人际关系与表达自己",
+        "subtitle": "界限与沟通",
+        "info": "用于设立界限、为困难对话做准备、建立社交自信的工具。"
+      },
+      "therapy-prep": {
+        "label": "为治疗做准备",
+        "subtitle": "疗程之间的觉察",
+        "info": "为疗程做准备，回顾这一周，并在两次就诊之间追踪诱因和担忧。"
+      },
+      "safety-planning": {
+        "label": "安全计划",
+        "subtitle": "应对更艰难的时刻",
+        "info": "在情况变得困难之前准备好的应对计划和预防复发计划。"
+      },
+      "check-in-self": {
+        "label": "检查自己的状态",
+        "subtitle": "简短且经过验证的评估",
+        "info": "PHQ-9和GAD-7等快速临床评估，用于随时间追踪你的状态。"
+      }
     }
   },
   "habitTracker": {
