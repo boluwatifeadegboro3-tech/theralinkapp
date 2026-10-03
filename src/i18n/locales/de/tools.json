@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Gerade ängstlich",
+        "subtitle": "Beruhige Körper und Geist",
+        "info": "Atem-, Erdungs- und Regulationsübungen für den Moment, in dem Angst oder Panik aufkommt."
+      },
+      "thought-loop": {
+        "label": "In einem Gedanken gefangen",
+        "subtitle": "Untersuche und ordne ihn neu ein",
+        "info": "KVT-basierte Übungen, um unhilfreiche oder wiederkehrende Gedanken zu erkennen und zu hinterfragen."
+      },
+      "running-empty": {
+        "label": "Der Akku ist leer",
+        "subtitle": "Deine Energie erkennen und wieder aufbauen",
+        "info": "Werkzeuge, um Burnout zu erkennen, zu verfolgen, was dich auslaugt und auflädt, und konzentrierte Zeit zu schützen."
+      },
+      "new-habit": {
+        "label": "Eine neue Gewohnheit aufbauen",
+        "subtitle": "Kleine, stetige Veränderungen",
+        "info": "Verfolge Gewohnheiten und Ziele und prüfe, wie bereit du für eine Veränderung bist, an der du arbeitest."
+      },
+      "relationships": {
+        "label": "Beziehungen & für dich einstehen",
+        "subtitle": "Grenzen und Kommunikation",
+        "info": "Werkzeuge, um Grenzen zu setzen, schwierige Gespräche vorzubereiten und soziales Selbstvertrauen aufzubauen."
+      },
+      "therapy-prep": {
+        "label": "Dich auf die Therapie vorbereiten",
+        "subtitle": "Bewusstsein zwischen den Sitzungen",
+        "info": "Bereite dich auf Sitzungen vor, reflektiere deine Woche und verfolge Auslöser und Sorgen zwischen den Terminen."
+      },
+      "safety-planning": {
+        "label": "Sicherheitsplanung",
+        "subtitle": "Für schwierigere Momente",
+        "info": "Ein Bewältigungsplan und ein Rückfallpräventionsplan, bereit für den Fall, dass es schwer wird."
+      },
+      "check-in-self": {
+        "label": "Bei dir selbst nachfragen",
+        "subtitle": "Kurze, validierte Fragebögen",
+        "info": "Schnelle klinische Fragebögen wie PHQ-9 und GAD-7, um deinen Verlauf im Blick zu behalten."
+      }
     }
   },
   "habitTracker": {

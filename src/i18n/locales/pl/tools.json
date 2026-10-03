@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Niepokój teraz",
+        "subtitle": "Uspokój ciało i umysł",
+        "info": "Narzędzia oddechowe, uziemiające i regulujące na chwile niepokoju lub paniki."
+      },
+      "thought-loop": {
+        "label": "Utknięcie w myśli",
+        "subtitle": "Przyjrzyj się jej i przeformułuj",
+        "info": "Narzędzia oparte na CBT do wychwytywania i podważania nieprzydatnych lub powtarzających się myśli."
+      },
+      "running-empty": {
+        "label": "Energia na wyczerpaniu",
+        "subtitle": "Zauważ i odbuduj swoją energię",
+        "info": "Narzędzia do rozpoznawania wypalenia, śledzenia co wyczerpuje a co odbudowuje energię, i ochrony czasu skupienia."
+      },
+      "new-habit": {
+        "label": "Budowanie nowego nawyku",
+        "subtitle": "Małe, stałe zmiany",
+        "info": "Śledź nawyki i cele oraz sprawdź, jak gotowy jesteś na zmianę, nad którą pracujesz."
+      },
+      "relationships": {
+        "label": "Relacje i wyrażanie siebie",
+        "subtitle": "Granice i komunikacja",
+        "info": "Narzędzia do wyznaczania granic, przygotowania do trudnych rozmów i budowania pewności społecznej."
+      },
+      "therapy-prep": {
+        "label": "Przygotowanie do terapii",
+        "subtitle": "Świadomość między sesjami",
+        "info": "Przygotuj się do sesji, podsumuj tydzień i śledź wyzwalacze i zmartwienia między wizytami."
+      },
+      "safety-planning": {
+        "label": "Planowanie bezpieczeństwa",
+        "subtitle": "Na trudniejsze chwile",
+        "info": "Plan radzenia sobie i plan zapobiegania nawrotom, gotowe zanim sytuacja się skomplikuje."
+      },
+      "check-in-self": {
+        "label": "Sprawdzenie siebie",
+        "subtitle": "Krótkie, zwalidowane oceny",
+        "info": "Szybkie oceny kliniczne, takie jak PHQ-9 i GAD-7, do śledzenia swojego stanu w czasie."
+      }
     }
   },
   "habitTracker": {

@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Anxieux en ce moment",
+        "subtitle": "Calmez votre corps et votre esprit",
+        "info": "Des outils de respiration, d'ancrage et de régulation pour les moments d'anxiété ou de panique."
+      },
+      "thought-loop": {
+        "label": "Coincé dans une pensée",
+        "subtitle": "Examinez-la et reformulez-la",
+        "info": "Des outils issus de la TCC pour repérer, remettre en question et travailler les pensées inutiles ou répétitives."
+      },
+      "running-empty": {
+        "label": "À bout d'énergie",
+        "subtitle": "Repérez et reconstruisez votre énergie",
+        "info": "Des outils pour repérer l'épuisement, suivre ce qui vous épuise ou vous ressource, et protéger vos moments de concentration."
+      },
+      "new-habit": {
+        "label": "Créer une nouvelle habitude",
+        "subtitle": "Des changements petits et constants",
+        "info": "Suivez vos habitudes et objectifs, et évaluez votre degré de préparation à un changement en cours."
+      },
+      "relationships": {
+        "label": "Relations et affirmation de soi",
+        "subtitle": "Limites et communication",
+        "info": "Des outils pour poser des limites, préparer des conversations difficiles et gagner en confiance sociale."
+      },
+      "therapy-prep": {
+        "label": "Se préparer pour la thérapie",
+        "subtitle": "Conscience entre les séances",
+        "info": "Préparez vos séances, faites le point sur votre semaine et suivez déclencheurs et inquiétudes entre les visites."
+      },
+      "safety-planning": {
+        "label": "Plan de sécurité",
+        "subtitle": "Pour les moments plus difficiles",
+        "info": "Un plan de gestion de crise et un plan de prévention des rechutes, prêts avant que les choses ne se compliquent."
+      },
+      "check-in-self": {
+        "label": "Faire le point sur soi",
+        "subtitle": "Des évaluations courtes et validées",
+        "info": "Des évaluations cliniques rapides comme le PHQ-9 et le GAD-7 pour suivre votre évolution dans le temps."
+      }
     }
   },
   "habitTracker": {

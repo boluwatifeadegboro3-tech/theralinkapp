@@ -165,6 +165,82 @@ export function useToolSections(t: (key: string) => string): Section[] {
 }
 
 /**
+ * Regroups the same 41 tools above by what the person is going through
+ * rather than by clinical modality — "Anxious right now" instead of
+ * "Emotions", "Stuck in a thought" instead of "Thinking" — so someone can
+ * scan and pick without already knowing a tool's name or category. Every
+ * tool id below must appear in exactly one group (enforced by a test).
+ *
+ * Reuses each tool's already-resolved title/description/time from
+ * useToolSections() rather than re-keying i18n content under new group
+ * ids — only the 8 group-level label/subtitle/info strings are new.
+ */
+const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
+  {
+    id: 'anxious-now',
+    emoji: '😮‍💨',
+    toolIds: [
+      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
+      'safe-place', 'self-soothing', 'anxiety-cycle', 'window-of-tolerance',
+    ],
+  },
+  {
+    id: 'thought-loop',
+    emoji: '🧠',
+    toolIds: [
+      'thought-challenge', 'belief-examination', 'worry-tree',
+      'exposure-ladder', 'rumination-timer', 'cognitive-distortions',
+    ],
+  },
+  {
+    id: 'running-empty',
+    emoji: '🔋',
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block'],
+  },
+  {
+    id: 'new-habit',
+    emoji: '🌱',
+    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness'],
+  },
+  {
+    id: 'relationships',
+    emoji: '🤝',
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles'],
+  },
+  {
+    id: 'therapy-prep',
+    emoji: '📋',
+    toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'worry-time'],
+  },
+  {
+    id: 'safety-planning',
+    emoji: '🛡️',
+    toolIds: ['crisis-plan', 'relapse-prevention'],
+  },
+  {
+    id: 'check-in-self',
+    emoji: '🩺',
+    toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history'],
+  },
+];
+
+export function useNeedGroups(t: (key: string) => string): Section[] {
+  const sections = useToolSections(t);
+  const toolById = new Map<string, ToolDef>();
+  for (const section of sections) {
+    for (const tool of section.tools) toolById.set(tool.id, tool);
+  }
+  return NEED_GROUPS.map((group) => ({
+    id: group.id,
+    label: t(`allToolsHub.needGroups.${group.id}.label`),
+    subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
+    emoji: group.emoji,
+    info: t(`allToolsHub.needGroups.${group.id}.info`),
+    tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
+  }));
+}
+
+/**
  * A flat, searchable index of every evidence-based exercise, translated into
  * the active language, used by the Toolkit finder.
  */

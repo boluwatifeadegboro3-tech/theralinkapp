@@ -7,7 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useToolSections, type ToolDef } from './useToolSections';
+import { useNeedGroups, type ToolDef } from './useToolSections';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -100,7 +100,7 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 // ─── Main hub ────────────────────────────────────────────────────────────────
 export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: boolean) => void } = {}) {
   const { t } = useTranslation('tools');
-  const SECTIONS = useToolSections(t);
+  const SECTIONS = useNeedGroups(t);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);

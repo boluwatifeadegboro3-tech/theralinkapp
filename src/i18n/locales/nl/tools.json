@@ -273,6 +273,48 @@
           }
         }
       }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Nu angstig",
+        "subtitle": "Kalmeer je lichaam en geest",
+        "info": "Ademhalings-, grounding- en regulatietechnieken voor wanneer angst of paniek toeslaat."
+      },
+      "thought-loop": {
+        "label": "Vastzitten in een gedachte",
+        "subtitle": "Onderzoek en herformuleer hem",
+        "info": "CBT-gebaseerde tools om onbehulpzame of terugkerende gedachten op te merken en uit te dagen."
+      },
+      "running-empty": {
+        "label": "Door je energie heen",
+        "subtitle": "Herken en herbouw je energie",
+        "info": "Tools om burn-out te herkennen, bij te houden wat je uitput en oplaadt, en gerichte tijd te beschermen."
+      },
+      "new-habit": {
+        "label": "Een nieuwe gewoonte opbouwen",
+        "subtitle": "Kleine, stabiele veranderingen",
+        "info": "Houd gewoonten en doelen bij en check hoe klaar je bent voor een verandering waar je aan werkt."
+      },
+      "relationships": {
+        "label": "Relaties & jezelf laten horen",
+        "subtitle": "Grenzen en communicatie",
+        "info": "Tools om grenzen te stellen, je voor te bereiden op moeilijke gesprekken en sociaal zelfvertrouwen op te bouwen."
+      },
+      "therapy-prep": {
+        "label": "Je voorbereiden op therapie",
+        "subtitle": "Bewustzijn tussen sessies",
+        "info": "Bereid je sessies voor, blik terug op je week en houd triggers en zorgen tussen bezoeken bij."
+      },
+      "safety-planning": {
+        "label": "Veiligheidsplanning",
+        "subtitle": "Voor zwaardere momenten",
+        "info": "Een coping-plan en terugvalpreventieplan, klaar voordat het moeilijk wordt."
+      },
+      "check-in-self": {
+        "label": "Bij jezelf checken",
+        "subtitle": "Korte, gevalideerde beoordelingen",
+        "info": "Snelle klinische beoordelingen zoals PHQ-9 en GAD-7 om je verloop in de tijd te volgen."
+      }
     }
   },
   "habitTracker": {
