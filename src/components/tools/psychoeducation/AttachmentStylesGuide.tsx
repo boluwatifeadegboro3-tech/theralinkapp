@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb } from 'lucide-react';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const STYLES = [
   {
@@ -52,6 +53,14 @@ export function AttachmentStylesGuide() {
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
+          <ToolHowToCard howTo={{
+            summary: t('attachmentStylesGuide.howToSummary', 'How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.'),
+            steps: t('attachmentStylesGuide.howToSteps', { returnObjects: true, defaultValue: [
+              'Tap each attachment style to read its core pattern and traits.',
+              "Notice which style(s) sound most like you — most people are a mix depending on the relationship.",
+              'Use this as a starting point for self-understanding, not a fixed label.',
+            ] }) as string[],
+          }} />
           {STYLES.map((s, i) => (
             <button
               key={s.name}

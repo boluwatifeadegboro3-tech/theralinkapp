@@ -479,7 +479,14 @@
     "howDidItGo": "Nasıl geçti?",
     "pleasureHint": "Ne kadar keyif aldın?",
     "masteryHint": "Kendini ne kadar başarılı hissediyorsun?",
-    "toastSaveFailedTitle": "Bu kaydedilemedi"
+    "toastSaveFailedTitle": "Bu kaydedilemedi",
+    "howToSummary": "Davranışsal aktivasyon, henüz motivasyon hissetmeden önce bile keyif veya başarı hissi veren etkinlikler planlayarak düşük ruh haliyle savaşır.",
+    "howToSteps": [
+      "Hızlı seçeneklerden bir etkinlik seçin veya kendi etkinliğinizi ekleyin — küçük bir şey bile sayılır.",
+      "Motivasyon olmasa bile etkinliği yapın — eylem genellikle motivasyondan önce gelir, sonra değil.",
+      "Sonrasında, size ne kadar keyif ve başarı hissi verdiğini değerlendirin — bu, neyin işe yaradığına dair gerçek kanıt oluşturur.",
+      "Fikir bulamadığınızda tamamlanan listenize bakın."
+    ]
   },
   "focusBlock": {
     "title": "Odak Bloğu Planlayıcısı",
@@ -506,7 +513,14 @@
     "sessionSaved": "Seans kaydedildi!",
     "sessionSavedDesc": "Daha sağlıklı düşünce örüntüleri oluşturuyorsunuz.",
     "insightPlaceholder": "Herhangi bir içgörü edindiniz mi? Bu endişe üzerinde harekete geçilebilir mi?",
-    "thoughtPlaceholder": "Aklınızdakileri yazın..."
+    "thoughtPlaceholder": "Aklınızdakileri yazın...",
+    "howToSummary": "Kendinize bir kaygıyı düşünme izni verin — ama sadece belirlenmiş bir süre için. Bu, kaygının tüm gününüzü ele geçirmesine izin vermek yerine onu sınırlar.",
+    "howToSteps": [
+      "Odaklanmak istediğiniz belirli düşünceyi veya kaygıyı adlandırın.",
+      "Zamanlayıcıyı başlatın ve tamamen düşünmenize izin verin — yargılamadan, çözmeden, sadece düşünün.",
+      "Süre dolduğunda durun ve devam etmeden önce fark ettiğiniz bir şeyi not edin.",
+      "Kaygı daha sonra geri dönerse, ona zamanını zaten verdiğinizi hatırlayın."
+    ]
   },
   "worryTree": {
     "title": "Kaygı Ağacı",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ Bu döngü zamanla tekrarlanır ve yoğunlaşır",
     "keyTakeawayLabel": "Önemli çıkarım",
     "keyTakeawayText": "Kaçınma kısa vadede rahatlama sağlar ama uzun vadede zarar verir. Döngüyü kırmak, korkulardan kaçınmak yerine onlarla yavaş yavaş yüzleşmek anlamına gelir. bu, maruz bırakma terapisinin temelidir.",
-    "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →"
+    "tryThoughtChallengerBtn": "Düşünce Sorgulayıcıyı Dene →",
+    "howToSummary": "Kaygı kendini bir döngü içinde besler. Her aşamaya dokunarak ne olduğunu ve neden sürdüğünü görün.",
+    "howToSteps": [
+      "Döngünün her aşamasına dokunarak o noktada ne olduğunu okuyun.",
+      "Döngüde genellikle hangi noktada sıkışıp kaldığınıza dikkat edin.",
+      "O aşamada döngüyü kırmayı pratik etmek için aşağıdaki ilgili aracı kullanın."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Bilişsel Çarpıtmalar Rehberi",
@@ -646,6 +666,12 @@
         "example": "\"Arkadaşım randevuyu iptal etti. Benim yüzümden olmalı.\"",
         "fix": "Sadece kendini suçlamak yerine tüm olası açıklamaları düşünün."
       }
+    ],
+    "howToSummary": "Düşünce tuzakları durumları gerçekte olduğundan daha kötü hissettirir. Her birine dokunarak bir örnek ve karşı koyma yolu görün.",
+    "howToSteps": [
+      "Bir çarpıtmaya dokunarak kafanızda nasıl duyulduğuna dair gerçek bir örnek görün.",
+      "Yanındaki önerilen yeniden çerçevelemeyi okuyun.",
+      "Sizde en çok hangilerinin ortaya çıktığına dikkat edin — önce orayla başlamalısınız."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Duygusal",
       "physical": "Fiziksel",
       "digital": "Dijital"
-    }
+    },
+    "howToSummary": "Bir sınır, ihtiyacınız olmadan önce sözler hazır olduğunda işe yarar. Sakinken şimdi sınırı ve bir yanıt senaryosunu yazın.",
+    "howToSteps": [
+      "Sınıra ihtiyaç duyduğunuz yaşam alanını seçin.",
+      "Sınırın kendisini basit, açık sözlerle yazın.",
+      "O anda yüksek sesle söyleyebileceğiniz kısa bir yanıt senaryosu hazırlayın.",
+      "Her söylediğinizde \"kullanıldı\" olarak işaretleyin — bu, kolaylaştığına olan güveni artırır."
+    ]
   },
   "communicationTemplates": {
     "title": "İletişim Şablonları",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Son tetikleyiciler",
     "entryIntensity": "{{emotion}} · Yoğunluk {{intensity}}/10",
     "emptyTitle": "Henüz kaydedilmiş bir tetikleyici yok.",
-    "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur."
+    "emptySubtitle": "Kalıpları takip etmek sana ve terapistine yardımcı olur.",
+    "howToSummary": "Güçlü duyguları tetikleyen şeyi, ne kadar yoğun olduğunu ve nasıl tepki verdiğinizi takip edin — birkaç kaydı karşılaştırdığınızda kalıplar görünür hale gelir.",
+    "howToSteps": [
+      "Olaydan sonra mümkün olan en kısa sürede, detaylar hâlâ tazeyken durumu kaydedin.",
+      "Ortaya çıkan duyguyu seçin ve yoğunluğunu değerlendirin.",
+      "Gerçekte nasıl tepki verdiğinizi not edin — nasıl tepki vermek istediğinizi değil.",
+      "Tekrarlayan tetikleyicileri veya işe yarayan tepkileri fark etmek için eski kayıtları ara sıra gözden geçirin."
+    ]
   },
   "weeklyReflection": {
     "title": "Haftalık Yansıma",
@@ -1188,7 +1228,13 @@
           "Genellikle erken travmayla ilişkilidir"
         ]
       }
-    }
+    },
+    "howToSummary": "Hayatınızın erken döneminde bağlanmayı nasıl öğrendiğiniz, bugünkü ilişki kalıplarınızı şekillendirir. Her stile dokunarak özelliklerini görün.",
+    "howToSteps": [
+      "Her bağlanma stiline dokunarak temel kalıbını ve özelliklerini okuyun.",
+      "Hangi stilin (veya stillerin) size en çok uyduğuna dikkat edin — çoğu insan ilişkiye bağlı olarak bir karışımdır.",
+      "Bunu sabit bir etiket olarak değil, kendini anlamanın başlangıç noktası olarak kullanın."
+    ]
   },
   "stressResponseExplainer": {
     "description": "Sinir sisteminizin algılanan tehditlere karşı dört otomatik tepkisi vardır. Hiçbiri \"yanlış\" değildir. bunlar hayatta kalma stratejileridir.",
@@ -1238,7 +1284,13 @@
       }
     },
     "title": "Stres Tepkisi",
-    "signsOf": "{{name}} tepkisinin belirtileri:"
+    "signsOf": "{{name}} tepkisinin belirtileri:",
+    "howToSummary": "Sinir sisteminizin algılanan tehdide karşı dört otomatik tepkisi vardır. Her birine dokunarak belirtilerini görün ve varsayılan olarak hangisini kullandığınızı öğrenin.",
+    "howToSteps": [
+      "Her tepkiye dokunarak belirtilerini görün.",
+      "Stres altında size en tanıdık gelen tepkiye dikkat edin.",
+      "O tepkinin gerçekleştiğini fark ettiğinizde önerilen düzenleme tekniğini deneyin."
+    ]
   },
   "windowOfToleranceExplainer": {
     "description": "Sinir sisteminizin stresle başa çıkabildiğiniz bir \"penceresi\" vardır. Bu pencerenin dışında düzensizleşirsiniz.",
@@ -1283,7 +1335,13 @@
         ]
       }
     },
-    "title": "Tolerans Penceresi"
+    "title": "Tolerans Penceresi",
+    "howToSummary": "Sinir sisteminizin, stresle iyi başa çıkabildiğiniz bir bölgesi vardır. Her bölgeyi okuyarak ne zaman ondan ayrıldığınızı ve geri dönmenize ne yardımcı olduğunu fark edin.",
+    "howToSteps": [
+      "Tüm aralığı anlamak için üç bölgenin hepsini okuyun.",
+      "Şu anda hangi bölgede olduğunuza dikkat edin.",
+      "Penceranize geri dönmenize yardımcı olması için o bölge için önerilen düzenleme tekniğini deneyin."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Dürtü Sörfü Zamanlayıcısı",

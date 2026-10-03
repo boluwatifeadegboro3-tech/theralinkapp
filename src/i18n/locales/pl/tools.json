@@ -479,7 +479,14 @@
     "howDidItGo": "Jak poszło?",
     "pleasureHint": "Jak bardzo było to przyjemne?",
     "masteryHint": "Jak bardzo czujesz się spełniony/a?",
-    "toastSaveFailedTitle": "Nie udało się tego zapisać"
+    "toastSaveFailedTitle": "Nie udało się tego zapisać",
+    "howToSummary": "Aktywacja behawioralna zwalcza niski nastrój poprzez planowanie czynności, które dają przyjemność lub poczucie osiągnięcia — zanim jeszcze poczujesz motywację do ich wykonania.",
+    "howToSteps": [
+      "Wybierz czynność z szybkich propozycji albo dodaj własną — nawet mała rzecz się liczy.",
+      "Wykonaj czynność nawet bez motywacji — działanie zwykle wyprzedza motywację, a nie odwrotnie.",
+      "Potem oceń, ile przyjemności i satysfakcji dała ci ta czynność — to buduje realny dowód tego, co pomaga.",
+      "Sprawdź listę zrealizowanych czynności, gdy brakuje ci pomysłów."
+    ]
   },
   "focusBlock": {
     "title": "Planer bloków skupienia",
@@ -506,7 +513,14 @@
     "sessionSaved": "Sesja zapisana!",
     "sessionSavedDesc": "Budujesz zdrowsze wzorce myślenia.",
     "insightPlaceholder": "Zyskałeś/aś jakieś spostrzeżenia? Czy to zmartwienie jest możliwe do rozwiązania?",
-    "thoughtPlaceholder": "Zapisz, co masz na myśli..."
+    "thoughtPlaceholder": "Zapisz, co masz na myśli...",
+    "howToSummary": "Pozwól sobie przemyśleć zmartwienie — ale tylko w wyznaczonym czasie. To ogranicza rozmyślanie, zamiast pozwolić mu zdominować cały dzień.",
+    "howToSteps": [
+      "Nazwij konkretną myśl lub zmartwienie, na którym chcesz się skupić.",
+      "Uruchom minutnik i pozwól sobie w pełni je przemyśleć — bez oceniania, bez rozwiązywania, tylko myślenie.",
+      "Gdy czas się skończy, zatrzymaj się i zapisz wszelkie wnioski przed przejściem dalej.",
+      "Jeśli zmartwienie wróci później, przypomnij sobie, że już poświęciłeś mu jego czas."
+    ]
   },
   "worryTree": {
     "title": "Drzewo zmartwień",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ Cykl powtarza się i z czasem się nasila",
     "keyTakeawayLabel": "Kluczowy wniosek",
     "keyTakeawayText": "Unikanie daje krótkotrwałą ulgę, ale długoterminowo szkodzi. Przerwanie cyklu oznacza stopniowe stawianie czoła lękom zamiast ich unikania. to podstawa terapii ekspozycyjnej.",
-    "tryThoughtChallengerBtn": "Wypróbuj Konfrontację z myślami →"
+    "tryThoughtChallengerBtn": "Wypróbuj Konfrontację z myślami →",
+    "howToSummary": "Lęk podtrzymuje się poprzez pętlę. Dotknij każdego etapu, aby zobaczyć, co się dzieje i czemu to trwa.",
+    "howToSteps": [
+      "Dotknij każdego etapu cyklu, aby przeczytać, co dzieje się w tym momencie.",
+      "Zauważ, w którym miejscu pętli najczęściej się zatrzymujesz.",
+      "Skorzystaj z powiązanego narzędzia poniżej, aby poćwiczyć przerywanie cyklu w tym etapie."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Przewodnik po zniekształceniach poznawczych",
@@ -646,6 +666,12 @@
         "example": "„Mój przyjaciel odwołał spotkanie. to musi być przeze mnie.”",
         "fix": "Rozważ wszystkie możliwe wyjaśnienia, nie tylko obwinianie siebie."
       }
+    ],
+    "howToSummary": "Pułapki myślowe sprawiają, że sytuacje wydają się gorsze, niż są w rzeczywistości. Dotknij każdej, aby zobaczyć przykład i sposób na przeciwdziałanie.",
+    "howToSteps": [
+      "Dotknij zniekształcenia, aby zobaczyć realny przykład tego, jak brzmi w twojej głowie.",
+      "Przeczytaj sugerowane przeformułowanie obok.",
+      "Zauważ, które pojawiają się u ciebie najczęściej — od tego warto zacząć."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emocje",
       "physical": "Ciało",
       "digital": "Cyfrowa"
-    }
+    },
+    "howToSummary": "Granica działa tylko wtedy, gdy masz gotowe słowa, zanim ich potrzebujesz. Napisz granicę i scenariusz odpowiedzi teraz, gdy jesteś spokojny.",
+    "howToSteps": [
+      "Wybierz obszar życia, w którym potrzebujesz granicy.",
+      "Zapisz samą granicę prostymi, jasnymi słowami.",
+      "Przygotuj krótki scenariusz odpowiedzi, który możesz powiedzieć na głos w odpowiednim momencie.",
+      "Oznacz go jako \"użyty\" każdy raz, gdy go wypowiesz — to buduje przekonanie, że staje się to łatwiejsze."
+    ]
   },
   "communicationTemplates": {
     "title": "Szablony komunikacji",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Ostatnie wyzwalacze",
     "entryIntensity": "{{emotion}} · Intensywność {{intensity}}/10",
     "emptyTitle": "Nie zapisano jeszcze żadnych wyzwalaczy.",
-    "emptySubtitle": "Śledzenie wzorców pomaga Tobie i Twojemu terapeucie."
+    "emptySubtitle": "Śledzenie wzorców pomaga Tobie i Twojemu terapeucie.",
+    "howToSummary": "Śledź, co wywołuje silne emocje, jak intensywne były oraz jak zareagowałeś — wzorce staną się widoczne, gdy porównasz kilka wpisów.",
+    "howToSteps": [
+      "Zapisz sytuację jak najszybciej po jej wystąpieniu, póki szczegóły są świeże.",
+      "Wybierz uczucie, które wywołała, i oceń jego intensywność.",
+      "Zanotuj, jak faktycznie zareagowałeś — nie jak chciałbyś zareagować.",
+      "Przeglądaj wcześniejsze wpisy od czasu do czasu, by zauważyć powtarzające się wyzwalacze lub przydatne reakcje."
+    ]
   },
   "weeklyReflection": {
     "title": "Cotygodniowa refleksja",
@@ -1188,7 +1228,13 @@
           "Często związany z wczesną traumą"
         ]
       }
-    }
+    },
+    "howToSummary": "Sposób, w jaki nauczyłeś się nawiązywać relacje na początku życia, kształtuje twoje dzisiejsze wzorce relacji. Dotknij każdego stylu, aby zobaczyć jego cechy.",
+    "howToSteps": [
+      "Dotknij każdego stylu przywiązania, aby przeczytać jego główny wzorzec i cechy.",
+      "Zauważ, który styl (lub style) najbardziej do ciebie przypomina — większość ludzi to mieszanka, zależna od relacji.",
+      "Użyj tego jako punktu wyjścia do zrozumienia siebie, a nie jako trwałej etykiety."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Reakcja na stres",
@@ -1238,7 +1284,13 @@
           "Utrata poczucia siebie"
         ]
       }
-    }
+    },
+    "howToSummary": "Twój układ nerwowy ma cztery automatyczne reakcje na postrzegane zagrożenie. Dotknij każdej, aby zobaczyć jej objawy i dowiedzieć się, którą stosujesz najczęściej.",
+    "howToSteps": [
+      "Dotknij każdej reakcji, aby zobaczyć jej objawy.",
+      "Zauważ, która wydaje ci się najbardziej znana pod wpływem stresu.",
+      "Wypróbuj proponowaną technikę regulacji, gdy zauważysz, że ta reakcja się pojawia."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Okno tolerancji",
@@ -1283,7 +1335,13 @@
         ],
         "regulation": "Ruch, stymulacja sensoryczna, zmiana temperatury"
       }
-    }
+    },
+    "howToSummary": "Twój układ nerwowy ma strefę, w której dobrze radzisz sobie ze stresem. Przeczytaj każdą strefę, aby rozpoznać, kiedy ją opuściłeś i co pomaga wrócić.",
+    "howToSteps": [
+      "Przeczytaj wszystkie trzy strefy, aby zrozumieć cały zakres.",
+      "Zauważ, w której strefie jesteś teraz.",
+      "Wypróbuj proponowaną technikę regulacji dla tej strefy, aby pomóc sobie wrócić do swojego okna."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Zegar surfowania po impulsie",

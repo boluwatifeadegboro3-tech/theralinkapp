@@ -479,7 +479,14 @@
     "howDidItGo": "Nó diễn ra thế nào?",
     "pleasureHint": "Bạn thấy nó thú vị đến mức nào?",
     "masteryHint": "Bạn cảm thấy mình làm được đến mức nào?",
-    "toastSaveFailedTitle": "Không thể lưu điều đó"
+    "toastSaveFailedTitle": "Không thể lưu điều đó",
+    "howToSummary": "Kích hoạt hành vi chống lại tâm trạng thấp bằng cách lên kế hoạch cho các hoạt động mang lại niềm vui hoặc cảm giác hoàn thành — ngay cả trước khi bạn cảm thấy có động lực để làm chúng.",
+    "howToSteps": [
+      "Chọn một hoạt động từ danh sách gợi ý nhanh, hoặc thêm hoạt động của riêng bạn — một điều nhỏ cũng có ý nghĩa.",
+      "Thực hiện hoạt động ngay cả khi không có động lực — hành động thường đến trước động lực, không phải sau đó.",
+      "Sau đó, hãy đánh giá mức độ vui vẻ và thành tựu mà nó mang lại — điều này tạo ra bằng chứng thực sự về điều gì giúp ích.",
+      "Xem lại danh sách đã hoàn thành khi bạn hết ý tưởng."
+    ]
   },
   "focusBlock": {
     "title": "Lên lịch khối tập trung",
@@ -506,7 +513,14 @@
     "sessionSaved": "Đã lưu phiên!",
     "sessionSavedDesc": "Bạn đang xây dựng những mẫu tư duy lành mạnh hơn.",
     "insightPlaceholder": "Bạn có nhận ra điều gì không? Lo lắng này có thể hành động được không?",
-    "thoughtPlaceholder": "Viết ra những gì đang trong tâm trí bạn..."
+    "thoughtPlaceholder": "Viết ra những gì đang trong tâm trí bạn...",
+    "howToSummary": "Cho phép bản thân suy nghĩ về một nỗi lo — nhưng chỉ trong khoảng thời gian đã định. Điều này giới hạn việc suy nghĩ lan man thay vì để nó chiếm hết cả ngày của bạn.",
+    "howToSteps": [
+      "Xác định suy nghĩ hoặc nỗi lo cụ thể mà bạn muốn tập trung vào.",
+      "Bắt đầu hẹn giờ và để bản thân suy nghĩ thật kỹ — không phán xét, không giải quyết, chỉ suy nghĩ.",
+      "Khi hết thời gian, hãy dừng lại và ghi lại bất kỳ nhận thức nào trước khi tiếp tục.",
+      "Nếu nỗi lo trở lại sau đó, hãy nhắc bản thân rằng bạn đã dành thời gian cho nó rồi."
+    ]
   },
   "worryTree": {
     "title": "Cây lo lắng",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ Vòng lặp này lặp lại và tăng dần cường độ theo thời gian",
     "keyTakeawayLabel": "Điểm chính cần nhớ",
     "keyTakeawayText": "Sự trốn tránh mang lại cảm giác nhẹ nhõm trong ngắn hạn nhưng gây hại về lâu dài. Phá vỡ vòng lặp này nghĩa là dần dần đối mặt với nỗi sợ thay vì trốn tránh nó. đây chính là nền tảng của liệu pháp phơi nhiễm.",
-    "tryThoughtChallengerBtn": "Thử công cụ Thử thách suy nghĩ →"
+    "tryThoughtChallengerBtn": "Thử công cụ Thử thách suy nghĩ →",
+    "howToSummary": "Sự lo lắng tự nuôi dưỡng chính nó qua một vòng lặp. Nhấn vào mỗi giai đoạn để xem điều gì đang xảy ra và vì sao nó tiếp diễn.",
+    "howToSteps": [
+      "Nhấn vào mỗi giai đoạn của vòng lặp để đọc những gì xảy ra tại điểm đó.",
+      "Chú ý xem bạn thường mắc kẹt ở đâu trong vòng lặp.",
+      "Sử dụng công cụ liên quan bên dưới để luyện tập cách phá vỡ vòng lặp ở giai đoạn đó."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Hướng dẫn về các bóp méo nhận thức",
@@ -646,6 +666,12 @@
         "example": "\"Bạn tôi đã hủy hẹn. Chắc chắn là vì tôi.\"",
         "fix": "Cân nhắc tất cả các lời giải thích có thể, không chỉ tự trách bản thân."
       }
+    ],
+    "howToSummary": "Những cái bẫy trong suy nghĩ làm cho tình huống cảm thấy tồi tệ hơn thực tế. Nhấn vào từng cái để xem ví dụ và cách đối phó với nó.",
+    "howToSteps": [
+      "Nhấn vào một sự bóp méo để xem ví dụ thực tế về cách nó nghe như thế nào trong đầu bạn.",
+      "Đọc cách diễn giải lại được gợi ý bên cạnh.",
+      "Chú ý xem cái nào xuất hiện nhiều nhất ở bạn — đó là nơi nên bắt đầu trước."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Cảm xúc",
       "physical": "Thể chất",
       "digital": "Kỹ thuật số"
-    }
+    },
+    "howToSummary": "Một giới hạn chỉ hiệu quả khi bạn đã có sẵn lời nói trước khi cần đến nó. Hãy viết ra giới hạn và một đoạn phản hồi ngay bây giờ, khi bạn đang bình tĩnh.",
+    "howToSteps": [
+      "Chọn lĩnh vực cuộc sống mà bạn cần một giới hạn.",
+      "Viết giới hạn đó bằng những từ ngữ đơn giản, rõ ràng.",
+      "Soạn một đoạn phản hồi ngắn mà bạn có thể nói ra khi cần.",
+      "Đánh dấu là \"đã dùng\" mỗi lần bạn nói ra — điều này xây dựng niềm tin rằng nó sẽ trở nên dễ dàng hơn."
+    ]
   },
   "communicationTemplates": {
     "title": "Mẫu giao tiếp",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Các yếu tố kích hoạt gần đây",
     "entryIntensity": "{{emotion}} · Cường độ {{intensity}}/10",
     "emptyTitle": "Chưa có yếu tố kích hoạt nào được ghi lại.",
-    "emptySubtitle": "Theo dõi các khuôn mẫu giúp ích cho bạn và nhà trị liệu của bạn."
+    "emptySubtitle": "Theo dõi các khuôn mẫu giúp ích cho bạn và nhà trị liệu của bạn.",
+    "howToSummary": "Theo dõi điều gì gây ra cảm xúc mạnh, mức độ dữ dội của nó, và bạn đã phản ứng như thế nào — các mô hình sẽ hiện rõ khi bạn so sánh vài mục ghi chép.",
+    "howToSteps": [
+      "Ghi lại tình huống càng sớm càng tốt sau khi nó xảy ra, khi các chi tiết còn tươi mới.",
+      "Chọn cảm xúc mà nó gây ra và đánh giá mức độ dữ dội của nó.",
+      "Ghi lại cách bạn thực sự phản ứng — không phải cách bạn muốn mình phản ứng.",
+      "Xem lại các mục ghi chép trước đó theo thời gian để phát hiện các yếu tố kích hoạt lặp lại hoặc phản ứng hữu ích."
+    ]
   },
   "weeklyReflection": {
     "title": "Chiêm nghiệm hằng tuần",
@@ -1188,7 +1228,13 @@
           "Thường liên quan đến sang chấn thời thơ ấu"
         ]
       }
-    }
+    },
+    "howToSummary": "Cách bạn học cách kết nối từ đầu đời định hình các mô hình quan hệ hiện tại của bạn. Nhấn vào từng kiểu để xem đặc điểm của nó.",
+    "howToSteps": [
+      "Nhấn vào từng kiểu gắn bó để đọc mô hình cốt lõi và đặc điểm của nó.",
+      "Chú ý xem kiểu (hoặc các kiểu) nào giống bạn nhất — hầu hết mọi người là sự kết hợp tùy theo mối quan hệ.",
+      "Sử dụng điều này như một điểm khởi đầu để tự hiểu mình, không phải là một nhãn cố định."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Phản ứng căng thẳng",
@@ -1238,7 +1284,13 @@
           "Đánh mất cảm nhận về bản thân"
         ]
       }
-    }
+    },
+    "howToSummary": "Hệ thần kinh của bạn có bốn phản ứng tự động đối với mối đe dọa được nhận thức. Nhấn vào từng phản ứng để xem các dấu hiệu và biết bạn thường dùng phản ứng nào.",
+    "howToSteps": [
+      "Nhấn vào từng phản ứng để xem các dấu hiệu của nó.",
+      "Chú ý xem phản ứng nào cảm thấy quen thuộc nhất với bạn khi bị căng thẳng.",
+      "Hãy thử kỹ thuật điều chỉnh được gợi ý khi bạn nhận thấy phản ứng đó xảy ra."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Cửa sổ Chịu đựng",
@@ -1283,7 +1335,13 @@
         ],
         "regulation": "Vận động, kích thích giác quan, thay đổi nhiệt độ"
       }
-    }
+    },
+    "howToSummary": "Hệ thần kinh của bạn có một vùng mà bạn có thể đối phó tốt với căng thẳng. Đọc từng vùng để nhận ra khi nào bạn đã rời khỏi nó và điều gì giúp bạn trở lại.",
+    "howToSteps": [
+      "Đọc cả ba vùng để hiểu toàn bộ phạm vi.",
+      "Chú ý xem bạn đang ở vùng nào ngay bây giờ.",
+      "Hãy thử kỹ thuật điều chỉnh được gợi ý cho vùng đó để giúp bạn trở lại cửa sổ của mình."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Đồng hồ Lướt qua Cơn thèm",

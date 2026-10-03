@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const ZONES = [
   {
@@ -48,6 +49,14 @@ export function WindowOfToleranceExplainer() {
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
+          <ToolHowToCard howTo={{
+            summary: t('windowOfToleranceExplainer.howToSummary', 'Your nervous system has a zone where you can cope well with stress. Read each zone to recognize when you have left it and what helps you return.'),
+            steps: t('windowOfToleranceExplainer.howToSteps', { returnObjects: true, defaultValue: [
+              'Read through all three zones to understand the full range.',
+              "Notice which zone you're in right now.",
+              'Try the suggested regulation technique for that zone to help you return to your window.',
+            ] }) as string[],
+          }} />
           {/* Visual zones */}
           {ZONES.map((zone) => (
             <div key={zone.name} className={`rounded-xl border-2 p-4 ${zone.color}`}>

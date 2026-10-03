@@ -479,7 +479,14 @@
     "howDidItGo": "How did it go?",
     "pleasureHint": "How enjoyable was it?",
     "masteryHint": "How accomplished do you feel?",
-    "toastSaveFailedTitle": "Could not save that"
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment — even before you feel motivated to do them.",
+    "howToSteps": [
+      "Pick an activity from the quick picks, or add your own — something small still counts.",
+      "Do the activity even without motivation — action usually comes before motivation, not after.",
+      "Afterward, rate how much pleasure and mastery it gave you — this builds real evidence of what helps.",
+      "Check your completed list when you're stuck for ideas on what to try next."
+    ]
   },
   "focusBlock": {
     "title": "Focus Block Scheduler",
@@ -506,7 +513,14 @@
     "sessionSaved": "Session saved!",
     "sessionSavedDesc": "You're building healthier thinking patterns.",
     "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "thoughtPlaceholder": "Write down what's on your mind...",
+    "howToSummary": "Give yourself permission to think through a worry — but only for a set time. This contains rumination instead of letting it take over your whole day.",
+    "howToSteps": [
+      "Name the specific thought or worry you want to focus on.",
+      "Start the timer and let yourself fully think it through — no judging, no solving, just thinking.",
+      "When time's up, stop and jot down any insight before moving on.",
+      "If the worry comes back later, remind yourself you already gave it its time."
+    ]
   },
   "worryTree": {
     "title": "Worry Tree",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
     "keyTakeawayLabel": "Key takeaway",
     "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.",
-    "tryThoughtChallengerBtn": "Try the Thought Challenger →"
+    "tryThoughtChallengerBtn": "Try the Thought Challenger →",
+    "howToSummary": "Anxiety feeds itself through a loop. Tap each stage to see what's happening and why it keeps going.",
+    "howToSteps": [
+      "Tap each stage of the cycle to read what happens at that point.",
+      "Notice where in the loop you usually get caught.",
+      "Use the related tool below to practice breaking the cycle at that stage."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Cognitive Distortions Guide",
@@ -646,6 +666,12 @@
         "example": "\"My friend cancelled. it must be because of me.\"",
         "fix": "Consider all possible explanations, not just self-blame."
       }
+    ],
+    "howToSummary": "Thinking traps make situations feel worse than they really are. Tap each one to see an example and a way to counter it.",
+    "howToSteps": [
+      "Tap a distortion to see a real-world example of how it sounds in your head.",
+      "Read the suggested reframe next to it.",
+      "Notice which ones show up most for you — that's where to focus first."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emotional",
       "physical": "Physical",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "A boundary only works if you have the words ready before you need them. Write the boundary and a response script now, while you're calm.",
+    "howToSteps": [
+      "Pick the area of life where you need a boundary.",
+      "Write the boundary itself in plain, simple terms.",
+      "Draft a short response script you can say out loud in the moment.",
+      "Mark it \"used\" each time you say it — that builds confidence it gets easier."
+    ]
   },
   "communicationTemplates": {
     "title": "Communication Templates",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Recent triggers",
     "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
     "emptyTitle": "No triggers logged yet.",
-    "emptySubtitle": "Tracking patterns helps you and your therapist."
+    "emptySubtitle": "Tracking patterns helps you and your therapist.",
+    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded — patterns become visible once you compare a few entries.",
+    "howToSteps": [
+      "Log the situation as soon as you can afterward, while details are fresh.",
+      "Pick the feeling it brought up and rate how intense it was.",
+      "Note how you actually responded — not how you wish you had.",
+      "Review past entries every so often to spot recurring triggers or useful responses."
+    ]
   },
   "weeklyReflection": {
     "title": "Weekly Reflection",
@@ -1196,7 +1236,13 @@
           "Often linked to early trauma"
         ]
       }
-    }
+    },
+    "howToSummary": "How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.",
+    "howToSteps": [
+      "Tap each attachment style to read its core pattern and traits.",
+      "Notice which style(s) sound most like you — most people are a mix depending on the relationship.",
+      "Use this as a starting point for self-understanding, not a fixed label."
+    ]
   },
   "stressResponseExplainer": {
     "title": "The Stress Response",
@@ -1246,7 +1292,13 @@
           "Losing sense of self"
         ]
       }
-    }
+    },
+    "howToSummary": "Your nervous system has four automatic responses to perceived threat. Tap each one to see its signs and learn which one you default to.",
+    "howToSteps": [
+      "Tap each response to see its signs.",
+      "Notice which one feels most familiar to you under stress.",
+      "Try the suggested regulation technique when you notice that response happening."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "The Window of Tolerance",
@@ -1291,7 +1343,13 @@
         ],
         "regulation": "Movement, sensory stimulation, temperature change"
       }
-    }
+    },
+    "howToSummary": "Your nervous system has a zone where you can cope well with stress. Read each zone to recognize when you have left it and what helps you return.",
+    "howToSteps": [
+      "Read through all three zones to understand the full range.",
+      "Notice which zone you're in right now.",
+      "Try the suggested regulation technique for that zone to help you return to your window."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing Timer",

@@ -479,7 +479,14 @@
     "howDidItGo": "Bagaimana hasilnya?",
     "pleasureHint": "Seberapa menyenangkan itu?",
     "masteryHint": "Seberapa berhasil Anda merasakannya?",
-    "toastSaveFailedTitle": "Itu tidak dapat disimpan"
+    "toastSaveFailedTitle": "Itu tidak dapat disimpan",
+    "howToSummary": "Aktivasi perilaku melawan mood rendah dengan menjadwalkan aktivitas yang memberi kesenangan atau rasa pencapaian — bahkan sebelum kamu merasa termotivasi untuk melakukannya.",
+    "howToSteps": [
+      "Pilih aktivitas dari pilihan cepat, atau tambahkan sendiri — hal kecil pun tetap berarti.",
+      "Lakukan aktivitas itu meski tanpa motivasi — tindakan biasanya datang sebelum motivasi, bukan sesudahnya.",
+      "Setelahnya, beri nilai seberapa besar kesenangan dan pencapaian yang didapat — ini membangun bukti nyata tentang apa yang membantu.",
+      "Lihat daftar yang sudah selesai saat kamu kehabisan ide."
+    ]
   },
   "focusBlock": {
     "title": "Penjadwal Blok Fokus",
@@ -506,7 +513,14 @@
     "sessionSaved": "Sesi disimpan!",
     "sessionSavedDesc": "Anda sedang membangun pola pikir yang lebih sehat.",
     "insightPlaceholder": "Apakah Anda mendapatkan wawasan baru? Apakah kekhawatiran ini bisa ditindaklanjuti?",
-    "thoughtPlaceholder": "Tuliskan apa yang ada di pikiran Anda..."
+    "thoughtPlaceholder": "Tuliskan apa yang ada di pikiran Anda...",
+    "howToSummary": "Beri dirimu izin untuk memikirkan kekhawatiran — tapi hanya untuk waktu yang ditentukan. Ini membatasi perenungan agar tidak menguasai seluruh harimu.",
+    "howToSteps": [
+      "Sebutkan pikiran atau kekhawatiran spesifik yang ingin kamu fokuskan.",
+      "Mulai timer dan biarkan dirimu benar-benar memikirkannya — tanpa menghakimi, tanpa menyelesaikan, hanya berpikir.",
+      "Saat waktu habis, berhenti dan catat wawasan apa pun sebelum melanjutkan.",
+      "Jika kekhawatiran itu kembali nanti, ingatkan dirimu bahwa kamu sudah memberinya waktu."
+    ]
   },
   "worryTree": {
     "title": "Pohon Kekhawatiran",
@@ -595,7 +609,13 @@
     "cycleRepeatsNote": "↻ Siklus ini berulang dan semakin intensif seiring waktu",
     "keyTakeawayLabel": "Poin penting",
     "keyTakeawayText": "Penghindaran memberikan kelegaan jangka pendek tetapi merugikan dalam jangka panjang. Memutus siklus ini berarti secara bertahap menghadapi rasa takut alih-alih menghindarinya. inilah dasar dari terapi eksposur.",
-    "tryThoughtChallengerBtn": "Coba Thought Challenger →"
+    "tryThoughtChallengerBtn": "Coba Thought Challenger →",
+    "howToSummary": "Kecemasan memberi makan dirinya sendiri melalui sebuah lingkaran. Ketuk setiap tahap untuk melihat apa yang terjadi dan mengapa itu terus berlanjut.",
+    "howToSteps": [
+      "Ketuk setiap tahap siklus untuk membaca apa yang terjadi pada titik itu.",
+      "Perhatikan di bagian mana dalam lingkaran kamu biasanya terjebak.",
+      "Gunakan alat terkait di bawah untuk berlatih memutus siklus pada tahap itu."
+    ]
   },
   "cognitiveDistortions": {
     "title": "Panduan Distorsi Kognitif",
@@ -646,6 +666,12 @@
         "fix": "Pertimbangkan semua kemungkinan penjelasan, bukan hanya menyalahkan diri sendiri.",
         "name": "Personalisation"
       }
+    ],
+    "howToSummary": "Jebakan pikiran membuat situasi terasa lebih buruk dari yang sebenarnya. Ketuk masing-masing untuk melihat contoh dan cara melawannya.",
+    "howToSteps": [
+      "Ketuk sebuah distorsi untuk melihat contoh nyata bagaimana rasanya di kepalamu.",
+      "Baca pembingkaian ulang yang disarankan di sampingnya.",
+      "Perhatikan mana yang paling sering muncul pada dirimu — itulah yang perlu difokuskan dulu."
     ]
   },
   "boundaryBuilder": {
@@ -698,7 +724,14 @@
       "emotional": "Emosional",
       "physical": "Fisik",
       "digital": "Digital"
-    }
+    },
+    "howToSummary": "Sebuah batasan hanya berhasil jika kamu sudah menyiapkan kata-katanya sebelum membutuhkannya. Tulis batasan dan skrip respons sekarang, saat kamu tenang.",
+    "howToSteps": [
+      "Pilih area kehidupan di mana kamu perlu menetapkan batasan.",
+      "Tulis batasan itu sendiri dengan kata-kata yang sederhana dan jelas.",
+      "Susun skrip respons singkat yang bisa kamu ucapkan saat momennya tiba.",
+      "Tandai sebagai \"digunakan\" setiap kali kamu mengucapkannya — ini membangun keyakinan bahwa itu semakin mudah."
+    ]
   },
   "communicationTemplates": {
     "title": "Skrip Komunikasi",
@@ -893,7 +926,14 @@
     "recentTriggersHeading": "Pemicu terbaru",
     "entryIntensity": "{{emotion}} · Intensitas {{intensity}}/10",
     "emptyTitle": "Belum ada pemicu yang dicatat.",
-    "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda."
+    "emptySubtitle": "Melacak pola membantu Anda dan terapis Anda.",
+    "howToSummary": "Lacak apa yang memicu emosi kuat, seberapa intens, dan bagaimana kamu bereaksi — pola akan terlihat begitu kamu membandingkan beberapa catatan.",
+    "howToSteps": [
+      "Catat situasinya secepat mungkin setelah terjadi, selagi detailnya masih segar.",
+      "Pilih perasaan yang muncul dan beri nilai intensitasnya.",
+      "Catat bagaimana kamu benar-benar bereaksi — bukan bagaimana kamu ingin bereaksi.",
+      "Tinjau catatan lama sesekali untuk menemukan pemicu berulang atau respons yang berguna."
+    ]
   },
   "weeklyReflection": {
     "title": "Refleksi Mingguan",
@@ -1188,7 +1228,13 @@
           "Sering terkait dengan trauma masa kecil"
         ]
       }
-    }
+    },
+    "howToSummary": "Cara kamu belajar terhubung di awal kehidupan membentuk pola hubunganmu sekarang. Ketuk setiap gaya untuk melihat ciri-cirinya.",
+    "howToSteps": [
+      "Ketuk setiap gaya kelekatan untuk membaca pola inti dan ciri-cirinya.",
+      "Perhatikan gaya mana yang paling mirip denganmu — kebanyakan orang adalah campuran tergantung hubungannya.",
+      "Gunakan ini sebagai titik awal untuk memahami diri, bukan label yang tetap."
+    ]
   },
   "stressResponseExplainer": {
     "title": "Respons Stres",
@@ -1238,7 +1284,13 @@
           "Kehilangan jati diri"
         ]
       }
-    }
+    },
+    "howToSummary": "Sistem sarafmu memiliki empat respons otomatis terhadap ancaman yang dirasakan. Ketuk masing-masing untuk melihat tandanya dan mengetahui mana yang biasa kamu gunakan.",
+    "howToSteps": [
+      "Ketuk setiap respons untuk melihat tandanya.",
+      "Perhatikan mana yang paling terasa familier saat kamu stres.",
+      "Coba teknik regulasi yang disarankan saat kamu menyadari respons itu terjadi."
+    ]
   },
   "windowOfToleranceExplainer": {
     "title": "Jendela Toleransi",
@@ -1283,7 +1335,13 @@
         ],
         "regulation": "Gerakan, stimulasi sensorik, perubahan suhu"
       }
-    }
+    },
+    "howToSummary": "Sistem sarafmu memiliki zona di mana kamu bisa mengatasi stres dengan baik. Baca setiap zona untuk mengenali kapan kamu keluar darinya dan apa yang membantu kamu kembali.",
+    "howToSteps": [
+      "Baca ketiga zona untuk memahami keseluruhan rentangnya.",
+      "Perhatikan zona mana yang sedang kamu alami sekarang.",
+      "Coba teknik regulasi yang disarankan untuk zona itu agar kamu bisa kembali ke jendelamu."
+    ]
   },
   "urgeSurfingTimer": {
     "title": "Pengatur Waktu Menaklukkan Dorongan",
