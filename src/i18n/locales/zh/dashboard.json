@@ -2357,7 +2357,8 @@
       "all": "全部",
       "checkins": "签到",
       "journal": "日记",
-      "ritual": "晚间仪式"
+      "ritual": "晚间仪式",
+      "toolkit": "工具包"
     },
     "gathering": "正在收集您的签到记录…",
     "emptyState": "你的故事从第一次签到开始。准备好时，花一点时间记录下来吧。",

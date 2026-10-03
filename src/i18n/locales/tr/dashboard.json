@@ -2354,7 +2354,8 @@
       "all": "Tümü",
       "journal": "Günlük",
       "ritual": "Akşam ritüeli",
-      "checkins": "Check-in'ler"
+      "checkins": "Check-in'ler",
+      "toolkit": "Araç Seti"
     },
     "gathering": "Check-in'lerin toplanıyor…",
     "emptyState": "Hikayen tek bir check-in ile başlar. Hazır olduğunda bir an ayır.",

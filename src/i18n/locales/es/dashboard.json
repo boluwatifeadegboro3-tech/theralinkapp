@@ -2356,7 +2356,8 @@
       "all": "Todo",
       "checkins": "Registros",
       "journal": "Diario",
-      "ritual": "Ritual nocturno"
+      "ritual": "Ritual nocturno",
+      "toolkit": "Herramientas"
     },
     "gathering": "Reuniendo tus registros…",
     "emptyState": "Tu historia empieza con un solo registro. Tómate un momento cuando estés listo/a.",

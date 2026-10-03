@@ -2356,7 +2356,8 @@
       "all": "Tout",
       "checkins": "Bilans",
       "journal": "Journal",
-      "ritual": "Rituel du soir"
+      "ritual": "Rituel du soir",
+      "toolkit": "Boîte à outils"
     },
     "gathering": "Rassemblement de vos bilans…",
     "emptyState": "Votre histoire commence par un simple bilan. Prenez un moment quand vous serez prêt.",

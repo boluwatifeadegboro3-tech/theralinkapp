@@ -2357,7 +2357,8 @@
       "all": "Alle",
       "checkins": "Check-ins",
       "journal": "Tagebuch",
-      "ritual": "Abendritual"
+      "ritual": "Abendritual",
+      "toolkit": "Toolkit"
     },
     "gathering": "Ihre Check-ins werden zusammengestellt…",
     "emptyState": "Ihre Geschichte beginnt mit einem einzigen Check-in. Nehmen Sie sich einen Moment, wenn Sie bereit sind.",

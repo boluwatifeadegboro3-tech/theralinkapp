@@ -2354,7 +2354,8 @@
       "all": "Tất cả",
       "checkins": "Điểm danh",
       "journal": "Nhật ký",
-      "ritual": "Nghi thức buổi tối"
+      "ritual": "Nghi thức buổi tối",
+      "toolkit": "Bộ công cụ"
     },
     "gathering": "Đang thu thập các lượt điểm danh của bạn…",
     "emptyState": "Câu chuyện của bạn bắt đầu bằng một lượt điểm danh. Hãy dành một khoảnh khắc khi bạn sẵn sàng.",

@@ -2366,7 +2366,8 @@
       "all": "Wszystko",
       "checkins": "Check-iny",
       "journal": "Dziennik",
-      "ritual": "Rytuał wieczorny"
+      "ritual": "Rytuał wieczorny",
+      "toolkit": "Narzędzia"
     },
     "gathering": "Zbieranie Twoich check-inów…",
     "emptyState": "Twoja historia zaczyna się od jednego check-inu. Poświęć chwilę, kiedy będziesz gotowy/a.",

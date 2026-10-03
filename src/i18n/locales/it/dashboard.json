@@ -2356,7 +2356,8 @@
       "all": "Tutto",
       "checkins": "Check-in",
       "journal": "Diario",
-      "ritual": "Rituale serale"
+      "ritual": "Rituale serale",
+      "toolkit": "Strumenti"
     },
     "gathering": "Raccolta dei tuoi check-in…",
     "emptyState": "La tua storia inizia con un singolo check-in. Prenditi un momento quando sei pronto.",
