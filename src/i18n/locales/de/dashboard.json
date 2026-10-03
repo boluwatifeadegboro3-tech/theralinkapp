@@ -1591,7 +1591,12 @@
     "momentYouChose": "Ein Moment, den Sie festhalten wollten",
     "reflectionDefaultTitle": "Reflexion",
     "nothingWrittenReflection": "In dieser Reflexion wurde nichts geschrieben.",
-    "conversationAriaLabel": "Check-in-Gespräch"
+    "conversationAriaLabel": "Check-in-Gespräch",
+    "moodSummary": "Die Stimmung war {{word}} ({{score}}/10)",
+    "stressSummary": "Der Stress fühlte sich {{word}} an ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Außerdem kam auf",
+    "noticedInBody": "Im Körper bemerkt"
   },
   "reflectionsPage": {
     "writeReflection": "Reflexion schreiben",
@@ -2030,6 +2035,20 @@
     "removeTitle": "Aus gespeicherter Arbeit entfernen",
     "seeAll": "Alle ansehen"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Zurück zum Dashboard",
+    "heading": "Deine gespeicherten Einträge",
+    "subtitle": "Alles, was du begonnen hast, genau dort weitermachen, wo du aufgehört hast.",
+    "loading": "Deine gespeicherten Einträge werden geladen...",
+    "emptyState": "Noch nichts gespeichert. Wenn du ein Tool, einen Track oder einen Tagebucheintrag beginnst, erscheint er hier, damit du weitermachen kannst.",
+    "done": "Erledigt",
+    "removeAriaLabel": "{{label}} entfernen",
+    "removeTitle": "Aus gespeicherten Einträgen entfernen",
+    "meta": {
+      "title": "Gespeicherte Einträge",
+      "description": "Alles, was du begonnen und gespeichert hast — mach dort weiter, wo du aufgehört hast."
+    }
+  },
   "sectionHeader": {
     "showLess": "Weniger anzeigen",
     "all": "Alle"
@@ -2278,7 +2297,8 @@
       "savedNoMood": "Gespeichert, keine Stimmung erfasst",
       "worthNoticing": "Bemerkenswert",
       "recurring": "Wiederkehrend",
-      "earlyWatching": "Früh — wird noch beobachtet"
+      "earlyWatching": "Früh — wird noch beobachtet",
+      "goingWellShowingUp": "Kommt immer wieder vor"
     },
     "lastPeriod": "Letzte {{range}}",
     "savedEntries": "{{count}} gespeicherte Einträge in diesem Zeitraum",
@@ -2309,7 +2329,24 @@
       "helps": "Schließen Sie eine Aktion ab und sagen Sie, wie sie sich angefühlt hat. Theralink nennt etwas nur dann hilfreich, wenn Ihr Feedback das bestätigt."
     },
     "doItNow": "Jetzt machen",
-    "timeRangeAriaLabel": "Zeitraum"
+    "timeRangeAriaLabel": "Zeitraum",
+    "rhythmTruncatedNote": "Zeigt die letzten {{shown}} von {{total}} Tagen in diesem Zeitraum.",
+    "atAGlance": {
+      "whatsHappening": "Was gerade los ist",
+      "whatHelpsYou": "Was dir hilft",
+      "whatToDoNext": "Was als Nächstes",
+      "doItAgain": "\"{{label}}\" noch einmal machen",
+      "tryItAgain": "\"{{label}}\" noch einmal versuchen",
+      "doACheckIn": "Check-in machen",
+      "notEnoughYet": "Noch nicht genug Daten. Bewerte, wie sich eine Übung angefühlt hat, dann füllt sich das hier.",
+      "nothingStandsOut": "Noch nichts Auffälliges aus deinen Bewertungen."
+    },
+    "scoreCard": {
+      "title": "Wohlbefindens-Score",
+      "notEnoughData": "Noch nicht genug Check-ins in diesem Zeitraum für einen Score — mindestens 3 mit Stimmungs-, Schlaf-, Stress- oder Energiewert sind nötig.",
+      "vsPrevious": "ggü. den vorherigen {{range}}",
+      "description": "Ein Wert von 0–100 aus Stimmung, Stress, Schlaf und Energie, gemittelt über diesen Zeitraum."
+    }
   },
   "historyPage": {
     "eyebrow": "Verlauf",
@@ -2327,7 +2364,11 @@
     "loadingMore": "Wird geladen…",
     "viewAllEntries": "Alle Einträge ansehen",
     "today": "HEUTE",
-    "yesterday": "GESTERN"
+    "yesterday": "GESTERN",
+    "savedFromToolkit": {
+      "title": "Aus dem Toolkit gespeichert",
+      "seeAll": "Alle anzeigen"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Eine Reflexion",
@@ -2600,7 +2641,9 @@
     "fromTracks": "Von: Programme",
     "fromJournal": "Von: Journal",
     "journalDraft": "Journal-Entwurf",
-    "trackFallback": "Programm"
+    "trackFallback": "Programm",
+    "fromSkills": "Von: Toolkit > Fähigkeiten",
+    "practiceAgainPreview": "Das noch einmal üben"
   },
   "timeline": {
     "kindLabels": {

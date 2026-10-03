@@ -1590,7 +1590,12 @@
     "moodSteady": "sabit",
     "stressNoticeable": "belirgin",
     "notDifferentOutcome": "fark etmedi",
-    "conversationAriaLabel": "Check-in sohbeti"
+    "conversationAriaLabel": "Check-in sohbeti",
+    "moodSummary": "Ruh hali {{word}} ({{score}}/10)",
+    "stressSummary": "Stres {{word}} hissedildi ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Ayrıca ortaya çıkanlar",
+    "noticedInBody": "Vücutta fark edilenler"
   },
   "reflectionsPage": {
     "writeReflection": "Yansıma yaz",
@@ -2029,6 +2034,20 @@
     "seeAll": "Tümünü gör",
     "done": "Bitti"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Panele dön",
+    "heading": "Kaydedilen çalışman",
+    "subtitle": "Başladığın her şeye tam kaldığın yerden devam et.",
+    "loading": "Kaydedilen çalışman yükleniyor...",
+    "emptyState": "Henüz kaydedilen bir şey yok. Bir araç, parkur ya da günlük kaydı başlattığında burada görünecek, böylece kaldığın yerden devam edebilirsin.",
+    "done": "Tamamlandı",
+    "removeAriaLabel": "{{label}} öğesini kaldır",
+    "removeTitle": "Kaydedilen çalışmadan kaldır",
+    "meta": {
+      "title": "Kaydedilen çalışma",
+      "description": "Başlayıp kaydettiğin her şey — kaldığın yerden devam et."
+    }
+  },
   "sectionHeader": {
     "showLess": "Daha az göster",
     "all": "Tümü"
@@ -2277,7 +2296,8 @@
       "worthNoticing": "Fark edilmeye değer",
       "savedNoMood": "Kaydedildi, ruh hali girilmedi",
       "recurring": "Tekrarlayan",
-      "earlyWatching": "Erken — hâlâ izleniyor"
+      "earlyWatching": "Erken — hâlâ izleniyor",
+      "goingWellShowingUp": "Tekrar tekrar ortaya çıkıyor"
     },
     "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
     "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
@@ -2308,7 +2328,24 @@
     "timesCount": "{{count}} kez",
     "seeMorePatterns_one": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
     "seeMorePatterns_other": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
-    "timeRangeAriaLabel": "Zaman aralığı"
+    "timeRangeAriaLabel": "Zaman aralığı",
+    "rhythmTruncatedNote": "Bu aralıktaki {{total}} günün en son {{shown}} günü gösteriliyor.",
+    "atAGlance": {
+      "whatsHappening": "Neler oluyor",
+      "whatHelpsYou": "Sana ne yardımcı oluyor",
+      "whatToDoNext": "Sırada ne var",
+      "doItAgain": "\"{{label}}\" tekrar yap",
+      "tryItAgain": "\"{{label}}\" tekrar dene",
+      "doACheckIn": "Check-in yap",
+      "notEnoughYet": "Henüz söylemek için yeterli değil. Bir egzersizden sonra nasıl hissettiğini değerlendir, burası dolacak.",
+      "nothingStandsOut": "Değerlendirmelerinden henüz öne çıkan bir şey yok."
+    },
+    "scoreCard": {
+      "title": "İyi oluş puanı",
+      "notEnoughData": "Bu aralıkta puan göstermek için henüz yeterli check-in yok — ruh hali, uyku, stres ya da enerji değerlendirmesi olan en az 3 check-in gerekiyor.",
+      "vsPrevious": "önceki {{range}} ile karşılaştırıldığında",
+      "description": "Bu aralıkta ortalaması alınan ruh hali, stres, uyku ve enerjinin 0–100 arası bir ölçümü."
+    }
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -2326,7 +2363,11 @@
     "today": "BUGÜN",
     "yesterday": "DÜN",
     "back": "Geri",
-    "filterAria": "Girdileri filtrele"
+    "filterAria": "Girdileri filtrele",
+    "savedFromToolkit": {
+      "title": "Araç Setinden Kaydedildi",
+      "seeAll": "Tümünü gör"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Bir yansıma",
@@ -2599,7 +2640,9 @@
     "fromTracks": "Kaynak: Programlar",
     "fromJournal": "Kaynak: Günlük",
     "journalDraft": "Günlük taslağı",
-    "trackFallback": "Program"
+    "trackFallback": "Program",
+    "fromSkills": "Kaynak: Araç Seti > Beceriler",
+    "practiceAgainPreview": "Bunu tekrar pratik yap"
   },
   "timeline": {
     "kindLabels": {

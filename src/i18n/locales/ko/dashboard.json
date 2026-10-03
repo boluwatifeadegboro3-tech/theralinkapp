@@ -1590,7 +1590,12 @@
     "reflectionDefaultTitle": "성찰",
     "nothingWrittenReflection": "이 성찰에는 작성된 내용이 없습니다.",
     "outOf10": "10점 만점",
-    "conversationAriaLabel": "체크인 대화"
+    "conversationAriaLabel": "체크인 대화",
+    "moodSummary": "기분은 {{word}}했어요 ({{score}}/10)",
+    "stressSummary": "스트레스는 {{word}}하게 느껴졌어요 ({{score}}/10)",
+    "summarySeparator": " · ",
+    "alsoCameUp": "함께 나타난 것",
+    "noticedInBody": "몸에서 느낀 것"
   },
   "reflectionsPage": {
     "writeReflection": "성찰 작성하기",
@@ -2029,6 +2034,20 @@
     "removeTitle": "저장된 작업에서 제거",
     "seeAll": "전체 보기"
   },
+  "savedWorkPage": {
+    "backToDashboard": "대시보드로 돌아가기",
+    "heading": "저장된 작업",
+    "subtitle": "시작했던 모든 작업을 멈췄던 바로 그 지점부터 이어서 할 수 있어요.",
+    "loading": "저장된 작업을 불러오는 중...",
+    "emptyState": "아직 저장된 항목이 없어요. 도구나 트랙, 일기를 시작하면 여기에 표시되어 다시 이어갈 수 있어요.",
+    "done": "완료",
+    "removeAriaLabel": "{{label}} 삭제",
+    "removeTitle": "저장된 작업에서 삭제",
+    "meta": {
+      "title": "저장된 작업",
+      "description": "시작하고 저장한 모든 것 — 멈췄던 곳부터 다시 시작하세요."
+    }
+  },
   "sectionHeader": {
     "showLess": "간단히 보기",
     "all": "전체"
@@ -2277,7 +2296,8 @@
       "savedNoMood": "저장됨, 기분 기록 없음",
       "worthNoticing": "알아차릴 만함",
       "recurring": "반복됨",
-      "earlyWatching": "초기 — 계속 지켜보는 중"
+      "earlyWatching": "초기 — 계속 지켜보는 중",
+      "goingWellShowingUp": "계속 나타나는 것"
     },
     "lastPeriod": "지난 {{range}}",
     "savedEntries": "이 기간 저장된 항목 {{count}}개",
@@ -2308,7 +2328,24 @@
       "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요."
     },
     "doItNow": "지금 하기",
-    "timeRangeAriaLabel": "기간"
+    "timeRangeAriaLabel": "기간",
+    "rhythmTruncatedNote": "이 기간의 {{total}}일 중 최근 {{shown}}일을 표시하고 있어요.",
+    "atAGlance": {
+      "whatsHappening": "지금 일어나고 있는 일",
+      "whatHelpsYou": "당신에게 도움이 되는 것",
+      "whatToDoNext": "다음에 할 일",
+      "doItAgain": "\"{{label}}\" 다시 하기",
+      "tryItAgain": "\"{{label}}\" 다시 시도하기",
+      "doACheckIn": "체크인하기",
+      "notEnoughYet": "아직 말하기엔 부족해요. 연습 후 느낀 점을 평가하면 여기에 채워져요.",
+      "nothingStandsOut": "아직 평가에서 두드러지는 것이 없어요."
+    },
+    "scoreCard": {
+      "title": "웰빙 점수",
+      "notEnoughData": "이 기간에는 점수를 표시할 만큼 체크인이 충분하지 않아요 — 기분, 수면, 스트레스, 에너지 평가가 있는 체크인이 최소 3개 필요해요.",
+      "vsPrevious": "이전 {{range}} 대비",
+      "description": "이 기간 동안 평균한 기분·스트레스·수면·에너지의 0~100 지표예요."
+    }
   },
   "historyPage": {
     "eyebrow": "기록",
@@ -2326,7 +2363,11 @@
     "loadingMore": "불러오는 중…",
     "viewAllEntries": "전체 항목 보기",
     "today": "오늘",
-    "yesterday": "어제"
+    "yesterday": "어제",
+    "savedFromToolkit": {
+      "title": "도구 모음에서 저장됨",
+      "seeAll": "모두 보기"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "성찰",
@@ -2599,7 +2640,9 @@
     "fromTracks": "출처: 트랙",
     "fromJournal": "출처: 저널",
     "journalDraft": "저널 초안",
-    "trackFallback": "트랙"
+    "trackFallback": "트랙",
+    "fromSkills": "출처: 도구 모음 > 스킬",
+    "practiceAgainPreview": "다시 연습하기"
   },
   "timeline": {
     "kindLabels": {

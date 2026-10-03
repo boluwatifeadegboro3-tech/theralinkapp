@@ -58,7 +58,12 @@
     "momentYouChose": "ช่วงเวลาที่คุณเลือกเก็บไว้",
     "reflectionDefaultTitle": "การทบทวน",
     "nothingWrittenReflection": "ไม่มีสิ่งใดเขียนไว้ในการทบทวนนี้",
-    "conversationAriaLabel": "บทสนทนาการเช็คอิน"
+    "conversationAriaLabel": "บทสนทนาการเช็คอิน",
+    "moodSummary": "อารมณ์รู้สึก{{word}} ({{score}}/10)",
+    "stressSummary": "ความเครียดรู้สึก{{word}} ({{score}}/10)",
+    "summarySeparator": " · ",
+    "alsoCameUp": "สิ่งที่เกิดขึ้นด้วย",
+    "noticedInBody": "สิ่งที่รู้สึกในร่างกาย"
   },
   "reflectionsPage": {
     "writeReflection": "เขียนการทบทวน",
@@ -2027,6 +2032,20 @@
     "removeTitle": "ลบออกจากงานที่บันทึกไว้",
     "seeAll": "ดูทั้งหมด"
   },
+  "savedWorkPage": {
+    "backToDashboard": "กลับไปที่แดชบอร์ด",
+    "heading": "งานที่บันทึกไว้ของคุณ",
+    "subtitle": "ทุกสิ่งที่คุณเริ่มไว้ กลับมาทำต่อได้จากจุดที่ค้างไว้พอดี",
+    "loading": "กำลังโหลดงานที่บันทึกไว้...",
+    "emptyState": "ยังไม่มีสิ่งใดถูกบันทึกไว้ เมื่อคุณเริ่มใช้เครื่องมือ แทร็ก หรือบันทึกประจำวัน รายการจะปรากฏที่นี่เพื่อให้คุณกลับมาทำต่อได้",
+    "done": "เสร็จสิ้น",
+    "removeAriaLabel": "ลบ {{label}}",
+    "removeTitle": "ลบออกจากงานที่บันทึกไว้",
+    "meta": {
+      "title": "งานที่บันทึกไว้",
+      "description": "ทุกสิ่งที่คุณเริ่มและบันทึกไว้ — กลับมาทำต่อได้จากจุดที่ค้างไว้"
+    }
+  },
   "sectionHeader": {
     "showLess": "แสดงน้อยลง",
     "all": "ทั้งหมด"
@@ -2275,7 +2294,8 @@
       "savedNoMood": "บันทึกแล้ว ไม่มีข้อมูลอารมณ์",
       "worthNoticing": "ควรค่าแก่การสังเกต",
       "recurring": "เกิดขึ้นซ้ำ",
-      "earlyWatching": "เริ่มต้น — ยังคงเฝ้าติดตาม"
+      "earlyWatching": "เริ่มต้น — ยังคงเฝ้าติดตาม",
+      "goingWellShowingUp": "ปรากฏขึ้นซ้ำ ๆ"
     },
     "lastPeriod": "{{range}}ที่ผ่านมา",
     "savedEntries": "บันทึกไว้ {{count}} รายการในช่วงเวลานี้",
@@ -2306,7 +2326,24 @@
       "helps": "ทำกิจกรรมหนึ่งอย่างให้เสร็จและบอกว่ารู้สึกอย่างไร Theralink จะเรียกสิ่งใดว่าช่วยได้ก็ต่อเมื่อข้อเสนอแนะของคุณสนับสนุนเท่านั้น"
     },
     "doItNow": "ทำเลยตอนนี้",
-    "timeRangeAriaLabel": "ช่วงเวลา"
+    "timeRangeAriaLabel": "ช่วงเวลา",
+    "rhythmTruncatedNote": "กำลังแสดง {{shown}} วันล่าสุดจากทั้งหมด {{total}} วันในช่วงนี้",
+    "atAGlance": {
+      "whatsHappening": "สิ่งที่กำลังเกิดขึ้น",
+      "whatHelpsYou": "สิ่งที่ช่วยคุณได้",
+      "whatToDoNext": "สิ่งที่ควรทำต่อไป",
+      "doItAgain": "ทำ \"{{label}}\" อีกครั้ง",
+      "tryItAgain": "ลอง \"{{label}}\" อีกครั้ง",
+      "doACheckIn": "เช็คอิน",
+      "notEnoughYet": "ยังไม่พอที่จะสรุปได้ ให้คะแนนความรู้สึกหลังทำแบบฝึกหัด แล้วข้อมูลนี้จะเริ่มแสดงผล",
+      "nothingStandsOut": "ยังไม่มีสิ่งใดโดดเด่นจากการให้คะแนนของคุณ"
+    },
+    "scoreCard": {
+      "title": "คะแนนความเป็นอยู่ที่ดี",
+      "notEnoughData": "ยังมีการเช็คอินในช่วงนี้ไม่พอที่จะแสดงคะแนน — ต้องมีอย่างน้อย 3 ครั้งที่มีการให้คะแนนอารมณ์ การนอน ความเครียด หรือพลังงาน",
+      "vsPrevious": "เทียบกับ {{range}} ก่อนหน้า",
+      "description": "ค่าตั้งแต่ 0–100 ของอารมณ์ ความเครียด การนอน และพลังงาน โดยเฉลี่ยในช่วงนี้"
+    }
   },
   "historyPage": {
     "eyebrow": "ประวัติ",
@@ -2324,7 +2361,11 @@
     "loadingMore": "กำลังโหลด…",
     "viewAllEntries": "ดูรายการทั้งหมด",
     "today": "วันนี้",
-    "yesterday": "เมื่อวาน"
+    "yesterday": "เมื่อวาน",
+    "savedFromToolkit": {
+      "title": "บันทึกจากชุดเครื่องมือ",
+      "seeAll": "ดูทั้งหมด"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "การทบทวน",
@@ -2597,7 +2638,9 @@
     "fromTracks": "จาก: คอร์ส",
     "fromJournal": "จาก: บันทึกประจำวัน",
     "journalDraft": "ฉบับร่างบันทึกประจำวัน",
-    "trackFallback": "คอร์ส"
+    "trackFallback": "คอร์ส",
+    "fromSkills": "จาก: ชุดเครื่องมือ > ทักษะ",
+    "practiceAgainPreview": "ฝึกสิ่งนี้อีกครั้ง"
   },
   "timeline": {
     "kindLabels": {

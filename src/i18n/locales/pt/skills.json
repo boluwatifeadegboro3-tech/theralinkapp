@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Por exemplo: Como seu corpo se sentiu? Surgiram pensamentos? Algo foi surpreendente ou desafiador?",
     "logPractice": "Salvar e Registrar Esta Prática",
     "introHint": "Leia as instruções abaixo e, em seguida, toque em iniciar quando estiver pronto. Não há pressa. siga seu próprio ritmo.",
-    "timerHint": "O cronômetro é apenas para acompanhamento. leve o tempo que precisar. Pause a qualquer momento."
+    "timerHint": "O cronômetro é apenas para acompanhamento. leve o tempo que precisar. Pause a qualquer momento.",
+    "hearAgain": "Ouvir as instruções novamente",
+    "doItAgain": "Fazer de novo"
   },
   "confidence": {
     "title": "Quão confiante você se sente?",

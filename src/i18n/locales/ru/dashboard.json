@@ -1590,7 +1590,12 @@
     "momentYouChose": "Момент, который вы решили сохранить",
     "reflectionDefaultTitle": "Размышление",
     "nothingWrittenReflection": "В этом размышлении ничего не написано.",
-    "conversationAriaLabel": "Беседа в рамках отметки"
+    "conversationAriaLabel": "Беседа в рамках отметки",
+    "moodSummary": "Настроение было {{word}} ({{score}}/10)",
+    "stressSummary": "Стресс ощущался как {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Также отметили",
+    "noticedInBody": "Замечено в теле"
   },
   "reflectionsPage": {
     "writeReflection": "Написать размышление",
@@ -2029,6 +2034,20 @@
     "removeTitle": "Удалить из сохранённой работы",
     "seeAll": "Смотреть всё"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Назад на панель",
+    "heading": "Сохранённые материалы",
+    "subtitle": "Всё, что вы начали, — продолжайте именно с того места, где остановились.",
+    "loading": "Загрузка сохранённых материалов...",
+    "emptyState": "Пока ничего не сохранено. Когда вы начнёте работу с инструментом, треком или записью в дневнике, она появится здесь, чтобы вы могли вернуться к ней.",
+    "done": "Готово",
+    "removeAriaLabel": "Удалить {{label}}",
+    "removeTitle": "Удалить из сохранённых",
+    "meta": {
+      "title": "Сохранённые материалы",
+      "description": "Всё, что вы начали и сохранили — продолжайте с того места, где остановились."
+    }
+  },
   "sectionHeader": {
     "showLess": "Показать меньше",
     "all": "Все"
@@ -2277,7 +2296,8 @@
       "savedNoMood": "Сохранено, настроение не указано",
       "worthNoticing": "Стоит заметить",
       "recurring": "Повторяется",
-      "earlyWatching": "Рано — пока наблюдаем"
+      "earlyWatching": "Рано — пока наблюдаем",
+      "goingWellShowingUp": "Повторяется снова"
     },
     "lastPeriod": "За последние {{range}}",
     "savedEntries": "{{count}} сохранённых записей за этот период",
@@ -2308,7 +2328,24 @@
       "helps": "Завершите действие и расскажите, каково это было. Theralink назовёт что-то полезным, только если это подтверждается вашей обратной связью."
     },
     "doItNow": "Сделать это сейчас",
-    "timeRangeAriaLabel": "Период времени"
+    "timeRangeAriaLabel": "Период времени",
+    "rhythmTruncatedNote": "Показаны последние {{shown}} из {{total}} дней этого периода.",
+    "atAGlance": {
+      "whatsHappening": "Что происходит",
+      "whatHelpsYou": "Что вам помогает",
+      "whatToDoNext": "Что делать дальше",
+      "doItAgain": "Повторить «{{label}}»",
+      "tryItAgain": "Попробовать «{{label}}» снова",
+      "doACheckIn": "Сделать чек-ин",
+      "notEnoughYet": "Пока недостаточно данных. Оцените, как вы себя почувствовали после упражнения, и это появится здесь.",
+      "nothingStandsOut": "Пока ничего не выделяется из ваших оценок."
+    },
+    "scoreCard": {
+      "title": "Индекс благополучия",
+      "notEnoughData": "Пока недостаточно чек-инов за этот период, чтобы показать индекс — нужно как минимум 3 с оценкой настроения, сна, стресса или энергии.",
+      "vsPrevious": "по сравнению с предыдущими {{range}}",
+      "description": "Показатель от 0 до 100 по настроению, стрессу, сну и энергии, усреднённый за этот период."
+    }
   },
   "historyPage": {
     "eyebrow": "История",
@@ -2326,7 +2363,11 @@
     "loadingMore": "Загрузка…",
     "viewAllEntries": "Смотреть все записи",
     "today": "СЕГОДНЯ",
-    "yesterday": "ВЧЕРА"
+    "yesterday": "ВЧЕРА",
+    "savedFromToolkit": {
+      "title": "Сохранено из инструментов",
+      "seeAll": "Показать все"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Размышление",
@@ -2599,7 +2640,9 @@
     "fromTracks": "Из: Треков",
     "fromJournal": "Из: Дневника",
     "journalDraft": "Черновик дневника",
-    "trackFallback": "Трек"
+    "trackFallback": "Трек",
+    "fromSkills": "Из: Инструменты > Навыки",
+    "practiceAgainPreview": "Потренироваться снова"
   },
   "timeline": {
     "kindLabels": {

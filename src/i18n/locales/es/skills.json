@@ -35,7 +35,9 @@
     "reflectionsPlaceholder": "Por ejemplo: ¿Cómo se sintió tu cuerpo? ¿Surgió algún pensamiento? ¿Hubo algo sorprendente o difícil?",
     "logPractice": "Guardar y registrar esta práctica",
     "introHint": "Lee las instrucciones de abajo y luego toca comenzar cuando estés listo/a. No hay prisa, ve a tu propio ritmo.",
-    "timerHint": "El temporizador es solo una referencia. Tómate el tiempo que necesites. Pausa cuando quieras."
+    "timerHint": "El temporizador es solo una referencia. Tómate el tiempo que necesites. Pausa cuando quieras.",
+    "hearAgain": "Escuchar las instrucciones de nuevo",
+    "doItAgain": "Hacerlo de nuevo"
   },
   "confidence": {
     "title": "¿Qué tan seguro te sientes?",

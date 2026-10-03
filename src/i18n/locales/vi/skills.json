@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Ví dụ: Cơ thể bạn cảm thấy thế nào? Có suy nghĩ nào xuất hiện không? Có điều gì bất ngờ hoặc khó khăn không?",
     "logPractice": "Lưu và ghi lại phần luyện tập này",
     "introHint": "Đọc qua hướng dẫn bên dưới, sau đó chạm vào bắt đầu khi bạn sẵn sàng. Không cần vội — hãy đi theo nhịp độ của riêng bạn.",
-    "timerHint": "Bộ đếm giờ chỉ để theo dõi thôi — hãy dành bao nhiêu thời gian bạn cần. Tạm dừng bất cứ lúc nào."
+    "timerHint": "Bộ đếm giờ chỉ để theo dõi thôi — hãy dành bao nhiêu thời gian bạn cần. Tạm dừng bất cứ lúc nào.",
+    "hearAgain": "Nghe lại hướng dẫn",
+    "doItAgain": "Làm lại"
   },
   "confidence": {
     "title": "Bạn cảm thấy tự tin đến mức nào?",

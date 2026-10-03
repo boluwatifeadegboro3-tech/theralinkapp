@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Bijvoorbeeld: Hoe voelde uw lichaam? Kwamen er gedachten op? Was er iets verrassends of uitdagends?",
     "logPractice": "Opslaan en loggen van deze oefening",
     "introHint": "Lees de onderstaande instructies door en tik vervolgens op 'begin' als u er klaar voor bent. Haast u niet. doe het op uw eigen tempo.",
-    "timerHint": "De timer is alleen om bij te houden. neem zo lang als u nodig heeft. Pauzeer op elk moment."
+    "timerHint": "De timer is alleen om bij te houden. neem zo lang als u nodig heeft. Pauzeer op elk moment.",
+    "hearAgain": "Instructies opnieuw beluisteren",
+    "doItAgain": "Nog eens doen"
   },
   "confidence": {
     "title": "Hoe zelfverzekerd voelt u zich?",

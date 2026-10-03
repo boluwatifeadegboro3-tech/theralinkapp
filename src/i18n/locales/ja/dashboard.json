@@ -1591,7 +1591,12 @@
     "momentYouChose": "あなたが残すことを選んだ瞬間",
     "reflectionDefaultTitle": "振り返り",
     "nothingWrittenReflection": "この振り返りには何も書かれていません。",
-    "conversationAriaLabel": "チェックインの会話"
+    "conversationAriaLabel": "チェックインの会話",
+    "moodSummary": "気分は{{word}}でした（{{score}}/10）",
+    "stressSummary": "ストレスは{{word}}と感じました（{{score}}/10）",
+    "summarySeparator": "・",
+    "alsoCameUp": "ほかに出てきたこと",
+    "noticedInBody": "体で感じたこと"
   },
   "reflectionsPage": {
     "writeReflection": "振り返りを書く",
@@ -2030,6 +2035,20 @@
     "removeTitle": "保存済みの取り組みから削除",
     "seeAll": "すべて見る"
   },
+  "savedWorkPage": {
+    "backToDashboard": "ダッシュボードに戻る",
+    "heading": "保存した作業",
+    "subtitle": "これまでに始めたことを、中断したところから続けられます。",
+    "loading": "保存した作業を読み込んでいます...",
+    "emptyState": "まだ何も保存されていません。ツール、トラック、日記を始めると、ここに表示されて続きから再開できます。",
+    "done": "完了",
+    "removeAriaLabel": "{{label}}を削除",
+    "removeTitle": "保存した作業から削除",
+    "meta": {
+      "title": "保存した作業",
+      "description": "これまでに始めて保存したものすべて — 中断したところから再開できます。"
+    }
+  },
   "sectionHeader": {
     "showLess": "表示を減らす",
     "all": "すべて"
@@ -2278,7 +2297,8 @@
       "savedNoMood": "保存済み、気分の記録なし",
       "worthNoticing": "気づいておく価値がある",
       "recurring": "繰り返し",
-      "earlyWatching": "まだ様子見の段階"
+      "earlyWatching": "まだ様子見の段階",
+      "goingWellShowingUp": "繰り返し現れている"
     },
     "lastPeriod": "過去{{range}}",
     "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
@@ -2309,7 +2329,24 @@
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
     },
     "doItNow": "今すぐ行う",
-    "timeRangeAriaLabel": "期間"
+    "timeRangeAriaLabel": "期間",
+    "rhythmTruncatedNote": "この期間の{{total}}日のうち、直近の{{shown}}日を表示しています。",
+    "atAGlance": {
+      "whatsHappening": "今起きていること",
+      "whatHelpsYou": "あなたに役立つこと",
+      "whatToDoNext": "次にすること",
+      "doItAgain": "「{{label}}」をもう一度行う",
+      "tryItAgain": "「{{label}}」をもう一度試す",
+      "doACheckIn": "チェックインする",
+      "notEnoughYet": "まだ判断するには十分ではありません。エクササイズ後の感じ方を評価すると、ここに表示されます。",
+      "nothingStandsOut": "評価からはまだ際立ったものがありません。"
+    },
+    "scoreCard": {
+      "title": "ウェルビーイングスコア",
+      "notEnoughData": "この期間にはスコアを表示するのに十分なチェックインがまだありません — 気分・睡眠・ストレス・エネルギーの評価が少なくとも3件必要です。",
+      "vsPrevious": "前の{{range}}との比較",
+      "description": "気分・ストレス・睡眠・エネルギーをこの期間で平均した0〜100の数値です。"
+    }
   },
   "historyPage": {
     "eyebrow": "履歴",
@@ -2327,7 +2364,11 @@
     "loadingMore": "読み込んでいます…",
     "viewAllEntries": "すべてのエントリーを見る",
     "today": "今日",
-    "yesterday": "昨日"
+    "yesterday": "昨日",
+    "savedFromToolkit": {
+      "title": "ツールキットから保存",
+      "seeAll": "すべて見る"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "振り返り",
@@ -2600,7 +2641,9 @@
     "fromTracks": "トラックより",
     "fromJournal": "ジャーナルより",
     "journalDraft": "ジャーナルの下書き",
-    "trackFallback": "トラック"
+    "trackFallback": "トラック",
+    "fromSkills": "元: ツールキット > スキル",
+    "practiceAgainPreview": "もう一度練習する"
   },
   "timeline": {
     "kindLabels": {

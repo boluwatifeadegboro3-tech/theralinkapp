@@ -132,12 +132,10 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
         paddingBottom: 'env(safe-area-inset-bottom)',
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(6px)',
-        backdropFilter: isVisible ? 'blur(24px)' : 'blur(0px)',
-        WebkitBackdropFilter: isVisible ? 'blur(24px)' : 'blur(0px)',
         transition: prefersReducedMotion.current
           ? 'none'
-          : `opacity ${FADE_MS}ms ${FADE_EASING}, transform ${FADE_MS}ms ${FADE_EASING}, backdrop-filter ${FADE_MS}ms ${FADE_EASING}, -webkit-backdrop-filter ${FADE_MS}ms ${FADE_EASING}`,
-        willChange: 'opacity, transform, backdrop-filter',
+          : `opacity ${FADE_MS}ms ${FADE_EASING}, transform ${FADE_MS}ms ${FADE_EASING}`,
+        willChange: 'opacity, transform',
         pointerEvents: isVisible ? 'auto' : 'none',
         visibility: isMounted ? 'visible' : 'hidden',
       }}

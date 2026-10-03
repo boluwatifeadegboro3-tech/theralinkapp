@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "例如：您的身体感觉如何？有什么想法出现吗？有什么令人惊讶或具有挑战性的吗？",
     "logPractice": "保存并记录此次练习",
     "introHint": "请阅读下面的说明，准备好后点击开始。不用着急. 按您自己的节奏进行。",
-    "timerHint": "计时器仅供追踪. 您需要多久都可以。随时可以暂停。"
+    "timerHint": "计时器仅供追踪. 您需要多久都可以。随时可以暂停。",
+    "hearAgain": "再次收听说明",
+    "doItAgain": "再做一次"
   },
   "confidence": {
     "title": "您觉得有多自信？",

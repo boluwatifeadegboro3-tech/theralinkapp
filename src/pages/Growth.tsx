@@ -8,7 +8,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
+import { useProgressStory, STORY_RANGE_DAYS, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
@@ -30,10 +30,11 @@ const getRhythmLabels = (t: TFunction): Record<DayPoint['state'], string> => ({
   empty: t('growthPage.rhythmLabels.empty'),
 });
 
-function Rhythm({ daily }: { daily: DayPoint[] }) {
+function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) {
   const { t } = useTranslation('dashboard');
   const rhythmLabels = getRhythmLabels(t);
-  const days = useMemo(() => daily.length > 42 ? daily.slice(-42) : daily, [daily]);
+  const truncated = daily.length > 42;
+  const days = useMemo(() => truncated ? daily.slice(-42) : daily, [daily, truncated]);
   const startLabel = days.length ? format(new Date(`${days[0].date}T00:00:00`), 'MMM d') : '';
 
   return (
@@ -48,6 +49,7 @@ function Rhythm({ daily }: { daily: DayPoint[] }) {
           />
         ))}
       </div>
+      {truncated && <p className="mt-3 text-[11px] text-muted-foreground">{t('growthPage.rhythmTruncatedNote', { shown: days.length, total: totalDays })}</p>}
       <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 text-[11px] text-muted-foreground">
         <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-emerald-600" />{t('growthPage.legend.goodDay')}</span>
         <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-amber-400" />{t('growthPage.legend.mixedDay')}</span>
@@ -68,21 +70,34 @@ const PATTERN_DOT: Record<PatternItem['signal'], string> = {
   steady: 'bg-primary',
   early: 'border border-muted-foreground bg-transparent',
 };
+const GOING_WELL_DOT: Record<PatternItem['signal'], string> = {
+  notice: 'bg-emerald-600',
+  steady: 'bg-emerald-600',
+  early: 'border border-emerald-600/60 bg-transparent',
+};
 
-function PatternCard({ item }: { item: PatternItem }) {
+/**
+ * Patterns and What's going well reuse the same card/list — differentiated
+ * only by a `tone`, not a separate component, since the only real
+ * difference is which bucket a tag landed in (POSITIVE_TAGS). The tone
+ * gives each a distinct accent (neutral/amber vs. emerald) so the two
+ * sections don't read as an identical duplicate pair.
+ */
+function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pattern' | 'positive' }) {
   const { t } = useTranslation('dashboard');
   const [expanded, setExpanded] = useState(false);
   const canExpand = item.occurredOn.length > 0;
+  const dot = tone === 'positive' ? GOING_WELL_DOT[item.signal] : PATTERN_DOT[item.signal];
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className={`rounded-lg border p-4 ${tone === 'positive' ? 'border-emerald-600/20 bg-emerald-600/[0.04]' : 'border-border bg-card'}`}>
       <button
         type="button"
         onClick={() => canExpand && setExpanded((value) => !value)}
         aria-expanded={canExpand ? expanded : undefined}
         className={`flex w-full items-center gap-2.5 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
       >
-        <span className={`h-2 w-2 shrink-0 rounded-full ${PATTERN_DOT[item.signal]}`} />
+        <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
         <p className="flex-1 font-medium capitalize">{item.label}</p>
         <span className="shrink-0 text-xs text-muted-foreground">{t('growthPage.timesCount', { count: item.count })}</span>
         {canExpand && <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />}
@@ -114,7 +129,7 @@ function PatternCard({ item }: { item: PatternItem }) {
  * into one compact row — several tags tied at the same minimum count would
  * otherwise read as a wall of near-identical boilerplate sentences.
  */
-function PatternList({ items, maxVisible = 3 }: { items: PatternItem[]; maxVisible?: number }) {
+function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: PatternItem[]; maxVisible?: number; tone?: 'pattern' | 'positive' }) {
   const { t } = useTranslation('dashboard');
   const [showAll, setShowAll] = useState(false);
   const rest = items.slice(maxVisible);
@@ -122,7 +137,7 @@ function PatternList({ items, maxVisible = 3 }: { items: PatternItem[]; maxVisib
 
   return (
     <div className="mt-5 space-y-3">
-      {visible.map((item) => <PatternCard key={item.label} item={item} />)}
+      {visible.map((item) => <PatternCard key={item.label} item={item} tone={tone} />)}
       {!showAll && rest.length > 0 && (
         <button
           type="button"
@@ -172,18 +187,46 @@ function HelpRow({ item }: { item: HelpItem }) {
 
 /** One plain answer: what's happening, what helps, what to do next. Built only from logged data. */
 function AtAGlance({ summary, helps, checkInCount }: { summary: string; helps: HelpItem[]; checkInCount: number }) {
+  const { t } = useTranslation('dashboard');
   const helped = helps.find((h) => h.status === 'helped before');
   const retry = helps.find((h) => h.status === 'worth trying again' && h.href);
-  const next = helped?.href ? { label: `Do "${helped.label}" again`, href: helped.href } : retry ? { label: `Try "${retry.label}" again`, href: retry.href! } : { label: 'Do a check-in', href: '/check-in' };
+  const next = helped?.href
+    ? { label: t('growthPage.atAGlance.doItAgain', { label: helped.label }), href: helped.href }
+    : retry
+      ? { label: t('growthPage.atAGlance.tryItAgain', { label: retry.label }), href: retry.href! }
+      : { label: t('growthPage.atAGlance.doACheckIn'), href: '/check-in' };
   const rows: [string, string][] = [
-    ["What's happening", summary],
-    ['What helps you', helped ? helped.sentence : checkInCount < 3 ? "Not enough yet to say. Rate how things felt after an exercise and this will fill in." : "Nothing stands out yet from what you've rated."],
+    [t('growthPage.atAGlance.whatsHappening'), summary],
+    [t('growthPage.atAGlance.whatHelpsYou'), helped ? helped.sentence : checkInCount < 3 ? t('growthPage.atAGlance.notEnoughYet') : t('growthPage.atAGlance.nothingStandsOut')],
   ];
   return <section className="rounded-xl border border-border bg-card p-5 space-y-4">
     {rows.map(([title, body]) => <div key={title}><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</p><p className="mt-1 text-[15px] leading-6">{body}</p></div>)}
-    <div><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">What to do next</p>
+    <div><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.atAGlance.whatToDoNext')}</p>
       <Link to={next.href} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"><Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />{next.label}</Link></div>
   </section>;
+}
+
+/** The wellbeing score for the selected range, surfaced directly on the page body (previously only visible inside Month in Review, which needs last-calendar-month data). */
+function WellbeingScoreCard({ score, previousScore, rangeLabel }: { score: number | null; previousScore: number | null; rangeLabel: string }) {
+  const { t } = useTranslation('dashboard');
+  if (score == null) {
+    return <div className="rounded-xl border border-dashed border-border bg-card/50 p-4 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</div>;
+  }
+  const delta = previousScore != null ? score - previousScore : null;
+  return (
+    <div className="rounded-xl border border-border bg-card p-5">
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.scoreCard.title')}</p>
+      <div className="mt-2 flex items-baseline gap-3">
+        <span className="font-display text-4xl">{score}</span>
+        {delta !== null && delta !== 0 && (
+          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
+            {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
+          </span>
+        )}
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">{t('growthPage.scoreCard.description')}</p>
+    </div>
+  );
 }
 
 export default function Growth() {
@@ -202,6 +245,7 @@ export default function Growth() {
       <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('growthPage.eyebrow')}</p><h1 className="mt-2 font-display text-3xl">{t('growthPage.title')}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p></div>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+        <WellbeingScoreCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} />
         <AtAGlance summary={data.summary} helps={data.helps} checkInCount={data.checkInCount} />
         <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
         <section>
@@ -210,14 +254,14 @@ export default function Growth() {
             ? <div className="mt-4 space-y-3">{data.carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
             : <Learning text={t('growthPage.learning.carrying')} />}
         </section>
-        <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
+        <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <section><SectionHeading number="01" title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}</section>
 
         <section>
           <SectionHeading number="02" title={t('growthPage.sections.patternsTitle')} subtitle={t('growthPage.sections.patternsSubtitle')} />
           {data.patterns.length ? <>
-            <PatternList items={data.patterns} />
+            <PatternList items={data.patterns} tone="pattern" />
             <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />{t('growthPage.legend.worthNoticing')}</span>
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />{t('growthPage.legend.recurring')}</span>
@@ -227,8 +271,14 @@ export default function Growth() {
         </section>
 
         <section>
-          <SectionHeading number="03" title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} />
-          {data.goingWell.length ? <PatternList items={data.goingWell} /> : <Learning text={t('growthPage.learning.goingWell')} />}
+          <SectionHeading number="03" title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} tone="positive" />
+          {data.goingWell.length ? <>
+            <PatternList items={data.goingWell} tone="positive" />
+            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-600" />{t('growthPage.legend.goingWellShowingUp')}</span>
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-emerald-600/60" />{t('growthPage.legend.earlyWatching')}</span>
+            </div>
+          </> : <Learning text={t('growthPage.learning.goingWell')} />}
         </section>
 
         <section>
@@ -243,5 +293,5 @@ export default function Growth() {
   </div>;
 }
 
-function SectionHeading({ number, title, subtitle }: { number: string; title: string; subtitle: string }) { return <div className="grid grid-cols-[32px_1fr] gap-3"><p className="pt-1 text-xs text-muted-foreground">{number}</p><div><h2 className="font-display text-2xl">{title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p></div></div>; }
+function SectionHeading({ number, title, subtitle, tone = 'pattern' }: { number: string; title: string; subtitle: string; tone?: 'pattern' | 'positive' }) { return <div className="grid grid-cols-[32px_1fr] gap-3"><p className={`pt-1 text-xs ${tone === 'positive' ? 'text-emerald-600' : 'text-muted-foreground'}`}>{number}</p><div><h2 className="font-display text-2xl">{title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p></div></div>; }
 function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-lg border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }

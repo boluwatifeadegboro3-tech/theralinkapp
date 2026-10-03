@@ -58,7 +58,12 @@
     "momentYouChose": "Sebuah momen yang Anda pilih untuk disimpan",
     "reflectionDefaultTitle": "Refleksi",
     "nothingWrittenReflection": "Tidak ada yang ditulis pada refleksi ini.",
-    "conversationAriaLabel": "Percakapan check-in"
+    "conversationAriaLabel": "Percakapan check-in",
+    "moodSummary": "Suasana hati terasa {{word}} ({{score}}/10)",
+    "stressSummary": "Stres terasa {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Juga muncul",
+    "noticedInBody": "Terasa di tubuh"
   },
   "reflectionsPage": {
     "writeReflection": "Tulis refleksi",
@@ -2027,6 +2032,20 @@
     "removeTitle": "Hapus dari pekerjaan tersimpan",
     "seeAll": "Lihat semua"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Kembali ke dasbor",
+    "heading": "Pekerjaan tersimpan Anda",
+    "subtitle": "Semua yang telah Anda mulai, lanjutkan persis dari tempat Anda berhenti.",
+    "loading": "Memuat pekerjaan tersimpan Anda...",
+    "emptyState": "Belum ada yang disimpan. Saat Anda memulai alat, jalur, atau entri jurnal, itu akan muncul di sini agar Anda bisa melanjutkannya.",
+    "done": "Selesai",
+    "removeAriaLabel": "Hapus {{label}}",
+    "removeTitle": "Hapus dari pekerjaan tersimpan",
+    "meta": {
+      "title": "Pekerjaan tersimpan",
+      "description": "Semua yang telah Anda mulai dan simpan — lanjutkan dari tempat Anda berhenti."
+    }
+  },
   "sectionHeader": {
     "showLess": "Tampilkan lebih sedikit",
     "all": "Semua"
@@ -2275,7 +2294,8 @@
       "savedNoMood": "Tersimpan, suasana hati tidak dicatat",
       "worthNoticing": "Layak diperhatikan",
       "recurring": "Berulang",
-      "earlyWatching": "Awal — masih diamati"
+      "earlyWatching": "Awal — masih diamati",
+      "goingWellShowingUp": "Terus muncul"
     },
     "lastPeriod": "{{range}} terakhir",
     "savedEntries": "{{count}} entri tersimpan dalam periode ini",
@@ -2306,7 +2326,24 @@
       "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
     },
     "doItNow": "Lakukan sekarang",
-    "timeRangeAriaLabel": "Rentang waktu"
+    "timeRangeAriaLabel": "Rentang waktu",
+    "rhythmTruncatedNote": "Menampilkan {{shown}} dari {{total}} hari terakhir pada rentang ini.",
+    "atAGlance": {
+      "whatsHappening": "Apa yang terjadi",
+      "whatHelpsYou": "Apa yang membantu Anda",
+      "whatToDoNext": "Apa selanjutnya",
+      "doItAgain": "Lakukan \"{{label}}\" lagi",
+      "tryItAgain": "Coba \"{{label}}\" lagi",
+      "doACheckIn": "Lakukan check-in",
+      "notEnoughYet": "Belum cukup untuk disimpulkan. Nilai bagaimana rasanya setelah sebuah latihan dan ini akan terisi.",
+      "nothingStandsOut": "Belum ada yang menonjol dari penilaian Anda."
+    },
+    "scoreCard": {
+      "title": "Skor kesejahteraan",
+      "notEnoughData": "Belum cukup check-in dalam rentang ini untuk menampilkan skor — perlu setidaknya 3 dengan penilaian suasana hati, tidur, stres, atau energi.",
+      "vsPrevious": "vs {{range}} sebelumnya",
+      "description": "Pembacaan 0–100 dari suasana hati, stres, tidur, dan energi, dirata-ratakan selama rentang ini."
+    }
   },
   "historyPage": {
     "eyebrow": "Riwayat",
@@ -2324,7 +2361,11 @@
     "loadingMore": "Memuat…",
     "viewAllEntries": "Lihat semua entri",
     "today": "HARI INI",
-    "yesterday": "KEMARIN"
+    "yesterday": "KEMARIN",
+    "savedFromToolkit": {
+      "title": "Disimpan dari Toolkit",
+      "seeAll": "Lihat semua"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Sebuah refleksi",
@@ -2597,7 +2638,9 @@
     "fromTracks": "Dari: Jalur",
     "fromJournal": "Dari: Jurnal",
     "journalDraft": "Draf jurnal",
-    "trackFallback": "Jalur"
+    "trackFallback": "Jalur",
+    "fromSkills": "Dari: Toolkit > Keterampilan",
+    "practiceAgainPreview": "Latih ini lagi"
   },
   "timeline": {
     "kindLabels": {

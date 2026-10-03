@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Misalnya: Bagaimana perasaan tubuh Anda? Adakah pikiran yang muncul? Adakah yang mengejutkan atau menantang?",
     "logPractice": "Simpan dan Catat Latihan Ini",
     "introHint": "Baca petunjuk di bawah ini, lalu ketuk mulai saat Anda siap. Jangan terburu-buru. lakukan sesuai kecepatan Anda sendiri.",
-    "timerHint": "Pengatur waktu hanya untuk melacak. luangkan waktu yang Anda butuhkan. Jeda kapan saja."
+    "timerHint": "Pengatur waktu hanya untuk melacak. luangkan waktu yang Anda butuhkan. Jeda kapan saja.",
+    "hearAgain": "Dengarkan instruksi lagi",
+    "doItAgain": "Lakukan lagi"
   },
   "confidence": {
     "title": "Seberapa yakin Anda?",

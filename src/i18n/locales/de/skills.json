@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Zum Beispiel: Wie hat sich Ihr Körper angefühlt? Kamen Gedanken auf? War etwas überraschend oder herausfordernd?",
     "logPractice": "Diese Übung speichern und protokollieren",
     "introHint": "Lesen Sie die Anweisungen unten durch und tippen Sie dann auf 'Beginnen', wenn Sie bereit sind. Es gibt keinen Grund zur Eile, gehen Sie in Ihrem eigenen Tempo vor.",
-    "timerHint": "Der Timer dient nur der Nachverfolgung, nehmen Sie sich so viel Zeit, wie Sie benötigen. Sie können jederzeit pausieren."
+    "timerHint": "Der Timer dient nur der Nachverfolgung, nehmen Sie sich so viel Zeit, wie Sie benötigen. Sie können jederzeit pausieren.",
+    "hearAgain": "Anleitung noch einmal anhören",
+    "doItAgain": "Noch einmal machen"
   },
   "confidence": {
     "title": "Wie zuversichtlich fühlen Sie sich?",

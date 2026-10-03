@@ -35,7 +35,9 @@
     "reflectionsPlaceholder": "Par exemple : Comment se sentait votre corps ? Des pensées sont-elles apparues ? Quelque chose vous a-t-il surpris(e) ou mis(e) au défi ?",
     "logPractice": "Enregistrer cette pratique",
     "introHint": "Lisez les instructions ci-dessous, puis appuyez sur commencer lorsque vous êtes prêt(e). Pas de précipitation. allez à votre propre rythme.",
-    "timerHint": "Le minuteur sert uniquement de repère. prenez le temps dont vous avez besoin. Mettez en pause à tout moment."
+    "timerHint": "Le minuteur sert uniquement de repère. prenez le temps dont vous avez besoin. Mettez en pause à tout moment.",
+    "hearAgain": "Réécouter les instructions",
+    "doItAgain": "Recommencer"
   },
   "confidence": {
     "title": "Quel est votre niveau de confiance ?",

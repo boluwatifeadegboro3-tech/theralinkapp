@@ -1600,7 +1600,12 @@
     "momentYouChose": "Момент, який ви обрали зберегти",
     "reflectionDefaultTitle": "Рефлексія",
     "nothingWrittenReflection": "У цій рефлексії нічого не написано.",
-    "conversationAriaLabel": "Розмова чек-іну"
+    "conversationAriaLabel": "Розмова чек-іну",
+    "moodSummary": "Настрій був {{word}} ({{score}}/10)",
+    "stressSummary": "Стрес відчувався як {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Також помітили",
+    "noticedInBody": "Відчуто в тілі"
   },
   "reflectionsPage": {
     "writeReflection": "Написати рефлексію",
@@ -2039,6 +2044,20 @@
     "removeTitle": "Видалити зі збереженої роботи",
     "seeAll": "Переглянути все"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Назад до панелі",
+    "heading": "Збережена робота",
+    "subtitle": "Усе, що ви почали, — продовжуйте саме з того місця, де зупинилися.",
+    "loading": "Завантаження збереженої роботи...",
+    "emptyState": "Поки нічого не збережено. Коли ви почнете роботу з інструментом, треком чи записом у щоденнику, вона з'явиться тут, щоб ви могли повернутися до неї.",
+    "done": "Готово",
+    "removeAriaLabel": "Видалити {{label}}",
+    "removeTitle": "Видалити зі збереженої роботи",
+    "meta": {
+      "title": "Збережена робота",
+      "description": "Усе, що ви почали і зберегли — продовжуйте з того місця, де зупинилися."
+    }
+  },
   "sectionHeader": {
     "showLess": "Показати менше",
     "all": "Все"
@@ -2287,7 +2306,8 @@
       "savedNoMood": "Збережено, настрій не записано",
       "worthNoticing": "Варто помітити",
       "recurring": "Повторюється",
-      "earlyWatching": "Рано — ще спостерігаємо"
+      "earlyWatching": "Рано — ще спостерігаємо",
+      "goingWellShowingUp": "Повторюється знову"
     },
     "lastPeriod": "Останні {{range}}",
     "savedEntries": "{{count}} збережених записів за цей період",
@@ -2318,7 +2338,24 @@
       "helps": "Виконайте дію і розкажіть, як це відчувалося. Theralink назве щось корисним лише тоді, коли ваш відгук це підтверджує."
     },
     "doItNow": "Зробити зараз",
-    "timeRangeAriaLabel": "Часовий діапазон"
+    "timeRangeAriaLabel": "Часовий діапазон",
+    "rhythmTruncatedNote": "Показано останні {{shown}} із {{total}} днів цього періоду.",
+    "atAGlance": {
+      "whatsHappening": "Що відбувається",
+      "whatHelpsYou": "Що вам допомагає",
+      "whatToDoNext": "Що робити далі",
+      "doItAgain": "Повторити «{{label}}»",
+      "tryItAgain": "Спробувати «{{label}}» знову",
+      "doACheckIn": "Зробити чек-ін",
+      "notEnoughYet": "Поки що недостатньо даних. Оцініть, як ви почувалися після вправи, і це з'явиться тут.",
+      "nothingStandsOut": "Поки що нічого не виділяється з ваших оцінок."
+    },
+    "scoreCard": {
+      "title": "Показник благополуччя",
+      "notEnoughData": "Поки що недостатньо чек-інів за цей період, щоб показати показник — потрібно щонайменше 3 з оцінкою настрою, сну, стресу або енергії.",
+      "vsPrevious": "порівняно з попередніми {{range}}",
+      "description": "Показник від 0 до 100 за настроєм, стресом, сном та енергією, усереднений за цей період."
+    }
   },
   "historyPage": {
     "eyebrow": "Історія",
@@ -2336,7 +2373,11 @@
     "loadingMore": "Завантаження…",
     "viewAllEntries": "Переглянути всі записи",
     "today": "СЬОГОДНІ",
-    "yesterday": "ВЧОРА"
+    "yesterday": "ВЧОРА",
+    "savedFromToolkit": {
+      "title": "Збережено з набору інструментів",
+      "seeAll": "Показати все"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Рефлексія",
@@ -2609,7 +2650,9 @@
     "fromTracks": "З: Треків",
     "fromJournal": "З: Щоденника",
     "journalDraft": "Чернетка щоденника",
-    "trackFallback": "Трек"
+    "trackFallback": "Трек",
+    "fromSkills": "Із: Набір інструментів > Навички",
+    "practiceAgainPreview": "Потренуватися знову"
   },
   "timeline": {
     "kindLabels": {

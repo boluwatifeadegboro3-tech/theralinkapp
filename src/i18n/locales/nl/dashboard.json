@@ -1590,7 +1590,12 @@
     "momentYouChose": "Een moment dat je koos om te bewaren",
     "reflectionDefaultTitle": "Reflectie",
     "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie.",
-    "conversationAriaLabel": "Check-in gesprek"
+    "conversationAriaLabel": "Check-in gesprek",
+    "moodSummary": "Stemming was {{word}} ({{score}}/10)",
+    "stressSummary": "Stress voelde {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Ook naar voren gekomen",
+    "noticedInBody": "Gemerkt in het lichaam"
   },
   "reflectionsPage": {
     "writeReflection": "Reflectie schrijven",
@@ -2029,6 +2034,20 @@
     "removeTitle": "Verwijderen uit opgeslagen werk",
     "seeAll": "Bekijk alles"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Terug naar dashboard",
+    "heading": "Je opgeslagen werk",
+    "subtitle": "Alles wat je bent begonnen, precies oppakken waar je gebleven was.",
+    "loading": "Je opgeslagen werk wordt geladen...",
+    "emptyState": "Nog niets opgeslagen. Zodra je een tool, traject of dagboeknotitie start, verschijnt het hier zodat je het kunt oppakken.",
+    "done": "Klaar",
+    "removeAriaLabel": "{{label}} verwijderen",
+    "removeTitle": "Verwijderen uit opgeslagen werk",
+    "meta": {
+      "title": "Opgeslagen werk",
+      "description": "Alles wat je bent begonnen en hebt opgeslagen — ga verder waar je gebleven was."
+    }
+  },
   "sectionHeader": {
     "showLess": "Minder tonen",
     "all": "Alle"
@@ -2277,7 +2296,8 @@
       "savedNoMood": "Opgeslagen, geen stemming vastgelegd",
       "worthNoticing": "De moeite waard om op te merken",
       "recurring": "Terugkerend",
-      "earlyWatching": "Vroeg — nog aan het observeren"
+      "earlyWatching": "Vroeg — nog aan het observeren",
+      "goingWellShowingUp": "Komt steeds terug"
     },
     "lastPeriod": "Afgelopen {{range}}",
     "savedEntries": "{{count}} opgeslagen items in deze periode",
@@ -2308,7 +2328,24 @@
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
     },
     "doItNow": "Doe het nu",
-    "timeRangeAriaLabel": "Periode"
+    "timeRangeAriaLabel": "Periode",
+    "rhythmTruncatedNote": "Toont de meest recente {{shown}} van {{total}} dagen in deze periode.",
+    "atAGlance": {
+      "whatsHappening": "Wat er speelt",
+      "whatHelpsYou": "Wat jou helpt",
+      "whatToDoNext": "Wat nu te doen",
+      "doItAgain": "\"{{label}}\" nog eens doen",
+      "tryItAgain": "\"{{label}}\" nog eens proberen",
+      "doACheckIn": "Doe een check-in",
+      "notEnoughYet": "Nog niet genoeg om te zeggen. Beoordeel hoe een oefening voelde en dit vult zich aan.",
+      "nothingStandsOut": "Nog niets dat opvalt uit je beoordelingen."
+    },
+    "scoreCard": {
+      "title": "Welzijnsscore",
+      "notEnoughData": "Nog niet genoeg check-ins in deze periode voor een score — minstens 3 met een stemming-, slaap-, stress- of energiebeoordeling zijn nodig.",
+      "vsPrevious": "t.o.v. de vorige {{range}}",
+      "description": "Een score van 0–100 voor stemming, stress, slaap en energie, gemiddeld over deze periode."
+    }
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",
@@ -2326,7 +2363,11 @@
     "loadingMore": "Laden…",
     "viewAllEntries": "Bekijk alle items",
     "today": "VANDAAG",
-    "yesterday": "GISTEREN"
+    "yesterday": "GISTEREN",
+    "savedFromToolkit": {
+      "title": "Opgeslagen vanuit Toolkit",
+      "seeAll": "Alles bekijken"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Een reflectie",
@@ -2599,7 +2640,9 @@
     "fromTracks": "Van: Trajecten",
     "fromJournal": "Van: Dagboek",
     "journalDraft": "Dagboekconcept",
-    "trackFallback": "Traject"
+    "trackFallback": "Traject",
+    "fromSkills": "Van: Toolkit > Vaardigheden",
+    "practiceAgainPreview": "Dit nog eens oefenen"
   },
   "timeline": {
     "kindLabels": {

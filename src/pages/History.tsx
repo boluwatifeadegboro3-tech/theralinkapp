@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookmarkCheck, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -15,6 +15,7 @@ import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
 import { RitualCard } from '@/components/history/RitualCard';
 import { historyEntryKind } from '@/lib/historyEntry';
+import { useSavedWork } from '@/hooks/useSavedWork';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in';
@@ -108,6 +109,7 @@ export default function History() {
       : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
+  const { items: savedItems, loading: savedLoading } = useSavedWork(4);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
@@ -297,6 +299,49 @@ export default function History() {
             );
           })}
         </div>
+
+        {/* Saved from Toolkit — anything started/practiced in the Toolkit,
+            with a direct link back to resume or redo it. Kept compact (a
+            handful of items + "see all") so it doesn't compete with the
+            check-in/journal timeline below, which is this page's main job. */}
+        {!savedLoading && savedItems.length > 0 && (
+          <section style={{ marginBottom: 28 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: SAGE, fontWeight: 700 }}>
+                <BookmarkCheck size={13} aria-hidden="true" />
+                {t('historyPage.savedFromToolkit.title')}
+              </span>
+              <button
+                type="button"
+                onClick={() => navigate('/saved')}
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12.5, color: MUTED, fontFamily: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}
+              >
+                {t('historyPage.savedFromToolkit.seeAll')}
+              </button>
+            </div>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, listStyle: 'none', padding: 0, margin: 0 }}>
+              {savedItems.map((item) => (
+                <li key={`${item.kind}-${item.id}`}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(item.route)}
+                    style={{
+                      width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+                      borderRadius: 12, border: `1px solid ${SOFT_BORDER}`, background: 'hsl(var(--card))',
+                      padding: '10px 12px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
+                    }}
+                  >
+                    <span style={{ minWidth: 0 }}>
+                      <span style={{ display: 'block', fontSize: 13.5, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                      <span style={{ display: 'block', fontSize: 11, color: MUTED, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.source}</span>
+                    </span>
+                    <ChevronRight size={14} color={MUTED} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Timeline */}
         {loading ? (

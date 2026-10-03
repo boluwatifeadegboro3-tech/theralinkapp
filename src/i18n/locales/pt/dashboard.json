@@ -1591,7 +1591,12 @@
     "momentYouChose": "Um momento que você escolheu guardar",
     "reflectionDefaultTitle": "Reflexão",
     "nothingWrittenReflection": "Nada foi escrito nesta reflexão.",
-    "conversationAriaLabel": "Conversa do check-in"
+    "conversationAriaLabel": "Conversa do check-in",
+    "moodSummary": "O humor estava {{word}} ({{score}}/10)",
+    "stressSummary": "O estresse foi sentido como {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Também surgiu",
+    "noticedInBody": "Percebido no corpo"
   },
   "reflectionsPage": {
     "writeReflection": "Escrever reflexão",
@@ -2030,6 +2035,20 @@
     "removeTitle": "Remover do trabalho salvo",
     "seeAll": "Ver tudo"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Voltar ao painel",
+    "heading": "Seu trabalho salvo",
+    "subtitle": "Tudo o que você começou, para retomar exatamente de onde parou.",
+    "loading": "Carregando seu trabalho salvo...",
+    "emptyState": "Ainda não há nada salvo. Quando você começar uma ferramenta, uma trilha ou uma entrada de diário, ela aparecerá aqui para você retomar.",
+    "done": "Concluído",
+    "removeAriaLabel": "Remover {{label}}",
+    "removeTitle": "Remover do trabalho salvo",
+    "meta": {
+      "title": "Trabalho salvo",
+      "description": "Tudo o que você começou e salvou — retome de onde parou."
+    }
+  },
   "sectionHeader": {
     "showLess": "Mostrar menos",
     "all": "Tudo"
@@ -2278,7 +2297,8 @@
       "savedNoMood": "Salvo, sem humor registrado",
       "worthNoticing": "Vale a pena notar",
       "recurring": "Recorrente",
-      "earlyWatching": "Início — ainda observando"
+      "earlyWatching": "Início — ainda observando",
+      "goingWellShowingUp": "Continua aparecendo"
     },
     "lastPeriod": "Últimos {{range}}",
     "savedEntries": "{{count}} entradas salvas neste período",
@@ -2309,7 +2329,24 @@
       "helps": "Conclua uma ação e diga como você se sentiu. O Theralink só vai chamar algo de útil quando seu feedback confirmar isso."
     },
     "doItNow": "Fazer agora",
-    "timeRangeAriaLabel": "Intervalo de tempo"
+    "timeRangeAriaLabel": "Intervalo de tempo",
+    "rhythmTruncatedNote": "Mostrando os últimos {{shown}} de {{total}} dias deste período.",
+    "atAGlance": {
+      "whatsHappening": "O que está acontecendo",
+      "whatHelpsYou": "O que ajuda você",
+      "whatToDoNext": "O que fazer agora",
+      "doItAgain": "Fazer \"{{label}}\" de novo",
+      "tryItAgain": "Tentar \"{{label}}\" de novo",
+      "doACheckIn": "Fazer um check-in",
+      "notEnoughYet": "Ainda não há dados suficientes. Avalie como se sentiu após um exercício e isso se preencherá.",
+      "nothingStandsOut": "Nada se destaca ainda nas suas avaliações."
+    },
+    "scoreCard": {
+      "title": "Pontuação de bem-estar",
+      "notEnoughData": "Ainda não há check-ins suficientes neste período para mostrar uma pontuação — são necessários pelo menos 3 com avaliação de humor, sono, estresse ou energia.",
+      "vsPrevious": "em relação aos {{range}} anteriores",
+      "description": "Uma leitura de 0 a 100 de humor, estresse, sono e energia, em média neste período."
+    }
   },
   "historyPage": {
     "eyebrow": "Histórico",
@@ -2327,7 +2364,11 @@
     "loadingMore": "Carregando…",
     "viewAllEntries": "Ver todas as entradas",
     "today": "HOJE",
-    "yesterday": "ONTEM"
+    "yesterday": "ONTEM",
+    "savedFromToolkit": {
+      "title": "Salvo das Ferramentas",
+      "seeAll": "Ver tudo"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Uma reflexão",
@@ -2600,7 +2641,9 @@
     "fromTracks": "De: Trilhas",
     "fromJournal": "De: Diário",
     "journalDraft": "Rascunho do diário",
-    "trackFallback": "Trilha"
+    "trackFallback": "Trilha",
+    "fromSkills": "De: Ferramentas > Habilidades",
+    "practiceAgainPreview": "Pratique isso de novo"
   },
   "timeline": {
     "kindLabels": {

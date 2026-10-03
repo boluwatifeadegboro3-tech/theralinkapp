@@ -41,7 +41,9 @@
     "reflectionsPlaceholder": "Örneğin: Vücudunuz nasıl hissetti? Aklınıza herhangi bir düşünce geldi mi? Şaşırtıcı veya zorlayıcı bir şey oldu mu?",
     "logPractice": "Bu Pratiği Kaydet ve Günlüğe Kaydet",
     "introHint": "Aşağıdaki talimatları okuyun, ardından hazır olduğunuzda başlata dokunun. Acele etmeyin. kendi hızınızda ilerleyin.",
-    "timerHint": "Zamanlayıcı sadece takipt içindir. istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın."
+    "timerHint": "Zamanlayıcı sadece takipt içindir. istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın.",
+    "hearAgain": "Talimatları tekrar dinle",
+    "doItAgain": "Tekrar yap"
   },
   "confidence": {
     "title": "Kendinizi ne kadar güvende hissediyorsunuz?",

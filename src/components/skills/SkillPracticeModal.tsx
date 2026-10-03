@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -79,6 +79,19 @@ export function SkillPracticeModal({
   const handleFinishPractice = () => {
     setIsTimerRunning(false);
     setStep('reflect');
+  };
+
+  const handleHearInstructionsAgain = () => {
+    setIsTimerRunning(false);
+    setStep('intro');
+  };
+
+  const handlePracticeAgain = () => {
+    setElapsedSeconds(0);
+    setNotes('');
+    setConfidence(0);
+    setStep('practice');
+    setIsTimerRunning(true);
   };
 
   const handleComplete = () => {
@@ -178,13 +191,23 @@ export function SkillPracticeModal({
                 ))}
               </div>
 
-              <Button 
+              <Button
                 onClick={handleFinishPractice}
                 className="w-full"
                 variant="outline"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
                 {t('practice.donePracticing')}
+              </Button>
+
+              <Button
+                onClick={handleHearInstructionsAgain}
+                className="w-full"
+                variant="ghost"
+                size="sm"
+              >
+                <Volume2 className="w-3.5 h-3.5 mr-2" />
+                {t('practice.hearAgain')}
               </Button>
             </motion.div>
           )}
@@ -245,12 +268,22 @@ export function SkillPracticeModal({
                 />
               </div>
 
-              <Button 
+              <Button
                 onClick={handleComplete}
                 className="w-full"
                 size="lg"
               >
                 {t('practice.logPractice')}
+              </Button>
+
+              <Button
+                onClick={handlePracticeAgain}
+                className="w-full"
+                variant="outline"
+                size="sm"
+              >
+                <RotateCcw className="w-3.5 h-3.5 mr-2" />
+                {t('practice.doItAgain')}
               </Button>
             </motion.div>
           )}

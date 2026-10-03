@@ -1588,7 +1588,12 @@
     "momentYouChose": "Một khoảnh khắc bạn chọn giữ lại",
     "reflectionDefaultTitle": "Suy ngẫm",
     "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này.",
-    "conversationAriaLabel": "Cuộc trò chuyện check-in"
+    "conversationAriaLabel": "Cuộc trò chuyện check-in",
+    "moodSummary": "Tâm trạng cảm thấy {{word}} ({{score}}/10)",
+    "stressSummary": "Căng thẳng cảm thấy {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Cũng xuất hiện",
+    "noticedInBody": "Cảm nhận trên cơ thể"
   },
   "reflectionsPage": {
     "writeReflection": "Viết suy ngẫm",
@@ -2027,6 +2032,20 @@
     "removeTitle": "Xóa khỏi công việc đã lưu",
     "seeAll": "Xem tất cả"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Quay lại bảng điều khiển",
+    "heading": "Công việc đã lưu của bạn",
+    "subtitle": "Mọi thứ bạn đã bắt đầu, tiếp tục đúng từ chỗ bạn đã dừng lại.",
+    "loading": "Đang tải công việc đã lưu của bạn...",
+    "emptyState": "Chưa có gì được lưu. Khi bạn bắt đầu một công cụ, lộ trình hoặc mục nhật ký, nó sẽ xuất hiện ở đây để bạn tiếp tục.",
+    "done": "Xong",
+    "removeAriaLabel": "Xóa {{label}}",
+    "removeTitle": "Xóa khỏi công việc đã lưu",
+    "meta": {
+      "title": "Công việc đã lưu",
+      "description": "Mọi thứ bạn đã bắt đầu và lưu lại — tiếp tục từ chỗ bạn đã dừng."
+    }
+  },
   "sectionHeader": {
     "showLess": "Thu gọn",
     "all": "Tất cả"
@@ -2275,7 +2294,8 @@
       "savedNoMood": "Đã lưu, không ghi tâm trạng",
       "worthNoticing": "Đáng chú ý",
       "recurring": "Lặp lại",
-      "earlyWatching": "Còn sớm — vẫn đang theo dõi"
+      "earlyWatching": "Còn sớm — vẫn đang theo dõi",
+      "goingWellShowingUp": "Liên tục xuất hiện"
     },
     "lastPeriod": "{{range}} qua",
     "savedEntries": "{{count}} bài viết đã lưu trong giai đoạn này",
@@ -2306,7 +2326,24 @@
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
     "doItNow": "Làm ngay",
-    "timeRangeAriaLabel": "Khoảng thời gian"
+    "timeRangeAriaLabel": "Khoảng thời gian",
+    "rhythmTruncatedNote": "Đang hiển thị {{shown}} trong số {{total}} ngày gần nhất của khoảng thời gian này.",
+    "atAGlance": {
+      "whatsHappening": "Điều gì đang xảy ra",
+      "whatHelpsYou": "Điều gì giúp ích cho bạn",
+      "whatToDoNext": "Việc cần làm tiếp theo",
+      "doItAgain": "Làm lại \"{{label}}\"",
+      "tryItAgain": "Thử lại \"{{label}}\"",
+      "doACheckIn": "Thực hiện check-in",
+      "notEnoughYet": "Chưa đủ dữ liệu để kết luận. Hãy đánh giá cảm giác sau một bài tập và mục này sẽ được lấp đầy.",
+      "nothingStandsOut": "Chưa có gì nổi bật từ các đánh giá của bạn."
+    },
+    "scoreCard": {
+      "title": "Điểm sức khỏe tinh thần",
+      "notEnoughData": "Chưa đủ lượt check-in trong khoảng thời gian này để hiển thị điểm số — cần ít nhất 3 lượt có đánh giá tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng.",
+      "vsPrevious": "so với {{range}} trước đó",
+      "description": "Một chỉ số từ 0–100 về tâm trạng, căng thẳng, giấc ngủ và năng lượng, lấy trung bình trong khoảng thời gian này."
+    }
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -2324,7 +2361,11 @@
     "loadingMore": "Đang tải…",
     "viewAllEntries": "Xem tất cả bài viết",
     "today": "HÔM NAY",
-    "yesterday": "HÔM QUA"
+    "yesterday": "HÔM QUA",
+    "savedFromToolkit": {
+      "title": "Đã lưu từ Bộ công cụ",
+      "seeAll": "Xem tất cả"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Một suy ngẫm",
@@ -2597,7 +2638,9 @@
     "fromTracks": "Từ: Lộ trình",
     "fromJournal": "Từ: Nhật ký",
     "journalDraft": "Bản nháp nhật ký",
-    "trackFallback": "Lộ trình"
+    "trackFallback": "Lộ trình",
+    "fromSkills": "Từ: Bộ công cụ > Kỹ năng",
+    "practiceAgainPreview": "Luyện tập lại điều này"
   },
   "timeline": {
     "kindLabels": {

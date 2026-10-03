@@ -1591,7 +1591,12 @@
     "momentYouChose": "您选择保留的一个瞬间",
     "reflectionDefaultTitle": "反思",
     "nothingWrittenReflection": "这条反思中没有写入任何内容。",
-    "conversationAriaLabel": "打卡对话"
+    "conversationAriaLabel": "打卡对话",
+    "moodSummary": "心情{{word}}（{{score}}/10）",
+    "stressSummary": "压力感觉{{word}}（{{score}}/10）",
+    "summarySeparator": "；",
+    "alsoCameUp": "同时出现的",
+    "noticedInBody": "身体上感受到的"
   },
   "reflectionsPage": {
     "writeReflection": "写反思",
@@ -2030,6 +2035,20 @@
     "removeTitle": "从保存内容中移除",
     "seeAll": "查看全部"
   },
+  "savedWorkPage": {
+    "backToDashboard": "返回仪表盘",
+    "heading": "你保存的内容",
+    "subtitle": "你开始的一切，都能从上次停下的地方继续。",
+    "loading": "正在加载你保存的内容...",
+    "emptyState": "目前还没有保存任何内容。当你开始使用某个工具、训练路径或日记时，它会显示在这里，方便你继续。",
+    "done": "完成",
+    "removeAriaLabel": "删除{{label}}",
+    "removeTitle": "从已保存内容中删除",
+    "meta": {
+      "title": "已保存内容",
+      "description": "你开始并保存的一切 —— 从上次停下的地方继续。"
+    }
+  },
   "sectionHeader": {
     "showLess": "收起",
     "all": "全部"
@@ -2278,7 +2297,8 @@
       "savedNoMood": "已保存，未记录心情",
       "worthNoticing": "值得留意",
       "recurring": "反复出现",
-      "earlyWatching": "早期阶段——仍在观察中"
+      "earlyWatching": "早期阶段——仍在观察中",
+      "goingWellShowingUp": "反复出现"
     },
     "lastPeriod": "过去{{range}}",
     "savedEntries": "此时段内共保存了 {{count}} 条记录",
@@ -2309,7 +2329,24 @@
       "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。"
     },
     "doItNow": "立即执行",
-    "timeRangeAriaLabel": "时间范围"
+    "timeRangeAriaLabel": "时间范围",
+    "rhythmTruncatedNote": "正在显示此区间 {{total}} 天中最近的 {{shown}} 天。",
+    "atAGlance": {
+      "whatsHappening": "正在发生的事",
+      "whatHelpsYou": "对你有帮助的事",
+      "whatToDoNext": "接下来可以做的事",
+      "doItAgain": "再做一次「{{label}}」",
+      "tryItAgain": "再试一次「{{label}}」",
+      "doACheckIn": "做一次签到",
+      "notEnoughYet": "现在还不足以判断。给一次练习后的感受打分，这里就会显示出来。",
+      "nothingStandsOut": "从你的打分来看，目前还没有特别突出的。"
+    },
+    "scoreCard": {
+      "title": "幸福感评分",
+      "notEnoughData": "此区间内的签到还不够，无法显示评分——至少需要3次包含心情、睡眠、压力或精力评分的签到。",
+      "vsPrevious": "与上一个{{range}}相比",
+      "description": "基于心情、压力、睡眠和精力，在此区间内取平均得出的0–100分数。"
+    }
   },
   "historyPage": {
     "eyebrow": "历史记录",
@@ -2327,7 +2364,11 @@
     "loadingMore": "正在加载…",
     "viewAllEntries": "查看全部条目",
     "today": "今天",
-    "yesterday": "昨天"
+    "yesterday": "昨天",
+    "savedFromToolkit": {
+      "title": "从工具包保存",
+      "seeAll": "查看全部"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "一篇反思",
@@ -2600,7 +2641,9 @@
     "fromTracks": "来自：课程",
     "fromJournal": "来自：日记",
     "journalDraft": "日记草稿",
-    "trackFallback": "课程"
+    "trackFallback": "课程",
+    "fromSkills": "来自：工具包 > 技能",
+    "practiceAgainPreview": "再次练习这个"
   },
   "timeline": {
     "kindLabels": {

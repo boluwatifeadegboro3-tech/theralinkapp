@@ -1590,7 +1590,12 @@
     "momentYouChose": "Un moment que vous avez choisi de garder",
     "reflectionDefaultTitle": "Réflexion",
     "nothingWrittenReflection": "Rien n'a été écrit dans cette réflexion.",
-    "conversationAriaLabel": "Conversation du check-in"
+    "conversationAriaLabel": "Conversation du check-in",
+    "moodSummary": "L'humeur était {{word}} ({{score}}/10)",
+    "stressSummary": "Le stress était {{word}} ({{score}}/10)",
+    "summarySeparator": " ; ",
+    "alsoCameUp": "Également présent",
+    "noticedInBody": "Ressenti dans le corps"
   },
   "reflectionsPage": {
     "writeReflection": "Écrire une réflexion",
@@ -2029,6 +2034,20 @@
     "removeTitle": "Retirer du travail enregistré",
     "seeAll": "Tout voir"
   },
+  "savedWorkPage": {
+    "backToDashboard": "Retour au tableau de bord",
+    "heading": "Votre travail enregistré",
+    "subtitle": "Tout ce que vous avez commencé, pour reprendre exactement là où vous vous êtes arrêté·e.",
+    "loading": "Chargement de votre travail enregistré...",
+    "emptyState": "Rien d'enregistré pour l'instant. Lorsque vous commencez un outil, un parcours ou une entrée de journal, il apparaîtra ici pour que vous puissiez le reprendre.",
+    "done": "Terminé",
+    "removeAriaLabel": "Supprimer {{label}}",
+    "removeTitle": "Supprimer du travail enregistré",
+    "meta": {
+      "title": "Travail enregistré",
+      "description": "Tout ce que vous avez commencé et enregistré — reprenez là où vous vous êtes arrêté·e."
+    }
+  },
   "sectionHeader": {
     "showLess": "Afficher moins",
     "all": "Tout"
@@ -2277,7 +2296,8 @@
       "savedNoMood": "Enregistré, sans humeur notée",
       "worthNoticing": "À remarquer",
       "recurring": "Récurrent",
-      "earlyWatching": "Débuts — encore en observation"
+      "earlyWatching": "Débuts — encore en observation",
+      "goingWellShowingUp": "Revient souvent"
     },
     "lastPeriod": "{{range}} précédent(e)s",
     "savedEntries": "{{count}} entrées enregistrées sur cette période",
@@ -2308,7 +2328,24 @@
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
     "doItNow": "Le faire maintenant",
-    "timeRangeAriaLabel": "Période"
+    "timeRangeAriaLabel": "Période",
+    "rhythmTruncatedNote": "Affiche les {{shown}} derniers jours sur {{total}} pour cette période.",
+    "atAGlance": {
+      "whatsHappening": "Ce qui se passe",
+      "whatHelpsYou": "Ce qui vous aide",
+      "whatToDoNext": "Quoi faire ensuite",
+      "doItAgain": "Refaire « {{label}} »",
+      "tryItAgain": "Réessayer « {{label}} »",
+      "doACheckIn": "Faire un check-in",
+      "notEnoughYet": "Pas encore assez d'éléments pour le dire. Évaluez comment vous vous êtes senti·e après un exercice et cela se remplira.",
+      "nothingStandsOut": "Rien ne ressort encore de vos évaluations."
+    },
+    "scoreCard": {
+      "title": "Score de bien-être",
+      "notEnoughData": "Pas encore assez de check-ins sur cette période pour afficher un score — il en faut au moins 3 avec une évaluation d'humeur, de sommeil, de stress ou d'énergie.",
+      "vsPrevious": "vs les {{range}} précédents",
+      "description": "Une mesure de 0 à 100 de l'humeur, du stress, du sommeil et de l'énergie, moyennée sur cette période."
+    }
   },
   "historyPage": {
     "eyebrow": "Historique",
@@ -2326,7 +2363,11 @@
     "loadingMore": "Chargement…",
     "viewAllEntries": "Voir toutes les entrées",
     "today": "AUJOURD'HUI",
-    "yesterday": "HIER"
+    "yesterday": "HIER",
+    "savedFromToolkit": {
+      "title": "Enregistré depuis la boîte à outils",
+      "seeAll": "Tout voir"
+    }
   },
   "insightReflectionPage": {
     "defaultTitle": "Une réflexion",
@@ -2599,7 +2640,9 @@
     "fromTracks": "Depuis : Parcours",
     "fromJournal": "Depuis : Journal",
     "journalDraft": "Brouillon du journal",
-    "trackFallback": "Parcours"
+    "trackFallback": "Parcours",
+    "fromSkills": "Depuis : Boîte à outils > Compétences",
+    "practiceAgainPreview": "Pratiquer à nouveau"
   },
   "timeline": {
     "kindLabels": {
