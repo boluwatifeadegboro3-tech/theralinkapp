@@ -92,6 +92,7 @@ export default function NameIt() {
       actionTitle: `Name it to tame it · ${word}`,
       actionSource: 'tool',
       sourceId: 'name-it',
+      checkinId: null,
       focusArea: 'Emotional regulation',
       route: '/tools/name-it',
     });

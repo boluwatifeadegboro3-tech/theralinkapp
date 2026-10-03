@@ -901,6 +901,7 @@ export default function CheckInFlow() {
                         actionTitle: step.title,
                         actionSource: 'focus_recommendation',
                         sourceId: step.id,
+                        checkinId: savedRowId ?? resumeId ?? null,
                         focusArea,
                         route: step.route || null,
                       }).then((completionId) => {

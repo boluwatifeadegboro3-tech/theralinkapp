@@ -330,6 +330,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         actionTitle: r.title,
         actionSource: 'focus_recommendation',
         sourceId: r.id,
+        checkinId: null,
         focusArea: r.concern ?? r.category ?? null,
         route: r.route ?? null,
       }).then((completionId) => {
