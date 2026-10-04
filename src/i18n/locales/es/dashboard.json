@@ -3234,5 +3234,24 @@
         "Diste el paso incluso con este peso encima. Eso importa."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Pregunta rápida",
+    "subtitle": "Esto me ayuda a darte pasos que realmente se ajusten a ti — es totalmente opcional.",
+    "placeholder": "Escribe tanto o tan poco como quieras...",
+    "skip": "Omitir",
+    "next": "Siguiente",
+    "done": "Listo",
+    "progress": "Pregunta {{current}} de {{total}}",
+    "prompts": {
+      "relationships": "¿Qué está pasando con {{label}}? Una o dos frases me ayudan a orientarte hacia los pasos correctos.",
+      "loss_and_change": "¿Puedes contarme un poco sobre {{label}}? Incluso unas pocas palabras me ayudan a adaptarlo.",
+      "identity_and_meaning": "¿Qué te está pasando por la cabeza ahora con {{label}}?",
+      "work_and_money": "¿Qué está ocurriendo con {{label}}? Cuanto más específico seas, más útiles serán tus pasos.",
+      "trauma_and_past": "¿Te gustaría compartir algo sobre {{label}}? Solo lo que te parezca cómodo — esto me ayuda a responder de una forma que realmente se ajuste.",
+      "parenthood": "¿Qué está pasando con {{label}}?",
+      "big_life_moments": "Cuéntame un poco sobre {{label}} — ¿cómo es esto para ti?",
+      "hidden_struggles": "Si te sientes cómodo, ¿hay algo sobre esto que quieras que sepa? No tienes que compartir detalles — incluso una idea general ayuda."
+    }
   }
 }

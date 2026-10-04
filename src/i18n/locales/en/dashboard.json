@@ -3243,5 +3243,24 @@
     "reframedPrefix": "Original: {{original}} → Reframed: {{reframed}}",
     "triggersPrefix": "Triggers: {{triggers}}",
     "criticCompassionPrefix": "Critic: {{critic}} → Compassion: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "Quick question",
+    "subtitle": "This helps me give you steps that actually fit — totally optional.",
+    "placeholder": "Type as much or as little as you'd like...",
+    "skip": "Skip",
+    "next": "Next",
+    "done": "Done",
+    "progress": "Question {{current}} of {{total}}",
+    "prompts": {
+      "relationships": "What's going on with {{label}}? A sentence or two helps me point you to the right steps.",
+      "loss_and_change": "Can you share a little about {{label}}? Even a few words helps me tailor this.",
+      "identity_and_meaning": "What's coming up around {{label}} for you right now?",
+      "work_and_money": "What's happening with {{label}}? The more specific, the more useful your steps will be.",
+      "trauma_and_past": "Would you like to share anything about {{label}}? Only what feels okay — this helps me respond in a way that actually fits.",
+      "parenthood": "What's going on with {{label}}?",
+      "big_life_moments": "Tell me a bit about {{label}} — what does it look like for you?",
+      "hidden_struggles": "If you're comfortable, is there anything about this you'd like me to know? You don't have to share details — even a general sense helps."
+    }
   }
 }

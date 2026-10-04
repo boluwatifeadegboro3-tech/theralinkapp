@@ -3233,5 +3233,24 @@
         "即使背负着这份重量，你还是坚持了下来，这很重要。"
       ]
     }
+  },
+  "focusContext": {
+    "title": "一个简短的问题",
+    "subtitle": "这能帮助我为你提供真正合适的步骤——完全可以选择不回答。",
+    "placeholder": "想写多少就写多少...",
+    "skip": "跳过",
+    "next": "下一个",
+    "done": "完成",
+    "progress": "第 {{current}} 个问题，共 {{total}} 个",
+    "prompts": {
+      "relationships": "关于{{label}}，发生了什么？一两句话就能帮助我为你指出正确的步骤。",
+      "loss_and_change": "能和我说说关于{{label}}的事吗？哪怕只是几句话，也能帮助我调整内容。",
+      "identity_and_meaning": "现在关于{{label}}，你心里在想什么？",
+      "work_and_money": "关于{{label}}，发生了什么？越具体，你的步骤就会越有用。",
+      "trauma_and_past": "你愿意分享一些关于{{label}}的事吗？只分享你觉得合适的部分——这能帮助我用真正合适的方式回应。",
+      "parenthood": "关于{{label}}，发生了什么？",
+      "big_life_moments": "和我说说关于{{label}}的事吧——对你来说这是什么样的？",
+      "hidden_struggles": "如果你觉得可以，有什么你想让我知道的吗？你不需要分享细节——哪怕只是大致的感觉也会有帮助。"
+    }
   }
 }

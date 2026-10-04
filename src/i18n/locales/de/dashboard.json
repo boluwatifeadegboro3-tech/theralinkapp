@@ -3235,5 +3235,24 @@
         "Du bist trotz dieser Last dran geblieben. Das zählt."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Kurze Frage",
+    "subtitle": "Das hilft mir, dir Schritte zu geben, die wirklich passen — völlig optional.",
+    "placeholder": "Schreib so viel oder so wenig, wie du möchtest...",
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "done": "Fertig",
+    "progress": "Frage {{current}} von {{total}}",
+    "prompts": {
+      "relationships": "Was ist los mit {{label}}? Ein oder zwei Sätze helfen mir, dir die richtigen Schritte zu zeigen.",
+      "loss_and_change": "Kannst du etwas über {{label}} erzählen? Schon wenige Worte helfen mir, das anzupassen.",
+      "identity_and_meaning": "Was beschäftigt dich gerade bei {{label}}?",
+      "work_and_money": "Was passiert bei {{label}}? Je genauer, desto hilfreicher werden deine Schritte.",
+      "trauma_and_past": "Möchtest du etwas über {{label}} teilen? Nur das, was sich richtig anfühlt — das hilft mir, wirklich passend zu reagieren.",
+      "parenthood": "Was ist los mit {{label}}?",
+      "big_life_moments": "Erzähl mir etwas über {{label}} — wie sieht das für dich aus?",
+      "hidden_struggles": "Wenn es für dich okay ist, gibt es etwas, das ich wissen sollte? Du musst keine Details teilen — schon ein grober Eindruck hilft."
+    }
   }
 }

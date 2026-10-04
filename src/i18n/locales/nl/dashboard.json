@@ -3234,5 +3234,24 @@
         "Je liet je zien, zelfs met dit gewicht op je schouders. Dat telt."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Korte vraag",
+    "subtitle": "Dit helpt me om je stappen te geven die echt passen — helemaal optioneel.",
+    "placeholder": "Schrijf zoveel of zo weinig als je wilt...",
+    "skip": "Overslaan",
+    "next": "Volgende",
+    "done": "Klaar",
+    "progress": "Vraag {{current}} van {{total}}",
+    "prompts": {
+      "relationships": "Wat speelt er met {{label}}? Een paar zinnen helpen me de juiste stappen te geven.",
+      "loss_and_change": "Kun je iets vertellen over {{label}}? Al een paar woorden helpen me dit af te stemmen.",
+      "identity_and_meaning": "Wat houdt je nu bezig rondom {{label}}?",
+      "work_and_money": "Wat speelt er met {{label}}? Hoe specifieker, hoe nuttiger je stappen zullen zijn.",
+      "trauma_and_past": "Wil je iets delen over {{label}}? Alleen wat goed voelt — dit helpt me te reageren op een manier die echt past.",
+      "parenthood": "Wat speelt er met {{label}}?",
+      "big_life_moments": "Vertel me iets over {{label}} — hoe ziet dat eruit voor jou?",
+      "hidden_struggles": "Als je je er prettig bij voelt, is er iets wat je me wilt laten weten? Je hoeft geen details te delen — ook een algemeen gevoel helpt al."
+    }
   }
 }

@@ -3235,5 +3235,24 @@
         "Apareceste mesmo com este peso em cima de ti. Isso importa."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Pergunta rápida",
+    "subtitle": "Isso me ajuda a te dar passos que realmente se encaixam — totalmente opcional.",
+    "placeholder": "Escreva o quanto quiser...",
+    "skip": "Pular",
+    "next": "Avançar",
+    "done": "Concluído",
+    "progress": "Pergunta {{current}} de {{total}}",
+    "prompts": {
+      "relationships": "O que está acontecendo com {{label}}? Uma ou duas frases me ajudam a indicar os passos certos.",
+      "loss_and_change": "Pode me contar um pouco sobre {{label}}? Mesmo poucas palavras me ajudam a adaptar isso.",
+      "identity_and_meaning": "O que está passando pela sua cabeça agora sobre {{label}}?",
+      "work_and_money": "O que está acontecendo com {{label}}? Quanto mais específico, mais úteis serão seus passos.",
+      "trauma_and_past": "Gostaria de compartilhar algo sobre {{label}}? Apenas o que parecer certo — isso me ajuda a responder de um jeito que realmente se encaixe.",
+      "parenthood": "O que está acontecendo com {{label}}?",
+      "big_life_moments": "Me conte um pouco sobre {{label}} — como é isso para você?",
+      "hidden_struggles": "Se você se sentir confortável, há algo sobre isso que gostaria que eu soubesse? Não precisa compartilhar detalhes — até uma ideia geral ajuda."
+    }
   }
 }

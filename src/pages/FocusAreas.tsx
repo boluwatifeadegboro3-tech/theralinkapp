@@ -21,6 +21,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { useFocusActionPlan } from '@/hooks/useFocusActionPlan';
+import { NEEDS_CONTEXT_IDS } from '@/lib/focusAreaContext';
+import { FocusContextDialog, type FocusContextQuestion } from '@/components/focus/FocusContextDialog';
 
 export default function FocusAreas() {
   const { t } = useTranslation('dashboard');
@@ -34,6 +36,8 @@ export default function FocusAreas() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
+  const [areaContext, setAreaContext] = useState<Record<string, string>>({});
+  const [contextQueue, setContextQueue] = useState<FocusContextQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveVisible, setSaveVisible] = useState(false);
@@ -51,18 +55,24 @@ export default function FocusAreas() {
       if (!user?.id) { setLoading(false); return; }
       const { data } = await supabase
         .from('profiles')
-        .select('life_experiences, custom_focus_areas')
+        .select('life_experiences, custom_focus_areas, focus_area_context')
         .eq('id', user.id)
         .maybeSingle();
       if (cancelled) return;
       setSelected(new Set(flattenItemIds(data?.life_experiences)));
       setCustomEntries(((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean));
+      const storedContext = data?.focus_area_context;
+      setAreaContext(
+        storedContext && typeof storedContext === 'object' && !Array.isArray(storedContext)
+          ? (storedContext as Record<string, string>)
+          : {},
+      );
       setLoading(false);
     })();
     return () => { cancelled = true; };
   }, [user?.id]);
 
-  const persist = useCallback(async (next: Set<string>, customs: string[]) => {
+  const persist = useCallback(async (next: Set<string>, customs: string[], context: Record<string, string> = areaContext) => {
     if (!user?.id) return;
     // Re-group into UserLifeExperience[] shape
     const grouped: { group: LifeExperienceGroup; items: string[] }[] = [];
@@ -70,12 +80,17 @@ export default function FocusAreas() {
       const items = g.items.map((i) => i.id).filter((id) => next.has(id));
       if (items.length) grouped.push({ group: g.id, items });
     });
+    // Drop context for areas no longer selected, so a later re-selection asks fresh.
+    const prunedContext = Object.fromEntries(
+      Object.entries(context).filter(([id]) => next.has(id)),
+    );
     setSaving(true);
     const { error } = await supabase
       .from('profiles')
       .update({
         life_experiences: grouped,
         custom_focus_areas: customs,
+        focus_area_context: prunedContext,
         focus_areas_updated_at: new Date().toISOString(),
       } as any)
       .eq('id', user.id);
@@ -108,7 +123,7 @@ export default function FocusAreas() {
       w.__focusPlanTimer = undefined;
       void regeneratePlan({ lifeExperienceIds, customEntries: customs });
     }, 3000);
-  }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan]);
+  }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan, areaContext]);
 
 
 
@@ -162,19 +177,48 @@ export default function FocusAreas() {
   const draftCounts = !!draftValue && !customEntries.includes(draftValue);
   const totalCount = selected.size + customEntries.length + (draftCounts ? 1 : 0);
 
-  const handleDone = async () => {
-    // Something typed but not yet added still counts as a focus area.
-    const customs = draftCounts ? [...customEntries, draftValue] : customEntries;
-    if (draftCounts) { setCustomEntries(customs); setCustomDraft(''); }
-    if (saveTimer.current || draftCounts) {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current);
-      saveTimer.current = null;
-      pendingRef.current = null;
-      await persist(selected, customs);
-    }
+  const pendingCustomsRef = useRef<string[]>([]);
+
+  const finishDone = useCallback(async (customs: string[], context: Record<string, string>) => {
+    setAreaContext(context);
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+    pendingRef.current = null;
+    await persist(selected, customs, context);
     toast({ title: t('focusAreasPage.saveSuccessTitle'), description: t('focusAreasPage.saveSuccessDesc') });
     const returnTo = searchParams.get('returnTo');
     navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
+  }, [persist, selected, toast, t, searchParams, navigate]);
+
+  const handleContextFinish = useCallback((answers: Record<string, string>) => {
+    setContextQueue([]);
+    const merged = { ...areaContext, ...answers };
+    void finishDone(pendingCustomsRef.current, merged);
+  }, [areaContext, finishDone]);
+
+  const handleDone = () => {
+    // Something typed but not yet added still counts as a focus area.
+    const customs = draftCounts ? [...customEntries, draftValue] : customEntries;
+    if (draftCounts) { setCustomEntries(customs); setCustomDraft(''); }
+    pendingCustomsRef.current = customs;
+
+    // Any newly-selected area that's too situational for generic steps to
+    // fit, and that hasn't already been answered, gets one short, skippable
+    // question before saving — so Today's Focus has what it needs instead
+    // of guessing.
+    const needing: FocusContextQuestion[] = [];
+    LIFE_EXPERIENCE_GROUPS.forEach((group) => {
+      group.items.forEach((item) => {
+        if (selected.has(item.id) && NEEDS_CONTEXT_IDS.has(item.id) && !areaContext[item.id]?.trim()) {
+          needing.push({ id: item.id, groupId: group.id });
+        }
+      });
+    });
+    if (needing.length > 0) {
+      setContextQueue(needing);
+      return;
+    }
+    void finishDone(customs, areaContext);
   };
 
 
@@ -315,6 +359,12 @@ export default function FocusAreas() {
           </div>
         </div>
       )}
+
+      <FocusContextDialog
+        open={contextQueue.length > 0}
+        queue={contextQueue}
+        onFinish={handleContextFinish}
+      />
     </SoftTransition>
   );
 }

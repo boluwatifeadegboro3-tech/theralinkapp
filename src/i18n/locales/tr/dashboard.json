@@ -3232,5 +3232,24 @@
         "Bu ağırlıkla bile burada oldun. Bu önemli."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Kısa bir soru",
+    "subtitle": "Bu, sana gerçekten uyan adımlar vermeme yardımcı olur — tamamen isteğe bağlı.",
+    "placeholder": "İstediğin kadar az veya çok yazabilirsin...",
+    "skip": "Atla",
+    "next": "İleri",
+    "done": "Bitti",
+    "progress": "Soru {{current}} / {{total}}",
+    "prompts": {
+      "relationships": "{{label}} ile ilgili ne oluyor? Bir iki cümle doğru adımları göstermeme yardımcı olur.",
+      "loss_and_change": "{{label}} hakkında biraz bahsedebilir misin? Birkaç kelime bile bunu uyarlamama yardımcı olur.",
+      "identity_and_meaning": "Şu an {{label}} konusunda aklından neler geçiyor?",
+      "work_and_money": "{{label}} ile ilgili ne oluyor? Ne kadar spesifik olursa, adımların o kadar yararlı olur.",
+      "trauma_and_past": "{{label}} hakkında bir şey paylaşmak ister misin? Sadece uygun hissettiğin kadarını — bu, sana gerçekten uyan bir şekilde yanıt vermeme yardımcı olur.",
+      "parenthood": "{{label}} ile ilgili ne oluyor?",
+      "big_life_moments": "{{label}} hakkında biraz anlat — senin için bu nasıl bir şey?",
+      "hidden_struggles": "Kendini rahat hissediyorsan, bilmemi istediğin bir şey var mı? Ayrıntı paylaşman gerekmiyor — genel bir fikir bile yardımcı olur."
+    }
   }
 }

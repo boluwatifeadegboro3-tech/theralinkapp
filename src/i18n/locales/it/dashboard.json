@@ -3234,5 +3234,24 @@
         "Ti sei fatto/a vivo/a anche con questo peso addosso. Questo conta."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Una domanda veloce",
+    "subtitle": "Questo mi aiuta a darti passi che si adattano davvero a te — è del tutto facoltativo.",
+    "placeholder": "Scrivi quanto o quanto poco vuoi...",
+    "skip": "Salta",
+    "next": "Avanti",
+    "done": "Fatto",
+    "progress": "Domanda {{current}} di {{total}}",
+    "prompts": {
+      "relationships": "Cosa sta succedendo con {{label}}? Una o due frasi mi aiutano a indirizzarti verso i passi giusti.",
+      "loss_and_change": "Puoi raccontarmi un po' di {{label}}? Anche poche parole mi aiutano a personalizzare questo.",
+      "identity_and_meaning": "Cosa ti passa per la mente ora riguardo a {{label}}?",
+      "work_and_money": "Cosa sta succedendo con {{label}}? Più sei specifico, più utili saranno i tuoi passi.",
+      "trauma_and_past": "Vorresti condividere qualcosa su {{label}}? Solo ciò che ti sembra giusto — questo mi aiuta a risponderti in un modo che ti si adatti davvero.",
+      "parenthood": "Cosa sta succedendo con {{label}}?",
+      "big_life_moments": "Raccontami un po' di {{label}} — com'è per te?",
+      "hidden_struggles": "Se ti senti a tuo agio, c'è qualcosa in merito che vorresti farmi sapere? Non devi condividere i dettagli — anche un'idea generale aiuta."
+    }
   }
 }
