@@ -14,7 +14,11 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <!-- vite-plugin-pwa injects the real <link rel="manifest"> for
+         manifest.webmanifest automatically at build time — adding one here
+         too used to leave two conflicting manifest links in the shipped
+         HTML (this one, plus the plugin's), with drifted theme_color and
+         description between them. -->
 
     <!-- Standalone PWA hints (iOS + Android) -->
     <meta name="apple-mobile-web-app-capable" content="yes" />

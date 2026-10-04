@@ -722,5 +722,10 @@
     "previous": "Precedente",
     "next": "Successivo",
     "morePages": "Altre pagine"
+  },
+  "pwa": {
+    "updateAvailable": "È disponibile una nuova versione di Theralink.",
+    "refresh": "Aggiorna",
+    "offlineReady": "Theralink è pronto per funzionare offline."
   }
 }

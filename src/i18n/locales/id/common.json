@@ -722,5 +722,10 @@
     "floatingDescription": "Pasang aplikasi di layar utama Anda untuk akses cepat. Juga berfungsi saat offline.",
     "install": "Pasang",
     "notNow": "Nanti saja"
+  },
+  "pwa": {
+    "updateAvailable": "Versi baru Theralink sudah siap.",
+    "refresh": "Segarkan",
+    "offlineReady": "Theralink sudah siap digunakan secara offline."
   }
 }

@@ -17,12 +17,12 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       injectRegister: null,
       devOptions: { enabled: false },
-      includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png"],
+      includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png", "icon-192.png", "icon-maskable-512.png"],
       manifest: {
         name: "Theralink",
         short_name: "Theralink",
-        description: "A quieter place for the work between therapy sessions.",
-        theme_color: "#1e3a2f",
+        description: "A quieter place for the work between therapy sessions. For therapists in private practice and the people they support.",
+        theme_color: "#f7f4ef",
         background_color: "#f7f4ef",
         display: "standalone",
         display_override: ["standalone", "minimal-ui"],
@@ -31,7 +31,9 @@ export default defineConfig(({ mode }) => ({
         start_url: "/?source=pwa",
         icons: [
           { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       },
       workbox: {

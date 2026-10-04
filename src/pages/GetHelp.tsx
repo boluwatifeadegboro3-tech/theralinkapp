@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -73,7 +74,7 @@ export default function GetHelp() {
   );
 
   return (
-    <div className="min-h-dvh flex flex-col bg-background">
+    <div className={`min-h-dvh flex flex-col bg-background ${user ? 'pb-28 md:pb-0' : ''}`}>
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">

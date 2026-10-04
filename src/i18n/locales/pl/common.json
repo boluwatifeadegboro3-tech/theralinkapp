@@ -722,5 +722,10 @@
     "floatingDescription": "Zainstaluj aplikację na ekranie głównym, aby mieć szybki dostęp. Działa też offline.",
     "install": "Zainstaluj",
     "notNow": "Nie teraz"
+  },
+  "pwa": {
+    "updateAvailable": "Dostępna jest nowa wersja Theralink.",
+    "refresh": "Odśwież",
+    "offlineReady": "Theralink jest już gotowy do pracy offline."
   }
 }

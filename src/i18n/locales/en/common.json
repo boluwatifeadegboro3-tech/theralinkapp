@@ -722,5 +722,10 @@
       "hands": "Hands",
       "legs": "Legs / feet"
     }
+  },
+  "pwa": {
+    "updateAvailable": "A new version of Theralink is ready.",
+    "refresh": "Refresh",
+    "offlineReady": "Theralink is ready to work offline."
   }
 }

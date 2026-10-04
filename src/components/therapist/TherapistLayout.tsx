@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
+import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 interface TherapistLayoutProps {
   activeView: TherapistView;
@@ -59,6 +60,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
             </Link>
 
           </header>
+          <AddToHomeBanner />
           <main ref={mainRef} className="flex-1 overflow-y-auto pb-24 lg:pb-6">
             <motion.div
               key={activeView}
