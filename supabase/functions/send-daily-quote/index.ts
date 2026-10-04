@@ -280,6 +280,20 @@ serve(async (req) => {
         }
       }
 
+      // The preference check above already gates this correctly, but
+      // delivery was push-only — anyone without a browser subscription (or
+      // with email_all_notifications on instead) never got a quote at all.
+      // Writing to notifications is what lets send-notification-emails pick
+      // it up and email it.
+      const { error: notifyError } = await supabase.from('notifications').insert({
+        user_id: user.id,
+        kind: 'daily_quote',
+        title: 'Your daily quote',
+        body: `"${quote.text}" — ${quote.author}`,
+        route: '/dashboard',
+      });
+      if (notifyError) console.error(`daily quote notification insert failed for ${user.id}:`, notifyError);
+
       // Update last_quote_notification
       await supabase
         .from('profiles')
