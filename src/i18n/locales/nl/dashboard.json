@@ -1382,7 +1382,7 @@
       "next": "Volgende",
       "welcome": {
         "title": "Welkom bij TheraLink",
-        "body": "Zes korte stappen zodat je weet waar alles staat. Je kunt op elk moment stoppen.",
+        "body": "Een korte rondleiding zodat je weet waar alles staat. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
       "quickCheckIn": {
@@ -1414,13 +1414,48 @@
         "title": "Nu meteen hulp nodig?",
         "body": "Deze knop is altijd één tik verwijderd, waar je ook bent in Theralink, en opent direct echte ondersteuningsopties.",
         "actionLabel": "Laat zien"
+      },
+      "rightNow": {
+        "title": "Op dit moment",
+        "body": "Hulpmiddelen voor precies dit moment — ademhaling, gronding en snelle manieren om jezelf te kalmeren, direct op je dashboard.",
+        "actionLabel": "Laat zien"
+      },
+      "savedWork": {
+        "title": "Je opgeslagen werk",
+        "body": "Alles wat je in de toolkit bent begonnen of vanuit een check-in hebt opgeslagen staat hier, zodat je verder kunt gaan.",
+        "actionLabel": "Opgeslagen werk openen"
+      },
+      "journal": {
+        "title": "Dagboek",
+        "body": "Een privéruimte om vrij te schrijven, wanneer je iets uit je hoofd wilt krijgen.",
+        "actionLabel": "Een item schrijven"
+      },
+      "history": {
+        "title": "Geschiedenis",
+        "body": "Elke check-in en opgeslagen item, in volgorde, zodat je kunt terugkijken hoe het is gegaan.",
+        "actionLabel": "Geschiedenis openen"
+      },
+      "thera": {
+        "title": "Praat met Thera",
+        "body": "Een AI-metgezel waarmee je altijd kunt praten, gebouwd om jouw situatie te begrijpen en met zorg te reageren.",
+        "actionLabel": "Thera openen"
+      },
+      "myTherapist": {
+        "title": "Jouw therapeut",
+        "body": "Maak contact met een echte therapeut, stuur berichten tussen sessies door en deel wat je kiest uit je check-ins.",
+        "actionLabel": "Laat zien"
+      },
+      "profile": {
+        "title": "Profiel & instellingen",
+        "body": "Je account, meldingsvoorkeuren, en alles over hoe TheraLink voor jou werkt.",
+        "actionLabel": "Profiel openen"
       }
     },
     "therapist": {
       "next": "Volgende",
       "welcome": {
         "title": "Welkom bij TheraLink",
-        "body": "Een volledige rondleiding door je dashboard: cliënten, aanvragen, sessies, notities, opdrachten, inzichten en vindbaarheid. Ongeveer twee minuten.",
+        "body": "Een korte rondleiding door je dashboard. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
       "clients": {
@@ -1452,6 +1487,46 @@
         "title": "Berichten",
         "body": "Eén inbox voor elk gesprek met je cliënten, zodat je niets mist binnen je hele caseload.",
         "actionLabel": "Berichten openen"
+      },
+      "dashboard": {
+        "title": "Jouw dashboard",
+        "body": "Een snel overzicht van je dag — wie je nodig heeft, wat eraan komt en wat er is veranderd sinds de laatste keer.",
+        "actionLabel": "Laat zien"
+      },
+      "tasks": {
+        "title": "Taken",
+        "body": "Follow-ups en to-do's voor je hele caseload, zodat er niets tussen sessies door glipt.",
+        "actionLabel": "Taken openen"
+      },
+      "workspace": {
+        "title": "Werkruimte",
+        "body": "Stel sessienotities op, bereid je voor op komende sessies en bewaar je eigen werkdocumenten.",
+        "actionLabel": "Werkruimte openen"
+      },
+      "insights": {
+        "title": "Inzichten",
+        "body": "Patronen in je hele caseload — wie vooruitgaat, wie aandacht nodig heeft, gebaseerd op wat cliënten hebben gedeeld.",
+        "actionLabel": "Inzichten openen"
+      },
+      "notifications": {
+        "title": "Meldingen",
+        "body": "Kies waarover en hoe je op de hoogte wordt gehouden — nieuwe aanvragen, berichten en cliëntactiviteit.",
+        "actionLabel": "Meldingen openen"
+      },
+      "analytics": {
+        "title": "Analyses",
+        "body": "Hoe je praktijk zich in de loop van de tijd ontwikkelt — sessies, cliëntgroei en betrokkenheid.",
+        "actionLabel": "Analyses openen"
+      },
+      "billing": {
+        "title": "Facturering",
+        "body": "Je abonnement, betalingsgegevens en facturen, allemaal op één plek.",
+        "actionLabel": "Facturering openen"
+      },
+      "settings": {
+        "title": "Instellingen",
+        "body": "Beschikbaarheid, accountgegevens en hoe je dashboard werkt.",
+        "actionLabel": "Instellingen openen"
       }
     }
   },

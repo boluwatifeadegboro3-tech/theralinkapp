@@ -1390,7 +1390,7 @@
       "next": "Dalej",
       "welcome": {
         "title": "Witamy w TheraLink",
-        "body": "Sześć szybkich kroków, byś wiedział/a, gdzie wszystko jest. Możesz zakończyć w dowolnym momencie.",
+        "body": "Krótkie oprowadzanie, byś wiedział/a, gdzie wszystko jest. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
       "quickCheckIn": {
@@ -1422,13 +1422,48 @@
         "title": "Potrzebujesz pomocy teraz?",
         "body": "Ten przycisk jest zawsze o jedno dotknięcie, gdziekolwiek jesteś w Theralink, i natychmiast otwiera prawdziwe opcje wsparcia.",
         "actionLabel": "Pokaż mi"
+      },
+      "rightNow": {
+        "title": "Właśnie teraz",
+        "body": "Narzędzia na ten dokładnie moment — oddychanie, uziemianie i szybkie sposoby, by się uspokoić, prosto na twoim pulpicie.",
+        "actionLabel": "Pokaż mi"
+      },
+      "savedWork": {
+        "title": "Twoje zapisane prace",
+        "body": "Wszystko, co zacząłeś/aś w zestawie narzędzi lub zapisałeś/aś z check-inu, jest tutaj, byś mógł/mogła do tego wrócić.",
+        "actionLabel": "Otwórz zapisane prace"
+      },
+      "journal": {
+        "title": "Dziennik",
+        "body": "Prywatna przestrzeń do swobodnego pisania, zawsze gdy potrzebujesz coś z siebie wyrzucić.",
+        "actionLabel": "Napisz wpis"
+      },
+      "history": {
+        "title": "Historia",
+        "body": "Każdy check-in i zapisany wpis, po kolei, byś mógł/mogła spojrzeć wstecz, jak sprawy się potoczyły.",
+        "actionLabel": "Otwórz historię"
+      },
+      "thera": {
+        "title": "Porozmawiaj z Thera",
+        "body": "Towarzysz AI, z którym możesz rozmawiać o każdej porze, stworzony, by rozumieć twoją sytuację i odpowiadać z troską.",
+        "actionLabel": "Otwórz Thera"
+      },
+      "myTherapist": {
+        "title": "Twój terapeuta",
+        "body": "Połącz się z prawdziwym terapeutą, pisz do niego między sesjami i udostępniaj to, co wybierzesz ze swoich check-inów.",
+        "actionLabel": "Pokaż mi"
+      },
+      "profile": {
+        "title": "Profil i ustawienia",
+        "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak TheraLink działa dla ciebie.",
+        "actionLabel": "Otwórz profil"
       }
     },
     "therapist": {
       "next": "Dalej",
       "welcome": {
         "title": "Witamy w TheraLink",
-        "body": "Pięć szybkich kroków wokół Twojej konsoli. Możesz zakończyć w dowolnym momencie.",
+        "body": "Krótkie oprowadzanie po twoim pulpicie. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
       "clients": {
@@ -1460,6 +1495,46 @@
         "title": "Wiadomości",
         "body": "Jedna skrzynka odbiorcza na każdą rozmowę z klientami, dzięki czemu nic Ci nie umknie w całej Twojej praktyce.",
         "actionLabel": "Otwórz wiadomości"
+      },
+      "dashboard": {
+        "title": "Twój pulpit",
+        "body": "Szybki podgląd twojego dnia — kto cię potrzebuje, co nadchodzi i co się zmieniło od ostatniego spojrzenia.",
+        "actionLabel": "Pokaż mi"
+      },
+      "tasks": {
+        "title": "Zadania",
+        "body": "Kolejne kroki i rzeczy do zrobienia dla wszystkich twoich klientów, by nic nie umknęło między sesjami.",
+        "actionLabel": "Otwórz zadania"
+      },
+      "workspace": {
+        "title": "Przestrzeń robocza",
+        "body": "Twórz notatki z sesji, przygotowuj się do nadchodzących sesji i przechowuj własne dokumenty robocze.",
+        "actionLabel": "Otwórz przestrzeń roboczą"
+      },
+      "insights": {
+        "title": "Spostrzeżenia",
+        "body": "Wzorce w całej twojej bazie klientów — kto się poprawia, kto potrzebuje uwagi, zbudowane na podstawie tego, co udostępnili klienci.",
+        "actionLabel": "Otwórz spostrzeżenia"
+      },
+      "notifications": {
+        "title": "Powiadomienia",
+        "body": "Wybierz, o czym i jak chcesz być informowany/a — nowe prośby, wiadomości i aktywność klientów.",
+        "actionLabel": "Otwórz powiadomienia"
+      },
+      "analytics": {
+        "title": "Analityka",
+        "body": "Jak rozwija się twoja praktyka w czasie — sesje, wzrost liczby klientów i zaangażowanie.",
+        "actionLabel": "Otwórz analitykę"
+      },
+      "billing": {
+        "title": "Rozliczenia",
+        "body": "Twój plan, dane płatności i faktury, wszystko w jednym miejscu.",
+        "actionLabel": "Otwórz rozliczenia"
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "body": "Dostępność, dane konta i sposób działania twojego pulpitu.",
+        "actionLabel": "Otwórz ustawienia"
       }
     }
   },

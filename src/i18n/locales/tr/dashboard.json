@@ -1382,7 +1382,7 @@
       "next": "İleri",
       "welcome": {
         "title": "TheraLink'e hoş geldiniz",
-        "body": "Her şeyin nerede olduğunu bilmeniz için altı hızlı adım. İstediğiniz an ayrılabilirsiniz.",
+        "body": "Her şeyin nerede olduğunu bilmen için hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
       "quickCheckIn": {
@@ -1414,13 +1414,48 @@
         "title": "Şu anda yardıma mı ihtiyacınız var?",
         "body": "Bu düğme, Theralink'te nerede olursanız olun her zaman bir dokunuş uzaklığındadır ve gerçek destek seçeneklerini anında açar.",
         "actionLabel": "Bana göster"
+      },
+      "rightNow": {
+        "title": "Şu anda",
+        "body": "Tam bu an için araçlar — nefes, topraklama ve kendini sakinleştirmenin hızlı yolları, doğrudan panelinde.",
+        "actionLabel": "Göster bana"
+      },
+      "savedWork": {
+        "title": "Kaydettiğin çalışmalar",
+        "body": "Araç setinde başlattığın veya bir check-in'den kaydettiğin her şey burada, kaldığın yerden devam edebilirsin.",
+        "actionLabel": "Kaydedilenleri aç"
+      },
+      "journal": {
+        "title": "Günlük",
+        "body": "Kafandakileri dökmek istediğinde özgürce yazabileceğin özel bir alan.",
+        "actionLabel": "Bir kayıt yaz"
+      },
+      "history": {
+        "title": "Geçmiş",
+        "body": "Her check-in ve kaydedilen kayıt sırayla burada, işlerin nasıl gittiğine geriye dönüp bakabilirsin.",
+        "actionLabel": "Geçmişi aç"
+      },
+      "thera": {
+        "title": "Thera ile konuş",
+        "body": "Durumunu anlamak ve özenle yanıt vermek için tasarlanmış, istediğin zaman konuşabileceğin bir yapay zeka arkadaşı.",
+        "actionLabel": "Thera'yı aç"
+      },
+      "myTherapist": {
+        "title": "Terapistin",
+        "body": "Gerçek bir terapistle bağlan, seanslar arasında mesajlaş, check-in'lerinden seçtiğini paylaş.",
+        "actionLabel": "Göster bana"
+      },
+      "profile": {
+        "title": "Profil ve ayarlar",
+        "body": "Hesabın, bildirim tercihlerin ve TheraLink'in senin için nasıl çalıştığına dair her şey.",
+        "actionLabel": "Profili aç"
       }
     },
     "therapist": {
       "next": "İleri",
       "welcome": {
         "title": "TheraLink'e hoş geldiniz",
-        "body": "Panelinizin tam bir turu: danışanlar, istekler, seanslar, notlar, ödevler, içgörüler ve bulunabilirlik. Yaklaşık iki dakika.",
+        "body": "Panelinde hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
       "clients": {
@@ -1452,6 +1487,46 @@
         "title": "Mesajlar",
         "body": "Tüm danışan yazışmaları tek bir gelen kutusunda, böylece danışan listenizdeki hiçbir şeyi kaçırmazsınız.",
         "actionLabel": "Mesajları aç"
+      },
+      "dashboard": {
+        "title": "Panelin",
+        "body": "Gününe hızlı bir bakış — kim sana ihtiyaç duyuyor, önümüzde ne var, son bakışından bu yana ne değişti.",
+        "actionLabel": "Göster bana"
+      },
+      "tasks": {
+        "title": "Görevler",
+        "body": "Tüm danışan listendeki takipler ve yapılacaklar, seanslar arasında hiçbir şey kaçmasın.",
+        "actionLabel": "Görevleri aç"
+      },
+      "workspace": {
+        "title": "Çalışma alanı",
+        "body": "Seans notları taslağı oluştur, yaklaşan seanslara hazırlan ve kendi çalışma belgelerini sakla.",
+        "actionLabel": "Çalışma alanını aç"
+      },
+      "insights": {
+        "title": "İçgörüler",
+        "body": "Tüm danışan listendeki eğilimler — kim ilerliyor, kimin ilgiye ihtiyacı var, danışanların paylaştıklarından oluşturuldu.",
+        "actionLabel": "İçgörüleri aç"
+      },
+      "notifications": {
+        "title": "Bildirimler",
+        "body": "Ne hakkında ve nasıl bilgilendirileceğini seç — yeni talepler, mesajlar ve danışan etkinliği.",
+        "actionLabel": "Bildirimleri aç"
+      },
+      "analytics": {
+        "title": "Analitik",
+        "body": "Pratiğinin zaman içindeki gidişatı — seanslar, danışan artışı ve etkileşim.",
+        "actionLabel": "Analitiği aç"
+      },
+      "billing": {
+        "title": "Faturalandırma",
+        "body": "Planın, ödeme bilgilerin ve faturaların, hepsi tek yerde.",
+        "actionLabel": "Faturalandırmayı aç"
+      },
+      "settings": {
+        "title": "Ayarlar",
+        "body": "Uygunluk, hesap bilgileri ve panelinin nasıl çalıştığı.",
+        "actionLabel": "Ayarları aç"
       }
     }
   },

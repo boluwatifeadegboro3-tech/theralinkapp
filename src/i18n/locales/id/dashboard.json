@@ -1633,7 +1633,7 @@
       "next": "Berikutnya",
       "welcome": {
         "title": "Selamat datang di TheraLink",
-        "body": "Enam langkah singkat agar Anda tahu di mana semuanya berada. Anda bisa keluar kapan saja.",
+        "body": "Tur singkat agar kamu tahu di mana semuanya berada. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
       "quickCheckIn": {
@@ -1665,13 +1665,48 @@
         "title": "Butuh bantuan sekarang?",
         "body": "Tombol ini selalu dapat diakses hanya dengan satu ketukan, di mana pun Anda berada di Theralink, dan langsung membuka pilihan dukungan nyata.",
         "actionLabel": "Tunjukkan"
+      },
+      "rightNow": {
+        "title": "Saat ini juga",
+        "body": "Alat untuk momen ini — pernapasan, grounding, dan cara cepat menenangkan diri, langsung dari dasbormu.",
+        "actionLabel": "Tunjukkan"
+      },
+      "savedWork": {
+        "title": "Pekerjaan yang kamu simpan",
+        "body": "Semua yang kamu mulai di toolkit atau simpan dari check-in ada di sini, jadi kamu bisa melanjutkannya.",
+        "actionLabel": "Buka pekerjaan tersimpan"
+      },
+      "journal": {
+        "title": "Jurnal",
+        "body": "Ruang pribadi untuk menulis bebas, kapan pun kamu perlu mengeluarkan sesuatu dari pikiranmu.",
+        "actionLabel": "Tulis entri"
+      },
+      "history": {
+        "title": "Riwayat",
+        "body": "Setiap check-in dan entri tersimpan, berurutan, agar kamu bisa melihat kembali bagaimana perjalananmu.",
+        "actionLabel": "Buka riwayat"
+      },
+      "thera": {
+        "title": "Bicara dengan Thera",
+        "body": "Pendamping AI yang bisa kamu ajak bicara kapan saja, dibuat untuk memahami situasimu dan merespons dengan peduli.",
+        "actionLabel": "Buka Thera"
+      },
+      "myTherapist": {
+        "title": "Terapismu",
+        "body": "Terhubung dengan terapis sungguhan, kirim pesan di antara sesi, dan bagikan apa yang kamu pilih dari check-in-mu.",
+        "actionLabel": "Tunjukkan"
+      },
+      "profile": {
+        "title": "Profil & pengaturan",
+        "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana TheraLink bekerja untukmu.",
+        "actionLabel": "Buka profil"
       }
     },
     "therapist": {
       "next": "Berikutnya",
       "welcome": {
         "title": "Selamat datang di TheraLink",
-        "body": "Tur lengkap konsol Anda: klien, permintaan, sesi, catatan, tugas, wawasan, dan cara agar mudah ditemukan. Sekitar dua menit.",
+        "body": "Tur singkat seputar dasbormu. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
       "clients": {
@@ -1703,6 +1738,46 @@
         "title": "Pesan",
         "body": "Satu kotak masuk untuk setiap percakapan dengan klien Anda, jadi tidak ada yang terlewat di seluruh daftar klien Anda.",
         "actionLabel": "Buka pesan"
+      },
+      "dashboard": {
+        "title": "Dasbormu",
+        "body": "Ringkasan cepat harimu — siapa yang membutuhkanmu, apa yang akan datang, dan apa yang berubah sejak terakhir kali kamu melihat.",
+        "actionLabel": "Tunjukkan"
+      },
+      "tasks": {
+        "title": "Tugas",
+        "body": "Tindak lanjut dan daftar tugas untuk semua klienmu, agar tidak ada yang terlewat di antara sesi.",
+        "actionLabel": "Buka tugas"
+      },
+      "workspace": {
+        "title": "Ruang kerja",
+        "body": "Buat draf catatan sesi, bersiap untuk sesi mendatang, dan simpan dokumen kerjamu sendiri.",
+        "actionLabel": "Buka ruang kerja"
+      },
+      "insights": {
+        "title": "Wawasan",
+        "body": "Pola di seluruh klienmu — siapa yang membaik, siapa yang perlu perhatian, dibuat dari apa yang dibagikan klien.",
+        "actionLabel": "Buka wawasan"
+      },
+      "notifications": {
+        "title": "Notifikasi",
+        "body": "Pilih apa yang ingin kamu ketahui dan bagaimana caranya — permintaan baru, pesan, dan aktivitas klien.",
+        "actionLabel": "Buka notifikasi"
+      },
+      "analytics": {
+        "title": "Analitik",
+        "body": "Bagaimana praktikmu berjalan seiring waktu — sesi, pertumbuhan klien, dan keterlibatan.",
+        "actionLabel": "Buka analitik"
+      },
+      "billing": {
+        "title": "Tagihan",
+        "body": "Paketmu, detail pembayaran, dan faktur, semua di satu tempat.",
+        "actionLabel": "Buka tagihan"
+      },
+      "settings": {
+        "title": "Pengaturan",
+        "body": "Ketersediaan, detail akun, dan cara kerja dasbormu.",
+        "actionLabel": "Buka pengaturan"
       }
     }
   },
