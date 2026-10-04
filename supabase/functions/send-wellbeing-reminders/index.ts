@@ -55,12 +55,19 @@ serve(async (req) => {
     );
     const sender = await createWebPushSender();
 
+    // Settings > Notifications has its own "Daily Check-in Reminder" toggle
+    // (checkin_reminder_enabled) that is entirely separate from the browser
+    // push preferences below — a user can turn it on without ever touching
+    // push_enabled. Filtering this query to push_enabled=true only excluded
+    // every such user from this function altogether, so their toggle did
+    // nothing. The OR here keeps both audiences; push-only gating for the
+    // other reminder kinds is still applied per-row further down.
     const { data: prefs, error: prefsError } = await supabase
       .from("user_preferences")
       .select(
-        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders",
+        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary",
       )
-      .eq("push_enabled", true);
+      .or("push_enabled.eq.true,checkin_reminder_enabled.eq.true,email_weekly_summary.eq.true");
     if (prefsError) throw prefsError;
 
     const userIds = (prefs || []).map((p: any) => p.user_id);
@@ -109,6 +116,7 @@ serve(async (req) => {
     // subscription, same as every other notification) doesn't accidentally
     // widen to the weekly-progress/focus-reminder messages too.
     const dailyReminderUserIds = new Set<string>();
+    const weeklyProgressUserIds = new Set<string>();
     for (const pref of prefs || []) {
       const profile: any = profileById.get(pref.user_id);
       const tz = profile?.timezone as string | null;
@@ -147,9 +155,14 @@ serve(async (req) => {
         continue;
       }
 
-      // 2. Weekly progress — Sunday morning.
-      if (pref.push_weekly_progress && weekday === 0 && hour === WEEKLY_HOUR_OFFSET) {
+      // 2. Weekly progress — Sunday morning. push_weekly_progress (the
+      // browser-push preferences card) and email_weekly_summary (the actual
+      // Settings > Notifications "Weekly Progress Summary" switch) are
+      // independent surfaces for the same message, same pattern as the
+      // daily reminder above.
+      if ((pref.push_weekly_progress || pref.email_weekly_summary) && weekday === 0 && hour === WEEKLY_HOUR_OFFSET) {
         const count = weekCounts.get(pref.user_id) || 0;
+        weeklyProgressUserIds.add(pref.user_id);
         planned.set(pref.user_id, {
           title: "Your week in review",
           body:
@@ -163,9 +176,13 @@ serve(async (req) => {
       }
 
       // 3. Daily check-in reminder — only if they have not checked in, and
-      // "off" mutes it even if push_daily_reminder is otherwise on.
+      // "off" mutes it even if push_daily_reminder/checkin_reminder_enabled
+      // is otherwise on. Either toggle is enough to qualify: push_daily_reminder
+      // (the browser-push preferences card) and checkin_reminder_enabled (the
+      // actual Settings > Notifications "Daily Check-in Reminder" switch) are
+      // independent surfaces for the same reminder.
       if (
-        pref.push_daily_reminder &&
+        (pref.push_daily_reminder || pref.checkin_reminder_enabled) &&
         !nudgeOff &&
         hour === nudgeHour &&
         !checkedInSinceYesterday.has(pref.user_id)
@@ -228,9 +245,27 @@ serve(async (req) => {
       if (notifyError) console.error("daily reminder notification insert failed:", notifyError);
     }
 
-    console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size}`);
+    // Same reasoning for the weekly progress summary — email_weekly_summary
+    // had no mechanism reading it at all before this, so nobody with that
+    // toggle on (and push off) ever got the message by any channel.
+    if (weeklyProgressUserIds.size > 0) {
+      const rows = [...weeklyProgressUserIds].map((userId) => {
+        const message = planned.get(userId)!;
+        return {
+          user_id: userId,
+          kind: "weekly_progress_summary",
+          title: message.title,
+          body: message.body,
+          route: message.url,
+        };
+      });
+      const { error: notifyError } = await supabase.from("notifications").insert(rows);
+      if (notifyError) console.error("weekly progress notification insert failed:", notifyError);
+    }
+
+    console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size + weeklyProgressUserIds.size}`);
     return new Response(
-      JSON.stringify({ success: true, planned: planned.size, sent, staleRemoved: stale, notified: dailyReminderUserIds.size }),
+      JSON.stringify({ success: true, planned: planned.size, sent, staleRemoved: stale, notified: dailyReminderUserIds.size + weeklyProgressUserIds.size }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error) {

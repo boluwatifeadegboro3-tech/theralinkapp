@@ -2350,6 +2350,15 @@
       "title": "시간에 따른 기분",
       "notEnoughData": "추세를 표시하기에 기분 체크인이 아직 충분하지 않아요.",
       "tooltip": "기분: {{score}}/10"
+    },
+    "streak": {
+      "none": "오늘 체크인해서 연속 기록을 시작하세요.",
+      "days": "{{count}}일 연속",
+      "nextMilestone": "{{milestone}}일 기록까지 {{count}}일 남음"
+    },
+    "focus": {
+      "noneTitle": "목표를 설정해서 실제 진전을 추적하세요",
+      "noneBody": "작업할 영역을 하나 선택하면 시작 시점과 비교한 변화를 추적해 드려요."
     }
   },
   "historyPage": {

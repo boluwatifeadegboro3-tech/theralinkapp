@@ -2348,6 +2348,15 @@
       "title": "Suasana hati dari waktu ke waktu",
       "notEnoughData": "Belum cukup catatan suasana hati untuk menunjukkan tren.",
       "tooltip": "Suasana hati: {{score}}/10"
+    },
+    "streak": {
+      "none": "Check-in hari ini untuk memulai rangkaian.",
+      "days": "Rangkaian {{count}} hari",
+      "nextMilestone": "{{count}} lagi untuk mencapai tonggak {{milestone}} hari"
+    },
+    "focus": {
+      "noneTitle": "Tetapkan fokus untuk melacak kemajuan nyata",
+      "noneBody": "Pilih satu area untuk dikerjakan dan kami akan melacak perubahanmu dibandingkan titik awal."
     }
   },
   "historyPage": {

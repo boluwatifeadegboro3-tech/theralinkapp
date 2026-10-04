@@ -2350,6 +2350,15 @@
       "title": "Estado de ánimo a lo largo del tiempo",
       "notEnoughData": "Aún no hay suficientes registros de ánimo para mostrar una tendencia.",
       "tooltip": "Ánimo: {{score}}/10"
+    },
+    "streak": {
+      "none": "Haz un check-in hoy para empezar una racha.",
+      "days": "Racha de {{count}} días",
+      "nextMilestone": "{{count}} más para llegar al hito de {{milestone}} días"
+    },
+    "focus": {
+      "noneTitle": "Define un objetivo para ver progreso real",
+      "noneBody": "Elige un área en la que trabajar y seguiremos tu avance respecto a tu punto de partida."
     }
   },
   "historyPage": {

@@ -2350,6 +2350,15 @@
       "title": "Humeur au fil du temps",
       "notEnoughData": "Pas encore assez de suivis d'humeur pour tracer une tendance.",
       "tooltip": "Humeur : {{score}}/10"
+    },
+    "streak": {
+      "none": "Faites un check-in aujourd'hui pour démarrer une série.",
+      "days": "Série de {{count}} jours",
+      "nextMilestone": "Encore {{count}} pour atteindre le palier de {{milestone}} jours"
+    },
+    "focus": {
+      "noneTitle": "Définissez un objectif pour suivre une vraie progression",
+      "noneBody": "Choisissez un domaine à travailler et nous suivrons votre évolution par rapport à votre point de départ."
     }
   },
   "historyPage": {

@@ -2407,6 +2407,15 @@
       "title": "Mood over time",
       "notEnoughData": "Not enough mood check-ins yet to draw a trend.",
       "tooltip": "Mood: {{score}}/10"
+    },
+    "streak": {
+      "none": "Check in today to start a streak.",
+      "days": "{{count}}-day streak",
+      "nextMilestone": "{{count}} more to a {{milestone}}-day milestone"
+    },
+    "focus": {
+      "noneTitle": "Set a focus to track real progress",
+      "noneBody": "Choose one area to work on and we'll track your movement against where you started."
     }
   },
   "historyPage": {

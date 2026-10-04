@@ -183,11 +183,26 @@ serve(async (req) => {
 
       const memberUserIds = eligibleMembers.map(m => m.user_id);
 
+      // Settings > Notifications > "Circle Session Reminders" (email_circle_reminders)
+      // was never read here — every active member got reminded regardless of
+      // this toggle. Default is true (set at column creation), so a missing
+      // row still means "enabled"; only an explicit false opts a member out.
+      const { data: prefRows } = await supabase
+        .from('user_preferences')
+        .select('user_id, email_circle_reminders')
+        .in('user_id', memberUserIds);
+      const optedOut = new Set(
+        (prefRows || []).filter((p) => p.email_circle_reminders === false).map((p) => p.user_id),
+      );
+      const remindableMembers = eligibleMembers.filter((m) => !optedOut.has(m.user_id));
+      if (remindableMembers.length === 0) continue;
+      const remindableUserIds = remindableMembers.map(m => m.user_id);
+
       // Get push subscriptions
       const { data: subscriptions } = await supabase
         .from('push_subscriptions')
         .select('id, user_id, endpoint, p256dh, auth')
-        .in('user_id', memberUserIds);
+        .in('user_id', remindableUserIds);
 
       const timeStr = circle.start_time
         ? ` at ${circle.start_time}`
@@ -223,14 +238,29 @@ serve(async (req) => {
         }
       }
 
-      // Update last_session_reminder for eligible members
-      const eligibleMemberIds = eligibleMembers.map(m => m.id);
+      // Also write an in-app notification for each remindable member — this
+      // is what lets send-notification-emails pick it up and email it (the
+      // push loop above only reaches members with a browser subscription;
+      // without this insert, nobody ever got this reminder by email).
+      const { error: notifyError } = await supabase.from('notifications').insert(
+        remindableMembers.map((m) => ({
+          user_id: m.user_id,
+          kind: 'circle_session_reminder',
+          title: 'Circle session today',
+          body: `Your circle "${circle.title}" meets today${timeStr}.`,
+          route: '/circles',
+        })),
+      );
+      if (notifyError) console.error('circle reminder notification insert failed:', notifyError);
+
+      // Update last_session_reminder for remindable members
+      const remindableMemberIds = remindableMembers.map(m => m.id);
       await supabase
         .from('circle_members')
         .update({ last_session_reminder: new Date().toISOString() })
-        .in('id', eligibleMemberIds);
+        .in('id', remindableMemberIds);
 
-      membersReminded += eligibleMembers.length;
+      membersReminded += remindableMembers.length;
     }
 
     console.log(`Circle session reminder complete. Members: ${membersReminded}, Push: ${pushCount}, Stale: ${staleCount}`);

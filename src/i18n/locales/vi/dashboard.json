@@ -2348,6 +2348,15 @@
       "title": "Tâm trạng theo thời gian",
       "notEnoughData": "Chưa đủ lượt ghi tâm trạng để hiển thị xu hướng.",
       "tooltip": "Tâm trạng: {{score}}/10"
+    },
+    "streak": {
+      "none": "Hãy check-in hôm nay để bắt đầu chuỗi ngày.",
+      "days": "Chuỗi {{count}} ngày",
+      "nextMilestone": "Còn {{count}} ngày nữa để đạt mốc {{milestone}} ngày"
+    },
+    "focus": {
+      "noneTitle": "Đặt mục tiêu để theo dõi tiến bộ thực sự",
+      "noneBody": "Chọn một lĩnh vực để tập trung và chúng tôi sẽ theo dõi sự thay đổi so với điểm bắt đầu của bạn."
     }
   },
   "historyPage": {
