@@ -88,6 +88,8 @@ export default function MyTherapist() {
   const [submittingRequest, setSubmittingRequest] = useState(false);
   const [pendingRequests, setPendingRequests] = useState<Array<{ id: string; proposed_time: string; client_note: string | null; status: string }>>([]);
   const [cancellingRequestId, setCancellingRequestId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('exercises');
+  const [rescheduleOriginalSession, setRescheduleOriginalSession] = useState<VideoSession | null>(null);
 
   // Exercise completion state
   const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
@@ -115,7 +117,7 @@ export default function MyTherapist() {
   };
 
 
-  const { sessions, loading: sessionsLoading, getJoinUrl } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
 
@@ -276,10 +278,9 @@ export default function MyTherapist() {
   const cancelSessionRequest = async (id: string) => {
     setCancellingRequestId(id);
     try {
-      const { error } = await (supabase as any)
-        .from('session_requests')
-        .update({ status: 'cancelled' })
-        .eq('id', id);
+      const { error } = await supabase.functions.invoke('cancel-session', {
+        body: { session_request_id: id, reason: 'cancel' },
+      });
       if (error) throw error;
       setPendingRequests(prev => prev.filter(r => r.id !== id));
       toast({ title: t('myTherapist.requestCancelled') });
@@ -287,6 +288,19 @@ export default function MyTherapist() {
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });
     } finally {
       setCancellingRequestId(null);
+    }
+  };
+
+  const cancelConfirmedSession = async (sessionId: string) => {
+    try {
+      const { error } = await supabase.functions.invoke('cancel-session', {
+        body: { video_session_id: sessionId, reason: 'cancel' },
+      });
+      if (error) throw error;
+      toast({ title: t('myTherapist.requestCancelled') });
+      refetchSessions();
+    } catch {
+      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });
     }
   };
 
@@ -394,6 +408,25 @@ export default function MyTherapist() {
     if (!connection || !user || !selectedSlotTime) return;
     setSubmittingRequest(true);
     try {
+      let rescheduledFromId: string | null = null;
+      if (rescheduleOriginalSession) {
+        // Best-effort lookup of the original request row, so the therapist's
+        // inbox can show this is a reschedule, not an unrelated new request.
+        const { data: origReq } = await (supabase as any)
+          .from('session_requests')
+          .select('id')
+          .eq('therapist_client_id', connection.connectionId)
+          .eq('proposed_time', rescheduleOriginalSession.scheduled_for)
+          .eq('status', 'confirmed')
+          .maybeSingle();
+        rescheduledFromId = origReq?.id ?? null;
+
+        const { error: cancelError } = await supabase.functions.invoke('cancel-session', {
+          body: { video_session_id: rescheduleOriginalSession.id, reason: 'reschedule' },
+        });
+        if (cancelError) throw cancelError;
+      }
+
       const { data: inserted, error } = await (supabase as any)
         .from('session_requests')
         .insert({
@@ -402,6 +435,7 @@ export default function MyTherapist() {
           proposed_time: selectedSlotTime,
           status: 'pending',
           client_note: requestNote.trim() || null,
+          rescheduled_from_id: rescheduledFromId,
         })
         .select('id, proposed_time, client_note, status')
         .single();
@@ -419,6 +453,10 @@ export default function MyTherapist() {
       setRequestDialogOpen(false);
       setRequestNote('');
       setSelectedSlotTime(null);
+      if (rescheduleOriginalSession) {
+        setRescheduleOriginalSession(null);
+        refetchSessions();
+      }
     } catch {
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotSubmitRequest'), variant: 'destructive' });
     } finally {
@@ -638,7 +676,7 @@ export default function MyTherapist() {
 
 
         {/* Tabs: exercises + sessions + book */}
-        <Tabs defaultValue="exercises">
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full overflow-x-auto flex-nowrap justify-start no-scrollbar">
             <TabsTrigger value="exercises" className="shrink-0 gap-2 whitespace-nowrap">
               <BookOpen className="h-4 w-4" />
@@ -747,12 +785,24 @@ export default function MyTherapist() {
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.upcoming')}</p>
                     <div className="space-y-2">
                       {upcomingSessions.map(session => (
-                        <VideoSessionCard
-                          key={session.id}
-                          session={session}
-                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
-                          showCancelButton={false}
-                        />
+                        <div key={session.id}>
+                          <VideoSessionCard
+                            session={session}
+                            onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
+                            onCancel={cancelConfirmedSession}
+                            showCancelButton
+                          />
+                          <button
+                            type="button"
+                            className="mt-1 text-xs text-primary hover:underline"
+                            onClick={() => {
+                              setRescheduleOriginalSession(session);
+                              setActiveTab('book');
+                            }}
+                          >
+                            {t('myTherapist.requestReschedule')}
+                          </button>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -779,6 +829,18 @@ export default function MyTherapist() {
 
           {/* Book a session */}
           <TabsContent value="book" className="mt-4 space-y-3">
+            {rescheduleOriginalSession && (
+              <Card className="border-primary/30 bg-primary/5">
+                <CardContent className="p-3 flex items-center justify-between gap-3">
+                  <p className="text-xs text-foreground">
+                    {t('myTherapist.reschedulingSession', { date: format(new Date(rescheduleOriginalSession.scheduled_for), 'MMM d, yyyy · h:mm a') })}
+                  </p>
+                  <Button size="sm" variant="ghost" className="h-7 text-xs shrink-0" onClick={() => setRescheduleOriginalSession(null)}>
+                    {t('myTherapist.cancelReschedule')}
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
             <Card className="border-primary/20">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm flex items-center gap-2">

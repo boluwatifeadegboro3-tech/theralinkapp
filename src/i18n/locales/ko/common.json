@@ -95,7 +95,10 @@
     "messageTherapist": "치료사에게 메시지 보내기",
     "acceptFailedDescription": "초대 수락에 실패했습니다.",
     "declineFailedDescription": "초대 거절에 실패했습니다.",
-    "toggleDetailsAriaLabel": "치료사 세부정보 전환"
+    "toggleDetailsAriaLabel": "치료사 세부정보 전환",
+    "requestReschedule": "일정 변경 요청",
+    "reschedulingSession": "{{date}} 세션 일정을 변경합니다 — 아래에서 새 시간을 선택하세요.",
+    "cancelReschedule": "취소"
   },
   "actions": {
     "save": "저장",

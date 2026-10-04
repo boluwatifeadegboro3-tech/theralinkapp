@@ -295,7 +295,10 @@
     "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें",
     "acceptFailedDescription": "आमंत्रण स्वीकार करने में विफल।",
     "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।",
-    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं"
+    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं",
+    "requestReschedule": "पुनर्निर्धारण का अनुरोध करें",
+    "reschedulingSession": "{{date}} को आपका सत्र पुनर्निर्धारित किया जा रहा है — नीचे नया समय चुनें।",
+    "cancelReschedule": "रद्द करें"
   },
   "time": {
     "today": "Today",

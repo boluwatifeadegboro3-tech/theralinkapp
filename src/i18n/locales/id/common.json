@@ -95,7 +95,10 @@
     "messageTherapist": "Kirim pesan ke terapismu",
     "acceptFailedDescription": "Gagal menerima undangan.",
     "declineFailedDescription": "Gagal menolak undangan.",
-    "toggleDetailsAriaLabel": "Tampilkan/sembunyikan detail terapis"
+    "toggleDetailsAriaLabel": "Tampilkan/sembunyikan detail terapis",
+    "requestReschedule": "Minta penjadwalan ulang",
+    "reschedulingSession": "Menjadwalkan ulang sesi Anda pada {{date}} — pilih waktu baru di bawah.",
+    "cancelReschedule": "Batal"
   },
   "actions": {
     "save": "Simpan",

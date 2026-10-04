@@ -118,10 +118,9 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
   }, [loading, touched, buckets]);
 
   const cancelSession = async (id: string) => {
-    const { error } = await supabase
-      .from('therapist_client_video_sessions')
-      .update({ status: 'cancelled' })
-      .eq('id', id);
+    const { error } = await supabase.functions.invoke('cancel-session', {
+      body: { video_session_id: id, reason: 'cancel' },
+    });
     if (error) {
       toast({ title: t('therapistSessionsView.cancelFailedTitle'), description: error.message, variant: 'destructive' });
       return;

@@ -302,7 +302,10 @@
     "messageTherapist": "Nachricht an deinen Therapeuten senden",
     "acceptFailedDescription": "Einladung konnte nicht angenommen werden.",
     "declineFailedDescription": "Einladung konnte nicht abgelehnt werden.",
-    "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden"
+    "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden",
+    "requestReschedule": "Verschiebung anfragen",
+    "reschedulingSession": "Deine Sitzung am {{date}} wird verschoben — wähle unten eine neue Zeit.",
+    "cancelReschedule": "Abbrechen"
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",

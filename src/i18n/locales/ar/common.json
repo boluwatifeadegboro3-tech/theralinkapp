@@ -95,7 +95,10 @@
     "messageTherapist": "راسل معالجك",
     "acceptFailedDescription": "فشل قبول الدعوة.",
     "declineFailedDescription": "فشل رفض الدعوة.",
-    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج"
+    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج",
+    "requestReschedule": "طلب إعادة جدولة",
+    "reschedulingSession": "إعادة جدولة جلستك في {{date}} — اختر وقتًا جديدًا أدناه.",
+    "cancelReschedule": "إلغاء"
   },
   "actions": {
     "save": "حفظ",

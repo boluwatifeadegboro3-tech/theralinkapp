@@ -295,7 +295,10 @@
     "messageTherapist": "セラピストにメッセージを送る",
     "acceptFailedDescription": "招待の承認に失敗しました。",
     "declineFailedDescription": "招待の辞退に失敗しました。",
-    "toggleDetailsAriaLabel": "セラピストの詳細を切り替え"
+    "toggleDetailsAriaLabel": "セラピストの詳細を切り替え",
+    "requestReschedule": "日程変更をリクエスト",
+    "reschedulingSession": "{{date}}のセッションを日程変更します — 下から新しい時間を選んでください。",
+    "cancelReschedule": "キャンセル"
   },
   "time": {
     "today": "Today",

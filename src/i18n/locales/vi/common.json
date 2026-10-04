@@ -95,7 +95,10 @@
     "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn",
     "acceptFailedDescription": "Không thể chấp nhận lời mời.",
     "declineFailedDescription": "Không thể từ chối lời mời.",
-    "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu"
+    "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu",
+    "requestReschedule": "Yêu cầu đổi lịch",
+    "reschedulingSession": "Đang đổi lịch cho buổi của bạn vào {{date}} — chọn thời gian mới bên dưới.",
+    "cancelReschedule": "Hủy"
   },
   "actions": {
     "save": "Lưu",

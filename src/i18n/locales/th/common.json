@@ -95,7 +95,10 @@
     "messageTherapist": "ส่งข้อความถึงนักบำบัดของคุณ",
     "acceptFailedDescription": "ยอมรับคำเชิญไม่สำเร็จ",
     "declineFailedDescription": "ปฏิเสธคำเชิญไม่สำเร็จ",
-    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด"
+    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด",
+    "requestReschedule": "ขอเลื่อนเวลา",
+    "reschedulingSession": "กำลังเลื่อนเซสชันของคุณในวันที่ {{date}} — เลือกเวลาใหม่ด้านล่าง",
+    "cancelReschedule": "ยกเลิก"
   },
   "actions": {
     "save": "บันทึก",

@@ -95,7 +95,10 @@
     "couldNotCompleteAssignment": "Could not complete assignment.",
     "couldNotSubmitRequest": "Could not submit request.",
     "genericError": "Error",
-    "messageTherapist": "Message your therapist"
+    "messageTherapist": "Message your therapist",
+    "requestReschedule": "Request reschedule",
+    "reschedulingSession": "Rescheduling your session on {{date}} — pick a new time below.",
+    "cancelReschedule": "Cancel"
   },
   "actions": {
     "save": "Save",

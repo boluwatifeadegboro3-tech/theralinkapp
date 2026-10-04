@@ -302,7 +302,10 @@
     "messageTherapist": "Enviar mensagem ao seu terapeuta",
     "acceptFailedDescription": "Falha ao aceitar o convite.",
     "declineFailedDescription": "Falha ao recusar o convite.",
-    "toggleDetailsAriaLabel": "Mostrar ou ocultar detalhes do terapeuta"
+    "toggleDetailsAriaLabel": "Mostrar ou ocultar detalhes do terapeuta",
+    "requestReschedule": "Solicitar remarcação",
+    "reschedulingSession": "Remarcando sua sessão de {{date}} — escolha um novo horário abaixo.",
+    "cancelReschedule": "Cancelar"
   },
   "footer": {
     "brandTagline": "Apoio entre as sessões",

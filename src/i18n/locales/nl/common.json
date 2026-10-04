@@ -95,7 +95,10 @@
     "messageTherapist": "Stuur een bericht naar je therapeut",
     "acceptFailedDescription": "Kan uitnodiging niet accepteren.",
     "declineFailedDescription": "Kan uitnodiging niet afwijzen.",
-    "toggleDetailsAriaLabel": "Therapeutgegevens tonen of verbergen"
+    "toggleDetailsAriaLabel": "Therapeutgegevens tonen of verbergen",
+    "requestReschedule": "Verzetten aanvragen",
+    "reschedulingSession": "Je sessie op {{date}} wordt verzet — kies hieronder een nieuwe tijd.",
+    "cancelReschedule": "Annuleren"
   },
   "actions": {
     "save": "Opslaan",

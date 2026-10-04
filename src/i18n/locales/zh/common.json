@@ -302,7 +302,10 @@
     "messageTherapist": "给你的治疗师发消息",
     "acceptFailedDescription": "接受邀请失败。",
     "declineFailedDescription": "拒绝邀请失败。",
-    "toggleDetailsAriaLabel": "切换治疗师详情"
+    "toggleDetailsAriaLabel": "切换治疗师详情",
+    "requestReschedule": "请求改期",
+    "reschedulingSession": "正在为您 {{date}} 的会谈改期——请在下方选择新时间。",
+    "cancelReschedule": "取消"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",

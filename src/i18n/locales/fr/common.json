@@ -95,7 +95,10 @@
     "messageTherapist": "Envoyer un message à ton thérapeute",
     "acceptFailedDescription": "Échec de l'acceptation de l'invitation.",
     "declineFailedDescription": "Échec du refus de l'invitation.",
-    "toggleDetailsAriaLabel": "Afficher ou masquer les détails du thérapeute"
+    "toggleDetailsAriaLabel": "Afficher ou masquer les détails du thérapeute",
+    "requestReschedule": "Demander un report",
+    "reschedulingSession": "Report de votre séance du {{date}} — choisissez un nouveau créneau ci-dessous.",
+    "cancelReschedule": "Annuler"
   },
   "actions": {
     "save": "Enregistrer",

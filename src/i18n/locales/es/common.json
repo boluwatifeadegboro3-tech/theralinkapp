@@ -95,7 +95,10 @@
     "messageTherapist": "Enviar mensaje a tu terapeuta",
     "acceptFailedDescription": "No se pudo aceptar la invitación.",
     "declineFailedDescription": "No se pudo rechazar la invitación.",
-    "toggleDetailsAriaLabel": "Mostrar u ocultar detalles del terapeuta"
+    "toggleDetailsAriaLabel": "Mostrar u ocultar detalles del terapeuta",
+    "requestReschedule": "Solicitar cambio de horario",
+    "reschedulingSession": "Reprogramando tu sesión del {{date}} — elige una nueva hora abajo.",
+    "cancelReschedule": "Cancelar"
   },
   "actions": {
     "save": "Guardar",

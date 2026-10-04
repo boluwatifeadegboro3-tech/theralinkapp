@@ -95,7 +95,10 @@
     "messageTherapist": "Написать своему терапевту",
     "acceptFailedDescription": "Не удалось принять приглашение.",
     "declineFailedDescription": "Не удалось отклонить приглашение.",
-    "toggleDetailsAriaLabel": "Переключить сведения о терапевте"
+    "toggleDetailsAriaLabel": "Переключить сведения о терапевте",
+    "requestReschedule": "Запросить перенос",
+    "reschedulingSession": "Перенос вашей сессии {{date}} — выберите новое время ниже.",
+    "cancelReschedule": "Отмена"
   },
   "actions": {
     "save": "Сохранить",

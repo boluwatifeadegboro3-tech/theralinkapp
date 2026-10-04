@@ -95,7 +95,10 @@
     "messageTherapist": "Terapistine mesaj gönder",
     "acceptFailedDescription": "Davet kabul edilemedi.",
     "declineFailedDescription": "Davet reddedilemedi.",
-    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle"
+    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle",
+    "requestReschedule": "Yeniden planlama talep et",
+    "reschedulingSession": "{{date}} tarihli seansınız yeniden planlanıyor — aşağıdan yeni bir zaman seçin.",
+    "cancelReschedule": "İptal"
   },
   "actions": {
     "save": "Kaydet",

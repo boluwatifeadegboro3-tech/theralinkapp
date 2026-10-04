@@ -95,7 +95,10 @@
     "messageTherapist": "Wyślij wiadomość do swojego terapeuty",
     "acceptFailedDescription": "Nie udało się zaakceptować zaproszenia.",
     "declineFailedDescription": "Nie udało się odrzucić zaproszenia.",
-    "toggleDetailsAriaLabel": "Przełącz szczegóły terapeuty"
+    "toggleDetailsAriaLabel": "Przełącz szczegóły terapeuty",
+    "requestReschedule": "Poproś o zmianę terminu",
+    "reschedulingSession": "Zmiana terminu sesji z {{date}} — wybierz nowy termin poniżej.",
+    "cancelReschedule": "Anuluj"
   },
   "actions": {
     "save": "Zapisz",
