@@ -762,7 +762,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
       )}
       <div className="flex flex-wrap items-center justify-center gap-2 pt-2 mt-1 border-t border-border/60">
           {step > 0 && (
-            <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
+            <Button type="button" variant="outline" size="icon" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
               <ChevronLeft className="w-3.5 h-3.5" />
             </Button>
           )}

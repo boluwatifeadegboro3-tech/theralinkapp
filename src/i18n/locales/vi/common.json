@@ -722,5 +722,10 @@
     "floatingDescription": "Cài đặt ứng dụng lên màn hình chính để truy cập nhanh. Cũng hoạt động khi không có mạng.",
     "install": "Cài đặt",
     "notNow": "Để sau"
+  },
+  "pwa": {
+    "updateAvailable": "Đã có phiên bản mới của Theralink.",
+    "refresh": "Làm mới",
+    "offlineReady": "Theralink đã sẵn sàng hoạt động ngoại tuyến."
   }
 }

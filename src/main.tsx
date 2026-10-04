@@ -110,12 +110,44 @@ idle(() => {
     return;
   }
 
+  // i18n copy for the two toasts below, with an English fallback for the
+  // (unlikely) case either callback fires before ./i18n has finished its
+  // own lazy import kicked off above.
+  const pwaCopy = async () => {
+    try {
+      const { default: i18n } = await import("./i18n");
+      return {
+        updateAvailable: i18n.t("pwa.updateAvailable", "A new version of Theralink is ready."),
+        refresh: i18n.t("pwa.refresh", "Refresh"),
+        offlineReady: i18n.t("pwa.offlineReady", "Theralink is ready to work offline."),
+      };
+    } catch {
+      return {
+        updateAvailable: "A new version of Theralink is ready.",
+        refresh: "Refresh",
+        offlineReady: "Theralink is ready to work offline.",
+      };
+    }
+  };
+
   idle(async () => {
     try {
       const { registerSW } = await import("virtual:pwa-register");
-      registerSW({
+      const updateSW = registerSW({
         immediate: true,
-        onNeedRefresh() {},
+        onNeedRefresh() {
+          Promise.all([import("sonner"), pwaCopy()]).then(([{ toast }, copy]) => {
+            toast(copy.updateAvailable, {
+              duration: Infinity,
+              action: { label: copy.refresh, onClick: () => updateSW(true) },
+            });
+          }).catch(() => {});
+        },
+        onOfflineReady() {
+          Promise.all([import("sonner"), pwaCopy()]).then(([{ toast }, copy]) => {
+            toast(copy.offlineReady);
+          }).catch(() => {});
+        },
       });
 
       // Check for a new deployment every 30 minutes. This only asks the

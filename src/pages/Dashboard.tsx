@@ -19,6 +19,7 @@ import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
+import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 
 
@@ -248,6 +249,7 @@ export default function Dashboard() {
       />
 
       <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
+        <AddToHomeBanner />
         <DesktopShell
           rightRail={
             <>

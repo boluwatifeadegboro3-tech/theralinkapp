@@ -722,5 +722,10 @@
     "floatingDescription": "ثبّت التطبيق على شاشتك الرئيسية للوصول السريع. يعمل أيضًا بدون اتصال بالإنترنت.",
     "install": "تثبيت",
     "notNow": "ليس الآن"
+  },
+  "pwa": {
+    "updateAvailable": "إصدار جديد من Theralink جاهز.",
+    "refresh": "تحديث",
+    "offlineReady": "أصبح Theralink جاهزًا للعمل دون اتصال بالإنترنت."
   }
 }

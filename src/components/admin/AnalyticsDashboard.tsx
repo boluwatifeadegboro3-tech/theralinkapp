@@ -201,7 +201,7 @@ export function AnalyticsDashboard() {
           {data.topCampaigns.length > 0 && (
             <div>
               <h4 className="text-sm font-medium mb-2">{t('analyticsDashboard.topCampaigns')}</h4>
-              <div className="rounded-lg border border-border overflow-hidden">
+              <div className="rounded-lg border border-border overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/40 text-xs text-muted-foreground">
                     <tr>

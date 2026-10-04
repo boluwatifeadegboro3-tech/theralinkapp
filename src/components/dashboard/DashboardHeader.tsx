@@ -28,7 +28,7 @@ export function DashboardHeader({
 
   return (
     <header
-      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-16 lg:sticky"
+      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:sticky lg:h-16 lg:pt-0"
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">

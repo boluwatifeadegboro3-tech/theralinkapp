@@ -722,5 +722,10 @@
     "floatingDescription": "ホーム画面にアプリをインストールすると、すぐにアクセスできます。オフラインでも使えます。",
     "install": "インストール",
     "notNow": "後で"
+  },
+  "pwa": {
+    "updateAvailable": "Theralinkの新しいバージョンが利用可能です。",
+    "refresh": "更新",
+    "offlineReady": "Theralinkはオフラインでも使用できるようになりました。"
   }
 }

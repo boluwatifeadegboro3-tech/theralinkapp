@@ -722,5 +722,10 @@
     "floatingDescription": "Hızlı erişim için uygulamayı ana ekranına yükle. Çevrimdışı da çalışır.",
     "install": "Yükle",
     "notNow": "Şimdi değil"
+  },
+  "pwa": {
+    "updateAvailable": "Theralink'in yeni bir sürümü hazır.",
+    "refresh": "Yenile",
+    "offlineReady": "Theralink artık çevrimdışı çalışmaya hazır."
   }
 }

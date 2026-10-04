@@ -722,5 +722,10 @@
     "floatingDescription": "홈 화면에 앱을 설치하면 빠르게 접속할 수 있어요. 오프라인에서도 사용할 수 있습니다.",
     "install": "설치",
     "notNow": "나중에"
+  },
+  "pwa": {
+    "updateAvailable": "Theralink의 새 버전을 사용할 수 있습니다.",
+    "refresh": "새로고침",
+    "offlineReady": "Theralink가 오프라인에서도 작동할 준비가 되었습니다."
   }
 }

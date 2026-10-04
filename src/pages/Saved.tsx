@@ -79,7 +79,7 @@ export default function Saved() {
                   <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
                     <Check className="h-3.5 w-3.5" /> {t('savedWorkPage.done')}
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })} title={t('savedWorkPage.removeTitle')} className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })} title={t('savedWorkPage.removeTitle')} className="text-muted-foreground hover:text-destructive">
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
