@@ -565,36 +565,36 @@ export function SessionRequestsCard() {
 
         {/* Everything already dealt with, folded away */}
         {pastRows.length > 0 && (
-          <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
+          <div className="border-t border-border pt-4">
             <button
               type="button"
               onClick={() => setPastOpen((o) => !o)}
               aria-expanded={pastOpen}
-              className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
+              className="flex w-full items-center justify-between gap-3 text-left"
             >
-              <span className="text-sm text-muted-foreground">
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {t('sessionRequestsCard.pastRequests', { count: pastRows.length })}
               </span>
-              <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${pastOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${pastOpen ? 'rotate-180' : ''}`} />
             </button>
             {pastOpen && (
-              <div className="p-3 pt-0 space-y-2">
-                <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+              <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap gap-1.5">
                   {FILTERS.map((f) => (
                     <button
                       key={f.key}
                       onClick={() => setFilter(f.key)}
-                      className={`text-xs shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full border transition-colors ${
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         filter === f.key
-                          ? 'bg-primary text-primary-foreground border-primary'
-                          : 'bg-background text-muted-foreground border-border hover:border-primary/40'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       {f.label}
                     </button>
                   ))}
                 </div>
-                {pastRows.filter((r) => filtered.includes(r)).map(renderRow)}
+                <div className="space-y-2">{pastRows.filter((r) => filtered.includes(r)).map(renderRow)}</div>
               </div>
             )}
           </div>

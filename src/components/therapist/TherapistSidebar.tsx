@@ -40,14 +40,14 @@ interface TherapistSidebarProps {
 const mainItems: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }[] = [
   { key: 'dashboard', labelKey: 'therapistSidebar.items.dashboard', icon: LayoutDashboard, tourId: 'therapist-dashboard' },
   { key: 'clients', labelKey: 'therapistSidebar.items.clients', icon: Users, tourId: 'therapist-clients' },
-  { key: 'tasks', labelKey: 'therapistSidebar.items.tasks', icon: CheckSquare },
+  { key: 'tasks', labelKey: 'therapistSidebar.items.tasks', icon: CheckSquare, tourId: 'therapist-tasks' },
   { key: 'requests', labelKey: 'therapistSidebar.items.requests', icon: Inbox, tourId: 'therapist-requests' },
   { key: 'messages', labelKey: 'therapistSidebar.items.messages', icon: MessageCircle, tourId: 'therapist-messages' },
   { key: 'sessions', labelKey: 'therapistSidebar.items.sessions', icon: CalendarDays, tourId: 'therapist-sessions' },
-  { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit },
+  { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit, tourId: 'therapist-workspace' },
   { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: Sparkles, tourId: 'therapist-insights' },
-  { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell },
-  { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3 },
+  { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell, tourId: 'therapist-notifications' },
+  { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3, tourId: 'therapist-analytics' },
 ];
 
 const manageItems: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }[] = [

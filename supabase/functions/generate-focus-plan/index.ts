@@ -973,6 +973,50 @@ interface ComposedAction {
   reason: string | null;
 }
 
+// When several distinct concerns are selected, the model is instructed to
+// give every one of them at least one action (rule: "Never drop a concern")
+// — but nothing previously checked that it actually did, and the client
+// (FocusSteps.tsx / YourPathTodayCard.tsx) groups steps by the literal
+// `concern` string it gets back. A model that generalizes multiple concerns
+// under one invented label (e.g. several different worries all written back
+// as "stress") silently collapsed them into a single section with no trace
+// of the rest. This honest, un-translated-by-AI fallback note is what fills
+// a concern the model left uncovered, in the plan's own language.
+const UNCOVERED_CONCERN_NOTE: Record<string, { title: string; body: string }> = {
+  en: { title: "Just notice it today", body: "Nothing specific for \"{concern}\" today — it's still okay to just notice it." },
+  es: { title: "Solo nótalo hoy", body: "Nada específico para «{concern}» hoy — está bien solo notarlo." },
+  fr: { title: "Remarque-le simplement", body: "Rien de précis pour « {concern} » aujourd'hui — il est normal de simplement le remarquer." },
+  pt: { title: "Apenas perceba isso hoje", body: "Nada específico para \"{concern}\" hoje — tudo bem apenas notar isso." },
+  de: { title: "Heute einfach wahrnehmen", body: "Nichts Konkretes für \"{concern}\" heute — es ist in Ordnung, es einfach wahrzunehmen." },
+  zh: { title: "今天先留意一下", body: "今天没有针对\"{concern}\"的具体步骤——留意它一下也没关系。" },
+  ar: { title: "فقط لاحظها اليوم", body: "لا توجد خطوة محددة لـ «{concern}» اليوم — يكفي أن تلاحظها فقط." },
+  hi: { title: "आज बस इसे महसूस करें", body: "\"{concern}\" के लिए आज कोई खास कदम नहीं है — बस इसे महसूस करना ही काफी है।" },
+  ja: { title: "今日はただ気づくだけ", body: "「{concern}」について今日は具体的なステップはありません——気づくだけでも大丈夫です。" },
+  ko: { title: "오늘은 그냥 알아차리기", body: "\"{concern}\"에 대한 구체적인 단계는 오늘 없어요 — 그냥 알아차리는 것만으로도 괜찮아요." },
+  tr: { title: "Bugün sadece fark et", body: "Bugün \"{concern}\" için somut bir adım yok — sadece fark etmen yeterli." },
+  it: { title: "Limitati a notarlo oggi", body: "Nessun passo specifico per \"{concern}\" oggi — va bene anche solo notarlo." },
+  nl: { title: "Merk het vandaag op", body: "Niets specifieks voor \"{concern}\" vandaag — het is prima om het gewoon op te merken." },
+  id: { title: "Cukup sadari saja hari ini", body: "Tidak ada langkah khusus untuk \"{concern}\" hari ini — cukup menyadarinya saja." },
+  vi: { title: "Hôm nay chỉ cần nhận ra", body: "Hôm nay chưa có bước cụ thể cho \"{concern}\" — chỉ cần nhận ra nó cũng được." },
+  th: { title: "วันนี้แค่สังเกตไว้ก็พอ", body: "วันนี้ยังไม่มีขั้นตอนเฉพาะสำหรับ \"{concern}\" — แค่สังเกตมันก็พอแล้ว" },
+  pl: { title: "Po prostu to zauważ", body: "Nic konkretnego dla \"{concern}\" na dziś — wystarczy to po prostu zauważyć." },
+  uk: { title: "Просто помітьте це", body: "Нічого конкретного для «{concern}» сьогодні — досить просто це помітити." },
+  ru: { title: "Просто заметьте это", body: "Ничего конкретного для «{concern}» сегодня — достаточно просто это заметить." },
+};
+
+function uncoveredConcernAction(concern: string, language?: string | null): ComposedAction {
+  const note = UNCOVERED_CONCERN_NOTE[language ?? ""] ?? UNCOVERED_CONCERN_NOTE.en;
+  return {
+    title: note.title,
+    body: note.body.replace("{concern}", concern),
+    action_id: null,
+    route: null,
+    category: null,
+    concern,
+    reason: null,
+  };
+}
+
 async function composePlanActions(args: {
   situationText: string;
   carrying: string[];
@@ -1041,6 +1085,21 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
     const data = await res.json();
     const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
     const byId = new Map(args.candidates.map((c) => [c.id, c]));
+    // The model is told to copy a concern's exact label into "concern", but
+    // nothing enforced that — it could write any string. Snapping to the
+    // real label (or null when it doesn't match any) is what stops an
+    // invented umbrella word like "stress" from silently merging several
+    // distinct concerns into one client-side section.
+    const concernLabels = args.concerns.map((c) => c.label);
+    const matchConcern = (raw: string): string | null => {
+      const value = raw.trim().toLowerCase();
+      if (!value) return null;
+      for (const label of concernLabels) {
+        const normalized = label.trim().toLowerCase();
+        if (normalized === value || normalized.includes(value) || value.includes(normalized)) return label;
+      }
+      return null;
+    };
     const out: ComposedAction[] = [];
     for (const raw of Array.isArray(parsed?.actions) ? parsed.actions : []) {
       const title = typeof raw?.title === "string" ? raw.title.trim() : "";
@@ -1054,6 +1113,7 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       // Shared-catalogue candidates are not library rows, so their id must not
       // be written to the action_id foreign key.
       const isLibraryId = !!id && /^[0-9a-f-]{36}$/i.test(id);
+      const rawConcern = typeof raw?.concern === "string" ? raw.concern.trim() : "";
 
       out.push({
         title: title.slice(0, 90),
@@ -1061,12 +1121,21 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
         action_id: isLibraryId ? id : null,
         route,
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
-        concern: typeof raw?.concern === "string" && raw.concern.trim() ? raw.concern.trim().slice(0, 60) : null,
+        concern: rawConcern ? matchConcern(rawConcern) : null,
         reason: typeof raw?.reason === "string" && raw.reason.trim() ? raw.reason.trim().slice(0, 180) : null,
       });
       if (out.length >= MAX_ACTIONS) break;
     }
-    return out.length >= 3 ? out : [];
+    if (out.length < 3) return [];
+    // "Never drop a concern" is a prompt instruction only — nothing
+    // previously re-checked the response against it. Any selected concern
+    // with zero matched actions gets one honest, deterministic step instead
+    // of silently vanishing from the plan.
+    const covered = new Set(out.map((a) => a.concern).filter((c): c is string => !!c));
+    for (const label of concernLabels) {
+      if (!covered.has(label)) out.push(uncoveredConcernAction(label, args.language));
+    }
+    return out;
   } catch (e) {
     console.warn("composePlanActions failed", e);
     return [];

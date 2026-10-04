@@ -20,15 +20,17 @@ import {
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
+import { useFocusActionPlan } from '@/hooks/useFocusActionPlan';
 
 export default function FocusAreas() {
-  const { t, i18n } = useTranslation('dashboard');
+  const { t } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const { goBack } = useSmartBack('/settings');
+  const { regeneratePlan } = useFocusActionPlan();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
@@ -89,21 +91,13 @@ export default function FocusAreas() {
     ]);
     // Regenerate today's focus plan so the actions immediately reflect the
     // CURRENT selection only — anything removed here stops influencing it.
-    try {
-      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
-    } catch { /* storage unavailable */ }
-    supabase.functions
-      .invoke('generate-focus-plan', {
-        body: {
-          force: true,
-          local_hour: new Date().getHours(),
-          life_experiences: grouped.flatMap((g) => g.items),
-          custom_focus_areas: customs,
-          language: i18n.language,
-        },
-      })
-      .catch(() => {});
-  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
+    // Awaiting the shared hook's own regenerate (rather than an untracked
+    // fire-and-forget invoke) is what makes Today's Focus actually update
+    // right away: it updates the same in-memory plan cache every screen
+    // reads from, instead of racing an unrelated unforced call that can
+    // resolve first and overwrite it with the pre-edit plan.
+    await regeneratePlan({ lifeExperienceIds: grouped.flatMap((g) => g.items), customEntries: customs });
+  }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan]);
 
 
 
