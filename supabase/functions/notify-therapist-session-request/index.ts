@@ -82,10 +82,7 @@ Deno.serve(async (req) => {
         idempotencyKey: `psr-therapist-${reqRow.id}`,
         templateData: {
           therapistName,
-          requesterName: reqRow.requester_name,
-          requesterEmail: reqRow.requester_email,
-          context: reqRow.context || '',
-          preferredTimes: reqRow.preferred_times || '',
+          requesterName: 'A new client',
           openUrl,
         },
       },
@@ -100,10 +97,7 @@ Deno.serve(async (req) => {
           idempotencyKey: `psr-admin-${reqRow.id}`,
           templateData: {
             therapistName: `${therapistName} (CC: admin visibility)`,
-            requesterName: reqRow.requester_name,
-            requesterEmail: reqRow.requester_email,
-            context: reqRow.context || '',
-            preferredTimes: reqRow.preferred_times || '',
+            requesterName: 'A new client',
             openUrl,
           },
         },
