@@ -2351,6 +2351,15 @@
       "title": "Stimmung im Zeitverlauf",
       "notEnoughData": "Noch nicht genug Stimmungs-Check-ins für einen Trend.",
       "tooltip": "Stimmung: {{score}}/10"
+    },
+    "streak": {
+      "none": "Mach heute einen Check-in, um eine Serie zu starten.",
+      "days": "{{count}}-Tage-Serie",
+      "nextMilestone": "Noch {{count}} bis zum {{milestone}}-Tage-Meilenstein"
+    },
+    "focus": {
+      "noneTitle": "Setze dir ein Ziel, um echten Fortschritt zu sehen",
+      "noneBody": "Wähle einen Bereich aus und wir verfolgen deine Entwicklung gegenüber deinem Startpunkt."
     }
   },
   "historyPage": {

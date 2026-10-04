@@ -2351,6 +2351,15 @@
       "title": "気分の推移",
       "notEnoughData": "傾向を表示するには気分のチェックインがまだ足りません。",
       "tooltip": "気分: {{score}}/10"
+    },
+    "streak": {
+      "none": "今日チェックインして連続記録を始めましょう。",
+      "days": "{{count}}日連続",
+      "nextMilestone": "{{milestone}}日の目標まであと{{count}}日"
+    },
+    "focus": {
+      "noneTitle": "目標を設定して本当の進歩を追跡しましょう",
+      "noneBody": "取り組む分野を1つ選んでください。開始時点からの変化を追跡します。"
     }
   },
   "historyPage": {

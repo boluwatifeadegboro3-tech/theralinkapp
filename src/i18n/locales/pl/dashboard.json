@@ -2360,6 +2360,15 @@
       "title": "Nastrój w czasie",
       "notEnoughData": "Za mało zapisów nastroju, by pokazać trend.",
       "tooltip": "Nastrój: {{score}}/10"
+    },
+    "streak": {
+      "none": "Zarejestruj się dziś, aby zacząć serię.",
+      "days": "Seria {{count}} dni",
+      "nextMilestone": "Jeszcze {{count}} do kamienia milowego {{milestone}} dni"
+    },
+    "focus": {
+      "noneTitle": "Ustaw cel, aby śledzić realny postęp",
+      "noneBody": "Wybierz jeden obszar do pracy, a my śledzimy twoją zmianę względem punktu startowego."
     }
   },
   "historyPage": {

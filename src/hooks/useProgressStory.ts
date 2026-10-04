@@ -383,3 +383,52 @@ export function useProgressStory(range: StoryRange) {
 function cleanDetail(value: unknown) {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, 110) : '';
 }
+
+export const STREAK_MILESTONES = [7, 14, 30, 60, 100, 180, 365];
+
+export interface CheckInStreak { current: number; longest: number; nextMilestone: number | null }
+
+/**
+ * A live "how consistently am I showing up" signal, independent of the
+ * range selector above — unlike MonthInReview's bestStreak (last calendar
+ * month only), this is the run ending today/yesterday, the number that
+ * actually answers "am I still on a streak right now."
+ */
+export function useCheckInStreak() {
+  const { user } = useAuth();
+  return useQuery<CheckInStreak>({
+    queryKey: ['checkin-streak', user?.id],
+    enabled: !!user?.id,
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('check_ins')
+        .select('created_at')
+        .eq('user_id', user!.id)
+        .order('created_at', { ascending: false })
+        .limit(400);
+      if (error) throw error;
+      const days = new Set((data ?? []).map((row) => dayKey(new Date(row.created_at))));
+
+      const today = new Date();
+      const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
+      let cursor: Date | null = days.has(dayKey(today)) ? today : days.has(dayKey(yesterday)) ? yesterday : null;
+      let current = 0;
+      while (cursor && days.has(dayKey(cursor))) {
+        current += 1;
+        cursor = new Date(cursor); cursor.setDate(cursor.getDate() - 1);
+      }
+
+      let longest = 0; let run = 0; let prevTime: number | null = null;
+      [...days].sort().forEach((key) => {
+        const time = new Date(`${key}T00:00:00Z`).getTime();
+        run = prevTime !== null && time - prevTime === 86400000 ? run + 1 : 1;
+        prevTime = time;
+        longest = Math.max(longest, run);
+      });
+
+      const nextMilestone = STREAK_MILESTONES.find((value) => value > current) ?? null;
+      return { current, longest: Math.max(longest, current), nextMilestone };
+    },
+  });
+}

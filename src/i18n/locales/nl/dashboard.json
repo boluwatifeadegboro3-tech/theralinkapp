@@ -2350,6 +2350,15 @@
       "title": "Stemming in de tijd",
       "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
       "tooltip": "Stemming: {{score}}/10"
+    },
+    "streak": {
+      "none": "Check vandaag in om een reeks te starten.",
+      "days": "{{count}}-daagse reeks",
+      "nextMilestone": "Nog {{count}} tot de mijlpaal van {{milestone}} dagen"
+    },
+    "focus": {
+      "noneTitle": "Stel een focus in om echte vooruitgang te volgen",
+      "noneBody": "Kies één gebied om aan te werken en we volgen je verandering ten opzichte van je startpunt."
     }
   },
   "historyPage": {

@@ -2350,6 +2350,15 @@
       "title": "Umore nel tempo",
       "notEnoughData": "Non ci sono ancora abbastanza check-in sull'umore per mostrare una tendenza.",
       "tooltip": "Umore: {{score}}/10"
+    },
+    "streak": {
+      "none": "Fai un check-in oggi per iniziare una serie.",
+      "days": "Serie di {{count}} giorni",
+      "nextMilestone": "Ancora {{count}} per raggiungere il traguardo di {{milestone}} giorni"
+    },
+    "focus": {
+      "noneTitle": "Imposta un obiettivo per vedere progressi reali",
+      "noneBody": "Scegli un'area su cui lavorare e seguiremo i tuoi cambiamenti rispetto al punto di partenza."
     }
   },
   "historyPage": {

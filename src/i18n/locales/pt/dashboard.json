@@ -2351,6 +2351,15 @@
       "title": "Humor ao longo do tempo",
       "notEnoughData": "Ainda não há check-ins de humor suficientes para mostrar uma tendência.",
       "tooltip": "Humor: {{score}}/10"
+    },
+    "streak": {
+      "none": "Faça check-in hoje para começar uma sequência.",
+      "days": "Sequência de {{count}} dias",
+      "nextMilestone": "Faltam {{count}} para o marco de {{milestone}} dias"
+    },
+    "focus": {
+      "noneTitle": "Defina um foco para acompanhar progresso real",
+      "noneBody": "Escolha uma área para trabalhar e acompanharemos sua mudança em relação ao ponto de partida."
     }
   },
   "historyPage": {
