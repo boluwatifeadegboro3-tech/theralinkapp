@@ -77,7 +77,7 @@ describe("AppTour", () => {
 
     // Body copy is role-specific even though the title is shared wording.
     expect(screen.getByText(/so you know where everything lives/i)).toBeInTheDocument();
-    expect(screen.queryByText(/quick steps around your console/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/quick tour around your console/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
     await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
@@ -88,11 +88,11 @@ describe("AppTour", () => {
     render(<AppTour />, { initialEntries: ["/therapist"] });
 
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
-    expect(screen.getByText(/quick steps around your console/i)).toBeInTheDocument();
+    expect(screen.getByText(/quick tour around your console/i)).toBeInTheDocument();
     expect(screen.queryByText(/so you know where everything lives/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Clients")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Your dashboard")).toBeInTheDocument());
   });
 
   it("highlights the real element when one exists, and falls back to a centered card when it doesn't", async () => {
@@ -126,17 +126,17 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
 
-    // Step through Clients / Requests / Sessions via "Continue the tour"
-    // (the secondary button next to each step's own action) to reach the
-    // profile/availability setup step without navigating anywhere.
-    await waitFor(() => expect(screen.getByText("Clients")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
-    await waitFor(() => expect(screen.getByText("Requests")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
-    await waitFor(() => expect(screen.getByText("Messages")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
-    await waitFor(() => expect(screen.getByText("Sessions")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    // Step through every stop via "Continue the tour" (the secondary button
+    // next to each step's own action) to reach the profile/availability
+    // setup step without navigating anywhere.
+    const stepsBeforeProfile = [
+      "Your dashboard", "Clients", "Requests", "Tasks", "Messages", "Sessions",
+      "Workspace", "Insights", "Notifications", "Analytics",
+    ];
+    for (const title of stepsBeforeProfile) {
+      await waitFor(() => expect(screen.getByText(title)).toBeInTheDocument());
+      fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    }
     await waitFor(() => expect(screen.getByText("Your public profile")).toBeInTheDocument());
 
     // Clicking the step's real action ("Edit my profile") sends the person
@@ -148,6 +148,10 @@ describe("AppTour", () => {
     // Only once the profile/availability screen reports an actual save does
     // the tour resume, landing on the next step.
     announceTherapistSetupSaved();
+    await waitFor(() => expect(screen.getByText("Billing")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    await waitFor(() => expect(screen.getByText("Settings")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
     await waitFor(() => expect(screen.getByText("You're set up")).toBeInTheDocument());
   });
 });

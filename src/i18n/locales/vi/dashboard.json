@@ -1380,7 +1380,7 @@
       "next": "Tiếp theo",
       "welcome": {
         "title": "Chào mừng đến với TheraLink",
-        "body": "Sáu bước nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
+        "body": "Một chuyến tham quan nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
       "quickCheckIn": {
@@ -1412,13 +1412,48 @@
         "title": "Cần trợ giúp ngay bây giờ?",
         "body": "Nút này luôn chỉ cách một lần chạm, dù bạn đang ở đâu trong Theralink, và mở ngay các lựa chọn hỗ trợ thực sự.",
         "actionLabel": "Cho tôi xem"
+      },
+      "rightNow": {
+        "title": "Ngay lúc này",
+        "body": "Công cụ cho chính khoảnh khắc này — hít thở, tiếp đất, và những cách nhanh chóng để ổn định bản thân, ngay trên bảng điều khiển của bạn.",
+        "actionLabel": "Cho tôi xem"
+      },
+      "savedWork": {
+        "title": "Nội dung đã lưu",
+        "body": "Mọi thứ bạn đã bắt đầu trong bộ công cụ hoặc lưu từ một lần check-in đều ở đây, để bạn tiếp tục.",
+        "actionLabel": "Mở nội dung đã lưu"
+      },
+      "journal": {
+        "title": "Nhật ký",
+        "body": "Một không gian riêng tư để viết tự do, bất cứ khi nào bạn cần giải tỏa suy nghĩ.",
+        "actionLabel": "Viết một mục"
+      },
+      "history": {
+        "title": "Lịch sử",
+        "body": "Mọi lần check-in và mục đã lưu, theo thứ tự, để bạn nhìn lại mọi thứ đã diễn ra thế nào.",
+        "actionLabel": "Mở lịch sử"
+      },
+      "thera": {
+        "title": "Trò chuyện với Thera",
+        "body": "Một người bạn đồng hành AI mà bạn có thể trò chuyện bất cứ lúc nào, được tạo ra để hiểu tình huống của bạn và phản hồi một cách chu đáo.",
+        "actionLabel": "Mở Thera"
+      },
+      "myTherapist": {
+        "title": "Nhà trị liệu của bạn",
+        "body": "Kết nối với một nhà trị liệu thực sự, nhắn tin cho họ giữa các buổi, và chia sẻ những gì bạn chọn từ các lần check-in.",
+        "actionLabel": "Cho tôi xem"
+      },
+      "profile": {
+        "title": "Hồ sơ & cài đặt",
+        "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách TheraLink hoạt động cho bạn.",
+        "actionLabel": "Mở hồ sơ"
       }
     },
     "therapist": {
       "next": "Tiếp theo",
       "welcome": {
         "title": "Chào mừng đến với TheraLink",
-        "body": "Năm bước nhanh quanh bảng điều khiển của bạn. Bạn có thể rời đi bất cứ lúc nào.",
+        "body": "Một chuyến tham quan nhanh quanh bảng điều khiển của bạn. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
       "clients": {
@@ -1450,6 +1485,46 @@
         "title": "Tin nhắn",
         "body": "Một hộp thư duy nhất cho mọi cuộc trò chuyện với khách hàng, để không bỏ lỡ điều gì trong toàn bộ danh sách khách hàng của bạn.",
         "actionLabel": "Mở tin nhắn"
+      },
+      "dashboard": {
+        "title": "Bảng điều khiển của bạn",
+        "body": "Cái nhìn nhanh về ngày của bạn — ai cần bạn, sắp tới có gì, và điều gì đã thay đổi kể từ lần xem trước.",
+        "actionLabel": "Cho tôi xem"
+      },
+      "tasks": {
+        "title": "Công việc",
+        "body": "Các việc theo dõi và cần làm cho toàn bộ danh sách khách hàng của bạn, để không gì bị bỏ sót giữa các buổi.",
+        "actionLabel": "Mở công việc"
+      },
+      "workspace": {
+        "title": "Không gian làm việc",
+        "body": "Soạn ghi chú buổi trị liệu, chuẩn bị cho các buổi sắp tới, và lưu giữ tài liệu làm việc của riêng bạn.",
+        "actionLabel": "Mở không gian làm việc"
+      },
+      "insights": {
+        "title": "Thông tin chuyên sâu",
+        "body": "Các xu hướng trong toàn bộ danh sách khách hàng — ai đang tiến bộ, ai cần chú ý, được xây dựng từ những gì khách hàng đã chia sẻ.",
+        "actionLabel": "Mở thông tin chuyên sâu"
+      },
+      "notifications": {
+        "title": "Thông báo",
+        "body": "Chọn bạn muốn được thông báo về điều gì và như thế nào — yêu cầu mới, tin nhắn, và hoạt động của khách hàng.",
+        "actionLabel": "Mở thông báo"
+      },
+      "analytics": {
+        "title": "Phân tích",
+        "body": "Hoạt động của bạn diễn ra thế nào theo thời gian — số buổi, tăng trưởng khách hàng, và mức độ tương tác.",
+        "actionLabel": "Mở phân tích"
+      },
+      "billing": {
+        "title": "Thanh toán",
+        "body": "Gói của bạn, chi tiết thanh toán, và hóa đơn, tất cả ở một nơi.",
+        "actionLabel": "Mở thanh toán"
+      },
+      "settings": {
+        "title": "Cài đặt",
+        "body": "Thời gian rảnh, chi tiết tài khoản, và cách bảng điều khiển của bạn hoạt động.",
+        "actionLabel": "Mở cài đặt"
       }
     }
   },

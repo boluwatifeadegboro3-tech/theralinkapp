@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
 
 const primary = [
   { to: '/dashboard', icon: Home, key: 'nav.home', fallback: 'Home', tourId: 'nav-home' },
-  { to: '/history', icon: BookOpen, key: 'nav.reflections', fallback: 'History' },
+  { to: '/history', icon: BookOpen, key: 'nav.reflections', fallback: 'History', tourId: 'nav-history' },
   { to: '/progress', icon: BarChart2, key: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
   { to: '/profile', icon: User, key: 'nav.profile', fallback: 'Profile', tourId: 'nav-profile' },
 ];
@@ -24,7 +24,7 @@ const primary = [
 const quickAccess = [
   { to: '/journal/new', icon: NotebookPen, label: 'New journal entry', tourId: 'nav-journal' },
   { to: '/thera', icon: Sparkles, label: 'Thera AI', tourId: 'nav-thera' },
-  { to: '/find-support', icon: Heart, label: 'Find support' },
+  { to: '/find-support', icon: Heart, label: 'Find support', tourId: 'nav-find-support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
   { to: '/toolkit', icon: Sparkles, label: 'Toolkit', tourId: 'toolkit' },
 ];

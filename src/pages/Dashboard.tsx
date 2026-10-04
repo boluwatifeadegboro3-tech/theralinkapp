@@ -315,11 +315,15 @@ export default function Dashboard() {
               </div>
 
               <PageErrorBoundary>
-                <SavedWorkCard />
+                <div data-tour="saved-work">
+                  <SavedWorkCard />
+                </div>
               </PageErrorBoundary>
 
               <PageErrorBoundary>
-                <MyTherapistCard />
+                <div data-tour="my-therapist">
+                  <MyTherapistCard />
+                </div>
               </PageErrorBoundary>
 
               <PageErrorBoundary>

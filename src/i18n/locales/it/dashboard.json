@@ -1382,7 +1382,7 @@
       "next": "Avanti",
       "welcome": {
         "title": "Benvenuto/a su TheraLink",
-        "body": "Sei passaggi rapidi per sapere dove si trova tutto. Puoi uscire in qualsiasi momento.",
+        "body": "Un rapido tour per sapere dove si trova tutto. Puoi uscire in qualsiasi momento.",
         "cta": "Inizia il tour"
       },
       "quickCheckIn": {
@@ -1414,13 +1414,48 @@
         "title": "Hai bisogno di aiuto adesso?",
         "body": "Questo pulsante è sempre a portata di tocco, ovunque tu sia in Theralink, e apre subito opzioni di supporto reali.",
         "actionLabel": "Mostramelo"
+      },
+      "rightNow": {
+        "title": "Proprio ora",
+        "body": "Strumenti per questo preciso momento — respirazione, radicamento e modi rapidi per calmarti, direttamente sulla tua dashboard.",
+        "actionLabel": "Mostrami"
+      },
+      "savedWork": {
+        "title": "I tuoi lavori salvati",
+        "body": "Tutto ciò che hai iniziato nel kit di strumenti o salvato da un check-in si trova qui, così puoi riprenderlo.",
+        "actionLabel": "Apri i lavori salvati"
+      },
+      "journal": {
+        "title": "Diario",
+        "body": "Uno spazio privato per scrivere liberamente, ogni volta che hai bisogno di togliere qualcosa dalla testa.",
+        "actionLabel": "Scrivi una voce"
+      },
+      "history": {
+        "title": "Cronologia",
+        "body": "Ogni check-in e voce salvata, in ordine, così puoi guardare indietro a come sono andate le cose.",
+        "actionLabel": "Apri cronologia"
+      },
+      "thera": {
+        "title": "Parla con Thera",
+        "body": "Un compagno IA con cui puoi parlare in qualsiasi momento, creato per capire la tua situazione e rispondere con cura.",
+        "actionLabel": "Apri Thera"
+      },
+      "myTherapist": {
+        "title": "Il tuo terapeuta",
+        "body": "Connettiti con un vero terapeuta, scrivigli tra una sessione e l'altra e condividi ciò che scegli dai tuoi check-in.",
+        "actionLabel": "Mostrami"
+      },
+      "profile": {
+        "title": "Profilo e impostazioni",
+        "body": "Il tuo account, le preferenze di notifica e tutto su come TheraLink funziona per te.",
+        "actionLabel": "Apri profilo"
       }
     },
     "therapist": {
       "next": "Avanti",
       "welcome": {
         "title": "Benvenuto/a su TheraLink",
-        "body": "Un tour completo della tua console: clienti, richieste, sessioni, note, compiti, statistiche e visibilità. Circa due minuti.",
+        "body": "Un rapido tour della tua dashboard. Puoi uscire in qualsiasi momento.",
         "cta": "Inizia il tour"
       },
       "clients": {
@@ -1452,6 +1487,46 @@
         "title": "Messaggi",
         "body": "Un'unica casella per ogni conversazione con i tuoi clienti, così non ti perdi nulla in tutto il tuo carico di lavoro.",
         "actionLabel": "Apri messaggi"
+      },
+      "dashboard": {
+        "title": "La tua dashboard",
+        "body": "Uno sguardo rapido sulla tua giornata — chi ha bisogno di te, cosa ti aspetta e cosa è cambiato dall'ultima volta.",
+        "actionLabel": "Mostrami"
+      },
+      "tasks": {
+        "title": "Attività",
+        "body": "Follow-up e cose da fare per tutto il tuo carico di clienti, così niente sfugge tra una sessione e l'altra.",
+        "actionLabel": "Apri attività"
+      },
+      "workspace": {
+        "title": "Area di lavoro",
+        "body": "Scrivi bozze di note di sessione, preparati per le prossime sessioni e conserva i tuoi documenti di lavoro.",
+        "actionLabel": "Apri area di lavoro"
+      },
+      "insights": {
+        "title": "Approfondimenti",
+        "body": "Schemi in tutto il tuo carico di clienti — chi sta migliorando, chi ha bisogno di attenzione, costruiti da ciò che i clienti hanno condiviso.",
+        "actionLabel": "Apri approfondimenti"
+      },
+      "notifications": {
+        "title": "Notifiche",
+        "body": "Scegli di cosa essere avvisato e come — nuove richieste, messaggi e attività dei clienti.",
+        "actionLabel": "Apri notifiche"
+      },
+      "analytics": {
+        "title": "Statistiche",
+        "body": "Come procede la tua pratica nel tempo — sessioni, crescita dei clienti e coinvolgimento.",
+        "actionLabel": "Apri statistiche"
+      },
+      "billing": {
+        "title": "Fatturazione",
+        "body": "Il tuo piano, i dettagli di pagamento e le fatture, tutto in un unico posto.",
+        "actionLabel": "Apri fatturazione"
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "body": "Disponibilità, dettagli dell'account e come funziona la tua dashboard.",
+        "actionLabel": "Apri impostazioni"
       }
     }
   },

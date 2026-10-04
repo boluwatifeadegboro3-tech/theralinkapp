@@ -1383,7 +1383,7 @@
       "next": "Weiter",
       "welcome": {
         "title": "Willkommen bei TheraLink",
-        "body": "Sechs kurze Schritte, damit du weißt, wo alles zu finden ist. Du kannst jederzeit aufhören.",
+        "body": "Eine kurze Tour, damit du weißt, wo alles ist. Du kannst jederzeit aussteigen.",
         "cta": "Tour starten"
       },
       "quickCheckIn": {
@@ -1415,13 +1415,48 @@
         "title": "Brauchst du jetzt sofort Hilfe?",
         "body": "Dieser Button ist immer nur einen Fingertipp entfernt, egal wo du dich in Theralink befindest, und öffnet sofort echte Unterstützungsangebote.",
         "actionLabel": "Zeig es mir"
+      },
+      "rightNow": {
+        "title": "Gerade jetzt",
+        "body": "Werkzeuge für genau diesen Moment — Atmung, Erdung und schnelle Wege, dich zu beruhigen, direkt auf deinem Dashboard.",
+        "actionLabel": "Zeig es mir"
+      },
+      "savedWork": {
+        "title": "Deine gespeicherten Inhalte",
+        "body": "Alles, was du im Toolkit begonnen oder aus einem Check-in gespeichert hast, findest du hier wieder.",
+        "actionLabel": "Gespeicherte Inhalte öffnen"
+      },
+      "journal": {
+        "title": "Tagebuch",
+        "body": "Ein privater Raum zum freien Schreiben, wann immer du etwas loswerden musst.",
+        "actionLabel": "Eintrag schreiben"
+      },
+      "history": {
+        "title": "Verlauf",
+        "body": "Jeder Check-in und gespeicherte Eintrag, der Reihe nach, damit du zurückblicken kannst, wie es gelaufen ist.",
+        "actionLabel": "Verlauf öffnen"
+      },
+      "thera": {
+        "title": "Mit Thera sprechen",
+        "body": "Ein KI-Begleiter, mit dem du jederzeit sprechen kannst, gebaut, um deine Situation zu verstehen und einfühlsam zu antworten.",
+        "actionLabel": "Thera öffnen"
+      },
+      "myTherapist": {
+        "title": "Dein Therapeut",
+        "body": "Verbinde dich mit einem echten Therapeuten, schreib ihm zwischen den Sitzungen und teile, was du aus deinen Check-ins auswählst.",
+        "actionLabel": "Zeig es mir"
+      },
+      "profile": {
+        "title": "Profil & Einstellungen",
+        "body": "Dein Konto, deine Benachrichtigungseinstellungen und alles darüber, wie TheraLink für dich funktioniert.",
+        "actionLabel": "Profil öffnen"
       }
     },
     "therapist": {
       "next": "Weiter",
       "welcome": {
         "title": "Willkommen bei TheraLink",
-        "body": "Ein vollständiger Rundgang durch dein Dashboard: Klienten, Anfragen, Sitzungen, Notizen, Aufgaben, Einblicke und Sichtbarkeit. Etwa zwei Minuten.",
+        "body": "Eine kurze Tour durch dein Dashboard. Du kannst jederzeit aussteigen.",
         "cta": "Tour starten"
       },
       "clients": {
@@ -1453,6 +1488,46 @@
         "title": "Nachrichten",
         "body": "Ein einziger Posteingang für jedes Gespräch mit deinen Klienten, damit in deinem gesamten Klientenstamm nichts übersehen wird.",
         "actionLabel": "Nachrichten öffnen"
+      },
+      "dashboard": {
+        "title": "Dein Dashboard",
+        "body": "Ein schneller Überblick über deinen Tag — wer dich braucht, was ansteht und was sich seit dem letzten Mal geändert hat.",
+        "actionLabel": "Zeig es mir"
+      },
+      "tasks": {
+        "title": "Aufgaben",
+        "body": "Nachfassaktionen und To-dos über deine gesamte Klientschaft hinweg, damit zwischen Sitzungen nichts verloren geht.",
+        "actionLabel": "Aufgaben öffnen"
+      },
+      "workspace": {
+        "title": "Arbeitsbereich",
+        "body": "Entwirf Sitzungsnotizen, bereite dich auf kommende Sitzungen vor und bewahre deine eigenen Arbeitsdokumente auf.",
+        "actionLabel": "Arbeitsbereich öffnen"
+      },
+      "insights": {
+        "title": "Einblicke",
+        "body": "Muster über deine gesamte Klientschaft hinweg — wer sich verbessert, wer Aufmerksamkeit braucht, basierend auf dem, was Klient:innen geteilt haben.",
+        "actionLabel": "Einblicke öffnen"
+      },
+      "notifications": {
+        "title": "Benachrichtigungen",
+        "body": "Wähle, worüber und wie du informiert wirst — neue Anfragen, Nachrichten und Klientenaktivität.",
+        "actionLabel": "Benachrichtigungen öffnen"
+      },
+      "analytics": {
+        "title": "Analysen",
+        "body": "Wie sich deine Praxis über die Zeit entwickelt — Sitzungen, Klientenwachstum und Engagement.",
+        "actionLabel": "Analysen öffnen"
+      },
+      "billing": {
+        "title": "Abrechnung",
+        "body": "Dein Tarif, Zahlungsdetails und Rechnungen, alles an einem Ort.",
+        "actionLabel": "Abrechnung öffnen"
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "body": "Verfügbarkeit, Kontodetails und wie dein Dashboard funktioniert.",
+        "actionLabel": "Einstellungen öffnen"
       }
     }
   },

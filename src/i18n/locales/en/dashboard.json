@@ -1687,7 +1687,7 @@
       "next": "Next",
       "welcome": {
         "title": "Welcome to TheraLink",
-        "body": "Six quick steps so you know where everything lives. You can leave at any point.",
+        "body": "A quick tour so you know where everything lives. You can leave at any point.",
         "cta": "Show me"
       },
       "quickCheckIn": {
@@ -1719,13 +1719,48 @@
         "title": "Need help right now?",
         "body": "This button is always one tap away, wherever you are in Theralink, and opens real support options immediately.",
         "actionLabel": "Show me"
+      },
+      "rightNow": {
+        "title": "Right now",
+        "body": "Tools for this exact moment — breathing, grounding, and quick ways to steady yourself, right on your dashboard.",
+        "actionLabel": "Show me"
+      },
+      "savedWork": {
+        "title": "Your saved work",
+        "body": "Anything you've started in the toolkit or saved from a check-in lives here, so you can pick it back up.",
+        "actionLabel": "Open saved work"
+      },
+      "journal": {
+        "title": "Journal",
+        "body": "A private space to write freely, whenever you need to get something out of your head.",
+        "actionLabel": "Write an entry"
+      },
+      "history": {
+        "title": "History",
+        "body": "Every check-in and saved entry, in order, so you can look back on how things have gone.",
+        "actionLabel": "Open history"
+      },
+      "thera": {
+        "title": "Talk to Thera",
+        "body": "An AI companion you can talk to anytime, built to understand your situation and respond with care.",
+        "actionLabel": "Open Thera"
+      },
+      "myTherapist": {
+        "title": "Your therapist",
+        "body": "Connect with a real therapist, message them between sessions, and share what you choose from your check-ins.",
+        "actionLabel": "Show me"
+      },
+      "profile": {
+        "title": "Profile & settings",
+        "body": "Your account, notification preferences, and everything about how TheraLink works for you.",
+        "actionLabel": "Open profile"
       }
     },
     "therapist": {
       "next": "Next",
       "welcome": {
         "title": "Welcome to TheraLink",
-        "body": "Five quick steps around your console. You can leave at any point.",
+        "body": "A quick tour around your console. You can leave at any point.",
         "cta": "Show me"
       },
       "clients": {
@@ -1757,6 +1792,46 @@
         "title": "Messages",
         "body": "One inbox for every client conversation, so nothing gets missed across your caseload.",
         "actionLabel": "Open messages"
+      },
+      "dashboard": {
+        "title": "Your dashboard",
+        "body": "A quick read on your day — who needs you, what's upcoming, and what's changed since you last looked.",
+        "actionLabel": "Show me"
+      },
+      "tasks": {
+        "title": "Tasks",
+        "body": "Follow-ups and to-dos across your caseload, so nothing slips between sessions.",
+        "actionLabel": "Open tasks"
+      },
+      "workspace": {
+        "title": "Workspace",
+        "body": "Draft session notes, prep for upcoming sessions, and keep your own working documents.",
+        "actionLabel": "Open workspace"
+      },
+      "insights": {
+        "title": "Insights",
+        "body": "Patterns across your caseload — who's trending up, who needs attention, built from what clients have shared.",
+        "actionLabel": "Open insights"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "body": "Choose what you hear about and how — new requests, messages, and client activity.",
+        "actionLabel": "Open notifications"
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "How your practice is going over time — sessions, client growth, and engagement.",
+        "actionLabel": "Open analytics"
+      },
+      "billing": {
+        "title": "Billing",
+        "body": "Your plan, payment details, and invoices, all in one place.",
+        "actionLabel": "Open billing"
+      },
+      "settings": {
+        "title": "Settings",
+        "body": "Availability, account details, and how your console works.",
+        "actionLabel": "Open settings"
       }
     }
   },
