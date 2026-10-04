@@ -1902,7 +1902,8 @@
     "badge": "치료사 찾기",
     "heading": "지원 찾기",
     "subtitle": "검증된 치료사를 둘러보고 세션을 요청하세요.",
-    "viewPendingRequests": "대기 중인 요청 보기"
+    "viewPendingRequests": "대기 중인 요청 보기",
+    "viewProfile": "프로필 보기"
   },
   "pending": {
     "signOut": "로그아웃",

@@ -37,6 +37,11 @@ interface Step {
   onCta?: () => void;
   showLogo?: boolean;
   spotlight?: string; // data-tour selector
+  /** Full path (+ query) the step's spotlighted element actually lives on.
+   * When set, the tour navigates there itself as the step becomes active —
+   * so highlighting never depends on the person having already clicked
+   * somewhere to get there first. */
+  route?: string;
   icon?: LucideIcon;
   /** A concrete "go do this now" action shown alongside Next — for steps
    * that are actual setup tasks (availability, profile, invites), not just
@@ -85,7 +90,7 @@ export function AppTour() {
           body: tt('dashboard.body'),
           cta: tt('next'),
           spotlight: 'therapist-dashboard',
-          action: { label: tt('dashboard.actionLabel'), onClick: () => navigate('/therapist?tab=dashboard') },
+          route: '/therapist?tab=dashboard',
         },
         {
           icon: Users,
@@ -93,7 +98,7 @@ export function AppTour() {
           body: tt('clients.body'),
           cta: tt('next'),
           spotlight: 'therapist-clients',
-          action: { label: tt('clients.actionLabel'), onClick: () => navigate('/therapist?tab=clients') },
+          route: '/therapist?tab=clients',
         },
         {
           icon: Inbox,
@@ -101,7 +106,7 @@ export function AppTour() {
           body: tt('requests.body'),
           cta: tt('next'),
           spotlight: 'therapist-requests',
-          action: { label: tt('requests.actionLabel'), onClick: () => navigate('/therapist?tab=requests') },
+          route: '/therapist?tab=requests',
         },
         {
           icon: CheckSquare,
@@ -109,7 +114,7 @@ export function AppTour() {
           body: tt('tasks.body'),
           cta: tt('next'),
           spotlight: 'therapist-tasks',
-          action: { label: tt('tasks.actionLabel'), onClick: () => navigate('/therapist?tab=tasks') },
+          route: '/therapist?tab=tasks',
         },
         {
           icon: MessageCircle,
@@ -117,7 +122,7 @@ export function AppTour() {
           body: tt('messages.body'),
           cta: tt('next'),
           spotlight: 'therapist-messages',
-          action: { label: tt('messages.actionLabel'), onClick: () => navigate('/therapist?tab=messages') },
+          route: '/therapist?tab=messages',
         },
         {
           icon: Calendar,
@@ -125,7 +130,7 @@ export function AppTour() {
           body: tt('sessions.body'),
           cta: tt('next'),
           spotlight: 'therapist-sessions',
-          action: { label: tt('sessions.actionLabel'), onClick: () => navigate('/therapist?tab=sessions') },
+          route: '/therapist?tab=sessions',
         },
         {
           icon: ClipboardEdit,
@@ -133,7 +138,7 @@ export function AppTour() {
           body: tt('workspace.body'),
           cta: tt('next'),
           spotlight: 'therapist-workspace',
-          action: { label: tt('workspace.actionLabel'), onClick: () => navigate('/therapist?tab=workspace') },
+          route: '/therapist?tab=workspace',
         },
         {
           icon: Sparkles,
@@ -141,7 +146,7 @@ export function AppTour() {
           body: tt('insights.body'),
           cta: tt('next'),
           spotlight: 'therapist-insights',
-          action: { label: tt('insights.actionLabel'), onClick: () => navigate('/therapist?tab=insights') },
+          route: '/therapist?tab=insights',
         },
         {
           icon: Bell,
@@ -149,7 +154,7 @@ export function AppTour() {
           body: tt('notifications.body'),
           cta: tt('next'),
           spotlight: 'therapist-notifications',
-          action: { label: tt('notifications.actionLabel'), onClick: () => navigate('/therapist?tab=notifications') },
+          route: '/therapist?tab=notifications',
         },
         {
           icon: BarChart3,
@@ -157,7 +162,7 @@ export function AppTour() {
           body: tt('analytics.body'),
           cta: tt('next'),
           spotlight: 'therapist-analytics',
-          action: { label: tt('analytics.actionLabel'), onClick: () => navigate('/therapist?tab=analytics') },
+          route: '/therapist?tab=analytics',
         },
         {
           icon: UserIcon,
@@ -165,6 +170,7 @@ export function AppTour() {
           body: tt('publicProfile.body'),
           cta: tt('next'),
           spotlight: 'therapist-profile',
+          route: '/therapist?tab=profile',
           action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?tab=profile') },
           pausesTourFor: THERAPIST_SETUP_SAVED_EVENT,
         },
@@ -174,7 +180,7 @@ export function AppTour() {
           body: tt('billing.body'),
           cta: tt('next'),
           spotlight: 'therapist-billing',
-          action: { label: tt('billing.actionLabel'), onClick: () => navigate('/therapist?tab=admin') },
+          route: '/therapist?tab=admin',
         },
         {
           icon: SettingsIcon,
@@ -182,7 +188,7 @@ export function AppTour() {
           body: tt('settings.body'),
           cta: tt('next'),
           spotlight: 'therapist-settings',
-          action: { label: tt('settings.actionLabel'), onClick: () => navigate('/therapist?tab=settings') },
+          route: '/therapist?tab=settings',
         },
         {
           icon: CheckCircle2,
@@ -208,6 +214,7 @@ export function AppTour() {
         body: ct('quickCheckIn.body'),
         cta: ct('next'),
         spotlight: 'checkin-quick',
+        route: '/dashboard',
         action: { label: ct('quickCheckIn.actionLabel'), onClick: () => navigate('/check-in') },
       },
       {
@@ -218,6 +225,7 @@ export function AppTour() {
         // Only the top of the card — highlighting the whole card swallowed
         // the screen once the day's steps were listed beneath it.
         spotlight: 'focus-today-head',
+        route: '/dashboard',
         action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
       },
       {
@@ -226,7 +234,7 @@ export function AppTour() {
         body: ct('rightNow.body'),
         cta: ct('next'),
         spotlight: 'right-now',
-        action: { label: ct('rightNow.actionLabel'), onClick: () => navigate('/dashboard') },
+        route: '/dashboard',
       },
       {
         icon: Wrench,
@@ -234,6 +242,7 @@ export function AppTour() {
         body: ct('toolkit.body'),
         cta: ct('next'),
         spotlight: 'toolkit',
+        route: '/dashboard',
         action: { label: ct('toolkit.actionLabel'), onClick: () => navigate('/toolkit') },
       },
       {
@@ -242,6 +251,7 @@ export function AppTour() {
         body: ct('savedWork.body'),
         cta: ct('next'),
         spotlight: 'saved-work',
+        route: '/dashboard',
         action: { label: ct('savedWork.actionLabel'), onClick: () => navigate('/saved') },
       },
       {
@@ -250,6 +260,7 @@ export function AppTour() {
         body: ct('journal.body'),
         cta: ct('next'),
         spotlight: 'nav-journal',
+        route: '/dashboard',
         action: { label: ct('journal.actionLabel'), onClick: () => navigate('/journal/new') },
       },
       {
@@ -258,6 +269,7 @@ export function AppTour() {
         body: ct('history.body'),
         cta: ct('next'),
         spotlight: 'nav-history',
+        route: '/dashboard',
         action: { label: ct('history.actionLabel'), onClick: () => navigate('/history') },
       },
       {
@@ -266,6 +278,7 @@ export function AppTour() {
         body: ct('progress.body'),
         cta: ct('next'),
         spotlight: 'nav-progress',
+        route: '/dashboard',
         action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
       },
       {
@@ -274,6 +287,7 @@ export function AppTour() {
         body: ct('thera.body'),
         cta: ct('next'),
         spotlight: 'nav-thera',
+        route: '/dashboard',
         action: { label: ct('thera.actionLabel'), onClick: () => navigate('/thera') },
       },
       {
@@ -282,7 +296,7 @@ export function AppTour() {
         body: ct('myTherapist.body'),
         cta: ct('next'),
         spotlight: 'my-therapist',
-        action: { label: ct('myTherapist.actionLabel'), onClick: () => navigate('/dashboard') },
+        route: '/dashboard',
       },
       {
         icon: AlertTriangle,
@@ -290,6 +304,7 @@ export function AppTour() {
         body: ct('getHelp.body'),
         cta: ct('next'),
         spotlight: 'nav-get-help',
+        route: '/dashboard',
         action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
       },
       {
@@ -298,6 +313,7 @@ export function AppTour() {
         body: ct('profile.body'),
         cta: ct('next'),
         spotlight: 'nav-profile',
+        route: '/dashboard',
         action: { label: ct('profile.actionLabel'), onClick: () => navigate('/profile') },
       },
       {
@@ -416,6 +432,17 @@ export function AppTour() {
   const current = steps[step];
   const isLast = step === steps.length - 1;
 
+  // Go to the place being explained, not just describe it — every step with
+  // a `route` sends the person there automatically as it becomes current
+  // (stepping forward, back, or resuming), so the spotlight below always has
+  // the real element to find instead of depending on them having navigated
+  // there themselves first.
+  useEffect(() => {
+    if (!visible || !current?.route) return;
+    const here = `${location.pathname}${location.search}`;
+    if (here !== current.route) navigate(current.route);
+  }, [visible, current?.route, location.pathname, location.search, navigate]);
+
   const next = () => {
     if (isLast) {
       current.onCta?.();
@@ -446,9 +473,11 @@ export function AppTour() {
     }
   };
 
-  // Only found once the real element it names is actually on screen — a
-  // step whose feature lives on a page the person isn't currently viewing
-  // falls back to the plain centered card below, same as before this pass.
+  // Only found once the real element it names is actually on screen. The
+  // effect above gets the right page loaded first for every step that
+  // names one; this still falls back to the plain centered card below for
+  // the few steps with no fixed location (welcome, completion) or in the
+  // brief window before a just-navigated page finishes mounting.
   const targetRect = useSpotlightTarget(current?.spotlight, canShow);
   const reduceMotion = useReducedMotion();
   const springTransition: Transition = reduceMotion

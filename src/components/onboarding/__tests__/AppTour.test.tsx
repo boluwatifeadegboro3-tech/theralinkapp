@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+import { useSearchParams } from "react-router-dom";
 import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
 
 // jsdom has no layout engine: every element's getBoundingClientRect() and
@@ -119,6 +120,52 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
   });
 
+  it("navigates itself to a step's route before trying to highlight it, instead of requiring the person to click there first", async () => {
+    authAs("therapist");
+    // Stands in for the real therapist console's tab panels: each one's
+    // `data-tour` anchor only exists in the DOM while its own tab is
+    // active, same as the real tabbed view — so this only passes if the
+    // tour changed the URL itself rather than just advancing `step`.
+    function TabPanels() {
+      const [params] = useSearchParams();
+      const tab = params.get("tab");
+      return (
+        <>
+          {tab === "dashboard" && <div data-tour="therapist-dashboard">Dashboard panel</div>}
+          {tab === "clients" && <div data-tour="therapist-clients">Clients panel</div>}
+        </>
+      );
+    }
+    render(
+      <>
+        <TabPanels />
+        <AppTour />
+      </>,
+      { initialEntries: ["/therapist"] },
+    );
+
+    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
+
+    // "Your dashboard" step: not on a tab=dashboard URL yet, so the panel
+    // isn't rendered until the tour navigates there itself.
+    await waitFor(() => expect(screen.getByText("Your dashboard")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Dashboard panel")).toBeInTheDocument());
+
+    // Advancing via the plain "Next" button (not a step-specific action
+    // click) must itself carry the URL from tab=dashboard to tab=clients
+    // for the next step's panel — and therefore its highlight — to exist.
+    // (The step transition briefly renders both the exiting and entering
+    // card, so there can be two "Next" buttons for an instant — wait for
+    // that crossfade to settle to a single one before clicking.)
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => expect(screen.getByText("Clients")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Clients panel")).toBeInTheDocument());
+    expect(screen.queryByText("Dashboard panel")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
+  });
+
   it("hides (not ends) the tour on the profile/availability setup step, then resumes at the next step once saved", async () => {
     authAs("therapist");
     render(<AppTour />, { initialEntries: ["/therapist"] });
@@ -135,7 +182,7 @@ describe("AppTour", () => {
     ];
     for (const title of stepsBeforeProfile) {
       await waitFor(() => expect(screen.getByText(title)).toBeInTheDocument());
-      fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
     }
     await waitFor(() => expect(screen.getByText("Your public profile")).toBeInTheDocument());
 
@@ -149,9 +196,9 @@ describe("AppTour", () => {
     // the tour resume, landing on the next step.
     announceTherapistSetupSaved();
     await waitFor(() => expect(screen.getByText("Billing")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() => expect(screen.getByText("Settings")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() => expect(screen.getByText("You're set up")).toBeInTheDocument());
   });
 });

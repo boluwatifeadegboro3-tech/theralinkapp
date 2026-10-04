@@ -1902,7 +1902,8 @@
     "badge": "Tìm nhà trị liệu",
     "heading": "Tìm kiếm hỗ trợ",
     "subtitle": "Duyệt qua các nhà trị liệu đã được xác minh và yêu cầu một buổi trị liệu.",
-    "viewPendingRequests": "Xem các yêu cầu đang chờ"
+    "viewPendingRequests": "Xem các yêu cầu đang chờ",
+    "viewProfile": "Xem hồ sơ"
   },
   "pending": {
     "signOut": "Đăng xuất",

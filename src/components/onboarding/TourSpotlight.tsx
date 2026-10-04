@@ -36,27 +36,40 @@ export function useSpotlightTarget(selector: string | undefined, active: boolean
       return;
     }
     let frame = 0;
+    let found = false;
+    let scrolled = false;
     const update = () => {
-      frame = requestAnimationFrame(() => setRect(measure(selector)));
+      frame = requestAnimationFrame(() => {
+        const next = measure(selector);
+        if (next) {
+          found = true;
+          // Bring the target fully into view the first time it's found (it
+          // may not exist yet on the first tick, right after navigating to
+          // a still-loading route), then just keep tracking its rect.
+          if (!scrolled) {
+            scrolled = true;
+            document.querySelector<HTMLElement>(`[data-tour="${selector}"]`)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+        setRect(next);
+      });
     };
     update();
 
-    // Bring the target fully into view once, then keep tracking its rect
-    // through the resulting scroll so the highlight arrives already aligned.
-    const target = document.querySelector<HTMLElement>(`[data-tour="${selector}"]`);
-    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
     window.addEventListener('scroll', update, true);
     window.addEventListener('resize', update);
-    // A couple of late re-measures cover layout that settles after mount
-    // (images, async cards, the scroll-into-view animation itself).
-    const t1 = setTimeout(update, 260);
-    const t2 = setTimeout(update, 650);
+    // Keeps checking for a while rather than giving up after a couple of
+    // fixed delays — the tour may have just navigated to a lazy-loaded
+    // route, whose chunk fetch + first render can take longer than a
+    // same-page layout settle would.
+    const poll = window.setInterval(() => { if (!found) update(); }, 200);
+    const stopPoll = window.setTimeout(() => window.clearInterval(poll), 4000);
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(t1);
-      clearTimeout(t2);
+      window.clearInterval(poll);
+      window.clearTimeout(stopPoll);
       window.removeEventListener('scroll', update, true);
       window.removeEventListener('resize', update);
     };

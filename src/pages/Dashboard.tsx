@@ -14,7 +14,6 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
-import { AppTour } from '@/components/onboarding/AppTour';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
@@ -370,7 +369,6 @@ export default function Dashboard() {
 
       {/* Modals & overlays */}
 
-      <AppTour />
       <MobileBottomNav />
 
       <AppFooter />

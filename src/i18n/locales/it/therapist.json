@@ -1902,7 +1902,8 @@
     "badge": "Trova un Terapeuta",
     "heading": "Trova Supporto",
     "subtitle": "Sfoglia terapeuti verificati e richiedi una sessione.",
-    "viewPendingRequests": "Vedi richieste in attesa"
+    "viewPendingRequests": "Vedi richieste in attesa",
+    "viewProfile": "Vedi profilo"
   },
   "pending": {
     "signOut": "Esci",

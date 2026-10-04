@@ -1902,7 +1902,8 @@
     "badge": "ابحث عن معالج",
     "heading": "ابحث عن دعم",
     "subtitle": "تصفّح معالجين موثَّقين واطلب جلسة.",
-    "viewPendingRequests": "عرض الطلبات المعلقة"
+    "viewPendingRequests": "عرض الطلبات المعلقة",
+    "viewProfile": "عرض الملف الشخصي"
   },
   "pending": {
     "signOut": "تسجيل الخروج",

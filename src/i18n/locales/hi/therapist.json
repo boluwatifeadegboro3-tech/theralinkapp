@@ -1086,7 +1086,8 @@
     "subtitle": "जांचे-परखे थेरेपिस्ट ब्राउज़ करें और सत्र का अनुरोध करें।",
     "therapistFallback": "थेरेपिस्ट",
     "therapistFallbackLabel": "थेरेपिस्ट",
-    "viewPendingRequests": "लंबित अनुरोध देखें"
+    "viewPendingRequests": "लंबित अनुरोध देखें",
+    "viewProfile": "प्रोफ़ाइल देखें"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "हो सकता है एडमिन को अभी यह न दिखे। अगर आपको जवाब न मिले तो कृपया सहायता से संपर्क करें।",

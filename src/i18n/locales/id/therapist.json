@@ -1902,7 +1902,8 @@
     "badge": "Temukan Terapis",
     "heading": "Temukan Dukungan",
     "subtitle": "Jelajahi terapis terverifikasi dan minta sesi.",
-    "viewPendingRequests": "Lihat permintaan tertunda"
+    "viewPendingRequests": "Lihat permintaan tertunda",
+    "viewProfile": "Lihat profil"
   },
   "pending": {
     "signOut": "Keluar",

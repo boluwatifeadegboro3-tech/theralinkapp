@@ -10,6 +10,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { RouteTransitionFallback } from "@/components/RouteTransitionFallback";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
+import { AppTour } from "@/components/onboarding/AppTour";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
@@ -233,6 +234,10 @@ const RootLayout = () => {
           <SkipLink />
           <RouteTransition />
           <ResumeCheckInBanner />
+          {/* Mounted once at the root (not per-page) so it survives every
+              route change the tour itself triggers — a step's own spotlight
+              can live on any page, not just the one the tour started on. */}
+          <AppTour />
         </AppShell>
       </Suspense>
     </ErrorBoundary>

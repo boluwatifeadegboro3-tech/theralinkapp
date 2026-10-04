@@ -1902,7 +1902,8 @@
     "badge": "Trouver un Thérapeute",
     "heading": "Trouver du Soutien",
     "subtitle": "Parcourez des thérapeutes vérifiés et demandez une séance.",
-    "viewPendingRequests": "Voir les demandes en attente"
+    "viewPendingRequests": "Voir les demandes en attente",
+    "viewProfile": "Voir le profil"
   },
   "pending": {
     "signOut": "Se déconnecter",
