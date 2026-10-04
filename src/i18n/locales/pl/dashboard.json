@@ -3243,5 +3243,24 @@
         "Pojawiłeś/aś się mimo tego ciężaru. To się liczy."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Krótkie pytanie",
+    "subtitle": "To pomaga mi dać ci kroki, które naprawdę pasują — to całkowicie opcjonalne.",
+    "placeholder": "Napisz tyle, ile chcesz...",
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "done": "Gotowe",
+    "progress": "Pytanie {{current}} z {{total}}",
+    "prompts": {
+      "relationships": "Co się dzieje z {{label}}? Jedno lub dwa zdania pomogą mi wskazać właściwe kroki.",
+      "loss_and_change": "Czy możesz powiedzieć coś więcej o {{label}}? Nawet kilka słów pomoże mi to dopasować.",
+      "identity_and_meaning": "Co teraz czujesz w związku z {{label}}?",
+      "work_and_money": "Co się dzieje z {{label}}? Im bardziej konkretnie, tym bardziej przydatne będą twoje kroki.",
+      "trauma_and_past": "Czy chciałbyś/chciałabyś podzielić się czymś o {{label}}? Tylko tym, co czujesz, że jest w porządku — to pomaga mi odpowiedzieć w sposób, który naprawdę pasuje.",
+      "parenthood": "Co się dzieje z {{label}}?",
+      "big_life_moments": "Opowiedz mi coś o {{label}} — jak to wygląda dla ciebie?",
+      "hidden_struggles": "Jeśli czujesz się z tym dobrze, czy jest coś, o czym chciałbyś/chciałabyś mi powiedzieć? Nie musisz podawać szczegółów — nawet ogólne wrażenie pomoże."
+    }
   }
 }

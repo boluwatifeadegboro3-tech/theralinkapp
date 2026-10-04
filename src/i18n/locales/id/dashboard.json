@@ -3230,5 +3230,24 @@
         "Anda tetap hadir meski membawa beban ini. Itu berarti."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Pertanyaan singkat",
+    "subtitle": "Ini membantu saya memberi langkah yang benar-benar sesuai — sepenuhnya opsional.",
+    "placeholder": "Tulis sebanyak atau sesedikit yang kamu mau...",
+    "skip": "Lewati",
+    "next": "Lanjut",
+    "done": "Selesai",
+    "progress": "Pertanyaan {{current}} dari {{total}}",
+    "prompts": {
+      "relationships": "Apa yang terjadi dengan {{label}}? Satu atau dua kalimat membantu saya mengarahkan ke langkah yang tepat.",
+      "loss_and_change": "Bisa ceritakan sedikit tentang {{label}}? Walau hanya beberapa kata, itu membantu saya menyesuaikan ini.",
+      "identity_and_meaning": "Apa yang sedang kamu pikirkan tentang {{label}} sekarang?",
+      "work_and_money": "Apa yang terjadi dengan {{label}}? Semakin spesifik, semakin bermanfaat langkahnya.",
+      "trauma_and_past": "Apakah kamu ingin berbagi sesuatu tentang {{label}}? Hanya yang terasa nyaman — ini membantu saya merespons dengan cara yang benar-benar sesuai.",
+      "parenthood": "Apa yang terjadi dengan {{label}}?",
+      "big_life_moments": "Ceritakan sedikit tentang {{label}} — seperti apa itu bagimu?",
+      "hidden_struggles": "Jika kamu merasa nyaman, apakah ada sesuatu tentang ini yang ingin kamu sampaikan? Tidak perlu detail — gambaran umum saja sudah membantu."
+    }
   }
 }

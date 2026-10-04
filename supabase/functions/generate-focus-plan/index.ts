@@ -737,6 +737,8 @@ export interface Concern {
   categories: string[];
   triggers: string[];
   urgency: number;
+  /** Free text the person gave when asked for context on this specific area. */
+  context?: string;
 }
 
 const STOP_WORDS = new Set([
@@ -1048,6 +1050,7 @@ Rules:
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
+- When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
@@ -1060,7 +1063,7 @@ ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with ro
 
   const user = `The person wrote: ${args.situationText || "(nothing written)"}
 Carrying: ${args.carrying.join(", ") || "none"}
-Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({ label: c.label, urgency: c.urgency })))}
+Concerns to cover: ${JSON.stringify(args.concerns.map((c) => (c.context ? { label: c.label, urgency: c.urgency, context: c.context } : { label: c.label, urgency: c.urgency })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
 Theralink candidates: ${JSON.stringify(args.candidates)}`;
 
@@ -1232,11 +1235,19 @@ Deno.serve(async (req) => {
     // Always re-read latest carrying tags so edits take effect
     const { data: profile } = await admin
       .from("profiles")
-      .select("life_experiences, custom_focus_areas, tone_preferences, pronouns")
+      .select("life_experiences, custom_focus_areas, focus_area_context, tone_preferences, pronouns")
       .eq("id", user.id)
       .maybeSingle();
 
     const carrying: string[] = bodyLifeExperiences ?? ((profile as any)?.life_experiences ?? []);
+    // The person's own words answering a clarifying question for a specific
+    // focus area (asked on the Focus Areas screen when the area was too
+    // situational for generic steps to fit) — keyed by that area's id.
+    const rawFocusAreaContext: unknown = (profile as { focus_area_context?: unknown } | null)?.focus_area_context;
+    const focusAreaContext: Record<string, string> =
+      rawFocusAreaContext && typeof rawFocusAreaContext === "object"
+        ? (rawFocusAreaContext as Record<string, string>)
+        : {};
     const triggers: string[] = [];
     for (const c of carrying) {
       const mapped = CARRY_TO_TRIGGER[c] ?? [];
@@ -1410,11 +1421,13 @@ Deno.serve(async (req) => {
     const concerns: Concern[] = selectedAreas.length > 0
       ? selectedAreas.slice(0, MAX_CONCERNS).map((area, i) => {
           const mapped = CARRY_TO_TRIGGER[area] ?? [];
+          const areaContext = typeof focusAreaContext[area] === "string" ? focusAreaContext[area].trim().slice(0, 300) : "";
           return {
             label: humanFocusLabel(area),
             categories: [],
             triggers: mapped.length ? mapped : triggers.slice(0, 2),
             urgency: Math.max(1, 5 - i),
+            ...(areaContext ? { context: areaContext } : {}),
           };
         })
       : await extractConcerns(

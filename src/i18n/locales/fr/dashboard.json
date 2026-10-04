@@ -3234,5 +3234,24 @@
         "Tu t'es montré·e présent·e même avec ce poids sur les épaules. Ça compte."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Petite question",
+    "subtitle": "Cela m'aide à te donner des étapes qui te correspondent vraiment — c'est totalement facultatif.",
+    "placeholder": "Écris autant ou aussi peu que tu le souhaites...",
+    "skip": "Passer",
+    "next": "Suivant",
+    "done": "Terminé",
+    "progress": "Question {{current}} sur {{total}}",
+    "prompts": {
+      "relationships": "Que se passe-t-il avec {{label}} ? Une ou deux phrases m'aident à t'orienter vers les bonnes étapes.",
+      "loss_and_change": "Peux-tu me parler un peu de {{label}} ? Même quelques mots m'aident à adapter cela.",
+      "identity_and_meaning": "Qu'est-ce qui te traverse l'esprit en ce moment à propos de {{label}} ?",
+      "work_and_money": "Que se passe-t-il avec {{label}} ? Plus c'est précis, plus tes étapes seront utiles.",
+      "trauma_and_past": "Souhaites-tu partager quelque chose à propos de {{label}} ? Seulement ce qui te semble correct — cela m'aide à répondre d'une manière qui te convient vraiment.",
+      "parenthood": "Que se passe-t-il avec {{label}} ?",
+      "big_life_moments": "Parle-moi un peu de {{label}} — à quoi cela ressemble-t-il pour toi ?",
+      "hidden_struggles": "Si tu es à l'aise, y a-t-il quelque chose à ce sujet que tu voudrais que je sache ? Tu n'as pas besoin de partager les détails — même une idée générale aide."
+    }
   }
 }

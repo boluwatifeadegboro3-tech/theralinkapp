@@ -3230,5 +3230,24 @@
         "Bạn vẫn có mặt dù đang mang gánh nặng này. Điều đó thực sự có ý nghĩa."
       ]
     }
+  },
+  "focusContext": {
+    "title": "Câu hỏi ngắn",
+    "subtitle": "Điều này giúp tôi đưa ra các bước thực sự phù hợp với bạn — hoàn toàn tùy chọn.",
+    "placeholder": "Viết nhiều hay ít tùy bạn...",
+    "skip": "Bỏ qua",
+    "next": "Tiếp theo",
+    "done": "Xong",
+    "progress": "Câu hỏi {{current}}/{{total}}",
+    "prompts": {
+      "relationships": "Điều gì đang xảy ra với {{label}}? Một hoặc hai câu sẽ giúp tôi chỉ ra các bước phù hợp.",
+      "loss_and_change": "Bạn có thể chia sẻ một chút về {{label}} không? Chỉ vài từ cũng giúp tôi điều chỉnh việc này.",
+      "identity_and_meaning": "Bây giờ bạn đang nghĩ gì về {{label}}?",
+      "work_and_money": "Điều gì đang xảy ra với {{label}}? Càng cụ thể, các bước của bạn sẽ càng hữu ích.",
+      "trauma_and_past": "Bạn có muốn chia sẻ điều gì về {{label}} không? Chỉ những gì bạn cảm thấy thoải mái — điều này giúp tôi phản hồi theo cách thực sự phù hợp.",
+      "parenthood": "Điều gì đang xảy ra với {{label}}?",
+      "big_life_moments": "Hãy kể cho tôi một chút về {{label}} — điều đó như thế nào với bạn?",
+      "hidden_struggles": "Nếu bạn thấy thoải mái, có điều gì bạn muốn tôi biết không? Bạn không cần chia sẻ chi tiết — một cảm nhận chung cũng giúp được."
+    }
   }
 }
