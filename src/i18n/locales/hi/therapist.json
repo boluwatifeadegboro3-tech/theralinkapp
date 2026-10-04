@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "ध्यान देने की ज़रूरत है",
     "needsAttentionCount_one": "{{count}} क्लाइंट जिसकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है",
     "needsAttentionCount_other": "{{count}} क्लाइंट्स जिनकी सुरक्षा संबंधी वर्तमान सूचना की समीक्षा करनी है"
+  },
+  "sessionCharges": {
+    "heading": "सत्र शुल्क",
+    "logCharge": "शुल्क दर्ज करें",
+    "empty": "अभी तक कोई शुल्क दर्ज नहीं किया गया है।",
+    "dialogTitle": "सत्र शुल्क दर्ज करें",
+    "amountLabel": "राशि",
+    "dateLabel": "सत्र की तारीख",
+    "cptLabel": "CPT कोड (वैकल्पिक)",
+    "diagnosisLabel": "निदान कोड (वैकल्पिक)",
+    "notesLabel": "टिप्पणियाँ (वैकल्पिक)",
+    "paidStatusLabel": "भुगतान स्थिति",
+    "statusUnpaid": "अदत्त",
+    "statusPaid": "भुगतान किया गया",
+    "statusWaived": "माफ किया गया",
+    "save": "शुल्क सहेजें",
+    "saveError": "शुल्क सहेज नहीं सका।",
+    "saved": "शुल्क दर्ज किया गया।",
+    "markPaid": "भुगतान के रूप में चिह्नित करें",
+    "markUnpaid": "अदत्त के रूप में चिह्नित करें"
   }
 }

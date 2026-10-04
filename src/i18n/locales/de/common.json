@@ -302,7 +302,10 @@
     "messageTherapist": "Nachricht an deinen Therapeuten senden",
     "acceptFailedDescription": "Einladung konnte nicht angenommen werden.",
     "declineFailedDescription": "Einladung konnte nicht abgelehnt werden.",
-    "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden"
+    "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden",
+    "requestReschedule": "Verschiebung anfragen",
+    "reschedulingSession": "Deine Sitzung am {{date}} wird verschoben — wähle unten eine neue Zeit.",
+    "cancelReschedule": "Abbrechen"
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",
@@ -727,5 +730,12 @@
     "updateAvailable": "Eine neue Version von Theralink ist verfügbar.",
     "refresh": "Aktualisieren",
     "offlineReady": "Theralink ist jetzt offline nutzbar."
+  },
+  "idleLogout": {
+    "warningTitle": "Bist du noch da?",
+    "warningBody": "Du warst eine Weile inaktiv. Zum Schutz deiner Privatsphäre melden wir dich in {{count}} Sekunden ab.",
+    "stayButton": "Angemeldet bleiben",
+    "signOutButton": "Jetzt abmelden",
+    "signedOutToast": "Du wurdest nach einer Phase der Inaktivität abgemeldet."
   }
 }

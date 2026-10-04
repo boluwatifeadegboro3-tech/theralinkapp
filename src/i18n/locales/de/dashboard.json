@@ -3254,5 +3254,25 @@
       "big_life_moments": "Erzähl mir etwas über {{label}} — wie sieht das für dich aus?",
       "hidden_struggles": "Wenn es für dich okay ist, gibt es etwas, das ich wissen sollte? Du musst keine Details teilen — schon ein grober Eindruck hilft."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Abrechnung & Belege",
+    "empty": "Noch keine Gebühren von deinem Therapeuten.",
+    "download": "Beleg herunterladen",
+    "statusUnpaid": "Unbezahlt",
+    "statusPaid": "Bezahlt",
+    "statusWaived": "Erlassen",
+    "pdf": {
+      "title": "Sitzungsbeleg",
+      "generatedOn": "Erstellt am {{date}}",
+      "therapist": "Therapeut",
+      "client": "Klient",
+      "sessionDate": "Sitzungsdatum",
+      "cptCode": "CPT-Code",
+      "diagnosisCode": "Diagnosecode",
+      "amount": "Betrag",
+      "paymentStatus": "Zahlungsstatus",
+      "disclaimer": "Dieser Beleg dient zur Einreichung bei Ihrer eigenen Versicherung. Theralink reicht keine Ansprüche ein und garantiert keine Erstattung."
+    }
   }
 }

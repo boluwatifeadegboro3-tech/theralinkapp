@@ -95,7 +95,10 @@
     "messageTherapist": "Envoyer un message à ton thérapeute",
     "acceptFailedDescription": "Échec de l'acceptation de l'invitation.",
     "declineFailedDescription": "Échec du refus de l'invitation.",
-    "toggleDetailsAriaLabel": "Afficher ou masquer les détails du thérapeute"
+    "toggleDetailsAriaLabel": "Afficher ou masquer les détails du thérapeute",
+    "requestReschedule": "Demander un report",
+    "reschedulingSession": "Report de votre séance du {{date}} — choisissez un nouveau créneau ci-dessous.",
+    "cancelReschedule": "Annuler"
   },
   "actions": {
     "save": "Enregistrer",
@@ -727,5 +730,12 @@
     "updateAvailable": "Une nouvelle version de Theralink est disponible.",
     "refresh": "Actualiser",
     "offlineReady": "Theralink est prêt à fonctionner hors connexion."
+  },
+  "idleLogout": {
+    "warningTitle": "Toujours là ?",
+    "warningBody": "Vous êtes inactif depuis un moment. Pour votre confidentialité, nous allons vous déconnecter dans {{count}} secondes.",
+    "stayButton": "Rester connecté",
+    "signOutButton": "Se déconnecter maintenant",
+    "signedOutToast": "Vous avez été déconnecté après une période d'inactivité."
   }
 }

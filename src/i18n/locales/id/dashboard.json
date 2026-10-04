@@ -3249,5 +3249,25 @@
       "big_life_moments": "Ceritakan sedikit tentang {{label}} — seperti apa itu bagimu?",
       "hidden_struggles": "Jika kamu merasa nyaman, apakah ada sesuatu tentang ini yang ingin kamu sampaikan? Tidak perlu detail — gambaran umum saja sudah membantu."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Penagihan & kuitansi",
+    "empty": "Belum ada biaya dari terapis Anda.",
+    "download": "Unduh kuitansi",
+    "statusUnpaid": "Belum dibayar",
+    "statusPaid": "Dibayar",
+    "statusWaived": "Dibebaskan",
+    "pdf": {
+      "title": "Kuitansi Sesi",
+      "generatedOn": "Dibuat pada {{date}}",
+      "therapist": "Terapis",
+      "client": "Klien",
+      "sessionDate": "Tanggal sesi",
+      "cptCode": "Kode CPT",
+      "diagnosisCode": "Kode diagnosis",
+      "amount": "Jumlah",
+      "paymentStatus": "Status pembayaran",
+      "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
+    }
   }
 }

@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Cần chú ý",
     "needsAttentionCount_one": "{{count}} khách hàng có tín hiệu an toàn cần xem xét",
     "needsAttentionCount_other": "{{count}} khách hàng có tín hiệu an toàn cần xem xét"
+  },
+  "sessionCharges": {
+    "heading": "Phí buổi trị liệu",
+    "logCharge": "Ghi nhận phí",
+    "empty": "Chưa có phí nào được ghi nhận.",
+    "dialogTitle": "Ghi nhận phí buổi trị liệu",
+    "amountLabel": "Số tiền",
+    "dateLabel": "Ngày buổi trị liệu",
+    "cptLabel": "Mã CPT (tùy chọn)",
+    "diagnosisLabel": "Mã chẩn đoán (tùy chọn)",
+    "notesLabel": "Ghi chú (tùy chọn)",
+    "paidStatusLabel": "Trạng thái thanh toán",
+    "statusUnpaid": "Chưa thanh toán",
+    "statusPaid": "Đã thanh toán",
+    "statusWaived": "Được miễn",
+    "save": "Lưu phí",
+    "saveError": "Không thể lưu phí.",
+    "saved": "Đã ghi nhận phí.",
+    "markPaid": "Đánh dấu đã thanh toán",
+    "markUnpaid": "Đánh dấu chưa thanh toán"
   }
 }

@@ -95,7 +95,10 @@
     "messageTherapist": "ส่งข้อความถึงนักบำบัดของคุณ",
     "acceptFailedDescription": "ยอมรับคำเชิญไม่สำเร็จ",
     "declineFailedDescription": "ปฏิเสธคำเชิญไม่สำเร็จ",
-    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด"
+    "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด",
+    "requestReschedule": "ขอเลื่อนเวลา",
+    "reschedulingSession": "กำลังเลื่อนเซสชันของคุณในวันที่ {{date}} — เลือกเวลาใหม่ด้านล่าง",
+    "cancelReschedule": "ยกเลิก"
   },
   "actions": {
     "save": "บันทึก",
@@ -727,5 +730,12 @@
     "updateAvailable": "มีเวอร์ชันใหม่ของ Theralink พร้อมใช้งานแล้ว",
     "refresh": "รีเฟรช",
     "offlineReady": "Theralink พร้อมใช้งานแบบออฟไลน์แล้ว"
+  },
+  "idleLogout": {
+    "warningTitle": "คุณยังอยู่ไหม?",
+    "warningBody": "คุณไม่มีการใช้งานมาสักระยะ เพื่อความเป็นส่วนตัวของคุณ เราจะออกจากระบบให้คุณใน {{count}} วินาที",
+    "stayButton": "คงสถานะเข้าสู่ระบบ",
+    "signOutButton": "ออกจากระบบตอนนี้",
+    "signedOutToast": "คุณออกจากระบบแล้วหลังจากไม่มีการใช้งานช่วงหนึ่ง"
   }
 }

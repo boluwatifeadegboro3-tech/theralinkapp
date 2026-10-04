@@ -95,7 +95,10 @@
     "messageTherapist": "راسل معالجك",
     "acceptFailedDescription": "فشل قبول الدعوة.",
     "declineFailedDescription": "فشل رفض الدعوة.",
-    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج"
+    "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج",
+    "requestReschedule": "طلب إعادة جدولة",
+    "reschedulingSession": "إعادة جدولة جلستك في {{date}} — اختر وقتًا جديدًا أدناه.",
+    "cancelReschedule": "إلغاء"
   },
   "actions": {
     "save": "حفظ",
@@ -727,5 +730,12 @@
     "updateAvailable": "إصدار جديد من Theralink جاهز.",
     "refresh": "تحديث",
     "offlineReady": "أصبح Theralink جاهزًا للعمل دون اتصال بالإنترنت."
+  },
+  "idleLogout": {
+    "warningTitle": "هل ما زلت هنا؟",
+    "warningBody": "كنت غير نشط لفترة. لحماية خصوصيتك، سنسجل خروجك بعد {{count}} ثانية.",
+    "stayButton": "البقاء مسجلاً للدخول",
+    "signOutButton": "تسجيل الخروج الآن",
+    "signedOutToast": "تم تسجيل خروجك بعد فترة من عدم النشاط."
   }
 }

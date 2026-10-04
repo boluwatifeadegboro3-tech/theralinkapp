@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "需要关注",
     "needsAttentionCount_one": "{{count}} 位客户存在当前需要审查的安全信号",
     "needsAttentionCount_other": "{{count}} 位客户存在当前需要审查的安全信号"
+  },
+  "sessionCharges": {
+    "heading": "会谈费用",
+    "logCharge": "记录费用",
+    "empty": "尚未记录任何费用。",
+    "dialogTitle": "记录会谈费用",
+    "amountLabel": "金额",
+    "dateLabel": "会谈日期",
+    "cptLabel": "CPT 代码（可选）",
+    "diagnosisLabel": "诊断代码（可选）",
+    "notesLabel": "备注（可选）",
+    "paidStatusLabel": "付款状态",
+    "statusUnpaid": "未付款",
+    "statusPaid": "已付款",
+    "statusWaived": "已豁免",
+    "save": "保存费用",
+    "saveError": "无法保存费用。",
+    "saved": "费用已记录。",
+    "markPaid": "标记为已付款",
+    "markUnpaid": "标记为未付款"
   }
 }

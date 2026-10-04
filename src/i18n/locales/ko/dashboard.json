@@ -3251,5 +3251,25 @@
       "big_life_moments": "{{label}}에 대해 조금 알려주세요 — 당신에게는 어떤 모습인가요?",
       "hidden_struggles": "괜찮으시다면, 제가 알았으면 하는 것이 있나요? 자세한 내용을 공유할 필요는 없어요 — 대략적인 느낌만으로도 도움이 됩니다."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "결제 및 영수증",
+    "empty": "치료사로부터 아직 요금이 없습니다.",
+    "download": "영수증 다운로드",
+    "statusUnpaid": "미결제",
+    "statusPaid": "결제됨",
+    "statusWaived": "면제됨",
+    "pdf": {
+      "title": "세션 영수증",
+      "generatedOn": "{{date}}에 생성됨",
+      "therapist": "치료사",
+      "client": "클라이언트",
+      "sessionDate": "세션 날짜",
+      "cptCode": "CPT 코드",
+      "diagnosisCode": "진단 코드",
+      "amount": "금액",
+      "paymentStatus": "결제 상태",
+      "disclaimer": "이 영수증은 본인의 보험사에 제출하기 위해 제공됩니다. Theralink는 청구를 제출하거나 환급을 보장하지 않습니다."
+    }
   }
 }

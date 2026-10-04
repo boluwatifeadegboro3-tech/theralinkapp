@@ -3253,5 +3253,25 @@
       "big_life_moments": "Cuéntame un poco sobre {{label}} — ¿cómo es esto para ti?",
       "hidden_struggles": "Si te sientes cómodo, ¿hay algo sobre esto que quieras que sepa? No tienes que compartir detalles — incluso una idea general ayuda."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Facturación y recibos",
+    "empty": "Aún no hay cargos de tu terapeuta.",
+    "download": "Descargar recibo",
+    "statusUnpaid": "Sin pagar",
+    "statusPaid": "Pagado",
+    "statusWaived": "Exonerado",
+    "pdf": {
+      "title": "Recibo de sesión",
+      "generatedOn": "Generado el {{date}}",
+      "therapist": "Terapeuta",
+      "client": "Cliente",
+      "sessionDate": "Fecha de la sesión",
+      "cptCode": "Código CPT",
+      "diagnosisCode": "Código de diagnóstico",
+      "amount": "Monto",
+      "paymentStatus": "Estado del pago",
+      "disclaimer": "Este recibo se proporciona para que lo presentes a tu propio seguro. Theralink no presenta reclamaciones ni garantiza el reembolso."
+    }
   }
 }

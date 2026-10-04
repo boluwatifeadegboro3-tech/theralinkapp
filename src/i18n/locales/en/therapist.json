@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Needs attention",
     "needsAttentionCount_one": "{{count}} client with a current safety signal to review",
     "needsAttentionCount_other": "{{count}} clients with a current safety signal to review"
+  },
+  "sessionCharges": {
+    "heading": "Session charges",
+    "logCharge": "Log a charge",
+    "empty": "No charges logged yet.",
+    "dialogTitle": "Log a session charge",
+    "amountLabel": "Amount",
+    "dateLabel": "Session date",
+    "cptLabel": "CPT code (optional)",
+    "diagnosisLabel": "Diagnosis code (optional)",
+    "notesLabel": "Notes (optional)",
+    "paidStatusLabel": "Payment status",
+    "statusUnpaid": "Unpaid",
+    "statusPaid": "Paid",
+    "statusWaived": "Waived",
+    "save": "Save charge",
+    "saveError": "Could not save the charge.",
+    "saved": "Charge logged.",
+    "markPaid": "Mark paid",
+    "markUnpaid": "Mark unpaid"
   }
 }

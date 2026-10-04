@@ -95,7 +95,10 @@
     "messageTherapist": "Terapistine mesaj gönder",
     "acceptFailedDescription": "Davet kabul edilemedi.",
     "declineFailedDescription": "Davet reddedilemedi.",
-    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle"
+    "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle",
+    "requestReschedule": "Yeniden planlama talep et",
+    "reschedulingSession": "{{date}} tarihli seansınız yeniden planlanıyor — aşağıdan yeni bir zaman seçin.",
+    "cancelReschedule": "İptal"
   },
   "actions": {
     "save": "Kaydet",
@@ -727,5 +730,12 @@
     "updateAvailable": "Theralink'in yeni bir sürümü hazır.",
     "refresh": "Yenile",
     "offlineReady": "Theralink artık çevrimdışı çalışmaya hazır."
+  },
+  "idleLogout": {
+    "warningTitle": "Hâlâ orada mısın?",
+    "warningBody": "Bir süre işlem yapmadınız. Gizliliğiniz için {{count}} saniye içinde oturumunuzu kapatacağız.",
+    "stayButton": "Oturumu açık tut",
+    "signOutButton": "Şimdi çıkış yap",
+    "signedOutToast": "Bir süre işlem yapılmadığı için oturumunuz kapatıldı."
   }
 }

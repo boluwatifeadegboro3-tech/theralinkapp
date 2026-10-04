@@ -18,6 +18,7 @@ import { ProposeSessionDialog } from './ProposeSessionDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
+import { SessionChargesCard } from './SessionChargesCard';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
@@ -491,6 +492,9 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                   )}
                 </CardContent>
               </Card>
+
+              {/* Session Charges */}
+              {user && <SessionChargesCard therapistId={user.id} clientId={client.client_user_id} />}
 
               {/* Pattern Detection */}
               <ClientPatternDetection checkIns={checkIns} clientName={clientName} />

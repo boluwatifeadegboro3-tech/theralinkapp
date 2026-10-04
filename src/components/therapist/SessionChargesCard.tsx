@@ -1,0 +1,228 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Receipt, Plus, Check } from 'lucide-react';
+import { format } from '@/lib/dateFormat';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+
+type PaidStatus = 'unpaid' | 'paid' | 'waived';
+
+interface SessionCharge {
+  id: string;
+  session_date: string;
+  amount: number;
+  currency: string;
+  cpt_code: string | null;
+  diagnosis_code: string | null;
+  paid_status: PaidStatus;
+}
+
+interface SessionChargesCardProps {
+  therapistId: string;
+  clientId: string;
+}
+
+const CPT_OPTIONS = ['90791', '90832', '90834', '90837', '90847'];
+
+export function SessionChargesCard({ therapistId, clientId }: SessionChargesCardProps) {
+  const { t } = useTranslation('therapist');
+  const { toast } = useToast();
+  const [charges, setCharges] = useState<SessionCharge[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const [amount, setAmount] = useState('');
+  const [sessionDate, setSessionDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [cptCode, setCptCode] = useState<string>('none');
+  const [diagnosisCode, setDiagnosisCode] = useState('');
+  const [paidStatus, setPaidStatus] = useState<PaidStatus>('unpaid');
+
+  const fetchCharges = async () => {
+    setLoading(true);
+    const { data } = await supabase
+      .from('session_charges' as any)
+      .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
+      .eq('therapist_id', therapistId)
+      .eq('client_id', clientId)
+      .order('session_date', { ascending: false })
+      .limit(10);
+    setCharges((data as SessionCharge[]) || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchCharges();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [therapistId, clientId]);
+
+  const resetForm = () => {
+    setAmount('');
+    setSessionDate(new Date().toISOString().split('T')[0]);
+    setCptCode('none');
+    setDiagnosisCode('');
+    setPaidStatus('unpaid');
+  };
+
+  const handleSave = async () => {
+    const parsedAmount = parseFloat(amount);
+    if (!amount || Number.isNaN(parsedAmount) || parsedAmount < 0) return;
+    setSaving(true);
+    try {
+      const { error } = await supabase.from('session_charges' as any).insert({
+        therapist_id: therapistId,
+        client_id: clientId,
+        session_date: sessionDate,
+        amount: parsedAmount,
+        cpt_code: cptCode === 'none' ? null : cptCode,
+        diagnosis_code: diagnosisCode.trim() || null,
+        paid_status: paidStatus,
+      });
+      if (error) throw error;
+      toast({ title: t('sessionCharges.saved') });
+      setDialogOpen(false);
+      resetForm();
+      fetchCharges();
+    } catch {
+      toast({ title: t('sessionCharges.saveError'), variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const togglePaid = async (charge: SessionCharge) => {
+    const next: PaidStatus = charge.paid_status === 'paid' ? 'unpaid' : 'paid';
+    const { error } = await supabase
+      .from('session_charges' as any)
+      .update({ paid_status: next })
+      .eq('id', charge.id);
+    if (!error) {
+      setCharges((prev) => prev.map((c) => (c.id === charge.id ? { ...c, paid_status: next } : c)));
+    }
+  };
+
+  return (
+    <>
+      <Card>
+        <CardHeader className="pb-2 pt-4 px-4 flex-row items-center justify-between gap-2">
+          <CardTitle className="text-sm flex items-center gap-2">
+            <Receipt className="h-4 w-4 text-primary" />
+            {t('sessionCharges.heading')}
+          </CardTitle>
+          <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => setDialogOpen(true)}>
+            <Plus className="h-3.5 w-3.5" />
+            {t('sessionCharges.logCharge')}
+          </Button>
+        </CardHeader>
+        <CardContent className="px-4 pb-4">
+          {loading ? (
+            <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
+          ) : charges.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('sessionCharges.empty')}</p>
+          ) : (
+            <div className="space-y-2">
+              {charges.map((charge) => (
+                <div key={charge.id} className="flex items-center justify-between gap-2 py-1.5 border-b border-border last:border-0">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">
+                      {format(new Date(charge.session_date), 'MMM d, yyyy')} · {charge.amount.toFixed(2)} {charge.currency.toUpperCase()}
+                    </p>
+                    {charge.cpt_code && (
+                      <p className="text-xs text-muted-foreground">{charge.cpt_code}</p>
+                    )}
+                  </div>
+                  <Badge
+                    variant={charge.paid_status === 'paid' ? 'secondary' : 'outline'}
+                    className="text-[10px] shrink-0 cursor-pointer gap-1"
+                    onClick={() => togglePaid(charge)}
+                  >
+                    {charge.paid_status === 'paid' && <Check className="h-3 w-3" />}
+                    {charge.paid_status === 'paid'
+                      ? t('sessionCharges.statusPaid')
+                      : charge.paid_status === 'waived'
+                        ? t('sessionCharges.statusWaived')
+                        : t('sessionCharges.statusUnpaid')}
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('sessionCharges.dialogTitle')}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label>{t('sessionCharges.amountLabel')}</Label>
+              <Input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>{t('sessionCharges.dateLabel')}</Label>
+              <Input type="date" value={sessionDate} onChange={(e) => setSessionDate(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>{t('sessionCharges.cptLabel')}</Label>
+              <Select value={cptCode} onValueChange={setCptCode}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">—</SelectItem>
+                  {CPT_OPTIONS.map((code) => (
+                    <SelectItem key={code} value={code}>{code}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label>{t('sessionCharges.diagnosisLabel')}</Label>
+              <Input value={diagnosisCode} onChange={(e) => setDiagnosisCode(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>{t('sessionCharges.paidStatusLabel')}</Label>
+              <Select value={paidStatus} onValueChange={(v) => setPaidStatus(v as PaidStatus)}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="unpaid">{t('sessionCharges.statusUnpaid')}</SelectItem>
+                  <SelectItem value="paid">{t('sessionCharges.statusPaid')}</SelectItem>
+                  <SelectItem value="waived">{t('sessionCharges.statusWaived')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button onClick={handleSave} disabled={saving || !amount}>
+              {t('sessionCharges.save')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

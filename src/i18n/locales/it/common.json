@@ -95,7 +95,10 @@
     "messageTherapist": "Invia un messaggio al tuo terapeuta",
     "acceptFailedDescription": "Impossibile accettare l'invito.",
     "declineFailedDescription": "Impossibile rifiutare l'invito.",
-    "toggleDetailsAriaLabel": "Mostra o nascondi i dettagli del terapeuta"
+    "toggleDetailsAriaLabel": "Mostra o nascondi i dettagli del terapeuta",
+    "requestReschedule": "Richiedi un nuovo orario",
+    "reschedulingSession": "Riprogrammazione della tua sessione del {{date}} — scegli un nuovo orario qui sotto.",
+    "cancelReschedule": "Annulla"
   },
   "actions": {
     "save": "Salva",
@@ -727,5 +730,12 @@
     "updateAvailable": "È disponibile una nuova versione di Theralink.",
     "refresh": "Aggiorna",
     "offlineReady": "Theralink è pronto per funzionare offline."
+  },
+  "idleLogout": {
+    "warningTitle": "Sei ancora lì?",
+    "warningBody": "Sei inattivo da un po'. Per la tua privacy, ti disconnetteremo entro {{count}} secondi.",
+    "stayButton": "Resta connesso",
+    "signOutButton": "Disconnetti ora",
+    "signedOutToast": "Sei stato disconnesso dopo un periodo di inattività."
   }
 }

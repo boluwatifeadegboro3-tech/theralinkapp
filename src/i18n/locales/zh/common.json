@@ -302,7 +302,10 @@
     "messageTherapist": "给你的治疗师发消息",
     "acceptFailedDescription": "接受邀请失败。",
     "declineFailedDescription": "拒绝邀请失败。",
-    "toggleDetailsAriaLabel": "切换治疗师详情"
+    "toggleDetailsAriaLabel": "切换治疗师详情",
+    "requestReschedule": "请求改期",
+    "reschedulingSession": "正在为您 {{date}} 的会谈改期——请在下方选择新时间。",
+    "cancelReschedule": "取消"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",
@@ -727,5 +730,12 @@
     "updateAvailable": "Theralink 有新版本可用。",
     "refresh": "刷新",
     "offlineReady": "Theralink 现已可离线使用。"
+  },
+  "idleLogout": {
+    "warningTitle": "您还在吗？",
+    "warningBody": "您已有一段时间没有操作。为保护您的隐私，我们将在 {{count}} 秒后为您注销。",
+    "stayButton": "保持登录",
+    "signOutButton": "立即注销",
+    "signedOutToast": "由于长时间未操作，您已被注销。"
   }
 }

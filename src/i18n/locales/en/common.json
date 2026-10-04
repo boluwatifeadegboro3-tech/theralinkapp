@@ -95,7 +95,10 @@
     "couldNotCompleteAssignment": "Could not complete assignment.",
     "couldNotSubmitRequest": "Could not submit request.",
     "genericError": "Error",
-    "messageTherapist": "Message your therapist"
+    "messageTherapist": "Message your therapist",
+    "requestReschedule": "Request reschedule",
+    "reschedulingSession": "Rescheduling your session on {{date}} — pick a new time below.",
+    "cancelReschedule": "Cancel"
   },
   "actions": {
     "save": "Save",
@@ -727,5 +730,12 @@
     "updateAvailable": "A new version of Theralink is ready.",
     "refresh": "Refresh",
     "offlineReady": "Theralink is ready to work offline."
+  },
+  "idleLogout": {
+    "warningTitle": "Still there?",
+    "warningBody": "You've been inactive for a while. For your privacy, we'll sign you out in {{count}} seconds.",
+    "stayButton": "Stay signed in",
+    "signOutButton": "Sign out now",
+    "signedOutToast": "You were signed out after a period of inactivity."
   }
 }

@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "يحتاج إلى اهتمام",
     "needsAttentionCount_one": "عميل واحد لديه إشارة سلامة حالية تستدعي المراجعة",
     "needsAttentionCount_other": "{{count}} عملاء لديهم إشارة سلامة حالية تستدعي المراجعة"
+  },
+  "sessionCharges": {
+    "heading": "رسوم الجلسات",
+    "logCharge": "تسجيل رسوم",
+    "empty": "لا توجد رسوم مسجلة حتى الآن.",
+    "dialogTitle": "تسجيل رسوم جلسة",
+    "amountLabel": "المبلغ",
+    "dateLabel": "تاريخ الجلسة",
+    "cptLabel": "رمز CPT (اختياري)",
+    "diagnosisLabel": "رمز التشخيص (اختياري)",
+    "notesLabel": "ملاحظات (اختياري)",
+    "paidStatusLabel": "حالة الدفع",
+    "statusUnpaid": "غير مدفوع",
+    "statusPaid": "مدفوع",
+    "statusWaived": "متنازل عنه",
+    "save": "حفظ الرسوم",
+    "saveError": "تعذر حفظ الرسوم.",
+    "saved": "تم تسجيل الرسوم.",
+    "markPaid": "وضع علامة كمدفوع",
+    "markUnpaid": "وضع علامة كغير مدفوع"
   }
 }

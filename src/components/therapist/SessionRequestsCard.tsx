@@ -395,32 +395,14 @@ export function SessionRequestsCard() {
 
   const cancelClientSession = async (row: Row) => {
     setBusy(row.id);
-    const { error } = await (supabase as any).from('session_requests')
-      .update({ status: 'cancelled' }).eq('id', row.raw.id);
+    const { error } = await supabase.functions.invoke('cancel-session', {
+      body: { session_request_id: row.raw.id, reason: 'cancel' },
+    });
+    setBusy(null);
     if (error) {
-      setBusy(null);
       toast({ title: t('sessionRequestsCard.couldNotCancelSession'), description: error.message, variant: 'destructive' });
       return;
     }
-    if (row.raw.proposed_time && row.raw.therapist_client_id) {
-      const { error: vsError } = await (supabase as any)
-        .from('therapist_client_video_sessions')
-        .update({ status: 'cancelled' })
-        .eq('therapist_client_id', row.raw.therapist_client_id)
-        .eq('scheduled_for', new Date(row.raw.proposed_time).toISOString())
-        .eq('status', 'scheduled');
-      if (vsError) {
-        setBusy(null);
-        toast({
-          title: t('sessionRequestsCard.requestCancelledBookingNotTitle'),
-          description: vsError.message,
-          variant: 'destructive',
-        });
-        load();
-        return;
-      }
-    }
-    setBusy(null);
     toast({ title: t('sessionRequestsCard.sessionCancelledTitle'), description: t('sessionRequestsCard.sessionCancelledDesc') });
     load();
   };

@@ -295,7 +295,10 @@
     "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें",
     "acceptFailedDescription": "आमंत्रण स्वीकार करने में विफल।",
     "declineFailedDescription": "आमंत्रण अस्वीकार करने में विफल।",
-    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं"
+    "toggleDetailsAriaLabel": "थेरेपिस्ट का विवरण दिखाएं/छुपाएं",
+    "requestReschedule": "पुनर्निर्धारण का अनुरोध करें",
+    "reschedulingSession": "{{date}} को आपका सत्र पुनर्निर्धारित किया जा रहा है — नीचे नया समय चुनें।",
+    "cancelReschedule": "रद्द करें"
   },
   "time": {
     "today": "Today",
@@ -727,5 +730,12 @@
     "updateAvailable": "Theralink का एक नया वर्शन उपलब्ध है।",
     "refresh": "रीफ्रेश करें",
     "offlineReady": "Theralink अब ऑफ़लाइन भी काम करने के लिए तैयार है।"
+  },
+  "idleLogout": {
+    "warningTitle": "क्या आप अभी भी वहाँ हैं?",
+    "warningBody": "आप कुछ समय से निष्क्रिय हैं। आपकी निजता के लिए, हम {{count}} सेकंड में आपको साइन आउट कर देंगे।",
+    "stayButton": "साइन इन रहें",
+    "signOutButton": "अभी साइन आउट करें",
+    "signedOutToast": "निष्क्रियता की अवधि के बाद आपको साइन आउट कर दिया गया था।"
   }
 }

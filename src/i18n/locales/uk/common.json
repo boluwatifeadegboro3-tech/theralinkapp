@@ -95,7 +95,10 @@
     "messageTherapist": "Написати своєму терапевту",
     "acceptFailedDescription": "Не вдалося прийняти запрошення.",
     "declineFailedDescription": "Не вдалося відхилити запрошення.",
-    "toggleDetailsAriaLabel": "Перемкнути деталі терапевта"
+    "toggleDetailsAriaLabel": "Перемкнути деталі терапевта",
+    "requestReschedule": "Запросити перенесення",
+    "reschedulingSession": "Перенесення вашої сесії {{date}} — виберіть новий час нижче.",
+    "cancelReschedule": "Скасувати"
   },
   "actions": {
     "save": "Зберегти",
@@ -727,5 +730,12 @@
     "updateAvailable": "Доступна нова версія Theralink.",
     "refresh": "Оновити",
     "offlineReady": "Theralink тепер готовий працювати офлайн."
+  },
+  "idleLogout": {
+    "warningTitle": "Ви ще тут?",
+    "warningBody": "Ви неактивні вже деякий час. Для вашої конфіденційності ми вийдемо з вашого облікового запису через {{count}} секунд.",
+    "stayButton": "Залишатися увійшли",
+    "signOutButton": "Вийти зараз",
+    "signedOutToast": "Вас було виведено з системи після періоду бездіяльності."
   }
 }

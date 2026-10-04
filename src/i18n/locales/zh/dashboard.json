@@ -3252,5 +3252,25 @@
       "big_life_moments": "和我说说关于{{label}}的事吧——对你来说这是什么样的？",
       "hidden_struggles": "如果你觉得可以，有什么你想让我知道的吗？你不需要分享细节——哪怕只是大致的感觉也会有帮助。"
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "账单与收据",
+    "empty": "您的治疗师尚未产生任何费用。",
+    "download": "下载收据",
+    "statusUnpaid": "未付款",
+    "statusPaid": "已付款",
+    "statusWaived": "已豁免",
+    "pdf": {
+      "title": "会谈收据",
+      "generatedOn": "生成于 {{date}}",
+      "therapist": "治疗师",
+      "client": "客户",
+      "sessionDate": "会谈日期",
+      "cptCode": "CPT 代码",
+      "diagnosisCode": "诊断代码",
+      "amount": "金额",
+      "paymentStatus": "付款状态",
+      "disclaimer": "此收据供您提交给您自己的保险公司。Theralink 不代为提交理赔，也不保证报销。"
+    }
   }
 }
