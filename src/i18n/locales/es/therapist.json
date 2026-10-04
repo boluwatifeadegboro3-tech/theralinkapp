@@ -1902,7 +1902,8 @@
     "badge": "Encontrar un Terapeuta",
     "heading": "Buscar Apoyo",
     "subtitle": "Explora terapeutas verificados y solicita una sesión.",
-    "viewPendingRequests": "Ver solicitudes pendientes"
+    "viewPendingRequests": "Ver solicitudes pendientes",
+    "viewProfile": "Ver perfil"
   },
   "pending": {
     "signOut": "Cerrar sesión",

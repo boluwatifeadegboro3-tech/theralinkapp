@@ -1902,7 +1902,8 @@
     "badge": "セラピストを探す",
     "heading": "サポートを探す",
     "subtitle": "審査済みのセラピストを探して、セッションをリクエストしましょう。",
-    "viewPendingRequests": "承認待ちのリクエストを見る"
+    "viewPendingRequests": "承認待ちのリクエストを見る",
+    "viewProfile": "プロフィールを見る"
   },
   "pending": {
     "signOut": "サインアウト",

@@ -2344,7 +2344,8 @@
     "badge": "Vind een therapeut",
     "heading": "Ondersteuning vinden",
     "subtitle": "Blader door gescreende therapeuten en vraag een sessie aan.",
-    "viewPendingRequests": "Openstaande verzoeken bekijken"
+    "viewPendingRequests": "Openstaande verzoeken bekijken",
+    "viewProfile": "Profiel bekijken"
   },
   "boundariesCard": {
     "heading": "Grenzen & model tussen sessies",

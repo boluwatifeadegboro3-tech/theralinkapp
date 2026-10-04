@@ -1902,7 +1902,8 @@
     "badge": "寻找治疗师",
     "heading": "寻找支持",
     "subtitle": "浏览经过审核的治疗师并申请疗程。",
-    "viewPendingRequests": "查看待处理请求"
+    "viewPendingRequests": "查看待处理请求",
+    "viewProfile": "查看资料"
   },
   "pending": {
     "signOut": "退出登录",

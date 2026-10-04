@@ -1902,7 +1902,8 @@
     "badge": "Terapist Bul",
     "heading": "Destek Bul",
     "subtitle": "Onaylı terapistlere göz atın ve bir seans talep edin.",
-    "viewPendingRequests": "Bekleyen istekleri görüntüle"
+    "viewPendingRequests": "Bekleyen istekleri görüntüle",
+    "viewProfile": "Profili görüntüle"
   },
   "pending": {
     "signOut": "Oturumu kapat",

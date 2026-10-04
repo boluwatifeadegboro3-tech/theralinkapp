@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -100,19 +100,24 @@ function Card({
     t.public_accepting_clients === false ? translate('marketplace.currentlyFull') : translate('marketplace.acceptingClients');
   return (
     <div
-      className="rounded-[20px] p-5 transition-shadow hover:shadow-md"
+      className="rounded-[20px] p-5"
       style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}
     >
       <button
         type="button"
         onClick={() => onOpen(t.id)}
-        className="text-left w-full"
+        className="group relative text-left w-full rounded-xl -m-1 p-1 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
       >
-        <div className="flex gap-3 mb-3">
+        <ChevronRight
+          className="absolute right-1 top-1 h-4 w-4 opacity-40 transition-all group-hover:opacity-80 group-hover:translate-x-0.5"
+          style={{ color: FOREST_DEEP }}
+          aria-hidden="true"
+        />
+        <div className="flex gap-3 mb-3 pr-5">
           <Avatar name={name} src={t.therapist_avatar_url || t.public_photo_url} id={t.id} />
           <div className="min-w-0 flex-1">
             <h3
-              className="text-[17px] leading-tight font-semibold truncate"
+              className="text-[17px] leading-tight font-semibold truncate group-hover:underline"
               style={{ color: '#1a1a14' }}
             >
               {name}
@@ -139,9 +144,18 @@ function Card({
           </p>
         )}
 
-        <p className="text-[12px] mb-3" style={{ color: FOREST_DEEP }}>
-          {availability}
-        </p>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <p className="text-[12px]" style={{ color: FOREST_DEEP }}>
+            {availability}
+          </p>
+          <span
+            className="text-[11.5px] font-medium inline-flex items-center gap-0.5 opacity-70 group-hover:opacity-100"
+            style={{ color: FOREST_DEEP }}
+          >
+            {translate('marketplace.viewProfile')}
+            <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          </span>
+        </div>
       </button>
 
       {pending ? (

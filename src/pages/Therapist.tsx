@@ -9,7 +9,6 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-import { AppTour } from '@/components/onboarding/AppTour';
 import {
   TherapistLayout,
   SubscriptionStatusBanner,
@@ -928,7 +927,6 @@ export default function Therapist() {
         {renderView()}
       </TherapistLayout>
 
-      <AppTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
       <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} />
       <FirstClientGuide

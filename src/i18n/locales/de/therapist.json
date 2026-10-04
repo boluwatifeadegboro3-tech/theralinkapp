@@ -1902,7 +1902,8 @@
     "badge": "Therapeut finden",
     "heading": "Hilfe finden",
     "subtitle": "Durchsuchen Sie geprüfte Therapeuten und fragen Sie eine Sitzung an.",
-    "viewPendingRequests": "Ausstehende Anfragen ansehen"
+    "viewPendingRequests": "Ausstehende Anfragen ansehen",
+    "viewProfile": "Profil ansehen"
   },
   "pending": {
     "signOut": "Abmelden",

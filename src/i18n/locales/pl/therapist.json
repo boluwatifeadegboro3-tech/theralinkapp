@@ -1086,7 +1086,8 @@
     "badge": "Znajdź terapeutę",
     "heading": "Znajdź wsparcie",
     "subtitle": "Przeglądaj zweryfikowanych terapeutów i poproś o sesję.",
-    "viewPendingRequests": "Zobacz oczekujące prośby"
+    "viewPendingRequests": "Zobacz oczekujące prośby",
+    "viewProfile": "Zobacz profil"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "Administratorzy mogą jeszcze tego nie widzieć. Skontaktuj się z pomocą techniczną, jeśli nie otrzymasz odpowiedzi.",

@@ -1902,7 +1902,8 @@
     "badge": "Find a Therapist",
     "heading": "Find Support",
     "subtitle": "Browse vetted therapists and request a session.",
-    "viewPendingRequests": "View pending requests"
+    "viewPendingRequests": "View pending requests",
+    "viewProfile": "View profile"
   },
   "pending": {
     "signOut": "Sign out",
