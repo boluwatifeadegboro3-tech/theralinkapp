@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
     // Outbound abuse guard: cap how many invitations one therapist can send in
     // a rolling 24 hours, so the sender cannot be used to mail arbitrary
     // addresses at volume.
-    const DAILY_INVITE_CAP = 20
+    const DAILY_INVITE_CAP = 10
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
     const { count: sentToday } = await admin
       .from('client_invitations')
