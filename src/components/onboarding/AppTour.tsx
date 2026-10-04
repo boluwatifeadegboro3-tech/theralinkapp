@@ -409,9 +409,14 @@ export function AppTour() {
 
   // Replay via URL flag (?tour=1) so Settings can link here from another screen.
   // Waits for the role so a therapist replaying gets the therapist steps.
+  // Depends on `location.search` (not just `userRole`): AppTour is now
+  // mounted once at the app root and never remounts on navigation, so
+  // without this the effect would only ever run once per page load and
+  // silently miss every subsequent "Retake tour" click, which just changes
+  // the URL under an already-mounted instance.
   useEffect(() => {
     if (userRole == null) return;
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(location.search);
     if (params.get('tour') !== '1') return;
     setStep(0);
     setVisible(true);
@@ -420,9 +425,9 @@ export function AppTour() {
     window.history.replaceState(
       {},
       '',
-      window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
+      location.pathname + (query ? `?${query}` : '') + window.location.hash,
     );
-  }, [userRole]);
+  }, [userRole, location.search, location.pathname]);
 
 
   const dismiss = () => {
