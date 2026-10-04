@@ -727,5 +727,12 @@
     "updateAvailable": "إصدار جديد من Theralink جاهز.",
     "refresh": "تحديث",
     "offlineReady": "أصبح Theralink جاهزًا للعمل دون اتصال بالإنترنت."
+  },
+  "idleLogout": {
+    "warningTitle": "هل ما زلت هنا؟",
+    "warningBody": "كنت غير نشط لفترة. لحماية خصوصيتك، سنسجل خروجك بعد {{count}} ثانية.",
+    "stayButton": "البقاء مسجلاً للدخول",
+    "signOutButton": "تسجيل الخروج الآن",
+    "signedOutToast": "تم تسجيل خروجك بعد فترة من عدم النشاط."
   }
 }

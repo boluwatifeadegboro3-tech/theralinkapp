@@ -727,5 +727,12 @@
     "updateAvailable": "Theralink'in yeni bir sürümü hazır.",
     "refresh": "Yenile",
     "offlineReady": "Theralink artık çevrimdışı çalışmaya hazır."
+  },
+  "idleLogout": {
+    "warningTitle": "Hâlâ orada mısın?",
+    "warningBody": "Bir süre işlem yapmadınız. Gizliliğiniz için {{count}} saniye içinde oturumunuzu kapatacağız.",
+    "stayButton": "Oturumu açık tut",
+    "signOutButton": "Şimdi çıkış yap",
+    "signedOutToast": "Bir süre işlem yapılmadığı için oturumunuz kapatıldı."
   }
 }

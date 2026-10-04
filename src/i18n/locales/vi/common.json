@@ -727,5 +727,12 @@
     "updateAvailable": "Đã có phiên bản mới của Theralink.",
     "refresh": "Làm mới",
     "offlineReady": "Theralink đã sẵn sàng hoạt động ngoại tuyến."
+  },
+  "idleLogout": {
+    "warningTitle": "Bạn vẫn còn đó chứ?",
+    "warningBody": "Bạn đã không hoạt động một lúc. Để bảo vệ quyền riêng tư, chúng tôi sẽ đăng xuất bạn trong {{count}} giây.",
+    "stayButton": "Vẫn đăng nhập",
+    "signOutButton": "Đăng xuất ngay",
+    "signedOutToast": "Bạn đã được đăng xuất sau một thời gian không hoạt động."
   }
 }

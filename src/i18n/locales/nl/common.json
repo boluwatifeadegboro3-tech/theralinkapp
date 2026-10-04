@@ -727,5 +727,12 @@
     "updateAvailable": "Er is een nieuwe versie van Theralink beschikbaar.",
     "refresh": "Vernieuwen",
     "offlineReady": "Theralink is klaar om offline te werken."
+  },
+  "idleLogout": {
+    "warningTitle": "Nog aanwezig?",
+    "warningBody": "Je bent al een tijdje inactief. Voor je privacy melden we je over {{count}} seconden af.",
+    "stayButton": "Aangemeld blijven",
+    "signOutButton": "Nu afmelden",
+    "signedOutToast": "Je bent afgemeld na een periode van inactiviteit."
   }
 }

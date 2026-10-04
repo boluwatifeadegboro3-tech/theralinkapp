@@ -727,5 +727,12 @@
     "updateAvailable": "Theralink의 새 버전을 사용할 수 있습니다.",
     "refresh": "새로고침",
     "offlineReady": "Theralink가 오프라인에서도 작동할 준비가 되었습니다."
+  },
+  "idleLogout": {
+    "warningTitle": "아직 계신가요?",
+    "warningBody": "잠시 활동이 없었습니다. 개인정보 보호를 위해 {{count}}초 후 로그아웃됩니다.",
+    "stayButton": "로그인 유지",
+    "signOutButton": "지금 로그아웃",
+    "signedOutToast": "비활동 상태로 인해 로그아웃되었습니다."
   }
 }

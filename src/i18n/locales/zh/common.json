@@ -727,5 +727,12 @@
     "updateAvailable": "Theralink 有新版本可用。",
     "refresh": "刷新",
     "offlineReady": "Theralink 现已可离线使用。"
+  },
+  "idleLogout": {
+    "warningTitle": "您还在吗？",
+    "warningBody": "您已有一段时间没有操作。为保护您的隐私，我们将在 {{count}} 秒后为您注销。",
+    "stayButton": "保持登录",
+    "signOutButton": "立即注销",
+    "signedOutToast": "由于长时间未操作，您已被注销。"
   }
 }

@@ -727,5 +727,12 @@
     "updateAvailable": "Une nouvelle version de Theralink est disponible.",
     "refresh": "Actualiser",
     "offlineReady": "Theralink est prêt à fonctionner hors connexion."
+  },
+  "idleLogout": {
+    "warningTitle": "Toujours là ?",
+    "warningBody": "Vous êtes inactif depuis un moment. Pour votre confidentialité, nous allons vous déconnecter dans {{count}} secondes.",
+    "stayButton": "Rester connecté",
+    "signOutButton": "Se déconnecter maintenant",
+    "signedOutToast": "Vous avez été déconnecté après une période d'inactivité."
   }
 }

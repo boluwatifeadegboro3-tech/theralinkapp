@@ -727,5 +727,12 @@
     "updateAvailable": "Theralinkの新しいバージョンが利用可能です。",
     "refresh": "更新",
     "offlineReady": "Theralinkはオフラインでも使用できるようになりました。"
+  },
+  "idleLogout": {
+    "warningTitle": "まだそこにいますか?",
+    "warningBody": "しばらく操作がありません。プライバシー保護のため、{{count}}秒後にサインアウトします。",
+    "stayButton": "サインインを続ける",
+    "signOutButton": "今すぐサインアウト",
+    "signedOutToast": "非操作が続いたため、サインアウトされました。"
   }
 }
