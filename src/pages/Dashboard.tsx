@@ -197,7 +197,12 @@ export default function Dashboard() {
   const therapistPreviewingClient = (() => {
     if (typeof window === 'undefined') return false;
     if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
-    try { return sessionStorage.getItem('therapist_preview_client') === '1'; } catch { return false; }
+    try {
+      if (sessionStorage.getItem('therapist_preview_client') === '1') return true;
+      // Console already auto-opened this session: the redirect effect won't
+      // fire again, so render the client screens instead of a stuck splash.
+      return isTherapistRole && sessionStorage.getItem('theralink:console-auto-opened') === '1';
+    } catch { return false; }
   })();
 
   const splashGateStuck =

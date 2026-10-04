@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 // Emails every in-app notification to its recipient, once.
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
     if (!prof?.email || prefs?.email_all_notifications === false) { await mark(n.id); skipped++; continue }
 
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
-    const { error: sendErr } = await supabase.functions.invoke('send-transactional-email', {
+    const { error: sendErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': cronSecret ?? '' },
       body: {
         templateName: 'app-notification',

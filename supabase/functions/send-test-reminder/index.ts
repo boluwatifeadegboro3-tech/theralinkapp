@@ -61,7 +61,9 @@ serve(async (req) => {
       });
     }
 
-    const { email, name = "there", variantIndex } = await req.json();
+    const { name = "there", variantIndex } = await req.json();
+    // Test sends always go to the signed-in admin's own address.
+    const email = (claimsData.claims as any).email as string | undefined;
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
     if (!resendApiKey) throw new Error("RESEND_API_KEY not configured");
     if (!email || typeof email !== "string") {

@@ -38,8 +38,10 @@ export const LANGUAGE_NAMES: Record<string, string> = {
  * fields you name are translated, and everything else stays English.
  */
 export function buildLanguageInstruction(code?: string | null, scopeNote?: string): string {
-  if (!code || code === "en") return "";
-  const name = LANGUAGE_NAMES[code] || code;
+  // Only known locale codes produce an instruction; anything else is ignored
+  // so request text can never be written into the system prompt.
+  if (!code || code === "en" || !Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, code)) return "";
+  const name = LANGUAGE_NAMES[code];
   const scope = scopeNote ? ` ${scopeNote}` : "";
   return `\n\n## Language\n**Important**: Respond entirely in ${name}. Keep the same tone and meaning — just written in ${name}.${scope}`;
 }

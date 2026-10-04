@@ -91,12 +91,23 @@ export default function FocusAreas() {
     ]);
     // Regenerate today's focus plan so the actions immediately reflect the
     // CURRENT selection only — anything removed here stops influencing it.
+    // Debounced: rapid taps each autosave, but only the final selection
+    // should regenerate the plan (otherwise the server rate limit trips).
     // Awaiting the shared hook's own regenerate (rather than an untracked
     // fire-and-forget invoke) is what makes Today's Focus actually update
-    // right away: it updates the same in-memory plan cache every screen
-    // reads from, instead of racing an unrelated unforced call that can
-    // resolve first and overwrite it with the pre-edit plan.
-    await regeneratePlan({ lifeExperienceIds: grouped.flatMap((g) => g.items), customEntries: customs });
+    // once the debounce fires: it updates the same in-memory plan cache
+    // every screen reads from, instead of racing an unrelated unforced
+    // call that can resolve first and overwrite it with the pre-edit plan.
+    try {
+      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+    } catch { /* storage unavailable */ }
+    const w = window as unknown as { __focusPlanTimer?: number };
+    if (w.__focusPlanTimer) window.clearTimeout(w.__focusPlanTimer);
+    const lifeExperienceIds = grouped.flatMap((g) => g.items);
+    w.__focusPlanTimer = window.setTimeout(() => {
+      w.__focusPlanTimer = undefined;
+      void regeneratePlan({ lifeExperienceIds, customEntries: customs });
+    }, 3000);
   }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan]);
 
 

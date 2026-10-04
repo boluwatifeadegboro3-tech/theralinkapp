@@ -2,6 +2,7 @@
 // request (client_requests). The status update happens client-side
 // (SessionRequestsCard.tsx); this only sends the notification, verified
 // against the same request row.
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
     const therapistName = therapist?.public_display_name || therapist?.nickname || 'Your therapist'
 
     if (parsed.data.action === 'accepted') {
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-connection-request-accepted',
@@ -71,7 +72,7 @@ Deno.serve(async (req) => {
         },
       })
     } else {
-      await admin.functions.invoke('send-transactional-email', {
+      await invokeAppEmail({
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'client-connection-request-declined',

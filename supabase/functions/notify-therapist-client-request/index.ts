@@ -1,3 +1,4 @@
+import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
       .filter(Boolean)
       .join(' ') || 'there'
 
-    const { error: sendError } = await admin.functions.invoke('send-transactional-email', {
+    const { error: sendError } = await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
         templateName: 'therapist-new-connection-request',
