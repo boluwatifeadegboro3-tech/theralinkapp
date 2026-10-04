@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Erfordert Aufmerksamkeit",
     "needsAttentionCount_one": "{{count}} Klient mit einem aktuellen Sicherheitssignal zur Überprüfung",
     "needsAttentionCount_other": "{{count}} Klienten mit einem aktuellen Sicherheitssignal zur Überprüfung"
+  },
+  "sessionCharges": {
+    "heading": "Sitzungsgebühren",
+    "logCharge": "Gebühr erfassen",
+    "empty": "Noch keine Gebühren erfasst.",
+    "dialogTitle": "Sitzungsgebühr erfassen",
+    "amountLabel": "Betrag",
+    "dateLabel": "Sitzungsdatum",
+    "cptLabel": "CPT-Code (optional)",
+    "diagnosisLabel": "Diagnosecode (optional)",
+    "notesLabel": "Notizen (optional)",
+    "paidStatusLabel": "Zahlungsstatus",
+    "statusUnpaid": "Unbezahlt",
+    "statusPaid": "Bezahlt",
+    "statusWaived": "Erlassen",
+    "save": "Gebühr speichern",
+    "saveError": "Die Gebühr konnte nicht gespeichert werden.",
+    "saved": "Gebühr erfasst.",
+    "markPaid": "Als bezahlt markieren",
+    "markUnpaid": "Als unbezahlt markieren"
   }
 }

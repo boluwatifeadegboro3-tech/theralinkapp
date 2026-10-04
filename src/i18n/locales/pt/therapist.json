@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Precisa de atenção",
     "needsAttentionCount_one": "{{count}} cliente com um sinal de segurança atual para revisar",
     "needsAttentionCount_other": "{{count}} clientes com um sinal de segurança atual para revisar"
+  },
+  "sessionCharges": {
+    "heading": "Cobranças de sessão",
+    "logCharge": "Registrar cobrança",
+    "empty": "Ainda não há cobranças registradas.",
+    "dialogTitle": "Registrar uma cobrança de sessão",
+    "amountLabel": "Valor",
+    "dateLabel": "Data da sessão",
+    "cptLabel": "Código CPT (opcional)",
+    "diagnosisLabel": "Código de diagnóstico (opcional)",
+    "notesLabel": "Notas (opcional)",
+    "paidStatusLabel": "Status do pagamento",
+    "statusUnpaid": "Não pago",
+    "statusPaid": "Pago",
+    "statusWaived": "Dispensado",
+    "save": "Salvar cobrança",
+    "saveError": "Não foi possível salvar a cobrança.",
+    "saved": "Cobrança registrada.",
+    "markPaid": "Marcar como pago",
+    "markUnpaid": "Marcar como não pago"
   }
 }

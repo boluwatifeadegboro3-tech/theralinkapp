@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "要確認",
     "needsAttentionCount_one": "確認が必要な安全シグナルのあるクライアントが{{count}}人います",
     "needsAttentionCount_other": "確認が必要な安全シグナルのあるクライアントが{{count}}人います"
+  },
+  "sessionCharges": {
+    "heading": "セッション費用",
+    "logCharge": "費用を記録",
+    "empty": "まだ費用が記録されていません。",
+    "dialogTitle": "セッション費用を記録",
+    "amountLabel": "金額",
+    "dateLabel": "セッション日",
+    "cptLabel": "CPTコード（任意）",
+    "diagnosisLabel": "診断コード（任意）",
+    "notesLabel": "メモ（任意）",
+    "paidStatusLabel": "支払い状況",
+    "statusUnpaid": "未払い",
+    "statusPaid": "支払い済み",
+    "statusWaived": "免除",
+    "save": "費用を保存",
+    "saveError": "費用を保存できませんでした。",
+    "saved": "費用を記録しました。",
+    "markPaid": "支払い済みにする",
+    "markUnpaid": "未払いにする"
   }
 }

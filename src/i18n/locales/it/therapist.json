@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Richiede attenzione",
     "needsAttentionCount_one": "{{count}} cliente con un segnale di sicurezza attuale da rivedere",
     "needsAttentionCount_other": "{{count}} clienti con un segnale di sicurezza attuale da rivedere"
+  },
+  "sessionCharges": {
+    "heading": "Spese della sessione",
+    "logCharge": "Registra una spesa",
+    "empty": "Nessuna spesa registrata finora.",
+    "dialogTitle": "Registra una spesa di sessione",
+    "amountLabel": "Importo",
+    "dateLabel": "Data della sessione",
+    "cptLabel": "Codice CPT (opzionale)",
+    "diagnosisLabel": "Codice di diagnosi (opzionale)",
+    "notesLabel": "Note (opzionale)",
+    "paidStatusLabel": "Stato del pagamento",
+    "statusUnpaid": "Non pagato",
+    "statusPaid": "Pagato",
+    "statusWaived": "Esonerato",
+    "save": "Salva spesa",
+    "saveError": "Impossibile salvare la spesa.",
+    "saved": "Spesa registrata.",
+    "markPaid": "Segna come pagato",
+    "markUnpaid": "Segna come non pagato"
   }
 }

@@ -2703,5 +2703,25 @@
     "needsAttentionCount_few": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
     "needsAttentionCount_many": "{{count}} klientów z aktualnym sygnałem bezpieczeństwa do sprawdzenia",
     "needsAttentionCount_other": "{{count}} klienta z aktualnym sygnałem bezpieczeństwa do sprawdzenia"
+  },
+  "sessionCharges": {
+    "heading": "Opłaty za sesje",
+    "logCharge": "Zapisz opłatę",
+    "empty": "Jeszcze nie zapisano żadnych opłat.",
+    "dialogTitle": "Zapisz opłatę za sesję",
+    "amountLabel": "Kwota",
+    "dateLabel": "Data sesji",
+    "cptLabel": "Kod CPT (opcjonalnie)",
+    "diagnosisLabel": "Kod diagnozy (opcjonalnie)",
+    "notesLabel": "Notatki (opcjonalnie)",
+    "paidStatusLabel": "Status płatności",
+    "statusUnpaid": "Nieopłacone",
+    "statusPaid": "Opłacone",
+    "statusWaived": "Umorzone",
+    "save": "Zapisz opłatę",
+    "saveError": "Nie można zapisać opłaty.",
+    "saved": "Opłata zapisana.",
+    "markPaid": "Oznacz jako opłacone",
+    "markUnpaid": "Oznacz jako nieopłacone"
   }
 }

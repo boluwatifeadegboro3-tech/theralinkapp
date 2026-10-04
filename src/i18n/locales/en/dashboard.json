@@ -3262,5 +3262,25 @@
       "big_life_moments": "Tell me a bit about {{label}} — what does it look like for you?",
       "hidden_struggles": "If you're comfortable, is there anything about this you'd like me to know? You don't have to share details — even a general sense helps."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Billing & receipts",
+    "empty": "No charges from your therapist yet.",
+    "download": "Download receipt",
+    "statusUnpaid": "Unpaid",
+    "statusPaid": "Paid",
+    "statusWaived": "Waived",
+    "pdf": {
+      "title": "Session Receipt",
+      "generatedOn": "Generated on {{date}}",
+      "therapist": "Therapist",
+      "client": "Client",
+      "sessionDate": "Session date",
+      "cptCode": "CPT code",
+      "diagnosisCode": "Diagnosis code",
+      "amount": "Amount",
+      "paymentStatus": "Payment status",
+      "disclaimer": "This receipt is provided for your own insurance reimbursement submission. Theralink does not submit claims or guarantee reimbursement."
+    }
   }
 }

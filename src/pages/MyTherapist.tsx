@@ -20,6 +20,7 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
+import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -773,6 +774,7 @@ export default function MyTherapist() {
                 )}
               </>
             )}
+            <BillingReceiptsCard therapistUserId={connection.therapistUserId} therapistName={connection.therapistName} />
           </TabsContent>
 
           {/* Book a session */}

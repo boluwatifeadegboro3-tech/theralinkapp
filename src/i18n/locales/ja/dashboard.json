@@ -3252,5 +3252,25 @@
       "big_life_moments": "{{label}}について少し教えてください——あなたにとってそれはどのようなものですか？",
       "hidden_struggles": "もし大丈夫であれば、知っておいてほしいことはありますか？詳細を共有する必要はありません——大まかな感じでも役立ちます。"
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "お支払いと受領書",
+    "empty": "セラピストからの費用はまだありません。",
+    "download": "受領書をダウンロード",
+    "statusUnpaid": "未払い",
+    "statusPaid": "支払い済み",
+    "statusWaived": "免除",
+    "pdf": {
+      "title": "セッション受領書",
+      "generatedOn": "{{date}} に生成",
+      "therapist": "セラピスト",
+      "client": "クライアント",
+      "sessionDate": "セッション日",
+      "cptCode": "CPTコード",
+      "diagnosisCode": "診断コード",
+      "amount": "金額",
+      "paymentStatus": "支払い状況",
+      "disclaimer": "この受領書はご自身の保険への提出用に提供されています。Theralinkは請求の提出や返金を保証しません。"
+    }
   }
 }

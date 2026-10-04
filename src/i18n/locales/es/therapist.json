@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Necesita atención",
     "needsAttentionCount_one": "{{count}} cliente con una señal de seguridad actual por revisar",
     "needsAttentionCount_other": "{{count}} clientes con una señal de seguridad actual por revisar"
+  },
+  "sessionCharges": {
+    "heading": "Cargos de sesión",
+    "logCharge": "Registrar un cargo",
+    "empty": "Aún no hay cargos registrados.",
+    "dialogTitle": "Registrar un cargo de sesión",
+    "amountLabel": "Monto",
+    "dateLabel": "Fecha de la sesión",
+    "cptLabel": "Código CPT (opcional)",
+    "diagnosisLabel": "Código de diagnóstico (opcional)",
+    "notesLabel": "Notas (opcional)",
+    "paidStatusLabel": "Estado del pago",
+    "statusUnpaid": "Sin pagar",
+    "statusPaid": "Pagado",
+    "statusWaived": "Exonerado",
+    "save": "Guardar cargo",
+    "saveError": "No se pudo guardar el cargo.",
+    "saved": "Cargo registrado.",
+    "markPaid": "Marcar como pagado",
+    "markUnpaid": "Marcar como no pagado"
   }
 }

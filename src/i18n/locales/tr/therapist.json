@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Dikkat gerektiriyor",
     "needsAttentionCount_one": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan",
     "needsAttentionCount_other": "İncelenmesi gereken güncel bir güvenlik sinyali olan {{count}} danışan"
+  },
+  "sessionCharges": {
+    "heading": "Seans ücretleri",
+    "logCharge": "Ücret kaydet",
+    "empty": "Henüz kaydedilmiş bir ücret yok.",
+    "dialogTitle": "Seans ücreti kaydet",
+    "amountLabel": "Tutar",
+    "dateLabel": "Seans tarihi",
+    "cptLabel": "CPT kodu (isteğe bağlı)",
+    "diagnosisLabel": "Tanı kodu (isteğe bağlı)",
+    "notesLabel": "Notlar (isteğe bağlı)",
+    "paidStatusLabel": "Ödeme durumu",
+    "statusUnpaid": "Ödenmedi",
+    "statusPaid": "Ödendi",
+    "statusWaived": "Feragat edildi",
+    "save": "Ücreti kaydet",
+    "saveError": "Ücret kaydedilemedi.",
+    "saved": "Ücret kaydedildi.",
+    "markPaid": "Ödendi olarak işaretle",
+    "markUnpaid": "Ödenmedi olarak işaretle"
   }
 }

@@ -3262,5 +3262,25 @@
       "big_life_moments": "Opowiedz mi coś o {{label}} — jak to wygląda dla ciebie?",
       "hidden_struggles": "Jeśli czujesz się z tym dobrze, czy jest coś, o czym chciałbyś/chciałabyś mi powiedzieć? Nie musisz podawać szczegółów — nawet ogólne wrażenie pomoże."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Rozliczenia i rachunki",
+    "empty": "Jeszcze żadnych opłat od Twojego terapeuty.",
+    "download": "Pobierz rachunek",
+    "statusUnpaid": "Nieopłacone",
+    "statusPaid": "Opłacone",
+    "statusWaived": "Umorzone",
+    "pdf": {
+      "title": "Rachunek za sesję",
+      "generatedOn": "Wygenerowano {{date}}",
+      "therapist": "Terapeuta",
+      "client": "Klient",
+      "sessionDate": "Data sesji",
+      "cptCode": "Kod CPT",
+      "diagnosisCode": "Kod diagnozy",
+      "amount": "Kwota",
+      "paymentStatus": "Status płatności",
+      "disclaimer": "Ten rachunek jest przeznaczony do złożenia we własnym towarzystwie ubezpieczeniowym. Theralink nie składa roszczeń i nie gwarantuje zwrotu kosztów."
+    }
   }
 }

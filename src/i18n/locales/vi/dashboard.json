@@ -3249,5 +3249,25 @@
       "big_life_moments": "Hãy kể cho tôi một chút về {{label}} — điều đó như thế nào với bạn?",
       "hidden_struggles": "Nếu bạn thấy thoải mái, có điều gì bạn muốn tôi biết không? Bạn không cần chia sẻ chi tiết — một cảm nhận chung cũng giúp được."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Thanh toán & biên nhận",
+    "empty": "Chưa có phí nào từ nhà trị liệu của bạn.",
+    "download": "Tải biên nhận",
+    "statusUnpaid": "Chưa thanh toán",
+    "statusPaid": "Đã thanh toán",
+    "statusWaived": "Được miễn",
+    "pdf": {
+      "title": "Biên nhận buổi trị liệu",
+      "generatedOn": "Được tạo vào {{date}}",
+      "therapist": "Nhà trị liệu",
+      "client": "Khách hàng",
+      "sessionDate": "Ngày buổi trị liệu",
+      "cptCode": "Mã CPT",
+      "diagnosisCode": "Mã chẩn đoán",
+      "amount": "Số tiền",
+      "paymentStatus": "Trạng thái thanh toán",
+      "disclaimer": "Biên nhận này được cung cấp để bạn nộp cho công ty bảo hiểm của riêng bạn. Theralink không nộp yêu cầu bồi thường hay bảo đảm việc hoàn trả."
+    }
   }
 }

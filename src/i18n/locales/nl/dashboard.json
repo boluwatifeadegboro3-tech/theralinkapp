@@ -3253,5 +3253,25 @@
       "big_life_moments": "Vertel me iets over {{label}} — hoe ziet dat eruit voor jou?",
       "hidden_struggles": "Als je je er prettig bij voelt, is er iets wat je me wilt laten weten? Je hoeft geen details te delen — ook een algemeen gevoel helpt al."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Facturering & bonnen",
+    "empty": "Nog geen kosten van je therapeut.",
+    "download": "Bon downloaden",
+    "statusUnpaid": "Onbetaald",
+    "statusPaid": "Betaald",
+    "statusWaived": "Kwijtgescholden",
+    "pdf": {
+      "title": "Sessiebon",
+      "generatedOn": "Gegenereerd op {{date}}",
+      "therapist": "Therapeut",
+      "client": "Cliënt",
+      "sessionDate": "Sessiedatum",
+      "cptCode": "CPT-code",
+      "diagnosisCode": "Diagnosecode",
+      "amount": "Bedrag",
+      "paymentStatus": "Betalingsstatus",
+      "disclaimer": "Deze bon wordt verstrekt zodat u deze bij uw eigen verzekering kunt indienen. Theralink dient geen claims in en garandeert geen vergoeding."
+    }
   }
 }

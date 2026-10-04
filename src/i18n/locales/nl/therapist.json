@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Vraagt aandacht",
     "needsAttentionCount_one": "{{count}} cliënt met een actueel veiligheidssignaal om te beoordelen",
     "needsAttentionCount_other": "{{count}} cliënten met een actueel veiligheidssignaal om te beoordelen"
+  },
+  "sessionCharges": {
+    "heading": "Sessiekosten",
+    "logCharge": "Kosten registreren",
+    "empty": "Nog geen kosten geregistreerd.",
+    "dialogTitle": "Sessiekosten registreren",
+    "amountLabel": "Bedrag",
+    "dateLabel": "Sessiedatum",
+    "cptLabel": "CPT-code (optioneel)",
+    "diagnosisLabel": "Diagnosecode (optioneel)",
+    "notesLabel": "Notities (optioneel)",
+    "paidStatusLabel": "Betalingsstatus",
+    "statusUnpaid": "Onbetaald",
+    "statusPaid": "Betaald",
+    "statusWaived": "Kwijtgescholden",
+    "save": "Kosten opslaan",
+    "saveError": "Kon de kosten niet opslaan.",
+    "saved": "Kosten geregistreerd.",
+    "markPaid": "Markeren als betaald",
+    "markUnpaid": "Markeren als onbetaald"
   }
 }

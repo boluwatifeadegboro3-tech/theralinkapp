@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Nécessite une attention",
     "needsAttentionCount_one": "{{count}} client avec un signal de sécurité actuel à examiner",
     "needsAttentionCount_other": "{{count}} clients avec un signal de sécurité actuel à examiner"
+  },
+  "sessionCharges": {
+    "heading": "Frais de séance",
+    "logCharge": "Enregistrer un frais",
+    "empty": "Aucun frais enregistré pour le moment.",
+    "dialogTitle": "Enregistrer un frais de séance",
+    "amountLabel": "Montant",
+    "dateLabel": "Date de la séance",
+    "cptLabel": "Code CPT (facultatif)",
+    "diagnosisLabel": "Code de diagnostic (facultatif)",
+    "notesLabel": "Notes (facultatif)",
+    "paidStatusLabel": "Statut du paiement",
+    "statusUnpaid": "Non payé",
+    "statusPaid": "Payé",
+    "statusWaived": "Exonéré",
+    "save": "Enregistrer le frais",
+    "saveError": "Impossible d'enregistrer le frais.",
+    "saved": "Frais enregistré.",
+    "markPaid": "Marquer comme payé",
+    "markUnpaid": "Marquer comme non payé"
   }
 }

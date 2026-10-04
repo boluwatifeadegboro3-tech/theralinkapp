@@ -2699,5 +2699,25 @@
     "needsAttentionTitle": "Perlu perhatian",
     "needsAttentionCount_one": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau",
     "needsAttentionCount_other": "{{count}} klien dengan sinyal keamanan yang perlu ditinjau"
+  },
+  "sessionCharges": {
+    "heading": "Biaya sesi",
+    "logCharge": "Catat biaya",
+    "empty": "Belum ada biaya yang dicatat.",
+    "dialogTitle": "Catat biaya sesi",
+    "amountLabel": "Jumlah",
+    "dateLabel": "Tanggal sesi",
+    "cptLabel": "Kode CPT (opsional)",
+    "diagnosisLabel": "Kode diagnosis (opsional)",
+    "notesLabel": "Catatan (opsional)",
+    "paidStatusLabel": "Status pembayaran",
+    "statusUnpaid": "Belum dibayar",
+    "statusPaid": "Dibayar",
+    "statusWaived": "Dibebaskan",
+    "save": "Simpan biaya",
+    "saveError": "Tidak dapat menyimpan biaya.",
+    "saved": "Biaya dicatat.",
+    "markPaid": "Tandai sudah dibayar",
+    "markUnpaid": "Tandai belum dibayar"
   }
 }

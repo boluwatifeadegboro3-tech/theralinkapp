@@ -2703,5 +2703,25 @@
     "needsAttentionCount_few": "{{count}} клієнти із поточним сигналом безпеки, яких варто переглянути",
     "needsAttentionCount_many": "{{count}} клієнтів із поточним сигналом безпеки, яких варто переглянути",
     "needsAttentionCount_other": "{{count}} клієнта із поточним сигналом безпеки, якого варто переглянути"
+  },
+  "sessionCharges": {
+    "heading": "Плата за сесії",
+    "logCharge": "Записати плату",
+    "empty": "Плат ще не записано.",
+    "dialogTitle": "Записати плату за сесію",
+    "amountLabel": "Сума",
+    "dateLabel": "Дата сесії",
+    "cptLabel": "Код CPT (необов'язково)",
+    "diagnosisLabel": "Код діагнозу (необов'язково)",
+    "notesLabel": "Примітки (необов'язково)",
+    "paidStatusLabel": "Статус оплати",
+    "statusUnpaid": "Не оплачено",
+    "statusPaid": "Оплачено",
+    "statusWaived": "Списано",
+    "save": "Зберегти плату",
+    "saveError": "Не вдалося зберегти плату.",
+    "saved": "Плату записано.",
+    "markPaid": "Позначити як оплачене",
+    "markUnpaid": "Позначити як неоплачене"
   }
 }

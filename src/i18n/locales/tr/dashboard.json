@@ -3251,5 +3251,25 @@
       "big_life_moments": "{{label}} hakkında biraz anlat — senin için bu nasıl bir şey?",
       "hidden_struggles": "Kendini rahat hissediyorsan, bilmemi istediğin bir şey var mı? Ayrıntı paylaşman gerekmiyor — genel bir fikir bile yardımcı olur."
     }
+  },
+  "billingReceiptsCard": {
+    "heading": "Faturalama ve fişler",
+    "empty": "Terapistinizden henüz ücret yok.",
+    "download": "Fişi indir",
+    "statusUnpaid": "Ödenmedi",
+    "statusPaid": "Ödendi",
+    "statusWaived": "Feragat edildi",
+    "pdf": {
+      "title": "Seans Fişi",
+      "generatedOn": "{{date}} tarihinde oluşturuldu",
+      "therapist": "Terapist",
+      "client": "Danışan",
+      "sessionDate": "Seans tarihi",
+      "cptCode": "CPT kodu",
+      "diagnosisCode": "Tanı kodu",
+      "amount": "Tutar",
+      "paymentStatus": "Ödeme durumu",
+      "disclaimer": "Bu fiş, kendi sigorta şirketinize sunmanız için verilmiştir. Theralink talep sunmaz veya geri ödeme garantisi vermez."
+    }
   }
 }
