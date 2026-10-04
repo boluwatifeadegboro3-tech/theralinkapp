@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
 
 // jsdom has no layout engine: every element's getBoundingClientRect() and
@@ -94,6 +94,47 @@ describe("AppTour", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
     await waitFor(() => expect(screen.getByText("Your dashboard")).toBeInTheDocument());
+  });
+
+  it("re-shows on a 'Retake tour' navigation under an already-mounted instance, not just on first mount", async () => {
+    authAs("client");
+    // Already seen — the only way `visible` can become true in this test is
+    // the ?tour=1 URL-flag effect, not the auto-show-on-first-login path.
+    // `*Once` so this doesn't leak into later tests in this file (the
+    // shared mock from `vi.hoisted` is only reset via `clearAllMocks` in
+    // `beforeEach`, which clears calls/results but not a custom
+    // `mockImplementation` set with the non-`Once` form).
+    mockSupabase.from.mockImplementationOnce(() => {
+      const builder: Record<string, (...args: unknown[]) => unknown> = {};
+      builder.select = () => builder;
+      builder.update = () => builder;
+      builder.eq = () => builder;
+      builder.maybeSingle = vi.fn(() =>
+        Promise.resolve({ data: { therapist_tour_completed: true, client_tour_completed: true }, error: null }),
+      );
+      return builder;
+    });
+
+    // Stands in for the real "Retake tour" triggers (TourReplayCard,
+    // TherapistSettingsView), which navigate to `?tour=1` on a page AppTour
+    // is already mounted on — in the real app AppTour is mounted once at
+    // the app root and never remounts, so this only passes if the ?tour=1
+    // effect reacts to the URL changing, not just to the initial mount.
+    function RetakeTourLink() {
+      const navigate = useNavigate();
+      return <button type="button" onClick={() => navigate('/dashboard?tour=1')}>Retake tour</button>;
+    }
+
+    render(
+      <>
+        <RetakeTourLink />
+        <AppTour />
+      </>,
+      { initialEntries: ["/settings"] },
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Retake tour" }));
+    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
   });
 
   it("highlights the real element when one exists, and falls back to a centered card when it doesn't", async () => {

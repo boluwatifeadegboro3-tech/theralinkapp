@@ -28,8 +28,8 @@ const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 // who selects an extreme number of focus areas. MAX_ACTIONS must stay >=
 // MAX_CONCERNS or the round-robin slot assignment would under-represent the
 // tail end of a large concern list.
-const MAX_ACTIONS = 25;
-const MAX_CONCERNS = 25;
+const MAX_ACTIONS = 40;
+const MAX_CONCERNS = 40;
 
 interface LibraryAction {
   id: string;
@@ -1103,7 +1103,13 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       }
       return null;
     };
-    const out: ComposedAction[] = [];
+    // Parse every action the model returned — unlike before, nothing is
+    // dropped here just for arriving late in the response. MAX_ACTIONS is
+    // only applied below, after breadth (one action per concern) has
+    // already been locked in, so it can only ever trim extra depth for a
+    // concern that already has a real step, never starve a later concern
+    // of its only one.
+    const parsedActions: ComposedAction[] = [];
     for (const raw of Array.isArray(parsed?.actions) ? parsed.actions : []) {
       const title = typeof raw?.title === "string" ? raw.title.trim() : "";
       const body = typeof raw?.body === "string" ? raw.body.trim() : "";
@@ -1118,7 +1124,7 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       const isLibraryId = !!id && /^[0-9a-f-]{36}$/i.test(id);
       const rawConcern = typeof raw?.concern === "string" ? raw.concern.trim() : "";
 
-      out.push({
+      parsedActions.push({
         title: title.slice(0, 90),
         body: body.slice(0, 240),
         action_id: isLibraryId ? id : null,
@@ -1127,8 +1133,28 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
         concern: rawConcern ? matchConcern(rawConcern) : null,
         reason: typeof raw?.reason === "string" && raw.reason.trim() ? raw.reason.trim().slice(0, 180) : null,
       });
-      if (out.length >= MAX_ACTIONS) break;
     }
+
+    const out: ComposedAction[] = [];
+    const includedIndexes = new Set<number>();
+    const breadthCovered = new Set<string>();
+    // Pass 1 — breadth: every concern's first real action, in the model's
+    // own order, before anything gets a second or third.
+    parsedActions.forEach((action, i) => {
+      if (out.length >= MAX_ACTIONS) return;
+      if (!action.concern || breadthCovered.has(action.concern)) return;
+      out.push(action);
+      includedIndexes.add(i);
+      breadthCovered.add(action.concern);
+    });
+    // Pass 2 — depth: extra actions for a concern that already has one, and
+    // any general (no-concern) action, filling remaining room up to the cap.
+    parsedActions.forEach((action, i) => {
+      if (out.length >= MAX_ACTIONS || includedIndexes.has(i)) return;
+      out.push(action);
+      includedIndexes.add(i);
+    });
+
     if (out.length < 3) return [];
     // "Never drop a concern" is a prompt instruction only — nothing
     // previously re-checked the response against it. Any selected concern
@@ -1189,10 +1215,10 @@ Deno.serve(async (req) => {
     const force: boolean = !!body?.force;
     const customText: string | undefined = typeof body?.custom_text === "string" ? body.custom_text : undefined;
     const bodyLifeExperiences: string[] | null = Array.isArray(body?.life_experiences)
-      ? body.life_experiences.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 20)
+      ? body.life_experiences.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 40)
       : null;
     const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
-      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 10)
+      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 20)
       : null;
     // The user's own local hour. UTC on the server is not the user's day.
     const rawHour = Number(body?.local_hour);
