@@ -124,7 +124,12 @@ serve(async (req) => {
       });
     }
 
-    const systemPrompt = `You are a crisis-trained companion helping someone who just completed a spiral interruption exercise. They have already done ${technique || 'breathing/grounding'} work.
+    const TECHNIQUES: Record<string, string> = {
+      breathing: 'breathing', grounding: 'grounding', 'body-scan': 'body scan', body_scan: 'body scan',
+      '54321': '5-4-3-2-1 grounding', tipp: 'TIPP', cold: 'cold reset', countdown: 'countdown',
+    };
+    const safeTechnique = (typeof technique === 'string' && TECHNIQUES[technique.trim().toLowerCase()]) || 'breathing/grounding';
+    const systemPrompt = `You are a crisis-trained companion helping someone who just completed a spiral interruption exercise. They have already done ${safeTechnique} work.
 
 CONTEXT: The user was spiraling and has just completed a forced regulation technique. Their nervous system is settling. They shared what was on their mind.
 

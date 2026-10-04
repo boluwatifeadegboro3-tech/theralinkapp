@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
     const body = (await req.json()) as Payload
     const therapistEmail = String(body.therapistEmail || '').trim().toLowerCase()
     const therapistName = String(body.therapistName || '').trim().slice(0, 120)
-    const note = String(body.note || '').trim().slice(0, 500)
+    const note = String(body.note || '').trim().slice(0, 300)
     const clientName = String(body.clientName || '').trim().slice(0, 120) || 'A client'
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(therapistEmail)
@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
 
     // Outbound abuse guard: one client may only invite a few therapists per
     // rolling 24 hours, and the note cannot carry links.
-    const DAILY_INVITE_CAP = 5
+    const DAILY_INVITE_CAP = 3
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
     const { count: sentToday } = await admin
       .from('client_therapist_invites')

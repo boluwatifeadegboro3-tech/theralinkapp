@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
     // Outbound abuse guard: cap how many invitations one therapist can send in
     // a rolling 24 hours, so the sender cannot be used to mail arbitrary
     // addresses at volume.
-    const DAILY_INVITE_CAP = 20
+    const DAILY_INVITE_CAP = 10
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
     const { count: sentToday } = await admin
       .from('client_invitations')
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
       .replace(/\bwww\.\S+/gi, '')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 500)
+      .slice(0, 300)
 
     // Per-plan client limit enforcement.
     // Free = 3, Starter = 10, Pro/Enterprise = unlimited. Existing active
@@ -111,9 +111,10 @@ Deno.serve(async (req) => {
         .select('tier, client_limit, status')
         .eq('therapist_id', user.id)
         .maybeSingle()
-      const plan = ((sub as any)?.tier as string) || 'free'
+      const subActive = ['active', 'trialing'].includes(String((sub as any)?.status ?? ''))
+      const plan = subActive ? (((sub as any)?.tier as string) || 'free') : 'free'
       const rawLimit =
-        typeof (sub as any)?.client_limit === 'number'
+        subActive && typeof (sub as any)?.client_limit === 'number'
           ? (sub as any).client_limit
           : plan === 'starter' ? 10 : plan === 'pro' || plan === 'enterprise' ? Infinity : 3
       const limit = rawLimit == null ? 3 : rawLimit

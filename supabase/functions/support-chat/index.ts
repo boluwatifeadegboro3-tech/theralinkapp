@@ -191,6 +191,12 @@ serve(async (req) => {
     }
     
     for (const msg of messages) {
+      if (!msg || (msg.role !== 'user' && msg.role !== 'assistant') || typeof msg.content !== 'string') {
+        return new Response(JSON.stringify({ error: "Invalid message" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       if (typeof msg.content === 'string' && msg.content.length > MAX_MESSAGE_LENGTH) {
         return new Response(JSON.stringify({ error: "Message exceeds maximum length" }), {
           status: 400,

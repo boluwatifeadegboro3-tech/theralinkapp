@@ -185,7 +185,7 @@ ${wantsSoap ? 'Return the SOAP JSON object now.' : 'Write the session note now:'
           plan: String(parsed.plan || '').trim(),
         };
       } catch (e) {
-        console.error('SOAP JSON parse failed:', e, raw);
+        console.error('SOAP JSON parse failed:', e instanceof Error ? e.message : 'unknown');
       }
       return new Response(JSON.stringify({ soap }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

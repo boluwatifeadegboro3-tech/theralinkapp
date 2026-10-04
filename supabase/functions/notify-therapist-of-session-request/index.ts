@@ -88,7 +88,7 @@ Deno.serve(async (req) => {
           therapistName,
           clientName,
           proposedTime,
-          note: reqRow.client_note || '',
+          note: String(reqRow.client_note || '').replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 300),
           openUrl: `https://theralinkapp.me/therapist?tab=requests`,
         },
       },
