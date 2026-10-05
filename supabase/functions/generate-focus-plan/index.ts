@@ -1045,11 +1045,12 @@ async function composePlanActions(args: {
   const system = `You build one person's plan for today inside Theralink, a mental health app.
 
 Reply with ONLY JSON:
-{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null,"reason":string}]}
+{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null,"reason":string,"duration_min":number}]}
 
 Rules:
 - Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
-- Give each concern as many actions as it genuinely needs: usually one, sometimes two or three when there's a natural next-step sequence (e.g. "name it" then "do the thing" then "check in afterward"). Only go beyond three for a single concern in a rare, clearly-justified case. Never pad a concern with steps it doesn't need just to fill space, and never let one concern's steps crowd out another concern having at least one of its own.
+- Give each concern as many actions as YOU judge will genuinely help — there is no fixed number. A light concern may need one step; a heavy, situational or context-rich one may need several (e.g. an immediate calming step, then a practical step for the situation, then something for tonight). Decide per concern from what they wrote, its context and today's signals. Never pad with steps that don't help, and never let one concern's steps crowd out another concern having at least one of its own.
+- duration_min: a realistic whole number of minutes the step takes (1-15). Keep steps short and time-conscious, matched to how they feel and the time of day.
 - Every concern, including each thing the person typed in their own words, must get at least one concrete, doable step that can help them feel a little better today (under 15 minutes). Never write "nothing specific today", "just notice it" or any placeholder. Never silently skip a concern.
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
@@ -1137,6 +1138,7 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
         concern: rawConcern ? matchConcern(rawConcern) : null,
         reason: typeof raw?.reason === "string" && raw.reason.trim() ? raw.reason.trim().slice(0, 180) : null,
+        duration_min: Number.isFinite(Number(raw?.duration_min)) ? Math.min(60, Math.max(1, Math.round(Number(raw.duration_min)))) : null,
       });
     }
 
@@ -1698,7 +1700,8 @@ Deno.serve(async (req) => {
             category: pick.category,
             concern: c.concern,
             reason: c.concern ? `This is here for the ${c.concern} you told us about.` : null,
-          };
+            duration_min: pick.duration_min ?? null,
+          } as ComposedAction;
         } else {
           composed[i] = { ...c, category: null };
         }
@@ -1726,6 +1729,7 @@ Deno.serve(async (req) => {
           plan_title: cls.title,
           plan_summary: acknowledgement,
           concern: c.concern,
+          duration_min: (c as any).duration_min ?? null,
         });
       });
     } else {
@@ -1768,6 +1772,7 @@ Deno.serve(async (req) => {
           plan_title: cls.title,
           plan_summary: acknowledgement,
           concern: entry.concern?.label ?? null,
+          duration_min: a.duration_min ?? null,
         });
       }
     }
