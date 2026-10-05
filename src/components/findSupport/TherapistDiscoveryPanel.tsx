@@ -74,6 +74,8 @@ export interface DiscoverableTherapist {
   welcome_message?: string | null;
   treatment_philosophy?: string | null;
   cultural_expertise?: string[] | null;
+  therapy_types?: string[] | null;
+  profile_banner_url?: string | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.

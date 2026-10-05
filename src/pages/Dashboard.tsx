@@ -39,6 +39,7 @@ import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge'
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
+import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
@@ -59,6 +60,12 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
 
   const { data: dashboardData, isLoading: dashboardLoading } = useDashboardData();
+  // Only reserve DesktopShell's right-rail column when there's actually
+  // something to put in it — an always-truthy rightRail prop would make the
+  // shell mount an empty, fixed-width `<aside>` whenever the client has no
+  // pending therapist suggestions (the common case).
+  const { suggestions: therapistSuggestions, loading: therapistSuggestionsLoading } = useTherapistSuggestions(user?.id);
+  const hasSuggestionRail = therapistSuggestionsLoading || therapistSuggestions.length > 0;
   const checkIns = dashboardData?.checkIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
@@ -252,9 +259,11 @@ export default function Dashboard() {
         <AddToHomeBanner />
         <DesktopShell
           rightRail={
-            <>
-              <TherapistSuggestionCard />
-            </>
+            hasSuggestionRail ? (
+              <>
+                <TherapistSuggestionCard />
+              </>
+            ) : undefined
           }
         >
           <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-screen-2xl mx-auto">
