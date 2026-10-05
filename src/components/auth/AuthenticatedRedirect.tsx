@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
-import { SplashScreen } from '@/components/SplashScreen';
+import { RouteTransitionFallback } from '@/components/RouteTransitionFallback';
 
 /**
  * Wraps public/marketing routes (Landing, Auth, questionnaire, etc.).
@@ -51,14 +51,14 @@ export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
 
   // Wait for auth + (if applicable) profile + therapist app status before
   // deciding anything, so we never flash Landing under a signed-in user.
-  if (loading && !waitedTooLong) return <SplashScreen />;
+  if (loading && !waitedTooLong) return <RouteTransitionFallback />;
 
   if (!user) return <>{children}</>;
 
   // Session exists but profile still hydrating.
-  if (!profile) return waitedTooLong ? <>{children}</> : <SplashScreen />;
+  if (!profile) return waitedTooLong ? <>{children}</> : <RouteTransitionFallback />;
 
-  if (isTherapistIntent && appLoading && !waitedTooLong) return <SplashScreen />;
+  if (isTherapistIntent && appLoading && !waitedTooLong) return <RouteTransitionFallback />;
 
 
   const destination = resolvePostAuthRoute({

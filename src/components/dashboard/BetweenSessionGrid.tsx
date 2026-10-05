@@ -71,7 +71,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
   return (
     <section id="everyday-support" style={{ scrollMarginTop: '80px' }}>
       {!hideHeader && <p className="eyebrow mb-4">{t('betweenSessionGrid.eyebrow')}</p>}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
         {visible.map((t2) => {
           const Icon = t2.icon;
           return (
