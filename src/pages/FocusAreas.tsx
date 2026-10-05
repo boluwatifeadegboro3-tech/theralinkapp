@@ -122,7 +122,7 @@ export default function FocusAreas() {
     w.__focusPlanTimer = window.setTimeout(() => {
       w.__focusPlanTimer = undefined;
       void regeneratePlan({ lifeExperienceIds, customEntries: customs });
-    }, 3000);
+    }, 700);
   }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan, areaContext]);
 
 
