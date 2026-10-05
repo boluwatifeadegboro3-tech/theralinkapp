@@ -138,7 +138,11 @@ export function useFocusActionPlan() {
     // replacing it with a shorter list is what made the card jump.
     setState((s) => ({ data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
     try {
-      const { data: fnData } = await invokeFn("generate-focus-plan", { local_hour: new Date().getHours(), language: i18n.language });
+      // `dirty` means a selection was just edited elsewhere — the edge
+      // function's own cache check (keyed only on `force`/custom text/a
+      // newer check-in) has no idea the client-side flag exists, so without
+      // forcing it here it happily serves back the pre-edit cached plan.
+      const { data: fnData } = await invokeFn("generate-focus-plan", { force: dirty, local_hour: new Date().getHours(), language: i18n.language });
       const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
       planCache.set(planCacheKey(user.id, today), fresh);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());

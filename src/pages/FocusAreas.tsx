@@ -20,7 +20,6 @@ import {
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { useFocusActionPlan } from '@/hooks/useFocusActionPlan';
 import { NEEDS_CONTEXT_IDS } from '@/lib/focusAreaContext';
 import { FocusContextDialog, type FocusContextQuestion } from '@/components/focus/FocusContextDialog';
 
@@ -32,7 +31,6 @@ export default function FocusAreas() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const { goBack } = useSmartBack('/settings');
-  const { regeneratePlan } = useFocusActionPlan();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
@@ -104,26 +102,15 @@ export default function FocusAreas() {
       queryClient.invalidateQueries({ queryKey: ['dashboard-data'] }),
       queryClient.invalidateQueries({ queryKey: ['progress-story'] }),
     ]);
-    // Regenerate today's focus plan so the actions immediately reflect the
-    // CURRENT selection only — anything removed here stops influencing it.
-    // Debounced: rapid taps each autosave, but only the final selection
-    // should regenerate the plan (otherwise the server rate limit trips).
-    // Awaiting the shared hook's own regenerate (rather than an untracked
-    // fire-and-forget invoke) is what makes Today's Focus actually update
-    // once the debounce fires: it updates the same in-memory plan cache
-    // every screen reads from, instead of racing an unrelated unforced
-    // call that can resolve first and overwrite it with the pre-edit plan.
+    // Mark today's plan dirty so the next time Today's Focus mounts (almost
+    // always the dashboard, immediately after this save), it knows to force
+    // a real regenerate instead of serving its own or the edge function's
+    // cached pre-edit plan. See useFocusActionPlan.ts's `load()` — it reads
+    // this flag and passes `force: true` through to the edge function.
     try {
       localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
     } catch { /* storage unavailable */ }
-    const w = window as unknown as { __focusPlanTimer?: number };
-    if (w.__focusPlanTimer) window.clearTimeout(w.__focusPlanTimer);
-    const lifeExperienceIds = grouped.flatMap((g) => g.items);
-    w.__focusPlanTimer = window.setTimeout(() => {
-      w.__focusPlanTimer = undefined;
-      void regeneratePlan({ lifeExperienceIds, customEntries: customs });
-    }, 700);
-  }, [user?.id, toast, refreshProfile, queryClient, t, regeneratePlan, areaContext]);
+  }, [user?.id, toast, refreshProfile, queryClient, t, areaContext]);
 
 
 
