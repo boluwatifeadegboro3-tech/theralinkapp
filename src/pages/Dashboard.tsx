@@ -257,7 +257,7 @@ export default function Dashboard() {
             </>
           }
         >
-          <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-3xl lg:max-w-none">
+          <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-screen-2xl mx-auto">
             <div className="space-y-6 min-w-0">
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />

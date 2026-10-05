@@ -89,7 +89,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 items-stretch">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 items-stretch">
         {loading && Array.from({ length: limit ?? 6 }).map((_, index) => (
           <div key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40 animate-pulse" />
         ))}
