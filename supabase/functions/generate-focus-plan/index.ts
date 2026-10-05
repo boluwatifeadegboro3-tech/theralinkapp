@@ -1013,7 +1013,7 @@ function uncoveredConcernAction(concern: string, language?: string | null): Comp
     body: note.body.replace("{concern}", concern),
     action_id: null,
     route: null,
-    category: null,
+    category: "__uncovered__",
     concern,
     reason: null,
   };
@@ -1639,11 +1639,38 @@ Deno.serve(async (req) => {
     const rows: any[] = [];
 
     if (composed.length >= 3) {
-      // composePlanActions now writes each action's "reason" in the same AI
-      // call that authors the action itself — a separate writeReasons round
-      // trip used to follow here, adding a full extra AI call (and latency)
-      // to the most common path for no real quality gain, since the
-      // composer already has full context on why it chose each action.
+      // Any concern the AI left uncovered gets a real, matched library step
+      // (never a "nothing specific today" placeholder).
+      const usedIds = new Set(composed.map((c) => c.action_id).filter(Boolean) as string[]);
+      const hourPool = filterForHour(library, signals.hour);
+      for (let i = 0; i < composed.length; i++) {
+        const c = composed[i];
+        if (c.category !== "__uncovered__") continue;
+        const concernObj = concerns.find((k) => k.label === c.concern);
+        const ctrig = concernObj?.triggers.length ? concernObj.triggers : triggers;
+        const ranked = hourPool
+          .filter((a) => !usedIds.has(a.id))
+          .map((a) => ({ a, s: scoreAction(a, { ...signals, triggers: [...ctrig, ...signals.triggers] }, "right_now", seenIds, skipCountByCat) }))
+          .sort((x, y) => y.s - x.s);
+        const pick =
+          ranked.find((x) => x.a.triggers.some((t) => ctrig.includes(t)))?.a ??
+          ranked.find((x) => GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`))?.a ??
+          ranked[0]?.a;
+        if (pick) {
+          usedIds.add(pick.id);
+          composed[i] = {
+            title: pick.title,
+            body: pick.body,
+            action_id: pick.id,
+            route: pick.route,
+            category: pick.category,
+            concern: c.concern,
+            reason: c.concern ? `This is here for the ${c.concern} you told us about.` : null,
+          };
+        } else {
+          composed[i] = { ...c, category: null };
+        }
+      }
       const composedSlots: Slot[] = composed.map((_, i) =>
         i < SLOTS.length ? SLOTS[i] : (`extra_${i - SLOTS.length + 1}` as Slot),
       );
