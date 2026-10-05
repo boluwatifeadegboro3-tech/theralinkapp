@@ -973,6 +973,7 @@ interface ComposedAction {
   category: string | null;
   concern: string | null;
   reason: string | null;
+  duration_min?: number | null;
 }
 
 // When several distinct concerns are selected, the model is instructed to
