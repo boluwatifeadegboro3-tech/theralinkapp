@@ -1808,6 +1808,7 @@ export type Database = {
           completed_at: string | null
           concern: string | null
           created_at: string
+          duration_min: number | null
           focus_date: string
           id: string
           language: string
@@ -1831,6 +1832,7 @@ export type Database = {
           completed_at?: string | null
           concern?: string | null
           created_at?: string
+          duration_min?: number | null
           focus_date?: string
           id?: string
           language?: string
@@ -1854,6 +1856,7 @@ export type Database = {
           completed_at?: string | null
           concern?: string | null
           created_at?: string
+          duration_min?: number | null
           focus_date?: string
           id?: string
           language?: string
