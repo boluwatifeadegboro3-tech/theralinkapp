@@ -814,7 +814,7 @@ Reply with ONLY JSON: {"concerns": [{"label": string, "categories": string[], "t
 Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
-- Maximum 6 concerns. If there are more, keep the 6 most urgent and intense.
+- Maximum 20 concerns. If there are more, keep the 20 most urgent and intense.
 - label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
 - triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
@@ -1033,6 +1033,11 @@ async function composePlanActions(args: {
   tonePrompt: string;
   traumaHonestyNote?: string;
   language?: string | null;
+  /** A real, scored library action already picked for each concern by the
+   * round-robin rule-based pass, keyed by concern label. Used to fill any
+   * concern the AI leaves uncovered with a real step instead of the generic
+   * uncoveredConcernAction() note. */
+  fallbackByConcern?: Map<string, ComposedAction>;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
@@ -1158,11 +1163,16 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
     if (out.length < 3) return [];
     // "Never drop a concern" is a prompt instruction only — nothing
     // previously re-checked the response against it. Any selected concern
-    // with zero matched actions gets one honest, deterministic step instead
-    // of silently vanishing from the plan.
+    // with zero matched actions gets a real, already-scored library action
+    // from the rule-based pass (same one the round-robin fallback plan
+    // would have given it) instead of the generic "just notice it" note —
+    // that note is now only a last resort when no library action matched
+    // the concern at all.
     const covered = new Set(out.map((a) => a.concern).filter((c): c is string => !!c));
     for (const label of concernLabels) {
-      if (!covered.has(label)) out.push(uncoveredConcernAction(label, args.language));
+      if (!covered.has(label)) {
+        out.push(args.fallbackByConcern?.get(label) ?? uncoveredConcernAction(label, args.language));
+      }
     }
     return out;
   } catch (e) {
@@ -1581,6 +1591,27 @@ Deno.serve(async (req) => {
     // discarded — every explanation must speak directly to the person.
     const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
 
+    // One real, already-scored library action per concern, taken from the
+    // same round-robin assignment above — not just the entries where
+    // `chosen` recorded a strict relevance match, since even a grounding
+    // fallback pick is a real step, unlike the generic uncoveredConcernAction
+    // note. Used below to fill any gap the AI composer leaves uncovered.
+    const fallbackByConcern = new Map<string, ComposedAction>();
+    slotList.forEach((slot, idx) => {
+      const concern = assignment[idx];
+      if (!concern || fallbackByConcern.has(concern.label)) return;
+      const picked = chosen.get(slot);
+      if (!picked) return;
+      fallbackByConcern.set(concern.label, {
+        title: picked.action.title,
+        body: picked.action.body,
+        action_id: picked.action.id,
+        route: picked.action.route,
+        category: picked.action.category,
+        concern: concern.label,
+        reason: reasonFor(picked.action, picked.concern ?? concern),
+      });
+    });
 
     // AI composer runs first: it authors today's plan from what the person
     // actually wrote, reusing library actions where they fit and adding
@@ -1632,6 +1663,7 @@ Deno.serve(async (req) => {
           tonePrompt: buildTonePrompt(profile as any),
           traumaHonestyNote,
           language: body?.language,
+          fallbackByConcern,
         });
 
     const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;
