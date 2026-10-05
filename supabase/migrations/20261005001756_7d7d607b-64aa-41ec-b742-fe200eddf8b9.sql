@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS focus_area_context jsonb NOT NULL DEFAULT '{}'::jsonb;

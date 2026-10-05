@@ -47,7 +47,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         .eq('therapist_id', therapistUserId)
         .order('session_date', { ascending: false })
         .limit(20);
-      setCharges((data as SessionCharge[]) || []);
+      setCharges((data as unknown as SessionCharge[]) || []);
       setLoading(false);
     })();
   }, [user, therapistUserId]);

@@ -67,7 +67,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
       .eq('client_id', clientId)
       .order('session_date', { ascending: false })
       .limit(10);
-    setCharges((data as SessionCharge[]) || []);
+    setCharges((data as unknown as SessionCharge[]) || []);
     setLoading(false);
   };
 
