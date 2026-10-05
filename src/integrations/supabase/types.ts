@@ -2878,6 +2878,7 @@ export type Database = {
           evening_weekend_availability: boolean | null
           faith_based: boolean | null
           first_session_expectations: string | null
+          focus_area_context: Json
           focus_areas_updated_at: string | null
           focus_recheck_completed_at: string | null
           free_consultation: boolean | null
@@ -3080,6 +3081,7 @@ export type Database = {
           evening_weekend_availability?: boolean | null
           faith_based?: boolean | null
           first_session_expectations?: string | null
+          focus_area_context?: Json
           focus_areas_updated_at?: string | null
           focus_recheck_completed_at?: string | null
           free_consultation?: boolean | null
@@ -3282,6 +3284,7 @@ export type Database = {
           evening_weekend_availability?: boolean | null
           faith_based?: boolean | null
           first_session_expectations?: string | null
+          focus_area_context?: Json
           focus_areas_updated_at?: string | null
           focus_recheck_completed_at?: string | null
           free_consultation?: boolean | null
