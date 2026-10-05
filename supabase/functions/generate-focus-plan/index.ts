@@ -1045,7 +1045,7 @@ Reply with ONLY JSON:
 Rules:
 - Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
 - Give each concern as many actions as it genuinely needs: usually one, sometimes two or three when there's a natural next-step sequence (e.g. "name it" then "do the thing" then "check in afterward"). Only go beyond three for a single concern in a rare, clearly-justified case. Never pad a concern with steps it doesn't need just to fill space, and never let one concern's steps crowd out another concern having at least one of its own.
-- If a concern genuinely has no useful step today, still include one action for it that says so honestly and offers the smallest possible thing (for example noticing it, or leaving it for now). Never silently skip a concern.
+- Every concern, including each thing the person typed in their own words, must get at least one concrete, doable step that can help them feel a little better today (under 15 minutes). Never write "nothing specific today", "just notice it" or any placeholder. Never silently skip a concern.
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
