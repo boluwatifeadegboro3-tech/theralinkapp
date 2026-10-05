@@ -121,10 +121,7 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="flex flex-col items-center gap-4 text-center">
-          <p className="font-sans text-[13px] text-muted-foreground">
-            © {year} Theralink ·{' '}
-            {t('footer.builtFor', 'Built for therapists and their clients · United Kingdom')}
-          </p>
+          <p className="font-sans text-[13px] text-muted-foreground">© {year} Theralink</p>
           <div className="flex items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border-[1.5px] border-card-border text-muted-foreground text-[13px] font-sans">
               🔒 {t('footer.badgeGdpr', 'GDPR')}

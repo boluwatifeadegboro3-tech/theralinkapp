@@ -108,7 +108,6 @@ export default function TherapistProfilePage() {
   ];
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
-  const [verified, setVerified] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
@@ -127,14 +126,6 @@ export default function TherapistProfilePage() {
       const { data } = await supabase.rpc('get_discoverable_therapists');
       const match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
       setTherapist(match);
-
-      const { data: v } = await supabase
-        .from('profiles')
-        .select('therapist_verified')
-        .eq('id', id)
-        .maybeSingle();
-      setVerified(!!(v as any)?.therapist_verified);
-
       setLoading(false);
     })();
   }, [id]);
@@ -238,6 +229,7 @@ export default function TherapistProfilePage() {
   const styleWords = t.public_style_descriptors || [];
   const goodFit = t.public_good_fit_if || [];
   const qualifications = t.public_qualifications || [];
+  const therapyTypes = t.therapy_types || [];
   const acceptedCountries = t.accepted_client_countries || [];
   const socialLinkEntries = Object.entries(t.social_links || {}).filter(([, url]) => !!url) as [string, string][];
   const insuranceAccepted = t.insurance_accepted || [];
@@ -339,6 +331,16 @@ export default function TherapistProfilePage() {
           <div className="space-y-5">
             {/* HERO */}
             <Card className="overflow-hidden border-border/70 shadow-sm">
+              {t.profile_banner_url && (
+                <img
+                  src={t.profile_banner_url}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-32 sm:h-40 object-cover"
+                />
+              )}
               <CardContent className="p-5 sm:p-6">
                 <div className="flex items-start gap-4 sm:gap-5">
                   {photo ? (
@@ -363,7 +365,7 @@ export default function TherapistProfilePage() {
                       {t.public_pronouns && (
                         <span className="text-sm text-muted-foreground self-end mb-0.5">{t.public_pronouns}</span>
                       )}
-                      {verified && (
+                      {t.therapist_verified && (
                         <Badge className="bg-success text-success-foreground gap-1 mt-1">
                           <Check className="h-3 w-3" /> {tr('profilePage.verifiedBadge')}
                         </Badge>
@@ -379,6 +381,9 @@ export default function TherapistProfilePage() {
                       ) : null}
                       {location && (
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
+                      )}
+                      {t.public_modality && (
+                        <span className="inline-flex items-center gap-1"><Sparkles className="h-3.5 w-3.5" /> {t.public_modality}</span>
                       )}
                       {acceptedCountries.length > 0 && (
                         <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> {tr('profilePage.worksWithClientsIn', { list: acceptedCountries.slice(0, 2).join(', ') + (acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : '') })}</span>
@@ -411,7 +416,7 @@ export default function TherapistProfilePage() {
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
                   >
-                    <Globe className="h-3.5 w-3.5" /> {tr('profilePage.visitWebsite')}
+                    <Globe className="h-3.5 w-3.5" /> {tr('profilePage.visitPersonalWebsite')}
                   </a>
                 )}
               </CardContent>
@@ -562,7 +567,7 @@ export default function TherapistProfilePage() {
                   <Award className="h-4 w-4 text-primary" />
                   <span>{tr('profilePage.yearsOfPractice', { years: t.public_years_experience })}</span>
                 </div>
-                {verified && (
+                {t.therapist_verified && (
                   <div className="flex items-center gap-2 text-sm">
                     <Check className="h-4 w-4 text-success" />
                     <span>{tr('profilePage.verifiedByTheralink')}</span>
@@ -572,7 +577,7 @@ export default function TherapistProfilePage() {
             ) : null}
 
             {/* 5b. CREDENTIALS & BACKGROUND */}
-            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
+            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || qualifications.length > 0 || therapyTypes.length > 0 || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
               <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
                 {(t.accreditation_body || t.accreditation_number || t.years_licensed) && (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -598,6 +603,18 @@ export default function TherapistProfilePage() {
                 )}
                 {t.education_details && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
+                )}
+                {qualifications.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.qualifications')}</span>
+                    <TagRow items={qualifications} variant="outline" />
+                  </div>
+                )}
+                {therapyTypes.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.therapyTypes')}</span>
+                    <TagRow items={therapyTypes} variant="outline" />
+                  </div>
                 )}
                 {t.professional_memberships && t.professional_memberships.length > 0 && (
                   <div>
@@ -627,7 +644,7 @@ export default function TherapistProfilePage() {
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
                     {t.practice_website && (
                       <a href={t.practice_website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
-                        {tr('profilePage.visitWebsite')}
+                        {tr('profilePage.visitPracticeWebsite')}
                       </a>
                     )}
                     {socialLinkEntries.map(([platform, url]) => (
