@@ -88,6 +88,11 @@ export default function FocusSteps() {
                       key={rec.id}
                       className="rounded-xl border border-border bg-card px-3 py-3"
                     >
+                      {(rec.concern || rec.duration_min) && (
+                        <p className="mb-1 text-[11px] uppercase tracking-wider font-semibold text-primary">
+                          {[rec.concern, rec.duration_min ? `${rec.duration_min} min` : null].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
                       <p
                         className={`text-sm font-medium leading-snug text-foreground ${
                           done ? 'line-through opacity-60' : ''

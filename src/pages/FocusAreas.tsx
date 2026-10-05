@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
@@ -80,7 +81,7 @@ export default function FocusAreas() {
     });
     // Drop context for areas no longer selected, so a later re-selection asks fresh.
     const prunedContext = Object.fromEntries(
-      Object.entries(context).filter(([id]) => next.has(id)),
+      Object.entries(context).filter(([id, v]) => (next.has(id) || customs.includes(id)) && typeof v === 'string' && v.trim()),
     );
     setSaving(true);
     const { error } = await supabase
@@ -115,19 +116,27 @@ export default function FocusAreas() {
 
 
   // A pending debounce must never be lost by leaving the screen.
-  const pendingRef = useRef<{ next: Set<string>; customs: string[] } | null>(null);
+  const pendingRef = useRef<{ next: Set<string>; customs: string[]; context?: Record<string, string> } | null>(null);
   useEffect(() => () => {
     if (saveTimer.current) {
       window.clearTimeout(saveTimer.current);
-      if (pendingRef.current) void persist(pendingRef.current.next, pendingRef.current.customs);
+      if (pendingRef.current) void persist(pendingRef.current.next, pendingRef.current.customs, pendingRef.current.context);
     }
   }, [persist]);
 
-  const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
-    pendingRef.current = { next, customs };
+  const scheduleSave = useCallback((next: Set<string>, customs: string[], context?: Record<string, string>, delay = 400) => {
+    pendingRef.current = { next, customs, context };
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
-    saveTimer.current = window.setTimeout(() => persist(next, customs), 400);
+    saveTimer.current = window.setTimeout(() => persist(next, customs, context), delay);
   }, [persist]);
+
+  // Inline context: typed under each situational or written-in focus area,
+  // saved as they type so Today's Focus can tailor steps to it.
+  const updateContext = (key: string, value: string) => {
+    const nextCtx = { ...areaContext, [key]: value.slice(0, 300) };
+    setAreaContext(nextCtx);
+    scheduleSave(selected, customEntries, nextCtx, 900);
+  };
 
   const toggle = (id: string) => {
     setSelected((prev) => {
@@ -201,10 +210,7 @@ export default function FocusAreas() {
         }
       });
     });
-    if (needing.length > 0) {
-      setContextQueue(needing);
-      return;
-    }
+    void needing;
     void finishDone(customs, areaContext);
   };
 
@@ -278,6 +284,36 @@ export default function FocusAreas() {
                 </AccordionItem>
               ))}
             </Accordion>
+
+            {(() => {
+              const items: { key: string; label: string }[] = [];
+              LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((item) => {
+                if (selected.has(item.id) && NEEDS_CONTEXT_IDS.has(item.id)) items.push({ key: item.id, label: getItemLabel(t, g.id, item.id) });
+              }));
+              customEntries.forEach((e) => items.push({ key: e, label: e }));
+              if (items.length === 0) return null;
+              return (
+                <section className="mt-8 pt-6 border-t border-border/60">
+                  <h2 className="font-display italic text-lg text-foreground mb-1">{t('focusAreasPage.contextTitle', 'A little more, if you like')}</h2>
+                  <p className="text-sm text-muted-foreground mb-4">{t('focusAreasPage.contextSubtitle', "Optional. A line about what's happening helps Today's Focus give steps that fit you.")}</p>
+                  <div className="grid gap-4 lg:grid-cols-2">
+                    {items.map(({ key, label }) => (
+                      <label key={key} className="block">
+                        <span className="text-sm font-medium text-foreground">{label}</span>
+                        <Textarea
+                          value={areaContext[key] ?? ''}
+                          onChange={(e) => updateContext(key, e.target.value)}
+                          placeholder={t('focusAreasPage.contextPlaceholder', "What's happening right now with this?")}
+                          maxLength={300}
+                          rows={2}
+                          className="mt-1.5"
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Something else */}
             <section className="mt-8 pt-6 border-t border-border/60">

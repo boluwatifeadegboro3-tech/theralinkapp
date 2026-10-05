@@ -1,0 +1,1 @@
+ALTER TABLE public.focus_recommendations ADD COLUMN IF NOT EXISTS duration_min smallint CHECK (duration_min IS NULL OR (duration_min >= 1 AND duration_min <= 60));

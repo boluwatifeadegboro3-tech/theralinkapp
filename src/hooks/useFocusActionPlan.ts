@@ -23,6 +23,7 @@ export interface FocusRecommendation {
   plan_title?: string | null;
   plan_summary?: string | null;
   concern?: string | null;
+  duration_min?: number | null;
 
 }
 
