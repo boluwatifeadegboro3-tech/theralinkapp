@@ -658,6 +658,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {done ? <Check className="h-4 w-4" /> : <span className="text-[13px] font-semibold">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
+                    {(r.concern || r.duration_min) && (
+                      <p className="mb-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                        {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
                     <p
                       className={`text-sm font-medium leading-snug text-foreground ${
                         done ? 'opacity-60 line-through' : ''
