@@ -15,6 +15,10 @@ export interface WellbeingGoal {
   area_key: string;
   desired_outcome: string | null;
   statement: string;
+  /** The person's own words about their day-to-day and what they're
+   * already planning — folded into the goal's daily concern so steps are
+   * grounded in their real routine. Optional, skippable. */
+  context: string | null;
   timeframe_days: number;
   started_on: string;
   ends_on: string;
@@ -164,6 +168,7 @@ export function useCreateGoal() {
       areaKey: string;
       outcome: string;
       statement: string;
+      context?: string;
       timeframeDays: number;
       baseline: number | null;
     }) => {
@@ -186,6 +191,7 @@ export function useCreateGoal() {
           area_key: input.areaKey,
           desired_outcome: input.outcome,
           statement: input.statement,
+          context: input.context?.trim() || null,
           timeframe_days: input.timeframeDays,
           started_on: iso(start),
           ends_on: iso(end),
@@ -204,6 +210,19 @@ export function useCreateGoal() {
       // it a guaranteed daily step — without this, a newly-set goal has no
       // visible effect until the plan's own next natural regeneration.
       markFocusPlanDirty();
+    },
+  });
+}
+
+export function useDeleteGoal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('wellbeing_goals').delete().eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['wellbeing-goals-past'] });
     },
   });
 }

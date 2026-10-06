@@ -4,6 +4,19 @@
 // to person — a short, skippable question lets Today's Focus ask for the one
 // detail that would change what it suggests, rather than guessing.
 export const NEEDS_CONTEXT_IDS = new Set<string>([
+  // daily_life_and_self — the most common everyday concerns (stress,
+  // overwhelm, racing mind) used to be excluded here on the assumption
+  // generic coping steps already fit them. In practice they're exactly
+  // where a little real detail (what's actually driving it, what the day
+  // looks like) changes what step genuinely helps, so they get the same
+  // short, skippable question as the situational ids below.
+  'mind_wont_switch_off',
+  'cant_switch_mind_off',
+  'overthinking_everything',
+  'feel_overwhelmed',
+  'everything_too_much',
+  'burnt_out',
+  'struggling_to_cope',
   // relationships
   'friendship_ending',
   'unsure_about_partner',

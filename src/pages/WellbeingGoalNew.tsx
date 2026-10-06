@@ -40,6 +40,7 @@ export default function WellbeingGoalNew() {
   const [areaKey, setAreaKey] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<string>(OUTCOME_OPTIONS[0]);
   const [statement, setStatement] = useState('');
+  const [context, setContext] = useState('');
   const [timeframe, setTimeframe] = useState(30);
   const [isCustomTimeframe, setIsCustomTimeframe] = useState(false);
   const [isCustomOutcome, setIsCustomOutcome] = useState(false);
@@ -64,6 +65,7 @@ export default function WellbeingGoalNew() {
         areaKey,
         outcome,
         statement: effectiveStatement,
+        context,
         timeframeDays: timeframe,
         baseline,
       });
@@ -193,6 +195,26 @@ export default function WellbeingGoalNew() {
                   onChange={(e) => setStatement(e.target.value.slice(0, 200))}
                   placeholder={suggestStatement(t, areaKey, outcome)}
                   rows={3}
+                  className="w-full rounded-xl p-3 text-[13.5px] outline-none"
+                  style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
+                />
+                <p className="text-[12px]" style={{ color: MUTED }}>
+                  {t('focusGoal.new.leaveBlank')}
+                </p>
+              </section>
+
+              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                  {t('focusGoal.new.step3b')}
+                </p>
+                <p className="text-[12.5px]" style={{ color: MUTED }}>
+                  {t('focusGoal.new.contextWhy')}
+                </p>
+                <textarea
+                  value={context}
+                  onChange={(e) => setContext(e.target.value.slice(0, 500))}
+                  placeholder={t('focusGoal.new.contextPlaceholder')}
+                  rows={4}
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
                   style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
                 />

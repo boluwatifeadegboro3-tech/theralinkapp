@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { ChevronDown, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -13,6 +14,7 @@ import {
   useActiveGoal,
   usePastGoals,
   useUpdateGoal,
+  useDeleteGoal,
   daysBetween,
   computeCheckpoints,
   type GoalCheckpoint,
@@ -47,7 +49,16 @@ export default function WellbeingGoal() {
   const { data: areas } = useWellbeingAreas('30d');
   const { data: insights } = usePersonalInsights();
   const update = useUpdateGoal();
+  const deleteGoal = useDeleteGoal();
   const [reviewNote, setReviewNote] = useState('');
+  const [earlierOpen, setEarlierOpen] = useState(false);
+
+  const handleDeletePast = (id: string) => {
+    if (!window.confirm(t('focusGoal.active.confirmDelete'))) return;
+    deleteGoal.mutate(id, {
+      onError: () => toast.error(t('focusGoal.active.deleteFailed')),
+    });
+  };
 
   const current = goal ? areas?.byKey[goal.area_key as AreaKey]?.current ?? null : null;
   const dayNumber = goal ? Math.max(1, daysBetween(goal.started_on, todayIso()) + 1) : 0;
@@ -201,6 +212,9 @@ export default function WellbeingGoal() {
                 >
                   {t('focusGoal.active.seeTheDetail')}
                 </Link>
+                <p className="text-[12px] mt-3 pt-3 border-t" style={{ color: MUTED, borderColor: 'var(--neutral-divider)' }}>
+                  {t('focusGoal.active.scaleExplainer')}
+                </p>
               </section>
 
               {learning.length > 0 && (
@@ -284,18 +298,48 @@ export default function WellbeingGoal() {
           )}
 
           {past && past.length > 0 && (
-            <section className="rounded-2xl p-5 space-y-2" style={CARD}>
-              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                {t('focusGoal.active.earlierFocuses')}
-              </p>
-              {past.map((g) => (
-                <div key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
-                  <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
-                  <p className="text-[12.5px]" style={{ color: MUTED }}>
-                    {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
-                  </p>
+            <section className="rounded-2xl p-5" style={CARD}>
+              <button
+                type="button"
+                onClick={() => setEarlierOpen((v) => !v)}
+                className="flex w-full items-center justify-between text-left"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                  {t('focusGoal.active.earlierFocusesCount', { count: past.length })}
+                </p>
+                <ChevronDown
+                  className="h-4 w-4 transition-transform"
+                  style={{ color: MUTED, transform: earlierOpen ? 'rotate(180deg)' : 'none' }}
+                />
+              </button>
+              {earlierOpen && (
+                <div className="mt-2 space-y-2">
+                  {past.map((g) => (
+                    <div
+                      key={g.id}
+                      className="flex items-start justify-between gap-2 py-1.5"
+                      style={{ borderTop: '1px solid var(--neutral-skeleton)' }}
+                    >
+                      <div>
+                        <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
+                        <p className="text-[12.5px]" style={{ color: MUTED }}>
+                          {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeletePast(g.id)}
+                        aria-label={t('focusGoal.active.deleteFocus')}
+                        title={t('focusGoal.active.deleteFocus')}
+                        className="shrink-0 p-1.5 rounded-lg"
+                        style={{ color: MUTED }}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </section>
           )}
         </div>

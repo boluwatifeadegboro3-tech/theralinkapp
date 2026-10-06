@@ -199,6 +199,20 @@ const GOAL_AREA_TO_TRIGGERS: Record<string, string[]> = {
   emotional: ["overthinking", "low_mood"],
 };
 
+// A short badge label for a goal concern — the full goal.statement is a free-
+// text sentence (up to 120 chars) and must never be used as the label: it
+// renders verbatim/uppercase/untruncated as the step's badge in the client
+// (and as the section heading on the full "Today's steps" page), which looks
+// broken for anything longer than a couple of words. The statement itself
+// still reaches the model and the person via the `context` field below.
+const GOAL_AREA_LABELS: Record<string, string> = {
+  mood: "your mood",
+  stress: "your stress",
+  energy: "your energy",
+  sleep: "your sleep",
+  emotional: "your emotional focus",
+};
+
 function daysBetweenIso(a: string, b: string): number {
   return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
 }
@@ -207,7 +221,7 @@ function daysBetweenIso(a: string, b: string): number {
  * wellbeing_goals row, so their chosen focus gets a guaranteed daily action
  * for as long as the goal runs — see buildGoalConcern's one call site below. */
 function buildGoalConcern(
-  goal: { area_key: string; statement: string; timeframe_days: number; started_on: string; ends_on: string },
+  goal: { area_key: string; statement: string; context?: string | null; timeframe_days: number; started_on: string; ends_on: string },
   today: string,
 ): Concern {
   const elapsed = Math.max(1, daysBetweenIso(goal.started_on, today) + 1);
@@ -216,12 +230,19 @@ function buildGoalConcern(
     : goal.timeframe_days > 60
       ? `This is a steady ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days} — pace this gently; consistency matters more than intensity.`
       : `This is a ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days}.`;
+  // The person's own words about their day-to-day and what they're already
+  // planning, asked once at goal-creation time — real material for the
+  // "forGoal" prompt instruction above to build actions around, instead of
+  // a pacing note alone. Goes first so it's the most prominent detail.
+  const context = goal.context?.trim()
+    ? `In their own words about their day-to-day and plans: "${goal.context.trim()}" ${pace}`
+    : pace;
   return {
-    label: goal.statement || `your ${goal.area_key} focus`,
+    label: GOAL_AREA_LABELS[goal.area_key] ?? `your ${goal.area_key} focus`,
     categories: [],
     triggers: GOAL_AREA_TO_TRIGGERS[goal.area_key] ?? [],
     urgency: 5,
-    context: pace,
+    context,
     isGoal: true,
   };
 }
@@ -1128,6 +1149,7 @@ Rules:
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
 - When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
+- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for (not something pulled from a check-in). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text specifically asks for one — build its actions around the real details they gave (their day-to-day, their plan, specific moments in their schedule) so each step is something only THIS person, working toward THIS goal, would be given. It must get at least two distinct actions spread across the day, not one.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
@@ -1140,7 +1162,12 @@ ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with ro
 
   const user = `The person wrote: ${args.situationText || "(nothing written)"}
 Carrying: ${args.carrying.join(", ") || "none"}
-Concerns to cover: ${JSON.stringify(args.concerns.map((c) => (c.context ? { label: c.label, urgency: c.urgency, context: c.context } : { label: c.label, urgency: c.urgency })))}
+Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
+    label: c.label,
+    urgency: c.urgency,
+    ...(c.context ? { context: c.context } : {}),
+    ...(c.isGoal ? { forGoal: true } : {}),
+  })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
 Theralink candidates: ${JSON.stringify(args.candidates)}`;
 
@@ -1251,24 +1278,31 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       }
     }
 
-    // Depth top-up: if this call landed at or just past the bare "one action
-    // per concern" floor, a second independent call for the same person
-    // (e.g. right after they add one more focus area) could easily land a
-    // little lower — which silently drops the dashboard's "view more"
-    // control along with it. Pad with a second real, already-scored action
-    // per concern (when the round-robin had one) until the total has some
-    // headroom above the concern count, so the visible step count doesn't
-    // swing on AI variance alone.
-    const depthTarget = Math.min(concernLabels.length + 2, MAX_ACTIONS);
-    if (out.length < depthTarget && args.secondaryFallbackByConcern) {
+    // Depth top-up: every concern the person chose or wrote down should get
+    // more than one step, not just a bare floor of one. Walk each concern's
+    // own count in `out` (not just the plan's aggregate total — a plan with
+    // plenty of actions overall can still leave individual concerns at
+    // exactly one if the AI front-loaded depth onto a few) and give any
+    // concern sitting at one a second real, already-scored action from the
+    // round-robin pass, when one is available. This also keeps the total
+    // from swinging on AI variance alone (e.g. right after the person adds
+    // one more focus area), which used to silently drop the dashboard's
+    // "view more" control.
+    if (args.secondaryFallbackByConcern && out.length < MAX_ACTIONS) {
       const usedIds = new Set(out.map((a) => a.action_id).filter(Boolean) as string[]);
+      const countByConcern = new Map<string, number>();
+      for (const a of out) {
+        if (a.concern) countByConcern.set(a.concern, (countByConcern.get(a.concern) ?? 0) + 1);
+      }
       for (const label of concernLabels) {
-        if (out.length >= depthTarget) break;
+        if (out.length >= MAX_ACTIONS) break;
+        if ((countByConcern.get(label) ?? 0) >= 2) continue;
         const extra = args.secondaryFallbackByConcern.get(label);
         if (!extra) continue;
         if (extra.action_id && usedIds.has(extra.action_id)) continue;
         out.push(extra);
         if (extra.action_id) usedIds.add(extra.action_id);
+        countByConcern.set(label, (countByConcern.get(label) ?? 0) + 1);
       }
     }
     return out;
@@ -1376,7 +1410,7 @@ Deno.serve(async (req) => {
     // to give the person's own set wellbeing goal a guaranteed daily step.
     const { data: activeGoalRow } = await admin
       .from("wellbeing_goals")
-      .select("area_key, statement, timeframe_days, started_on, ends_on")
+      .select("area_key, statement, context, timeframe_days, started_on, ends_on")
       .eq("user_id", user.id)
       .in("status", ["active", "paused"])
       .order("created_at", { ascending: false })
