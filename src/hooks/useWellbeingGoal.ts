@@ -63,6 +63,9 @@ export function goalAreaLabel(t: TFunction, key: string) {
 export const GOAL_AREAS = AREA_ORDER;
 
 export function suggestStatement(t: TFunction, areaKey: string, outcome: string) {
+  if (OUTCOME_OPTIONS.indexOf(outcome) < 0) {
+    return `${outcome} over the coming weeks.`;
+  }
   return t('focusGoal.suggestStatementTemplate', {
     outcome: outcomeLabel(t, outcome).toLowerCase(),
     area: goalAreaLabel(t, areaKey).toLowerCase(),
