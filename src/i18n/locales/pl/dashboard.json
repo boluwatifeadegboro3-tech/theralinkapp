@@ -1577,7 +1577,10 @@
       "baselineKnown": "{{area}} wynosi {{value}} na 10 w ostatnich 30 dniach. To będzie nasz punkt odniesienia.",
       "baselineUnknown": "Nie mamy jeszcze wystarczająco check-inów, by ustawić punkt startowy dla obszaru {{area}} — zapiszemy go, gdy tylko zrobisz check-in.",
       "settingFocus": "Ustawiamy Twoje skupienie…",
-      "startFocus": "Rozpocznij to skupienie"
+      "startFocus": "Rozpocznij to skupienie",
+      "customDuration": "Niestandardowy",
+      "customDurationBlurb": "Wybierz własną liczbę dni",
+      "customDurationHelp": "Od 7 do 365 dni"
     },
     "active": {
       "title": "Twoje skupienie",
@@ -1613,7 +1616,14 @@
       "newFocus": "Nowe skupienie",
       "takeABreak": "Zrób sobie przerwę",
       "earlierFocuses": "Wcześniejsze skupienia",
-      "earlierFocusMeta": "{{area}} · {{started}} do {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} do {{ended}}",
+      "yourSchedule": "Twój harmonogram",
+      "checkpoints": {
+        "checkin": "Odprawa",
+        "midpoint": "Półmetek",
+        "review": "Podsumowanie"
+      },
+      "checkpointDay": "Dzień {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2444,6 +2454,14 @@
     "focus": {
       "noneTitle": "Ustaw cel, aby śledzić realny postęp",
       "noneBody": "Wybierz jeden obszar do pracy, a my śledzimy twoją zmianę względem punktu startowego."
+    },
+    "goalProgress": {
+      "sinceArea": "odkąd zacząłeś/zaczęłaś pracować nad {{area}}",
+      "checkpointToday": "Twój następny punkt kontrolny jest dziś.",
+      "checkpointIn_one": "Następny punkt kontrolny za {{count}} dzień.",
+      "checkpointIn_few": "Następny punkt kontrolny za {{count}} dni.",
+      "checkpointIn_many": "Następny punkt kontrolny za {{count}} dni.",
+      "checkpointIn_other": "Następny punkt kontrolny za {{count}} dnia."
     }
   },
   "historyPage": {

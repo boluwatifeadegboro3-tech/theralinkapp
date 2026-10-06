@@ -15,6 +15,8 @@ import {
   usePastGoals,
   useUpdateGoal,
   daysBetween,
+  computeCheckpoints,
+  type GoalCheckpoint,
 } from '@/hooks/useWellbeingGoal';
 
 const INK = 'hsl(var(--ink))';
@@ -60,6 +62,15 @@ export default function WellbeingGoal() {
   const learning = (insights?.insights ?? []).filter(
     (i) => i.group === 'pattern' || i.group === 'helps',
   ).slice(0, 2);
+
+  const checkpoints = goal ? computeCheckpoints(goal) : [];
+  const checkpointState = (cp: GoalCheckpoint): 'done' | 'current' | 'upcoming' => {
+    const today = todayIso();
+    if (cp.date < today) return 'done';
+    const isNext = checkpoints.find((c) => c.date >= today) === cp;
+    return isNext ? 'current' : 'upcoming';
+  };
+  const checkpointLabel = (kind: GoalCheckpoint['kind']) => t(`focusGoal.active.checkpoints.${kind}`);
 
   const finish = async (outcome: 'continue' | 'new' | 'break') => {
     if (!goal) return;
@@ -129,6 +140,37 @@ export default function WellbeingGoal() {
                 <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
                   {due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
+              </section>
+
+              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                  {t('focusGoal.active.yourSchedule')}
+                </p>
+                <div className="flex items-stretch gap-1.5">
+                  {checkpoints.map((cp) => {
+                    const state = checkpointState(cp);
+                    return (
+                      <div key={cp.date} className="flex-1 flex flex-col items-center gap-1.5">
+                        <div
+                          className="h-2 w-full rounded-full"
+                          style={{
+                            background:
+                              state === 'done' ? FOREST : state === 'current' ? 'var(--positive-border)' : 'var(--neutral-divider)',
+                          }}
+                        />
+                        <span
+                          className="text-[10.5px] font-semibold text-center leading-tight"
+                          style={{ color: state === 'upcoming' ? MUTED : INK }}
+                        >
+                          {checkpointLabel(cp.kind)}
+                        </span>
+                        <span className="text-[10px]" style={{ color: MUTED }}>
+                          {t('focusGoal.active.checkpointDay', { count: cp.dayNumber })}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </section>
 
               <section className="rounded-2xl p-5" style={CARD}>

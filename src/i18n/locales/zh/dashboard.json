@@ -1570,7 +1570,10 @@
       "baselineKnown": "过去30天里，{{area}}的评分为10分中的{{value}}分。这就是我们将用来比较的基准。",
       "baselineUnknown": "我们目前还没有足够的签到数据来为{{area}}设定起点——一旦你签到，我们就会记录一个起点。",
       "settingFocus": "正在设定你的重点…",
-      "startFocus": "开始这个重点目标"
+      "startFocus": "开始这个重点目标",
+      "customDuration": "自定义",
+      "customDurationBlurb": "自行选择天数",
+      "customDurationHelp": "7天到365天之间"
     },
     "active": {
       "title": "你的重点目标",
@@ -1604,7 +1607,14 @@
       "newFocus": "新的重点目标",
       "takeABreak": "休息一下",
       "earlierFocuses": "过往的重点目标",
-      "earlierFocusMeta": "{{area}} · {{started}} 至 {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} 至 {{ended}}",
+      "yourSchedule": "你的时间表",
+      "checkpoints": {
+        "checkin": "打卡",
+        "midpoint": "中间点",
+        "review": "回顾"
+      },
+      "checkpointDay": "第{{count}}天"
     }
   },
   "journalNewEntryPage": {
@@ -2435,6 +2445,12 @@
     "focus": {
       "noneTitle": "设定一个目标，追踪真正的进展",
       "noneBody": "选择一个想要改善的方面，我们会追踪你相较于起点的变化。"
+    },
+    "goalProgress": {
+      "sinceArea": "自从你开始关注{{area}}以来",
+      "checkpointToday": "你的下一个节点就是今天。",
+      "checkpointIn_one": "还有{{count}}天到下一个节点。",
+      "checkpointIn_other": "还有{{count}}天到下一个节点。"
     }
   },
   "historyPage": {

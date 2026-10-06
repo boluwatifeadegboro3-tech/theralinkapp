@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}} عند {{value}} من 10 خلال آخر 30 يومًا. هذا ما سنقارن به.",
       "baselineUnknown": "لا نملك تسجيلات وصول كافية لتحديد نقطة بداية لـ{{area}} بعد — سنسجل واحدة بمجرد أن تسجل وصولك.",
       "settingFocus": "جارٍ تحديد تركيزك…",
-      "startFocus": "ابدأ هذا التركيز"
+      "startFocus": "ابدأ هذا التركيز",
+      "customDuration": "مخصص",
+      "customDurationBlurb": "اختر عدد الأيام الذي تريده",
+      "customDurationHelp": "بين 7 و365 يومًا"
     },
     "active": {
       "title": "تركيزك",
@@ -1603,7 +1606,14 @@
       "newFocus": "تركيز جديد",
       "takeABreak": "خذ استراحة",
       "earlierFocuses": "تركيزات سابقة",
-      "earlierFocusMeta": "{{area}} · من {{started}} إلى {{ended}}"
+      "earlierFocusMeta": "{{area}} · من {{started}} إلى {{ended}}",
+      "yourSchedule": "جدولك",
+      "checkpoints": {
+        "checkin": "تسجيل الدخول",
+        "midpoint": "منتصف المدة",
+        "review": "مراجعة"
+      },
+      "checkpointDay": "اليوم {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "حدد هدفًا لتتبع تقدم حقيقي",
       "noneBody": "اختر مجالًا واحدًا للعمل عليه وسنتابع تقدمك مقارنة بنقطة بدايتك."
+    },
+    "goalProgress": {
+      "sinceArea": "منذ أن بدأت في {{area}}",
+      "checkpointToday": "موعدك القادم هو اليوم.",
+      "checkpointIn_one": "الموعد القادم بعد {{count}} يوم.",
+      "checkpointIn_other": "الموعد القادم بعد {{count}} أيام."
     }
   },
   "historyPage": {

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveSuggestionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
+import { isFocusPlanDirty, clearFocusPlanDirty } from "@/lib/focusPlanDirty";
 
 export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 
@@ -59,7 +60,6 @@ const planCache = new Map<string, FocusRecommendation[]>();
  * so the card never flickers or briefly empties. */
 const planFetchedAt = new Map<string, number>();
 const PLAN_FRESH_MS = 60_000;
-const FOCUS_DIRTY_KEY = 'theralink:focus-plan-dirty';
 function planCacheKey(userId: string, date: string) {
   return `${userId}:${date}`;
 }
@@ -99,7 +99,7 @@ export function useFocusActionPlan() {
       return;
     }
     const today = todayISO();
-    const dirty = typeof window !== 'undefined' && localStorage.getItem(FOCUS_DIRTY_KEY) === today;
+    const dirty = isFocusPlanDirty(today);
     const hit = planCache.get(planCacheKey(user.id, today));
     // A cached/persisted plan generated in a different language than the app
     // is currently showing is stale, even if it's otherwise fresh for today —
@@ -148,7 +148,7 @@ export function useFocusActionPlan() {
       planCache.set(planCacheKey(user.id, today), fresh);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: fresh, loading: false, generating: false });
-      if (typeof window !== 'undefined') localStorage.removeItem(FOCUS_DIRTY_KEY);
+      clearFocusPlanDirty();
     } catch (e) {
       console.warn("[useFocusActionPlan] generate failed", e);
       setState((s) => ({ ...s, generating: false }));
@@ -209,7 +209,7 @@ export function useFocusActionPlan() {
         const today = todayISO();
         if (user?.id) planCache.set(planCacheKey(user.id, today), fresh);
         setState({ data: fresh, loading: false, generating: false });
-        if (typeof window !== 'undefined') localStorage.removeItem(FOCUS_DIRTY_KEY);
+        clearFocusPlanDirty();
         // Re-read from the database so the card always reflects the
         // persisted plan, even if another regenerate landed concurrently.
         if (user?.id) {

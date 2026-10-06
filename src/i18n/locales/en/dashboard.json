@@ -1874,7 +1874,10 @@
       "baselineKnown": "{{area}} is sitting at {{value}} out of 10 over the last 30 days. That is what we will compare against.",
       "baselineUnknown": "We do not have enough check-ins to set a starting point for {{area}} yet — we will record one as soon as you check in.",
       "settingFocus": "Setting your focus…",
-      "startFocus": "Start this focus"
+      "startFocus": "Start this focus",
+      "customDuration": "Custom",
+      "customDurationBlurb": "Pick your own number of days",
+      "customDurationHelp": "Between 7 and 365 days"
     },
     "active": {
       "title": "Your focus",
@@ -1908,7 +1911,14 @@
       "newFocus": "New focus",
       "takeABreak": "Take a break",
       "earlierFocuses": "Earlier focuses",
-      "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}",
+      "yourSchedule": "Your schedule",
+      "checkpoints": {
+        "checkin": "Check in",
+        "midpoint": "Midpoint",
+        "review": "Review"
+      },
+      "checkpointDay": "Day {{count}}"
     }
   },
   "therapistSuggestionCard": {
@@ -2491,6 +2501,12 @@
     "focus": {
       "noneTitle": "Set a focus to track real progress",
       "noneBody": "Choose one area to work on and we'll track your movement against where you started."
+    },
+    "goalProgress": {
+      "sinceArea": "since you started on {{area}}",
+      "checkpointToday": "Your next checkpoint is today.",
+      "checkpointIn_one": "Next checkpoint in {{count}} day.",
+      "checkpointIn_other": "Next checkpoint in {{count}} days."
     }
   },
   "historyPage": {

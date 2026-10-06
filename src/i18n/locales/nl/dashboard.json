@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}} staat op {{value}} van de 10 over de afgelopen 30 dagen. Daarmee vergelijken we.",
       "baselineUnknown": "We hebben nog niet genoeg check-ins om een startpunt voor {{area}} vast te stellen — we noteren er een zodra je incheckt.",
       "settingFocus": "Je focus wordt ingesteld…",
-      "startFocus": "Start deze focus"
+      "startFocus": "Start deze focus",
+      "customDuration": "Aangepast",
+      "customDurationBlurb": "Kies je eigen aantal dagen",
+      "customDurationHelp": "Tussen 7 en 365 dagen"
     },
     "active": {
       "title": "Jouw focus",
@@ -1603,7 +1606,14 @@
       "newFocus": "Nieuwe focus",
       "takeABreak": "Neem een pauze",
       "earlierFocuses": "Eerdere focussen",
-      "earlierFocusMeta": "{{area}} · {{started}} tot {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} tot {{ended}}",
+      "yourSchedule": "Jouw schema",
+      "checkpoints": {
+        "checkin": "Check-in",
+        "midpoint": "Middelpunt",
+        "review": "Terugblik"
+      },
+      "checkpointDay": "Dag {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "Stel een focus in om echte vooruitgang te volgen",
       "noneBody": "Kies één gebied om aan te werken en we volgen je verandering ten opzichte van je startpunt."
+    },
+    "goalProgress": {
+      "sinceArea": "sinds je begon met {{area}}",
+      "checkpointToday": "Je volgende checkpoint is vandaag.",
+      "checkpointIn_one": "Volgend checkpoint over {{count}} dag.",
+      "checkpointIn_other": "Volgend checkpoint over {{count}} dagen."
     }
   },
   "historyPage": {

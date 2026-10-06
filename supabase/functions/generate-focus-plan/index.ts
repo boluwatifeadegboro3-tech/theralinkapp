@@ -31,6 +31,26 @@ const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 const MAX_ACTIONS = 40;
 const MAX_CONCERNS = 40;
 
+// profiles.life_experiences is stored grouped — [{ group, items: string[] }]
+// — by the Focus Areas screen (src/lib/lifeExperiences.ts's canonical shape),
+// never a flat string[]. This mirrors that file's flattenItemIds() logic
+// (duplicated rather than imported: this runs in Deno, src/lib/ is bundled
+// for the client). Without this, every taxonomy-based selection silently
+// fails a `typeof v === "string"` check downstream and the plan falls back
+// to a generic default with no idea what the person actually selected.
+function flattenLifeExperienceIds(raw: unknown): string[] {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  const out: string[] = [];
+  if (typeof raw[0] === "object" && raw[0] !== null && "group" in (raw[0] as Record<string, unknown>)) {
+    for (const e of raw as Array<{ items?: unknown }>) {
+      if (Array.isArray(e?.items)) for (const id of e.items) if (id) out.push(String(id));
+    }
+  } else if (typeof raw[0] === "string") {
+    for (const id of raw as string[]) if (id) out.push(id);
+  }
+  return out;
+}
+
 interface LibraryAction {
   id: string;
   title: string;
@@ -164,6 +184,47 @@ const CARRY_TO_TRIGGER: Record<string, string[]> = {
   scared_to_be_judged: ["anxiety", "loneliness"],
   thoughts_that_scare_me: ["anxiety", "panic"],
 };
+
+// wellbeing_goals.area_key uses the small AREA_ORDER vocabulary from
+// src/hooks/useWellbeingAreas.ts (mood/stress/energy/sleep/emotional) —
+// distinct from the much larger carrying-tag id space above. This maps a
+// goal's area onto the same trigger vocabulary the action library already
+// scores against, so a goal can reuse the existing selection/round-robin
+// machinery below rather than needing a parallel system.
+const GOAL_AREA_TO_TRIGGERS: Record<string, string[]> = {
+  mood: ["low_mood"],
+  stress: ["stress", "overwhelm"],
+  energy: ["burnout", "low_energy"],
+  sleep: ["sleep"],
+  emotional: ["overthinking", "low_mood"],
+};
+
+function daysBetweenIso(a: string, b: string): number {
+  return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
+}
+
+/** Builds one synthetic, pacing-aware Concern from the person's active
+ * wellbeing_goals row, so their chosen focus gets a guaranteed daily action
+ * for as long as the goal runs — see buildGoalConcern's one call site below. */
+function buildGoalConcern(
+  goal: { area_key: string; statement: string; timeframe_days: number; started_on: string; ends_on: string },
+  today: string,
+): Concern {
+  const elapsed = Math.max(1, daysBetweenIso(goal.started_on, today) + 1);
+  const pace = goal.timeframe_days <= 21
+    ? `This is a focused ${goal.timeframe_days}-day push toward: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days} — steps for this should feel a little more frequent, not spaced out.`
+    : goal.timeframe_days > 60
+      ? `This is a steady ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days} — pace this gently; consistency matters more than intensity.`
+      : `This is a ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days}.`;
+  return {
+    label: goal.statement || `your ${goal.area_key} focus`,
+    categories: [],
+    triggers: GOAL_AREA_TO_TRIGGERS[goal.area_key] ?? [],
+    urgency: 5,
+    context: pace,
+    isGoal: true,
+  };
+}
 
 // None of the trauma_and_past carrying-tag ids above map to a "trauma"
 // trigger (they map to anxiety/low_mood/grief/overthinking instead), so a
@@ -739,6 +800,10 @@ export interface Concern {
   urgency: number;
   /** Free text the person gave when asked for context on this specific area. */
   context?: string;
+  /** True for the one synthetic concern built from the person's active
+   * wellbeing_goals row (see buildGoalConcern) — guarantees it a daily slot
+   * and lets reasonFor() reference the goal explicitly. */
+  isGoal?: boolean;
 }
 
 const STOP_WORDS = new Set([
@@ -1039,6 +1104,11 @@ async function composePlanActions(args: {
    * concern the AI leaves uncovered with a real step instead of the generic
    * uncoveredConcernAction() note. */
   fallbackByConcern?: Map<string, ComposedAction>;
+  /** A second, distinct real action per concern, when the round-robin had
+   * one available. Used only to top up a plan whose total is suspiciously
+   * close to its own concern count, so the total action count doesn't swing
+   * between calls purely from AI variance. */
+  secondaryFallbackByConcern?: Map<string, ComposedAction>;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
@@ -1085,7 +1155,10 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
           { role: "user", content: user },
         ],
         response_format: { type: "json_object" },
-        temperature: 0.6,
+        // Slightly lower than a fully creative 0.6 — reduces run-to-run
+        // swings in how many actions a given concern gets (see the depth
+        // top-up above), while still varying wording/specificity per person.
+        temperature: 0.45,
       }),
     });
     if (!res.ok) {
@@ -1175,6 +1248,27 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
     for (const label of concernLabels) {
       if (!covered.has(label)) {
         out.push(args.fallbackByConcern?.get(label) ?? uncoveredConcernAction(label, args.language));
+      }
+    }
+
+    // Depth top-up: if this call landed at or just past the bare "one action
+    // per concern" floor, a second independent call for the same person
+    // (e.g. right after they add one more focus area) could easily land a
+    // little lower — which silently drops the dashboard's "view more"
+    // control along with it. Pad with a second real, already-scored action
+    // per concern (when the round-robin had one) until the total has some
+    // headroom above the concern count, so the visible step count doesn't
+    // swing on AI variance alone.
+    const depthTarget = Math.min(concernLabels.length + 2, MAX_ACTIONS);
+    if (out.length < depthTarget && args.secondaryFallbackByConcern) {
+      const usedIds = new Set(out.map((a) => a.action_id).filter(Boolean) as string[]);
+      for (const label of concernLabels) {
+        if (out.length >= depthTarget) break;
+        const extra = args.secondaryFallbackByConcern.get(label);
+        if (!extra) continue;
+        if (extra.action_id && usedIds.has(extra.action_id)) continue;
+        out.push(extra);
+        if (extra.action_id) usedIds.add(extra.action_id);
       }
     }
     return out;
@@ -1278,7 +1372,18 @@ Deno.serve(async (req) => {
       .eq("id", user.id)
       .maybeSingle();
 
-    const carrying: string[] = bodyLifeExperiences ?? ((profile as any)?.life_experiences ?? []);
+    // Server-side, not client-trusted — reused by buildGoalConcern() below
+    // to give the person's own set wellbeing goal a guaranteed daily step.
+    const { data: activeGoalRow } = await admin
+      .from("wellbeing_goals")
+      .select("area_key, statement, timeframe_days, started_on, ends_on")
+      .eq("user_id", user.id)
+      .in("status", ["active", "paused"])
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    const carrying: string[] = flattenLifeExperienceIds(bodyLifeExperiences ?? (profile as any)?.life_experiences ?? []);
     // The person's own words answering a clarifying question for a specific
     // focus area (asked on the Focus Areas screen when the area was too
     // situational for generic steps to fit) — keyed by that area's id.
@@ -1478,6 +1583,13 @@ Deno.serve(async (req) => {
           stress,
         );
 
+    // The person's own set wellbeing goal gets a guaranteed concern slot,
+    // first in line, for as long as the goal runs — see buildGoalConcern().
+    if (activeGoalRow) {
+      concerns.unshift(buildGoalConcern(activeGoalRow as any, today));
+      if (concerns.length > MAX_CONCERNS) concerns.length = MAX_CONCERNS;
+    }
+
     const acknowledgement = buildAcknowledgement(concerns);
 
     // One action per selected concern, most urgent first. Plans with more
@@ -1582,6 +1694,7 @@ Deno.serve(async (req) => {
       if (traumaCarryingUnaddressed && (!concern || !a.triggers.some((t) => concern.triggers.includes(t)))) {
         return "This won't address everything you're carrying, but it's a steady, gentle step for right now.";
       }
+      if (concern?.isGoal) return `This moves you toward the focus you set: "${concern.label}".`;
       if (concern) return `This is here for the ${concern.label} you told us about.`;
       const matched = a.triggers.find((t) => triggers.includes(t));
       if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
@@ -1606,6 +1719,31 @@ Deno.serve(async (req) => {
       const picked = chosen.get(slot);
       if (!picked) return;
       fallbackByConcern.set(concern.label, {
+        title: picked.action.title,
+        body: picked.action.body,
+        action_id: picked.action.id,
+        route: picked.action.route,
+        category: picked.action.category,
+        concern: concern.label,
+        reason: reasonFor(picked.action, picked.concern ?? concern),
+      });
+    });
+
+    // A second, distinct real action per concern, when the round-robin gave
+    // one (only possible when concerns.length < SLOTS.length, so a concern
+    // picks up more than one slot). Used only to top up a plan whose total
+    // landed suspiciously close to its own concern count — e.g. the AI gave
+    // exactly one action per concern on this call where it gave two or three
+    // on a previous one — so the dashboard's "view more" control doesn't
+    // flicker in and out purely from run-to-run AI variance.
+    const secondaryFallbackByConcern = new Map<string, ComposedAction>();
+    slotList.forEach((slot, idx) => {
+      const concern = assignment[idx];
+      if (!concern || secondaryFallbackByConcern.has(concern.label)) return;
+      const first = fallbackByConcern.get(concern.label);
+      const picked = chosen.get(slot);
+      if (!picked || !first || picked.action.id === first.action_id) return;
+      secondaryFallbackByConcern.set(concern.label, {
         title: picked.action.title,
         body: picked.action.body,
         action_id: picked.action.id,
@@ -1667,6 +1805,7 @@ Deno.serve(async (req) => {
           traumaHonestyNote,
           language: body?.language,
           fallbackByConcern,
+          secondaryFallbackByConcern,
         });
 
     const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;

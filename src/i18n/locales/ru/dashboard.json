@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}} находится на уровне {{value}} из 10 за последние 30 дней. Именно с этим мы будем сравнивать.",
       "baselineUnknown": "У нас пока недостаточно чек-инов, чтобы установить отправную точку для {{area}} — мы зафиксируем её, как только вы сделаете чек-ин.",
       "settingFocus": "Устанавливаем вашу цель…",
-      "startFocus": "Начать эту цель"
+      "startFocus": "Начать эту цель",
+      "customDuration": "Свой вариант",
+      "customDurationBlurb": "Выберите своё количество дней",
+      "customDurationHelp": "От 7 до 365 дней"
     },
     "active": {
       "title": "Ваша цель",
@@ -1603,7 +1606,14 @@
       "newFocus": "Новая цель",
       "takeABreak": "Сделать перерыв",
       "earlierFocuses": "Предыдущие цели",
-      "earlierFocusMeta": "{{area}} · {{started}} – {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} – {{ended}}",
+      "yourSchedule": "Ваш график",
+      "checkpoints": {
+        "checkin": "Отметка",
+        "midpoint": "Середина",
+        "review": "Итоги"
+      },
+      "checkpointDay": "День {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "Задайте цель, чтобы отслеживать реальный прогресс",
       "noneBody": "Выберите одну область для работы, и мы будем отслеживать изменения относительно стартовой точки."
+    },
+    "goalProgress": {
+      "sinceArea": "с тех пор как вы начали работать над «{{area}}»",
+      "checkpointToday": "Ваша следующая отметка — сегодня.",
+      "checkpointIn_one": "Следующая отметка через {{count}} день.",
+      "checkpointIn_other": "Следующая отметка через {{count}} дней."
     }
   },
   "historyPage": {

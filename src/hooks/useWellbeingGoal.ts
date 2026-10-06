@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { AREA_ORDER, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
+import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
 
 /**
  * Phase 6 — one wellbeing goal at a time, with a recorded starting point,
@@ -48,6 +49,13 @@ export function outcomeLabel(t: TFunction, outcome: string): string {
   return slug ? t(`focusGoal.outcomes.${slug}`) : outcome;
 }
 
+/** DB column is `timeframe_days CHECK (BETWEEN 7 AND 365)` — keep any
+ * user-entered custom duration inside that same range before it's saved. */
+export function clampTimeframeDays(days: number): number {
+  if (!Number.isFinite(days)) return 30;
+  return Math.min(365, Math.max(7, Math.round(days)));
+}
+
 export function timeframeOptions(t: TFunction) {
   return TIMEFRAME_OPTIONS.map((opt, i) => ({
     days: opt.days,
@@ -75,6 +83,42 @@ export function suggestStatement(t: TFunction, areaKey: string, outcome: string)
 export function daysBetween(a: string, b: string) {
   const ms = new Date(b).getTime() - new Date(a).getTime();
   return Math.round(ms / 86400000);
+}
+
+export interface GoalCheckpoint {
+  dayNumber: number;
+  date: string;
+  kind: 'checkin' | 'midpoint' | 'review';
+}
+
+/**
+ * Deterministic checkpoints at 25/50/75/100% of a goal's own timeframe —
+ * no new table, nothing to go stale: started_on/ends_on/timeframe_days
+ * already fully determine these. Scales naturally: close together for a
+ * short goal, further apart for a long one. The 100% mark is exactly
+ * `ends_on`, which is the existing end-of-timeframe review flow already
+ * built into WellbeingGoal.tsx's finish() — reused as-is, not rebuilt.
+ */
+export function computeCheckpoints(goal: Pick<WellbeingGoal, 'started_on' | 'timeframe_days'>): GoalCheckpoint[] {
+  const total = goal.timeframe_days;
+  const marks: Array<[number, GoalCheckpoint['kind']]> = [
+    [0.25, 'checkin'],
+    [0.5, 'midpoint'],
+    [0.75, 'checkin'],
+    [1, 'review'],
+  ];
+  const start = new Date(goal.started_on);
+  return marks.map(([frac, kind]) => {
+    const dayNumber = Math.max(1, Math.round(total * frac));
+    const date = new Date(start);
+    date.setDate(date.getDate() + dayNumber);
+    return { dayNumber, date: date.toISOString().slice(0, 10), kind };
+  });
+}
+
+/** The next checkpoint that hasn't passed yet, or null once all have. */
+export function nextCheckpoint(goal: Pick<WellbeingGoal, 'started_on' | 'timeframe_days'>, today: string): GoalCheckpoint | null {
+  return computeCheckpoints(goal).find((c) => c.date >= today) ?? null;
 }
 
 export function useActiveGoal() {
@@ -159,6 +203,10 @@ export function useCreateGoal() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['wellbeing-goal'] });
       qc.invalidateQueries({ queryKey: ['wellbeing-goals-past'] });
+      // generate-focus-plan now reads the active goal server-side and gives
+      // it a guaranteed daily step — without this, a newly-set goal has no
+      // visible effect until the plan's own next natural regeneration.
+      markFocusPlanDirty();
     },
   });
 }
@@ -170,9 +218,13 @@ export function useUpdateGoal() {
       const { error } = await supabase.from('wellbeing_goals').update(patch as never).eq('id', id);
       if (error) throw error;
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       qc.invalidateQueries({ queryKey: ['wellbeing-goal'] });
       qc.invalidateQueries({ queryKey: ['wellbeing-goals-past'] });
+      // A patch that ends the goal (status -> completed/ended) should drop
+      // its guaranteed daily step the same day, not linger until tomorrow.
+      const status = variables.patch.status;
+      if (status === 'completed' || status === 'ended') markFocusPlanDirty();
     },
   });
 }

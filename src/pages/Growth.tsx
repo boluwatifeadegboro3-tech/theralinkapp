@@ -16,7 +16,8 @@ import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCa
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-import { useActiveGoal, daysBetween } from '@/hooks/useWellbeingGoal';
+import { useActiveGoal, daysBetween, goalAreaLabel, nextCheckpoint } from '@/hooks/useWellbeingGoal';
+import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -251,6 +252,68 @@ function FocusChip() {
 }
 
 /**
+ * The rebuilt lower section's one goal-tied block — deliberately not a
+ * numbered section like Patterns/What's going well/What helps below it,
+ * since it's personally-set, not pattern-mined. Renders nothing when there's
+ * no active goal: the header's own FocusChip above already owns the "set a
+ * focus" call to action, so a second one here would just duplicate it.
+ * Calls useActiveGoal()/useWellbeingAreas('30d') directly (same hooks
+ * WellbeingGoal.tsx already uses) rather than folding into useProgressStory,
+ * whose data is driven by this page's own selectable day-range tabs — a
+ * goal's baseline comparison is intentionally always a fixed 30-day window,
+ * so it must not drift when the user taps a different range tab.
+ */
+function GoalProgressSection() {
+  const { t } = useTranslation('dashboard');
+  const { data: goal, isLoading } = useActiveGoal();
+  const { data: areas } = useWellbeingAreas('30d');
+  if (isLoading || !goal) return null;
+
+  const current = areas?.byKey[goal.area_key as AreaKey]?.current ?? null;
+  const movement =
+    current != null && goal.baseline_value != null
+      ? Math.round((current - Number(goal.baseline_value)) * 10) / 10
+      : null;
+  const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
+  const today = new Date().toISOString().slice(0, 10);
+  const checkpoint = nextCheckpoint(goal, today);
+  const checkpointDays = checkpoint ? daysBetween(today, checkpoint.date) : null;
+
+  return (
+    <section
+      className="rounded-2xl p-5 space-y-2"
+      style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}
+    >
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+        {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+      </p>
+      <p className="text-sm font-semibold text-foreground">{goal.statement}</p>
+      {movement != null && (
+        <p className="text-xs text-muted-foreground">
+          {Math.abs(movement) < 0.5
+            ? t('focusGoal.active.aboutTheSame')
+            : movement > 0
+              ? t('focusGoal.active.better', { amount: movement })
+              : t('focusGoal.active.harder', { amount: Math.abs(movement) })}
+          {' '}
+          {t('growthPage.goalProgress.sinceArea', { area: goalAreaLabel(t, goal.area_key).toLowerCase() })}
+        </p>
+      )}
+      {checkpointDays != null && (
+        <p className="text-xs text-muted-foreground">
+          {checkpointDays <= 0
+            ? t('growthPage.goalProgress.checkpointToday')
+            : t('growthPage.goalProgress.checkpointIn', { count: checkpointDays })}
+        </p>
+      )}
+      <Link to="/focus/goal" className="inline-block text-xs font-medium text-primary">
+        {t('focusGoal.active.seeTheDetail')}
+      </Link>
+    </section>
+  );
+}
+
+/**
  * The page's single headline card: score + trend chart + streak/focus chips
  * + one plain sentence of what's happening + (at most) one next step. This
  * replaces four previously separate, stacked cards (score, streak, focus,
@@ -333,6 +396,8 @@ export default function Growth() {
             : <Learning text={t('growthPage.learning.carrying')} />}
         </section>
         <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
+
+        <GoalProgressSection />
 
         <section><SectionHeading number="01" title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}</section>
 

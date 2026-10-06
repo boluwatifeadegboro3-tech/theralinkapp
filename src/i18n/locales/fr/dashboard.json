@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}} se situe à {{value}} sur 10 au cours des 30 derniers jours. C'est à cela que nous comparerons.",
       "baselineUnknown": "Nous n'avons pas encore assez de check-ins pour établir un point de départ pour {{area}} — nous en enregistrerons un dès que vous ferez un check-in.",
       "settingFocus": "Définition de votre priorité…",
-      "startFocus": "Démarrer cette priorité"
+      "startFocus": "Démarrer cette priorité",
+      "customDuration": "Personnalisé",
+      "customDurationBlurb": "Choisissez votre propre nombre de jours",
+      "customDurationHelp": "Entre 7 et 365 jours"
     },
     "active": {
       "title": "Votre priorité",
@@ -1603,7 +1606,14 @@
       "newFocus": "Nouvelle priorité",
       "takeABreak": "Faire une pause",
       "earlierFocuses": "Priorités précédentes",
-      "earlierFocusMeta": "{{area}} · du {{started}} au {{ended}}"
+      "earlierFocusMeta": "{{area}} · du {{started}} au {{ended}}",
+      "yourSchedule": "Votre calendrier",
+      "checkpoints": {
+        "checkin": "Point d'étape",
+        "midpoint": "Mi-parcours",
+        "review": "Bilan"
+      },
+      "checkpointDay": "Jour {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "Définissez un objectif pour suivre une vraie progression",
       "noneBody": "Choisissez un domaine à travailler et nous suivrons votre évolution par rapport à votre point de départ."
+    },
+    "goalProgress": {
+      "sinceArea": "depuis que vous avez commencé sur {{area}}",
+      "checkpointToday": "Votre prochaine étape est aujourd'hui.",
+      "checkpointIn_one": "Prochaine étape dans {{count}} jour.",
+      "checkpointIn_other": "Prochaine étape dans {{count}} jours."
     }
   },
   "historyPage": {
