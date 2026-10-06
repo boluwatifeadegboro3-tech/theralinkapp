@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}}은(는) 지난 30일 동안 10점 만점에 {{value}}점이에요. 이걸 기준으로 비교할 거예요.",
       "baselineUnknown": "{{area}}의 출발점을 정하기에는 아직 체크인이 부족해요 — 체크인하는 즉시 기록할게요.",
       "settingFocus": "집중 영역 설정 중…",
-      "startFocus": "이 목표 시작하기"
+      "startFocus": "이 목표 시작하기",
+      "customDuration": "직접 설정",
+      "customDurationBlurb": "원하는 일수를 직접 선택하세요",
+      "customDurationHelp": "7일에서 365일 사이"
     },
     "active": {
       "title": "당신의 집중 목표",
@@ -1603,7 +1606,14 @@
       "newFocus": "새 목표",
       "takeABreak": "잠시 쉬기",
       "earlierFocuses": "이전 목표들",
-      "earlierFocusMeta": "{{area}} · {{started}} ~ {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} ~ {{ended}}",
+      "yourSchedule": "나의 일정",
+      "checkpoints": {
+        "checkin": "체크인",
+        "midpoint": "중간 지점",
+        "review": "돌아보기"
+      },
+      "checkpointDay": "{{count}}일째"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "목표를 설정해서 실제 진전을 추적하세요",
       "noneBody": "작업할 영역을 하나 선택하면 시작 시점과 비교한 변화를 추적해 드려요."
+    },
+    "goalProgress": {
+      "sinceArea": "{{area}}을(를) 시작한 이후로",
+      "checkpointToday": "다음 체크포인트는 오늘이에요.",
+      "checkpointIn_one": "다음 체크포인트까지 {{count}}일 남았어요.",
+      "checkpointIn_other": "다음 체크포인트까지 {{count}}일 남았어요."
     }
   },
   "historyPage": {

@@ -1820,7 +1820,10 @@
       "baselineKnown": "{{area}} berada di {{value}} dari 10 selama 30 hari terakhir. Itulah yang akan kami bandingkan.",
       "baselineUnknown": "Kami belum memiliki cukup check-in untuk menetapkan titik awal untuk {{area}} — kami akan mencatatnya segera setelah Anda check-in.",
       "settingFocus": "Menetapkan fokus Anda…",
-      "startFocus": "Mulai fokus ini"
+      "startFocus": "Mulai fokus ini",
+      "customDuration": "Kustom",
+      "customDurationBlurb": "Pilih jumlah hari Anda sendiri",
+      "customDurationHelp": "Antara 7 dan 365 hari"
     },
     "active": {
       "title": "Fokus Anda",
@@ -1854,7 +1857,14 @@
       "newFocus": "Fokus baru",
       "takeABreak": "Istirahat sejenak",
       "earlierFocuses": "Fokus sebelumnya",
-      "earlierFocusMeta": "{{area}} · {{started}} hingga {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} hingga {{ended}}",
+      "yourSchedule": "Jadwal Anda",
+      "checkpoints": {
+        "checkin": "Check-in",
+        "midpoint": "Titik tengah",
+        "review": "Tinjauan"
+      },
+      "checkpointDay": "Hari ke-{{count}}"
     }
   },
   "therapistSuggestionCard": {
@@ -2432,6 +2442,12 @@
     "focus": {
       "noneTitle": "Tetapkan fokus untuk melacak kemajuan nyata",
       "noneBody": "Pilih satu area untuk dikerjakan dan kami akan melacak perubahanmu dibandingkan titik awal."
+    },
+    "goalProgress": {
+      "sinceArea": "sejak Anda memulai {{area}}",
+      "checkpointToday": "Checkpoint berikutnya Anda adalah hari ini.",
+      "checkpointIn_one": "Checkpoint berikutnya dalam {{count}} hari.",
+      "checkpointIn_other": "Checkpoint berikutnya dalam {{count}} hari."
     }
   },
   "historyPage": {

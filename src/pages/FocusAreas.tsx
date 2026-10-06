@@ -23,6 +23,7 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { NEEDS_CONTEXT_IDS } from '@/lib/focusAreaContext';
 import { FocusContextDialog, type FocusContextQuestion } from '@/components/focus/FocusContextDialog';
+import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
 
 export default function FocusAreas() {
   const { t } = useTranslation('dashboard');
@@ -108,9 +109,7 @@ export default function FocusAreas() {
     // a real regenerate instead of serving its own or the edge function's
     // cached pre-edit plan. See useFocusActionPlan.ts's `load()` — it reads
     // this flag and passes `force: true` through to the edge function.
-    try {
-      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
-    } catch { /* storage unavailable */ }
+    markFocusPlanDirty();
   }, [user?.id, toast, refreshProfile, queryClient, t, areaContext]);
 
 

@@ -23,6 +23,7 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
   const { t } = useTranslation('support');
   const { country, setCountry, suggestion, ready } = useCrisisCountry();
   const [search, setSearch] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
   const resolved = findCrisisCountry(country);
   const suggested = findCrisisCountry(suggestion);
 
@@ -60,35 +61,42 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              onFocus={() => setIsOpen(true)}
+              onBlur={() => setTimeout(() => setIsOpen(false), 150)}
               placeholder={t('crisisSupport.searchCountries')}
               className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
-          <ul
-            className="max-h-56 overflow-y-auto overscroll-contain py-1"
-            style={{ WebkitOverflowScrolling: 'touch' }}
-          >
-            {matches.length === 0 && (
-              <li className="px-3 py-3 text-sm text-muted-foreground">{t('crisisSupport.noCountryFound')}</li>
-            )}
-            {matches.map((c) => {
-              const active = country === c.code;
-              return (
-                <li key={c.code}>
-                  <button
-                    type="button"
-                    onClick={() => setCountry(c.code)}
-                    className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm ${
-                      active ? 'text-foreground font-medium bg-muted' : 'text-foreground/90'
-                    }`}
-                  >
-                    <Check className={`h-4 w-4 shrink-0 ${active ? 'opacity-100' : 'opacity-0'}`} aria-hidden />
-                    {c.name}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          {isOpen && (
+            <ul
+              className="max-h-56 overflow-y-auto overscroll-contain py-1"
+              style={{ WebkitOverflowScrolling: 'touch' }}
+            >
+              {matches.length === 0 && (
+                <li className="px-3 py-3 text-sm text-muted-foreground">{t('crisisSupport.noCountryFound')}</li>
+              )}
+              {matches.map((c) => {
+                const active = country === c.code;
+                return (
+                  <li key={c.code}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCountry(c.code);
+                        setIsOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm ${
+                        active ? 'text-foreground font-medium bg-muted' : 'text-foreground/90'
+                      }`}
+                    >
+                      <Check className={`h-4 w-4 shrink-0 ${active ? 'opacity-100' : 'opacity-0'}`} aria-hidden />
+                      {c.name}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
         {country && (
           <p className="text-xs text-muted-foreground">{t('crisisSupport.showingSupportFor', { country: countryName(country) })}</p>

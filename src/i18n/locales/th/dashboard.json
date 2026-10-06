@@ -1820,7 +1820,10 @@
       "baselineKnown": "{{area}} อยู่ที่ {{value}} จาก 10 ใน 30 วันที่ผ่านมา นี่คือสิ่งที่เราจะใช้เปรียบเทียบ",
       "baselineUnknown": "เรายังมีการเช็กอินไม่มากพอที่จะกำหนดจุดเริ่มต้นสำหรับ {{area}} เราจะบันทึกทันทีที่คุณเช็กอิน",
       "settingFocus": "กำลังตั้งค่าโฟกัสของคุณ…",
-      "startFocus": "เริ่มโฟกัสนี้"
+      "startFocus": "เริ่มโฟกัสนี้",
+      "customDuration": "กำหนดเอง",
+      "customDurationBlurb": "เลือกจำนวนวันของคุณเอง",
+      "customDurationHelp": "ระหว่าง 7 ถึง 365 วัน"
     },
     "active": {
       "title": "โฟกัสของคุณ",
@@ -1854,7 +1857,14 @@
       "newFocus": "โฟกัสใหม่",
       "takeABreak": "พักสักหน่อย",
       "earlierFocuses": "โฟกัสก่อนหน้า",
-      "earlierFocusMeta": "{{area}} · {{started}} ถึง {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} ถึง {{ended}}",
+      "yourSchedule": "ตารางของคุณ",
+      "checkpoints": {
+        "checkin": "เช็กอิน",
+        "midpoint": "จุดกึ่งกลาง",
+        "review": "ทบทวน"
+      },
+      "checkpointDay": "วันที่ {{count}}"
     }
   },
   "therapistSuggestionCard": {
@@ -2432,6 +2442,12 @@
     "focus": {
       "noneTitle": "ตั้งเป้าหมายเพื่อติดตามความก้าวหน้าที่แท้จริง",
       "noneBody": "เลือกด้านที่จะทำงาน แล้วเราจะติดตามการเปลี่ยนแปลงเทียบกับจุดเริ่มต้นของคุณ"
+    },
+    "goalProgress": {
+      "sinceArea": "ตั้งแต่คุณเริ่มที่ {{area}}",
+      "checkpointToday": "จุดตรวจสอบถัดไปของคุณคือวันนี้",
+      "checkpointIn_one": "จุดตรวจสอบถัดไปในอีก {{count}} วัน",
+      "checkpointIn_other": "จุดตรวจสอบถัดไปในอีก {{count}} วัน"
     }
   },
   "historyPage": {

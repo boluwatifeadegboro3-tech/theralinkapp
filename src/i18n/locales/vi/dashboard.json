@@ -1567,7 +1567,10 @@
       "baselineKnown": "{{area}} đang ở mức {{value}} trên 10 trong 30 ngày qua. Đó là những gì chúng tôi sẽ dùng để so sánh.",
       "baselineUnknown": "Chúng tôi chưa có đủ lần điểm danh để thiết lập điểm khởi đầu cho {{area}} — chúng tôi sẽ ghi lại một điểm ngay khi bạn điểm danh.",
       "settingFocus": "Đang thiết lập trọng tâm của bạn…",
-      "startFocus": "Bắt đầu trọng tâm này"
+      "startFocus": "Bắt đầu trọng tâm này",
+      "customDuration": "Tùy chỉnh",
+      "customDurationBlurb": "Tự chọn số ngày của bạn",
+      "customDurationHelp": "Từ 7 đến 365 ngày"
     },
     "active": {
       "title": "Trọng tâm của bạn",
@@ -1601,7 +1604,14 @@
       "newFocus": "Trọng tâm mới",
       "takeABreak": "Nghỉ ngơi một chút",
       "earlierFocuses": "Các trọng tâm trước đây",
-      "earlierFocusMeta": "{{area}} · {{started}} đến {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} đến {{ended}}",
+      "yourSchedule": "Lịch trình của bạn",
+      "checkpoints": {
+        "checkin": "Check-in",
+        "midpoint": "Điểm giữa",
+        "review": "Đánh giá"
+      },
+      "checkpointDay": "Ngày {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2432,6 +2442,12 @@
     "focus": {
       "noneTitle": "Đặt mục tiêu để theo dõi tiến bộ thực sự",
       "noneBody": "Chọn một lĩnh vực để tập trung và chúng tôi sẽ theo dõi sự thay đổi so với điểm bắt đầu của bạn."
+    },
+    "goalProgress": {
+      "sinceArea": "kể từ khi bạn bắt đầu với {{area}}",
+      "checkpointToday": "Mốc kiểm tra tiếp theo của bạn là hôm nay.",
+      "checkpointIn_one": "Mốc kiểm tra tiếp theo sau {{count}} ngày.",
+      "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
     }
   },
   "historyPage": {

@@ -1570,7 +1570,10 @@
       "baselineKnown": "{{area}}は直近30日間で10点中{{value}}です。これを基準に比較します。",
       "baselineUnknown": "{{area}}の出発点を設定するには、まだチェックインが不足しています — チェックインするとすぐに記録します。",
       "settingFocus": "フォーカスを設定中…",
-      "startFocus": "このフォーカスを始める"
+      "startFocus": "このフォーカスを始める",
+      "customDuration": "カスタム",
+      "customDurationBlurb": "日数を自分で選ぶ",
+      "customDurationHelp": "7日から365日の間"
     },
     "active": {
       "title": "あなたのフォーカス",
@@ -1604,7 +1607,14 @@
       "newFocus": "新しいフォーカス",
       "takeABreak": "休憩する",
       "earlierFocuses": "過去のフォーカス",
-      "earlierFocusMeta": "{{area}} · {{started}} 〜 {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} 〜 {{ended}}",
+      "yourSchedule": "あなたのスケジュール",
+      "checkpoints": {
+        "checkin": "チェックイン",
+        "midpoint": "中間地点",
+        "review": "振り返り"
+      },
+      "checkpointDay": "{{count}}日目"
     }
   },
   "journalNewEntryPage": {
@@ -2435,6 +2445,12 @@
     "focus": {
       "noneTitle": "目標を設定して本当の進歩を追跡しましょう",
       "noneBody": "取り組む分野を1つ選んでください。開始時点からの変化を追跡します。"
+    },
+    "goalProgress": {
+      "sinceArea": "{{area}}を始めてから",
+      "checkpointToday": "次のチェックポイントは今日です。",
+      "checkpointIn_one": "次のチェックポイントまであと{{count}}日です。",
+      "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
     }
   },
   "historyPage": {

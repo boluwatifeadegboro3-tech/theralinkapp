@@ -1570,7 +1570,10 @@
       "baselineKnown": "{{area}} liegt bei {{value}} von 10 über die letzten 30 Tage. Damit werden wir vergleichen.",
       "baselineUnknown": "Wir haben noch nicht genug Check-ins, um einen Ausgangspunkt für {{area}} festzulegen — wir erfassen einen, sobald du dich eincheckst.",
       "settingFocus": "Dein Fokus wird festgelegt…",
-      "startFocus": "Diesen Fokus starten"
+      "startFocus": "Diesen Fokus starten",
+      "customDuration": "Individuell",
+      "customDurationBlurb": "Wähle deine eigene Anzahl an Tagen",
+      "customDurationHelp": "Zwischen 7 und 365 Tagen"
     },
     "active": {
       "title": "Dein Fokus",
@@ -1604,7 +1607,14 @@
       "newFocus": "Neuer Fokus",
       "takeABreak": "Eine Pause einlegen",
       "earlierFocuses": "Frühere Fokusse",
-      "earlierFocusMeta": "{{area}} · {{started}} bis {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} bis {{ended}}",
+      "yourSchedule": "Dein Zeitplan",
+      "checkpoints": {
+        "checkin": "Check-in",
+        "midpoint": "Zwischenstand",
+        "review": "Rückblick"
+      },
+      "checkpointDay": "Tag {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2435,6 +2445,12 @@
     "focus": {
       "noneTitle": "Setze dir ein Ziel, um echten Fortschritt zu sehen",
       "noneBody": "Wähle einen Bereich aus und wir verfolgen deine Entwicklung gegenüber deinem Startpunkt."
+    },
+    "goalProgress": {
+      "sinceArea": "seit Beginn bei {{area}}",
+      "checkpointToday": "Dein nächster Meilenstein ist heute.",
+      "checkpointIn_one": "Nächster Meilenstein in {{count}} Tag.",
+      "checkpointIn_other": "Nächster Meilenstein in {{count}} Tagen."
     }
   },
   "historyPage": {

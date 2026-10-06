@@ -1569,7 +1569,10 @@
       "baselineKnown": "{{area}} son 30 günde 10 üzerinden {{value}} seviyesinde. Karşılaştırma yapacağımız şey bu.",
       "baselineUnknown": "{{area}} için bir başlangıç noktası belirlemek için henüz yeterli check-in yok — check-in yapar yapmaz bir tanesini kaydedeceğiz.",
       "settingFocus": "Odağın ayarlanıyor…",
-      "startFocus": "Bu odağı başlat"
+      "startFocus": "Bu odağı başlat",
+      "customDuration": "Özel",
+      "customDurationBlurb": "Kendi gün sayınızı seçin",
+      "customDurationHelp": "7 ile 365 gün arasında"
     },
     "active": {
       "title": "Odağın",
@@ -1603,7 +1606,14 @@
       "newFocus": "Yeni odak",
       "takeABreak": "Bir mola ver",
       "earlierFocuses": "Önceki odaklar",
-      "earlierFocusMeta": "{{area}} · {{started}} - {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} - {{ended}}",
+      "yourSchedule": "Programınız",
+      "checkpoints": {
+        "checkin": "Check-in",
+        "midpoint": "Orta nokta",
+        "review": "Değerlendirme"
+      },
+      "checkpointDay": "{{count}}. gün"
     }
   },
   "journalNewEntryPage": {
@@ -2434,6 +2444,12 @@
     "focus": {
       "noneTitle": "Gerçek ilerlemeyi takip etmek için bir odak belirle",
       "noneBody": "Üzerinde çalışacağın bir alan seç, başlangıç noktana göre değişimini takip edelim."
+    },
+    "goalProgress": {
+      "sinceArea": "{{area}} konusuna başladığınızdan beri",
+      "checkpointToday": "Bir sonraki kontrol noktanız bugün.",
+      "checkpointIn_one": "Sonraki kontrol noktası {{count}} gün sonra.",
+      "checkpointIn_other": "Sonraki kontrol noktası {{count}} gün sonra."
     }
   },
   "historyPage": {

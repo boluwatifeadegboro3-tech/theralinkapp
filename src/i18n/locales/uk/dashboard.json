@@ -1577,7 +1577,10 @@
       "baselineKnown": "{{area}} зараз на рівні {{value}} з 10 за останні 30 днів. Саме з цим ми будемо порівнювати.",
       "baselineUnknown": "У нас поки недостатньо чек-інів, щоб встановити відправну точку для {{area}} — ми зафіксуємо її, щойно ти зробиш чек-ін.",
       "settingFocus": "Встановлюємо твій фокус…",
-      "startFocus": "Почати цей фокус"
+      "startFocus": "Почати цей фокус",
+      "customDuration": "Власний варіант",
+      "customDurationBlurb": "Виберіть свою кількість днів",
+      "customDurationHelp": "Від 7 до 365 днів"
     },
     "active": {
       "title": "Твій фокус",
@@ -1613,7 +1616,14 @@
       "newFocus": "Новий фокус",
       "takeABreak": "Зробити перерву",
       "earlierFocuses": "Попередні фокуси",
-      "earlierFocusMeta": "{{area}} · {{started}} до {{ended}}"
+      "earlierFocusMeta": "{{area}} · {{started}} до {{ended}}",
+      "yourSchedule": "Ваш графік",
+      "checkpoints": {
+        "checkin": "Відмітка",
+        "midpoint": "Середина",
+        "review": "Підсумок"
+      },
+      "checkpointDay": "День {{count}}"
     }
   },
   "journalNewEntryPage": {
@@ -2444,6 +2454,14 @@
     "focus": {
       "noneTitle": "Встановіть фокус, щоб бачити реальний прогрес",
       "noneBody": "Виберіть одну сферу для роботи, і ми відстежуватимемо зміни відносно вашої стартової точки."
+    },
+    "goalProgress": {
+      "sinceArea": "відколи ви почали працювати над «{{area}}»",
+      "checkpointToday": "Ваша наступна відмітка — сьогодні.",
+      "checkpointIn_one": "Наступна відмітка через {{count}} день.",
+      "checkpointIn_few": "Наступна відмітка через {{count}} дні.",
+      "checkpointIn_many": "Наступна відмітка через {{count}} днів.",
+      "checkpointIn_other": "Наступна відмітка через {{count}} дня."
     }
   },
   "historyPage": {

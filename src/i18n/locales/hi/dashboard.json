@@ -1570,7 +1570,10 @@
       "baselineKnown": "पिछले 30 दिनों में {{area}} 10 में से {{value}} पर है। हम इसी से तुलना करेंगे।",
       "baselineUnknown": "अभी हमारे पास {{area}} के लिए शुरुआती बिंदु सेट करने के लिए पर्याप्त चेक-इन नहीं हैं — जैसे ही आप चेक-इन करेंगे हम एक रिकॉर्ड करेंगे।",
       "settingFocus": "आपका फोकस सेट किया जा रहा है…",
-      "startFocus": "यह फोकस शुरू करें"
+      "startFocus": "यह फोकस शुरू करें",
+      "customDuration": "अनुकूलित",
+      "customDurationBlurb": "अपने दिनों की संख्या खुद चुनें",
+      "customDurationHelp": "7 से 365 दिनों के बीच"
     },
     "active": {
       "title": "आपका फोकस",
@@ -1604,7 +1607,14 @@
       "newFocus": "नया फोकस",
       "takeABreak": "एक ब्रेक लें",
       "earlierFocuses": "पिछले फोकस",
-      "earlierFocusMeta": "{{area}} · {{started}} से {{ended}} तक"
+      "earlierFocusMeta": "{{area}} · {{started}} से {{ended}} तक",
+      "yourSchedule": "आपका शेड्यूल",
+      "checkpoints": {
+        "checkin": "चेक-इन",
+        "midpoint": "मध्यबिंदु",
+        "review": "समीक्षा"
+      },
+      "checkpointDay": "दिन {{count}}"
     }
   },
   "activityPage": {
@@ -1954,6 +1964,12 @@
     "focus": {
       "noneTitle": "असली प्रगति देखने के लिए एक फोकस तय करें",
       "noneBody": "काम करने के लिए एक क्षेत्र चुनें और हम आपकी शुरुआत की तुलना में बदलाव को ट्रैक करेंगे।"
+    },
+    "goalProgress": {
+      "sinceArea": "जब से आपने {{area}} पर शुरुआत की",
+      "checkpointToday": "आपका अगला पड़ाव आज है।",
+      "checkpointIn_one": "अगला पड़ाव {{count}} दिन में।",
+      "checkpointIn_other": "अगला पड़ाव {{count}} दिनों में।"
     }
   },
   "heroGreeting": {

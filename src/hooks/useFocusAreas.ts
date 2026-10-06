@@ -20,6 +20,37 @@ export interface FocusAreasState {
 type CachedFocusAreas = Pick<FocusAreasState, 'ids' | 'grouped' | 'customEntries' | 'updatedAt'>;
 const focusAreasCache = new Map<string, CachedFocusAreas>();
 
+// The in-memory Map above only survives in-app navigation — it's empty again
+// on every full/cold page load, which is exactly when "Right now" (the
+// dashboard section backed by this hook) shows its slowest, longest-visible
+// skeleton. Persisting the last known value lets a cold load render instantly
+// from what we already knew, while load() below still always runs and
+// quietly refreshes it — never a stale-forever value, just a faster first
+// paint. Guarded throughout: private browsing / blocked storage must not
+// break the hook, only skip the shortcut.
+function localCacheKey(userId: string) {
+  return `theralink_focus_areas:${userId}`;
+}
+function readLocalCache(userId: string): CachedFocusAreas | null {
+  try {
+    const raw = localStorage.getItem(localCacheKey(userId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.ids) || !Array.isArray(parsed.grouped) || !Array.isArray(parsed.customEntries)) return null;
+    return parsed as CachedFocusAreas;
+  } catch {
+    return null;
+  }
+}
+function writeLocalCache(userId: string, value: CachedFocusAreas) {
+  try {
+    localStorage.setItem(localCacheKey(userId), JSON.stringify(value));
+  } catch {
+    // private browsing / storage full / blocked — the hook still works,
+    // it just won't speed up the next cold load.
+  }
+}
+
 /**
  * Single source of truth for the user's current Focus Areas.
  * Returns flat v2 ids + custom "Something else" entries + updatedAt
@@ -27,7 +58,7 @@ const focusAreasCache = new Map<string, CachedFocusAreas>();
  */
 export function useFocusAreas(): FocusAreasState {
   const { user } = useAuth();
-  const cached = user?.id ? focusAreasCache.get(user.id) : undefined;
+  const cached = user?.id ? focusAreasCache.get(user.id) ?? readLocalCache(user.id) ?? undefined : undefined;
   const [ids, setIds] = useState<string[]>(cached?.ids ?? []);
   const [grouped, setGrouped] = useState<UserLifeExperience[]>(cached?.grouped ?? []);
   const [customEntries, setCustomEntries] = useState<string[]>(cached?.customEntries ?? []);
@@ -42,7 +73,7 @@ export function useFocusAreas(): FocusAreasState {
       setLoading(false);
       return;
     }
-    const existing = focusAreasCache.get(user.id);
+    const existing = focusAreasCache.get(user.id) ?? readLocalCache(user.id);
     if (!existing) setLoading(true);
     const { data } = await supabase
       .from('profiles')
@@ -67,6 +98,7 @@ export function useFocusAreas(): FocusAreasState {
       updatedAt: (data?.focus_areas_updated_at as string | null) ?? null,
     };
     focusAreasCache.set(user.id, next);
+    writeLocalCache(user.id, next);
     setIds(next.ids);
     setGrouped(next.grouped);
     setCustomEntries(next.customEntries);

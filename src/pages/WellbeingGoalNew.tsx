@@ -15,6 +15,7 @@ import {
   goalAreaLabel,
   suggestStatement,
   useCreateGoal,
+  clampTimeframeDays,
 } from '@/hooks/useWellbeingGoal';
 
 const INK = 'hsl(var(--ink))';
@@ -40,6 +41,7 @@ export default function WellbeingGoalNew() {
   const [outcome, setOutcome] = useState<string>(OUTCOME_OPTIONS[0]);
   const [statement, setStatement] = useState('');
   const [timeframe, setTimeframe] = useState(30);
+  const [isCustomTimeframe, setIsCustomTimeframe] = useState(false);
 
   // Recommended areas come from the last 30 days of check-ins, not a guess.
   const recommended = useMemo(() => {
@@ -178,12 +180,15 @@ export default function WellbeingGoalNew() {
                     <button
                       key={tf.days}
                       type="button"
-                      onClick={() => setTimeframe(tf.days)}
-                      aria-pressed={tf.days === timeframe}
+                      onClick={() => {
+                        setTimeframe(tf.days);
+                        setIsCustomTimeframe(false);
+                      }}
+                      aria-pressed={!isCustomTimeframe && tf.days === timeframe}
                       className="rounded-xl p-3 text-left"
                       style={{
-                        background: tf.days === timeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
-                        border: `1px solid ${tf.days === timeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
+                        background: !isCustomTimeframe && tf.days === timeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                        border: `1px solid ${!isCustomTimeframe && tf.days === timeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                       }}
                     >
                       <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>{tf.label}</span>
@@ -191,6 +196,39 @@ export default function WellbeingGoalNew() {
                     </button>
                   ))}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCustomTimeframe(true)}
+                  aria-pressed={isCustomTimeframe}
+                  className="w-full rounded-xl p-3 text-left"
+                  style={{
+                    background: isCustomTimeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                    border: `1px solid ${isCustomTimeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
+                  }}
+                >
+                  <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>
+                    {t('focusGoal.new.customDuration')}
+                  </span>
+                  <span className="text-[11.5px] block mt-0.5" style={{ color: INK_SOFT }}>
+                    {t('focusGoal.new.customDurationBlurb')}
+                  </span>
+                </button>
+                {isCustomTimeframe && (
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min={7}
+                      max={365}
+                      value={timeframe}
+                      onChange={(e) => setTimeframe(clampTimeframeDays(Number(e.target.value)))}
+                      className="w-24 rounded-xl p-3 text-[13.5px] outline-none"
+                      style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
+                    />
+                    <span className="text-[12.5px]" style={{ color: MUTED }}>
+                      {t('focusGoal.new.customDurationHelp')}
+                    </span>
+                  </div>
+                )}
               </section>
 
               <section className="rounded-2xl p-5" style={CARD}>
