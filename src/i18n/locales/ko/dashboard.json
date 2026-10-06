@@ -1618,6 +1618,11 @@
       "deleteFocus": "이 목표 삭제",
       "confirmDelete": "이 이전 목표를 삭제할까요? 되돌릴 수 없어요.",
       "deleteFailed": "삭제할 수 없었어요. 다시 시도해 주세요.",
+      "pastAim": "목표: {{outcome}}",
+      "pastLength": "기간: {{count}}일",
+      "pastStartingPoint": "시작점: 10점 중 {{value}}점",
+      "pastStartingPointUnknown": "시작점: 기록되지 않음",
+      "pastReview": "당신의 리뷰: {{note}}",
       "yourSchedule": "나의 일정",
       "checkpoints": {
         "checkin": "체크인",

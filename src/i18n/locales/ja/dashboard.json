@@ -1619,6 +1619,11 @@
       "deleteFocus": "このフォーカスを削除",
       "confirmDelete": "この過去のフォーカスを削除しますか？元に戻せません。",
       "deleteFailed": "削除できませんでした。もう一度お試しください。",
+      "pastAim": "目標: {{outcome}}",
+      "pastLength": "期間: {{count}}日間",
+      "pastStartingPoint": "出発点: 10点中{{value}}点",
+      "pastStartingPointUnknown": "出発点: 記録なし",
+      "pastReview": "あなたの振り返り: {{note}}",
       "yourSchedule": "あなたのスケジュール",
       "checkpoints": {
         "checkin": "チェックイン",

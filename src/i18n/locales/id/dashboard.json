@@ -1869,6 +1869,11 @@
       "deleteFocus": "Hapus fokus ini",
       "confirmDelete": "Hapus fokus sebelumnya ini? Ini tidak dapat dibatalkan.",
       "deleteFailed": "Kami tidak dapat menghapusnya. Silakan coba lagi.",
+      "pastAim": "Tujuan: {{outcome}}",
+      "pastLength": "Durasi: {{count}} hari",
+      "pastStartingPoint": "Titik awal: {{value}}/10",
+      "pastStartingPointUnknown": "Titik awal: tidak tercatat",
+      "pastReview": "Ulasan Anda: {{note}}",
       "yourSchedule": "Jadwal Anda",
       "checkpoints": {
         "checkin": "Check-in",

@@ -1618,6 +1618,11 @@
       "deleteFocus": "Удалить эту цель",
       "confirmDelete": "Удалить эту предыдущую цель? Это невозможно отменить.",
       "deleteFailed": "Не удалось это удалить. Пожалуйста, попробуйте снова.",
+      "pastAim": "Цель: {{outcome}}",
+      "pastLength": "Длительность: {{count}} дней",
+      "pastStartingPoint": "Начальная точка: {{value}}/10",
+      "pastStartingPointUnknown": "Начальная точка: не зафиксирована",
+      "pastReview": "Ваш отзыв: {{note}}",
       "yourSchedule": "Ваш график",
       "checkpoints": {
         "checkin": "Отметка",

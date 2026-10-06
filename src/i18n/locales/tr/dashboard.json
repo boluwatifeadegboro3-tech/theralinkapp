@@ -1618,6 +1618,11 @@
       "deleteFocus": "Bu odağı sil",
       "confirmDelete": "Bu önceki odak silinsin mi? Bu geri alınamaz.",
       "deleteFailed": "Bunu silemedik. Lütfen tekrar deneyin.",
+      "pastAim": "Hedef: {{outcome}}",
+      "pastLength": "Süre: {{count}} gün",
+      "pastStartingPoint": "Başlangıç noktası: 10 üzerinden {{value}}",
+      "pastStartingPointUnknown": "Başlangıç noktası: kaydedilmedi",
+      "pastReview": "Değerlendirmeniz: {{note}}",
       "yourSchedule": "Programınız",
       "checkpoints": {
         "checkin": "Check-in",

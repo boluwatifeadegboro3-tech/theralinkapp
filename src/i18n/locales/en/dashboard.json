@@ -1923,6 +1923,11 @@
       "deleteFocus": "Delete this focus",
       "confirmDelete": "Delete this earlier focus? This can't be undone.",
       "deleteFailed": "We couldn't delete that. Please try again.",
+      "pastAim": "Aim: {{outcome}}",
+      "pastLength": "Length: {{count}} days",
+      "pastStartingPoint": "Starting point: {{value}}/10",
+      "pastStartingPointUnknown": "Starting point: not recorded",
+      "pastReview": "Your review: {{note}}",
       "yourSchedule": "Your schedule",
       "checkpoints": {
         "checkin": "Check in",

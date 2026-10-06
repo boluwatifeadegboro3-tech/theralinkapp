@@ -1628,6 +1628,11 @@
       "deleteFocus": "Видалити цей фокус",
       "confirmDelete": "Видалити цей попередній фокус? Це неможливо скасувати.",
       "deleteFailed": "Не вдалося це видалити. Будь ласка, спробуйте ще раз.",
+      "pastAim": "Мета: {{outcome}}",
+      "pastLength": "Тривалість: {{count}} днів",
+      "pastStartingPoint": "Початкова точка: {{value}}/10",
+      "pastStartingPointUnknown": "Початкова точка: не зафіксована",
+      "pastReview": "Ваш відгук: {{note}}",
       "yourSchedule": "Ваш графік",
       "checkpoints": {
         "checkin": "Відмітка",

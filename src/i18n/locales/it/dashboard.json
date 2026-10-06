@@ -1618,6 +1618,11 @@
       "deleteFocus": "Elimina questo obiettivo",
       "confirmDelete": "Eliminare questo obiettivo precedente? Non si può annullare.",
       "deleteFailed": "Non siamo riusciti a eliminarlo. Riprova.",
+      "pastAim": "Obiettivo: {{outcome}}",
+      "pastLength": "Durata: {{count}} giorni",
+      "pastStartingPoint": "Punto di partenza: {{value}}/10",
+      "pastStartingPointUnknown": "Punto di partenza: non registrato",
+      "pastReview": "La tua revisione: {{note}}",
       "yourSchedule": "Il tuo programma",
       "checkpoints": {
         "checkin": "Check-in",

@@ -1619,6 +1619,11 @@
       "deleteFocus": "Excluir este foco",
       "confirmDelete": "Excluir este foco anterior? Isso não pode ser desfeito.",
       "deleteFailed": "Não conseguimos excluir isso. Por favor, tente novamente.",
+      "pastAim": "Objetivo: {{outcome}}",
+      "pastLength": "Duração: {{count}} dias",
+      "pastStartingPoint": "Ponto de partida: {{value}}/10",
+      "pastStartingPointUnknown": "Ponto de partida: não registrado",
+      "pastReview": "Sua revisão: {{note}}",
       "yourSchedule": "O seu calendário",
       "checkpoints": {
         "checkin": "Check-in",

@@ -1618,6 +1618,11 @@
       "deleteFocus": "Eliminar este enfoque",
       "confirmDelete": "¿Eliminar este enfoque anterior? Esto no se puede deshacer.",
       "deleteFailed": "No pudimos eliminar eso. Inténtalo de nuevo.",
+      "pastAim": "Objetivo: {{outcome}}",
+      "pastLength": "Duración: {{count}} días",
+      "pastStartingPoint": "Punto de partida: {{value}}/10",
+      "pastStartingPointUnknown": "Punto de partida: no registrado",
+      "pastReview": "Tu revisión: {{note}}",
       "yourSchedule": "Tu calendario",
       "checkpoints": {
         "checkin": "Registro",

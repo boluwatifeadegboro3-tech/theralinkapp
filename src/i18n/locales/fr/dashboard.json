@@ -1618,6 +1618,11 @@
       "deleteFocus": "Supprimer cette priorité",
       "confirmDelete": "Supprimer cette priorité précédente ? Cette action est irréversible.",
       "deleteFailed": "Nous n'avons pas pu supprimer cela. Veuillez réessayer.",
+      "pastAim": "Objectif : {{outcome}}",
+      "pastLength": "Durée : {{count}} jours",
+      "pastStartingPoint": "Point de départ : {{value}}/10",
+      "pastStartingPointUnknown": "Point de départ : non enregistré",
+      "pastReview": "Votre bilan : {{note}}",
       "yourSchedule": "Votre calendrier",
       "checkpoints": {
         "checkin": "Point d'étape",

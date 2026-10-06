@@ -1618,6 +1618,11 @@
       "deleteFocus": "حذف هذا التركيز",
       "confirmDelete": "حذف هذا التركيز السابق؟ لا يمكن التراجع عن هذا.",
       "deleteFailed": "تعذر حذف ذلك. حاول مرة أخرى من فضلك.",
+      "pastAim": "الهدف: {{outcome}}",
+      "pastLength": "المدة: {{count}} يومًا",
+      "pastStartingPoint": "نقطة البداية: {{value}}/10",
+      "pastStartingPointUnknown": "نقطة البداية: غير مسجلة",
+      "pastReview": "مراجعتك: {{note}}",
       "yourSchedule": "جدولك",
       "checkpoints": {
         "checkin": "تسجيل الدخول",

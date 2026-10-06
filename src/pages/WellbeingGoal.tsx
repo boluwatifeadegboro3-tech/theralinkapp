@@ -234,22 +234,6 @@ export default function WellbeingGoal() {
                 </section>
               )}
 
-              <section className="rounded-2xl p-5" style={CARD}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  {t('focusGoal.active.todaysSupport')}
-                </p>
-                <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                  {t('focusGoal.active.todaysSupportBody')}
-                </p>
-                <Link
-                  to="/dashboard"
-                  className="inline-block mt-3 rounded-full px-4 py-2 text-[13px] font-semibold"
-                  style={{ background: FOREST, color: 'hsl(var(--card))' }}
-                >
-                  {t('focusGoal.active.goToTodaysFocus')}
-                </Link>
-              </section>
-
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                   {due ? t('focusGoal.active.yourReview') : t('focusGoal.active.endThisEarly')}
@@ -315,28 +299,42 @@ export default function WellbeingGoal() {
               {earlierOpen && (
                 <div className="mt-2 space-y-2">
                   {past.map((g) => (
-                    <div
-                      key={g.id}
-                      className="flex items-start justify-between gap-2 py-1.5"
-                      style={{ borderTop: '1px solid var(--neutral-skeleton)' }}
-                    >
-                      <div>
-                        <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
-                        <p className="text-[12.5px]" style={{ color: MUTED }}>
-                          {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
+                    <details key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
+                      <summary className="cursor-pointer list-none flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
+                          <p className="text-[12.5px]" style={{ color: MUTED }}>
+                            {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleDeletePast(g.id);
+                          }}
+                          aria-label={t('focusGoal.active.deleteFocus')}
+                          title={t('focusGoal.active.deleteFocus')}
+                          className="shrink-0 p-1.5 rounded-lg"
+                          style={{ color: MUTED }}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </summary>
+                      <div className="mt-2 space-y-1 text-[13px]" style={{ color: INK_SOFT }}>
+                        {g.desired_outcome && <p>{t('focusGoal.active.pastAim', { outcome: g.desired_outcome })}</p>}
+                        <p>{t('focusGoal.active.pastLength', { count: g.timeframe_days })}</p>
+                        <p>
+                          {g.baseline_value != null
+                            ? t('focusGoal.active.pastStartingPoint', { value: Number(g.baseline_value) })
+                            : t('focusGoal.active.pastStartingPointUnknown')}
                         </p>
+                        {g.review_note && <p>{t('focusGoal.active.pastReview', { note: g.review_note })}</p>}
+                        <Link to={`/progress/area/${g.area_key}`} className="inline-block font-medium" style={{ color: FOREST }}>
+                          {t('focusGoal.active.seeTheDetail')}
+                        </Link>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeletePast(g.id)}
-                        aria-label={t('focusGoal.active.deleteFocus')}
-                        title={t('focusGoal.active.deleteFocus')}
-                        className="shrink-0 p-1.5 rounded-lg"
-                        style={{ color: MUTED }}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                    </details>
                   ))}
                 </div>
               )}

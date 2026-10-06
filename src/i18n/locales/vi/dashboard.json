@@ -1616,6 +1616,11 @@
       "deleteFocus": "Xóa trọng tâm này",
       "confirmDelete": "Xóa trọng tâm trước đây này? Hành động này không thể hoàn tác.",
       "deleteFailed": "Chúng tôi không thể xóa điều đó. Vui lòng thử lại.",
+      "pastAim": "Mục tiêu: {{outcome}}",
+      "pastLength": "Thời gian: {{count}} ngày",
+      "pastStartingPoint": "Điểm khởi đầu: {{value}}/10",
+      "pastStartingPointUnknown": "Điểm khởi đầu: chưa được ghi lại",
+      "pastReview": "Nhận xét của bạn: {{note}}",
       "yourSchedule": "Lịch trình của bạn",
       "checkpoints": {
         "checkin": "Check-in",

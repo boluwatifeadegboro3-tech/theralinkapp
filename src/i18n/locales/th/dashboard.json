@@ -1869,6 +1869,11 @@
       "deleteFocus": "ลบโฟกัสนี้",
       "confirmDelete": "ลบโฟกัสก่อนหน้านี้หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",
       "deleteFailed": "เราไม่สามารถลบสิ่งนั้นได้ กรุณาลองอีกครั้ง",
+      "pastAim": "เป้าหมาย: {{outcome}}",
+      "pastLength": "ระยะเวลา: {{count}} วัน",
+      "pastStartingPoint": "จุดเริ่มต้น: {{value}}/10",
+      "pastStartingPointUnknown": "จุดเริ่มต้น: ไม่มีการบันทึก",
+      "pastReview": "ความคิดเห็นของคุณ: {{note}}",
       "yourSchedule": "ตารางของคุณ",
       "checkpoints": {
         "checkin": "เช็กอิน",

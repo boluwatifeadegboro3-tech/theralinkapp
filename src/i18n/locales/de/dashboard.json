@@ -1619,6 +1619,11 @@
       "deleteFocus": "Diesen Fokus löschen",
       "confirmDelete": "Diesen früheren Fokus löschen? Das kann nicht rückgängig gemacht werden.",
       "deleteFailed": "Das konnten wir nicht löschen. Bitte versuche es erneut.",
+      "pastAim": "Ziel: {{outcome}}",
+      "pastLength": "Dauer: {{count}} Tage",
+      "pastStartingPoint": "Ausgangspunkt: {{value}}/10",
+      "pastStartingPointUnknown": "Ausgangspunkt: nicht erfasst",
+      "pastReview": "Deine Rückschau: {{note}}",
       "yourSchedule": "Dein Zeitplan",
       "checkpoints": {
         "checkin": "Check-in",

@@ -1618,6 +1618,11 @@
       "deleteFocus": "Deze focus verwijderen",
       "confirmDelete": "Deze eerdere focus verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "deleteFailed": "We konden dat niet verwijderen. Probeer het opnieuw.",
+      "pastAim": "Doel: {{outcome}}",
+      "pastLength": "Duur: {{count}} dagen",
+      "pastStartingPoint": "Startpunt: {{value}}/10",
+      "pastStartingPointUnknown": "Startpunt: niet vastgelegd",
+      "pastReview": "Jouw terugblik: {{note}}",
       "yourSchedule": "Jouw schema",
       "checkpoints": {
         "checkin": "Check-in",

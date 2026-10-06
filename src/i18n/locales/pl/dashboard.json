@@ -1628,6 +1628,11 @@
       "deleteFocus": "Usuń to skupienie",
       "confirmDelete": "Usunąć to wcześniejsze skupienie? Tej czynności nie można odwrócić.",
       "deleteFailed": "Nie udało się tego usunąć. Spróbuj ponownie.",
+      "pastAim": "Cel: {{outcome}}",
+      "pastLength": "Czas trwania: {{count}} dni",
+      "pastStartingPoint": "Punkt wyjścia: {{value}}/10",
+      "pastStartingPointUnknown": "Punkt wyjścia: nie zapisano",
+      "pastReview": "Twoja refleksja: {{note}}",
       "yourSchedule": "Twój harmonogram",
       "checkpoints": {
         "checkin": "Odprawa",

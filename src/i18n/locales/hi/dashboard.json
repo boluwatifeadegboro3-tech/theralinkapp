@@ -1619,6 +1619,11 @@
       "deleteFocus": "यह फोकस हटाएं",
       "confirmDelete": "इस पिछले फोकस को हटाएं? इसे वापस नहीं लाया जा सकता।",
       "deleteFailed": "हम उसे हटा नहीं सके। कृपया फिर से प्रयास करें।",
+      "pastAim": "लक्ष्य: {{outcome}}",
+      "pastLength": "अवधि: {{count}} दिन",
+      "pastStartingPoint": "शुरुआती बिंदु: {{value}}/10",
+      "pastStartingPointUnknown": "शुरुआती बिंदु: दर्ज नहीं किया गया",
+      "pastReview": "आपकी समीक्षा: {{note}}",
       "yourSchedule": "आपका शेड्यूल",
       "checkpoints": {
         "checkin": "चेक-इन",

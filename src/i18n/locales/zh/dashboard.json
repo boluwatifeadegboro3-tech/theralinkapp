@@ -1619,6 +1619,11 @@
       "deleteFocus": "删除这个重点目标",
       "confirmDelete": "删除这个过往的重点目标？此操作无法撤销。",
       "deleteFailed": "我们无法删除它。请重试。",
+      "pastAim": "目标：{{outcome}}",
+      "pastLength": "时长：{{count}}天",
+      "pastStartingPoint": "起点：10分中的{{value}}分",
+      "pastStartingPointUnknown": "起点：未记录",
+      "pastReview": "你的回顾：{{note}}",
       "yourSchedule": "你的时间表",
       "checkpoints": {
         "checkin": "打卡",
