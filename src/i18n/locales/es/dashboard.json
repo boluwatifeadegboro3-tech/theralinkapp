@@ -1572,7 +1572,9 @@
       "startFocus": "Iniciar este enfoque",
       "customDuration": "Personalizado",
       "customDurationBlurb": "Elige tu propio número de días",
-      "customDurationHelp": "Entre 7 y 365 días"
+      "customDurationHelp": "Entre 7 y 365 días",
+      "writeYourOwnOutcome": "Escribe lo tuyo",
+      "customOutcomePlaceholder": "¿Cómo se vería realmente \"mejor\" para ti?"
     },
     "active": {
       "title": "Tu enfoque",

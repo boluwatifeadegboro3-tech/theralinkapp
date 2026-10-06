@@ -1573,7 +1573,9 @@
       "startFocus": "开始这个重点目标",
       "customDuration": "自定义",
       "customDurationBlurb": "自行选择天数",
-      "customDurationHelp": "7天到365天之间"
+      "customDurationHelp": "7天到365天之间",
+      "writeYourOwnOutcome": "自己填写",
+      "customOutcomePlaceholder": "对你来说,\"变好\"实际上是什么样子?"
     },
     "active": {
       "title": "你的重点目标",

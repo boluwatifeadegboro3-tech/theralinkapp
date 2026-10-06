@@ -1573,7 +1573,9 @@
       "startFocus": "このフォーカスを始める",
       "customDuration": "カスタム",
       "customDurationBlurb": "日数を自分で選ぶ",
-      "customDurationHelp": "7日から365日の間"
+      "customDurationHelp": "7日から365日の間",
+      "writeYourOwnOutcome": "自分で入力する",
+      "customOutcomePlaceholder": "あなたにとって「より良い」とは実際どんな状態ですか?"
     },
     "active": {
       "title": "あなたのフォーカス",

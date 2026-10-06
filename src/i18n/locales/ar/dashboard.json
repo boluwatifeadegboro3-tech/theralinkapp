@@ -1572,7 +1572,9 @@
       "startFocus": "ابدأ هذا التركيز",
       "customDuration": "مخصص",
       "customDurationBlurb": "اختر عدد الأيام الذي تريده",
-      "customDurationHelp": "بين 7 و365 يومًا"
+      "customDurationHelp": "بين 7 و365 يومًا",
+      "writeYourOwnOutcome": "اكتب بنفسك",
+      "customOutcomePlaceholder": "كيف سيبدو الأفضل فعلاً بالنسبة لك؟"
     },
     "active": {
       "title": "تركيزك",

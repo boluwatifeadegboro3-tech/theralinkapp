@@ -1572,7 +1572,9 @@
       "startFocus": "Начать эту цель",
       "customDuration": "Свой вариант",
       "customDurationBlurb": "Выберите своё количество дней",
-      "customDurationHelp": "От 7 до 365 дней"
+      "customDurationHelp": "От 7 до 365 дней",
+      "writeYourOwnOutcome": "Написать своё",
+      "customOutcomePlaceholder": "Как для вас на самом деле выглядело бы \"лучше\"?"
     },
     "active": {
       "title": "Ваша цель",

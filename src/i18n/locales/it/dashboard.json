@@ -1572,7 +1572,9 @@
       "startFocus": "Inizia questo obiettivo",
       "customDuration": "Personalizzato",
       "customDurationBlurb": "Scegli il tuo numero di giorni",
-      "customDurationHelp": "Tra 7 e 365 giorni"
+      "customDurationHelp": "Tra 7 e 365 giorni",
+      "writeYourOwnOutcome": "Scrivi il tuo",
+      "customOutcomePlaceholder": "Come sarebbe davvero \"meglio\" per te?"
     },
     "active": {
       "title": "Il tuo obiettivo",

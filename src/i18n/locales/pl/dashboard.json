@@ -1580,7 +1580,9 @@
       "startFocus": "Rozpocznij to skupienie",
       "customDuration": "Niestandardowy",
       "customDurationBlurb": "Wybierz własną liczbę dni",
-      "customDurationHelp": "Od 7 do 365 dni"
+      "customDurationHelp": "Od 7 do 365 dni",
+      "writeYourOwnOutcome": "Napisz własną",
+      "customOutcomePlaceholder": "Jak naprawdę wyglądałoby dla Ciebie \"lepiej\"?"
     },
     "active": {
       "title": "Twoje skupienie",

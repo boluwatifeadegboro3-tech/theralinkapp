@@ -1573,7 +1573,9 @@
       "startFocus": "Diesen Fokus starten",
       "customDuration": "Individuell",
       "customDurationBlurb": "Wähle deine eigene Anzahl an Tagen",
-      "customDurationHelp": "Zwischen 7 und 365 Tagen"
+      "customDurationHelp": "Zwischen 7 und 365 Tagen",
+      "writeYourOwnOutcome": "Eigene Formulierung",
+      "customOutcomePlaceholder": "Wie würde \"besser\" für dich wirklich aussehen?"
     },
     "active": {
       "title": "Dein Fokus",

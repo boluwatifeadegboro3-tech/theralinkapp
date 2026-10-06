@@ -1572,7 +1572,9 @@
       "startFocus": "Bu odağı başlat",
       "customDuration": "Özel",
       "customDurationBlurb": "Kendi gün sayınızı seçin",
-      "customDurationHelp": "7 ile 365 gün arasında"
+      "customDurationHelp": "7 ile 365 gün arasında",
+      "writeYourOwnOutcome": "Kendin yaz",
+      "customOutcomePlaceholder": "Senin için gerçekten \"daha iyi\" nasıl görünürdü?"
     },
     "active": {
       "title": "Odağın",

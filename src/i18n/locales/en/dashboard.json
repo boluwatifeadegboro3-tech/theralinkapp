@@ -1877,7 +1877,9 @@
       "startFocus": "Start this focus",
       "customDuration": "Custom",
       "customDurationBlurb": "Pick your own number of days",
-      "customDurationHelp": "Between 7 and 365 days"
+      "customDurationHelp": "Between 7 and 365 days",
+      "writeYourOwnOutcome": "Write your own",
+      "customOutcomePlaceholder": "What would better actually look like for you?"
     },
     "active": {
       "title": "Your focus",

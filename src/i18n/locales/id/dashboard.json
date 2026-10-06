@@ -1823,7 +1823,9 @@
       "startFocus": "Mulai fokus ini",
       "customDuration": "Kustom",
       "customDurationBlurb": "Pilih jumlah hari Anda sendiri",
-      "customDurationHelp": "Antara 7 dan 365 hari"
+      "customDurationHelp": "Antara 7 dan 365 hari",
+      "writeYourOwnOutcome": "Tulis sendiri",
+      "customOutcomePlaceholder": "Seperti apa sebenarnya \"lebih baik\" bagi Anda?"
     },
     "active": {
       "title": "Fokus Anda",

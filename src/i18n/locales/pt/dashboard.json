@@ -1573,7 +1573,9 @@
       "startFocus": "Iniciar este foco",
       "customDuration": "Personalizado",
       "customDurationBlurb": "Escolha o seu próprio número de dias",
-      "customDurationHelp": "Entre 7 e 365 dias"
+      "customDurationHelp": "Entre 7 e 365 dias",
+      "writeYourOwnOutcome": "Escreva o seu",
+      "customOutcomePlaceholder": "Como seria realmente \"melhor\" para si?"
     },
     "active": {
       "title": "Seu foco",
