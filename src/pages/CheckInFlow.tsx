@@ -948,7 +948,7 @@ export default function CheckInFlow() {
                    }}
                   onDone={() => {
                      finishCheckInPlan(savedRowId ?? resumeId);
-                    navigate('/dashboard');
+                    navigate('/dashboard', { replace: true });
                   }}
                 />
               )}

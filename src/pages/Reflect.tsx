@@ -86,7 +86,7 @@ export default function Reflect() {
         rememberFromText({ text: `${q1}\n${a1}\n\n${q2}\n${a2}`, source_type: 'reflection' })
       );
       toast({ title: t('reflectPage.savedTitle'), description: t('reflectPage.savedDescription') });
-      navigate('/history');
+      navigate('/history', { replace: true });
     } catch (e: any) {
       toast({
         variant: 'destructive',

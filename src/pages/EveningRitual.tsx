@@ -70,7 +70,7 @@ export default function EveningRitual() {
     if (!composed) {
       // Nothing written across all three steps — there's nothing to save.
       setDone(true);
-      setTimeout(() => navigate('/dashboard'), 2200);
+      setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
       return;
     }
     setSaving(true);
@@ -102,7 +102,7 @@ export default function EveningRitual() {
     }
     toast.success(t('eveningRitualPage.saved'));
     setDone(true);
-    setTimeout(() => navigate('/dashboard'), 2200);
+    setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
   };
 
   // Backing out of the first step is a cancel, not just a step-back — if this

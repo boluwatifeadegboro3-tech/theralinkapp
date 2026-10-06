@@ -84,6 +84,13 @@ export default function Admin() {
   const fetchData = async () => {
     setLoading(true);
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // All 12 queries are independent of each other (the stats counts don't
+    // need the list data above them), so they run in one Promise.all rather
+    // than two sequential batches — the stats cards no longer wait out an
+    // extra round-trip behind the list queries before they can render.
     const [
       { data: profileData },
       { data: roleData },
@@ -93,6 +100,10 @@ export default function Admin() {
       { data: trackData },
       { data: assignmentData },
       { data: grantsData },
+      { count: userCount },
+      { count: checkInCount },
+      { count: memberCount },
+      { count: flagCount },
     ] = await Promise.all([
       supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(100),
       supabase.from('user_roles').select('*'),
@@ -102,6 +113,10 @@ export default function Admin() {
       supabase.from('tracks').select('id, name, description').order('name'),
       supabase.from('moderator_track_assignments').select('id, track_id, moderator_user_id'),
       supabase.from('user_feature_grants').select('user_id, expires_at').eq('grant_type', 'premium'),
+      supabase.from('profiles').select('*', { count: 'exact', head: true }),
+      supabase.from('check_ins').select('*', { count: 'exact', head: true }).gte('created_at', today.toISOString()),
+      supabase.from('circle_members').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+      supabase.from('risk_flags').select('*', { count: 'exact', head: true }).eq('resolved', false),
     ]);
 
     if (profileData) setProfiles(profileData);
@@ -112,22 +127,6 @@ export default function Admin() {
     if (trackData) setTracks(trackData);
     if (assignmentData) setTrackAssignments(assignmentData);
     if (grantsData) setFeatureGrants(grantsData);
-
-    // Fetch stats
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const [
-      { count: userCount },
-      { count: checkInCount },
-      { count: memberCount },
-      { count: flagCount },
-    ] = await Promise.all([
-      supabase.from('profiles').select('*', { count: 'exact', head: true }),
-      supabase.from('check_ins').select('*', { count: 'exact', head: true }).gte('created_at', today.toISOString()),
-      supabase.from('circle_members').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-      supabase.from('risk_flags').select('*', { count: 'exact', head: true }).eq('resolved', false),
-    ]);
 
     setStats({
       totalUsers: userCount || 0,

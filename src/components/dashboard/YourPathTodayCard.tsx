@@ -44,7 +44,7 @@ const CHIPS: Chip[] = [
   { key: 'burnout', label: 'Burnout', experienceId: 'burnt_out' },
   { key: 'relationship', label: 'Relationship', experienceId: 'worried_about_relationship' },
   { key: 'grief', label: 'Grief', experienceId: 'grieving_someone' },
-  { key: 'work', label: 'Work', experienceId: 'emotionally_exhausted' },
+  { key: 'work', label: 'Work', experienceId: 'work_stressing_me' },
   { key: 'family', label: 'Family', experienceId: 'conflict_with_family' },
   { key: 'loneliness', label: 'Loneliness', experienceId: 'feel_lonely' },
   { key: 'other', label: 'Something else', custom: true },

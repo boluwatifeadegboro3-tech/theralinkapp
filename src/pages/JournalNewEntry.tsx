@@ -121,7 +121,7 @@ export default function JournalNewEntry() {
       triggerIntelligenceUpdate();
       toast({ title: priorCount && priorCount > 0 ? t('journalNewEntryPage.putDownWellDone') : t('journalNewEntryPage.niceStart') });
       const returnTo = searchParams.get('returnTo');
-      navigate(returnTo || '/history');
+      navigate(returnTo || '/history', { replace: true });
     } catch (err: any) {
       toast({ title: t('journalNewEntryPage.couldNotSave'), description: err.message, variant: 'destructive' });
     } finally {

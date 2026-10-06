@@ -194,10 +194,15 @@ export default function Onboarding() {
       await refreshProfile();
       setDone(true);
       // The welcome celebration plays on the dashboard, and the tour only
-      // fades in once the confetti has settled.
+      // fades in once the confetti has settled. A real timestamp (rather
+      // than a flat delay guessed from this point) lets AppTour compute how
+      // much of the settle time is actually left by the time it's ready to
+      // show itself, instead of over- or under-waiting regardless of how
+      // long its own profile fetch and the intervening navigation took.
       try {
         sessionStorage.setItem('theralink_welcome_confetti', '1');
         sessionStorage.setItem('theralink_tour_after_confetti', '1');
+        sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now()));
       } catch { /* non-blocking */ }
       fireConfetti();
       // Welcome first, connection confirmation after.
@@ -229,9 +234,9 @@ export default function Onboarding() {
         const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
         if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {
           sessionStorage.removeItem('theralink_post_onboarding_redirect');
-          navigate(postRedirect);
+          navigate(postRedirect, { replace: true });
         } else {
-          navigate('/dashboard');
+          navigate('/dashboard', { replace: true });
         }
       }, 2200);
     } catch (e: any) {
