@@ -1580,7 +1580,9 @@
       "startFocus": "Почати цей фокус",
       "customDuration": "Власний варіант",
       "customDurationBlurb": "Виберіть свою кількість днів",
-      "customDurationHelp": "Від 7 до 365 днів"
+      "customDurationHelp": "Від 7 до 365 днів",
+      "writeYourOwnOutcome": "Написати своє",
+      "customOutcomePlaceholder": "Як для вас насправді виглядало б \"краще\"?"
     },
     "active": {
       "title": "Твій фокус",

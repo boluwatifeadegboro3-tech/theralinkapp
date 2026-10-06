@@ -43,6 +43,7 @@ export default function WellbeingGoalNew() {
   const [statement, setStatement] = useState('');
   const [timeframe, setTimeframe] = useState(30);
   const [isCustomTimeframe, setIsCustomTimeframe] = useState(false);
+  const [isCustomOutcome, setIsCustomOutcome] = useState(false);
 
   // Recommended areas come from the last 30 days of check-ins, not a guess.
   const recommended = useMemo(() => {
@@ -142,19 +143,48 @@ export default function WellbeingGoalNew() {
                     <button
                       key={o}
                       type="button"
-                      onClick={() => setOutcome(o)}
-                      aria-pressed={o === outcome}
+                      onClick={() => {
+                        setOutcome(o);
+                        setIsCustomOutcome(false);
+                      }}
+                      aria-pressed={!isCustomOutcome && o === outcome}
                       className="w-full rounded-xl p-3 text-left text-[13.5px]"
                       style={{
-                        background: o === outcome ? 'var(--positive-bg)' : 'var(--neutral-paper)',
-                        border: `1px solid ${o === outcome ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
+                        background: !isCustomOutcome && o === outcome ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                        border: `1px solid ${!isCustomOutcome && o === outcome ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                         color: INK,
                       }}
                     >
                       {outcomeLabel(t, o)}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsCustomOutcome(true);
+                      if (!isCustomOutcome && OUTCOME_OPTIONS.includes(outcome)) setOutcome('');
+                    }}
+                    aria-pressed={isCustomOutcome}
+                    className="w-full rounded-xl p-3 text-left text-[13.5px]"
+                    style={{
+                      background: isCustomOutcome ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                      border: `1px solid ${isCustomOutcome ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
+                      color: INK,
+                    }}
+                  >
+                    {t('focusGoal.new.writeYourOwnOutcome')}
+                  </button>
                 </div>
+                {isCustomOutcome && (
+                  <textarea
+                    value={outcome}
+                    onChange={(e) => setOutcome(e.target.value.slice(0, 120))}
+                    placeholder={t('focusGoal.new.customOutcomePlaceholder')}
+                    rows={2}
+                    className="w-full rounded-xl p-3 text-[13.5px] outline-none"
+                    style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
+                  />
+                )}
               </section>
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>

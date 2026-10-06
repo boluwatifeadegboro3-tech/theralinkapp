@@ -1573,7 +1573,9 @@
       "startFocus": "यह फोकस शुरू करें",
       "customDuration": "अनुकूलित",
       "customDurationBlurb": "अपने दिनों की संख्या खुद चुनें",
-      "customDurationHelp": "7 से 365 दिनों के बीच"
+      "customDurationHelp": "7 से 365 दिनों के बीच",
+      "writeYourOwnOutcome": "अपने शब्दों में लिखें",
+      "customOutcomePlaceholder": "आपके लिए असल में \"बेहतर\" कैसा दिखेगा?"
     },
     "active": {
       "title": "आपका फोकस",

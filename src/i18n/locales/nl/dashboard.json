@@ -1572,7 +1572,9 @@
       "startFocus": "Start deze focus",
       "customDuration": "Aangepast",
       "customDurationBlurb": "Kies je eigen aantal dagen",
-      "customDurationHelp": "Tussen 7 en 365 dagen"
+      "customDurationHelp": "Tussen 7 en 365 dagen",
+      "writeYourOwnOutcome": "Schrijf je eigen",
+      "customOutcomePlaceholder": "Hoe zou \"beter\" er voor jou echt uitzien?"
     },
     "active": {
       "title": "Jouw focus",

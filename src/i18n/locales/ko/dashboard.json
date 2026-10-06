@@ -1572,7 +1572,9 @@
       "startFocus": "이 목표 시작하기",
       "customDuration": "직접 설정",
       "customDurationBlurb": "원하는 일수를 직접 선택하세요",
-      "customDurationHelp": "7일에서 365일 사이"
+      "customDurationHelp": "7일에서 365일 사이",
+      "writeYourOwnOutcome": "직접 작성하기",
+      "customOutcomePlaceholder": "당신에게 '더 나아진다'는 건 실제로 어떤 모습인가요?"
     },
     "active": {
       "title": "당신의 집중 목표",

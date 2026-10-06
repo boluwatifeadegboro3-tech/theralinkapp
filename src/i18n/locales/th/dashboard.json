@@ -1823,7 +1823,9 @@
       "startFocus": "เริ่มโฟกัสนี้",
       "customDuration": "กำหนดเอง",
       "customDurationBlurb": "เลือกจำนวนวันของคุณเอง",
-      "customDurationHelp": "ระหว่าง 7 ถึง 365 วัน"
+      "customDurationHelp": "ระหว่าง 7 ถึง 365 วัน",
+      "writeYourOwnOutcome": "เขียนของคุณเอง",
+      "customOutcomePlaceholder": "\"ดีขึ้น\" สำหรับคุณจริงๆ แล้วหน้าตาเป็นอย่างไร?"
     },
     "active": {
       "title": "โฟกัสของคุณ",

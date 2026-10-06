@@ -1570,7 +1570,9 @@
       "startFocus": "Bắt đầu trọng tâm này",
       "customDuration": "Tùy chỉnh",
       "customDurationBlurb": "Tự chọn số ngày của bạn",
-      "customDurationHelp": "Từ 7 đến 365 ngày"
+      "customDurationHelp": "Từ 7 đến 365 ngày",
+      "writeYourOwnOutcome": "Tự viết của bạn",
+      "customOutcomePlaceholder": "\"Tốt hơn\" thực sự trông như thế nào đối với bạn?"
     },
     "active": {
       "title": "Trọng tâm của bạn",

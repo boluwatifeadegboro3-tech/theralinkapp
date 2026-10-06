@@ -1572,7 +1572,9 @@
       "startFocus": "Démarrer cette priorité",
       "customDuration": "Personnalisé",
       "customDurationBlurb": "Choisissez votre propre nombre de jours",
-      "customDurationHelp": "Entre 7 et 365 jours"
+      "customDurationHelp": "Entre 7 et 365 jours",
+      "writeYourOwnOutcome": "Écrire le vôtre",
+      "customOutcomePlaceholder": "À quoi ressemblerait vraiment \"mieux\" pour vous ?"
     },
     "active": {
       "title": "Votre priorité",
