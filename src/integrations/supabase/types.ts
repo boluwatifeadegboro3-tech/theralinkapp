@@ -6221,6 +6221,7 @@ export type Database = {
           push_prompt_dismissed_at: string | null
           push_reminder_hour: number
           push_weekly_progress: boolean
+          text_size: string
           theme: string | null
           updated_at: string | null
           user_id: string
@@ -6250,6 +6251,7 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          text_size?: string
           theme?: string | null
           updated_at?: string | null
           user_id: string
@@ -6279,6 +6281,7 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          text_size?: string
           theme?: string | null
           updated_at?: string | null
           user_id?: string

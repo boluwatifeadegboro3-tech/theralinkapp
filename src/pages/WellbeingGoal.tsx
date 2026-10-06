@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { dailySteps, milestones } from '@/lib/focusGoalPlan';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -178,20 +179,36 @@ export default function WellbeingGoal() {
                 </section>
               )}
 
-              <section className="rounded-2xl p-5" style={CARD}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  {t('focusGoal.active.todaysSupport')}
-                </p>
-                <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                  {t('focusGoal.active.todaysSupportBody')}
-                </p>
-                <Link
-                  to="/dashboard"
-                  className="inline-block mt-3 rounded-full px-4 py-2 text-[13px] font-semibold"
-                  style={{ background: FOREST, color: 'hsl(var(--card))' }}
-                >
-                  {t('focusGoal.active.goToTodaysFocus')}
-                </Link>
+              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your daily schedule</p>
+                <p className="text-[13px]" style={{ color: INK_SOFT }}>Come back at these times. Each step is short and moves you toward your focus.</p>
+                {dailySteps(goal.area_key).map((st) => (
+                  <div key={st.title} className="flex items-center gap-3 rounded-xl p-3" style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)' }}>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>{st.when} · {st.minutes} min</p>
+                      <p className="text-[14px] font-semibold" style={{ color: INK }}>{st.title}</p>
+                      <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{st.why}</p>
+                    </div>
+                    <Link to={st.to} className="shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold" style={{ background: FOREST, color: 'hsl(var(--card))' }}>Start</Link>
+                  </div>
+                ))}
+              </section>
+
+              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your roadmap</p>
+                {milestones(goal.timeframe_days).map((m) => {
+                  const done = dayNumber > m.day;
+                  const now = !done && dayNumber >= m.day - Math.max(1, Math.round(goal.timeframe_days * 0.125)) && dayNumber <= m.day;
+                  return (
+                    <div key={m.title} className="flex gap-3">
+                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: done || now ? FOREST : 'var(--neutral-divider)' }} />
+                      <div>
+                        <p className="text-[13.5px] font-semibold" style={{ color: INK }}>Day {m.day}: {m.title}</p>
+                        <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{m.body}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </section>
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
@@ -247,12 +264,21 @@ export default function WellbeingGoal() {
                 {t('focusGoal.active.earlierFocuses')}
               </p>
               {past.map((g) => (
-                <div key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
-                  <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
-                  <p className="text-[12.5px]" style={{ color: MUTED }}>
-                    {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
-                  </p>
-                </div>
+                <details key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
+                  <summary className="cursor-pointer list-none">
+                    <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
+                    <p className="text-[12.5px]" style={{ color: MUTED }}>
+                      {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
+                    </p>
+                  </summary>
+                  <div className="mt-2 space-y-1 text-[13px]" style={{ color: INK_SOFT }}>
+                    {g.desired_outcome && <p>Aim: {g.desired_outcome}</p>}
+                    <p>Length: {g.timeframe_days} days</p>
+                    <p>Starting point: {g.baseline_value != null ? `${Number(g.baseline_value)}/10` : 'not recorded'}</p>
+                    {g.review_note && <p>Your review: {g.review_note}</p>}
+                    <Link to={`/progress/area/${g.area_key}`} className="inline-block font-medium" style={{ color: FOREST }}>See this area's progress</Link>
+                  </div>
+                </details>
               ))}
             </section>
           )}

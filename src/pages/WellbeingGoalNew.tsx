@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { AREA_OUTCOMES } from '@/lib/focusGoalPlan';
 import { useWellbeingAreas, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
 import {
   GOAL_AREAS,
@@ -51,6 +52,8 @@ export default function WellbeingGoalNew() {
       .map((a) => a.key as string);
   }, [areas]);
 
+  const outcomes = areaKey ? AREA_OUTCOMES[areaKey] ?? OUTCOME_OPTIONS : OUTCOME_OPTIONS;
+  const pickArea = (k: string) => { setAreaKey(k); setOutcome((AREA_OUTCOMES[k] ?? OUTCOME_OPTIONS)[0]); };
   const baseline = areaKey ? areas?.byKey[areaKey as AreaKey]?.current ?? null : null;
   const effectiveStatement = statement.trim() || (areaKey ? suggestStatement(t, areaKey, outcome) : '');
 
@@ -101,7 +104,7 @@ export default function WellbeingGoalNew() {
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setAreaKey(key)}
+                    onClick={() => pickArea(key)}
                     aria-pressed={active}
                     className="rounded-xl p-3 text-left transition-colors"
                     style={{
@@ -133,7 +136,7 @@ export default function WellbeingGoalNew() {
                   {t('focusGoal.new.step2')}
                 </p>
                 <div className="space-y-2">
-                  {OUTCOME_OPTIONS.map((o) => (
+                  {outcomes.map((o) => (
                     <button
                       key={o}
                       type="button"

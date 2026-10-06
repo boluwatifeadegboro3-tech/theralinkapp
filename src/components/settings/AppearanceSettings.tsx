@@ -75,14 +75,14 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                 onClick={() => handleThemeChange(value)}
                 aria-pressed={theme === value}
                 className={cn(
-                  'flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all',
+                  'flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
                   theme === value
                     ? 'border-primary bg-primary/5 text-primary'
                     : 'border-border text-muted-foreground hover:text-foreground',
                 )}
               >
                 <Icon className="h-5 w-5" />
-                <span className="text-sm font-medium">{label}</span>
+                <span className="text-[13px] font-medium whitespace-nowrap break-keep">{label}</span>
               </button>
             ))}
           </div>
@@ -109,7 +109,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                 onClick={() => onTextSizeChange(value)}
                 aria-pressed={textSize === value}
                 className={cn(
-                  'flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all',
+                  'flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
                   textSize === value
                     ? 'border-primary bg-primary/5 text-primary'
                     : 'border-border text-muted-foreground hover:text-foreground',
@@ -118,7 +118,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                 <span className={cn('font-medium', value === 'small' ? 'text-sm' : value === 'large' ? 'text-xl' : 'text-base')}>
                   {t('appearanceSettings.textSizeSample')}
                 </span>
-                <span className="text-sm font-medium">{label}</span>
+                <span className="text-[13px] font-medium whitespace-nowrap break-keep">{label}</span>
               </button>
             ))}
           </div>
