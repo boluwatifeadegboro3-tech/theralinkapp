@@ -6592,6 +6592,7 @@ export type Database = {
           area_key: string
           baseline_captured_at: string | null
           baseline_value: number | null
+          context: string | null
           created_at: string
           desired_outcome: string | null
           ended_at: string | null
@@ -6610,6 +6611,7 @@ export type Database = {
           area_key: string
           baseline_captured_at?: string | null
           baseline_value?: number | null
+          context?: string | null
           created_at?: string
           desired_outcome?: string | null
           ended_at?: string | null
@@ -6628,6 +6630,7 @@ export type Database = {
           area_key?: string
           baseline_captured_at?: string | null
           baseline_value?: number | null
+          context?: string | null
           created_at?: string
           desired_outcome?: string | null
           ended_at?: string | null

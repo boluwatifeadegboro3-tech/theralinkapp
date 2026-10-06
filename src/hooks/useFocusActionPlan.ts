@@ -159,6 +159,25 @@ export function useFocusActionPlan() {
     void load();
   }, [load]);
 
+  // A plan regenerated in the background (e.g. from the Focus Areas screen)
+  // shows up straight away, without waiting for another visit.
+  useEffect(() => {
+    const onReady = async () => {
+      if (!user?.id) return;
+      const today = todayISO();
+      const { data } = await supabase.from("focus_recommendations" as any).select("*").eq("user_id", user.id).eq("focus_date", today);
+      const rows = ((data as any) ?? []) as FocusRecommendation[];
+      if (!rows.length) return;
+      const sorted = sortRecs(rows);
+      planCache.set(planCacheKey(user.id, today), sorted);
+      planFetchedAt.set(planCacheKey(user.id, today), Date.now());
+      clearFocusPlanDirty();
+      setState({ data: sorted, loading: false, generating: false });
+    };
+    window.addEventListener("theralink:focus-plan-ready", onReady);
+    return () => window.removeEventListener("theralink:focus-plan-ready", onReady);
+  }, [user?.id]);
+
   const updateStatus = useCallback(
     async (id: string, status: FocusRecommendation["status"]) => {
       // Optimistic

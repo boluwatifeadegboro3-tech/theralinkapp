@@ -1,0 +1,1 @@
+ALTER TABLE public.wellbeing_goals ADD COLUMN IF NOT EXISTS context text;

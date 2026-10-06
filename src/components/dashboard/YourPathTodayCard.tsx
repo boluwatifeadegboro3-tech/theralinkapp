@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -119,6 +119,7 @@ function CarryingStage({
 }) {
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
+  const navigate = useNavigate();
   const initiallySelected = useMemo(() => {
     const set = new Set<string>();
     for (const c of CHIPS) {
@@ -239,7 +240,7 @@ function CarryingStage({
             <button
               key={chip.key}
               type="button"
-              onClick={() => toggle(chip.key)}
+              onClick={() => (chip.custom ? navigate('/profile/focus-areas?returnTo=/dashboard') : toggle(chip.key))}
               className={`px-3.5 py-2 rounded-full text-sm transition-all border ${
                 active
                   ? 'bg-primary text-primary-foreground border-primary shadow-sm'
@@ -372,17 +373,35 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // Only ids that still exist in the taxonomy are shown — legacy ids left on
   // old profiles were being counted too, which is what produced "+89 more".
-  const carryingLabels = useMemo(() => {
-    const labels: string[] = [];
+  const carryingItems = useMemo(() => {
+    const items: { id: string; label: string; custom: boolean }[] = [];
     for (const id of carryingIds) {
       const chip = CHIPS.find((c) => c.experienceId === id);
-      if (chip) labels.push(t(`todaysFocus.carrying.chips.${chip.key}`));
-      else if (isKnownExperienceId(id)) labels.push(focusAreaLabel(t, id));
+      if (chip) items.push({ id, label: t(`todaysFocus.carrying.chips.${chip.key}`), custom: false });
+      else if (isKnownExperienceId(id)) items.push({ id, label: focusAreaLabel(t, id), custom: false });
     }
-    for (const c of carryingCustom) if (c) labels.push(c);
-    return Array.from(new Set(labels));
+    for (const c of carryingCustom) if (c) items.push({ id: c, label: c, custom: true });
+    const seen = new Set<string>();
+    return items.filter((i) => (seen.has(i.label) ? false : (seen.add(i.label), true)));
   }, [carryingIds, carryingCustom, t]);
-  const visibleCarryingLabels = carryingLabels.slice(0, 3);
+  const carryingLabels = carryingItems.map((i) => i.label);
+  const visibleCarryingItems = carryingItems.slice(0, 3);
+  const { user } = useAuth();
+  const { i18n } = useTranslation();
+  const removeCarrying = useCallback(async (item: { id: string; custom: boolean }) => {
+    if (!user?.id) return;
+    const nextIds = item.custom ? carryingIds : carryingIds.filter((x) => x !== item.id);
+    const nextCustom = item.custom ? carryingCustom.filter((x) => x !== item.id) : carryingCustom;
+    const { error } = await supabase
+      .from('profiles')
+      .update({ life_experiences: nextIds as any, custom_focus_areas: nextCustom as any, focus_areas_updated_at: new Date().toISOString() } as any)
+      .eq('id', user.id);
+    if (error) { toast({ variant: 'destructive', title: t('todaysFocus.carrying.saveErrorTitle'), description: error.message }); return; }
+    await refreshCarrying();
+    if (nextIds.length === 0 && nextCustom.length === 0) { onEditLifeContext(); return; }
+    void regeneratePlan({ lifeExperienceIds: nextIds, customEntries: nextCustom });
+  }, [user?.id, carryingIds, carryingCustom, refreshCarrying, regeneratePlan, onEditLifeContext, t]);
+  void i18n;
   const [carryingOpen, setCarryingOpen] = useState(false);
 
 
@@ -526,16 +545,22 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
-          {visibleCarryingLabels.map((label) => (
-            <button
-              key={label}
-              type="button"
-              onClick={onEditLifeContext}
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
+          {visibleCarryingItems.map((item) => (
+            <span
+              key={item.label}
+              className="inline-flex items-center gap-1 rounded-full pl-2.5 pr-1 py-0.5 text-[11.5px]"
               style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: 'hsl(var(--forest))' }}
             >
-              {label}
-            </button>
+              <button type="button" onClick={onEditLifeContext}>{item.label}</button>
+              <button
+                type="button"
+                onClick={() => void removeCarrying(item)}
+                aria-label={`Remove ${item.label}`}
+                className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-primary/15"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
           ))}
           {carryingLabels.length > 3 && (
             <button
