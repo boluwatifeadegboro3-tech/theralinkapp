@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
 
 const primary = [
   { to: '/dashboard', icon: Home, key: 'nav.home', fallback: 'Home', tourId: 'nav-home' },
-  { to: '/history', icon: BookOpen, key: 'nav.reflections', fallback: 'History', tourId: 'nav-history' },
+  { to: '/history', icon: BookOpen, key: 'nav.history', tourId: 'nav-history' },
   { to: '/progress', icon: BarChart2, key: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
   { to: '/profile', icon: User, key: 'nav.profile', fallback: 'Profile', tourId: 'nav-profile' },
 ];

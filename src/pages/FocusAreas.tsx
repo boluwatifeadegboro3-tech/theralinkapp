@@ -183,7 +183,7 @@ export default function FocusAreas() {
     await persist(selected, customs, context);
     toast({ title: t('focusAreasPage.saveSuccessTitle'), description: t('focusAreasPage.saveSuccessDesc') });
     const returnTo = searchParams.get('returnTo');
-    navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
+    navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard', { replace: true });
   }, [persist, selected, toast, t, searchParams, navigate]);
 
   const handleContextFinish = useCallback((answers: Record<string, string>) => {

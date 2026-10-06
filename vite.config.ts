@@ -45,7 +45,20 @@ export default defineConfig(({ mode }) => ({
         // rendering send-daily-reminder's HTML (absolute URL, outside the
         // app entirely). Precaching either just makes every visitor's
         // service worker install ~2.6MB of images they will never load.
-        globIgnores: ["og-image.png", "theralink-logo-plain.png"],
+        //
+        // The 18 non-English locale chunks (src/i18n/index.ts already lazy-
+        // loads only the visitor's own locale at runtime) were previously
+        // precached unconditionally too — ~13-14MB of the ~18.4MB precache
+        // for languages a given visitor almost certainly isn't using. The
+        // existing "static-assets-cache" CacheFirst rule below already
+        // caches whichever locale chunk a visitor actually loads on first
+        // use, so excluding the rest from the precache costs nothing
+        // functionally and lets onOfflineReady fire much sooner.
+        globIgnores: [
+          "og-image.png",
+          "theralink-logo-plain.png",
+          "assets/{ar,de,es,fr,hi,id,it,ja,ko,nl,pl,pt,ru,th,tr,uk,vi,zh}-*.js",
+        ],
         importScripts: ["/sw-push.js"],
         // Let open sessions keep the worker and assets they started with.
         // The waiting update becomes active after the last old tab closes.

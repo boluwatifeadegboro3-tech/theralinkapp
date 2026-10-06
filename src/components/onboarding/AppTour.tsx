@@ -365,11 +365,28 @@ export function AppTour() {
         return;
       }
       // Straight after sign-up the welcome confetti plays first; the tour
-      // only fades in once it has settled.
+      // only fades in once it has settled. Rather than a flat guessed
+      // delay, use the real moment confetti fired (Onboarding.tsx) and wait
+      // out only whatever's left of its settle time — a slow connection
+      // (which delays this very profile fetch) means confetti has likely
+      // already settled by now, so the tour shouldn't add a needless extra
+      // wait on top; a fast one means most of the settle time is still owed.
+      const CONFETTI_SETTLE_MS = 2500;
       let afterConfetti = false;
-      try { afterConfetti = sessionStorage.getItem('theralink_tour_after_confetti') === '1'; } catch {}
+      let delay = 900;
+      try {
+        afterConfetti = sessionStorage.getItem('theralink_tour_after_confetti') === '1';
+        if (afterConfetti) {
+          const firedAt = Number(sessionStorage.getItem('theralink_confetti_fired_at'));
+          const elapsed = Number.isFinite(firedAt) && firedAt > 0 ? Date.now() - firedAt : 0;
+          delay = Math.max(0, CONFETTI_SETTLE_MS - elapsed);
+        }
+      } catch {}
       if (afterConfetti) {
-        try { sessionStorage.removeItem('theralink_tour_after_confetti'); } catch {}
+        try {
+          sessionStorage.removeItem('theralink_tour_after_confetti');
+          sessionStorage.removeItem('theralink_confetti_fired_at');
+        } catch {}
       }
       timer = setTimeout(() => {
         if (cancelled) return;
@@ -379,7 +396,7 @@ export function AppTour() {
           .from('profiles')
           .update({ [column]: true } as any)
           .eq('id', profile.id);
-      }, afterConfetti ? 3200 : 900);
+      }, delay);
     })();
 
     return () => {
@@ -766,7 +783,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
               <ChevronLeft className="w-3.5 h-3.5" />
             </Button>
           )}
-          <Button type="button" variant={current.action ? 'outline' : 'default'} size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
+          <Button type="button" variant={current.action ? 'ghost' : 'default'} size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
             {current.action ? t('appTour.chrome.continueTour') : current.cta}
             {isLast ? <CheckCircle2 className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
           </Button>
