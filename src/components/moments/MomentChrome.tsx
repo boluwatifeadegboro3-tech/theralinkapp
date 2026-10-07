@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useSmartBack } from '@/hooks/useSmartBack';
+import { useMomentClose } from '@/hooks/useMomentClose';
 
 interface MomentChromeProps {
   children: ReactNode;
@@ -33,7 +33,7 @@ export function MomentChrome({
   crisisColor,
 }: MomentChromeProps) {
   const { t } = useTranslation('moments');
-  const { goBack } = useSmartBack('/dashboard');
+  const { close } = useMomentClose();
   const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
   const labelTone = labelColor ?? muted;
   const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.5)' : 'rgba(42,38,32,0.45)');
@@ -51,7 +51,7 @@ export function MomentChrome({
       <div className="flex items-center justify-between px-5 pt-5 pb-2 shrink-0 relative z-10">
         <button
           type="button"
-          onClick={() => goBack()}
+          onClick={() => close()}
           aria-label={t('chrome.closeAria')}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
           style={{ color: muted, opacity: 0.75 }}
