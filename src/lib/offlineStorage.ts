@@ -106,16 +106,6 @@ export async function cacheSkills(skills: TheralinkDB['skills']['value'][]) {
   await tx.done;
 }
 
-export async function getCachedSkills(): Promise<TheralinkDB['skills']['value'][]> {
-  const db = await getDB();
-  return db.getAll('skills');
-}
-
-export async function getCachedSkillsByCategory(category: string): Promise<TheralinkDB['skills']['value'][]> {
-  const db = await getDB();
-  return db.getAllFromIndex('skills', 'by-category', category);
-}
-
 // Emergency exercises operations
 export async function cacheEmergencyExercises(
   exercises: TheralinkDB['emergency-exercises']['value'][]
@@ -131,19 +121,7 @@ export async function cacheEmergencyExercises(
   await tx.done;
 }
 
-export async function getCachedEmergencyExercise(
-  type: 'breathing' | 'grounding' | 'body-scan'
-): Promise<TheralinkDB['emergency-exercises']['value'] | undefined> {
-  const db = await getDB();
-  return db.get('emergency-exercises', type);
-}
-
 // Check-in operations (for offline sync)
-export async function savePendingCheckIn(checkIn: Omit<TheralinkDB['pending-checkins']['value'], 'synced'>) {
-  const db = await getDB();
-  await db.put('pending-checkins', { ...checkIn, synced: false });
-}
-
 export async function getPendingCheckIns(): Promise<TheralinkDB['pending-checkins']['value'][]> {
   const db = await getDB();
   const all = await db.getAll('pending-checkins');
@@ -176,25 +154,3 @@ export async function cacheCheckIns(checkIns: TheralinkDB['cached-checkins']['va
   await tx.done;
 }
 
-export async function getCachedCheckIns(limit: number = 7): Promise<TheralinkDB['cached-checkins']['value'][]> {
-  const db = await getDB();
-  const all = await db.getAllFromIndex('cached-checkins', 'by-date');
-  return all.slice(-limit).reverse();
-}
-
-// Utility: Check if data is stale (older than 24 hours)
-export function isDataStale(cachedAt: number, maxAgeHours: number = 24): boolean {
-  const maxAge = maxAgeHours * 60 * 60 * 1000;
-  return Date.now() - cachedAt > maxAge;
-}
-
-// Clear all cached data
-export async function clearOfflineData() {
-  const db = await getDB();
-  await Promise.all([
-    db.clear('skills'),
-    db.clear('emergency-exercises'),
-    db.clear('cached-checkins'),
-    // Don't clear pending-checkins to avoid losing unsynced data
-  ]);
-}

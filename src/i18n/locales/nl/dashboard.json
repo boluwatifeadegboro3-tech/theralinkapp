@@ -561,14 +561,6 @@
       "difficult": "Moeilijk",
       "notSureFeeling": "Niet zeker"
     },
-    "bodyZones": {
-      "head": "Iets om op te merken aan je hoofd vandaag — spanning, hoofdpijn, mist?",
-      "throat_chest": "Wat merk je op in je keel of borst?",
-      "stomach": "Hoe voelt je maag nu?",
-      "shoulders": "Hoe voelen je schouders en bovenrug?",
-      "hands": "Iets om op te merken aan je handen — spanning, rusteloosheid, stilte?",
-      "legs": "Hoe voelen je benen en voeten nu?"
-    },
     "openingQuestions": {
       "griefMorning": "Hoe kom je vandaag aan, met alles wat je met je meedraagt?",
       "griefAfternoon": "Wat is er de hele dag bij je gebleven?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw.",
       "savedToHistory": "Opgeslagen in je geschiedenis"
     },
-    "step1": {
-      "placeholder": "Schrijf zoveel of zo weinig als je wilt."
-    },
-    "step2": {
-      "heading": "Welk woord voelt nu waar?",
-      "helper": "Kies er maximaal drie. Je kunt elke suggestie van Theralink aanpassen.",
-      "showCustom": "Geen van deze voelt goed",
-      "customPlaceholder": "In je eigen woorden…"
-    },
-    "step3": {
-      "heading": "Waar merk je dit gevoel in je lichaam?",
-      "defaultPrompt": "Tik waar je het voelt.",
-      "ariaBodyOutline": "Lichaamscontour",
-      "ariaChest": "borst",
-      "ariaStomach": "maag",
-      "ariaShoulders": "schouders"
-    },
-    "step4": {
-      "placeholder": "Eén zin is genoeg."
-    },
     "vitals": {
       "heading": "Een paar korte vragen",
       "overallLabel": "Hoe gaat het vandaag over het geheel genomen?",
@@ -666,40 +638,6 @@
         "Heel goed"
       ],
       "needOverall": "Kies hoe het met je gaat om verder te gaan."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Ik denk met je mee…",
-      "skip": "Dit overslaan"
-    },
-    "context": {
-      "headingPositive": "Wat denk je dat je geholpen heeft om je zo te voelen?",
-      "headingNegative": "Wat neemt nu de meeste ruimte in?",
-      "chooseAsManyAsFit": "Kies er zoveel als passend zijn.",
-      "customPlaceholder": "In je eigen woorden…"
-    },
-    "functioning": {
-      "scale": [
-        "Helemaal niet",
-        "Een beetje",
-        "Enigszins",
-        "Veel",
-        "Ernstig"
-      ],
-      "heading": "Hoeveel hindert dit je?",
-      "helper": "Niet of je je goed voelt — alleen hoeveel dit deze dingen beïnvloedt, als dat al zo is."
-    },
-    "followUp": {
-      "durationHeading": "Hoe lang speelt dit al?",
-      "manageabilityLabel": "En hoe hanteerbaar voelt het?"
-    },
-    "whatHelps": {
-      "heading": "Wat zou je vandaag helpen?",
-      "helper": "Kies er zoveel als passend zijn.",
-      "customPlaceholder": "Iets anders dat zou helpen…"
-    },
-    "copingStep": {
-      "heading": "Wat heb je eraan gedaan?",
-      "customPlaceholder": "Iets anders"
     },
     "skipLink": "Deze overslaan",
     "notFound": {
@@ -2028,16 +1966,6 @@
     "retune": "Stel mijn focus opnieuw af"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Welkom bij Theralink. jouw eerste traject",
-    "eyebrow": "Welkom bij Theralink",
-    "titlePrefix": "Jouw eerste",
-    "titleEmphasis": "traject",
-    "dismiss": "Sluiten",
-    "intro": "Dit is je persoonlijke ondersteuningsruimte. Laten we begrijpen wat je de laatste tijd bezighoudt, zodat we je ervaring kunnen personaliseren.",
-    "continueWithLabel": "Verder met: {{label}}",
-    "continueJourney": "Traject voortzetten",
-    "hideSteps": "Stappen verbergen",
-    "showSteps": "Stappen tonen",
     "checklist": {
       "focusToday": {
         "label": "Stel de focus van vandaag in",

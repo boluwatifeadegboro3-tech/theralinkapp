@@ -561,14 +561,6 @@
       "difficult": "Difficile",
       "notSureFeeling": "Pas sûr"
     },
-    "bodyZones": {
-      "head": "Quelque chose à noter au niveau de la tête aujourd'hui — tension, mal de tête, brouillard ?",
-      "throat_chest": "Que remarquez-vous au niveau de la gorge ou de la poitrine ?",
-      "stomach": "Comment va votre estomac en ce moment ?",
-      "shoulders": "Comment se sentent vos épaules et le haut de votre dos ?",
-      "hands": "Quelque chose à noter au niveau des mains — tension, agitation, immobilité ?",
-      "legs": "Comment se sentent vos jambes et vos pieds en ce moment ?"
-    },
     "openingQuestions": {
       "griefMorning": "Comment abordez-vous aujourd'hui, avec tout ce que vous portez ?",
       "griefAfternoon": "Qu'est-ce qui vous a accompagné tout au long de la journée ?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "Vos réponses sont toujours là. Veuillez réessayer.",
       "savedToHistory": "Enregistré dans ton historique"
     },
-    "step1": {
-      "placeholder": "Écrivez autant ou aussi peu que vous voulez."
-    },
-    "step2": {
-      "heading": "Quel mot semble juste en ce moment ?",
-      "helper": "Choisissez-en jusqu'à trois. Vous pouvez modifier toute suggestion de Theralink.",
-      "showCustom": "Aucune de ces options ne convient",
-      "customPlaceholder": "Avec vos propres mots…"
-    },
-    "step3": {
-      "heading": "Où ressentez-vous cela dans votre corps ?",
-      "defaultPrompt": "Touchez là où vous le ressentez.",
-      "ariaBodyOutline": "Silhouette du corps",
-      "ariaChest": "poitrine",
-      "ariaStomach": "estomac",
-      "ariaShoulders": "épaules"
-    },
-    "step4": {
-      "placeholder": "Une phrase suffit."
-    },
     "vitals": {
       "heading": "Quelques questions rapides",
       "overallLabel": "Globalement, comment allez-vous aujourd'hui ?",
@@ -666,40 +638,6 @@
         "Très bien"
       ],
       "needOverall": "Choisis comment tu te sens pour continuer."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Je réfléchis avec vous…",
-      "skip": "Passer"
-    },
-    "context": {
-      "headingPositive": "Qu'est-ce qui, selon vous, vous a aidé à vous sentir ainsi ?",
-      "headingNegative": "Qu'est-ce qui occupe le plus de place en ce moment ?",
-      "chooseAsManyAsFit": "Choisissez-en autant que vous voulez.",
-      "customPlaceholder": "Avec vos propres mots…"
-    },
-    "functioning": {
-      "scale": [
-        "Pas du tout",
-        "Un peu",
-        "Un peu plus",
-        "Beaucoup",
-        "Sévèrement"
-      ],
-      "heading": "À quel point cela vous gêne-t-il ?",
-      "helper": "Pas si vous vous sentez bien — juste à quel point cela affecte ces domaines, le cas échéant."
-    },
-    "followUp": {
-      "durationHeading": "Depuis combien de temps est-ce que cela dure ?",
-      "manageabilityLabel": "Et à quel point est-ce gérable ?"
-    },
-    "whatHelps": {
-      "heading": "Qu'est-ce qui vous aiderait aujourd'hui ?",
-      "helper": "Choisissez-en autant que vous voulez.",
-      "customPlaceholder": "Autre chose qui aiderait…"
-    },
-    "copingStep": {
-      "heading": "Qu'avez-vous fait à ce sujet ?",
-      "customPlaceholder": "Autre chose"
     },
     "skipLink": "Passer celui-ci",
     "notFound": {
@@ -2028,16 +1966,6 @@
     "retune": "Ajuster mon focus"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Bienvenue sur Theralink. votre premier parcours",
-    "eyebrow": "Bienvenue sur Theralink",
-    "titlePrefix": "Votre premier",
-    "titleEmphasis": "parcours",
-    "dismiss": "Ignorer",
-    "intro": "Ceci est votre espace de soutien privé. Comprenons ce qui vous pèse ces derniers temps pour personnaliser votre expérience.",
-    "continueWithLabel": "Continuer : {{label}}",
-    "continueJourney": "Continuer le parcours",
-    "hideSteps": "Masquer les étapes",
-    "showSteps": "Afficher les étapes",
     "checklist": {
       "focusToday": {
         "label": "Définissez le focus d'aujourd'hui",

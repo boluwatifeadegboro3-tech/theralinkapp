@@ -868,14 +868,6 @@
       "difficult": "Difficult",
       "notSureFeeling": "Not sure"
     },
-    "bodyZones": {
-      "head": "Anything to notice about your head today — tension, a headache, fog?",
-      "throat_chest": "What are you noticing in your throat or chest?",
-      "stomach": "What's it like in your stomach right now?",
-      "shoulders": "How are your shoulders and upper back feeling?",
-      "hands": "Anything to notice in your hands — tension, restlessness, stillness?",
-      "legs": "How do your legs and feet feel right now?"
-    },
     "openingQuestions": {
       "griefMorning": "How are you arriving at today, with everything you carry?",
       "griefAfternoon": "What's stayed with you through today so far?",
@@ -918,26 +910,6 @@
       "continueFailedDesc": "Your answers are still here. Please try again.",
       "savedToHistory": "Saved to your history"
     },
-    "step1": {
-      "placeholder": "Write as much or as little as you want."
-    },
-    "step2": {
-      "heading": "Which word feels true right now?",
-      "helper": "Pick up to three. You can change anything Theralink suggested.",
-      "showCustom": "None of these feel right",
-      "customPlaceholder": "In your own words…"
-    },
-    "step3": {
-      "heading": "Where do you notice this feeling in your body?",
-      "defaultPrompt": "Tap where you're feeling it.",
-      "ariaBodyOutline": "Body outline",
-      "ariaChest": "chest",
-      "ariaStomach": "stomach",
-      "ariaShoulders": "shoulders"
-    },
-    "step4": {
-      "placeholder": "One sentence is enough."
-    },
     "vitals": {
       "heading": "A couple of quick ones",
       "overallLabel": "Overall, how are you doing today?",
@@ -973,40 +945,6 @@
         "Very well"
       ],
       "needOverall": "Pick how you are doing to carry on."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Thinking with you…",
-      "skip": "Skip this"
-    },
-    "context": {
-      "headingPositive": "What do you think helped you feel this way?",
-      "headingNegative": "What's taking up the most space right now?",
-      "chooseAsManyAsFit": "Choose as many as fit.",
-      "customPlaceholder": "In your own words…"
-    },
-    "functioning": {
-      "scale": [
-        "Not at all",
-        "A little",
-        "Somewhat",
-        "A lot",
-        "Severely"
-      ],
-      "heading": "How much has this been getting in the way?",
-      "helper": "Not whether you feel okay — just how much it's affecting these, if at all."
-    },
-    "followUp": {
-      "durationHeading": "How long has this been going on?",
-      "manageabilityLabel": "And how manageable does it feel?"
-    },
-    "whatHelps": {
-      "heading": "What would help you today?",
-      "helper": "Choose as many as fit.",
-      "customPlaceholder": "Something else that would help…"
-    },
-    "copingStep": {
-      "heading": "What have you been doing about it?",
-      "customPlaceholder": "Something else"
     },
     "skipLink": "Skip this one",
     "notFound": {
@@ -2080,16 +2018,6 @@
     "retune": "Re-tune my focus"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Welcome to Theralink. your first journey",
-    "eyebrow": "Welcome to Theralink",
-    "titlePrefix": "Your first",
-    "titleEmphasis": "journey",
-    "dismiss": "Dismiss",
-    "intro": "This is your private support space. Let's understand what's been weighing on you lately so we can personalise your experience.",
-    "continueWithLabel": "Continue: {{label}}",
-    "continueJourney": "Continue journey",
-    "hideSteps": "Hide steps",
-    "showSteps": "Show steps",
     "checklist": {
       "focusToday": {
         "label": "Set today's focus",

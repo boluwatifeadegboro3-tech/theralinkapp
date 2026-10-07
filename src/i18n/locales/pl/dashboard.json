@@ -561,14 +561,6 @@
       "difficult": "Trudne",
       "notSureFeeling": "Nie jestem pewien/pewna"
     },
-    "bodyZones": {
-      "head": "Coś do zauważenia w swojej głowie dzisiaj — napięcie, ból głowy, mgła?",
-      "throat_chest": "Co zauważasz w gardle lub klatce piersiowej?",
-      "stomach": "Co czujesz teraz w żołądku?",
-      "shoulders": "Jak czują się Twoje ramiona i górna część pleców?",
-      "hands": "Coś do zauważenia w swoich dłoniach — napięcie, niepokój, bezruch?",
-      "legs": "Jak czują się teraz Twoje nogi i stopy?"
-    },
     "openingQuestions": {
       "griefMorning": "Jak wchodzisz w dzisiejszy dzień, ze wszystkim, co niesiesz?",
       "griefAfternoon": "Co towarzyszyło Ci przez ten dzień do tej pory?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "Twoje odpowiedzi wciąż tu są. Spróbuj ponownie.",
       "savedToHistory": "Zapisano w Twojej historii"
     },
-    "step1": {
-      "placeholder": "Napisz tyle, ile chcesz, albo tak mało, ile chcesz."
-    },
-    "step2": {
-      "heading": "Które słowo wydaje się teraz prawdziwe?",
-      "helper": "Wybierz do trzech. Możesz zmienić wszystko, co zasugerował Theralink.",
-      "showCustom": "Żadne z tych nie pasuje",
-      "customPlaceholder": "Własnymi słowami…"
-    },
-    "step3": {
-      "heading": "Gdzie w ciele zauważasz to uczucie?",
-      "defaultPrompt": "Dotknij miejsca, gdzie to czujesz.",
-      "ariaBodyOutline": "Kontur ciała",
-      "ariaChest": "klatka piersiowa",
-      "ariaStomach": "żołądek",
-      "ariaShoulders": "ramiona"
-    },
-    "step4": {
-      "placeholder": "Wystarczy jedno zdanie."
-    },
     "vitals": {
       "heading": "Kilka szybkich pytań",
       "overallLabel": "Ogólnie, jak sobie dziś radzisz?",
@@ -666,40 +638,6 @@
         "Bardzo dobrze"
       ],
       "needOverall": "Wybierz, jak się czujesz, aby kontynuować."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Myślę razem z Tobą…",
-      "skip": "Pomiń to"
-    },
-    "context": {
-      "headingPositive": "Co Twoim zdaniem pomogło Ci poczuć się tak?",
-      "headingNegative": "Co teraz zajmuje najwięcej miejsca?",
-      "chooseAsManyAsFit": "Wybierz tyle, ile pasuje.",
-      "customPlaceholder": "Własnymi słowami…"
-    },
-    "functioning": {
-      "scale": [
-        "Wcale",
-        "Trochę",
-        "Nieco",
-        "Bardzo",
-        "Poważnie"
-      ],
-      "heading": "Jak bardzo to przeszkadza Ci w codziennym funkcjonowaniu?",
-      "helper": "Nie chodzi o to, czy czujesz się w porządku — tylko o to, jak bardzo to wpływa na te obszary, jeśli w ogóle."
-    },
-    "followUp": {
-      "durationHeading": "Jak długo to już trwa?",
-      "manageabilityLabel": "I jak bardzo wydaje się to do opanowania?"
-    },
-    "whatHelps": {
-      "heading": "Co pomogłoby Ci dzisiaj?",
-      "helper": "Wybierz tyle, ile pasuje.",
-      "customPlaceholder": "Coś innego, co by pomogło…"
-    },
-    "copingStep": {
-      "heading": "Co robiłeś/aś w związku z tym?",
-      "customPlaceholder": "Coś innego"
     },
     "skipLink": "Pomiń to",
     "notFound": {
@@ -2038,16 +1976,6 @@
     "retune": "Zaktualizuj moje skupienie"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Witamy w Theralink. Twoja pierwsza podróż",
-    "eyebrow": "Witamy w Theralink",
-    "titlePrefix": "Twoja pierwsza",
-    "titleEmphasis": "podróż",
-    "dismiss": "Odrzuć",
-    "intro": "To Twoja prywatna przestrzeń wsparcia. Poznajmy, co ostatnio Cię obciąża, abyśmy mogli dostosować Twoje doświadczenie.",
-    "continueWithLabel": "Kontynuuj: {{label}}",
-    "continueJourney": "Kontynuuj podróż",
-    "hideSteps": "Ukryj kroki",
-    "showSteps": "Pokaż kroki",
     "checklist": {
       "focusToday": {
         "label": "Ustal dzisiejszy priorytet",

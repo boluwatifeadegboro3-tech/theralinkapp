@@ -561,14 +561,6 @@
       "difficult": "힘들었어요",
       "notSureFeeling": "잘 모르겠어요"
     },
-    "bodyZones": {
-      "head": "오늘 머리에서 느껴지는 것이 있나요 — 긴장, 두통, 멍한 느낌?",
-      "throat_chest": "목이나 가슴에서 무엇이 느껴지나요?",
-      "stomach": "지금 위장은 어떤 느낌인가요?",
-      "shoulders": "어깨와 등 윗부분은 어떤 느낌인가요?",
-      "hands": "손에서 느껴지는 것이 있나요 — 긴장, 불안, 혹은 가만히 있는 느낌?",
-      "legs": "지금 다리와 발은 어떤 느낌인가요?"
-    },
     "openingQuestions": {
       "griefMorning": "짊어지고 있는 모든 것과 함께, 오늘을 어떻게 맞이하고 있나요?",
       "griefAfternoon": "하루 동안 계속 남아 있던 것은 무엇인가요?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "답변은 아직 여기 있습니다. 다시 시도해 주세요.",
       "savedToHistory": "기록에 저장되었습니다"
     },
-    "step1": {
-      "placeholder": "원하는 만큼 적거나 많이 적어보세요."
-    },
-    "step2": {
-      "heading": "지금 어떤 단어가 맞다고 느껴지나요?",
-      "helper": "최대 세 개까지 선택하세요. Theralink가 제안한 것은 언제든 바꿀 수 있어요.",
-      "showCustom": "이 중 맞는 게 없어요",
-      "customPlaceholder": "직접 입력해 주세요…"
-    },
-    "step3": {
-      "heading": "이 느낌을 몸 어디에서 느끼나요?",
-      "defaultPrompt": "느껴지는 곳을 눌러주세요.",
-      "ariaBodyOutline": "몸 윤곽",
-      "ariaChest": "가슴",
-      "ariaStomach": "위장",
-      "ariaShoulders": "어깨"
-    },
-    "step4": {
-      "placeholder": "한 문장이면 충분해요."
-    },
     "vitals": {
       "heading": "몇 가지 간단한 질문",
       "overallLabel": "전반적으로 오늘 어떻게 지내고 있나요?",
@@ -666,40 +638,6 @@
         "매우 좋음"
       ],
       "needOverall": "계속하려면 지금 기분을 선택해 주세요."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "함께 생각하고 있어요…",
-      "skip": "이거 건너뛰기"
-    },
-    "context": {
-      "headingPositive": "이렇게 느끼는 데 무엇이 도움이 되었다고 생각하나요?",
-      "headingNegative": "지금 가장 많은 공간을 차지하고 있는 것은 무엇인가요?",
-      "chooseAsManyAsFit": "해당하는 만큼 선택하세요.",
-      "customPlaceholder": "직접 입력해 주세요…"
-    },
-    "functioning": {
-      "scale": [
-        "전혀 아님",
-        "조금",
-        "어느 정도",
-        "많이",
-        "심하게"
-      ],
-      "heading": "이것이 얼마나 방해가 되었나요?",
-      "helper": "기분이 괜찮은지가 아니라 — 이런 부분들에 얼마나 영향을 주고 있는지에 대한 거예요."
-    },
-    "followUp": {
-      "durationHeading": "이 일이 얼마나 계속되고 있나요?",
-      "manageabilityLabel": "그리고 얼마나 감당할 수 있다고 느끼나요?"
-    },
-    "whatHelps": {
-      "heading": "오늘 무엇이 도움이 될까요?",
-      "helper": "해당하는 만큼 선택하세요.",
-      "customPlaceholder": "도움이 될 만한 다른 것…"
-    },
-    "copingStep": {
-      "heading": "그것에 대해 무엇을 해왔나요?",
-      "customPlaceholder": "다른 것"
     },
     "skipLink": "이것 건너뛰기",
     "notFound": {
@@ -2028,16 +1966,6 @@
     "retune": "내 집중 다시 맞추기"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Theralink에 오신 것을 환영해요. 당신의 첫 여정이에요",
-    "eyebrow": "Theralink에 오신 것을 환영해요",
-    "titlePrefix": "당신의 첫",
-    "titleEmphasis": "여정",
-    "dismiss": "닫기",
-    "intro": "이곳은 당신만을 위한 비공개 지원 공간이에요. 요즘 마음을 무겁게 하는 것이 무엇인지 함께 알아가며 경험을 맞춤화해 볼게요.",
-    "continueWithLabel": "계속하기: {{label}}",
-    "continueJourney": "여정 계속하기",
-    "hideSteps": "단계 숨기기",
-    "showSteps": "단계 보기",
     "checklist": {
       "focusToday": {
         "label": "오늘의 포커스 설정하기",
