@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useSmartBack } from '@/hooks/useSmartBack';
+import { useMomentClose } from '@/hooks/useMomentClose';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 
@@ -156,7 +156,7 @@ export function MomentReflection({
   accentColor = 'hsl(var(--sage))',
 }: MomentReflectionProps) {
   const { t } = useTranslation('moments');
-  const { goBack } = useSmartBack('/dashboard');
+  const { close } = useMomentClose();
   const navigate = useNavigate();
   const location = useLocation();
   const [savingReflection, setSavingReflection] = useState(false);
@@ -286,7 +286,7 @@ export function MomentReflection({
             </Link>
             <button
               type="button"
-              onClick={() => goBack()}
+              onClick={() => close()}
               className="text-[12px] mt-1 underline-offset-4 hover:underline opacity-60"
               style={{ color: pillText }}
             >
@@ -367,7 +367,7 @@ export function MomentReflection({
             </button>
             <button
               type="button"
-              onClick={() => goBack()}
+              onClick={() => close()}
               className="text-[12px] mt-1 underline-offset-4 hover:underline opacity-60"
               style={{ color: pillText }}
             >
@@ -403,7 +403,7 @@ export function MomentReflection({
       </div>
       <button
         type="button"
-        onClick={() => goBack()}
+        onClick={() => close()}
         className="text-[11px] underline-offset-4 hover:underline"
         style={{ color: textColor, opacity: 0.6 }}
       >
