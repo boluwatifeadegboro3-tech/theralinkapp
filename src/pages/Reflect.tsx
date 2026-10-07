@@ -17,7 +17,7 @@ const INK = 'hsl(var(--ink))';
 const INK_MUTED = 'hsl(var(--ink-muted))';
 
 export default function Reflect() {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
@@ -37,7 +37,7 @@ export default function Reflect() {
     (async () => {
       try {
         const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
-          body: { stage: 'question' },
+          body: { stage: 'question', language: i18n.language },
         });
         if (error) throw error;
         setQ1(data?.question || t('reflectPage.defaultQ1'));
@@ -47,14 +47,14 @@ export default function Reflect() {
         setLoadingQ1(false);
       }
     })();
-  }, [user, t]);
+  }, [user, t, i18n.language]);
 
   const handleDoneQ1 = async () => {
     if (!a1.trim()) return;
     setLoadingQ2(true);
     try {
       const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
-        body: { stage: 'followup', q1, a1 },
+        body: { stage: 'followup', q1, a1, language: i18n.language },
       });
       if (error) throw error;
       setQ2(data?.question || t('reflectPage.defaultQ2'));
@@ -71,7 +71,7 @@ export default function Reflect() {
     setSaving(true);
     try {
       const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
-        body: { stage: 'title', q1, a1, q2, a2 },
+        body: { stage: 'title', q1, a1, q2, a2, language: i18n.language },
       });
       const title = (error ? null : data?.title) || t('reflectPage.defaultTitle');
 

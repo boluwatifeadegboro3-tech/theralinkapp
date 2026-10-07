@@ -1,27 +1,29 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { cleanAiText } from "@/lib/text/cleanAiText";
 
 const FALLBACK = "Whatever today holds, showing up for yourself in small ways is enough.";
 
-function todayKey(userId: string): string {
+function todayKey(userId: string, language: string): string {
   const d = new Date();
   const yyyy = d.getFullYear();
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   const dd = String(d.getDate()).padStart(2, "0");
-  return `theralink:daily_reflection:${userId}:${yyyy}-${mm}-${dd}`;
+  return `theralink:daily_reflection:${userId}:${yyyy}-${mm}-${dd}:${language}`;
 }
 
 export function useDailyReflection() {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const [reflection, setReflection] = useState<string>(FALLBACK);
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchReflection = useCallback(
     async (force = false) => {
       if (!user?.id) return;
-      const key = todayKey(user.id);
+      const key = todayKey(user.id, i18n.language);
 
       if (!force) {
         try {
@@ -40,7 +42,7 @@ export function useDailyReflection() {
       try {
         const { data, error } = await supabase.functions.invoke(
           "generate-daily-reflection",
-          { body: {} },
+          { body: { language: i18n.language } },
         );
         const text: string | undefined =
           !error && data && typeof (data as any).reflection === "string"
@@ -59,7 +61,7 @@ export function useDailyReflection() {
         setLoading(false);
       }
     },
-    [user?.id],
+    [user?.id, i18n.language],
   );
 
   useEffect(() => {

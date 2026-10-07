@@ -9,6 +9,7 @@ import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -67,6 +68,7 @@ async function llmReflection(ctx: {
   worsening: string | null;
   dominantThemes: string[];
   tone: string;
+  language?: string | null;
 }): Promise<string | null> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return null;
@@ -93,7 +95,7 @@ Rules:
 - No advice, no "you should", no imperatives like "try", "do", "practice".
 - Never a generic motivational quote (nothing like "the journey of a thousand miles").
 - Never mention the app, therapist, or any tool.
-Return ONLY the sentence text, nothing else.${ctx.tone}`;
+Return ONLY the sentence text, nothing else.${ctx.tone}${buildLanguageInstruction(ctx.language)}`;
 
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -138,6 +140,14 @@ Deno.serve(async (req) => {
       });
     }
     const user = userData.user;
+
+    let language: string | null = null;
+    try {
+      const body = await req.json();
+      language = typeof body?.language === "string" ? body.language : null;
+    } catch {
+      // No body (or invalid JSON) — fall back to English, same as before.
+    }
 
     const gdrIp = ipPrefixFromRequest(req);
     const gdrRlUser = await checkRateLimit(`generate-daily-reflection:user:${user.id}`, 20, 60);
@@ -195,8 +205,8 @@ Deno.serve(async (req) => {
       focusTheme,
       worsening: worseningDim,
       dominantThemes,
-      // User-chosen language preferences shape the voice of the reflection.
       tone: buildTonePrompt(profile),
+      language,
     };
 
     const llm = await llmReflection(ctx);
