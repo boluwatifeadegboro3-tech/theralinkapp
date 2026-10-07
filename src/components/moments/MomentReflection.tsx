@@ -194,13 +194,19 @@ export function MomentReflection({
         triggerIntelligenceUpdate();
       } catch {/* silent */}
       try {
+        // momentId is an internal id (underscore-separated, matching this
+        // file's ACTION_POOLS keys and the moments:* translation keys) —
+        // it isn't always the URL slug. "cant_sleep" is the one case where
+        // they diverge (the real route is /moments/cant-sleep), which made
+        // this stored route 404 on "Do it again" from the Progress page.
+        const route = `/moments/${momentId.replace(/_/g, '-')}`;
         const completionId = await logCompletion({
           actionTitle: momentLabel,
           actionSource: 'moment',
           sourceId: momentId,
           checkinId: null,
           focusArea: momentId,
-          route: `/moments/${momentId}`,
+          route,
         });
         if (completionId) {
           await logOutcome(completionId, {

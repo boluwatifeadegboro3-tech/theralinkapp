@@ -2371,6 +2371,7 @@
     "savedEntries": "{{count}} entri tersimpan dalam periode ini",
     "savedEntry": "{{count}} entri tersimpan dalam periode ini",
     "mentionedOn": "Disebutkan pada",
+    "noNoteThatDay": "Tidak ada catatan tertulis yang disimpan untuk ini.",
     "timesCount": "{{count}} kali",
     "seeMorePatterns_one": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
     "seeMorePatterns_other": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",

@@ -2383,6 +2383,7 @@
     "savedEntries": "{{count}} збережених записів за цей період",
     "savedEntry": "{{count}} збережений запис за цей період",
     "mentionedOn": "Згадано",
+    "noNoteThatDay": "Для цього не збережено письмової нотатки.",
     "timesCount": "{{count}} разів",
     "seeMorePatterns_one": "Ще {{count}} річ з'являлася принаймні двічі: {{labels}}",
     "seeMorePatterns_other": "Ще {{count}} речей з'являлися принаймні двічі: {{labels}}",

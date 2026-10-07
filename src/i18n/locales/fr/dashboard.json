@@ -2373,6 +2373,7 @@
     "savedEntries": "{{count}} entrées enregistrées sur cette période",
     "savedEntry": "{{count}} entrée enregistrée sur cette période",
     "mentionedOn": "Mentionné le",
+    "noNoteThatDay": "Aucune note écrite enregistrée pour celui-ci.",
     "timesCount": "{{count}} fois",
     "seeMorePatterns_one": "{{count}} autre chose est revenue au moins deux fois : {{labels}}",
     "seeMorePatterns_other": "{{count}} autres choses sont revenues au moins deux fois : {{labels}}",

@@ -2373,6 +2373,7 @@
     "savedEntries": "{{count}} opgeslagen items in deze periode",
     "savedEntry": "{{count}} opgeslagen item in deze periode",
     "mentionedOn": "Genoemd op",
+    "noNoteThatDay": "Geen geschreven notitie opgeslagen voor dit moment.",
     "timesCount": "{{count}} keer",
     "seeMorePatterns_one": "Nog {{count}} ding dat minstens twee keer voorkwam: {{labels}}",
     "seeMorePatterns_other": "Nog {{count}} dingen die minstens twee keer voorkwamen: {{labels}}",

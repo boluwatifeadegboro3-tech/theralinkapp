@@ -2371,6 +2371,7 @@
     "savedEntries": "บันทึกไว้ {{count}} รายการในช่วงเวลานี้",
     "savedEntry": "บันทึกไว้ {{count}} รายการในช่วงเวลานี้",
     "mentionedOn": "กล่าวถึงเมื่อ",
+    "noNoteThatDay": "ไม่มีบันทึกข้อความที่บันทึกไว้สำหรับรายการนี้",
     "timesCount": "{{count}} ครั้ง",
     "seeMorePatterns_one": "มีอีก {{count}} อย่างที่เกิดขึ้นอย่างน้อยสองครั้ง: {{labels}}",
     "seeMorePatterns_other": "มีอีก {{count}} อย่างที่เกิดขึ้นอย่างน้อยสองครั้ง: {{labels}}",

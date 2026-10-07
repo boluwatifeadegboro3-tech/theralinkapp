@@ -2373,6 +2373,7 @@
     "savedEntries": "{{count}} сохранённых записей за этот период",
     "savedEntry": "{{count}} сохранённая запись за этот период",
     "mentionedOn": "Упоминалось",
+    "noNoteThatDay": "Для этого не сохранено письменной заметки.",
     "timesCount": "{{count}} раз",
     "seeMorePatterns_one": "Ещё {{count}} вещь встречалась хотя бы дважды: {{labels}}",
     "seeMorePatterns_other": "Ещё {{count}} вещей встречались хотя бы дважды: {{labels}}",

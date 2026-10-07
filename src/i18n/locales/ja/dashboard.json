@@ -2374,6 +2374,7 @@
     "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
     "savedEntry": "この期間に{{count}}件のエントリーが保存されました",
     "mentionedOn": "言及された日",
+    "noNoteThatDay": "この件について書かれたメモは保存されていません。",
     "timesCount": "{{count}}回",
     "seeMorePatterns_one": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
     "seeMorePatterns_other": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",

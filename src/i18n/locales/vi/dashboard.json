@@ -2371,6 +2371,7 @@
     "savedEntries": "{{count}} bài viết đã lưu trong giai đoạn này",
     "savedEntry": "{{count}} bài viết đã lưu trong giai đoạn này",
     "mentionedOn": "Được nhắc đến vào",
+    "noNoteThatDay": "Không có ghi chú nào được lưu cho mục này.",
     "timesCount": "{{count}} lần",
     "seeMorePatterns_one": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
     "seeMorePatterns_other": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",

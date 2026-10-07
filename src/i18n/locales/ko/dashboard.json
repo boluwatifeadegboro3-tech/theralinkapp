@@ -2373,6 +2373,7 @@
     "savedEntries": "이 기간 저장된 항목 {{count}}개",
     "savedEntry": "이 기간 저장된 항목 {{count}}개",
     "mentionedOn": "언급된 날짜",
+    "noNoteThatDay": "이 항목에 저장된 작성 메모가 없습니다.",
     "timesCount": "{{count}}회",
     "seeMorePatterns_one": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
     "seeMorePatterns_other": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",

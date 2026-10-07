@@ -2372,6 +2372,7 @@
     "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
     "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
     "mentionedOn": "Bahsedildiği tarih",
+    "noNoteThatDay": "Bunun için kaydedilmiş yazılı bir not yok.",
     "sections": {
       "changesTitle": "Neler değişiyor",
       "changesSubtitle": "Bu dönem yalnızca kendi önceki döneminle karşılaştırılır.",
