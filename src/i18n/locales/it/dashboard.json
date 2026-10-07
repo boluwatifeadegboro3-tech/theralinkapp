@@ -2373,6 +2373,7 @@
     "savedEntries": "{{count}} voci salvate in questo periodo",
     "savedEntry": "{{count}} voce salvata in questo periodo",
     "mentionedOn": "Menzionato il",
+    "noNoteThatDay": "Nessuna nota scritta salvata per questo.",
     "timesCount": "{{count}} volte",
     "seeMorePatterns_one": "{{count}} altra cosa è emersa almeno due volte: {{labels}}",
     "seeMorePatterns_other": "{{count}} altre cose sono emerse almeno due volte: {{labels}}",

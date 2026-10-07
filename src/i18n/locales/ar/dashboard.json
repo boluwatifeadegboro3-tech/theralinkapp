@@ -2373,6 +2373,7 @@
     "savedEntries": "{{count}} مدخلات محفوظة في هذه الفترة",
     "savedEntry": "{{count}} مدخل محفوظ في هذه الفترة",
     "mentionedOn": "ذُكر في",
+    "noNoteThatDay": "لم يتم حفظ ملاحظة مكتوبة لهذا.",
     "timesCount": "{{count}} مرات",
     "seeMorePatterns_one": "أمر آخر ظهر مرتين على الأقل: {{labels}}",
     "seeMorePatterns_other": "{{count}} أمور أخرى ظهرت مرتين على الأقل: {{labels}}",

@@ -106,20 +106,22 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
       </button>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.why}</p>
       {expanded && canExpand && (
-        <div className="mt-3 border-t border-border pt-3">
+        <div className="mt-3 space-y-3 border-t border-border pt-3">
           <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.mentionedOn')}</p>
-          <p className="mt-1.5 flex flex-wrap gap-x-1.5 gap-y-1 text-xs leading-5 text-foreground">
-            {item.occurredOn.map((occurrence, index) => (
-              <span key={`${occurrence.date}-${index}`}>
+          {item.occurredOn.map((occurrence, index) => (
+            <div key={`${occurrence.date}-${index}`}>
+              <p className="text-xs font-semibold text-foreground">
                 {occurrence.href ? (
                   <Link to={occurrence.href} className="underline decoration-dotted underline-offset-2 hover:text-primary">
                     {occurrence.date}
                   </Link>
                 ) : occurrence.date}
-                {index < item.occurredOn.length - 1 && <span className="text-muted-foreground"> · </span>}
-              </span>
-            ))}
-          </p>
+              </p>
+              {occurrence.note
+                ? <p className="mt-0.5 text-xs leading-5 italic text-muted-foreground">&ldquo;{occurrence.note}&rdquo;</p>
+                : <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{t('growthPage.noNoteThatDay')}</p>}
+            </div>
+          ))}
         </div>
       )}
     </div>

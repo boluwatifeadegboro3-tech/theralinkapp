@@ -2374,6 +2374,7 @@
     "savedEntries": "{{count}} entradas salvas neste período",
     "savedEntry": "{{count}} entrada salva neste período",
     "mentionedOn": "Mencionado em",
+    "noNoteThatDay": "Nenhuma nota escrita salva para este.",
     "timesCount": "{{count}} vezes",
     "seeMorePatterns_one": "Mais {{count}} coisa apareceu pelo menos duas vezes: {{labels}}",
     "seeMorePatterns_other": "Mais {{count}} coisas apareceram pelo menos duas vezes: {{labels}}",

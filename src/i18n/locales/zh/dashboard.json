@@ -2374,6 +2374,7 @@
     "savedEntries": "此时段内共保存了 {{count}} 条记录",
     "savedEntry": "此时段内共保存了 {{count}} 条记录",
     "mentionedOn": "提及于",
+    "noNoteThatDay": "此条目没有保存的书面备注。",
     "timesCount": "{{count}} 次",
     "seeMorePatterns_one": "还有 {{count}} 件事至少出现了两次：{{labels}}",
     "seeMorePatterns_other": "还有 {{count}} 件事至少出现了两次：{{labels}}",

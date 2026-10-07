@@ -12,7 +12,7 @@ export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternOccurrence { date: string; href: string | null }
+export interface PatternOccurrence { date: string; href: string | null; note?: string }
 export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[] }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
@@ -209,8 +209,12 @@ export function useProgressStory(range: StoryRange) {
       const correlation = new Map<string, { withMoodData: number; hardDay: number; highStress: number }>();
       // Entry id alongside each occurrence (when known) so "mentioned on"
       // can link straight back to the entry where it was said, not just
-      // show an inert date.
-      const occurrences = new Map<string, { iso: string; entryId: string | null }[]>();
+      // show an inert date. `note` carries the real cause/context for that
+      // occurrence — a concern's own AI-extracted evidence phrase when the
+      // tag came from additional_notes.concerns, otherwise a short excerpt
+      // of what the person actually wrote that check-in — so expanding a
+      // pattern shows what was going on, not just a bare date.
+      const occurrences = new Map<string, { iso: string; entryId: string | null; note: string | null }[]>();
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
@@ -219,7 +223,7 @@ export function useProgressStory(range: StoryRange) {
         if (hour < 22) return 'evenings' as const;
         return 'lateAtNight' as const;
       };
-      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null) => {
+      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null) => {
         const value = readable(raw);
         // A pattern tag should read like a tag, not a sentence — this is
         // what keeps an AI-extracted concern like "My relationship with my
@@ -241,7 +245,7 @@ export function useProgressStory(range: StoryRange) {
         }
         if (typeof at === 'string') {
           const list = occurrences.get(value) ?? [];
-          list.push({ iso: at, entryId: entryId ?? null });
+          list.push({ iso: at, entryId: entryId ?? null, note: note?.trim() || null });
           occurrences.set(value, list);
         }
         if (typeof mood === 'number' || typeof stress === 'number') {
@@ -255,12 +259,19 @@ export function useProgressStory(range: StoryRange) {
       for (const row of current) {
         const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
         const stress = typeof row.stress_int === 'number' ? row.stress_int : null;
+        // The real thing the person wrote that check-in, used as a fallback
+        // cause/context when a specific tag has no more precise evidence of
+        // its own (see concerns below, which carry their own quote).
+        const rowNote = cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || null;
         // body_zones (e.g. "throat/chest") are physical sensations, not a
         // recurring emotional/situational theme — they don't belong next to
         // "keeps mentioning work stress" in a patterns list.
-        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id));
-        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id));
-        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id));
+        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id, rowNote));
+        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id, rowNote));
+        // additional_notes.concerns[].evidence is the AI's own "short
+        // verbatim-or-close evidence phrase" for that concern (see
+        // converse-checkin's prompt) — the actual cause, not just the label.
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id, item?.evidence || rowNote));
       }
       for (const row of dimensions) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
@@ -298,12 +309,17 @@ export function useProgressStory(range: StoryRange) {
           ? t(plural ? 'progressStory.pattern.whyNoticeStressPlural' : 'progressStory.pattern.whyNoticeStress', { count })
           : t(when ? (plural ? 'progressStory.pattern.whySteadyWhenPlural' : 'progressStory.pattern.whySteadyWhen') : (plural ? 'progressStory.pattern.whySteadyPlural' : 'progressStory.pattern.whySteady'), { count, when });
 
-        const seenIso = new Set<string>();
+        // Dedupe by calendar day, not exact timestamp — the display only
+        // shows day granularity ("Sep 23"), so two different-time mentions
+        // on the same day previously rendered as the same date listed
+        // twice. Sorting first means the day's most recent mention (with
+        // its own note/link) is the one kept.
+        const seenDay = new Set<string>();
         const occurredOn: PatternOccurrence[] = (occurrences.get(label) ?? [])
-          .filter((o) => (seenIso.has(o.iso) ? false : (seenIso.add(o.iso), true)))
           .sort((a, b) => b.iso.localeCompare(a.iso))
+          .filter((o) => (seenDay.has(dayKey(new Date(o.iso))) ? false : (seenDay.add(dayKey(new Date(o.iso))), true)))
           .slice(0, 10)
-          .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null }));
+          .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
 
         return { label, count, confidence, when, signal, why, occurredOn };
       };
