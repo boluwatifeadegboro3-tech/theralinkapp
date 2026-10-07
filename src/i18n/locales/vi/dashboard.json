@@ -3333,6 +3333,7 @@
       "amount": "Số tiền",
       "paymentStatus": "Trạng thái thanh toán",
       "disclaimer": "Biên nhận này được cung cấp để bạn nộp cho công ty bảo hiểm của riêng bạn. Theralink không nộp yêu cầu bồi thường hay bảo đảm việc hoàn trả."
-    }
+    },
+    "fetchError": "Không thể tải biên lai của bạn. Vui lòng thử lại."
   }
 }

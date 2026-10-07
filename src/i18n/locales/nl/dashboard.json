@@ -3337,6 +3337,7 @@
       "amount": "Bedrag",
       "paymentStatus": "Betalingsstatus",
       "disclaimer": "Deze bon wordt verstrekt zodat u deze bij uw eigen verzekering kunt indienen. Theralink dient geen claims in en garandeert geen vergoeding."
-    }
+    },
+    "fetchError": "Je bonnen konden niet worden geladen. Probeer het opnieuw."
   }
 }

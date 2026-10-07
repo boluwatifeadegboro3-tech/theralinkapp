@@ -136,7 +136,18 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   const cancelSession = useCallback(
     async (sessionId: string) => {
       const session = sessions.find((s) => s.id === sessionId);
-      await updateSessionStatus(sessionId, 'cancelled');
+
+      try {
+        await updateSessionStatus(sessionId, 'cancelled');
+      } catch (err) {
+        console.error('Error cancelling video session:', err);
+        toast({
+          title: t('videoSessionCard.cancelFailedToastTitle'),
+          description: t('videoSessionCard.cancelFailedToastDescription'),
+          variant: 'destructive',
+        });
+        return;
+      }
 
       if (session?.calendar_event_id) {
         try {

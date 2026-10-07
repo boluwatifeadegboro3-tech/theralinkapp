@@ -35,24 +35,32 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
   const { user } = useAuth();
   const [charges, setCharges] = useState<SessionCharge[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       setLoading(true);
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('session_charges' as any)
         .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
         .eq('client_id', user.id)
         .eq('therapist_id', therapistUserId)
         .order('session_date', { ascending: false })
         .limit(20);
-      setCharges((data as unknown as SessionCharge[]) || []);
+      if (error) {
+        console.error('Error fetching billing receipts:', error);
+        setFetchError(true);
+        setCharges([]);
+      } else {
+        setFetchError(false);
+        setCharges((data as unknown as SessionCharge[]) || []);
+      }
       setLoading(false);
     })();
   }, [user, therapistUserId]);
 
-  if (!loading && charges.length === 0) return null;
+  if (!loading && !fetchError && charges.length === 0) return null;
 
   const statusLabel = (status: SessionCharge['paid_status']) =>
     status === 'paid'
@@ -98,6 +106,8 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
       <CardContent className="px-4 pb-4">
         {loading ? (
           <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
+        ) : fetchError ? (
+          <p className="text-sm text-destructive">{t('billingReceiptsCard.fetchError')}</p>
         ) : (
           <div className="space-y-2">
             {charges.map((charge) => (

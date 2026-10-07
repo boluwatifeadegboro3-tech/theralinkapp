@@ -209,11 +209,12 @@ export function useCreateGoal() {
       const iso = (d: Date) => d.toISOString().slice(0, 10);
 
       // One goal at a time — close anything still running first.
-      await supabase
+      const { error: closeError } = await supabase
         .from('wellbeing_goals')
         .update({ status: 'ended', ended_at: new Date().toISOString() })
         .eq('user_id', user!.id)
         .in('status', ['active', 'paused']);
+      if (closeError) throw closeError;
 
       const { data, error } = await supabase
         .from('wellbeing_goals')

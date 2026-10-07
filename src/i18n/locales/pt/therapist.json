@@ -2723,6 +2723,8 @@
     "saveError": "Não foi possível salvar a cobrança.",
     "saved": "Cobrança registrada.",
     "markPaid": "Marcar como pago",
-    "markUnpaid": "Marcar como não pago"
+    "markUnpaid": "Marcar como não pago",
+    "fetchError": "Não foi possível carregar as cobranças. Tente novamente.",
+    "updateError": "Não foi possível atualizar a cobrança. Tente novamente."
   }
 }

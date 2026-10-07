@@ -2723,6 +2723,8 @@
     "saveError": "Không thể lưu phí.",
     "saved": "Đã ghi nhận phí.",
     "markPaid": "Đánh dấu đã thanh toán",
-    "markUnpaid": "Đánh dấu chưa thanh toán"
+    "markUnpaid": "Đánh dấu chưa thanh toán",
+    "fetchError": "Không thể tải các khoản phí. Vui lòng thử lại.",
+    "updateError": "Không thể cập nhật khoản phí. Vui lòng thử lại."
   }
 }

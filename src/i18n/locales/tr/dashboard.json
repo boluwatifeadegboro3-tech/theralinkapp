@@ -3335,6 +3335,7 @@
       "amount": "Tutar",
       "paymentStatus": "Ödeme durumu",
       "disclaimer": "Bu fiş, kendi sigorta şirketinize sunmanız için verilmiştir. Theralink talep sunmaz veya geri ödeme garantisi vermez."
-    }
+    },
+    "fetchError": "Makbuzlarınız yüklenemedi. Lütfen tekrar deneyin."
   }
 }

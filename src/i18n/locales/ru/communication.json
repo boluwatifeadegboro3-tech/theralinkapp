@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Сессия запланирована",
     "scheduledToastDescription": "Видеосессия успешно запланирована",
     "cancelledToastTitle": "Сессия отменена",
-    "cancelledToastDescription": "Видеосессия отменена"
+    "cancelledToastDescription": "Видеосессия отменена",
+    "cancelFailedToastTitle": "Не удалось отменить сессию",
+    "cancelFailedToastDescription": "Что-то пошло не так. Попробуйте еще раз."
   },
   "typingIndicator": {
     "avatarAlt": "Ассистент Thera"

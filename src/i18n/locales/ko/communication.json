@@ -51,7 +51,9 @@
     "scheduledToastTitle": "세션이 예약되었습니다",
     "scheduledToastDescription": "화상 세션이 성공적으로 예약되었습니다",
     "cancelledToastTitle": "세션이 취소되었습니다",
-    "cancelledToastDescription": "화상 세션이 취소되었습니다"
+    "cancelledToastDescription": "화상 세션이 취소되었습니다",
+    "cancelFailedToastTitle": "세션을 취소할 수 없습니다",
+    "cancelFailedToastDescription": "문제가 발생했습니다. 다시 시도해 주세요."
   },
   "typingIndicator": {
     "avatarAlt": "Thera 어시스턴트"

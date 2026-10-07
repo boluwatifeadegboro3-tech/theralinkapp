@@ -2723,6 +2723,8 @@
     "saveError": "Die Gebühr konnte nicht gespeichert werden.",
     "saved": "Gebühr erfasst.",
     "markPaid": "Als bezahlt markieren",
-    "markUnpaid": "Als unbezahlt markieren"
+    "markUnpaid": "Als unbezahlt markieren",
+    "fetchError": "Die Gebühren konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "updateError": "Die Gebühr konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
   }
 }

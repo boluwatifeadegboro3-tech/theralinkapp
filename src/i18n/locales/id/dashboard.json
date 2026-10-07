@@ -3333,6 +3333,7 @@
       "amount": "Jumlah",
       "paymentStatus": "Status pembayaran",
       "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
-    }
+    },
+    "fetchError": "Kwitansi Anda tidak dapat dimuat. Silakan coba lagi."
   }
 }

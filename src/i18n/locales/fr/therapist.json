@@ -2723,6 +2723,8 @@
     "saveError": "Impossible d'enregistrer le frais.",
     "saved": "Frais enregistré.",
     "markPaid": "Marquer comme payé",
-    "markUnpaid": "Marquer comme non payé"
+    "markUnpaid": "Marquer comme non payé",
+    "fetchError": "Impossible de charger les frais. Veuillez réessayer.",
+    "updateError": "Impossible de mettre à jour les frais. Veuillez réessayer."
   }
 }

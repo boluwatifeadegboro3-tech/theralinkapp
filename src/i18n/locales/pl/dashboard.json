@@ -3348,6 +3348,7 @@
       "amount": "Kwota",
       "paymentStatus": "Status płatności",
       "disclaimer": "Ten rachunek jest przeznaczony do złożenia we własnym towarzystwie ubezpieczeniowym. Theralink nie składa roszczeń i nie gwarantuje zwrotu kosztów."
-    }
+    },
+    "fetchError": "Nie udało się wczytać Twoich rachunków. Spróbuj ponownie."
   }
 }

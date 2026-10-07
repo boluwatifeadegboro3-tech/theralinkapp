@@ -2723,6 +2723,8 @@
     "saveError": "Kon de kosten niet opslaan.",
     "saved": "Kosten geregistreerd.",
     "markPaid": "Markeren als betaald",
-    "markUnpaid": "Markeren als onbetaald"
+    "markUnpaid": "Markeren als onbetaald",
+    "fetchError": "Kosten konden niet worden geladen. Probeer het opnieuw.",
+    "updateError": "Kosten konden niet worden bijgewerkt. Probeer het opnieuw."
   }
 }

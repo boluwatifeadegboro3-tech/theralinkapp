@@ -2723,6 +2723,8 @@
     "saveError": "Impossibile salvare la spesa.",
     "saved": "Spesa registrata.",
     "markPaid": "Segna come pagato",
-    "markUnpaid": "Segna come non pagato"
+    "markUnpaid": "Segna come non pagato",
+    "fetchError": "Impossibile caricare gli addebiti. Riprova.",
+    "updateError": "Impossibile aggiornare l'addebito. Riprova."
   }
 }

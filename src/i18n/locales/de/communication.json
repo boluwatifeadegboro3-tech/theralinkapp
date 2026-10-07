@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sitzung geplant",
     "scheduledToastDescription": "Der Videotermin wurde erfolgreich geplant",
     "cancelledToastTitle": "Sitzung storniert",
-    "cancelledToastDescription": "Der Videotermin wurde storniert"
+    "cancelledToastDescription": "Der Videotermin wurde storniert",
+    "cancelFailedToastTitle": "Die Sitzung konnte nicht abgesagt werden",
+    "cancelFailedToastDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
   },
   "typingIndicator": {
     "avatarAlt": "Thera-Assistent"

@@ -3331,6 +3331,7 @@
   "billingReceiptsCard": {
     "heading": "Billing & receipts",
     "empty": "No charges from your therapist yet.",
+    "fetchError": "Couldn't load your billing receipts. Please try again.",
     "download": "Download receipt",
     "statusUnpaid": "Unpaid",
     "statusPaid": "Paid",

@@ -2727,6 +2727,8 @@
     "saveError": "Nie można zapisać opłaty.",
     "saved": "Opłata zapisana.",
     "markPaid": "Oznacz jako opłacone",
-    "markUnpaid": "Oznacz jako nieopłacone"
+    "markUnpaid": "Oznacz jako nieopłacone",
+    "fetchError": "Nie udało się wczytać opłat. Spróbuj ponownie.",
+    "updateError": "Nie udało się zaktualizować opłaty. Spróbuj ponownie."
   }
 }

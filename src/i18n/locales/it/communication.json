@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sessione programmata",
     "scheduledToastDescription": "La videosessione è stata programmata con successo",
     "cancelledToastTitle": "Sessione annullata",
-    "cancelledToastDescription": "La videosessione è stata annullata"
+    "cancelledToastDescription": "La videosessione è stata annullata",
+    "cancelFailedToastTitle": "Impossibile annullare la sessione",
+    "cancelFailedToastDescription": "Qualcosa è andato storto. Riprova."
   },
   "typingIndicator": {
     "avatarAlt": "Assistente Thera"

@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sessão agendada",
     "scheduledToastDescription": "A videochamada foi agendada com sucesso",
     "cancelledToastTitle": "Sessão cancelada",
-    "cancelledToastDescription": "A videochamada foi cancelada"
+    "cancelledToastDescription": "A videochamada foi cancelada",
+    "cancelFailedToastTitle": "Não foi possível cancelar a sessão",
+    "cancelFailedToastDescription": "Algo deu errado. Tente novamente."
   },
   "typingIndicator": {
     "avatarAlt": "Assistente Thera"

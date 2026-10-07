@@ -51,7 +51,9 @@
     "scheduledToastTitle": "กำหนดการเซสชันแล้ว",
     "scheduledToastDescription": "กำหนดการเซสชันวิดีโอสำเร็จแล้ว",
     "cancelledToastTitle": "ยกเลิกเซสชันแล้ว",
-    "cancelledToastDescription": "เซสชันวิดีโอถูกยกเลิกแล้ว"
+    "cancelledToastDescription": "เซสชันวิดีโอถูกยกเลิกแล้ว",
+    "cancelFailedToastTitle": "ไม่สามารถยกเลิกเซสชันได้",
+    "cancelFailedToastDescription": "มีบางอย่างผิดพลาด โปรดลองอีกครั้ง"
   },
   "typingIndicator": {
     "avatarAlt": "ผู้ช่วย Thera"

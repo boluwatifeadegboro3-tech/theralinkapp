@@ -3336,6 +3336,7 @@
       "amount": "金额",
       "paymentStatus": "付款状态",
       "disclaimer": "此收据供您提交给您自己的保险公司。Theralink 不代为提交理赔，也不保证报销。"
-    }
+    },
+    "fetchError": "无法加载您的账单收据，请重试。"
   }
 }

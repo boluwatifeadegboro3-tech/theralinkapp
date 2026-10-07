@@ -2723,6 +2723,8 @@
     "saveError": "No se pudo guardar el cargo.",
     "saved": "Cargo registrado.",
     "markPaid": "Marcar como pagado",
-    "markUnpaid": "Marcar como no pagado"
+    "markUnpaid": "Marcar como no pagado",
+    "fetchError": "No se pudieron cargar los cargos. Inténtalo de nuevo.",
+    "updateError": "No se pudo actualizar el cargo. Inténtalo de nuevo."
   }
 }

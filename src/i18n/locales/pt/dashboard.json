@@ -3338,6 +3338,7 @@
       "amount": "Valor",
       "paymentStatus": "Status do pagamento",
       "disclaimer": "Este recibo é fornecido para que você o envie ao seu próprio seguro. A Theralink não envia pedidos nem garante reembolso."
-    }
+    },
+    "fetchError": "Não foi possível carregar seus recibos. Tente novamente."
   }
 }

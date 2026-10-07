@@ -3337,6 +3337,7 @@
       "amount": "Monto",
       "paymentStatus": "Estado del pago",
       "disclaimer": "Este recibo se proporciona para que lo presentes a tu propio seguro. Theralink no presenta reclamaciones ni garantiza el reembolso."
-    }
+    },
+    "fetchError": "No se pudieron cargar tus recibos. Inténtalo de nuevo."
   }
 }

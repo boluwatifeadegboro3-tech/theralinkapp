@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sesja zaplanowana",
     "scheduledToastDescription": "Sesja wideo została pomyślnie zaplanowana",
     "cancelledToastTitle": "Sesja anulowana",
-    "cancelledToastDescription": "Sesja wideo została anulowana"
+    "cancelledToastDescription": "Sesja wideo została anulowana",
+    "cancelFailedToastTitle": "Nie udało się odwołać sesji",
+    "cancelFailedToastDescription": "Coś poszło nie tak. Spróbuj ponownie."
   },
   "typingIndicator": {
     "avatarAlt": "Asystent Thera"

@@ -3338,6 +3338,7 @@
       "amount": "Betrag",
       "paymentStatus": "Zahlungsstatus",
       "disclaimer": "Dieser Beleg dient zur Einreichung bei Ihrer eigenen Versicherung. Theralink reicht keine Ansprüche ein und garantiert keine Erstattung."
-    }
+    },
+    "fetchError": "Ihre Belege konnten nicht geladen werden. Bitte versuchen Sie es erneut."
   }
 }

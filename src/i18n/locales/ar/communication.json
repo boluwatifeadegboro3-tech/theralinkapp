@@ -51,7 +51,9 @@
     "scheduledToastTitle": "تمت جدولة الجلسة",
     "scheduledToastDescription": "تمت جدولة جلسة الفيديو بنجاح",
     "cancelledToastTitle": "تم إلغاء الجلسة",
-    "cancelledToastDescription": "تم إلغاء جلسة الفيديو"
+    "cancelledToastDescription": "تم إلغاء جلسة الفيديو",
+    "cancelFailedToastTitle": "تعذّر إلغاء الجلسة",
+    "cancelFailedToastDescription": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
   },
   "typingIndicator": {
     "avatarAlt": "مساعد ثيرا"

@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Session scheduled",
     "scheduledToastDescription": "Video session has been scheduled successfully",
     "cancelledToastTitle": "Session cancelled",
-    "cancelledToastDescription": "The video session has been cancelled"
+    "cancelledToastDescription": "The video session has been cancelled",
+    "cancelFailedToastTitle": "Couldn't cancel the session",
+    "cancelFailedToastDescription": "Something went wrong. Please try again."
   },
   "typingIndicator": {
     "avatarAlt": "Thera assistant"

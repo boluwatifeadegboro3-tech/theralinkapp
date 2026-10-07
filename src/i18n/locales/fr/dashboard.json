@@ -3337,6 +3337,7 @@
       "amount": "Montant",
       "paymentStatus": "Statut du paiement",
       "disclaimer": "Ce reçu est fourni pour que vous le soumettiez à votre propre assurance. Theralink ne soumet pas de réclamations et ne garantit pas de remboursement."
-    }
+    },
+    "fetchError": "Impossible de charger vos reçus. Veuillez réessayer."
   }
 }
