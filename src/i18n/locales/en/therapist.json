@@ -2723,6 +2723,8 @@
     "saveError": "Could not save the charge.",
     "saved": "Charge logged.",
     "markPaid": "Mark paid",
-    "markUnpaid": "Mark unpaid"
+    "markUnpaid": "Mark unpaid",
+    "fetchError": "Could not load charges. Please try again.",
+    "updateError": "Could not update the charge. Please try again."
   }
 }

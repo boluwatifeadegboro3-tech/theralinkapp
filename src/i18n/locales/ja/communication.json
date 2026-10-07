@@ -51,7 +51,9 @@
     "scheduledToastTitle": "セッションを予約しました",
     "scheduledToastDescription": "ビデオセッションの予約が完了しました",
     "cancelledToastTitle": "セッションをキャンセルしました",
-    "cancelledToastDescription": "ビデオセッションはキャンセルされました"
+    "cancelledToastDescription": "ビデオセッションはキャンセルされました",
+    "cancelFailedToastTitle": "セッションをキャンセルできませんでした",
+    "cancelFailedToastDescription": "問題が発生しました。もう一度お試しください。"
   },
   "typingIndicator": {
     "avatarAlt": "Theraアシスタント"

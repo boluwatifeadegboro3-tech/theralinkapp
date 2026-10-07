@@ -18,7 +18,7 @@ export function TheraWritingSuggestion({
   text: string;
   onPick: (prompt: string) => void;
 }) {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const [question, setQuestion] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [used, setUsed] = useState<string[]>([]);
@@ -37,6 +37,7 @@ export function TheraWritingSuggestion({
         stage: 'followup',
         q1: t('theraWritingSuggestion.openingQuestion'),
         a1: trimmed.slice(-3000),
+        language: i18n.language,
       });
       setLoading(false);
       const q = data?.question?.trim();

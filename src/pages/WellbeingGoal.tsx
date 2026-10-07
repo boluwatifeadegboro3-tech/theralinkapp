@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { ChevronDown, Trash2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -16,6 +16,7 @@ import {
   useUpdateGoal,
   useDeleteGoal,
   daysBetween,
+  goalMovement,
   computeCheckpoints,
   type GoalCheckpoint,
 } from '@/hooks/useWellbeingGoal';
@@ -53,6 +54,7 @@ export default function WellbeingGoal() {
   const deleteGoal = useDeleteGoal();
   const [reviewNote, setReviewNote] = useState('');
   const [earlierOpen, setEarlierOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   const handleDeletePast = (id: string) => {
     if (!window.confirm(t('focusGoal.active.confirmDelete'))) return;
@@ -65,10 +67,7 @@ export default function WellbeingGoal() {
   const dayNumber = goal ? Math.max(1, daysBetween(goal.started_on, todayIso()) + 1) : 0;
   const daysLeft = goal ? Math.max(0, daysBetween(todayIso(), goal.ends_on)) : 0;
   const due = goal ? daysLeft === 0 : false;
-  const movement =
-    goal && current != null && goal.baseline_value != null
-      ? Math.round((current - Number(goal.baseline_value)) * 10) / 10
-      : null;
+  const movement = goal ? goalMovement(goal, current) : null;
 
   const learning = (insights?.insights ?? []).filter(
     (i) => i.group === 'pattern' || i.group === 'helps',
@@ -180,7 +179,7 @@ export default function WellbeingGoal() {
                     ? 'You are on a break. Days are not counting, and nothing has ended.'
                     : due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
-                {paused && (
+                {paused ? (
                   <button
                     type="button"
                     onClick={resume}
@@ -189,6 +188,15 @@ export default function WellbeingGoal() {
                   >
                     Resume focus
                   </button>
+                ) : (
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-1 mt-3 text-[13px] font-semibold"
+                    style={{ color: FOREST }}
+                  >
+                    {t('focusGoal.active.goToTodaysFocus')}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 )}
               </section>
 
@@ -271,6 +279,9 @@ export default function WellbeingGoal() {
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                   {t('focusGoal.active.againstStartingPoint')}
                 </p>
+                <p className="text-[11.5px] mt-0.5" style={{ color: MUTED }}>
+                  {t('focusGoal.active.scaleExplainer')}
+                </p>
                 {goal.baseline_value == null || current == null ? (
                   <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
                     {t('focusGoal.active.notEnoughToCompare')}
@@ -296,9 +307,6 @@ export default function WellbeingGoal() {
                 >
                   {t('focusGoal.active.seeTheDetail')}
                 </Link>
-                <p className="text-[12px] mt-3 pt-3 border-t" style={{ color: MUTED, borderColor: 'var(--neutral-divider)' }}>
-                  {t('focusGoal.active.scaleExplainer')}
-                </p>
               </section>
 
               {learning.length > 0 && (
@@ -318,49 +326,69 @@ export default function WellbeingGoal() {
                 </section>
               )}
 
-              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  {due ? t('focusGoal.active.yourReview') : t('focusGoal.active.endThisEarly')}
-                </p>
-                {due && (
-                  <p className="text-[13.5px]" style={{ color: INK_SOFT }}>
-                    {t('focusGoal.active.howDidItGo')}
-                  </p>
+              <section className="rounded-2xl p-5" style={CARD}>
+                {due ? (
+                  <div className="space-y-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                      {t('focusGoal.active.yourReview')}
+                    </p>
+                    <p className="text-[13.5px]" style={{ color: INK_SOFT }}>
+                      {t('focusGoal.active.howDidItGo')}
+                    </p>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setReviewOpen((v) => !v)}
+                    className="flex w-full items-center justify-between text-left"
+                  >
+                    <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                      {t('focusGoal.active.endThisEarly')}
+                    </p>
+                    <ChevronDown
+                      className="h-4 w-4 transition-transform"
+                      style={{ color: MUTED, transform: reviewOpen ? 'rotate(180deg)' : 'none' }}
+                    />
+                  </button>
                 )}
-                <textarea
-                  value={reviewNote}
-                  onChange={(e) => setReviewNote(e.target.value.slice(0, 500))}
-                  placeholder={t('focusGoal.active.reviewPlaceholder')}
-                  rows={3}
-                  className="w-full rounded-xl p-3 text-[13.5px] outline-none"
-                  style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
-                />
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => finish('continue')}
-                    className="rounded-full px-4 py-2 text-[13px] font-semibold"
-                    style={{ background: FOREST, color: 'hsl(var(--card))' }}
-                  >
-                    {t('focusGoal.active.keepGoing')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => finish('new')}
-                    className="rounded-full px-4 py-2 text-[13px] font-semibold"
-                    style={{ background: '#f2efe8', color: INK }}
-                  >
-                    {t('focusGoal.active.newFocus')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => finish('break')}
-                    className="rounded-full px-4 py-2 text-[13px] font-semibold"
-                    style={{ background: '#f2efe8', color: INK_SOFT }}
-                  >
-                    {t('focusGoal.active.takeABreak')}
-                  </button>
-                </div>
+                {(due || reviewOpen) && (
+                  <div className="mt-3 space-y-3">
+                    <textarea
+                      value={reviewNote}
+                      onChange={(e) => setReviewNote(e.target.value.slice(0, 500))}
+                      placeholder={t('focusGoal.active.reviewPlaceholder')}
+                      rows={3}
+                      className="w-full rounded-xl p-3 text-[13.5px] outline-none"
+                      style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => finish('continue')}
+                        className="rounded-full px-4 py-2 text-[13px] font-semibold"
+                        style={{ background: FOREST, color: 'hsl(var(--card))' }}
+                      >
+                        {t('focusGoal.active.keepGoing')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => finish('new')}
+                        className="rounded-full px-4 py-2 text-[13px] font-semibold"
+                        style={{ background: '#f2efe8', color: INK }}
+                      >
+                        {t('focusGoal.active.newFocus')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => finish('break')}
+                        className="rounded-full px-4 py-2 text-[13px] font-semibold"
+                        style={{ background: '#f2efe8', color: INK_SOFT }}
+                      >
+                        {t('focusGoal.active.takeABreak')}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </section>
             </>
           )}

@@ -135,14 +135,6 @@ export type CheckInAnalysis = {
   tone: 'anxious' | 'low' | 'angry' | 'tired' | 'positive' | 'mixed';
 };
 
-// Matches checkin-adaptive-followup's FollowUp output shape.
-export type AdaptiveFollowUp = {
-  text: string;
-  question_key: string;
-  kind: 'scale' | 'buttons' | 'chips';
-  options?: { label: string; value?: string }[];
-  scale?: { min: number; max: number; low: string; high: string };
-};
 
 // --- Time band -----------------------------------------------------------
 export type TimeBand = 'morning' | 'afternoon' | 'evening' | 'late_night';

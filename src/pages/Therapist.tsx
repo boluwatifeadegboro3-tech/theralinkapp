@@ -208,11 +208,71 @@ export default function Therapist() {
     if (!user) return;
     if (!hasLoadedRef.current) setLoading(true);
 
-    const { data: clientsData } = await supabase
-      .from('therapist_clients')
-      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing, is_demo')
-      .eq('therapist_user_id', user.id)
-      .order('connected_at', { ascending: false, nullsFirst: false });
+    const weekStart = startOfWeek(new Date());
+    const weekEnd = endOfWeek(new Date());
+
+    // These five don't depend on each other — run them together instead of
+    // one after another (was a strictly sequential waterfall on every load).
+    const [
+      { data: clientsData },
+      { data: invitesData },
+      { data: assignmentsData },
+      { data: tracksData },
+      { data: skillsData },
+      { count: sessionCount },
+    ] = await Promise.all([
+      supabase
+        .from('therapist_clients')
+        .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing, is_demo')
+        .eq('therapist_user_id', user.id)
+        .order('connected_at', { ascending: false, nullsFirst: false }),
+      supabase
+        .from('client_invitations')
+        .select('id, invited_email, status, expires_at, created_at, message, token')
+        .eq('therapist_user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      supabase
+        .from('therapist_assignments')
+        .select('*')
+        .eq('therapist_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(50),
+      supabase.from('tracks').select('id, name, description').order('name'),
+      supabase.from('skill_library').select('id, name, category').eq('is_active', true).order('name'),
+      supabase
+        .from('therapist_client_video_sessions' as any)
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'scheduled')
+        .gte('scheduled_for', weekStart.toISOString())
+        .lte('scheduled_for', weekEnd.toISOString()),
+    ]);
+
+    setPendingInvitations(invitesData ?? []);
+    setSessionsThisWeek(sessionCount ?? 0);
+    if (tracksData) setTracks(tracksData);
+    if (skillsData) setSkills(skillsData);
+
+    if (assignmentsData) {
+      const uniqueClientIds = [...new Set(assignmentsData.map(a => a.client_id).filter(Boolean))];
+      const profileMap: Record<string, string | null> = {};
+      if (uniqueClientIds.length > 0) {
+        const { data: profilesData } = await supabase
+          .from('client_profiles_safe')
+          .select('id, nickname')
+          .in('id', uniqueClientIds);
+        if (profilesData) {
+          for (const p of profilesData) profileMap[p.id] = p.nickname;
+        }
+      }
+      const enrichedAssignments: Assignment[] = assignmentsData.map(assignment => ({
+        ...assignment,
+        client: assignment.client_id && profileMap[assignment.client_id] !== undefined
+          ? { nickname: profileMap[assignment.client_id] }
+          : undefined,
+      }));
+      setAssignments(enrichedAssignments);
+    }
 
     if (clientsData && clientsData.length > 0) {
       const activeClientIds = clientsData.filter(c => c.status === 'active').map(c => c.id);
@@ -373,59 +433,6 @@ export default function Therapist() {
     } else {
       setClients([]);
     }
-
-    // Pending client_invitations for this therapist
-    const { data: invitesData } = await supabase
-      .from('client_invitations')
-      .select('id, invited_email, status, expires_at, created_at, message, token')
-      .eq('therapist_user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(20);
-    setPendingInvitations(invitesData ?? []);
-
-    const { data: assignmentsData } = await supabase
-      .from('therapist_assignments')
-      .select('*')
-      .eq('therapist_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(50);
-
-    if (assignmentsData) {
-      const uniqueClientIds = [...new Set(assignmentsData.map(a => a.client_id).filter(Boolean))];
-      const profileMap: Record<string, string | null> = {};
-      if (uniqueClientIds.length > 0) {
-        const { data: profilesData } = await supabase
-          .from('client_profiles_safe')
-          .select('id, nickname')
-          .in('id', uniqueClientIds);
-        if (profilesData) {
-          for (const p of profilesData) profileMap[p.id] = p.nickname;
-        }
-      }
-      const enrichedAssignments: Assignment[] = assignmentsData.map(assignment => ({
-        ...assignment,
-        client: assignment.client_id && profileMap[assignment.client_id] !== undefined
-          ? { nickname: profileMap[assignment.client_id] }
-          : undefined,
-      }));
-      setAssignments(enrichedAssignments);
-    }
-
-    const { data: tracksData } = await supabase.from('tracks').select('id, name, description').order('name');
-    if (tracksData) setTracks(tracksData);
-
-    const { data: skillsData } = await supabase.from('skill_library').select('id, name, category').eq('is_active', true).order('name');
-    if (skillsData) setSkills(skillsData);
-
-    const weekStart = startOfWeek(new Date());
-    const weekEnd = endOfWeek(new Date());
-    const { count: sessionCount } = await supabase
-      .from('therapist_client_video_sessions' as any)
-      .select('id', { count: 'exact', head: true })
-      .eq('status', 'scheduled')
-      .gte('scheduled_for', weekStart.toISOString())
-      .lte('scheduled_for', weekEnd.toISOString());
-    setSessionsThisWeek(sessionCount ?? 0);
 
     hasLoadedRef.current = true;
     setLoading(false);

@@ -562,14 +562,6 @@
       "difficult": "難しかった",
       "notSureFeeling": "わからない"
     },
-    "bodyZones": {
-      "head": "今日、頭に何か気になることは — 緊張、頭痛、頭の中の霧など？",
-      "throat_chest": "喉や胸に何を感じますか？",
-      "stomach": "今、胃はどんな感じですか？",
-      "shoulders": "肩や背中の上部はどんな感じですか？",
-      "hands": "手に何か気になることは — 緊張、そわそわ、動かない感じなど？",
-      "legs": "今、脚や足はどんな感じですか？"
-    },
     "openingQuestions": {
       "griefMorning": "抱えているすべてとともに、今日をどう迎えていますか？",
       "griefAfternoon": "一日を通して何が心に残っていますか？",
@@ -612,26 +604,6 @@
       "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。",
       "savedToHistory": "履歴に保存しました"
     },
-    "step1": {
-      "placeholder": "好きなだけ、少なくても多くても書いてください。"
-    },
-    "step2": {
-      "heading": "今、どの言葉がしっくりきますか？",
-      "helper": "最大3つまで選んでください。Theralinkの提案は自由に変更できます。",
-      "showCustom": "どれもしっくりこない",
-      "customPlaceholder": "自分の言葉で…"
-    },
-    "step3": {
-      "heading": "この感覚を体のどこで感じますか？",
-      "defaultPrompt": "感じる場所をタップしてください。",
-      "ariaBodyOutline": "体の輪郭",
-      "ariaChest": "胸",
-      "ariaStomach": "胃",
-      "ariaShoulders": "肩"
-    },
-    "step4": {
-      "placeholder": "一文で十分です。"
-    },
     "vitals": {
       "heading": "いくつか簡単な質問です",
       "overallLabel": "全体的に、今日の調子はどうですか？",
@@ -667,40 +639,6 @@
         "とても良い"
       ],
       "needOverall": "続けるには、今の調子を選んでください。"
-    },
-    "adaptiveFollowUp": {
-      "thinking": "一緒に考えています…",
-      "skip": "これをスキップ"
-    },
-    "context": {
-      "headingPositive": "何がそう感じる助けになったと思いますか？",
-      "headingNegative": "今、一番心を占めているものは何ですか？",
-      "chooseAsManyAsFit": "当てはまるものをいくつでも選んでください。",
-      "customPlaceholder": "自分の言葉で…"
-    },
-    "functioning": {
-      "scale": [
-        "全くない",
-        "少し",
-        "やや",
-        "かなり",
-        "非常に"
-      ],
-      "heading": "これはどれくらい支障をきたしていますか？",
-      "helper": "気分が良いかどうかではなく、これらにどれくらい影響しているか、もしあれば、です。"
-    },
-    "followUp": {
-      "durationHeading": "これはどれくらい続いていますか？",
-      "manageabilityLabel": "そして、それはどれくらい対処できると感じますか？"
-    },
-    "whatHelps": {
-      "heading": "今日、何が助けになりますか？",
-      "helper": "当てはまるものをいくつでも選んでください。",
-      "customPlaceholder": "他に助けになりそうなこと…"
-    },
-    "copingStep": {
-      "heading": "それについて何をしてきましたか？",
-      "customPlaceholder": "その他"
     },
     "skipLink": "これをスキップ",
     "notFound": {
@@ -2029,16 +1967,6 @@
     "retune": "フォーカスを見直す"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Theralinkへようこそ。あなたの最初の一歩",
-    "eyebrow": "Theralinkへようこそ",
-    "titlePrefix": "あなたの最初の",
-    "titleEmphasis": "一歩",
-    "dismiss": "閉じる",
-    "intro": "ここはあなただけの、プライベートなサポート空間です。最近あなたが抱えていることを理解し、あなたに合わせた体験を用意しましょう。",
-    "continueWithLabel": "続ける：{{label}}",
-    "continueJourney": "続きに進む",
-    "hideSteps": "ステップを隠す",
-    "showSteps": "ステップを表示",
     "checklist": {
       "focusToday": {
         "label": "今日のフォーカスを設定する",
@@ -3336,6 +3264,7 @@
       "amount": "金額",
       "paymentStatus": "支払い状況",
       "disclaimer": "この受領書はご自身の保険への提出用に提供されています。Theralinkは請求の提出や返金を保証しません。"
-    }
+    },
+    "fetchError": "レシートを読み込めませんでした。もう一度お試しください。"
   }
 }

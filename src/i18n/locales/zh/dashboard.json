@@ -562,14 +562,6 @@
       "difficult": "很困难",
       "notSureFeeling": "不确定"
     },
-    "bodyZones": {
-      "head": "今天头部有什么需要注意的吗——紧绷、头痛、头脑发蒙？",
-      "throat_chest": "你在喉咙或胸部感觉到了什么？",
-      "stomach": "你现在的胃是什么感觉？",
-      "shoulders": "你的肩膀和上背部感觉如何？",
-      "hands": "你的手有什么需要注意的吗——紧绷、不安、还是静止不动？",
-      "legs": "你现在的腿和脚感觉如何？"
-    },
     "openingQuestions": {
       "griefMorning": "带着你所承受的一切，你今天是如何开始的？",
       "griefAfternoon": "一整天里，什么一直萦绕在你心头？",
@@ -612,26 +604,6 @@
       "continueFailedDesc": "你的回答仍然保留在这里。请再试一次。",
       "savedToHistory": "已保存到你的历史记录"
     },
-    "step1": {
-      "placeholder": "想写多少就写多少。"
-    },
-    "step2": {
-      "heading": "现在哪个词最真实？",
-      "helper": "最多选三个。你可以更改 Theralink 建议的任何内容。",
-      "showCustom": "这些都不太对",
-      "customPlaceholder": "用你自己的话说…"
-    },
-    "step3": {
-      "heading": "你在身体的哪个部位感觉到这种情绪？",
-      "defaultPrompt": "点击你感觉到的位置。",
-      "ariaBodyOutline": "身体轮廓",
-      "ariaChest": "胸部",
-      "ariaStomach": "胃部",
-      "ariaShoulders": "肩膀"
-    },
-    "step4": {
-      "placeholder": "一句话就够了。"
-    },
     "vitals": {
       "heading": "几个简单的问题",
       "overallLabel": "总的来说，你今天感觉怎么样？",
@@ -667,40 +639,6 @@
         "很好"
       ],
       "needOverall": "选择你现在的状态以继续。"
-    },
-    "adaptiveFollowUp": {
-      "thinking": "正在和你一起思考…",
-      "skip": "跳过这个"
-    },
-    "context": {
-      "headingPositive": "你觉得是什么帮助你有这种感觉的？",
-      "headingNegative": "现在什么占据了你最多的心思？",
-      "chooseAsManyAsFit": "选择所有符合的选项。",
-      "customPlaceholder": "用你自己的话说…"
-    },
-    "functioning": {
-      "scale": [
-        "完全没有",
-        "有一点",
-        "有些",
-        "很多",
-        "严重"
-      ],
-      "heading": "这件事对你的影响有多大？",
-      "helper": "不是问你感觉是否良好——只是问这在多大程度上影响了这些方面，如果有的话。"
-    },
-    "followUp": {
-      "durationHeading": "这种情况持续多久了？",
-      "manageabilityLabel": "这种感觉有多可控？"
-    },
-    "whatHelps": {
-      "heading": "今天什么能帮到你？",
-      "helper": "选择所有符合的选项。",
-      "customPlaceholder": "其他可能有帮助的事…"
-    },
-    "copingStep": {
-      "heading": "关于这件事你一直在做什么？",
-      "customPlaceholder": "其他"
     },
     "skipLink": "跳过这个",
     "notFound": {
@@ -2029,16 +1967,6 @@
     "retune": "重新调整我的关注方向"
   },
   "firstJourneyCard": {
-    "ariaLabel": "欢迎来到 Theralink——你的第一段旅程",
-    "eyebrow": "欢迎来到 Theralink",
-    "titlePrefix": "你的第一段",
-    "titleEmphasis": "旅程",
-    "dismiss": "关闭",
-    "intro": "这是你的私密支持空间。让我们先了解一下最近困扰你的事情，以便为你个性化定制体验。",
-    "continueWithLabel": "继续：{{label}}",
-    "continueJourney": "继续旅程",
-    "hideSteps": "隐藏步骤",
-    "showSteps": "显示步骤",
     "checklist": {
       "focusToday": {
         "label": "设定今日重点",
@@ -3336,6 +3264,7 @@
       "amount": "金额",
       "paymentStatus": "付款状态",
       "disclaimer": "此收据供您提交给您自己的保险公司。Theralink 不代为提交理赔，也不保证报销。"
-    }
+    },
+    "fetchError": "无法加载您的账单收据，请重试。"
   }
 }

@@ -49,6 +49,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
   const { toast } = useToast();
   const [charges, setCharges] = useState<SessionCharge[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -60,14 +61,21 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
 
   const fetchCharges = async () => {
     setLoading(true);
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('session_charges' as any)
       .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
       .eq('therapist_id', therapistId)
       .eq('client_id', clientId)
       .order('session_date', { ascending: false })
       .limit(10);
-    setCharges((data as unknown as SessionCharge[]) || []);
+    if (error) {
+      console.error('Error fetching session charges:', error);
+      setFetchError(true);
+      setCharges([]);
+    } else {
+      setFetchError(false);
+      setCharges((data as unknown as SessionCharge[]) || []);
+    }
     setLoading(false);
   };
 
@@ -118,6 +126,9 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
       .eq('id', charge.id);
     if (!error) {
       setCharges((prev) => prev.map((c) => (c.id === charge.id ? { ...c, paid_status: next } : c)));
+    } else {
+      console.error('Error updating charge paid status:', error);
+      toast({ title: t('sessionCharges.updateError'), variant: 'destructive' });
     }
   };
 
@@ -137,6 +148,8 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
         <CardContent className="px-4 pb-4">
           {loading ? (
             <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
+          ) : fetchError ? (
+            <p className="text-sm text-destructive">{t('sessionCharges.fetchError')}</p>
           ) : charges.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t('sessionCharges.empty')}</p>
           ) : (

@@ -2723,6 +2723,8 @@
     "saveError": "Tidak dapat menyimpan biaya.",
     "saved": "Biaya dicatat.",
     "markPaid": "Tandai sudah dibayar",
-    "markUnpaid": "Tandai belum dibayar"
+    "markUnpaid": "Tandai belum dibayar",
+    "fetchError": "Biaya tidak dapat dimuat. Silakan coba lagi.",
+    "updateError": "Biaya tidak dapat diperbarui. Silakan coba lagi."
   }
 }

@@ -2723,6 +2723,8 @@
     "saveError": "无法保存费用。",
     "saved": "费用已记录。",
     "markPaid": "标记为已付款",
-    "markUnpaid": "标记为未付款"
+    "markUnpaid": "标记为未付款",
+    "fetchError": "无法加载费用记录，请重试。",
+    "updateError": "无法更新该费用记录，请重试。"
   }
 }

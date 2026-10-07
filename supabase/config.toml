@@ -39,8 +39,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.send-assessment-reminder]
     verify_jwt = false
-  [functions.send-checkin-reminder]
-    verify_jwt = false
   [functions.send-circle-session-prestart]
     verify_jwt = false
   [functions.send-client-therapist-invite]
@@ -65,8 +63,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.spiral-chat]
     verify_jwt = false
-  [functions.spiral-support]
-    verify_jwt = false
   [functions.stripe-webhook]
     verify_jwt = false
   [functions.support-chat]
@@ -78,8 +74,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
   [functions.track-referral]
     verify_jwt = false
   [functions.verify-enterprise-payment]
-    verify_jwt = false
-  [functions.notify-admin-new-listing]
     verify_jwt = false
   [functions.notify-therapist-session-request]
     verify_jwt = false

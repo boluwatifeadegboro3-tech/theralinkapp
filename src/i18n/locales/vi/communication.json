@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Đã lên lịch buổi gặp",
     "scheduledToastDescription": "Buổi gặp video đã được lên lịch thành công",
     "cancelledToastTitle": "Đã hủy buổi gặp",
-    "cancelledToastDescription": "Buổi gặp video đã bị hủy"
+    "cancelledToastDescription": "Buổi gặp video đã bị hủy",
+    "cancelFailedToastTitle": "Không thể hủy buổi phiên",
+    "cancelFailedToastDescription": "Đã xảy ra lỗi. Vui lòng thử lại."
   },
   "typingIndicator": {
     "avatarAlt": "Trợ lý Thera"

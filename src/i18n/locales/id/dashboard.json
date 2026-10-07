@@ -814,14 +814,6 @@
       "difficult": "Sulit",
       "notSureFeeling": "Tidak yakin"
     },
-    "bodyZones": {
-      "head": "Ada yang terasa di kepalamu hari ini — tegang, sakit kepala, pikiran buram?",
-      "throat_chest": "Apa yang kamu rasakan di tenggorokan atau dadamu?",
-      "stomach": "Bagaimana perutmu terasa sekarang?",
-      "shoulders": "Bagaimana bahu dan punggung atasmu terasa?",
-      "hands": "Ada yang terasa di tanganmu — tegang, gelisah, atau diam?",
-      "legs": "Bagaimana kaki dan telapak kakimu terasa sekarang?"
-    },
     "openingQuestions": {
       "griefMorning": "Bagaimana kamu memulai hari ini, dengan semua yang kamu bawa?",
       "griefAfternoon": "Apa yang masih terasa sepanjang hari?",
@@ -864,26 +856,6 @@
       "continueFailedDesc": "Jawabanmu masih ada di sini. Silakan coba lagi.",
       "savedToHistory": "Tersimpan di riwayatmu"
     },
-    "step1": {
-      "placeholder": "Tulis sebanyak atau sesedikit yang kamu mau."
-    },
-    "step2": {
-      "heading": "Kata mana yang terasa benar sekarang?",
-      "helper": "Pilih hingga tiga. Kamu bisa mengubah saran apa pun dari Theralink.",
-      "showCustom": "Tidak ada satu pun yang terasa tepat",
-      "customPlaceholder": "Dengan kata-katamu sendiri…"
-    },
-    "step3": {
-      "heading": "Di mana kamu merasakan ini di tubuhmu?",
-      "defaultPrompt": "Sentuh di mana kamu merasakannya.",
-      "ariaBodyOutline": "Garis tubuh",
-      "ariaChest": "dada",
-      "ariaStomach": "perut",
-      "ariaShoulders": "bahu"
-    },
-    "step4": {
-      "placeholder": "Satu kalimat sudah cukup."
-    },
     "vitals": {
       "heading": "Beberapa pertanyaan singkat",
       "overallLabel": "Secara keseluruhan, bagaimana keadaanmu hari ini?",
@@ -919,40 +891,6 @@
         "Sangat baik"
       ],
       "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Sedang memikirkannya bersamamu…",
-      "skip": "Lewati ini"
-    },
-    "context": {
-      "headingPositive": "Menurutmu apa yang membantumu merasa seperti ini?",
-      "headingNegative": "Apa yang paling memenuhi pikiranmu sekarang?",
-      "chooseAsManyAsFit": "Pilih sebanyak yang sesuai.",
-      "customPlaceholder": "Dengan kata-katamu sendiri…"
-    },
-    "functioning": {
-      "scale": [
-        "Sama sekali tidak",
-        "Sedikit",
-        "Agak",
-        "Banyak",
-        "Sangat parah"
-      ],
-      "heading": "Seberapa besar ini mengganggu?",
-      "helper": "Bukan soal apakah kamu merasa baik — tapi seberapa besar ini memengaruhi hal-hal ini, jika memang ada."
-    },
-    "followUp": {
-      "durationHeading": "Sudah berapa lama ini terjadi?",
-      "manageabilityLabel": "Dan seberapa bisa diatasi rasanya?"
-    },
-    "whatHelps": {
-      "heading": "Apa yang akan membantumu hari ini?",
-      "helper": "Pilih sebanyak yang sesuai.",
-      "customPlaceholder": "Hal lain yang akan membantu…"
-    },
-    "copingStep": {
-      "heading": "Apa yang sudah kamu lakukan tentang ini?",
-      "customPlaceholder": "Hal lain"
     },
     "skipLink": "Lewati ini",
     "notFound": {
@@ -2026,16 +1964,6 @@
     "retune": "Sesuaikan ulang fokus saya"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Selamat datang di Theralink. perjalanan pertama Anda",
-    "eyebrow": "Selamat datang di Theralink",
-    "titlePrefix": "Perjalanan pertama Anda",
-    "titleEmphasis": "perjalanan",
-    "dismiss": "Tutup",
-    "intro": "Ini adalah ruang dukungan privat Anda. Mari pahami apa yang telah membebani Anda akhir-akhir ini sehingga kami dapat mempersonalisasi pengalaman Anda.",
-    "continueWithLabel": "Lanjutkan: {{label}}",
-    "continueJourney": "Lanjutkan perjalanan",
-    "hideSteps": "Sembunyikan langkah",
-    "showSteps": "Tampilkan langkah",
     "checklist": {
       "focusToday": {
         "label": "Tetapkan fokus hari ini",
@@ -3333,6 +3261,7 @@
       "amount": "Jumlah",
       "paymentStatus": "Status pembayaran",
       "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
-    }
+    },
+    "fetchError": "Kwitansi Anda tidak dapat dimuat. Silakan coba lagi."
   }
 }

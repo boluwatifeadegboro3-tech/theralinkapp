@@ -2723,6 +2723,8 @@
     "saveError": "Ücret kaydedilemedi.",
     "saved": "Ücret kaydedildi.",
     "markPaid": "Ödendi olarak işaretle",
-    "markUnpaid": "Ödenmedi olarak işaretle"
+    "markUnpaid": "Ödenmedi olarak işaretle",
+    "fetchError": "Ücretler yüklenemedi. Lütfen tekrar deneyin.",
+    "updateError": "Ücret güncellenemedi. Lütfen tekrar deneyin."
   }
 }

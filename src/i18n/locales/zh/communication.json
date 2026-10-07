@@ -51,7 +51,9 @@
     "scheduledToastTitle": "会话已安排",
     "scheduledToastDescription": "视频会话已成功安排",
     "cancelledToastTitle": "会话已取消",
-    "cancelledToastDescription": "视频会话已取消"
+    "cancelledToastDescription": "视频会话已取消",
+    "cancelFailedToastTitle": "无法取消此次会话",
+    "cancelFailedToastDescription": "出了点问题，请重试。"
   },
   "typingIndicator": {
     "avatarAlt": "Thera 助手"

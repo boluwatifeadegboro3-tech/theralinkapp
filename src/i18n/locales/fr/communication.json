@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Séance planifiée",
     "scheduledToastDescription": "La séance vidéo a été planifiée avec succès",
     "cancelledToastTitle": "Séance annulée",
-    "cancelledToastDescription": "La séance vidéo a été annulée"
+    "cancelledToastDescription": "La séance vidéo a été annulée",
+    "cancelFailedToastTitle": "Impossible d'annuler la séance",
+    "cancelFailedToastDescription": "Une erreur s'est produite. Veuillez réessayer."
   },
   "typingIndicator": {
     "avatarAlt": "Assistant Thera"

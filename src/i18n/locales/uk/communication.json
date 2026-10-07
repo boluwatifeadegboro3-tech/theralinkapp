@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Сесію заплановано",
     "scheduledToastDescription": "Відеосесію успішно заплановано",
     "cancelledToastTitle": "Сесію скасовано",
-    "cancelledToastDescription": "Відеосесію скасовано"
+    "cancelledToastDescription": "Відеосесію скасовано",
+    "cancelFailedToastTitle": "Не вдалося скасувати сесію",
+    "cancelFailedToastDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз."
   },
   "typingIndicator": {
     "avatarAlt": "Асистент Thera"

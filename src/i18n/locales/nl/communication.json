@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sessie ingepland",
     "scheduledToastDescription": "Videosessie is succesvol ingepland",
     "cancelledToastTitle": "Sessie geannuleerd",
-    "cancelledToastDescription": "De videosessie is geannuleerd"
+    "cancelledToastDescription": "De videosessie is geannuleerd",
+    "cancelFailedToastTitle": "De sessie kon niet worden geannuleerd",
+    "cancelFailedToastDescription": "Er is iets misgegaan. Probeer het opnieuw."
   },
   "typingIndicator": {
     "avatarAlt": "Thera-assistent"

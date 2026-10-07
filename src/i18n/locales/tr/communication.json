@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Seans planlandı",
     "scheduledToastDescription": "Görüntülü seans başarıyla planlandı",
     "cancelledToastTitle": "Seans iptal edildi",
-    "cancelledToastDescription": "Görüntülü seans iptal edildi"
+    "cancelledToastDescription": "Görüntülü seans iptal edildi",
+    "cancelFailedToastTitle": "Seans iptal edilemedi",
+    "cancelFailedToastDescription": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "typingIndicator": {
     "avatarAlt": "Thera asistanı"

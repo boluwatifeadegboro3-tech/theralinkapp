@@ -561,14 +561,6 @@
       "difficult": "Khó khăn",
       "notSureFeeling": "Không chắc chắn"
     },
-    "bodyZones": {
-      "head": "Có điều gì cần chú ý về đầu bạn hôm nay không — căng thẳng, đau đầu, mơ hồ?",
-      "throat_chest": "Bạn nhận thấy gì ở cổ họng hoặc ngực?",
-      "stomach": "Dạ dày bạn đang cảm thấy thế nào ngay bây giờ?",
-      "shoulders": "Vai và lưng trên của bạn đang cảm thấy thế nào?",
-      "hands": "Có điều gì cần chú ý ở tay bạn không — căng thẳng, bồn chồn, bất động?",
-      "legs": "Chân và bàn chân bạn đang cảm thấy thế nào ngay bây giờ?"
-    },
     "openingQuestions": {
       "griefMorning": "Bạn đang bước vào ngày hôm nay như thế nào, với tất cả những gì bạn đang mang theo?",
       "griefAfternoon": "Điều gì đã ở lại với bạn suốt ngày hôm nay?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "Câu trả lời của bạn vẫn còn ở đây. Vui lòng thử lại.",
       "savedToHistory": "Đã lưu vào lịch sử của bạn"
     },
-    "step1": {
-      "placeholder": "Viết nhiều hoặc ít tùy ý bạn."
-    },
-    "step2": {
-      "heading": "Từ nào cảm thấy đúng ngay bây giờ?",
-      "helper": "Chọn tối đa ba từ. Bạn có thể thay đổi bất cứ điều gì Theralink đã đề xuất.",
-      "showCustom": "Không có điều nào phù hợp",
-      "customPlaceholder": "Theo cách của riêng bạn…"
-    },
-    "step3": {
-      "heading": "Bạn nhận thấy cảm giác này ở đâu trên cơ thể mình?",
-      "defaultPrompt": "Chạm vào nơi bạn đang cảm nhận nó.",
-      "ariaBodyOutline": "Đường viền cơ thể",
-      "ariaChest": "ngực",
-      "ariaStomach": "dạ dày",
-      "ariaShoulders": "vai"
-    },
-    "step4": {
-      "placeholder": "Một câu là đủ rồi."
-    },
     "vitals": {
       "heading": "Một vài câu hỏi nhanh",
       "overallLabel": "Nhìn chung, hôm nay bạn thế nào?",
@@ -666,40 +638,6 @@
         "Rất tốt"
       ],
       "needOverall": "Chọn tình trạng của bạn để tiếp tục."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Đang suy nghĩ cùng bạn…",
-      "skip": "Bỏ qua điều này"
-    },
-    "context": {
-      "headingPositive": "Bạn nghĩ điều gì đã giúp bạn cảm thấy như vậy?",
-      "headingNegative": "Điều gì đang chiếm nhiều tâm trí bạn nhất ngay bây giờ?",
-      "chooseAsManyAsFit": "Chọn bao nhiêu tùy ý.",
-      "customPlaceholder": "Theo cách của riêng bạn…"
-    },
-    "functioning": {
-      "scale": [
-        "Hoàn toàn không",
-        "Một chút",
-        "Phần nào",
-        "Rất nhiều",
-        "Nghiêm trọng"
-      ],
-      "heading": "Điều này đã ảnh hưởng đến bạn nhiều đến mức nào?",
-      "helper": "Không phải bạn có ổn hay không — chỉ là nó ảnh hưởng đến những điều này nhiều ra sao, nếu có."
-    },
-    "followUp": {
-      "durationHeading": "Điều này đã diễn ra bao lâu rồi?",
-      "manageabilityLabel": "Và nó cảm thấy có thể kiểm soát được đến mức nào?"
-    },
-    "whatHelps": {
-      "heading": "Điều gì sẽ giúp ích cho bạn hôm nay?",
-      "helper": "Chọn bao nhiêu tùy ý.",
-      "customPlaceholder": "Điều gì khác sẽ giúp ích…"
-    },
-    "copingStep": {
-      "heading": "Bạn đã làm gì để ứng phó với nó?",
-      "customPlaceholder": "Điều gì khác"
     },
     "skipLink": "Bỏ qua điều này",
     "notFound": {
@@ -2026,16 +1964,6 @@
     "retune": "Điều chỉnh lại trọng tâm của tôi"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Chào mừng đến với Theralink. Hành trình đầu tiên của bạn",
-    "eyebrow": "Chào mừng đến với Theralink",
-    "titlePrefix": "Hành trình",
-    "titleEmphasis": "đầu tiên của bạn",
-    "dismiss": "Bỏ qua",
-    "intro": "Đây là không gian hỗ trợ riêng tư của bạn. Hãy cùng tìm hiểu điều gì đang đè nặng lên bạn gần đây để chúng tôi có thể cá nhân hóa trải nghiệm của bạn.",
-    "continueWithLabel": "Tiếp tục: {{label}}",
-    "continueJourney": "Tiếp tục hành trình",
-    "hideSteps": "Ẩn các bước",
-    "showSteps": "Hiện các bước",
     "checklist": {
       "focusToday": {
         "label": "Đặt trọng tâm cho hôm nay",
@@ -3333,6 +3261,7 @@
       "amount": "Số tiền",
       "paymentStatus": "Trạng thái thanh toán",
       "disclaimer": "Biên nhận này được cung cấp để bạn nộp cho công ty bảo hiểm của riêng bạn. Theralink không nộp yêu cầu bồi thường hay bảo đảm việc hoàn trả."
-    }
+    },
+    "fetchError": "Không thể tải biên lai của bạn. Vui lòng thử lại."
   }
 }

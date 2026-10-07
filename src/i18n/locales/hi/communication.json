@@ -51,7 +51,9 @@
     "scheduledToastTitle": "सत्र निर्धारित किया गया",
     "scheduledToastDescription": "वीडियो सत्र सफलतापूर्वक निर्धारित किया गया है",
     "cancelledToastTitle": "सत्र रद्द किया गया",
-    "cancelledToastDescription": "वीडियो सत्र रद्द कर दिया गया है"
+    "cancelledToastDescription": "वीडियो सत्र रद्द कर दिया गया है",
+    "cancelFailedToastTitle": "सत्र रद्द नहीं किया जा सका",
+    "cancelFailedToastDescription": "कुछ गड़बड़ हो गई। कृपया फिर से प्रयास करें।"
   },
   "typingIndicator": {
     "avatarAlt": "थेरा सहायक"

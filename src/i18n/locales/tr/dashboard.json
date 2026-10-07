@@ -561,14 +561,6 @@
       "difficult": "Zor",
       "notSureFeeling": "Emin değilim"
     },
-    "bodyZones": {
-      "head": "Bugün başında fark ettiğin bir şey var mı — gerginlik, baş ağrısı, sis gibi bir his?",
-      "throat_chest": "Boğazında ya da göğsünde neyi fark ediyorsun?",
-      "stomach": "Midende şu an nasıl bir his var?",
-      "shoulders": "Omuzların ve sırtının üst kısmı nasıl hissediyor?",
-      "hands": "Ellerinde fark ettiğin bir şey var mı — gerginlik, huzursuzluk, durgunluk?",
-      "legs": "Bacakların ve ayakların şu an nasıl hissediyor?"
-    },
     "openingQuestions": {
       "griefMorning": "Taşıdığın her şeyle birlikte bugüne nasıl başlıyorsun?",
       "griefAfternoon": "Gün boyunca seninle kalan ne oldu?",
@@ -611,26 +603,6 @@
       "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin.",
       "savedToHistory": "Geçmişine kaydedildi"
     },
-    "step1": {
-      "placeholder": "İstediğin kadar az ya da çok yaz."
-    },
-    "step2": {
-      "heading": "Şu anda hangi kelime doğru hissettiriyor?",
-      "helper": "En fazla üç tane seç. Theralink'in önerdiği herhangi bir şeyi değiştirebilirsin.",
-      "showCustom": "Bunlardan hiçbiri doğru gelmiyor",
-      "customPlaceholder": "Kendi sözlerinle…"
-    },
-    "step3": {
-      "heading": "Bu hissi bedeninde nerede fark ediyorsun?",
-      "defaultPrompt": "Hissettiğin yere dokun.",
-      "ariaBodyOutline": "Beden taslağı",
-      "ariaChest": "göğüs",
-      "ariaStomach": "mide",
-      "ariaShoulders": "omuzlar"
-    },
-    "step4": {
-      "placeholder": "Bir cümle yeterli."
-    },
     "vitals": {
       "heading": "Birkaç hızlı soru",
       "overallLabel": "Genel olarak bugün nasılsın?",
@@ -666,40 +638,6 @@
         "Çok iyi"
       ],
       "needOverall": "Devam etmek için nasıl olduğunu seç."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Seninle birlikte düşünüyorum…",
-      "skip": "Bunu atla"
-    },
-    "context": {
-      "headingPositive": "Böyle hissetmene neyin yardımcı olduğunu düşünüyorsun?",
-      "headingNegative": "Şu anda en çok yer kaplayan ne?",
-      "chooseAsManyAsFit": "Uygun olduğu kadar seç.",
-      "customPlaceholder": "Kendi sözlerinle…"
-    },
-    "functioning": {
-      "scale": [
-        "Hiç değil",
-        "Biraz",
-        "Bir miktar",
-        "Çok",
-        "Ciddi şekilde"
-      ],
-      "heading": "Bu ne kadar engel oluyor?",
-      "helper": "İyi hissedip hissetmediğin değil — sadece bunun bu alanları ne kadar etkilediği, eğer etkiliyorsa."
-    },
-    "followUp": {
-      "durationHeading": "Bu ne zamandır sürüyor?",
-      "manageabilityLabel": "Peki ne kadar baş edilebilir hissettiriyor?"
-    },
-    "whatHelps": {
-      "heading": "Bugün sana ne yardımcı olur?",
-      "helper": "Uygun olduğu kadar seç.",
-      "customPlaceholder": "Yardımcı olacak başka bir şey…"
-    },
-    "copingStep": {
-      "heading": "Bununla ilgili ne yapıyordun?",
-      "customPlaceholder": "Başka bir şey"
     },
     "skipLink": "Bunu atla",
     "notFound": {
@@ -2028,16 +1966,6 @@
     "retune": "Odağımı yeniden ayarla"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Theralink'e hoş geldin. ilk yolculuğun",
-    "eyebrow": "Theralink'e Hoş Geldin",
-    "titlePrefix": "İlk",
-    "titleEmphasis": "yolculuğun",
-    "intro": "Burası senin özel destek alanın. Deneyimini kişiselleştirebilmemiz için son zamanlarda seni neyin zorladığını anlayalım.",
-    "continueJourney": "Yolculuğa devam et",
-    "hideSteps": "Adımları gizle",
-    "showSteps": "Adımları göster",
-    "dismiss": "Kapat",
-    "continueWithLabel": "Devam et: {{label}}",
     "checklist": {
       "focusToday": {
         "label": "Bugünün odağını belirle",
@@ -3335,6 +3263,7 @@
       "amount": "Tutar",
       "paymentStatus": "Ödeme durumu",
       "disclaimer": "Bu fiş, kendi sigorta şirketinize sunmanız için verilmiştir. Theralink talep sunmaz veya geri ödeme garantisi vermez."
-    }
+    },
+    "fetchError": "Makbuzlarınız yüklenemedi. Lütfen tekrar deneyin."
   }
 }

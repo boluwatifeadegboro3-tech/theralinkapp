@@ -562,14 +562,6 @@
       "difficult": "Difícil",
       "notSureFeeling": "Não tenho certeza"
     },
-    "bodyZones": {
-      "head": "Algo a notar na sua cabeça hoje — tensão, dor de cabeça, névoa?",
-      "throat_chest": "O que você percebe na sua garganta ou peito?",
-      "stomach": "Como está seu estômago agora?",
-      "shoulders": "Como estão seus ombros e a parte superior das costas?",
-      "hands": "Algo a notar nas suas mãos — tensão, inquietação, quietude?",
-      "legs": "Como estão suas pernas e pés agora?"
-    },
     "openingQuestions": {
       "griefMorning": "Como você está chegando a hoje, com tudo o que carrega?",
       "griefAfternoon": "O que ficou com você ao longo do dia?",
@@ -612,26 +604,6 @@
       "continueFailedDesc": "Suas respostas ainda estão aqui. Tente novamente.",
       "savedToHistory": "Salvo no seu histórico"
     },
-    "step1": {
-      "placeholder": "Escreva o quanto quiser, pouco ou muito."
-    },
-    "step2": {
-      "heading": "Qual palavra parece verdadeira agora?",
-      "helper": "Escolha até três. Você pode alterar qualquer sugestão do Theralink.",
-      "showCustom": "Nenhuma dessas parece certa",
-      "customPlaceholder": "Com suas próprias palavras…"
-    },
-    "step3": {
-      "heading": "Onde você percebe esse sentimento no corpo?",
-      "defaultPrompt": "Toque onde você está sentindo.",
-      "ariaBodyOutline": "Contorno do corpo",
-      "ariaChest": "peito",
-      "ariaStomach": "estômago",
-      "ariaShoulders": "ombros"
-    },
-    "step4": {
-      "placeholder": "Uma frase já basta."
-    },
     "vitals": {
       "heading": "Algumas perguntas rápidas",
       "overallLabel": "No geral, como você está hoje?",
@@ -667,40 +639,6 @@
         "Muito bem"
       ],
       "needOverall": "Escolha como você está para continuar."
-    },
-    "adaptiveFollowUp": {
-      "thinking": "Pensando com você…",
-      "skip": "Pular isso"
-    },
-    "context": {
-      "headingPositive": "O que você acha que te ajudou a se sentir assim?",
-      "headingNegative": "O que está ocupando mais espaço agora?",
-      "chooseAsManyAsFit": "Escolha quantas fizerem sentido.",
-      "customPlaceholder": "Com suas próprias palavras…"
-    },
-    "functioning": {
-      "scale": [
-        "Nada",
-        "Um pouco",
-        "Um tanto",
-        "Muito",
-        "Severamente"
-      ],
-      "heading": "O quanto isso tem atrapalhado?",
-      "helper": "Não se você está bem — apenas o quanto isso está afetando essas áreas, se é que está."
-    },
-    "followUp": {
-      "durationHeading": "Há quanto tempo isso está acontecendo?",
-      "manageabilityLabel": "E quão gerenciável isso parece?"
-    },
-    "whatHelps": {
-      "heading": "O que ajudaria você hoje?",
-      "helper": "Escolha quantas fizerem sentido.",
-      "customPlaceholder": "Outra coisa que ajudaria…"
-    },
-    "copingStep": {
-      "heading": "O que você tem feito a respeito?",
-      "customPlaceholder": "Outra coisa"
     },
     "skipLink": "Pular este",
     "notFound": {
@@ -2029,16 +1967,6 @@
     "retune": "Reajustar meu foco"
   },
   "firstJourneyCard": {
-    "ariaLabel": "Bem-vindo ao Theralink. sua primeira jornada",
-    "eyebrow": "Bem-vindo ao Theralink",
-    "titlePrefix": "Sua primeira",
-    "titleEmphasis": "jornada",
-    "dismiss": "Dispensar",
-    "intro": "Este é seu espaço privado de apoio. Vamos entender o que tem pesado em você ultimamente para personalizar sua experiência.",
-    "continueWithLabel": "Continuar: {{label}}",
-    "continueJourney": "Continuar jornada",
-    "hideSteps": "Ocultar passos",
-    "showSteps": "Mostrar passos",
     "checklist": {
       "focusToday": {
         "label": "Defina o foco de hoje",
@@ -3338,6 +3266,7 @@
       "amount": "Valor",
       "paymentStatus": "Status do pagamento",
       "disclaimer": "Este recibo é fornecido para que você o envie ao seu próprio seguro. A Theralink não envia pedidos nem garante reembolso."
-    }
+    },
+    "fetchError": "Não foi possível carregar seus recibos. Tente novamente."
   }
 }

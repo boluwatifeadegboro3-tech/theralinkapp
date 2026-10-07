@@ -77,38 +77,48 @@ export default function Circles() {
 
   const fetchData = async () => {
     try {
-      const { data: circleData } = await supabase
-        .from('circles_public')
-        .select('id, title, topic, description, timezone, schedule_text, max_size, agenda_template_id, circle_label, day_of_week, start_time')
-        .order('topic')
-        .order('circle_label');
+      // Six independent queries — run them together instead of one after
+      // another. The per-membership meeting-link lookup still has to wait
+      // for memberData since it needs each membership's circle_id.
+      const [
+        { data: circleData },
+        { data: agendaData },
+        { data: memberData },
+        { data: countData },
+        { data: inviteData },
+        { data: flagData },
+      ] = await Promise.all([
+        supabase
+          .from('circles_public')
+          .select('id, title, topic, description, timezone, schedule_text, max_size, agenda_template_id, circle_label, day_of_week, start_time')
+          .order('topic')
+          .order('circle_label'),
+        supabase.from('agenda_templates').select('*').order('phase', { ascending: true }),
+        supabase.from('circle_members').select('*').eq('user_id', user!.id),
+        supabase.rpc('get_circle_member_counts'),
+        supabase
+          .from('circle_waitlist_invites')
+          .select('*')
+          .eq('user_id', user!.id)
+          .eq('status', 'pending')
+          .gt('expires_at', new Date().toISOString())
+          .limit(1),
+        supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
+      ]);
 
       if (circleData) setCircles(circleData as Circle[]);
-
-      const { data: agendaData } = await supabase
-        .from('agenda_templates')
-        .select('*')
-        .order('phase', { ascending: true });
-
-      if (agendaData) {
-        setAgendaTemplates(agendaData as AgendaTemplate[]);
-      }
-
-      const { data: memberData } = await supabase
-        .from('circle_members')
-        .select('*')
-        .eq('user_id', user!.id);
+      if (agendaData) setAgendaTemplates(agendaData as AgendaTemplate[]);
 
       if (memberData) {
         setMemberships(memberData);
-        
+
         const activeMemberships = memberData.filter(m => m.status === 'active');
         const linkPromises = activeMemberships.map(async (m) => {
           const { data: linkData } = await supabase
             .rpc('get_circle_meeting_link', { _circle_id: m.circle_id });
           return { circleId: m.circle_id, link: linkData };
         });
-        
+
         const links = await Promise.all(linkPromises);
         const linkMap: Record<string, string | null> = {};
         links.forEach(({ circleId, link }) => {
@@ -116,8 +126,6 @@ export default function Circles() {
         });
         setMeetingLinks(linkMap);
       }
-
-      const { data: countData } = await supabase.rpc('get_circle_member_counts');
 
       if (countData) {
         const activeCounts: Record<string, number> = {};
@@ -130,26 +138,11 @@ export default function Circles() {
         setWaitlistCounts(waitCounts);
       }
 
-      const { data: inviteData } = await supabase
-        .from('circle_waitlist_invites')
-        .select('*')
-        .eq('user_id', user!.id)
-        .eq('status', 'pending')
-        .gt('expires_at', new Date().toISOString())
-        .limit(1);
-
       if (inviteData && inviteData.length > 0) {
         setPendingInvite(inviteData[0] as WaitlistInvite);
       } else {
         setPendingInvite(null);
       }
-
-      const { data: flagData } = await supabase
-        .from('risk_flags')
-        .select('id')
-        .eq('user_id', user!.id)
-        .eq('resolved', false)
-        .limit(1);
 
       setHasRiskFlag(flagData && flagData.length > 0);
     } catch (error) {

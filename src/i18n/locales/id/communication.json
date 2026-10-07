@@ -51,7 +51,9 @@
     "scheduledToastTitle": "Sesi dijadwalkan",
     "scheduledToastDescription": "Sesi video telah berhasil dijadwalkan",
     "cancelledToastTitle": "Sesi dibatalkan",
-    "cancelledToastDescription": "Sesi video telah dibatalkan"
+    "cancelledToastDescription": "Sesi video telah dibatalkan",
+    "cancelFailedToastTitle": "Sesi tidak dapat dibatalkan",
+    "cancelFailedToastDescription": "Terjadi kesalahan. Silakan coba lagi."
   },
   "typingIndicator": {
     "avatarAlt": "Asisten Thera"

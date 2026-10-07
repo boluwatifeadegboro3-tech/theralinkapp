@@ -117,6 +117,16 @@ export function daysBetween(a: string, b: string) {
   return Math.round(ms / 86400000);
 }
 
+/** How far the current value has moved from the goal's recorded starting
+ * point, rounded to one decimal. Null when either side is unavailable. */
+export function goalMovement(
+  goal: Pick<WellbeingGoal, 'baseline_value'>,
+  current: number | null,
+): number | null {
+  if (current == null || goal.baseline_value == null) return null;
+  return Math.round((current - Number(goal.baseline_value)) * 10) / 10;
+}
+
 export interface GoalCheckpoint {
   dayNumber: number;
   date: string;
@@ -209,11 +219,12 @@ export function useCreateGoal() {
       const iso = (d: Date) => d.toISOString().slice(0, 10);
 
       // One goal at a time — close anything still running first.
-      await supabase
+      const { error: closeError } = await supabase
         .from('wellbeing_goals')
         .update({ status: 'ended', ended_at: new Date().toISOString() })
         .eq('user_id', user!.id)
         .in('status', ['active', 'paused']);
+      if (closeError) throw closeError;
 
       const { data, error } = await supabase
         .from('wellbeing_goals')
