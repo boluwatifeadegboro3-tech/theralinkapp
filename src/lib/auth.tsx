@@ -376,7 +376,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           key.startsWith('quote_read_') ||
           key.startsWith('theralink_draft_') ||
           key.startsWith('theralink_prefill_') ||
-          key.startsWith('continuity-dismissed-')
+          key.startsWith('continuity-dismissed-') ||
+          key.startsWith('theralink_focus_plan:') ||
+          key.startsWith('theralink_focus_areas:')
         )
         .forEach(key => localStorage.removeItem(key));
     } catch (e) {
