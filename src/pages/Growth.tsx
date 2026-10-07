@@ -168,6 +168,96 @@ function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   );
 }
 
+function CardHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+  return <div><h2 className="font-display text-xl">{title}</h2>{subtitle && <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p>}</div>;
+}
+
+/**
+ * Promoted out of the numbered section sequence and up the page — this is
+ * the actionable part (do this now), so it shouldn't sit below three other
+ * sections a user has to scroll past first.
+ */
+function HelpsCard({ helps }: { helps: HelpItem[] }) {
+  const { t } = useTranslation('dashboard');
+  return (
+    <div className="rounded-xl border border-border bg-card p-5">
+      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
+      {helps.length ? <div className="mt-4 divide-y divide-border border-y border-border">{helps.map((item) => <HelpRow key={item.label} item={item} />)}</div> : <Learning text={t('growthPage.learning.helps')} />}
+    </div>
+  );
+}
+
+/**
+ * Patterns and What's going well merged into one card with a tappable
+ * toggle — previously two separate, visually-identical sections that read
+ * as a confusing near-duplicate pair. Reuses the existing PatternList/
+ * PatternCard components unchanged; only the surrounding chrome (one card,
+ * one heading, a tab switch instead of two stacked "01"/"03" sections) is new.
+ */
+function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; goingWell: PatternItem[] }) {
+  const { t } = useTranslation('dashboard');
+  const [tab, setTab] = useState<'patterns' | 'goingWell'>('patterns');
+  const isPatterns = tab === 'patterns';
+
+  return (
+    <div className="rounded-xl border border-border bg-card p-5">
+      <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
+      <div className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="tablist">
+        <button type="button" role="tab" aria-selected={isPatterns} onClick={() => setTab('patterns')} className={`rounded-md px-3 py-2 text-xs font-semibold ${isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
+        <button type="button" role="tab" aria-selected={!isPatterns} onClick={() => setTab('goingWell')} className={`rounded-md px-3 py-2 text-xs font-semibold ${!isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
+      </div>
+
+      {isPatterns ? (
+        <>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.patternsSubtitle')}</p>
+          {patterns.length ? <>
+            <PatternList items={patterns} tone="pattern" />
+            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />{t('growthPage.legend.worthNoticing')}</span>
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />{t('growthPage.legend.recurring')}</span>
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-muted-foreground" />{t('growthPage.legend.earlyWatching')}</span>
+            </div>
+          </> : <Learning text={t('growthPage.learning.patterns')} />}
+        </>
+      ) : (
+        <>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.goingWellSubtitle')}</p>
+          {goingWell.length ? <>
+            <PatternList items={goingWell} tone="positive" />
+            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-600" />{t('growthPage.legend.goingWellShowingUp')}</span>
+              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-emerald-600/60" />{t('growthPage.legend.earlyWatching')}</span>
+            </div>
+          </> : <Learning text={t('growthPage.learning.goingWell')} />}
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * "What's changing" (the four numeric measures + topic shifts) and the
+ * carrying-tag trend rows merged into one comparison card — both are
+ * fundamentally the same question ("what's different from last period")
+ * just applied to different source data, so they read better as one card
+ * with a subheading than two separate stacked sections.
+ */
+function ComparedToLastPeriodCard({ changes, carryingTrends }: { changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
+  const { t } = useTranslation('dashboard');
+  return (
+    <div className="rounded-xl border border-border bg-card p-5">
+      <CardHeader title={t('growthPage.sections.comparedTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />
+      {changes.length ? <div className="mt-4 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
+      <div className="mt-5 border-t border-border pt-4">
+        <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
+        {carryingTrends.length > 0
+          ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
+          : <Learning text={t('growthPage.learning.carrying')} />}
+      </div>
+    </div>
+  );
+}
+
 function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
   return (
@@ -385,53 +475,23 @@ export default function Growth() {
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <StatusCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} helps={data.helps} />
-        <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-        <section>
-          <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
-          {data.carryingTrends.length > 0
-            ? <div className="mt-4 space-y-3">{data.carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
-            : <Learning text={t('growthPage.learning.carrying')} />}
-        </section>
+
         <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <GoalProgressSection />
 
-        <section><SectionHeading number="01" title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}</section>
+        <HelpsCard helps={data.helps} />
 
-        <section>
-          <SectionHeading number="02" title={t('growthPage.sections.patternsTitle')} subtitle={t('growthPage.sections.patternsSubtitle')} />
-          {data.patterns.length ? <>
-            <PatternList items={data.patterns} tone="pattern" />
-            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />{t('growthPage.legend.worthNoticing')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />{t('growthPage.legend.recurring')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-muted-foreground" />{t('growthPage.legend.earlyWatching')}</span>
-            </div>
-          </> : <Learning text={t('growthPage.learning.patterns')} />}
-        </section>
+        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} />
 
-        <section>
-          <SectionHeading number="03" title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} tone="positive" />
-          {data.goingWell.length ? <>
-            <PatternList items={data.goingWell} tone="positive" />
-            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-600" />{t('growthPage.legend.goingWellShowingUp')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-emerald-600/60" />{t('growthPage.legend.earlyWatching')}</span>
-            </div>
-          </> : <Learning text={t('growthPage.learning.goingWell')} />}
-        </section>
+        <ComparedToLastPeriodCard changes={data.changes} carryingTrends={data.carryingTrends} />
 
-        <section>
-          <SectionHeading number="04" title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
-          {data.helps.length ? <div className="mt-5 divide-y divide-border border-y border-border">{data.helps.map((item) => <HelpRow key={item.label} item={item} />)}</div> : <Learning text={t('growthPage.learning.helps')} />}
-        </section>
-
-
-        <MonthInReview /><PrivacyNote />
+        <MonthInReview />
+        <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
+        <PrivacyNote />
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }
 
-function SectionHeading({ number, title, subtitle, tone = 'pattern' }: { number: string; title: string; subtitle: string; tone?: 'pattern' | 'positive' }) { return <div className="grid grid-cols-[32px_1fr] gap-3"><p className={`pt-1 text-xs ${tone === 'positive' ? 'text-emerald-600' : 'text-muted-foreground'}`}>{number}</p><div><h2 className="font-display text-2xl">{title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p></div></div>; }
 function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-lg border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }

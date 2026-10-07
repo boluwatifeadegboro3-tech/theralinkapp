@@ -2376,7 +2376,13 @@
       "goingWellTitle": "Lo que va bien",
       "goingWellSubtitle": "Las cosas más tranquilas y estables que también siguen apareciendo.",
       "helpsTitle": "Qué ayuda",
-      "helpsSubtitle": "Solo lo que tu propio comentario respalda — nunca una sugerencia genérica."
+      "helpsSubtitle": "Solo lo que tu propio comentario respalda — nunca una sugerencia genérica.",
+      "combinedPatternsTitle": "Lo que sigue apareciendo",
+      "comparedTitle": "Comparado con el período anterior"
+    },
+    "tabs": {
+      "patterns": "Patrones",
+      "goingWell": "Lo que va bien"
     },
     "changeStatus": {
       "flat": "Manteniéndose estable",

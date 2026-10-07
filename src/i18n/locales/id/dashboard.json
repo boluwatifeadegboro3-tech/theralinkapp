@@ -2374,7 +2374,13 @@
       "goingWellTitle": "Yang berjalan baik",
       "goingWellSubtitle": "Hal-hal yang lebih tenang dan stabil yang juga terus muncul.",
       "helpsTitle": "Apa yang membantu",
-      "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum."
+      "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum.",
+      "combinedPatternsTitle": "Yang terus muncul",
+      "comparedTitle": "Dibandingkan dengan periode sebelumnya"
+    },
+    "tabs": {
+      "patterns": "Pola",
+      "goingWell": "Yang berjalan baik"
     },
     "changeStatus": {
       "flat": "Tetap stabil",

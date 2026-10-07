@@ -2386,7 +2386,13 @@
       "goingWellTitle": "Co idzie dobrze",
       "goingWellSubtitle": "Spokojniejsze, bardziej stabilne rzeczy, które też wciąż się powtarzają.",
       "helpsTitle": "Co pomaga",
-      "helpsSubtitle": "Tylko to, co potwierdza Twoja własna opinia — nigdy ogólna sugestia."
+      "helpsSubtitle": "Tylko to, co potwierdza Twoja własna opinia — nigdy ogólna sugestia.",
+      "combinedPatternsTitle": "Co wciąż się powtarza",
+      "comparedTitle": "W porównaniu z poprzednim okresem"
+    },
+    "tabs": {
+      "patterns": "Wzorce",
+      "goingWell": "Co idzie dobrze"
     },
     "changeStatus": {
       "flat": "Utrzymuje się stabilnie",

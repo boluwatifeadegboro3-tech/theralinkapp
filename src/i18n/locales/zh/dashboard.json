@@ -2377,7 +2377,13 @@
       "goingWellTitle": "进展顺利的事",
       "goingWellSubtitle": "同样反复出现的、更平静、更稳定的事情。",
       "helpsTitle": "有帮助的方法",
-      "helpsSubtitle": "只呈现有你自己反馈支持的内容——绝不是泛泛的建议。"
+      "helpsSubtitle": "只呈现有你自己反馈支持的内容——绝不是泛泛的建议。",
+      "combinedPatternsTitle": "一直出现的事",
+      "comparedTitle": "与上一时段相比"
+    },
+    "tabs": {
+      "patterns": "模式",
+      "goingWell": "进展顺利的事"
     },
     "changeStatus": {
       "flat": "保持稳定",

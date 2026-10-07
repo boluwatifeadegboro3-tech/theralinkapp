@@ -2376,7 +2376,13 @@
       "goingWellTitle": "잘 되고 있는 것",
       "goingWellSubtitle": "함께 계속 나타나는, 더 차분하고 안정적인 것들이에요.",
       "helpsTitle": "도움이 되는 것",
-      "helpsSubtitle": "당신 자신의 피드백이 뒷받침하는 것만 표시해요 — 일반적인 제안은 없어요."
+      "helpsSubtitle": "당신 자신의 피드백이 뒷받침하는 것만 표시해요 — 일반적인 제안은 없어요.",
+      "combinedPatternsTitle": "계속 나타나는 것",
+      "comparedTitle": "이전 기간과 비교"
+    },
+    "tabs": {
+      "patterns": "패턴",
+      "goingWell": "잘 되고 있는 것"
     },
     "changeStatus": {
       "flat": "안정적으로 유지됨",

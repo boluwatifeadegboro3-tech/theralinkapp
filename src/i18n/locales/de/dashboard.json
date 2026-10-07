@@ -2377,7 +2377,13 @@
       "goingWellTitle": "Was gut läuft",
       "goingWellSubtitle": "Die ruhigeren, stabileren Dinge, die ebenfalls immer wieder auftauchen.",
       "helpsTitle": "Was hilft",
-      "helpsSubtitle": "Nur das, was Ihr eigenes Feedback bestätigt — nie ein allgemeiner Vorschlag."
+      "helpsSubtitle": "Nur das, was Ihr eigenes Feedback bestätigt — nie ein allgemeiner Vorschlag.",
+      "combinedPatternsTitle": "Was immer wieder auftaucht",
+      "comparedTitle": "Vergleich zum letzten Zeitraum"
+    },
+    "tabs": {
+      "patterns": "Muster",
+      "goingWell": "Was gut läuft"
     },
     "changeStatus": {
       "flat": "Bleibt stabil",
