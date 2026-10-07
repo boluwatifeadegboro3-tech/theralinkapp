@@ -54,7 +54,32 @@ interface State {
 
 /* Module-level cache so returning to the dashboard renders instantly from
  * the last-known plan instead of showing a loading gap while we re-fetch. */
-const planCache = new Map<string, FocusRecommendation[]>();
+// Also persisted to localStorage so a cold app open shows today's steps
+// immediately while the fresh copy loads quietly behind them.
+class PersistedPlanCache extends Map<string, FocusRecommendation[]> {
+  get(key: string) {
+    const hit = super.get(key);
+    if (hit) return hit;
+    try {
+      const raw = localStorage.getItem(`theralink_focus_plan:${key}`);
+      if (!raw) return undefined;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return undefined;
+      super.set(key, parsed);
+      return parsed as FocusRecommendation[];
+    } catch {
+      return undefined;
+    }
+  }
+  set(key: string, value: FocusRecommendation[]) {
+    super.set(key, value);
+    try {
+      localStorage.setItem(`theralink_focus_plan:${key}`, JSON.stringify(value));
+    } catch { /* storage blocked: memory cache still works */ }
+    return this;
+  }
+}
+const planCache = new PersistedPlanCache();
 /* When each cached plan was last read from the server. Coming back to the
  * dashboard within a minute renders the cached plan and skips the refetch,
  * so the card never flickers or briefly empties. */
