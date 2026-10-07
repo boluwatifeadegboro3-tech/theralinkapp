@@ -1820,6 +1820,8 @@
       "aboutTheSame": "Kurang lebih sama sejauh ini — itu normal di awal.",
       "better": "{{amount}} lebih baik dibanding saat Anda memulai.",
       "harder": "{{amount}} lebih sulit dibanding saat Anda memulai.",
+      "sinceStartedCount_one": "Berdasarkan {{count}} entri tersimpan sejak Anda mulai.",
+      "sinceStartedCount_other": "Berdasarkan {{count}} entri tersimpan sejak Anda mulai.",
       "seeTheDetail": "Lihat detailnya",
       "whatWeAreLearning": "Apa yang kami pelajari",
       "allYourInsights": "Semua wawasan Anda",
@@ -1851,6 +1853,12 @@
         "midpoint": "Titik tengah",
         "review": "Tinjauan"
       },
+      "checkpointBlurbs": {
+        "checkin": "Momen singkat untuk melihat bagaimana keadaannya sejauh ini.",
+        "midpoint": "Anda sudah di tengah jalan — saat yang baik untuk melihat kemajuan Anda sejauh ini.",
+        "review": "Jangka waktu Anda berakhir di sini. Waktunya melihat kembali secara jujur."
+      },
+      "youAreHere": "Anda di sini",
       "checkpointDay": "Hari ke-{{count}}"
     }
   },

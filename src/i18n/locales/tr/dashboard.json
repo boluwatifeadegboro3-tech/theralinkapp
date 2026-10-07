@@ -1569,6 +1569,8 @@
       "aboutTheSame": "Şimdiye kadar hemen hemen aynı — bu, başlangıçta normal.",
       "better": "Başladığından {{amount}} daha iyi.",
       "harder": "Başladığından {{amount}} daha zor.",
+      "sinceStartedCount_one": "Başladığınızdan beri kaydedilen {{count}} girdiye dayanmaktadır.",
+      "sinceStartedCount_other": "Başladığınızdan beri kaydedilen {{count}} girdiye dayanmaktadır.",
       "seeTheDetail": "Ayrıntıyı gör",
       "whatWeAreLearning": "Neler öğreniyoruz",
       "allYourInsights": "Tüm içgörülerin",
@@ -1600,6 +1602,12 @@
         "midpoint": "Orta nokta",
         "review": "Değerlendirme"
       },
+      "checkpointBlurbs": {
+        "checkin": "Şimdiye kadar nasıl gittiğini fark etmek için hızlı bir an.",
+        "midpoint": "Yarı yoldasınız — şimdiye kadarki ilerlemenize bakmak için iyi bir zaman.",
+        "review": "Süreniz burada sona eriyor. Dürüst bir geriye bakış zamanı."
+      },
+      "youAreHere": "Buradasınız",
       "checkpointDay": "{{count}}. gün"
     }
   },

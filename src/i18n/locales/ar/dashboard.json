@@ -1569,6 +1569,8 @@
       "aboutTheSame": "تقريبًا كما هو حتى الآن — وهذا طبيعي في البداية.",
       "better": "{{amount}} أفضل مما كان عليه عند بدايتك.",
       "harder": "{{amount}} أصعب مما كان عليه عند بدايتك.",
+      "sinceStartedCount_one": "بناءً على {{count}} مدخل محفوظ منذ أن بدأت.",
+      "sinceStartedCount_other": "بناءً على {{count}} مدخلات محفوظة منذ أن بدأت.",
       "seeTheDetail": "عرض التفاصيل",
       "whatWeAreLearning": "ما الذي نتعلمه",
       "allYourInsights": "كل رؤاك",
@@ -1600,6 +1602,12 @@
         "midpoint": "منتصف المدة",
         "review": "مراجعة"
       },
+      "checkpointBlurbs": {
+        "checkin": "لحظة سريعة لملاحظة سير الأمور حتى الآن.",
+        "midpoint": "أنت في منتصف الطريق — وقت جيد للنظر في تقدمك حتى الآن.",
+        "review": "تنتهي فترتك هنا. حان وقت النظر الصادق إلى الخلف."
+      },
+      "youAreHere": "أنت هنا",
       "checkpointDay": "اليوم {{count}}"
     }
   },

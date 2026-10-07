@@ -1570,6 +1570,8 @@
       "aboutTheSame": "目前为止大致相同——这在初期是正常的。",
       "better": "比开始时好了{{amount}}。",
       "harder": "比开始时更难了{{amount}}。",
+      "sinceStartedCount_one": "基于开始以来保存的 {{count}} 条记录。",
+      "sinceStartedCount_other": "基于开始以来保存的 {{count}} 条记录。",
       "seeTheDetail": "查看详情",
       "whatWeAreLearning": "我们正在了解的内容",
       "allYourInsights": "你的全部洞察",
@@ -1601,6 +1603,12 @@
         "midpoint": "中间点",
         "review": "回顾"
       },
+      "checkpointBlurbs": {
+        "checkin": "花一点时间看看目前的进展如何。",
+        "midpoint": "你已经走到一半了——是时候看看目前为止的变化了。",
+        "review": "你的时间段到此结束。该诚实地回顾一下了。"
+      },
+      "youAreHere": "你在这里",
       "checkpointDay": "第{{count}}天"
     }
   },

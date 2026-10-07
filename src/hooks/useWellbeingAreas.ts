@@ -159,7 +159,7 @@ function matches(tags: string[], list: string[]) {
 }
 
 /** Pull the 0-10, higher-is-better value for one area out of one check-in row. */
-function valueFor(key: AreaKey, row: any): number | null {
+export function valueFor(key: AreaKey, row: any): number | null {
   const notes = (row.additional_notes ?? {}) as any;
   const tags: string[] = Array.isArray(row.feeling_tags) ? row.feeling_tags : [];
 

@@ -1570,6 +1570,8 @@
       "aboutTheSame": "今のところほぼ同じです — 初期はよくあることです。",
       "better": "開始時より{{amount}}良くなっています。",
       "harder": "開始時より{{amount}}つらくなっています。",
+      "sinceStartedCount_one": "開始してから保存された{{count}}件のエントリーに基づいています。",
+      "sinceStartedCount_other": "開始してから保存された{{count}}件のエントリーに基づいています。",
       "seeTheDetail": "詳細を見る",
       "whatWeAreLearning": "わかってきたこと",
       "allYourInsights": "すべてのインサイト",
@@ -1601,6 +1603,12 @@
         "midpoint": "中間地点",
         "review": "振り返り"
       },
+      "checkpointBlurbs": {
+        "checkin": "これまでの様子に気づくための短いひととき。",
+        "midpoint": "ちょうど半分まで来ました — これまでの変化を振り返る良いタイミングです。",
+        "review": "この期間はここで終わります。正直に振り返る時間です。"
+      },
+      "youAreHere": "現在地",
       "checkpointDay": "{{count}}日目"
     }
   },
