@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
     const [profileRes, checkinRes, chatConvRes] = await Promise.all([
       admin
         .from("profiles")
-        .select("nickname, life_experiences, custom_focus_areas, focus_areas_updated_at, pronouns, tone_preferences")
+        .select("nickname, life_experiences, custom_focus_areas, focus_areas_updated_at, pronouns, tone_preferences, focus_area_context")
         .eq("id", user.id)
         .maybeSingle(),
       admin
@@ -170,6 +170,9 @@ Deno.serve(async (req) => {
     if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
     if (focusAreas.length) {
       context.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
+      const fctx = profile?.focus_area_context && typeof profile.focus_area_context === "object" ? profile.focus_area_context as Record<string, unknown> : {};
+      const fnotes = Object.entries(fctx).filter(([, v]) => typeof v === "string" && (v as string).trim()).map(([k, v]) => `${k.replace(/[_-]+/g, " ")}: "${String(v).slice(0, 200)}"`).slice(0, 8);
+      if (fnotes.length) context.push(`Their own notes about these areas (follow up on these specific situations; cover each area they chose before finishing): ${fnotes.join("; ")}.`);
     }
     if (profile?.focus_areas_updated_at) context.push(`Their focus areas were last updated at ${profile.focus_areas_updated_at}.`);
     if (trend) context.push(`Mood across recent check-ins: ${trend}.`);

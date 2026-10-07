@@ -1163,7 +1163,7 @@ Reply with ONLY JSON:
 {"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null,"reason":string,"duration_min":number}]}
 
 Rules:
-- Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
+- Cover EVERYTHING the person wrote. Every distinct concern needs AT LEAST TWO distinct actions (e.g. one for now, one for later today or tonight), more when it helps. Never drop a concern because the list is getting long.
 - Give each concern as many actions as YOU judge will genuinely help — there is no fixed number. A light concern may need one step; a heavy, situational or context-rich one may need several (e.g. an immediate calming step, then a practical step for the situation, then something for tonight). Decide per concern from what they wrote, its context and today's signals. Never pad with steps that don't help, and never let one concern's steps crowd out another concern having at least one of its own.
 - duration_min: a realistic whole number of minutes the step takes (1-15). Keep steps short and time-conscious, matched to how they feel and the time of day.
 - Every concern, including each thing the person typed in their own words, must get at least one concrete, doable step that can help them feel a little better today (under 15 minutes). Never write "nothing specific today", "just notice it" or any placeholder. Never silently skip a concern.

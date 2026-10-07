@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
     const [profileRes, checkinRes] = await Promise.all([
       admin
         .from("profiles")
-        .select("life_experiences, custom_focus_areas, onboarding_goals, pronouns, tone_preferences")
+        .select("life_experiences, custom_focus_areas, onboarding_goals, pronouns, tone_preferences, focus_area_context")
         .eq("id", user.id)
         .maybeSingle(),
       admin
@@ -120,6 +120,12 @@ Deno.serve(async (req) => {
     const parts: string[] = [`Time of day: ${band.replace("_", " ")}.`];
     if (focusAreas.length) parts.push(`Everything they are working on: ${focusAreas.join(", ")}.`);
     if (todaysArea) parts.push(`Today's question should be about: ${todaysArea}.`);
+    const ctx = profile?.focus_area_context && typeof profile.focus_area_context === "object" ? profile.focus_area_context as Record<string, unknown> : {};
+    const notes = Object.entries(ctx)
+      .filter(([, v]) => typeof v === "string" && (v as string).trim())
+      .map(([k, v]) => `${k.replace(/[_-]+/g, " ")}: "${String(v).slice(0, 200)}"`)
+      .slice(0, 6);
+    if (notes.length) parts.push(`What they told us about their situation (refer to the specific detail for today's area when there is one): ${notes.join("; ")}.`);
     if (trend) parts.push(`Mood over their last few check-ins: ${trend}.`);
     if (moods.length) parts.push(`Most recent mood (1-10): ${moods[0]}.`);
     if (tags.length) parts.push(`Recent feelings recorded: ${tags.join(", ")}.`);
@@ -129,6 +135,7 @@ Deno.serve(async (req) => {
     const system = `You write ONE opening question for a daily mental health check-in.
 Rules:
 - A single question, 5-18 words, ending in a question mark.
+- If they wrote a note about today's area, ask about that specific situation by name (e.g. the exam, the partner, the job), not the general category.
 - Second person, warm, plain English. No jargon, no emojis, no quotation marks.
 - The question must be about how they are FEELING right now in relation to the named focus area for today (emotionally or in their body), not about tasks or plans.
 - Open, never leading or assuming how they feel today.

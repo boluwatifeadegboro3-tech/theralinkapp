@@ -264,18 +264,8 @@ export function MomentReflection({
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {t('reflection.betterTitle')}
           </p>
-          <p className="text-sm opacity-80 mb-4">{t('reflection.betterBody')}</p>
+          <p className="text-sm opacity-80 mb-5">{t('reflection.betterBody')}</p>
           <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              disabled={savingReflection}
-              onClick={saveAsReflection}
-              className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors disabled:opacity-70"
-              style={{ background: accentColor, color: 'hsl(var(--cream))' }}
-            >
-              <span>{savingReflection ? t('reflection.saving') : t('reflection.saveAsReflection')}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
             <Link
               to="/dashboard"
               className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"

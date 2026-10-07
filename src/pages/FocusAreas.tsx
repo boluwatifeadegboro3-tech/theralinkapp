@@ -24,9 +24,23 @@ import { useQueryClient } from '@tanstack/react-query';
 import { NEEDS_CONTEXT_IDS } from '@/lib/focusAreaContext';
 import { FocusContextDialog, type FocusContextQuestion } from '@/components/focus/FocusContextDialog';
 import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
+import { invokeFn } from '@/lib/invokeFn';
+
+// One background regenerate shortly after the last change, so the dashboard
+// already has the fresh plan when the person gets there.
+let regenTimer: number | null = null;
+function scheduleRegenerate(language: string, lifeIds: string[], customs: string[]) {
+  if (regenTimer) window.clearTimeout(regenTimer);
+  regenTimer = window.setTimeout(() => {
+    regenTimer = null;
+    void invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), language, life_experiences: lifeIds, custom_focus_areas: customs })
+      .then(() => { try { window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready')); } catch { /* ignore */ } })
+      .catch(() => {});
+  }, 1200);
+}
 
 export default function FocusAreas() {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -110,7 +124,8 @@ export default function FocusAreas() {
     // cached pre-edit plan. See useFocusActionPlan.ts's `load()` — it reads
     // this flag and passes `force: true` through to the edge function.
     markFocusPlanDirty();
-  }, [user?.id, toast, refreshProfile, queryClient, t, areaContext]);
+    scheduleRegenerate(i18n.language, Array.from(next), customs);
+  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language, areaContext]);
 
 
 
@@ -287,7 +302,7 @@ export default function FocusAreas() {
             {(() => {
               const items: { key: string; label: string }[] = [];
               LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((item) => {
-                if (selected.has(item.id) && NEEDS_CONTEXT_IDS.has(item.id)) items.push({ key: item.id, label: getItemLabel(t, g.id, item.id) });
+                if (selected.has(item.id)) items.push({ key: item.id, label: getItemLabel(t, g.id, item.id) });
               }));
               customEntries.forEach((e) => items.push({ key: e, label: e }));
               if (items.length === 0) return null;
