@@ -248,7 +248,7 @@ export function SupportChatContainer() {
       <div className="flex h-full min-h-0 bg-background overflow-hidden">
         <div className="flex-1 flex flex-col min-h-0">
           {/* Clean header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 shrink-0">
+          <div className="flex items-center justify-between w-full max-w-2xl mx-auto px-5 py-3 shrink-0">
             <div className="flex items-center gap-2.5">
               <img
                 src={theralinkLogo}
@@ -319,7 +319,7 @@ export function SupportChatContainer() {
 
             ) : (
               <div className="flex flex-col min-h-full justify-end">
-                <div className="py-4">
+                <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-1">
                   {messages.map((message, index) => (
                     <ChatMessage
                       key={message.id || index}
@@ -335,7 +335,7 @@ export function SupportChatContainer() {
             )}
           </div>
 
-          <div className="shrink-0">
+          <div className="shrink-0 w-full max-w-2xl mx-auto">
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}

@@ -1594,8 +1594,8 @@
     "heading": "Toolkit",
     "intro": "Everything practical in one place. Describe what you're going through and we'll open the right one.",
     "finder": {
-      "heading": "Tell us what you're going through",
-      "placeholder": "For example: I can't stop thinking about work",
+      "heading": "Tell us briefly what you're going through",
+      "placeholder": "One or two sentences is enough, e.g. racing thoughts before sleep, or dreading work tomorrow",
       "emptyText": "Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep.",
       "openLabel": "Start"
     },

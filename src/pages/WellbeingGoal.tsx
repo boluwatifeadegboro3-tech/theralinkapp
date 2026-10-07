@@ -19,6 +19,7 @@ import {
   computeCheckpoints,
   type GoalCheckpoint,
 } from '@/hooks/useWellbeingGoal';
+import { dailySteps, milestones } from '@/lib/focusGoalPlan';
 
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
@@ -82,15 +83,42 @@ export default function WellbeingGoal() {
   };
   const checkpointLabel = (kind: GoalCheckpoint['kind']) => t(`focusGoal.active.checkpoints.${kind}`);
 
+  const paused = goal?.status === 'paused';
+  const pausedSince = paused ? ((goal as any).updated_at as string | undefined)?.slice(0, 10) : undefined;
+
+  const resume = async () => {
+    if (!goal) return;
+    const pausedDays = pausedSince ? Math.max(0, daysBetween(pausedSince, todayIso())) : 0;
+    const shift = (iso: string) => {
+      const d = new Date(iso);
+      d.setDate(d.getDate() + pausedDays);
+      return d.toISOString().slice(0, 10);
+    };
+    await update.mutateAsync({
+      id: goal.id,
+      patch: { status: 'active', started_on: shift(goal.started_on), ends_on: shift(goal.ends_on) } as any,
+    });
+    toast.success('Welcome back. Your focus is running again.');
+  };
+
   const finish = async (outcome: 'continue' | 'new' | 'break') => {
     if (!goal) return;
+    if (outcome === 'break') {
+      // A break pauses the focus. Days stop counting and nothing ends.
+      await update.mutateAsync({
+        id: goal.id,
+        patch: { status: 'paused', review_note: reviewNote || null, updated_at: new Date().toISOString() } as any,
+      });
+      toast.success('Your focus is paused. Resume whenever you are ready.');
+      return;
+    }
     await update.mutateAsync({
       id: goal.id,
       patch:
         outcome === 'continue'
           ? { review_note: reviewNote || null, review_outcome: 'continue' }
           : {
-              status: outcome === 'break' ? 'ended' : 'completed',
+              status: 'completed',
               review_note: reviewNote || null,
               review_outcome: outcome,
               ended_at: new Date().toISOString(),
@@ -142,15 +170,71 @@ export default function WellbeingGoal() {
             <>
               <section className="rounded-2xl p-6" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                  {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+                  {paused ? 'Paused' : t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
                 </p>
                 <p className="text-[20px] font-semibold leading-tight mt-1" style={{ color: INK }}>
                   {goal.statement}
                 </p>
                 <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
-                  {due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
+                  {paused
+                    ? 'You are on a break. Days are not counting, and nothing has ended.'
+                    : due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
+                {paused && (
+                  <button
+                    type="button"
+                    onClick={resume}
+                    className="mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
+                    style={{ background: FOREST, color: 'hsl(var(--card))' }}
+                  >
+                    Resume focus
+                  </button>
+                )}
               </section>
+
+              {!paused && (
+                <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                    Today's steps
+                  </p>
+                  {dailySteps(goal.area_key).map((s) => (
+                    <div key={s.title} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
+                          {s.when} · {s.minutes} min
+                        </p>
+                        <p className="text-[14px] font-semibold" style={{ color: INK }}>{s.title}</p>
+                        <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{s.why}</p>
+                      </div>
+                      <Link
+                        to={s.to}
+                        className="shrink-0 rounded-full px-4 py-2 text-[12.5px] font-semibold"
+                        style={{ background: FOREST, color: 'hsl(var(--card))' }}
+                      >
+                        Start
+                      </Link>
+                    </div>
+                  ))}
+                </section>
+              )}
+
+              {!paused && (
+                <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                    Your roadmap
+                  </p>
+                  {milestones(goal.timeframe_days).map((m, i, all) => {
+                    const isCurrent = dayNumber >= m.day && (i === all.length - 1 || dayNumber < all[i + 1].day);
+                    return (
+                      <div key={m.day} className="rounded-xl p-3" style={{ background: isCurrent ? 'var(--positive-bg)' : 'transparent', border: isCurrent ? '1px solid var(--positive-border)' : '1px solid transparent' }}>
+                        <p className="text-[11px] font-semibold" style={{ color: isCurrent ? FOREST : MUTED }}>Day {m.day}</p>
+                        <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{m.title}</p>
+                        <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{m.body}</p>
+                      </div>
+                    );
+                  })}
+                </section>
+              )}
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
