@@ -205,13 +205,35 @@ const GOAL_AREA_TO_TRIGGERS: Record<string, string[]> = {
 // (and as the section heading on the full "Today's steps" page), which looks
 // broken for anything longer than a couple of words. The statement itself
 // still reaches the model and the person via the `context` field below.
-const GOAL_AREA_LABELS: Record<string, string> = {
-  mood: "your mood",
-  stress: "your stress",
-  energy: "your energy",
-  sleep: "your sleep",
-  emotional: "your emotional focus",
+// Deterministic (no AI call), so — same pattern as TITLE_PHRASES/
+// UNCOVERED_CONCERN_NOTE above — it needs its own per-language table rather
+// than relying on buildLanguageInstruction, which only steers AI output.
+const GOAL_AREA_LABELS: Record<string, Record<string, string>> = {
+  en: { mood: "your mood", stress: "your stress", energy: "your energy", sleep: "your sleep", emotional: "your emotional focus" },
+  es: { mood: "tu ánimo", stress: "tu estrés", energy: "tu energía", sleep: "tu sueño", emotional: "tu bienestar emocional" },
+  fr: { mood: "ton humeur", stress: "ton stress", energy: "ton énergie", sleep: "ton sommeil", emotional: "ton bien-être émotionnel" },
+  pt: { mood: "seu humor", stress: "seu estresse", energy: "sua energia", sleep: "seu sono", emotional: "seu bem-estar emocional" },
+  de: { mood: "deine Stimmung", stress: "dein Stress", energy: "deine Energie", sleep: "dein Schlaf", emotional: "dein emotionales Wohlbefinden" },
+  zh: { mood: "你的情绪", stress: "你的压力", energy: "你的精力", sleep: "你的睡眠", emotional: "你的情绪健康" },
+  ar: { mood: "مزاجك", stress: "توترك", energy: "طاقتك", sleep: "نومك", emotional: "رفاهيتك العاطفية" },
+  hi: { mood: "आपका मूड", stress: "आपका तनाव", energy: "आपकी ऊर्जा", sleep: "आपकी नींद", emotional: "आपकी भावनात्मक सेहत" },
+  ja: { mood: "あなたの気分", stress: "あなたのストレス", energy: "あなたのエネルギー", sleep: "あなたの睡眠", emotional: "あなたの感情的な健康" },
+  ko: { mood: "내 기분", stress: "내 스트레스", energy: "내 에너지", sleep: "내 수면", emotional: "내 감정 상태" },
+  tr: { mood: "ruh halin", stress: "stresin", energy: "enerjin", sleep: "uykun", emotional: "duygusal iyi oluşun" },
+  it: { mood: "il tuo umore", stress: "il tuo stress", energy: "la tua energia", sleep: "il tuo sonno", emotional: "il tuo benessere emotivo" },
+  nl: { mood: "jouw stemming", stress: "jouw stress", energy: "jouw energie", sleep: "jouw slaap", emotional: "jouw emotioneel welzijn" },
+  id: { mood: "suasana hatimu", stress: "stresmu", energy: "energimu", sleep: "tidurmu", emotional: "kesejahteraan emosionalmu" },
+  vi: { mood: "tâm trạng của bạn", stress: "căng thẳng của bạn", energy: "năng lượng của bạn", sleep: "giấc ngủ của bạn", emotional: "sức khỏe cảm xúc của bạn" },
+  th: { mood: "อารมณ์ของคุณ", stress: "ความเครียดของคุณ", energy: "พลังงานของคุณ", sleep: "การนอนหลับของคุณ", emotional: "สุขภาวะทางอารมณ์ของคุณ" },
+  pl: { mood: "twój nastrój", stress: "twój stres", energy: "twoja energia", sleep: "twój sen", emotional: "twój dobrostan emocjonalny" },
+  uk: { mood: "твій настрій", stress: "твій стрес", energy: "твоя енергія", sleep: "твій сон", emotional: "твоє емоційне благополуччя" },
+  ru: { mood: "твоё настроение", stress: "твой стресс", energy: "твоя энергия", sleep: "твой сон", emotional: "твоё эмоциональное благополучие" },
 };
+
+function goalAreaLabel(areaKey: string, language?: string | null): string {
+  const table = GOAL_AREA_LABELS[language ?? ""] ?? GOAL_AREA_LABELS.en;
+  return table[areaKey] ?? GOAL_AREA_LABELS.en[areaKey] ?? `your ${areaKey} focus`;
+}
 
 function daysBetweenIso(a: string, b: string): number {
   return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
@@ -223,6 +245,7 @@ function daysBetweenIso(a: string, b: string): number {
 function buildGoalConcern(
   goal: { area_key: string; statement: string; context?: string | null; timeframe_days: number; started_on: string; ends_on: string },
   today: string,
+  language?: string | null,
 ): Concern {
   const elapsed = Math.max(1, daysBetweenIso(goal.started_on, today) + 1);
   const pace = goal.timeframe_days <= 21
@@ -238,7 +261,7 @@ function buildGoalConcern(
     ? `In their own words about their day-to-day and plans: "${goal.context.trim()}" ${pace}`
     : pace;
   return {
-    label: GOAL_AREA_LABELS[goal.area_key] ?? `your ${goal.area_key} focus`,
+    label: goalAreaLabel(goal.area_key, language),
     categories: [],
     triggers: GOAL_AREA_TO_TRIGGERS[goal.area_key] ?? [],
     urgency: 5,
@@ -1620,7 +1643,7 @@ Deno.serve(async (req) => {
     // The person's own set wellbeing goal gets a guaranteed concern slot,
     // first in line, for as long as the goal runs — see buildGoalConcern().
     if (activeGoalRow) {
-      concerns.unshift(buildGoalConcern(activeGoalRow as any, today));
+      concerns.unshift(buildGoalConcern(activeGoalRow as any, today, requestedLanguage));
       if (concerns.length > MAX_CONCERNS) concerns.length = MAX_CONCERNS;
     }
 
