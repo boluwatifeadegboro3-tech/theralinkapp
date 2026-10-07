@@ -1569,6 +1569,8 @@
       "aboutTheSame": "Tot nu toe ongeveer hetzelfde — dat is normaal in het begin.",
       "better": "{{amount}} beter dan toen je begon.",
       "harder": "{{amount}} moeilijker dan toen je begon.",
+      "sinceStartedCount_one": "Gebaseerd op {{count}} opgeslagen item sinds je begon.",
+      "sinceStartedCount_other": "Gebaseerd op {{count}} opgeslagen items sinds je begon.",
       "seeTheDetail": "Bekijk de details",
       "whatWeAreLearning": "Wat we leren",
       "allYourInsights": "Al je inzichten",
@@ -1600,6 +1602,12 @@
         "midpoint": "Middelpunt",
         "review": "Terugblik"
       },
+      "checkpointBlurbs": {
+        "checkin": "Een kort moment om te zien hoe het tot nu toe gaat.",
+        "midpoint": "Je bent halverwege — een goed moment om je vooruitgang tot nu toe te bekijken.",
+        "review": "Je periode eindigt hier. Tijd voor een eerlijke terugblik."
+      },
+      "youAreHere": "Je bent hier",
       "checkpointDay": "Dag {{count}}"
     }
   },

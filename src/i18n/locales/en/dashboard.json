@@ -1874,6 +1874,8 @@
       "aboutTheSame": "About the same so far — that is normal early on.",
       "better": "{{amount}} better than when you started.",
       "harder": "{{amount}} harder than when you started.",
+      "sinceStartedCount_one": "Based on {{count}} check-in since you started.",
+      "sinceStartedCount_other": "Based on {{count}} check-ins since you started.",
       "seeTheDetail": "See the detail",
       "whatWeAreLearning": "What we are learning",
       "allYourInsights": "All your insights",
@@ -1905,6 +1907,12 @@
         "midpoint": "Midpoint",
         "review": "Review"
       },
+      "checkpointBlurbs": {
+        "checkin": "A quick moment to notice how it's going so far.",
+        "midpoint": "You're halfway there — a good point to look at your movement so far.",
+        "review": "Your timeframe ends here. Time for an honest look back."
+      },
+      "youAreHere": "You are here",
       "checkpointDay": "Day {{count}}"
     }
   },

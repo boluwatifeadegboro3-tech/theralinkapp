@@ -1567,6 +1567,8 @@
       "aboutTheSame": "Cho đến giờ vẫn tương tự — điều đó là bình thường ở giai đoạn đầu.",
       "better": "{{amount}} tốt hơn so với khi bạn bắt đầu.",
       "harder": "{{amount}} khó khăn hơn so với khi bạn bắt đầu.",
+      "sinceStartedCount_one": "Dựa trên {{count}} bài viết đã lưu kể từ khi bạn bắt đầu.",
+      "sinceStartedCount_other": "Dựa trên {{count}} bài viết đã lưu kể từ khi bạn bắt đầu.",
       "seeTheDetail": "Xem chi tiết",
       "whatWeAreLearning": "Điều chúng tôi đang tìm hiểu",
       "allYourInsights": "Tất cả thông tin chi tiết của bạn",
@@ -1598,6 +1600,12 @@
         "midpoint": "Điểm giữa",
         "review": "Đánh giá"
       },
+      "checkpointBlurbs": {
+        "checkin": "Một khoảnh khắc ngắn để nhận ra mọi thứ đang diễn ra thế nào.",
+        "midpoint": "Bạn đã đi được nửa chặng đường — thời điểm tốt để nhìn lại tiến triển của mình.",
+        "review": "Khoảng thời gian của bạn kết thúc ở đây. Đến lúc nhìn lại một cách trung thực."
+      },
+      "youAreHere": "Bạn đang ở đây",
       "checkpointDay": "Ngày {{count}}"
     }
   },

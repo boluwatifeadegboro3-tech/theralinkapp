@@ -7,7 +7,6 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { usePersonalInsights } from '@/hooks/usePersonalInsights';
 import {
   goalAreaLabel,
@@ -15,12 +14,14 @@ import {
   usePastGoals,
   useUpdateGoal,
   useDeleteGoal,
+  useGoalProgressSince,
   daysBetween,
   goalMovement,
   computeCheckpoints,
   type GoalCheckpoint,
 } from '@/hooks/useWellbeingGoal';
 import { dailySteps, milestones } from '@/lib/focusGoalPlan';
+import { format } from '@/lib/dateFormat';
 
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
@@ -48,7 +49,7 @@ export default function WellbeingGoal() {
   const navigate = useNavigate();
   const { data: goal, isLoading } = useActiveGoal();
   const { data: past } = usePastGoals();
-  const { data: areas } = useWellbeingAreas('30d');
+  const { data: progressSince } = useGoalProgressSince(goal);
   const { data: insights } = usePersonalInsights();
   const update = useUpdateGoal();
   const deleteGoal = useDeleteGoal();
@@ -63,7 +64,8 @@ export default function WellbeingGoal() {
     });
   };
 
-  const current = goal ? areas?.byKey[goal.area_key as AreaKey]?.current ?? null : null;
+  const current = progressSince?.current ?? null;
+  const sinceStartedCount = progressSince?.checkInCount ?? 0;
   const dayNumber = goal ? Math.max(1, daysBetween(goal.started_on, todayIso()) + 1) : 0;
   const daysLeft = goal ? Math.max(0, daysBetween(todayIso(), goal.ends_on)) : 0;
   const due = goal ? daysLeft === 0 : false;
@@ -81,6 +83,8 @@ export default function WellbeingGoal() {
     return isNext ? 'current' : 'upcoming';
   };
   const checkpointLabel = (kind: GoalCheckpoint['kind']) => t(`focusGoal.active.checkpoints.${kind}`);
+  const checkpointBlurb = (kind: GoalCheckpoint['kind']) => t(`focusGoal.active.checkpointBlurbs.${kind}`);
+  const activeCheckpoint = checkpoints.find((cp) => checkpointState(cp) === 'current') ?? null;
 
   const paused = goal?.status === 'paused';
   const pausedSince = paused ? ((goal as any).updated_at as string | undefined)?.slice(0, 10) : undefined;
@@ -244,36 +248,51 @@ export default function WellbeingGoal() {
                 </section>
               )}
 
-              <section className="rounded-2xl p-5 space-y-3" style={CARD}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  {t('focusGoal.active.yourSchedule')}
-                </p>
-                <div className="flex items-stretch gap-1.5">
-                  {checkpoints.map((cp) => {
-                    const state = checkpointState(cp);
-                    return (
-                      <div key={cp.date} className="flex-1 flex flex-col items-center gap-1.5">
-                        <div
-                          className="h-2 w-full rounded-full"
-                          style={{
-                            background:
-                              state === 'done' ? FOREST : state === 'current' ? 'var(--positive-border)' : 'var(--neutral-divider)',
-                          }}
-                        />
-                        <span
-                          className="text-[10.5px] font-semibold text-center leading-tight"
-                          style={{ color: state === 'upcoming' ? MUTED : INK }}
-                        >
-                          {checkpointLabel(cp.kind)}
-                        </span>
-                        <span className="text-[10px]" style={{ color: MUTED }}>
-                          {t('focusGoal.active.checkpointDay', { count: cp.dayNumber })}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
+              {!paused && (
+                <section className="rounded-2xl p-5 space-y-3" style={CARD}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                    {t('focusGoal.active.yourSchedule')}
+                  </p>
+                  <div className="flex items-stretch gap-1.5">
+                    {checkpoints.map((cp) => {
+                      const state = checkpointState(cp);
+                      return (
+                        <div key={cp.date} className="flex-1 flex flex-col items-center gap-1">
+                          <div
+                            className="h-2 w-full rounded-full"
+                            style={{
+                              background:
+                                state === 'done' ? FOREST : state === 'current' ? 'var(--positive-border)' : 'var(--neutral-divider)',
+                            }}
+                          />
+                          <span
+                            className="text-[10.5px] font-semibold text-center leading-tight"
+                            style={{ color: state === 'upcoming' ? MUTED : INK }}
+                          >
+                            {checkpointLabel(cp.kind)}
+                          </span>
+                          <span className="text-[10px] text-center leading-tight" style={{ color: MUTED }}>
+                            {format(new Date(`${cp.date}T00:00:00`), 'MMM d')}
+                          </span>
+                          {state === 'current' && (
+                            <span
+                              className="text-[9px] font-semibold uppercase tracking-wide rounded-full px-1.5 py-0.5 mt-0.5"
+                              style={{ background: 'var(--positive-bg)', color: FOREST }}
+                            >
+                              {t('focusGoal.active.youAreHere')}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {activeCheckpoint && (
+                    <p className="text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
+                      {checkpointBlurb(activeCheckpoint.kind)}
+                    </p>
+                  )}
+                </section>
+              )}
 
               <section className="rounded-2xl p-5" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
@@ -297,6 +316,9 @@ export default function WellbeingGoal() {
                         : movement != null && movement > 0
                           ? t('focusGoal.active.better', { amount: movement })
                           : t('focusGoal.active.harder', { amount: Math.abs(movement ?? 0) })}
+                    </p>
+                    <p className="text-[11.5px] mt-1.5" style={{ color: MUTED }}>
+                      {t('focusGoal.active.sinceStartedCount', { count: sinceStartedCount })}
                     </p>
                   </>
                 )}

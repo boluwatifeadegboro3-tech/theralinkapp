@@ -1569,6 +1569,8 @@
       "aboutTheSame": "Más o menos igual por ahora — eso es normal al principio.",
       "better": "{{amount}} mejor que cuando empezaste.",
       "harder": "{{amount}} más difícil que cuando empezaste.",
+      "sinceStartedCount_one": "Basado en {{count}} entrada guardada desde que empezaste.",
+      "sinceStartedCount_other": "Basado en {{count}} entradas guardadas desde que empezaste.",
       "seeTheDetail": "Ver el detalle",
       "whatWeAreLearning": "Lo que estamos aprendiendo",
       "allYourInsights": "Todas tus perspectivas",
@@ -1600,6 +1602,12 @@
         "midpoint": "Punto medio",
         "review": "Revisión"
       },
+      "checkpointBlurbs": {
+        "checkin": "Un momento rápido para notar cómo va todo hasta ahora.",
+        "midpoint": "Estás a mitad de camino — un buen momento para revisar tu avance hasta ahora.",
+        "review": "Tu período termina aquí. Es momento de una mirada honesta hacia atrás."
+      },
+      "youAreHere": "Estás aquí",
       "checkpointDay": "Día {{count}}"
     }
   },

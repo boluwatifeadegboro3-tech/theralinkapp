@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { AREA_ORDER, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
+import { AREA_ORDER, areaMeta, valueFor, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
 import { AREA_OUTCOMES } from '@/lib/focusGoalPlan';
 
@@ -161,6 +161,48 @@ export function computeCheckpoints(goal: Pick<WellbeingGoal, 'started_on' | 'tim
 /** The next checkpoint that hasn't passed yet, or null once all have. */
 export function nextCheckpoint(goal: Pick<WellbeingGoal, 'started_on' | 'timeframe_days'>, today: string): GoalCheckpoint | null {
   return computeCheckpoints(goal).find((c) => c.date >= today) ?? null;
+}
+
+export interface GoalProgressSince {
+  /** The area's 0-10 average over just the check-ins recorded since the
+   * goal started. Null when there isn't a single one yet. */
+  current: number | null;
+  /** How many check-ins actually had a value for this area in that window —
+   * shown so "against your starting point" never implies more certainty
+   * than the data backs up. */
+  checkInCount: number;
+}
+
+/**
+ * "Against your starting point" only means something if "now" genuinely
+ * reflects what's happened since the goal started — useWellbeingAreas()'s
+ * current value is a generic rolling 30-day window that, for any goal
+ * younger than 30 days, is mostly made of check-ins from BEFORE the goal
+ * even existed. This reads check-ins only from started_on onward and
+ * averages this one area the same way useWellbeingAreas() does (via the
+ * shared valueFor()), so the comparison is actually "since you started."
+ */
+export function useGoalProgressSince(goal: Pick<WellbeingGoal, 'area_key' | 'started_on'> | null | undefined) {
+  const { user } = useAuth();
+  return useQuery<GoalProgressSince>({
+    queryKey: ['goal-progress-since', user?.id, goal?.area_key, goal?.started_on],
+    enabled: !!user?.id && !!goal,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('check_ins')
+        .select('mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, additional_notes')
+        .eq('user_id', user!.id)
+        .gte('created_at', `${goal!.started_on}T00:00:00.000Z`)
+        .order('created_at', { ascending: true });
+      if (error) throw error;
+      const values = (data ?? [])
+        .map((row) => valueFor(goal!.area_key as AreaKey, row))
+        .filter((v): v is number => v != null);
+      if (!values.length) return { current: null, checkInCount: 0 };
+      const current = Math.round((values.reduce((sum, v) => sum + v, 0) / values.length) * 10) / 10;
+      return { current, checkInCount: values.length };
+    },
+  });
 }
 
 export function useActiveGoal() {

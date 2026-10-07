@@ -1569,6 +1569,8 @@
       "aboutTheSame": "지금까지는 거의 비슷해요 — 초반에는 흔한 일이에요.",
       "better": "시작했을 때보다 {{amount}} 나아졌어요.",
       "harder": "시작했을 때보다 {{amount}} 힘들어졌어요.",
+      "sinceStartedCount_one": "시작한 이후 저장된 항목 {{count}}개를 기준으로 합니다.",
+      "sinceStartedCount_other": "시작한 이후 저장된 항목 {{count}}개를 기준으로 합니다.",
       "seeTheDetail": "자세히 보기",
       "whatWeAreLearning": "알게 된 것",
       "allYourInsights": "모든 인사이트",
@@ -1600,6 +1602,12 @@
         "midpoint": "중간 지점",
         "review": "돌아보기"
       },
+      "checkpointBlurbs": {
+        "checkin": "지금까지 어떻게 되어가고 있는지 잠시 살펴보는 시간입니다.",
+        "midpoint": "절반을 지났습니다 — 지금까지의 변화를 살펴보기 좋은 시점입니다.",
+        "review": "설정한 기간이 여기서 끝납니다. 솔직하게 되돌아볼 시간입니다."
+      },
+      "youAreHere": "현재 위치",
       "checkpointDay": "{{count}}일째"
     }
   },

@@ -16,8 +16,7 @@ import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCa
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-import { useActiveGoal, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
-import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
+import { useActiveGoal, useGoalProgressSince, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -347,19 +346,19 @@ function FocusChip() {
  * since it's personally-set, not pattern-mined. Renders nothing when there's
  * no active goal: the header's own FocusChip above already owns the "set a
  * focus" call to action, so a second one here would just duplicate it.
- * Calls useActiveGoal()/useWellbeingAreas('30d') directly (same hooks
+ * Calls useActiveGoal()/useGoalProgressSince() directly (same hooks
  * WellbeingGoal.tsx already uses) rather than folding into useProgressStory,
  * whose data is driven by this page's own selectable day-range tabs — a
- * goal's baseline comparison is intentionally always a fixed 30-day window,
- * so it must not drift when the user taps a different range tab.
+ * goal's baseline comparison is intentionally always since the goal
+ * started, so it must not drift when the user taps a different range tab.
  */
 function GoalProgressSection() {
   const { t } = useTranslation('dashboard');
   const { data: goal, isLoading } = useActiveGoal();
-  const { data: areas } = useWellbeingAreas('30d');
+  const { data: progressSince } = useGoalProgressSince(goal);
   if (isLoading || !goal) return null;
 
-  const current = areas?.byKey[goal.area_key as AreaKey]?.current ?? null;
+  const current = progressSince?.current ?? null;
   const movement = goalMovement(goal, current);
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
   const today = new Date().toISOString().slice(0, 10);

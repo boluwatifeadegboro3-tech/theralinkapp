@@ -1570,6 +1570,8 @@
       "aboutTheSame": "Bisher etwa gleich geblieben — das ist am Anfang normal.",
       "better": "{{amount}} besser als zu Beginn.",
       "harder": "{{amount}} schwerer als zu Beginn.",
+      "sinceStartedCount_one": "Basierend auf {{count}} gespeichertem Eintrag seit deinem Start.",
+      "sinceStartedCount_other": "Basierend auf {{count}} gespeicherten Einträgen seit deinem Start.",
       "seeTheDetail": "Details ansehen",
       "whatWeAreLearning": "Was wir lernen",
       "allYourInsights": "Alle deine Erkenntnisse",
@@ -1601,6 +1603,12 @@
         "midpoint": "Zwischenstand",
         "review": "Rückblick"
       },
+      "checkpointBlurbs": {
+        "checkin": "Ein kurzer Moment, um zu sehen, wie es bisher läuft.",
+        "midpoint": "Du bist auf halbem Weg — ein guter Zeitpunkt, um deine Entwicklung bisher zu betrachten.",
+        "review": "Dein Zeitraum endet hier. Zeit für einen ehrlichen Rückblick."
+      },
+      "youAreHere": "Du bist hier",
       "checkpointDay": "Tag {{count}}"
     }
   },
