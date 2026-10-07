@@ -118,6 +118,17 @@ export function QuickCheckInCard() {
   const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
   const [checking, setChecking] = useState(!cached);
   const [expanded, setExpanded] = useState(false);
+  const cardRef = useRef<HTMLElement | null>(null);
+  // Tapping anywhere else on the dashboard (another card or feature) folds
+  // the quick check-in back to its compact state. Answers are kept.
+  useEffect(() => {
+    if (!expanded) return;
+    const onDown = (e: PointerEvent) => {
+      if (cardRef.current && !cardRef.current.contains(e.target as Node)) setExpanded(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [expanded]);
 
 
   // The user's own topics are remembered and shown first next time.
@@ -143,7 +154,6 @@ export function QuickCheckInCard() {
       if (typeof d.sleep === 'number') setSleep(d.sleep);
       if (typeof d.energy === 'number') setEnergy(d.energy);
       if (Array.isArray(d.tags)) setTags(d.tags);
-      if (d.expanded === true) setExpanded(true);
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [DRAFT_KEY]);
@@ -317,6 +327,7 @@ export function QuickCheckInCard() {
       {!saved && (
         <motion.section
           key="quick-check-in-card"
+          ref={cardRef as any}
           initial={false}
           exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
@@ -331,7 +342,7 @@ export function QuickCheckInCard() {
           <button
             key={f.mood}
             type="button"
-            onClick={() => { setMood(f.mood); setExpanded(true); }}
+            onClick={() => { if (mood === f.mood && expanded) { setExpanded(false); } else { setMood(f.mood); setExpanded(true); } }}
             aria-label={t(`quickCheckInCard.faces.${f.key}`)}
             aria-pressed={mood === f.mood}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
