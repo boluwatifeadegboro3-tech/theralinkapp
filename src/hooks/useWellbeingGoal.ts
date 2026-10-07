@@ -117,6 +117,16 @@ export function daysBetween(a: string, b: string) {
   return Math.round(ms / 86400000);
 }
 
+/** How far the current value has moved from the goal's recorded starting
+ * point, rounded to one decimal. Null when either side is unavailable. */
+export function goalMovement(
+  goal: Pick<WellbeingGoal, 'baseline_value'>,
+  current: number | null,
+): number | null {
+  if (current == null || goal.baseline_value == null) return null;
+  return Math.round((current - Number(goal.baseline_value)) * 10) / 10;
+}
+
 export interface GoalCheckpoint {
   dayNumber: number;
   date: string;

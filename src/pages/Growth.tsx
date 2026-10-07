@@ -16,7 +16,7 @@ import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCa
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-import { useActiveGoal, daysBetween, goalAreaLabel, nextCheckpoint } from '@/hooks/useWellbeingGoal';
+import { useActiveGoal, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
@@ -270,10 +270,7 @@ function GoalProgressSection() {
   if (isLoading || !goal) return null;
 
   const current = areas?.byKey[goal.area_key as AreaKey]?.current ?? null;
-  const movement =
-    current != null && goal.baseline_value != null
-      ? Math.round((current - Number(goal.baseline_value)) * 10) / 10
-      : null;
+  const movement = goalMovement(goal, current);
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
   const today = new Date().toISOString().slice(0, 10);
   const checkpoint = nextCheckpoint(goal, today);

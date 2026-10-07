@@ -16,6 +16,7 @@ import {
   useUpdateGoal,
   useDeleteGoal,
   daysBetween,
+  goalMovement,
   computeCheckpoints,
   type GoalCheckpoint,
 } from '@/hooks/useWellbeingGoal';
@@ -65,10 +66,7 @@ export default function WellbeingGoal() {
   const dayNumber = goal ? Math.max(1, daysBetween(goal.started_on, todayIso()) + 1) : 0;
   const daysLeft = goal ? Math.max(0, daysBetween(todayIso(), goal.ends_on)) : 0;
   const due = goal ? daysLeft === 0 : false;
-  const movement =
-    goal && current != null && goal.baseline_value != null
-      ? Math.round((current - Number(goal.baseline_value)) * 10) / 10
-      : null;
+  const movement = goal ? goalMovement(goal, current) : null;
 
   const learning = (insights?.insights ?? []).filter(
     (i) => i.group === 'pattern' || i.group === 'helps',
