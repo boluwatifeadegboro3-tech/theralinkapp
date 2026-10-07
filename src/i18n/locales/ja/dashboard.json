@@ -2377,7 +2377,13 @@
       "goingWellTitle": "うまくいっていること",
       "goingWellSubtitle": "繰り返し現れる、より穏やかで安定したこと。",
       "helpsTitle": "役に立っていること",
-      "helpsSubtitle": "あなた自身のフィードバックに裏付けられたものだけです — 一般的な提案は表示されません。"
+      "helpsSubtitle": "あなた自身のフィードバックに裏付けられたものだけです — 一般的な提案は表示されません。",
+      "combinedPatternsTitle": "繰り返し現れるもの",
+      "comparedTitle": "前の期間との比較"
+    },
+    "tabs": {
+      "patterns": "パターン",
+      "goingWell": "うまくいっていること"
     },
     "changeStatus": {
       "flat": "安定しています",

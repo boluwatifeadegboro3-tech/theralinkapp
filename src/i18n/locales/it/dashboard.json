@@ -2376,7 +2376,13 @@
       "goingWellTitle": "Cosa va bene",
       "goingWellSubtitle": "Le cose più calme e stabili che continuano a comparire anch'esse.",
       "helpsTitle": "Cosa aiuta",
-      "helpsSubtitle": "Solo ciò che il tuo stesso feedback conferma — mai un suggerimento generico."
+      "helpsSubtitle": "Solo ciò che il tuo stesso feedback conferma — mai un suggerimento generico.",
+      "combinedPatternsTitle": "Cosa continua a emergere",
+      "comparedTitle": "Rispetto al periodo precedente"
+    },
+    "tabs": {
+      "patterns": "Schemi",
+      "goingWell": "Cosa va bene"
     },
     "changeStatus": {
       "flat": "Stabile",

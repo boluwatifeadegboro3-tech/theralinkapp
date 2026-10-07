@@ -1904,7 +1904,13 @@
       "patternsSubtitle": "जब आप चेक-इन करते हैं तो क्या बार-बार सामने आता है - जिसमें यह भी शामिल है कि किसी कठिन दिन से ठीक पहले अक्सर क्या आता है।",
       "goingWellTitle": "क्या अच्छा चल रहा है",
       "goingWellSubtitle": "वे शांत, स्थिर बातें जो भी बार-बार सामने आती रहती हैं।",
-      "patternsTitle": "पैटर्न"
+      "patternsTitle": "पैटर्न",
+      "combinedPatternsTitle": "जो बार-बार सामने आता है",
+      "comparedTitle": "पिछली अवधि की तुलना में"
+    },
+    "tabs": {
+      "patterns": "पैटर्न",
+      "goingWell": "जो अच्छा चल रहा है"
     },
     "timesCount": "{{count}} बार",
     "seeMorePatterns_one": "{{count}} और चीज़ कम से कम दो बार सामने आई: {{labels}}",

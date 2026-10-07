@@ -2377,7 +2377,13 @@
       "goingWellTitle": "O que está indo bem",
       "goingWellSubtitle": "As coisas mais calmas e estáveis que também continuam aparecendo.",
       "helpsTitle": "O que ajuda",
-      "helpsSubtitle": "Só o que seu próprio feedback confirma — nunca uma sugestão genérica."
+      "helpsSubtitle": "Só o que seu próprio feedback confirma — nunca uma sugestão genérica.",
+      "combinedPatternsTitle": "O que continua aparecendo",
+      "comparedTitle": "Comparado ao período anterior"
+    },
+    "tabs": {
+      "patterns": "Padrões",
+      "goingWell": "O que está indo bem"
     },
     "changeStatus": {
       "flat": "Mantendo-se estável",

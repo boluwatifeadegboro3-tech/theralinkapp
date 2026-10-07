@@ -2376,7 +2376,13 @@
       "goingWellTitle": "Ce qui va bien",
       "goingWellSubtitle": "Les choses plus calmes et plus stables qui reviennent aussi.",
       "helpsTitle": "Ce qui aide",
-      "helpsSubtitle": "Uniquement ce que vos propres retours confirment — jamais une suggestion générique."
+      "helpsSubtitle": "Uniquement ce que vos propres retours confirment — jamais une suggestion générique.",
+      "combinedPatternsTitle": "Ce qui revient souvent",
+      "comparedTitle": "Comparé à la période précédente"
+    },
+    "tabs": {
+      "patterns": "Tendances",
+      "goingWell": "Ce qui va bien"
     },
     "changeStatus": {
       "flat": "Stable",

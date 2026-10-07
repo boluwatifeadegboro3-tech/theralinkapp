@@ -2372,7 +2372,13 @@
       "goingWellTitle": "İyi gidenler",
       "goingWellSubtitle": "Sürekli ortaya çıkan daha sakin, daha dengeli şeyler.",
       "helpsTitle": "Ne yardımcı oluyor",
-      "helpsSubtitle": "Yalnızca kendi geri bildiriminin desteklediği şeyler — asla genel bir öneri değil."
+      "helpsSubtitle": "Yalnızca kendi geri bildiriminin desteklediği şeyler — asla genel bir öneri değil.",
+      "combinedPatternsTitle": "Sürekli ortaya çıkan şeyler",
+      "comparedTitle": "Önceki döneme kıyasla"
+    },
+    "tabs": {
+      "patterns": "Kalıplar",
+      "goingWell": "İyi gidenler"
     },
     "changeStatus": {
       "flat": "Sabit kalıyor",

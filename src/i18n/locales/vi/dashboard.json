@@ -2374,7 +2374,13 @@
       "goingWellTitle": "Điều đang diễn ra tốt",
       "goingWellSubtitle": "Những điều bình yên, ổn định hơn cũng tiếp tục xuất hiện.",
       "helpsTitle": "Điều giúp ích",
-      "helpsSubtitle": "Chỉ những gì phản hồi của chính bạn xác nhận — không bao giờ là một gợi ý chung chung."
+      "helpsSubtitle": "Chỉ những gì phản hồi của chính bạn xác nhận — không bao giờ là một gợi ý chung chung.",
+      "combinedPatternsTitle": "Những điều liên tục xuất hiện",
+      "comparedTitle": "So với kỳ trước"
+    },
+    "tabs": {
+      "patterns": "Khuôn mẫu",
+      "goingWell": "Những điều đang tốt"
     },
     "changeStatus": {
       "flat": "Đang giữ ổn định",

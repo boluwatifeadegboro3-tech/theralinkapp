@@ -2376,7 +2376,13 @@
       "goingWellTitle": "ما يسير بشكل جيد",
       "goingWellSubtitle": "الأمور الأكثر هدوءاً واستقراراً التي تستمر بالظهور أيضاً.",
       "helpsTitle": "ما يساعد",
-      "helpsSubtitle": "فقط ما تدعمه ملاحظاتك الخاصة — لا اقتراح عام أبداً."
+      "helpsSubtitle": "فقط ما تدعمه ملاحظاتك الخاصة — لا اقتراح عام أبداً.",
+      "combinedPatternsTitle": "ما يستمر في الظهور",
+      "comparedTitle": "مقارنة بالفترة السابقة"
+    },
+    "tabs": {
+      "patterns": "الأنماط",
+      "goingWell": "ما يسير بشكل جيد"
     },
     "changeStatus": {
       "flat": "ثابت",

@@ -2376,7 +2376,13 @@
       "goingWellTitle": "Wat goed gaat",
       "goingWellSubtitle": "De rustigere, stabielere dingen die ook steeds terugkomen.",
       "helpsTitle": "Wat helpt",
-      "helpsSubtitle": "Alleen wat je eigen feedback bevestigt — nooit een algemene suggestie."
+      "helpsSubtitle": "Alleen wat je eigen feedback bevestigt — nooit een algemene suggestie.",
+      "combinedPatternsTitle": "Wat steeds terugkomt",
+      "comparedTitle": "Vergeleken met de vorige periode"
+    },
+    "tabs": {
+      "patterns": "Patronen",
+      "goingWell": "Wat goed gaat"
     },
     "changeStatus": {
       "flat": "Stabiel blijvend",

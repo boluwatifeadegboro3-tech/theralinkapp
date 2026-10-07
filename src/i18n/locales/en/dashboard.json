@@ -2430,7 +2430,13 @@
       "goingWellTitle": "What's going well",
       "goingWellSubtitle": "The calmer, steadier things that keep showing up too.",
       "helpsTitle": "What helps",
-      "helpsSubtitle": "Only what your own feedback backs up — never a generic suggestion."
+      "helpsSubtitle": "Only what your own feedback backs up — never a generic suggestion.",
+      "combinedPatternsTitle": "What keeps showing up",
+      "comparedTitle": "Compared to last period"
+    },
+    "tabs": {
+      "patterns": "Patterns",
+      "goingWell": "Going well"
     },
     "changeStatus": {
       "flat": "Holding steady",
