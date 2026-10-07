@@ -195,18 +195,22 @@ export default function MyTherapist() {
     if (!selectedId) setSelectedId(connData.id);
     if (wantsChat) setChatOpen(true);
 
-    const { data: profile } = await supabase
-      .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
-      .eq('id', connData.therapist_user_id)
-      .maybeSingle();
-
-    // Prefer the therapist's public display name over their internal nickname
-    // so the client sees the real name/photo they registered with (fixes the
-    // "YO / Your Therapist" placeholder shown when nickname wasn't set).
-    const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
-      p_therapist_user_id: connData.therapist_user_id,
-    }).maybeSingle();
+    // Both only need connData.therapist_user_id — run together rather than
+    // one after another.
+    const [{ data: profile }, { data: display }] = await Promise.all([
+      supabase
+        .from('therapist_profiles_public')
+        .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
+        .eq('id', connData.therapist_user_id)
+        .maybeSingle(),
+      // Prefer the therapist's public display name over their internal
+      // nickname so the client sees the real name/photo they registered
+      // with (fixes the "YO / Your Therapist" placeholder shown when
+      // nickname wasn't set).
+      (supabase.rpc as any)('get_connected_therapist_display', {
+        p_therapist_user_id: connData.therapist_user_id,
+      }).maybeSingle(),
+    ]);
 
     // Names for the switcher — one lookup per connection, small list.
     const others = await Promise.all(
@@ -245,31 +249,31 @@ export default function MyTherapist() {
 
 
 
-    const { data: assignmentsData } = await supabase
-      .from('therapist_assignments')
-      .select('id, title, instructions, assignment_type, status, due_date, created_at')
-      .eq('client_id', user.id)
-      .order('created_at', { ascending: false });
+    // These three don't depend on each other — run them together.
+    setLoadingAvailability(true);
+    const [{ data: assignmentsData }, { data: slotsData }, { data: pendingReqs }] = await Promise.all([
+      supabase
+        .from('therapist_assignments')
+        .select('id, title, instructions, assignment_type, status, due_date, created_at')
+        .eq('client_id', user.id)
+        .order('created_at', { ascending: false }),
+      (supabase as any)
+        .from('therapist_availability_slots')
+        .select('*')
+        .eq('therapist_id', connData.therapist_user_id)
+        .eq('is_active', true)
+        .order('day_of_week', { ascending: true }),
+      (supabase as any)
+        .from('session_requests')
+        .select('id, proposed_time, client_note, status')
+        .eq('therapist_client_id', connData.id)
+        .eq('status', 'pending')
+        .order('proposed_time', { ascending: true }),
+    ]);
 
     if (assignmentsData) setAssignments(assignmentsData);
-
-    // Fetch therapist availability
-    setLoadingAvailability(true);
-    const { data: slotsData } = await (supabase as any)
-      .from('therapist_availability_slots')
-      .select('*')
-      .eq('therapist_id', connData.therapist_user_id)
-      .eq('is_active', true)
-      .order('day_of_week', { ascending: true });
     setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
     setLoadingAvailability(false);
-
-    const { data: pendingReqs } = await (supabase as any)
-      .from('session_requests')
-      .select('id, proposed_time, client_note, status')
-      .eq('therapist_client_id', connData.id)
-      .eq('status', 'pending')
-      .order('proposed_time', { ascending: true });
     setPendingRequests((pendingReqs as any[]) || []);
 
     setLoading(false);

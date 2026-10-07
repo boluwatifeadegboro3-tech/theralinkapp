@@ -29,6 +29,7 @@ export default function GetHelp() {
   usePageMeta(PAGE_META.getHelp);
   const { t } = useTranslation(['help', 'common']);
   const [resources, setResources] = useState<Resource[]>([]);
+  const [resourcesLoading, setResourcesLoading] = useState(true);
   const [userCountry, setUserCountry] = useState<string | null>(null);
 
   const { user, profile } = useAuth();
@@ -61,6 +62,7 @@ export default function GetHelp() {
       .order('country', { nullsFirst: false });
 
     if (data) setResources(data);
+    setResourcesLoading(false);
   };
 
   const localResources = resources.filter(
@@ -251,6 +253,18 @@ export default function GetHelp() {
               <Globe className="h-5 w-5 text-primary" />
               {t('help:resources.globalResources', 'Global Resources')}
             </h2>
+            {resourcesLoading ? (
+              <div className="space-y-3">
+                {[1, 2, 3].map((i) => (
+                  <Card key={i}>
+                    <CardContent className="p-4 space-y-2">
+                      <div className="h-4 w-1/3 bg-muted rounded animate-pulse" />
+                      <div className="h-3 w-2/3 bg-muted rounded animate-pulse" />
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : (
             <div className="space-y-3">
               {globalResources.map((resource) => (
                 <Card key={resource.id}>
@@ -271,6 +285,7 @@ export default function GetHelp() {
                 </Card>
               ))}
             </div>
+            )}
           </div>
 
           {/* Other Countries */}

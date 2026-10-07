@@ -311,12 +311,18 @@
 
   /* Isolate sticky headers so URL-bar collapse doesn't trigger their repaint.
      Covers every sticky+blurred header, not just role="banner" ones, since
-     that's the combination that actually repaints on scroll. */
+     that's the combination that actually repaints on scroll. Also covers
+     fixed+blurred bars (e.g. the mobile bottom navs) — same repaint cause,
+     just pinned to the viewport instead of the scroll container. */
   header[role="banner"],
   .sticky.backdrop-blur,
   .sticky.backdrop-blur-sm,
   .sticky.backdrop-blur-md,
-  .sticky.backdrop-blur-xl {
+  .sticky.backdrop-blur-xl,
+  .fixed.backdrop-blur,
+  .fixed.backdrop-blur-sm,
+  .fixed.backdrop-blur-md,
+  .fixed.backdrop-blur-xl {
     contain: layout paint;
   }
 

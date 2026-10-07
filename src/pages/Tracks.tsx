@@ -119,42 +119,26 @@ export default function Tracks() {
   }, [tracks, modules, searchParams]);
 
   const fetchData = async () => {
-    const { data: trackData } = await supabase
-      .from('tracks')
-      .select('*')
-      .order('name');
+    // Five independent queries — run them together instead of one after
+    // another.
+    const [
+      { data: trackData },
+      { data: moduleData },
+      { data: completionData },
+      { data: flagData },
+      { data: bookmarkData },
+    ] = await Promise.all([
+      supabase.from('tracks').select('*').order('name'),
+      supabase.from('modules').select('*').eq('status', 'published').order('order_index'),
+      supabase.from('module_completions').select('module_id').eq('user_id', user!.id),
+      supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
+      supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id),
+    ]);
 
     if (trackData) setTracks(trackData);
-
-    const { data: moduleData } = await supabase
-      .from('modules')
-      .select('*')
-      .eq('status', 'published')
-      .order('order_index');
-
     if (moduleData) setModules(moduleData);
-
-    const { data: completionData } = await supabase
-      .from('module_completions')
-      .select('module_id')
-      .eq('user_id', user!.id);
-
     if (completionData) setCompletions(completionData);
-
-    const { data: flagData } = await supabase
-      .from('risk_flags')
-      .select('id')
-      .eq('user_id', user!.id)
-      .eq('resolved', false)
-      .limit(1);
-
     setHasRiskFlag(flagData && flagData.length > 0);
-
-    const { data: bookmarkData } = await supabase
-      .from('user_module_bookmarks')
-      .select('module_id')
-      .eq('user_id', user!.id);
-
     if (bookmarkData) {
       setBookmarkedModules(new Set(bookmarkData.map(b => b.module_id)));
     }

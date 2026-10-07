@@ -75,37 +75,49 @@ export default function Moderator() {
   };
 
   const fetchData = async () => {
-    const { data: flagData, error: flagError } = await supabase
-      .from('risk_flags')
-      .select('*')
-      .eq('resolved', false)
-      .order('created_at', { ascending: false })
-      .limit(20);
+    // Four independent queries — run them together instead of one after
+    // another.
+    const [
+      { data: flagData, error: flagError },
+      { data: logData, error: logError },
+      { data: circleData, error: circleError },
+      { data: strikeData },
+    ] = await Promise.all([
+      supabase
+        .from('risk_flags')
+        .select('*')
+        .eq('resolved', false)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      supabase
+        .from('moderation_logs')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(20),
+      supabase.from('circles_public').select('id, title, topic, circle_label'),
+      supabase.rpc('get_users_with_strikes'),
+    ]);
 
     reportError(t('moderatorPage.riskFlagsLoadLabel'), flagError);
     if (flagData) setRiskFlags(flagData);
 
-    const { data: logData, error: logError } = await supabase
-      .from('moderation_logs')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(20);
-
     reportError(t('moderatorPage.moderationLogsLoadLabel'), logError);
     if (logData) setLogs(logData);
 
-    const { data: circleData, error: circleError } = await supabase
-      .from('circles_public')
-      .select('id, title, topic, circle_label');
-
     reportError(t('moderatorPage.circlesLoadLabel'), circleError);
 
-
     if (circleData) {
-      const { data: memberData } = await supabase
-        .from('circle_members')
-        .select('circle_id, status')
-        .in('status', ['active', 'observer']);
+      const [{ data: memberData }, { data: myObservations }] = await Promise.all([
+        supabase
+          .from('circle_members')
+          .select('circle_id, status')
+          .in('status', ['active', 'observer']),
+        supabase
+          .from('circle_members')
+          .select('circle_id')
+          .eq('user_id', user!.id)
+          .eq('status', 'observer'),
+      ]);
 
       const counts: Record<string, number> = {};
       memberData?.forEach((m) => {
@@ -113,12 +125,6 @@ export default function Moderator() {
           counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
         }
       });
-
-      const { data: myObservations } = await supabase
-        .from('circle_members')
-        .select('circle_id')
-        .eq('user_id', user!.id)
-        .eq('status', 'observer');
 
       const observerMap: Record<string, boolean> = {};
       myObservations?.forEach((o) => {
@@ -134,7 +140,6 @@ export default function Moderator() {
       );
     }
 
-    const { data: strikeData } = await supabase.rpc('get_users_with_strikes');
     if (strikeData) setUsersWithStrikes(strikeData);
   };
 

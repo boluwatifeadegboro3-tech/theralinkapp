@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
-  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart
+  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart, Loader2
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -192,7 +192,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
-          <SplashScreen />
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
         </CardContent>
       </Card>
     );
