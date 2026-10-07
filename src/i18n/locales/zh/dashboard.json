@@ -1538,6 +1538,38 @@
       "handleBetter": "在情况发生时更好地应对",
       "understandTrigger": "了解是什么引发了它"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "拥有更多感觉还好或更好的日子",
+        "noticeMoodsEarly": "更早察觉情绪低落并做出回应",
+        "enjoyableThing": "大多数日子里做一件自己喜欢的事",
+        "lessFlatEvenings": "晚上感觉不那么低落"
+      },
+      "stress": {
+        "catchOverwhelm": "在不堪重负恶化之前察觉它",
+        "switchOffAfterWork": "工作或学习后能真正放松下来",
+        "lessTenseBody": "身体上少一些紧绷感",
+        "handleBusyDays": "应对繁忙的日子而不至于崩溃"
+      },
+      "energy": {
+        "throughAfternoon": "顺利度过下午而不精力耗尽",
+        "wakeWithMore": "醒来时多一点精力",
+        "paceMyDay": "安排好一天的节奏，不让自己精力耗尽",
+        "moveBodyABit": "大多数日子里稍微活动一下身体"
+      },
+      "sleep": {
+        "fallAsleepEasier": "入睡时脑子里没有纷乱的思绪",
+        "wakeMoreRested": "醒来时感觉更有精神",
+        "steadierBedtime": "保持更稳定的睡觉时间",
+        "backToSleep": "夜里醒来后能再次入睡"
+      },
+      "emotional": {
+        "calmDownFaster": "情绪强烈袭来时能更快平静下来",
+        "nameMyFeelings": "为自己的感受命名，而不是被它冲昏头脑",
+        "reactLessChoice": "少一些条件反射，多一些对自己回应方式的选择",
+        "feelSteadierDayToDay": "每天感觉更稳定"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14天",
@@ -1553,6 +1585,7 @@
       }
     },
     "suggestStatementTemplate": "我想在{{area}}方面{{outcome}}。",
+    "suggestStatementCustomTemplate": "{{outcome}}，在接下来的几周里。",
     "new": {
       "title": "选择你的重点",
       "description": "选择一个想要努力改善的幸福感领域，并设定时间范围和起点。",

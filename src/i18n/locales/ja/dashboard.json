@@ -1538,6 +1538,38 @@
       "handleBetter": "起きた時にうまく対処する",
       "understandTrigger": "何が引き金になっているかを理解する"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "まあ良い、または良いと感じる日を増やす",
+        "noticeMoodsEarly": "気分の落ち込みを早めに気づいて対応する",
+        "enjoyableThing": "ほとんどの日に楽しめることを一つする",
+        "lessFlatEvenings": "夜に気分が沈むことを減らす"
+      },
+      "stress": {
+        "catchOverwhelm": "圧倒される前にその感覚に気づく",
+        "switchOffAfterWork": "仕事や勉強の後にしっかり切り替える",
+        "lessTenseBody": "体の緊張を減らす",
+        "handleBusyDays": "行き詰まらずに忙しい日をやり過ごす"
+      },
+      "energy": {
+        "throughAfternoon": "午後をバテずに乗り切る",
+        "wakeWithMore": "少し余力を持って起きる",
+        "paceMyDay": "一日のペースを整え、エネルギーを使い切らないようにする",
+        "moveBodyABit": "ほとんどの日に少し体を動かす"
+      },
+      "sleep": {
+        "fallAsleepEasier": "考えが駆け巡らずに眠りに入る",
+        "wakeMoreRested": "もっとすっきりした気分で起きる",
+        "steadierBedtime": "就寝時間をより安定させる",
+        "backToSleep": "夜中に目が覚めてもまた眠れるようにする"
+      },
+      "emotional": {
+        "calmDownFaster": "強い感情が来たときに早く落ち着く",
+        "nameMyFeelings": "飲み込まれる代わりに自分の気持ちに名前をつける",
+        "reactLessChoice": "反応を減らし、自分の対応をもっと選ぶ",
+        "feelSteadierDayToDay": "日々もっと安定した気持ちでいる"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14日間",
@@ -1553,6 +1585,7 @@
       }
     },
     "suggestStatementTemplate": "{{area}}について{{outcome}}たいです。",
+    "suggestStatementCustomTemplate": "今後数週間で、{{outcome}}。",
     "new": {
       "title": "フォーカスを選ぶ",
       "description": "取り組むウェルビーイングの領域を1つ選び、期間と出発点を設定します。",

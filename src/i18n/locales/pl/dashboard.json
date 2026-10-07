@@ -1545,6 +1545,38 @@
       "handleBetter": "Lepiej radzić sobie, gdy przychodzi trudność",
       "understandTrigger": "Zrozumieć, co to wywołuje"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Mieć więcej dni, które są w porządku lub lepsze",
+        "noticeMoodsEarly": "Zauważać spadki nastroju wcześniej i reagować na nie",
+        "enjoyableThing": "Robić jedną przyjemną rzecz w większość dni",
+        "lessFlatEvenings": "Czuć się mniej przygaszonym wieczorami"
+      },
+      "stress": {
+        "catchOverwhelm": "Wyłapywać przeciążenie, zanim się nasili",
+        "switchOffAfterWork": "Odłączać się po pracy lub nauce",
+        "lessTenseBody": "Czuć mniej napięcia w ciele",
+        "handleBusyDays": "Radzić sobie z zapracowanymi dniami bez zamykania się"
+      },
+      "energy": {
+        "throughAfternoon": "Przechodzić przez popołudnie bez załamania",
+        "wakeWithMore": "Budzić się z odrobiną więcej energii",
+        "paceMyDay": "Rozkładać dzień, żeby nie wypalić się do zera",
+        "moveBodyABit": "Ruszać ciałem odrobinę w większość dni"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Zasypiać bez pędzących myśli",
+        "wakeMoreRested": "Budzić się bardziej wypoczętym",
+        "steadierBedtime": "Trzymać się stabilniejszej godziny snu",
+        "backToSleep": "Zasypiać z powrotem po przebudzeniu w nocy"
+      },
+      "emotional": {
+        "calmDownFaster": "Szybciej się uspokajać, gdy emocje uderzają mocno",
+        "nameMyFeelings": "Nazywać to, co czuję, zamiast dać się temu ponieść",
+        "reactLessChoice": "Reagować mniej i bardziej wybierać swoją odpowiedź",
+        "feelSteadierDayToDay": "Czuć się bardziej stabilnie na co dzień"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 dni",
@@ -1560,6 +1592,7 @@
       }
     },
     "suggestStatementTemplate": "Chcę {{outcome}} w obszarze {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}} w ciągu najbliższych tygodni.",
     "new": {
       "title": "Wybierz swoje skupienie",
       "description": "Wybierz jeden obszar dobrostanu do pracy, z ramami czasowymi i punktem startowym.",

@@ -1535,6 +1535,38 @@
       "handleBetter": "Xử lý tốt hơn khi nó ập đến",
       "understandTrigger": "Hiểu điều gì kích hoạt nó"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Có nhiều ngày cảm thấy ổn hoặc tốt hơn",
+        "noticeMoodsEarly": "Nhận ra tâm trạng đi xuống sớm hơn và phản ứng với nó",
+        "enjoyableThing": "Làm một việc mình thích vào hầu hết các ngày",
+        "lessFlatEvenings": "Cảm thấy ít chán chường hơn vào buổi tối"
+      },
+      "stress": {
+        "catchOverwhelm": "Nhận ra cảm giác quá tải trước khi nó trở nên tệ hơn",
+        "switchOffAfterWork": "Thả lỏng sau khi làm việc hoặc học tập",
+        "lessTenseBody": "Cảm thấy ít căng cứng trong cơ thể",
+        "handleBusyDays": "Vượt qua những ngày bận rộn mà không đóng kín bản thân"
+      },
+      "energy": {
+        "throughAfternoon": "Vượt qua buổi chiều mà không bị suy sụp",
+        "wakeWithMore": "Thức dậy với một chút năng lượng nhiều hơn",
+        "paceMyDay": "Điều chỉnh tốc độ ngày của mình để không bị cạn kiệt",
+        "moveBodyABit": "Vận động cơ thể một chút vào hầu hết các ngày"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Ngủ được mà không có những suy nghĩ chạy đua",
+        "wakeMoreRested": "Thức dậy cảm thấy sảng khoái hơn",
+        "steadierBedtime": "Giữ giờ đi ngủ ổn định hơn",
+        "backToSleep": "Ngủ lại được khi thức giấc ban đêm"
+      },
+      "emotional": {
+        "calmDownFaster": "Bình tâm nhanh hơn khi cảm xúc dâng lên mạnh",
+        "nameMyFeelings": "Gọi tên cảm xúc của mình thay vì bị cuốn theo",
+        "reactLessChoice": "Phản ứng ít hơn và chọn lựa cách đáp lại nhiều hơn",
+        "feelSteadierDayToDay": "Cảm thấy ổn định hơn mỗi ngày"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 ngày",
@@ -1550,6 +1582,7 @@
       }
     },
     "suggestStatementTemplate": "Tôi muốn {{outcome}} với {{area}} của mình.",
+    "suggestStatementCustomTemplate": "{{outcome}}, trong những tuần tới.",
     "new": {
       "title": "Chọn trọng tâm của bạn",
       "description": "Chọn một lĩnh vực sức khỏe tinh thần để tập trung vào, cùng với khung thời gian và điểm khởi đầu.",

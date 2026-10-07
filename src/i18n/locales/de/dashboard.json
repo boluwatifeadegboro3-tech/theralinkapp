@@ -1538,6 +1538,38 @@
       "handleBetter": "Besser damit umgehen, wenn es passiert",
       "understandTrigger": "Verstehen, was es auslöst"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Mehr Tage haben, die sich okay oder besser anfühlen",
+        "noticeMoodsEarly": "Tiefs früher bemerken und darauf reagieren",
+        "enjoyableThing": "An den meisten Tagen eine Sache tun, die mir Freude macht",
+        "lessFlatEvenings": "Mich abends weniger niedergeschlagen fühlen"
+      },
+      "stress": {
+        "catchOverwhelm": "Überforderung erkennen, bevor sie eskaliert",
+        "switchOffAfterWork": "Nach der Arbeit oder dem Lernen abschalten",
+        "lessTenseBody": "Mich körperlich weniger verspannt fühlen",
+        "handleBusyDays": "Stressige Tage bewältigen, ohne abzuschalten"
+      },
+      "energy": {
+        "throughAfternoon": "Den Nachmittag ohne Energieeinbruch überstehen",
+        "wakeWithMore": "Mit etwas mehr Energie aufwachen",
+        "paceMyDay": "Meinen Tag so einteilen, dass ich nicht leerlaufe",
+        "moveBodyABit": "Mich an den meisten Tagen ein wenig bewegen"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Einschlafen, ohne dass die Gedanken rasen",
+        "wakeMoreRested": "Erholter aufwachen",
+        "steadierBedtime": "Eine gleichmäßigere Schlafenszeit einhalten",
+        "backToSleep": "Nachts wieder einschlafen, wenn ich aufwache"
+      },
+      "emotional": {
+        "calmDownFaster": "Schneller beruhigen, wenn Gefühle hart zuschlagen",
+        "nameMyFeelings": "Benennen, was ich fühle, statt davon überrollt zu werden",
+        "reactLessChoice": "Weniger reagieren und meine Antwort bewusster wählen",
+        "feelSteadierDayToDay": "Sich Tag für Tag stabiler fühlen"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 Tage",
@@ -1553,6 +1585,7 @@
       }
     },
     "suggestStatementTemplate": "Ich möchte {{outcome}} bei meinem Thema {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, in den kommenden Wochen.",
     "new": {
       "title": "Wähle deinen Fokus",
       "description": "Wähle einen Bereich deines Wohlbefindens, an dem du arbeiten möchtest, mit Zeitrahmen und Ausgangspunkt.",

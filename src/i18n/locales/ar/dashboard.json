@@ -1537,6 +1537,38 @@
       "handleBetter": "التعامل بشكل أفضل عند حدوث الأمر",
       "understandTrigger": "فهم ما يثير ذلك"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "أن أحظى بمزيد من الأيام التي تبدو جيدة أو أفضل",
+        "noticeMoodsEarly": "ملاحظة تراجع المزاج مبكرًا والاستجابة له",
+        "enjoyableThing": "فعل شيء واحد أستمتع به في معظم الأيام",
+        "lessFlatEvenings": "الشعور بخمول أقل في المساء"
+      },
+      "stress": {
+        "catchOverwhelm": "رصد الشعور بالإرهاق قبل أن يتصاعد",
+        "switchOffAfterWork": "الانقطاع عن العمل أو الدراسة بعد الانتهاء",
+        "lessTenseBody": "الشعور بتوتر أقل في جسدي",
+        "handleBusyDays": "التعامل مع الأيام المزدحمة دون الانهيار"
+      },
+      "energy": {
+        "throughAfternoon": "تجاوز فترة بعد الظهر دون انهيار",
+        "wakeWithMore": "الاستيقاظ بقليل من الطاقة الإضافية",
+        "paceMyDay": "تنظيم وتيرة يومي حتى لا أستهلك طاقتي بالكامل",
+        "moveBodyABit": "تحريك جسدي قليلاً في معظم الأيام"
+      },
+      "sleep": {
+        "fallAsleepEasier": "النوم دون أفكار متسارعة",
+        "wakeMoreRested": "الاستيقاظ بشعور أكبر بالراحة",
+        "steadierBedtime": "الحفاظ على وقت نوم أكثر ثباتًا",
+        "backToSleep": "العودة إلى النوم عند الاستيقاظ ليلاً"
+      },
+      "emotional": {
+        "calmDownFaster": "الهدوء بشكل أسرع عند اشتداد المشاعر",
+        "nameMyFeelings": "تسمية ما أشعر به بدلاً من الانجراف معه",
+        "reactLessChoice": "تقليل رد الفعل واختيار استجابتي أكثر",
+        "feelSteadierDayToDay": "الشعور بثبات أكبر يومًا بيوم"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 يومًا",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "أريد أن {{outcome}} فيما يتعلق بـ{{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}، خلال الأسابيع القادمة.",
     "new": {
       "title": "اختر تركيزك",
       "description": "اختر مجالًا واحدًا من رفاهيتك للعمل عليه، مع إطار زمني ونقطة بداية.",
