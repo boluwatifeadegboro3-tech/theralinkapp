@@ -1537,6 +1537,38 @@
       "handleBetter": "Manejarlo mejor cuando ocurre",
       "understandTrigger": "Entender qué lo provoca"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Tener más días que se sientan bien o mejor",
+        "noticeMoodsEarly": "Notar los bajones de ánimo antes y responder a ellos",
+        "enjoyableThing": "Hacer algo que disfrute la mayoría de los días",
+        "lessFlatEvenings": "Sentirme menos apagado por las noches"
+      },
+      "stress": {
+        "catchOverwhelm": "Detectar el agobio antes de que se descontrole",
+        "switchOffAfterWork": "Desconectar después del trabajo o el estudio",
+        "lessTenseBody": "Sentir menos tensión en mi cuerpo",
+        "handleBusyDays": "Afrontar los días ajetreados sin bloquearme"
+      },
+      "energy": {
+        "throughAfternoon": "Pasar la tarde sin desplomarme",
+        "wakeWithMore": "Despertar con un poco más de energía",
+        "paceMyDay": "Organizar mi día para no quedarme sin energía",
+        "moveBodyABit": "Mover un poco el cuerpo la mayoría de los días"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Dormirme sin pensamientos acelerados",
+        "wakeMoreRested": "Despertar sintiéndome más descansado",
+        "steadierBedtime": "Mantener una hora de dormir más estable",
+        "backToSleep": "Volver a dormirme cuando me despierto por la noche"
+      },
+      "emotional": {
+        "calmDownFaster": "Calmarme más rápido cuando las emociones son intensas",
+        "nameMyFeelings": "Nombrar lo que siento en lugar de dejarme arrastrar",
+        "reactLessChoice": "Reaccionar menos y elegir más mi respuesta",
+        "feelSteadierDayToDay": "Sentirte más estable día a día"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 días",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "Quiero {{outcome}} en cuanto a mi {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, durante las próximas semanas.",
     "new": {
       "title": "Elige tu enfoque",
       "description": "Elige un área de bienestar para trabajar, con un plazo y un punto de partida.",

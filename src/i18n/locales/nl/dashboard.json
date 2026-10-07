@@ -1537,6 +1537,38 @@
       "handleBetter": "Het beter aankunnen als het gebeurt",
       "understandTrigger": "Begrijpen wat het veroorzaakt"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Meer dagen hebben die oké of beter aanvoelen",
+        "noticeMoodsEarly": "Dips eerder opmerken en erop reageren",
+        "enjoyableThing": "De meeste dagen één ding doen dat ik leuk vind",
+        "lessFlatEvenings": "Me 's avonds minder vlak voelen"
+      },
+      "stress": {
+        "catchOverwhelm": "Overweldiging opmerken voordat het uit de hand loopt",
+        "switchOffAfterWork": "Afschakelen na werk of studie",
+        "lessTenseBody": "Minder spanning in mijn lichaam voelen",
+        "handleBusyDays": "Drukke dagen aankunnen zonder dicht te klappen"
+      },
+      "energy": {
+        "throughAfternoon": "De middag doorkomen zonder in te storten",
+        "wakeWithMore": "Wakker worden met iets meer energie",
+        "paceMyDay": "Mijn dag zo indelen dat ik niet leegraak",
+        "moveBodyABit": "De meeste dagen een beetje bewegen"
+      },
+      "sleep": {
+        "fallAsleepEasier": "In slaap vallen zonder racende gedachten",
+        "wakeMoreRested": "Meer uitgerust wakker worden",
+        "steadierBedtime": "Een stabielere bedtijd aanhouden",
+        "backToSleep": "Weer inslapen als ik 's nachts wakker word"
+      },
+      "emotional": {
+        "calmDownFaster": "Sneller tot rust komen als gevoelens hard toeslaan",
+        "nameMyFeelings": "Benoemen wat ik voel in plaats van meegesleept te worden",
+        "reactLessChoice": "Minder reageren en bewuster mijn reactie kiezen",
+        "feelSteadierDayToDay": "Me van dag tot dag stabieler voelen"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 dagen",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "Ik wil {{outcome}} met mijn {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, de komende weken.",
     "new": {
       "title": "Kies je focus",
       "description": "Kies één welzijnsgebied om aan te werken, met een tijdsbestek en een startpunt.",

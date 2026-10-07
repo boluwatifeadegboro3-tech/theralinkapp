@@ -1537,6 +1537,38 @@
       "handleBetter": "Gestirlo meglio quando capita",
       "understandTrigger": "Capire cosa lo scatena"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Avere più giorni che si sentono okay o meglio",
+        "noticeMoodsEarly": "Notare i cali d'umore prima e reagire ad essi",
+        "enjoyableThing": "Fare una cosa che mi piace la maggior parte dei giorni",
+        "lessFlatEvenings": "Sentirmi meno spento/a la sera"
+      },
+      "stress": {
+        "catchOverwhelm": "Cogliere il sovraccarico prima che peggiori",
+        "switchOffAfterWork": "Staccare dopo il lavoro o lo studio",
+        "lessTenseBody": "Sentire meno tensione nel corpo",
+        "handleBusyDays": "Affrontare le giornate impegnative senza bloccarmi"
+      },
+      "energy": {
+        "throughAfternoon": "Superare il pomeriggio senza crollare",
+        "wakeWithMore": "Svegliarmi con un po' più di energia",
+        "paceMyDay": "Scandire la giornata per non restare senza energie",
+        "moveBodyABit": "Muovere un po' il corpo la maggior parte dei giorni"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Addormentarmi senza pensieri che corrono",
+        "wakeMoreRested": "Svegliarmi sentendomi più riposato/a",
+        "steadierBedtime": "Mantenere un orario di andare a dormire più stabile",
+        "backToSleep": "Riaddormentarmi quando mi sveglio di notte"
+      },
+      "emotional": {
+        "calmDownFaster": "Calmarmi più in fretta quando le emozioni colpiscono forte",
+        "nameMyFeelings": "Nominare ciò che sento invece di esserne travolto/a",
+        "reactLessChoice": "Reagire meno e scegliere di più la mia risposta",
+        "feelSteadierDayToDay": "Sentirmi più stabile giorno per giorno"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 giorni",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "Voglio {{outcome}} riguardo a {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, nelle prossime settimane.",
     "new": {
       "title": "Scegli il tuo obiettivo",
       "description": "Scegli un'area di benessere su cui lavorare, con un periodo di tempo e un punto di partenza.",

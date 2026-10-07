@@ -1538,6 +1538,38 @@
       "handleBetter": "Lidar melhor quando acontecer",
       "understandTrigger": "Entender o que desencadeia isso"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Ter mais dias que parecem bons ou melhores",
+        "noticeMoodsEarly": "Notar quedas de humor mais cedo e reagir a elas",
+        "enjoyableThing": "Fazer uma coisa que gosto na maioria dos dias",
+        "lessFlatEvenings": "Sentir-me menos apático à noite"
+      },
+      "stress": {
+        "catchOverwhelm": "Perceber a sobrecarga antes que piore",
+        "switchOffAfterWork": "Desligar depois do trabalho ou dos estudos",
+        "lessTenseBody": "Sentir menos tensão no corpo",
+        "handleBusyDays": "Lidar com dias agitados sem me bloquear"
+      },
+      "energy": {
+        "throughAfternoon": "Passar a tarde sem entrar em colapso",
+        "wakeWithMore": "Acordar com um pouco mais de energia",
+        "paceMyDay": "Ritmar meu dia para não ficar sem energia",
+        "moveBodyABit": "Mover o corpo um pouco na maioria dos dias"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Adormecer sem pensamentos acelerados",
+        "wakeMoreRested": "Acordar sentindo-me mais descansado",
+        "steadierBedtime": "Manter um horário de dormir mais estável",
+        "backToSleep": "Voltar a dormir quando acordo de noite"
+      },
+      "emotional": {
+        "calmDownFaster": "Calmar-me mais rápido quando as emoções batem forte",
+        "nameMyFeelings": "Nomear o que sinto em vez de ser levado por isso",
+        "reactLessChoice": "Reagir menos e escolher mais a minha resposta",
+        "feelSteadierDayToDay": "Sentir-me mais estável dia a dia"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 dias",
@@ -1553,6 +1585,7 @@
       }
     },
     "suggestStatementTemplate": "Eu quero {{outcome}} com meu(minha) {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, nas próximas semanas.",
     "new": {
       "title": "Escolha seu foco",
       "description": "Escolha uma área de bem-estar para trabalhar, com um prazo e um ponto de partida.",

@@ -1537,6 +1537,38 @@
       "handleBetter": "Yaşandığında daha iyi başa çıkmak",
       "understandTrigger": "Neyin tetiklediğini anlamak"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Daha fazla gün iyi veya daha iyi hissetmek",
+        "noticeMoodsEarly": "Düşük ruh halini daha erken fark edip tepki vermek",
+        "enjoyableThing": "Günlerin çoğunda keyif aldığım bir şey yapmak",
+        "lessFlatEvenings": "Akşamları daha az hissiz hissetmek"
+      },
+      "stress": {
+        "catchOverwhelm": "Bunalmayı çığırından çıkmadan önce fark etmek",
+        "switchOffAfterWork": "İş veya ders sonrası kafayı dağıtabilmek",
+        "lessTenseBody": "Vücudumda daha az gerginlik hissetmek",
+        "handleBusyDays": "Yoğun günleri kapanmadan idare etmek"
+      },
+      "energy": {
+        "throughAfternoon": "Öğleden sonrayı çökmeden geçirmek",
+        "wakeWithMore": "Biraz daha güçle uyanmak",
+        "paceMyDay": "Günümü tükenmeyecek şekilde ayarlamak",
+        "moveBodyABit": "Günlerin çoğunda vücudumu biraz hareket ettirmek"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Zihnim koşmadan uykuya dalmak",
+        "wakeMoreRested": "Daha dinlenmiş hissederek uyanmak",
+        "steadierBedtime": "Daha düzenli bir uyku saatine sahip olmak",
+        "backToSleep": "Gece uyandığımda tekrar uyuyabilmek"
+      },
+      "emotional": {
+        "calmDownFaster": "Duygular yoğunlaştığında daha hızlı sakinleşmek",
+        "nameMyFeelings": "Sürüklenmek yerine ne hissettiğimi adlandırmak",
+        "reactLessChoice": "Daha az tepki verip yanıtımı daha fazla seçmek",
+        "feelSteadierDayToDay": "Günden güne daha istikrarlı hissetmek"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 gün",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "{{area}} konusunda {{outcome}} istiyorum.",
+    "suggestStatementCustomTemplate": "{{outcome}}, önümüzdeki haftalarda.",
     "new": {
       "title": "Odağını seç",
       "description": "Bir zaman dilimi ve bir başlangıç noktasıyla, üzerinde çalışacağın bir iyi oluş alanı seç.",

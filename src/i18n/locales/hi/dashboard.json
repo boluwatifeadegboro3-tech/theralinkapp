@@ -1538,6 +1538,38 @@
       "handleBetter": "जब यह हो तो इसे बेहतर तरीके से संभालना",
       "understandTrigger": "यह समझना कि इसे क्या शुरू करता है"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "ऐसे अधिक दिन पाना जो ठीक या बेहतर महसूस हों",
+        "noticeMoodsEarly": "मन के उतरने को पहले नोटिस करना और उस पर प्रतिक्रिया देना",
+        "enjoyableThing": "अधिकतर दिनों में एक ऐसी चीज़ करना जो मुझे पसंद हो",
+        "lessFlatEvenings": "शाम को कम सुस्त महसूस करना"
+      },
+      "stress": {
+        "catchOverwhelm": "अभिभूत होने को बढ़ने से पहले पकड़ना",
+        "switchOffAfterWork": "काम या पढ़ाई के बाद खुद को बंद कर पाना",
+        "lessTenseBody": "अपने शरीर में कम तनाव महसूस करना",
+        "handleBusyDays": "व्यस्त दिनों को बिना बंद हुए संभालना"
+      },
+      "energy": {
+        "throughAfternoon": "दोपहर को बिना थक कर गिरे पार करना",
+        "wakeWithMore": "थोड़ी और ऊर्जा के साथ उठना",
+        "paceMyDay": "अपने दिन की गति ऐसे रखना कि ऊर्जा खत्म न हो",
+        "moveBodyABit": "अधिकतर दिनों में अपना शरीर थोड़ा हिलाना"
+      },
+      "sleep": {
+        "fallAsleepEasier": "बिना दौड़ते विचारों के सो पाना",
+        "wakeMoreRested": "अधिक तरोताज़ा महसूस करते हुए उठना",
+        "steadierBedtime": "सोने का समय अधिक स्थिर रखना",
+        "backToSleep": "रात में जागने पर फिर से सो पाना"
+      },
+      "emotional": {
+        "calmDownFaster": "भावनाएं तेज़ होने पर जल्दी शांत होना",
+        "nameMyFeelings": "बहने के बजाय यह पहचानना कि मैं क्या महसूस कर रहा/रही हूं",
+        "reactLessChoice": "कम प्रतिक्रिया देना और अपनी प्रतिक्रिया ज़्यादा चुनना",
+        "feelSteadierDayToDay": "दिन-प्रतिदिन अधिक स्थिर महसूस करना"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 दिन",
@@ -1553,6 +1585,7 @@
       }
     },
     "suggestStatementTemplate": "मैं अपने {{area}} के साथ {{outcome}} चाहता/चाहती हूं।",
+    "suggestStatementCustomTemplate": "{{outcome}}, आने वाले हफ्तों में।",
     "new": {
       "title": "अपना फोकस चुनें",
       "description": "एक समय सीमा और शुरुआती बिंदु के साथ, काम करने के लिए भलाई का एक क्षेत्र चुनें।",

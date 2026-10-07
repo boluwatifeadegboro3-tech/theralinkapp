@@ -1842,6 +1842,38 @@
       "handleBetter": "Handle it better when it hits",
       "understandTrigger": "Understand what sets it off"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Have more days that feel okay or better",
+        "noticeMoodsEarly": "Notice low moods earlier and respond to them",
+        "enjoyableThing": "Do one thing I enjoy most days",
+        "lessFlatEvenings": "Feel less flat in the evenings"
+      },
+      "stress": {
+        "catchOverwhelm": "Catch overwhelm before it spirals",
+        "switchOffAfterWork": "Switch off after work or study",
+        "lessTenseBody": "Feel less tense in my body",
+        "handleBusyDays": "Handle busy days without shutting down"
+      },
+      "energy": {
+        "throughAfternoon": "Get through the afternoon without crashing",
+        "wakeWithMore": "Wake up with a bit more in the tank",
+        "paceMyDay": "Pace my day so I am not running on empty",
+        "moveBodyABit": "Move my body a little most days"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Fall asleep without racing thoughts",
+        "wakeMoreRested": "Wake up feeling more rested",
+        "steadierBedtime": "Keep a steadier bedtime",
+        "backToSleep": "Get back to sleep when I wake at night"
+      },
+      "emotional": {
+        "calmDownFaster": "Calm down faster when feelings hit hard",
+        "nameMyFeelings": "Name what I am feeling instead of being swept up",
+        "reactLessChoice": "React less and choose my response more",
+        "feelSteadierDayToDay": "Feel steadier day to day"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 days",
@@ -1857,6 +1889,7 @@
       }
     },
     "suggestStatementTemplate": "I want to {{outcome}} with my {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, over the coming weeks.",
     "new": {
       "title": "Choose your focus",
       "description": "Pick one area of wellbeing to work on, with a timeframe and a starting point.",

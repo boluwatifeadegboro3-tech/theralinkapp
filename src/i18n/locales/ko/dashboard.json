@@ -1537,6 +1537,38 @@
       "handleBetter": "닥쳤을 때 더 잘 대처하기",
       "understandTrigger": "무엇이 원인인지 이해하기"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "괜찮거나 더 나은 느낌이 드는 날을 더 많이 갖기",
+        "noticeMoodsEarly": "기분 저하를 더 일찍 알아차리고 대응하기",
+        "enjoyableThing": "대부분의 날에 즐거운 일 하나 하기",
+        "lessFlatEvenings": "저녁에 기분이 덜 가라앉기"
+      },
+      "stress": {
+        "catchOverwhelm": "압도되는 느낌이 심해지기 전에 알아차리기",
+        "switchOffAfterWork": "일이나 공부 후에 완전히 전환하기",
+        "lessTenseBody": "몸의 긴장을 덜 느끼기",
+        "handleBusyDays": "바쁜 날에도 멈추지 않고 잘 대처하기"
+      },
+      "energy": {
+        "throughAfternoon": "지치지 않고 오후를 보내기",
+        "wakeWithMore": "조금 더 힘이 남은 채로 일어나기",
+        "paceMyDay": "에너지가 바닥나지 않게 하루의 속도를 조절하기",
+        "moveBodyABit": "대부분의 날에 몸을 조금 움직이기"
+      },
+      "sleep": {
+        "fallAsleepEasier": "생각이 질주하지 않은 채로 잠들기",
+        "wakeMoreRested": "더 개운한 느낌으로 일어나기",
+        "steadierBedtime": "취침 시간을 더 일정하게 유지하기",
+        "backToSleep": "밤에 깼을 때 다시 잠들기"
+      },
+      "emotional": {
+        "calmDownFaster": "감정이 강하게 밀려올 때 더 빨리 가라앉기",
+        "nameMyFeelings": "휩쓸리는 대신 느끼는 것에 이름 붙이기",
+        "reactLessChoice": "덜 반응하고 내 반응을 더 선택하기",
+        "feelSteadierDayToDay": "매일 더 안정된 기분 느끼기"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14일",
@@ -1552,6 +1584,7 @@
       }
     },
     "suggestStatementTemplate": "{{area}}에 대해 {{outcome}}하고 싶어요.",
+    "suggestStatementCustomTemplate": "앞으로 몇 주 동안, {{outcome}}.",
     "new": {
       "title": "집중할 영역 선택",
       "description": "기간과 시작점을 정해 집중할 웰빙 영역을 하나 선택하세요.",

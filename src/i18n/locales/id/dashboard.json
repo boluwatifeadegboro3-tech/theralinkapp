@@ -1788,6 +1788,38 @@
       "handleBetter": "Menanganinya dengan lebih baik saat terjadi",
       "understandTrigger": "Memahami apa yang memicunya"
     },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Memiliki lebih banyak hari yang terasa baik atau lebih baik",
+        "noticeMoodsEarly": "Menyadari mood rendah lebih awal dan meresponsnya",
+        "enjoyableThing": "Melakukan satu hal yang saya nikmati di sebagian besar hari",
+        "lessFlatEvenings": "Merasa kurang hampa di malam hari"
+      },
+      "stress": {
+        "catchOverwhelm": "Menangkap rasa kewalahan sebelum memburuk",
+        "switchOffAfterWork": "Beristirahat setelah kerja atau belajar",
+        "lessTenseBody": "Merasa kurang tegang di tubuh saya",
+        "handleBusyDays": "Menghadapi hari-hari sibuk tanpa menutup diri"
+      },
+      "energy": {
+        "throughAfternoon": "Melewati sore hari tanpa kehabisan tenaga",
+        "wakeWithMore": "Bangun dengan sedikit lebih banyak tenaga",
+        "paceMyDay": "Mengatur ritme hari saya agar tidak kehabisan tenaga",
+        "moveBodyABit": "Menggerakkan tubuh sedikit di sebagian besar hari"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Tertidur tanpa pikiran yang berpacu",
+        "wakeMoreRested": "Bangun dengan perasaan lebih segar",
+        "steadierBedtime": "Menjaga waktu tidur yang lebih stabil",
+        "backToSleep": "Bisa tidur lagi saat terbangun di malam hari"
+      },
+      "emotional": {
+        "calmDownFaster": "Lebih cepat tenang saat perasaan memuncak",
+        "nameMyFeelings": "Menamai apa yang saya rasakan daripada terbawa olehnya",
+        "reactLessChoice": "Bereaksi lebih sedikit dan lebih memilih respons saya",
+        "feelSteadierDayToDay": "Merasa lebih stabil dari hari ke hari"
+      }
+    },
     "timeframeOptions": {
       "days14": {
         "label": "14 hari",
@@ -1803,6 +1835,7 @@
       }
     },
     "suggestStatementTemplate": "Saya ingin {{outcome}} terkait {{area}} saya.",
+    "suggestStatementCustomTemplate": "{{outcome}}, selama beberapa minggu ke depan.",
     "new": {
       "title": "Pilih fokus Anda",
       "description": "Pilih satu area kesejahteraan untuk dikerjakan, dengan jangka waktu dan titik awal.",

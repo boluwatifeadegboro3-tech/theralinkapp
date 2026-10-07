@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { AREA_ORDER, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
+import { AREA_OUTCOMES } from '@/lib/focusGoalPlan';
 
 /**
  * Phase 6 — one wellbeing goal at a time, with a recorded starting point,
@@ -47,10 +48,32 @@ export const OUTCOME_OPTIONS = [
 const OUTCOME_KEYS = ['feelSteadier', 'fewerDifficultDays', 'handleBetter', 'understandTrigger'];
 const TIMEFRAME_KEYS = ['days14', 'days30', 'days90'];
 
+// AREA_OUTCOMES (src/lib/focusGoalPlan.ts) holds the same kind of canonical,
+// stored-verbatim English values as OUTCOME_OPTIONS above, just one set per
+// area instead of one shared set. Same pattern as OUTCOME_KEYS: a parallel
+// slug array per area, keyed into focusGoal.areaOutcomes.<area>.<slug>.
+const AREA_OUTCOME_KEYS: Record<string, string[]> = {
+  mood: ['moreOkayDays', 'noticeMoodsEarly', 'enjoyableThing', 'lessFlatEvenings'],
+  stress: ['catchOverwhelm', 'switchOffAfterWork', 'lessTenseBody', 'handleBusyDays'],
+  energy: ['throughAfternoon', 'wakeWithMore', 'paceMyDay', 'moveBodyABit'],
+  sleep: ['fallAsleepEasier', 'wakeMoreRested', 'steadierBedtime', 'backToSleep'],
+  emotional: ['calmDownFaster', 'nameMyFeelings', 'reactLessChoice', 'feelSteadierDayToDay'],
+};
+
 export function outcomeLabel(t: TFunction, outcome: string): string {
   const idx = OUTCOME_OPTIONS.indexOf(outcome);
-  const slug = OUTCOME_KEYS[idx];
-  return slug ? t(`focusGoal.outcomes.${slug}`) : outcome;
+  if (idx >= 0) {
+    const slug = OUTCOME_KEYS[idx];
+    return slug ? t(`focusGoal.outcomes.${slug}`) : outcome;
+  }
+  for (const [area, options] of Object.entries(AREA_OUTCOMES)) {
+    const areaIdx = options.indexOf(outcome);
+    if (areaIdx >= 0) {
+      const slug = AREA_OUTCOME_KEYS[area]?.[areaIdx];
+      return slug ? t(`focusGoal.areaOutcomes.${area}.${slug}`) : outcome;
+    }
+  }
+  return outcome;
 }
 
 /** DB column is `timeframe_days CHECK (BETWEEN 7 AND 365)` — keep any
@@ -75,8 +98,13 @@ export function goalAreaLabel(t: TFunction, key: string) {
 export const GOAL_AREAS = AREA_ORDER;
 
 export function suggestStatement(t: TFunction, areaKey: string, outcome: string) {
-  if (OUTCOME_OPTIONS.indexOf(outcome) < 0) {
-    return `${outcome} over the coming weeks.`;
+  const isKnownOutcome =
+    OUTCOME_OPTIONS.includes(outcome) || Object.values(AREA_OUTCOMES).some((options) => options.includes(outcome));
+  if (!isKnownOutcome) {
+    // A genuinely custom, user-typed outcome has no translation key of its
+    // own (it's already whatever the person wrote) — just place it in a
+    // translated sentence template instead of a hardcoded English suffix.
+    return t('focusGoal.suggestStatementCustomTemplate', { outcome });
   }
   return t('focusGoal.suggestStatementTemplate', {
     outcome: outcomeLabel(t, outcome).toLowerCase(),
