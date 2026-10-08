@@ -58,7 +58,7 @@ export default function Saved() {
           {groups.map((g) => (
             <section key={g.title}>
               <div className="mb-3 flex items-baseline justify-between">
-                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{g.title}</h2>
+                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t(g.title)}</h2>
                 <span className="text-[11px] text-muted-foreground">{g.items.length}</span>
               </div>
               <ul className="divide-y divide-border/60 rounded-2xl border border-border/60 bg-card">
