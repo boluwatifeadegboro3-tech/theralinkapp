@@ -2319,7 +2319,8 @@
     "done": "완료",
     "open": "열기",
     "completed": "완료됨",
-    "steadySteps": "꾸준한 단계"
+    "steadySteps": "꾸준한 단계",
+    "yourFocus": "나의 포커스: {{label}}"
   },
   "activityPage": {
     "title": "활동 & 연속 기록",

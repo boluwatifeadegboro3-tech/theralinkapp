@@ -2329,7 +2329,8 @@
     "done": "Готово",
     "open": "Відкрити",
     "completed": "Завершено",
-    "steadySteps": "Стабільні кроки"
+    "steadySteps": "Стабільні кроки",
+    "yourFocus": "Ваш фокус: {{label}}"
   },
   "activityPage": {
     "title": "Активність і серія",

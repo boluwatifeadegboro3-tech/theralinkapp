@@ -2329,7 +2329,8 @@
     "done": "Gotowe",
     "open": "Otwórz",
     "completed": "Ukończono",
-    "steadySteps": "Stabilne kroki"
+    "steadySteps": "Stabilne kroki",
+    "yourFocus": "Twój cel: {{label}}"
   },
   "activityPage": {
     "title": "Aktywność i seria",

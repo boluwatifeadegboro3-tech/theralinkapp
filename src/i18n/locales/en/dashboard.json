@@ -2372,7 +2372,8 @@
     "done": "Done",
     "open": "Open",
     "completed": "Completed",
-    "steadySteps": "Steady steps"
+    "steadySteps": "Steady steps",
+    "yourFocus": "Your focus: {{label}}"
   },
   "activityPage": {
     "title": "Activity & Streak",

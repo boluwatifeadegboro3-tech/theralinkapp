@@ -2317,7 +2317,8 @@
     "done": "Xong",
     "open": "Mở",
     "completed": "Đã hoàn thành",
-    "steadySteps": "Các bước ổn định"
+    "steadySteps": "Các bước ổn định",
+    "yourFocus": "Mục tiêu của bạn: {{label}}"
   },
   "activityPage": {
     "title": "Hoạt động & Chuỗi ngày",

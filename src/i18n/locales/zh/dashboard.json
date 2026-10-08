@@ -2320,7 +2320,8 @@
     "done": "完成",
     "open": "打开",
     "completed": "已完成",
-    "steadySteps": "稳步前进"
+    "steadySteps": "稳步前进",
+    "yourFocus": "你的焦点：{{label}}"
   },
   "activityPage": {
     "title": "活动与连续记录",

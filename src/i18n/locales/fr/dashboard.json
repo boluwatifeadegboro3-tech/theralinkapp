@@ -2319,7 +2319,8 @@
     "done": "Terminé",
     "open": "Ouvrir",
     "completed": "Terminé",
-    "steadySteps": "Étapes stables"
+    "steadySteps": "Étapes stables",
+    "yourFocus": "Votre objectif : {{label}}"
   },
   "activityPage": {
     "title": "Activité et Série",

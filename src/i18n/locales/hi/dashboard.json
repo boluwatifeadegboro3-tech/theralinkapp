@@ -1865,7 +1865,8 @@
     "steadySteps": "स्थिर कदम",
     "subtitle": "आज आपकी योजना में सब कुछ, इसके उद्देश्य के अनुसार समूहीकृत।",
     "title": "आज के कदम",
-    "whatYouToldUs": "आपने हमें क्या बताया"
+    "whatYouToldUs": "आपने हमें क्या बताया",
+    "yourFocus": "आपका फ़ोकस: {{label}}"
   },
   "growthPage": {
     "changeStatus": {

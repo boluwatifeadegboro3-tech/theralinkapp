@@ -25,6 +25,10 @@ export interface FocusRecommendation {
   plan_summary?: string | null;
   concern?: string | null;
   duration_min?: number | null;
+  /** True when this step belongs to the user's active wellbeing goal,
+   * rather than a taxonomy/custom-text concern — lets the UI visually
+   * separate "your focus" from everything else. */
+  is_goal?: boolean;
 
 }
 

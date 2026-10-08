@@ -2320,7 +2320,8 @@
     "done": "Fertig",
     "open": "Öffnen",
     "completed": "Abgeschlossen",
-    "steadySteps": "Stetige Schritte"
+    "steadySteps": "Stetige Schritte",
+    "yourFocus": "Dein Fokus: {{label}}"
   },
   "activityPage": {
     "title": "Aktivität & Serie",

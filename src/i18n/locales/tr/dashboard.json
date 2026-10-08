@@ -2319,7 +2319,8 @@
     "completed": "Tamamlandı",
     "steadySteps": "İstikrarlı adımlar",
     "back": "Geri",
-    "done": "Bitti"
+    "done": "Bitti",
+    "yourFocus": "Odağın: {{label}}"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",

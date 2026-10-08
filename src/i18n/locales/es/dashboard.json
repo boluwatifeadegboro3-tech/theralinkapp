@@ -2319,7 +2319,8 @@
     "done": "Hecho",
     "open": "Abrir",
     "completed": "Completado",
-    "steadySteps": "Pasos estables"
+    "steadySteps": "Pasos estables",
+    "yourFocus": "Tu enfoque: {{label}}"
   },
   "activityPage": {
     "title": "Actividad y Racha",

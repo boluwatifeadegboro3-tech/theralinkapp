@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp, Target } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -51,6 +51,7 @@ const CHIPS: Chip[] = [
 ];
 
 const SAGE = 'hsl(var(--sage))';
+const FOREST = 'hsl(var(--forest))';
 // Mirrors generate-focus-plan's MAX_CONCERNS — a technical ceiling, not a
 // product-facing limit, so the warning only ever appears in the rare case
 // someone selects an extreme number of focus areas.
@@ -653,7 +654,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <Fragment key={r.id}>
               {groupLabel && (
                 <li className="pt-2 first:pt-0">
-                  <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                  <p className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: r.is_goal ? FOREST : SAGE }}>
+                    {r.is_goal && <Target className="h-3 w-3 shrink-0" aria-hidden="true" />}
                     {groupLabel}
                   </p>
                 </li>
@@ -684,7 +686,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </span>
                   <div className="flex-1 min-w-0">
                     {(r.concern || r.duration_min) && (
-                      <p className="mb-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                      <p className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: r.is_goal ? FOREST : SAGE }}>
+                        {r.is_goal && <Target className="h-3 w-3 shrink-0" aria-hidden="true" />}
                         {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
                       </p>
                     )}

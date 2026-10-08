@@ -2319,7 +2319,8 @@
     "done": "تم",
     "open": "فتح",
     "completed": "مكتمل",
-    "steadySteps": "خطوات ثابتة"
+    "steadySteps": "خطوات ثابتة",
+    "yourFocus": "تركيزك: {{label}}"
   },
   "activityPage": {
     "title": "النشاط والسلسلة",

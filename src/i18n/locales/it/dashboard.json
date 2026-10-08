@@ -2319,7 +2319,8 @@
     "done": "Fatto",
     "open": "Apri",
     "completed": "Completato",
-    "steadySteps": "Passi stabili"
+    "steadySteps": "Passi stabili",
+    "yourFocus": "Il tuo obiettivo: {{label}}"
   },
   "activityPage": {
     "title": "Attività e Serie",

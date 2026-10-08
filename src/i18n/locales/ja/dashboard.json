@@ -2320,7 +2320,8 @@
     "done": "完了",
     "open": "開く",
     "completed": "完了しました",
-    "steadySteps": "安定したステップ"
+    "steadySteps": "安定したステップ",
+    "yourFocus": "あなたのフォーカス: {{label}}"
   },
   "activityPage": {
     "title": "アクティビティと連続記録",

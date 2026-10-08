@@ -2319,7 +2319,8 @@
     "done": "Klaar",
     "open": "Openen",
     "completed": "Voltooid",
-    "steadySteps": "Stabiele stappen"
+    "steadySteps": "Stabiele stappen",
+    "yourFocus": "Jouw focus: {{label}}"
   },
   "activityPage": {
     "title": "Activiteit & reeks",

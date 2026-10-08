@@ -2319,7 +2319,8 @@
     "done": "Готово",
     "open": "Открыть",
     "completed": "Завершено",
-    "steadySteps": "Стабильные шаги"
+    "steadySteps": "Стабильные шаги",
+    "yourFocus": "Ваш фокус: {{label}}"
   },
   "activityPage": {
     "title": "Активность и серия дней",

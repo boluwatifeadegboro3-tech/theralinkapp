@@ -2317,7 +2317,8 @@
     "done": "Selesai",
     "open": "Buka",
     "completed": "Selesai",
-    "steadySteps": "Langkah stabil"
+    "steadySteps": "Langkah stabil",
+    "yourFocus": "Fokusmu: {{label}}"
   },
   "activityPage": {
     "title": "Aktivitas & Rentetan",
