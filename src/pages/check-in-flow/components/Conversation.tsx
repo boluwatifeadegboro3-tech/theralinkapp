@@ -28,8 +28,17 @@ export function Conversation({
 }) {
   const { t } = useTranslation('dashboard');
   const endRef = useRef<HTMLDivElement | null>(null);
+  const isFirstRunRef = useRef(true);
 
   useEffect(() => {
+    // Skip the very first run (screen just mounted) — smooth-scrolling the
+    // whole document while the entry animation is still playing is what
+    // reads as the screen "vibrating" on entry. Only scroll for turns that
+    // happen after the user is already settled on the screen.
+    if (isFirstRunRef.current) {
+      isFirstRunRef.current = false;
+      return;
+    }
     const el = endRef.current;
     if (el && typeof el.scrollIntoView === 'function') {
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
