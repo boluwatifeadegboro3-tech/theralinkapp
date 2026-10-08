@@ -400,7 +400,18 @@
       "Listez les preuves qui soutiennent la pensée, puis les preuves contre.",
       "Écrivez une version plus équilibrée et réaliste de la pensée.",
       "Évaluez l'intensité du sentiment maintenant, après l'avoir remis en question."
-    ]
+    ],
+    "intensityLabel": "Intensité",
+    "guidingQuestionsList": [
+      "Que dirais-je à un ami dans cette situation ?",
+      "Ai-je déjà géré des situations similaires auparavant ?",
+      "Suis-je en train de penser en tout-ou-rien ?",
+      "Quel est le pire qui pourrait réalistement arriver ?"
+    ],
+    "feelNowLabel": "Comment vous sentez-vous maintenant ?",
+    "reducedIntensity": "Vous avez réduit votre intensité émotionnelle de {{points}} points !",
+    "thoughtLabel": "Pensée :",
+    "balancedLabel": "Équilibrée :"
   },
   "worryTimeScheduler": {
     "title": "Planificateur d'inquiétude",
@@ -460,7 +471,8 @@
       "Listez ce qui restaure ou vous donne de l'énergie.",
       "Enregistrez le bilan d'aujourd'hui pour voir votre balance d'énergie.",
       "Revenez chaque jour pour remarquer les tendances de ce qui vous épuise ou vous aide."
-    ]
+    ],
+    "energyBalance": "Équilibre d'énergie"
   },
   "behavioralActivation": {
     "title": "Journal d'activation comportementale",
@@ -529,7 +541,8 @@
       "Démarrez le bloc et travaillez uniquement sur cette tâche.",
       "Quand quelque chose vous distrait, enregistrez-le dans l'attrapeur au lieu de vous arrêter pour y faire face.",
       "À la fin, évaluez votre concentration et notez ce que vous avez accompli."
-    ]
+    ],
+    "durationLabel": "Durée"
   },
   "ruminationTimer": {
     "title": "Minuteur de ruminations",
@@ -548,7 +561,9 @@
       "Démarrez le minuteur et laissez-vous y réfléchir complètement — sans juger ni résoudre, juste penser.",
       "Quand le temps est écoulé, arrêtez-vous et notez toute prise de conscience avant de passer à autre chose.",
       "Si l'inquiétude revient plus tard, rappelez-vous que vous lui avez déjà consacré son temps."
-    ]
+    ],
+    "youThoughtAbout": "Vous avez pensé à :",
+    "focusingOn": "Concentration sur :"
   },
   "worryTree": {
     "title": "Arbre des inquiétudes",
@@ -700,7 +715,8 @@
       "Touchez une distorsion pour voir un exemple concret de comment elle résonne dans votre tête.",
       "Lisez la reformulation suggérée à côté.",
       "Remarquez celles qui apparaissent le plus souvent chez vous — c'est là qu'il faut commencer."
-    ]
+    ],
+    "keyTakeaway": "Point clé à retenir"
   },
   "boundaryBuilder": {
     "title": "Constructeur de limites",
@@ -797,7 +813,8 @@
       "Touchez un modèle pour l'ouvrir et remplissez les parties entre crochets avec vos propres détails.",
       "Modifiez le texte librement jusqu'à ce qu'il ressemble à quelque chose que vous diriez réellement.",
       "Copiez-le pour l'utiliser immédiatement, ou enregistrez-le en favori pour la prochaine fois."
-    ]
+    ],
+    "fillInParts": "Remplissez ces parties :"
   },
   "crisisCopingPlan": {
     "title": "Plan de gestion de crise",
@@ -1033,7 +1050,30 @@
       "Évaluez à quel point il semble difficile avant de le tenter.",
       "Après l'avoir essayé, notez si vous l'avez fait, partiellement fait, ou évité, et pourquoi.",
       "Commencez par des défis plus faciles et progressez vers des défis plus difficiles à mesure que votre confiance grandit."
-    ]
+    ],
+    "exampleChallenges": [
+      "Croiser le regard et sourire à un inconnu",
+      "Poser une question en groupe",
+      "Engager une conversation avec un collègue à qui je parle rarement",
+      "Accepter une invitation plutôt que de la refuser",
+      "Partager mon opinion dans une discussion"
+    ],
+    "difficultyLabel": "Difficulté : {{value}}/10",
+    "difficultyLow": "😌 Faible",
+    "difficultyMedium": "😐 Moyenne",
+    "difficultyHigh": "😰 Élevée",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "orPickExample": "Ou choisissez un exemple :",
+    "loadingChallenges": "Chargement de vos défis…",
+    "difficultyShort": "Difficulté {{value}}/10",
+    "howDidItGo": "Comment ça s'est passé ?",
+    "reflectionLabel": "Réflexion (facultatif)",
+    "removeChallenge": "Supprimer le défi",
+    "outcomeDone": "Fait",
+    "outcomePartial": "Partiellement",
+    "outcomeAvoided": "Évité",
+    "doneRatio": "{{done}}/{{total}} faits"
   },
   "changeReadiness": {
     "title": "Feuille de travail sur la disposition au changement",

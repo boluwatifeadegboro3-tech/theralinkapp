@@ -193,7 +193,7 @@ export function ThoughtChallenger() {
             />
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Intensity</span>
+                <span className="text-muted-foreground">{t('thoughtChallenger.intensityLabel')}</span>
                 <span className="font-medium">{emotionIntensity[0]}/10</span>
               </div>
               <Slider
@@ -225,12 +225,11 @@ export function ThoughtChallenger() {
               className="min-h-[100px]"
             />
             <div className="p-3 bg-muted/50 rounded-lg text-sm text-muted-foreground">
-              <p className="font-medium mb-1">Consider asking yourself:</p>
+              <p className="font-medium mb-1">{t('thoughtChallenger.guidingQuestions')}</p>
               <ul className="list-disc list-inside space-y-1">
-                <li>What would I tell a friend in this situation?</li>
-                <li>Have I handled similar situations before?</li>
-                <li>Am I thinking in all-or-nothing terms?</li>
-                <li>What's the worst that could realistically happen?</li>
+                {(t('thoughtChallenger.guidingQuestionsList', { returnObjects: true }) as string[]).map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -246,7 +245,7 @@ export function ThoughtChallenger() {
             />
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">How do you feel now?</span>
+                <span className="text-muted-foreground">{t('thoughtChallenger.feelNowLabel')}</span>
                 <span className="font-medium">{newEmotionIntensity[0]}/10</span>
               </div>
               <Slider
@@ -258,7 +257,7 @@ export function ThoughtChallenger() {
               />
               {emotionIntensity[0] > newEmotionIntensity[0] && (
                 <p className="text-sm text-emerald-600">
-                  You've reduced your emotional intensity by {emotionIntensity[0] - newEmotionIntensity[0]} points!
+                  {t('thoughtChallenger.reducedIntensity', { points: emotionIntensity[0] - newEmotionIntensity[0] })}
                 </p>
               )}
             </div>
@@ -296,10 +295,10 @@ export function ThoughtChallenger() {
                     {new Date(challenge.created_at).toLocaleDateString()}
                   </p>
                   <p className="font-medium">Situation: {challenge.situation}</p>
-                  <p className="text-sm"><span className="text-muted-foreground">Thought:</span> {challenge.automatic_thought}</p>
+                  <p className="text-sm"><span className="text-muted-foreground">{t('thoughtChallenger.thoughtLabel')}</span> {challenge.automatic_thought}</p>
                   {challenge.balanced_thought && (
                     <p className="text-sm text-emerald-600">
-                      <span className="text-muted-foreground">Balanced:</span> {challenge.balanced_thought}
+                      <span className="text-muted-foreground">{t('thoughtChallenger.balancedLabel')}</span> {challenge.balanced_thought}
                     </p>
                   )}
                   {challenge.emotion_intensity && challenge.new_emotion_intensity && (

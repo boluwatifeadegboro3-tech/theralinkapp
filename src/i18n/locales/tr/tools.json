@@ -400,7 +400,18 @@
       "Düşünceyi destekleyen kanıtları, ardından karşıt kanıtları listeleyin.",
       "Düşüncenin daha dengeli, gerçekçi bir versiyonunu yazın.",
       "Düşünceye itiraz ettikten sonra şimdi hissin ne kadar yoğun olduğunu değerlendirin."
-    ]
+    ],
+    "intensityLabel": "Yoğunluk",
+    "guidingQuestionsList": [
+      "Bu durumda bir arkadaşıma ne söylerdim?",
+      "Daha önce benzer durumlarla başa çıktım mı?",
+      "Hep ya da hiç şeklinde mi düşünüyorum?",
+      "Gerçekçi olarak olabilecek en kötü şey nedir?"
+    ],
+    "feelNowLabel": "Şimdi nasıl hissediyorsunuz?",
+    "reducedIntensity": "Duygusal yoğunluğunuzu {{points}} puan azalttınız!",
+    "thoughtLabel": "Düşünce:",
+    "balancedLabel": "Dengeli düşünce:"
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",
@@ -460,7 +471,8 @@
       "Enerjinizi yenileyen veya size enerji veren şeyleri listeleyin.",
       "Enerji dengenizi görmek için bugünün denetimini kaydedin.",
       "Enerjinizi neyin tükettiğini veya neyin yardımcı olduğunu fark etmek için her gün geri dönün."
-    ]
+    ],
+    "energyBalance": "Enerji Dengesi"
   },
   "behavioralActivation": {
     "title": "Davranışsal Aktivasyon Günlüğü",
@@ -529,7 +541,8 @@
       "Bloğu başlatın ve sadece o görev üzerinde çalışın.",
       "Bir şey dikkatinizi dağıttığında, onunla ilgilenmek için durmak yerine yakalayıcıya kaydedin.",
       "Sonunda, odaklanmanızı değerlendirin ve ne yaptığınızı not edin."
-    ]
+    ],
+    "durationLabel": "Süre"
   },
   "ruminationTimer": {
     "title": "Geviş Getirme Zamanlayıcısı",
@@ -548,7 +561,9 @@
       "Zamanlayıcıyı başlatın ve tamamen düşünmenize izin verin — yargılamadan, çözmeden, sadece düşünün.",
       "Süre dolduğunda durun ve devam etmeden önce fark ettiğiniz bir şeyi not edin.",
       "Kaygı daha sonra geri dönerse, ona zamanını zaten verdiğinizi hatırlayın."
-    ]
+    ],
+    "youThoughtAbout": "Şunu düşündünüz:",
+    "focusingOn": "Odaklanılan:"
   },
   "worryTree": {
     "title": "Kaygı Ağacı",
@@ -700,7 +715,8 @@
       "Bir çarpıtmaya dokunarak kafanızda nasıl duyulduğuna dair gerçek bir örnek görün.",
       "Yanındaki önerilen yeniden çerçevelemeyi okuyun.",
       "Sizde en çok hangilerinin ortaya çıktığına dikkat edin — önce orayla başlamalısınız."
-    ]
+    ],
+    "keyTakeaway": "Önemli çıkarım"
   },
   "boundaryBuilder": {
     "title": "Sınır Oluşturucu",
@@ -797,7 +813,8 @@
       "Bir şablona dokunarak açın ve köşeli parantez içindeki kısımları kendi detaylarınızla doldurun.",
       "Gerçekten söyleyeceğiniz bir şey gibi görünene kadar ifadeyi serbestçe düzenleyin.",
       "Hemen kullanmak için kopyalayın veya bir dahaki sefere favori olarak kaydedin."
-    ]
+    ],
+    "fillInParts": "Bu kısımları doldurun:"
   },
   "crisisCopingPlan": {
     "title": "Kriz Başa Çıkma Planı",
@@ -1033,7 +1050,30 @@
       "Denemeden önce ne kadar zor hissettirdiğini değerlendirin.",
       "Denedikten sonra, yapıp yapmadığınızı, kısmen yapıp yapmadığınızı veya kaçındığınızı ve nedenini kaydedin.",
       "Daha kolay zorluklarla başlayın ve özgüveniniz arttıkça daha zor olanlara geçin."
-    ]
+    ],
+    "exampleChallenges": [
+      "Bir yabancıyla göz kontağı kurup gülümsemek",
+      "Bir grupta soru sormak",
+      "Nadiren konuştuğum bir iş arkadaşımla sohbet başlatmak",
+      "Bir daveti reddetmek yerine kabul etmek",
+      "Bir tartışmada fikrimi paylaşmak"
+    ],
+    "difficultyLabel": "Zorluk: {{value}}/10",
+    "difficultyLow": "😌 Düşük",
+    "difficultyMedium": "😐 Orta",
+    "difficultyHigh": "😰 Yüksek",
+    "saving": "Kaydediliyor…",
+    "cancel": "İptal",
+    "orPickExample": "Veya bir örnek seçin:",
+    "loadingChallenges": "Görevleriniz yükleniyor…",
+    "difficultyShort": "Zorluk {{value}}/10",
+    "howDidItGo": "Nasıl geçti?",
+    "reflectionLabel": "Değerlendirme (isteğe bağlı)",
+    "removeChallenge": "Görevi kaldır",
+    "outcomeDone": "Yaptım",
+    "outcomePartial": "Kısmen",
+    "outcomeAvoided": "Kaçındım",
+    "doneRatio": "{{done}}/{{total}} tamamlandı"
   },
   "changeReadiness": {
     "title": "Değişime Hazır Olma Çalışma Sayfası",

@@ -30,18 +30,16 @@ interface EntryData {
   [key: string]: unknown;
 }
 
-const EXAMPLE_CHALLENGES = [
-  'Make eye contact and smile at a stranger',
-  'Ask a question in a group setting',
-  'Start a conversation with a colleague I rarely speak to',
-  'Accept an invitation instead of declining',
-  'Share my opinion in a discussion',
-];
+const outcomeIcons: Record<Outcome, React.ComponentType<{ className?: string }>> = {
+  done: CheckCircle2,
+  partial: Clock,
+  avoided: XCircle,
+};
 
-const outcomeConfig: Record<Outcome, { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
-  done: { label: 'Did it', color: 'text-green-600 bg-green-50 border-green-200', icon: CheckCircle2 },
-  partial: { label: 'Partially', color: 'text-yellow-600 bg-yellow-50 border-yellow-200', icon: Clock },
-  avoided: { label: 'Avoided', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
+const outcomeColors: Record<Outcome, string> = {
+  done: 'text-green-600 bg-green-50 border-green-200',
+  partial: 'text-yellow-600 bg-yellow-50 border-yellow-200',
+  avoided: 'text-muted-foreground bg-muted border-border',
 };
 
 export function SocialConfidenceTracker() {
@@ -146,6 +144,12 @@ export function SocialConfidenceTracker() {
   };
 
   const doneCount = challenges.filter(c => c.outcome === 'done').length;
+  const exampleChallenges = t('socialConfidence.exampleChallenges', { returnObjects: true }) as string[];
+  const outcomeLabels: Record<Outcome, string> = {
+    done: t('socialConfidence.outcomeDone'),
+    partial: t('socialConfidence.outcomePartial'),
+    avoided: t('socialConfidence.outcomeAvoided'),
+  };
 
   return (
     <Card>
@@ -153,14 +157,14 @@ export function SocialConfidenceTracker() {
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2">
             <Users className="h-5 w-5 text-primary" />
-            Social Confidence Tracker
+            {t('socialConfidence.title')}
           </CardTitle>
           {challenges.length > 0 && (
-            <Badge variant="secondary">{doneCount}/{challenges.length} done</Badge>
+            <Badge variant="secondary">{t('socialConfidence.doneRatio', { done: doneCount, total: challenges.length })}</Badge>
           )}
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          Set small social challenges, track your attempts, and build confidence step by step.
+          {t('socialConfidence.description')}
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -184,22 +188,22 @@ export function SocialConfidenceTracker() {
             />
             <div className="space-y-1">
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>Difficulty: {newDifficulty}/10</span>
-                <span>{newDifficulty <= 3 ? '😌 Low' : newDifficulty <= 6 ? '😐 Medium' : '😰 High'}</span>
+                <span>{t('socialConfidence.difficultyLabel', { value: newDifficulty })}</span>
+                <span>{newDifficulty <= 3 ? t('socialConfidence.difficultyLow') : newDifficulty <= 6 ? t('socialConfidence.difficultyMedium') : t('socialConfidence.difficultyHigh')}</span>
               </div>
               <Slider value={[newDifficulty]} onValueChange={([v]) => setNewDifficulty(v)} min={1} max={10} step={1} className="py-1" />
             </div>
             <div className="flex gap-2">
               <Button size="sm" onClick={addChallenge} disabled={saving || !newDesc.trim()} className="flex-1">
-                {saving ? 'Saving…' : 'Add challenge'}
+                {saving ? t('socialConfidence.saving') : t('socialConfidence.addChallenge')}
               </Button>
-              <Button size="sm" variant="outline" onClick={() => setAddingNew(false)}>Cancel</Button>
+              <Button size="sm" variant="outline" onClick={() => setAddingNew(false)}>{t('socialConfidence.cancel')}</Button>
             </div>
             {/* Example prompts */}
             <div className="pt-1">
-              <p className="text-xs text-muted-foreground mb-1.5">Or pick an example:</p>
+              <p className="text-xs text-muted-foreground mb-1.5">{t('socialConfidence.orPickExample')}</p>
               <div className="flex flex-wrap gap-1.5">
-                {EXAMPLE_CHALLENGES.map(ex => (
+                {exampleChallenges.map(ex => (
                   <button
                     key={ex}
                     onClick={() => setNewDesc(ex)}
@@ -213,16 +217,16 @@ export function SocialConfidenceTracker() {
           </div>
         ) : (
           <Button variant="outline" onClick={() => setAddingNew(true)} className="w-full gap-2">
-            <Plus className="h-4 w-4" /> Add a challenge
+            <Plus className="h-4 w-4" /> {t('socialConfidence.addChallenge')}
           </Button>
         )}
 
         {/* Challenge list */}
         {loading ? (
-          <div className="text-center py-4 text-muted-foreground text-sm">Loading your challenges…</div>
+          <div className="text-center py-4 text-muted-foreground text-sm">{t('socialConfidence.loadingChallenges')}</div>
         ) : challenges.length === 0 ? (
           <div className="text-center py-6 text-muted-foreground text-sm">
-            No challenges yet. Add one above to get started.
+            {t('socialConfidence.emptyState')}
           </div>
         ) : (
           <div className="space-y-2">
@@ -237,10 +241,10 @@ export function SocialConfidenceTracker() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{c.description}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-xs text-muted-foreground">Difficulty {c.difficulty}/10</span>
+                        <span className="text-xs text-muted-foreground">{t('socialConfidence.difficultyShort', { value: c.difficulty })}</span>
                         {c.outcome && (
-                          <span className={`text-xs px-1.5 py-0.5 rounded border ${outcomeConfig[c.outcome].color}`}>
-                            {outcomeConfig[c.outcome].label}
+                          <span className={`text-xs px-1.5 py-0.5 rounded border ${outcomeColors[c.outcome]}`}>
+                            {outcomeLabels[c.outcome]}
                           </span>
                         )}
                       </div>
@@ -254,20 +258,20 @@ export function SocialConfidenceTracker() {
                     <div className="border-t border-border p-3 space-y-3 bg-muted/20">
                       {/* Outcome selection */}
                       <div>
-                        <p className="text-xs font-medium mb-2">How did it go?</p>
+                        <p className="text-xs font-medium mb-2">{t('socialConfidence.howDidItGo')}</p>
                         <div className="flex gap-2 flex-wrap">
-                          {(Object.keys(outcomeConfig) as Outcome[]).map(o => {
-                            const cfg = outcomeConfig[o];
+                          {(Object.keys(outcomeColors) as Outcome[]).map(o => {
+                            const Icon = outcomeIcons[o];
                             return (
                               <button
                                 key={o}
                                 onClick={() => updateChallenge(c.id, { outcome: o })}
                                 className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border transition-all ${
-                                  c.outcome === o ? cfg.color + ' font-medium' : 'border-border text-muted-foreground hover:border-primary/40'
+                                  c.outcome === o ? outcomeColors[o] + ' font-medium' : 'border-border text-muted-foreground hover:border-primary/40'
                                 }`}
                               >
-                                <cfg.icon className="h-3.5 w-3.5" />
-                                {cfg.label}
+                                <Icon className="h-3.5 w-3.5" />
+                                {outcomeLabels[o]}
                               </button>
                             );
                           })}
@@ -275,7 +279,7 @@ export function SocialConfidenceTracker() {
                       </div>
                       {/* Reflection */}
                       <div>
-                        <p className="text-xs font-medium mb-1">Reflection (optional)</p>
+                        <p className="text-xs font-medium mb-1">{t('socialConfidence.reflectionLabel')}</p>
                         <Textarea
                           placeholder={t('socialConfidence.reflectionPlaceholder')}
                           value={c.reflection}
@@ -290,7 +294,7 @@ export function SocialConfidenceTracker() {
                         onClick={() => deleteChallenge(c.id)}
                         className="text-destructive hover:text-destructive gap-1.5 text-xs"
                       >
-                        <Trash2 className="h-3.5 w-3.5" /> Remove challenge
+                        <Trash2 className="h-3.5 w-3.5" /> {t('socialConfidence.removeChallenge')}
                       </Button>
                     </div>
                   )}

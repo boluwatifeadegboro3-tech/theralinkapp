@@ -69,7 +69,7 @@ export function CognitiveDistortionsGuide() {
             <div className="flex items-start gap-2">
               <Lightbulb className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-foreground">Key takeaway</p>
+                <p className="text-sm font-semibold text-foreground">{t('cognitiveDistortions.keyTakeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Everyone uses these thinking traps sometimes. The goal isn't to eliminate them. it's to notice them, so you can choose a more balanced perspective.
                 </p>

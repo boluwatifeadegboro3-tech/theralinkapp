@@ -121,7 +121,7 @@ export function RuminationTimer() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="p-3 bg-muted/30 rounded-lg">
-            <p className="text-sm text-muted-foreground">You thought about:</p>
+            <p className="text-sm text-muted-foreground">{t('ruminationTimer.youThoughtAbout')}</p>
             <p className="text-sm font-medium">{worryTopic}</p>
           </div>
 
@@ -204,7 +204,7 @@ export function RuminationTimer() {
         {/* Currently worrying about */}
         {(isRunning || timeRemaining < DEFAULT_DURATION) && worryTopic && (
           <div className="p-3 bg-muted/30 rounded-lg">
-            <p className="text-xs text-muted-foreground">Focusing on:</p>
+            <p className="text-xs text-muted-foreground">{t('ruminationTimer.focusingOn')}</p>
             <p className="text-sm">{worryTopic}</p>
           </div>
         )}

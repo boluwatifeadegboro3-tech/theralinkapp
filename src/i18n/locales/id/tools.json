@@ -400,7 +400,18 @@
       "Daftar bukti yang mendukung pikiran tersebut, lalu bukti yang menentangnya.",
       "Tulis versi pikiran yang lebih seimbang dan realistis.",
       "Nilai seberapa intens perasaan itu sekarang, setelah menantangnya."
-    ]
+    ],
+    "intensityLabel": "Intensitas",
+    "guidingQuestionsList": [
+      "Apa yang akan saya katakan kepada teman dalam situasi ini?",
+      "Apakah saya pernah menghadapi situasi serupa sebelumnya?",
+      "Apakah saya berpikir secara hitam-putih?",
+      "Apa hal terburuk yang bisa benar-benar terjadi?"
+    ],
+    "feelNowLabel": "Bagaimana perasaan Anda sekarang?",
+    "reducedIntensity": "Anda telah mengurangi intensitas emosi Anda sebesar {{points}} poin!",
+    "thoughtLabel": "Pikiran:",
+    "balancedLabel": "Seimbang:"
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",
@@ -460,7 +471,8 @@
       "Daftar apa yang memulihkan atau memberi Anda energi.",
       "Simpan audit hari ini untuk melihat keseimbangan energi Anda.",
       "Kembali setiap hari untuk melihat pola tentang apa yang menguras atau membantu Anda."
-    ]
+    ],
+    "energyBalance": "Keseimbangan Energi"
   },
   "behavioralActivation": {
     "title": "Log Aktivasi Perilaku",
@@ -529,7 +541,8 @@
       "Mulai blok dan kerjakan hanya tugas itu.",
       "Saat ada yang mengalihkan perhatianmu, catat di penangkap distraksi daripada berhenti untuk menanganinya.",
       "Di akhir, nilai fokusmu dan catat apa yang kamu selesaikan."
-    ]
+    ],
+    "durationLabel": "Durasi"
   },
   "ruminationTimer": {
     "title": "Pengatur Waktu Ruminasi",
@@ -548,7 +561,9 @@
       "Mulai timer dan biarkan dirimu benar-benar memikirkannya — tanpa menghakimi, tanpa menyelesaikan, hanya berpikir.",
       "Saat waktu habis, berhenti dan catat wawasan apa pun sebelum melanjutkan.",
       "Jika kekhawatiran itu kembali nanti, ingatkan dirimu bahwa kamu sudah memberinya waktu."
-    ]
+    ],
+    "youThoughtAbout": "Anda memikirkan tentang:",
+    "focusingOn": "Berfokus pada:"
   },
   "worryTree": {
     "title": "Pohon Kekhawatiran",
@@ -700,7 +715,8 @@
       "Ketuk sebuah distorsi untuk melihat contoh nyata bagaimana rasanya di kepalamu.",
       "Baca pembingkaian ulang yang disarankan di sampingnya.",
       "Perhatikan mana yang paling sering muncul pada dirimu — itulah yang perlu difokuskan dulu."
-    ]
+    ],
+    "keyTakeaway": "Poin utama"
   },
   "boundaryBuilder": {
     "title": "Pembangun Batasan",
@@ -797,7 +813,8 @@
       "Ketuk templat untuk membukanya dan isi bagian dalam kurung dengan detailmu sendiri.",
       "Edit kata-katanya dengan bebas sampai terdengar seperti sesuatu yang benar-benar akan kamu katakan.",
       "Salin untuk digunakan segera, atau simpan sebagai favorit untuk lain kali."
-    ]
+    ],
+    "fillInParts": "Isi bagian ini:"
   },
   "crisisCopingPlan": {
     "title": "Rencana Koping Krisis",
@@ -1033,7 +1050,30 @@
       "Nilai seberapa sulit itu terasa sebelum mencobanya.",
       "Setelah mencoba, catat apakah kamu melakukannya, melakukannya sebagian, atau menghindarinya, dan mengapa.",
       "Mulai dengan tantangan yang lebih mudah dan tingkatkan ke yang lebih sulit saat kepercayaan dirimu tumbuh."
-    ]
+    ],
+    "exampleChallenges": [
+      "Melakukan kontak mata dan tersenyum pada orang asing",
+      "Mengajukan pertanyaan dalam kelompok",
+      "Memulai percakapan dengan rekan kerja yang jarang saya ajak bicara",
+      "Menerima undangan daripada menolaknya",
+      "Membagikan pendapat saya dalam diskusi"
+    ],
+    "difficultyLabel": "Kesulitan: {{value}}/10",
+    "difficultyLow": "😌 Rendah",
+    "difficultyMedium": "😐 Sedang",
+    "difficultyHigh": "😰 Tinggi",
+    "saving": "Menyimpan…",
+    "cancel": "Batal",
+    "orPickExample": "Atau pilih contoh:",
+    "loadingChallenges": "Memuat tantangan Anda…",
+    "difficultyShort": "Kesulitan {{value}}/10",
+    "howDidItGo": "Bagaimana hasilnya?",
+    "reflectionLabel": "Refleksi (opsional)",
+    "removeChallenge": "Hapus tantangan",
+    "outcomeDone": "Sudah dilakukan",
+    "outcomePartial": "Sebagian",
+    "outcomeAvoided": "Dihindari",
+    "doneRatio": "{{done}}/{{total}} selesai"
   },
   "changeReadiness": {
     "title": "Lembar Kerja Kesiapan Berubah",

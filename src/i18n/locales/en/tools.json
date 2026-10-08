@@ -400,7 +400,18 @@
       "List evidence that supports the thought, then evidence against it.",
       "Write a more balanced, realistic version of the thought.",
       "Rate how intense the feeling is now, after challenging it."
-    ]
+    ],
+    "intensityLabel": "Intensity",
+    "guidingQuestionsList": [
+      "What would I tell a friend in this situation?",
+      "Have I handled similar situations before?",
+      "Am I thinking in all-or-nothing terms?",
+      "What's the worst that could realistically happen?"
+    ],
+    "feelNowLabel": "How do you feel now?",
+    "reducedIntensity": "You've reduced your emotional intensity by {{points}} points!",
+    "thoughtLabel": "Thought:",
+    "balancedLabel": "Balanced:"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -460,7 +471,8 @@
       "List what's restoring or giving you energy.",
       "Save today's audit to see your energy balance.",
       "Come back daily to notice patterns in what drains or helps you."
-    ]
+    ],
+    "energyBalance": "Energy Balance"
   },
   "behavioralActivation": {
     "title": "Behavioral Activation Log",
@@ -529,7 +541,8 @@
       "Start the block and work only on that task.",
       "When something distracts you, log it in the catcher instead of stopping to deal with it.",
       "At the end, rate your focus and note what you got done."
-    ]
+    ],
+    "durationLabel": "Duration"
   },
   "ruminationTimer": {
     "title": "Rumination Timer",
@@ -548,7 +561,9 @@
       "Start the timer and let yourself fully think it through — no judging, no solving, just thinking.",
       "When time's up, stop and jot down any insight before moving on.",
       "If the worry comes back later, remind yourself you already gave it its time."
-    ]
+    ],
+    "youThoughtAbout": "You thought about:",
+    "focusingOn": "Focusing on:"
   },
   "worryTree": {
     "title": "Worry Tree",
@@ -700,7 +715,8 @@
       "Tap a distortion to see a real-world example of how it sounds in your head.",
       "Read the suggested reframe next to it.",
       "Notice which ones show up most for you — that's where to focus first."
-    ]
+    ],
+    "keyTakeaway": "Key takeaway"
   },
   "boundaryBuilder": {
     "title": "Boundary Builder",
@@ -797,7 +813,8 @@
       "Tap a template to open it and fill in the bracketed parts with your own details.",
       "Edit the wording freely until it sounds like something you would actually say.",
       "Copy it to use right away, or save it as a favorite for next time."
-    ]
+    ],
+    "fillInParts": "Fill in these parts:"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -1033,7 +1050,30 @@
       "Rate how difficult it feels before you attempt it.",
       "After trying, log whether you did it, did it partially, or avoided it, and why.",
       "Start with easier challenges and work up to harder ones as your confidence builds."
-    ]
+    ],
+    "exampleChallenges": [
+      "Make eye contact and smile at a stranger",
+      "Ask a question in a group setting",
+      "Start a conversation with a colleague I rarely speak to",
+      "Accept an invitation instead of declining",
+      "Share my opinion in a discussion"
+    ],
+    "difficultyLabel": "Difficulty: {{value}}/10",
+    "difficultyLow": "😌 Low",
+    "difficultyMedium": "😐 Medium",
+    "difficultyHigh": "😰 High",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "orPickExample": "Or pick an example:",
+    "loadingChallenges": "Loading your challenges…",
+    "difficultyShort": "Difficulty {{value}}/10",
+    "howDidItGo": "How did it go?",
+    "reflectionLabel": "Reflection (optional)",
+    "removeChallenge": "Remove challenge",
+    "outcomeDone": "Did it",
+    "outcomePartial": "Partially",
+    "outcomeAvoided": "Avoided",
+    "doneRatio": "{{done}}/{{total}} done"
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",

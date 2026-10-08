@@ -119,7 +119,7 @@ export function EnergyAudit() {
             )}>
               {balance > 0 ? '+' : ''}{balance}
             </div>
-            <div className="text-xs text-muted-foreground">Energy Balance</div>
+            <div className="text-xs text-muted-foreground">{t('energyAudit.energyBalance')}</div>
           </div>
         </div>
 
