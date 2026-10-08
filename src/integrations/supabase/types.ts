@@ -7131,6 +7131,7 @@ export type Database = {
         Args: { _days?: number; _limit?: number }
         Returns: Json
       }
+      founder_signup_journeys: { Args: never; Returns: Json }
       generate_video_room_name: { Args: never; Returns: string }
       get_ai_consent: {
         Args: { _user_id: string }
