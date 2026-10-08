@@ -29,6 +29,8 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.post-checkin-reflection]
     verify_jwt = false
+  [functions.record-partial-signup]
+    verify_jwt = false
   [functions.preview-transactional-email]
     verify_jwt = false
   [functions.recommend-regulation]
@@ -50,6 +52,8 @@ project_id = "wkhdtaxhbsfuwvyofesz"
   [functions.send-daily-reminder]
     verify_jwt = false
   [functions.send-reengagement-email]
+    verify_jwt = false
+  [functions.send-signup-reminder-emails]
     verify_jwt = false
   [functions.send-streak-reminder]
     verify_jwt = false

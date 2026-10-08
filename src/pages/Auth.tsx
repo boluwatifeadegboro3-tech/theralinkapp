@@ -63,7 +63,9 @@ export default function Auth() {
   const [mode, setMode] = useState<AuthMode>(
     searchParams.get('mode') === 'signup' ? 'signup' : 'login'
   );
-  const [email, setEmail] = useState('');
+  // Resume-signup links (from the abandoned-signup reminder email) carry the
+  // email the person already entered, so they only need to set a password.
+  const [email, setEmail] = useState(() => (searchParams.get('email') || '').trim().slice(0, 254));
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -116,6 +118,19 @@ export default function Auth() {
   }, []);
 
   // (signup guardrails removed — normal signup flow)
+
+  // If someone types a valid email into the signup form and never finishes,
+  // record it (debounced, fire-and-forget) so a one-time reminder email with
+  // a direct resume link can go out later. Never blocks or surfaces errors
+  // to the person signing up.
+  useEffect(() => {
+    if (mode !== 'signup') return;
+    if (!emailSchema.safeParse({ email }).success) return;
+    const t = setTimeout(() => {
+      supabase.functions.invoke('record-partial-signup', { body: { email } }).catch(() => {});
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [mode, email]);
 
   useEffect(() => {
     if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
