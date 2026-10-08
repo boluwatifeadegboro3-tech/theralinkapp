@@ -3287,5 +3287,16 @@
       "disclaimer": "Este recibo é fornecido para que você o envie ao seu próprio seguro. A Theralink não envia pedidos nem garante reembolso."
     },
     "fetchError": "Não foi possível carregar seus recibos. Tente novamente."
+  },
+  "launch": {
+    "paused": "Pausado",
+    "pausedBody": "Você está em uma pausa. Os dias não estão contando e nada terminou.",
+    "resume": "Retomar foco",
+    "writing": "Escrita",
+    "exercises": "Exercícios",
+    "skills": "Habilidades",
+    "tracks": "Trilhas guiadas",
+    "pickUp": "Continue de onde parou",
+    "resumeBtn": "Retomar"
   }
 }

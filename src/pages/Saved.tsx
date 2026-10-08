@@ -7,10 +7,10 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
 
 const GROUPS: { title: string; kinds: SavedWorkItem['kind'][] }[] = [
-  { title: 'Writing', kinds: ['journal'] },
-  { title: 'Exercises', kinds: ['tool', 'energy_audit', 'exposure_ladder', 'thought_challenge', 'burnout_check'] },
-  { title: 'Skills', kinds: ['skill'] },
-  { title: 'Guided tracks', kinds: ['track'] },
+  { title: 'launch.writing', kinds: ['journal'] },
+  { title: 'launch.exercises', kinds: ['tool', 'energy_audit', 'exposure_ladder', 'thought_challenge', 'burnout_check'] },
+  { title: 'launch.skills', kinds: ['skill'] },
+  { title: 'launch.tracks', kinds: ['track'] },
 ];
 
 /** Everything the user started and can come back to, grouped by type. */

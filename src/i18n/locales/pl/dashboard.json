@@ -3297,5 +3297,16 @@
       "disclaimer": "Ten rachunek jest przeznaczony do złożenia we własnym towarzystwie ubezpieczeniowym. Theralink nie składa roszczeń i nie gwarantuje zwrotu kosztów."
     },
     "fetchError": "Nie udało się wczytać Twoich rachunków. Spróbuj ponownie."
+  },
+  "launch": {
+    "paused": "Wstrzymano",
+    "pausedBody": "Masz przerwę. Dni się nie liczą i nic się nie skończyło.",
+    "resume": "Wznów cel",
+    "writing": "Pisanie",
+    "exercises": "Ćwiczenia",
+    "skills": "Umiejętności",
+    "tracks": "Ścieżki z przewodnikiem",
+    "pickUp": "Wróć tam, gdzie skończyłeś",
+    "resumeBtn": "Wznów"
   }
 }

@@ -3284,5 +3284,16 @@
       "disclaimer": "Bu fiş, kendi sigorta şirketinize sunmanız için verilmiştir. Theralink talep sunmaz veya geri ödeme garantisi vermez."
     },
     "fetchError": "Makbuzlarınız yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "launch": {
+    "paused": "Duraklatıldı",
+    "pausedBody": "Mola veriyorsun. Günler sayılmıyor ve hiçbir şey bitmedi.",
+    "resume": "Odağa devam et",
+    "writing": "Yazılar",
+    "exercises": "Egzersizler",
+    "skills": "Beceriler",
+    "tracks": "Rehberli yollar",
+    "pickUp": "Kaldığın yerden devam et",
+    "resumeBtn": "Devam et"
   }
 }

@@ -3284,5 +3284,16 @@
       "disclaimer": "이 영수증은 본인의 보험사에 제출하기 위해 제공됩니다. Theralink는 청구를 제출하거나 환급을 보장하지 않습니다."
     },
     "fetchError": "영수증을 불러올 수 없습니다. 다시 시도해 주세요."
+  },
+  "launch": {
+    "paused": "일시정지됨",
+    "pausedBody": "휴식 중이에요. 날짜는 세지 않으며 끝난 것은 없어요.",
+    "resume": "목표 재개",
+    "writing": "글쓰기",
+    "exercises": "연습",
+    "skills": "기술",
+    "tracks": "가이드 트랙",
+    "pickUp": "멈춘 곳에서 이어하기",
+    "resumeBtn": "이어하기"
   }
 }

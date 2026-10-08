@@ -3286,5 +3286,16 @@
       "disclaimer": "Ce reçu est fourni pour que vous le soumettiez à votre propre assurance. Theralink ne soumet pas de réclamations et ne garantit pas de remboursement."
     },
     "fetchError": "Impossible de charger vos reçus. Veuillez réessayer."
+  },
+  "launch": {
+    "paused": "En pause",
+    "pausedBody": "Tu fais une pause. Les jours ne comptent pas et rien n'est terminé.",
+    "resume": "Reprendre l'objectif",
+    "writing": "Écriture",
+    "exercises": "Exercices",
+    "skills": "Compétences",
+    "tracks": "Parcours guidés",
+    "pickUp": "Reprends là où tu t'es arrêté",
+    "resumeBtn": "Reprendre"
   }
 }

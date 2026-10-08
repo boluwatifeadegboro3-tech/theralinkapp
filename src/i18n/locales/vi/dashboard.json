@@ -3282,5 +3282,16 @@
       "disclaimer": "Biên nhận này được cung cấp để bạn nộp cho công ty bảo hiểm của riêng bạn. Theralink không nộp yêu cầu bồi thường hay bảo đảm việc hoàn trả."
     },
     "fetchError": "Không thể tải biên lai của bạn. Vui lòng thử lại."
+  },
+  "launch": {
+    "paused": "Đã tạm dừng",
+    "pausedBody": "Bạn đang nghỉ. Ngày không được tính và chưa có gì kết thúc.",
+    "resume": "Tiếp tục mục tiêu",
+    "writing": "Bài viết",
+    "exercises": "Bài tập",
+    "skills": "Kỹ năng",
+    "tracks": "Lộ trình hướng dẫn",
+    "pickUp": "Tiếp tục từ chỗ bạn dừng lại",
+    "resumeBtn": "Tiếp tục"
   }
 }
