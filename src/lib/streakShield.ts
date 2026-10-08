@@ -1,8 +1,13 @@
 /**
  * Streak shield: one free "pass" every 14 days.
- * Stored in localStorage as a timestamp of the last used shield.
- * Logic: a missed day is forgiven if the user hasn't used a shield in the last 14 days
- * AND they check in the day after missing (i.e., their gap is exactly 2 days).
+ * Stored in localStorage as the timestamp a shield was last used, plus the
+ * specific check-in date it rescued. The date is what makes consumption
+ * idempotent: this module's calculation is called from multiple places
+ * (Dashboard, the Progress page's useCheckInStreak) and can re-run many
+ * times — on every render, on every refetch — while the same gap is still
+ * "active" (the user hasn't checked in yet today). Without recording which
+ * gap was already rescued, every one of those calls would re-consume the
+ * shield and keep pushing its 14-day cooldown into the future.
  */
 
 const SHIELD_KEY = 'streak_shield_last_used';
@@ -12,14 +17,29 @@ function toUTCDateStr(d: Date): string {
   return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
 }
 
-export function getShieldLastUsed(): Date | null {
+interface ShieldRecord { usedAt: string; rescuedDate: string }
+
+function readShieldRecord(): ShieldRecord | null {
   try {
     const stored = localStorage.getItem(SHIELD_KEY);
     if (!stored) return null;
-    return new Date(stored);
+    // Back-compat: earlier versions stored a bare ISO timestamp string with
+    // no rescuedDate. Treat that as "used, but for an unknown gap" so it
+    // still respects the cooldown without crashing on parse.
+    if (stored[0] !== '{') return { usedAt: stored, rescuedDate: '' };
+    const parsed = JSON.parse(stored);
+    if (parsed && typeof parsed.usedAt === 'string') return parsed as ShieldRecord;
+    return null;
   } catch {
     return null;
   }
+}
+
+export function getShieldLastUsed(): Date | null {
+  const record = readShieldRecord();
+  if (!record) return null;
+  const d = new Date(record.usedAt);
+  return Number.isNaN(d.getTime()) ? null : d;
 }
 
 export function isShieldAvailable(): boolean {
@@ -36,9 +56,12 @@ export function getDaysUntilNextShield(): number {
   return Math.max(0, Math.ceil(SHIELD_COOLDOWN_DAYS - daysSince));
 }
 
-export function useShield(): void {
+/** Consumes the shield for a specific rescued date, unless it was already consumed for that same date. */
+function consumeShieldForDate(rescuedDate: string): void {
   try {
-    localStorage.setItem(SHIELD_KEY, new Date().toISOString());
+    const existing = readShieldRecord();
+    if (existing && existing.rescuedDate === rescuedDate) return;
+    localStorage.setItem(SHIELD_KEY, JSON.stringify({ usedAt: new Date().toISOString(), rescuedDate }));
   } catch {
     // ignore
   }
@@ -70,15 +93,17 @@ export function calculateStreakWithShield(checkIns: { created_at: string }[]): {
   const twoDaysAgoStr = toUTCDateStr(twoDaysAgoDate);
 
   const mostRecentStr = uniqueDates[0];
-  const shieldAvailable = isShieldAvailable();
+  const existingRecord = readShieldRecord();
+  const alreadyRescuedThisGap = existingRecord?.rescuedDate === mostRecentStr;
+  const shieldAvailable = isShieldAvailable() || alreadyRescuedThisGap;
   let shieldUsed = false;
 
   // Normal streak alive check
   if (mostRecentStr !== todayStr && mostRecentStr !== yesterdayStr) {
     // Check if shield can rescue: user's last check in was 2 days ago (skipped yesterday)
     if (shieldAvailable && mostRecentStr === twoDaysAgoStr) {
-      // Activate shield
-      useShield();
+      // Activate shield (a no-op write if this exact gap already consumed it)
+      consumeShieldForDate(mostRecentStr);
       shieldUsed = true;
     } else {
       return { streak: 0, shieldUsed: false, shieldAvailable };
