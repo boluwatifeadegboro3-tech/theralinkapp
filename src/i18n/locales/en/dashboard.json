@@ -1966,7 +1966,7 @@
         "description": "Log how you are right now"
       },
       "check-in-history": {
-        "label": "Check-in history",
+        "label": "History",
         "description": "Look back at past check ins"
       },
       "journal": {
@@ -2521,7 +2521,7 @@
       "checkins": "Check-ins",
       "journal": "Journal",
       "ritual": "Evening ritual",
-      "toolkit": "Toolkit"
+      "toolkit": "Saved"
     },
     "gathering": "Gathering your check-ins…",
     "emptyState": "Your story starts with a single check-in. Take a moment when you're ready.",

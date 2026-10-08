@@ -169,23 +169,6 @@ export default function Overthinking() {
               {t('overthinking.saveForLater')}
             </button>
           </div>
-
-          <div className="flex justify-center mt-5">
-            <button
-              type="button"
-              disabled={!thought.trim()}
-              onClick={async () => {
-                await persistThought();
-                toast.success(t('overthinking.savedToast'));
-                setDoneReason('save');
-                setPhase('done');
-              }}
-              className="text-[12.5px] underline disabled:opacity-40 disabled:no-underline"
-              style={{ color: SOFT }}
-            >
-              {t('overthinking.saveForLater')}
-            </button>
-          </div>
         </div>
       )}
 

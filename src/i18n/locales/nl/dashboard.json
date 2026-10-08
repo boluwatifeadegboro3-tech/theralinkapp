@@ -1914,7 +1914,7 @@
         "description": "Leg vast hoe het nu met je gaat"
       },
       "check-in-history": {
-        "label": "Check-ingeschiedenis",
+        "label": "Geschiedenis",
         "description": "Kijk terug op eerdere check-ins"
       },
       "journal": {
@@ -2464,7 +2464,7 @@
       "checkins": "Check-ins",
       "journal": "Dagboek",
       "ritual": "Avondritueel",
-      "toolkit": "Toolkit"
+      "toolkit": "Opgeslagen"
     },
     "gathering": "Je check-ins worden verzameld…",
     "emptyState": "Jouw verhaal begint met één check-in. Neem een moment wanneer je er klaar voor bent.",

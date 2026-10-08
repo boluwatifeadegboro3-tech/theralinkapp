@@ -1912,7 +1912,7 @@
         "description": "Catat bagaimana keadaan Anda sekarang"
       },
       "check-in-history": {
-        "label": "Riwayat check-in",
+        "label": "Riwayat",
         "description": "Lihat kembali check-in sebelumnya"
       },
       "journal": {
@@ -2462,7 +2462,7 @@
       "checkins": "Check-in",
       "journal": "Jurnal",
       "ritual": "Ritual malam",
-      "toolkit": "Toolkit"
+      "toolkit": "Tersimpan"
     },
     "gathering": "Mengumpulkan check-in Anda…",
     "emptyState": "Cerita Anda dimulai dengan satu check-in. Luangkan waktu sejenak saat Anda siap.",
