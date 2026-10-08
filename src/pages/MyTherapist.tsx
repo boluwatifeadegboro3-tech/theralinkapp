@@ -148,6 +148,7 @@ export default function MyTherapist() {
     if (!user) return;
     setLoading(true);
 
+    try {
     // A person can be connected to more than one therapist, so fetch every
     // active link and work with the selected one (the first by default).
     const { data: allConns } = await supabase
@@ -275,8 +276,12 @@ export default function MyTherapist() {
     setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
     setLoadingAvailability(false);
     setPendingRequests((pendingReqs as any[]) || []);
-
-    setLoading(false);
+    } catch (err) {
+      console.error('MyTherapist fetchConnection failed', err);
+      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.loadErrorDescription'), variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const cancelSessionRequest = async (id: string) => {

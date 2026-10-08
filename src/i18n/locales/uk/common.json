@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Перемкнути деталі терапевта",
     "requestReschedule": "Запросити перенесення",
     "reschedulingSession": "Перенесення вашої сесії {{date}} — виберіть новий час нижче.",
-    "cancelReschedule": "Скасувати"
+    "cancelReschedule": "Скасувати",
+    "loadErrorDescription": "Під час завантаження зв'язку з вашим терапевтом сталася помилка. Спробуйте ще раз."
   },
   "actions": {
     "save": "Зберегти",

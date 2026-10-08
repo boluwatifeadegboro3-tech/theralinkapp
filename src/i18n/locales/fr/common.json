@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Afficher ou masquer les détails du thérapeute",
     "requestReschedule": "Demander un report",
     "reschedulingSession": "Report de votre séance du {{date}} — choisissez un nouveau créneau ci-dessous.",
-    "cancelReschedule": "Annuler"
+    "cancelReschedule": "Annuler",
+    "loadErrorDescription": "Une erreur s'est produite lors du chargement de votre connexion avec le thérapeute. Veuillez réessayer."
   },
   "actions": {
     "save": "Enregistrer",

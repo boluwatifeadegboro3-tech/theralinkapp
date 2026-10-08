@@ -100,6 +100,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
     setLoading(true);
 
     const fetchAll = async () => {
+      try {
       const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
@@ -156,7 +157,12 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
       setNextSession(sessionsRes.data?.[0] || null);
       setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
       setAssessmentScores((assessRes.data as AssessmentScore[]) || []);
-      setLoading(false);
+      } catch (err) {
+        console.error('ClientDetailSheet fetchAll failed', err);
+        toast({ title: t('clientDetail.errorTitle'), description: t('clientDetail.loadAllFailedDesc'), variant: 'destructive' });
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchAll();

@@ -79,18 +79,21 @@ export function HomeView({
     if (!user) return;
     let cancelled = false;
     (async () => {
-      const dayStart = startOfDay(new Date());
-      const dayEnd = endOfDay(new Date());
-      const { data } = await (supabase as any)
-        .from('therapist_client_video_sessions')
-        .select('id, scheduled_for, duration_minutes, therapist_client_id')
-        .eq('status', 'scheduled')
-        .gte('scheduled_for', dayStart.toISOString())
-        .lte('scheduled_for', dayEnd.toISOString())
-        .order('scheduled_for');
-      if (!cancelled) {
-        setTodaySessions((data as SessionRow[]) || []);
-        setLoadingSessions(false);
+      try {
+        const dayStart = startOfDay(new Date());
+        const dayEnd = endOfDay(new Date());
+        const { data } = await (supabase as any)
+          .from('therapist_client_video_sessions')
+          .select('id, scheduled_for, duration_minutes, therapist_client_id')
+          .eq('status', 'scheduled')
+          .gte('scheduled_for', dayStart.toISOString())
+          .lte('scheduled_for', dayEnd.toISOString())
+          .order('scheduled_for');
+        if (!cancelled) setTodaySessions((data as SessionRow[]) || []);
+      } catch (err) {
+        console.error('HomeView today sessions fetch failed', err);
+      } finally {
+        if (!cancelled) setLoadingSessions(false);
       }
     })();
     return () => { cancelled = true; };

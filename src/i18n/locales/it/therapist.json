@@ -171,7 +171,8 @@
     "completedColonModule": "Completato: {{title}}",
     "startedColonTrack": "Iniziato: {{name}}",
     "loadFailedFallback": "Qualcosa è andato storto nel caricamento di questo cliente.",
-    "missingIdError": "A questo link del cliente manca un ID."
+    "missingIdError": "A questo link del cliente manca un ID.",
+    "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova."
   },
   "invite": {
     "title": "Invita Cliente",
@@ -604,7 +605,8 @@
     "invitationDeclined": "Invito rifiutato",
     "disconnectConfirm": "Disconnettersi da questo terapeuta? Non vedrà più le tue riflessioni condivise.",
     "couldNotDisconnect": "Impossibile disconnettersi",
-    "disconnectedTitle": "Disconnesso"
+    "disconnectedTitle": "Disconnesso",
+    "loadErrorDesc": "Si è verificato un errore durante il caricamento delle tue connessioni. Riprova."
   },
   "findSupportPage": {
     "metaTitle": "Cerchi un terapeuta? | Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "Questo cliente ha disattivato la condivisione IA con il proprio terapeuta.",
       "errorTitle": "Errore",
       "errorDesc": "Impossibile generare la preparazione della sessione."
-    }
+    },
+    "loadErrorTitle": "Impossibile caricare la dashboard",
+    "loadErrorDesc": "Si è verificato un errore durante il caricamento dei tuoi clienti. Riprova."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Trova Supporto",
     "subtitle": "Sfoglia terapeuti verificati e richiedi una sessione.",
     "viewPendingRequests": "Vedi richieste in attesa",
-    "viewProfile": "Vedi profilo"
+    "viewProfile": "Vedi profilo",
+    "loadErrorTitle": "Impossibile caricare i terapeuti",
+    "loadErrorDesc": "Si è verificato un errore durante il caricamento della directory dei terapeuti. Riprova."
   },
   "pending": {
     "signOut": "Esci",

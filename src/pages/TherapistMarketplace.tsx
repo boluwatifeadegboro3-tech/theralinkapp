@@ -8,6 +8,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
@@ -197,6 +198,7 @@ function Card({
 
 export default function TherapistMarketplace() {
   const { t } = useTranslation('therapist');
+  const { toast } = useToast();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -219,13 +221,18 @@ export default function TherapistMarketplace() {
     (async () => {
       const { data, error } = await supabase.rpc('get_discoverable_therapists');
       if (cancelled) return;
-      if (!error && data) setTherapists(data as DiscoverableTherapist[]);
+      if (!error && data) {
+        setTherapists(data as DiscoverableTherapist[]);
+      } else if (error) {
+        console.error('TherapistMarketplace fetch failed', error);
+        toast({ title: t('marketplace.loadErrorTitle'), description: t('marketplace.loadErrorDesc'), variant: 'destructive' });
+      }
       setLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [t, toast]);
 
   // Load existing connections + pending client_requests to seed state
   useEffect(() => {

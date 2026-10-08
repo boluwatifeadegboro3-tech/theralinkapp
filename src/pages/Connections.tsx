@@ -79,6 +79,7 @@ export default function Connections() {
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
+    try {
     const [{ data: reqs }, { data: invs }, { data: tcs }, { data: hist }] = await Promise.all([
       supabase.from('client_requests').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }),
       (supabase as any).from('client_invitations').select('*').order('created_at', { ascending: false }),
@@ -142,8 +143,13 @@ export default function Connections() {
       ...allInvs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
     ]);
     setHistory(attach((hist || []) as HistoryRow[]));
-    setLoading(false);
-  }, [user]);
+    } catch (err) {
+      console.error('Connections load failed', err);
+      toast({ title: t('connectionsPage.errorTitle'), description: t('connectionsPage.loadErrorDesc'), variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  }, [user, t, toast]);
 
   useEffect(() => { load(); }, [load]);
 

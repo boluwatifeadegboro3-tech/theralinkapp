@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Переключить сведения о терапевте",
     "requestReschedule": "Запросить перенос",
     "reschedulingSession": "Перенос вашей сессии {{date}} — выберите новое время ниже.",
-    "cancelReschedule": "Отмена"
+    "cancelReschedule": "Отмена",
+    "loadErrorDescription": "Что-то пошло не так при загрузке данных о вашем терапевте. Попробуйте снова."
   },
   "actions": {
     "save": "Сохранить",

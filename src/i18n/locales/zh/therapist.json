@@ -171,7 +171,8 @@
     "completedColonModule": "已完成：{{title}}",
     "startedColonTrack": "已开始：{{name}}",
     "loadFailedFallback": "加载该客户信息时出现问题。",
-    "missingIdError": "该客户链接缺少 ID。"
+    "missingIdError": "该客户链接缺少 ID。",
+    "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。"
   },
   "invite": {
     "title": "邀请客户",
@@ -604,7 +605,8 @@
     "invitationDeclined": "邀请已拒绝",
     "disconnectConfirm": "与这位治疗师断开连接？他们将不再能看到您分享的反思内容。",
     "couldNotDisconnect": "无法断开连接",
-    "disconnectedTitle": "已断开连接"
+    "disconnectedTitle": "已断开连接",
+    "loadErrorDesc": "加载您的联系信息时出现问题。请重试。"
   },
   "findSupportPage": {
     "metaTitle": "正在寻找治疗师？| Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "该客户已关闭与治疗师的 AI 共享功能。",
       "errorTitle": "出错了",
       "errorDesc": "生成疗程准备失败。"
-    }
+    },
+    "loadErrorTitle": "无法加载您的仪表板",
+    "loadErrorDesc": "加载您的客户时出现问题。请重试。"
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "寻找支持",
     "subtitle": "浏览经过审核的治疗师并申请疗程。",
     "viewPendingRequests": "查看待处理请求",
-    "viewProfile": "查看资料"
+    "viewProfile": "查看资料",
+    "loadErrorTitle": "无法加载治疗师列表",
+    "loadErrorDesc": "加载治疗师目录时出现问题。请重试。"
   },
   "pending": {
     "signOut": "退出登录",

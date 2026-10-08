@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Tampilkan/sembunyikan detail terapis",
     "requestReschedule": "Minta penjadwalan ulang",
     "reschedulingSession": "Menjadwalkan ulang sesi Anda pada {{date}} — pilih waktu baru di bawah.",
-    "cancelReschedule": "Batal"
+    "cancelReschedule": "Batal",
+    "loadErrorDescription": "Terjadi kesalahan saat memuat koneksi terapis Anda. Silakan coba lagi."
   },
   "actions": {
     "save": "Simpan",

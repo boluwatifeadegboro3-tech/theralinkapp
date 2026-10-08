@@ -305,7 +305,8 @@
     "toggleDetailsAriaLabel": "Therapeutendetails ein-/ausblenden",
     "requestReschedule": "Verschiebung anfragen",
     "reschedulingSession": "Deine Sitzung am {{date}} wird verschoben — wähle unten eine neue Zeit.",
-    "cancelReschedule": "Abbrechen"
+    "cancelReschedule": "Abbrechen",
+    "loadErrorDescription": "Beim Laden deiner Therapeutenverbindung ist ein Fehler aufgetreten. Bitte versuche es erneut."
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",

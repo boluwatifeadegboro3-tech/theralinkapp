@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Przełącz szczegóły terapeuty",
     "requestReschedule": "Poproś o zmianę terminu",
     "reschedulingSession": "Zmiana terminu sesji z {{date}} — wybierz nowy termin poniżej.",
-    "cancelReschedule": "Anuluj"
+    "cancelReschedule": "Anuluj",
+    "loadErrorDescription": "Coś poszło nie tak podczas wczytywania połączenia z terapeutą. Spróbuj ponownie."
   },
   "actions": {
     "save": "Zapisz",

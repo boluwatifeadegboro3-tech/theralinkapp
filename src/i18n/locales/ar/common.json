@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "إظهار/إخفاء تفاصيل المعالج",
     "requestReschedule": "طلب إعادة جدولة",
     "reschedulingSession": "إعادة جدولة جلستك في {{date}} — اختر وقتًا جديدًا أدناه.",
-    "cancelReschedule": "إلغاء"
+    "cancelReschedule": "إلغاء",
+    "loadErrorDescription": "حدث خطأ أثناء تحميل بيانات معالجك. يرجى المحاولة مرة أخرى."
   },
   "actions": {
     "save": "حفظ",

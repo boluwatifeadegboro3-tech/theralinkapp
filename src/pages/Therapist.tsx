@@ -208,6 +208,7 @@ export default function Therapist() {
     if (!user) return;
     if (!hasLoadedRef.current) setLoading(true);
 
+    try {
     const weekStart = startOfWeek(new Date());
     const weekEnd = endOfWeek(new Date());
 
@@ -433,10 +434,14 @@ export default function Therapist() {
     } else {
       setClients([]);
     }
-
-    hasLoadedRef.current = true;
-    setLoading(false);
-  }, [user]);
+    } catch (err) {
+      console.error('Therapist dashboard fetchData failed', err);
+      toast({ title: t('console.loadErrorTitle'), description: t('console.loadErrorDesc'), variant: 'destructive' });
+    } finally {
+      hasLoadedRef.current = true;
+      setLoading(false);
+    }
+  }, [user, t, toast]);
 
   useEffect(() => {
     if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();

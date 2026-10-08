@@ -202,7 +202,8 @@
     "completedColonModule": "Ukończono: {{title}}",
     "startedColonTrack": "Rozpoczęto: {{name}}",
     "loadFailedFallback": "Coś poszło nie tak podczas wczytywania tego klienta.",
-    "missingIdError": "Temu linkowi klienta brakuje identyfikatora."
+    "missingIdError": "Temu linkowi klienta brakuje identyfikatora.",
+    "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie."
   },
   "invite": {
     "title": "Zaproś klienta",
@@ -635,7 +636,8 @@
     "invitationDeclined": "Zaproszenie odrzucone",
     "disconnectConfirm": "Rozłączyć się z tym terapeutą? Nie będzie już widział Twoich udostępnionych refleksji.",
     "couldNotDisconnect": "Nie udało się rozłączyć",
-    "disconnectedTitle": "Rozłączono"
+    "disconnectedTitle": "Rozłączono",
+    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania Twoich połączeń. Spróbuj ponownie."
   },
   "findSupportPage": {
     "metaTitle": "Szukasz terapeuty? | Theralink",
@@ -1071,7 +1073,9 @@
       "unavailableDesc": "Ten klient wyłączył udostępnianie AI swojemu terapeucie.",
       "errorTitle": "Błąd",
       "errorDesc": "Nie udało się wygenerować przygotowania do sesji."
-    }
+    },
+    "loadErrorTitle": "Nie udało się wczytać panelu",
+    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania klientów. Spróbuj ponownie."
   },
   "marketplace": {
     "therapistFallback": "Terapeuta",
@@ -1087,7 +1091,9 @@
     "heading": "Znajdź wsparcie",
     "subtitle": "Przeglądaj zweryfikowanych terapeutów i poproś o sesję.",
     "viewPendingRequests": "Zobacz oczekujące prośby",
-    "viewProfile": "Zobacz profil"
+    "viewProfile": "Zobacz profil",
+    "loadErrorTitle": "Nie udało się wczytać terapeutów",
+    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania katalogu terapeutów. Spróbuj ponownie."
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "Administratorzy mogą jeszcze tego nie widzieć. Skontaktuj się z pomocą techniczną, jeśli nie otrzymasz odpowiedzi.",

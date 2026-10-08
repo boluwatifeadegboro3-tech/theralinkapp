@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Therapeutgegevens tonen of verbergen",
     "requestReschedule": "Verzetten aanvragen",
     "reschedulingSession": "Je sessie op {{date}} wordt verzet — kies hieronder een nieuwe tijd.",
-    "cancelReschedule": "Annuleren"
+    "cancelReschedule": "Annuleren",
+    "loadErrorDescription": "Er is iets misgegaan bij het laden van je therapeutverbinding. Probeer het opnieuw."
   },
   "actions": {
     "save": "Opslaan",

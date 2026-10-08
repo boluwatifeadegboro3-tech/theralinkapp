@@ -202,7 +202,8 @@
     "completedColonModule": "Hoàn thành: {{title}}",
     "startedColonTrack": "Bắt đầu: {{name}}",
     "loadFailedFallback": "Đã xảy ra sự cố khi tải khách hàng này.",
-    "missingIdError": "Liên kết khách hàng này thiếu ID."
+    "missingIdError": "Liên kết khách hàng này thiếu ID.",
+    "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại."
   },
   "invite": {
     "title": "Mời khách hàng",
@@ -635,7 +636,8 @@
     "invitationDeclined": "Đã từ chối lời mời",
     "disconnectConfirm": "Ngắt kết nối với chuyên gia trị liệu này? Họ sẽ không còn thấy các suy ngẫm bạn đã chia sẻ nữa.",
     "couldNotDisconnect": "Không thể ngắt kết nối",
-    "disconnectedTitle": "Đã ngắt kết nối"
+    "disconnectedTitle": "Đã ngắt kết nối",
+    "loadErrorDesc": "Đã xảy ra lỗi khi tải các kết nối của bạn. Vui lòng thử lại."
   },
   "findSupportPage": {
     "metaTitle": "Đang tìm chuyên gia trị liệu? | Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "Khách hàng này đã tắt chia sẻ AI với chuyên gia trị liệu của họ.",
       "errorTitle": "Lỗi",
       "errorDesc": "Không thể tạo bản chuẩn bị buổi trị liệu."
-    }
+    },
+    "loadErrorTitle": "Không thể tải trang tổng quan của bạn",
+    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh sách khách hàng của bạn. Vui lòng thử lại."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Tìm kiếm hỗ trợ",
     "subtitle": "Duyệt qua các nhà trị liệu đã được xác minh và yêu cầu một buổi trị liệu.",
     "viewPendingRequests": "Xem các yêu cầu đang chờ",
-    "viewProfile": "Xem hồ sơ"
+    "viewProfile": "Xem hồ sơ",
+    "loadErrorTitle": "Không thể tải danh sách chuyên gia trị liệu",
+    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh bạ chuyên gia trị liệu. Vui lòng thử lại."
   },
   "pending": {
     "signOut": "Đăng xuất",
