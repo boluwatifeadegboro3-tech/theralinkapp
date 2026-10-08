@@ -72,7 +72,7 @@
     "pronounsCustomPlaceholder": "Hoặc tự nhập",
     "preferNotToSay": "Không muốn tiết lộ",
     "languagePrefsLabel": "Tùy chọn về cách diễn đạt",
-    "languagePrefsHint": "Chọn bao nhiêu tùy ý. Để trống nếu bạn không có yêu cầu gì.",
+    "languagePrefsHint": "Chọn tối đa 2 mục. Thera sẽ luôn tuân theo. Để trống nếu bạn không có yêu cầu gì.",
     "options": {
       "plain_language": {
         "label": "Ngôn ngữ đơn giản",

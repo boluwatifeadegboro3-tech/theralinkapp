@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "أو اكتب ضمائرك الخاصة",
     "preferNotToSay": "أفضل عدم الإفصاح",
     "languagePrefsLabel": "تفضيلات اللغة",
-    "languagePrefsHint": "اختر ما يناسبك. اتركه فارغًا إذا لم يكن لديك تفضيل.",
+    "languagePrefsHint": "اختر خيارين كحد أقصى. ستلتزم Thera بهما دائمًا. اتركه فارغًا إذا لم يكن لديك تفضيل.",
     "options": {
       "plain_language": {
         "label": "لغة بسيطة",

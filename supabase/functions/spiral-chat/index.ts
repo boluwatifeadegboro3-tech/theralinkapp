@@ -5,6 +5,7 @@ import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -199,21 +200,24 @@ serve(async (req) => {
     let nickname = "";
     let supportPreference = "balanced";
     let spiralHistoryContext = "";
+    let tonePrompt = "";
     
     try {
       // Fetch extended user profile
       const { data: profile } = await supabase
         .from("profiles")
         .select(`
-          nickname, 
-          onboarding_goals, 
+          nickname,
+          onboarding_goals,
           country,
           coping_patterns,
           intensity_level,
           support_goals,
           support_preference,
           energy_level,
-          additional_context
+          additional_context,
+          tone_preferences,
+          pronouns
         `)
         .eq("id", authenticatedUserId)
         .single();
@@ -221,10 +225,12 @@ serve(async (req) => {
       if (profile?.nickname) {
         nickname = profile.nickname;
       }
-      
+
       if (profile?.support_preference) {
         supportPreference = profile.support_preference;
       }
+
+      tonePrompt = buildTonePrompt(profile);
 
       // Fetch recent check-ins with reflections (last 10)
       const { data: recentCheckIns } = await supabase
@@ -361,9 +367,9 @@ serve(async (req) => {
     const languageInstruction = buildLanguageInstruction(language);
 
     if (mode === 'analysis') {
-      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${languageInstruction}`;
+      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${tonePrompt}${languageInstruction}`;
     } else if (mode === 'custom-analysis') {
-      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${languageInstruction}`;
+      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}${tonePrompt}${languageInstruction}`;
     } else {
       // Real, verified crisis routes for a user-confirmed country
       // (src/hooks/useCrisisCountry.ts), the safe directory link for every

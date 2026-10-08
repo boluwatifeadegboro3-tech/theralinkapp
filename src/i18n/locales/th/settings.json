@@ -100,7 +100,7 @@
     "pronounsCustomPlaceholder": "หรือพิมพ์คำของคุณเอง",
     "preferNotToSay": "ไม่ต้องการระบุ",
     "languagePrefsLabel": "รูปแบบภาษาที่ต้องการ",
-    "languagePrefsHint": "เลือกได้มากเท่าที่ต้องการ เว้นว่างไว้หากไม่มีข้อกำหนดเฉพาะ",
+    "languagePrefsHint": "เลือกได้สูงสุด 2 ข้อ Thera จะปฏิบัติตามเสมอ เว้นว่างไว้หากไม่มีข้อกำหนดเฉพาะ",
     "options": {
       "plain_language": {
         "label": "ภาษาเข้าใจง่าย",

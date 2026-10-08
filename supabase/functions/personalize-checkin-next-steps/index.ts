@@ -15,6 +15,7 @@ import {
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 
 const corsHeaders = {
@@ -92,6 +93,18 @@ serve(async (req) => {
       });
     }
 
+    // authClient above forwards no Authorization header (only the bearer
+    // token is checked manually via getClaims), so a profiles read through
+    // it would be RLS-denied — use a service-role client so tone
+    // preferences are actually read, not silently dropped.
+    const pcnsAdmin = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: toneProfile } = await pcnsAdmin
+      .from("profiles")
+      .select("tone_preferences, pronouns")
+      .eq("id", pcnsUserId)
+      .maybeSingle();
+    const tonePrompt = buildTonePrompt(toneProfile);
+
     const openingText = String(signals?.openingText ?? "").slice(0, 800);
     const oneSentence = String(signals?.oneSentence ?? "").slice(0, 400);
     const moodWords = Array.isArray(signals?.moodWords) ? signals.moodWords.slice(0, 6) : [];
@@ -155,7 +168,7 @@ Rules for ADDED Theralink steps:
 - Only offer a "track" kind for something the person keeps returning to, never as a fix for this moment. Prefer short kinds when they are in distress right now.
 ${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life, catalogue and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
 - "theme" may be rewritten in under 6 words.
-- Return strictly valid JSON, no markdown, no commentary.${buildLanguageInstruction(body?.language, "Only \"theme\", \"title\", \"detail\", and any \"cta\" text you write yourself are shown to the user and must be in that language. Keep \"id\", \"route\", \"tool\", \"when\", \"durationMin\", \"catalog_key\", and \"concern\" exactly as given or in the fixed English values specified above — never translate those, they are matched elsewhere in the app.")}`;
+- Return strictly valid JSON, no markdown, no commentary.${tonePrompt}${buildLanguageInstruction(body?.language, "Only \"theme\", \"title\", \"detail\", and any \"cta\" text you write yourself are shown to the user and must be in that language. Keep \"id\", \"route\", \"tool\", \"when\", \"durationMin\", \"catalog_key\", and \"concern\" exactly as given or in the fixed English values specified above — never translate those, they are matched elsewhere in the app.")}`;
 
 
     const userPayload = {

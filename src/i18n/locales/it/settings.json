@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Oppure scrivi il tuo",
     "preferNotToSay": "Preferisco non dirlo",
     "languagePrefsLabel": "Preferenze linguistiche",
-    "languagePrefsHint": "Scegline quante vuoi. Lascia vuoto se non hai preferenze.",
+    "languagePrefsHint": "Scegli fino a 2 opzioni. Thera le seguirà sempre. Lascia vuoto se non hai preferenze.",
     "options": {
       "plain_language": {
         "label": "Linguaggio semplice",

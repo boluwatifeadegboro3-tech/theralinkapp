@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Of typ je eigen",
     "preferNotToSay": "Zeg ik liever niet",
     "languagePrefsLabel": "Taalvoorkeuren",
-    "languagePrefsHint": "Kies er zoveel als je wilt. Laat leeg als je geen voorkeur hebt.",
+    "languagePrefsHint": "Kies maximaal 2. Thera volgt deze altijd. Laat leeg als je geen voorkeur hebt.",
     "options": {
       "plain_language": {
         "label": "Eenvoudige taal",

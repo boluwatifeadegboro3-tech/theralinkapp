@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "または自分で入力",
     "preferNotToSay": "言いたくない",
     "languagePrefsLabel": "言葉づかいの希望",
-    "languagePrefsHint": "好きなだけ選んでください。特に希望がなければ空欄のままで構いません。",
+    "languagePrefsHint": "最大2つまで選んでください。Theraは必ずそれに従います。特に希望がなければ空欄のままで構いません。",
     "options": {
       "plain_language": {
         "label": "平易な言葉",

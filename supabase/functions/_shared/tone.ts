@@ -43,5 +43,5 @@ export function buildTonePrompt(profile: {
 
   if (lines.length === 0) return "";
 
-  return `\n\n## How This Person Wants To Be Spoken To (they chose these — follow them exactly)\n- ${lines.join("\n- ")}`;
+  return `\n\n## How This Person Wants To Be Spoken To (mandatory — they chose these themselves; always follow every one of them, in every reply, with no exceptions other than the safety override stated below)\n- ${lines.join("\n- ")}`;
 }

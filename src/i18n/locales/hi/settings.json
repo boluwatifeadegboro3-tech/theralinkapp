@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "या अपना खुद का लिखें",
     "preferNotToSay": "बताना नहीं चाहेंगे",
     "languagePrefsLabel": "भाषा प्राथमिकताएं",
-    "languagePrefsHint": "जितनी चाहें उतनी चुनें। यदि कोई प्राथमिकता नहीं है तो खाली छोड़ दें।",
+    "languagePrefsHint": "अधिकतम 2 चुनें। Thera हमेशा इनका पालन करेगा। यदि कोई प्राथमिकता नहीं है तो खाली छोड़ दें।",
     "options": {
       "plain_language": {
         "label": "सरल भाषा",

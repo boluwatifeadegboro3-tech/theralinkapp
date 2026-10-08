@@ -70,8 +70,13 @@ export function ToneSettings() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
+  const MAX_TONES = 2;
   const toggleTone = (key: string) =>
-    setTones((prev) => (prev.includes(key) ? prev.filter((t) => t !== key) : [...prev, key]));
+    setTones((prev) => {
+      if (prev.includes(key)) return prev.filter((t) => t !== key);
+      if (prev.length >= MAX_TONES) return prev;
+      return [...prev, key];
+    });
 
   return (
     <Card>
@@ -161,17 +166,22 @@ export function ToneSettings() {
           <div className="grid gap-2 sm:grid-cols-2">
             {TONE_OPTION_KEYS.map((key) => {
               const active = tones.includes(key);
+              const disabled = !active && tones.length >= MAX_TONES;
               return (
                 <button
                   key={key}
                   type="button"
                   aria-pressed={active}
+                  aria-disabled={disabled}
+                  disabled={disabled}
                   onClick={() => toggleTone(key)}
                   className={cn(
                     'rounded-xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     active
                       ? 'border-primary bg-primary/5'
-                      : 'border-border hover:border-primary/40',
+                      : disabled
+                        ? 'border-border opacity-40 cursor-not-allowed'
+                        : 'border-border hover:border-primary/40',
                   )}
                 >
                   <span className="flex items-center justify-between gap-2">
