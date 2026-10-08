@@ -2722,7 +2722,8 @@
       "beliefExamination": "Examen des croyances",
       "focusPath": "Le focus du jour",
       "savedRecommendation": "Recommandation enregistrée",
-      "exercise": "Exercice"
+      "exercise": "Exercice",
+      "overthinkingReset": "Réinitialisation des ruminations"
     },
     "preview": {
       "moodBetter": "Vous vous êtes senti(e) un peu mieux après",

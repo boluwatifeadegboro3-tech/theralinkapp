@@ -474,7 +474,13 @@
     "thatsEnough": "vậy là đủ",
     "done": "Vòng lặp đã bị ngắt tạm thời.",
     "doneBody": "Nếu nó bắt đầu lại, đó là điều bình thường. Bạn biết cách ngắt nó.",
-    "writtenLabel": "Những gì bạn đã viết"
+    "writtenLabel": "Những gì bạn đã viết",
+    "saveForLater": "Chỉ cần lưu lại — mình không cần bài tập",
+    "savedToast": "Đã lưu. Bạn có thể tìm thấy trong Công việc đã lưu.",
+    "savedHeading": "Điều đó đã được viết ra.",
+    "savedBody": "Giờ nó không cần phải ở trong đầu bạn nữa. Hãy quay lại khi bạn sẵn sàng.",
+    "underneathHeading": "Cảm ơn bạn đã đi sâu hơn.",
+    "underneathBody": "Dù bạn đã tìm thấy điều gì, nó đã được lưu lại. Bạn có thể quay lại bất cứ lúc nào."
   },
   "overwhelmed": {
     "settleHeading": "Hãy làm chậm hơi thở trước.",

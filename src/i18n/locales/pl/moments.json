@@ -474,7 +474,13 @@
     "thatsEnough": "wystarczy",
     "done": "Pętla jest na razie przerwana.",
     "doneBody": "Jeśli zacznie się od nowa, to normalne. Wiesz, jak ją przerwać.",
-    "writtenLabel": "To, co napisałeś"
+    "writtenLabel": "To, co napisałeś",
+    "saveForLater": "Po prostu to zapisz — nie potrzebuję ćwiczenia",
+    "savedToast": "Zapisano. Znajdziesz to w Zapisanej pracy.",
+    "savedHeading": "To już jest zapisane.",
+    "savedBody": "Nie musi teraz zostawać w twojej głowie. Wróć do tego, gdy będziesz gotowy.",
+    "underneathHeading": "Dziękujemy, że poszedłeś głębiej.",
+    "underneathBody": "Cokolwiek odkryłeś, jest zapisane. Możesz do tego wrócić w każdej chwili."
   },
   "overwhelmed": {
     "settleHeading": "Najpierw spowolnijmy oddech.",

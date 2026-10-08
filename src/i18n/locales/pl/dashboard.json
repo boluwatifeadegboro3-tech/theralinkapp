@@ -2734,7 +2734,8 @@
       "beliefExamination": "Badanie przekonań",
       "focusPath": "Dzisiejszy priorytet",
       "savedRecommendation": "Zapisana rekomendacja",
-      "exercise": "Ćwiczenie"
+      "exercise": "Ćwiczenie",
+      "overthinkingReset": "Reset nadmiernego myślenia"
     },
     "preview": {
       "moodBetter": "Czuł(a) się nieco lepiej później",

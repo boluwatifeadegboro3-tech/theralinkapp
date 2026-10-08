@@ -474,7 +474,13 @@
     "thatsEnough": "es suficiente",
     "done": "El bucle está roto por ahora.",
     "doneBody": "Si vuelve a empezar, es normal. Sabes cómo interrumpirlo.",
-    "writtenLabel": "Lo que escribiste"
+    "writtenLabel": "Lo que escribiste",
+    "saveForLater": "Solo guardar esto — no necesito el ejercicio",
+    "savedToast": "Guardado. Lo encontrarás en tu Trabajo guardado.",
+    "savedHeading": "Eso ya quedó escrito.",
+    "savedBody": "No tiene que quedarse en tu cabeza ahora mismo. Vuelve a ello cuando estés listo.",
+    "underneathHeading": "Gracias por ir más profundo.",
+    "underneathBody": "Sea lo que sea que hayas encontrado, está guardado. Puedes retomarlo cuando quieras."
   },
   "overwhelmed": {
     "settleHeading": "Primero, calmemos la respiración.",

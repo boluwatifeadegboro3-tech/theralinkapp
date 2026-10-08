@@ -2734,7 +2734,8 @@
       "beliefExamination": "Перевірка переконань",
       "focusPath": "Фокус сьогодні",
       "savedRecommendation": "Збережена рекомендація",
-      "exercise": "Вправа"
+      "exercise": "Вправа",
+      "overthinkingReset": "Скидання нав'язливих думок"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

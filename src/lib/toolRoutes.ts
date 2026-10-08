@@ -42,6 +42,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   moment_spiralling: { itemKey: 'momentSpiralling', route: '/moments/spiralling', category: 'moments', isTool: true },
   moment_grief: { itemKey: 'momentGrief', route: '/moments/grief', category: 'moments', isTool: true },
   moment_far_away: { itemKey: 'momentFaraway', route: '/moments/faraway', category: 'moments', isTool: true },
+  overthinking_reset: { itemKey: 'overthinkingReset', route: '/moments/overthinking', category: 'moments', isTool: true },
   behavioral_activation: { toolsKey: 'behavioralActivation', route: '/tools?tool=behaviour-log', category: 'patterns', isTool: true },
   micro_goals: { toolsKey: 'microTaskGoals', route: '/tools?tool=micro-goals', category: 'behaviourChange', isTool: true },
   urge_surfing: { toolsKey: 'urgeSurfingTimer', route: '/tools?tool=urge-surfing', category: 'emotions', isTool: true },

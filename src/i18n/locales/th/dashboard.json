@@ -2720,7 +2720,8 @@
       "beliefExamination": "การตรวจสอบความเชื่อ",
       "focusPath": "จุดโฟกัสของวันนี้",
       "savedRecommendation": "คำแนะนำที่บันทึกไว้",
-      "exercise": "แบบฝึกหัด"
+      "exercise": "แบบฝึกหัด",
+      "overthinkingReset": "รีเซ็ตความคิดวนเวียน"
     },
     "preview": {
       "moodBetter": "รู้สึกดีขึ้นเล็กน้อยหลังจากนั้น",

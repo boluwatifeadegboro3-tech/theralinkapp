@@ -2723,7 +2723,8 @@
       "beliefExamination": "Überzeugungsprüfung",
       "focusPath": "Der heutige Fokus",
       "savedRecommendation": "Gespeicherte Empfehlung",
-      "exercise": "Übung"
+      "exercise": "Übung",
+      "overthinkingReset": "Grübel-Reset"
     },
     "preview": {
       "moodBetter": "Fühlte sich danach etwas besser",

@@ -2723,7 +2723,8 @@
       "beliefExamination": "信念检视",
       "focusPath": "今日重点",
       "savedRecommendation": "已保存的建议",
-      "exercise": "练习"
+      "exercise": "练习",
+      "overthinkingReset": "过度思考重置"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",

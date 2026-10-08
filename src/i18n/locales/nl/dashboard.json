@@ -2722,7 +2722,8 @@
       "beliefExamination": "Overtuigingen onderzoeken",
       "focusPath": "De focus van vandaag",
       "savedRecommendation": "Opgeslagen aanbeveling",
-      "exercise": "Oefening"
+      "exercise": "Oefening",
+      "overthinkingReset": "Piekerreset"
     },
     "preview": {
       "moodBetter": "Voelde zich daarna iets beter",
