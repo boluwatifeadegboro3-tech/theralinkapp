@@ -43,7 +43,6 @@ import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggest
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { TherapistConnectionBanner } from '@/components/therapist';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
@@ -323,11 +322,6 @@ export default function Dashboard() {
                     <PageErrorBoundary>
                       <PendingInvitationsCard />
                       <ConnectionsCard />
-                    </PageErrorBoundary>
-                  )}
-                  {user && (
-                    <PageErrorBoundary>
-                      <TherapistConnectionBanner userId={user.id} />
                     </PageErrorBoundary>
                   )}
                   <PageErrorBoundary>
