@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Ga zo door, geweldig werk.",
     "logErrorTitle": "Fout",
     "logErrorDescription": "Oefening kon niet worden geregistreerd. Probeer het opnieuw."
+  },
+  "guidedSteps": {
+    "stepOf": "Stap {{current}} van {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Langzaam",
+    "paceGentle": "Zacht",
+    "paceSteady": "Gelijkmatig",
+    "previousStep": "Vorige stap",
+    "pauseGuide": "Gids pauzeren",
+    "resumeGuide": "Gids hervatten",
+    "replayStep": "Deze stap herhalen",
+    "turnVoiceOff": "Stem uitschakelen",
+    "turnVoiceOn": "Stem inschakelen",
+    "nextStep": "Volgende stap"
   }
 }

@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Tak trzymaj, świetna robota.",
     "logErrorTitle": "Błąd",
     "logErrorDescription": "Nie udało się zapisać ćwiczenia. Spróbuj ponownie."
+  },
+  "guidedSteps": {
+    "stepOf": "Krok {{current}} z {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Wolne",
+    "paceGentle": "Delikatne",
+    "paceSteady": "Stałe",
+    "previousStep": "Poprzedni krok",
+    "pauseGuide": "Wstrzymaj przewodnik",
+    "resumeGuide": "Wznów przewodnik",
+    "replayStep": "Odtwórz ten krok ponownie",
+    "turnVoiceOff": "Wyłącz głos",
+    "turnVoiceOn": "Włącz głos",
+    "nextStep": "Następny krok"
   }
 }

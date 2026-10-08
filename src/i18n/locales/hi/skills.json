@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "बढ़िया काम जारी रखें।",
     "logErrorTitle": "त्रुटि",
     "logErrorDescription": "अभ्यास लॉग करने में विफल। कृपया फिर से प्रयास करें।"
+  },
+  "guidedSteps": {
+    "stepOf": "चरण {{current}} / {{total}}",
+    "paceLabel": "गति",
+    "paceSlow": "धीमा",
+    "paceGentle": "सौम्य",
+    "paceSteady": "स्थिर",
+    "previousStep": "पिछला चरण",
+    "pauseGuide": "गाइड रोकें",
+    "resumeGuide": "गाइड फिर शुरू करें",
+    "replayStep": "यह चरण फिर से सुनें",
+    "turnVoiceOff": "आवाज़ बंद करें",
+    "turnVoiceOn": "आवाज़ चालू करें",
+    "nextStep": "अगला चरण"
   }
 }

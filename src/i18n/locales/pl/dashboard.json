@@ -1618,7 +1618,9 @@
         "review": "Twój okres kończy się tutaj. Czas na szczere spojrzenie w przeszłość."
       },
       "youAreHere": "Jesteś tutaj",
-      "checkpointDay": "Dzień {{count}}"
+      "checkpointDay": "Dzień {{count}}",
+      "resumed": "Witaj z powrotem. Twój focus znów działa.",
+      "pausedToast": "Twój focus jest wstrzymany. Wznów, gdy będziesz gotowy."
     }
   },
   "journalNewEntryPage": {

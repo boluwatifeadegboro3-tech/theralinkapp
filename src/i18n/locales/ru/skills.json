@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Продолжай в том же духе, отличная работа.",
     "logErrorTitle": "Ошибка",
     "logErrorDescription": "Не удалось зафиксировать практику. Попробуйте снова."
+  },
+  "guidedSteps": {
+    "stepOf": "Шаг {{current}} из {{total}}",
+    "paceLabel": "Темп",
+    "paceSlow": "Медленный",
+    "paceGentle": "Плавный",
+    "paceSteady": "Стабильный",
+    "previousStep": "Предыдущий шаг",
+    "pauseGuide": "Приостановить гид",
+    "resumeGuide": "Продолжить гид",
+    "replayStep": "Повторить этот шаг",
+    "turnVoiceOff": "Выключить голос",
+    "turnVoiceOn": "Включить голос",
+    "nextStep": "Следующий шаг"
   }
 }

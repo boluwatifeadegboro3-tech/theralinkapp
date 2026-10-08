@@ -1608,7 +1608,9 @@
         "review": "Tu período termina aquí. Es momento de una mirada honesta hacia atrás."
       },
       "youAreHere": "Estás aquí",
-      "checkpointDay": "Día {{count}}"
+      "checkpointDay": "Día {{count}}",
+      "resumed": "Bienvenido de nuevo. Tu enfoque está activo otra vez.",
+      "pausedToast": "Tu enfoque está en pausa. Reanúdalo cuando estés listo."
     }
   },
   "journalNewEntryPage": {

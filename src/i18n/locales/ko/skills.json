@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "계속 잘하고 있어요.",
     "logErrorTitle": "오류",
     "logErrorDescription": "연습을 기록하지 못했습니다. 다시 시도해 주세요."
+  },
+  "guidedSteps": {
+    "stepOf": "단계 {{current}} / {{total}}",
+    "paceLabel": "속도",
+    "paceSlow": "느리게",
+    "paceGentle": "부드럽게",
+    "paceSteady": "일정하게",
+    "previousStep": "이전 단계",
+    "pauseGuide": "가이드 일시중지",
+    "resumeGuide": "가이드 다시 시작",
+    "replayStep": "이 단계 다시 듣기",
+    "turnVoiceOff": "음성 끄기",
+    "turnVoiceOn": "음성 켜기",
+    "nextStep": "다음 단계"
   }
 }

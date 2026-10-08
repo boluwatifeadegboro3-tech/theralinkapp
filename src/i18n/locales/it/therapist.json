@@ -648,7 +648,9 @@
     "ifInImmediateDanger": "Se sei in pericolo immediato",
     "emergencyServices": "Servizi di emergenza",
     "call999": "Chiama il 999",
-    "footerDisclaimer": "Theralink non fornisce supporto per le crisi o interventi di emergenza. Gli elenchi sopra riportati mantengono i propri standard di verifica. Non accettiamo responsabilità per i terapeuti trovati tramite elenchi esterni."
+    "footerDisclaimer": "Theralink non fornisce supporto per le crisi o interventi di emergenza. Gli elenchi sopra riportati mantengono i propri standard di verifica. Non accettiamo responsabilità per i terapeuti trovati tramite elenchi esterni.",
+    "requiredField": "Obbligatorio",
+    "enterValidEmail": "Inserisci un'email valida"
   },
   "dashboard": {
     "greeting": {

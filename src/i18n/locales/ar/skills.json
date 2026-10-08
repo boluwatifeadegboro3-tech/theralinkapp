@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "واصل هذا العمل الرائع.",
     "logErrorTitle": "خطأ",
     "logErrorDescription": "فشل تسجيل التمرين. يرجى المحاولة مرة أخرى."
+  },
+  "guidedSteps": {
+    "stepOf": "الخطوة {{current}} من {{total}}",
+    "paceLabel": "السرعة",
+    "paceSlow": "بطيء",
+    "paceGentle": "هادئ",
+    "paceSteady": "ثابت",
+    "previousStep": "الخطوة السابقة",
+    "pauseGuide": "إيقاف الدليل مؤقتًا",
+    "resumeGuide": "استئناف الدليل",
+    "replayStep": "إعادة هذه الخطوة",
+    "turnVoiceOff": "إيقاف الصوت",
+    "turnVoiceOn": "تشغيل الصوت",
+    "nextStep": "الخطوة التالية"
   }
 }

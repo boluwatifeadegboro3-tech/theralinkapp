@@ -1859,7 +1859,9 @@
         "review": "Jangka waktu Anda berakhir di sini. Waktunya melihat kembali secara jujur."
       },
       "youAreHere": "Anda di sini",
-      "checkpointDay": "Hari ke-{{count}}"
+      "checkpointDay": "Hari ke-{{count}}",
+      "resumed": "Selamat kembali. Fokus Anda berjalan lagi.",
+      "pausedToast": "Fokus Anda dijeda. Lanjutkan kapan pun Anda siap."
     }
   },
   "therapistSuggestionCard": {

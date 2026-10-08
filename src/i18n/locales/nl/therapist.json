@@ -1692,7 +1692,9 @@
     "ifInImmediateDanger": "Als u in direct gevaar verkeert",
     "emergencyServices": "Hulpdiensten",
     "call999": "Bel 999",
-    "footerDisclaimer": "Theralink biedt geen crisisondersteuning of noodinterventie. De hierboven vermelde registers hanteren hun eigen verificatienormen. Wij aanvaarden geen aansprakelijkheid voor therapeuten die via externe registers zijn gevonden."
+    "footerDisclaimer": "Theralink biedt geen crisisondersteuning of noodinterventie. De hierboven vermelde registers hanteren hun eigen verificatienormen. Wij aanvaarden geen aansprakelijkheid voor therapeuten die via externe registers zijn gevonden.",
+    "requiredField": "Verplicht",
+    "enterValidEmail": "Voer een geldig e-mailadres in"
   },
   "console": {
     "welcomeBack": "Welkom terug",

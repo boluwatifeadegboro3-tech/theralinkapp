@@ -1609,7 +1609,9 @@
         "review": "この期間はここで終わります。正直に振り返る時間です。"
       },
       "youAreHere": "現在地",
-      "checkpointDay": "{{count}}日目"
+      "checkpointDay": "{{count}}日目",
+      "resumed": "おかえりなさい。フォーカスが再び進行しています。",
+      "pausedToast": "フォーカスは一時停止中です。準備ができたら再開してください。"
     }
   },
   "journalNewEntryPage": {

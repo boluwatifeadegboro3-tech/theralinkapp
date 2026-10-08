@@ -1608,7 +1608,9 @@
         "review": "Süreniz burada sona eriyor. Dürüst bir geriye bakış zamanı."
       },
       "youAreHere": "Buradasınız",
-      "checkpointDay": "{{count}}. gün"
+      "checkpointDay": "{{count}}. gün",
+      "resumed": "Tekrar hoş geldiniz. Odağınız yeniden çalışıyor.",
+      "pausedToast": "Odağınız duraklatıldı. Hazır olduğunuzda devam edin."
     }
   },
   "journalNewEntryPage": {

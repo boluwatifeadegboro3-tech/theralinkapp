@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Continue com o ótimo trabalho.",
     "logErrorTitle": "Erro",
     "logErrorDescription": "Falha ao registrar a prática. Tente novamente."
+  },
+  "guidedSteps": {
+    "stepOf": "Passo {{current}} de {{total}}",
+    "paceLabel": "Ritmo",
+    "paceSlow": "Lento",
+    "paceGentle": "Suave",
+    "paceSteady": "Constante",
+    "previousStep": "Passo anterior",
+    "pauseGuide": "Pausar guia",
+    "resumeGuide": "Retomar guia",
+    "replayStep": "Repetir este passo",
+    "turnVoiceOff": "Desativar voz",
+    "turnVoiceOn": "Ativar voz",
+    "nextStep": "Próximo passo"
   }
 }

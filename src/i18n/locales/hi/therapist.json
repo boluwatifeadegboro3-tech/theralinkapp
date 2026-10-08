@@ -898,7 +898,9 @@
     "viewProfile": "प्रोफ़ाइल देखें",
     "willReplyByEmail": "{{name}} आपको ईमेल से जवाब देंगे।",
     "yearsOfPractice": "{{count}}+ वर्षों का अनुभव",
-    "yourName": "आपका नाम"
+    "yourName": "आपका नाम",
+    "requiredField": "आवश्यक",
+    "enterValidEmail": "एक मान्य ईमेल दर्ज करें"
   },
   "firstClientGuide": {
     "defaultNote": "नमस्ते। मैं चाहता/चाहती हूं कि आप Theralink पर आएं ताकि हम सत्रों के बीच जुड़े रह सकें।",

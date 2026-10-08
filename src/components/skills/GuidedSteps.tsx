@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type Pace = 'slow' | 'gentle' | 'steady';
-const PACES: Record<Pace, { label: string; rate: number; pauseMs: number }> = {
-  slow: { label: 'Slow', rate: 0.72, pauseMs: 9000 },
-  gentle: { label: 'Gentle', rate: 0.82, pauseMs: 6500 },
-  steady: { label: 'Steady', rate: 0.92, pauseMs: 4500 },
+const PACES: Record<Pace, { rate: number; pauseMs: number }> = {
+  slow: { rate: 0.72, pauseMs: 9000 },
+  gentle: { rate: 0.82, pauseMs: 6500 },
+  steady: { rate: 0.92, pauseMs: 4500 },
 };
 
 function pickSoftVoice(): SpeechSynthesisVoice | undefined {
@@ -54,6 +55,7 @@ export function GuidedSteps({
   onFinish: () => void;
   finishLabel: string;
 }) {
+  const { t } = useTranslation('skills');
   const [index, setIndex] = useState(0);
   const [voiceOn, setVoiceOn] = useState(true);
   const [playing, setPlaying] = useState(true);
@@ -115,11 +117,17 @@ export function GuidedSteps({
     return <Button onClick={onFinish} className="w-full" size="lg">{finishLabel}</Button>;
   }
 
+  const paceLabels: Record<Pace, string> = {
+    slow: t('guidedSteps.paceSlow'),
+    gentle: t('guidedSteps.paceGentle'),
+    steady: t('guidedSteps.paceSteady'),
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>Step {index + 1} of {steps.length}</span>
-        <div className="flex gap-1" role="group" aria-label="Pace">
+        <span>{t('guidedSteps.stepOf', { current: index + 1, total: steps.length })}</span>
+        <div className="flex gap-1" role="group" aria-label={t('guidedSteps.paceLabel')}>
           {(Object.keys(PACES) as Pace[]).map((p) => (
             <button
               key={p}
@@ -130,7 +138,7 @@ export function GuidedSteps({
                 pace === p ? 'bg-primary/10 text-primary' : 'hover:text-foreground',
               )}
             >
-              {PACES[p].label}
+              {paceLabels[p]}
             </button>
           ))}
         </div>
@@ -156,21 +164,21 @@ export function GuidedSteps({
       </div>
 
       <div className="flex items-center justify-center gap-2">
-        <Button variant="ghost" size="icon" aria-label="Previous step" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}>
+        <Button variant="ghost" size="icon" aria-label={t('guidedSteps.previousStep')} disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}>
           <ChevronLeft className="h-5 w-5" />
         </Button>
-        <Button variant="outline" size="icon" aria-label={playing ? 'Pause guide' : 'Resume guide'} onClick={() => setPlaying((p) => !p)}>
+        <Button variant="outline" size="icon" aria-label={playing ? t('guidedSteps.pauseGuide') : t('guidedSteps.resumeGuide')} onClick={() => setPlaying((p) => !p)}>
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Replay this step" onClick={replay}>
+        <Button variant="ghost" size="icon" aria-label={t('guidedSteps.replayStep')} onClick={replay}>
           <RotateCcw className="h-4 w-4" />
         </Button>
         {supported && (
-          <Button variant="ghost" size="icon" aria-label={voiceOn ? 'Turn voice off' : 'Turn voice on'} onClick={() => setVoiceOn((v) => !v)}>
+          <Button variant="ghost" size="icon" aria-label={voiceOn ? t('guidedSteps.turnVoiceOff') : t('guidedSteps.turnVoiceOn')} onClick={() => setVoiceOn((v) => !v)}>
             {voiceOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </Button>
         )}
-        <Button variant="ghost" size="icon" aria-label="Next step" disabled={last} onClick={() => setIndex((i) => Math.min(steps.length - 1, i + 1))}>
+        <Button variant="ghost" size="icon" aria-label={t('guidedSteps.nextStep')} disabled={last} onClick={() => setIndex((i) => Math.min(steps.length - 1, i + 1))}>
           <ChevronRight className="h-5 w-5" />
         </Button>
       </div>

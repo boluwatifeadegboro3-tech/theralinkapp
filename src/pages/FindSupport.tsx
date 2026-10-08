@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ExternalLink, Phone, MessageSquare, AlertTriangle, X } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -45,9 +46,9 @@ const DIRECTORIES = [
   },
 ];
 
-const requestSchema = z.object({
-  requester_name: z.string().trim().min(1, 'Required').max(120),
-  requester_email: z.string().trim().email('Enter a valid email').max(254),
+const buildRequestSchema = (t: TFunction) => z.object({
+  requester_name: z.string().trim().min(1, t('findSupportPage.requiredField')).max(120),
+  requester_email: z.string().trim().email(t('findSupportPage.enterValidEmail')).max(254),
   context: z.string().trim().max(1000).optional().or(z.literal('')),
   preferred_times: z.string().trim().max(300).optional().or(z.literal('')),
 });
@@ -194,7 +195,7 @@ function RequestDialog({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!therapist) return;
-    const parsed = requestSchema.safeParse(form);
+    const parsed = buildRequestSchema(t).safeParse(form);
     if (!parsed.success) {
       toast({
         title: t('findSupportPage.checkTheForm'),

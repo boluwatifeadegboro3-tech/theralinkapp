@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "继续保持出色的表现。",
     "logErrorTitle": "错误",
     "logErrorDescription": "记录练习失败，请重试。"
+  },
+  "guidedSteps": {
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "paceLabel": "节奏",
+    "paceSlow": "慢速",
+    "paceGentle": "舒缓",
+    "paceSteady": "平稳",
+    "previousStep": "上一步",
+    "pauseGuide": "暂停引导",
+    "resumeGuide": "继续引导",
+    "replayStep": "重播此步骤",
+    "turnVoiceOff": "关闭语音",
+    "turnVoiceOn": "开启语音",
+    "nextStep": "下一步"
   }
 }

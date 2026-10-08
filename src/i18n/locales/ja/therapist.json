@@ -648,7 +648,9 @@
     "ifInImmediateDanger": "今すぐ危険な状況にある場合",
     "emergencyServices": "緊急サービス",
     "call999": "999に電話する",
-    "footerDisclaimer": "Theralinkは緊急時のサポートや緊急介入を提供していません。上記のディレクトリは、それぞれ独自の確認基準を設けています。外部ディレクトリを通じて見つけたセラピストについて、私たちは責任を負いません。"
+    "footerDisclaimer": "Theralinkは緊急時のサポートや緊急介入を提供していません。上記のディレクトリは、それぞれ独自の確認基準を設けています。外部ディレクトリを通じて見つけたセラピストについて、私たちは責任を負いません。",
+    "requiredField": "必須項目です",
+    "enterValidEmail": "有効なメールアドレスを入力してください"
   },
   "dashboard": {
     "greeting": {

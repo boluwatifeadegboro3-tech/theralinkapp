@@ -648,7 +648,9 @@
     "email": "E-posta",
     "home": "Ana Sayfa",
     "therapistsOnTheralink": "Theralink'teki terapistler",
-    "emergencyServices": "Acil servisler"
+    "emergencyServices": "Acil servisler",
+    "requiredField": "Zorunlu",
+    "enterValidEmail": "Geçerli bir e-posta adresi girin"
   },
   "dashboard": {
     "greeting": {

@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Hãy tiếp tục phát huy nhé.",
     "logErrorTitle": "Lỗi",
     "logErrorDescription": "Không thể ghi nhận buổi luyện tập. Vui lòng thử lại."
+  },
+  "guidedSteps": {
+    "stepOf": "Bước {{current}} / {{total}}",
+    "paceLabel": "Tốc độ",
+    "paceSlow": "Chậm",
+    "paceGentle": "Nhẹ nhàng",
+    "paceSteady": "Đều đặn",
+    "previousStep": "Bước trước",
+    "pauseGuide": "Tạm dừng hướng dẫn",
+    "resumeGuide": "Tiếp tục hướng dẫn",
+    "replayStep": "Phát lại bước này",
+    "turnVoiceOff": "Tắt giọng nói",
+    "turnVoiceOn": "Bật giọng nói",
+    "nextStep": "Bước tiếp theo"
   }
 }
