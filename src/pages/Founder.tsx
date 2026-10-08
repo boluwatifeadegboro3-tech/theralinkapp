@@ -9,6 +9,7 @@ import { FounderCopilot } from "@/components/founder/FounderCopilot";
 import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
 
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
+import { FounderSignupJourneys } from "@/components/founder/FounderSignupJourneys";
 import { FOUNDER_EMAIL } from "@/config/founder";
 
 // ============== Palette ==============
@@ -266,6 +267,7 @@ export default function Founder() {
   const [mounted, setMounted] = useState(false);
   const [selectedTherapist, setSelectedTherapist] = useState<Therapist | null>(null);
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
+  const [showSignupJourneys, setShowSignupJourneys] = useState(false);
 
   const thSort = useSort<ThKey>("last_active_at", "desc");
   const clSort = useSort<ClKey>("last_active_at", "desc");
@@ -332,6 +334,13 @@ export default function Founder() {
           <div className="flex items-center gap-3 text-xs" style={{ color: taupe }}>
             {data?.generated_at && <span>Updated {fmtRelativeExact(data.generated_at)}</span>}
             <button
+              onClick={() => setShowSignupJourneys((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
+              style={{ border: `1px solid ${taupeBorder}`, color: forest }}
+            >
+              {showSignupJourneys ? "Hide signup journeys" : "Where did people stop?"}
+            </button>
+            <button
               onClick={fetchData}
               disabled={loading}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
@@ -341,6 +350,9 @@ export default function Founder() {
             </button>
           </div>
         </div>
+
+        {/* ============ Signup journeys (per-person drop-off) ============ */}
+        {showSignupJourneys && <FounderSignupJourneys />}
 
         {/* ============ Health banner ============ */}
         {data && (
