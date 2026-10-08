@@ -298,7 +298,8 @@
     "toggleDetailsAriaLabel": "セラピストの詳細を切り替え",
     "requestReschedule": "日程変更をリクエスト",
     "reschedulingSession": "{{date}}のセッションを日程変更します — 下から新しい時間を選んでください。",
-    "cancelReschedule": "キャンセル"
+    "cancelReschedule": "キャンセル",
+    "loadErrorDescription": "セラピストとの接続情報の読み込み中に問題が発生しました。もう一度お試しください。"
   },
   "time": {
     "today": "Today",

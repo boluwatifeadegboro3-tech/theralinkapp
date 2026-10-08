@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Mostrar u ocultar detalles del terapeuta",
     "requestReschedule": "Solicitar cambio de horario",
     "reschedulingSession": "Reprogramando tu sesión del {{date}} — elige una nueva hora abajo.",
-    "cancelReschedule": "Cancelar"
+    "cancelReschedule": "Cancelar",
+    "loadErrorDescription": "Algo salió mal al cargar tu conexión con el terapeuta. Inténtalo de nuevo."
   },
   "actions": {
     "save": "Guardar",

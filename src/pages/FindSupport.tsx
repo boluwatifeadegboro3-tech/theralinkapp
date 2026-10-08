@@ -312,6 +312,7 @@ function RequestDialog({
 
 export default function FindSupport() {
   const { t } = useTranslation('therapist');
+  const { toast } = useToast();
   usePageMeta({
     title: t('findSupportPage.metaTitle'),
     description: t('findSupportPage.metaDescription'),
@@ -329,13 +330,16 @@ export default function FindSupport() {
       if (cancelled) return;
       if (!error && data) {
         setTherapists(data as DiscoverableTherapist[]);
+      } else if (error) {
+        console.error('FindSupport fetch failed', error);
+        toast({ title: t('marketplace.loadErrorTitle'), description: t('marketplace.loadErrorDesc'), variant: 'destructive' });
       }
       setLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [t, toast]);
 
   const openRequest = (t: DiscoverableTherapist) => {
     setActive(t);

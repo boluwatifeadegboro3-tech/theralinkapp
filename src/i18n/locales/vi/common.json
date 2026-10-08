@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Bật/tắt chi tiết nhà trị liệu",
     "requestReschedule": "Yêu cầu đổi lịch",
     "reschedulingSession": "Đang đổi lịch cho buổi của bạn vào {{date}} — chọn thời gian mới bên dưới.",
-    "cancelReschedule": "Hủy"
+    "cancelReschedule": "Hủy",
+    "loadErrorDescription": "Đã xảy ra lỗi khi tải kết nối với chuyên gia trị liệu của bạn. Vui lòng thử lại."
   },
   "actions": {
     "save": "Lưu",

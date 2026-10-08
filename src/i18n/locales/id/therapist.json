@@ -41,7 +41,8 @@
     "invitationDeclined": "Undangan ditolak",
     "disconnectConfirm": "Putuskan koneksi dari terapis ini? Mereka tidak akan lagi melihat refleksi yang Anda bagikan.",
     "couldNotDisconnect": "Tidak dapat memutuskan koneksi",
-    "disconnectedTitle": "Terputus"
+    "disconnectedTitle": "Terputus",
+    "loadErrorDesc": "Terjadi kesalahan saat memuat koneksi Anda. Silakan coba lagi."
   },
   "findSupportPage": {
     "metaTitle": "Mencari terapis? | Theralink",
@@ -288,7 +289,8 @@
     "completedColonModule": "Selesai: {{title}}",
     "startedColonTrack": "Dimulai: {{name}}",
     "loadFailedFallback": "Terjadi kesalahan saat memuat klien ini.",
-    "missingIdError": "Tautan klien ini tidak memiliki ID."
+    "missingIdError": "Tautan klien ini tidak memiliki ID.",
+    "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi."
   },
   "invitationsPage": {
     "pageTitle": "Undangan saya · Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "Klien ini telah menonaktifkan berbagi AI dengan terapis mereka.",
       "errorTitle": "Kesalahan",
       "errorDesc": "Gagal membuat persiapan sesi."
-    }
+    },
+    "loadErrorTitle": "Dasbor Anda tidak dapat dimuat",
+    "loadErrorDesc": "Terjadi kesalahan saat memuat klien Anda. Silakan coba lagi."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Temukan Dukungan",
     "subtitle": "Jelajahi terapis terverifikasi dan minta sesi.",
     "viewPendingRequests": "Lihat permintaan tertunda",
-    "viewProfile": "Lihat profil"
+    "viewProfile": "Lihat profil",
+    "loadErrorTitle": "Terapis tidak dapat dimuat",
+    "loadErrorDesc": "Terjadi kesalahan saat memuat direktori terapis. Silakan coba lagi."
   },
   "pending": {
     "signOut": "Keluar",

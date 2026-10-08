@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "สลับรายละเอียดนักบำบัด",
     "requestReschedule": "ขอเลื่อนเวลา",
     "reschedulingSession": "กำลังเลื่อนเซสชันของคุณในวันที่ {{date}} — เลือกเวลาใหม่ด้านล่าง",
-    "cancelReschedule": "ยกเลิก"
+    "cancelReschedule": "ยกเลิก",
+    "loadErrorDescription": "เกิดข้อผิดพลาดขณะโหลดข้อมูลการเชื่อมต่อกับนักบำบัดของคุณ กรุณาลองอีกครั้ง"
   },
   "actions": {
     "save": "บันทึก",

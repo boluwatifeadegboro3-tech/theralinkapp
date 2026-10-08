@@ -305,7 +305,8 @@
     "toggleDetailsAriaLabel": "切换治疗师详情",
     "requestReschedule": "请求改期",
     "reschedulingSession": "正在为您 {{date}} 的会谈改期——请在下方选择新时间。",
-    "cancelReschedule": "取消"
+    "cancelReschedule": "取消",
+    "loadErrorDescription": "加载您与治疗师的连接信息时出现问题。请重试。"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",

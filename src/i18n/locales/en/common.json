@@ -98,7 +98,8 @@
     "messageTherapist": "Message your therapist",
     "requestReschedule": "Request reschedule",
     "reschedulingSession": "Rescheduling your session on {{date}} — pick a new time below.",
-    "cancelReschedule": "Cancel"
+    "cancelReschedule": "Cancel",
+    "loadErrorDescription": "Something went wrong loading your therapist connection. Please try again."
   },
   "actions": {
     "save": "Save",

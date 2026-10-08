@@ -171,7 +171,8 @@
     "completedColonModule": "Tamamlandı: {{title}}",
     "startedColonTrack": "Başlandı: {{name}}",
     "loadFailedFallback": "Bu danışan yüklenirken bir şeyler ters gitti.",
-    "missingIdError": "Bu danışan bağlantısında bir kimlik eksik."
+    "missingIdError": "Bu danışan bağlantısında bir kimlik eksik.",
+    "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "invite": {
     "title": "Danışan Davet Et",
@@ -604,7 +605,8 @@
     "therapistFallback": "Terapist",
     "yourTherapist": "terapistiniz",
     "errorTitle": "Hata",
-    "invitationDeclined": "Davet reddedildi"
+    "invitationDeclined": "Davet reddedildi",
+    "loadErrorDesc": "Bağlantılarınız yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "findSupportPage": {
     "metaTitle": "Terapist mi arıyorsunuz? | Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "Bu danışan terapistiyle yapay zeka paylaşımını kapattı.",
       "errorTitle": "Hata",
       "errorDesc": "Seans hazırlığı oluşturulamadı."
-    }
+    },
+    "loadErrorTitle": "Panonuz yüklenemedi",
+    "loadErrorDesc": "Danışanlarınız yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Destek Bul",
     "subtitle": "Onaylı terapistlere göz atın ve bir seans talep edin.",
     "viewPendingRequests": "Bekleyen istekleri görüntüle",
-    "viewProfile": "Profili görüntüle"
+    "viewProfile": "Profili görüntüle",
+    "loadErrorTitle": "Terapistler yüklenemedi",
+    "loadErrorDesc": "Terapist dizini yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "pending": {
     "signOut": "Oturumu kapat",

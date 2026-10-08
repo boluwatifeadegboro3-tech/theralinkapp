@@ -171,7 +171,8 @@
     "completedColonModule": "Abgeschlossen: {{title}}",
     "startedColonTrack": "Begonnen: {{name}}",
     "loadFailedFallback": "Beim Laden dieses Klienten ist etwas schiefgelaufen.",
-    "missingIdError": "Diesem Klientenlink fehlt eine ID."
+    "missingIdError": "Diesem Klientenlink fehlt eine ID.",
+    "loadAllFailedDesc": "Beim Laden der Details dieses Klienten ist ein Fehler aufgetreten. Bitte versuche es erneut."
   },
   "invite": {
     "title": "Klienten einladen",
@@ -604,7 +605,8 @@
     "invitationDeclined": "Einladung abgelehnt",
     "disconnectConfirm": "Verbindung zu diesem Therapeuten trennen? Er sieht Ihre geteilten Reflexionen dann nicht mehr.",
     "couldNotDisconnect": "Verbindung konnte nicht getrennt werden",
-    "disconnectedTitle": "Getrennt"
+    "disconnectedTitle": "Getrennt",
+    "loadErrorDesc": "Beim Laden deiner Verbindungen ist ein Fehler aufgetreten. Bitte versuche es erneut."
   },
   "findSupportPage": {
     "metaTitle": "Auf der Suche nach einem Therapeuten? | Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "Dieser Klient hat die KI-Freigabe an den Therapeuten ausgeschaltet.",
       "errorTitle": "Fehler",
       "errorDesc": "Die Sitzungsvorbereitung konnte nicht erstellt werden."
-    }
+    },
+    "loadErrorTitle": "Dashboard konnte nicht geladen werden",
+    "loadErrorDesc": "Beim Laden deiner Klienten ist ein Fehler aufgetreten. Bitte versuche es erneut."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Hilfe finden",
     "subtitle": "Durchsuchen Sie geprüfte Therapeuten und fragen Sie eine Sitzung an.",
     "viewPendingRequests": "Ausstehende Anfragen ansehen",
-    "viewProfile": "Profil ansehen"
+    "viewProfile": "Profil ansehen",
+    "loadErrorTitle": "Therapeuten konnten nicht geladen werden",
+    "loadErrorDesc": "Beim Laden des Therapeutenverzeichnisses ist ein Fehler aufgetreten. Bitte versuche es erneut."
   },
   "pending": {
     "signOut": "Abmelden",

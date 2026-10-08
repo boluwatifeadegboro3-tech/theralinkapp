@@ -518,7 +518,8 @@
     "completedColonModule": "اكتمل: {{title}}",
     "startedColonTrack": "بدأ: {{name}}",
     "loadFailedFallback": "حدث خطأ أثناء تحميل هذا العميل.",
-    "missingIdError": "رابط هذا العميل يفتقد معرّفاً."
+    "missingIdError": "رابط هذا العميل يفتقد معرّفاً.",
+    "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى."
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",
@@ -604,7 +605,8 @@
     "invitationDeclined": "تم رفض الدعوة",
     "disconnectConfirm": "قطع الاتصال مع هذا المعالج؟ لن يعود بإمكانه رؤية تأملاتك المشتركة.",
     "couldNotDisconnect": "تعذّر قطع الاتصال",
-    "disconnectedTitle": "تم قطع الاتصال"
+    "disconnectedTitle": "تم قطع الاتصال",
+    "loadErrorDesc": "حدث خطأ أثناء تحميل اتصالاتك. يرجى المحاولة مرة أخرى."
   },
   "findSupportPage": {
     "metaTitle": "تبحث عن معالج؟ | ثيرالينك",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "أوقف هذا العميل مشاركة الذكاء الاصطناعي مع معالجه.",
       "errorTitle": "خطأ",
       "errorDesc": "فشل إنشاء تحضير الجلسة."
-    }
+    },
+    "loadErrorTitle": "تعذر تحميل لوحة التحكم",
+    "loadErrorDesc": "حدث خطأ أثناء تحميل عملائك. يرجى المحاولة مرة أخرى."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "ابحث عن دعم",
     "subtitle": "تصفّح معالجين موثَّقين واطلب جلسة.",
     "viewPendingRequests": "عرض الطلبات المعلقة",
-    "viewProfile": "عرض الملف الشخصي"
+    "viewProfile": "عرض الملف الشخصي",
+    "loadErrorTitle": "تعذر تحميل المعالجين",
+    "loadErrorDesc": "حدث خطأ أثناء تحميل دليل المعالجين. يرجى المحاولة مرة أخرى."
   },
   "pending": {
     "signOut": "تسجيل الخروج",

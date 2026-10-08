@@ -305,7 +305,8 @@
     "toggleDetailsAriaLabel": "Mostrar ou ocultar detalhes do terapeuta",
     "requestReschedule": "Solicitar remarcação",
     "reschedulingSession": "Remarcando sua sessão de {{date}} — escolha um novo horário abaixo.",
-    "cancelReschedule": "Cancelar"
+    "cancelReschedule": "Cancelar",
+    "loadErrorDescription": "Algo deu errado ao carregar sua conexão com o terapeuta. Tente novamente."
   },
   "footer": {
     "brandTagline": "Apoio entre as sessões",

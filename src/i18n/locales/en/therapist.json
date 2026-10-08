@@ -41,7 +41,8 @@
     "invitationDeclined": "Invitation declined",
     "disconnectConfirm": "Disconnect from this therapist? They will no longer see your shared reflections.",
     "couldNotDisconnect": "Could not disconnect",
-    "disconnectedTitle": "Disconnected"
+    "disconnectedTitle": "Disconnected",
+    "loadErrorDesc": "Something went wrong loading your connections. Please try again."
   },
   "findSupportPage": {
     "metaTitle": "Looking for a therapist? | Theralink",
@@ -288,7 +289,8 @@
     "completedColonModule": "Completed: {{title}}",
     "startedColonTrack": "Started: {{name}}",
     "loadFailedFallback": "Something went wrong loading this client.",
-    "missingIdError": "This client link is missing an ID."
+    "missingIdError": "This client link is missing an ID.",
+    "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again."
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",
@@ -1877,7 +1879,9 @@
       "unavailableDesc": "This client has turned off AI sharing with their therapist.",
       "errorTitle": "Error",
       "errorDesc": "Failed to generate session prep."
-    }
+    },
+    "loadErrorTitle": "Couldn't load your dashboard",
+    "loadErrorDesc": "Something went wrong loading your clients. Please try again."
   },
   "welcome": {
     "meta": {
@@ -1903,7 +1907,9 @@
     "heading": "Find Support",
     "subtitle": "Browse vetted therapists and request a session.",
     "viewPendingRequests": "View pending requests",
-    "viewProfile": "View profile"
+    "viewProfile": "View profile",
+    "loadErrorTitle": "Couldn't load therapists",
+    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again."
   },
   "pending": {
     "signOut": "Sign out",

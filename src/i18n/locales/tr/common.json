@@ -98,7 +98,8 @@
     "toggleDetailsAriaLabel": "Terapist ayrıntılarını göster/gizle",
     "requestReschedule": "Yeniden planlama talep et",
     "reschedulingSession": "{{date}} tarihli seansınız yeniden planlanıyor — aşağıdan yeni bir zaman seçin.",
-    "cancelReschedule": "İptal"
+    "cancelReschedule": "İptal",
+    "loadErrorDescription": "Terapist bağlantınız yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
   },
   "actions": {
     "save": "Kaydet",
