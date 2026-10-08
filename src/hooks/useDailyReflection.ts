@@ -70,7 +70,7 @@ export function useDailyReflection() {
 
   useEffect(() => {
     if (!user?.id) return;
-    const key = todayKey(user.id);
+    const key = todayKey(user.id, i18n.language);
 
     const refresh = () => {
       try {

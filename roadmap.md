@@ -18,3 +18,7 @@
 - [x] Full "View more steps" page grouped by focus area
 - [x] Right Now sequences all activities before asking how it felt
 - [x] Smart back skips deleted screens
+- [x] Resume unfinished exercises from the dashboard (grounding first)
+- [x] Launch audit: open every main screen, fix dead addresses
+- [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
+- [ ] Publish preview changes (waiting: user presses Publish)
