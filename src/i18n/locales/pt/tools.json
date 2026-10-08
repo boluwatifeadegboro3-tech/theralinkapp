@@ -400,7 +400,18 @@
       "Liste evidências que apoiam o pensamento, depois evidências contra.",
       "Escreva uma versão mais equilibrada e realista do pensamento.",
       "Avalie quão intenso é o sentimento agora, depois de questioná-lo."
-    ]
+    ],
+    "intensityLabel": "Intensidade",
+    "guidingQuestionsList": [
+      "O que eu diria a um amigo nessa situação?",
+      "Já lidei com situações semelhantes antes?",
+      "Estou pensando em termos de tudo ou nada?",
+      "Qual é o pior que poderia realmente acontecer?"
+    ],
+    "feelNowLabel": "Como você se sente agora?",
+    "reducedIntensity": "Você reduziu sua intensidade emocional em {{points}} pontos!",
+    "thoughtLabel": "Pensamento:",
+    "balancedLabel": "Equilibrado:"
   },
   "worryTimeScheduler": {
     "title": "Agendador de Tempo de Preocupação",
@@ -460,7 +471,8 @@
       "Liste o que está restaurando ou dando energia a você.",
       "Salve a auditoria de hoje para ver seu balanço de energia.",
       "Volte diariamente para notar padrões no que drena ou ajuda sua energia."
-    ]
+    ],
+    "energyBalance": "Equilíbrio de energia"
   },
   "behavioralActivation": {
     "title": "Registro de Ativação Comportamental",
@@ -529,7 +541,8 @@
       "Inicie o bloco e trabalhe apenas nessa tarefa.",
       "Quando algo te distrair, registre no capturador em vez de parar para lidar com isso.",
       "No final, avalie seu foco e anote o que você conseguiu fazer."
-    ]
+    ],
+    "durationLabel": "Duração"
   },
   "ruminationTimer": {
     "title": "Temporizador de Ruminação",
@@ -548,7 +561,9 @@
       "Inicie o cronômetro e deixe-se pensar completamente nisso — sem julgar, sem resolver, só pensando.",
       "Quando o tempo acabar, pare e anote qualquer percepção antes de seguir adiante.",
       "Se a preocupação voltar depois, lembre-se de que você já deu a ela seu tempo."
-    ]
+    ],
+    "youThoughtAbout": "Você pensou sobre:",
+    "focusingOn": "Focando em:"
   },
   "worryTree": {
     "title": "Árvore de Preocupações",
@@ -700,7 +715,8 @@
       "Toque em uma distorção para ver um exemplo real de como ela soa na sua cabeça.",
       "Leia a reformulação sugerida ao lado.",
       "Observe quais aparecem mais em você — é por aí que deve começar."
-    ]
+    ],
+    "keyTakeaway": "Principal conclusão"
   },
   "boundaryBuilder": {
     "title": "Construtor de Limites",
@@ -797,7 +813,8 @@
       "Toque em um modelo para abri-lo e preencha as partes entre colchetes com seus próprios detalhes.",
       "Edite o texto livremente até que pareça algo que você realmente diria.",
       "Copie para usar imediatamente, ou salve como favorito para a próxima vez."
-    ]
+    ],
+    "fillInParts": "Preencha estas partes:"
   },
   "crisisCopingPlan": {
     "title": "Plano de Enfrentamento de Crise",
@@ -1033,7 +1050,30 @@
       "Avalie o quão difícil parece antes de tentá-lo.",
       "Depois de tentar, registre se você fez, fez parcialmente, ou evitou, e por quê.",
       "Comece com desafios mais fáceis e avance para os mais difíceis conforme sua confiança cresce."
-    ]
+    ],
+    "exampleChallenges": [
+      "Fazer contato visual e sorrir para um estranho",
+      "Fazer uma pergunta em um grupo",
+      "Iniciar uma conversa com um colega com quem raramente falo",
+      "Aceitar um convite em vez de recusá-lo",
+      "Compartilhar minha opinião em uma discussão"
+    ],
+    "difficultyLabel": "Dificuldade: {{value}}/10",
+    "difficultyLow": "😌 Baixa",
+    "difficultyMedium": "😐 Média",
+    "difficultyHigh": "😰 Alta",
+    "saving": "Salvando…",
+    "cancel": "Cancelar",
+    "orPickExample": "Ou escolha um exemplo:",
+    "loadingChallenges": "Carregando seus desafios…",
+    "difficultyShort": "Dificuldade {{value}}/10",
+    "howDidItGo": "Como foi?",
+    "reflectionLabel": "Reflexão (opcional)",
+    "removeChallenge": "Remover desafio",
+    "outcomeDone": "Fiz",
+    "outcomePartial": "Parcialmente",
+    "outcomeAvoided": "Evitei",
+    "doneRatio": "{{done}}/{{total}} concluídos"
   },
   "changeReadiness": {
     "title": "Planilha de Prontidão para Mudança",

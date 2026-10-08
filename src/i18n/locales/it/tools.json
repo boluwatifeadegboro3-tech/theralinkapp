@@ -400,7 +400,18 @@
       "Elenca le prove a favore del pensiero, poi le prove contrarie.",
       "Scrivi una versione più equilibrata e realistica del pensiero.",
       "Valuta quanto è intensa la sensazione ora, dopo averla messa in discussione."
-    ]
+    ],
+    "intensityLabel": "Intensità",
+    "guidingQuestionsList": [
+      "Cosa direi a un amico in questa situazione?",
+      "Ho già affrontato situazioni simili prima?",
+      "Sto pensando in termini di tutto o niente?",
+      "Qual è la cosa peggiore che potrebbe realisticamente accadere?"
+    ],
+    "feelNowLabel": "Come ti senti ora?",
+    "reducedIntensity": "Hai ridotto la tua intensità emotiva di {{points}} punti!",
+    "thoughtLabel": "Pensiero:",
+    "balancedLabel": "Equilibrato:"
   },
   "worryTimeScheduler": {
     "title": "Pianificatore del tempo per le preoccupazioni",
@@ -460,7 +471,8 @@
       "Elenca cosa sta ripristinando o dandoti energia.",
       "Salva l'audit di oggi per vedere il tuo bilancio energetico.",
       "Torna ogni giorno per notare i modelli di ciò che esaurisce o aiuta la tua energia."
-    ]
+    ],
+    "energyBalance": "Equilibrio energetico"
   },
   "behavioralActivation": {
     "title": "Diario di attivazione comportamentale",
@@ -529,7 +541,8 @@
       "Avvia il blocco e lavora solo su quel compito.",
       "Quando qualcosa ti distrae, registralo nel raccoglitore invece di fermarti per affrontarlo.",
       "Alla fine, valuta la tua concentrazione e annota cosa hai realizzato."
-    ]
+    ],
+    "durationLabel": "Durata"
   },
   "ruminationTimer": {
     "title": "Timer per la ruminazione",
@@ -548,7 +561,9 @@
       "Avvia il timer e lasciati pensare a fondo — senza giudicare, senza risolvere, solo pensare.",
       "Quando il tempo finisce, fermati e annota qualsiasi intuizione prima di andare avanti.",
       "Se la preoccupazione ritorna più tardi, ricordati che le hai già dedicato il suo tempo."
-    ]
+    ],
+    "youThoughtAbout": "Hai pensato a:",
+    "focusingOn": "Concentrandosi su:"
   },
   "worryTree": {
     "title": "Albero delle preoccupazioni",
@@ -700,7 +715,8 @@
       "Tocca una distorsione per vedere un esempio reale di come suona nella tua testa.",
       "Leggi il riformulazione suggerita a fianco.",
       "Nota quali compaiono più spesso in te — è lì che devi concentrarti prima."
-    ]
+    ],
+    "keyTakeaway": "Punto chiave"
   },
   "boundaryBuilder": {
     "title": "Costruttore di confini",
@@ -797,7 +813,8 @@
       "Tocca un modello per aprirlo e riempi le parti tra parentesi con i tuoi dettagli.",
       "Modifica il testo liberamente finché non suona come qualcosa che diresti davvero.",
       "Copialo per usarlo subito, o salvalo come preferito per la prossima volta."
-    ]
+    ],
+    "fillInParts": "Compila queste parti:"
   },
   "crisisCopingPlan": {
     "title": "Piano di gestione della crisi",
@@ -1033,7 +1050,30 @@
       "Valuta quanto ti sembra difficile prima di tentarla.",
       "Dopo aver provato, registra se l'hai fatta, l'hai fatta parzialmente, o l'hai evitata, e perché.",
       "Inizia con sfide più facili e progredisci verso quelle più difficili man mano che cresce la tua fiducia."
-    ]
+    ],
+    "exampleChallenges": [
+      "Fare contatto visivo e sorridere a uno sconosciuto",
+      "Fare una domanda in un gruppo",
+      "Iniziare una conversazione con un collega con cui parlo raramente",
+      "Accettare un invito invece di rifiutarlo",
+      "Condividere la mia opinione in una discussione"
+    ],
+    "difficultyLabel": "Difficoltà: {{value}}/10",
+    "difficultyLow": "😌 Bassa",
+    "difficultyMedium": "😐 Media",
+    "difficultyHigh": "😰 Alta",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "orPickExample": "Oppure scegli un esempio:",
+    "loadingChallenges": "Caricamento delle tue sfide…",
+    "difficultyShort": "Difficoltà {{value}}/10",
+    "howDidItGo": "Com'è andata?",
+    "reflectionLabel": "Riflessione (opzionale)",
+    "removeChallenge": "Rimuovi sfida",
+    "outcomeDone": "Fatto",
+    "outcomePartial": "Parzialmente",
+    "outcomeAvoided": "Evitato",
+    "doneRatio": "{{done}}/{{total}} completate"
   },
   "changeReadiness": {
     "title": "Scheda di prontezza al cambiamento",

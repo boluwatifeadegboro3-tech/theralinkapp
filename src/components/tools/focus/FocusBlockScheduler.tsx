@@ -152,11 +152,11 @@ export function FocusBlockScheduler() {
           <div className="grid grid-cols-2 gap-3 text-center">
             <div className="p-3 rounded-lg bg-muted/50">
               <div className="text-xl font-bold text-foreground">{formatTime(elapsed)}</div>
-              <div className="text-xs text-muted-foreground">Time focused</div>
+              <div className="text-xs text-muted-foreground">{t('focusBlock.focusTime')}</div>
             </div>
             <div className="p-3 rounded-lg bg-muted/50">
               <div className="text-xl font-bold text-foreground">{distractions.length}</div>
-              <div className="text-xs text-muted-foreground">Distractions caught</div>
+              <div className="text-xs text-muted-foreground">{t('focusBlock.distractions')}</div>
             </div>
           </div>
 
@@ -278,7 +278,7 @@ export function FocusBlockScheduler() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Duration</label>
+          <label className="text-sm font-medium">{t('focusBlock.durationLabel')}</label>
           <div className="flex gap-2">
             {DURATIONS.map(d => (
               <button

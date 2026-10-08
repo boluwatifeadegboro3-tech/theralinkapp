@@ -400,7 +400,18 @@
       "Enumera evidencia que apoye el pensamiento, luego evidencia en contra.",
       "Escribe una versión más equilibrada y realista del pensamiento.",
       "Califica qué tan intenso es el sentimiento ahora, después de cuestionarlo."
-    ]
+    ],
+    "intensityLabel": "Intensidad",
+    "guidingQuestionsList": [
+      "¿Qué le diría a un amigo en esta situación?",
+      "¿He manejado situaciones similares antes?",
+      "¿Estoy pensando en términos de todo o nada?",
+      "¿Qué es lo peor que podría pasar realmente?"
+    ],
+    "feelNowLabel": "¿Cómo te sientes ahora?",
+    "reducedIntensity": "¡Has reducido tu intensidad emocional en {{points}} puntos!",
+    "thoughtLabel": "Pensamiento:",
+    "balancedLabel": "Equilibrado:"
   },
   "worryTimeScheduler": {
     "title": "Programador de Tiempo de Preocupación",
@@ -460,7 +471,8 @@
       "Enumera qué está restaurando o dándote energía.",
       "Guarda la auditoría de hoy para ver tu balance de energía.",
       "Vuelve todos los días para notar patrones en lo que te agota o ayuda."
-    ]
+    ],
+    "energyBalance": "Balance de energía"
   },
   "behavioralActivation": {
     "title": "Registro de Activación Conductual",
@@ -529,7 +541,8 @@
       "Inicia el bloque y trabaja solo en esa tarea.",
       "Cuando algo te distraiga, regístralo en el capturador en lugar de detenerte a atenderlo.",
       "Al final, califica tu concentración y anota lo que lograste."
-    ]
+    ],
+    "durationLabel": "Duración"
   },
   "ruminationTimer": {
     "title": "Temporizador de Rumiación",
@@ -548,7 +561,9 @@
       "Inicia el temporizador y permítete pensarla por completo — sin juzgar ni resolver, solo pensar.",
       "Cuando se acabe el tiempo, detente y anota cualquier idea antes de seguir adelante.",
       "Si la preocupación vuelve más tarde, recuerda que ya le dedicaste su tiempo."
-    ]
+    ],
+    "youThoughtAbout": "Pensaste en:",
+    "focusingOn": "Enfocándote en:"
   },
   "worryTree": {
     "title": "Árbol de Preocupaciones",
@@ -700,7 +715,8 @@
       "Toca una distorsión para ver un ejemplo real de cómo suena en tu mente.",
       "Lee el replanteamiento sugerido al lado.",
       "Observa cuáles aparecen más en ti — por ahí debes empezar."
-    ]
+    ],
+    "keyTakeaway": "Idea clave"
   },
   "boundaryBuilder": {
     "title": "Constructor de Límites",
@@ -797,7 +813,8 @@
       "Toca una plantilla para abrirla y completa las partes entre corchetes con tus propios detalles.",
       "Edita el texto libremente hasta que suene como algo que realmente dirías.",
       "Cópialo para usarlo de inmediato, o guárdalo como favorito para la próxima vez."
-    ]
+    ],
+    "fillInParts": "Completa estas partes:"
   },
   "crisisCopingPlan": {
     "title": "Plan de Afrontamiento de Crisis",
@@ -1033,7 +1050,30 @@
       "Califica qué tan difícil se siente antes de intentarlo.",
       "Después de intentarlo, registra si lo hiciste, lo hiciste parcialmente, o lo evitaste, y por qué.",
       "Empieza con retos más fáciles y avanza hacia los más difíciles a medida que tu confianza crece."
-    ]
+    ],
+    "exampleChallenges": [
+      "Hacer contacto visual y sonreír a un desconocido",
+      "Hacer una pregunta en un grupo",
+      "Iniciar una conversación con un colega con quien rara vez hablo",
+      "Aceptar una invitación en lugar de rechazarla",
+      "Compartir mi opinión en una discusión"
+    ],
+    "difficultyLabel": "Dificultad: {{value}}/10",
+    "difficultyLow": "😌 Baja",
+    "difficultyMedium": "😐 Media",
+    "difficultyHigh": "😰 Alta",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "orPickExample": "O elige un ejemplo:",
+    "loadingChallenges": "Cargando tus retos…",
+    "difficultyShort": "Dificultad {{value}}/10",
+    "howDidItGo": "¿Cómo te fue?",
+    "reflectionLabel": "Reflexión (opcional)",
+    "removeChallenge": "Eliminar reto",
+    "outcomeDone": "Lo hice",
+    "outcomePartial": "Parcialmente",
+    "outcomeAvoided": "Lo evité",
+    "doneRatio": "{{done}}/{{total}} completados"
   },
   "changeReadiness": {
     "title": "Hoja de Trabajo de Disposición al Cambio",

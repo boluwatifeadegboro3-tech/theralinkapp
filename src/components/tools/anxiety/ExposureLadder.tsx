@@ -169,7 +169,7 @@ export function ExposureLadder() {
         {items.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Overall Progress</span>
+              <span className="text-muted-foreground">{t('exposureLadder.overallProgress')}</span>
               <span className="font-medium">{overallProgress}%</span>
             </div>
             <Progress value={overallProgress} className="h-2" />
@@ -181,7 +181,7 @@ export function ExposureLadder() {
           {items.length === 0 && !isAdding && (
             <div className="text-center py-8 text-muted-foreground">
               <Target className="h-12 w-12 mx-auto mb-3 opacity-30" />
-              <p>No items yet. Add your first fear to begin.</p>
+              <p>{t('exposureLadder.emptyState')}</p>
             </div>
           )}
 
@@ -261,7 +261,7 @@ export function ExposureLadder() {
             
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Intensity Level</span>
+                <span className="text-muted-foreground">{t('exposureLadder.intensityLabel')}</span>
                 <Badge variant="outline">{newIntensity[0]}/10</Badge>
               </div>
               <Slider
@@ -272,8 +272,8 @@ export function ExposureLadder() {
                 step={1}
               />
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>Least scary</span>
-                <span>Most scary</span>
+                <span>{t('exposureLadder.leastScary')}</span>
+                <span>{t('exposureLadder.mostScary')}</span>
               </div>
             </div>
 

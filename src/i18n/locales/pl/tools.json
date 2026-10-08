@@ -400,7 +400,18 @@
       "Wypisz dowody, które potwierdzają tę myśl, a potem dowody przeciwne.",
       "Napisz bardziej zrównoważoną, realistyczną wersję tej myśli.",
       "Oceń, jak intensywne jest to uczucie teraz, po podważeniu myśli."
-    ]
+    ],
+    "intensityLabel": "Intensywność",
+    "guidingQuestionsList": [
+      "Co powiedziałbym przyjacielowi w tej sytuacji?",
+      "Czy radziłem sobie już wcześniej z podobnymi sytuacjami?",
+      "Czy myślę w kategoriach wszystko albo nic?",
+      "Co najgorszego mogłoby się realnie wydarzyć?"
+    ],
+    "feelNowLabel": "Jak się teraz czujesz?",
+    "reducedIntensity": "Zmniejszyłeś swoją intensywność emocjonalną o {{points}} punktów!",
+    "thoughtLabel": "Myśl:",
+    "balancedLabel": "Zrównoważona myśl:"
   },
   "worryTimeScheduler": {
     "title": "Planer czasu na zmartwienia",
@@ -460,7 +471,8 @@
       "Wypisz, co odbudowuje lub dodaje Ci energii.",
       "Zapisz dzisiejszy przegląd, aby zobaczyć swój bilans energii.",
       "Wracaj codziennie, aby zauważyć wzorce tego, co wyczerpuje lub pomaga Twojej energii."
-    ]
+    ],
+    "energyBalance": "Bilans energii"
   },
   "behavioralActivation": {
     "title": "Dziennik aktywacji behawioralnej",
@@ -529,7 +541,8 @@
       "Uruchom blok i pracuj tylko nad tym zadaniem.",
       "Gdy coś cię rozprasza, zapisz to w łapaczu, zamiast przerywać, by się tym zająć.",
       "Na końcu oceń swoje skupienie i zanotuj, co udało się zrobić."
-    ]
+    ],
+    "durationLabel": "Czas trwania"
   },
   "ruminationTimer": {
     "title": "Stoper rozmyślań",
@@ -548,7 +561,9 @@
       "Uruchom minutnik i pozwól sobie w pełni je przemyśleć — bez oceniania, bez rozwiązywania, tylko myślenie.",
       "Gdy czas się skończy, zatrzymaj się i zapisz wszelkie wnioski przed przejściem dalej.",
       "Jeśli zmartwienie wróci później, przypomnij sobie, że już poświęciłeś mu jego czas."
-    ]
+    ],
+    "youThoughtAbout": "Myślałeś o:",
+    "focusingOn": "Skupienie na:"
   },
   "worryTree": {
     "title": "Drzewo zmartwień",
@@ -700,7 +715,8 @@
       "Dotknij zniekształcenia, aby zobaczyć realny przykład tego, jak brzmi w twojej głowie.",
       "Przeczytaj sugerowane przeformułowanie obok.",
       "Zauważ, które pojawiają się u ciebie najczęściej — od tego warto zacząć."
-    ]
+    ],
+    "keyTakeaway": "Najważniejszy wniosek"
   },
   "boundaryBuilder": {
     "title": "Budowniczy granic",
@@ -797,7 +813,8 @@
       "Dotknij szablonu, aby go otworzyć, i wypełnij części w nawiasach własnymi szczegółami.",
       "Swobodnie edytuj słownictwo, aż będzie brzmieć jak coś, co faktycznie byś powiedział.",
       "Skopiuj go, by użyć od razu, albo zapisz jako ulubiony na następny raz."
-    ]
+    ],
+    "fillInParts": "Wypełnij te części:"
   },
   "crisisCopingPlan": {
     "title": "Kryzysowy plan radzenia sobie",
@@ -1033,7 +1050,30 @@
       "Oceń, jak trudne wydaje się, zanim je podejmiesz.",
       "Po spróbowaniu zapisz, czy to zrobiłeś, zrobiłeś częściowo, czy tego unikałeś, i czemu.",
       "Zacznij od łatwiejszych wyzwań i przechodź do trudniejszych, gdy rośnie twoja pewność siebie."
-    ]
+    ],
+    "exampleChallenges": [
+      "Nawiązanie kontaktu wzrokowego i uśmiech do nieznajomego",
+      "Zadanie pytania w grupie",
+      "Rozpoczęcie rozmowy ze współpracownikiem, z którym rzadko rozmawiam",
+      "Przyjęcie zaproszenia zamiast odmowy",
+      "Wyrażenie swojej opinii w dyskusji"
+    ],
+    "difficultyLabel": "Trudność: {{value}}/10",
+    "difficultyLow": "😌 Niska",
+    "difficultyMedium": "😐 Średnia",
+    "difficultyHigh": "😰 Wysoka",
+    "saving": "Zapisywanie…",
+    "cancel": "Anuluj",
+    "orPickExample": "Albo wybierz przykład:",
+    "loadingChallenges": "Wczytywanie Twoich wyzwań…",
+    "difficultyShort": "Trudność {{value}}/10",
+    "howDidItGo": "Jak poszło?",
+    "reflectionLabel": "Refleksja (opcjonalnie)",
+    "removeChallenge": "Usuń wyzwanie",
+    "outcomeDone": "Zrobione",
+    "outcomePartial": "Częściowo",
+    "outcomeAvoided": "Uniknięte",
+    "doneRatio": "{{done}}/{{total}} zrobionych"
   },
   "changeReadiness": {
     "title": "Arkusz gotowości do zmiany",

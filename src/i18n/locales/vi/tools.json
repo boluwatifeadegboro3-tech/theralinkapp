@@ -400,7 +400,18 @@
       "Liệt kê bằng chứng ủng hộ suy nghĩ đó, sau đó bằng chứng phản đối.",
       "Viết một phiên bản suy nghĩ cân bằng, thực tế hơn.",
       "Đánh giá mức độ mạnh của cảm giác bây giờ, sau khi đã thử thách suy nghĩ đó."
-    ]
+    ],
+    "intensityLabel": "Mức độ",
+    "guidingQuestionsList": [
+      "Tôi sẽ nói gì với một người bạn trong tình huống này?",
+      "Tôi đã từng xử lý những tình huống tương tự trước đây chưa?",
+      "Tôi có đang suy nghĩ theo kiểu tất cả hoặc không có gì không?",
+      "Điều tệ nhất có thể thực sự xảy ra là gì?"
+    ],
+    "feelNowLabel": "Bây giờ bạn cảm thấy thế nào?",
+    "reducedIntensity": "Bạn đã giảm mức độ cảm xúc của mình xuống {{points}} điểm!",
+    "thoughtLabel": "Suy nghĩ:",
+    "balancedLabel": "Suy nghĩ cân bằng:"
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",
@@ -460,7 +471,8 @@
       "Liệt kê điều gì đang phục hồi hoặc mang lại năng lượng cho bạn.",
       "Lưu bản kiểm tra hôm nay để xem sự cân bằng năng lượng của bạn.",
       "Trở lại hàng ngày để nhận ra các mô hình về những gì làm cạn kiệt hoặc giúp năng lượng của bạn."
-    ]
+    ],
+    "energyBalance": "Cân bằng năng lượng"
   },
   "behavioralActivation": {
     "title": "Nhật ký kích hoạt hành vi",
@@ -529,7 +541,8 @@
       "Bắt đầu khoảng thời gian và chỉ làm việc với nhiệm vụ đó.",
       "Khi điều gì đó làm bạn xao nhãng, ghi lại vào bộ bắt thay vì ngừng lại để xử lý nó.",
       "Cuối cùng, đánh giá sự tập trung của bạn và ghi chú lại những gì bạn đã hoàn thành."
-    ]
+    ],
+    "durationLabel": "Thời gian"
   },
   "ruminationTimer": {
     "title": "Bộ đếm giờ suy nghĩ lặp lại",
@@ -548,7 +561,9 @@
       "Bắt đầu hẹn giờ và để bản thân suy nghĩ thật kỹ — không phán xét, không giải quyết, chỉ suy nghĩ.",
       "Khi hết thời gian, hãy dừng lại và ghi lại bất kỳ nhận thức nào trước khi tiếp tục.",
       "Nếu nỗi lo trở lại sau đó, hãy nhắc bản thân rằng bạn đã dành thời gian cho nó rồi."
-    ]
+    ],
+    "youThoughtAbout": "Bạn đã nghĩ về:",
+    "focusingOn": "Đang tập trung vào:"
   },
   "worryTree": {
     "title": "Cây lo lắng",
@@ -700,7 +715,8 @@
       "Nhấn vào một sự bóp méo để xem ví dụ thực tế về cách nó nghe như thế nào trong đầu bạn.",
       "Đọc cách diễn giải lại được gợi ý bên cạnh.",
       "Chú ý xem cái nào xuất hiện nhiều nhất ở bạn — đó là nơi nên bắt đầu trước."
-    ]
+    ],
+    "keyTakeaway": "Điểm quan trọng"
   },
   "boundaryBuilder": {
     "title": "Xây dựng ranh giới",
@@ -797,7 +813,8 @@
       "Chạm vào một mẫu để mở nó và điền các phần trong ngoặc với chi tiết của riêng bạn.",
       "Chỉnh sửa từ ngữ một cách tự do cho đến khi nó nghe như điều bạn thực sự sẽ nói.",
       "Sao chép để sử dụng ngay, hoặc lưu lại làm mục yêu thích cho lần sau."
-    ]
+    ],
+    "fillInParts": "Điền vào những phần này:"
   },
   "crisisCopingPlan": {
     "title": "Kế hoạch ứng phó khủng hoảng",
@@ -1033,7 +1050,30 @@
       "Đánh giá mức độ khó của nó trước khi bạn thử.",
       "Sau khi thử, ghi lại xem bạn đã làm được, làm được một phần, hoặc đã tránh, và tại sao.",
       "Bắt đầu với những thử thách dễ hơn và tiến tới những thử thách khó hơn khi sự tự tin của bạn tăng lên."
-    ]
+    ],
+    "exampleChallenges": [
+      "Giao tiếp bằng mắt và mỉm cười với người lạ",
+      "Đặt một câu hỏi trong nhóm",
+      "Bắt đầu cuộc trò chuyện với đồng nghiệp mà tôi ít khi nói chuyện",
+      "Nhận lời mời thay vì từ chối",
+      "Chia sẻ ý kiến của tôi trong một cuộc thảo luận"
+    ],
+    "difficultyLabel": "Độ khó: {{value}}/10",
+    "difficultyLow": "😌 Thấp",
+    "difficultyMedium": "😐 Trung bình",
+    "difficultyHigh": "😰 Cao",
+    "saving": "Đang lưu…",
+    "cancel": "Hủy",
+    "orPickExample": "Hoặc chọn một ví dụ:",
+    "loadingChallenges": "Đang tải các thử thách của bạn…",
+    "difficultyShort": "Độ khó {{value}}/10",
+    "howDidItGo": "Kết quả thế nào?",
+    "reflectionLabel": "Suy ngẫm (không bắt buộc)",
+    "removeChallenge": "Xóa thử thách",
+    "outcomeDone": "Đã làm",
+    "outcomePartial": "Một phần",
+    "outcomeAvoided": "Đã tránh",
+    "doneRatio": "{{done}}/{{total}} đã hoàn thành"
   },
   "changeReadiness": {
     "title": "Bảng đánh giá sự sẵn sàng thay đổi",

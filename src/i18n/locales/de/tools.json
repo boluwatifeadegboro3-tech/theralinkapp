@@ -400,7 +400,18 @@
       "Liste Beweise auf, die den Gedanken stützen, dann Beweise dagegen.",
       "Schreibe eine ausgewogenere, realistischere Version des Gedankens.",
       "Bewerte, wie intensiv das Gefühl jetzt ist, nachdem du es hinterfragt hast."
-    ]
+    ],
+    "intensityLabel": "Intensität",
+    "guidingQuestionsList": [
+      "Was würde ich einem Freund in dieser Situation sagen?",
+      "Habe ich ähnliche Situationen schon einmal bewältigt?",
+      "Denke ich in Alles-oder-Nichts-Begriffen?",
+      "Was ist das Schlimmste, das realistisch passieren könnte?"
+    ],
+    "feelNowLabel": "Wie fühlst du dich jetzt?",
+    "reducedIntensity": "Du hast deine emotionale Intensität um {{points}} Punkte reduziert!",
+    "thoughtLabel": "Gedanke:",
+    "balancedLabel": "Ausgeglichen:"
   },
   "worryTimeScheduler": {
     "title": "Sorgenzeit-Planer",
@@ -460,7 +471,8 @@
       "Liste auf, was dir Energie zurückgibt oder gibt.",
       "Speichere die heutige Auswertung, um deine Energiebilanz zu sehen.",
       "Komm täglich zurück, um Muster zu erkennen, was dir Energie entzieht oder hilft."
-    ]
+    ],
+    "energyBalance": "Energiebilanz"
   },
   "behavioralActivation": {
     "title": "Verhaltensaktivierungs-Protokoll",
@@ -529,7 +541,8 @@
       "Starte den Block und arbeite nur an dieser Aufgabe.",
       "Wenn dich etwas ablenkt, protokolliere es im Fänger, statt aufzuhören, um dich damit zu befassen.",
       "Am Ende bewerte deinen Fokus und notiere, was du geschafft hast."
-    ]
+    ],
+    "durationLabel": "Dauer"
   },
   "ruminationTimer": {
     "title": "Grübel-Timer",
@@ -548,7 +561,9 @@
       "Starte den Timer und denke die Sorge vollständig durch — ohne zu bewerten oder zu lösen, nur denken.",
       "Wenn die Zeit abgelaufen ist, höre auf und halte eine Erkenntnis fest, bevor du weitermachst.",
       "Kommt die Sorge später zurück, erinnere dich, dass du ihr schon ihre Zeit gegeben hast."
-    ]
+    ],
+    "youThoughtAbout": "Du hast über Folgendes nachgedacht:",
+    "focusingOn": "Fokus auf:"
   },
   "worryTree": {
     "title": "Sorgenbaum",
@@ -700,7 +715,8 @@
       "Tippe auf eine Denkverzerrung, um ein reales Beispiel zu sehen, wie sie sich in deinem Kopf anhört.",
       "Lies die vorgeschlagene Umdeutung daneben.",
       "Beachte, welche bei dir am häufigsten vorkommen — dort solltest du zuerst ansetzen."
-    ]
+    ],
+    "keyTakeaway": "Wichtigste Erkenntnis"
   },
   "boundaryBuilder": {
     "title": "Grenzen setzen",
@@ -797,7 +813,8 @@
       "Tippe auf eine Vorlage, um sie zu öffnen, und fülle die Klammerteile mit deinen eigenen Details.",
       "Bearbeite den Wortlaut frei, bis er sich anhört, wie du es tatsächlich sagen würdest.",
       "Kopiere ihn, um ihn sofort zu verwenden, oder speichere ihn als Favorit für später."
-    ]
+    ],
+    "fillInParts": "Fülle diese Teile aus:"
   },
   "crisisCopingPlan": {
     "title": "Krisen-Bewältigungsplan",
@@ -1033,7 +1050,30 @@
       "Bewerte, wie schwierig sie sich anfühlt, bevor du sie versuchst.",
       "Nach dem Versuch, halte fest, ob du es getan hast, teilweise getan hast oder vermieden hast, und warum.",
       "Beginne mit leichteren Herausforderungen und arbeite dich zu schwierigeren vor, während dein Selbstvertrauen wächst."
-    ]
+    ],
+    "exampleChallenges": [
+      "Mit einem Fremden Augenkontakt halten und lächeln",
+      "Eine Frage in einer Gruppe stellen",
+      "Ein Gespräch mit einem Kollegen beginnen, mit dem ich selten spreche",
+      "Eine Einladung annehmen statt abzulehnen",
+      "Meine Meinung in einer Diskussion teilen"
+    ],
+    "difficultyLabel": "Schwierigkeit: {{value}}/10",
+    "difficultyLow": "😌 Niedrig",
+    "difficultyMedium": "😐 Mittel",
+    "difficultyHigh": "😰 Hoch",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "orPickExample": "Oder wähle ein Beispiel:",
+    "loadingChallenges": "Deine Herausforderungen werden geladen…",
+    "difficultyShort": "Schwierigkeit {{value}}/10",
+    "howDidItGo": "Wie ist es gelaufen?",
+    "reflectionLabel": "Reflexion (optional)",
+    "removeChallenge": "Herausforderung entfernen",
+    "outcomeDone": "Erledigt",
+    "outcomePartial": "Teilweise",
+    "outcomeAvoided": "Vermieden",
+    "doneRatio": "{{done}}/{{total}} erledigt"
   },
   "changeReadiness": {
     "title": "Arbeitsblatt zur Veränderungsbereitschaft",

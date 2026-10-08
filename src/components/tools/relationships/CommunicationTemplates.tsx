@@ -212,7 +212,7 @@ export function CommunicationTemplates() {
               {/* Placeholders reminder */}
               {selectedTemplate.placeholders.length > 0 && (
                 <div className="p-3 bg-muted/50 rounded-lg">
-                  <p className="text-xs font-medium mb-1">Fill in these parts:</p>
+                  <p className="text-xs font-medium mb-1">{t('communicationTemplates.fillInParts')}</p>
                   <div className="flex flex-wrap gap-1">
                     {selectedTemplate.placeholders.map((p) => (
                       <Badge key={p} variant="outline" className="text-xs">

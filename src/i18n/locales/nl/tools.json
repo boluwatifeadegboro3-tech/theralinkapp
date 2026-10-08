@@ -400,7 +400,18 @@
       "Noteer bewijs dat de gedachte ondersteunt, daarna bewijs dat ertegen spreekt.",
       "Schrijf een evenwichtigere, realistischere versie van de gedachte.",
       "Beoordeel hoe intens het gevoel nu is, nadat je het hebt uitgedaagd."
-    ]
+    ],
+    "intensityLabel": "Intensiteit",
+    "guidingQuestionsList": [
+      "Wat zou ik een vriend zeggen in deze situatie?",
+      "Heb ik soortgelijke situaties al eerder meegemaakt?",
+      "Denk ik in alles-of-niets-termen?",
+      "Wat is het ergste dat realistisch gezien zou kunnen gebeuren?"
+    ],
+    "feelNowLabel": "Hoe voel je je nu?",
+    "reducedIntensity": "Je hebt je emotionele intensiteit met {{points}} punten verminderd!",
+    "thoughtLabel": "Gedachte:",
+    "balancedLabel": "Evenwichtig:"
   },
   "worryTimeScheduler": {
     "title": "Zorgentijd Planner",
@@ -460,7 +471,8 @@
       "Noteer wat je energie herstelt of geeft.",
       "Sla de audit van vandaag op om je energiebalans te zien.",
       "Kom dagelijks terug om patronen op te merken in wat je energie uitput of helpt."
-    ]
+    ],
+    "energyBalance": "Energiebalans"
   },
   "behavioralActivation": {
     "title": "Gedragsactivatie Logboek",
@@ -529,7 +541,8 @@
       "Start het blok en werk alleen aan die taak.",
       "Als iets je afleidt, noteer het in de vanger in plaats van te stoppen om het aan te pakken.",
       "Beoordeel aan het einde je focus en noteer wat je hebt gedaan."
-    ]
+    ],
+    "durationLabel": "Duur"
   },
   "ruminationTimer": {
     "title": "Piekertimer",
@@ -548,7 +561,9 @@
       "Start de timer en laat jezelf er volledig over nadenken — niet oordelen of oplossen, alleen denken.",
       "Stop wanneer de tijd om is en schrijf eventuele inzichten op voordat je verdergaat.",
       "Komt de zorg later terug, herinner jezelf eraan dat je er al tijd aan hebt gegeven."
-    ]
+    ],
+    "youThoughtAbout": "Je dacht aan:",
+    "focusingOn": "Focus op:"
   },
   "worryTree": {
     "title": "Zorgenboom",
@@ -700,7 +715,8 @@
       "Tik op een denkfout om een praktisch voorbeeld te zien van hoe het in je hoofd klinkt.",
       "Lees de voorgestelde herformulering erbij.",
       "Let op welke bij jou het meest voorkomen — daar begin je het beste."
-    ]
+    ],
+    "keyTakeaway": "Belangrijkste inzicht"
   },
   "boundaryBuilder": {
     "title": "Grenzenbouwer",
@@ -797,7 +813,8 @@
       "Tik op een sjabloon om het te openen en vul de delen tussen haakjes met je eigen details.",
       "Bewerk de tekst vrij totdat het klinkt als iets wat je daadwerkelijk zou zeggen.",
       "Kopieer het om direct te gebruiken, of bewaar het als favoriet voor de volgende keer."
-    ]
+    ],
+    "fillInParts": "Vul deze delen in:"
   },
   "crisisCopingPlan": {
     "title": "Crisis-copingplan",
@@ -1033,7 +1050,30 @@
       "Beoordeel hoe moeilijk het aanvoelt voordat je het probeert.",
       "Na het proberen, noteer of je het deed, deels deed, of vermeed, en waarom.",
       "Begin met gemakkelijkere uitdagingen en werk naar moeilijkere toe terwijl je zelfvertrouwen groeit."
-    ]
+    ],
+    "exampleChallenges": [
+      "Oogcontact maken en glimlachen naar een vreemde",
+      "Een vraag stellen in een groep",
+      "Een gesprek beginnen met een collega met wie ik zelden praat",
+      "Een uitnodiging accepteren in plaats van af te wijzen",
+      "Mijn mening delen in een discussie"
+    ],
+    "difficultyLabel": "Moeilijkheid: {{value}}/10",
+    "difficultyLow": "😌 Laag",
+    "difficultyMedium": "😐 Gemiddeld",
+    "difficultyHigh": "😰 Hoog",
+    "saving": "Opslaan…",
+    "cancel": "Annuleren",
+    "orPickExample": "Of kies een voorbeeld:",
+    "loadingChallenges": "Je uitdagingen worden geladen…",
+    "difficultyShort": "Moeilijkheid {{value}}/10",
+    "howDidItGo": "Hoe ging het?",
+    "reflectionLabel": "Reflectie (optioneel)",
+    "removeChallenge": "Uitdaging verwijderen",
+    "outcomeDone": "Gedaan",
+    "outcomePartial": "Deels",
+    "outcomeAvoided": "Vermeden",
+    "doneRatio": "{{done}}/{{total}} gedaan"
   },
   "changeReadiness": {
     "title": "Werkblad Veranderbereidheid",
