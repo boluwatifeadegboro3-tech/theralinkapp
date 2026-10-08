@@ -86,10 +86,13 @@ export default function Low() {
             {t('low.subtitle')}
           </p>
           <p
-            className="text-[14px] italic mt-5 mb-6"
+            className="text-[14px] italic mt-5 mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.82)' }}
           >
             “{t('low.quote')}”
+          </p>
+          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
+            ⓘ {t('low.howItWorks')}
           </p>
 
           <div className="rounded-2xl p-4" style={pill}>

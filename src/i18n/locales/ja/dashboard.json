@@ -940,7 +940,7 @@
       "shareMonth": "今月をシェア",
       "downloadImage": "画像としてダウンロード",
       "subtitle": "あなたが振り返るためのものです — あなたが共有を選ばない限り、この情報がアプリの外に出ることはありません。",
-      "wellbeingScore": "あなたのウェルビーイングスコア",
+      "wellbeingScore": "{{month}}のスコア",
       "scoreInfo": "今月記録された気分、睡眠、エネルギー、ストレスの平均を、100点満点に換算したものです。",
       "steadierDays": "安定していた日",
       "harderDays": "つらかった日",
@@ -1574,7 +1574,7 @@
       "sinceStartedCount_other": "開始してから保存された{{count}}件のエントリーに基づいています。",
       "seeTheDetail": "詳細を見る",
       "whatWeAreLearning": "わかってきたこと",
-      "allYourInsights": "すべてのインサイト",
+      "allYourInsights": "進捗でもっと見る",
       "todaysSupport": "今日のサポート",
       "todaysSupportBody": "あなたの日々のフォーカスは、これまでの状態に応じてすでにステップを選んでいます。ここで完了したものはすべてこの目標に加算されます。",
       "goToTodaysFocus": "今日のフォーカスへ移動",
@@ -2320,7 +2320,8 @@
     "done": "完了",
     "open": "開く",
     "completed": "完了しました",
-    "steadySteps": "安定したステップ"
+    "steadySteps": "安定したステップ",
+    "yourFocus": "あなたのフォーカス: {{label}}"
   },
   "activityPage": {
     "title": "アクティビティと連続記録",
@@ -2537,7 +2538,7 @@
       "thera": "Theraはこれを使って、あなたのパターンをより深く理解します。",
       "progress": "<strong>マイ進捗</strong>とリフレクション履歴に表示されます。",
       "therapist": "セラピストが週次サマリーでこれを確認します。",
-      "viewTimeline": "タイムラインを見る",
+      "viewTimeline": "履歴を見る",
       "continueHome": "ホームに進む"
     }
   },

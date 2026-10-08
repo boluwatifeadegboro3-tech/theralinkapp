@@ -102,6 +102,9 @@ export default function Overthinking() {
           >
             “{t('overthinking.quote')}”
           </p>
+          <p className="text-[12.5px] mb-4" style={{ color: SOFT }}>
+            ⓘ {t('overthinking.howItWorks')}
+          </p>
           <textarea
             autoFocus
             value={thought}
@@ -211,6 +214,20 @@ export default function Overthinking() {
           <p className="text-[13px] mt-1.5" style={{ color: SOFT }}>
             {t(`overthinking.${doneReason === 'save' ? 'savedBody' : doneReason === 'underneath' ? 'underneathBody' : 'doneBody'}`)}
           </p>
+          {/* Writing it down and doing the breathing exercise were previously
+              either/or: picking "save" or "what's underneath" meant the
+              circuit break was gone for good, with no way back to it from
+              here. Offering it now means a person can still do both. */}
+          {doneReason !== 'break' && (
+            <button
+              type="button"
+              onClick={() => { setSecs(60); setDoneReason('break'); setPhase('break'); }}
+              className="mt-5 rounded-full px-5 py-2.5 text-[13px]"
+              style={pill}
+            >
+              {t('overthinking.tryExerciseNow')}
+            </button>
+          )}
           <MomentReflection
             momentId="overthinking"
             pillBg="rgba(247,239,228,0.08)"

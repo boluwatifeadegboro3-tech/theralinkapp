@@ -50,10 +50,13 @@ export default function Numb() {
           </p>
 
           <p
-            className="text-[14px] italic mt-6 mb-6"
+            className="text-[14px] italic mt-6 mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(47,43,38,0.78)' }}
           >
             “{t('numb.quote')}”
+          </p>
+          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
+            ⓘ {t('numb.howItWorks')}
           </p>
 
           <div className="flex flex-col gap-2.5">

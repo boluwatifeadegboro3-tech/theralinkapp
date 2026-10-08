@@ -939,7 +939,7 @@
       "shareMonth": "Condividi questo mese",
       "downloadImage": "Scarica come immagine",
       "subtitle": "Tuo da rivedere — nulla qui esce dall'app a meno che tu non scelga di condividerlo.",
-      "wellbeingScore": "Il tuo punteggio di benessere",
+      "wellbeingScore": "Il tuo punteggio di {{month}}",
       "scoreInfo": "Dal tuo umore, sonno, energia e stress registrati questo mese, mediati e riportati su una scala fino a 100.",
       "steadierDays": "Giorni più stabili",
       "harderDays": "Giorni più difficili",
@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "Basato su {{count}} voci salvate da quando hai iniziato.",
       "seeTheDetail": "Vedi il dettaglio",
       "whatWeAreLearning": "Cosa stiamo imparando",
-      "allYourInsights": "Tutti i tuoi approfondimenti",
+      "allYourInsights": "Vedi altro nei tuoi Progressi",
       "todaysSupport": "Il supporto di oggi",
       "todaysSupportBody": "Il tuo obiettivo giornaliero sceglie già dei passi in base a come sei stato/a. Tutto ciò che completi qui conta per questo obiettivo.",
       "goToTodaysFocus": "Vai all'obiettivo di oggi",
@@ -2319,7 +2319,8 @@
     "done": "Fatto",
     "open": "Apri",
     "completed": "Completato",
-    "steadySteps": "Passi stabili"
+    "steadySteps": "Passi stabili",
+    "yourFocus": "Il tuo obiettivo: {{label}}"
   },
   "activityPage": {
     "title": "Attività e Serie",
@@ -2536,7 +2537,7 @@
       "thera": "Thera userà questo per capire meglio i tuoi schemi.",
       "progress": "Visibile nei tuoi <strong>Progressi</strong> e nella cronologia delle Riflessioni.",
       "therapist": "Il tuo terapeuta vedrà questo nel tuo riepilogo settimanale.",
-      "viewTimeline": "Vedi Cronologia",
+      "viewTimeline": "Visualizza la tua Cronologia",
       "continueHome": "Continua alla home"
     }
   },

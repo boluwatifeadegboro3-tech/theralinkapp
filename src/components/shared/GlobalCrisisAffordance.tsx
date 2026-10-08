@@ -26,8 +26,6 @@ const REDUNDANT_EXACT_ROUTES = new Set([
   '/toolkit',
   '/tools',
   '/history',
-  '/insights',
-  '/timeline',
   '/focus/goal',
   '/focus/new',
   '/support',

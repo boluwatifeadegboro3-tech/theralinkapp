@@ -36,9 +36,7 @@ const History = lazyWithRetry(() => import("./pages/History"));
 const FocusSteps = lazyWithRetry(() => import("./pages/FocusSteps"));
 const Toolkit = lazyWithRetry(() => import("./pages/Toolkit"));
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
-const Timeline = lazyWithRetry(() => import("./pages/Timeline"));
 const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDetail"));
-const Insights = lazyWithRetry(() => import("./pages/Insights"));
 const SupportPage = lazyWithRetry(() => import("./pages/Support"));
 const WellbeingGoal = lazyWithRetry(() => import("./pages/WellbeingGoal"));
 const WellbeingGoalNew = lazyWithRetry(() => import("./pages/WellbeingGoalNew"));
@@ -65,7 +63,6 @@ const Moderator = lazyWithRetry(() => import("./pages/Moderator"));
 const Admin = lazyWithRetry(() => import("./pages/Admin"));
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
 const FocusAreas = lazyWithRetry(() => import("./pages/FocusAreas"));
-const SupportPath = lazyWithRetry(() => import("./pages/focus/SupportPath"));
 const AITransparency = lazyWithRetry(() => import("./pages/AITransparency"));
 const Memory = lazyWithRetry(() => import("./pages/Memory"));
 const EveningRitual = lazyWithRetry(() => import("./pages/EveningRitual"));
@@ -319,8 +316,8 @@ const router = createBrowserRouter(
         { path: "/activity", element: <Navigate to="/history" replace /> },
         { path: "/progress", element: <Progress /> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
-        { path: "/insights", element: <Insights /> },
-        { path: "/timeline", element: <Timeline /> },
+        { path: "/insights", element: <Navigate to="/progress" replace /> },
+        { path: "/timeline", element: <Navigate to="/history" replace /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
@@ -348,7 +345,7 @@ const router = createBrowserRouter(
         { path: "/dpia", element: <DPIA /> },
         { path: "/gdpr", element: <DPIA /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
-        { path: "/focus/path", element: <SupportPath /> },
+        { path: "/focus/path", element: <Navigate to="/dashboard" replace /> },
         { path: "/focus/goal", element: <WellbeingGoal /> },
         { path: "/support", element: <SupportPage /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },

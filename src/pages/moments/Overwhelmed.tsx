@@ -131,9 +131,14 @@ export default function Overwhelmed() {
           {step === 'parked' && <>{t('overwhelmed.parkedHeading')}</>}
         </h1>
         {step === 'settle' && (
-          <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-            {t('overwhelmed.settleSubtitle')}
-          </p>
+          <>
+            <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
+              {t('overwhelmed.settleSubtitle')}
+            </p>
+            <p className="text-[12.5px] mt-2" style={{ color: 'hsl(var(--ink-muted))' }}>
+              ⓘ {t('overwhelmed.howItWorks')}
+            </p>
+          </>
         )}
         {step === 'offload' && (
           <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>

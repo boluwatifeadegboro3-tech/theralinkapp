@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Check, Pencil } from 'lucide-react';
+import { ArrowRight, Check, Pencil, Target } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useFocusActionPlan, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
@@ -33,7 +33,12 @@ export default function FocusSteps() {
       list.push(rec);
       map.set(key, list);
     }
-    return Array.from(map.entries());
+    // The goal's own group leads the page — everything else is still here,
+    // just not competing for the top spot with the one focus the person
+    // actually chose and set a timeframe for.
+    return Array.from(map.entries()).sort(
+      ([, a], [, b]) => (b.some((r) => r.is_goal) ? 1 : 0) - (a.some((r) => r.is_goal) ? 1 : 0),
+    );
   }, [data, t]);
 
   return (
@@ -77,9 +82,14 @@ export default function FocusSteps() {
         )}
 
         <div className="mt-6 space-y-7">
-          {groups.map(([label, recs]) => (
+          {groups.map(([label, recs]) => {
+            const isGoalGroup = recs.some((r) => r.is_goal);
+            return (
             <section key={label}>
-              <h2 className="text-[11px] font-semibold uppercase tracking-wider text-primary">{label}</h2>
+              <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                {isGoalGroup && <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                {isGoalGroup ? t('focusStepsPage.yourFocus', { label }) : label}
+              </h2>
               <ul className="mt-2 space-y-2">
                 {recs.map((rec) => {
                   const done = rec.status === 'completed';
@@ -140,7 +150,8 @@ export default function FocusSteps() {
                 })}
               </ul>
             </section>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

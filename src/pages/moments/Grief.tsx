@@ -84,6 +84,9 @@ export default function Grief() {
         >
           {t('grief.quote')}
         </p>
+        <p className="text-[12.5px] mt-3" style={{ color: 'hsl(var(--ink-muted))' }}>
+          ⓘ {t('grief.howItWorks')}
+        </p>
       </div>
 
       <div className="space-y-3 mt-4">

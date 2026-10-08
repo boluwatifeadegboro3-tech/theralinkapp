@@ -45,6 +45,9 @@ export default function FarAway() {
         <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
           {t('faraway.subtitle')}
         </p>
+        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(247,244,239,0.6)' }}>
+          ⓘ {t('faraway.howItWorks')}
+        </p>
       </div>
 
       <div className="space-y-3 mt-2">

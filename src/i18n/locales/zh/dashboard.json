@@ -940,7 +940,7 @@
       "shareMonth": "分享本月",
       "downloadImage": "下载为图片",
       "subtitle": "供你自己回顾——除非你选择分享，否则这里的内容都不会离开这个应用。",
-      "wellbeingScore": "你的健康评分",
+      "wellbeingScore": "你在{{month}}的评分",
       "scoreInfo": "根据本月记录的心情、睡眠、精力和压力数据，取平均值并换算为百分制。",
       "steadierDays": "更平稳的日子",
       "harderDays": "更艰难的日子",
@@ -1574,7 +1574,7 @@
       "sinceStartedCount_other": "基于开始以来保存的 {{count}} 条记录。",
       "seeTheDetail": "查看详情",
       "whatWeAreLearning": "我们正在了解的内容",
-      "allYourInsights": "你的全部洞察",
+      "allYourInsights": "在你的进度中查看更多",
       "todaysSupport": "今天的支持",
       "todaysSupportBody": "你的每日重点已经根据你的近况选定了具体步骤。你在此完成的任何内容都会计入这个目标。",
       "goToTodaysFocus": "前往今天的重点",
@@ -2320,7 +2320,8 @@
     "done": "完成",
     "open": "打开",
     "completed": "已完成",
-    "steadySteps": "稳步前进"
+    "steadySteps": "稳步前进",
+    "yourFocus": "你的焦点：{{label}}"
   },
   "activityPage": {
     "title": "活动与连续记录",
@@ -2537,7 +2538,7 @@
       "thera": "Thera 会用这些内容来更好地理解你的模式。",
       "progress": "可在您的<strong>进展</strong>和反思历史中查看。",
       "therapist": "您的治疗师会在每周摘要中看到这条内容。",
-      "viewTimeline": "查看时间线",
+      "viewTimeline": "查看你的历史记录",
       "continueHome": "继续回到主页"
     }
   },

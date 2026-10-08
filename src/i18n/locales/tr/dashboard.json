@@ -939,7 +939,7 @@
       "shareMonth": "Bu ayı paylaş",
       "downloadImage": "Görsel olarak indir",
       "subtitle": "Geriye dönüp bakman için — sen paylaşmayı seçmedikçe buradaki hiçbir şey uygulamadan çıkmaz.",
-      "wellbeingScore": "İyi oluş puanın",
+      "wellbeingScore": "{{month}} puanın",
       "scoreInfo": "Bu ay kaydettiğin ruh hali, uyku, enerji ve stresten hesaplanır, ortalanır ve 100'e ölçeklendirilir.",
       "steadierDays": "Daha istikrarlı günler",
       "harderDays": "Daha zor günler",
@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "Başladığınızdan beri kaydedilen {{count}} girdiye dayanmaktadır.",
       "seeTheDetail": "Ayrıntıyı gör",
       "whatWeAreLearning": "Neler öğreniyoruz",
-      "allYourInsights": "Tüm içgörülerin",
+      "allYourInsights": "İlerlemenizde daha fazlasını görün",
       "todaysSupport": "Bugünün desteği",
       "todaysSupportBody": "Günlük odağın, nasıl olduğuna bağlı olarak adımları zaten seçiyor. Burada tamamladığın her şey bu hedefe sayılır.",
       "goToTodaysFocus": "Bugünün odağına git",
@@ -2319,7 +2319,8 @@
     "completed": "Tamamlandı",
     "steadySteps": "İstikrarlı adımlar",
     "back": "Geri",
-    "done": "Bitti"
+    "done": "Bitti",
+    "yourFocus": "Odağın: {{label}}"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",
@@ -2528,7 +2529,7 @@
       "thera": "Thera, kalıplarını daha iyi anlamak için bunu kullanacak.",
       "progress": "<strong>İlerlemen</strong> ve Yansımalar geçmişinde görünür.",
       "therapist": "Terapistin bunu haftalık özetinde görecek.",
-      "viewTimeline": "Zaman Çizelgesini Görüntüle",
+      "viewTimeline": "Geçmişinizi görüntüleyin",
       "continueHome": "Ana sayfaya devam et"
     },
     "defaultQuestions": [

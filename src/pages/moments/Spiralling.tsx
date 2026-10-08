@@ -110,6 +110,9 @@ export default function Spiralling() {
         >
           {t('spiralling.heading')}
         </h1>
+        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(216,226,220,0.65)' }}>
+          ⓘ {t('spiralling.howItWorks')}
+        </p>
       </div>
 
       {!done ? (

@@ -939,7 +939,7 @@
       "shareMonth": "Deel deze maand",
       "downloadImage": "Downloaden als afbeelding",
       "subtitle": "Om zelf op terug te kijken — niets hier verlaat de app, tenzij je ervoor kiest het te delen.",
-      "wellbeingScore": "Jouw welzijnsscore",
+      "wellbeingScore": "Jouw score voor {{month}}",
       "scoreInfo": "Gebaseerd op je vastgelegde stemming, slaap, energie en stress deze maand, gemiddeld en geschaald naar 100.",
       "steadierDays": "Stabielere dagen",
       "harderDays": "Zwaardere dagen",
@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "Gebaseerd op {{count}} opgeslagen items sinds je begon.",
       "seeTheDetail": "Bekijk de details",
       "whatWeAreLearning": "Wat we leren",
-      "allYourInsights": "Al je inzichten",
+      "allYourInsights": "Meer bekijken in je Voortgang",
       "todaysSupport": "Steun van vandaag",
       "todaysSupportBody": "Je dagelijkse focus kiest al stappen op basis van hoe het met je gaat. Alles wat je hier afrondt telt mee voor dit doel.",
       "goToTodaysFocus": "Ga naar de focus van vandaag",
@@ -2319,7 +2319,8 @@
     "done": "Klaar",
     "open": "Openen",
     "completed": "Voltooid",
-    "steadySteps": "Stabiele stappen"
+    "steadySteps": "Stabiele stappen",
+    "yourFocus": "Jouw focus: {{label}}"
   },
   "activityPage": {
     "title": "Activiteit & reeks",
@@ -2531,7 +2532,7 @@
       "thera": "Thera gebruikt dit om je patronen beter te begrijpen.",
       "progress": "Zichtbaar in je <strong>Voortgang</strong> en Reflectiegeschiedenis.",
       "therapist": "Je therapeut ziet dit in de wekelijkse samenvatting.",
-      "viewTimeline": "Bekijk tijdlijn",
+      "viewTimeline": "Bekijk je Geschiedenis",
       "continueHome": "Verder naar home"
     },
     "defaultQuestions": [

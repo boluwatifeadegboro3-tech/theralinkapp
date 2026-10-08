@@ -408,7 +408,8 @@
     "thatsEnough": "bu kadar yeter",
     "tryGrounding": "Topraklanmayı dene",
     "talkToThera": "Thera ile konuş",
-    "done": "Onu bir tık yavaşlattın."
+    "done": "Onu bir tık yavaşlattın.",
+    "howItWorks": "Kafanda dönen şeyi adlandır, şu an dikkatini mi istiyor yoksa bekleyebilir mi diye karar ver, sonra birkaç tur nefesini yavaşlat. Düşüncenin gidecek bir yeri olduğunda kaygı genellikle hafifler."
   },
   "numb": {
     "headingPlain": "Hissizlik bir korumadır.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Baskı yok. Tek kelime yeterli.",
     "talkToThera": "Thera ile konuş",
     "thatsEnough": "Bu kadar yeter",
-    "done": "Onunla kaldın. Bu önemli."
+    "done": "Onunla kaldın. Bu önemli.",
+    "howItWorks": "Uyuşukluk koruyucudur, hızlıca çözülmesi gereken bir sorun değildir. Bunlar yeniden hissetmeye yönelik küçük, baskısız dürtmelerdir — bir şeyi fark et, hiçbir şeyi zorlama."
   },
   "low": {
     "headingPlain": "Düşkün olmaya izin var.",
@@ -453,7 +455,8 @@
     "careSaid": "Özen eylemin: {{care}}. Bugün küçük olan bile önemli.",
     "savedNote": "Günlüğüne kaydedildi, böylece bu gün Theralink'in senin için takip ettiği şeyin bir parçası.",
     "twoMinuteReset": "İki dakikalık bir sıfırlama",
-    "seeJournal": "Günlüğünü gör"
+    "seeJournal": "Günlüğünü gör",
+    "howItWorks": "Ağırlığı adlandırmak, küçük bir özen eylemi seçmek ve önceden neyin yardımcı olduğunu not etmek — ruh halini hemen yükseltmek için değil, sadece bugün kendine şahit olmak için."
   },
   "overthinking": {
     "headingPlain": "Beynin döngüde.",
@@ -475,12 +478,14 @@
     "done": "Döngü şimdilik kırıldı.",
     "doneBody": "Yeniden başlarsa, bu normaldir. Onu nasıl keseceğini biliyorsun.",
     "writtenLabel": "Yazdığın şey",
-    "saveForLater": "Sadece bunu kaydet — egzersize ihtiyacım yok",
+    "saveForLater": "Sadece bunu kaydet",
     "savedToast": "Kaydedildi. Kayıtlı Çalışmalarınızda bulabilirsiniz.",
     "savedHeading": "Bu artık yazıya döküldü.",
     "savedBody": "Şu an kafanda kalmak zorunda değil. Hazır olduğunda geri dönebilirsin.",
     "underneathHeading": "Daha derine indiğin için teşekkürler.",
-    "underneathBody": "Ne bulduysan, kaydedildi. İstediğin zaman buna geri dönebilirsin."
+    "underneathBody": "Ne bulduysan, kaydedildi. İstediğin zaman buna geri dönebilirsin.",
+    "tryExerciseNow": "Sakinleştirici egzersizi dene",
+    "howItWorks": "Kafandan çıkarmak için yaz — sonra istersen, 60 saniyelik devre kesme bedenine dönüp durmak yerine yapacağı fiziksel bir şey verir. Yazmak ve bu alıştırma ikisi de kullanılabilir kalır; biri diğerini geçersiz kılmaz."
   },
   "overwhelmed": {
     "settleHeading": "Önce nefesi yavaşlatalım.",
@@ -513,7 +518,8 @@
       "stepWithPick": "\"{{pick}}\"in ilk küçük kısmına beş dakika ayır. Bugün başka bir şey yok.",
       "stepDefault": "Bir bardak su iç, sonra zaten önünde olan tek şeyi yap.",
       "why": "Şu an için küçük başlamak yeterli."
-    }
+    },
+    "howItWorks": "Önce yavaş, düzenli bir nefes, büyüyüp küçülen çemberle aynı ritimde — düşünmene gerek yok. Sonra seni ağırlaştıran şeyleri boşaltacaksın ve başlayacağın tek bir şeyi seçmene yardım edeceğiz."
   },
   "spiralling": {
     "heading": "Bunu birlikte yavaşlatalım",
@@ -525,7 +531,8 @@
     "tryGrounding": "Bunun yerine topraklanmayı dene",
     "talkToThera": "Thera ile konuş",
     "done": "Bu {{target}} tur.",
-    "doneBody": "Omuzlarını fark et. Çeneni fark et."
+    "doneBody": "Omuzlarını fark et. Çeneni fark et.",
+    "howItWorks": "Bu 4-7-8 nefes tekniği: 4 sayarak nefes al, 7 sayarak tut, 8 sayarak ver. Uzun nefes verme kalp atışını yavaşlatır ve vücuduna dönmeyi bırakmanın güvenli olduğunu söyler."
   },
   "grief": {
     "heading": "Yas dalgalar halinde gelir, evreler halinde değil",
@@ -538,7 +545,8 @@
     "breatheTitle": "Bu dalganın içinden nefes al",
     "breatheBody": "90 saniye yavaş, tanık olunan nefes.",
     "talkToThera": "Thera ile konuş",
-    "footer": "ya da burada otur. mum yeterli."
+    "footer": "ya da burada otur. mum yeterli.",
+    "howItWorks": "Yas onarılmaz, sadece içinden geçilir. Şu an mümkün hissettirenini seç — bir anıyla oturmak, söyleyemediğini yazmak ya da sadece bir dakika nefes almak."
   },
   "cant_sleep": {
     "headingPlain": "Gece uzuyor.",
@@ -577,7 +585,8 @@
     "scanPart8": "bacakların",
     "scanPart9": "ayakların",
     "done": "Bu gece için bu kadar yeter.",
-    "doneBody": "Gözlerinin istediğinde kapanmasına izin ver."
+    "doneBody": "Gözlerinin istediğinde kapanmasına izin ver.",
+    "howItWorks": "Kapanmayan bir zihin için üç yavaş araç: ritmik nefes, dönüp duran şeyi yazmak, ya da dikkatini her bir vücut parçandan geçirip dinlenecek kadar ağırlaşana dek süren bir beden taraması."
   },
   "ground": {
     "sense5Name": "görebildiğin şeyler",
@@ -597,7 +606,8 @@
     "tapToContinue": "devam etmek için vurgulanan karta dokun",
     "done": "Buradasın.",
     "coldWater": "Soğuk su",
-    "talkToThera": "Thera ile konuş"
+    "talkToThera": "Thera ile konuş",
+    "howItWorks": "5-4-3-2-1 tekniği: görebildiğin 5 şeyi, dokunabildiğin 4 şeyi, işitebildiğin 3 şeyi, koklayabildiğin 2 şeyi, tadabildiğin 1 şeyi, bu sırayla söyle. Duyuların üzerinden geçmek dikkatini kafandan çıkarıp odaya geri getirir."
   },
   "faraway": {
     "heading": "Geri dönüş yolunu yavaşça bulalım",
@@ -612,7 +622,8 @@
     "anchor03Prompt": "Şu an doğru olan bir cümle.",
     "anchor03Placeholder": "Buradayım. Bu şu an.",
     "slowBodyScan": "Yavaş vücut taraması",
-    "talkToThera": "Thera ile konuş"
+    "talkToThera": "Thera ile konuş",
+    "howItWorks": "Odaya geri dönmek için üç küçük çapa: nerede olduğunu söyle, hâlâ doğru olan bir şeyi fark et ve yaz. Duyularının tutunacak gerçek bir şeyi olduğunda ayrışma hafifler."
   },
   "anger": {
     "menuHeadingPlain": "Öfke bir",
@@ -646,7 +657,8 @@
     "underneathWord4": "yas",
     "underneathWord5": "utanç",
     "underneathWord6": "karşılanmamış ihtiyaç",
-    "namingEnough": "adlandırmak yeterli. cevap gerekmiyor."
+    "namingEnough": "adlandırmak yeterli. cevap gerekmiyor.",
+    "howItWorks": "Öfkenin konuşabilmeden önce gidecek bir yere ihtiyacı var. 90 saniye bedenini hareket ettir, filtresiz yaz, ya da altında ne olduğunu adlandır — şu an en doğru hissettireni."
   },
   "lonely": {
     "headingPlain": "Yalnızlık gerçek bir acıdır.",
@@ -664,7 +676,8 @@
     "talkToThera": "Thera ile konuş",
     "talkToTheraBody": "Gerçek bağlantının yerini tutmaz. Şu an sadece bir varlık.",
     "enoughForNow": "şimdilik bu kadar yeter",
-    "done": "Bunu bir yerde söyledin. Bu az bir şey değil."
+    "done": "Bunu bir yerde söyledin. Bu az bir şey değil.",
+    "howItWorks": "Daha az yalnız hissetmenin üç yolu: birine söyleyeceğin şeyi yaz, asla göndermesen de; bir Circle'da insanlar bul; ya da Thera ile konuş. Hangisini istersen yap, hangi sırayla istersen."
   },
   "panicky": {
     "headingPlain": "Vücudun alarm veriyor.",
@@ -684,6 +697,7 @@
     "closingQuote": "Dalga geçecek. Her zaman geçer.",
     "talkToThera": "Thera ile konuş",
     "needGrounding": "Topraklanmaya ihtiyacım var",
-    "done": "Dalga geçecek. Her zaman geçer."
+    "done": "Dalga geçecek. Her zaman geçer.",
+    "howItWorks": "Panik bir beden halidir, düşünme sorunu değil — bu üçü doğrudan bedene etki eder: serinle, ayaklarının yere bastığını hisset, sonra nefesini yavaşlat, bu sırayla."
   }
 }

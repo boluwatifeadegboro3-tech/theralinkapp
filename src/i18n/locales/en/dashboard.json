@@ -1240,7 +1240,7 @@
       "longestStreak": "Longest streak",
       "day": "{{count}} day",
       "days": "{{count}} days",
-      "wellbeingScore": "Your wellbeing score",
+      "wellbeingScore": "Your {{month}} score",
       "scoreInfo": "From your logged mood, sleep, energy and stress this month, averaged and scaled to 100.",
       "steadierDays": "Steadier days",
       "harderDays": "Harder days",
@@ -1882,7 +1882,7 @@
       "sinceStartedCount_other": "Based on {{count}} check-ins since you started.",
       "seeTheDetail": "See the detail",
       "whatWeAreLearning": "What we are learning",
-      "allYourInsights": "All your insights",
+      "allYourInsights": "See more in your Progress",
       "todaysSupport": "Today's support",
       "todaysSupportBody": "Your daily focus already picks steps based on how you have been. Anything you finish here counts towards this goal.",
       "goToTodaysFocus": "Go to today's focus",
@@ -2372,7 +2372,8 @@
     "done": "Done",
     "open": "Open",
     "completed": "Completed",
-    "steadySteps": "Steady steps"
+    "steadySteps": "Steady steps",
+    "yourFocus": "Your focus: {{label}}"
   },
   "activityPage": {
     "title": "Activity & Streak",
@@ -2593,7 +2594,7 @@
       "thera": "Thera will use this to better understand your patterns.",
       "progress": "Visible in your <strong>Progress</strong> and Reflections history.",
       "therapist": "Your therapist will see this in your weekly summary.",
-      "viewTimeline": "View Timeline",
+      "viewTimeline": "View your History",
       "continueHome": "Continue home"
     }
   },

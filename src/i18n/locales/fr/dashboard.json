@@ -939,7 +939,7 @@
       "shareMonth": "Partager ce mois",
       "downloadImage": "Télécharger comme image",
       "subtitle": "À revoir uniquement par vous — rien ici ne quitte l'application à moins que vous ne choisissiez de le partager.",
-      "wellbeingScore": "Votre score de bien-être",
+      "wellbeingScore": "Ton score de {{month}}",
       "scoreInfo": "D'après votre humeur, sommeil, énergie et stress enregistrés ce mois-ci, moyennés et ramenés sur 100.",
       "steadierDays": "Jours plus stables",
       "harderDays": "Jours plus difficiles",
@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "Basé sur {{count}} entrées enregistrées depuis votre départ.",
       "seeTheDetail": "Voir le détail",
       "whatWeAreLearning": "Ce que nous apprenons",
-      "allYourInsights": "Toutes vos analyses",
+      "allYourInsights": "Voir plus dans votre Progression",
       "todaysSupport": "Soutien du jour",
       "todaysSupportBody": "Votre priorité quotidienne choisit déjà des étapes selon comment vous allez. Tout ce que vous terminez ici compte pour cet objectif.",
       "goToTodaysFocus": "Aller à la priorité du jour",
@@ -2319,7 +2319,8 @@
     "done": "Terminé",
     "open": "Ouvrir",
     "completed": "Terminé",
-    "steadySteps": "Étapes stables"
+    "steadySteps": "Étapes stables",
+    "yourFocus": "Votre objectif : {{label}}"
   },
   "activityPage": {
     "title": "Activité et Série",
@@ -2536,7 +2537,7 @@
       "thera": "Thera utilisera ceci pour mieux comprendre vos schémas.",
       "progress": "Visible dans votre historique <strong>Progrès</strong> et Réflexions.",
       "therapist": "Votre thérapeute verra ceci dans votre résumé hebdomadaire.",
-      "viewTimeline": "Voir la Chronologie",
+      "viewTimeline": "Voir votre Historique",
       "continueHome": "Continuer vers l'accueil"
     }
   },

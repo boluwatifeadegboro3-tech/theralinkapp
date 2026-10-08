@@ -71,10 +71,13 @@ export default function Panicky() {
             {t('panicky.subtitle')}
           </p>
           <p
-            className="text-[14px] italic mt-5 mb-6"
+            className="text-[14px] italic mt-5 mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(232,244,241,0.82)' }}
           >
             “{t('panicky.quote')}”
+          </p>
+          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
+            ⓘ {t('panicky.howItWorks')}
           </p>
 
           <div className="flex flex-col gap-2.5">

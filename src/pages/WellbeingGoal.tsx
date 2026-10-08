@@ -342,7 +342,7 @@ export default function WellbeingGoal() {
                       <p className="text-[13px]" style={{ color: INK_SOFT }}>{i.body}</p>
                     </div>
                   ))}
-                  <Link to="/insights" className="inline-block text-[12.5px] font-medium" style={{ color: FOREST }}>
+                  <Link to="/progress" className="inline-block text-[12.5px] font-medium" style={{ color: FOREST }}>
                     {t('focusGoal.active.allYourInsights')}
                   </Link>
                 </section>

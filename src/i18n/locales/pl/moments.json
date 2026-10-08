@@ -408,7 +408,8 @@
     "thatsEnough": "wystarczy",
     "tryGrounding": "Wypróbuj uziemienie",
     "talkToThera": "Porozmawiaj z Therą",
-    "done": "Spowolniłeś/aś to trochę."
+    "done": "Spowolniłeś/aś to trochę.",
+    "howItWorks": "Nazwij, co kłębi się w głowie, zdecyduj, czy potrzebuje twojej uwagi teraz czy może zaczekać, a potem zwolnij oddech na kilka cykli. Niepokój często słabnie, gdy myśl ma dokąd pójść."
   },
   "numb": {
     "headingPlain": "Odrętwienie to ochrona.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Bez presji. Jedno słowo wystarczy.",
     "talkToThera": "Porozmawiaj z Therą",
     "thatsEnough": "Wystarczy",
-    "done": "Zostałeś/aś z tym. To się liczy."
+    "done": "Zostałeś/aś z tym. To się liczy.",
+    "howItWorks": "Odrętwienie chroni, nie jest problemem do szybkiego naprawienia. To małe, pozbawione presji impulsy w stronę ponownego czucia — zauważ jedną rzecz, niczego nie wymuszaj."
   },
   "low": {
     "headingPlain": "Dołek jest dozwolony.",
@@ -453,7 +455,8 @@
     "careSaid": "Twój akt troski: {{care}}. Dziś liczy się nawet coś małego.",
     "savedNote": "Zapisano w twoim dzienniku, więc ten dzień jest częścią tego, co Theralink dla ciebie śledzi.",
     "twoMinuteReset": "Dwuminutowy reset",
-    "seeJournal": "Zobacz swój dziennik"
+    "seeJournal": "Zobacz swój dziennik",
+    "howItWorks": "Nazwanie ciężaru, wybranie jednego małego aktu troski i zapisanie, co pomagało wcześniej — nie po to, by natychmiast poprawić nastrój, tylko by samemu dać świadectwo dzisiejszego dnia."
   },
   "overthinking": {
     "headingPlain": "Twój mózg krąży w pętli.",
@@ -475,12 +478,14 @@
     "done": "Pętla jest na razie przerwana.",
     "doneBody": "Jeśli zacznie się od nowa, to normalne. Wiesz, jak ją przerwać.",
     "writtenLabel": "To, co napisałeś",
-    "saveForLater": "Po prostu to zapisz — nie potrzebuję ćwiczenia",
+    "saveForLater": "Po prostu to zapisz",
     "savedToast": "Zapisano. Znajdziesz to w Zapisanej pracy.",
     "savedHeading": "To już jest zapisane.",
     "savedBody": "Nie musi teraz zostawać w twojej głowie. Wróć do tego, gdy będziesz gotowy.",
     "underneathHeading": "Dziękujemy, że poszedłeś głębiej.",
-    "underneathBody": "Cokolwiek odkryłeś, jest zapisane. Możesz do tego wrócić w każdej chwili."
+    "underneathBody": "Cokolwiek odkryłeś, jest zapisane. Możesz do tego wrócić w każdej chwili.",
+    "tryExerciseNow": "Wypróbuj uspokajające ćwiczenie",
+    "howItWorks": "Zapisz to, by wyjąć z głowy — a potem, jeśli chcesz, 60-sekundowa przerwa daje ciału coś fizycznego do zrobienia zamiast kręcenia się w kółko. Pisanie i to ćwiczenie są dostępne razem; jedno nie wyklucza drugiego."
   },
   "overwhelmed": {
     "settleHeading": "Najpierw spowolnijmy oddech.",
@@ -513,7 +518,8 @@
       "stepWithPick": "Poświęć pięć minut na pierwszą małą część „{{pick}}”. Nic więcej na dziś.",
       "stepDefault": "Wypij szklankę wody, a potem zrób tę jedną rzecz, która już jest przed tobą.",
       "why": "Na razie wystarczy zacząć od małego."
-    }
+    },
+    "howItWorks": "Najpierw powolny, rytmiczny oddech, w tempie rosnącego i zmniejszającego się kółka — bez konieczności myślenia. Potem zrzucisz to, co cię obciąża, a my pomożemy wybrać jedną rzecz, od której zaczniesz."
   },
   "spiralling": {
     "heading": "Spowolnijmy to razem",
@@ -525,7 +531,8 @@
     "tryGrounding": "Wypróbuj zamiast tego uziemienie",
     "talkToThera": "Porozmawiaj z Therą",
     "done": "To już {{target}} rund.",
-    "doneBody": "Zauważ swoje ramiona. Zauważ swoją szczękę."
+    "doneBody": "Zauważ swoje ramiona. Zauważ swoją szczękę.",
+    "howItWorks": "To oddychanie 4-7-8: wdech na 4, wstrzymanie na 7, wydech na 8. Długi wydech zwalnia tętno i mówi ciału, że można bezpiecznie przestać wirować."
   },
   "grief": {
     "heading": "Żałoba przychodzi falami, nie etapami",
@@ -538,7 +545,8 @@
     "breatheTitle": "Oddychaj przez tę falę",
     "breatheBody": "90 sekund powolnego, uważnego oddechu.",
     "talkToThera": "Porozmawiaj z Therą",
-    "footer": "albo po prostu tu posiedź. świeca wystarczy."
+    "footer": "albo po prostu tu posiedź. świeca wystarczy.",
+    "howItWorks": "Żalu nie da się naprawić, można go tylko przejść. Wybierz, co teraz wydaje się możliwe — posiedzieć ze wspomnieniem, napisać to, czego nie zdążyłeś powiedzieć, albo po prostu oddychać minutę."
   },
   "cant_sleep": {
     "headingPlain": "Noc się przedłuża.",
@@ -577,7 +585,8 @@
     "scanPart8": "twoje nogi",
     "scanPart9": "twoje stopy",
     "done": "Na dziś wieczór wystarczy.",
-    "doneBody": "Pozwól oczom zamknąć się, kiedy zechcą."
+    "doneBody": "Pozwól oczom zamknąć się, kiedy zechcą.",
+    "howItWorks": "Trzy spokojne narzędzia dla umysłu, który się nie wyłącza: rytmiczne oddychanie, zapisanie tego, co się kręci w kółko, lub skan ciała, który prowadzi uwagę przez każdą jego część, aż stanie się wystarczająco ciężka, by odpocząć."
   },
   "ground": {
     "sense5Name": "rzeczy, które widzisz",
@@ -597,7 +606,8 @@
     "tapToContinue": "dotknij podświetlonej karty, aby kontynuować",
     "done": "Jesteś tutaj.",
     "coldWater": "Zimna woda",
-    "talkToThera": "Porozmawiaj z Therą"
+    "talkToThera": "Porozmawiaj z Therą",
+    "howItWorks": "Technika 5-4-3-2-1: wymień 5 rzeczy, które widzisz, 4, które możesz dotknąć, 3, które słyszysz, 2, które czujesz węchem, 1, którą smakujesz — w tej kolejności. Przechodzenie przez zmysły wyciąga uwagę z głowy i przywraca ją do pokoju."
   },
   "faraway": {
     "heading": "Odnajdźmy powoli drogę powrotną",
@@ -612,7 +622,8 @@
     "anchor03Prompt": "Jedno zdanie, które jest prawdziwe teraz.",
     "anchor03Placeholder": "Jestem tutaj. To jest teraz.",
     "slowBodyScan": "Powolne skanowanie ciała",
-    "talkToThera": "Porozmawiaj z Therą"
+    "talkToThera": "Porozmawiaj z Therą",
+    "howItWorks": "Trzy małe kotwice z powrotem do pokoju: nazwij, gdzie jesteś, zauważ jedną rzecz, która wciąż jest prawdziwa, i zapisz ją. Dysocjacja słabnie, gdy twoje zmysły mają coś realnego, czego mogą się uchwycić."
   },
   "anger": {
     "menuHeadingPlain": "Złość to",
@@ -646,7 +657,8 @@
     "underneathWord4": "żałoba",
     "underneathWord5": "wstyd",
     "underneathWord6": "niezaspokojona potrzeba",
-    "namingEnough": "samo nazwanie wystarczy. odpowiedź nie jest wymagana."
+    "namingEnough": "samo nazwanie wystarczy. odpowiedź nie jest wymagana.",
+    "howItWorks": "Gniew potrzebuje miejsca, dokąd może pójść, zanim zacznie mówić. Poruszaj ciałem przez 90 sekund, pisz bez filtrowania, albo nazwij, co jest pod spodem — co teraz wydaje się najprawdziwsze."
   },
   "lonely": {
     "headingPlain": "Samotność to prawdziwy ból.",
@@ -664,7 +676,8 @@
     "talkToThera": "Porozmawiaj z Therą",
     "talkToTheraBody": "Nie zastępuje prawdziwej więzi. Tylko obecność w tej chwili.",
     "enoughForNow": "na razie wystarczy",
-    "done": "Powiedziałeś/aś to gdzieś. To niemało."
+    "done": "Powiedziałeś/aś to gdzieś. To niemało.",
+    "howItWorks": "Trzy sposoby, by czuć się mniej samotnym: napisz, co powiedziałbyś komuś, nawet jeśli nigdy tego nie wyślesz; znajdź ludzi w Kręgu; albo porozmawiaj o tym z Therą. Zrób jedno z nich, w dowolnej kolejności."
   },
   "panicky": {
     "headingPlain": "Twoje ciało bije na alarm.",
@@ -684,6 +697,7 @@
     "closingQuote": "Fala minie. Zawsze mija.",
     "talkToThera": "Porozmawiaj z Therą",
     "needGrounding": "Potrzebuję uziemienia",
-    "done": "Fala minie. Zawsze mija."
+    "done": "Fala minie. Zawsze mija.",
+    "howItWorks": "Panika to stan ciała, nie problem myślowy — te trzy rzeczy działają wprost na ciało: schłodź się, poczuj stopy na ziemi, a potem zwolnij oddech, w tej kolejności."
   }
 }

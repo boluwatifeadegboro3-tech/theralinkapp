@@ -1186,7 +1186,7 @@
       "longestStreak": "Rentetan terpanjang",
       "day": "{{count}} hari",
       "days": "{{count}} hari",
-      "wellbeingScore": "Skor kesejahteraan Anda",
+      "wellbeingScore": "Skormu untuk {{month}}",
       "scoreInfo": "Dari suasana hati, tidur, energi, dan stres yang Anda catat bulan ini, dirata-ratakan dan diskalakan hingga 100.",
       "steadierDays": "Hari yang lebih stabil",
       "harderDays": "Hari yang lebih sulit",
@@ -1828,7 +1828,7 @@
       "sinceStartedCount_other": "Berdasarkan {{count}} entri tersimpan sejak Anda mulai.",
       "seeTheDetail": "Lihat detailnya",
       "whatWeAreLearning": "Apa yang kami pelajari",
-      "allYourInsights": "Semua wawasan Anda",
+      "allYourInsights": "Lihat lebih lanjut di Progres Anda",
       "todaysSupport": "Dukungan hari ini",
       "todaysSupportBody": "Fokus harian Anda sudah memilih langkah berdasarkan bagaimana keadaan Anda. Apa pun yang Anda selesaikan di sini terhitung untuk tujuan ini.",
       "goToTodaysFocus": "Ke fokus hari ini",
@@ -2317,7 +2317,8 @@
     "done": "Selesai",
     "open": "Buka",
     "completed": "Selesai",
-    "steadySteps": "Langkah stabil"
+    "steadySteps": "Langkah stabil",
+    "yourFocus": "Fokusmu: {{label}}"
   },
   "activityPage": {
     "title": "Aktivitas & Rentetan",
@@ -2534,7 +2535,7 @@
       "thera": "Thera akan menggunakan ini untuk lebih memahami pola Anda.",
       "progress": "Terlihat di riwayat <strong>Kemajuan</strong> dan Refleksi Anda.",
       "therapist": "Terapis Anda akan melihat ini di ringkasan mingguan Anda.",
-      "viewTimeline": "Lihat Linimasa",
+      "viewTimeline": "Lihat Riwayat Anda",
       "continueHome": "Lanjutkan ke beranda"
     }
   },

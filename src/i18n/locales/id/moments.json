@@ -408,7 +408,8 @@
     "thatsEnough": "itu sudah cukup",
     "tryGrounding": "Coba grounding",
     "talkToThera": "Bicara dengan Thera",
-    "done": "Anda sudah memperlambatnya sedikit."
+    "done": "Anda sudah memperlambatnya sedikit.",
+    "howItWorks": "Sebutkan apa yang berputar di pikiranmu, tentukan apakah itu butuh perhatianmu sekarang atau bisa menunggu, lalu perlambat napasmu selama beberapa putaran. Kecemasan sering berkurang begitu pikiran punya tempat untuk pergi."
   },
   "numb": {
     "headingPlain": "Mati rasa adalah perlindungan.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Tidak ada tekanan. Satu kata pun cukup.",
     "talkToThera": "Bicara dengan Thera",
     "thatsEnough": "Itu sudah cukup",
-    "done": "Anda tetap bersamanya. Itu berarti."
+    "done": "Anda tetap bersamanya. Itu berarti.",
+    "howItWorks": "Rasa hampa bersifat melindungi, bukan masalah yang harus cepat diperbaiki. Ini dorongan kecil tanpa tekanan untuk kembali merasakan sesuatu — perhatikan satu hal, jangan memaksakan apa pun."
   },
   "low": {
     "headingPlain": "Merasa murung itu diperbolehkan.",
@@ -453,7 +455,8 @@
     "careSaid": "Tindakan perhatian diri Anda: {{care}}. Hal kecil pun berarti hari ini.",
     "savedNote": "Tersimpan di jurnal Anda, jadi hari ini menjadi bagian dari apa yang dilacak Theralink untuk Anda.",
     "twoMinuteReset": "Reset dua menit",
-    "seeJournal": "Lihat jurnal Anda"
+    "seeJournal": "Lihat jurnal Anda",
+    "howItWorks": "Menyebutkan beban, memilih satu tindakan kecil untuk merawat diri, dan mencatat apa yang pernah membantu — bukan untuk langsung mengangkat moodmu, hanya agar kamu sendiri menjadi saksi hari ini."
   },
   "overthinking": {
     "headingPlain": "Otak Anda sedang berputar-putar.",
@@ -475,12 +478,14 @@
     "done": "Lingkaran itu terputus untuk sekarang.",
     "doneBody": "Jika mulai lagi, itu normal. Anda sudah tahu cara menghentikannya.",
     "writtenLabel": "Apa yang kamu tulis",
-    "saveForLater": "Simpan saja ini — aku tidak perlu latihannya",
+    "saveForLater": "Simpan saja ini",
     "savedToast": "Tersimpan. Kamu bisa menemukannya di Pekerjaan Tersimpan.",
     "savedHeading": "Itu sudah tertulis.",
     "savedBody": "Itu tidak perlu terus ada di kepalamu sekarang. Kembali lagi kapan pun kamu siap.",
     "underneathHeading": "Terima kasih sudah menggali lebih dalam.",
-    "underneathBody": "Apa pun yang kamu temukan, itu sudah tersimpan. Kamu bisa melanjutkannya kapan saja."
+    "underneathBody": "Apa pun yang kamu temukan, itu sudah tersimpan. Kamu bisa melanjutkannya kapan saja.",
+    "tryExerciseNow": "Coba latihan menenangkan",
+    "howItWorks": "Tuliskan untuk mengeluarkannya dari kepalamu — lalu, jika kamu mau, circuit break 60 detik memberi tubuhmu sesuatu yang nyata untuk dilakukan selain berputar-putar. Menulis dan latihan ini tetap tersedia; satu tidak meniadakan yang lain."
   },
   "overwhelmed": {
     "settleHeading": "Mari perlambat napas dulu.",
@@ -513,7 +518,8 @@
       "stepWithPick": "Luangkan lima menit untuk bagian kecil pertama dari \"{{pick}}\". Tidak ada lagi hari ini.",
       "stepDefault": "Minum segelas air, lalu lakukan satu hal yang sudah ada di depanmu.",
       "why": "Memulai dari yang kecil sudah cukup untuk saat ini."
-    }
+    },
+    "howItWorks": "Pertama, napas pelan dan teratur, mengikuti lingkaran yang membesar dan mengecil — tanpa perlu berpikir. Lalu kamu akan menuangkan apa yang membebanimu dan kami akan membantumu memilih satu hal untuk mulai."
   },
   "spiralling": {
     "heading": "Mari perlambat ini bersama-sama",
@@ -525,7 +531,8 @@
     "tryGrounding": "Coba grounding sebagai gantinya",
     "talkToThera": "Bicara dengan Thera",
     "done": "Itu {{target}} putaran.",
-    "doneBody": "Perhatikan bahu Anda. Perhatikan rahang Anda."
+    "doneBody": "Perhatikan bahu Anda. Perhatikan rahang Anda.",
+    "howItWorks": "Ini pernapasan 4-7-8: tarik napas selama 4, tahan selama 7, hembuskan selama 8. Embusan panjang memperlambat detak jantungmu dan memberi tahu tubuhmu bahwa aman untuk berhenti berputar-putar."
   },
   "grief": {
     "heading": "Duka datang bergelombang, bukan bertahap",
@@ -538,7 +545,8 @@
     "breatheTitle": "Bernapaslah melewati gelombang ini",
     "breatheBody": "90 detik napas perlahan yang disaksikan.",
     "talkToThera": "Bicara dengan Thera",
-    "footer": "atau duduk saja di sini. lilinnya sudah cukup."
+    "footer": "atau duduk saja di sini. lilinnya sudah cukup.",
+    "howItWorks": "Duka tidak bisa diperbaiki, hanya dilalui. Pilih apa yang terasa mungkin sekarang — duduk bersama kenangan, menulis apa yang tak sempat terkatakan, atau sekadar bernapas selama satu menit."
   },
   "cant_sleep": {
     "headingPlain": "Malam ini terasa panjang.",
@@ -577,7 +585,8 @@
     "scanPart8": "kaki Anda",
     "scanPart9": "telapak kaki Anda",
     "done": "Itu sudah cukup untuk malam ini.",
-    "doneBody": "Biarkan mata Anda menutup kapan pun mereka mau."
+    "doneBody": "Biarkan mata Anda menutup kapan pun mereka mau.",
+    "howItWorks": "Tiga alat pelan untuk pikiran yang tak bisa berhenti: napas teratur, menulis apa yang berputar, atau pemindaian tubuh yang membawa perhatianmu melalui setiap bagian dirimu sampai cukup berat untuk istirahat."
   },
   "ground": {
     "sense5Name": "hal-hal yang bisa Anda lihat",
@@ -597,7 +606,8 @@
     "tapToContinue": "ketuk kartu yang disorot untuk melanjutkan",
     "done": "Anda di sini.",
     "coldWater": "Air dingin",
-    "talkToThera": "Bicara dengan Thera"
+    "talkToThera": "Bicara dengan Thera",
+    "howItWorks": "Teknik 5-4-3-2-1: sebutkan 5 hal yang bisa kamu lihat, 4 yang bisa disentuh, 3 yang bisa didengar, 2 yang bisa dicium, 1 yang bisa dirasakan — dalam urutan itu. Melewati indera menarik perhatianmu keluar dari kepala dan kembali ke ruangan."
   },
   "faraway": {
     "heading": "Mari temukan jalan kembali, perlahan-lahan",
@@ -612,7 +622,8 @@
     "anchor03Prompt": "Satu kalimat yang benar saat ini.",
     "anchor03Placeholder": "Saya di sini. Ini adalah sekarang.",
     "slowBodyScan": "Pemindaian tubuh perlahan",
-    "talkToThera": "Bicara dengan Thera"
+    "talkToThera": "Bicara dengan Thera",
+    "howItWorks": "Tiga jangkar kecil untuk kembali ke ruangan: sebutkan di mana kamu, perhatikan satu hal yang masih benar, dan tuliskan. Disosiasi berkurang saat inderamu punya sesuatu yang nyata untuk dipegang."
   },
   "anger": {
     "menuHeadingPlain": "Amarah adalah",
@@ -646,7 +657,8 @@
     "underneathWord4": "duka",
     "underneathWord5": "rasa malu",
     "underneathWord6": "kebutuhan yang tidak terpenuhi",
-    "namingEnough": "menamainya sudah cukup. tidak perlu jawaban."
+    "namingEnough": "menamainya sudah cukup. tidak perlu jawaban.",
+    "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang."
   },
   "lonely": {
     "headingPlain": "Kesepian adalah rasa sakit yang nyata.",
@@ -664,7 +676,8 @@
     "talkToThera": "Bicara dengan Thera",
     "talkToTheraBody": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang.",
     "enoughForNow": "itu sudah cukup untuk sekarang",
-    "done": "Anda sudah mengatakannya di suatu tempat. Itu bukan hal yang kecil."
+    "done": "Anda sudah mengatakannya di suatu tempat. Itu bukan hal yang kecil.",
+    "howItWorks": "Tiga cara merasa kurang sendirian: tulis apa yang ingin kamu katakan pada seseorang, meski tak pernah dikirim; temukan orang di Circle; atau bicarakan dengan Thera. Lakukan salah satu, dengan urutan apa pun."
   },
   "panicky": {
     "headingPlain": "Tubuh Anda sedang berbunyi alarm.",
@@ -684,6 +697,7 @@
     "closingQuote": "Gelombangnya akan berlalu. Selalu begitu.",
     "talkToThera": "Bicara dengan Thera",
     "needGrounding": "Saya butuh grounding",
-    "done": "Gelombangnya akan berlalu. Selalu begitu."
+    "done": "Gelombangnya akan berlalu. Selalu begitu.",
+    "howItWorks": "Panik adalah keadaan tubuh, bukan masalah berpikir — tiga hal ini bekerja langsung pada tubuh: dinginkan diri, rasakan kakimu di tanah, lalu perlambat napasmu, dalam urutan itu."
   }
 }

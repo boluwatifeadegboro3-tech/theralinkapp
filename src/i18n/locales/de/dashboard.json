@@ -940,7 +940,7 @@
       "shareMonth": "Diesen Monat teilen",
       "downloadImage": "Als Bild herunterladen",
       "subtitle": "Zum Zurückblicken für Sie — nichts hier verlässt die App, außer Sie entscheiden sich, es zu teilen.",
-      "wellbeingScore": "Ihr Wohlbefindenswert",
+      "wellbeingScore": "Dein Wert für {{month}}",
       "scoreInfo": "Basierend auf Ihrer erfassten Stimmung, Ihrem Schlaf, Ihrer Energie und Ihrem Stress diesen Monat, gemittelt und auf 100 skaliert.",
       "steadierDays": "Stabilere Tage",
       "harderDays": "Schwierigere Tage",
@@ -1574,7 +1574,7 @@
       "sinceStartedCount_other": "Basierend auf {{count}} gespeicherten Einträgen seit deinem Start.",
       "seeTheDetail": "Details ansehen",
       "whatWeAreLearning": "Was wir lernen",
-      "allYourInsights": "Alle deine Erkenntnisse",
+      "allYourInsights": "Mehr in deinem Fortschritt ansehen",
       "todaysSupport": "Heutige Unterstützung",
       "todaysSupportBody": "Dein täglicher Fokus wählt bereits Schritte basierend darauf, wie es dir ging. Alles, was du hier abschließt, zählt zu diesem Ziel.",
       "goToTodaysFocus": "Zum heutigen Fokus",
@@ -2320,7 +2320,8 @@
     "done": "Fertig",
     "open": "Öffnen",
     "completed": "Abgeschlossen",
-    "steadySteps": "Stetige Schritte"
+    "steadySteps": "Stetige Schritte",
+    "yourFocus": "Dein Fokus: {{label}}"
   },
   "activityPage": {
     "title": "Aktivität & Serie",
@@ -2537,7 +2538,7 @@
       "thera": "Thera nutzt dies, um Ihre Muster besser zu verstehen.",
       "progress": "Sichtbar in Ihrem <strong>Fortschritt</strong> und im Reflexionsverlauf.",
       "therapist": "Ihr Therapeut sieht dies in Ihrer wöchentlichen Zusammenfassung.",
-      "viewTimeline": "Zeitleiste ansehen",
+      "viewTimeline": "Deinen Verlauf ansehen",
       "continueHome": "Weiter nach Hause"
     }
   },

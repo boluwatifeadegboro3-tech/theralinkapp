@@ -1183,7 +1183,7 @@ Rules:
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
 - When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
-- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for (not something pulled from a check-in). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text specifically asks for one — build its actions around the real details they gave (their day-to-day, their plan, specific moments in their schedule) so each step is something only THIS person, working toward THIS goal, would be given. It must get at least two distinct actions spread across the day, not one.
+- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for (not something pulled from a check-in). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text specifically asks for one — build its actions around the real details they gave (their day-to-day, their plan, specific moments in their schedule) so each step is something only THIS person, working toward THIS goal, would be given. This is the plan's main character, not one concern among equals: give it at least three distinct actions spread across the day — more than any other single concern gets — so most of today's plan is visibly working toward it. When a goal is present, every OTHER concern only needs its required single step (two only if it is genuinely urgent) — keep those light so they don't crowd out the goal.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
@@ -1323,6 +1323,12 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
     // from swinging on AI variance alone (e.g. right after the person adds
     // one more focus area), which used to silently drop the dashboard's
     // "view more" control.
+    // When a goal is active, only the goal concern gets topped up to 2 here
+    // — other concerns keep whatever the AI already gave them (usually 1).
+    // This is what actually makes the goal's share of the plan larger
+    // rather than every concern independently climbing to the same floor.
+    const hasGoal = args.concerns.some((c) => c.isGoal);
+    const isGoalLabel = new Set(args.concerns.filter((c) => c.isGoal).map((c) => c.label));
     if (args.secondaryFallbackByConcern && out.length < MAX_ACTIONS) {
       const usedIds = new Set(out.map((a) => a.action_id).filter(Boolean) as string[]);
       const countByConcern = new Map<string, number>();
@@ -1331,6 +1337,7 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
       }
       for (const label of concernLabels) {
         if (out.length >= MAX_ACTIONS) break;
+        if (hasGoal && !isGoalLabel.has(label)) continue;
         if ((countByConcern.get(label) ?? 0) >= 2) continue;
         const extra = args.secondaryFallbackByConcern.get(label);
         if (!extra) continue;
@@ -1678,10 +1685,26 @@ Deno.serve(async (req) => {
     for (let i = SLOTS.length; i < Math.min(concerns.length, MAX_ACTIONS); i++) {
       slotList.push(`extra_${i - SLOTS.length + 1}` as Slot);
     }
+    const baseSlotCount = slotList.length;
+
+    // When an active goal exists (it's always unshifted to index 0), the
+    // plain round-robin below only gives it one slot like everyone else once
+    // concerns.length reaches SLOTS.length — the exact dilution the goal was
+    // meant to fix. Two dedicated extra slots, added on top of (never in
+    // place of) the standard assignment, give the goal a guaranteed 3 of the
+    // day's steps so it visibly dominates the plan instead of being one
+    // equal-weight item among several unrelated concerns.
+    const goalConcern = concerns.find((c) => c.isGoal) ?? null;
+    if (goalConcern && slotList.length < MAX_ACTIONS) {
+      slotList.push(`extra_${slotList.length - SLOTS.length + 1}` as Slot);
+      if (slotList.length < MAX_ACTIONS) slotList.push(`extra_${slotList.length - SLOTS.length + 1}` as Slot);
+    }
 
     const assignment: Concern[] = [];
     if (concerns.length > 0) {
-      for (let i = 0; i < slotList.length; i++) assignment.push(concerns[i % concerns.length]);
+      for (let i = 0; i < slotList.length; i++) {
+        assignment.push(i >= baseSlotCount && goalConcern ? goalConcern : concerns[i % concerns.length]);
+      }
     }
 
     const chosen = new Map<Slot, { action: LibraryAction; concern: Concern | null }>();
@@ -1961,6 +1984,7 @@ Deno.serve(async (req) => {
           plan_title: cls.title,
           plan_summary: acknowledgement,
           concern: c.concern,
+          is_goal: !!goalConcern && c.concern === goalConcern.label,
           duration_min: (c as any).duration_min ?? null,
         });
       });
@@ -2004,6 +2028,7 @@ Deno.serve(async (req) => {
           plan_title: cls.title,
           plan_summary: acknowledgement,
           concern: entry.concern?.label ?? null,
+          is_goal: !!entry.concern?.isGoal,
           duration_min: a.duration_min ?? null,
         });
       }
