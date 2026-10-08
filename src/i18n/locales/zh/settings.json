@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "或输入你自己的",
     "preferNotToSay": "不想说",
     "languagePrefsLabel": "语言偏好",
-    "languagePrefsHint": "选择任意数量。如果没有偏好可以留空。",
+    "languagePrefsHint": "最多选择2项。Thera会始终遵循。如果没有偏好可以留空。",
     "options": {
       "plain_language": {
         "label": "简单直白的语言",

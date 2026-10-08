@@ -72,7 +72,7 @@
     "pronounsCustomPlaceholder": "Або введи свій варіант",
     "preferNotToSay": "Не хочу вказувати",
     "languagePrefsLabel": "Мовні уподобання",
-    "languagePrefsHint": "Обери стільки, скільки підходить. Залиш порожнім, якщо немає уподобань.",
+    "languagePrefsHint": "Вибери не більше 2. Thera завжди їх дотримуватиметься. Залиш порожнім, якщо немає уподобань.",
     "options": {
       "plain_language": {
         "label": "Проста мова",

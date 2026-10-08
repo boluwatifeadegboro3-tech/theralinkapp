@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "또는 직접 입력하세요",
     "preferNotToSay": "말하지 않을게요",
     "languagePrefsLabel": "언어 선호도",
-    "languagePrefsHint": "원하는 만큼 선택하세요. 선호가 없다면 비워 두세요.",
+    "languagePrefsHint": "최대 2개까지 선택하세요. Thera는 항상 이를 따릅니다. 선호가 없다면 비워 두세요.",
     "options": {
       "plain_language": {
         "label": "쉬운 말",

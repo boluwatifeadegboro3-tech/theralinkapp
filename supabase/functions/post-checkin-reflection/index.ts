@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts';
+import { buildTonePrompt } from '../_shared/tone.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -64,11 +65,18 @@ Deno.serve(async (req) => {
     const stressLabel = stress >= 7 ? 'high' : stress >= 5 ? 'moderate' : 'low';
     const name = nickname || 'you';
 
-    const systemPrompt = `You are Thera, a warm and grounded AI wellness companion. 
+    const { data: toneProfile } = await anonClient
+      .from('profiles')
+      .select('tone_preferences, pronouns')
+      .eq('id', userId)
+      .single();
+    const tonePrompt = buildTonePrompt(toneProfile);
+
+    const systemPrompt = `You are Thera, a warm and grounded AI wellness companion.
 Write a single short paragraph (2-3 sentences max) of genuine, personalized reflection after a user completes their daily check-in.
 Be warm but not saccharine. Avoid generic phrases like "I'm here for you" or "That's great!".
 Reference their actual data naturally. Sound like a thoughtful friend, not a chatbot.
-Do NOT start with "I". vary your opening.`;
+Do NOT start with "I". vary your opening.${tonePrompt}`;
 
     const userPrompt = `Generate a post-check-in reflection for ${name}:
 - Mood: ${mood}/10 (${moodLabel})

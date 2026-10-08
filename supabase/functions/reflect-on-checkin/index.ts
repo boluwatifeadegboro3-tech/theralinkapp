@@ -5,6 +5,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -247,6 +248,13 @@ Deno.serve(async (req) => {
       });
     }
 
+    const { data: toneProfile } = await admin
+      .from("profiles")
+      .select("tone_preferences, pronouns")
+      .eq("id", userId)
+      .maybeSingle();
+    const tonePrompt = buildTonePrompt(toneProfile);
+
     const system = `You are Theralink reflecting on what the user just shared in a daily check-in. You SYNTHESISE — you do not echo their words back at them.
 RULES (strict):
 - 2 to 3 sentences. Never more. Under 60 words total.
@@ -258,7 +266,7 @@ RULES (strict):
 - Do NOT repeat their words verbatim. Do NOT list their answers back to them. Do NOT fix, advise, or prescribe.
 - Second person. Warm. Never cheerful. Never "I" or "we".
 - No questions. No emojis. No bullet points.
-Return JSON: { "reflection": "<text>" }${buildLanguageInstruction(body.language)}`;
+Return JSON: { "reflection": "<text>" }${tonePrompt}${buildLanguageInstruction(body.language)}`;
 
     const userPrompt = `Check-in:
 Time of day: ${body.time_band ?? "unknown"}

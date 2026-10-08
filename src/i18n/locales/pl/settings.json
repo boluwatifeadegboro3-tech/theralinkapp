@@ -72,7 +72,7 @@
     "pronounsCustomPlaceholder": "Albo wpisz własne",
     "preferNotToSay": "Wolę nie podawać",
     "languagePrefsLabel": "Preferencje językowe",
-    "languagePrefsHint": "Wybierz tyle, ile pasuje. Zostaw puste, jeśli nie masz preferencji.",
+    "languagePrefsHint": "Wybierz maksymalnie 2. Thera będzie ich zawsze przestrzegać. Zostaw puste, jeśli nie masz preferencji.",
     "options": {
       "plain_language": {
         "label": "Prosty język",

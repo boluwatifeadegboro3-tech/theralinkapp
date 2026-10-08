@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Ya da kendi zamirini yaz",
     "preferNotToSay": "Belirtmek istemiyorum",
     "languagePrefsLabel": "Dil tercihleri",
-    "languagePrefsHint": "İstediğin kadarını seç. Tercihin yoksa boş bırak.",
+    "languagePrefsHint": "En fazla 2 tane seç. Thera bunlara her zaman uyacak. Tercihin yoksa boş bırak.",
     "options": {
       "plain_language": {
         "label": "Sade dil",

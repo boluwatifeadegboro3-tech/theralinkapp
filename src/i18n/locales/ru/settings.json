@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Или введите своё",
     "preferNotToSay": "Предпочитаю не говорить",
     "languagePrefsLabel": "Языковые предпочтения",
-    "languagePrefsHint": "Выберите сколько угодно. Оставьте пустым, если нет предпочтений.",
+    "languagePrefsHint": "Выберите не более 2. Thera всегда будет их придерживаться. Оставьте пустым, если нет предпочтений.",
     "options": {
       "plain_language": {
         "label": "Простой язык",

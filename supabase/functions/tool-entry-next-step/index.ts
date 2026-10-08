@@ -8,6 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -131,6 +132,13 @@ Deno.serve(async (req) => {
       });
     }
 
+    const { data: toneProfile } = await supabase
+      .from("profiles")
+      .select("tone_preferences, pronouns")
+      .eq("id", userId)
+      .maybeSingle();
+    const tonePrompt = buildTonePrompt(toneProfile);
+
     const system = `You are Thera, a warm, plain-English mental health companion inside a therapy support app.
 The user just saved an entry in the "${entry.tool_type}" exercise. Respond with ONLY JSON:
 {"reflection": string, "next_step": {"label": string, "route": string}}
@@ -138,7 +146,7 @@ Rules:
 - reflection: 1-2 short sentences reflecting back what they wrote. Warm, specific, no jargon, no praise inflation, never diagnose.
 - next_step: one concrete thing to do next, tied to what they wrote. label is under 60 characters and starts with a verb.
 - route MUST be one of: ${ROUTES.join(", ")}.
-- Simple English. No emojis.`;
+- Simple English. No emojis.${tonePrompt}`;
 
     let result = fallback;
     try {

@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Oder geben Sie Ihr eigenes ein",
     "preferNotToSay": "Möchte ich nicht angeben",
     "languagePrefsLabel": "Sprachliche Präferenzen",
-    "languagePrefsHint": "Wählen Sie so viele wie passend. Leer lassen, wenn Sie keine Präferenz haben.",
+    "languagePrefsHint": "Wähle bis zu 2 aus. Thera hält sich immer daran. Leer lassen, wenn du keine Präferenz hast.",
     "options": {
       "plain_language": {
         "label": "Einfache Sprache",

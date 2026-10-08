@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Ou saisissez le vôtre",
     "preferNotToSay": "Je préfère ne pas le dire",
     "languagePrefsLabel": "Préférences de langage",
-    "languagePrefsHint": "Choisissez-en autant que vous voulez. Laissez vide si vous n'avez pas de préférence.",
+    "languagePrefsHint": "Choisissez-en jusqu'à 2. Thera les suivra toujours. Laissez vide si vous n'avez pas de préférence.",
     "options": {
       "plain_language": {
         "label": "Langage simple",
