@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
-import { SubscriptionCard } from '@/components/subscription';
+import { SubscriptionCard, ReferralCard } from '@/components/subscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** Destination for "Upgrade to Premium" CTAs (e.g. FeatureLimitOverlay). */
@@ -27,6 +27,9 @@ export default function Subscription() {
         <h1 className="text-xl font-semibold text-foreground mb-5">{t('page.heading')}</h1>
 
         <SubscriptionCard />
+        <div className="mt-5">
+          <ReferralCard />
+        </div>
       </div>
     </div>
   );

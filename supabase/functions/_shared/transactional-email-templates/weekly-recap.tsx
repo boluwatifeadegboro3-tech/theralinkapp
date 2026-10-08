@@ -21,6 +21,8 @@ interface WeeklyRecapProps {
   skillsPracticed?: number
   topTheme?: string | null
   insight?: string | null
+  wellbeingScore?: number | null
+  previousWellbeingScore?: number | null
   appUrl?: string
 }
 
@@ -31,8 +33,15 @@ const WeeklyRecapEmail = ({
   skillsPracticed = 0,
   topTheme = null,
   insight = null,
+  wellbeingScore = null,
+  previousWellbeingScore = null,
   appUrl = 'https://theralinkapp.me/dashboard',
-}: WeeklyRecapProps) => (
+}: WeeklyRecapProps) => {
+  const delta =
+    wellbeingScore != null && previousWellbeingScore != null
+      ? wellbeingScore - previousWellbeingScore
+      : null
+  return (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>Your week between sessions on {SITE_NAME}</Preview>
@@ -60,6 +69,29 @@ const WeeklyRecapEmail = ({
           </div>
         </Section>
 
+        {wellbeingScore != null && (
+          <Section style={scoreBox}>
+            <div style={statLabel}>Wellbeing score</div>
+            <div style={scoreValue}>
+              {wellbeingScore}
+              {delta != null && delta !== 0 && (
+                <span style={delta > 0 ? scoreDeltaUp : scoreDeltaDown}>
+                  {delta > 0 ? ' +' : ' '}{delta}
+                </span>
+              )}
+            </div>
+            {delta != null && (
+              <Text style={scoreCaption}>
+                {delta > 0
+                  ? 'Up from last week. whatever you did, it helped.'
+                  : delta < 0
+                    ? 'Down a little from last week. that happens, and it’s worth noticing.'
+                    : 'Steady with last week.'}
+              </Text>
+            )}
+          </Section>
+        )}
+
         {insight && (
           <Text style={insightText}>"{insight}"</Text>
         )}
@@ -82,7 +114,8 @@ const WeeklyRecapEmail = ({
       </Container>
     </Body>
   </Html>
-)
+  )
+}
 
 export const template = {
   component: WeeklyRecapEmail,
@@ -96,6 +129,8 @@ export const template = {
     skillsPracticed: 3,
     topTheme: 'work stress',
     insight: 'You felt calmer on days you did the breath skill.',
+    wellbeingScore: 64,
+    previousWellbeingScore: 58,
   },
 } satisfies TemplateEntry
 
@@ -114,6 +149,18 @@ const statCard = {
 }
 const statLabel = { color: '#7a8580', fontSize: '11px', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }
 const statValue = { color: '#1a1a1a', fontSize: '22px', fontWeight: 300, marginTop: '4px', fontFamily: 'Georgia, serif' }
+const scoreBox = {
+  border: '1px solid #e8e4de',
+  borderRadius: '10px',
+  padding: '16px 14px',
+  textAlign: 'center' as const,
+  background: '#fafaf7',
+  margin: '0 0 20px',
+}
+const scoreValue = { color: '#1a1a1a', fontSize: '32px', fontWeight: 300, marginTop: '4px', fontFamily: 'Georgia, serif' }
+const scoreDeltaUp = { color: '#4a7c6a', fontSize: '16px', fontWeight: 500 }
+const scoreDeltaDown = { color: '#a85c4a', fontSize: '16px', fontWeight: 500 }
+const scoreCaption = { color: '#7a8580', fontSize: '12px', marginTop: '6px', marginBottom: 0, lineHeight: '1.5' }
 const insightText = {
   color: '#1a1a1a',
   fontSize: '15px',

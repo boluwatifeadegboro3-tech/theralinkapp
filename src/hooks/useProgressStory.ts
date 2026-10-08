@@ -7,6 +7,7 @@ import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 import { format } from '@/lib/dateFormat';
+import { calculateStreakWithShield } from '@/lib/streakShield';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
@@ -440,14 +441,12 @@ export function useCheckInStreak() {
       if (error) throw error;
       const days = new Set((data ?? []).map((row) => dayKey(new Date(row.created_at))));
 
-      const today = new Date();
-      const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1);
-      let cursor: Date | null = days.has(dayKey(today)) ? today : days.has(dayKey(yesterday)) ? yesterday : null;
-      let current = 0;
-      while (cursor && days.has(dayKey(cursor))) {
-        current += 1;
-        cursor = new Date(cursor); cursor.setDate(cursor.getDate() - 1);
-      }
+      // `current` shares Dashboard's streak-shield logic (one missed day
+      // forgiven every 14 days) so the live streak number agrees across
+      // screens — previously this used a plain consecutive-day count with
+      // no grace, while Dashboard's did, so the same user could see two
+      // different streaks depending which page they looked at.
+      const current = calculateStreakWithShield(data ?? []).streak;
 
       let longest = 0; let run = 0; let prevTime: number | null = null;
       [...days].sort().forEach((key) => {

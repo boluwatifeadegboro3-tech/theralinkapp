@@ -15,6 +15,31 @@ interface CheckInRow {
   mood: number | null
   reflection: string | null
   created_at: string
+  mood_int: number | null
+  stress_int: number | null
+  sleep_quality_int: number | null
+  energy_level_int: number | null
+}
+
+// Mirrors wellbeingScoreFor() in src/hooks/useProgressStory.ts — same
+// per-entry average of mood/inverted-stress/sleep/energy (whichever of the
+// four were answered), same 3-entry floor, same 1-10 -> 0-100 scaling.
+// Edge functions can't import client-side hooks, so this is a deliberate
+// duplicate kept formula-identical rather than factored into a shared
+// module across the client/Deno boundary.
+function wellbeingScoreFor(rows: CheckInRow[]): number | null {
+  const perEntry: number[] = []
+  for (const row of rows) {
+    const parts: number[] = []
+    if (typeof row.mood_int === 'number') parts.push(row.mood_int)
+    if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int)
+    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int)
+    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int)
+    if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length)
+  }
+  if (perEntry.length < 3) return null
+  const avg = perEntry.reduce((sum, value) => sum + value, 0) / perEntry.length
+  return Math.round(((avg - 1) / 9) * 100)
 }
 
 function weekStartUTC(d = new Date()): string {
@@ -99,6 +124,7 @@ Deno.serve(async (req) => {
   const sb = createClient(SUPABASE_URL, SERVICE_ROLE)
   const weekStart = weekStartUTC()
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
+  const fourteenDaysAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()
 
   // Find clients who had any activity in last 7 days
   const { data: activeIds } = await sb
@@ -126,13 +152,24 @@ Deno.serve(async (req) => {
         continue
       }
 
-      const [ciRes, toolRes, profRes] = await Promise.all([
+      const [ciRes, prevCiRes, toolRes, profRes] = await Promise.all([
         sb
           .from('check_ins')
-          .select('user_id,mood,reflection,created_at')
+          .select('user_id,mood,reflection,created_at,mood_int,stress_int,sleep_quality_int,energy_level_int')
           .eq('user_id', userId)
           .eq('is_shared_with_therapist', true)
           .gte('created_at', sevenDaysAgo),
+        // Prior 7-day window, for the wellbeing-score delta below — this is
+        // the one number the client only ever saw by opening /progress
+        // themselves; surfacing it here is what actually shows "this is
+        // working" instead of requiring a visit to notice it.
+        sb
+          .from('check_ins')
+          .select('mood_int,stress_int,sleep_quality_int,energy_level_int')
+          .eq('user_id', userId)
+          .eq('is_shared_with_therapist', true)
+          .gte('created_at', fourteenDaysAgo)
+          .lt('created_at', sevenDaysAgo),
         sb
           .from('user_tool_entries')
           .select('id')
@@ -148,6 +185,8 @@ Deno.serve(async (req) => {
       const checkIns = (ciRes.data || []) as CheckInRow[]
       const moods = checkIns.map((c) => c.mood).filter((m): m is number => typeof m === 'number')
       const moodAvg = moods.length ? moods.reduce((a, b) => a + b, 0) / moods.length : null
+      const wellbeingScore = wellbeingScoreFor(checkIns)
+      const previousWellbeingScore = wellbeingScoreFor((prevCiRes.data || []) as CheckInRow[])
 
       // Trend: compare first half vs second half
       const half = Math.floor(checkIns.length / 2)
@@ -184,6 +223,8 @@ Deno.serve(async (req) => {
         skills_practiced: (toolRes.data || []).length,
         top_theme: topTheme,
         insight,
+        wellbeing_score: wellbeingScore,
+        previous_wellbeing_score: previousWellbeingScore,
       }
 
       const { error: insertErr } = await sb.from('weekly_recaps').insert({
@@ -215,6 +256,8 @@ Deno.serve(async (req) => {
                 skillsPracticed: payload.skills_practiced,
                 topTheme: payload.top_theme,
                 insight: payload.insight,
+                wellbeingScore: payload.wellbeing_score,
+                previousWellbeingScore: payload.previous_wellbeing_score,
               },
             },
           })
