@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
 const RESTORE_FLAG = 'theralink:restore-scroll';
@@ -21,8 +21,15 @@ export function markScrollRestoreFor(pathname: string) {
 export function useScrollRestoration() {
   const location = useLocation();
   const navType = useNavigationType();
+  const isFirstRunRef = useRef(true);
 
   useEffect(() => {
+    // React Router reports 'POP' for the very first location on any fresh
+    // page load (a real page load, not an in-app back), which would
+    // otherwise make this treat a refresh as a "return" and try to restore
+    // a possibly-stale saved offset instead of starting at the top.
+    const isFirstRun = isFirstRunRef.current;
+    isFirstRunRef.current = false;
     // We manage offsets ourselves; the browser's own restoration fights with
     // async-mounting content and lands the user at the top.
     try {
@@ -62,7 +69,7 @@ export function useScrollRestoration() {
     // spot the loop was forcing them toward.
     const stopRestoring = () => { restoring = false; };
 
-    if (navType === 'POP' || flagged) {
+    if ((navType === 'POP' && !isFirstRun) || flagged) {
       if (hasSaved) {
         restoring = true;
         window.addEventListener('touchstart', stopRestoring, { passive: true, once: true });

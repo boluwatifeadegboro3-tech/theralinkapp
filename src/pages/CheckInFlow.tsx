@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
 import {
   setCheckInReturn,
@@ -49,6 +50,7 @@ export default function CheckInFlow() {
   const { toast } = useToast();
   const { logCompletion, logOutcome } = useActionCompletion();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
   const resumeId = searchParams.get('resume');
   // Carried over from the quick check-in card so nothing the person already
@@ -729,7 +731,10 @@ export default function CheckInFlow() {
     }
   };
 
-  const exit = () => navigate('/dashboard');
+  // Not a plain navigate(-1)/navigate('/dashboard'): when check-in was opened
+  // from a recommended step list, goBack() returns there instead of wherever
+  // browser history happens to land (same pattern as EmergencyCalm.tsx).
+  const exit = () => goBack();
 
   const back = () => {
     if (phase === 'scale') {
@@ -759,7 +764,14 @@ export default function CheckInFlow() {
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
-          <AnimatePresence mode="wait">
+          {/* initial={false}: the page-level RouteTransition (App.tsx) already
+              fades this screen in on entry — animating this phase transition
+              too on first mount double-animates the same content and, paired
+              with Conversation's scroll-into-view, is what reads as the
+              screen "vibrating" when you enter check-in. Phase changes after
+              the first render (chat -> closing -> scale -> result) still
+              animate normally. */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={phase}
               initial={{ opacity: 0, y: 8 }}
