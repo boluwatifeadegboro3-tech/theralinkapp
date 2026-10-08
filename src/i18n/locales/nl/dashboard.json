@@ -3286,5 +3286,16 @@
       "disclaimer": "Deze bon wordt verstrekt zodat u deze bij uw eigen verzekering kunt indienen. Theralink dient geen claims in en garandeert geen vergoeding."
     },
     "fetchError": "Je bonnen konden niet worden geladen. Probeer het opnieuw."
+  },
+  "launch": {
+    "paused": "Gepauzeerd",
+    "pausedBody": "Je neemt een pauze. Dagen tellen niet mee en er is niets geëindigd.",
+    "resume": "Focus hervatten",
+    "writing": "Schrijven",
+    "exercises": "Oefeningen",
+    "skills": "Vaardigheden",
+    "tracks": "Begeleide trajecten",
+    "pickUp": "Ga verder waar je gebleven was",
+    "resumeBtn": "Hervatten"
   }
 }

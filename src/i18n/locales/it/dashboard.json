@@ -3286,5 +3286,16 @@
       "disclaimer": "Questa ricevuta viene fornita per l'invio alla tua assicurazione. Theralink non presenta richieste di rimborso né lo garantisce."
     },
     "fetchError": "Impossibile caricare le tue ricevute. Riprova."
+  },
+  "launch": {
+    "paused": "In pausa",
+    "pausedBody": "Sei in pausa. I giorni non contano e nulla è finito.",
+    "resume": "Riprendi obiettivo",
+    "writing": "Scrittura",
+    "exercises": "Esercizi",
+    "skills": "Abilità",
+    "tracks": "Percorsi guidati",
+    "pickUp": "Riprendi da dove avevi lasciato",
+    "resumeBtn": "Riprendi"
   }
 }

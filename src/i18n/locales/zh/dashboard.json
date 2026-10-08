@@ -3285,5 +3285,16 @@
       "disclaimer": "此收据供您提交给您自己的保险公司。Theralink 不代为提交理赔，也不保证报销。"
     },
     "fetchError": "无法加载您的账单收据，请重试。"
+  },
+  "launch": {
+    "paused": "已暂停",
+    "pausedBody": "你正在休息。天数不计算，也没有任何结束。",
+    "resume": "继续专注",
+    "writing": "写作",
+    "exercises": "练习",
+    "skills": "技能",
+    "tracks": "引导课程",
+    "pickUp": "从上次停下的地方继续",
+    "resumeBtn": "继续"
   }
 }

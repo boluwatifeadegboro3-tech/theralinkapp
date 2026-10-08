@@ -3287,5 +3287,16 @@
       "disclaimer": "Dieser Beleg dient zur Einreichung bei Ihrer eigenen Versicherung. Theralink reicht keine Ansprüche ein und garantiert keine Erstattung."
     },
     "fetchError": "Ihre Belege konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+  "launch": {
+    "paused": "Pausiert",
+    "pausedBody": "Du machst eine Pause. Die Tage zählen nicht, und nichts ist beendet.",
+    "resume": "Fokus fortsetzen",
+    "writing": "Schreiben",
+    "exercises": "Übungen",
+    "skills": "Fähigkeiten",
+    "tracks": "Geführte Pfade",
+    "pickUp": "Dort weitermachen, wo du aufgehört hast",
+    "resumeBtn": "Fortsetzen"
   }
 }

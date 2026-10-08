@@ -3282,5 +3282,16 @@
       "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
     },
     "fetchError": "Kwitansi Anda tidak dapat dimuat. Silakan coba lagi."
+  },
+  "launch": {
+    "paused": "Dijeda",
+    "pausedBody": "Kamu sedang istirahat. Hari tidak dihitung, dan tidak ada yang berakhir.",
+    "resume": "Lanjutkan fokus",
+    "writing": "Tulisan",
+    "exercises": "Latihan",
+    "skills": "Keterampilan",
+    "tracks": "Jalur terpandu",
+    "pickUp": "Lanjutkan dari terakhir kali",
+    "resumeBtn": "Lanjutkan"
   }
 }

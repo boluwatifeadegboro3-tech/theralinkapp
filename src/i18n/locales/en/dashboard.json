@@ -3295,5 +3295,16 @@
       "paymentStatus": "Payment status",
       "disclaimer": "This receipt is provided for your own insurance reimbursement submission. Theralink does not submit claims or guarantee reimbursement."
     }
+  },
+  "launch": {
+    "paused": "Paused",
+    "pausedBody": "You are on a break. Days are not counting, and nothing has ended.",
+    "resume": "Resume focus",
+    "writing": "Writing",
+    "exercises": "Exercises",
+    "skills": "Skills",
+    "tracks": "Guided tracks",
+    "pickUp": "Pick up where you left off",
+    "resumeBtn": "Resume"
   }
 }

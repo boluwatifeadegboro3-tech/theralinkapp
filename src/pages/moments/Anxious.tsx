@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useResumableStep } from '@/hooks/useResumableStep';
 
 const CREAM = '#eef3f8';
 const SOFT = 'rgba(238,243,248,0.62)';
@@ -15,12 +16,12 @@ export default function Anxious() {
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useState(0);
+  const [done, setDone] = useState(false);
+  const [step, setStep] = useResumableStep('anxious', 'Feeling anxious', '/moments/anxious', 3, done);
   const [what, setWhat] = useState('');
   const [timing, setTiming] = useState<'now' | 'later' | null>(null);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'exhale'>('inhale');
   const [completedBreaths, setCompletedBreaths] = useState(0);
-  const [done, setDone] = useState(false);
   const reduceMotion = useReducedMotion();
 
   // Returning here from a feature this moment sent the user to (e.g. journaling)
