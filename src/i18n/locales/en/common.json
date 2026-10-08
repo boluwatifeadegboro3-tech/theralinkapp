@@ -300,7 +300,11 @@
     "title": "Get in touch",
     "subtitle": "Have a question or want to learn more? Reach out to our team.",
     "sendEmail": "Send us an email",
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "meta": {
+      "title": "Contact Us",
+      "description": "Have a question about Theralink? Get in touch with our team — we usually reply within one business day."
+    }
   },
   "unsubscribePage": {
     "title": "Unsubscribe from Theralink emails",
@@ -409,6 +413,10 @@
       "handleBurnout": "Recognise burnout patterns, protect your energy, and rebuild meaningful engagement.",
       "processEmotions": "Learn to sit with difficult feelings, name them, and move through them with more ease.",
       "connectWithOthers": "Find belonging in a safe community where vulnerability is strength."
+    },
+    "meta": {
+      "title": "App Guide",
+      "description": "A complete walkthrough of everything Theralink offers — daily check-ins, Thera AI chat, Toolkit exercises, progress tracking, and more."
     }
   },
   "becomeTherapistPage": {
@@ -487,7 +495,15 @@
     ],
     "readyToMakeDifference": "Ready to make a difference?",
     "joinNetworkDesc": "Join our network of verified therapists and help people on their journey to emotional wellness.",
-    "applyNow": "Apply Now"
+    "applyNow": "Apply Now",
+    "pricingTitle": "Simple, transparent pricing",
+    "pricingSubtitle": "Start free. Upgrade only when you outgrow your client limit.",
+    "billedAnnually": "billed annually",
+    "pricingFootnote": "Prices in GBP. Clients always use Theralink for free — you're never charged on their behalf. Cancel anytime.",
+    "meta": {
+      "title": "For Therapists",
+      "description": "Join Theralink's therapist network — support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply."
+    }
   },
   "questionnaireQuestions": {
     "intent": {

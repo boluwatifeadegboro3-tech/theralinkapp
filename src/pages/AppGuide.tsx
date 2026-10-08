@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { FeelingPathways } from '@/components/guide/FeelingPathways';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 const getAllFeatures = (t: TFunction) => [
   {
@@ -195,6 +196,10 @@ export default function AppGuide() {
   const { t } = useTranslation('common');
   const { profile } = useAuth();
   const navigate = useNavigate();
+  usePageMeta({
+    title: t('appGuidePage.meta.title'),
+    description: t('appGuidePage.meta.description'),
+  });
 
   const userGoals = profile?.onboarding_goals || [];
   const allFeatures = getAllFeatures(t);

@@ -329,7 +329,11 @@
     "title": "Kontaktieren Sie uns",
     "subtitle": "Haben Sie eine Frage oder möchten Sie mehr erfahren? Melden Sie sich bei unserem Team.",
     "sendEmail": "Schreiben Sie uns eine E-Mail",
-    "backToHome": "Zurück zur Startseite"
+    "backToHome": "Zurück zur Startseite",
+    "meta": {
+      "title": "Kontaktiere uns",
+      "description": "Hast du eine Frage zu Theralink? Kontaktiere unser Team — wir antworten in der Regel innerhalb eines Werktags."
+    }
   },
   "unsubscribePage": {
     "title": "Von Theralink-E-Mails abmelden",
@@ -438,6 +442,10 @@
       "handleBurnout": "Erkennen Sie Burnout-Muster, schützen Sie Ihre Energie und bauen Sie sinnvolles Engagement wieder auf.",
       "processEmotions": "Lernen Sie, schwierige Gefühle auszuhalten, sie zu benennen und leichter durch sie hindurchzugehen.",
       "connectWithOthers": "Finden Sie Zugehörigkeit in einer sicheren Community, in der Verletzlichkeit Stärke ist."
+    },
+    "meta": {
+      "title": "App-Leitfaden",
+      "description": "Ein vollständiger Überblick über alles, was Theralink bietet — tägliche Check-ins, KI-Chat mit Thera, Toolkit-Übungen, Fortschrittsverfolgung und mehr."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Bereit, etwas zu bewirken?",
     "joinNetworkDesc": "Werden Sie Teil unseres Netzwerks verifizierter Therapeuten und helfen Sie Menschen auf ihrem Weg zu emotionalem Wohlbefinden.",
-    "applyNow": "Jetzt bewerben"
+    "applyNow": "Jetzt bewerben",
+    "pricingTitle": "Einfache, transparente Preise",
+    "pricingSubtitle": "Starte kostenlos. Upgrade nur, wenn du dein Klientenlimit überschreitest.",
+    "billedAnnually": "jährlich abgerechnet",
+    "pricingFootnote": "Preise in GBP. Klienten nutzen Theralink immer kostenlos — dir werden nie Kosten für sie berechnet. Jederzeit kündbar.",
+    "meta": {
+      "title": "Für Therapeuten",
+      "description": "Trete dem Therapeutennetzwerk von Theralink bei — unterstütze Klienten zwischen den Sitzungen mit KI-gestützter Sitzungsvorbereitung, zuweisbaren Tools und Echtzeit-Einblicken. Kostenlose Bewerbung."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Nach Fokus filtern",

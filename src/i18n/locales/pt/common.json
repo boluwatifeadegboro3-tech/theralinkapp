@@ -329,7 +329,11 @@
     "title": "Fale conosco",
     "subtitle": "Tem uma pergunta ou quer saber mais? Entre em contato com nossa equipe.",
     "sendEmail": "Envie-nos um e-mail",
-    "backToHome": "Voltar ao início"
+    "backToHome": "Voltar ao início",
+    "meta": {
+      "title": "Contate-nos",
+      "description": "Tem alguma pergunta sobre o Theralink? Entre em contato com nossa equipe — normalmente respondemos em até um dia útil."
+    }
   },
   "unsubscribePage": {
     "title": "Cancelar inscrição dos e-mails do Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Reconheça padrões de esgotamento, proteja sua energia e reconstrua um engajamento significativo.",
       "processEmotions": "Aprenda a ficar com sentimentos difíceis, nomeá-los e atravessá-los com mais leveza.",
       "connectWithOthers": "Encontre pertencimento em uma comunidade segura onde a vulnerabilidade é força."
+    },
+    "meta": {
+      "title": "Guia do app",
+      "description": "Um passeio completo por tudo que o Theralink oferece — check-ins diários, chat com a IA Thera, exercícios do Kit de Ferramentas, acompanhamento de progresso e muito mais."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Pronto(a) para fazer a diferença?",
     "joinNetworkDesc": "Junte-se à nossa rede de terapeutas verificados e ajude pessoas na jornada delas rumo ao bem-estar emocional.",
-    "applyNow": "Candidatar-se Agora"
+    "applyNow": "Candidatar-se Agora",
+    "pricingTitle": "Preços simples e transparentes",
+    "pricingSubtitle": "Comece gratuitamente. Faça upgrade apenas quando exceder o limite de clientes.",
+    "billedAnnually": "faturado anualmente",
+    "pricingFootnote": "Preços em GBP. Os clientes sempre usam o Theralink gratuitamente — você nunca é cobrado em nome deles. Cancele quando quiser.",
+    "meta": {
+      "title": "Para terapeutas",
+      "description": "Junte-se à rede de terapeutas do Theralink — apoie seus clientes entre as sessões com preparação de sessões por IA, ferramentas atribuíveis e informações em tempo real. Inscrição gratuita."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtrar pelo que você está focando",

@@ -15,7 +15,7 @@ Theralink supports therapists with session insights, client engagement tools, an
 ## Legal
 
 - [Privacy Policy](/privacy-policy): How we handle personal and clinical data.
-- [Terms of Service](/terms-of-service): Platform terms and conditions.
+- [Terms of Service](/terms): Platform terms and conditions.
 - [Data Processing Agreement](/dpa): GDPR / UK-DPA processor terms for therapists.
 - [Safeguarding Policy](/safeguarding): Safeguarding users at risk of harm.
 - [Acceptable Use Policy](/acceptable-use): Platform rules and prohibited conduct.

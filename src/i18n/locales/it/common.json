@@ -329,7 +329,11 @@
     "title": "Contattaci",
     "subtitle": "Hai una domanda o vuoi saperne di più? Contatta il nostro team.",
     "sendEmail": "Inviaci un'email",
-    "backToHome": "Torna alla home"
+    "backToHome": "Torna alla home",
+    "meta": {
+      "title": "Contattaci",
+      "description": "Hai una domanda su Theralink? Contatta il nostro team — di solito rispondiamo entro un giorno lavorativo."
+    }
   },
   "unsubscribePage": {
     "title": "Annulla l'iscrizione alle email di Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Riconosci gli schemi del burnout, proteggi la tua energia e ricostruisci un coinvolgimento significativo.",
       "processEmotions": "Impara a stare con i sentimenti difficili, nominarli e attraversarli con più facilità.",
       "connectWithOthers": "Trova un senso di appartenenza in una comunità sicura dove la vulnerabilità è forza."
+    },
+    "meta": {
+      "title": "Guida all'app",
+      "description": "Una panoramica completa di tutto ciò che offre Theralink — check-in quotidiani, chat con l'IA Thera, esercizi del Toolkit, monitoraggio dei progressi e altro ancora."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Pronto a fare la differenza?",
     "joinNetworkDesc": "Unisciti alla nostra rete di terapeuti verificati e aiuta le persone nel loro percorso verso il benessere emotivo.",
-    "applyNow": "Candidati Ora"
+    "applyNow": "Candidati Ora",
+    "pricingTitle": "Prezzi semplici e trasparenti",
+    "pricingSubtitle": "Inizia gratis. Esegui l'upgrade solo quando superi il limite di clienti.",
+    "billedAnnually": "fatturato annualmente",
+    "pricingFootnote": "Prezzi in GBP. I clienti usano sempre Theralink gratuitamente: non ti viene mai addebitato nulla per loro conto. Annulla in qualsiasi momento.",
+    "meta": {
+      "title": "Per i terapeuti",
+      "description": "Unisciti alla rete di terapeuti di Theralink — supporta i clienti tra una sessione e l'altra con preparazione delle sessioni basata su IA, strumenti assegnabili e informazioni in tempo reale. Candidatura gratuita."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtra in base a ciò su cui sei concentrato",

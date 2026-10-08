@@ -329,7 +329,11 @@
     "title": "Ponte en contacto",
     "subtitle": "¿Tienes una pregunta o quieres saber más? Contacta a nuestro equipo.",
     "sendEmail": "Envíanos un correo",
-    "backToHome": "Volver al inicio"
+    "backToHome": "Volver al inicio",
+    "meta": {
+      "title": "Contáctanos",
+      "description": "¿Tienes una pregunta sobre Theralink? Ponte en contacto con nuestro equipo — normalmente respondemos en un día hábil."
+    }
   },
   "unsubscribePage": {
     "title": "Cancelar suscripción a los correos de Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Reconoce los patrones de agotamiento, protege tu energía y reconstruye un compromiso significativo.",
       "processEmotions": "Aprende a estar con sentimientos difíciles, nombrarlos y transitarlos con más facilidad.",
       "connectWithOthers": "Encuentra pertenencia en una comunidad segura donde la vulnerabilidad es fortaleza."
+    },
+    "meta": {
+      "title": "Guía de la app",
+      "description": "Un recorrido completo por todo lo que ofrece Theralink — check-ins diarios, chat con Thera IA, ejercicios del kit de herramientas, seguimiento del progreso y más."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "¿Listo/a para marcar la diferencia?",
     "joinNetworkDesc": "Únete a nuestra red de terapeutas verificados y ayuda a las personas en su camino hacia el bienestar emocional.",
-    "applyNow": "Postúlate Ahora"
+    "applyNow": "Postúlate Ahora",
+    "pricingTitle": "Precios simples y transparentes",
+    "pricingSubtitle": "Empieza gratis. Mejora solo cuando superes tu límite de clientes.",
+    "billedAnnually": "facturado anualmente",
+    "pricingFootnote": "Precios en GBP. Los clientes siempre usan Theralink gratis; nunca se te cobra en su nombre. Cancela cuando quieras.",
+    "meta": {
+      "title": "Para terapeutas",
+      "description": "Únete a la red de terapeutas de Theralink — apoya a tus clientes entre sesiones con preparación de sesiones potenciada por IA, herramientas asignables e información en tiempo real. Solicitud gratuita."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtrar por en qué te estás enfocando",

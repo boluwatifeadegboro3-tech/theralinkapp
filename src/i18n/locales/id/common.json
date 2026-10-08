@@ -278,7 +278,11 @@
     "title": "Hubungi kami",
     "subtitle": "Punya pertanyaan atau ingin tahu lebih lanjut? Hubungi tim kami.",
     "sendEmail": "Kirimkan kami email",
-    "backToHome": "Kembali ke beranda"
+    "backToHome": "Kembali ke beranda",
+    "meta": {
+      "title": "Hubungi Kami",
+      "description": "Punya pertanyaan tentang Theralink? Hubungi tim kami — kami biasanya membalas dalam satu hari kerja."
+    }
   },
   "unsubscribePage": {
     "title": "Berhenti berlangganan email Theralink",
@@ -387,6 +391,10 @@
       "handleBurnout": "Kenali pola kelelahan, lindungi energi Anda, dan bangun kembali keterlibatan yang bermakna.",
       "processEmotions": "Belajar untuk menerima perasaan sulit, menamainya, dan melewatinya dengan lebih mudah.",
       "connectWithOthers": "Temukan rasa memiliki dalam komunitas yang aman, tempat kerentanan adalah kekuatan."
+    },
+    "meta": {
+      "title": "Panduan Aplikasi",
+      "description": "Panduan lengkap tentang semua yang ditawarkan Theralink — check-in harian, obrolan AI Thera, latihan Toolkit, pelacakan kemajuan, dan lainnya."
     }
   },
   "becomeTherapistPage": {
@@ -465,7 +473,15 @@
     ],
     "readyToMakeDifference": "Siap membuat perbedaan?",
     "joinNetworkDesc": "Bergabunglah dengan jaringan terapis terverifikasi kami dan bantu orang dalam perjalanan menuju kesejahteraan emosional mereka.",
-    "applyNow": "Daftar Sekarang"
+    "applyNow": "Daftar Sekarang",
+    "pricingTitle": "Harga sederhana dan transparan",
+    "pricingSubtitle": "Mulai gratis. Tingkatkan hanya jika Anda melampaui batas klien.",
+    "billedAnnually": "ditagih tahunan",
+    "pricingFootnote": "Harga dalam GBP. Klien selalu menggunakan Theralink secara gratis — Anda tidak pernah dikenakan biaya atas nama mereka. Batalkan kapan saja.",
+    "meta": {
+      "title": "Untuk Terapis",
+      "description": "Bergabunglah dengan jaringan terapis Theralink — dukung klien Anda di antara sesi dengan persiapan sesi bertenaga AI, alat yang dapat ditugaskan, dan wawasan real-time. Gratis untuk mendaftar."
+    }
   },
   "questionnaireQuestions": {
     "intent": {

@@ -329,7 +329,11 @@
     "title": "문의하기",
     "subtitle": "궁금한 점이 있거나 더 알아보고 싶으신가요? 저희 팀에 연락해 주세요.",
     "sendEmail": "이메일 보내기",
-    "backToHome": "홈으로 돌아가기"
+    "backToHome": "홈으로 돌아가기",
+    "meta": {
+      "title": "문의하기",
+      "description": "Theralink에 대해 궁금한 점이 있으신가요? 저희 팀에 문의해 주세요 — 보통 영업일 기준 하루 안에 답변드립니다."
+    }
   },
   "unsubscribePage": {
     "title": "Theralink 이메일 구독 해지",
@@ -438,6 +442,10 @@
       "handleBurnout": "번아웃 패턴을 알아차리고, 에너지를 지키며, 의미 있는 몰입을 다시 세워보세요.",
       "processEmotions": "힘든 감정과 함께 머무르고, 이름을 붙이고, 더 편안하게 지나 보내는 법을 배워보세요.",
       "connectWithOthers": "취약함이 곧 힘이 되는 안전한 커뮤니티에서 소속감을 찾아보세요."
+    },
+    "meta": {
+      "title": "앱 가이드",
+      "description": "Theralink가 제공하는 모든 기능에 대한 전체 안내 — 매일 체크인, Thera AI 채팅, 툴킷 연습, 진행 상황 추적 등."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
       "최소 2년의 임상 경험",
       "윤리적 진료와 내담자 안전에 대한 헌신",
       "원격 세션 제공 가능"
-    ]
+    ],
+    "pricingTitle": "간단하고 투명한 요금제",
+    "pricingSubtitle": "무료로 시작하세요. 클라이언트 한도를 초과할 때만 업그레이드하면 됩니다.",
+    "billedAnnually": "연간 청구",
+    "pricingFootnote": "가격은 GBP 기준입니다. 클라이언트는 항상 Theralink를 무료로 사용하며, 클라이언트를 대신해 요금이 청구되는 일은 없습니다. 언제든지 취소할 수 있습니다.",
+    "meta": {
+      "title": "치료사를 위한 안내",
+      "description": "Theralink 치료사 네트워크에 참여하세요 — AI 기반 세션 준비, 할당 가능한 도구, 실시간 인사이트로 세션 사이에도 클라이언트를 지원할 수 있습니다. 신청은 무료입니다."
+    }
   },
   "lensToggle": {
     "ariaLabel": "집중하고 있는 항목으로 필터링",

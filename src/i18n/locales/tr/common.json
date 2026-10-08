@@ -329,7 +329,11 @@
     "title": "Bizimle iletişime geçin",
     "subtitle": "Bir sorunuz mu var veya daha fazla bilgi mi almak istiyorsunuz? Ekibimizle iletişime geçin.",
     "sendEmail": "Bize e-posta gönderin",
-    "backToHome": "Ana sayfaya dön"
+    "backToHome": "Ana sayfaya dön",
+    "meta": {
+      "title": "Bize Ulaşın",
+      "description": "Theralink hakkında bir sorunuz mu var? Ekibimizle iletişime geçin — genellikle bir iş günü içinde yanıt veriyoruz."
+    }
   },
   "unsubscribePage": {
     "title": "Theralink e-postalarından abonelikten çık",
@@ -438,6 +442,10 @@
       "handleBurnout": "Tükenmişlik kalıplarını fark edin, enerjinizi koruyun ve anlamlı katılımı yeniden inşa edin.",
       "processEmotions": "Zor duygularla kalmayı, onları adlandırmayı ve daha kolay bir şekilde onların içinden geçmeyi öğrenin.",
       "connectWithOthers": "Kırılganlığın güç olduğu güvenli bir toplulukta ait olma hissini bulun."
+    },
+    "meta": {
+      "title": "Uygulama Kılavuzu",
+      "description": "Theralink'in sunduğu her şeyin eksiksiz bir anlatımı — günlük check-in'ler, Thera yapay zeka sohbeti, Araç Seti alıştırmaları, ilerleme takibi ve daha fazlası."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
       "En az 2 yıllık klinik deneyim",
       "Etik uygulama ve danışan güvenliğine bağlılık",
       "Uzaktan seans verebilme yeteneği"
-    ]
+    ],
+    "pricingTitle": "Basit, şeffaf fiyatlandırma",
+    "pricingSubtitle": "Ücretsiz başlayın. Yalnızca danışan sınırınızı aştığınızda yükseltin.",
+    "billedAnnually": "yıllık faturalandırılır",
+    "pricingFootnote": "Fiyatlar GBP cinsindendir. Danışanlar Theralink'i her zaman ücretsiz kullanır — onlar adına sizden asla ücret alınmaz. İstediğiniz zaman iptal edin.",
+    "meta": {
+      "title": "Terapistler İçin",
+      "description": "Theralink terapist ağına katılın — seanslar arasında danışanlarınızı yapay zeka destekli seans hazırlığı, atanabilir araçlar ve gerçek zamanlı bilgilerle destekleyin. Başvuru ücretsizdir."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Odaklandığınız şeye göre filtrele",

@@ -329,7 +329,11 @@
     "title": "お問い合わせ",
     "subtitle": "ご質問がある方、詳しく知りたい方は、ぜひチームまでご連絡ください。",
     "sendEmail": "メールを送る",
-    "backToHome": "ホームに戻る"
+    "backToHome": "ホームに戻る",
+    "meta": {
+      "title": "お問い合わせ",
+      "description": "Theralinkについてご質問がありますか？チームにお問い合わせください — 通常1営業日以内にご返信します。"
+    }
   },
   "unsubscribePage": {
     "title": "Theralinkからのメール配信を停止する",
@@ -438,6 +442,10 @@
       "handleBurnout": "燃え尽きのパターンに気づき、エネルギーを守り、意味のある関わりを取り戻しましょう。",
       "processEmotions": "つらい感情とともにいることを学び、それに名前をつけ、より楽に乗り越えていきましょう。",
       "connectWithOthers": "弱さが強さになる、安心できるコミュニティで居場所を見つけましょう。"
+    },
+    "meta": {
+      "title": "アプリガイド",
+      "description": "Theralinkが提供するすべての機能のご案内 — 毎日のチェックイン、AI「Thera」とのチャット、ツールキットの演習、進捗トラッキングなど。"
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "誰かの力になる準備はできていますか？",
     "joinNetworkDesc": "認証セラピストのネットワークに参加して、心の健康を育む旅を歩む人々を支えましょう。",
-    "applyNow": "今すぐ申し込む"
+    "applyNow": "今すぐ申し込む",
+    "pricingTitle": "シンプルで明確な料金プラン",
+    "pricingSubtitle": "無料で始められます。クライアント数の上限を超えた場合のみアップグレードしてください。",
+    "billedAnnually": "年払い",
+    "pricingFootnote": "価格はGBP表示です。クライアントは常に無料でTheralinkを利用でき、クライアントの代わりに費用が発生することはありません。いつでも解約できます。",
+    "meta": {
+      "title": "セラピストの方へ",
+      "description": "Theralinkのセラピストネットワークに参加しましょう — AIによるセッション準備、割り当て可能なツール、リアルタイムの分析でセッションの合間もクライアントをサポートできます。登録は無料です。"
+    }
   },
   "lensToggle": {
     "ariaLabel": "注目しているテーマで絞り込む",

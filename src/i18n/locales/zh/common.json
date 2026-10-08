@@ -329,7 +329,11 @@
     "title": "联系我们",
     "subtitle": "有问题或想进一步了解？欢迎联系我们的团队。",
     "sendEmail": "给我们发邮件",
-    "backToHome": "返回首页"
+    "backToHome": "返回首页",
+    "meta": {
+      "title": "联系我们",
+      "description": "对 Theralink 有疑问吗？联系我们的团队——我们通常会在一个工作日内回复。"
+    }
   },
   "unsubscribePage": {
     "title": "取消订阅 Theralink 邮件",
@@ -438,6 +442,10 @@
       "handleBurnout": "识别职业倦怠的模式，保护自己的精力，重建有意义的投入感。",
       "processEmotions": "学会与困难的感受共处、为其命名，并更从容地度过它们。",
       "connectWithOthers": "在一个脆弱即是力量的安全社区中找到归属感。"
+    },
+    "meta": {
+      "title": "应用指南",
+      "description": "全面了解 Theralink 提供的一切——每日签到、与 Thera AI 聊天、工具包练习、进度跟踪等。"
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "准备好带来改变了吗？",
     "joinNetworkDesc": "加入我们经过验证的治疗师网络，帮助人们走上情绪健康的旅程。",
-    "applyNow": "立即申请"
+    "applyNow": "立即申请",
+    "pricingTitle": "简单透明的定价",
+    "pricingSubtitle": "免费开始使用。仅当您的客户数量超出限制时才需要升级。",
+    "billedAnnually": "按年计费",
+    "pricingFootnote": "价格以英镑计。客户始终免费使用 Theralink——您永远不会代他们被收费。随时可取消。",
+    "meta": {
+      "title": "治疗师专区",
+      "description": "加入 Theralink 治疗师网络——通过 AI 驱动的疗程准备、可分配的工具和实时洞察，在疗程之间持续支持您的客户。申请完全免费。"
+    }
   },
   "lensToggle": {
     "ariaLabel": "按您当前关注的内容筛选",
