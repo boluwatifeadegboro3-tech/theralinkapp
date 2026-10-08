@@ -17,6 +17,7 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
+import { bandFor100, bandLabel, bandLegend100, bandStyle } from '@/lib/wellbeingBands';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -450,14 +451,20 @@ function StatusCard({ score, previousScore, rangeLabel, daily, summary, helps }:
       {score == null ? (
         <p className="mt-3 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</p>
       ) : (
-        <div className="mt-2 flex items-baseline gap-3">
-          <span className="font-display text-4xl">{score}</span>
-          {delta !== null && delta !== 0 && (
-            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
-              {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
+        <>
+          <div className="mt-2 flex items-baseline gap-3">
+            <span className="font-display text-4xl">{score}</span>
+            <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(bandFor100(score))}>
+              {bandLabel(t, bandFor100(score))}
             </span>
-          )}
-        </div>
+            {delta !== null && delta !== 0 && (
+              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
+                {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 text-[11px] text-muted-foreground">{bandLegend100(t)}</p>
+        </>
       )}
 
       <div className="mt-3 flex flex-wrap gap-2">

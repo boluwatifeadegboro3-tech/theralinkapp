@@ -227,9 +227,12 @@ export default function CheckInFlow() {
     const forIndex = history.length;
     setThinking(true);
 
-    // Nobody should sit looking at "One moment…". A sensible question goes up
-    // straight away (instantly for the opener, after a short wait later on),
-    // and the AI one quietly replaces it if it still arrives in time.
+    // Nobody should sit looking at "One moment…" forever. A generic question
+    // goes up if the real one is taking unusually long, and the AI one
+    // quietly replaces it if it still arrives in time. converse-checkin
+    // routinely runs several DB queries plus an LLM call server-side, so
+    // these need real headroom — too tight and the generic, non-personalized
+    // fallback wins the race on nearly every turn instead of rarely.
     let showedFallback = false;
     const showFallback = () => {
       if (opts?.finish) return;
@@ -242,7 +245,7 @@ export default function CheckInFlow() {
       setSuggestions([]);
       setThinking(false);
     };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 900 : 2200);
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 1800 : 4000);
     const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
 
     try {
@@ -266,7 +269,12 @@ export default function CheckInFlow() {
 
       if (d.done) {
         if (d.summary) setAiSummary(cleanAiText(String(d.summary)));
-        if (opts?.finish || stillOnThisQuestion()) {
+        // A fallback question already on screen is one the user is actively
+        // reading/answering — advancing to closing here (as opts?.finish
+        // does not require) would yank it away before they can respond.
+        // Mirrors the same guard already applied to the "ask next question"
+        // branch below.
+        if (opts?.finish || (stillOnThisQuestion() && !showedFallback)) {
           setSuggestions([]);
           setPhase('closing');
         }

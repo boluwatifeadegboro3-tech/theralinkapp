@@ -3291,5 +3291,12 @@
       "disclaimer": "Bu fiş, kendi sigorta şirketinize sunmanız için verilmiştir. Theralink talep sunmaz veya geri ödeme garantisi vermez."
     },
     "fetchError": "Makbuzlarınız yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "wellbeingBand": {
+    "struggling": "Zor bir dönem",
+    "gettingBy": "Bir şekilde yürütüyorsun",
+    "doingWell": "İyi gidiyorsun",
+    "legend100": "Bu 0–100 ölçeğinde: 0–39 zor bir dönem · 40–69 bir şekilde yürütüyorsun · 70–100 iyi gidiyorsun.",
+    "legend10": "Bu 0–10 ölçeğinde: 4'ün altı zor bir dönem · 4–6 bir şekilde yürütüyorsun · 7 ve üzeri iyi gidiyorsun."
   }
 }

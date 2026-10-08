@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { wellbeingScoreFor } from '@/hooks/useProgressStory';
+import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
 
 interface MonthStats {
   label: string;
@@ -186,6 +187,11 @@ function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
         <span className="font-display block text-[52px] leading-[1.15]">{stats.wellbeingScore ?? '—'}</span>
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
           <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore')}</p>
+          {stats.wellbeingScore != null && (
+            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
+              {bandLabel(t, bandFor100(stats.wellbeingScore))}
+            </span>
+          )}
           {delta !== null && delta !== 0 && (
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
               {delta > 0 ? '▲' : '▼'} {delta > 0 ? 'up' : 'down'} from {stats.previousWellbeingScore}
@@ -193,7 +199,7 @@ function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
           )}
         </div>
       </div>
-      <p className="mt-3 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')}</p>
+      <p className="mt-3 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')} {t('wellbeingBand.legend100')}</p>
 
       <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
         <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />

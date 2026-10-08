@@ -3293,5 +3293,12 @@
       "disclaimer": "Questa ricevuta viene fornita per l'invio alla tua assicurazione. Theralink non presenta richieste di rimborso né lo garantisce."
     },
     "fetchError": "Impossibile caricare le tue ricevute. Riprova."
+  },
+  "wellbeingBand": {
+    "struggling": "In difficoltà",
+    "gettingBy": "Ce la fai",
+    "doingWell": "Stai bene",
+    "legend100": "Su questa scala da 0 a 100: 0–39 in difficoltà · 40–69 ce la fai · 70–100 stai bene.",
+    "legend10": "Su questa scala da 0 a 10: sotto 4 in difficoltà · 4–6 ce la fai · 7 e oltre stai bene."
   }
 }

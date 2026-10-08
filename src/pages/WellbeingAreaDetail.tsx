@@ -10,6 +10,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TimeframeTabs } from '@/components/progress/wellbeing/TimeframeTabs';
+import { bandFor10, bandLabel, bandStyle } from '@/lib/wellbeingBands';
 import {
   useWellbeingAreas,
   timeframeMeta,
@@ -82,10 +83,17 @@ export default function WellbeingAreaDetail() {
                   </p>
                   <p className="text-[11px] mt-0.5" style={{ color: MUTED }}>{t('progress.areaDetail.higherIsBetter')}</p>
                 </div>
-                <p className="text-[22px] font-semibold leading-none" style={{ color: INK }}>
-                  {area.current ?? '—'}
-                  <span className="text-[13px] font-normal" style={{ color: MUTED }}> {t('progress.areaDetail.avg')}</span>
-                </p>
+                <div className="text-right">
+                  <p className="text-[22px] font-semibold leading-none" style={{ color: INK }}>
+                    {area.current ?? '—'}
+                    <span className="text-[13px] font-normal" style={{ color: MUTED }}> {t('progress.areaDetail.avg')}</span>
+                  </p>
+                  {area.current != null && (
+                    <span className="mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={bandStyle(bandFor10(area.current))}>
+                      {bandLabel(t, bandFor10(area.current))}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {recorded < 2 ? (
@@ -164,6 +172,7 @@ export default function WellbeingAreaDetail() {
                   <p>{t('progress.areaDetail.scaleExplainer')}</p>
                   <p>{t('progress.areaDetail.directionExplainer', { label: tf.label, previousLabel: tf.previousLabel })}</p>
                   <p>{t('progress.areaDetail.dayScoreExplainer')}</p>
+                  <p>{t('wellbeingBand.legend10')}</p>
                 </div>
               )}
             </div>

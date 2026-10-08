@@ -3293,5 +3293,12 @@
       "disclaimer": "Ce reçu est fourni pour que vous le soumettiez à votre propre assurance. Theralink ne soumet pas de réclamations et ne garantit pas de remboursement."
     },
     "fetchError": "Impossible de charger vos reçus. Veuillez réessayer."
+  },
+  "wellbeingBand": {
+    "struggling": "En difficulté",
+    "gettingBy": "Ça va à peu près",
+    "doingWell": "Ça va bien",
+    "legend100": "Sur cette échelle de 0 à 100 : 0–39 en difficulté · 40–69 ça va à peu près · 70–100 ça va bien.",
+    "legend10": "Sur cette échelle de 0 à 10 : moins de 4 en difficulté · 4–6 ça va à peu près · 7 et plus ça va bien."
   }
 }

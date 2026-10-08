@@ -3289,5 +3289,12 @@
       "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
     },
     "fetchError": "Kwitansi Anda tidak dapat dimuat. Silakan coba lagi."
+  },
+  "wellbeingBand": {
+    "struggling": "Sedang berat",
+    "gettingBy": "Cukup terkendali",
+    "doingWell": "Berjalan baik",
+    "legend100": "Pada skala 0–100 ini: 0–39 sedang berat · 40–69 cukup terkendali · 70–100 berjalan baik.",
+    "legend10": "Pada skala 0–10 ini: di bawah 4 sedang berat · 4–6 cukup terkendali · 7 ke atas berjalan baik."
   }
 }
