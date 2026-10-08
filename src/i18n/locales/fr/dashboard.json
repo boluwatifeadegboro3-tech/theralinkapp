@@ -2598,7 +2598,11 @@
     "spiraling": "En spirale ?",
     "dailyReflection": "Réflexion quotidienne",
     "rightNow": "En ce moment",
-    "rightNowSubtitle": "C'est bien d'appuyer, tout simplement."
+    "rightNowSubtitle": "C'est bien d'appuyer, tout simplement.",
+    "today": "Aujourd'hui",
+    "yourSupport": "Votre soutien",
+    "explore": "Explorer",
+    "crisisTileDesc": "Soutien immédiat"
   },
   "supportPage": {
     "meta": {

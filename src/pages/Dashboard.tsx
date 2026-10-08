@@ -43,7 +43,6 @@ import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggest
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { EmergencyRegulationButton } from '@/components/emergency';
 import { TherapistConnectionBanner } from '@/components/therapist';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
@@ -274,87 +273,95 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 
-              {/* Support should never require scrolling past onboarding
-                  prompts and cards to find — this is the first thing after
-                  the greeting, not buried further down the page. */}
-              <div className="space-y-3">
-                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{tCommon('dashboardPage.spiraling', { ns: 'dashboard' })}</p>
-                <PageErrorBoundary>
-                  <EmergencyRegulationButton variant="inline" />
-                </PageErrorBoundary>
-              </div>
-
               <PageErrorBoundary>
                 <PushPermissionPrompt />
               </PageErrorBoundary>
 
-              <PageErrorBoundary>
-                <ResumeActivityCard />
-              </PageErrorBoundary>
-
-              <PageErrorBoundary>
-                <div data-tour="checkin-quick">
-                  <QuickCheckInCard />
+              {/* TODAY — exactly one primary "what should I do" slot, plus the
+                  lighter-weight quick check-in. Today's Focus used to compete
+                  for attention with a standalone crisis button, a separate
+                  quick check-in card, and a resume-activity card all stacked
+                  above it with no indication they were related. */}
+              <div>
+                <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
+                <div className="space-y-3">
+                  <PageErrorBoundary>
+                    <ResumeActivityCard />
+                  </PageErrorBoundary>
+                  <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+                  <PageErrorBoundary>
+                    <div data-tour="focus-today">
+                      <YourPathTodayCard />
+                    </div>
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <div data-tour="checkin-quick">
+                      <QuickCheckInCard />
+                    </div>
+                  </PageErrorBoundary>
                 </div>
-              </PageErrorBoundary>
-
-
-              <div className="space-y-3">
-                <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                <PageErrorBoundary>
-                  <NextSessionPill className="w-full" />
-                </PageErrorBoundary>
-                {user && (
-                  <PageErrorBoundary>
-                    <PendingInvitationsCard />
-                    <ConnectionsCard />
-                  </PageErrorBoundary>
-                )}
-                {user && (
-                  <PageErrorBoundary>
-                    <TherapistConnectionBanner userId={user.id} />
-                  </PageErrorBoundary>
-                )}
-
-                <PageErrorBoundary>
-                  <TherapistNudgeCard />
-                </PageErrorBoundary>
-
-                <PageErrorBoundary>
-                  <div data-tour="focus-today">
-                    <YourPathTodayCard />
-                  </div>
-                </PageErrorBoundary>
-
               </div>
 
-              <PageErrorBoundary>
-                <div data-tour="saved-work">
-                  <SavedWorkCard />
-                </div>
-              </PageErrorBoundary>
-
-              <PageErrorBoundary>
-                <div data-tour="my-therapist">
-                  <MyTherapistCard />
-                </div>
-              </PageErrorBoundary>
-
+              {/* RIGHT NOW — one unified "what's going on right now" picker.
+                  The crisis entry used to be a separate button floating
+                  above this whole page; it's now the first, larger tile
+                  inside this same grid instead of a fourth competing system. */}
               <PageErrorBoundary>
                 <RightNowSection />
               </PageErrorBoundary>
 
-              {/* Between-sessions support cluster: notice sits with the support tools. */}
-              <div className="space-y-3">
-                <PageErrorBoundary>
-                  <TheraProactiveNudge />
-                </PageErrorBoundary>
-                <PageErrorBoundary>
-                  <TheralinkNoticeCard />
-                </PageErrorBoundary>
-                <PageErrorBoundary>
-                  <BetweenSessionGrid />
-                </PageErrorBoundary>
+              {/* YOUR SUPPORT — everything about the therapist relationship
+                  (session, connection status, notes, nudges) under one
+                  heading instead of five separate unlabeled cards. */}
+              <div>
+                <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
+                <div className="space-y-3">
+                  <PageErrorBoundary>
+                    <NextSessionPill className="w-full" />
+                  </PageErrorBoundary>
+                  {user && (
+                    <PageErrorBoundary>
+                      <PendingInvitationsCard />
+                      <ConnectionsCard />
+                    </PageErrorBoundary>
+                  )}
+                  {user && (
+                    <PageErrorBoundary>
+                      <TherapistConnectionBanner userId={user.id} />
+                    </PageErrorBoundary>
+                  )}
+                  <PageErrorBoundary>
+                    <TherapistNudgeCard />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <div data-tour="my-therapist">
+                      <MyTherapistCard />
+                    </div>
+                  </PageErrorBoundary>
+                </div>
+              </div>
+
+              {/* EXPLORE — self-directed browsing: saved work, the toolkit
+                  and other between-session content, plus the lower-priority
+                  notice cards that used to sit in the main stack. */}
+              <div>
+                <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
+                <div className="space-y-3">
+                  <PageErrorBoundary>
+                    <div data-tour="saved-work">
+                      <SavedWorkCard />
+                    </div>
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <TheraProactiveNudge />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <TheralinkNoticeCard />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <BetweenSessionGrid />
+                  </PageErrorBoundary>
+                </div>
               </div>
 
               {/* Secondary content shown inline on viewports without the right rail (<xl) */}
@@ -396,10 +403,10 @@ export default function Dashboard() {
 function RightNowSection() {
   const { t } = useTranslation('dashboard');
   const [showAll, setShowAll] = useState(false);
-  // "I'm spiralling" and "I feel far away" are already surfaced by the
-  // crisis-prominent "I'm Spiraling" button above, so we hide them here to
-  // avoid duplicating the same action.
-  const EXCLUDE = ['spiralling', 'far-away'];
+  // "I'm spiralling" is now the crisis tile itself (showCrisisTile below),
+  // so it's still excluded from the regular tile list to avoid duplicating
+  // the same action twice in one grid.
+  const EXCLUDE = ['spiralling'];
   const total = ((MomentsGrid as any).total as number) - EXCLUDE.length;
   const canToggle = total > 6;
   return (
@@ -411,7 +418,7 @@ function RightNowSection() {
         onToggle={() => setShowAll((v) => !v)}
         canToggle={canToggle}
       />
-      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} />
+      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} showCrisisTile />
     </section>
   );
 }

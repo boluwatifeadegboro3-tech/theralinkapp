@@ -2598,7 +2598,11 @@
     "spiraling": "소용돌이치고 있나요?",
     "dailyReflection": "일일 성찰",
     "rightNow": "지금",
-    "rightNowSubtitle": "그냥 탭하기만 해도 괜찮아요."
+    "rightNowSubtitle": "그냥 탭하기만 해도 괜찮아요.",
+    "today": "오늘",
+    "yourSupport": "나의 지원",
+    "explore": "둘러보기",
+    "crisisTileDesc": "즉각적인 지원"
   },
   "supportPage": {
     "meta": {

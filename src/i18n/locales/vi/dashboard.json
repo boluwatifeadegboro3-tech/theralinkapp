@@ -2596,7 +2596,11 @@
     "spiraling": "Đang trong vòng xoáy?",
     "dailyReflection": "Suy ngẫm hàng ngày",
     "rightNow": "Ngay bây giờ",
-    "rightNowSubtitle": "Chỉ cần chạm vào cũng được."
+    "rightNowSubtitle": "Chỉ cần chạm vào cũng được.",
+    "today": "Hôm nay",
+    "yourSupport": "Hỗ trợ của bạn",
+    "explore": "Khám phá",
+    "crisisTileDesc": "Hỗ trợ ngay lập tức"
   },
   "supportPage": {
     "meta": {

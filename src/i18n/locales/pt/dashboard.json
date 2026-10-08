@@ -2599,7 +2599,11 @@
     "spiraling": "Em espiral?",
     "dailyReflection": "Reflexão diária",
     "rightNow": "Agora",
-    "rightNowSubtitle": "Tudo bem só tocar."
+    "rightNowSubtitle": "Tudo bem só tocar.",
+    "today": "Hoje",
+    "yourSupport": "Seu apoio",
+    "explore": "Explorar",
+    "crisisTileDesc": "Apoio imediato"
   },
   "supportPage": {
     "meta": {

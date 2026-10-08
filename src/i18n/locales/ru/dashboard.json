@@ -2598,7 +2598,11 @@
     "spiraling": "Закручивает в спираль?",
     "dailyReflection": "Ежедневное размышление",
     "rightNow": "Прямо сейчас",
-    "rightNowSubtitle": "Достаточно просто нажать."
+    "rightNowSubtitle": "Достаточно просто нажать.",
+    "today": "Сегодня",
+    "yourSupport": "Ваша поддержка",
+    "explore": "Исследовать",
+    "crisisTileDesc": "Немедленная поддержка"
   },
   "supportPage": {
     "meta": {

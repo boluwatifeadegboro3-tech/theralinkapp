@@ -2610,7 +2610,11 @@
     "spiraling": "Wpadasz w spiralę?",
     "dailyReflection": "Codzienna refleksja",
     "rightNow": "Teraz",
-    "rightNowSubtitle": "Możesz po prostu dotknąć."
+    "rightNowSubtitle": "Możesz po prostu dotknąć.",
+    "today": "Dziś",
+    "yourSupport": "Twoje wsparcie",
+    "explore": "Odkryj",
+    "crisisTileDesc": "Natychmiastowe wsparcie"
   },
   "supportPage": {
     "meta": {

@@ -2599,7 +2599,11 @@
     "spiraling": "感情の渦にのまれていますか？",
     "dailyReflection": "デイリーリフレクション",
     "rightNow": "今すぐ",
-    "rightNowSubtitle": "ただタップするだけで大丈夫です。"
+    "rightNowSubtitle": "ただタップするだけで大丈夫です。",
+    "today": "今日",
+    "yourSupport": "あなたのサポート",
+    "explore": "探す",
+    "crisisTileDesc": "すぐに受けられるサポート"
   },
   "supportPage": {
     "meta": {

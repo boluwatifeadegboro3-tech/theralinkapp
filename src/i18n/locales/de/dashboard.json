@@ -2599,7 +2599,11 @@
     "spiraling": "In einer Abwärtsspirale?",
     "dailyReflection": "Tägliche Reflexion",
     "rightNow": "Gerade jetzt",
-    "rightNowSubtitle": "Es ist okay, einfach nur zu tippen."
+    "rightNowSubtitle": "Es ist okay, einfach nur zu tippen.",
+    "today": "Heute",
+    "yourSupport": "Deine Unterstützung",
+    "explore": "Entdecken",
+    "crisisTileDesc": "Sofortige Unterstützung"
   },
   "supportPage": {
     "meta": {
