@@ -1571,7 +1571,7 @@
       "sinceStartedCount_other": "Dựa trên {{count}} bài viết đã lưu kể từ khi bạn bắt đầu.",
       "seeTheDetail": "Xem chi tiết",
       "whatWeAreLearning": "Điều chúng tôi đang tìm hiểu",
-      "allYourInsights": "Tất cả thông tin chi tiết của bạn",
+      "allYourInsights": "Xem thêm trong Tiến trình của bạn",
       "todaysSupport": "Hỗ trợ hôm nay",
       "todaysSupportBody": "Trọng tâm hằng ngày của bạn đã chọn các bước dựa trên tình trạng của bạn. Bất cứ điều gì bạn hoàn thành ở đây đều tính vào mục tiêu này.",
       "goToTodaysFocus": "Đi đến trọng tâm hôm nay",
@@ -2534,7 +2534,7 @@
       "thera": "Thera sẽ dùng điều này để hiểu rõ hơn về các khuôn mẫu của bạn.",
       "progress": "Hiển thị trong <strong>Tiến trình</strong> và lịch sử Suy ngẫm của bạn.",
       "therapist": "Chuyên gia trị liệu của bạn sẽ thấy điều này trong bản tóm tắt hàng tuần của bạn.",
-      "viewTimeline": "Xem Dòng thời gian",
+      "viewTimeline": "Xem Lịch sử của bạn",
       "continueHome": "Tiếp tục về trang chính"
     }
   },

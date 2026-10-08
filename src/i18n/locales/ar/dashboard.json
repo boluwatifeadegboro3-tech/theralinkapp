@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "بناءً على {{count}} مدخلات محفوظة منذ أن بدأت.",
       "seeTheDetail": "عرض التفاصيل",
       "whatWeAreLearning": "ما الذي نتعلمه",
-      "allYourInsights": "كل رؤاك",
+      "allYourInsights": "اطلع على المزيد في صفحة التقدم",
       "todaysSupport": "دعم اليوم",
       "todaysSupportBody": "خطة تركيز اليوم تختار بالفعل خطوات بناءً على حالتك. أي شيء تنجزه هنا يُحتسب لهذا الهدف.",
       "goToTodaysFocus": "الذهاب إلى تركيز اليوم",
@@ -2536,7 +2536,7 @@
       "thera": "ستستخدم Thera هذا لفهم أنماطك بشكل أفضل.",
       "progress": "مرئي في سجل <strong>تقدمك</strong> والتأملات.",
       "therapist": "سيرى معالجك هذا في ملخصك الأسبوعي.",
-      "viewTimeline": "عرض الخط الزمني",
+      "viewTimeline": "عرض سجلّك",
       "continueHome": "المتابعة إلى الرئيسية"
     }
   },

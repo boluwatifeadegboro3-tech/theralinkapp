@@ -1574,7 +1574,7 @@
       "sinceStartedCount_other": "基于开始以来保存的 {{count}} 条记录。",
       "seeTheDetail": "查看详情",
       "whatWeAreLearning": "我们正在了解的内容",
-      "allYourInsights": "你的全部洞察",
+      "allYourInsights": "在你的进度中查看更多",
       "todaysSupport": "今天的支持",
       "todaysSupportBody": "你的每日重点已经根据你的近况选定了具体步骤。你在此完成的任何内容都会计入这个目标。",
       "goToTodaysFocus": "前往今天的重点",
@@ -2537,7 +2537,7 @@
       "thera": "Thera 会用这些内容来更好地理解你的模式。",
       "progress": "可在您的<strong>进展</strong>和反思历史中查看。",
       "therapist": "您的治疗师会在每周摘要中看到这条内容。",
-      "viewTimeline": "查看时间线",
+      "viewTimeline": "查看你的历史记录",
       "continueHome": "继续回到主页"
     }
   },

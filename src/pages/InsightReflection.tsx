@@ -276,7 +276,7 @@ export default function InsightReflection() {
           </ul>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <button type="button" onClick={() => navigate('/timeline', { replace: true })} style={primaryBtn}>
+            <button type="button" onClick={() => navigate('/history', { replace: true })} style={primaryBtn}>
               {t('insightReflectionPage.success.viewTimeline')} <ArrowRight className="h-4 w-4" />
             </button>
             <button type="button" onClick={() => navigate('/dashboard', { replace: true })} style={secondaryBtn}>

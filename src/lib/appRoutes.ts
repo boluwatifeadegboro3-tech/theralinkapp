@@ -22,13 +22,13 @@ const ROUTE_PATTERNS: string[] = [
   '/therapist-pending', '/enterprise', '/enterprise/setup',
   '/assessment', '/assessment/:type', '/guide', '/tools', '/privacy-policy',
   '/history', '/journal', '/sprint', '/growth', '/reflections', '/activity',
-  '/progress', '/timeline', '/unsubscribe',
+  '/progress', '/unsubscribe',
   '/email-unsubscribe', '/terms', '/my-therapist', '/journal/new', '/contact',
   '/join/:token', '/join-therapist', '/invite/:token', '/invitations',
   '/dpa', '/safeguarding', '/therapist-agreement', '/acceptable-use',
   '/founder', '/trust', '/security-privacy', '/clinical-evidence',
   '/security-faq', '/security/incident-response', '/incident-response',
-  '/dpia', '/gdpr', '/profile/focus-areas', '/focus/path', '/ai-transparency',
+  '/dpia', '/gdpr', '/profile/focus-areas', '/ai-transparency',
   '/memory', '/ritual/evening', '/library', '/saved', '/sit', '/find-support',
   '/admin/moderation', '/tools/cold-reset', '/tools/tipp', '/notifications',
   '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
@@ -37,7 +37,7 @@ const ROUTE_PATTERNS: string[] = [
   '/moments/numb', '/moments/overthinking', '/moments/panicky',
   '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
-  '/official-theralink', '/security/responsible-disclosure', '/insights',
+  '/official-theralink', '/security/responsible-disclosure',
 ];
 
 /**
@@ -52,6 +52,9 @@ const REWRITES: Record<string, string> = {
   '/journey': '/progress',
   '/growth': '/progress',
   '/activity': '/history',
+  '/insights': '/progress',
+  '/timeline': '/history',
+  '/focus/path': '/dashboard',
 };
 
 function pathMatches(pattern: string, path: string): boolean {

@@ -138,7 +138,7 @@ const getAllFeatures = (t: TFunction) => [
     icon: Activity,
     title: t('appGuidePage.features.moodInsights.title'),
     description: t('appGuidePage.features.moodInsights.description'),
-    link: '/insights',
+    link: '/progress',
     color: 'text-violet-500',
     bg: 'bg-violet-500/10',
     tag: 'AI',

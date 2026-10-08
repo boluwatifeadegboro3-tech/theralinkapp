@@ -1573,7 +1573,7 @@
       "sinceStartedCount_other": "Basado en {{count}} entradas guardadas desde que empezaste.",
       "seeTheDetail": "Ver el detalle",
       "whatWeAreLearning": "Lo que estamos aprendiendo",
-      "allYourInsights": "Todas tus perspectivas",
+      "allYourInsights": "Ver más en tu Progreso",
       "todaysSupport": "Apoyo de hoy",
       "todaysSupportBody": "Tu enfoque diario ya elige pasos según cómo has estado. Todo lo que termines aquí cuenta para este objetivo.",
       "goToTodaysFocus": "Ir al enfoque de hoy",
@@ -2536,7 +2536,7 @@
       "thera": "Thera usará esto para entender mejor tus patrones.",
       "progress": "Visible en tu historial de <strong>Progreso</strong> y Reflexiones.",
       "therapist": "Tu terapeuta verá esto en tu resumen semanal.",
-      "viewTimeline": "Ver Línea de Tiempo",
+      "viewTimeline": "Ver tu Historial",
       "continueHome": "Continuar al inicio"
     }
   },

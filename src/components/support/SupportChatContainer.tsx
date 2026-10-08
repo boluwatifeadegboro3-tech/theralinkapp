@@ -173,7 +173,7 @@ export function SupportChatContainer() {
       return;
     }
     if (c.includes('moment') || c.includes('reset')) {
-      navigate('/focus/path');
+      navigate('/dashboard');
       return;
     }
     if (c.includes('not now') || c.includes('dismiss')) {
