@@ -2371,7 +2371,6 @@
     "savedEntries": "{{count}} entri tersimpan dalam periode ini",
     "savedEntry": "{{count}} entri tersimpan dalam periode ini",
     "mentionedOn": "Disebutkan pada",
-    "noNoteThatDay": "Tidak ada catatan tertulis yang disimpan untuk ini.",
     "timesCount": "{{count}} kali",
     "seeMorePatterns_one": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
     "seeMorePatterns_other": "{{count}} hal lain muncul setidaknya dua kali: {{labels}}",
@@ -2403,6 +2402,11 @@
       "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
     },
     "doItNow": "Lakukan sekarang",
+    "tryIt": "Coba ini",
+    "helpsGroups": {
+      "proven": "Terbukti untuk Anda",
+      "exploring": "Masih dalam tahap uji"
+    },
     "timeRangeAriaLabel": "Rentang waktu",
     "rhythmTruncatedNote": "Menampilkan {{shown}} dari {{total}} hari terakhir pada rentang ini.",
     "atAGlance": {

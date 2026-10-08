@@ -2374,7 +2374,6 @@
     "savedEntries": "{{count}} gespeicherte Einträge in diesem Zeitraum",
     "savedEntry": "{{count}} gespeicherter Eintrag in diesem Zeitraum",
     "mentionedOn": "Erwähnt am",
-    "noNoteThatDay": "Für diesen Eintrag wurde keine schriftliche Notiz gespeichert.",
     "timesCount": "{{count}} Mal",
     "seeMorePatterns_one": "Noch {{count}} weitere Sache, die mindestens zweimal aufgetaucht ist: {{labels}}",
     "seeMorePatterns_other": "Noch {{count}} weitere Dinge, die mindestens zweimal aufgetaucht sind: {{labels}}",
@@ -2406,6 +2405,11 @@
       "helps": "Schließen Sie eine Aktion ab und sagen Sie, wie sie sich angefühlt hat. Theralink nennt etwas nur dann hilfreich, wenn Ihr Feedback das bestätigt."
     },
     "doItNow": "Jetzt machen",
+    "tryIt": "Ausprobieren",
+    "helpsGroups": {
+      "proven": "Für dich bewährt",
+      "exploring": "Noch in der Erprobung"
+    },
     "timeRangeAriaLabel": "Zeitraum",
     "rhythmTruncatedNote": "Zeigt die letzten {{shown}} von {{total}} Tagen in diesem Zeitraum.",
     "atAGlance": {

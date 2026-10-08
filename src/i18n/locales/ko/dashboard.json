@@ -2373,7 +2373,6 @@
     "savedEntries": "이 기간 저장된 항목 {{count}}개",
     "savedEntry": "이 기간 저장된 항목 {{count}}개",
     "mentionedOn": "언급된 날짜",
-    "noNoteThatDay": "이 항목에 저장된 작성 메모가 없습니다.",
     "timesCount": "{{count}}회",
     "seeMorePatterns_one": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
     "seeMorePatterns_other": "적어도 두 번 이상 나타난 것이 {{count}}개 더 있어요: {{labels}}",
@@ -2405,6 +2404,11 @@
       "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요."
     },
     "doItNow": "지금 하기",
+    "tryIt": "시도하기",
+    "helpsGroups": {
+      "proven": "나에게 효과가 입증됨",
+      "exploring": "아직 확인 중"
+    },
     "timeRangeAriaLabel": "기간",
     "rhythmTruncatedNote": "이 기간의 {{total}}일 중 최근 {{shown}}일을 표시하고 있어요.",
     "atAGlance": {

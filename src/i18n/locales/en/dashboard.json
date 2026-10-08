@@ -2427,7 +2427,6 @@
     "savedEntries": "{{count}} saved entries in this period",
     "savedEntry": "{{count}} saved entry in this period",
     "mentionedOn": "Mentioned on",
-    "noNoteThatDay": "No written note saved for this one.",
     "timesCount": "{{count}} times",
     "seeMorePatterns_one": "{{count}} more thing came up at least twice: {{labels}}",
     "seeMorePatterns_other": "{{count}} more things came up at least twice: {{labels}}",
@@ -2463,6 +2462,11 @@
       "title": "What's changed for what you're carrying"
     },
     "doItNow": "Do it now",
+    "tryIt": "Try it",
+    "helpsGroups": {
+      "proven": "Proven for you",
+      "exploring": "Still finding out"
+    },
     "rhythmTruncatedNote": "Showing the most recent {{shown}} of {{total}} days in this range.",
     "atAGlance": {
       "whatsHappening": "What's happening",
