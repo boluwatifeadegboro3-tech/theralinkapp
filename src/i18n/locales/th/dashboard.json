@@ -2577,7 +2577,7 @@
     "customPlaceholder": "พิมพ์ของคุณเอง…",
     "add": "เพิ่ม",
     "remove": "ลบ",
-    "notRightNow": "ฉันขอไม่บอกตอนนี้",
+    "addDetailHint": "+ เพิ่มรายละเอียดด้านล่าง",
     "done": "เสร็จสิ้น",
     "selectedCount": "เลือกแล้ว {{count}} รายการ",
     "saving": "กำลังบันทึก…",

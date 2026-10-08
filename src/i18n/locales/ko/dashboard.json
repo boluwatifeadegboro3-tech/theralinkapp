@@ -2579,7 +2579,7 @@
     "customPlaceholder": "직접 입력…",
     "add": "추가",
     "remove": "제거",
-    "notRightNow": "지금은 말하고 싶지 않아요",
+    "addDetailHint": "+ 아래에 세부 내용 추가",
     "done": "완료",
     "selectedCount": "{{count}}개 선택됨",
     "saving": "저장하는 중…",

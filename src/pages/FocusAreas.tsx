@@ -21,8 +21,6 @@ import {
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { NEEDS_CONTEXT_IDS } from '@/lib/focusAreaContext';
-import { FocusContextDialog, type FocusContextQuestion } from '@/components/focus/FocusContextDialog';
 import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
 import { invokeFn } from '@/lib/invokeFn';
 
@@ -51,7 +49,6 @@ export default function FocusAreas() {
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
   const [areaContext, setAreaContext] = useState<Record<string, string>>({});
-  const [contextQueue, setContextQueue] = useState<FocusContextQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveVisible, setSaveVisible] = useState(false);
@@ -177,59 +174,43 @@ export default function FocusAreas() {
     scheduleSave(selected, next);
   };
 
-  const clearAll = () => {
-    setSelected(new Set());
-    setCustomEntries([]);
-    scheduleSave(new Set(), []);
-  };
-
   const draftValue = customDraft.trim().slice(0, 80);
   const draftCounts = !!draftValue && !customEntries.includes(draftValue);
   const totalCount = selected.size + customEntries.length + (draftCounts ? 1 : 0);
 
-  const pendingCustomsRef = useRef<string[]>([]);
-
-  const finishDone = useCallback(async (customs: string[], context: Record<string, string>) => {
-    setAreaContext(context);
-    if (saveTimer.current) window.clearTimeout(saveTimer.current);
-    saveTimer.current = null;
-    pendingRef.current = null;
-    await persist(selected, customs, context);
-    toast({ title: t('focusAreasPage.saveSuccessTitle'), description: t('focusAreasPage.saveSuccessDesc') });
+  // Changes save automatically as they're made — that's the one save
+  // mechanism this page has (see scheduleSave/persist above). Done never
+  // saves anything itself; it only has to make sure anything not yet
+  // flushed (e.g. draft text typed but not yet committed) goes through
+  // that same pipeline before navigating away, so there's no second,
+  // competing "save on Done" path to reason about.
+  const finishDone = useCallback(() => {
     const returnTo = searchParams.get('returnTo');
     navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard', { replace: true });
-  }, [persist, selected, toast, t, searchParams, navigate]);
-
-  const handleContextFinish = useCallback((answers: Record<string, string>) => {
-    setContextQueue([]);
-    const merged = { ...areaContext, ...answers };
-    void finishDone(pendingCustomsRef.current, merged);
-  }, [areaContext, finishDone]);
+  }, [searchParams, navigate]);
 
   const handleDone = () => {
     // Something typed but not yet added still counts as a focus area.
-    const customs = draftCounts ? [...customEntries, draftValue] : customEntries;
-    if (draftCounts) { setCustomEntries(customs); setCustomDraft(''); }
-    pendingCustomsRef.current = customs;
-
-    // Any newly-selected area that's too situational for generic steps to
-    // fit, and that hasn't already been answered, gets one short, skippable
-    // question before saving — so Today's Focus has what it needs instead
-    // of guessing.
-    const needing: FocusContextQuestion[] = [];
-    LIFE_EXPERIENCE_GROUPS.forEach((group) => {
-      group.items.forEach((item) => {
-        if (selected.has(item.id) && NEEDS_CONTEXT_IDS.has(item.id) && !areaContext[item.id]?.trim()) {
-          needing.push({ id: item.id, groupId: group.id });
-        }
-      });
-    });
-    void needing;
-    void finishDone(customs, areaContext);
+    if (draftCounts) {
+      const customs = [...customEntries, draftValue];
+      setCustomEntries(customs);
+      setCustomDraft('');
+      // Schedules the save and leaves (via pendingRef) for the unmount
+      // cleanup effect to flush immediately, since navigate() below
+      // unmounts this page before the debounce would otherwise fire.
+      scheduleSave(selected, customs, areaContext, 0);
+    }
+    finishDone();
   };
 
-
   const defaultOpen = useMemo(() => LIFE_EXPERIENCE_GROUPS.map((g) => g.id), []);
+  const contextRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
+  const scrollToContext = (key: string) => {
+    const el = contextRefs.current[key];
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus();
+  };
 
   return (
     <SoftTransition className="min-h-screen bg-background pb-32">
@@ -268,12 +249,14 @@ export default function FocusAreas() {
                       {group.items.map((item) => {
                         const isSelected = selected.has(item.id);
                         return (
-                          <button
+                          <div
                             key={item.id}
-                            type="button"
+                            role="button"
+                            tabIndex={0}
                             onClick={() => toggle(item.id)}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item.id); } }}
                             className={cn(
-                              'relative text-left p-3 rounded-xl border min-h-[52px] transition-all active:scale-[0.98]',
+                              'relative text-left p-3 rounded-xl border min-h-[52px] transition-all active:scale-[0.98] cursor-pointer',
                               isSelected
                                 ? 'border-primary bg-primary/8'
                                 : 'border-border bg-card hover:border-primary/40',
@@ -285,12 +268,21 @@ export default function FocusAreas() {
                               </span>
                             )}
                             <span className={cn(
-                              'text-sm leading-snug pr-5',
+                              'block text-sm leading-snug pr-5',
                               isSelected ? 'text-primary font-medium' : 'text-foreground',
                             )}>
                               {getItemLabel(t, group.id, item.id)}
                             </span>
-                          </button>
+                            {isSelected && (
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); scrollToContext(item.id); }}
+                                className="mt-1 text-[11px] text-primary/70 underline decoration-dotted underline-offset-2 hover:text-primary"
+                              >
+                                {t('focusAreasPage.addDetailHint', '+ Add detail below')}
+                              </button>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
@@ -315,6 +307,7 @@ export default function FocusAreas() {
                       <label key={key} className="block">
                         <span className="text-sm font-medium text-foreground">{label}</span>
                         <Textarea
+                          ref={(el) => { contextRefs.current[key] = el; }}
                           value={areaContext[key] ?? ''}
                           onChange={(e) => updateContext(key, e.target.value)}
                           placeholder={t('focusAreasPage.contextPlaceholder', "What's happening right now with this?")}
@@ -353,7 +346,14 @@ export default function FocusAreas() {
                       key={entry}
                       className="relative p-3 pr-8 rounded-xl border border-primary bg-primary/8 text-sm text-primary font-medium min-h-[52px]"
                     >
-                      {entry}
+                      <span className="block pr-1">{entry}</span>
+                      <button
+                        type="button"
+                        onClick={() => scrollToContext(entry)}
+                        className="mt-1 text-[11px] font-normal text-primary/70 underline decoration-dotted underline-offset-2 hover:text-primary"
+                      >
+                        {t('focusAreasPage.addDetailHint', '+ Add detail below')}
+                      </button>
                       <button
                         type="button"
                         onClick={() => removeCustom(entry)}
@@ -382,13 +382,6 @@ export default function FocusAreas() {
                   {saveVisible ? t('focusAreasPage.saving') : t('focusAreasPage.savedAutomatically')}
                 </span>
               </span>
-              <button
-                type="button"
-                onClick={clearAll}
-                className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
-              >
-                {t('focusAreasPage.notRightNow')}
-              </button>
             </div>
             <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
               {t('focusAreasPage.done')}
@@ -396,12 +389,6 @@ export default function FocusAreas() {
           </div>
         </div>
       )}
-
-      <FocusContextDialog
-        open={contextQueue.length > 0}
-        queue={contextQueue}
-        onFinish={handleContextFinish}
-      />
     </SoftTransition>
   );
 }

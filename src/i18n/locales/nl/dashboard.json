@@ -2579,7 +2579,7 @@
     "customPlaceholder": "Typ je eigen antwoord…",
     "add": "Toevoegen",
     "remove": "Verwijderen",
-    "notRightNow": "Dat zeg ik liever nu niet",
+    "addDetailHint": "+ Voeg hieronder details toe",
     "done": "Klaar",
     "selectedCount": "{{count}} geselecteerd",
     "saving": "Opslaan…",

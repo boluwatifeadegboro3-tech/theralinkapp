@@ -2579,7 +2579,7 @@
     "customPlaceholder": "Escribe lo tuyo…",
     "add": "Añadir",
     "remove": "Quitar",
-    "notRightNow": "Prefiero no decirlo ahora",
+    "addDetailHint": "+ Añadir detalle abajo",
     "done": "Hecho",
     "selectedCount": "{{count}} seleccionadas",
     "saving": "Guardando…",

@@ -2580,7 +2580,7 @@
     "customPlaceholder": "Eigenen Eintrag hinzufügen…",
     "add": "Hinzufügen",
     "remove": "Entfernen",
-    "notRightNow": "Möchte ich gerade nicht sagen",
+    "addDetailHint": "+ Details unten hinzufügen",
     "done": "Fertig",
     "selectedCount": "{{count}} ausgewählt",
     "saving": "Wird gespeichert…",

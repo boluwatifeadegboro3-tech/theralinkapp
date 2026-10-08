@@ -2579,7 +2579,7 @@
     "customPlaceholder": "اكتب خيارك الخاص…",
     "add": "إضافة",
     "remove": "إزالة",
-    "notRightNow": "أفضّل ألا أقول الآن",
+    "addDetailHint": "+ أضف تفاصيل أدناه",
     "done": "تم",
     "selectedCount": "{{count}} محددة",
     "saving": "جارٍ الحفظ…",

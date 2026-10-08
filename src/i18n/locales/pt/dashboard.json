@@ -2580,7 +2580,7 @@
     "customPlaceholder": "Digite o seu…",
     "add": "Adicionar",
     "remove": "Remover",
-    "notRightNow": "Prefiro não dizer agora",
+    "addDetailHint": "+ Adicionar detalhe abaixo",
     "done": "Concluído",
     "selectedCount": "{{count}} selecionadas",
     "saving": "Salvando…",

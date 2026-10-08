@@ -2579,7 +2579,7 @@
     "customPlaceholder": "Scrivi con parole tue…",
     "add": "Aggiungi",
     "remove": "Rimuovi",
-    "notRightNow": "Preferisco non dirlo ora",
+    "addDetailHint": "+ Aggiungi dettagli qui sotto",
     "done": "Fatto",
     "selectedCount": "{{count}} selezionate",
     "saving": "Salvataggio…",

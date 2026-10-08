@@ -2580,7 +2580,7 @@
     "customPlaceholder": "输入你自己的想法…",
     "add": "添加",
     "remove": "移除",
-    "notRightNow": "我现在不想说",
+    "addDetailHint": "+ 在下方添加详情",
     "done": "完成",
     "selectedCount": "已选择 {{count}} 项",
     "saving": "正在保存…",

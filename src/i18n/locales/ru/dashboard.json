@@ -2579,7 +2579,7 @@
     "customPlaceholder": "Введите своё…",
     "add": "Добавить",
     "remove": "Удалить",
-    "notRightNow": "Пока не хочу говорить",
+    "addDetailHint": "+ Добавить подробности ниже",
     "done": "Готово",
     "selectedCount": "Выбрано: {{count}}",
     "saving": "Сохранение…",

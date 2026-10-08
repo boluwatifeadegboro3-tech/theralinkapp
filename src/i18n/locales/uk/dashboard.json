@@ -2591,7 +2591,7 @@
     "customPlaceholder": "Введіть свій варіант…",
     "add": "Додати",
     "remove": "Видалити",
-    "notRightNow": "Я б краще не казав(ла) прямо зараз",
+    "addDetailHint": "+ Додати деталі нижче",
     "done": "Готово",
     "selectedCount": "Обрано {{count}}",
     "saving": "Збереження…",

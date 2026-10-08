@@ -2577,7 +2577,7 @@
     "customPlaceholder": "Nhập lựa chọn của bạn…",
     "add": "Thêm",
     "remove": "Xóa",
-    "notRightNow": "Tôi thà không nói lúc này",
+    "addDetailHint": "+ Thêm chi tiết bên dưới",
     "done": "Xong",
     "selectedCount": "Đã chọn {{count}}",
     "saving": "Đang lưu…",
