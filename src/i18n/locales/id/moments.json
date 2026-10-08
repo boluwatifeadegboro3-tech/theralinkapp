@@ -473,7 +473,8 @@
     "circuitBreakLabel": "putuskan sirkuit",
     "thatsEnough": "itu sudah cukup",
     "done": "Lingkaran itu terputus untuk sekarang.",
-    "doneBody": "Jika mulai lagi, itu normal. Anda sudah tahu cara menghentikannya."
+    "doneBody": "Jika mulai lagi, itu normal. Anda sudah tahu cara menghentikannya.",
+    "writtenLabel": "Apa yang kamu tulis"
   },
   "overwhelmed": {
     "settleHeading": "Mari perlambat napas dulu.",

@@ -473,7 +473,8 @@
     "circuitBreakLabel": "circuit break",
     "thatsEnough": "that's enough",
     "done": "The loop is broken for now.",
-    "doneBody": "If it starts again, that's normal. You know how to interrupt it."
+    "doneBody": "If it starts again, that's normal. You know how to interrupt it.",
+    "writtenLabel": "What you wrote"
   },
   "overwhelmed": {
     "settleHeading": "Let's slow the breath first.",

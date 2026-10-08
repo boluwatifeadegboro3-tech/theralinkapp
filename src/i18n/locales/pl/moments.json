@@ -473,7 +473,8 @@
     "circuitBreakLabel": "przerwanie obwodu",
     "thatsEnough": "wystarczy",
     "done": "Pętla jest na razie przerwana.",
-    "doneBody": "Jeśli zacznie się od nowa, to normalne. Wiesz, jak ją przerwać."
+    "doneBody": "Jeśli zacznie się od nowa, to normalne. Wiesz, jak ją przerwać.",
+    "writtenLabel": "To, co napisałeś"
   },
   "overwhelmed": {
     "settleHeading": "Najpierw spowolnijmy oddech.",

@@ -473,7 +473,8 @@
     "circuitBreakLabel": "interruzione del circuito",
     "thatsEnough": "è abbastanza",
     "done": "Il loop è interrotto per ora.",
-    "doneBody": "Se ricomincia, è normale. Sai come interromperlo."
+    "doneBody": "Se ricomincia, è normale. Sai come interromperlo.",
+    "writtenLabel": "Quello che hai scritto"
   },
   "overwhelmed": {
     "settleHeading": "Prima rallentiamo il respiro.",

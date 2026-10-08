@@ -473,7 +473,8 @@
     "circuitBreakLabel": "kringloop onderbreken",
     "thatsEnough": "dat is genoeg",
     "done": "De lus is voor nu doorbroken.",
-    "doneBody": "Als het opnieuw begint, is dat normaal. Je weet hoe je het onderbreekt."
+    "doneBody": "Als het opnieuw begint, is dat normaal. Je weet hoe je het onderbreekt.",
+    "writtenLabel": "Wat je schreef"
   },
   "overwhelmed": {
     "settleHeading": "Laten we eerst de ademhaling vertragen.",

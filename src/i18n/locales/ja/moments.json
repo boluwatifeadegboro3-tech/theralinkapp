@@ -473,7 +473,8 @@
     "circuitBreakLabel": "回路を切る",
     "thatsEnough": "それで十分です",
     "done": "今はループが断ち切られました。",
-    "doneBody": "また始まっても、それは普通のことです。断ち切り方はもう知っています。"
+    "doneBody": "また始まっても、それは普通のことです。断ち切り方はもう知っています。",
+    "writtenLabel": "あなたが書いたこと"
   },
   "overwhelmed": {
     "settleHeading": "まず呼吸をゆっくりにしましょう。",

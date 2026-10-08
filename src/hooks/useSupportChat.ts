@@ -186,14 +186,26 @@ export function useSupportChat() {
         chips: t(`contextualOpenings.${staticKeys[source]}.chips`, { returnObjects: true }) as string[],
       };
     } else if (source.startsWith('moment_')) {
-      // Moment pages: moment_spiralling, moment_anger, moment_grief…
-      const slug = source.replace('moment_', '');
-      const tileKey = MOMENT_LABEL_KEYS[slug];
-      const label = tileKey ? t(`moments:grid.${tileKey}`) : slug.replace(/[_-]/g, ' ');
-      opening = {
-        content: t('contextualOpenings.moment.content', { label }),
-        chips: t('contextualOpenings.moment.chips', { returnObjects: true }) as string[],
-      };
+      // Moment pages: moment_spiralling, moment_anger, moment_grief… Several
+      // of these (overthinking, anxious, anger, numb, low, lonely, faraway)
+      // pass along the actual thing the person wrote on that moment's page
+      // as `ref` — this used to be silently dropped in favour of a generic
+      // "you came from X" line, so what they'd just written was discarded
+      // the moment they asked to talk it through. Use it when present.
+      if (ref) {
+        opening = {
+          content: t('contextualOpenings.withRef.content', { ref: ref.slice(0, 300) }),
+          chips: t('contextualOpenings.withRef.chips', { returnObjects: true }) as string[],
+        };
+      } else {
+        const slug = source.replace('moment_', '');
+        const tileKey = MOMENT_LABEL_KEYS[slug];
+        const label = tileKey ? t(`moments:grid.${tileKey}`) : slug.replace(/[_-]/g, ' ');
+        opening = {
+          content: t('contextualOpenings.moment.content', { label }),
+          chips: t('contextualOpenings.moment.chips', { returnObjects: true }) as string[],
+        };
+      }
     } else if (ref) {
       // No canned template for this source, but real content was passed
       // through (e.g. a dashboard insight's own text) - use it directly

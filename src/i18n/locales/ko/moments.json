@@ -473,7 +473,8 @@
     "circuitBreakLabel": "회로 차단",
     "thatsEnough": "그것으로 충분해요",
     "done": "지금은 루프가 끊어졌어요.",
-    "doneBody": "다시 시작되어도 정상이에요. 어떻게 끊는지 이미 알고 있어요."
+    "doneBody": "다시 시작되어도 정상이에요. 어떻게 끊는지 이미 알고 있어요.",
+    "writtenLabel": "당신이 쓴 것"
   },
   "overwhelmed": {
     "settleHeading": "먼저 호흡을 늦춰봐요.",

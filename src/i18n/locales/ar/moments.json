@@ -473,7 +473,8 @@
     "circuitBreakLabel": "قطع الدائرة",
     "thatsEnough": "هذا يكفي",
     "done": "الحلقة مكسورة الآن.",
-    "doneBody": "إذا عادت، هذا طبيعي. أنت تعرف كيف تقاطعها."
+    "doneBody": "إذا عادت، هذا طبيعي. أنت تعرف كيف تقاطعها.",
+    "writtenLabel": "ما كتبته"
   },
   "overwhelmed": {
     "settleHeading": "لنُبطئ التنفس أولاً.",

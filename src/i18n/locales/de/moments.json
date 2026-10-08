@@ -473,7 +473,8 @@
     "circuitBreakLabel": "Unterbrechung",
     "thatsEnough": "das reicht",
     "done": "Die Schleife ist vorerst durchbrochen.",
-    "doneBody": "Wenn es wieder anfängt, ist das normal. Du weißt jetzt, wie du es unterbrechen kannst."
+    "doneBody": "Wenn es wieder anfängt, ist das normal. Du weißt jetzt, wie du es unterbrechen kannst.",
+    "writtenLabel": "Was du geschrieben hast"
   },
   "overwhelmed": {
     "settleHeading": "Lass uns zuerst den Atem verlangsamen.",

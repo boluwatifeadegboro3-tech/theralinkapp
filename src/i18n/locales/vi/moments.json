@@ -473,7 +473,8 @@
     "circuitBreakLabel": "ngắt mạch",
     "thatsEnough": "vậy là đủ",
     "done": "Vòng lặp đã bị ngắt tạm thời.",
-    "doneBody": "Nếu nó bắt đầu lại, đó là điều bình thường. Bạn biết cách ngắt nó."
+    "doneBody": "Nếu nó bắt đầu lại, đó là điều bình thường. Bạn biết cách ngắt nó.",
+    "writtenLabel": "Những gì bạn đã viết"
   },
   "overwhelmed": {
     "settleHeading": "Hãy làm chậm hơi thở trước.",
