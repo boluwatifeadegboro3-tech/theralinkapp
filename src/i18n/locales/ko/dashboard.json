@@ -1914,7 +1914,7 @@
         "description": "지금 기분을 기록하세요"
       },
       "check-in-history": {
-        "label": "체크인 기록",
+        "label": "기록",
         "description": "지난 체크인 돌아보기"
       },
       "journal": {
@@ -2464,7 +2464,7 @@
       "checkins": "체크인",
       "journal": "저널",
       "ritual": "저녁 의식",
-      "toolkit": "도구 모음"
+      "toolkit": "저장됨"
     },
     "gathering": "체크인을 모으는 중…",
     "emptyState": "당신의 이야기는 체크인 하나로 시작돼요. 준비가 되면 잠시 시간을 내보세요.",

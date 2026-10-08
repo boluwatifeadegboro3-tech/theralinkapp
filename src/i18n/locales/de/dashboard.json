@@ -1915,7 +1915,7 @@
         "description": "Erfassen Sie, wie es Ihnen gerade geht"
       },
       "check-in-history": {
-        "label": "Check-in-Verlauf",
+        "label": "Verlauf",
         "description": "Vergangene Check-ins durchsehen"
       },
       "journal": {
@@ -2465,7 +2465,7 @@
       "checkins": "Check-ins",
       "journal": "Tagebuch",
       "ritual": "Abendritual",
-      "toolkit": "Toolkit"
+      "toolkit": "Gespeichert"
     },
     "gathering": "Ihre Check-ins werden zusammengestellt…",
     "emptyState": "Ihre Geschichte beginnt mit einem einzigen Check-in. Nehmen Sie sich einen Moment, wenn Sie bereit sind.",

@@ -1915,7 +1915,7 @@
         "description": "今の状態を記録する"
       },
       "check-in-history": {
-        "label": "チェックイン履歴",
+        "label": "履歴",
         "description": "過去のチェックインを振り返る"
       },
       "journal": {
@@ -2465,7 +2465,7 @@
       "checkins": "チェックイン",
       "journal": "ジャーナル",
       "ritual": "夜の習慣",
-      "toolkit": "ツールキット"
+      "toolkit": "保存済み"
     },
     "gathering": "チェックインを集めています…",
     "emptyState": "あなたの物語は、たった1回のチェックインから始まります。準備ができたら、少し時間をとってみてください。",

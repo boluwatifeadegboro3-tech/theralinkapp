@@ -1914,7 +1914,7 @@
         "description": "Notez comment vous allez en ce moment"
       },
       "check-in-history": {
-        "label": "Historique des bilans",
+        "label": "Historique",
         "description": "Revoir les bilans passés"
       },
       "journal": {
@@ -2464,7 +2464,7 @@
       "checkins": "Bilans",
       "journal": "Journal",
       "ritual": "Rituel du soir",
-      "toolkit": "Boîte à outils"
+      "toolkit": "Enregistré"
     },
     "gathering": "Rassemblement de vos bilans…",
     "emptyState": "Votre histoire commence par un simple bilan. Prenez un moment quand vous serez prêt.",

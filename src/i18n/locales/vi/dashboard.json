@@ -1912,7 +1912,7 @@
         "description": "Ghi lại cảm giác của bạn ngay bây giờ"
       },
       "check-in-history": {
-        "label": "Lịch sử điểm danh",
+        "label": "Lịch sử",
         "description": "Nhìn lại các lượt điểm danh trước đây"
       },
       "journal": {
@@ -2462,7 +2462,7 @@
       "checkins": "Điểm danh",
       "journal": "Nhật ký",
       "ritual": "Nghi thức buổi tối",
-      "toolkit": "Bộ công cụ"
+      "toolkit": "Đã lưu"
     },
     "gathering": "Đang thu thập các lượt điểm danh của bạn…",
     "emptyState": "Câu chuyện của bạn bắt đầu bằng một lượt điểm danh. Hãy dành một khoảnh khắc khi bạn sẵn sàng.",

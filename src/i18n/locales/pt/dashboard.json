@@ -1915,7 +1915,7 @@
         "description": "Registre como você está agora"
       },
       "check-in-history": {
-        "label": "Histórico de check-ins",
+        "label": "Histórico",
         "description": "Reveja check-ins anteriores"
       },
       "journal": {
@@ -2465,7 +2465,7 @@
       "checkins": "Check-ins",
       "journal": "Diário",
       "ritual": "Ritual noturno",
-      "toolkit": "Ferramentas"
+      "toolkit": "Salvos"
     },
     "gathering": "Reunindo seus check-ins…",
     "emptyState": "Sua história começa com um único check-in. Reserve um momento quando estiver pronto(a).",

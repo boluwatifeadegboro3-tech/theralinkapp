@@ -1914,7 +1914,7 @@
         "label": "Check-in yap"
       },
       "check-in-history": {
-        "label": "Check-in geçmişi",
+        "label": "Geçmiş",
         "description": "Geçmiş check-in'lere geri dön"
       },
       "journal": {
@@ -2462,7 +2462,7 @@
       "journal": "Günlük",
       "ritual": "Akşam ritüeli",
       "checkins": "Check-in'ler",
-      "toolkit": "Araç Seti"
+      "toolkit": "Kaydedilenler"
     },
     "gathering": "Check-in'lerin toplanıyor…",
     "emptyState": "Hikayen tek bir check-in ile başlar. Hazır olduğunda bir an ayır.",

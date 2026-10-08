@@ -1914,7 +1914,7 @@
         "description": "Registra cómo estás ahora mismo"
       },
       "check-in-history": {
-        "label": "Historial de registros",
+        "label": "Historial",
         "description": "Revisa tus registros anteriores"
       },
       "journal": {
@@ -2464,7 +2464,7 @@
       "checkins": "Registros",
       "journal": "Diario",
       "ritual": "Ritual nocturno",
-      "toolkit": "Herramientas"
+      "toolkit": "Guardado"
     },
     "gathering": "Reuniendo tus registros…",
     "emptyState": "Tu historia empieza con un solo registro. Tómate un momento cuando estés listo/a.",

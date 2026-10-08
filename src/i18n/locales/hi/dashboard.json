@@ -1645,7 +1645,7 @@
     "tiles": {
       "check-in-history": {
         "description": "पिछले चेक-इन पर एक नज़र डालें",
-        "label": "चेक-इन इतिहास"
+        "label": "इतिहास"
       },
       "check-in": {
         "description": "अभी आप कैसे हैं यह दर्ज करें",
@@ -2022,7 +2022,7 @@
       "checkins": "चेक-इन",
       "journal": "डायरी",
       "ritual": "शाम की रस्म",
-      "toolkit": "टूलकिट"
+      "toolkit": "सहेजा गया"
     },
     "gathering": "आपके चेक-इन इकट्ठे किए जा रहे हैं…",
     "loadingMore": "लोड हो रहा है…",

@@ -1924,7 +1924,7 @@
         "description": "Zapisz, jak się teraz czujesz"
       },
       "check-in-history": {
-        "label": "Historia check-inów",
+        "label": "Historia",
         "description": "Spójrz na poprzednie check-iny"
       },
       "journal": {
@@ -2476,7 +2476,7 @@
       "checkins": "Check-iny",
       "journal": "Dziennik",
       "ritual": "Rytuał wieczorny",
-      "toolkit": "Narzędzia"
+      "toolkit": "Zapisane"
     },
     "gathering": "Zbieranie Twoich check-inów…",
     "emptyState": "Twoja historia zaczyna się od jednego check-inu. Poświęć chwilę, kiedy będziesz gotowy/a.",
