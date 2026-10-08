@@ -329,7 +329,11 @@
     "title": "Nous contacter",
     "subtitle": "Une question ou envie d'en savoir plus ? Contactez notre équipe.",
     "sendEmail": "Envoyez-nous un email",
-    "backToHome": "Retour à l'accueil"
+    "backToHome": "Retour à l'accueil",
+    "meta": {
+      "title": "Contactez-nous",
+      "description": "Une question sur Theralink ? Contactez notre équipe — nous répondons généralement dans la journée ouvrée."
+    }
   },
   "unsubscribePage": {
     "title": "Se désabonner des emails Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Reconnaissez les schémas d'épuisement, protégez votre énergie et reconstruisez un engagement porteur de sens.",
       "processEmotions": "Apprenez à accueillir les émotions difficiles, à les nommer et à les traverser avec plus d'aisance.",
       "connectWithOthers": "Trouvez votre place dans une communauté bienveillante où la vulnérabilité est une force."
+    },
+    "meta": {
+      "title": "Guide de l'application",
+      "description": "Un tour complet de tout ce que propose Theralink — check-ins quotidiens, chat avec l'IA Thera, exercices de la boîte à outils, suivi des progrès, et plus encore."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Prêt à faire la différence ?",
     "joinNetworkDesc": "Rejoignez notre réseau de thérapeutes vérifiés et aidez les gens dans leur parcours vers le bien-être émotionnel.",
-    "applyNow": "Postuler Maintenant"
+    "applyNow": "Postuler Maintenant",
+    "pricingTitle": "Des tarifs simples et transparents",
+    "pricingSubtitle": "Commencez gratuitement. Passez à un forfait supérieur seulement si vous dépassez votre limite de clients.",
+    "billedAnnually": "facturé annuellement",
+    "pricingFootnote": "Prix en GBP. Les clients utilisent toujours Theralink gratuitement — vous n'êtes jamais facturé en leur nom. Annulez à tout moment.",
+    "meta": {
+      "title": "Pour les thérapeutes",
+      "description": "Rejoignez le réseau de thérapeutes de Theralink — accompagnez vos clients entre les séances grâce à la préparation de séance par IA, des outils assignables et des informations en temps réel. Candidature gratuite."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtrer selon votre priorité",

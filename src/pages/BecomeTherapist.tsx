@@ -12,12 +12,19 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { SupportLink } from '@/components/shared/SupportLink';
+import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
+  const { t: tt } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  usePageMeta({
+    title: t('becomeTherapistPage.meta.title'),
+    description: t('becomeTherapistPage.meta.description'),
+  });
   const [existingApplication, setExistingApplication] = useState<any>(null);
   const [checkingApplication, setCheckingApplication] = useState(true);
 
@@ -306,6 +313,65 @@ export default function BecomeTherapist() {
                   </ul>
                 </CardContent>
               </Card>
+            </section>
+
+            {/* ─── Pricing ─── */}
+            <section className="mb-16 max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
+              <p className="text-center text-muted-foreground text-sm mb-8">{t('becomeTherapistPage.pricingSubtitle')}</p>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Card className="border-border">
+                  <CardContent className="pt-6 space-y-3">
+                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.free')}</h3>
+                    <p className="text-2xl font-bold text-foreground">£0</p>
+                    <ul className="space-y-1.5">
+                      {THERAPIST_TIERS.free.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+                <Card className="border-border">
+                  <CardContent className="pt-6 space-y-3">
+                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.starter')}</h3>
+                    <p className="text-2xl font-bold text-foreground">
+                      £{THERAPIST_PRICING.starter_monthly.amount}
+                      <span className="text-sm font-normal text-muted-foreground">/{tt('therapistUpgradeModal.monthly').toLowerCase()}</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">{THERAPIST_PRICING.starter_annual.savings} {t('becomeTherapistPage.billedAnnually')}</p>
+                    <ul className="space-y-1.5">
+                      {THERAPIST_TIERS.starter.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+                <Card className="border-primary/30 bg-primary/5">
+                  <CardContent className="pt-6 space-y-3">
+                    <h3 className="font-semibold text-lg text-foreground">{tt('therapistUpgradeModal.pro')}</h3>
+                    <p className="text-2xl font-bold text-foreground">
+                      £{THERAPIST_PRICING.pro_monthly.amount}
+                      <span className="text-sm font-normal text-muted-foreground">/{tt('therapistUpgradeModal.monthly').toLowerCase()}</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">{THERAPIST_PRICING.pro_annual.savings} {t('becomeTherapistPage.billedAnnually')}</p>
+                    <ul className="space-y-1.5">
+                      {THERAPIST_TIERS.pro.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+              <p className="text-center text-xs text-muted-foreground mt-4">{t('becomeTherapistPage.pricingFootnote')}</p>
             </section>
 
             {/* ─── Bottom CTA ─── */}

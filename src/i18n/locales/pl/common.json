@@ -329,7 +329,11 @@
     "title": "Skontaktuj się z nami",
     "subtitle": "Masz pytanie lub chcesz dowiedzieć się więcej? Skontaktuj się z naszym zespołem.",
     "sendEmail": "Wyślij nam e-mail",
-    "backToHome": "Powrót do strony głównej"
+    "backToHome": "Powrót do strony głównej",
+    "meta": {
+      "title": "Skontaktuj się z nami",
+      "description": "Masz pytanie dotyczące Theralink? Skontaktuj się z naszym zespołem — zwykle odpowiadamy w ciągu jednego dnia roboczego."
+    }
   },
   "unsubscribePage": {
     "title": "Anuluj subskrypcję e-maili Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Rozpoznaj wzorce wypalenia, chroń swoją energię i odbuduj znaczące zaangażowanie.",
       "processEmotions": "Naucz się przy trudnych uczuciach po prostu być, nazywać je i przechodzić przez nie z większą łatwością.",
       "connectWithOthers": "Znajdź poczucie przynależności w bezpiecznej społeczności, gdzie wrażliwość jest siłą."
+    },
+    "meta": {
+      "title": "Przewodnik po aplikacji",
+      "description": "Pełny przegląd wszystkiego, co oferuje Theralink — codzienne odprawy, czat z AI Thera, ćwiczenia z zestawu narzędzi, śledzenie postępów i więcej."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Gotowy/a, by zrobić różnicę?",
     "joinNetworkDesc": "Dołącz do naszej sieci zweryfikowanych terapeutów i pomagaj ludziom na ich drodze ku dobrostanowi emocjonalnemu.",
-    "applyNow": "Złóż wniosek"
+    "applyNow": "Złóż wniosek",
+    "pricingTitle": "Proste, przejrzyste ceny",
+    "pricingSubtitle": "Zacznij bezpłatnie. Przejdź na wyższy plan tylko wtedy, gdy przekroczysz limit klientów.",
+    "billedAnnually": "rozliczane rocznie",
+    "pricingFootnote": "Ceny w GBP. Klienci zawsze korzystają z Theralink bezpłatnie — nigdy nie jesteś obciążany opłatami w ich imieniu. Zrezygnuj w każdej chwili.",
+    "meta": {
+      "title": "Dla terapeutów",
+      "description": "Przyłącz się do sieci terapeutów Theralink — wspieraj klientów między sesjami dzięki przygotowaniu sesji wspomaganemu AI, przypisywalnym narzędziom i informacjom w czasie rzeczywistym. Zgłoszenie jest bezpłatne."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filtruj według tego, na czym się skupiasz",

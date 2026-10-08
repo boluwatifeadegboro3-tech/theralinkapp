@@ -3,9 +3,14 @@ import { Mail, ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { TheralinkLogo } from "@/components/TheralinkLogo";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Contact() {
   const { t } = useTranslation('common');
+  usePageMeta({
+    title: t('contactPage.meta.title'),
+    description: t('contactPage.meta.description'),
+  });
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md text-center space-y-6">

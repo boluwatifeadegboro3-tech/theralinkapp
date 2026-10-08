@@ -329,7 +329,11 @@
     "title": "Liên hệ",
     "subtitle": "Bạn có câu hỏi hay muốn tìm hiểu thêm? Hãy liên hệ với đội ngũ của chúng tôi.",
     "sendEmail": "Gửi email cho chúng tôi",
-    "backToHome": "Về trang chủ"
+    "backToHome": "Về trang chủ",
+    "meta": {
+      "title": "Liên hệ với chúng tôi",
+      "description": "Bạn có câu hỏi về Theralink? Hãy liên hệ với nhóm của chúng tôi — chúng tôi thường phản hồi trong vòng một ngày làm việc."
+    }
   },
   "unsubscribePage": {
     "title": "Hủy đăng ký nhận email từ Theralink",
@@ -438,6 +442,10 @@
       "handleBurnout": "Nhận diện dấu hiệu kiệt sức, bảo vệ năng lượng của bạn và tìm lại sự gắn kết có ý nghĩa.",
       "processEmotions": "Học cách ở lại với những cảm xúc khó khăn, gọi tên chúng và vượt qua chúng nhẹ nhàng hơn.",
       "connectWithOthers": "Tìm cảm giác thuộc về trong một cộng đồng an toàn, nơi sự cởi mở chính là sức mạnh."
+    },
+    "meta": {
+      "title": "Hướng dẫn ứng dụng",
+      "description": "Hướng dẫn đầy đủ về mọi thứ Theralink cung cấp — check-in hàng ngày, trò chuyện với AI Thera, bài tập trong Bộ công cụ, theo dõi tiến trình và hơn thế nữa."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
     ],
     "readyToMakeDifference": "Sẵn sàng tạo nên sự khác biệt?",
     "joinNetworkDesc": "Tham gia mạng lưới nhà trị liệu đã xác minh của chúng tôi và giúp mọi người trên hành trình chữa lành cảm xúc.",
-    "applyNow": "Ứng tuyển ngay"
+    "applyNow": "Ứng tuyển ngay",
+    "pricingTitle": "Giá cả đơn giản, minh bạch",
+    "pricingSubtitle": "Bắt đầu miễn phí. Chỉ nâng cấp khi bạn vượt quá giới hạn khách hàng.",
+    "billedAnnually": "thanh toán hàng năm",
+    "pricingFootnote": "Giá tính bằng GBP. Khách hàng luôn sử dụng Theralink miễn phí — bạn không bao giờ bị tính phí thay cho họ. Hủy bất cứ lúc nào.",
+    "meta": {
+      "title": "Dành cho chuyên gia trị liệu",
+      "description": "Tham gia mạng lưới chuyên gia trị liệu của Theralink — hỗ trợ khách hàng giữa các buổi trị liệu với công cụ chuẩn bị buổi trị liệu bằng AI, các công cụ có thể giao việc và thông tin theo thời gian thực. Đăng ký miễn phí."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Lọc theo điều bạn đang tập trung",

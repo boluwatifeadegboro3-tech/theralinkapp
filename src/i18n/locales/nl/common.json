@@ -329,7 +329,11 @@
     "title": "Neem contact op",
     "subtitle": "Heb je een vraag of wil je meer weten? Neem contact op met ons team.",
     "sendEmail": "Stuur ons een e-mail",
-    "backToHome": "Terug naar home"
+    "backToHome": "Terug naar home",
+    "meta": {
+      "title": "Neem contact op",
+      "description": "Heb je een vraag over Theralink? Neem contact op met ons team — we reageren meestal binnen één werkdag."
+    }
   },
   "unsubscribePage": {
     "title": "Afmelden voor Theralink-e-mails",
@@ -438,6 +442,10 @@
       "handleBurnout": "Herken burn-outpatronen, bescherm je energie en bouw weer betekenisvolle betrokkenheid op.",
       "processEmotions": "Leer om bij moeilijke gevoelens stil te staan, ze te benoemen en er met meer gemak doorheen te bewegen.",
       "connectWithOthers": "Vind verbondenheid in een veilige community waar kwetsbaarheid kracht is."
+    },
+    "meta": {
+      "title": "App-gids",
+      "description": "Een volledig overzicht van alles wat Theralink biedt — dagelijkse check-ins, chat met Thera AI, Toolkit-oefeningen, voortgangsregistratie en meer."
     }
   },
   "becomeTherapistPage": {
@@ -516,7 +524,15 @@
       "Minimaal 2 jaar klinische ervaring",
       "Toewijding aan ethische praktijk en cliëntveiligheid",
       "In staat om sessies op afstand te geven"
-    ]
+    ],
+    "pricingTitle": "Eenvoudige, transparante prijzen",
+    "pricingSubtitle": "Begin gratis. Upgrade alleen wanneer je je cliëntlimiet overschrijdt.",
+    "billedAnnually": "jaarlijks gefactureerd",
+    "pricingFootnote": "Prijzen in GBP. Cliënten gebruiken Theralink altijd gratis — je wordt nooit namens hen gefactureerd. Op elk moment opzegbaar.",
+    "meta": {
+      "title": "Voor therapeuten",
+      "description": "Sluit je aan bij het therapeutennetwerk van Theralink — ondersteun cliënten tussen sessies met AI-gestuurde sessievoorbereiding, toewijsbare tools en realtime inzichten. Gratis aanmelden."
+    }
   },
   "lensToggle": {
     "ariaLabel": "Filteren op waar je je op richt",
