@@ -341,9 +341,12 @@ function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<stri
 
   if (a.category === "theralink_tool") score -= 0.5;
 
-  // Soft novelty penalty: a strongly matching action can still win over a
-  // generic unseen one. Actions already picked for *today* stay excluded.
-  if (seenIds.has(a.id)) score -= 3;
+  // Novelty penalty: a strongly matching action can still win over a
+  // generic unseen one, but this needs to outweigh a single mid-strength
+  // trigger match (the +2.5/+5 bands above) so a plan doesn't collapse into
+  // the same 1-2 actions every day whenever a user's concerns stay the same
+  // — which is the common case, not the exception.
+  if (seenIds.has(a.id)) score -= 6;
 
   const skipped = skipCountByCat.get(a.category) ?? 0;
   score -= Math.min(skipped * 0.5, 2);
@@ -1153,6 +1156,13 @@ async function composePlanActions(args: {
    * close to its own concern count, so the total action count doesn't swing
    * between calls purely from AI variance. */
   secondaryFallbackByConcern?: Map<string, ComposedAction>;
+  /** Titles of steps already given in the last ~2 weeks, newest first. With
+   * no anti-repetition signal at all, a near-identical prompt on
+   * consecutive days (same concerns, same candidates) reliably produced the
+   * same or near-same steps — this is what actually fixes that, not just
+   * the candidate-pool filtering above. */
+  recentTitles?: string[];
+  today?: string;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
@@ -1168,6 +1178,7 @@ Rules:
 - duration_min: a realistic whole number of minutes the step takes (1-15). Keep steps short and time-conscious, matched to how they feel and the time of day.
 - Every concern, including each thing the person typed in their own words, must get at least one concrete, doable step that can help them feel a little better today (under 15 minutes). Never write "nothing specific today", "just notice it" or any placeholder. Never silently skip a concern.
 - Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
+- Today is a new day (${args.today ?? "today"}). When "Recently given" lists steps already given in the last couple of weeks, do not repeat any of them and do not give a close variant of one (same action, reworded) — find a genuinely different concrete step for that concern instead. This applies even when the concern itself hasn't changed; the person living with the same concern for several days still deserves fresh steps, not the same one on a loop.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
@@ -1192,7 +1203,8 @@ Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
     ...(c.isGoal ? { forGoal: true } : {}),
   })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
-Theralink candidates: ${JSON.stringify(args.candidates)}`;
+Theralink candidates: ${JSON.stringify(args.candidates)}
+${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}`;
 
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -1575,23 +1587,33 @@ Deno.serve(async (req) => {
 
     // Recently shown ids (14 days) for novelty
     const fourteenAgo = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
-    const threeAgo = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10);
+    // Widened from 3 to 6 days — a 3-day window let a strongly-matching
+    // action resurface after a very short break, which read as "the exact
+    // same steps every day" for anyone whose concerns don't change often.
+    const sixAgo = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
     const { data: recent } = await admin
       .from("focus_recommendations")
-      .select("action_id, status, category, focus_date")
+      .select("action_id, title, status, category, focus_date")
       .eq("user_id", user.id)
       .gte("focus_date", fourteenAgo);
     const seenIds = new Set<string>();
     const blockedIds = new Set<string>();
     const skipCountByCat = new Map<string, number>();
-    for (const r of (recent as any[]) ?? []) {
+    // Recent step titles, newest first — handed to the AI composer as an
+    // explicit "don't repeat these" list, since nothing previously told it
+    // what it (or the rule-based picker) had already given this person.
+    const recentTitles: string[] = [];
+    for (const r of ((recent as any[]) ?? []).sort((a, b) => (b.focus_date > a.focus_date ? 1 : -1))) {
       if (r.action_id) {
         seenIds.add(r.action_id);
         // A forced refresh must never return the plan the user just saw, and
-        // nothing from the last three days should come back either.
-        if (r.focus_date >= threeAgo || (force && r.focus_date === today)) {
+        // nothing from the last six days should come back either.
+        if (r.focus_date >= sixAgo || (force && r.focus_date === today)) {
           blockedIds.add(r.action_id);
         }
+      }
+      if (typeof r.title === "string" && r.title.trim() && recentTitles.length < 25 && !recentTitles.includes(r.title.trim())) {
+        recentTitles.push(r.title.trim());
       }
       if (r.status === "skipped" && r.category) {
         skipCountByCat.set(r.category, (skipCountByCat.get(r.category) ?? 0) + 1);
@@ -1815,11 +1837,22 @@ Deno.serve(async (req) => {
     // actually wrote, reusing library actions where they fit and adding
     // real-life, time-conscious steps of its own. The scored library plan
     // below stays as the fallback whenever the composer returns nothing.
+    //
+    // Previously the entire library was appended here unfiltered, so an
+    // action used in the last few days was handed back to the model as an
+    // equally valid, front-loaded candidate — biasing it toward repeating
+    // itself. Hard-blocked ids (used within the last 6 days) are dropped
+    // from the pool entirely, and ids seen within the last 14 days are kept
+    // but pushed to the back, so fresh, unseen actions fill the 60-slot cap
+    // first.
+    const freshLibrary = library.filter((a) => !blockedIds.has(a.id) && !seenIds.has(a.id));
+    const seenNotBlocked = library.filter((a) => !blockedIds.has(a.id) && seenIds.has(a.id));
     const candidatePool = Array.from(
       new Map(
         [
-          ...slotList.map((s) => chosen.get(s)?.action).filter(Boolean) as LibraryAction[],
-          ...library,
+          ...(slotList.map((s) => chosen.get(s)?.action).filter(Boolean) as LibraryAction[]),
+          ...freshLibrary,
+          ...seenNotBlocked,
         ].map((a) => [a.id, a]),
       ).values(),
     )
@@ -1863,6 +1896,8 @@ Deno.serve(async (req) => {
           language: body?.language,
           fallbackByConcern,
           secondaryFallbackByConcern,
+          recentTitles,
+          today,
         });
 
     const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;

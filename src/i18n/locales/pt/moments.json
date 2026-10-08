@@ -474,7 +474,13 @@
     "thatsEnough": "já é suficiente",
     "done": "O ciclo está quebrado por agora.",
     "doneBody": "Se começar de novo, isso é normal. Você sabe como interrompê-lo.",
-    "writtenLabel": "O que você escreveu"
+    "writtenLabel": "O que você escreveu",
+    "saveForLater": "Só salvar isso — não preciso do exercício",
+    "savedToast": "Salvo. Você pode encontrá-lo no seu Trabalho salvo.",
+    "savedHeading": "Isso já está escrito.",
+    "savedBody": "Não precisa mais ficar na sua cabeça agora. Volte a isso quando estiver pronto.",
+    "underneathHeading": "Obrigado por ir mais fundo.",
+    "underneathBody": "O que quer que você tenha encontrado, está salvo. Você pode retomar isso a qualquer momento."
   },
   "overwhelmed": {
     "settleHeading": "Vamos desacelerar a respiração primeiro.",

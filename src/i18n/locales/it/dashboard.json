@@ -1645,6 +1645,10 @@
     "nothingWritten": "Non è stato scritto nulla in questa voce.",
     "yourCheckIn": "Il tuo check-in",
     "conversationAsItHappened": "La conversazione così come è avvenuta.",
+    "morningCheckIn": "Check-in del mattino",
+    "afternoonCheckIn": "Check-in del pomeriggio",
+    "eveningCheckIn": "Check-in della sera",
+    "nightCheckIn": "Check-in notturno",
     "noConversationSaved": "Non è stata salvata nessuna conversazione per questo check-in precedente.",
     "whatIHeard": "Quello che ho sentito",
     "howItFelt": "Come ci si è sentiti",
@@ -2722,7 +2726,8 @@
       "beliefExamination": "Esame delle convinzioni",
       "focusPath": "Il focus di oggi",
       "savedRecommendation": "Raccomandazione salvata",
-      "exercise": "Esercizio"
+      "exercise": "Esercizio",
+      "overthinkingReset": "Reset del rimuginio"
     },
     "preview": {
       "moodBetter": "Si è sentito/a un po' meglio dopo",

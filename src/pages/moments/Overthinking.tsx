@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -23,9 +24,17 @@ export default function Overthinking() {
   // What they'd written stays visible through the break phase even though
   // the textarea itself (and `thought`) is only shown in `capture`.
   const [written, setWritten] = useState('');
+  // Which path led to `done`, so its heading/body can say something true —
+  // "the loop is broken" only makes sense after the breathing exercise, not
+  // after someone just wanted to write it down and stop there, or after
+  // they went off to journal about what's underneath it.
+  const [doneReason, setDoneReason] = useState<'break' | 'save' | 'underneath'>('break');
 
   useEffect(() => {
-    if (searchParams.get('reflect') === '1') setPhase('done');
+    if (searchParams.get('reflect') === '1') {
+      setDoneReason('underneath');
+      setPhase('done');
+    }
   }, [searchParams]);
 
   // Previously the written thought was only ever held in local state and
@@ -141,6 +150,23 @@ export default function Overthinking() {
               {t('overthinking.whatsUnderneath')}
             </button>
           </div>
+
+          <div className="flex justify-center mt-5">
+            <button
+              type="button"
+              disabled={!thought.trim()}
+              onClick={async () => {
+                await persistThought();
+                toast.success(t('overthinking.savedToast'));
+                setDoneReason('save');
+                setPhase('done');
+              }}
+              className="text-[12.5px] underline disabled:opacity-40 disabled:no-underline"
+              style={{ color: SOFT }}
+            >
+              {t('overthinking.saveForLater')}
+            </button>
+          </div>
         </div>
       )}
 
@@ -166,10 +192,10 @@ export default function Overthinking() {
       {phase === 'done' && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            {t('overthinking.done')}
+            {t(`overthinking.${doneReason === 'save' ? 'savedHeading' : doneReason === 'underneath' ? 'underneathHeading' : 'done'}`)}
           </p>
           <p className="text-[13px] mt-1.5" style={{ color: SOFT }}>
-            {t('overthinking.doneBody')}
+            {t(`overthinking.${doneReason === 'save' ? 'savedBody' : doneReason === 'underneath' ? 'underneathBody' : 'doneBody'}`)}
           </p>
           <MomentReflection
             momentId="overthinking"

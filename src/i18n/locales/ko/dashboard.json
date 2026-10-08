@@ -1645,6 +1645,10 @@
     "nothingWritten": "이 항목에는 작성된 내용이 없습니다.",
     "yourCheckIn": "체크인 내용",
     "conversationAsItHappened": "실제 대화 내용입니다.",
+    "morningCheckIn": "아침 체크인",
+    "afternoonCheckIn": "오후 체크인",
+    "eveningCheckIn": "저녁 체크인",
+    "nightCheckIn": "밤 늦은 체크인",
     "noConversationSaved": "이 예전 체크인에는 저장된 대화가 없습니다.",
     "whatIHeard": "제가 들은 내용",
     "howItFelt": "그때 느낀 것",
@@ -2722,7 +2726,8 @@
       "beliefExamination": "신념 점검",
       "focusPath": "오늘의 초점",
       "savedRecommendation": "저장된 추천",
-      "exercise": "연습"
+      "exercise": "연습",
+      "overthinkingReset": "과잉 생각 리셋"
     },
     "preview": {
       "moodBetter": "이후 조금 나아진 느낌이었어요",

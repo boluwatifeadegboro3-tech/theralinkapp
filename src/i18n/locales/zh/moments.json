@@ -474,7 +474,13 @@
     "thatsEnough": "这样就够了",
     "done": "循环暂时被打破了。",
     "doneBody": "如果它又开始了，那很正常，你已经知道怎么打断它。",
-    "writtenLabel": "你写下的内容"
+    "writtenLabel": "你写下的内容",
+    "saveForLater": "只保存这个——我不需要练习",
+    "savedToast": "已保存。你可以在“已保存的内容”中找到它。",
+    "savedHeading": "这已经写下来了。",
+    "savedBody": "现在它不必一直留在你的脑海里了。准备好了随时回来看看。",
+    "underneathHeading": "谢谢你愿意深入探索。",
+    "underneathBody": "无论你发现了什么，它都已保存。你可以随时回来继续。"
   },
   "overwhelmed": {
     "settleHeading": "先让呼吸慢下来。",

@@ -1643,6 +1643,10 @@
     "nothingWritten": "Không có gì được viết trong bài này.",
     "yourCheckIn": "Lượt điểm danh của bạn",
     "conversationAsItHappened": "Cuộc trò chuyện đúng như đã diễn ra.",
+    "morningCheckIn": "Kiểm tra buổi sáng",
+    "afternoonCheckIn": "Kiểm tra buổi chiều",
+    "eveningCheckIn": "Kiểm tra buổi tối",
+    "nightCheckIn": "Kiểm tra lúc đêm khuya",
     "noConversationSaved": "Không có cuộc trò chuyện nào được lưu cho lượt điểm danh cũ này.",
     "whatIHeard": "Điều tôi nghe được",
     "howItFelt": "Cảm giác như thế nào",
@@ -2720,7 +2724,8 @@
       "beliefExamination": "Xem xét niềm tin",
       "focusPath": "Trọng tâm hôm nay",
       "savedRecommendation": "Đề xuất đã lưu",
-      "exercise": "Bài tập"
+      "exercise": "Bài tập",
+      "overthinkingReset": "Đặt lại suy nghĩ quá mức"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",

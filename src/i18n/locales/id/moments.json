@@ -474,7 +474,13 @@
     "thatsEnough": "itu sudah cukup",
     "done": "Lingkaran itu terputus untuk sekarang.",
     "doneBody": "Jika mulai lagi, itu normal. Anda sudah tahu cara menghentikannya.",
-    "writtenLabel": "Apa yang kamu tulis"
+    "writtenLabel": "Apa yang kamu tulis",
+    "saveForLater": "Simpan saja ini — aku tidak perlu latihannya",
+    "savedToast": "Tersimpan. Kamu bisa menemukannya di Pekerjaan Tersimpan.",
+    "savedHeading": "Itu sudah tertulis.",
+    "savedBody": "Itu tidak perlu terus ada di kepalamu sekarang. Kembali lagi kapan pun kamu siap.",
+    "underneathHeading": "Terima kasih sudah menggali lebih dalam.",
+    "underneathBody": "Apa pun yang kamu temukan, itu sudah tersimpan. Kamu bisa melanjutkannya kapan saja."
   },
   "overwhelmed": {
     "settleHeading": "Mari perlambat napas dulu.",

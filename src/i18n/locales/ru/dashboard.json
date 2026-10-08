@@ -1645,6 +1645,10 @@
     "nothingWritten": "В этой записи ничего не написано.",
     "yourCheckIn": "Ваша отметка",
     "conversationAsItHappened": "Разговор, как он происходил.",
+    "morningCheckIn": "Утренний чек-ин",
+    "afternoonCheckIn": "Дневной чек-ин",
+    "eveningCheckIn": "Вечерний чек-ин",
+    "nightCheckIn": "Ночной чек-ин",
     "noConversationSaved": "Для этой более старой отметки разговор не был сохранён.",
     "whatIHeard": "Что я услышал(а)",
     "howItFelt": "Каково это было",
@@ -2722,7 +2726,8 @@
       "beliefExamination": "Проверка убеждений",
       "focusPath": "Фокус на сегодня",
       "savedRecommendation": "Сохранённая рекомендация",
-      "exercise": "Упражнение"
+      "exercise": "Упражнение",
+      "overthinkingReset": "Сброс навязчивых мыслей"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

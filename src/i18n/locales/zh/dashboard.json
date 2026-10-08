@@ -1646,6 +1646,10 @@
     "nothingWritten": "这条记录中没有写入任何内容。",
     "yourCheckIn": "您的签到",
     "conversationAsItHappened": "对话的原始记录。",
+    "morningCheckIn": "早晨签到",
+    "afternoonCheckIn": "午后签到",
+    "eveningCheckIn": "晚间签到",
+    "nightCheckIn": "深夜签到",
     "noConversationSaved": "这次较早的签到没有保存对话内容。",
     "whatIHeard": "我听到的内容",
     "howItFelt": "当时的感受",
@@ -2723,7 +2727,8 @@
       "beliefExamination": "信念检视",
       "focusPath": "今日重点",
       "savedRecommendation": "已保存的建议",
-      "exercise": "练习"
+      "exercise": "练习",
+      "overthinkingReset": "过度思考重置"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",

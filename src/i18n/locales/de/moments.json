@@ -474,7 +474,13 @@
     "thatsEnough": "das reicht",
     "done": "Die Schleife ist vorerst durchbrochen.",
     "doneBody": "Wenn es wieder anfängt, ist das normal. Du weißt jetzt, wie du es unterbrechen kannst.",
-    "writtenLabel": "Was du geschrieben hast"
+    "writtenLabel": "Was du geschrieben hast",
+    "saveForLater": "Nur speichern — ich brauche die Übung nicht",
+    "savedToast": "Gespeichert. Du findest es unter deinen gespeicherten Einträgen.",
+    "savedHeading": "Das ist aufgeschrieben.",
+    "savedBody": "Es muss gerade nicht in deinem Kopf bleiben. Komm zurück, wann immer du bereit bist.",
+    "underneathHeading": "Danke, dass du tiefer gegangen bist.",
+    "underneathBody": "Was auch immer du gefunden hast, es ist gespeichert. Du kannst jederzeit darauf zurückkommen."
   },
   "overwhelmed": {
     "settleHeading": "Lass uns zuerst den Atem verlangsamen.",

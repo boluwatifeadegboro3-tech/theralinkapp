@@ -1645,6 +1645,10 @@
     "nothingWritten": "No se escribió nada en esta entrada.",
     "yourCheckIn": "Tu registro",
     "conversationAsItHappened": "La conversación tal como ocurrió.",
+    "morningCheckIn": "Registro matutino",
+    "afternoonCheckIn": "Registro de la tarde",
+    "eveningCheckIn": "Registro de la noche",
+    "nightCheckIn": "Registro de madrugada",
     "noConversationSaved": "No se guardó ninguna conversación para este registro anterior.",
     "whatIHeard": "Lo que escuché",
     "howItFelt": "Cómo se sintió",
@@ -2722,7 +2726,8 @@
       "beliefExamination": "Examen de creencias",
       "focusPath": "El foco de hoy",
       "savedRecommendation": "Recomendación guardada",
-      "exercise": "Ejercicio"
+      "exercise": "Ejercicio",
+      "overthinkingReset": "Reinicio de pensamientos excesivos"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",

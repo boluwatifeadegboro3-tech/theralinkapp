@@ -474,7 +474,13 @@
     "thatsEnough": "dat is genoeg",
     "done": "De lus is voor nu doorbroken.",
     "doneBody": "Als het opnieuw begint, is dat normaal. Je weet hoe je het onderbreekt.",
-    "writtenLabel": "Wat je schreef"
+    "writtenLabel": "Wat je schreef",
+    "saveForLater": "Bewaar dit gewoon — ik heb de oefening niet nodig",
+    "savedToast": "Opgeslagen. Je vindt het terug bij je opgeslagen werk.",
+    "savedHeading": "Dat staat nu op papier.",
+    "savedBody": "Het hoeft nu niet meer in je hoofd te blijven. Kom erop terug wanneer je er klaar voor bent.",
+    "underneathHeading": "Bedankt dat je dieper bent gegaan.",
+    "underneathBody": "Wat je ook ontdekte, het is opgeslagen. Je kunt er altijd op terugkomen."
   },
   "overwhelmed": {
     "settleHeading": "Laten we eerst de ademhaling vertragen.",

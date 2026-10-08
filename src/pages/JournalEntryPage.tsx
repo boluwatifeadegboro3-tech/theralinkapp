@@ -167,6 +167,17 @@ function useCheckInCompletions(checkInId: string) {
   return rows;
 }
 
+/** A real, entry-specific heading instead of literally restating the
+ * "CHECK-IN" eyebrow label above it. */
+function checkInHeading(entry: Entry, t: TFunction): string {
+  const hour = new Date(entry.created_at).getHours();
+  if (hour < 5) return t('journalEntryPage.nightCheckIn');
+  if (hour < 12) return t('journalEntryPage.morningCheckIn');
+  if (hour < 17) return t('journalEntryPage.afternoonCheckIn');
+  if (hour < 21) return t('journalEntryPage.eveningCheckIn');
+  return t('journalEntryPage.nightCheckIn');
+}
+
 /** Words that make a 1-10 number readable without inventing a score. */
 function scaleWord(value: number, kind: 'mood' | 'stress', t: TFunction): string {
   if (kind === 'mood') {
@@ -224,7 +235,7 @@ function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry;
       ? t('journalEntryPage.notDifferentOutcome')
       : t('journalEntryPage.aLittleHelpfulOutcome');
   return <article className="mt-4 space-y-5">
-    <div><h1 className="font-display text-3xl">{t('journalEntryPage.yourCheckIn')}</h1><p className="mt-2 text-sm text-muted-foreground">{t('journalEntryPage.conversationAsItHappened')}</p></div>
+    <div className="flex items-center gap-3"><MessageCircle className="h-5 w-5" style={{ color: FOREST }} /><h1 className="font-display text-3xl">{checkInHeading(entry, t)}</h1></div>
 
     <SectionCard icon={MessageCircle} label={t('journalEntryPage.conversationAriaLabel')}>
       {merged.length > 0 ? <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{merged.map((item, index) => <div key={`${index}-${item.question}`} className={index === 0 ? 'pb-4' : 'py-4'}>

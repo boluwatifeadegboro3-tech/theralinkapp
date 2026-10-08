@@ -1645,6 +1645,10 @@
     "nothingWritten": "لم يُكتب شيء في هذا المدخل.",
     "yourCheckIn": "تسجيلك",
     "conversationAsItHappened": "المحادثة كما جرت.",
+    "morningCheckIn": "تسجيل الوصول الصباحي",
+    "afternoonCheckIn": "تسجيل الوصول بعد الظهر",
+    "eveningCheckIn": "تسجيل الوصول المسائي",
+    "nightCheckIn": "تسجيل الوصول في منتصف الليل",
     "noConversationSaved": "لم تُحفظ أي محادثة لهذا التسجيل القديم.",
     "whatIHeard": "ما سمعته",
     "howItFelt": "كيف شعرت به",
@@ -2722,7 +2726,8 @@
       "beliefExamination": "فحص المعتقدات",
       "focusPath": "تركيز اليوم",
       "savedRecommendation": "توصية محفوظة",
-      "exercise": "تمرين"
+      "exercise": "تمرين",
+      "overthinkingReset": "إعادة ضبط الإفراط في التفكير"
     },
     "preview": {
       "moodBetter": "شعر بتحسن طفيف بعد ذلك",
