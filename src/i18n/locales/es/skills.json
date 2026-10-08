@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Sigue con el gran trabajo.",
     "logErrorTitle": "Error",
     "logErrorDescription": "No se pudo registrar la práctica. Inténtalo de nuevo."
+  },
+  "guidedSteps": {
+    "stepOf": "Paso {{current}} de {{total}}",
+    "paceLabel": "Ritmo",
+    "paceSlow": "Lento",
+    "paceGentle": "Suave",
+    "paceSteady": "Constante",
+    "previousStep": "Paso anterior",
+    "pauseGuide": "Pausar guía",
+    "resumeGuide": "Reanudar guía",
+    "replayStep": "Repetir este paso",
+    "turnVoiceOff": "Desactivar voz",
+    "turnVoiceOn": "Activar voz",
+    "nextStep": "Siguiente paso"
   }
 }

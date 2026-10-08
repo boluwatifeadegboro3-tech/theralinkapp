@@ -1609,7 +1609,9 @@
         "review": "Dein Zeitraum endet hier. Zeit für einen ehrlichen Rückblick."
       },
       "youAreHere": "Du bist hier",
-      "checkpointDay": "Tag {{count}}"
+      "checkpointDay": "Tag {{count}}",
+      "resumed": "Willkommen zurück. Dein Fokus läuft wieder.",
+      "pausedToast": "Dein Fokus ist pausiert. Setze ihn fort, wenn du bereit bist."
     }
   },
   "journalNewEntryPage": {

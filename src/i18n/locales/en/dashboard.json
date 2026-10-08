@@ -1913,7 +1913,9 @@
         "review": "Your timeframe ends here. Time for an honest look back."
       },
       "youAreHere": "You are here",
-      "checkpointDay": "Day {{count}}"
+      "checkpointDay": "Day {{count}}",
+      "resumed": "Welcome back. Your focus is running again.",
+      "pausedToast": "Your focus is paused. Resume whenever you are ready."
     }
   },
   "therapistSuggestionCard": {

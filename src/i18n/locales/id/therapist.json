@@ -84,7 +84,9 @@
     "ifInImmediateDanger": "Jika Anda dalam bahaya mendesak",
     "emergencyServices": "Layanan darurat",
     "call999": "Telepon 999",
-    "footerDisclaimer": "Theralink tidak menyediakan dukungan krisis atau intervensi darurat. Direktori yang tercantum di atas memiliki standar verifikasi mereka sendiri. Kami tidak bertanggung jawab atas terapis yang ditemukan melalui direktori eksternal."
+    "footerDisclaimer": "Theralink tidak menyediakan dukungan krisis atau intervensi darurat. Direktori yang tercantum di atas memiliki standar verifikasi mereka sendiri. Kami tidak bertanggung jawab atas terapis yang ditemukan melalui direktori eksternal.",
+    "requiredField": "Wajib diisi",
+    "enterValidEmail": "Masukkan email yang valid"
   },
   "header": {
     "title": "Portal Terapis",

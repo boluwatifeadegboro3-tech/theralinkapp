@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Terus pertahankan kerja bagus ini.",
     "logErrorTitle": "Kesalahan",
     "logErrorDescription": "Gagal mencatat latihan. Silakan coba lagi."
+  },
+  "guidedSteps": {
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "paceLabel": "Kecepatan",
+    "paceSlow": "Lambat",
+    "paceGentle": "Lembut",
+    "paceSteady": "Stabil",
+    "previousStep": "Langkah sebelumnya",
+    "pauseGuide": "Jeda panduan",
+    "resumeGuide": "Lanjutkan panduan",
+    "replayStep": "Ulangi langkah ini",
+    "turnVoiceOff": "Matikan suara",
+    "turnVoiceOn": "Aktifkan suara",
+    "nextStep": "Langkah berikutnya"
   }
 }

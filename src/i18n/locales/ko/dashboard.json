@@ -1608,7 +1608,9 @@
         "review": "설정한 기간이 여기서 끝납니다. 솔직하게 되돌아볼 시간입니다."
       },
       "youAreHere": "현재 위치",
-      "checkpointDay": "{{count}}일째"
+      "checkpointDay": "{{count}}일째",
+      "resumed": "다시 오셨네요. 포커스가 다시 진행 중입니다.",
+      "pausedToast": "포커스가 일시중지되었습니다. 준비되면 언제든 다시 시작하세요."
     }
   },
   "journalNewEntryPage": {

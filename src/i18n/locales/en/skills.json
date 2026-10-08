@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Keep up the great work.",
     "logErrorTitle": "Error",
     "logErrorDescription": "Failed to log practice. Please try again."
+  },
+  "guidedSteps": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "paceLabel": "Pace",
+    "paceSlow": "Slow",
+    "paceGentle": "Gentle",
+    "paceSteady": "Steady",
+    "previousStep": "Previous step",
+    "pauseGuide": "Pause guide",
+    "resumeGuide": "Resume guide",
+    "replayStep": "Replay this step",
+    "turnVoiceOff": "Turn voice off",
+    "turnVoiceOn": "Turn voice on",
+    "nextStep": "Next step"
   }
 }

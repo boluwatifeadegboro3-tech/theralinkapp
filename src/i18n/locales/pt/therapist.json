@@ -679,7 +679,9 @@
     "ifInImmediateDanger": "Se você está em perigo imediato",
     "emergencyServices": "Serviços de emergência",
     "call999": "Ligue para 999",
-    "footerDisclaimer": "O Theralink não oferece apoio de crise ou intervenção de emergência. Os diretórios listados acima mantêm seus próprios padrões de verificação. Não nos responsabilizamos por terapeutas encontrados em diretórios externos."
+    "footerDisclaimer": "O Theralink não oferece apoio de crise ou intervenção de emergência. Os diretórios listados acima mantêm seus próprios padrões de verificação. Não nos responsabilizamos por terapeutas encontrados em diretórios externos.",
+    "requiredField": "Obrigatório",
+    "enterValidEmail": "Insira um e-mail válido"
   },
   "invitationsPage": {
     "pageTitle": "Meus convites · Theralink",

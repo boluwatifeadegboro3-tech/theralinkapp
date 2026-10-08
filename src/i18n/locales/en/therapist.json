@@ -84,7 +84,9 @@
     "ifInImmediateDanger": "If you are in immediate danger",
     "emergencyServices": "Emergency services",
     "call999": "Call 999",
-    "footerDisclaimer": "Theralink does not provide crisis support or emergency intervention. The directories listed above maintain their own verification standards. We don't accept liability for therapists found through external directories."
+    "footerDisclaimer": "Theralink does not provide crisis support or emergency intervention. The directories listed above maintain their own verification standards. We don't accept liability for therapists found through external directories.",
+    "requiredField": "Required",
+    "enterValidEmail": "Enter a valid email"
   },
   "header": {
     "title": "Therapist Portal",

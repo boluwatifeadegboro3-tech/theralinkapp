@@ -1608,7 +1608,9 @@
         "review": "Je periode eindigt hier. Tijd voor een eerlijke terugblik."
       },
       "youAreHere": "Je bent hier",
-      "checkpointDay": "Dag {{count}}"
+      "checkpointDay": "Dag {{count}}",
+      "resumed": "Welkom terug. Je focus loopt weer.",
+      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent."
     }
   },
   "journalNewEntryPage": {

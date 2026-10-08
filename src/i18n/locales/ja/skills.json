@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "この調子で頑張りましょう。",
     "logErrorTitle": "エラー",
     "logErrorDescription": "練習の記録に失敗しました。もう一度お試しください。"
+  },
+  "guidedSteps": {
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "paceLabel": "ペース",
+    "paceSlow": "ゆっくり",
+    "paceGentle": "穏やか",
+    "paceSteady": "一定",
+    "previousStep": "前のステップ",
+    "pauseGuide": "ガイドを一時停止",
+    "resumeGuide": "ガイドを再開",
+    "replayStep": "このステップをもう一度再生",
+    "turnVoiceOff": "音声をオフにする",
+    "turnVoiceOn": "音声をオンにする",
+    "nextStep": "次のステップ"
   }
 }

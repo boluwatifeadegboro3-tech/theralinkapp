@@ -1608,7 +1608,9 @@
         "review": "Il tuo periodo termina qui. È il momento di un bilancio onesto."
       },
       "youAreHere": "Sei qui",
-      "checkpointDay": "Giorno {{count}}"
+      "checkpointDay": "Giorno {{count}}",
+      "resumed": "Bentornato. Il tuo obiettivo è di nuovo attivo.",
+      "pausedToast": "Il tuo obiettivo è in pausa. Riprendi quando sei pronto."
     }
   },
   "journalNewEntryPage": {

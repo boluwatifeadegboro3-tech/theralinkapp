@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "ทำได้ดีมาก ทำต่อไปนะ",
     "logErrorTitle": "ข้อผิดพลาด",
     "logErrorDescription": "บันทึกการฝึกฝนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+  },
+  "guidedSteps": {
+    "stepOf": "ขั้นตอน {{current}} จาก {{total}}",
+    "paceLabel": "จังหวะ",
+    "paceSlow": "ช้า",
+    "paceGentle": "นุ่มนวล",
+    "paceSteady": "สม่ำเสมอ",
+    "previousStep": "ขั้นตอนก่อนหน้า",
+    "pauseGuide": "หยุดคำแนะนำชั่วคราว",
+    "resumeGuide": "ดำเนินคำแนะนำต่อ",
+    "replayStep": "เล่นขั้นตอนนี้อีกครั้ง",
+    "turnVoiceOff": "ปิดเสียง",
+    "turnVoiceOn": "เปิดเสียง",
+    "nextStep": "ขั้นตอนถัดไป"
   }
 }

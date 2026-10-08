@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Continue comme ça.",
     "logErrorTitle": "Erreur",
     "logErrorDescription": "Impossible d'enregistrer la pratique. Réessayez."
+  },
+  "guidedSteps": {
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "paceLabel": "Rythme",
+    "paceSlow": "Lent",
+    "paceGentle": "Doux",
+    "paceSteady": "Régulier",
+    "previousStep": "Étape précédente",
+    "pauseGuide": "Mettre le guide en pause",
+    "resumeGuide": "Reprendre le guide",
+    "replayStep": "Rejouer cette étape",
+    "turnVoiceOff": "Désactiver la voix",
+    "turnVoiceOn": "Activer la voix",
+    "nextStep": "Étape suivante"
   }
 }

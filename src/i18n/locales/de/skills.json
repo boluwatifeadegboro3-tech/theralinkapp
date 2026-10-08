@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Weiter so!",
     "logErrorTitle": "Fehler",
     "logErrorDescription": "Übung konnte nicht protokolliert werden. Bitte versuche es erneut."
+  },
+  "guidedSteps": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Langsam",
+    "paceGentle": "Sanft",
+    "paceSteady": "Stetig",
+    "previousStep": "Vorheriger Schritt",
+    "pauseGuide": "Anleitung pausieren",
+    "resumeGuide": "Anleitung fortsetzen",
+    "replayStep": "Diesen Schritt wiederholen",
+    "turnVoiceOff": "Stimme ausschalten",
+    "turnVoiceOn": "Stimme einschalten",
+    "nextStep": "Nächster Schritt"
   }
 }

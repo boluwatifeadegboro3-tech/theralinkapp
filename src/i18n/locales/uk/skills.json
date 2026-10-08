@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Продовжуй у тому ж дусі, чудова робота.",
     "logErrorTitle": "Помилка",
     "logErrorDescription": "Не вдалося зафіксувати практику. Спробуй ще раз."
+  },
+  "guidedSteps": {
+    "stepOf": "Крок {{current}} з {{total}}",
+    "paceLabel": "Темп",
+    "paceSlow": "Повільний",
+    "paceGentle": "Плавний",
+    "paceSteady": "Стабільний",
+    "previousStep": "Попередній крок",
+    "pauseGuide": "Призупинити гід",
+    "resumeGuide": "Відновити гід",
+    "replayStep": "Повторити цей крок",
+    "turnVoiceOff": "Вимкнути голос",
+    "turnVoiceOn": "Увімкнути голос",
+    "nextStep": "Наступний крок"
   }
 }

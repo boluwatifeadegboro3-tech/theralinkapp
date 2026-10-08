@@ -1606,7 +1606,9 @@
         "review": "Khoảng thời gian của bạn kết thúc ở đây. Đến lúc nhìn lại một cách trung thực."
       },
       "youAreHere": "Bạn đang ở đây",
-      "checkpointDay": "Ngày {{count}}"
+      "checkpointDay": "Ngày {{count}}",
+      "resumed": "Chào mừng bạn trở lại. Mục tiêu của bạn đang hoạt động trở lại.",
+      "pausedToast": "Mục tiêu của bạn đang tạm dừng. Tiếp tục bất cứ khi nào bạn sẵn sàng."
     }
   },
   "journalNewEntryPage": {

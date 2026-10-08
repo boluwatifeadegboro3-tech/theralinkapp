@@ -648,7 +648,9 @@
     "ifInImmediateDanger": "如果您正处于即时危险中",
     "emergencyServices": "紧急服务",
     "call999": "拨打 999",
-    "footerDisclaimer": "Theralink 不提供危机支持或紧急干预。以上列出的名录由各自机构维护自己的验证标准，我们对通过外部名录找到的治疗师不承担责任。"
+    "footerDisclaimer": "Theralink 不提供危机支持或紧急干预。以上列出的名录由各自机构维护自己的验证标准，我们对通过外部名录找到的治疗师不承担责任。",
+    "requiredField": "必填项",
+    "enterValidEmail": "请输入有效的电子邮箱"
   },
   "dashboard": {
     "greeting": {

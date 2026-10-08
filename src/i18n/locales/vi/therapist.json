@@ -679,7 +679,9 @@
     "ifInImmediateDanger": "Nếu bạn đang gặp nguy hiểm ngay lập tức",
     "emergencyServices": "Dịch vụ khẩn cấp",
     "call999": "Gọi 999",
-    "footerDisclaimer": "Theralink không cung cấp hỗ trợ khủng hoảng hay can thiệp khẩn cấp. Các danh bạ được liệt kê ở trên duy trì tiêu chuẩn xác minh riêng của họ. Chúng tôi không chịu trách nhiệm pháp lý đối với các chuyên gia trị liệu được tìm thấy qua danh bạ bên ngoài."
+    "footerDisclaimer": "Theralink không cung cấp hỗ trợ khủng hoảng hay can thiệp khẩn cấp. Các danh bạ được liệt kê ở trên duy trì tiêu chuẩn xác minh riêng của họ. Chúng tôi không chịu trách nhiệm pháp lý đối với các chuyên gia trị liệu được tìm thấy qua danh bạ bên ngoài.",
+    "requiredField": "Bắt buộc",
+    "enterValidEmail": "Nhập một email hợp lệ"
   },
   "invitationsPage": {
     "pageTitle": "Lời mời của tôi · Theralink",

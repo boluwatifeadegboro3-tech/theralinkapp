@@ -101,7 +101,7 @@ export default function WellbeingGoal() {
       id: goal.id,
       patch: { status: 'active', started_on: shift(goal.started_on), ends_on: shift(goal.ends_on) } as any,
     });
-    toast.success('Welcome back. Your focus is running again.');
+    toast.success(t('focusGoal.active.resumed'));
   };
 
   const finish = async (outcome: 'continue' | 'new' | 'break') => {
@@ -112,7 +112,7 @@ export default function WellbeingGoal() {
         id: goal.id,
         patch: { status: 'paused', review_note: reviewNote || null, updated_at: new Date().toISOString() } as any,
       });
-      toast.success('Your focus is paused. Resume whenever you are ready.');
+      toast.success(t('focusGoal.active.pausedToast'));
       return;
     }
     await update.mutateAsync({

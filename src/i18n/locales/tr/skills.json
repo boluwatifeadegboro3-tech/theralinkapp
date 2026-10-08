@@ -102,5 +102,19 @@
     "practiceLoggedDescription": "Bu harika ilerlemeye devam et.",
     "logErrorTitle": "Hata",
     "logErrorDescription": "Alıştırma kaydedilemedi. Lütfen tekrar deneyin."
+  },
+  "guidedSteps": {
+    "stepOf": "{{total}} adımdan {{current}}.",
+    "paceLabel": "Hız",
+    "paceSlow": "Yavaş",
+    "paceGentle": "Yumuşak",
+    "paceSteady": "Düzenli",
+    "previousStep": "Önceki adım",
+    "pauseGuide": "Rehberi duraklat",
+    "resumeGuide": "Rehberi sürdür",
+    "replayStep": "Bu adımı tekrar oynat",
+    "turnVoiceOff": "Sesi kapat",
+    "turnVoiceOn": "Sesi aç",
+    "nextStep": "Sonraki adım"
   }
 }
