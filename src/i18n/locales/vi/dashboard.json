@@ -2371,7 +2371,6 @@
     "savedEntries": "{{count}} bài viết đã lưu trong giai đoạn này",
     "savedEntry": "{{count}} bài viết đã lưu trong giai đoạn này",
     "mentionedOn": "Được nhắc đến vào",
-    "noNoteThatDay": "Không có ghi chú nào được lưu cho mục này.",
     "timesCount": "{{count}} lần",
     "seeMorePatterns_one": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
     "seeMorePatterns_other": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
@@ -2403,6 +2402,11 @@
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
     },
     "doItNow": "Làm ngay",
+    "tryIt": "Thử ngay",
+    "helpsGroups": {
+      "proven": "Đã chứng minh hiệu quả với bạn",
+      "exploring": "Vẫn đang tìm hiểu"
+    },
     "timeRangeAriaLabel": "Khoảng thời gian",
     "rhythmTruncatedNote": "Đang hiển thị {{shown}} trong số {{total}} ngày gần nhất của khoảng thời gian này.",
     "atAGlance": {

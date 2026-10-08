@@ -117,9 +117,7 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
                   </Link>
                 ) : occurrence.date}
               </p>
-              {occurrence.note
-                ? <p className="mt-0.5 text-xs leading-5 italic text-muted-foreground">&ldquo;{occurrence.note}&rdquo;</p>
-                : <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{t('growthPage.noNoteThatDay')}</p>}
+              {occurrence.note && <p className="mt-0.5 text-xs leading-5 italic text-muted-foreground">&ldquo;{occurrence.note}&rdquo;</p>}
             </div>
           ))}
         </div>
@@ -176,14 +174,36 @@ function CardHeader({ title, subtitle }: { title: string; subtitle?: string }) {
 /**
  * Promoted out of the numbered section sequence and up the page — this is
  * the actionable part (do this now), so it shouldn't sit below three other
- * sections a user has to scroll past first.
+ * sections a user has to scroll past first. Split into two groups instead
+ * of one flat list: a proven thing and a thing with one early success look
+ * identical in a flat list — grouping by actual confidence (same "helped
+ * before" vs. everything-else split the icon already encodes) makes that
+ * distinction legible at a glance instead of requiring reading every
+ * sentence.
  */
 function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const { t } = useTranslation('dashboard');
+  const proven = helps.filter((item) => item.status === 'helped before');
+  const exploring = helps.filter((item) => item.status !== 'helped before');
   return (
     <div className="rounded-xl border border-border bg-card p-5">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
-      {helps.length ? <div className="mt-4 divide-y divide-border border-y border-border">{helps.map((item) => <HelpRow key={item.label} item={item} />)}</div> : <Learning text={t('growthPage.learning.helps')} />}
+      {helps.length ? (
+        <div className="mt-4 space-y-5">
+          {proven.length > 0 && (
+            <div>
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-primary">{t('growthPage.helpsGroups.proven')}</p>
+              <div className="mt-2 divide-y divide-border border-y border-border">{proven.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+            </div>
+          )}
+          {exploring.length > 0 && (
+            <div>
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.helpsGroups.exploring')}</p>
+              <div className="mt-2 divide-y divide-border border-y border-border">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+            </div>
+          )}
+        </div>
+      ) : <Learning text={t('growthPage.learning.helps')} />}
     </div>
   );
 }
@@ -261,10 +281,11 @@ function ComparedToLastPeriodCard({ changes, carryingTrends }: { changes: Change
 
 function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
+  const proven = item.status === 'helped before';
   return (
     <div className="py-4">
       <div className="flex gap-3">
-        {item.status === 'helped before' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />}
+        {proven ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />}
         <div>
           <p className="text-sm font-medium">{item.label}</p>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.sentence}</p>
@@ -272,7 +293,7 @@ function HelpRow({ item }: { item: HelpItem }) {
       </div>
       {item.href && (
         <Link to={item.href} className="ml-7 mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
-          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{t('growthPage.doItNow')}
+          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{proven ? t('growthPage.doItNow') : t('growthPage.tryIt')}
         </Link>
       )}
     </div>

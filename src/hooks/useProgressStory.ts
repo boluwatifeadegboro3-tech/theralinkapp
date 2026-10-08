@@ -66,6 +66,20 @@ const MEASURES = [
 const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const dayKey = (value: Date) => `${value.getFullYear()}-${`${value.getMonth() + 1}`.padStart(2, '0')}-${`${value.getDate()}`.padStart(2, '0')}`;
 
+/**
+ * action_completions.route is whatever the client stored at completion
+ * time. Every /moments/<slug> URL in this app uses hyphens, but at least
+ * one completion path (cant_sleep) stored the underscore-separated
+ * internal moment id instead, 404ing on "Do it again". A migration exists
+ * to repair already-stored rows, but normalizing here too means a stale
+ * route can never surface a dead link regardless of whether — or when —
+ * that migration has actually run against the live database.
+ */
+function normalizeActionRoute(route: string | null): string | null {
+  if (!route) return null;
+  return route.startsWith('/moments/') ? `/moments/${route.slice('/moments/'.length).replace(/_/g, '-')}` : route;
+}
+
 export function useProgressStory(range: StoryRange) {
   const { user } = useAuth();
   const { t, i18n } = useTranslation('dashboard');
@@ -333,7 +347,7 @@ export function useProgressStory(range: StoryRange) {
         item.total += 1;
         if (action.found_helpful === true) item.helpful += 1;
         // Most recent completion's route wins — actions are iterated newest-first.
-        if (!item.route && action.route) item.route = action.route;
+        if (!item.route && action.route) item.route = normalizeActionRoute(action.route);
         actionGroups.set(label, item);
       }
       const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {

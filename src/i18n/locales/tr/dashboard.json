@@ -2372,7 +2372,6 @@
     "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
     "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
     "mentionedOn": "Bahsedildiği tarih",
-    "noNoteThatDay": "Bunun için kaydedilmiş yazılı bir not yok.",
     "sections": {
       "changesTitle": "Neler değişiyor",
       "changesSubtitle": "Bu dönem yalnızca kendi önceki döneminle karşılaştırılır.",
@@ -2401,6 +2400,11 @@
       "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak."
     },
     "doItNow": "Şimdi yap",
+    "tryIt": "Dene",
+    "helpsGroups": {
+      "proven": "Senin için kanıtlanmış",
+      "exploring": "Hâlâ gözlemleniyor"
+    },
     "lastPeriod": "Son {{range}}",
     "timesCount": "{{count}} kez",
     "seeMorePatterns_one": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",

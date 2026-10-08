@@ -2373,7 +2373,6 @@
     "savedEntries": "{{count}} entrées enregistrées sur cette période",
     "savedEntry": "{{count}} entrée enregistrée sur cette période",
     "mentionedOn": "Mentionné le",
-    "noNoteThatDay": "Aucune note écrite enregistrée pour celui-ci.",
     "timesCount": "{{count}} fois",
     "seeMorePatterns_one": "{{count}} autre chose est revenue au moins deux fois : {{labels}}",
     "seeMorePatterns_other": "{{count}} autres choses sont revenues au moins deux fois : {{labels}}",
@@ -2405,6 +2404,11 @@
       "helps": "Terminez une action et dites comment vous vous êtes senti. Theralink ne qualifiera quelque chose d'utile que si vos retours le confirment."
     },
     "doItNow": "Le faire maintenant",
+    "tryIt": "L'essayer",
+    "helpsGroups": {
+      "proven": "Fait ses preuves pour vous",
+      "exploring": "Encore à l’essai"
+    },
     "timeRangeAriaLabel": "Période",
     "rhythmTruncatedNote": "Affiche les {{shown}} derniers jours sur {{total}} pour cette période.",
     "atAGlance": {

@@ -2374,7 +2374,6 @@
     "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
     "savedEntry": "この期間に{{count}}件のエントリーが保存されました",
     "mentionedOn": "言及された日",
-    "noNoteThatDay": "この件について書かれたメモは保存されていません。",
     "timesCount": "{{count}}回",
     "seeMorePatterns_one": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
     "seeMorePatterns_other": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
@@ -2406,6 +2405,11 @@
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
     },
     "doItNow": "今すぐ行う",
+    "tryIt": "試す",
+    "helpsGroups": {
+      "proven": "あなたに効果が実証済み",
+      "exploring": "現在確認中"
+    },
     "timeRangeAriaLabel": "期間",
     "rhythmTruncatedNote": "この期間の{{total}}日のうち、直近の{{shown}}日を表示しています。",
     "atAGlance": {

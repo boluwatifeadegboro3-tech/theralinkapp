@@ -2383,7 +2383,6 @@
     "savedEntries": "{{count}} збережених записів за цей період",
     "savedEntry": "{{count}} збережений запис за цей період",
     "mentionedOn": "Згадано",
-    "noNoteThatDay": "Для цього не збережено письмової нотатки.",
     "timesCount": "{{count}} разів",
     "seeMorePatterns_one": "Ще {{count}} річ з'являлася принаймні двічі: {{labels}}",
     "seeMorePatterns_other": "Ще {{count}} речей з'являлися принаймні двічі: {{labels}}",
@@ -2415,6 +2414,11 @@
       "helps": "Виконайте дію і розкажіть, як це відчувалося. Theralink назве щось корисним лише тоді, коли ваш відгук це підтверджує."
     },
     "doItNow": "Зробити зараз",
+    "tryIt": "Спробувати",
+    "helpsGroups": {
+      "proven": "Доведено ефективне для вас",
+      "exploring": "Поки що перевіряємо"
+    },
     "timeRangeAriaLabel": "Часовий діапазон",
     "rhythmTruncatedNote": "Показано останні {{shown}} із {{total}} днів цього періоду.",
     "atAGlance": {

@@ -2373,7 +2373,6 @@
     "savedEntries": "{{count}} entradas guardadas en este período",
     "savedEntry": "{{count}} entrada guardada en este período",
     "mentionedOn": "Mencionado el",
-    "noNoteThatDay": "No se guardó ninguna nota escrita para este.",
     "timesCount": "{{count}} veces",
     "seeMorePatterns_one": "{{count}} cosa más apareció al menos dos veces: {{labels}}",
     "seeMorePatterns_other": "{{count}} cosas más aparecieron al menos dos veces: {{labels}}",
@@ -2405,6 +2404,11 @@
       "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
     },
     "doItNow": "Hazlo ahora",
+    "tryIt": "Probarlo",
+    "helpsGroups": {
+      "proven": "Probado para ti",
+      "exploring": "Aún explorando"
+    },
     "timeRangeAriaLabel": "Intervalo de tiempo",
     "rhythmTruncatedNote": "Mostrando los últimos {{shown}} de {{total}} días de este período.",
     "atAGlance": {
