@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 
 const CREAM = '#f7efe4';
 const SOFT = 'rgba(247,239,228,0.62)';
@@ -13,14 +15,38 @@ export default function Overthinking() {
   usePageMeta({ title: 'Overthinking. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [thought, setThought] = useState('');
   const [phase, setPhase] = useState<'capture' | 'break' | 'done'>('capture');
   const [secs, setSecs] = useState(60);
+  // What they'd written stays visible through the break phase even though
+  // the textarea itself (and `thought`) is only shown in `capture`.
+  const [written, setWritten] = useState('');
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setPhase('done');
   }, [searchParams]);
+
+  // Previously the written thought was only ever held in local state and
+  // discarded the moment this component unmounted — nothing downstream
+  // (the breathing steps, the "how are you now" suggestions, or a Thera
+  // handoff) ever saw it. Persisting it is what makes the existing
+  // "pick up what you wrote" context (useSupportChat.primeFromContext)
+  // actually work for this moment, same as it already does for check-ins.
+  const persistThought = async () => {
+    const text = thought.trim();
+    if (!text) return;
+    setWritten(text);
+    if (!user?.id) return;
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'overthinking_reset',
+        entry_data: { thought: text },
+      });
+    } catch { /* best-effort — never block the exercise on this */ }
+  };
 
   useEffect(() => {
     if (phase !== 'break') return;
@@ -78,7 +104,7 @@ export default function Overthinking() {
           />
           <button
             type="button"
-            onClick={() => { setSecs(60); setPhase('break'); }}
+            onClick={async () => { await persistThought(); setSecs(60); setPhase('break'); }}
             className="relative z-10 mt-4 w-full rounded-2xl px-4 py-4 text-left active:scale-[0.99] transition-transform"
             style={pill}
           >
@@ -89,12 +115,26 @@ export default function Overthinking() {
           </button>
 
           <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-3 mt-6">
-            <button type="button" onClick={() => navigate(thought.trim() ? `/thera?from=moment_overthinking&ref=${encodeURIComponent(thought.trim())}` : '/thera?from=moment_overthinking')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
+            <button
+              type="button"
+              onClick={async () => {
+                await persistThought();
+                const text = thought.trim();
+                navigate(text ? `/thera?from=moment_overthinking&ref=${encodeURIComponent(text)}` : '/thera?from=moment_overthinking');
+              }}
+              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap"
+              style={pill}
+            >
               {t('overthinking.talkToThera')}
             </button>
             <button
               type="button"
-              onClick={() => navigate(`/journal/new?returnTo=${encodeURIComponent('/moments/overthinking?reflect=1')}`)}
+              onClick={async () => {
+                await persistThought();
+                const text = thought.trim();
+                const returnTo = encodeURIComponent('/moments/overthinking?reflect=1');
+                navigate(text ? `/journal/new?returnTo=${returnTo}&prompt=${encodeURIComponent(text)}` : `/journal/new?returnTo=${returnTo}`);
+              }}
               className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap"
               style={pill}
             >
@@ -106,6 +146,12 @@ export default function Overthinking() {
 
       {phase === 'break' && (
         <div className="flex-1 flex flex-col items-center justify-center min-h-[420px] text-center">
+          {written && (
+            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+              <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+            </div>
+          )}
           <p className="text-[11px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.circuitBreakLabel')}</p>
           <p className="text-[26px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}

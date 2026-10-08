@@ -473,7 +473,8 @@
     "circuitBreakLabel": "打断循环",
     "thatsEnough": "这样就够了",
     "done": "循环暂时被打破了。",
-    "doneBody": "如果它又开始了，那很正常，你已经知道怎么打断它。"
+    "doneBody": "如果它又开始了，那很正常，你已经知道怎么打断它。",
+    "writtenLabel": "你写下的内容"
   },
   "overwhelmed": {
     "settleHeading": "先让呼吸慢下来。",

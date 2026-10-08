@@ -473,7 +473,8 @@
     "circuitBreakLabel": "coupure de circuit",
     "thatsEnough": "ça suffit",
     "done": "La boucle est cassée pour l'instant.",
-    "doneBody": "Si ça recommence, c'est normal. Tu sais comment l'interrompre."
+    "doneBody": "Si ça recommence, c'est normal. Tu sais comment l'interrompre.",
+    "writtenLabel": "Ce que vous avez écrit"
   },
   "overwhelmed": {
     "settleHeading": "Ralentissons d'abord la respiration.",

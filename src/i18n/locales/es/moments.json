@@ -473,7 +473,8 @@
     "circuitBreakLabel": "corte de circuito",
     "thatsEnough": "es suficiente",
     "done": "El bucle está roto por ahora.",
-    "doneBody": "Si vuelve a empezar, es normal. Sabes cómo interrumpirlo."
+    "doneBody": "Si vuelve a empezar, es normal. Sabes cómo interrumpirlo.",
+    "writtenLabel": "Lo que escribiste"
   },
   "overwhelmed": {
     "settleHeading": "Primero, calmemos la respiración.",
