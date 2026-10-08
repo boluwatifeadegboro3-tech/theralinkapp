@@ -929,7 +929,7 @@
       "longestStreak": "Najdłuższa seria",
       "day": "{{count}} dzień",
       "days": "{{count}} dni",
-      "wellbeingScore": "Twój wynik dobrostanu",
+      "wellbeingScore": "Twój wynik za {{month}}",
       "scoreInfo": "Na podstawie zapisanego w tym miesiącu nastroju, snu, energii i stresu, uśrednionych i przeskalowanych do 100.",
       "steadierDays": "Stabilniejsze dni",
       "harderDays": "Trudniejsze dni",

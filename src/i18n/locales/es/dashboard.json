@@ -939,7 +939,7 @@
       "shareMonth": "Compartir este mes",
       "downloadImage": "Descargar como imagen",
       "subtitle": "Solo para que lo revises — nada de esto sale de la app a menos que elijas compartirlo.",
-      "wellbeingScore": "Tu puntuación de bienestar",
+      "wellbeingScore": "Tu puntuación de {{month}}",
       "scoreInfo": "De tu ánimo, sueño, energía y estrés registrados este mes, promediados y escalados a 100.",
       "steadierDays": "Días más estables",
       "harderDays": "Días más difíciles",

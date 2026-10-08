@@ -1240,7 +1240,7 @@
       "longestStreak": "Longest streak",
       "day": "{{count}} day",
       "days": "{{count}} days",
-      "wellbeingScore": "Your wellbeing score",
+      "wellbeingScore": "Your {{month}} score",
       "scoreInfo": "From your logged mood, sleep, energy and stress this month, averaged and scaled to 100.",
       "steadierDays": "Steadier days",
       "harderDays": "Harder days",

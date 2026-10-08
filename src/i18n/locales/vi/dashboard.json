@@ -929,7 +929,7 @@
       "longestStreak": "Chuỗi ngày dài nhất",
       "day": "{{count}} ngày",
       "days": "{{count}} ngày",
-      "wellbeingScore": "Điểm sức khỏe tinh thần của bạn",
+      "wellbeingScore": "Điểm của bạn trong {{month}}",
       "scoreInfo": "Từ tâm trạng, giấc ngủ, năng lượng và căng thẳng đã ghi lại của bạn trong tháng này, được tính trung bình và quy đổi theo thang 100.",
       "steadierDays": "Những ngày ổn định hơn",
       "harderDays": "Những ngày khó khăn hơn",

@@ -939,7 +939,7 @@
       "shareMonth": "Deel deze maand",
       "downloadImage": "Downloaden als afbeelding",
       "subtitle": "Om zelf op terug te kijken — niets hier verlaat de app, tenzij je ervoor kiest het te delen.",
-      "wellbeingScore": "Jouw welzijnsscore",
+      "wellbeingScore": "Jouw score voor {{month}}",
       "scoreInfo": "Gebaseerd op je vastgelegde stemming, slaap, energie en stress deze maand, gemiddeld en geschaald naar 100.",
       "steadierDays": "Stabielere dagen",
       "harderDays": "Zwaardere dagen",

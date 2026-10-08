@@ -353,14 +353,17 @@ function FocusChip() {
   }
 
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
+  // Not a Link here — the goal's own section just below this (GoalProgressSection)
+  // already links to /focus/goal with its full detail. Two clickable chips to
+  // the identical destination in one view is the duplicate this page was
+  // supposed to stop having, so this one is a plain status indicator.
   return (
-    <Link
-      to="/focus/goal"
+    <span
       title={goal.statement}
-      className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.03] px-3 py-1.5 text-xs font-semibold text-primary hover:border-primary/40"
+      className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.03] px-3 py-1.5 text-xs font-semibold text-primary"
     >
       <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
-    </Link>
+    </span>
   );
 }
 
@@ -431,19 +434,9 @@ function GoalProgressSection() {
  * four different framings of the same handful of facts read as noise, not
  * depth.
  */
-function StatusCard({ score, previousScore, rangeLabel, daily, summary, helps }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string; helps: HelpItem[] }) {
+function StatusCard({ score, previousScore, rangeLabel, daily, summary }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string }) {
   const { t } = useTranslation('dashboard');
   const delta = score != null && previousScore != null ? score - previousScore : null;
-  const helped = helps.find((h) => h.status === 'helped before');
-  const retry = helps.find((h) => h.status === 'worth trying again' && h.href);
-  // Only offer a next step when there's genuinely a best one on record —
-  // a generic "do a check-in" fallback here just repeats the page's own
-  // entry points (NextSessionPill, the bottom-nav check-in tab).
-  const next = helped?.href
-    ? { label: t('growthPage.atAGlance.doItAgain', { label: helped.label }), href: helped.href }
-    : retry
-      ? { label: t('growthPage.atAGlance.tryItAgain', { label: retry.label }), href: retry.href! }
-      : null;
 
   return (
     <div className="rounded-xl border border-border bg-card p-5">
@@ -478,11 +471,6 @@ function StatusCard({ score, previousScore, rangeLabel, daily, summary, helps }:
       </div>
 
       {summary && <p className="mt-4 border-t border-border pt-4 text-sm leading-6">{summary}</p>}
-      {next && (
-        <Link to={next.href} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-          <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />{next.label}
-        </Link>
-      )}
     </div>
   );
 }
@@ -503,7 +491,7 @@ export default function Growth() {
       <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('growthPage.eyebrow')}</p><h1 className="mt-2 font-display text-3xl">{t('growthPage.title')}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p></div>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <StatusCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} helps={data.helps} />
+        <StatusCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />
 
         <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 

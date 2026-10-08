@@ -939,7 +939,7 @@
       "shareMonth": "이번 달 공유하기",
       "downloadImage": "이미지로 다운로드",
       "subtitle": "당신만을 위한 회고예요 — 직접 공유하지 않는 한 앱 밖으로 나가지 않아요.",
-      "wellbeingScore": "나의 웰빙 점수",
+      "wellbeingScore": "{{month}} 점수",
       "scoreInfo": "이번 달 기록한 기분, 수면, 에너지, 스트레스를 평균 내어 100점 만점으로 환산했습니다.",
       "steadierDays": "더 안정적인 날",
       "harderDays": "더 힘든 날",

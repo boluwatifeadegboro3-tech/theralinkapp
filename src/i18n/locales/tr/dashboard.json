@@ -939,7 +939,7 @@
       "shareMonth": "Bu ayı paylaş",
       "downloadImage": "Görsel olarak indir",
       "subtitle": "Geriye dönüp bakman için — sen paylaşmayı seçmedikçe buradaki hiçbir şey uygulamadan çıkmaz.",
-      "wellbeingScore": "İyi oluş puanın",
+      "wellbeingScore": "{{month}} puanın",
       "scoreInfo": "Bu ay kaydettiğin ruh hali, uyku, enerji ve stresten hesaplanır, ortalanır ve 100'e ölçeklendirilir.",
       "steadierDays": "Daha istikrarlı günler",
       "harderDays": "Daha zor günler",

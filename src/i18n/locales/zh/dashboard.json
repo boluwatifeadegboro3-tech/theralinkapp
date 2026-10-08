@@ -940,7 +940,7 @@
       "shareMonth": "分享本月",
       "downloadImage": "下载为图片",
       "subtitle": "供你自己回顾——除非你选择分享，否则这里的内容都不会离开这个应用。",
-      "wellbeingScore": "你的健康评分",
+      "wellbeingScore": "你在{{month}}的评分",
       "scoreInfo": "根据本月记录的心情、睡眠、精力和压力数据，取平均值并换算为百分制。",
       "steadierDays": "更平稳的日子",
       "harderDays": "更艰难的日子",

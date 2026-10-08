@@ -944,7 +944,7 @@
       "searchCta": "theralinkapp.me खोजें",
       "steadierDays": "स्थिर दिन",
       "subtitle": "पीछे मुड़कर देखने के लिए आपका - जब तक आप साझा करना न चुनें, यहां से कुछ भी बाहर नहीं जाता।",
-      "wellbeingScore": "आपका कल्याण स्कोर"
+      "wellbeingScore": "{{month}} का आपका स्कोर"
     },
     "weeklyFeedback": {
       "thanks": "धन्यवाद — इससे हमें Theralink को बेहतर बनाने में मदद मिलती है।",

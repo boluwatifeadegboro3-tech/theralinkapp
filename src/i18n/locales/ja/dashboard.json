@@ -940,7 +940,7 @@
       "shareMonth": "今月をシェア",
       "downloadImage": "画像としてダウンロード",
       "subtitle": "あなたが振り返るためのものです — あなたが共有を選ばない限り、この情報がアプリの外に出ることはありません。",
-      "wellbeingScore": "あなたのウェルビーイングスコア",
+      "wellbeingScore": "{{month}}のスコア",
       "scoreInfo": "今月記録された気分、睡眠、エネルギー、ストレスの平均を、100点満点に換算したものです。",
       "steadierDays": "安定していた日",
       "harderDays": "つらかった日",

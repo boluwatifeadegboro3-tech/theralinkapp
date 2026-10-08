@@ -1186,7 +1186,7 @@
       "longestStreak": "Rentetan terpanjang",
       "day": "{{count}} hari",
       "days": "{{count}} hari",
-      "wellbeingScore": "Skor kesejahteraan Anda",
+      "wellbeingScore": "Skormu untuk {{month}}",
       "scoreInfo": "Dari suasana hati, tidur, energi, dan stres yang Anda catat bulan ini, dirata-ratakan dan diskalakan hingga 100.",
       "steadierDays": "Hari yang lebih stabil",
       "harderDays": "Hari yang lebih sulit",

@@ -940,7 +940,7 @@
       "shareMonth": "Diesen Monat teilen",
       "downloadImage": "Als Bild herunterladen",
       "subtitle": "Zum Zurückblicken für Sie — nichts hier verlässt die App, außer Sie entscheiden sich, es zu teilen.",
-      "wellbeingScore": "Ihr Wohlbefindenswert",
+      "wellbeingScore": "Dein Wert für {{month}}",
       "scoreInfo": "Basierend auf Ihrer erfassten Stimmung, Ihrem Schlaf, Ihrer Energie und Ihrem Stress diesen Monat, gemittelt und auf 100 skaliert.",
       "steadierDays": "Stabilere Tage",
       "harderDays": "Schwierigere Tage",

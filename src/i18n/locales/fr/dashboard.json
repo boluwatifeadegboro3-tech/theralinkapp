@@ -939,7 +939,7 @@
       "shareMonth": "Partager ce mois",
       "downloadImage": "Télécharger comme image",
       "subtitle": "À revoir uniquement par vous — rien ici ne quitte l'application à moins que vous ne choisissiez de le partager.",
-      "wellbeingScore": "Votre score de bien-être",
+      "wellbeingScore": "Ton score de {{month}}",
       "scoreInfo": "D'après votre humeur, sommeil, énergie et stress enregistrés ce mois-ci, moyennés et ramenés sur 100.",
       "steadierDays": "Jours plus stables",
       "harderDays": "Jours plus difficiles",
