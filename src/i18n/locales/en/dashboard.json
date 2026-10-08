@@ -3302,5 +3302,12 @@
       "paymentStatus": "Payment status",
       "disclaimer": "This receipt is provided for your own insurance reimbursement submission. Theralink does not submit claims or guarantee reimbursement."
     }
+  },
+  "wellbeingBand": {
+    "struggling": "Struggling",
+    "gettingBy": "Getting by",
+    "doingWell": "Doing well",
+    "legend100": "On this 0–100 scale: 0–39 struggling · 40–69 getting by · 70–100 doing well.",
+    "legend10": "On this 0–10 scale: below 4 struggling · 4–6 getting by · 7 and above doing well."
   }
 }

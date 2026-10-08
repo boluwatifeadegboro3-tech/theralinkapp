@@ -123,7 +123,7 @@ export default function Overthinking() {
             </span>
           </button>
 
-          <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-3 mt-6">
+          <div className="flex flex-wrap items-stretch justify-center gap-3 mt-6">
             <button
               type="button"
               onClick={async () => {
@@ -149,9 +149,11 @@ export default function Overthinking() {
             >
               {t('overthinking.whatsUnderneath')}
             </button>
-          </div>
-
-          <div className="flex justify-center mt-5">
+            {/* Previously a bare 12.5px underlined text link, the smallest and
+                least noticeable thing on the screen below two full pill
+                buttons — easy to miss entirely. Just saving what they wrote
+                and being done is as valid a choice as the other two, so it
+                gets the same pill weight now. */}
             <button
               type="button"
               disabled={!thought.trim()}
@@ -161,8 +163,8 @@ export default function Overthinking() {
                 setDoneReason('save');
                 setPhase('done');
               }}
-              className="text-[12.5px] underline disabled:opacity-40 disabled:no-underline"
-              style={{ color: SOFT }}
+              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap disabled:opacity-40"
+              style={pill}
             >
               {t('overthinking.saveForLater')}
             </button>
@@ -191,6 +193,18 @@ export default function Overthinking() {
 
       {phase === 'done' && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
+          {/* Previously only shown during the break countdown, then gone by
+              the time the person reached this screen — so circuit break's
+              "loop is broken" message read as generic, disconnected from
+              what they'd actually just written, which is what made it feel
+              like nothing happened with it. Now it stays visible through to
+              the end, whichever path got them here. */}
+          {written && (
+            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+              <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+            </div>
+          )}
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t(`overthinking.${doneReason === 'save' ? 'savedHeading' : doneReason === 'underneath' ? 'underneathHeading' : 'done'}`)}
           </p>

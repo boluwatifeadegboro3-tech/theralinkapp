@@ -3293,5 +3293,12 @@
       "disclaimer": "Este recibo se proporciona para que lo presentes a tu propio seguro. Theralink no presenta reclamaciones ni garantiza el reembolso."
     },
     "fetchError": "No se pudieron cargar tus recibos. Inténtalo de nuevo."
+  },
+  "wellbeingBand": {
+    "struggling": "Difícil",
+    "gettingBy": "Llevándolo bien",
+    "doingWell": "Va bien",
+    "legend100": "En esta escala de 0 a 100: 0–39 difícil · 40–69 llevándolo bien · 70–100 va bien.",
+    "legend10": "En esta escala de 0 a 10: menos de 4 difícil · 4–6 llevándolo bien · 7 o más va bien."
   }
 }

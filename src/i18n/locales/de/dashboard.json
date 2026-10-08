@@ -3294,5 +3294,12 @@
       "disclaimer": "Dieser Beleg dient zur Einreichung bei Ihrer eigenen Versicherung. Theralink reicht keine Ansprüche ein und garantiert keine Erstattung."
     },
     "fetchError": "Ihre Belege konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+  "wellbeingBand": {
+    "struggling": "Angespannt",
+    "gettingBy": "Es geht so",
+    "doingWell": "Es läuft gut",
+    "legend100": "Auf dieser Skala von 0–100: 0–39 angespannt · 40–69 es geht so · 70–100 es läuft gut.",
+    "legend10": "Auf dieser Skala von 0–10: unter 4 angespannt · 4–6 es geht so · 7 und mehr es läuft gut."
   }
 }

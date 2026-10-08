@@ -3304,5 +3304,12 @@
       "disclaimer": "Ten rachunek jest przeznaczony do złożenia we własnym towarzystwie ubezpieczeniowym. Theralink nie składa roszczeń i nie gwarantuje zwrotu kosztów."
     },
     "fetchError": "Nie udało się wczytać Twoich rachunków. Spróbuj ponownie."
+  },
+  "wellbeingBand": {
+    "struggling": "Trudny okres",
+    "gettingBy": "Jakoś sobie radzisz",
+    "doingWell": "Dobrze sobie radzisz",
+    "legend100": "Na tej skali 0–100: 0–39 trudny okres · 40–69 jakoś sobie radzisz · 70–100 dobrze sobie radzisz.",
+    "legend10": "Na tej skali 0–10: poniżej 4 trudny okres · 4–6 jakoś sobie radzisz · 7 i więcej dobrze sobie radzisz."
   }
 }

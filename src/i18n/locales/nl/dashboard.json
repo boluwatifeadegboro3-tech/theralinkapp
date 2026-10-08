@@ -3293,5 +3293,12 @@
       "disclaimer": "Deze bon wordt verstrekt zodat u deze bij uw eigen verzekering kunt indienen. Theralink dient geen claims in en garandeert geen vergoeding."
     },
     "fetchError": "Je bonnen konden niet worden geladen. Probeer het opnieuw."
+  },
+  "wellbeingBand": {
+    "struggling": "Moeilijk",
+    "gettingBy": "Het gaat wel",
+    "doingWell": "Het gaat goed",
+    "legend100": "Op deze schaal van 0–100: 0–39 moeilijk · 40–69 het gaat wel · 70–100 het gaat goed.",
+    "legend10": "Op deze schaal van 0–10: onder 4 moeilijk · 4–6 het gaat wel · 7 en hoger het gaat goed."
   }
 }
