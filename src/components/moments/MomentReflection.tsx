@@ -342,7 +342,7 @@ export function MomentReflection({
                     // — once they finish there, bring them back here and ask
                     // "how are you now" instead of stranding them there.
                     currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset')
-                      ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId}?reflect=1`)}`
+                      ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId.replace(/_/g, '-')}?reflect=1`)}`
                       : currentAction.to
                   }
                   className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
