@@ -5,6 +5,7 @@ import { Droplets, Footprints, Wind } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useResumableStep } from '@/hooks/useResumableStep';
 
 const CREAM = '#e8f4f1';
 const SOFT = 'rgba(232,244,241,0.62)';
@@ -14,8 +15,8 @@ export default function Panicky() {
   usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
-  const [stage, setStage] = useState(0);
   const [done, setDone] = useState(false);
+  const [stage, setStage] = useResumableStep('panicky', 'Body feels panicky', '/moments/panicky', 3, done);
   const [breathIn, setBreathIn] = useState(true);
 
   const ANCHORS = [
