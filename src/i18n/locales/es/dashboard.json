@@ -2598,7 +2598,11 @@
     "spiraling": "¿En espiral?",
     "dailyReflection": "Reflexión diaria",
     "rightNow": "Ahora mismo",
-    "rightNowSubtitle": "Está bien con solo tocar."
+    "rightNowSubtitle": "Está bien con solo tocar.",
+    "today": "Hoy",
+    "yourSupport": "Tu apoyo",
+    "explore": "Explorar",
+    "crisisTileDesc": "Apoyo inmediato"
   },
   "supportPage": {
     "meta": {

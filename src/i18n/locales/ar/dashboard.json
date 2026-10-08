@@ -2598,7 +2598,11 @@
     "spiraling": "هل تنزلق في دوامة؟",
     "dailyReflection": "التأمل اليومي",
     "rightNow": "الآن",
-    "rightNowSubtitle": "لا بأس أن تضغط فقط."
+    "rightNowSubtitle": "لا بأس أن تضغط فقط.",
+    "today": "اليوم",
+    "yourSupport": "دعمك",
+    "explore": "استكشاف",
+    "crisisTileDesc": "دعم فوري"
   },
   "supportPage": {
     "meta": {

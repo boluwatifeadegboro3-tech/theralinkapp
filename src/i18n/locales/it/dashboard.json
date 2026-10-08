@@ -2598,7 +2598,11 @@
     "spiraling": "In spirale?",
     "dailyReflection": "Riflessione giornaliera",
     "rightNow": "Adesso",
-    "rightNowSubtitle": "Va bene anche solo toccare."
+    "rightNowSubtitle": "Va bene anche solo toccare.",
+    "today": "Oggi",
+    "yourSupport": "Il tuo supporto",
+    "explore": "Esplora",
+    "crisisTileDesc": "Supporto immediato"
   },
   "supportPage": {
     "meta": {

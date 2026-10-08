@@ -1721,7 +1721,11 @@
     "dailyReflection": "दैनिक चिंतन",
     "rightNow": "अभी",
     "rightNowSubtitle": "बस टैप करना ठीक है।",
-    "spiraling": "स्पाइरल में हैं?"
+    "spiraling": "स्पाइरल में हैं?",
+    "today": "आज",
+    "yourSupport": "आपका सहयोग",
+    "explore": "एक्सप्लोर करें",
+    "crisisTileDesc": "तुरंत सहायता"
   },
   "day14RecheckModal": {
     "description": "आपके फ़ोकस क्षेत्र पूरे Theralink में आपको दिखने वाली सहायता को आकार देते हैं। 30-सेकंड की फिर से जांच इसे प्रासंगिक बनाए रखती है।",

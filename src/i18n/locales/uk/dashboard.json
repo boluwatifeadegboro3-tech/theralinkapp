@@ -2610,7 +2610,11 @@
     "spiraling": "Затягує в спіраль?",
     "dailyReflection": "Щоденна рефлексія",
     "rightNow": "Прямо зараз",
-    "rightNowSubtitle": "Можна просто натиснути."
+    "rightNowSubtitle": "Можна просто натиснути.",
+    "today": "Сьогодні",
+    "yourSupport": "Ваша підтримка",
+    "explore": "Дослідити",
+    "crisisTileDesc": "Негайна підтримка"
   },
   "supportPage": {
     "meta": {

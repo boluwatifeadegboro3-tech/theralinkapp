@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap } from 'lucide-react';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
+import { SpiralSessionModal } from '@/components/emergency/spiral-v2';
 
 /**
  * MomentsGrid — the new spine of the between sessions experience.
@@ -59,12 +61,21 @@ interface MomentsGridProps {
   limit?: number;
   hideHeader?: boolean;
   exclude?: string[];
+  /** Puts a larger, red-tinted "I'm spiraling" tile first in the grid,
+   * opening the guided crisis flow directly instead of navigating. This is
+   * what used to be a separate button floating above this section — folding
+   * it in here means there's one "what's going on right now" picker instead
+   * of two competing entry points for the same kind of moment. */
+  showCrisisTile?: boolean;
 }
 
-export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridProps = {}) {
+export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false }: MomentsGridProps = {}) {
   const { t } = useTranslation('moments');
+  const { t: tDashboard } = useTranslation('dashboard');
+  const { t: tEmergency } = useTranslation('emergency');
   const { ids, loading } = useFocusAreas();
   const { recordUse, sortByUse } = useAdaptiveOrder('moments');
+  const [crisisOpen, setCrisisOpen] = useState(false);
   const excludeSet = new Set(exclude || []);
   // Focus areas set the baseline order; real usage then pulls the moments this
   // person actually reaches for to the front.
@@ -90,6 +101,22 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
         </div>
       )}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 items-stretch">
+        {showCrisisTile && (
+          <button
+            type="button"
+            onClick={() => setCrisisOpen(true)}
+            className="tap group relative col-span-2 flex min-h-[116px] flex-col rounded-[18px] p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden touch-manipulation"
+            style={{ background: 'var(--negative-bg)', border: '1.5px solid hsl(var(--destructive) / 0.35)' }}
+          >
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'hsl(var(--destructive) / 0.14)', color: 'hsl(var(--destructive))' }}>
+              <LifeBuoy className="h-4 w-4" />
+            </div>
+            <p className="mt-auto font-display text-base font-semibold leading-tight" style={{ color: 'hsl(var(--destructive))' }}>
+              {tEmergency('spiraling.button')}
+            </p>
+            <p className="text-xs mt-0.5 text-muted-foreground">{tDashboard('dashboardPage.crisisTileDesc')}</p>
+          </button>
+        )}
         {loading && Array.from({ length: limit ?? 6 }).map((_, index) => (
           <div key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40 animate-pulse" />
         ))}
@@ -116,6 +143,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
           );
         })}
       </div>
+      {showCrisisTile && <SpiralSessionModal open={crisisOpen} onOpenChange={setCrisisOpen} />}
     </section>
   );
 }

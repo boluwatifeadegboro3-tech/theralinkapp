@@ -2598,7 +2598,11 @@
     "spiraling": "Sarmal mı yaşıyorsun?",
     "dailyReflection": "Günlük yansıma",
     "rightNow": "Şu anda",
-    "rightNowSubtitle": "Sadece dokunman yeterli."
+    "rightNowSubtitle": "Sadece dokunman yeterli.",
+    "today": "Bugün",
+    "yourSupport": "Desteğin",
+    "explore": "Keşfet",
+    "crisisTileDesc": "Anında destek"
   },
   "supportPage": {
     "meta": {

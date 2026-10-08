@@ -2695,7 +2695,11 @@
     "spiraling": "Spiraling?",
     "dailyReflection": "Daily reflection",
     "rightNow": "Right now",
-    "rightNowSubtitle": "It's okay to just tap."
+    "rightNowSubtitle": "It's okay to just tap.",
+    "today": "Today",
+    "yourSupport": "Your support",
+    "explore": "Explore",
+    "crisisTileDesc": "Immediate support"
   },
   "supportPage": {
     "meta": {

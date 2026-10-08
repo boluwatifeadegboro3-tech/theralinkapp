@@ -2598,7 +2598,11 @@
     "spiraling": "Aan het spiralen?",
     "dailyReflection": "Dagelijkse reflectie",
     "rightNow": "Op dit moment",
-    "rightNowSubtitle": "Het is oké om gewoon te tikken."
+    "rightNowSubtitle": "Het is oké om gewoon te tikken.",
+    "today": "Vandaag",
+    "yourSupport": "Jouw ondersteuning",
+    "explore": "Verkennen",
+    "crisisTileDesc": "Directe ondersteuning"
   },
   "supportPage": {
     "meta": {

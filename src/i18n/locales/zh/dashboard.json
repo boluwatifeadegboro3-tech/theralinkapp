@@ -2599,7 +2599,11 @@
     "spiraling": "情绪失控了吗？",
     "dailyReflection": "每日反思",
     "rightNow": "此刻",
-    "rightNowSubtitle": "只需轻轻一点也没关系。"
+    "rightNowSubtitle": "只需轻轻一点也没关系。",
+    "today": "今天",
+    "yourSupport": "你的支持",
+    "explore": "探索",
+    "crisisTileDesc": "即时支持"
   },
   "supportPage": {
     "meta": {
