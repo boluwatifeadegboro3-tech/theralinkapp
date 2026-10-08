@@ -408,7 +408,8 @@
     "thatsEnough": "vậy là đủ",
     "tryGrounding": "Thử tiếp đất",
     "talkToThera": "Trò chuyện với Thera",
-    "done": "Bạn đã làm chậm nó lại một chút."
+    "done": "Bạn đã làm chậm nó lại một chút.",
+    "howItWorks": "Gọi tên điều đang xoay quanh trong đầu, quyết định xem nó cần sự chú ý của bạn ngay bây giờ hay có thể chờ, sau đó làm chậm nhịp thở trong vài vòng. Lo lắng thường giảm khi suy nghĩ có một nơi để đi."
   },
   "numb": {
     "headingPlain": "Sự tê liệt là một sự bảo vệ.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Không có áp lực. Một từ cũng được.",
     "talkToThera": "Trò chuyện với Thera",
     "thatsEnough": "Vậy là đủ",
-    "done": "Bạn đã ở lại với nó. Điều đó có giá trị."
+    "done": "Bạn đã ở lại với nó. Điều đó có giá trị.",
+    "howItWorks": "Tê liệt mang tính bảo vệ, không phải vấn đề cần sửa nhanh. Đây là những thúc đẩy nhỏ, không áp lực, hướng tới việc cảm nhận lại điều gì đó — nhận ra một điều, không ép buộc gì cả."
   },
   "low": {
     "headingPlain": "Buồn bã là điều được phép.",
@@ -453,7 +455,8 @@
     "careSaid": "Hành động chăm sóc của bạn: {{care}}. Điều nhỏ bé cũng có ý nghĩa hôm nay.",
     "savedNote": "Đã lưu vào nhật ký của bạn, để ngày này trở thành một phần của những gì Theralink theo dõi cho bạn.",
     "twoMinuteReset": "Một lần reset hai phút",
-    "seeJournal": "Xem nhật ký của bạn"
+    "seeJournal": "Xem nhật ký của bạn",
+    "howItWorks": "Gọi tên gánh nặng, chọn một hành động chăm sóc nhỏ, và ghi lại điều gì đã từng giúp ích — không phải để nâng tâm trạng ngay lập tức, chỉ để tự làm chứng cho chính mình hôm nay."
   },
   "overthinking": {
     "headingPlain": "Bộ não bạn đang lặp lại.",
@@ -481,7 +484,8 @@
     "savedBody": "Giờ nó không cần phải ở trong đầu bạn nữa. Hãy quay lại khi bạn sẵn sàng.",
     "underneathHeading": "Cảm ơn bạn đã đi sâu hơn.",
     "underneathBody": "Dù bạn đã tìm thấy điều gì, nó đã được lưu lại. Bạn có thể quay lại bất cứ lúc nào.",
-    "tryExerciseNow": "Thử bài tập làm dịu"
+    "tryExerciseNow": "Thử bài tập làm dịu",
+    "howItWorks": "Viết ra để lấy nó khỏi đầu — sau đó, nếu muốn, lần ngắt mạch 60 giây cho cơ thể bạn một việc thực tế để làm thay vì lặp lại vòng lặp. Viết và bài tập này đều vẫn khả dụng; cái này không loại trừ cái kia."
   },
   "overwhelmed": {
     "settleHeading": "Hãy làm chậm hơi thở trước.",
@@ -514,7 +518,8 @@
       "stepWithPick": "Dành năm phút cho phần nhỏ đầu tiên của \"{{pick}}\". Hôm nay không làm gì khác nữa.",
       "stepDefault": "Uống một cốc nước, sau đó làm việc duy nhất đã có sẵn trước mắt bạn.",
       "why": "Bắt đầu từ điều nhỏ là đủ cho lúc này."
-    }
+    },
+    "howItWorks": "Đầu tiên là một hơi thở chậm, đều, theo nhịp vòng tròn phồng lên và thu nhỏ — không cần suy nghĩ. Sau đó bạn sẽ giải tỏa những gì đang nặng nề và chúng tôi sẽ giúp bạn chọn một việc duy nhất để bắt đầu."
   },
   "spiralling": {
     "heading": "Hãy cùng làm chậm điều này lại",
@@ -526,7 +531,8 @@
     "tryGrounding": "Thử tiếp đất thay vào đó",
     "talkToThera": "Trò chuyện với Thera",
     "done": "Đó là {{target}} vòng.",
-    "doneBody": "Chú ý đến vai bạn. Chú ý đến hàm bạn."
+    "doneBody": "Chú ý đến vai bạn. Chú ý đến hàm bạn.",
+    "howItWorks": "Đây là kỹ thuật thở 4-7-8: hít vào trong 4 giây, giữ 7 giây, thở ra trong 8 giây. Hơi thở ra dài làm chậm nhịp tim và báo cho cơ thể biết an toàn để ngừng xoáy vào vòng lặp."
   },
   "grief": {
     "heading": "Đau buồn đến theo từng đợt sóng, không phải các giai đoạn",
@@ -539,7 +545,8 @@
     "breatheTitle": "Thở qua cơn sóng này",
     "breatheBody": "90 giây thở chậm rãi, có ý thức chứng kiến.",
     "talkToThera": "Trò chuyện với Thera",
-    "footer": "hoặc chỉ ngồi đây. ngọn nến là đủ."
+    "footer": "hoặc chỉ ngồi đây. ngọn nến là đủ.",
+    "howItWorks": "Nỗi đau không thể sửa chữa, chỉ có thể đi qua. Hãy chọn điều gì cảm thấy khả thi lúc này — ngồi cùng một kỷ niệm, viết ra điều bạn chưa nói được, hoặc chỉ hít thở trong một phút."
   },
   "cant_sleep": {
     "headingPlain": "Đêm đang trở nên dài.",
@@ -578,7 +585,8 @@
     "scanPart8": "chân của bạn",
     "scanPart9": "bàn chân của bạn",
     "done": "Vậy là đủ cho tối nay.",
-    "doneBody": "Để đôi mắt khép lại khi chúng muốn."
+    "doneBody": "Để đôi mắt khép lại khi chúng muốn.",
+    "howItWorks": "Ba công cụ chậm cho một tâm trí không ngừng hoạt động: thở theo nhịp, viết ra điều đang lặp lại, hoặc quét cơ thể đưa sự chú ý qua từng phần của bạn cho đến khi đủ nặng để nghỉ ngơi."
   },
   "ground": {
     "sense5Name": "những thứ bạn có thể nhìn thấy",
@@ -598,7 +606,8 @@
     "tapToContinue": "chạm vào thẻ được đánh dấu để tiếp tục",
     "done": "Bạn đang ở đây.",
     "coldWater": "Nước lạnh",
-    "talkToThera": "Trò chuyện với Thera"
+    "talkToThera": "Trò chuyện với Thera",
+    "howItWorks": "Kỹ thuật 5-4-3-2-1: gọi tên 5 thứ bạn thấy, 4 thứ bạn có thể chạm, 3 thứ bạn nghe, 2 thứ bạn ngửi, 1 thứ bạn nếm được — theo thứ tự đó. Đi qua các giác quan kéo sự chú ý của bạn ra khỏi đầu và trở lại căn phòng."
   },
   "faraway": {
     "heading": "Hãy tìm đường trở về, thật chậm rãi",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "Một câu đúng ngay bây giờ.",
     "anchor03Placeholder": "Tôi đang ở đây. Đây là hiện tại.",
     "slowBodyScan": "Quét cơ thể chậm rãi",
-    "talkToThera": "Trò chuyện với Thera"
+    "talkToThera": "Trò chuyện với Thera",
+    "howItWorks": "Ba điểm neo nhỏ để trở lại căn phòng: gọi tên nơi bạn đang ở, nhận ra một điều vẫn còn đúng, và viết nó ra. Sự phân ly giảm đi khi các giác quan của bạn có thứ gì đó thực để bám vào."
   },
   "anger": {
     "menuHeadingPlain": "Tức giận là",
@@ -647,7 +657,8 @@
     "underneathWord4": "đau buồn",
     "underneathWord5": "xấu hổ",
     "underneathWord6": "nhu cầu chưa được đáp ứng",
-    "namingEnough": "gọi tên nó là đủ. không cần câu trả lời."
+    "namingEnough": "gọi tên nó là đủ. không cần câu trả lời.",
+    "howItWorks": "Giận dữ cần một nơi để đi trước khi nó có thể nói ra. Di chuyển cơ thể trong 90 giây, viết không lọc, hoặc gọi tên điều ẩn dưới nó — điều gì cảm thấy chân thật nhất lúc này."
   },
   "lonely": {
     "headingPlain": "Cô đơn là một nỗi đau thật sự.",
@@ -665,7 +676,8 @@
     "talkToThera": "Trò chuyện với Thera",
     "talkToTheraBody": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này.",
     "enoughForNow": "vậy là đủ cho bây giờ",
-    "done": "Bạn đã nói điều đó ở đâu đó. Đó không phải là không có gì."
+    "done": "Bạn đã nói điều đó ở đâu đó. Đó không phải là không có gì.",
+    "howItWorks": "Ba cách để cảm thấy ít cô đơn hơn: viết những gì bạn muốn nói với ai đó, dù không bao giờ gửi; tìm người trong một Circle; hoặc nói chuyện với Thera. Làm một trong số đó, theo bất kỳ thứ tự nào."
   },
   "panicky": {
     "headingPlain": "Cơ thể bạn đang báo động.",
@@ -685,6 +697,7 @@
     "closingQuote": "Cơn sóng sẽ qua đi. Luôn luôn như vậy.",
     "talkToThera": "Trò chuyện với Thera",
     "needGrounding": "Tôi cần tiếp đất",
-    "done": "Cơn sóng sẽ qua đi. Luôn luôn như vậy."
+    "done": "Cơn sóng sẽ qua đi. Luôn luôn như vậy.",
+    "howItWorks": "Hoảng loạn là trạng thái của cơ thể, không phải vấn đề suy nghĩ — ba điều này tác động trực tiếp lên cơ thể: làm mát, cảm nhận chân chạm đất, rồi làm chậm nhịp thở, theo thứ tự đó."
   }
 }

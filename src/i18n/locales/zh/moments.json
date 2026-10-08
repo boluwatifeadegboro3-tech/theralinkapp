@@ -408,7 +408,8 @@
     "thatsEnough": "这样就够了",
     "tryGrounding": "试试稳定练习",
     "talkToThera": "和Thera聊聊",
-    "done": "你把它稍微慢下来了。"
+    "done": "你把它稍微慢下来了。",
+    "howItWorks": "说出脑中盘旋的东西，决定它是需要你现在关注还是可以等等，然后放慢呼吸几轮。焦虑往往在念头有地方可去之后就会缓解。"
   },
   "numb": {
     "headingPlain": "麻木是一种保护。",
@@ -426,7 +427,8 @@
     "notePlaceholder": "不必有压力，一个词也可以。",
     "talkToThera": "和Thera聊聊",
     "thatsEnough": "这样就够了",
-    "done": "你陪着它待了一会儿，这很重要。"
+    "done": "你陪着它待了一会儿，这很重要。",
+    "howItWorks": "麻木是一种保护，不是需要快速解决的问题。这些是重新开始感受的小小、无压力的推动——留意一件事，不要强迫任何事。"
   },
   "low": {
     "headingPlain": "低落是被允许的。",
@@ -453,7 +455,8 @@
     "careSaid": "你的一件关怀自己的事：{{care}}。今天，小小的也算数。",
     "savedNote": "已保存到你的日记，这一天会成为Theralink为你记录的一部分。",
     "twoMinuteReset": "两分钟重置",
-    "seeJournal": "查看你的日记"
+    "seeJournal": "查看你的日记",
+    "howItWorks": "说出沉重感，选一个小小的照顾自己的行动，并记下以前有帮助的东西——不是为了立刻提升心情，只是为了今天见证自己。"
   },
   "overthinking": {
     "headingPlain": "你的大脑在打转。",
@@ -481,7 +484,8 @@
     "savedBody": "现在它不必一直留在你的脑海里了。准备好了随时回来看看。",
     "underneathHeading": "谢谢你愿意深入探索。",
     "underneathBody": "无论你发现了什么，它都已保存。你可以随时回来继续。",
-    "tryExerciseNow": "试试平静练习"
+    "tryExerciseNow": "试试平静练习",
+    "howItWorks": "写下来，把它从脑中取出——然后，如果你愿意，60秒的断路练习会给身体一件实际可做的事，而不是在脑中打转。写字和这个练习都可以用；用其中一个不代表排除另一个。"
   },
   "overwhelmed": {
     "settleHeading": "先让呼吸慢下来。",
@@ -514,7 +518,8 @@
       "stepWithPick": "花五分钟处理\"{{pick}}\"最开始的一小部分。今天不做别的了。",
       "stepDefault": "喝一杯水，然后做眼前唯一的一件事。",
       "why": "现在从小事做起就够了。"
-    }
+    },
+    "howItWorks": "先随着圆圈的扩大和缩小，进行缓慢而有节奏的呼吸——不需要思考。然后你会把压在心头的事情倾倒出来，我们会帮你选出一件事作为开始。"
   },
   "spiralling": {
     "heading": "让我们一起慢慢来",
@@ -526,7 +531,8 @@
     "tryGrounding": "试试稳定练习",
     "talkToThera": "和Thera聊聊",
     "done": "已经完成 {{target}} 轮了。",
-    "doneBody": "留意你的肩膀，留意你的下颌。"
+    "doneBody": "留意你的肩膀，留意你的下颌。",
+    "howItWorks": "这是4-7-8呼吸法：吸气4秒，屏息7秒，呼气8秒。长长的呼气能放慢心跳，告诉身体停止打转是安全的。"
   },
   "grief": {
     "heading": "悲伤是一波一波的，不是分阶段的",
@@ -539,7 +545,8 @@
     "breatheTitle": "呼吸，度过这一波情绪",
     "breatheBody": "90秒缓慢的、被见证的呼吸。",
     "talkToThera": "和Thera聊聊",
-    "footer": "或者就坐在这里，这支蜡烛就足够了。"
+    "footer": "或者就坐在这里，这支蜡烛就足够了。",
+    "howItWorks": "悲伤无法被修复，只能被穿越。选一个此刻感觉可行的方式——陪着一段记忆坐一会儿，写下没能说出的话，或者只是呼吸一分钟。"
   },
   "cant_sleep": {
     "headingPlain": "这个夜晚正变得漫长。",
@@ -578,7 +585,8 @@
     "scanPart8": "你的双腿",
     "scanPart9": "你的双脚",
     "done": "今晚这样就够了。",
-    "doneBody": "让你的眼睛想闭上就闭上。"
+    "doneBody": "让你的眼睛想闭上就闭上。",
+    "howItWorks": "三个舒缓的方法，给一个停不下来的大脑：有节奏的呼吸、写下反复出现的想法，或是让注意力依次扫过身体每个部位，直到它足够沉重可以休息的身体扫描。"
   },
   "ground": {
     "sense5Name": "你能看到的东西",
@@ -598,7 +606,8 @@
     "tapToContinue": "点击高亮的卡片继续",
     "done": "你回来了。",
     "coldWater": "冷水",
-    "talkToThera": "和Thera聊聊"
+    "talkToThera": "和Thera聊聊",
+    "howItWorks": "5-4-3-2-1技巧：按顺序说出你能看到的5件东西、能触摸到的4件、能听到的3件、能闻到的2件、能品尝到的1件。依次过一遍感官，能把注意力从脑中拉回房间。"
   },
   "faraway": {
     "heading": "让我们慢慢找到回来的路",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "一句此刻真实的话。",
     "anchor03Placeholder": "我在这里，此刻就是现在。",
     "slowBodyScan": "缓慢的身体扫描",
-    "talkToThera": "和Thera聊聊"
+    "talkToThera": "和Thera聊聊",
+    "howItWorks": "三个回到房间的小锚点：说出你在哪里，注意一件仍然真实的事情，并把它写下来。当感官找到真实的东西可以依附时，解离感会减轻。"
   },
   "anger": {
     "menuHeadingPlain": "愤怒是",
@@ -647,7 +657,8 @@
     "underneathWord4": "悲伤",
     "underneathWord5": "羞耻",
     "underneathWord6": "未被满足的需要",
-    "namingEnough": "说出它的名字就够了，不需要给出答案。"
+    "namingEnough": "说出它的名字就够了，不需要给出答案。",
+    "howItWorks": "愤怒在能说出来之前需要一个去处。动一动身体90秒，不加筛选地写下来，或说出它底下藏着什么——此刻最真实的那个。"
   },
   "lonely": {
     "headingPlain": "孤独是一种真实的痛。",
@@ -665,7 +676,8 @@
     "talkToThera": "和Thera聊聊",
     "talkToTheraBody": "不能替代真实的联结，但此刻可以是一种陪伴。",
     "enoughForNow": "现在这样就够了",
-    "done": "你把它说了出来，这不是没有意义的。"
+    "done": "你把它说了出来，这不是没有意义的。",
+    "howItWorks": "三种减少孤独感的方式：写下你想对某人说的话，即使从不发出；在圈子里找人；或和Thera聊聊。随便做一种，顺序不限。"
   },
   "panicky": {
     "headingPlain": "你的身体正在拉响警报。",
@@ -685,6 +697,7 @@
     "closingQuote": "这波情绪会过去，它一直都会过去。",
     "talkToThera": "和Thera聊聊",
     "needGrounding": "我需要稳定练习",
-    "done": "这波情绪会过去，它一直都会过去。"
+    "done": "这波情绪会过去，它一直都会过去。",
+    "howItWorks": "恐慌是一种身体状态，不是思维问题——这三件事直接作用于身体：先降温，感受脚踩在地上，然后放慢呼吸，按这个顺序。"
   }
 }

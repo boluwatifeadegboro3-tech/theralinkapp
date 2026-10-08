@@ -408,7 +408,8 @@
     "thatsEnough": "das reicht",
     "tryGrounding": "Erdung versuchen",
     "talkToThera": "Sprich mit Thera",
-    "done": "Du hast es ein Stück verlangsamt."
+    "done": "Du hast es ein Stück verlangsamt.",
+    "howItWorks": "Benenne, was dich umkreist, entscheide, ob es jetzt deine Aufmerksamkeit braucht oder warten kann, und verlangsame dann für ein paar Runden deine Atmung. Angst lässt oft nach, sobald der Gedanke einen Ort hat, an den er gehen kann."
   },
   "numb": {
     "headingPlain": "Taubheit ist Schutz.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Kein Druck. Ein Wort reicht.",
     "talkToThera": "Sprich mit Thera",
     "thatsEnough": "Das reicht",
-    "done": "Du bist dabeigeblieben. Das zählt."
+    "done": "Du bist dabeigeblieben. Das zählt.",
+    "howItWorks": "Betäubung schützt dich, sie ist kein Problem, das man schnell lösen muss. Das sind kleine, druckfreie Anstöße, wieder etwas zu fühlen — bemerke eine Sache, erzwinge nichts."
   },
   "low": {
     "headingPlain": "Niedergeschlagen sein ist erlaubt.",
@@ -453,7 +455,8 @@
     "careSaid": "Deine eine Sache, die guttat: {{care}}. Klein zählt heute.",
     "savedNote": "In deinem Journal gespeichert, damit dieser Tag Teil dessen ist, was Theralink für dich festhält.",
     "twoMinuteReset": "Ein Zwei-Minuten-Reset",
-    "seeJournal": "Journal ansehen"
+    "seeJournal": "Journal ansehen",
+    "howItWorks": "Das Gewicht benennen, eine kleine Geste der Fürsorge wählen und festhalten, was früher geholfen hat — nicht um deine Stimmung sofort zu heben, sondern um dir selbst heute Gesellschaft zu leisten."
   },
   "overthinking": {
     "headingPlain": "Dein Kopf dreht sich im Kreis.",
@@ -481,7 +484,8 @@
     "savedBody": "Es muss gerade nicht in deinem Kopf bleiben. Komm zurück, wann immer du bereit bist.",
     "underneathHeading": "Danke, dass du tiefer gegangen bist.",
     "underneathBody": "Was auch immer du gefunden hast, es ist gespeichert. Du kannst jederzeit darauf zurückkommen.",
-    "tryExerciseNow": "Beruhigungsübung jetzt versuchen"
+    "tryExerciseNow": "Beruhigungsübung jetzt versuchen",
+    "howItWorks": "Schreib es auf, um es aus deinem Kopf zu bekommen — danach gibt dir, wenn du willst, der 60-Sekunden-Unterbrecher deinem Körper etwas Physisches zu tun, statt sich im Kreis zu drehen. Schreiben und die Übung bleiben beide verfügbar; keines schließt das andere aus."
   },
   "overwhelmed": {
     "settleHeading": "Lass uns zuerst den Atem verlangsamen.",
@@ -514,7 +518,8 @@
       "stepWithPick": "Widme fünf Minuten dem ersten kleinen Teil von „{{pick}}“. Nichts weiter für heute.",
       "stepDefault": "Trink ein Glas Wasser und tu dann die eine Sache, die bereits vor dir liegt.",
       "why": "Klein anzufangen reicht im Moment."
-    }
+    },
+    "howItWorks": "Zuerst ein langsamer, gleichmäßiger Atemzug im Takt des wachsenden und schrumpfenden Kreises — kein Nachdenken nötig. Danach legst du ab, was dich belastet, und wir helfen dir, nur eine Sache zum Anfangen auszuwählen."
   },
   "spiralling": {
     "heading": "Lass uns das gemeinsam verlangsamen",
@@ -526,7 +531,8 @@
     "tryGrounding": "Versuch stattdessen Erdung",
     "talkToThera": "Sprich mit Thera",
     "done": "Das waren {{target}} Runden.",
-    "doneBody": "Bemerk deine Schultern. Bemerk deinen Kiefer."
+    "doneBody": "Bemerk deine Schultern. Bemerk deinen Kiefer.",
+    "howItWorks": "Das ist die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Das lange Ausatmen verlangsamt deinen Herzschlag und signalisiert deinem Körper, dass es sicher ist, aufzuhören zu kreisen."
   },
   "grief": {
     "heading": "Trauer kommt in Wellen, nicht in Phasen",
@@ -539,7 +545,8 @@
     "breatheTitle": "Atme durch diese Welle",
     "breatheBody": "90 Sekunden langsamer, bewusster Atem.",
     "talkToThera": "Sprich mit Thera",
-    "footer": "oder bleib hier sitzen. die Kerze reicht."
+    "footer": "oder bleib hier sitzen. die Kerze reicht.",
+    "howItWorks": "Trauer lässt sich nicht beheben, nur durchleben. Wähle, was sich jetzt möglich anfühlt — bei einer Erinnerung verweilen, schreiben, was du nicht sagen konntest, oder einfach eine Minute atmen."
   },
   "cant_sleep": {
     "headingPlain": "Die Nacht zieht sich.",
@@ -578,7 +585,8 @@
     "scanPart8": "deine Beine",
     "scanPart9": "deine Füße",
     "done": "Das reicht für heute Nacht.",
-    "doneBody": "Lass deine Augen zufallen, wann immer sie wollen."
+    "doneBody": "Lass deine Augen zufallen, wann immer sie wollen.",
+    "howItWorks": "Drei langsame Werkzeuge für einen Kopf, der nicht abschaltet: getaktete Atmung, aufschreiben, was sich im Kreis dreht, oder ein Körper-Scan, der deine Aufmerksamkeit durch jeden Teil von dir führt, bis er schwer genug ist, um zu ruhen."
   },
   "ground": {
     "sense5Name": "Dinge, die du siehst",
@@ -598,7 +606,8 @@
     "tapToContinue": "tipp auf die markierte Karte, um weiterzumachen",
     "done": "Du bist hier.",
     "coldWater": "Kaltes Wasser",
-    "talkToThera": "Sprich mit Thera"
+    "talkToThera": "Sprich mit Thera",
+    "howItWorks": "Die 5-4-3-2-1-Technik: nenne 5 Dinge, die du siehst, 4, die du berühren kannst, 3, die du hörst, 2, die du riechst, 1, das du schmeckst — in dieser Reihenfolge. Die Sinne durchzugehen holt deine Aufmerksamkeit aus deinem Kopf zurück in den Raum."
   },
   "faraway": {
     "heading": "Lass uns langsam deinen Weg zurückfinden",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "Ein Satz, der gerade wahr ist.",
     "anchor03Placeholder": "Ich bin hier. Das ist jetzt.",
     "slowBodyScan": "Langsamer Körper-Scan",
-    "talkToThera": "Sprich mit Thera"
+    "talkToThera": "Sprich mit Thera",
+    "howItWorks": "Drei kleine Ankerpunkte zurück in den Raum: benenne, wo du bist, bemerke eine Sache, die noch wahr ist, und schreib sie auf. Dissoziation lässt nach, wenn deine Sinne etwas Echtes zum Festhalten haben."
   },
   "anger": {
     "menuHeadingPlain": "Wut ist",
@@ -647,7 +657,8 @@
     "underneathWord4": "Trauer",
     "underneathWord5": "Scham",
     "underneathWord6": "unerfülltes Bedürfnis",
-    "namingEnough": "es benennen reicht. keine Antwort nötig."
+    "namingEnough": "es benennen reicht. keine Antwort nötig.",
+    "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt."
   },
   "lonely": {
     "headingPlain": "Einsamkeit ist ein echter Schmerz.",
@@ -665,7 +676,8 @@
     "talkToThera": "Sprich mit Thera",
     "talkToTheraBody": "Kein Ersatz für echte Verbindung. Nur gerade eine Präsenz.",
     "enoughForNow": "das reicht für jetzt",
-    "done": "Du hast es irgendwo gesagt. Das ist nicht nichts."
+    "done": "Du hast es irgendwo gesagt. Das ist nicht nichts.",
+    "howItWorks": "Drei Wege, dich weniger allein zu fühlen: schreib, was du jemandem sagen würdest, auch wenn du es nie schickst; finde Menschen in einem Circle; oder sprich mit Thera darüber. Mach eines davon, in beliebiger Reihenfolge."
   },
   "panicky": {
     "headingPlain": "Dein Körper schlägt Alarm.",
@@ -685,6 +697,7 @@
     "closingQuote": "Die Welle wird vorbeiziehen. Das tut sie immer.",
     "talkToThera": "Sprich mit Thera",
     "needGrounding": "Ich brauche Erdung",
-    "done": "Die Welle wird vorbeiziehen. Das tut sie immer."
+    "done": "Die Welle wird vorbeiziehen. Das tut sie immer.",
+    "howItWorks": "Panik ist ein Körperzustand, kein Denkproblem — diese drei wirken direkt auf den Körper: abkühlen, deine Füße auf dem Boden fühlen, dann deine Atmung verlangsamen, in dieser Reihenfolge."
   }
 }

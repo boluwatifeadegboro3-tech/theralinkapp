@@ -85,10 +85,13 @@ export default function Lonely() {
             {t('lonely.subtitle')}
           </p>
           <p
-            className="text-[14px] italic mt-5 mb-6"
+            className="text-[14px] italic mt-5 mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(58,44,29,0.8)' }}
           >
             “{t('lonely.quote')}”
+          </p>
+          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
+            ⓘ {t('lonely.howItWorks')}
           </p>
 
           {nextStep && (

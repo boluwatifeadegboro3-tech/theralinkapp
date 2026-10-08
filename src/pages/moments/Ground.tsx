@@ -70,6 +70,9 @@ export default function Ground() {
         >
           {t('ground.countdown')}
         </p>
+        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(107,58,42,0.75)' }}>
+          ⓘ {t('ground.howItWorks')}
+        </p>
       </div>
 
       {!done ? (

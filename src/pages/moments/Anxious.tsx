@@ -74,6 +74,9 @@ export default function Anxious() {
           >
             “{t('anxious.quote')}”
           </p>
+          <p className="text-[12.5px] mb-5" style={{ color: SOFT }}>
+            ⓘ {t('anxious.howItWorks')}
+          </p>
 
           <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('anxious.stepLabel', { step: step + 1 })}

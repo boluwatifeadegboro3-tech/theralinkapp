@@ -408,7 +408,8 @@
     "thatsEnough": "dat is genoeg",
     "tryGrounding": "Probeer te aarden",
     "talkToThera": "Praat met Thera",
-    "done": "Je hebt het een tandje vertraagd."
+    "done": "Je hebt het een tandje vertraagd.",
+    "howItWorks": "Benoem wat er rondmaalt, besluit of het nu je aandacht nodig heeft of kan wachten, en vertraag dan je ademhaling voor een paar rondes. Angst neemt vaak af zodra de gedachte een plek heeft om naartoe te gaan."
   },
   "numb": {
     "headingPlain": "Gevoelloosheid is bescherming.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Geen druk. Eén woord is prima.",
     "talkToThera": "Praat met Thera",
     "thatsEnough": "Dat is genoeg",
-    "done": "Je bleef erbij. Dat telt."
+    "done": "Je bleef erbij. Dat telt.",
+    "howItWorks": "Verdoving beschermt je, het is geen probleem dat snel opgelost moet worden. Dit zijn kleine, drukloze zetjes om weer iets te voelen — merk één ding op, forceer niets."
   },
   "low": {
     "headingPlain": "Somber zijn mag.",
@@ -453,7 +455,8 @@
     "careSaid": "Jouw daad van zorg: {{care}}. Klein telt vandaag.",
     "savedNote": "Opgeslagen in je dagboek, zodat deze dag onderdeel is van wat Theralink voor je bijhoudt.",
     "twoMinuteReset": "Een reset van twee minuten",
-    "seeJournal": "Bekijk je dagboek"
+    "seeJournal": "Bekijk je dagboek",
+    "howItWorks": "Het gewicht benoemen, één kleine daad van zorg kiezen, en opschrijven wat eerder heeft geholpen — niet om je stemming meteen op te tillen, alleen om jezelf vandaag getuige te zijn."
   },
   "overthinking": {
     "headingPlain": "Je brein zit in een lus.",
@@ -481,7 +484,8 @@
     "savedBody": "Het hoeft nu niet meer in je hoofd te blijven. Kom erop terug wanneer je er klaar voor bent.",
     "underneathHeading": "Bedankt dat je dieper bent gegaan.",
     "underneathBody": "Wat je ook ontdekte, het is opgeslagen. Je kunt er altijd op terugkomen.",
-    "tryExerciseNow": "Probeer de rustgevende oefening"
+    "tryExerciseNow": "Probeer de rustgevende oefening",
+    "howItWorks": "Schrijf het op om het uit je hoofd te krijgen — daarna geeft de 60-secondenonderbreking, als je wilt, je lichaam iets fysieks te doen in plaats van rondjes te draaien. Schrijven en de oefening blijven allebei beschikbaar; het ene sluit het andere niet uit."
   },
   "overwhelmed": {
     "settleHeading": "Laten we eerst de ademhaling vertragen.",
@@ -514,7 +518,8 @@
       "stepWithPick": "Besteed vijf minuten aan het eerste kleine stukje van \"{{pick}}\". Verder niets vandaag.",
       "stepDefault": "Drink een glas water en doe dan het ene ding dat al vóór je ligt.",
       "why": "Klein beginnen is voor nu genoeg."
-    }
+    },
+    "howItWorks": "Eerst een langzame, gelijkmatige ademhaling, in het tempo van de cirkel die groeit en krimpt — geen nadenken nodig. Daarna leg je af wat op je drukt en helpen we je om maar één ding te kiezen om mee te beginnen."
   },
   "spiralling": {
     "heading": "Laten we dit samen vertragen",
@@ -526,7 +531,8 @@
     "tryGrounding": "Probeer in plaats daarvan te aarden",
     "talkToThera": "Praat met Thera",
     "done": "Dat zijn {{target}} rondes.",
-    "doneBody": "Merk je schouders op. Merk je kaak op."
+    "doneBody": "Merk je schouders op. Merk je kaak op.",
+    "howItWorks": "Dit is 4-7-8-ademhaling: adem 4 tellen in, houd 7 tellen vast, adem 8 tellen uit. De lange uitademing vertraagt je hartslag en vertelt je lichaam dat het veilig is om te stoppen met tollen."
   },
   "grief": {
     "heading": "Verdriet komt in golven, niet in fasen",
@@ -539,7 +545,8 @@
     "breatheTitle": "Adem door deze golf heen",
     "breatheBody": "90 seconden langzame, bewuste ademhaling.",
     "talkToThera": "Praat met Thera",
-    "footer": "of zit hier gewoon. de kaars is genoeg."
+    "footer": "of zit hier gewoon. de kaars is genoeg.",
+    "howItWorks": "Verdriet is niet te repareren, alleen te doorleven. Kies wat nu mogelijk voelt — bij een herinnering stilstaan, schrijven wat je niet kon zeggen, of gewoon een minuut ademen."
   },
   "cant_sleep": {
     "headingPlain": "De nacht duurt lang.",
@@ -578,7 +585,8 @@
     "scanPart8": "je benen",
     "scanPart9": "je voeten",
     "done": "Dat is genoeg voor vanavond.",
-    "doneBody": "Laat je ogen sluiten wanneer ze willen."
+    "doneBody": "Laat je ogen sluiten wanneer ze willen.",
+    "howItWorks": "Drie langzame middelen voor een geest die niet uitgaat: ritmisch ademen, opschrijven wat ronddraait, of een bodyscan die je aandacht door elk deel van jou leidt tot het zwaar genoeg is om te rusten."
   },
   "ground": {
     "sense5Name": "dingen die je kunt zien",
@@ -598,7 +606,8 @@
     "tapToContinue": "tik op de gemarkeerde kaart om door te gaan",
     "done": "Je bent hier.",
     "coldWater": "Koud water",
-    "talkToThera": "Praat met Thera"
+    "talkToThera": "Praat met Thera",
+    "howItWorks": "De 5-4-3-2-1-techniek: noem 5 dingen die je ziet, 4 die je kunt aanraken, 3 die je hoort, 2 die je ruikt, 1 die je proeft — in die volgorde. Door je zintuigen te doorlopen trek je je aandacht uit je hoofd en terug naar de kamer."
   },
   "faraway": {
     "heading": "Laten we langzaam je weg terug vinden",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "Eén zin die nu waar is.",
     "anchor03Placeholder": "Ik ben hier. Dit is nu.",
     "slowBodyScan": "Langzame bodyscan",
-    "talkToThera": "Praat met Thera"
+    "talkToThera": "Praat met Thera",
+    "howItWorks": "Drie kleine ankers terug naar de kamer: benoem waar je bent, merk één ding op dat nog waar is, en schrijf het op. Dissociatie neemt af wanneer je zintuigen iets echts hebben om vast te houden."
   },
   "anger": {
     "menuHeadingPlain": "Woede is",
@@ -647,7 +657,8 @@
     "underneathWord4": "verdriet",
     "underneathWord5": "schaamte",
     "underneathWord6": "onvervulde behoefte",
-    "namingEnough": "benoemen is genoeg. geen antwoord vereist."
+    "namingEnough": "benoemen is genoeg. geen antwoord vereist.",
+    "howItWorks": "Woede heeft een plek nodig om naartoe te gaan voordat ze kan spreken. Beweeg je lichaam 90 seconden, schrijf ongefilterd, of benoem wat erónder ligt — wat nu het meest waar aanvoelt."
   },
   "lonely": {
     "headingPlain": "Eenzaamheid is een echte pijn.",
@@ -665,7 +676,8 @@
     "talkToThera": "Praat met Thera",
     "talkToTheraBody": "Geen vervanging voor echte verbinding. Gewoon nu even aanwezig zijn.",
     "enoughForNow": "dat is voorlopig genoeg",
-    "done": "Je hebt het ergens gezegd. Dat is niet niks."
+    "done": "Je hebt het ergens gezegd. Dat is niet niks.",
+    "howItWorks": "Drie manieren om je minder alleen te voelen: schrijf wat je tegen iemand zou zeggen, ook als je het nooit verstuurt; vind mensen in een Circle; of praat erover met Thera. Doe er een, in welke volgorde dan ook."
   },
   "panicky": {
     "headingPlain": "Je lichaam slaat alarm.",
@@ -685,6 +697,7 @@
     "closingQuote": "De golf gaat voorbij. Dat gebeurt altijd.",
     "talkToThera": "Praat met Thera",
     "needGrounding": "Ik heb aarding nodig",
-    "done": "De golf gaat voorbij. Dat gebeurt altijd."
+    "done": "De golf gaat voorbij. Dat gebeurt altijd.",
+    "howItWorks": "Paniek is een lichamelijke toestand, geen denkprobleem — deze drie werken direct op het lichaam: afkoelen, je voeten op de grond voelen, en dan je ademhaling vertragen, in die volgorde."
   }
 }

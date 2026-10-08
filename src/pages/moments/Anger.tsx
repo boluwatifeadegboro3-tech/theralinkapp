@@ -82,6 +82,9 @@ export default function Anger() {
             >
               {t('anger.menuQuote')}
             </p>
+            <p className="text-[12.5px] mt-3" style={{ color: 'rgba(247,244,239,0.7)' }}>
+              ⓘ {t('anger.howItWorks')}
+            </p>
           </div>
 
           <div className="space-y-3 mt-3">

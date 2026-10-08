@@ -103,10 +103,13 @@ export default function CantSleep() {
           </p>
 
           <p
-            className="text-[14px] italic text-center mt-6 mb-6 px-2"
+            className="text-[14px] italic text-center mt-6 mb-3 px-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,242,248,0.8)' }}
           >
             “{t('cant_sleep.quote')}”
+          </p>
+          <p className="text-[12.5px] text-center mb-6 px-2" style={{ color: SOFT }}>
+            ⓘ {t('cant_sleep.howItWorks')}
           </p>
 
           {completed.length > 0 && nextTool && (

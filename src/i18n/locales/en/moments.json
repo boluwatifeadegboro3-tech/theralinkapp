@@ -408,7 +408,8 @@
     "thatsEnough": "that's enough",
     "tryGrounding": "Try grounding",
     "talkToThera": "Talk to Thera",
-    "done": "You slowed it down a notch."
+    "done": "You slowed it down a notch.",
+    "howItWorks": "Name what's circling, decide if it needs you right now or can wait, then slow your breathing for a few rounds. Anxiety often eases once the thought has somewhere to go."
   },
   "numb": {
     "headingPlain": "Numbness is protection.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "No pressure. A word is fine.",
     "talkToThera": "Talk to Thera",
     "thatsEnough": "That's enough",
-    "done": "You stayed with it. That counts."
+    "done": "You stayed with it. That counts.",
+    "howItWorks": "Numbness is protective, not a problem to fix quickly. These are small, no-pressure nudges toward feeling something again — notice one thing, don't force anything."
   },
   "low": {
     "headingPlain": "Low is allowed.",
@@ -453,7 +455,8 @@
     "careSaid": "Your one act of care: {{care}}. Small counts today.",
     "savedNote": "Saved to your journal, so this day is part of what Theralink tracks for you.",
     "twoMinuteReset": "A two minute reset",
-    "seeJournal": "See your journal"
+    "seeJournal": "See your journal",
+    "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before — not to lift your mood right away, just to be witnessed by yourself today."
   },
   "overthinking": {
     "headingPlain": "Your brain is looping.",
@@ -481,7 +484,8 @@
     "savedHeading": "That's written down.",
     "savedBody": "It doesn't have to stay in your head right now. Come back to it whenever you're ready.",
     "underneathHeading": "Thank you for going deeper.",
-    "underneathBody": "Whatever you found, it's saved. You can pick this back up anytime."
+    "underneathBody": "Whatever you found, it's saved. You can pick this back up anytime.",
+    "howItWorks": "Write it down to get it out of your head — then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other."
   },
   "overwhelmed": {
     "settleHeading": "Let's slow the breath first.",
@@ -514,7 +518,8 @@
       "stepWithPick": "Give five minutes to the first small part of \"{{pick}}\". Nothing else today.",
       "stepDefault": "Drink a glass of water, then do the one thing already in front of you.",
       "why": "Small is enough right now."
-    }
+    },
+    "howItWorks": "A slow paced breath first, in time with the circle growing and shrinking — no thinking required. Then you'll offload what's weighing on you and we'll help you pick just one thing to start with."
   },
   "spiralling": {
     "heading": "Let's slow this down together",
@@ -526,7 +531,8 @@
     "tryGrounding": "Try grounding instead",
     "talkToThera": "Talk to Thera",
     "done": "That's {{target}} rounds.",
-    "doneBody": "Notice your shoulders. Notice your jaw."
+    "doneBody": "Notice your shoulders. Notice your jaw.",
+    "howItWorks": "This is 4-7-8 breathing — breathe in for 4, hold for 7, breathe out for 8. The long exhale slows your heart rate and tells your body it's safe to stop spiraling."
   },
   "grief": {
     "heading": "Grief comes in waves, not stages",
@@ -539,7 +545,8 @@
     "breatheTitle": "Breathe through this wave",
     "breatheBody": "90 seconds of slow, witnessed breath.",
     "talkToThera": "Talk to Thera",
-    "footer": "or sit here. the candle is enough."
+    "footer": "or sit here. the candle is enough.",
+    "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now — sitting with a memory, writing what you didn't get to say, or just breathing for a minute."
   },
   "cant_sleep": {
     "headingPlain": "The night is being long.",
@@ -578,7 +585,8 @@
     "scanPart8": "your legs",
     "scanPart9": "your feet",
     "done": "That's enough for tonight.",
-    "doneBody": "Let your eyes close whenever they want to."
+    "doneBody": "Let your eyes close whenever they want to.",
+    "howItWorks": "Three slow tools for a mind that won't switch off: paced breathing, writing down what's looping, or a body scan that walks your attention through each part of you until it's heavy enough to rest."
   },
   "ground": {
     "sense5Name": "things you can see",
@@ -598,7 +606,8 @@
     "tapToContinue": "tap the highlighted card to continue",
     "done": "You're here.",
     "coldWater": "Cold water",
-    "talkToThera": "Talk to Thera"
+    "talkToThera": "Talk to Thera",
+    "howItWorks": "The 5-4-3-2-1 technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste — in that order. Working through the senses pulls your attention out of your head and back into the room."
   },
   "faraway": {
     "heading": "Let's find your way back, slowly",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "One sentence that's true right now.",
     "anchor03Placeholder": "I am here. This is now.",
     "slowBodyScan": "Slow body scan",
-    "talkToThera": "Talk to Thera"
+    "talkToThera": "Talk to Thera",
+    "howItWorks": "Three small anchors back into the room: name where you are, notice one thing that's still true, and write it down. Dissociation eases when your senses have something real to hold."
   },
   "anger": {
     "menuHeadingPlain": "Anger is",
@@ -647,7 +657,8 @@
     "underneathWord4": "grief",
     "underneathWord5": "shame",
     "underneathWord6": "unmet need",
-    "namingEnough": "naming is enough. no answer required."
+    "namingEnough": "naming is enough. no answer required.",
+    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it — whichever feels most true right now."
   },
   "lonely": {
     "headingPlain": "Lonely is a real ache.",
@@ -665,7 +676,8 @@
     "talkToThera": "Talk to Thera",
     "talkToTheraBody": "Not a replacement for real connection. Just a presence right now.",
     "enoughForNow": "that's enough for now",
-    "done": "You said it somewhere. That's not nothing."
+    "done": "You said it somewhere. That's not nothing.",
+    "howItWorks": "Three ways to feel less alone: write what you'd say to someone, even if you never send it; find people in a Circle; or talk it through with Thera. Do any of them, in any order."
   },
   "panicky": {
     "headingPlain": "Your body is alarming.",
@@ -685,6 +697,7 @@
     "closingQuote": "The wave will pass. It always does.",
     "talkToThera": "Talk to Thera",
     "needGrounding": "I need grounding",
-    "done": "The wave will pass. It always does."
+    "done": "The wave will pass. It always does.",
+    "howItWorks": "Panic is a body state, not a thinking problem — these three work on the body directly: cool down, feel your feet on the ground, then slow your breath, in that order."
   }
 }

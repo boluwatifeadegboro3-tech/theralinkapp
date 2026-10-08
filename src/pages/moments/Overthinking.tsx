@@ -102,6 +102,9 @@ export default function Overthinking() {
           >
             “{t('overthinking.quote')}”
           </p>
+          <p className="text-[12.5px] mb-4" style={{ color: SOFT }}>
+            ⓘ {t('overthinking.howItWorks')}
+          </p>
           <textarea
             autoFocus
             value={thought}

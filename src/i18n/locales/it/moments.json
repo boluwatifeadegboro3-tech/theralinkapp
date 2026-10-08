@@ -408,7 +408,8 @@
     "thatsEnough": "è abbastanza",
     "tryGrounding": "Prova il radicamento",
     "talkToThera": "Parla con Thera",
-    "done": "Lo hai rallentato un po'."
+    "done": "Lo hai rallentato un po'.",
+    "howItWorks": "Nomina ciò che ti gira in testa, decidi se ha bisogno di te ora o può aspettare, poi rallenta il respiro per qualche ciclo. L'ansia spesso si attenua quando il pensiero ha un posto dove andare."
   },
   "numb": {
     "headingPlain": "L'intorpidimento è protezione.",
@@ -426,7 +427,8 @@
     "notePlaceholder": "Nessuna pressione. Una parola va bene.",
     "talkToThera": "Parla con Thera",
     "thatsEnough": "È abbastanza",
-    "done": "Sei rimasto con questo. Conta."
+    "done": "Sei rimasto con questo. Conta.",
+    "howItWorks": "L'intorpidimento protegge, non è un problema da risolvere in fretta. Sono piccole spinte senza pressione verso il sentire di nuovo qualcosa — nota una cosa, non forzare nulla."
   },
   "low": {
     "headingPlain": "Sentirsi giù è permesso.",
@@ -453,7 +455,8 @@
     "careSaid": "Il tuo gesto di cura: {{care}}. Anche piccolo conta oggi.",
     "savedNote": "Salvato nel tuo diario, così questo giorno fa parte di ciò che Theralink traccia per te.",
     "twoMinuteReset": "Un reset di due minuti",
-    "seeJournal": "Vedi il tuo diario"
+    "seeJournal": "Vedi il tuo diario",
+    "howItWorks": "Nominare il peso, scegliere un piccolo gesto di cura, e annotare cosa ha aiutato prima — non per risollevare subito l'umore, solo per essere testimone di te stesso oggi."
   },
   "overthinking": {
     "headingPlain": "Il tuo cervello è in loop.",
@@ -481,7 +484,8 @@
     "savedBody": "Non deve più restare nella tua testa adesso. Torna quando sei pronto.",
     "underneathHeading": "Grazie per essere andato/a più a fondo.",
     "underneathBody": "Qualsiasi cosa tu abbia trovato, è salvata. Puoi riprenderla quando vuoi.",
-    "tryExerciseNow": "Prova l'esercizio calmante"
+    "tryExerciseNow": "Prova l'esercizio calmante",
+    "howItWorks": "Scrivilo per toglierlo dalla testa — poi, se vuoi, l'interruzione di 60 secondi dà al tuo corpo qualcosa di fisico da fare invece di girare in loop. Scrivere e l'esercizio restano entrambi disponibili; nessuno esclude l'altro."
   },
   "overwhelmed": {
     "settleHeading": "Prima rallentiamo il respiro.",
@@ -514,7 +518,8 @@
       "stepWithPick": "Dedica cinque minuti alla prima piccola parte di \"{{pick}}\". Nient'altro per oggi.",
       "stepDefault": "Bevi un bicchiere d'acqua, poi fai l'unica cosa già davanti a te.",
       "why": "Iniziare in piccolo è sufficiente per ora."
-    }
+    },
+    "howItWorks": "Prima un respiro lento e cadenzato, al ritmo del cerchio che si allarga e si restringe — senza bisogno di pensare. Poi lascerai andare ciò che ti pesa e ti aiuteremo a scegliere una sola cosa da cui partire."
   },
   "spiralling": {
     "heading": "Rallentiamolo insieme",
@@ -526,7 +531,8 @@
     "tryGrounding": "Prova invece il radicamento",
     "talkToThera": "Parla con Thera",
     "done": "Sono {{target}} cicli.",
-    "doneBody": "Nota le tue spalle. Nota la tua mascella."
+    "doneBody": "Nota le tue spalle. Nota la tua mascella.",
+    "howItWorks": "Questa è la respirazione 4-7-8: inspira per 4, trattieni per 7, espira per 8. L'espirazione lunga rallenta il battito cardiaco e dice al corpo che è sicuro smettere di andare in spirale."
   },
   "grief": {
     "heading": "Il lutto arriva a ondate, non a fasi",
@@ -539,7 +545,8 @@
     "breatheTitle": "Respira attraverso quest'onda",
     "breatheBody": "90 secondi di respiro lento e testimoniato.",
     "talkToThera": "Parla con Thera",
-    "footer": "oppure resta seduto qui. la candela basta."
+    "footer": "oppure resta seduto qui. la candela basta.",
+    "howItWorks": "Il dolore non si risolve, si attraversa soltanto. Scegli ciò che ora sembra possibile — restare con un ricordo, scrivere ciò che non sei riuscito a dire, o semplicemente respirare per un minuto."
   },
   "cant_sleep": {
     "headingPlain": "La notte si sta allungando.",
@@ -578,7 +585,8 @@
     "scanPart8": "le tue gambe",
     "scanPart9": "i tuoi piedi",
     "done": "Basta così per stasera.",
-    "doneBody": "Lascia che i tuoi occhi si chiudano quando vogliono."
+    "doneBody": "Lascia che i tuoi occhi si chiudano quando vogliono.",
+    "howItWorks": "Tre strumenti lenti per una mente che non si spegne: respirazione cadenzata, scrivere ciò che gira in loop, o una scansione corporea che porta l'attenzione attraverso ogni parte di te finché non è abbastanza pesante da riposare."
   },
   "ground": {
     "sense5Name": "cose che puoi vedere",
@@ -598,7 +606,8 @@
     "tapToContinue": "tocca la carta evidenziata per continuare",
     "done": "Sei qui.",
     "coldWater": "Acqua fredda",
-    "talkToThera": "Parla con Thera"
+    "talkToThera": "Parla con Thera",
+    "howItWorks": "La tecnica 5-4-3-2-1: nomina 5 cose che vedi, 4 che puoi toccare, 3 che senti, 2 che annusi, 1 che assapori — in quest'ordine. Passare attraverso i sensi riporta l'attenzione fuori dalla testa e dentro la stanza."
   },
   "faraway": {
     "heading": "Troviamo lentamente la strada di ritorno",
@@ -613,7 +622,8 @@
     "anchor03Prompt": "Una frase vera in questo momento.",
     "anchor03Placeholder": "Sono qui. Questo è adesso.",
     "slowBodyScan": "Scansione corporea lenta",
-    "talkToThera": "Parla con Thera"
+    "talkToThera": "Parla con Thera",
+    "howItWorks": "Tre piccoli ancoraggi per tornare nella stanza: nomina dove sei, nota una cosa che è ancora vera, e scrivila. La dissociazione si attenua quando i tuoi sensi hanno qualcosa di reale a cui aggrapparsi."
   },
   "anger": {
     "menuHeadingPlain": "La rabbia è",
@@ -647,7 +657,8 @@
     "underneathWord4": "lutto",
     "underneathWord5": "vergogna",
     "underneathWord6": "bisogno insoddisfatto",
-    "namingEnough": "nominarlo è già abbastanza. non serve una risposta."
+    "namingEnough": "nominarlo è già abbastanza. non serve una risposta.",
+    "howItWorks": "La rabbia ha bisogno di un posto dove andare prima di poter parlare. Muovi il corpo per 90 secondi, scrivi senza filtri, o nomina cosa c'è sotto — quello che ora sembra più vero."
   },
   "lonely": {
     "headingPlain": "La solitudine è un dolore reale.",
@@ -665,7 +676,8 @@
     "talkToThera": "Parla con Thera",
     "talkToTheraBody": "Non sostituisce una connessione reale. Solo una presenza adesso.",
     "enoughForNow": "per ora è abbastanza",
-    "done": "L'hai detto da qualche parte. Non è poco."
+    "done": "L'hai detto da qualche parte. Non è poco.",
+    "howItWorks": "Tre modi per sentirti meno solo: scrivi cosa diresti a qualcuno, anche se non lo invii mai; trova persone in un Circle; o parlane con Thera. Fai una di queste, in qualsiasi ordine."
   },
   "panicky": {
     "headingPlain": "Il tuo corpo sta suonando l'allarme.",
@@ -685,6 +697,7 @@
     "closingQuote": "L'onda passerà. Succede sempre.",
     "talkToThera": "Parla con Thera",
     "needGrounding": "Ho bisogno di radicamento",
-    "done": "L'onda passerà. Succede sempre."
+    "done": "L'onda passerà. Succede sempre.",
+    "howItWorks": "Il panico è uno stato del corpo, non un problema di pensiero — questi tre agiscono direttamente sul corpo: rinfrescati, senti i piedi a terra, poi rallenta il respiro, in quest'ordine."
   }
 }
