@@ -7,14 +7,21 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { saveActiveActivity, resumeStepFor, clearActiveActivity } from '@/lib/activeActivity';
 
 export default function Ground() {
   usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => resumeStepFor('ground'));
   const done = active >= 5;
+
+  // Remember the step so leaving mid-way never means starting over.
+  useEffect(() => {
+    if (done) clearActiveActivity('ground');
+    else if (active > 0) saveActiveActivity({ id: 'ground', title: '5-4-3-2-1 Grounding', route: '/moments/ground', step: active, total: 5 });
+  }, [active, done]);
 
   const SENSES = [
     { n: 5, name: t('ground.sense5Name'), hint: t('ground.sense5Hint') },

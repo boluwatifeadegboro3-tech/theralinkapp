@@ -377,6 +377,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           key.startsWith('theralink_draft_') ||
           key.startsWith('theralink_prefill_') ||
           key.startsWith('continuity-dismissed-') ||
+          key === 'theralink_active_activity' ||
           key.startsWith('theralink_focus_plan:') ||
           key.startsWith('theralink_focus_areas:')
         )

@@ -18,6 +18,7 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
+import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
@@ -287,6 +288,9 @@ export default function Dashboard() {
                 <PushPermissionPrompt />
               </PageErrorBoundary>
 
+              <PageErrorBoundary>
+                <ResumeActivityCard />
+              </PageErrorBoundary>
 
               <PageErrorBoundary>
                 <div data-tour="checkin-quick">

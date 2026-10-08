@@ -307,6 +307,9 @@ const router = createBrowserRouter(
         { path: "/guide", element: <AppGuide /> },
         { path: "/tools", element: <Toolkit /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
+        // Common short addresses people type or share in marketing.
+        { path: "/privacy", element: <Navigate to="/privacy-policy" replace /> },
+        { path: "/focus/areas", element: <Navigate to="/profile/focus-areas" replace /> },
         { path: "/history", element: <History /> },
         { path: "/focus/steps", element: <FocusSteps /> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
