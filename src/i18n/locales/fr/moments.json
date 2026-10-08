@@ -475,12 +475,13 @@
     "done": "La boucle est cassée pour l'instant.",
     "doneBody": "Si ça recommence, c'est normal. Tu sais comment l'interrompre.",
     "writtenLabel": "Ce que vous avez écrit",
-    "saveForLater": "Juste enregistrer ceci — je n'ai pas besoin de l'exercice",
+    "saveForLater": "Juste enregistrer ceci",
     "savedToast": "Enregistré. Vous le retrouverez dans votre Travail enregistré.",
     "savedHeading": "C'est écrit, maintenant.",
     "savedBody": "Il n'a plus besoin de rester dans votre tête maintenant. Revenez-y quand vous serez prêt.",
     "underneathHeading": "Merci d'être allé(e) plus loin.",
-    "underneathBody": "Quoi que vous ayez trouvé, c'est enregistré. Vous pouvez y revenir à tout moment."
+    "underneathBody": "Quoi que vous ayez trouvé, c'est enregistré. Vous pouvez y revenir à tout moment.",
+    "tryExerciseNow": "Essayer l'exercice calmant"
   },
   "overwhelmed": {
     "settleHeading": "Ralentissons d'abord la respiration.",

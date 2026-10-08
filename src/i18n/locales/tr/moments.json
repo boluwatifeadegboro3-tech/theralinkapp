@@ -475,12 +475,13 @@
     "done": "Döngü şimdilik kırıldı.",
     "doneBody": "Yeniden başlarsa, bu normaldir. Onu nasıl keseceğini biliyorsun.",
     "writtenLabel": "Yazdığın şey",
-    "saveForLater": "Sadece bunu kaydet — egzersize ihtiyacım yok",
+    "saveForLater": "Sadece bunu kaydet",
     "savedToast": "Kaydedildi. Kayıtlı Çalışmalarınızda bulabilirsiniz.",
     "savedHeading": "Bu artık yazıya döküldü.",
     "savedBody": "Şu an kafanda kalmak zorunda değil. Hazır olduğunda geri dönebilirsin.",
     "underneathHeading": "Daha derine indiğin için teşekkürler.",
-    "underneathBody": "Ne bulduysan, kaydedildi. İstediğin zaman buna geri dönebilirsin."
+    "underneathBody": "Ne bulduysan, kaydedildi. İstediğin zaman buna geri dönebilirsin.",
+    "tryExerciseNow": "Sakinleştirici egzersizi dene"
   },
   "overwhelmed": {
     "settleHeading": "Önce nefesi yavaşlatalım.",
