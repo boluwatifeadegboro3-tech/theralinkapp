@@ -2591,7 +2591,7 @@
     "customPlaceholder": "Wpisz własną…",
     "add": "Dodaj",
     "remove": "Usuń",
-    "notRightNow": "Wolę teraz nie mówić",
+    "addDetailHint": "+ Dodaj szczegóły poniżej",
     "done": "Gotowe",
     "selectedCount": "Wybrano: {{count}}",
     "saving": "Zapisywanie…",

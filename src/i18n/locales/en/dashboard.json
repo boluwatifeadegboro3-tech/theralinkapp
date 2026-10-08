@@ -2676,7 +2676,7 @@
     "customPlaceholder": "Type your own…",
     "add": "Add",
     "remove": "Remove",
-    "notRightNow": "I'd rather not say right now",
+    "addDetailHint": "+ Add detail below",
     "done": "Done",
     "selectedCount": "{{count}} selected",
     "saving": "Saving…",

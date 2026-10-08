@@ -2580,7 +2580,7 @@
     "customPlaceholder": "自由に入力…",
     "add": "追加",
     "remove": "削除",
-    "notRightNow": "今は答えたくありません",
+    "addDetailHint": "+ 下に詳細を追加",
     "done": "完了",
     "selectedCount": "{{count}}件選択中",
     "saving": "保存しています…",

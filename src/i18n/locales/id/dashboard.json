@@ -2577,7 +2577,7 @@
     "customPlaceholder": "Ketik pilihan Anda sendiri…",
     "add": "Tambah",
     "remove": "Hapus",
-    "notRightNow": "Saya lebih memilih untuk tidak menjawab saat ini",
+    "addDetailHint": "+ Tambahkan detail di bawah",
     "done": "Selesai",
     "selectedCount": "{{count}} dipilih",
     "saving": "Menyimpan…",

@@ -1836,7 +1836,7 @@
     "customPlaceholder": "अपना खुद का टाइप करें…",
     "done": "हो गया",
     "loading": "लोड हो रहा है…",
-    "notRightNow": "मैं अभी नहीं बताना चाहूंगा/चाहूंगी",
+    "addDetailHint": "+ नीचे विवरण जोड़ें",
     "remove": "हटाएं",
     "saveFailed": "सहेजा नहीं जा सका",
     "saveSuccessDesc": "Theralink इसका उपयोग यह तय करने में करेगा कि आपको क्या दिखाना है।",

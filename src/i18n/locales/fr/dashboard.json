@@ -2579,7 +2579,7 @@
     "customPlaceholder": "Saisissez le vôtre…",
     "add": "Ajouter",
     "remove": "Retirer",
-    "notRightNow": "Je préfère ne pas répondre pour l'instant",
+    "addDetailHint": "+ Ajouter un détail ci-dessous",
     "done": "Terminé",
     "selectedCount": "{{count}} sélectionné(s)",
     "saving": "Enregistrement…",

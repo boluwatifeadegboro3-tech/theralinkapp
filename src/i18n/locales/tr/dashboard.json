@@ -2577,7 +2577,7 @@
     "somethingElse": "Başka bir şey",
     "add": "Ekle",
     "remove": "Kaldır",
-    "notRightNow": "Şu an söylemek istemiyorum",
+    "addDetailHint": "+ Aşağıya detay ekle",
     "selectedCount": "{{count}} seçildi",
     "savedAutomatically": "Otomatik olarak kaydedildi",
     "saveSuccessDesc": "Theralink, gördüklerini şekillendirmek için bunu kullanacak.",
