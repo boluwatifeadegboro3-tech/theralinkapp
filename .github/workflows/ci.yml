@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # npm test is deliberately not run here yet: the existing vitest suite
+      # has ~50 pre-existing failures (stale assertions from refactors that
+      # never got their tests updated, e.g. useSubscription moving to a
+      # Context) that were never caught because the full suite had never
+      # been run end-to-end. Wiring it in now would make CI permanently red
+      # from day one. Add it back once that backlog is fixed.
+
+      - name: Build
+        run: npm run build

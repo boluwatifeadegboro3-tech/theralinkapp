@@ -18,6 +18,7 @@ import { z } from 'zod';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
+import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -293,7 +294,18 @@ export default function Auth() {
           });
         } else {
           track({ eventName: 'signup_completed' });
-          if (data?.user?.id) await syncQuestionnaireToProfile(data.user.id);
+          if (data?.user?.id) {
+            await syncQuestionnaireToProfile(data.user.id);
+            try {
+              await supabase.from('legal_acceptances').insert({
+                user_id: data.user.id,
+                kind: 'client_terms',
+                version: CLIENT_TERMS_VERSION,
+              });
+            } catch {
+              // Best-effort compliance record — never block a successful signup on this.
+            }
+          }
           const redirectParam = searchParams.get('redirect');
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
