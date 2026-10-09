@@ -292,7 +292,8 @@
     "startedColonTrack": "Dimulai: {{name}}",
     "loadFailedFallback": "Terjadi kesalahan saat memuat klien ini.",
     "missingIdError": "Tautan klien ini tidak memiliki ID.",
-    "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi."
+    "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi.",
+    "assessmentHistory": "Riwayat penilaian"
   },
   "invitationsPage": {
     "pageTitle": "Undangan saya · Theralink",

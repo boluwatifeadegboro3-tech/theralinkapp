@@ -172,7 +172,8 @@
     "startedColonTrack": "Gestart: {{name}}",
     "loadFailedFallback": "Er is iets misgegaan bij het laden van deze cliënt.",
     "missingIdError": "Bij deze cliëntlink ontbreekt een ID.",
-    "loadAllFailedDesc": "Er is iets misgegaan bij het laden van de gegevens van deze cliënt. Probeer het opnieuw."
+    "loadAllFailedDesc": "Er is iets misgegaan bij het laden van de gegevens van deze cliënt. Probeer het opnieuw.",
+    "assessmentHistory": "Beoordelingsgeschiedenis"
   },
   "invite": {
     "title": "Cliënt Uitnodigen",

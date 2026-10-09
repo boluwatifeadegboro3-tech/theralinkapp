@@ -172,7 +172,8 @@
     "startedColonTrack": "Başlandı: {{name}}",
     "loadFailedFallback": "Bu danışan yüklenirken bir şeyler ters gitti.",
     "missingIdError": "Bu danışan bağlantısında bir kimlik eksik.",
-    "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "assessmentHistory": "Değerlendirme geçmişi"
   },
   "invite": {
     "title": "Danışan Davet Et",

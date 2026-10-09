@@ -172,7 +172,8 @@
     "startedColonTrack": "開始：{{name}}",
     "loadFailedFallback": "このクライアントの読み込み中に問題が発生しました。",
     "missingIdError": "このクライアントのリンクにIDがありません。",
-    "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。"
+    "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。",
+    "assessmentHistory": "評価履歴"
   },
   "invite": {
     "title": "クライアントを招待",

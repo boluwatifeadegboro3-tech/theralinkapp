@@ -519,7 +519,8 @@
     "startedColonTrack": "بدأ: {{name}}",
     "loadFailedFallback": "حدث خطأ أثناء تحميل هذا العميل.",
     "missingIdError": "رابط هذا العميل يفتقد معرّفاً.",
-    "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى."
+    "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى.",
+    "assessmentHistory": "سجل التقييمات"
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",

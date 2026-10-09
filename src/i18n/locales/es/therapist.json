@@ -172,7 +172,8 @@
     "startedColonTrack": "Iniciado: {{name}}",
     "loadFailedFallback": "Algo salió mal al cargar este cliente.",
     "missingIdError": "A este enlace de cliente le falta un ID.",
-    "loadAllFailedDesc": "Algo salió mal al cargar los detalles de este cliente. Inténtalo de nuevo."
+    "loadAllFailedDesc": "Algo salió mal al cargar los detalles de este cliente. Inténtalo de nuevo.",
+    "assessmentHistory": "Historial de evaluaciones"
   },
   "invite": {
     "title": "Invitar Cliente",

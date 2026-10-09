@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { useNavigate } from 'react-router-dom';
@@ -22,8 +22,11 @@ import { SessionChargesCard } from './SessionChargesCard';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
+import { AssessmentTrendChart } from '@/components/assessments';
+import type { AssessmentType, ClinicalAssessment, SeverityLevel } from '@/hooks/useClinicalAssessments';
 
 interface AssessmentScore {
+  id: string;
   assessment_type: string;
   total_score: number;
   severity: string;
@@ -141,7 +144,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
         }),
         supabase
           .from('clinical_assessments')
-          .select('assessment_type, total_score, severity, created_at')
+          .select('id, assessment_type, total_score, severity, created_at')
           .eq('user_id', client.client_user_id)
           .order('created_at', { ascending: false })
           .limit(20),
@@ -167,6 +170,27 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
     fetchAll();
   }, [open, user, client]);
+
+  // Reuse the same trend-chart component the client's own assessment pages use, so a
+  // therapist sees real score history (not just the latest result) for any assessment
+  // type the client has retaken.
+  const { chartAssessments, trendTypes } = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of assessmentScores) counts.set(s.assessment_type, (counts.get(s.assessment_type) || 0) + 1);
+    const types = Array.from(counts.entries())
+      .filter(([, count]) => count >= 2)
+      .map(([type]) => type as AssessmentType);
+    const assessments: ClinicalAssessment[] = assessmentScores.map((s) => ({
+      id: s.id,
+      user_id: client.client_user_id,
+      assessment_type: s.assessment_type as AssessmentType,
+      total_score: s.total_score,
+      severity: s.severity as SeverityLevel,
+      responses: [],
+      created_at: s.created_at,
+    }));
+    return { chartAssessments: assessments, trendTypes: types };
+  }, [assessmentScores, client.client_user_id]);
 
   const handleMarkReviewed = async (flagId: string) => {
     setMarkingFlagId(flagId);
@@ -511,7 +535,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                   <CardHeader className="pb-2 pt-4 px-4">
                     <CardTitle className="text-sm flex items-center gap-2">
                       <BarChart3 className="h-4 w-4 text-primary" />
-                      Assessment History
+                      {t('clientDetail.assessmentHistory')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="px-4 pb-4">
@@ -549,6 +573,15 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                     </div>
                   </CardContent>
                 </Card>
+              )}
+
+              {/* Longitudinal trend charts — only for assessment types the client has retaken */}
+              {trendTypes.length > 0 && (
+                <div className="space-y-3">
+                  {trendTypes.map((type) => (
+                    <AssessmentTrendChart key={type} assessments={chartAssessments} type={type} />
+                  ))}
+                </div>
               )}
             </div>
           </ScrollArea>

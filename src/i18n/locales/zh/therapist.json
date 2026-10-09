@@ -172,7 +172,8 @@
     "startedColonTrack": "已开始：{{name}}",
     "loadFailedFallback": "加载该客户信息时出现问题。",
     "missingIdError": "该客户链接缺少 ID。",
-    "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。"
+    "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。",
+    "assessmentHistory": "评估历史"
   },
   "invite": {
     "title": "邀请客户",

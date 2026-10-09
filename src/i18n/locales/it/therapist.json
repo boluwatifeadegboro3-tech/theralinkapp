@@ -172,7 +172,8 @@
     "startedColonTrack": "Iniziato: {{name}}",
     "loadFailedFallback": "Qualcosa è andato storto nel caricamento di questo cliente.",
     "missingIdError": "A questo link del cliente manca un ID.",
-    "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova."
+    "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova.",
+    "assessmentHistory": "Cronologia delle valutazioni"
   },
   "invite": {
     "title": "Invita Cliente",

@@ -203,7 +203,8 @@
     "startedColonTrack": "Bắt đầu: {{name}}",
     "loadFailedFallback": "Đã xảy ra sự cố khi tải khách hàng này.",
     "missingIdError": "Liên kết khách hàng này thiếu ID.",
-    "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại."
+    "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại.",
+    "assessmentHistory": "Lịch sử đánh giá"
   },
   "invite": {
     "title": "Mời khách hàng",

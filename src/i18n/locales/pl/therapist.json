@@ -203,7 +203,8 @@
     "startedColonTrack": "Rozpoczęto: {{name}}",
     "loadFailedFallback": "Coś poszło nie tak podczas wczytywania tego klienta.",
     "missingIdError": "Temu linkowi klienta brakuje identyfikatora.",
-    "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie."
+    "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie.",
+    "assessmentHistory": "Historia ocen"
   },
   "invite": {
     "title": "Zaproś klienta",

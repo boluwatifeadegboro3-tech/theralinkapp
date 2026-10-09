@@ -292,7 +292,8 @@
     "startedColonTrack": "Started: {{name}}",
     "loadFailedFallback": "Something went wrong loading this client.",
     "missingIdError": "This client link is missing an ID.",
-    "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again."
+    "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again.",
+    "assessmentHistory": "Assessment History"
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",

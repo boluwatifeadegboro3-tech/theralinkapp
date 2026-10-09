@@ -172,7 +172,8 @@
     "startedColonTrack": "Commencé : {{name}}",
     "loadFailedFallback": "Une erreur s'est produite lors du chargement de ce client.",
     "missingIdError": "Il manque un identifiant à ce lien client.",
-    "loadAllFailedDesc": "Une erreur s'est produite lors du chargement des détails de ce client. Veuillez réessayer."
+    "loadAllFailedDesc": "Une erreur s'est produite lors du chargement des détails de ce client. Veuillez réessayer.",
+    "assessmentHistory": "Historique des évaluations"
   },
   "invite": {
     "title": "Inviter un Client",
