@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Check, Sparkles, MessageCircle, Infinity, Moon, Brain } from 'lucide-react';
+import { Check, Sparkles, MessageCircle, Infinity as InfinityIcon, Moon, Brain } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import type { TFunction } from 'i18next';
@@ -15,7 +15,7 @@ import {
 function premiumFeatures(t: TFunction) {
   return [
     { icon: MessageCircle, text: t('subscriptionSuccessModal.features.unlimitedCoaching') },
-    { icon: Infinity, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },
+    { icon: InfinityIcon, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },
     { icon: Brain, text: t('subscriptionSuccessModal.features.contextAware') },
     { icon: Moon, text: t('subscriptionSuccessModal.features.nightMode') },
     { icon: Sparkles, text: t('subscriptionSuccessModal.features.priorityAccess') },

@@ -19,18 +19,6 @@ import { RouteTransitionFallback } from '@/components/RouteTransitionFallback';
 export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
   const { user, profile, userRole, loading } = useAuth();
 
-  // Never intercept when the URL carries a Supabase password-recovery signal.
-  // Recovery links auto-sign the user in; without this bypass, the guard would
-  // send them into the dashboard before they can set a new password.
-  if (typeof window !== 'undefined') {
-    const search = window.location.search;
-    const hash = window.location.hash;
-    const hasRecovery =
-      /(^|[?&])code=/.test(search) ||
-      /(^|#|&)type=recovery(&|$)/.test(hash);
-    if (hasRecovery) return <Navigate to={`/reset-password${search}${hash}`} replace />;
-  }
-
   // Only look up the therapist application when the user is a therapist/admin
   // intent; otherwise skip the query entirely (returns { status: 'none' }).
   const isTherapistIntent =
@@ -48,6 +36,18 @@ export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
     const t = setTimeout(() => setWaitedTooLong(true), 8000);
     return () => clearTimeout(t);
   }, []);
+
+  // Never intercept when the URL carries a Supabase password-recovery signal.
+  // Recovery links auto-sign the user in; without this bypass, the guard would
+  // send them into the dashboard before they can set a new password.
+  if (typeof window !== 'undefined') {
+    const search = window.location.search;
+    const hash = window.location.hash;
+    const hasRecovery =
+      /(^|[?&])code=/.test(search) ||
+      /(^|#|&)type=recovery(&|$)/.test(hash);
+    if (hasRecovery) return <Navigate to={`/reset-password${search}${hash}`} replace />;
+  }
 
   // Wait for auth + (if applicable) profile + therapist app status before
   // deciding anything, so we never flash Landing under a signed-in user.
