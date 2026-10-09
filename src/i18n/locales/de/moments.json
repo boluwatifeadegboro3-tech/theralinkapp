@@ -546,7 +546,8 @@
     "breatheBody": "90 Sekunden langsamer, bewusster Atem.",
     "talkToThera": "Sprich mit Thera",
     "footer": "oder bleib hier sitzen. die Kerze reicht.",
-    "howItWorks": "Trauer lässt sich nicht beheben, nur durchleben. Wähle, was sich jetzt möglich anfühlt — bei einer Erinnerung verweilen, schreiben, was du nicht sagen konntest, oder einfach eine Minute atmen."
+    "howItWorks": "Trauer lässt sich nicht beheben, nur durchleben. Wähle, was sich jetzt möglich anfühlt — bei einer Erinnerung verweilen, schreiben, was du nicht sagen konntest, oder einfach eine Minute atmen.",
+    "checkInCta": "Wie fühle ich mich jetzt?"
   },
   "cant_sleep": {
     "headingPlain": "Die Nacht zieht sich.",
@@ -658,7 +659,8 @@
     "underneathWord5": "Scham",
     "underneathWord6": "unerfülltes Bedürfnis",
     "namingEnough": "es benennen reicht. keine Antwort nötig.",
-    "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt."
+    "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt.",
+    "imDone": "Ich bin fertig"
   },
   "lonely": {
     "headingPlain": "Einsamkeit ist ein echter Schmerz.",

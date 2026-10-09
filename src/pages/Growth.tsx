@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target } from 'lucide-react';
+import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target, Sparkles, Repeat, TrendingUp, TrendingDown, Minus, type LucideIcon } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -113,9 +113,23 @@ function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) 
   );
 }
 
+const CHANGE_ICON: Record<ChangeItem['direction'], LucideIcon> = { up: TrendingUp, down: TrendingDown, flat: Minus };
+
 function ChangeRow({ item }: { item: ChangeItem }) {
   const { t } = useTranslation('dashboard');
-  return <div className="flex gap-3 border-t border-border py-3.5 first:border-0"><span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.direction === 'flat' ? 'bg-muted-foreground' : item.good ? 'bg-primary' : 'bg-destructive'}`} /><div><p className="text-sm leading-6">{item.sentence}</p><p className="text-xs text-muted-foreground">{item.direction === 'flat' ? t('growthPage.changeStatus.flat') : item.good ? t('growthPage.changeStatus.good') : t('growthPage.changeStatus.worth')}</p></div></div>;
+  const Icon = CHANGE_ICON[item.direction];
+  const badgeClass = item.direction === 'flat' ? 'bg-muted text-muted-foreground' : item.good ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive';
+  return (
+    <div className="flex gap-3 border-t border-border py-3.5 first:border-0">
+      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${badgeClass}`}>
+        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+      </span>
+      <div>
+        <p className="text-sm leading-6">{item.sentence}</p>
+        <p className="text-xs text-muted-foreground">{item.direction === 'flat' ? t('growthPage.changeStatus.flat') : item.good ? t('growthPage.changeStatus.good') : t('growthPage.changeStatus.worth')}</p>
+      </div>
+    </div>
+  );
 }
 
 const PATTERN_DOT: Record<PatternItem['signal'], string> = {
@@ -141,9 +155,11 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
         type="button"
         onClick={() => canExpand && setExpanded((value) => !value)}
         aria-expanded={canExpand ? expanded : undefined}
-        className={`flex w-full items-center gap-2.5 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
+        className={`flex w-full items-center gap-3 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
       >
-        <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted">
+          <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
+        </span>
         <p className="flex-1 font-medium capitalize">{item.label}</p>
         <span className="shrink-0 text-xs text-muted-foreground">{t('growthPage.timesCount', { count: item.count })}</span>
         {canExpand && <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />}
@@ -194,11 +210,14 @@ function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: Patte
 }
 
 function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
-  const dot = item.trend === 'easing' ? 'bg-emerald-600' : item.trend === 'harder' ? 'bg-destructive' : 'bg-muted-foreground/45';
+  const badgeClass = item.trend === 'easing' ? 'bg-primary/10 text-primary' : item.trend === 'harder' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground';
+  const Icon = item.trend === 'easing' ? TrendingUp : item.trend === 'harder' ? TrendingDown : item.trend === 'new' ? Sparkles : Minus;
   return (
     <div className="rounded-xl border border-border bg-background p-4">
-      <div className="flex items-center gap-2.5">
-        <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+      <div className="flex items-center gap-3">
+        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${badgeClass}`}>
+          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
         <p className="flex-1 font-medium capitalize">{item.label}</p>
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
@@ -206,8 +225,20 @@ function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   );
 }
 
-function CardHeader({ title, subtitle }: { title: string; subtitle?: string }) {
-  return <div><h2 className="font-display text-xl">{title}</h2>{subtitle && <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p>}</div>;
+function CardHeader({ title, subtitle, icon: Icon }: { title: string; subtitle?: string; icon?: LucideIcon }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      {Icon && (
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+        </span>
+      )}
+      <div className="min-w-0">
+        <h2 className="font-display text-xl">{title}</h2>
+        {subtitle && <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p>}
+      </div>
+    </div>
+  );
 }
 
 function HelpsCard({ helps }: { helps: HelpItem[] }) {
@@ -216,19 +247,19 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const exploring = helps.filter((item) => item.status !== 'helped before');
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
+      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
       {helps.length ? (
         <div className="mt-4 space-y-5">
           {proven.length > 0 && (
             <div>
               <p className="text-[10.5px] font-semibold uppercase tracking-wider text-primary">{t('growthPage.helpsGroups.proven')}</p>
-              <div className="mt-2 divide-y divide-border border-y border-border">{proven.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+              <div className="mt-2.5 space-y-2.5">{proven.map((item) => <HelpRow key={item.label} item={item} />)}</div>
             </div>
           )}
           {exploring.length > 0 && (
             <div>
               <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.helpsGroups.exploring')}</p>
-              <div className="mt-2 divide-y divide-border border-y border-border">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+              <div className="mt-2.5 space-y-2.5">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
             </div>
           )}
         </div>
@@ -244,7 +275,12 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <Repeat className="h-4 w-4 text-primary" aria-hidden="true" />
+        </span>
+        <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
+      </div>
       <div className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="tablist">
         <button type="button" role="tab" aria-selected={isPatterns} onClick={() => setTab('patterns')} className={`rounded-md px-3 py-2 text-xs font-semibold ${isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
         <button type="button" role="tab" aria-selected={!isPatterns} onClick={() => setTab('goingWell')} className={`rounded-md px-3 py-2 text-xs font-semibold ${!isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
@@ -282,7 +318,7 @@ function ChangingCard({ changes, carryingTrends }: { changes: ChangeItem[]; carr
   const { t } = useTranslation('dashboard');
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />
+      <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} icon={TrendingUp} />
       {changes.length ? <div className="mt-4 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
       <div className="mt-5 border-t border-border pt-4">
         <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>

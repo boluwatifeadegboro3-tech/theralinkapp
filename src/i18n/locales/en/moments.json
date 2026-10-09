@@ -546,7 +546,8 @@
     "breatheBody": "90 seconds of slow, witnessed breath.",
     "talkToThera": "Talk to Thera",
     "footer": "or sit here. the candle is enough.",
-    "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now — sitting with a memory, writing what you didn't get to say, or just breathing for a minute."
+    "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now — sitting with a memory, writing what you didn't get to say, or just breathing for a minute.",
+    "checkInCta": "How am I feeling now?"
   },
   "cant_sleep": {
     "headingPlain": "The night is being long.",
@@ -658,7 +659,8 @@
     "underneathWord5": "shame",
     "underneathWord6": "unmet need",
     "namingEnough": "naming is enough. no answer required.",
-    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it — whichever feels most true right now."
+    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it — whichever feels most true right now.",
+    "imDone": "I'm done"
   },
   "lonely": {
     "headingPlain": "Lonely is a real ache.",
