@@ -3352,5 +3352,46 @@
     "start": "Commencer le formulaire d'admission",
     "submittedOn": "Formulaire d'admission envoyé {{date}}",
     "edit": "Modifier"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Quelque chose de nouveau à essayer",
+    "dismiss": "Ignorer",
+    "features": {
+      "library": {
+        "title": "Explorez la Bibliothèque",
+        "description": "Des leçons guidées sur l'humeur, le sommeil, l'estime de soi et plus — choisissez un parcours adapté à ce que vous traversez.",
+        "cta": "Parcourir la Bibliothèque"
+      },
+      "circles": {
+        "title": "Rejoignez un Cercle",
+        "description": "Des séances en petit groupe avec des personnes vivant des situations similaires, animées par un modérateur.",
+        "cta": "Voir les Cercles ouverts"
+      },
+      "toolkit": {
+        "title": "Essayez la Boîte à outils",
+        "description": "Des exercices courts et pratiques pour l'anxiété, les ruminations et les moments difficiles — choisissez-en un et essayez-le maintenant.",
+        "cta": "Ouvrir la Boîte à outils"
+      },
+      "thera": {
+        "title": "Parlez à Thera",
+        "description": "Le compagnon IA de Theralink est disponible à tout moment pour réfléchir à quelque chose.",
+        "cta": "Démarrer une conversation"
+      },
+      "wellbeing_goal": {
+        "title": "Définissez un objectif",
+        "description": "Choisissez un domaine à travailler et suivez une vraie progression par rapport à votre propre point de départ.",
+        "cta": "Définir un objectif"
+      },
+      "assessments": {
+        "title": "Faites une évaluation rapide",
+        "description": "PHQ-9, GAD-7 et d'autres vous donnent une base plus claire pour suivre les changements au fil du temps.",
+        "cta": "Faire une évaluation"
+      },
+      "journal": {
+        "title": "Écrivez une réflexion",
+        "description": "Une entrée de journal plus longue, à deux questions — différente d'un check-in rapide, pour quand quelque chose demande plus d'espace.",
+        "cta": "Écrire une réflexion"
+      }
+    }
   }
 }

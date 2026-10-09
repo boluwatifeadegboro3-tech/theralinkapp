@@ -3348,5 +3348,46 @@
     "start": "Bắt đầu mẫu tiếp nhận",
     "submittedOn": "Mẫu tiếp nhận đã gửi {{date}}",
     "edit": "Chỉnh sửa"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Điều gì đó mới để thử",
+    "dismiss": "Đóng",
+    "features": {
+      "library": {
+        "title": "Khám phá Thư viện",
+        "description": "Các bài học có hướng dẫn về tâm trạng, giấc ngủ, sự tự tin và hơn nữa — chọn một lộ trình phù hợp với điều bạn đang trải qua.",
+        "cta": "Xem Thư viện"
+      },
+      "circles": {
+        "title": "Tham gia một Circle",
+        "description": "Các buổi nhóm nhỏ với những người đang trải qua điều tương tự, do một người điều phối dẫn dắt.",
+        "cta": "Xem các Circle đang mở"
+      },
+      "toolkit": {
+        "title": "Thử Bộ công cụ",
+        "description": "Các bài tập ngắn, thực tế cho lo âu, suy nghĩ quá nhiều và những lúc khó khăn — chọn một và thử ngay.",
+        "cta": "Mở Bộ công cụ"
+      },
+      "thera": {
+        "title": "Nói chuyện với Thera",
+        "description": "Người đồng hành AI của Theralink luôn ở đó bất cứ khi nào bạn muốn suy nghĩ về điều gì.",
+        "cta": "Bắt đầu trò chuyện"
+      },
+      "wellbeing_goal": {
+        "title": "Đặt một mục tiêu tập trung",
+        "description": "Chọn một lĩnh vực để làm việc và theo dõi tiến bộ thực sự so với điểm khởi đầu của riêng bạn.",
+        "cta": "Đặt mục tiêu"
+      },
+      "assessments": {
+        "title": "Làm một bài đánh giá nhanh",
+        "description": "PHQ-9, GAD-7 và các bài khác cho bạn một mức cơ sở rõ ràng hơn để theo dõi sự thay đổi theo thời gian.",
+        "cta": "Làm bài đánh giá"
+      },
+      "journal": {
+        "title": "Viết một bài suy ngẫm",
+        "description": "Một mục nhật ký dài hơn với hai câu hỏi — khác với check-in nhanh, dành cho khi điều gì đó cần nhiều không gian hơn.",
+        "cta": "Viết suy ngẫm"
+      }
+    }
   }
 }

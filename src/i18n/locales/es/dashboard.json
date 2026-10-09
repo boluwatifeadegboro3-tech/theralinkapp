@@ -3352,5 +3352,46 @@
     "start": "Comenzar formulario de admisión",
     "submittedOn": "Formulario de admisión enviado {{date}}",
     "edit": "Editar"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Algo nuevo que probar",
+    "dismiss": "Descartar",
+    "features": {
+      "library": {
+        "title": "Explora la Biblioteca",
+        "description": "Lecciones guiadas sobre ánimo, sueño, autoestima y más — elige una serie que se ajuste a lo que estás trabajando.",
+        "cta": "Explorar la Biblioteca"
+      },
+      "circles": {
+        "title": "Únete a un Círculo",
+        "description": "Sesiones grupales pequeñas con personas que atraviesan situaciones similares, guiadas por un moderador.",
+        "cta": "Ver Círculos abiertos"
+      },
+      "toolkit": {
+        "title": "Prueba el Kit de Herramientas",
+        "description": "Ejercicios breves y prácticos para la ansiedad, los pensamientos repetitivos y momentos difíciles — elige uno y pruébalo ahora.",
+        "cta": "Abrir el Kit de Herramientas"
+      },
+      "thera": {
+        "title": "Habla con Thera",
+        "description": "El acompañante de IA de Theralink está disponible cuando quieras pensar en algo.",
+        "cta": "Iniciar una conversación"
+      },
+      "wellbeing_goal": {
+        "title": "Define un objetivo de enfoque",
+        "description": "Elige un área para trabajar y sigue el progreso real desde tu propio punto de partida.",
+        "cta": "Definir un objetivo"
+      },
+      "assessments": {
+        "title": "Haz una evaluación rápida",
+        "description": "PHQ-9, GAD-7 y otras te dan una línea base más clara para seguir los cambios con el tiempo.",
+        "cta": "Hacer una evaluación"
+      },
+      "journal": {
+        "title": "Escribe una reflexión",
+        "description": "Una entrada de diario más larga, de dos preguntas — distinta de un check-in rápido, para cuando algo necesita más espacio.",
+        "cta": "Escribir una reflexión"
+      }
+    }
   }
 }

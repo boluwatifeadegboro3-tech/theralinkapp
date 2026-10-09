@@ -36,6 +36,7 @@ import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
+import { FeatureDiscoveryCard } from '@/components/dashboard/FeatureDiscoveryCard';
 import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
 
 // WeeklyRecapCard removed — Progress page is the single source.
@@ -351,6 +352,9 @@ export default function Dashboard() {
                   </PageErrorBoundary>
                   <PageErrorBoundary>
                     <TheralinkNoticeCard />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <FeatureDiscoveryCard />
                   </PageErrorBoundary>
                   <PageErrorBoundary>
                     <BetweenSessionGrid />

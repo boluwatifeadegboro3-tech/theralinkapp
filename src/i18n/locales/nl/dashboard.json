@@ -3352,5 +3352,46 @@
     "start": "Intakeformulier starten",
     "submittedOn": "Intakeformulier verzonden op {{date}}",
     "edit": "Bewerken"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Iets nieuws om te proberen",
+    "dismiss": "Sluiten",
+    "features": {
+      "library": {
+        "title": "Verken de Bibliotheek",
+        "description": "Begeleide lessen over stemming, slaap, zelfvertrouwen en meer — kies een traject dat past bij waar je mee bezig bent.",
+        "cta": "Bibliotheek bekijken"
+      },
+      "circles": {
+        "title": "Word lid van een Circle",
+        "description": "Kleine groepssessies met mensen in vergelijkbare situaties, geleid door een moderator.",
+        "cta": "Open Circles bekijken"
+      },
+      "toolkit": {
+        "title": "Probeer de Toolkit",
+        "description": "Korte, praktische oefeningen voor angst, piekeren en moeilijke momenten — kies er een en probeer het nu.",
+        "cta": "Toolkit openen"
+      },
+      "thera": {
+        "title": "Praat met Thera",
+        "description": "De AI-begeleider van Theralink is er altijd als je iets wilt doordenken.",
+        "cta": "Gesprek starten"
+      },
+      "wellbeing_goal": {
+        "title": "Stel een focusdoel in",
+        "description": "Kies één gebied om aan te werken en volg echte voortgang vanaf je eigen startpunt.",
+        "cta": "Focusdoel instellen"
+      },
+      "assessments": {
+        "title": "Doe een korte beoordeling",
+        "description": "PHQ-9, GAD-7 en andere geven je een duidelijkere basis om veranderingen in de tijd te volgen.",
+        "cta": "Doe een beoordeling"
+      },
+      "journal": {
+        "title": "Schrijf een reflectie",
+        "description": "Een langere dagboekinvoer met twee vragen — anders dan een snelle check-in, voor wanneer iets meer ruimte nodig heeft.",
+        "cta": "Schrijf een reflectie"
+      }
+    }
   }
 }

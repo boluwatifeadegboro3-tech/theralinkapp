@@ -3361,5 +3361,46 @@
     "start": "Start intake form",
     "submittedOn": "Intake form submitted {{date}}",
     "edit": "Edit"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Something new to try",
+    "dismiss": "Dismiss",
+    "features": {
+      "library": {
+        "title": "Explore the Library",
+        "description": "Guided lessons on mood, sleep, self-esteem and more — pick a track that fits what you're working through.",
+        "cta": "Browse the Library"
+      },
+      "circles": {
+        "title": "Join a Circle",
+        "description": "Small group sessions with people navigating similar things, led by a moderator.",
+        "cta": "See open Circles"
+      },
+      "toolkit": {
+        "title": "Try the Toolkit",
+        "description": "Short, practical exercises for anxiety, overthinking, and hard moments — pick one and try it now.",
+        "cta": "Open the Toolkit"
+      },
+      "thera": {
+        "title": "Talk to Thera",
+        "description": "Theralink's AI companion is there any time you want to think something through.",
+        "cta": "Start a conversation"
+      },
+      "wellbeing_goal": {
+        "title": "Set a focus goal",
+        "description": "Pick one area to work on and track real movement against your own starting point.",
+        "cta": "Set a focus goal"
+      },
+      "assessments": {
+        "title": "Take a quick assessment",
+        "description": "PHQ-9, GAD-7 and others give you a clearer baseline to track change against over time.",
+        "cta": "Take an assessment"
+      },
+      "journal": {
+        "title": "Write a reflection",
+        "description": "A longer, two-question journal entry — different from a quick check-in, for when something needs more space.",
+        "cta": "Write a reflection"
+      }
+    }
   }
 }

@@ -3353,5 +3353,46 @@
     "start": "Aufnahmeformular starten",
     "submittedOn": "Aufnahmeformular übermittelt am {{date}}",
     "edit": "Bearbeiten"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Etwas Neues zum Ausprobieren",
+    "dismiss": "Schließen",
+    "features": {
+      "library": {
+        "title": "Die Bibliothek entdecken",
+        "description": "Geführte Lektionen zu Stimmung, Schlaf, Selbstwert und mehr — wähle eine Reihe, die zu dem passt, womit du dich beschäftigst.",
+        "cta": "Bibliothek durchsuchen"
+      },
+      "circles": {
+        "title": "Einem Circle beitreten",
+        "description": "Kleine Gruppensitzungen mit Menschen in ähnlichen Situationen, geleitet von einer Moderation.",
+        "cta": "Offene Circles ansehen"
+      },
+      "toolkit": {
+        "title": "Das Toolkit ausprobieren",
+        "description": "Kurze, praktische Übungen gegen Angst, Grübeln und schwierige Momente — wähle eine und probiere sie jetzt aus.",
+        "cta": "Toolkit öffnen"
+      },
+      "thera": {
+        "title": "Mit Thera sprechen",
+        "description": "Theralinks KI-Begleiter ist jederzeit da, wenn du etwas durchdenken möchtest.",
+        "cta": "Gespräch starten"
+      },
+      "wellbeing_goal": {
+        "title": "Ein Fokusziel setzen",
+        "description": "Wähle einen Bereich und verfolge echten Fortschritt ausgehend von deinem eigenen Startpunkt.",
+        "cta": "Fokusziel setzen"
+      },
+      "assessments": {
+        "title": "Eine kurze Einschätzung machen",
+        "description": "PHQ-9, GAD-7 und andere geben dir eine klarere Ausgangsbasis, um Veränderungen über die Zeit zu verfolgen.",
+        "cta": "Einschätzung machen"
+      },
+      "journal": {
+        "title": "Eine Reflexion schreiben",
+        "description": "Ein längerer Tagebucheintrag mit zwei Fragen — anders als ein schneller Check-in, für wenn etwas mehr Raum braucht.",
+        "cta": "Reflexion schreiben"
+      }
+    }
   }
 }

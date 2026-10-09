@@ -3350,5 +3350,46 @@
     "start": "접수 양식 시작",
     "submittedOn": "{{date}}에 접수 양식 제출됨",
     "edit": "수정"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "새롭게 시도해볼 만한 것",
+    "dismiss": "닫기",
+    "features": {
+      "library": {
+        "title": "라이브러리 둘러보기",
+        "description": "기분, 수면, 자존감 등에 관한 가이드 강의 — 지금 겪고 있는 것에 맞는 트랙을 선택하세요.",
+        "cta": "라이브러리 둘러보기"
+      },
+      "circles": {
+        "title": "서클에 참여하기",
+        "description": "비슷한 상황을 겪는 사람들과 진행자가 이끄는 소규모 그룹 세션.",
+        "cta": "열려 있는 서클 보기"
+      },
+      "toolkit": {
+        "title": "툴킷 사용해보기",
+        "description": "불안, 과도한 생각, 힘든 순간을 위한 짧고 실용적인 연습들 — 하나를 골라 지금 해보세요.",
+        "cta": "툴킷 열기"
+      },
+      "thera": {
+        "title": "Thera와 대화하기",
+        "description": "Theralink의 AI 동반자는 생각을 정리하고 싶을 때 언제든 함께합니다.",
+        "cta": "대화 시작하기"
+      },
+      "wellbeing_goal": {
+        "title": "집중 목표 설정하기",
+        "description": "집중할 영역을 하나 선택하고 자신의 출발점을 기준으로 실제 변화를 추적하세요.",
+        "cta": "목표 설정하기"
+      },
+      "assessments": {
+        "title": "간단한 평가 해보기",
+        "description": "PHQ-9, GAD-7 등은 시간에 따른 변화를 추적할 더 명확한 기준을 제공합니다.",
+        "cta": "평가 받기"
+      },
+      "journal": {
+        "title": "성찰 글 쓰기",
+        "description": "두 가지 질문으로 구성된 더 긴 일기 — 빠른 체크인과는 다르게, 더 많은 여유가 필요한 순간을 위한 것입니다.",
+        "cta": "성찰 글 쓰기"
+      }
+    }
   }
 }

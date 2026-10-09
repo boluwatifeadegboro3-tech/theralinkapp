@@ -3363,5 +3363,46 @@
     "start": "Zacznij formularz wstępny",
     "submittedOn": "Formularz wstępny wysłany {{date}}",
     "edit": "Edytuj"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Coś nowego do wypróbowania",
+    "dismiss": "Zamknij",
+    "features": {
+      "library": {
+        "title": "Odkryj Bibliotekę",
+        "description": "Prowadzone lekcje o nastroju, śnie, samoocenie i więcej — wybierz serię odpowiadającą temu, czym się zajmujesz.",
+        "cta": "Przeglądaj Bibliotekę"
+      },
+      "circles": {
+        "title": "Przyłącz się do Kręgu",
+        "description": "Małe sesje grupowe z osobami w podobnych sytuacjach, prowadzone przez moderatora.",
+        "cta": "Zobacz otwarte Kręgi"
+      },
+      "toolkit": {
+        "title": "Wypróbuj Zestaw narzędzi",
+        "description": "Krótkie, praktyczne ćwiczenia na lęk, rozmyślanie i trudne chwile — wybierz jedno i wypróbuj teraz.",
+        "cta": "Otwórz Zestaw narzędzi"
+      },
+      "thera": {
+        "title": "Rozmawiaj z Thera",
+        "description": "Towarzysz AI Theralink jest dostępny, gdy chcesz coś przemyśleć.",
+        "cta": "Zacznij rozmowę"
+      },
+      "wellbeing_goal": {
+        "title": "Ustaw cel skupienia",
+        "description": "Wybierz jeden obszar do pracy i śledź rzeczywisty postęp względem własnego punktu wyjścia.",
+        "cta": "Ustaw cel"
+      },
+      "assessments": {
+        "title": "Wykonaj szybką ocenę",
+        "description": "PHQ-9, GAD-7 i inne dają jasniejszą podstawę do śledzenia zmian w czasie.",
+        "cta": "Wykonaj ocenę"
+      },
+      "journal": {
+        "title": "Napisz refleksję",
+        "description": "Dłuższy, dwuczęściowy wpis do dziennika — inny niż szybka odprawa, na chwile wymagające więcej miejsca.",
+        "cta": "Napisz refleksję"
+      }
+    }
   }
 }

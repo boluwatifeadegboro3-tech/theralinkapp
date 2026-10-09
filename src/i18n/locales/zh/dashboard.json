@@ -3351,5 +3351,46 @@
     "start": "开始填写接诊表",
     "submittedOn": "接诊表已于{{date}}提交",
     "edit": "编辑"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "不妨试试新东西",
+    "dismiss": "关闭",
+    "features": {
+      "library": {
+        "title": "探索资料库",
+        "description": "关于情绪、睡眠、自尊等的引导课程——选择一个适合你当前困扰的系列。",
+        "cta": "浏览资料库"
+      },
+      "circles": {
+        "title": "加入一个圈子",
+        "description": "由主持人带领的小组会谈，与有相似经历的人一起。",
+        "cta": "查看可加入的圈子"
+      },
+      "toolkit": {
+        "title": "试试工具箱",
+        "description": "针对焦虑、过度思考和艰难时刻的简短实用练习——选一个现在就试试。",
+        "cta": "打开工具箱"
+      },
+      "thera": {
+        "title": "和Thera聊聊",
+        "description": "Theralink的AI伙伴随时在那里，陪你梳理想法。",
+        "cta": "开始对话"
+      },
+      "wellbeing_goal": {
+        "title": "设定一个重点目标",
+        "description": "选择一个方面着手，并以自己的起点为基准追踪真实进展。",
+        "cta": "设定目标"
+      },
+      "assessments": {
+        "title": "做一次快速评估",
+        "description": "PHQ-9、GAD-7等评估能为你提供更清晰的基准，以便长期追踪变化。",
+        "cta": "进行评估"
+      },
+      "journal": {
+        "title": "写一篇反思",
+        "description": "更长的两问式日记条目——与快速签到不同，适合需要更多空间的时刻。",
+        "cta": "写反思"
+      }
+    }
   }
 }

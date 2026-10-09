@@ -3353,5 +3353,46 @@
     "start": "Iniciar formulário de admissão",
     "submittedOn": "Formulário de admissão enviado em {{date}}",
     "edit": "Editar"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Algo novo para experimentar",
+    "dismiss": "Dispensar",
+    "features": {
+      "library": {
+        "title": "Explore a Biblioteca",
+        "description": "Lições guiadas sobre humor, sono, autoestima e mais — escolha uma trilha que combine com o que você está enfrentando.",
+        "cta": "Explorar a Biblioteca"
+      },
+      "circles": {
+        "title": "Participe de um Círculo",
+        "description": "Sessões em pequenos grupos com pessoas enfrentando situações parecidas, guiadas por um moderador.",
+        "cta": "Ver Círculos abertos"
+      },
+      "toolkit": {
+        "title": "Experimente o Kit de Ferramentas",
+        "description": "Exercícios curtos e práticos para ansiedade, pensamentos repetitivos e momentos difíceis — escolha um e experimente agora.",
+        "cta": "Abrir o Kit de Ferramentas"
+      },
+      "thera": {
+        "title": "Converse com a Thera",
+        "description": "A assistente de IA do Theralink está disponível sempre que você quiser pensar em algo.",
+        "cta": "Iniciar uma conversa"
+      },
+      "wellbeing_goal": {
+        "title": "Defina uma meta de foco",
+        "description": "Escolha uma área para trabalhar e acompanhe o progresso real a partir do seu próprio ponto de partida.",
+        "cta": "Definir uma meta"
+      },
+      "assessments": {
+        "title": "Faça uma avaliação rápida",
+        "description": "PHQ-9, GAD-7 e outras oferecem uma base mais clara para acompanhar mudanças ao longo do tempo.",
+        "cta": "Fazer uma avaliação"
+      },
+      "journal": {
+        "title": "Escreva uma reflexão",
+        "description": "Uma entrada de diário mais longa, com duas perguntas — diferente de um check-in rápido, para quando algo precisa de mais espaço.",
+        "cta": "Escrever uma reflexão"
+      }
+    }
   }
 }

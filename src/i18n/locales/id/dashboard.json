@@ -3348,5 +3348,46 @@
     "start": "Mulai formulir asesmen awal",
     "submittedOn": "Formulir asesmen awal terkirim {{date}}",
     "edit": "Ubah"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Sesuatu yang baru untuk dicoba",
+    "dismiss": "Tutup",
+    "features": {
+      "library": {
+        "title": "Jelajahi Perpustakaan",
+        "description": "Pelajaran terbimbing tentang suasana hati, tidur, rasa percaya diri, dan lainnya — pilih jalur yang sesuai dengan apa yang sedang Anda hadapi.",
+        "cta": "Lihat Perpustakaan"
+      },
+      "circles": {
+        "title": "Gabung dengan Circle",
+        "description": "Sesi kelompok kecil dengan orang-orang yang menghadapi hal serupa, dipandu oleh moderator.",
+        "cta": "Lihat Circle yang terbuka"
+      },
+      "toolkit": {
+        "title": "Coba Toolkit",
+        "description": "Latihan singkat dan praktis untuk kecemasan, overthinking, dan momen sulit — pilih satu dan coba sekarang.",
+        "cta": "Buka Toolkit"
+      },
+      "thera": {
+        "title": "Bicara dengan Thera",
+        "description": "Pendamping AI Theralink selalu ada kapan pun Anda ingin memikirkan sesuatu.",
+        "cta": "Mulai percakapan"
+      },
+      "wellbeing_goal": {
+        "title": "Tetapkan tujuan fokus",
+        "description": "Pilih satu area untuk dikerjakan dan lacak kemajuan nyata dari titik awal Anda sendiri.",
+        "cta": "Tetapkan tujuan"
+      },
+      "assessments": {
+        "title": "Lakukan penilaian singkat",
+        "description": "PHQ-9, GAD-7, dan lainnya memberi Anda dasar yang lebih jelas untuk melacak perubahan dari waktu ke waktu.",
+        "cta": "Lakukan penilaian"
+      },
+      "journal": {
+        "title": "Tulis sebuah refleksi",
+        "description": "Entri jurnal dua pertanyaan yang lebih panjang — berbeda dari check-in cepat, untuk saat sesuatu membutuhkan lebih banyak ruang.",
+        "cta": "Tulis refleksi"
+      }
+    }
   }
 }

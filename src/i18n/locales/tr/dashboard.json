@@ -3350,5 +3350,46 @@
     "start": "Giriş formunu başlat",
     "submittedOn": "Giriş formu {{date}} tarihinde gönderildi",
     "edit": "Düzenle"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Denemek için yeni bir şey",
+    "dismiss": "Kapat",
+    "features": {
+      "library": {
+        "title": "Kütüphane'yi keşfet",
+        "description": "Ruh hali, uyku, özgüven ve daha fazlası üzerine rehberli dersler — üzerinde çalıştığınız şeye uygun bir seri seçin.",
+        "cta": "Kütüphane'ye göz at"
+      },
+      "circles": {
+        "title": "Bir Circle'a katıl",
+        "description": "Benzer durumlarla başa çıkan insanlarla küçük grup oturumları, bir moderatör eşliğinde.",
+        "cta": "Açık Circle'ları gör"
+      },
+      "toolkit": {
+        "title": "Araç Setini dene",
+        "description": "Kaygı, aşırı düşünme ve zor anlar için kısa, pratik alıştırmalar — birini seçip şimdi deneyin.",
+        "cta": "Araç Setini aç"
+      },
+      "thera": {
+        "title": "Thera ile konuş",
+        "description": "Theralink'in yapay zeka arkadaşı, bir şeyi düşünmek istediğinizde her zaman orada.",
+        "cta": "Sohbet başlat"
+      },
+      "wellbeing_goal": {
+        "title": "Bir odak hedefi belirle",
+        "description": "Üzerinde çalışılacak bir alan seçin ve kendi başlangıç noktanıza göre gerçek ilerlemeyi takip edin.",
+        "cta": "Hedef belirle"
+      },
+      "assessments": {
+        "title": "Hızlı bir değerlendirme yap",
+        "description": "PHQ-9, GAD-7 ve diğerleri, zaman içindeki değişimi takip etmek için size daha net bir temel sunar.",
+        "cta": "Değerlendirme yap"
+      },
+      "journal": {
+        "title": "Bir yansıma yaz",
+        "description": "İki sorulu, daha uzun bir günlük girişi — hızlı bir check-inden farklı olarak, bir şeyin daha fazla alana ihtiyacı olduğunda.",
+        "cta": "Yansıma yaz"
+      }
+    }
   }
 }
