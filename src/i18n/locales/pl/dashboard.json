@@ -2465,7 +2465,9 @@
       "checkpointIn_few": "Następny punkt kontrolny za {{count}} dni.",
       "checkpointIn_many": "Następny punkt kontrolny za {{count}} dni.",
       "checkpointIn_other": "Następny punkt kontrolny za {{count}} dnia."
-    }
+    },
+    "showMoreExploring_one": "Pokaż jeszcze {{count}}",
+    "showMoreExploring_other": "Pokaż jeszcze {{count}}"
   },
   "historyPage": {
     "eyebrow": "Historia",

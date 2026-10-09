@@ -2454,7 +2454,9 @@
       "checkpointToday": "Dein nächster Meilenstein ist heute.",
       "checkpointIn_one": "Nächster Meilenstein in {{count}} Tag.",
       "checkpointIn_other": "Nächster Meilenstein in {{count}} Tagen."
-    }
+    },
+    "showMoreExploring_one": "{{count}} weitere anzeigen",
+    "showMoreExploring_other": "{{count}} weitere anzeigen"
   },
   "historyPage": {
     "eyebrow": "Verlauf",

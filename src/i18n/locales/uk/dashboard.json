@@ -2465,7 +2465,9 @@
       "checkpointIn_few": "Наступна відмітка через {{count}} дні.",
       "checkpointIn_many": "Наступна відмітка через {{count}} днів.",
       "checkpointIn_other": "Наступна відмітка через {{count}} дня."
-    }
+    },
+    "showMoreExploring_one": "Показати ще {{count}}",
+    "showMoreExploring_other": "Показати ще {{count}}"
   },
   "historyPage": {
     "eyebrow": "Історія",

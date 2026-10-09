@@ -1973,7 +1973,9 @@
       "checkpointToday": "आपका अगला पड़ाव आज है।",
       "checkpointIn_one": "अगला पड़ाव {{count}} दिन में।",
       "checkpointIn_other": "अगला पड़ाव {{count}} दिनों में।"
-    }
+    },
+    "showMoreExploring_one": "{{count}} और दिखाएं",
+    "showMoreExploring_other": "{{count}} और दिखाएं"
   },
   "heroGreeting": {
     "checkedInPrefix": "आपने चेक-इन किया है",

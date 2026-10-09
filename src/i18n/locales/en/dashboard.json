@@ -2510,7 +2510,9 @@
       "checkpointToday": "Your next checkpoint is today.",
       "checkpointIn_one": "Next checkpoint in {{count}} day.",
       "checkpointIn_other": "Next checkpoint in {{count}} days."
-    }
+    },
+    "showMoreExploring_one": "Show {{count}} more",
+    "showMoreExploring_other": "Show {{count}} more"
   },
   "historyPage": {
     "eyebrow": "History",

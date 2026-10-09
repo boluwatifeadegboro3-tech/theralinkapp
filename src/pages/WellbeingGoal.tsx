@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { ArrowRight, ChevronDown, Trash2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -29,6 +29,7 @@ const MUTED = 'hsl(var(--ink-muted))';
 const FOREST = 'hsl(var(--forest))';
 const BG = 'hsl(var(--cream))';
 const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
+const SUBTLE = { background: 'transparent', border: '1px solid var(--neutral-divider)' };
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -235,16 +236,41 @@ export default function WellbeingGoal() {
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                     Your roadmap
                   </p>
-                  {milestones(goal.timeframe_days).map((m, i, all) => {
-                    const isCurrent = dayNumber >= m.day && (i === all.length - 1 || dayNumber < all[i + 1].day);
-                    return (
-                      <div key={m.day} className="rounded-xl p-3" style={{ background: isCurrent ? 'var(--positive-bg)' : 'transparent', border: isCurrent ? '1px solid var(--positive-border)' : '1px solid transparent' }}>
-                        <p className="text-[11px] font-semibold" style={{ color: isCurrent ? FOREST : MUTED }}>Day {m.day}</p>
-                        <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{m.title}</p>
-                        <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{m.body}</p>
-                      </div>
-                    );
-                  })}
+                  <div>
+                    {milestones(goal.timeframe_days).map((m, i, all) => {
+                      const isCurrent = dayNumber >= m.day && (i === all.length - 1 || dayNumber < all[i + 1].day);
+                      const isDone = dayNumber > m.day && !isCurrent;
+                      const isLast = i === all.length - 1;
+                      return (
+                        <div key={m.day} className="flex gap-3">
+                          <div className="flex flex-col items-center">
+                            <span
+                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10.5px] font-bold"
+                              style={{
+                                background: isDone ? FOREST : isCurrent ? 'var(--positive-bg)' : 'transparent',
+                                border: isCurrent ? `1.5px solid ${FOREST}` : isDone ? 'none' : '1.5px solid var(--neutral-divider)',
+                                color: isDone ? 'hsl(var(--card))' : isCurrent ? FOREST : MUTED,
+                              }}
+                            >
+                              {isDone ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : i + 1}
+                            </span>
+                            {!isLast && (
+                              <span
+                                className="w-px flex-1"
+                                style={{ background: isDone ? FOREST : 'var(--neutral-divider)', minHeight: 24 }}
+                                aria-hidden="true"
+                              />
+                            )}
+                          </div>
+                          <div className={`min-w-0 ${isLast ? 'pb-0.5' : 'pb-4'}`}>
+                            <p className="text-[11px] font-semibold" style={{ color: isCurrent ? FOREST : MUTED }}>Day {m.day}</p>
+                            <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{m.title}</p>
+                            <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{m.body}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </section>
               )}
 
@@ -348,7 +374,7 @@ export default function WellbeingGoal() {
                 </section>
               )}
 
-              <section className="rounded-2xl p-5" style={CARD}>
+              <section className={due ? 'rounded-2xl p-5' : 'rounded-xl p-4'} style={due ? CARD : SUBTLE}>
                 {due ? (
                   <div className="space-y-3">
                     <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
@@ -416,7 +442,7 @@ export default function WellbeingGoal() {
           )}
 
           {past && past.length > 0 && (
-            <section className="rounded-2xl p-5" style={CARD}>
+            <section className="rounded-xl p-4" style={SUBTLE}>
               <button
                 type="button"
                 onClick={() => setEarlierOpen((v) => !v)}

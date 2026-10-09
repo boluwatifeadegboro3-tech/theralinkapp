@@ -67,7 +67,11 @@ export function MoodTrendChart({ daily }: { daily: DayPoint[] }) {
             dataKey="mood"
             stroke="hsl(var(--primary))"
             strokeWidth={2}
-            dot={false}
+            dot={(props: { cx?: number; cy?: number; payload?: { mood: number | null }; index?: number }) => {
+              const { cx, cy, payload, index } = props;
+              if (payload?.mood == null || cx == null || cy == null) return <g key={index} />;
+              return <circle key={index} cx={cx} cy={cy} r={3.5} fill="hsl(var(--primary))" stroke="hsl(var(--card))" strokeWidth={1.5} />;
+            }}
             activeDot={{ r: 4 }}
             connectNulls={false}
           />

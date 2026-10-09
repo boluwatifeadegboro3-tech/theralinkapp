@@ -2453,7 +2453,9 @@
       "checkpointToday": "Votre prochaine étape est aujourd'hui.",
       "checkpointIn_one": "Prochaine étape dans {{count}} jour.",
       "checkpointIn_other": "Prochaine étape dans {{count}} jours."
-    }
+    },
+    "showMoreExploring_one": "Afficher {{count}} de plus",
+    "showMoreExploring_other": "Afficher {{count}} de plus"
   },
   "historyPage": {
     "eyebrow": "Historique",

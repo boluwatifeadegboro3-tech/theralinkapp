@@ -2454,7 +2454,9 @@
       "checkpointToday": "你的下一个节点就是今天。",
       "checkpointIn_one": "还有{{count}}天到下一个节点。",
       "checkpointIn_other": "还有{{count}}天到下一个节点。"
-    }
+    },
+    "showMoreExploring_one": "显示另外 {{count}} 个",
+    "showMoreExploring_other": "显示另外 {{count}} 个"
   },
   "historyPage": {
     "eyebrow": "历史记录",

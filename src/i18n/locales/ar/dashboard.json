@@ -2453,7 +2453,9 @@
       "checkpointToday": "موعدك القادم هو اليوم.",
       "checkpointIn_one": "الموعد القادم بعد {{count}} يوم.",
       "checkpointIn_other": "الموعد القادم بعد {{count}} أيام."
-    }
+    },
+    "showMoreExploring_one": "إظهار {{count}} أخرى",
+    "showMoreExploring_other": "إظهار {{count}} أخرى"
   },
   "historyPage": {
     "eyebrow": "السجل",
