@@ -173,7 +173,19 @@
     "loadFailedFallback": "Beim Laden dieses Klienten ist etwas schiefgelaufen.",
     "missingIdError": "Diesem Klientenlink fehlt eine ID.",
     "loadAllFailedDesc": "Beim Laden der Details dieses Klienten ist ein Fehler aufgetreten. Bitte versuche es erneut.",
-    "assessmentHistory": "Bewertungsverlauf"
+    "assessmentHistory": "Bewertungsverlauf",
+    "intakeForm": {
+      "heading": "Aufnahmeformular",
+      "notSubmitted": "Dieser Klient hat sein Aufnahmeformular noch nicht übermittelt.",
+      "submittedOn": "Übermittelt am {{date}}",
+      "fields": {
+        "presentingConcerns": "Vorliegende Anliegen",
+        "relevantHistory": "Relevante Vorgeschichte",
+        "medications": "Aktuelle Medikamente",
+        "safety": "Sicherheitsaspekte",
+        "goals": "Therapieziele"
+      }
+    }
   },
   "invite": {
     "title": "Klienten einladen",

@@ -520,7 +520,19 @@
     "loadFailedFallback": "حدث خطأ أثناء تحميل هذا العميل.",
     "missingIdError": "رابط هذا العميل يفتقد معرّفاً.",
     "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى.",
-    "assessmentHistory": "سجل التقييمات"
+    "assessmentHistory": "سجل التقييمات",
+    "intakeForm": {
+      "heading": "نموذج الاستقبال",
+      "notSubmitted": "لم يرسل هذا العميل نموذج الاستقبال بعد.",
+      "submittedOn": "تم الإرسال في {{date}}",
+      "fields": {
+        "presentingConcerns": "المخاوف الحالية",
+        "relevantHistory": "التاريخ ذو الصلة",
+        "medications": "الأدوية الحالية",
+        "safety": "اعتبارات السلامة",
+        "goals": "أهداف العلاج"
+      }
+    }
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",

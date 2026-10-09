@@ -204,7 +204,19 @@
     "loadFailedFallback": "Đã xảy ra sự cố khi tải khách hàng này.",
     "missingIdError": "Liên kết khách hàng này thiếu ID.",
     "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại.",
-    "assessmentHistory": "Lịch sử đánh giá"
+    "assessmentHistory": "Lịch sử đánh giá",
+    "intakeForm": {
+      "heading": "Mẫu tiếp nhận",
+      "notSubmitted": "Khách hàng này chưa gửi mẫu tiếp nhận.",
+      "submittedOn": "Đã gửi {{date}}",
+      "fields": {
+        "presentingConcerns": "Mối lo chính",
+        "relevantHistory": "Lịch sử liên quan",
+        "medications": "Thuốc đang sử dụng",
+        "safety": "Các vấn đề an toàn",
+        "goals": "Mục tiêu trị liệu"
+      }
+    }
   },
   "invite": {
     "title": "Mời khách hàng",

@@ -204,7 +204,19 @@
     "loadFailedFallback": "Coś poszło nie tak podczas wczytywania tego klienta.",
     "missingIdError": "Temu linkowi klienta brakuje identyfikatora.",
     "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie.",
-    "assessmentHistory": "Historia ocen"
+    "assessmentHistory": "Historia ocen",
+    "intakeForm": {
+      "heading": "Formularz wstępny",
+      "notSubmitted": "Ten klient jeszcze nie wysłał formularza wstępnego.",
+      "submittedOn": "Wysłano {{date}}",
+      "fields": {
+        "presentingConcerns": "Główne obawy",
+        "relevantHistory": "Istotna historia",
+        "medications": "Obecne leki",
+        "safety": "Kwestie bezpieczeństwa",
+        "goals": "Cele terapii"
+      }
+    }
   },
   "invite": {
     "title": "Zaproś klienta",

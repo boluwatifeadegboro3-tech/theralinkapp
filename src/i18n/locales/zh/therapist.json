@@ -173,7 +173,19 @@
     "loadFailedFallback": "加载该客户信息时出现问题。",
     "missingIdError": "该客户链接缺少 ID。",
     "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。",
-    "assessmentHistory": "评估历史"
+    "assessmentHistory": "评估历史",
+    "intakeForm": {
+      "heading": "接诊表",
+      "notSubmitted": "该客户尚未提交接诊表。",
+      "submittedOn": "提交于{{date}}",
+      "fields": {
+        "presentingConcerns": "主诉",
+        "relevantHistory": "相关病史",
+        "medications": "目前用药",
+        "safety": "安全注意事项",
+        "goals": "治疗目标"
+      }
+    }
   },
   "invite": {
     "title": "邀请客户",

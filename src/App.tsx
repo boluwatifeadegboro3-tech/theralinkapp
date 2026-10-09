@@ -86,6 +86,7 @@ const Unsubscribe = lazyWithRetry(() => import("./pages/Unsubscribe"));
 const EmailUnsubscribe = lazyWithRetry(() => import("./pages/EmailUnsubscribe"));
 const Terms = lazyWithRetry(() => import("./pages/Terms"));
 const MyTherapist = lazyWithRetry(() => import("./pages/MyTherapist"));
+const ClientIntakeForm = lazyWithRetry(() => import("./pages/ClientIntakeForm"));
 const JournalNewEntry = lazyWithRetry(() => import("./pages/JournalNewEntry"));
 const JournalEntryPage = lazyWithRetry(() => import("./pages/JournalEntryPage"));
 const Contact = lazyWithRetry(() => import("./pages/Contact"));
@@ -322,6 +323,7 @@ const router = createBrowserRouter(
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
+        { path: "/intake/:connectionId", element: <ClientIntakeForm /> },
         { path: "/journal/new", element: <JournalNewEntry /> },
         { path: "/journal/entry/:id", element: <JournalEntryPage /> },
         { path: "/contact", element: <Contact /> },

@@ -173,7 +173,19 @@
     "loadFailedFallback": "このクライアントの読み込み中に問題が発生しました。",
     "missingIdError": "このクライアントのリンクにIDがありません。",
     "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。",
-    "assessmentHistory": "評価履歴"
+    "assessmentHistory": "評価履歴",
+    "intakeForm": {
+      "heading": "インテークフォーム",
+      "notSubmitted": "このクライアントはまだインテークフォームを送信していません。",
+      "submittedOn": "{{date}}に送信済み",
+      "fields": {
+        "presentingConcerns": "主訴",
+        "relevantHistory": "関連する経歴",
+        "medications": "現在服用中の薬",
+        "safety": "安全上の配慮",
+        "goals": "セラピーの目標"
+      }
+    }
   },
   "invite": {
     "title": "クライアントを招待",

@@ -173,7 +173,19 @@
     "loadFailedFallback": "이 클라이언트를 불러오는 중 문제가 발생했습니다.",
     "missingIdError": "이 클라이언트 링크에 ID가 없습니다.",
     "loadAllFailedDesc": "이 클라이언트의 상세 정보를 불러오는 중 문제가 발생했습니다. 다시 시도해 주세요.",
-    "assessmentHistory": "평가 기록"
+    "assessmentHistory": "평가 기록",
+    "intakeForm": {
+      "heading": "접수 양식",
+      "notSubmitted": "이 클라이언트는 아직 접수 양식을 제출하지 않았습니다.",
+      "submittedOn": "{{date}}에 제출됨",
+      "fields": {
+        "presentingConcerns": "주요 고민",
+        "relevantHistory": "관련 배경",
+        "medications": "현재 복용 중인 약물",
+        "safety": "안전 관련 고려사항",
+        "goals": "상담 목표"
+      }
+    }
   },
   "invite": {
     "title": "클라이언트 초대",

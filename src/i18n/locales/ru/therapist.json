@@ -173,7 +173,19 @@
     "loadFailedFallback": "Что-то пошло не так при загрузке этого клиента.",
     "missingIdError": "В этой ссылке на клиента отсутствует ID.",
     "loadAllFailedDesc": "Что-то пошло не так при загрузке данных этого клиента. Попробуйте снова.",
-    "assessmentHistory": "История оценок"
+    "assessmentHistory": "История оценок",
+    "intakeForm": {
+      "heading": "Анкета первичного приёма",
+      "notSubmitted": "Этот клиент ещё не отправил анкету.",
+      "submittedOn": "Отправлено {{date}}",
+      "fields": {
+        "presentingConcerns": "Основные проблемы",
+        "relevantHistory": "Важная история",
+        "medications": "Текущие лекарства",
+        "safety": "Вопросы безопасности",
+        "goals": "Цели терапии"
+      }
+    }
   },
   "invite": {
     "title": "Пригласить клиента",

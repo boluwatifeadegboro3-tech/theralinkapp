@@ -3316,5 +3316,52 @@
     "doingWell": "Dobrze sobie radzisz",
     "legend100": "Na tej skali 0–100: 0–39 trudny okres · 40–69 jakoś sobie radzisz · 70–100 dobrze sobie radzisz.",
     "legend10": "Na tej skali 0–10: poniżej 4 trudny okres · 4–6 jakoś sobie radzisz · 7 i więcej dobrze sobie radzisz."
+  },
+  "intakeForm": {
+    "title": "Formularz wstępny",
+    "description": "Podziel się obawami, historią i celami ze swoim terapeutą.",
+    "intro": "To pomaga {{name}} zrozumieć, co wnosisz do terapii przed pierwszą sesją.",
+    "yourTherapist": "twój terapeuta",
+    "notFound": "Nie udało się znaleźć tego połączenia.",
+    "back": "Wróć do Mój terapeuta",
+    "presentingConcerns": {
+      "label": "Co sprowadza cię na terapię?",
+      "hint": "Obawy, symptomy lub sytuacje, w których chcesz pomocy.",
+      "placeholder": "np. narastający od kilku miesięcy niepokój, problemy ze snem..."
+    },
+    "relevantHistory": {
+      "label": "Istotna historia",
+      "hint": "Wcześniejsza terapia, diagnozy, ważne wydarzenia życiowe — to, co wydaje się istotne.",
+      "placeholder": "np. terapia w 2022 z powodu żalu, brak wcześniejszych diagnoz..."
+    },
+    "medications": {
+      "label": "Obecne leki",
+      "hint": "Leki, które obecnie przyjmujesz, jeśli istotne.",
+      "placeholder": "np. brak, lub wypisz leki i dawki"
+    },
+    "safety": {
+      "label": "Kwestie bezpieczeństwa",
+      "hint": "Wszystko, co twój terapeuta powinien wiedzieć, by zapewnić ci bezpieczeństwo. Zostaw puste, jeśli nic nie dotyczy.",
+      "placeholder": "np. obecnie nic"
+    },
+    "goals": {
+      "label": "Twoje cele terapii",
+      "hint": "Jak wyglądałby dla ciebie postęp?",
+      "placeholder": "np. czuć się mniej przytłoczonym/ą codziennie, lepiej rozumieć swoje wzorce..."
+    },
+    "consentLabel": "Wyrażam zgodę na terapię prowadzoną przez {{name}} za pośrednictwem Theralink i rozumiem, że te informacje zostaną z nim/nią udostępnione.",
+    "consentRequired": "Potwierdź zgodę przed wysłaniem.",
+    "submit": "Wyślij formularz wstępny",
+    "saving": "Wysyłanie…",
+    "submittedTitle": "Formularz wstępny wysłany",
+    "submittedDesc": "Twój terapeuta może teraz go zobaczyć przed następną sesją.",
+    "saveError": "Nie udało się zapisać formularza wstępnego. Spróbuj ponownie."
+  },
+  "intakeFormCard": {
+    "title": "Pomóż swojemu terapeucie cię poznać",
+    "description": "Wypełnij krótki formularz wstępny z obawami, historią i celami dla {{name}}.",
+    "start": "Zacznij formularz wstępny",
+    "submittedOn": "Formularz wstępny wysłany {{date}}",
+    "edit": "Edytuj"
   }
 }

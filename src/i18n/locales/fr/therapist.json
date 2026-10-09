@@ -173,7 +173,19 @@
     "loadFailedFallback": "Une erreur s'est produite lors du chargement de ce client.",
     "missingIdError": "Il manque un identifiant à ce lien client.",
     "loadAllFailedDesc": "Une erreur s'est produite lors du chargement des détails de ce client. Veuillez réessayer.",
-    "assessmentHistory": "Historique des évaluations"
+    "assessmentHistory": "Historique des évaluations",
+    "intakeForm": {
+      "heading": "Formulaire d'admission",
+      "notSubmitted": "Ce client n'a pas encore envoyé son formulaire d'admission.",
+      "submittedOn": "Envoyé {{date}}",
+      "fields": {
+        "presentingConcerns": "Préoccupations principales",
+        "relevantHistory": "Antécédents pertinents",
+        "medications": "Médicaments actuels",
+        "safety": "Considérations de sécurité",
+        "goals": "Objectifs de thérapie"
+      }
+    }
   },
   "invite": {
     "title": "Inviter un Client",

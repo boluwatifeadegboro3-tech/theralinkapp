@@ -3305,5 +3305,52 @@
     "doingWell": "Stai bene",
     "legend100": "Su questa scala da 0 a 100: 0–39 in difficoltà · 40–69 ce la fai · 70–100 stai bene.",
     "legend10": "Su questa scala da 0 a 10: sotto 4 in difficoltà · 4–6 ce la fai · 7 e oltre stai bene."
+  },
+  "intakeForm": {
+    "title": "Modulo di ammissione",
+    "description": "Condividi preoccupazioni, storia e obiettivi con il tuo terapeuta.",
+    "intro": "Questo aiuta {{name}} a capire cosa porti in terapia prima della tua prima sessione.",
+    "yourTherapist": "il tuo terapeuta",
+    "notFound": "Non siamo riusciti a trovare quella connessione.",
+    "back": "Torna a Il mio terapeuta",
+    "presentingConcerns": {
+      "label": "Cosa ti porta in terapia?",
+      "hint": "Le preoccupazioni, i sintomi o le situazioni per cui vuoi aiuto.",
+      "placeholder": "es. ansia che cresce da alcuni mesi, difficoltà a dormire..."
+    },
+    "relevantHistory": {
+      "label": "Storia rilevante",
+      "hint": "Terapia precedente, diagnosi, eventi importanti — ciò che ritieni rilevante.",
+      "placeholder": "es. visto un terapeuta nel 2022 per un lutto, nessuna diagnosi precedente..."
+    },
+    "medications": {
+      "label": "Farmaci attuali",
+      "hint": "Eventuali farmaci che stai assumendo attualmente, se rilevanti.",
+      "placeholder": "es. nessuno, oppure elenca farmaci e dosaggi"
+    },
+    "safety": {
+      "label": "Considerazioni sulla sicurezza",
+      "hint": "Qualsiasi cosa il tuo terapeuta dovrebbe sapere per mantenerti al sicuro. Lascia vuoto se nulla.",
+      "placeholder": "es. nessuna per ora"
+    },
+    "goals": {
+      "label": "I tuoi obiettivi per la terapia",
+      "hint": "Come sarebbe il progresso per te?",
+      "placeholder": "es. sentirmi meno sopraffatto/a ogni giorno, capire meglio i miei pattern..."
+    },
+    "consentLabel": "Do il mio consenso a ricevere terapia da {{name}} tramite Theralink e comprendo che queste informazioni saranno condivise con loro.",
+    "consentRequired": "Confermare il consenso prima di invio.",
+    "submit": "Invia modulo di ammissione",
+    "saving": "Invio in corso…",
+    "submittedTitle": "Modulo di ammissione inviato",
+    "submittedDesc": "Il tuo terapeuta può ora vederlo prima della prossima sessione.",
+    "saveError": "Non è stato possibile salvare il modulo di ammissione. Riprova."
+  },
+  "intakeFormCard": {
+    "title": "Aiuta il tuo terapeuta a conoscerti",
+    "description": "Compila un breve modulo di ammissione con le tue preoccupazioni, storia e obiettivi per {{name}}.",
+    "start": "Inizia modulo di ammissione",
+    "submittedOn": "Modulo di ammissione inviato il {{date}}",
+    "edit": "Modifica"
   }
 }

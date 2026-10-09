@@ -293,7 +293,19 @@
     "loadFailedFallback": "Terjadi kesalahan saat memuat klien ini.",
     "missingIdError": "Tautan klien ini tidak memiliki ID.",
     "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi.",
-    "assessmentHistory": "Riwayat penilaian"
+    "assessmentHistory": "Riwayat penilaian",
+    "intakeForm": {
+      "heading": "Formulir asesmen awal",
+      "notSubmitted": "Klien ini belum mengirimkan formulir asesmen awal.",
+      "submittedOn": "Terkirim {{date}}",
+      "fields": {
+        "presentingConcerns": "Keluhan utama",
+        "relevantHistory": "Riwayat yang relevan",
+        "medications": "Obat yang sedang dikonsumsi",
+        "safety": "Pertimbangan keselamatan",
+        "goals": "Tujuan terapi"
+      }
+    }
   },
   "invitationsPage": {
     "pageTitle": "Undangan saya · Theralink",

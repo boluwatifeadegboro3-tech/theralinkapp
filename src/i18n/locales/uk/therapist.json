@@ -204,7 +204,19 @@
     "loadFailedFallback": "Щось пішло не так під час завантаження цього клієнта.",
     "missingIdError": "У цьому посиланні клієнта відсутній ID.",
     "loadAllFailedDesc": "Під час завантаження даних цього клієнта сталася помилка. Спробуйте ще раз.",
-    "assessmentHistory": "Історія оцінок"
+    "assessmentHistory": "Історія оцінок",
+    "intakeForm": {
+      "heading": "Анкета первинного прийому",
+      "notSubmitted": "Цей клієнт ще не надіслав анкету.",
+      "submittedOn": "Надіслано {{date}}",
+      "fields": {
+        "presentingConcerns": "Основні проблеми",
+        "relevantHistory": "Важлива історія",
+        "medications": "Поточні ліки",
+        "safety": "Питання безпеки",
+        "goals": "Цілі терапії"
+      }
+    }
   },
   "invite": {
     "title": "Запросити клієнта",

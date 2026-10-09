@@ -3314,5 +3314,52 @@
     "doingWell": "Doing well",
     "legend100": "On this 0–100 scale: 0–39 struggling · 40–69 getting by · 70–100 doing well.",
     "legend10": "On this 0–10 scale: below 4 struggling · 4–6 getting by · 7 and above doing well."
+  },
+  "intakeForm": {
+    "title": "Intake form",
+    "description": "Share presenting concerns, history, and goals with your therapist.",
+    "intro": "This helps {{name}} understand what you're bringing into therapy before your first session.",
+    "yourTherapist": "your therapist",
+    "notFound": "We couldn't find that connection.",
+    "back": "Back to My Therapist",
+    "presentingConcerns": {
+      "label": "What's bringing you to therapy?",
+      "hint": "The concerns, symptoms, or situations you want help with.",
+      "placeholder": "e.g. anxiety that's been building for a few months, trouble sleeping..."
+    },
+    "relevantHistory": {
+      "label": "Relevant background",
+      "hint": "Past therapy, diagnoses, major life events — whatever feels relevant.",
+      "placeholder": "e.g. saw a therapist in 2022 for grief, no prior diagnoses..."
+    },
+    "medications": {
+      "label": "Current medications",
+      "hint": "Any medications you're currently taking, if relevant.",
+      "placeholder": "e.g. none, or list medications and dosages"
+    },
+    "safety": {
+      "label": "Safety considerations",
+      "hint": "Anything your therapist should know to keep you safe. Leave blank if none.",
+      "placeholder": "e.g. none right now"
+    },
+    "goals": {
+      "label": "Your goals for therapy",
+      "hint": "What would progress look like to you?",
+      "placeholder": "e.g. feel less overwhelmed day to day, understand my patterns better..."
+    },
+    "consentLabel": "I consent to receiving therapy from {{name}} through Theralink and understand this information will be shared with them.",
+    "consentRequired": "Please confirm your consent before submitting.",
+    "submit": "Submit intake form",
+    "saving": "Submitting…",
+    "submittedTitle": "Intake form submitted",
+    "submittedDesc": "Your therapist can now see this before your next session.",
+    "saveError": "Couldn't save your intake form. Please try again."
+  },
+  "intakeFormCard": {
+    "title": "Help your therapist get to know you",
+    "description": "Fill in a short intake form with your presenting concerns, history, and goals for {{name}}.",
+    "start": "Start intake form",
+    "submittedOn": "Intake form submitted {{date}}",
+    "edit": "Edit"
   }
 }

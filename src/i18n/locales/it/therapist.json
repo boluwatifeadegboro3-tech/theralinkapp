@@ -173,7 +173,19 @@
     "loadFailedFallback": "Qualcosa è andato storto nel caricamento di questo cliente.",
     "missingIdError": "A questo link del cliente manca un ID.",
     "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova.",
-    "assessmentHistory": "Cronologia delle valutazioni"
+    "assessmentHistory": "Cronologia delle valutazioni",
+    "intakeForm": {
+      "heading": "Modulo di ammissione",
+      "notSubmitted": "Questo cliente non ha ancora inviato il modulo di ammissione.",
+      "submittedOn": "Inviato il {{date}}",
+      "fields": {
+        "presentingConcerns": "Preoccupazioni principali",
+        "relevantHistory": "Storia rilevante",
+        "medications": "Farmaci attuali",
+        "safety": "Considerazioni sulla sicurezza",
+        "goals": "Obiettivi della terapia"
+      }
+    }
   },
   "invite": {
     "title": "Invita Cliente",

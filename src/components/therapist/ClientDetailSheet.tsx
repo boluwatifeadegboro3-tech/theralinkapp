@@ -72,6 +72,15 @@ interface RiskFlag {
   checkin_id: string | null;
 }
 
+interface IntakeForm {
+  presenting_concerns: string | null;
+  relevant_history: string | null;
+  current_medications: string | null;
+  safety_considerations: string | null;
+  goals_for_therapy: string | null;
+  submitted_at: string;
+}
+
 interface ClientDetailSheetProps {
   client: Client;
   open: boolean;
@@ -91,6 +100,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const [nextSession, setNextSession] = useState<VideoSession | null>(null);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
+  const [intakeForm, setIntakeForm] = useState<IntakeForm | null>(null);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
@@ -104,7 +114,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
     const fetchAll = async () => {
       try {
-      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes] = await Promise.all([
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes, intakeRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
@@ -148,6 +158,11 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
           .eq('user_id', client.client_user_id)
           .order('created_at', { ascending: false })
           .limit(20),
+        (supabase as any)
+          .from('client_intake_forms')
+          .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, submitted_at')
+          .eq('therapist_client_id', client.therapistClientId)
+          .maybeSingle(),
       ]);
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
@@ -160,6 +175,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
       setNextSession(sessionsRes.data?.[0] || null);
       setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
       setAssessmentScores((assessRes.data as AssessmentScore[]) || []);
+      setIntakeForm((intakeRes.data as IntakeForm | null) ?? null);
       } catch (err) {
         console.error('ClientDetailSheet fetchAll failed', err);
         toast({ title: t('clientDetail.errorTitle'), description: t('clientDetail.loadAllFailedDesc'), variant: 'destructive' });
@@ -390,6 +406,45 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                   </CardContent>
                 </Card>
               )}
+
+              {/* Intake Form */}
+              <Card>
+                <CardHeader className="pb-2 pt-4 px-4">
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <ClipboardEdit className="h-4 w-4 text-primary" />
+                    {t('clientDetail.intakeForm.heading')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="px-4 pb-4">
+                  {loading ? (
+                    <Skeleton className="h-16 w-full" />
+                  ) : !intakeForm ? (
+                    <p className="text-sm text-muted-foreground">{t('clientDetail.intakeForm.notSubmitted')}</p>
+                  ) : (
+                    <div className="space-y-3">
+                      <p className="text-[11px] text-muted-foreground">
+                        {t('clientDetail.intakeForm.submittedOn', { date: format(new Date(intakeForm.submitted_at), 'MMM d, yyyy') })}
+                      </p>
+                      {([
+                        ['presentingConcerns', intakeForm.presenting_concerns],
+                        ['relevantHistory', intakeForm.relevant_history],
+                        ['medications', intakeForm.current_medications],
+                        ['safety', intakeForm.safety_considerations],
+                        ['goals', intakeForm.goals_for_therapy],
+                      ] as const).map(([key, value]) =>
+                        value ? (
+                          <div key={key}>
+                            <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                              {t(`clientDetail.intakeForm.fields.${key}`)}
+                            </p>
+                            <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                          </div>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
 
               {/* Last 7 Check-ins */}
               <Card>

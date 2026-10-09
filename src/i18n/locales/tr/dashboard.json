@@ -3303,5 +3303,52 @@
     "doingWell": "İyi gidiyorsun",
     "legend100": "Bu 0–100 ölçeğinde: 0–39 zor bir dönem · 40–69 bir şekilde yürütüyorsun · 70–100 iyi gidiyorsun.",
     "legend10": "Bu 0–10 ölçeğinde: 4'ün altı zor bir dönem · 4–6 bir şekilde yürütüyorsun · 7 ve üzeri iyi gidiyorsun."
+  },
+  "intakeForm": {
+    "title": "Giriş formu",
+    "description": "Terapistinizle mevcut kaygılarınızı, geçmişinizi ve hedeflerinizi paylaşın.",
+    "intro": "Bu, ilk seansınızdan önce {{name}}'in terapiye ne getirdiğinizi anlamasına yardımcı olur.",
+    "yourTherapist": "terapistiniz",
+    "notFound": "Bu bağlantıyı bulamadık.",
+    "back": "Terapistime Geri Dön",
+    "presentingConcerns": {
+      "label": "Sizi terapiye ne getiriyor?",
+      "hint": "Yardım istediğiniz kaygılar, belirtiler veya durumlar.",
+      "placeholder": "örn. birkaç aydır biriken kaygı, uyku sorunu..."
+    },
+    "relevantHistory": {
+      "label": "İlgili geçmiş",
+      "hint": "Geçmiş terapi, tanılar, önemli yaşam olayları — ilgili hissettiğiniz her şey.",
+      "placeholder": "örn. 2022'de yas için terapiye gittim, önceden tanı almadım..."
+    },
+    "medications": {
+      "label": "Şu anki ilaçlar",
+      "hint": "Şu anda kullandığınız ilaçlar, varsa.",
+      "placeholder": "örn. yok, veya ilaç ve dozları listeleyin"
+    },
+    "safety": {
+      "label": "Güvenlik hususları",
+      "hint": "Terapistinizin sizi güvende tutmak için bilmesi gerekenler. Yoksa boş bırakın.",
+      "placeholder": "örn. şu an yok"
+    },
+    "goals": {
+      "label": "Terapi hedefleriniz",
+      "hint": "Sizin için ilerleme nasıl görünürdü?",
+      "placeholder": "örn. günlük olarak daha az bunalmış hissetmek, örüntülerimi daha iyi anlamak..."
+    },
+    "consentLabel": "{{name}}'dan Theralink üzerinden terapi almaya onay veriyorum ve bu bilgilerin kendisiyle paylaşılacağını anlıyorum.",
+    "consentRequired": "Göndermeden önce onayınızı doğrulayın.",
+    "submit": "Giriş formunu gönder",
+    "saving": "Gönderiliyor…",
+    "submittedTitle": "Giriş formu gönderildi",
+    "submittedDesc": "Terapistiniz bunu şimdi bir sonraki seanstan önce görebilir.",
+    "saveError": "Giriş formunuz kaydedilemedi. Lütfen tekrar deneyin."
+  },
+  "intakeFormCard": {
+    "title": "Terapistinizin sizi tanımasına yardım edin",
+    "description": "{{name}} için kaygılarınızı, geçmişinizi ve hedeflerinizi içeren kısa bir giriş formu doldurun.",
+    "start": "Giriş formunu başlat",
+    "submittedOn": "Giriş formu {{date}} tarihinde gönderildi",
+    "edit": "Düzenle"
   }
 }

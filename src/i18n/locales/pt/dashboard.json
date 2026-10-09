@@ -3306,5 +3306,52 @@
     "doingWell": "Vai bem",
     "legend100": "Nesta escala de 0 a 100: 0–39 difícil · 40–69 vai levando · 70–100 vai bem.",
     "legend10": "Nesta escala de 0 a 10: abaixo de 4 difícil · 4–6 vai levando · 7 ou mais vai bem."
+  },
+  "intakeForm": {
+    "title": "Formulário de admissão",
+    "description": "Compartilhe preocupações, histórico e objetivos com seu terapeuta.",
+    "intro": "Isso ajuda {{name}} a entender o que você traz para a terapia antes da sua primeira sessão.",
+    "yourTherapist": "seu terapeuta",
+    "notFound": "Não encontramos essa conexão.",
+    "back": "Voltar para Meu Terapeuta",
+    "presentingConcerns": {
+      "label": "O que te traz à terapia?",
+      "hint": "As preocupações, sintomas ou situações em que você quer ajuda.",
+      "placeholder": "ex. ansiedade que vem crescendo há alguns meses, dificuldade para dormir..."
+    },
+    "relevantHistory": {
+      "label": "Histórico relevante",
+      "hint": "Terapia anterior, diagnósticos, eventos importantes — o que parecer relevante.",
+      "placeholder": "ex. fiz terapia em 2022 por luto, sem diagnósticos anteriores..."
+    },
+    "medications": {
+      "label": "Medicamentos atuais",
+      "hint": "Quaisquer medicamentos que você esteja tomando atualmente, se relevante.",
+      "placeholder": "ex. nenhum, ou liste medicamentos e doses"
+    },
+    "safety": {
+      "label": "Considerações de segurança",
+      "hint": "Qualquer coisa que seu terapeuta deva saber para te manter seguro(a). Deixe em branco se não houver nada.",
+      "placeholder": "ex. nenhuma por agora"
+    },
+    "goals": {
+      "label": "Seus objetivos para a terapia",
+      "hint": "Como seria o progresso para você?",
+      "placeholder": "ex. me sentir menos sobrecarregado(a) no dia a dia, entender melhor meus padrões..."
+    },
+    "consentLabel": "Eu consinto em receber terapia de {{name}} através do Theralink e entendo que essas informações serão compartilhadas com eles.",
+    "consentRequired": "Confirme seu consentimento antes de enviar.",
+    "submit": "Enviar formulário de admissão",
+    "saving": "Enviando…",
+    "submittedTitle": "Formulário de admissão enviado",
+    "submittedDesc": "Seu terapeuta já pode ver isso antes da próxima sessão.",
+    "saveError": "Não foi possível salvar seu formulário de admissão. Tente novamente."
+  },
+  "intakeFormCard": {
+    "title": "Ajude seu terapeuta a te conhecer",
+    "description": "Preencha um breve formulário de admissão com suas preocupações, histórico e objetivos para {{name}}.",
+    "start": "Iniciar formulário de admissão",
+    "submittedOn": "Formulário de admissão enviado em {{date}}",
+    "edit": "Editar"
   }
 }

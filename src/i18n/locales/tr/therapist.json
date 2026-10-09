@@ -173,7 +173,19 @@
     "loadFailedFallback": "Bu danışan yüklenirken bir şeyler ters gitti.",
     "missingIdError": "Bu danışan bağlantısında bir kimlik eksik.",
     "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
-    "assessmentHistory": "Değerlendirme geçmişi"
+    "assessmentHistory": "Değerlendirme geçmişi",
+    "intakeForm": {
+      "heading": "Giriş formu",
+      "notSubmitted": "Bu danışan henüz giriş formunu göndermedi.",
+      "submittedOn": "{{date}} tarihinde gönderildi",
+      "fields": {
+        "presentingConcerns": "Mevcut kaygılar",
+        "relevantHistory": "İlgili geçmiş",
+        "medications": "Şu anki ilaçlar",
+        "safety": "Güvenlik hususları",
+        "goals": "Terapi hedefleri"
+      }
+    }
   },
   "invite": {
     "title": "Danışan Davet Et",

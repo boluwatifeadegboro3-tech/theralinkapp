@@ -293,7 +293,19 @@
     "loadFailedFallback": "เกิดข้อผิดพลาดขณะโหลดข้อมูลผู้รับบริการรายนี้",
     "missingIdError": "ลิงก์ผู้รับบริการนี้ขาดรหัสประจำตัว",
     "loadAllFailedDesc": "เกิดข้อผิดพลาดขณะโหลดรายละเอียดของผู้รับบริการรายนี้ กรุณาลองอีกครั้ง",
-    "assessmentHistory": "ประวัติการประเมิน"
+    "assessmentHistory": "ประวัติการประเมิน",
+    "intakeForm": {
+      "heading": "แบบฟอร์มรับเคส",
+      "notSubmitted": "ลูกค้ารายนี้ยังไม่ได้ส่งแบบฟอร์มรับเคส",
+      "submittedOn": "ส่งเมื่อ {{date}}",
+      "fields": {
+        "presentingConcerns": "ข้อห่วงใยหลัก",
+        "relevantHistory": "ประวัติที่เกี่ยวข้อง",
+        "medications": "ยาที่ใช้อยู่ในปัจจุบัน",
+        "safety": "ข้อพิจารณาด้านความปลอดภัย",
+        "goals": "เป้าหมายการบำบัด"
+      }
+    }
   },
   "invitationsPage": {
     "pageTitle": "คำเชิญของฉัน · Theralink",

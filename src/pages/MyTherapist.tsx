@@ -21,6 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
+import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -634,6 +635,12 @@ export default function MyTherapist() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Structured intake form — once per connection */}
+        <IntakeFormCard
+          connectionId={connection.connectionId}
+          therapistName={connection.therapistName}
+        />
 
         {/* Pending session slot proposals from therapist */}
         <SessionSlotPicker

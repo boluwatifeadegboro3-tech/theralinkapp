@@ -173,7 +173,19 @@
     "loadFailedFallback": "Algo salió mal al cargar este cliente.",
     "missingIdError": "A este enlace de cliente le falta un ID.",
     "loadAllFailedDesc": "Algo salió mal al cargar los detalles de este cliente. Inténtalo de nuevo.",
-    "assessmentHistory": "Historial de evaluaciones"
+    "assessmentHistory": "Historial de evaluaciones",
+    "intakeForm": {
+      "heading": "Formulario de admisión",
+      "notSubmitted": "Este cliente aún no ha enviado su formulario de admisión.",
+      "submittedOn": "Enviado {{date}}",
+      "fields": {
+        "presentingConcerns": "Preocupaciones principales",
+        "relevantHistory": "Antecedentes relevantes",
+        "medications": "Medicamentos actuales",
+        "safety": "Consideraciones de seguridad",
+        "goals": "Objetivos de la terapia"
+      }
+    }
   },
   "invite": {
     "title": "Invitar Cliente",

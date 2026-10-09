@@ -173,7 +173,19 @@
     "tryAgain": "फिर से प्रयास करें",
     "videoSessions": "वीडियो सत्र",
     "loadAllFailedDesc": "इस क्लाइंट का विवरण लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
-    "assessmentHistory": "आकलन इतिहास"
+    "assessmentHistory": "आकलन इतिहास",
+    "intakeForm": {
+      "heading": "इनटेक फ़ॉर्म",
+      "notSubmitted": "इस क्लाइंट ने अभी तक अपना इनटेक फ़ॉर्म सबमिट नहीं किया है।",
+      "submittedOn": "{{date}} पर सबमिट किया गया",
+      "fields": {
+        "presentingConcerns": "मुख्य चिंताएं",
+        "relevantHistory": "संबंधित पृष्ठभूमि",
+        "medications": "वर्तमान दवाइयां",
+        "safety": "सुरक्षा संबंधी विचार",
+        "goals": "थेरेपी लक्ष्य"
+      }
+    }
   },
   "invite": {
     "title": "क्लाइंट को आमंत्रित करें",
