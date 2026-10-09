@@ -758,7 +758,9 @@
       "feedback": "Feedback",
       "fb": "FB",
       "errors": "Errors",
-      "err": "Err"
+      "err": "Err",
+      "featureFlags": "Feature Flags",
+      "ff": "Flags"
     },
     "toasts": {
       "errorTitle": "Error",
@@ -833,5 +835,21 @@
     "loading": "Loading…",
     "none": "No errors reported.",
     "noMessage": "No message captured."
+  },
+  "featureFlagsTab": {
+    "title": "Feature flags",
+    "description": "Toggle features on or off and control gradual rollout, without a code deploy.",
+    "newFlag": "New flag",
+    "keyLabel": "Key (used in code)",
+    "nameLabel": "Name",
+    "descriptionLabel": "Description",
+    "creating": "Creating…",
+    "create": "Create",
+    "createdTitle": "Flag created",
+    "createErrorTitle": "Couldn't create flag",
+    "updateErrorTitle": "Couldn't update flag",
+    "rolloutLabel": "Rollout",
+    "loading": "Loading…",
+    "none": "No feature flags yet."
   }
 }

@@ -548,7 +548,9 @@
       "feedback": "Feedback",
       "fb": "FB",
       "errors": "Errori",
-      "err": "Err"
+      "err": "Err",
+      "featureFlags": "Funzionalità",
+      "ff": "Funz."
     },
     "toasts": {
       "errorTitle": "Errore",
@@ -833,5 +835,21 @@
     "loading": "Caricamento…",
     "none": "Nessun errore segnalato.",
     "noMessage": "Nessun messaggio catturato."
+  },
+  "featureFlagsTab": {
+    "title": "Flag delle funzionalità",
+    "description": "Attiva o disattiva funzionalità e controlla il rollout graduale, senza un deploy del codice.",
+    "newFlag": "Nuovo flag",
+    "keyLabel": "Chiave (usata nel codice)",
+    "nameLabel": "Nome",
+    "descriptionLabel": "Descrizione",
+    "creating": "Creazione…",
+    "create": "Crea",
+    "createdTitle": "Flag creato",
+    "createErrorTitle": "Impossibile creare il flag",
+    "updateErrorTitle": "Impossibile aggiornare il flag",
+    "rolloutLabel": "Rollout",
+    "loading": "Caricamento…",
+    "none": "Nessun flag di funzionalità ancora."
   }
 }

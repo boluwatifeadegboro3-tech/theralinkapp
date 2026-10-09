@@ -548,7 +548,9 @@
       "feedback": "الملاحظات",
       "fb": "ملاحظات",
       "errors": "الأخطاء",
-      "err": "خطأ"
+      "err": "خطأ",
+      "featureFlags": "أعلام الميزات",
+      "ff": "أعلام"
     },
     "toasts": {
       "errorTitle": "خطأ",
@@ -833,5 +835,21 @@
     "loading": "جارٍ التحميل…",
     "none": "لا توجد أخطاء مُسجَّلة.",
     "noMessage": "لم يتم تسجيل أي رسالة."
+  },
+  "featureFlagsTab": {
+    "title": "أعلام الميزات",
+    "description": "فعّل أو عطّل الميزات وتحكم في الطرح التدريجي، دون نشر رمز جديد.",
+    "newFlag": "علم جديد",
+    "keyLabel": "المفتاح (مستخدم في الكود)",
+    "nameLabel": "الاسم",
+    "descriptionLabel": "الوصف",
+    "creating": "جارٍ الإنشاء…",
+    "create": "إنشاء",
+    "createdTitle": "تم إنشاء العلم",
+    "createErrorTitle": "تعذر إنشاء العلم",
+    "updateErrorTitle": "تعذر تحديث العلم",
+    "rolloutLabel": "الطرح",
+    "loading": "جارٍ التحميل…",
+    "none": "لا توجد أعلام ميزات بعد."
   }
 }

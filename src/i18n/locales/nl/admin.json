@@ -548,7 +548,9 @@
       "feedback": "Feedback",
       "fb": "FB",
       "errors": "Fouten",
-      "err": "Fout"
+      "err": "Fout",
+      "featureFlags": "Functievlaggen",
+      "ff": "Vlaggen"
     },
     "toasts": {
       "errorTitle": "Fout",
@@ -833,5 +835,21 @@
     "loading": "Laden…",
     "none": "Geen fouten gerapporteerd.",
     "noMessage": "Geen bericht vastgelegd."
+  },
+  "featureFlagsTab": {
+    "title": "Functievlaggen",
+    "description": "Schakel functies in of uit en beheer geleidelijke uitrol, zonder codedeployment.",
+    "newFlag": "Nieuwe vlag",
+    "keyLabel": "Sleutel (gebruikt in code)",
+    "nameLabel": "Naam",
+    "descriptionLabel": "Beschrijving",
+    "creating": "Aanmaken…",
+    "create": "Aanmaken",
+    "createdTitle": "Vlag aangemaakt",
+    "createErrorTitle": "Kon vlag niet aanmaken",
+    "updateErrorTitle": "Kon vlag niet bijwerken",
+    "rolloutLabel": "Uitrol",
+    "loading": "Laden…",
+    "none": "Nog geen functievlaggen."
   }
 }

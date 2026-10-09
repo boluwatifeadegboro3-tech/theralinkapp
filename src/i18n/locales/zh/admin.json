@@ -548,7 +548,9 @@
       "feedback": "反馈",
       "fb": "反馈",
       "errors": "错误",
-      "err": "错误"
+      "err": "错误",
+      "featureFlags": "功能开关",
+      "ff": "开关"
     },
     "toasts": {
       "errorTitle": "出错了",
@@ -833,5 +835,21 @@
     "loading": "加载中…",
     "none": "暂无报告的错误。",
     "noMessage": "未捕获到任何消息。"
+  },
+  "featureFlagsTab": {
+    "title": "功能开关",
+    "description": "无需代码部署即可开启或关闭功能，并控制逐步发布。",
+    "newFlag": "新建开关",
+    "keyLabel": "键（代码中使用）",
+    "nameLabel": "名称",
+    "descriptionLabel": "描述",
+    "creating": "创建中…",
+    "create": "创建",
+    "createdTitle": "开关已创建",
+    "createErrorTitle": "无法创建开关",
+    "updateErrorTitle": "无法更新开关",
+    "rolloutLabel": "发布比例",
+    "loading": "加载中…",
+    "none": "尚无功能开关。"
   }
 }

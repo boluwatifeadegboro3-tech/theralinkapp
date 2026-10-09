@@ -548,7 +548,9 @@
       "feedback": "피드백",
       "fb": "FB",
       "errors": "오류",
-      "err": "오류"
+      "err": "오류",
+      "featureFlags": "기능 플래그",
+      "ff": "플래그"
     },
     "toasts": {
       "errorTitle": "오류",
@@ -833,5 +835,21 @@
     "loading": "로딩 중…",
     "none": "보고된 오류가 없습니다.",
     "noMessage": "캡처된 메시지가 없습니다."
+  },
+  "featureFlagsTab": {
+    "title": "기능 플래그",
+    "description": "코드 배포 없이 기능을 켜거나 끄고 단계적 출시를 관리하세요.",
+    "newFlag": "새 플래그",
+    "keyLabel": "키(코드에서 사용)",
+    "nameLabel": "이름",
+    "descriptionLabel": "설명",
+    "creating": "생성 중…",
+    "create": "생성",
+    "createdTitle": "플래그가 생성되었습니다",
+    "createErrorTitle": "플래그를 생성할 수 없습니다",
+    "updateErrorTitle": "플래그를 업데이트할 수 없습니다",
+    "rolloutLabel": "출시 비율",
+    "loading": "로딩 중…",
+    "none": "아직 기능 플래그가 없습니다."
   }
 }

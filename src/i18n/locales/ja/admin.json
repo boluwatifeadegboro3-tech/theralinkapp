@@ -503,7 +503,9 @@
       "feedback": "フィードバック",
       "fb": "FB",
       "errors": "エラー",
-      "err": "エラー"
+      "err": "エラー",
+      "featureFlags": "フィーチャーフラグ",
+      "ff": "フラグ"
     },
     "toasts": {
       "errorTitle": "エラー",
@@ -833,5 +835,21 @@
     "loading": "読み込み中…",
     "none": "報告されたエラーはありません。",
     "noMessage": "メッセージは取得されていません。"
+  },
+  "featureFlagsTab": {
+    "title": "フィーチャーフラグ",
+    "description": "コードをデプロイせずに機能のオン/オフや段階的な展開を管理できます。",
+    "newFlag": "新しいフラグ",
+    "keyLabel": "キー（コード内で使用）",
+    "nameLabel": "名前",
+    "descriptionLabel": "説明",
+    "creating": "作成中…",
+    "create": "作成",
+    "createdTitle": "フラグを作成しました",
+    "createErrorTitle": "フラグを作成できませんでした",
+    "updateErrorTitle": "フラグを更新できませんでした",
+    "rolloutLabel": "展開率",
+    "loading": "読み込み中…",
+    "none": "フィーチャーフラグはまだありません。"
   }
 }

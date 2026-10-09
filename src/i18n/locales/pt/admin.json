@@ -548,7 +548,9 @@
       "feedback": "Feedback",
       "fb": "FB",
       "errors": "Erros",
-      "err": "Err"
+      "err": "Err",
+      "featureFlags": "Funcionalidades",
+      "ff": "Func."
     },
     "toasts": {
       "errorTitle": "Erro",
@@ -833,5 +835,21 @@
     "loading": "Carregando…",
     "none": "Nenhum erro reportado.",
     "noMessage": "Nenhuma mensagem capturada."
+  },
+  "featureFlagsTab": {
+    "title": "Flags de funcionalidades",
+    "description": "Ative ou desative funcionalidades e controle o lançamento gradual, sem um deploy de código.",
+    "newFlag": "Novo flag",
+    "keyLabel": "Chave (usada no código)",
+    "nameLabel": "Nome",
+    "descriptionLabel": "Descrição",
+    "creating": "Criando…",
+    "create": "Criar",
+    "createdTitle": "Flag criado",
+    "createErrorTitle": "Não foi possível criar o flag",
+    "updateErrorTitle": "Não foi possível atualizar o flag",
+    "rolloutLabel": "Lançamento",
+    "loading": "Carregando…",
+    "none": "Ainda não há flags de funcionalidades."
   }
 }

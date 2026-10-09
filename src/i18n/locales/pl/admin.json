@@ -548,7 +548,9 @@
       "feedback": "Opinie",
       "fb": "Opinie",
       "errors": "Błędy",
-      "err": "Błd"
+      "err": "Błd",
+      "featureFlags": "Flagi funkcji",
+      "ff": "Flagi"
     },
     "toasts": {
       "errorTitle": "Błąd",
@@ -833,5 +835,21 @@
     "loading": "Wczytywanie…",
     "none": "Brak zgłoszonych błędów.",
     "noMessage": "Nie przechwycono żadnej wiadomości."
+  },
+  "featureFlagsTab": {
+    "title": "Flagi funkcji",
+    "description": "Włączaj lub wyłączaj funkcje i kontroluj ich stopniowe wdrażanie bez wdrożenia kodu.",
+    "newFlag": "Nowa flaga",
+    "keyLabel": "Klucz (używany w kodzie)",
+    "nameLabel": "Nazwa",
+    "descriptionLabel": "Opis",
+    "creating": "Tworzenie…",
+    "create": "Utwórz",
+    "createdTitle": "Flaga utworzona",
+    "createErrorTitle": "Nie udało się utworzyć flagi",
+    "updateErrorTitle": "Nie udało się zaktualizować flagi",
+    "rolloutLabel": "Wdrożenie",
+    "loading": "Wczytywanie…",
+    "none": "Brak flag funkcji."
   }
 }

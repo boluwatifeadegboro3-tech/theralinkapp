@@ -548,7 +548,9 @@
       "feedback": "Umpan Balik",
       "fb": "UB",
       "errors": "Kesalahan",
-      "err": "Error"
+      "err": "Error",
+      "featureFlags": "Flag Fitur",
+      "ff": "Flag"
     },
     "toasts": {
       "errorTitle": "Kesalahan",
@@ -833,5 +835,21 @@
     "loading": "Memuat…",
     "none": "Tidak ada error yang dilaporkan.",
     "noMessage": "Tidak ada pesan yang tertangkap."
+  },
+  "featureFlagsTab": {
+    "title": "Flag fitur",
+    "description": "Aktifkan atau nonaktifkan fitur dan kendalikan peluncuran bertahap, tanpa deploy kode.",
+    "newFlag": "Flag baru",
+    "keyLabel": "Kunci (digunakan di kode)",
+    "nameLabel": "Nama",
+    "descriptionLabel": "Deskripsi",
+    "creating": "Membuat…",
+    "create": "Buat",
+    "createdTitle": "Flag dibuat",
+    "createErrorTitle": "Gagal membuat flag",
+    "updateErrorTitle": "Gagal memperbarui flag",
+    "rolloutLabel": "Peluncuran",
+    "loading": "Memuat…",
+    "none": "Belum ada flag fitur."
   }
 }

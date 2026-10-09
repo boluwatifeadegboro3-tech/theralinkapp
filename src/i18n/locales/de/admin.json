@@ -548,7 +548,9 @@
       "feedback": "Feedback",
       "fb": "FB",
       "errors": "Fehler",
-      "err": "Fhlr"
+      "err": "Fhlr",
+      "featureFlags": "Feature-Flags",
+      "ff": "Flags"
     },
     "toasts": {
       "errorTitle": "Fehler",
@@ -833,5 +835,21 @@
     "loading": "Wird geladen…",
     "none": "Keine Fehler gemeldet.",
     "noMessage": "Keine Nachricht erfasst."
+  },
+  "featureFlagsTab": {
+    "title": "Feature-Flags",
+    "description": "Funktionen ein- oder ausschalten und die schrittweise Einführung steuern, ohne Code-Deployment.",
+    "newFlag": "Neues Flag",
+    "keyLabel": "Schlüssel (im Code verwendet)",
+    "nameLabel": "Name",
+    "descriptionLabel": "Beschreibung",
+    "creating": "Wird erstellt…",
+    "create": "Erstellen",
+    "createdTitle": "Flag erstellt",
+    "createErrorTitle": "Flag konnte nicht erstellt werden",
+    "updateErrorTitle": "Flag konnte nicht aktualisiert werden",
+    "rolloutLabel": "Rollout",
+    "loading": "Wird geladen…",
+    "none": "Noch keine Feature-Flags."
   }
 }

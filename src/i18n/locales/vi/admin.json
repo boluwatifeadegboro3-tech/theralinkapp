@@ -548,7 +548,9 @@
       "feedback": "Phản hồi",
       "fb": "PH",
       "errors": "Lỗi",
-      "err": "Lỗi"
+      "err": "Lỗi",
+      "featureFlags": "Cờ tính năng",
+      "ff": "Cờ"
     },
     "toasts": {
       "errorTitle": "Lỗi",
@@ -833,5 +835,21 @@
     "loading": "Đang tải…",
     "none": "Không có lỗi nào được báo cáo.",
     "noMessage": "Không có thông báo nào được ghi lại."
+  },
+  "featureFlagsTab": {
+    "title": "Cờ tính năng",
+    "description": "Bật hoặc tắt tính năng và kiểm soát triển khai dần dần, không cần triển khai mã.",
+    "newFlag": "Cờ mới",
+    "keyLabel": "Khóa (dùng trong mã)",
+    "nameLabel": "Tên",
+    "descriptionLabel": "Mô tả",
+    "creating": "Đang tạo…",
+    "create": "Tạo",
+    "createdTitle": "Đã tạo cờ",
+    "createErrorTitle": "Không thể tạo cờ",
+    "updateErrorTitle": "Không thể cập nhật cờ",
+    "rolloutLabel": "Triển khai",
+    "loading": "Đang tải…",
+    "none": "Chưa có cờ tính năng nào."
   }
 }

@@ -548,7 +548,9 @@
       "feedback": "Comentarios",
       "fb": "Com.",
       "errors": "Errores",
-      "err": "Err"
+      "err": "Err",
+      "featureFlags": "Funciones",
+      "ff": "Func."
     },
     "toasts": {
       "errorTitle": "Error",
@@ -833,5 +835,21 @@
     "loading": "Cargando…",
     "none": "No se han reportado errores.",
     "noMessage": "No se capturó ningún mensaje."
+  },
+  "featureFlagsTab": {
+    "title": "Indicadores de funciones",
+    "description": "Activa o desactiva funciones y controla su implementación gradual, sin un despliegue de código.",
+    "newFlag": "Nuevo indicador",
+    "keyLabel": "Clave (usada en el código)",
+    "nameLabel": "Nombre",
+    "descriptionLabel": "Descripción",
+    "creating": "Creando…",
+    "create": "Crear",
+    "createdTitle": "Indicador creado",
+    "createErrorTitle": "No se pudo crear el indicador",
+    "updateErrorTitle": "No se pudo actualizar el indicador",
+    "rolloutLabel": "Implementación",
+    "loading": "Cargando…",
+    "none": "Aún no hay indicadores de funciones."
   }
 }
