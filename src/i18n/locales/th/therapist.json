@@ -1989,7 +1989,10 @@
       "placeholder": "สวัสดีค่ะ/ครับ ฉันอยากพูดคุยเกี่ยวกับ…",
       "sending": "Sending…",
       "requestConnection": "ขอเชื่อมต่อ",
-      "notAccepting": "ขณะนี้ยังไม่รับผู้รับบริการใหม่"
+      "notAccepting": "ขณะนี้ยังไม่รับผู้รับบริการใหม่",
+      "joinWaitlist": "แจ้งฉันเมื่อเปิดรับอีกครั้ง",
+      "onWaitlist": "คุณอยู่ในรายชื่อรอ — เราจะแจ้งให้คุณทราบ",
+      "leaveWaitlist": "ออกจากรายชื่อรอ"
     },
     "toasts": {
       "requestSentTitle": "ส่งคำขอแล้ว",
@@ -1998,7 +2001,10 @@
       "sendFailed": "ส่งคำขอไม่สำเร็จ",
       "cancelledTitle": "ยกเลิกคำขอแล้ว",
       "cancelledDesc": "คุณสามารถส่งคำขอใหม่ได้ทุกเมื่อที่ต้องการ",
-      "cancelFailed": "ยกเลิกคำขอไม่สำเร็จ"
+      "cancelFailed": "ยกเลิกคำขอไม่สำเร็จ",
+      "waitlistJoinedTitle": "คุณอยู่ในรายชื่อรอ",
+      "waitlistJoinedDesc": "เราจะส่งอีเมลแจ้งทันทีที่พวกเขาเริ่มรับลูกค้าใหม่อีกครั้ง",
+      "waitlistLeftTitle": "ลบออกจากรายชื่อรอแล้ว"
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "ประสบการณ์ {{years}}+ ปี",

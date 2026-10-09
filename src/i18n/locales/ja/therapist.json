@@ -1989,7 +1989,10 @@
       "placeholder": "こんにちは。相談したいことがあります…",
       "sending": "送信しています…",
       "requestConnection": "つながりをリクエスト",
-      "notAccepting": "現在、新規クライアントを受け付けていません。"
+      "notAccepting": "現在、新規クライアントを受け付けていません。",
+      "joinWaitlist": "再度受付開始時に通知する",
+      "onWaitlist": "キャンセル待ちリストに登録済みです — ご連絡します",
+      "leaveWaitlist": "キャンセル待ちをやめる"
     },
     "toasts": {
       "requestSentTitle": "リクエストを送信しました",
@@ -1998,7 +2001,10 @@
       "sendFailed": "リクエストを送信できませんでした。",
       "cancelledTitle": "リクエストをキャンセルしました",
       "cancelledDesc": "いつでも新しいリクエストを送ることができます。",
-      "cancelFailed": "リクエストをキャンセルできませんでした。"
+      "cancelFailed": "リクエストをキャンセルできませんでした。",
+      "waitlistJoinedTitle": "キャンセル待ちリストに登録されました",
+      "waitlistJoinedDesc": "新規受付を再開した時点でメールでお知らせします。",
+      "waitlistLeftTitle": "キャンセル待ちリストから削除しました"
     },
     "verifiedBadge": "認証済み",
     "yearsExperience": "経験{{years}}年以上",

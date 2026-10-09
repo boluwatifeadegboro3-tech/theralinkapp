@@ -1989,7 +1989,10 @@
       "placeholder": "Hola, me gustaría hablar sobre…",
       "sending": "Enviando…",
       "requestConnection": "Solicitar conexión",
-      "notAccepting": "No está aceptando nuevos clientes ahora mismo."
+      "notAccepting": "No está aceptando nuevos clientes ahora mismo.",
+      "joinWaitlist": "Avisarme cuando vuelvan a aceptar",
+      "onWaitlist": "Estás en la lista de espera — te avisaremos",
+      "leaveWaitlist": "Salir de la lista de espera"
     },
     "toasts": {
       "requestSentTitle": "Solicitud enviada",
@@ -1998,7 +2001,10 @@
       "sendFailed": "No se pudo enviar la solicitud.",
       "cancelledTitle": "Solicitud cancelada",
       "cancelledDesc": "Puedes enviar una nueva solicitud cuando quieras.",
-      "cancelFailed": "No se pudo cancelar la solicitud."
+      "cancelFailed": "No se pudo cancelar la solicitud.",
+      "waitlistJoinedTitle": "Estás en la lista de espera",
+      "waitlistJoinedDesc": "Te enviaremos un correo en el momento en que vuelvan a aceptar clientes.",
+      "waitlistLeftTitle": "Eliminado de la lista de espera"
     },
     "verifiedBadge": "Verificado",
     "yearsExperience": "{{years}}+ años de experiencia",

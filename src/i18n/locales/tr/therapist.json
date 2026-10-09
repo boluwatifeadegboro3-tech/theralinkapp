@@ -1989,7 +1989,10 @@
       "placeholder": "Merhaba, şunun hakkında konuşmak istiyorum…",
       "sending": "Gönderiliyor…",
       "requestConnection": "Bağlantı talep et",
-      "notAccepting": "Şu anda yeni danışan kabul etmiyor."
+      "notAccepting": "Şu anda yeni danışan kabul etmiyor.",
+      "joinWaitlist": "Yeniden kabul ettiklerinde bana haber ver",
+      "onWaitlist": "Bekleme listesindesiniz — size haber vereceğiz",
+      "leaveWaitlist": "Bekleme listesinden ayrıl"
     },
     "toasts": {
       "requestSentTitle": "İstek gönderildi",
@@ -1998,7 +2001,10 @@
       "sendFailed": "İstek gönderilemedi.",
       "cancelledTitle": "İstek iptal edildi",
       "cancelledDesc": "İstediğiniz zaman yeni bir istek gönderebilirsiniz.",
-      "cancelFailed": "İstek iptal edilemedi."
+      "cancelFailed": "İstek iptal edilemedi.",
+      "waitlistJoinedTitle": "Bekleme listesindesiniz",
+      "waitlistJoinedDesc": "Yeni danışan kabul etmeye başladıkları anda size e-posta göndereceğiz.",
+      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı"
     },
     "verifiedBadge": "Doğrulandı",
     "yearsExperience": "{{years}}+ yıl deneyim",

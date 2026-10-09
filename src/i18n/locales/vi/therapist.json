@@ -1989,7 +1989,10 @@
       "placeholder": "Xin chào, tôi muốn trò chuyện về…",
       "sending": "Đang gửi…",
       "requestConnection": "Yêu cầu kết nối",
-      "notAccepting": "Hiện không nhận khách hàng mới."
+      "notAccepting": "Hiện không nhận khách hàng mới.",
+      "joinWaitlist": "Báo cho tôi khi họ nhận lại",
+      "onWaitlist": "Bạn đang trong danh sách chờ — chúng tôi sẽ báo cho bạn",
+      "leaveWaitlist": "Rời danh sách chờ"
     },
     "toasts": {
       "requestSentTitle": "Đã gửi yêu cầu",
@@ -1998,7 +2001,10 @@
       "sendFailed": "Không thể gửi yêu cầu.",
       "cancelledTitle": "Đã hủy yêu cầu",
       "cancelledDesc": "Bạn có thể gửi yêu cầu mới bất cứ khi nào bạn muốn.",
-      "cancelFailed": "Không thể hủy yêu cầu."
+      "cancelFailed": "Không thể hủy yêu cầu.",
+      "waitlistJoinedTitle": "Bạn đang trong danh sách chờ",
+      "waitlistJoinedDesc": "Chúng tôi sẽ gửi email ngay khi họ bắt đầu nhận khách hàng mới trở lại.",
+      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ"
     },
     "verifiedBadge": "Đã xác minh",
     "yearsExperience": "{{years}}+ năm kinh nghiệm",

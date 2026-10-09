@@ -1989,7 +1989,10 @@
       "placeholder": "您好，我想聊聊……",
       "sending": "正在发送…",
       "requestConnection": "申请连接",
-      "notAccepting": "目前暂不接受新客户。"
+      "notAccepting": "目前暂不接受新客户。",
+      "joinWaitlist": "重新接受时通知我",
+      "onWaitlist": "您已加入候补名单——我们会通知您",
+      "leaveWaitlist": "退出候补名单"
     },
     "toasts": {
       "requestSentTitle": "请求已发送",
@@ -1998,7 +2001,10 @@
       "sendFailed": "发送请求失败。",
       "cancelledTitle": "请求已取消",
       "cancelledDesc": "您可以随时发送新的请求。",
-      "cancelFailed": "取消请求失败。"
+      "cancelFailed": "取消请求失败。",
+      "waitlistJoinedTitle": "您已加入候补名单",
+      "waitlistJoinedDesc": "一旦他们重新开始接受新客户，我们会立即发邮件通知您。",
+      "waitlistLeftTitle": "已从候补名单中移除"
     },
     "verifiedBadge": "已验证",
     "yearsExperience": "{{years}}+ 年经验",

@@ -1989,7 +1989,10 @@
       "placeholder": "مرحباً، أود التحدث عن…",
       "sending": "جارٍ الإرسال…",
       "requestConnection": "اطلب الاتصال",
-      "notAccepting": "لا يقبل عملاء جدد الآن."
+      "notAccepting": "لا يقبل عملاء جدد الآن.",
+      "joinWaitlist": "أعلمني عندما يعاودون القبول",
+      "onWaitlist": "أنت في قائمة الانتظار — سنعلمك",
+      "leaveWaitlist": "مغادرة قائمة الانتظار"
     },
     "toasts": {
       "requestSentTitle": "تم إرسال الطلب",
@@ -1998,7 +2001,10 @@
       "sendFailed": "فشل إرسال الطلب.",
       "cancelledTitle": "تم إلغاء الطلب",
       "cancelledDesc": "يمكنك إرسال طلب جديد متى شئت.",
-      "cancelFailed": "فشل إلغاء الطلب."
+      "cancelFailed": "فشل إلغاء الطلب.",
+      "waitlistJoinedTitle": "أنت في قائمة الانتظار",
+      "waitlistJoinedDesc": "سنرسل لك بريدًا إلكترونيًا بمجرد أن يبدؤوا بقبول عملاء جدد مرة أخرى.",
+      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار"
     },
     "verifiedBadge": "موثّق",
     "yearsExperience": "أكثر من {{years}} سنوات خبرة",

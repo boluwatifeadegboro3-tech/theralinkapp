@@ -2229,7 +2229,10 @@
       "placeholder": "Cześć, chciałbym/chciałabym porozmawiać o…",
       "sending": "Wysyłanie…",
       "requestConnection": "Poproś o połączenie",
-      "notAccepting": "Obecnie nie przyjmuje nowych klientów."
+      "notAccepting": "Obecnie nie przyjmuje nowych klientów.",
+      "joinWaitlist": "Powiadom mnie, gdy znów przyjmą klientów",
+      "onWaitlist": "Jesteś na liście czekających — poinformujemy Cię",
+      "leaveWaitlist": "Opuść listę czekających"
     },
     "toasts": {
       "requestSentTitle": "Prośba wysłana",
@@ -2238,7 +2241,10 @@
       "sendFailed": "Nie udało się wysłać prośby.",
       "cancelledTitle": "Prośba anulowana",
       "cancelledDesc": "Możesz wysłać nową prośbę, kiedy tylko zechcesz.",
-      "cancelFailed": "Nie udało się anulować prośby."
+      "cancelFailed": "Nie udało się anulować prośby.",
+      "waitlistJoinedTitle": "Jesteś na liście czekających",
+      "waitlistJoinedDesc": "Wyślemy e-mail, gdy znów zaczną przyjmować nowych klientów.",
+      "waitlistLeftTitle": "Usunięto z listy czekających"
     },
     "verifiedBadge": "Zweryfikowany",
     "yearsExperience": "{{years}}+ lat doświadczenia",

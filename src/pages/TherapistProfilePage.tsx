@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
   Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
-  PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen,
+  PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen, BellRing, BellOff,
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -114,6 +114,8 @@ export default function TherapistProfilePage() {
   const [cancelling, setCancelling] = useState(false);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
+  const [onWaitlist, setOnWaitlist] = useState(false);
+  const [waitlistBusy, setWaitlistBusy] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -132,11 +134,13 @@ export default function TherapistProfilePage() {
 
   const refreshConnection = async () => {
     if (!user || !id) return;
-    const [{ data: tc }, { data: req }] = await Promise.all([
+    const [{ data: tc }, { data: req }, { data: wl }] = await Promise.all([
       supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
         .eq('client_user_id', user.id).maybeSingle(),
       supabase.from('client_requests').select('id, status').eq('therapist_user_id', id)
         .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
+      (supabase as any).from('therapist_waitlist').select('id').eq('therapist_user_id', id)
+        .eq('client_user_id', user.id).eq('status', 'waiting').maybeSingle(),
     ]);
     if (tc?.status === 'active') {
       setConnectionStatus('active');
@@ -148,12 +152,50 @@ export default function TherapistProfilePage() {
       setConnectionStatus(null);
       setPendingRequestId(null);
     }
+    setOnWaitlist(!!wl);
   };
 
   useEffect(() => {
     refreshConnection();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
+
+  const handleJoinWaitlist = async () => {
+    if (!user || !id) return;
+    setWaitlistBusy(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('therapist_waitlist')
+        .insert({ therapist_user_id: id, client_user_id: user.id });
+      if (error) throw error;
+      setOnWaitlist(true);
+      toast({ title: tr('profilePage.toasts.waitlistJoinedTitle'), description: tr('profilePage.toasts.waitlistJoinedDesc') });
+    } catch (error: any) {
+      toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.sendFailed'), variant: 'destructive' });
+    } finally {
+      setWaitlistBusy(false);
+    }
+  };
+
+  const handleLeaveWaitlist = async () => {
+    if (!user || !id) return;
+    setWaitlistBusy(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('therapist_waitlist')
+        .delete()
+        .eq('therapist_user_id', id)
+        .eq('client_user_id', user.id)
+        .eq('status', 'waiting');
+      if (error) throw error;
+      setOnWaitlist(false);
+      toast({ title: tr('profilePage.toasts.waitlistLeftTitle') });
+    } catch (error: any) {
+      toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.sendFailed'), variant: 'destructive' });
+    } finally {
+      setWaitlistBusy(false);
+    }
+  };
 
   const handleRequestConnection = async () => {
     if (!user || !id) return;
@@ -299,9 +341,40 @@ export default function TherapistProfilePage() {
               <Send className="w-4 h-4 ml-2" />
             </Button>
             {!accepting && (
-              <p className="text-xs text-muted-foreground text-center">
-                {tr('profilePage.request.notAccepting')}
-              </p>
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground text-center">
+                  {tr('profilePage.request.notAccepting')}
+                </p>
+                {onWaitlist ? (
+                  <div className="space-y-1.5">
+                    <p className="text-xs text-center text-foreground font-medium flex items-center justify-center gap-1.5">
+                      <BellRing className="w-3.5 h-3.5 text-primary" />
+                      {tr('profilePage.request.onWaitlist')}
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={handleLeaveWaitlist}
+                      disabled={waitlistBusy}
+                    >
+                      <BellOff className="w-4 h-4 mr-1.5" />
+                      {tr('profilePage.request.leaveWaitlist')}
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full"
+                    onClick={handleJoinWaitlist}
+                    disabled={waitlistBusy}
+                  >
+                    <BellRing className="w-4 h-4 mr-1.5" />
+                    {tr('profilePage.request.joinWaitlist')}
+                  </Button>
+                )}
+              </div>
             )}
           </div>
         )}

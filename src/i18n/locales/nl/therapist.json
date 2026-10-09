@@ -1348,7 +1348,10 @@
       "placeholder": "Hoi, ik zou graag willen praten over…",
       "sending": "Versturen…",
       "requestConnection": "Verbinding aanvragen",
-      "notAccepting": "Accepteert op dit moment geen nieuwe cliënten."
+      "notAccepting": "Accepteert op dit moment geen nieuwe cliënten.",
+      "joinWaitlist": "Laat het me weten als ze weer open zijn",
+      "onWaitlist": "Je staat op de wachtlijst — we laten het je weten",
+      "leaveWaitlist": "Wachtlijst verlaten"
     },
     "toasts": {
       "requestSentTitle": "Verzoek verstuurd",
@@ -1357,7 +1360,10 @@
       "sendFailed": "Versturen van verzoek is mislukt.",
       "cancelledTitle": "Verzoek geannuleerd",
       "cancelledDesc": "U kunt op elk moment een nieuw verzoek versturen.",
-      "cancelFailed": "Annuleren van verzoek is mislukt."
+      "cancelFailed": "Annuleren van verzoek is mislukt.",
+      "waitlistJoinedTitle": "Je staat op de wachtlijst",
+      "waitlistJoinedDesc": "We mailen je zodra ze weer nieuwe cliënten aannemen.",
+      "waitlistLeftTitle": "Van wachtlijst verwijderd"
     },
     "verifiedBadge": "Geverifieerd",
     "yearsExperience": "{{years}}+ jaar ervaring",

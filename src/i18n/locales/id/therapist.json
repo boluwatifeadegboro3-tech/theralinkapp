@@ -1989,7 +1989,10 @@
       "placeholder": "Hai, saya ingin berbicara tentang…",
       "sending": "Mengirim…",
       "requestConnection": "Minta koneksi",
-      "notAccepting": "Belum menerima klien baru saat ini."
+      "notAccepting": "Belum menerima klien baru saat ini.",
+      "joinWaitlist": "Beri tahu saya saat mereka menerima lagi",
+      "onWaitlist": "Anda ada di daftar tunggu — kami akan memberi tahu Anda",
+      "leaveWaitlist": "Keluar dari daftar tunggu"
     },
     "toasts": {
       "requestSentTitle": "Permintaan terkirim",
@@ -1998,7 +2001,10 @@
       "sendFailed": "Gagal mengirim permintaan.",
       "cancelledTitle": "Permintaan dibatalkan",
       "cancelledDesc": "Anda dapat mengirim permintaan baru kapan saja Anda mau.",
-      "cancelFailed": "Gagal membatalkan permintaan."
+      "cancelFailed": "Gagal membatalkan permintaan.",
+      "waitlistJoinedTitle": "Anda ada di daftar tunggu",
+      "waitlistJoinedDesc": "Kami akan mengirim email begitu mereka mulai menerima klien baru lagi.",
+      "waitlistLeftTitle": "Dihapus dari daftar tunggu"
     },
     "verifiedBadge": "Terverifikasi",
     "yearsExperience": "{{years}}+ thn pengalaman",

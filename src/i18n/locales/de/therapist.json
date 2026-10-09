@@ -1989,7 +1989,10 @@
       "placeholder": "Hallo, ich würde gerne über … sprechen",
       "sending": "Wird gesendet…",
       "requestConnection": "Verbindung anfragen",
-      "notAccepting": "Nimmt gerade keine neuen Klienten an."
+      "notAccepting": "Nimmt gerade keine neuen Klienten an.",
+      "joinWaitlist": "Benachrichtigen, wenn wieder offen",
+      "onWaitlist": "Du stehst auf der Warteliste — wir benachrichtigen dich",
+      "leaveWaitlist": "Warteliste verlassen"
     },
     "toasts": {
       "requestSentTitle": "Anfrage gesendet",
@@ -1998,7 +2001,10 @@
       "sendFailed": "Anfrage konnte nicht gesendet werden.",
       "cancelledTitle": "Anfrage storniert",
       "cancelledDesc": "Sie können jederzeit eine neue Anfrage senden.",
-      "cancelFailed": "Anfrage konnte nicht storniert werden."
+      "cancelFailed": "Anfrage konnte nicht storniert werden.",
+      "waitlistJoinedTitle": "Du stehst auf der Warteliste",
+      "waitlistJoinedDesc": "Wir senden dir eine E-Mail, sobald wieder neue Klienten angenommen werden.",
+      "waitlistLeftTitle": "Von der Warteliste entfernt"
     },
     "verifiedBadge": "Verifiziert",
     "yearsExperience": "{{years}}+ Jahre Erfahrung",

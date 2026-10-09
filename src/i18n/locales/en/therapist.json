@@ -1989,7 +1989,10 @@
       "placeholder": "Hi, I'd like to talk about…",
       "sending": "Sending…",
       "requestConnection": "Request connection",
-      "notAccepting": "Not accepting new clients right now."
+      "notAccepting": "Not accepting new clients right now.",
+      "joinWaitlist": "Notify me when they reopen",
+      "onWaitlist": "You're on the waitlist — we'll let you know",
+      "leaveWaitlist": "Leave waitlist"
     },
     "toasts": {
       "requestSentTitle": "Request sent",
@@ -1998,7 +2001,10 @@
       "sendFailed": "Failed to send request.",
       "cancelledTitle": "Request cancelled",
       "cancelledDesc": "You can send a new request whenever you like.",
-      "cancelFailed": "Failed to cancel request."
+      "cancelFailed": "Failed to cancel request.",
+      "waitlistJoinedTitle": "You're on the waitlist",
+      "waitlistJoinedDesc": "We'll email you the moment they're accepting new clients again.",
+      "waitlistLeftTitle": "Removed from waitlist"
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "{{years}}+ yrs experience",
