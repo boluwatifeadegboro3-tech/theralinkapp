@@ -545,7 +545,9 @@
       "list": "Liste",
       "early": "Erken",
       "feedback": "Geri Bildirim",
-      "fb": "GB"
+      "fb": "GB",
+      "errors": "Hatalar",
+      "err": "Hata"
     },
     "toasts": {
       "somethingWentWrong": "Bir şeyler ters gitti.",
@@ -824,5 +826,12 @@
     "stateLabel": "Eyalet:",
     "reviewBtn": "İncele",
     "noRequestsFound": "Doğrulama talebi bulunamadı."
+  },
+  "clientErrorsTab": {
+    "title": "İstemci hataları",
+    "description": "Canlı uygulamadan bildirilen yakalanamayan çökmeler — error boundary ile ele alınmayan özel durumlar ve promise reddleri.",
+    "loading": "Yükleniyor…",
+    "none": "Bildirilen hata yok.",
+    "noMessage": "Hiçbir mesaj yakalanmadı."
   }
 }

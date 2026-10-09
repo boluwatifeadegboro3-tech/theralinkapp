@@ -546,7 +546,9 @@
       "earlyAccess": "Akses Awal",
       "early": "Awal",
       "feedback": "Umpan Balik",
-      "fb": "UB"
+      "fb": "UB",
+      "errors": "Kesalahan",
+      "err": "Error"
     },
     "toasts": {
       "errorTitle": "Kesalahan",
@@ -824,5 +826,12 @@
     "stateLabel": "Negara Bagian:",
     "reviewBtn": "Tinjau",
     "noRequestsFound": "Tidak ada permintaan verifikasi ditemukan."
+  },
+  "clientErrorsTab": {
+    "title": "Error klien",
+    "description": "Crash yang tidak tertangkap dan dilaporkan dari aplikasi live — error boundary beserta exception dan promise rejection yang tidak ditangani.",
+    "loading": "Memuat…",
+    "none": "Tidak ada error yang dilaporkan.",
+    "noMessage": "Tidak ada pesan yang tertangkap."
   }
 }

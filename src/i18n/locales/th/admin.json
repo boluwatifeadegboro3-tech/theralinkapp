@@ -546,7 +546,9 @@
       "earlyAccess": "เข้าถึงล่วงหน้า",
       "early": "ล่วงหน้า",
       "feedback": "ความคิดเห็น",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "ข้อผิดพลาด",
+      "err": "ผิดพลาด"
     },
     "toasts": {
       "errorTitle": "เกิดข้อผิดพลาด",
@@ -824,5 +826,12 @@
     "stateLabel": "รัฐ/จังหวัด:",
     "reviewBtn": "ตรวจสอบ",
     "noRequestsFound": "ไม่พบคำขอยืนยันตัวตน"
+  },
+  "clientErrorsTab": {
+    "title": "ข้อผิดพลาดฝั่งไคลเอนต์",
+    "description": "ข้อขัดข้องที่ไม่ได้ถูกจับไว้ซึ่งรายงานจากแอปจริง — error boundary รวมถึง exception และ promise rejection ที่ไม่ได้รับการจัดการ",
+    "loading": "กำลังโหลด…",
+    "none": "ไม่มีข้อผิดพลาดที่รายงาน",
+    "noMessage": "ไม่มีข้อความที่บันทึกไว้"
   }
 }

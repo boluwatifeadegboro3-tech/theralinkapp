@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
  * a logging failure (e.g. the crash was connectivity-related in the first
  * place) must never interrupt an error boundary's own render/catch path.
  */
-export function logClientError(boundary: 'route' | 'page' | 'root', error: unknown) {
+export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled', error: unknown) {
   try {
     const message = error instanceof Error ? error.message : String(error ?? '');
     void supabase

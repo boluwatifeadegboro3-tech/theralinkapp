@@ -546,7 +546,9 @@
       "earlyAccess": "Wczesny dostęp",
       "early": "Wcześni",
       "feedback": "Opinie",
-      "fb": "Opinie"
+      "fb": "Opinie",
+      "errors": "Błędy",
+      "err": "Błd"
     },
     "toasts": {
       "errorTitle": "Błąd",
@@ -824,5 +826,12 @@
     "stateLabel": "Stan/region:",
     "reviewBtn": "Przejrzyj",
     "noRequestsFound": "Nie znaleziono wniosków o weryfikację."
+  },
+  "clientErrorsTab": {
+    "title": "Błędy klienta",
+    "description": "Nieprzechwycone awarie zgłoszone z działającej aplikacji — error boundaries oraz nieobsłużone wyjątki i odrzucenia obietnic.",
+    "loading": "Wczytywanie…",
+    "none": "Brak zgłoszonych błędów.",
+    "noMessage": "Nie przechwycono żadnej wiadomości."
   }
 }

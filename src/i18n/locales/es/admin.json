@@ -546,7 +546,9 @@
       "earlyAccess": "Acceso Anticipado",
       "early": "Anticipado",
       "feedback": "Comentarios",
-      "fb": "Com."
+      "fb": "Com.",
+      "errors": "Errores",
+      "err": "Err"
     },
     "toasts": {
       "errorTitle": "Error",
@@ -824,5 +826,12 @@
     "stateLabel": "Estado:",
     "reviewBtn": "Revisar",
     "noRequestsFound": "No se encontraron solicitudes de verificación."
+  },
+  "clientErrorsTab": {
+    "title": "Errores del cliente",
+    "description": "Fallos no capturados reportados desde la app en vivo: límites de error más excepciones y rechazos de promesas no gestionados.",
+    "loading": "Cargando…",
+    "none": "No se han reportado errores.",
+    "noMessage": "No se capturó ningún mensaje."
   }
 }

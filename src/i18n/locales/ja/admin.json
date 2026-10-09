@@ -501,7 +501,9 @@
       "earlyAccess": "早期アクセス",
       "early": "早期",
       "feedback": "フィードバック",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "エラー",
+      "err": "エラー"
     },
     "toasts": {
       "errorTitle": "エラー",
@@ -824,5 +826,12 @@
     "stateLabel": "州：",
     "reviewBtn": "確認する",
     "noRequestsFound": "認証リクエストが見つかりません。"
+  },
+  "clientErrorsTab": {
+    "title": "クライアントエラー",
+    "description": "本番アプリから報告された未捕捉のクラッシュ — エラーバウンダリに加え、未処理の例外やPromiseの拒否も含む。",
+    "loading": "読み込み中…",
+    "none": "報告されたエラーはありません。",
+    "noMessage": "メッセージは取得されていません。"
   }
 }

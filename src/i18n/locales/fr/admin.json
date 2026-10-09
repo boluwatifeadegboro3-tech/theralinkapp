@@ -546,7 +546,9 @@
       "earlyAccess": "Accès Anticipé",
       "early": "Anticipé",
       "feedback": "Retours",
-      "fb": "RT"
+      "fb": "RT",
+      "errors": "Erreurs",
+      "err": "Err"
     },
     "toasts": {
       "errorTitle": "Erreur",
@@ -824,5 +826,12 @@
     "stateLabel": "État :",
     "reviewBtn": "Examiner",
     "noRequestsFound": "Aucune demande de vérification trouvée."
+  },
+  "clientErrorsTab": {
+    "title": "Erreurs client",
+    "description": "Plantages non interceptés signalés depuis l'application en direct : limites d'erreur, exceptions et rejets de promesses non gérés.",
+    "loading": "Chargement…",
+    "none": "Aucune erreur signalée.",
+    "noMessage": "Aucun message capturé."
   }
 }

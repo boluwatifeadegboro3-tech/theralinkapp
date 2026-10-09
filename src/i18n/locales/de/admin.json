@@ -546,7 +546,9 @@
       "earlyAccess": "Frühzugang",
       "early": "Früh",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Fehler",
+      "err": "Fhlr"
     },
     "toasts": {
       "errorTitle": "Fehler",
@@ -824,5 +826,12 @@
     "stateLabel": "Bundesland:",
     "reviewBtn": "Überprüfen",
     "noRequestsFound": "Keine Verifizierungsanfragen gefunden."
+  },
+  "clientErrorsTab": {
+    "title": "Client-Fehler",
+    "description": "Nicht abgefangene Abstürze aus der Live-App — Error Boundaries sowie unbehandelte Exceptions und Promise-Rejections.",
+    "loading": "Wird geladen…",
+    "none": "Keine Fehler gemeldet.",
+    "noMessage": "Keine Nachricht erfasst."
   }
 }

@@ -546,7 +546,9 @@
       "earlyAccess": "Truy cập sớm",
       "early": "Sớm",
       "feedback": "Phản hồi",
-      "fb": "PH"
+      "fb": "PH",
+      "errors": "Lỗi",
+      "err": "Lỗi"
     },
     "toasts": {
       "errorTitle": "Lỗi",
@@ -824,5 +826,12 @@
     "stateLabel": "Bang/Tỉnh:",
     "reviewBtn": "Xem xét",
     "noRequestsFound": "Không tìm thấy yêu cầu xác minh nào."
+  },
+  "clientErrorsTab": {
+    "title": "Lỗi phía khách",
+    "description": "Sự cố không bắt được được báo cáo từ ứng dụng thực tế — error boundary cùng với exception và promise rejection không được xử lý.",
+    "loading": "Đang tải…",
+    "none": "Không có lỗi nào được báo cáo.",
+    "noMessage": "Không có thông báo nào được ghi lại."
   }
 }

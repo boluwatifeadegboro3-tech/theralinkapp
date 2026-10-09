@@ -546,7 +546,9 @@
       "earlyAccess": "抢先体验",
       "early": "抢先",
       "feedback": "反馈",
-      "fb": "反馈"
+      "fb": "反馈",
+      "errors": "错误",
+      "err": "错误"
     },
     "toasts": {
       "errorTitle": "出错了",
@@ -824,5 +826,12 @@
     "stateLabel": "所在州：",
     "reviewBtn": "审核",
     "noRequestsFound": "未找到验证申请。"
+  },
+  "clientErrorsTab": {
+    "title": "客户端错误",
+    "description": "来自线上应用的未捕获崩溃报告 —— 错误边界以及未处理的异常和 Promise 拒绝。",
+    "loading": "加载中…",
+    "none": "暂无报告的错误。",
+    "noMessage": "未捕获到任何消息。"
   }
 }

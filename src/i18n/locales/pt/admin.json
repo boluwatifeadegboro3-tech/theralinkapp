@@ -546,7 +546,9 @@
       "earlyAccess": "Acesso Antecipado",
       "early": "Antecip.",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Erros",
+      "err": "Err"
     },
     "toasts": {
       "errorTitle": "Erro",
@@ -824,5 +826,12 @@
     "stateLabel": "Estado:",
     "reviewBtn": "Revisar",
     "noRequestsFound": "Nenhuma solicitação de verificação encontrada."
+  },
+  "clientErrorsTab": {
+    "title": "Erros do cliente",
+    "description": "Falhas não capturadas reportadas pelo app em produção — error boundaries além de exceções e rejeições de promise não tratadas.",
+    "loading": "Carregando…",
+    "none": "Nenhum erro reportado.",
+    "noMessage": "Nenhuma mensagem capturada."
   }
 }

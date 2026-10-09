@@ -546,7 +546,9 @@
       "earlyAccess": "얼리 액세스",
       "early": "얼리",
       "feedback": "피드백",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "오류",
+      "err": "오류"
     },
     "toasts": {
       "errorTitle": "오류",
@@ -824,5 +826,12 @@
     "stateLabel": "주(州):",
     "reviewBtn": "검토",
     "noRequestsFound": "인증 요청을 찾을 수 없습니다."
+  },
+  "clientErrorsTab": {
+    "title": "클라이언트 오류",
+    "description": "실제 앱에서 보고된 캐치되지 않은 크래시 — 오류 경계와 처리되지 않은 예외 및 프라미스 거부 포함.",
+    "loading": "로딩 중…",
+    "none": "보고된 오류가 없습니다.",
+    "noMessage": "캡처된 메시지가 없습니다."
   }
 }

@@ -546,7 +546,9 @@
       "mods": "Mods",
       "apps": "Aanvragen",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Fouten",
+      "err": "Fout"
     },
     "toasts": {
       "errorTitle": "Fout",
@@ -824,5 +826,12 @@
     "stateLabel": "Staat:",
     "reviewBtn": "Beoordelen",
     "noRequestsFound": "Geen verificatieverzoeken gevonden."
+  },
+  "clientErrorsTab": {
+    "title": "Clientfouten",
+    "description": "Niet-opgevangen crashes gerapporteerd vanuit de live app — error boundaries plus onverwerkte exceptions en promise rejections.",
+    "loading": "Laden…",
+    "none": "Geen fouten gerapporteerd.",
+    "noMessage": "Geen bericht vastgelegd."
   }
 }

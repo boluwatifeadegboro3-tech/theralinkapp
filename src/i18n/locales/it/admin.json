@@ -546,7 +546,9 @@
       "earlyAccess": "Accesso Anticipato",
       "early": "Anticipato",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Errori",
+      "err": "Err"
     },
     "toasts": {
       "errorTitle": "Errore",
@@ -824,5 +826,12 @@
     "stateLabel": "Stato:",
     "reviewBtn": "Rivedi",
     "noRequestsFound": "Nessuna richiesta di verifica trovata."
+  },
+  "clientErrorsTab": {
+    "title": "Errori client",
+    "description": "Crash non gestiti segnalati dall'app live — error boundary più eccezioni e promise rejection non gestite.",
+    "loading": "Caricamento…",
+    "none": "Nessun errore segnalato.",
+    "noMessage": "Nessun messaggio catturato."
   }
 }
