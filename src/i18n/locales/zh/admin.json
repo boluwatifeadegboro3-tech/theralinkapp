@@ -550,7 +550,9 @@
       "errors": "错误",
       "err": "错误",
       "featureFlags": "功能开关",
-      "ff": "开关"
+      "ff": "开关",
+      "supportTickets": "支持工单",
+      "tickets": "工单"
     },
     "toasts": {
       "errorTitle": "出错了",
@@ -851,5 +853,24 @@
     "rolloutLabel": "发布比例",
     "loading": "加载中…",
     "none": "尚无功能开关。"
+  },
+  "supportTicketsTab": {
+    "title": "支持工单",
+    "none": "暂无支持工单。",
+    "unknownUser": "未知用户",
+    "supportTeam": "支持团队",
+    "replyPlaceholder": "输入回复…",
+    "category": {
+      "bug": "错误报告",
+      "billing": "账单",
+      "account": "账户",
+      "therapist": "治疗师连接",
+      "other": "其他"
+    },
+    "status": {
+      "open": "待处理",
+      "in_progress": "处理中",
+      "resolved": "已解决"
+    }
   }
 }

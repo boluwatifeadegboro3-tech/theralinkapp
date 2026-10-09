@@ -760,7 +760,9 @@
       "errors": "Errors",
       "err": "Err",
       "featureFlags": "Feature Flags",
-      "ff": "Flags"
+      "ff": "Flags",
+      "supportTickets": "Support Tickets",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Error",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Rollout",
     "loading": "Loading…",
     "none": "No feature flags yet."
+  },
+  "supportTicketsTab": {
+    "title": "Support tickets",
+    "none": "No support tickets yet.",
+    "unknownUser": "Unknown user",
+    "supportTeam": "Support (you)",
+    "replyPlaceholder": "Write a reply…",
+    "category": {
+      "bug": "Bug report",
+      "billing": "Billing",
+      "account": "Account",
+      "therapist": "Therapist connection",
+      "other": "Other"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved"
+    }
   }
 }

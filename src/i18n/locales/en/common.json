@@ -304,7 +304,8 @@
     "meta": {
       "title": "Contact Us",
       "description": "Have a question about Theralink? Get in touch with our team — we usually reply within one business day."
-    }
+    },
+    "openTicket": "Open a support ticket"
   },
   "unsubscribePage": {
     "title": "Unsubscribe from Theralink emails",
@@ -754,5 +755,37 @@
     "stayButton": "Stay signed in",
     "signOutButton": "Sign out now",
     "signedOutToast": "You were signed out after a period of inactivity."
+  },
+  "supportTickets": {
+    "title": "Support tickets",
+    "description": "Open a ticket about a bug, billing, or account issue and track replies here.",
+    "newTicket": "New ticket",
+    "subjectLabel": "Subject",
+    "categoryLabel": "Category",
+    "messageLabel": "Describe the issue",
+    "creating": "Creating…",
+    "create": "Create ticket",
+    "createdTitle": "Ticket created",
+    "createError": "Couldn't create ticket. Please try again.",
+    "empty": "You haven't opened any support tickets yet.",
+    "backToList": "Back to tickets",
+    "supportTeam": "Support",
+    "you": "You",
+    "replyPlaceholder": "Write a reply…",
+    "send": "Send",
+    "sending": "Sending…",
+    "sendError": "Couldn't send your reply. Please try again.",
+    "category": {
+      "bug": "Bug report",
+      "billing": "Billing",
+      "account": "Account",
+      "therapist": "Therapist connection",
+      "other": "Other"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved"
+    }
   }
 }

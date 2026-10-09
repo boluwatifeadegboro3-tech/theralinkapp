@@ -550,7 +550,9 @@
       "errors": "Errori",
       "err": "Err",
       "featureFlags": "Funzionalità",
-      "ff": "Funz."
+      "ff": "Funz.",
+      "supportTickets": "Ticket di assistenza",
+      "tickets": "Ticket"
     },
     "toasts": {
       "errorTitle": "Errore",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Rollout",
     "loading": "Caricamento…",
     "none": "Nessun flag di funzionalità ancora."
+  },
+  "supportTicketsTab": {
+    "title": "Ticket di assistenza",
+    "none": "Nessun ticket di assistenza ancora.",
+    "unknownUser": "Utente sconosciuto",
+    "supportTeam": "Assistenza",
+    "replyPlaceholder": "Scrivi una risposta…",
+    "category": {
+      "bug": "Segnalazione bug",
+      "billing": "Fatturazione",
+      "account": "Account",
+      "therapist": "Connessione con il terapeuta",
+      "other": "Altro"
+    },
+    "status": {
+      "open": "Aperto",
+      "in_progress": "In corso",
+      "resolved": "Risolto"
+    }
   }
 }

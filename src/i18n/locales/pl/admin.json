@@ -550,7 +550,9 @@
       "errors": "Błędy",
       "err": "Błd",
       "featureFlags": "Flagi funkcji",
-      "ff": "Flagi"
+      "ff": "Flagi",
+      "supportTickets": "Zgłoszenia pomocy technicznej",
+      "tickets": "Zgłoszenia"
     },
     "toasts": {
       "errorTitle": "Błąd",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Wdrożenie",
     "loading": "Wczytywanie…",
     "none": "Brak flag funkcji."
+  },
+  "supportTicketsTab": {
+    "title": "Zgłoszenia pomocy technicznej",
+    "none": "Brak zgłoszeń pomocy technicznej.",
+    "unknownUser": "Nieznany użytkownik",
+    "supportTeam": "Pomoc techniczna",
+    "replyPlaceholder": "Napisz odpowiedź…",
+    "category": {
+      "bug": "Zgłoszenie błędu",
+      "billing": "Rozliczenia",
+      "account": "Konto",
+      "therapist": "Połączenie z terapeutą",
+      "other": "Inne"
+    },
+    "status": {
+      "open": "Otwarte",
+      "in_progress": "W trakcie",
+      "resolved": "Rozwiązane"
+    }
   }
 }

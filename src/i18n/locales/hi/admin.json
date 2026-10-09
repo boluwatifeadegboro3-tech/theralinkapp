@@ -120,7 +120,9 @@
       "errors": "त्रुटियाँ",
       "err": "त्रुटि",
       "featureFlags": "फ़ीचर फ़्लैग",
-      "ff": "फ़्लैग"
+      "ff": "फ़्लैग",
+      "supportTickets": "सपोर्ट टिकट",
+      "tickets": "टिकट"
     },
     "toasts": {
       "accountDeletedDesc": "उपयोगकर्ता खाता स्थायी रूप से हटा दिया गया है।",
@@ -851,5 +853,24 @@
     "rolloutLabel": "रोलआउट",
     "loading": "लोड हो रहा है…",
     "none": "अभी तक कोई फ़ीचर फ़्लैग नहीं है।"
+  },
+  "supportTicketsTab": {
+    "title": "सपोर्ट टिकट",
+    "none": "अभी तक कोई सपोर्ट टिकट नहीं है।",
+    "unknownUser": "अज्ञात उपयोगकर्ता",
+    "supportTeam": "सपोर्ट",
+    "replyPlaceholder": "एक जवाब लिखें…",
+    "category": {
+      "bug": "बग रिपोर्ट",
+      "billing": "बिलिंग",
+      "account": "खाता",
+      "therapist": "थेरापिस्ट कनेक्शन",
+      "other": "अन्य"
+    },
+    "status": {
+      "open": "खुला",
+      "in_progress": "प्रगति में",
+      "resolved": "हल हो गया"
+    }
   }
 }

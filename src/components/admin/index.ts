@@ -23,6 +23,7 @@ export { TracksTab } from './TracksTab';
 export { FeedbackTab } from './FeedbackTab';
 export { ClientErrorsTab } from './ClientErrorsTab';
 export { FeatureFlagsTab } from './FeatureFlagsTab';
+export { SupportTicketsTab } from './SupportTicketsTab';
 export { EarlyAccessTab } from './EarlyAccessTab';
 export { CircleWaitlistTab } from './CircleWaitlistTab';
 

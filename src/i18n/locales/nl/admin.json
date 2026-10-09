@@ -550,7 +550,9 @@
       "errors": "Fouten",
       "err": "Fout",
       "featureFlags": "Functievlaggen",
-      "ff": "Vlaggen"
+      "ff": "Vlaggen",
+      "supportTickets": "Supporttickets",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Fout",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Uitrol",
     "loading": "Laden…",
     "none": "Nog geen functievlaggen."
+  },
+  "supportTicketsTab": {
+    "title": "Supporttickets",
+    "none": "Nog geen supporttickets.",
+    "unknownUser": "Onbekende gebruiker",
+    "supportTeam": "Support",
+    "replyPlaceholder": "Schrijf een antwoord…",
+    "category": {
+      "bug": "Bugmelding",
+      "billing": "Facturering",
+      "account": "Account",
+      "therapist": "Therapeutverbinding",
+      "other": "Overig"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In behandeling",
+      "resolved": "Opgelost"
+    }
   }
 }

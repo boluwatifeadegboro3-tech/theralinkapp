@@ -550,7 +550,9 @@
       "errors": "ข้อผิดพลาด",
       "err": "ผิดพลาด",
       "featureFlags": "แฟลกฟีเจอร์",
-      "ff": "แฟลก"
+      "ff": "แฟลก",
+      "supportTickets": "ตั๋วสนับสนุน",
+      "tickets": "ตั๋ว"
     },
     "toasts": {
       "errorTitle": "เกิดข้อผิดพลาด",
@@ -851,5 +853,24 @@
     "rolloutLabel": "การเปิดใช้งาน",
     "loading": "กำลังโหลด…",
     "none": "ยังไม่มีแฟลกฟีเจอร์"
+  },
+  "supportTicketsTab": {
+    "title": "ตั๋วสนับสนุน",
+    "none": "ยังไม่มีตั๋วสนับสนุน",
+    "unknownUser": "ผู้ใช้ที่ไม่รู้จัก",
+    "supportTeam": "ฝ่ายสนับสนุน",
+    "replyPlaceholder": "เขียนคำตอบ…",
+    "category": {
+      "bug": "รายงานข้อบกพร่อง",
+      "billing": "การเรียกเก็บเงิน",
+      "account": "บัญชี",
+      "therapist": "การเชื่อมต่อนักบำบัด",
+      "other": "อื่นๆ"
+    },
+    "status": {
+      "open": "เปิด",
+      "in_progress": "กำลังดำเนินการ",
+      "resolved": "แก้ไขแล้ว"
+    }
   }
 }

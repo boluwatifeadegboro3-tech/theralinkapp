@@ -549,7 +549,9 @@
       "errors": "Hatalar",
       "err": "Hata",
       "featureFlags": "Özellik Bayrakları",
-      "ff": "Bayraklar"
+      "ff": "Bayraklar",
+      "supportTickets": "Destek talepleri",
+      "tickets": "Talepler"
     },
     "toasts": {
       "somethingWentWrong": "Bir şeyler ters gitti.",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Yayılım",
     "loading": "Yükleniyor…",
     "none": "Henüz özellik bayrağı yok."
+  },
+  "supportTicketsTab": {
+    "title": "Destek talepleri",
+    "none": "Henüz destek talebi yok.",
+    "unknownUser": "Bilinmeyen kullanıcı",
+    "supportTeam": "Destek",
+    "replyPlaceholder": "Bir yanıt yazın…",
+    "category": {
+      "bug": "Hata bildirimi",
+      "billing": "Faturalandırma",
+      "account": "Hesap",
+      "therapist": "Terapist bağlantısı",
+      "other": "Diğer"
+    },
+    "status": {
+      "open": "Açık",
+      "in_progress": "İşleniyor",
+      "resolved": "Çözüldü"
+    }
   }
 }

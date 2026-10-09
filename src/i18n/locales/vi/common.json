@@ -333,7 +333,8 @@
     "meta": {
       "title": "Liên hệ với chúng tôi",
       "description": "Bạn có câu hỏi về Theralink? Hãy liên hệ với nhóm của chúng tôi — chúng tôi thường phản hồi trong vòng một ngày làm việc."
-    }
+    },
+    "openTicket": "Mở yêu cầu hỗ trợ"
   },
   "unsubscribePage": {
     "title": "Hủy đăng ký nhận email từ Theralink",
@@ -754,5 +755,37 @@
     "stayButton": "Vẫn đăng nhập",
     "signOutButton": "Đăng xuất ngay",
     "signedOutToast": "Bạn đã được đăng xuất sau một thời gian không hoạt động."
+  },
+  "supportTickets": {
+    "title": "Yêu cầu hỗ trợ",
+    "description": "Mở một yêu cầu về lỗi, thanh toán hoặc vấn đề tài khoản và theo dõi phản hồi tại đây.",
+    "newTicket": "Yêu cầu mới",
+    "subjectLabel": "Chủ đề",
+    "categoryLabel": "Danh mục",
+    "messageLabel": "Mô tả vấn đề",
+    "creating": "Đang tạo…",
+    "create": "Tạo yêu cầu",
+    "createdTitle": "Đã tạo yêu cầu",
+    "createError": "Không thể tạo yêu cầu. Vui lòng thử lại.",
+    "empty": "Bạn chưa mở yêu cầu hỗ trợ nào.",
+    "backToList": "Quay lại danh sách yêu cầu",
+    "supportTeam": "Hỗ trợ",
+    "you": "Bạn",
+    "replyPlaceholder": "Viết phản hồi…",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "sendError": "Không thể gửi phản hồi của bạn. Vui lòng thử lại.",
+    "category": {
+      "bug": "Báo cáo lỗi",
+      "billing": "Thanh toán",
+      "account": "Tài khoản",
+      "therapist": "Kết nối nhà trị liệu",
+      "other": "Khác"
+    },
+    "status": {
+      "open": "Đang mở",
+      "in_progress": "Đang xử lý",
+      "resolved": "Đã giải quyết"
+    }
   }
 }

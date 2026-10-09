@@ -550,7 +550,9 @@
       "errors": "Fehler",
       "err": "Fhlr",
       "featureFlags": "Feature-Flags",
-      "ff": "Flags"
+      "ff": "Flags",
+      "supportTickets": "Support-Tickets",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Fehler",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Rollout",
     "loading": "Wird geladen…",
     "none": "Noch keine Feature-Flags."
+  },
+  "supportTicketsTab": {
+    "title": "Support-Tickets",
+    "none": "Noch keine Support-Tickets.",
+    "unknownUser": "Unbekannter Benutzer",
+    "supportTeam": "Support",
+    "replyPlaceholder": "Antwort schreiben…",
+    "category": {
+      "bug": "Fehlerbericht",
+      "billing": "Abrechnung",
+      "account": "Konto",
+      "therapist": "Therapeutenverbindung",
+      "other": "Sonstiges"
+    },
+    "status": {
+      "open": "Offen",
+      "in_progress": "In Bearbeitung",
+      "resolved": "Gelöst"
+    }
   }
 }

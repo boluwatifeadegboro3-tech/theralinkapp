@@ -333,7 +333,8 @@
     "meta": {
       "title": "تواصل معنا",
       "description": "لديك سؤال عن Theralink؟ تواصل مع فريقنا — نرد عادةً في غضون يوم عمل واحد."
-    }
+    },
+    "openTicket": "فتح تذكرة دعم"
   },
   "unsubscribePage": {
     "title": "إلغاء الاشتراك في رسائل ثيرالينك",
@@ -754,5 +755,37 @@
     "stayButton": "البقاء مسجلاً للدخول",
     "signOutButton": "تسجيل الخروج الآن",
     "signedOutToast": "تم تسجيل خروجك بعد فترة من عدم النشاط."
+  },
+  "supportTickets": {
+    "title": "تذاكر الدعم",
+    "description": "افتح تذكرة بخصوص خطأ أو فاتورة أو مشكلة في الحساب وتابع الردود هنا.",
+    "newTicket": "تذكرة جديدة",
+    "subjectLabel": "الموضوع",
+    "categoryLabel": "الفئة",
+    "messageLabel": "صف المشكلة",
+    "creating": "جارٍ الإنشاء…",
+    "create": "إنشاء تذكرة",
+    "createdTitle": "تم إنشاء التذكرة",
+    "createError": "تعذر إنشاء التذكرة. حاول مرة أخرى.",
+    "empty": "لم تفتح أي تذاكر دعم بعد.",
+    "backToList": "العودة إلى التذاكر",
+    "supportTeam": "الدعم",
+    "you": "أنت",
+    "replyPlaceholder": "اكتب ردًا…",
+    "send": "إرسال",
+    "sending": "جارٍ الإرسال…",
+    "sendError": "تعذر إرسال ردك. حاول مرة أخرى.",
+    "category": {
+      "bug": "الإبلاغ عن خطأ",
+      "billing": "الفواتير",
+      "account": "الحساب",
+      "therapist": "الاتصال بالمعالج",
+      "other": "أخرى"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "in_progress": "قيد المعالجة",
+      "resolved": "تم الحل"
+    }
   }
 }

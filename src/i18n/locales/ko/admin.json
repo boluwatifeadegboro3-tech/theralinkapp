@@ -550,7 +550,9 @@
       "errors": "오류",
       "err": "오류",
       "featureFlags": "기능 플래그",
-      "ff": "플래그"
+      "ff": "플래그",
+      "supportTickets": "지원 티켓",
+      "tickets": "티켓"
     },
     "toasts": {
       "errorTitle": "오류",
@@ -851,5 +853,24 @@
     "rolloutLabel": "출시 비율",
     "loading": "로딩 중…",
     "none": "아직 기능 플래그가 없습니다."
+  },
+  "supportTicketsTab": {
+    "title": "지원 티켓",
+    "none": "아직 지원 티켓이 없습니다.",
+    "unknownUser": "알 수 없는 사용자",
+    "supportTeam": "지원팀",
+    "replyPlaceholder": "답장을 작성하세요…",
+    "category": {
+      "bug": "버그 신고",
+      "billing": "결제",
+      "account": "계정",
+      "therapist": "치료사 연결",
+      "other": "기타"
+    },
+    "status": {
+      "open": "열림",
+      "in_progress": "진행 중",
+      "resolved": "해결됨"
+    }
   }
 }

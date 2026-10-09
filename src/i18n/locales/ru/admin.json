@@ -550,7 +550,9 @@
       "errors": "Ошибки",
       "err": "Ош",
       "featureFlags": "Флаги функций",
-      "ff": "Флаги"
+      "ff": "Флаги",
+      "supportTickets": "Обращения в поддержку",
+      "tickets": "Обращения"
     },
     "toasts": {
       "errorTitle": "Ошибка",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Развёртывание",
     "loading": "Загрузка…",
     "none": "Флагов функций пока нет."
+  },
+  "supportTicketsTab": {
+    "title": "Обращения в поддержку",
+    "none": "Обращений в поддержку пока нет.",
+    "unknownUser": "Неизвестный пользователь",
+    "supportTeam": "Поддержка",
+    "replyPlaceholder": "Напишите ответ…",
+    "category": {
+      "bug": "Сообщение об ошибке",
+      "billing": "Оплата",
+      "account": "Аккаунт",
+      "therapist": "Связь с терапевтом",
+      "other": "Другое"
+    },
+    "status": {
+      "open": "Открыт",
+      "in_progress": "В обработке",
+      "resolved": "Решён"
+    }
   }
 }

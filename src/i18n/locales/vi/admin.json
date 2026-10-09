@@ -550,7 +550,9 @@
       "errors": "Lỗi",
       "err": "Lỗi",
       "featureFlags": "Cờ tính năng",
-      "ff": "Cờ"
+      "ff": "Cờ",
+      "supportTickets": "Yêu cầu hỗ trợ",
+      "tickets": "Yêu cầu"
     },
     "toasts": {
       "errorTitle": "Lỗi",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Triển khai",
     "loading": "Đang tải…",
     "none": "Chưa có cờ tính năng nào."
+  },
+  "supportTicketsTab": {
+    "title": "Yêu cầu hỗ trợ",
+    "none": "Chưa có yêu cầu hỗ trợ nào.",
+    "unknownUser": "Người dùng không xác định",
+    "supportTeam": "Hỗ trợ",
+    "replyPlaceholder": "Viết phản hồi…",
+    "category": {
+      "bug": "Báo cáo lỗi",
+      "billing": "Thanh toán",
+      "account": "Tài khoản",
+      "therapist": "Kết nối nhà trị liệu",
+      "other": "Khác"
+    },
+    "status": {
+      "open": "Đang mở",
+      "in_progress": "Đang xử lý",
+      "resolved": "Đã giải quyết"
+    }
   }
 }

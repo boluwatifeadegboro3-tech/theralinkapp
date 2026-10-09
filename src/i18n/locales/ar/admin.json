@@ -550,7 +550,9 @@
       "errors": "الأخطاء",
       "err": "خطأ",
       "featureFlags": "أعلام الميزات",
-      "ff": "أعلام"
+      "ff": "أعلام",
+      "supportTickets": "تذاكر الدعم",
+      "tickets": "التذاكر"
     },
     "toasts": {
       "errorTitle": "خطأ",
@@ -851,5 +853,24 @@
     "rolloutLabel": "الطرح",
     "loading": "جارٍ التحميل…",
     "none": "لا توجد أعلام ميزات بعد."
+  },
+  "supportTicketsTab": {
+    "title": "تذاكر الدعم",
+    "none": "لا توجد تذاكر دعم بعد.",
+    "unknownUser": "مستخدم غير معروف",
+    "supportTeam": "الدعم",
+    "replyPlaceholder": "اكتب ردًا…",
+    "category": {
+      "bug": "الإبلاغ عن خطأ",
+      "billing": "الفواتير",
+      "account": "الحساب",
+      "therapist": "الاتصال بالمعالج",
+      "other": "أخرى"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "in_progress": "قيد المعالجة",
+      "resolved": "تم الحل"
+    }
   }
 }

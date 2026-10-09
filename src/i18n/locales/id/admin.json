@@ -550,7 +550,9 @@
       "errors": "Kesalahan",
       "err": "Error",
       "featureFlags": "Flag Fitur",
-      "ff": "Flag"
+      "ff": "Flag",
+      "supportTickets": "Tiket dukungan",
+      "tickets": "Tiket"
     },
     "toasts": {
       "errorTitle": "Kesalahan",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Peluncuran",
     "loading": "Memuat…",
     "none": "Belum ada flag fitur."
+  },
+  "supportTicketsTab": {
+    "title": "Tiket dukungan",
+    "none": "Belum ada tiket dukungan.",
+    "unknownUser": "Pengguna tidak dikenal",
+    "supportTeam": "Dukungan",
+    "replyPlaceholder": "Tulis balasan…",
+    "category": {
+      "bug": "Laporan bug",
+      "billing": "Penagihan",
+      "account": "Akun",
+      "therapist": "Koneksi terapis",
+      "other": "Lainnya"
+    },
+    "status": {
+      "open": "Terbuka",
+      "in_progress": "Sedang diproses",
+      "resolved": "Terselesaikan"
+    }
   }
 }

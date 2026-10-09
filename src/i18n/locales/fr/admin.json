@@ -550,7 +550,9 @@
       "errors": "Erreurs",
       "err": "Err",
       "featureFlags": "Fonctionnalités",
-      "ff": "Fonct."
+      "ff": "Fonct.",
+      "supportTickets": "Tickets de support",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Erreur",
@@ -851,5 +853,24 @@
     "rolloutLabel": "Déploiement",
     "loading": "Chargement…",
     "none": "Aucun indicateur de fonctionnalité pour l'instant."
+  },
+  "supportTicketsTab": {
+    "title": "Tickets de support",
+    "none": "Aucun ticket de support pour l'instant.",
+    "unknownUser": "Utilisateur inconnu",
+    "supportTeam": "Support",
+    "replyPlaceholder": "Écrivez une réponse…",
+    "category": {
+      "bug": "Signalement de bug",
+      "billing": "Facturation",
+      "account": "Compte",
+      "therapist": "Connexion avec le thérapeute",
+      "other": "Autre"
+    },
+    "status": {
+      "open": "Ouvert",
+      "in_progress": "En cours",
+      "resolved": "Résolu"
+    }
   }
 }
