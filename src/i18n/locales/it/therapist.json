@@ -172,7 +172,20 @@
     "startedColonTrack": "Iniziato: {{name}}",
     "loadFailedFallback": "Qualcosa è andato storto nel caricamento di questo cliente.",
     "missingIdError": "A questo link del cliente manca un ID.",
-    "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova."
+    "loadAllFailedDesc": "Si è verificato un errore durante il caricamento dei dettagli di questo cliente. Riprova.",
+    "assessmentHistory": "Cronologia delle valutazioni",
+    "intakeForm": {
+      "heading": "Modulo di ammissione",
+      "notSubmitted": "Questo cliente non ha ancora inviato il modulo di ammissione.",
+      "submittedOn": "Inviato il {{date}}",
+      "fields": {
+        "presentingConcerns": "Preoccupazioni principali",
+        "relevantHistory": "Storia rilevante",
+        "medications": "Farmaci attuali",
+        "safety": "Considerazioni sulla sicurezza",
+        "goals": "Obiettivi della terapia"
+      }
+    }
   },
   "invite": {
     "title": "Invita Cliente",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "Molto coinvolti",
     "avgLatestMood": "Umore medio più recente",
     "scaleHint": "scala 1–10",
-    "footerNote": "Solo vista aggregata. Per approfondire un singolo cliente, apri il suo profilo dalla vista Clienti."
+    "footerNote": "Solo vista aggregata. Per approfondire un singolo cliente, apri il suo profilo dalla vista Clienti.",
+    "noShowRate": "Tasso di assenze",
+    "last30Days": "Ultimi 30 giorni"
   },
   "therapistCard": {
     "defaultName": "Terapeuta",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "Ancora niente prenotato qui.",
     "defaultClientName": "Cliente",
     "markComplete": "Segna come completata",
-    "completeAndAddNotes": "Completa e aggiungi note"
+    "completeAndAddNotes": "Completa e aggiungi note",
+    "markNoShow": "Non presentato",
+    "markedNoShowTitle": "Sessione contrassegnata come non presentata"
   },
   "therapistSettingsView": {
     "title": "Impostazioni",
@@ -1984,7 +2001,10 @@
       "placeholder": "Ciao, vorrei parlare di…",
       "sending": "Invio in corso…",
       "requestConnection": "Richiedi connessione",
-      "notAccepting": "Non accetta nuovi clienti in questo momento."
+      "notAccepting": "Non accetta nuovi clienti in questo momento.",
+      "joinWaitlist": "Avvisami quando riaprono",
+      "onWaitlist": "Sei in lista d'attesa — ti avviseremo",
+      "leaveWaitlist": "Lascia la lista d'attesa"
     },
     "toasts": {
       "requestSentTitle": "Richiesta inviata",
@@ -1993,7 +2013,10 @@
       "sendFailed": "Impossibile inviare la richiesta.",
       "cancelledTitle": "Richiesta annullata",
       "cancelledDesc": "Puoi inviare una nuova richiesta quando vuoi.",
-      "cancelFailed": "Impossibile annullare la richiesta."
+      "cancelFailed": "Impossibile annullare la richiesta.",
+      "waitlistJoinedTitle": "Sei in lista d'attesa",
+      "waitlistJoinedDesc": "Ti scriveremo non appena riprenderanno ad accettare nuovi clienti.",
+      "waitlistLeftTitle": "Rimosso dalla lista d'attesa"
     },
     "verifiedBadge": "Verificato",
     "yearsExperience": "{{years}}+ anni di esperienza",

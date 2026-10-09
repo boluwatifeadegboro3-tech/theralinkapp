@@ -546,7 +546,13 @@
       "earlyAccess": "الوصول المبكر",
       "early": "مبكر",
       "feedback": "الملاحظات",
-      "fb": "ملاحظات"
+      "fb": "ملاحظات",
+      "errors": "الأخطاء",
+      "err": "خطأ",
+      "featureFlags": "أعلام الميزات",
+      "ff": "أعلام",
+      "supportTickets": "تذاكر الدعم",
+      "tickets": "التذاكر"
     },
     "toasts": {
       "errorTitle": "خطأ",
@@ -824,5 +830,47 @@
     "stateLabel": "الولاية:",
     "reviewBtn": "مراجعة",
     "noRequestsFound": "لم يتم العثور على طلبات تحقق."
+  },
+  "clientErrorsTab": {
+    "title": "أخطاء العميل",
+    "description": "أعطال غير معالَجة مُسجَّلة من التطبيق المباشر — حدود الأخطاء بالإضافة إلى الاستثناءات ورفض الوعود غير المعالَجة.",
+    "loading": "جارٍ التحميل…",
+    "none": "لا توجد أخطاء مُسجَّلة.",
+    "noMessage": "لم يتم تسجيل أي رسالة."
+  },
+  "featureFlagsTab": {
+    "title": "أعلام الميزات",
+    "description": "فعّل أو عطّل الميزات وتحكم في الطرح التدريجي، دون نشر رمز جديد.",
+    "newFlag": "علم جديد",
+    "keyLabel": "المفتاح (مستخدم في الكود)",
+    "nameLabel": "الاسم",
+    "descriptionLabel": "الوصف",
+    "creating": "جارٍ الإنشاء…",
+    "create": "إنشاء",
+    "createdTitle": "تم إنشاء العلم",
+    "createErrorTitle": "تعذر إنشاء العلم",
+    "updateErrorTitle": "تعذر تحديث العلم",
+    "rolloutLabel": "الطرح",
+    "loading": "جارٍ التحميل…",
+    "none": "لا توجد أعلام ميزات بعد."
+  },
+  "supportTicketsTab": {
+    "title": "تذاكر الدعم",
+    "none": "لا توجد تذاكر دعم بعد.",
+    "unknownUser": "مستخدم غير معروف",
+    "supportTeam": "الدعم",
+    "replyPlaceholder": "اكتب ردًا…",
+    "category": {
+      "bug": "الإبلاغ عن خطأ",
+      "billing": "الفواتير",
+      "account": "الحساب",
+      "therapist": "الاتصال بالمعالج",
+      "other": "أخرى"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "in_progress": "قيد المعالجة",
+      "resolved": "تم الحل"
+    }
   }
 }

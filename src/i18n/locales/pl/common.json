@@ -333,7 +333,8 @@
     "meta": {
       "title": "Skontaktuj się z nami",
       "description": "Masz pytanie dotyczące Theralink? Skontaktuj się z naszym zespołem — zwykle odpowiadamy w ciągu jednego dnia roboczego."
-    }
+    },
+    "openTicket": "Otwórz zgłoszenie do pomocy technicznej"
   },
   "unsubscribePage": {
     "title": "Anuluj subskrypcję e-maili Theralink",
@@ -754,5 +755,37 @@
     "stayButton": "Pozostań zalogowany",
     "signOutButton": "Wyloguj teraz",
     "signedOutToast": "Zostałeś wylogowany po okresie bezczynności."
+  },
+  "supportTickets": {
+    "title": "Zgłoszenia pomocy technicznej",
+    "description": "Otwórz zgłoszenie dotyczące błędu, rozliczeń lub problemu z kontem i śledź odpowiedzi tutaj.",
+    "newTicket": "Nowe zgłoszenie",
+    "subjectLabel": "Temat",
+    "categoryLabel": "Kategoria",
+    "messageLabel": "Opisz problem",
+    "creating": "Tworzenie…",
+    "create": "Utwórz zgłoszenie",
+    "createdTitle": "Zgłoszenie utworzone",
+    "createError": "Nie udało się utworzyć zgłoszenia. Spróbuj ponownie.",
+    "empty": "Nie masz jeszcze żadnych zgłoszeń pomocy technicznej.",
+    "backToList": "Powrót do zgłoszeń",
+    "supportTeam": "Pomoc techniczna",
+    "you": "Ty",
+    "replyPlaceholder": "Napisz odpowiedź…",
+    "send": "Wyślij",
+    "sending": "Wysyłanie…",
+    "sendError": "Nie udało się wysłać odpowiedzi. Spróbuj ponownie.",
+    "category": {
+      "bug": "Zgłoszenie błędu",
+      "billing": "Rozliczenia",
+      "account": "Konto",
+      "therapist": "Połączenie z terapeutą",
+      "other": "Inne"
+    },
+    "status": {
+      "open": "Otwarte",
+      "in_progress": "W trakcie",
+      "resolved": "Rozwiązane"
+    }
   }
 }

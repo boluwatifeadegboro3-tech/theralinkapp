@@ -172,7 +172,20 @@
     "startedColonTrack": "Başlandı: {{name}}",
     "loadFailedFallback": "Bu danışan yüklenirken bir şeyler ters gitti.",
     "missingIdError": "Bu danışan bağlantısında bir kimlik eksik.",
-    "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "assessmentHistory": "Değerlendirme geçmişi",
+    "intakeForm": {
+      "heading": "Giriş formu",
+      "notSubmitted": "Bu danışan henüz giriş formunu göndermedi.",
+      "submittedOn": "{{date}} tarihinde gönderildi",
+      "fields": {
+        "presentingConcerns": "Mevcut kaygılar",
+        "relevantHistory": "İlgili geçmiş",
+        "medications": "Şu anki ilaçlar",
+        "safety": "Güvenlik hususları",
+        "goals": "Terapi hedefleri"
+      }
+    }
   },
   "invite": {
     "title": "Danışan Davet Et",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "Yüksek katılımlı",
     "avgLatestMood": "Ort. son ruh hali",
     "scaleHint": "1–10 ölçeği",
-    "footerNote": "Yalnızca toplu görünüm. Tek bir danışanı incelemek için Danışanlar görünümünden profilini açın."
+    "footerNote": "Yalnızca toplu görünüm. Tek bir danışanı incelemek için Danışanlar görünümünden profilini açın.",
+    "noShowRate": "Gelmeme oranı",
+    "last30Days": "Son 30 gün"
   },
   "therapistCard": {
     "defaultName": "Terapist",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "Burada henüz rezerve edilmiş bir şey yok.",
     "defaultClientName": "Danışan",
     "markComplete": "Tamamlandı işaretle",
-    "completeAndAddNotes": "Tamamla ve not ekle"
+    "completeAndAddNotes": "Tamamla ve not ekle",
+    "markNoShow": "Gelmedi",
+    "markedNoShowTitle": "Seans gelmedi olarak işaretlendi"
   },
   "therapistSettingsView": {
     "title": "Ayarlar",
@@ -1984,7 +2001,10 @@
       "placeholder": "Merhaba, şunun hakkında konuşmak istiyorum…",
       "sending": "Gönderiliyor…",
       "requestConnection": "Bağlantı talep et",
-      "notAccepting": "Şu anda yeni danışan kabul etmiyor."
+      "notAccepting": "Şu anda yeni danışan kabul etmiyor.",
+      "joinWaitlist": "Yeniden kabul ettiklerinde bana haber ver",
+      "onWaitlist": "Bekleme listesindesiniz — size haber vereceğiz",
+      "leaveWaitlist": "Bekleme listesinden ayrıl"
     },
     "toasts": {
       "requestSentTitle": "İstek gönderildi",
@@ -1993,7 +2013,10 @@
       "sendFailed": "İstek gönderilemedi.",
       "cancelledTitle": "İstek iptal edildi",
       "cancelledDesc": "İstediğiniz zaman yeni bir istek gönderebilirsiniz.",
-      "cancelFailed": "İstek iptal edilemedi."
+      "cancelFailed": "İstek iptal edilemedi.",
+      "waitlistJoinedTitle": "Bekleme listesindesiniz",
+      "waitlistJoinedDesc": "Yeni danışan kabul etmeye başladıkları anda size e-posta göndereceğiz.",
+      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı"
     },
     "verifiedBadge": "Doğrulandı",
     "yearsExperience": "{{years}}+ yıl deneyim",

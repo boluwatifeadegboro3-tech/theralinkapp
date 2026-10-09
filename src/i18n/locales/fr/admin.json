@@ -546,7 +546,13 @@
       "earlyAccess": "Accès Anticipé",
       "early": "Anticipé",
       "feedback": "Retours",
-      "fb": "RT"
+      "fb": "RT",
+      "errors": "Erreurs",
+      "err": "Err",
+      "featureFlags": "Fonctionnalités",
+      "ff": "Fonct.",
+      "supportTickets": "Tickets de support",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Erreur",
@@ -824,5 +830,47 @@
     "stateLabel": "État :",
     "reviewBtn": "Examiner",
     "noRequestsFound": "Aucune demande de vérification trouvée."
+  },
+  "clientErrorsTab": {
+    "title": "Erreurs client",
+    "description": "Plantages non interceptés signalés depuis l'application en direct : limites d'erreur, exceptions et rejets de promesses non gérés.",
+    "loading": "Chargement…",
+    "none": "Aucune erreur signalée.",
+    "noMessage": "Aucun message capturé."
+  },
+  "featureFlagsTab": {
+    "title": "Indicateurs de fonctionnalités",
+    "description": "Activez ou désactivez des fonctionnalités et contrôlez leur déploiement progressif, sans déploiement de code.",
+    "newFlag": "Nouvel indicateur",
+    "keyLabel": "Clé (utilisée dans le code)",
+    "nameLabel": "Nom",
+    "descriptionLabel": "Description",
+    "creating": "Création…",
+    "create": "Créer",
+    "createdTitle": "Indicateur créé",
+    "createErrorTitle": "Impossible de créer l'indicateur",
+    "updateErrorTitle": "Impossible de mettre à jour l'indicateur",
+    "rolloutLabel": "Déploiement",
+    "loading": "Chargement…",
+    "none": "Aucun indicateur de fonctionnalité pour l'instant."
+  },
+  "supportTicketsTab": {
+    "title": "Tickets de support",
+    "none": "Aucun ticket de support pour l'instant.",
+    "unknownUser": "Utilisateur inconnu",
+    "supportTeam": "Support",
+    "replyPlaceholder": "Écrivez une réponse…",
+    "category": {
+      "bug": "Signalement de bug",
+      "billing": "Facturation",
+      "account": "Compte",
+      "therapist": "Connexion avec le thérapeute",
+      "other": "Autre"
+    },
+    "status": {
+      "open": "Ouvert",
+      "in_progress": "En cours",
+      "resolved": "Résolu"
+    }
   }
 }

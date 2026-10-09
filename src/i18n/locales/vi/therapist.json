@@ -203,7 +203,20 @@
     "startedColonTrack": "Bắt đầu: {{name}}",
     "loadFailedFallback": "Đã xảy ra sự cố khi tải khách hàng này.",
     "missingIdError": "Liên kết khách hàng này thiếu ID.",
-    "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại."
+    "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại.",
+    "assessmentHistory": "Lịch sử đánh giá",
+    "intakeForm": {
+      "heading": "Mẫu tiếp nhận",
+      "notSubmitted": "Khách hàng này chưa gửi mẫu tiếp nhận.",
+      "submittedOn": "Đã gửi {{date}}",
+      "fields": {
+        "presentingConcerns": "Mối lo chính",
+        "relevantHistory": "Lịch sử liên quan",
+        "medications": "Thuốc đang sử dụng",
+        "safety": "Các vấn đề an toàn",
+        "goals": "Mục tiêu trị liệu"
+      }
+    }
   },
   "invite": {
     "title": "Mời khách hàng",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "Gắn kết cao",
     "avgLatestMood": "Tâm trạng gần nhất TB",
     "scaleHint": "thang điểm 1–10",
-    "footerNote": "Chỉ là góc nhìn tổng hợp. Để tìm hiểu sâu về một khách hàng cụ thể, hãy mở hồ sơ của họ từ mục Khách hàng."
+    "footerNote": "Chỉ là góc nhìn tổng hợp. Để tìm hiểu sâu về một khách hàng cụ thể, hãy mở hồ sơ của họ từ mục Khách hàng.",
+    "noShowRate": "Tỷ lệ không đến",
+    "last30Days": "30 ngày qua"
   },
   "therapistCard": {
     "defaultName": "Chuyên gia trị liệu",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "Chưa có gì được đặt lịch ở đây.",
     "defaultClientName": "Khách hàng",
     "markComplete": "Đánh dấu hoàn thành",
-    "completeAndAddNotes": "Hoàn thành & thêm ghi chú"
+    "completeAndAddNotes": "Hoàn thành & thêm ghi chú",
+    "markNoShow": "Không đến",
+    "markedNoShowTitle": "Buổi đã được đánh dấu là không đến"
   },
   "therapistSettingsView": {
     "title": "Cài đặt",
@@ -1984,7 +2001,10 @@
       "placeholder": "Xin chào, tôi muốn trò chuyện về…",
       "sending": "Đang gửi…",
       "requestConnection": "Yêu cầu kết nối",
-      "notAccepting": "Hiện không nhận khách hàng mới."
+      "notAccepting": "Hiện không nhận khách hàng mới.",
+      "joinWaitlist": "Báo cho tôi khi họ nhận lại",
+      "onWaitlist": "Bạn đang trong danh sách chờ — chúng tôi sẽ báo cho bạn",
+      "leaveWaitlist": "Rời danh sách chờ"
     },
     "toasts": {
       "requestSentTitle": "Đã gửi yêu cầu",
@@ -1993,7 +2013,10 @@
       "sendFailed": "Không thể gửi yêu cầu.",
       "cancelledTitle": "Đã hủy yêu cầu",
       "cancelledDesc": "Bạn có thể gửi yêu cầu mới bất cứ khi nào bạn muốn.",
-      "cancelFailed": "Không thể hủy yêu cầu."
+      "cancelFailed": "Không thể hủy yêu cầu.",
+      "waitlistJoinedTitle": "Bạn đang trong danh sách chờ",
+      "waitlistJoinedDesc": "Chúng tôi sẽ gửi email ngay khi họ bắt đầu nhận khách hàng mới trở lại.",
+      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ"
     },
     "verifiedBadge": "Đã xác minh",
     "yearsExperience": "{{years}}+ năm kinh nghiệm",

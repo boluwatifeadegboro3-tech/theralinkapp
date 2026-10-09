@@ -172,7 +172,20 @@
     },
     "tryAgain": "फिर से प्रयास करें",
     "videoSessions": "वीडियो सत्र",
-    "loadAllFailedDesc": "इस क्लाइंट का विवरण लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+    "loadAllFailedDesc": "इस क्लाइंट का विवरण लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+    "assessmentHistory": "आकलन इतिहास",
+    "intakeForm": {
+      "heading": "इनटेक फ़ॉर्म",
+      "notSubmitted": "इस क्लाइंट ने अभी तक अपना इनटेक फ़ॉर्म सबमिट नहीं किया है।",
+      "submittedOn": "{{date}} पर सबमिट किया गया",
+      "fields": {
+        "presentingConcerns": "मुख्य चिंताएं",
+        "relevantHistory": "संबंधित पृष्ठभूमि",
+        "medications": "वर्तमान दवाइयां",
+        "safety": "सुरक्षा संबंधी विचार",
+        "goals": "थेरेपी लक्ष्य"
+      }
+    }
   },
   "invite": {
     "title": "क्लाइंट को आमंत्रित करें",
@@ -1466,7 +1479,10 @@
       "placeholder": "नमस्ते, मैं इस बारे में बात करना चाहता/चाहती हूं…",
       "requestConnection": "कनेक्शन का अनुरोध करें",
       "sending": "भेजा जा रहा है…",
-      "title": "एक कनेक्शन का अनुरोध करें"
+      "title": "एक कनेक्शन का अनुरोध करें",
+      "joinWaitlist": "फिर से स्वीकार करने पर मुझे सूचित करें",
+      "onWaitlist": "आप प्रतीक्षा सूची में हैं — हम आपको बताएंगे",
+      "leaveWaitlist": "प्रतीक्षा सूची छोड़ें"
     },
     "responseTime": {
       "fewHours": "आमतौर पर कुछ घंटों के भीतर जवाब देते हैं",
@@ -1492,7 +1508,10 @@
       "errorTitle": "त्रुटि",
       "requestSentDesc": "थेरेपिस्ट आपके अनुरोध की समीक्षा करेगा। आप इसे कनेक्शन के तहत ट्रैक कर सकते हैं।",
       "requestSentTitle": "अनुरोध भेजा गया",
-      "sendFailed": "अनुरोध भेजने में विफल।"
+      "sendFailed": "अनुरोध भेजने में विफल।",
+      "waitlistJoinedTitle": "आप प्रतीक्षा सूची में हैं",
+      "waitlistJoinedDesc": "जैसे ही वे फिर से नए क्लाइंट स्वीकार करना शुरू करेंगे, हम आपको ईमेल करेंगे।",
+      "waitlistLeftTitle": "प्रतीक्षा सूची से हटाया गया"
     },
     "verifiedBadge": "सत्यापित",
     "verifiedByTheralink": "Theralink द्वारा सत्यापित",
@@ -2064,7 +2083,9 @@
     "riskFlags": "जोखिम फ़्लैग",
     "scaleHint": "1-10 का पैमाना",
     "sessionsThisWeek": "इस सप्ताह के सत्र",
-    "title": "एनालिटिक्स"
+    "title": "एनालिटिक्स",
+    "noShowRate": "नो-शो दर",
+    "last30Days": "पिछले 30 दिन"
   },
   "therapistBottomNav": {
     "items": {
@@ -2519,7 +2540,9 @@
     "title": "सत्र",
     "updateErrorDesc": "सत्र अपडेट नहीं किया जा सका। कृपया फिर से प्रयास करें।",
     "updateErrorTitle": "त्रुटि",
-    "viewRequests": "अनुरोध देखें"
+    "viewRequests": "अनुरोध देखें",
+    "markNoShow": "नो-शो",
+    "markedNoShowTitle": "सत्र को नो-शो के रूप में चिह्नित किया गया"
   },
   "therapistSettingsView": {
     "allowMessagingDesc": "जब आप Theralink खोलते हैं तो संदेश दिखाई देते हैं। संकट-भाषा वाले अलर्ट हमेशा टूट कर आते हैं।",

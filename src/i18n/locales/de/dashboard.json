@@ -3306,5 +3306,93 @@
     "doingWell": "Es läuft gut",
     "legend100": "Auf dieser Skala von 0–100: 0–39 angespannt · 40–69 es geht so · 70–100 es läuft gut.",
     "legend10": "Auf dieser Skala von 0–10: unter 4 angespannt · 4–6 es geht so · 7 und mehr es läuft gut."
+  },
+  "intakeForm": {
+    "title": "Aufnahmeformular",
+    "description": "Teile Anliegen, Vorgeschichte und Ziele mit deiner Therapeutin/deinem Therapeuten.",
+    "intro": "Das hilft {{name}}, vor deiner ersten Sitzung zu verstehen, was du in die Therapie einbringst.",
+    "yourTherapist": "deine Therapeutin/dein Therapeut",
+    "notFound": "Diese Verbindung konnten wir nicht finden.",
+    "back": "Zurück zu Mein Therapeut",
+    "presentingConcerns": {
+      "label": "Was führt dich in die Therapie?",
+      "hint": "Die Anliegen, Symptome oder Situationen, bei denen du Hilfe möchtest.",
+      "placeholder": "z.B. Angst, die sich seit einigen Monaten aufbaut, Schlafprobleme..."
+    },
+    "relevantHistory": {
+      "label": "Relevante Vorgeschichte",
+      "hint": "Frühere Therapie, Diagnosen, wichtige Lebensereignisse — was dir relevant erscheint.",
+      "placeholder": "z.B. 2022 wegen Trauer in Therapie, keine früheren Diagnosen..."
+    },
+    "medications": {
+      "label": "Aktuelle Medikamente",
+      "hint": "Alle Medikamente, die du derzeit nimmst, falls relevant.",
+      "placeholder": "z.B. keine, oder Medikamente und Dosierungen auflisten"
+    },
+    "safety": {
+      "label": "Sicherheitsaspekte",
+      "hint": "Alles, was deine Therapeutin/dein Therapeut wissen sollte, um dich sicher zu halten. Leer lassen, wenn nichts zutrifft.",
+      "placeholder": "z.B. aktuell nichts"
+    },
+    "goals": {
+      "label": "Deine Ziele für die Therapie",
+      "hint": "Wie würde Fortschritt für dich aussehen?",
+      "placeholder": "z.B. mich im Alltag weniger überfordert fühlen, meine Muster besser verstehen..."
+    },
+    "consentLabel": "Ich stimme zu, Therapie von {{name}} über Theralink zu erhalten, und verstehe, dass diese Angaben mit ihnen geteilt werden.",
+    "consentRequired": "Bitte bestätige deine Zustimmung vor dem Absenden.",
+    "submit": "Aufnahmeformular absenden",
+    "saving": "Wird gesendet…",
+    "submittedTitle": "Aufnahmeformular übermittelt",
+    "submittedDesc": "Deine Therapeutin/dein Therapeut kann es jetzt vor der nächsten Sitzung sehen.",
+    "saveError": "Dein Aufnahmeformular konnte nicht gespeichert werden. Bitte versuche es erneut."
+  },
+  "intakeFormCard": {
+    "title": "Hilf deiner Therapeutin/deinem Therapeuten, dich kennenzulernen",
+    "description": "Fülle ein kurzes Aufnahmeformular mit deinen Anliegen, deiner Vorgeschichte und deinen Zielen für {{name}} aus.",
+    "start": "Aufnahmeformular starten",
+    "submittedOn": "Aufnahmeformular übermittelt am {{date}}",
+    "edit": "Bearbeiten"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Etwas Neues zum Ausprobieren",
+    "dismiss": "Schließen",
+    "features": {
+      "library": {
+        "title": "Die Bibliothek entdecken",
+        "description": "Geführte Lektionen zu Stimmung, Schlaf, Selbstwert und mehr — wähle eine Reihe, die zu dem passt, womit du dich beschäftigst.",
+        "cta": "Bibliothek durchsuchen"
+      },
+      "circles": {
+        "title": "Einem Circle beitreten",
+        "description": "Kleine Gruppensitzungen mit Menschen in ähnlichen Situationen, geleitet von einer Moderation.",
+        "cta": "Offene Circles ansehen"
+      },
+      "toolkit": {
+        "title": "Das Toolkit ausprobieren",
+        "description": "Kurze, praktische Übungen gegen Angst, Grübeln und schwierige Momente — wähle eine und probiere sie jetzt aus.",
+        "cta": "Toolkit öffnen"
+      },
+      "thera": {
+        "title": "Mit Thera sprechen",
+        "description": "Theralinks KI-Begleiter ist jederzeit da, wenn du etwas durchdenken möchtest.",
+        "cta": "Gespräch starten"
+      },
+      "wellbeing_goal": {
+        "title": "Ein Fokusziel setzen",
+        "description": "Wähle einen Bereich und verfolge echten Fortschritt ausgehend von deinem eigenen Startpunkt.",
+        "cta": "Fokusziel setzen"
+      },
+      "assessments": {
+        "title": "Eine kurze Einschätzung machen",
+        "description": "PHQ-9, GAD-7 und andere geben dir eine klarere Ausgangsbasis, um Veränderungen über die Zeit zu verfolgen.",
+        "cta": "Einschätzung machen"
+      },
+      "journal": {
+        "title": "Eine Reflexion schreiben",
+        "description": "Ein längerer Tagebucheintrag mit zwei Fragen — anders als ein schneller Check-in, für wenn etwas mehr Raum braucht.",
+        "cta": "Reflexion schreiben"
+      }
+    }
   }
 }

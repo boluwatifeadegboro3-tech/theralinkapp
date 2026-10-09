@@ -546,7 +546,13 @@
       "earlyAccess": "Acesso Antecipado",
       "early": "Antecip.",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Erros",
+      "err": "Err",
+      "featureFlags": "Funcionalidades",
+      "ff": "Func.",
+      "supportTickets": "Chamados de suporte",
+      "tickets": "Chamados"
     },
     "toasts": {
       "errorTitle": "Erro",
@@ -824,5 +830,47 @@
     "stateLabel": "Estado:",
     "reviewBtn": "Revisar",
     "noRequestsFound": "Nenhuma solicitação de verificação encontrada."
+  },
+  "clientErrorsTab": {
+    "title": "Erros do cliente",
+    "description": "Falhas não capturadas reportadas pelo app em produção — error boundaries além de exceções e rejeições de promise não tratadas.",
+    "loading": "Carregando…",
+    "none": "Nenhum erro reportado.",
+    "noMessage": "Nenhuma mensagem capturada."
+  },
+  "featureFlagsTab": {
+    "title": "Flags de funcionalidades",
+    "description": "Ative ou desative funcionalidades e controle o lançamento gradual, sem um deploy de código.",
+    "newFlag": "Novo flag",
+    "keyLabel": "Chave (usada no código)",
+    "nameLabel": "Nome",
+    "descriptionLabel": "Descrição",
+    "creating": "Criando…",
+    "create": "Criar",
+    "createdTitle": "Flag criado",
+    "createErrorTitle": "Não foi possível criar o flag",
+    "updateErrorTitle": "Não foi possível atualizar o flag",
+    "rolloutLabel": "Lançamento",
+    "loading": "Carregando…",
+    "none": "Ainda não há flags de funcionalidades."
+  },
+  "supportTicketsTab": {
+    "title": "Chamados de suporte",
+    "none": "Ainda não há chamados de suporte.",
+    "unknownUser": "Usuário desconhecido",
+    "supportTeam": "Suporte",
+    "replyPlaceholder": "Escreva uma resposta…",
+    "category": {
+      "bug": "Relatar bug",
+      "billing": "Cobrança",
+      "account": "Conta",
+      "therapist": "Conexão com terapeuta",
+      "other": "Outro"
+    },
+    "status": {
+      "open": "Aberto",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvido"
+    }
   }
 }

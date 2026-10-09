@@ -172,7 +172,20 @@
     "startedColonTrack": "Gestart: {{name}}",
     "loadFailedFallback": "Er is iets misgegaan bij het laden van deze cliënt.",
     "missingIdError": "Bij deze cliëntlink ontbreekt een ID.",
-    "loadAllFailedDesc": "Er is iets misgegaan bij het laden van de gegevens van deze cliënt. Probeer het opnieuw."
+    "loadAllFailedDesc": "Er is iets misgegaan bij het laden van de gegevens van deze cliënt. Probeer het opnieuw.",
+    "assessmentHistory": "Beoordelingsgeschiedenis",
+    "intakeForm": {
+      "heading": "Intakeformulier",
+      "notSubmitted": "Deze cliënt heeft het intakeformulier nog niet ingediend.",
+      "submittedOn": "Ingediend op {{date}}",
+      "fields": {
+        "presentingConcerns": "Huidige klachten",
+        "relevantHistory": "Relevante achtergrond",
+        "medications": "Huidige medicatie",
+        "safety": "Veiligheidsoverwegingen",
+        "goals": "Doelen voor therapie"
+      }
+    }
   },
   "invite": {
     "title": "Cliënt Uitnodigen",
@@ -1347,7 +1360,10 @@
       "placeholder": "Hoi, ik zou graag willen praten over…",
       "sending": "Versturen…",
       "requestConnection": "Verbinding aanvragen",
-      "notAccepting": "Accepteert op dit moment geen nieuwe cliënten."
+      "notAccepting": "Accepteert op dit moment geen nieuwe cliënten.",
+      "joinWaitlist": "Laat het me weten als ze weer open zijn",
+      "onWaitlist": "Je staat op de wachtlijst — we laten het je weten",
+      "leaveWaitlist": "Wachtlijst verlaten"
     },
     "toasts": {
       "requestSentTitle": "Verzoek verstuurd",
@@ -1356,7 +1372,10 @@
       "sendFailed": "Versturen van verzoek is mislukt.",
       "cancelledTitle": "Verzoek geannuleerd",
       "cancelledDesc": "U kunt op elk moment een nieuw verzoek versturen.",
-      "cancelFailed": "Annuleren van verzoek is mislukt."
+      "cancelFailed": "Annuleren van verzoek is mislukt.",
+      "waitlistJoinedTitle": "Je staat op de wachtlijst",
+      "waitlistJoinedDesc": "We mailen je zodra ze weer nieuwe cliënten aannemen.",
+      "waitlistLeftTitle": "Van wachtlijst verwijderd"
     },
     "verifiedBadge": "Geverifieerd",
     "yearsExperience": "{{years}}+ jaar ervaring",
@@ -2052,7 +2071,9 @@
     "nothingBooked": "Hier is nog niets geboekt.",
     "defaultClientName": "Cliënt",
     "markComplete": "Markeren als voltooid",
-    "completeAndAddNotes": "Voltooien & notities toevoegen"
+    "completeAndAddNotes": "Voltooien & notities toevoegen",
+    "markNoShow": "Niet verschenen",
+    "markedNoShowTitle": "Sessie gemarkeerd als niet verschenen"
   },
   "quietModeCard": {
     "loading": "Stille modus laden…",
@@ -2450,7 +2471,9 @@
     "highlyEngaged": "Sterk betrokken",
     "avgLatestMood": "Gem. laatste stemming",
     "scaleHint": "schaal 1–10",
-    "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave."
+    "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave.",
+    "noShowRate": "Niet-verschijningspercentage",
+    "last30Days": "Laatste 30 dagen"
   },
   "therapistIntegrationsCard": {
     "title": "Gekoppelde integraties",

@@ -23,7 +23,7 @@ const ROUTE_PATTERNS: string[] = [
   '/assessment', '/assessment/:type', '/guide', '/tools', '/privacy-policy',
   '/history', '/journal', '/sprint', '/growth', '/reflections', '/activity',
   '/progress', '/unsubscribe',
-  '/email-unsubscribe', '/terms', '/my-therapist', '/journal/new', '/contact',
+  '/email-unsubscribe', '/terms', '/my-therapist', '/intake/:connectionId', '/journal/new', '/contact', '/support/tickets',
   '/join/:token', '/join-therapist', '/invite/:token', '/invitations',
   '/dpa', '/safeguarding', '/therapist-agreement', '/acceptable-use',
   '/founder', '/trust', '/security-privacy', '/clinical-evidence',
@@ -55,6 +55,8 @@ const REWRITES: Record<string, string> = {
   '/insights': '/progress',
   '/timeline': '/history',
   '/focus/path': '/dashboard',
+  '/privacy': '/privacy-policy',
+  '/focus/areas': '/profile/focus-areas',
 };
 
 function pathMatches(pattern: string, path: string): boolean {
@@ -67,6 +69,13 @@ function pathMatches(pattern: string, path: string): boolean {
 export function isValidAppRoute(route: string): boolean {
   const path = route.split('?')[0].split('#')[0];
   if (!path.startsWith('/')) return false;
+  // A REWRITES key is, by construction, a route that exists in App.tsx
+  // (usually a <Navigate>-only redirect kept alive for old links/bookmarks)
+  // — it just isn't where a fresh suggestion should land. resolveSuggestionRoute()
+  // normalizes through REWRITES before this check for that case; this
+  // module's own "does this destination exist" contract still needs the raw
+  // key to read as valid, or every redirect-only route looks like a 404.
+  if (path in REWRITES) return true;
   return ROUTE_PATTERNS.some((pattern) => pathMatches(pattern, path));
 }
 

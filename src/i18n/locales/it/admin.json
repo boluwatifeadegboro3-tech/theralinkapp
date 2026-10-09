@@ -546,7 +546,13 @@
       "earlyAccess": "Accesso Anticipato",
       "early": "Anticipato",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Errori",
+      "err": "Err",
+      "featureFlags": "Funzionalità",
+      "ff": "Funz.",
+      "supportTickets": "Ticket di assistenza",
+      "tickets": "Ticket"
     },
     "toasts": {
       "errorTitle": "Errore",
@@ -824,5 +830,47 @@
     "stateLabel": "Stato:",
     "reviewBtn": "Rivedi",
     "noRequestsFound": "Nessuna richiesta di verifica trovata."
+  },
+  "clientErrorsTab": {
+    "title": "Errori client",
+    "description": "Crash non gestiti segnalati dall'app live — error boundary più eccezioni e promise rejection non gestite.",
+    "loading": "Caricamento…",
+    "none": "Nessun errore segnalato.",
+    "noMessage": "Nessun messaggio catturato."
+  },
+  "featureFlagsTab": {
+    "title": "Flag delle funzionalità",
+    "description": "Attiva o disattiva funzionalità e controlla il rollout graduale, senza un deploy del codice.",
+    "newFlag": "Nuovo flag",
+    "keyLabel": "Chiave (usata nel codice)",
+    "nameLabel": "Nome",
+    "descriptionLabel": "Descrizione",
+    "creating": "Creazione…",
+    "create": "Crea",
+    "createdTitle": "Flag creato",
+    "createErrorTitle": "Impossibile creare il flag",
+    "updateErrorTitle": "Impossibile aggiornare il flag",
+    "rolloutLabel": "Rollout",
+    "loading": "Caricamento…",
+    "none": "Nessun flag di funzionalità ancora."
+  },
+  "supportTicketsTab": {
+    "title": "Ticket di assistenza",
+    "none": "Nessun ticket di assistenza ancora.",
+    "unknownUser": "Utente sconosciuto",
+    "supportTeam": "Assistenza",
+    "replyPlaceholder": "Scrivi una risposta…",
+    "category": {
+      "bug": "Segnalazione bug",
+      "billing": "Fatturazione",
+      "account": "Account",
+      "therapist": "Connessione con il terapeuta",
+      "other": "Altro"
+    },
+    "status": {
+      "open": "Aperto",
+      "in_progress": "In corso",
+      "resolved": "Risolto"
+    }
   }
 }

@@ -109,7 +109,15 @@
     "statusApproved": "Approved",
     "statusPaid": "Paid",
     "statusCompleted": "Completed",
-    "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "days": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
     "error": "Error",
     "toastAlreadyAssigned": "This therapist is already assigned to this circle.",
     "toastAssignmentCreatedTitle": "Assignment created",
@@ -748,7 +756,13 @@
       "earlyAccess": "Early Access",
       "early": "Early",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Errors",
+      "err": "Err",
+      "featureFlags": "Feature Flags",
+      "ff": "Flags",
+      "supportTickets": "Support Tickets",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Error",
@@ -815,6 +829,48 @@
       "emailsQueuedTitle": "Emails queued",
       "emailsQueuedDescOne": "{{count}} therapist will receive the discoverability email.",
       "emailsQueuedDescMany": "{{count}} therapists will receive the discoverability email."
+    }
+  },
+  "clientErrorsTab": {
+    "title": "Client errors",
+    "description": "Uncaught crashes reported from the live app — error boundaries plus unhandled exceptions and promise rejections.",
+    "loading": "Loading…",
+    "none": "No errors reported.",
+    "noMessage": "No message captured."
+  },
+  "featureFlagsTab": {
+    "title": "Feature flags",
+    "description": "Toggle features on or off and control gradual rollout, without a code deploy.",
+    "newFlag": "New flag",
+    "keyLabel": "Key (used in code)",
+    "nameLabel": "Name",
+    "descriptionLabel": "Description",
+    "creating": "Creating…",
+    "create": "Create",
+    "createdTitle": "Flag created",
+    "createErrorTitle": "Couldn't create flag",
+    "updateErrorTitle": "Couldn't update flag",
+    "rolloutLabel": "Rollout",
+    "loading": "Loading…",
+    "none": "No feature flags yet."
+  },
+  "supportTicketsTab": {
+    "title": "Support tickets",
+    "none": "No support tickets yet.",
+    "unknownUser": "Unknown user",
+    "supportTeam": "Support (you)",
+    "replyPlaceholder": "Write a reply…",
+    "category": {
+      "bug": "Bug report",
+      "billing": "Billing",
+      "account": "Account",
+      "therapist": "Therapist connection",
+      "other": "Other"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved"
     }
   }
 }

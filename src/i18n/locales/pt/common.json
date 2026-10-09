@@ -333,7 +333,8 @@
     "meta": {
       "title": "Contate-nos",
       "description": "Tem alguma pergunta sobre o Theralink? Entre em contato com nossa equipe — normalmente respondemos em até um dia útil."
-    }
+    },
+    "openTicket": "Abrir um chamado de suporte"
   },
   "unsubscribePage": {
     "title": "Cancelar inscrição dos e-mails do Theralink",
@@ -754,5 +755,37 @@
     "stayButton": "Permanecer conectado",
     "signOutButton": "Sair agora",
     "signedOutToast": "Você foi desconectado após um período de inatividade."
+  },
+  "supportTickets": {
+    "title": "Chamados de suporte",
+    "description": "Abra um chamado sobre um bug, cobrança ou problema de conta e acompanhe as respostas aqui.",
+    "newTicket": "Novo chamado",
+    "subjectLabel": "Assunto",
+    "categoryLabel": "Categoria",
+    "messageLabel": "Descreva o problema",
+    "creating": "Criando…",
+    "create": "Criar chamado",
+    "createdTitle": "Chamado criado",
+    "createError": "Não foi possível criar o chamado. Tente novamente.",
+    "empty": "Você ainda não abriu nenhum chamado de suporte.",
+    "backToList": "Voltar aos chamados",
+    "supportTeam": "Suporte",
+    "you": "Você",
+    "replyPlaceholder": "Escreva uma resposta…",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sendError": "Não foi possível enviar sua resposta. Tente novamente.",
+    "category": {
+      "bug": "Relatar bug",
+      "billing": "Cobrança",
+      "account": "Conta",
+      "therapist": "Conexão com terapeuta",
+      "other": "Outro"
+    },
+    "status": {
+      "open": "Aberto",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvido"
+    }
   }
 }

@@ -3305,5 +3305,93 @@
     "doingWell": "Ça va bien",
     "legend100": "Sur cette échelle de 0 à 100 : 0–39 en difficulté · 40–69 ça va à peu près · 70–100 ça va bien.",
     "legend10": "Sur cette échelle de 0 à 10 : moins de 4 en difficulté · 4–6 ça va à peu près · 7 et plus ça va bien."
+  },
+  "intakeForm": {
+    "title": "Formulaire d'admission",
+    "description": "Partagez vos préoccupations, votre historique et vos objectifs avec votre thérapeute.",
+    "intro": "Cela aide {{name}} à comprendre ce que vous apportez en thérapie avant votre première séance.",
+    "yourTherapist": "votre thérapeute",
+    "notFound": "Nous n'avons pas trouvé cette connexion.",
+    "back": "Retour à Mon thérapeute",
+    "presentingConcerns": {
+      "label": "Qu'est-ce qui vous amène en thérapie ?",
+      "hint": "Les préoccupations, symptômes ou situations pour lesquels vous voulez de l'aide.",
+      "placeholder": "ex. anxiété qui s'accumule depuis quelques mois, troubles du sommeil..."
+    },
+    "relevantHistory": {
+      "label": "Antécédents pertinents",
+      "hint": "Thérapie passée, diagnostics, événements marquants — tout ce qui vous semble pertinent.",
+      "placeholder": "ex. vu un thérapeute en 2022 pour un deuil, aucun diagnostic antérieur..."
+    },
+    "medications": {
+      "label": "Médicaments actuels",
+      "hint": "Tout médicament que vous prenez actuellement, si pertinent.",
+      "placeholder": "ex. aucun, ou listez les médicaments et dosages"
+    },
+    "safety": {
+      "label": "Considérations de sécurité",
+      "hint": "Tout ce que votre thérapeute devrait savoir pour assurer votre sécurité. Laissez vide si rien.",
+      "placeholder": "ex. rien pour le moment"
+    },
+    "goals": {
+      "label": "Vos objectifs pour la thérapie",
+      "hint": "À quoi ressemblerait le progrès pour vous ?",
+      "placeholder": "ex. me sentir moins submergé(e) au quotidien, mieux comprendre mes schémas..."
+    },
+    "consentLabel": "Je consens à recevoir une thérapie de {{name}} via Theralink et je comprends que ces informations lui seront communiquées.",
+    "consentRequired": "Veuillez confirmer votre consentement avant d'envoyer.",
+    "submit": "Envoyer le formulaire d'admission",
+    "saving": "Envoi en cours…",
+    "submittedTitle": "Formulaire d'admission envoyé",
+    "submittedDesc": "Votre thérapeute peut maintenant le voir avant votre prochaine séance.",
+    "saveError": "Impossible d'enregistrer votre formulaire d'admission. Veuillez réessayer."
+  },
+  "intakeFormCard": {
+    "title": "Aidez votre thérapeute à vous connaître",
+    "description": "Remplissez un court formulaire d'admission avec vos préoccupations, antécédents et objectifs pour {{name}}.",
+    "start": "Commencer le formulaire d'admission",
+    "submittedOn": "Formulaire d'admission envoyé {{date}}",
+    "edit": "Modifier"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Quelque chose de nouveau à essayer",
+    "dismiss": "Ignorer",
+    "features": {
+      "library": {
+        "title": "Explorez la Bibliothèque",
+        "description": "Des leçons guidées sur l'humeur, le sommeil, l'estime de soi et plus — choisissez un parcours adapté à ce que vous traversez.",
+        "cta": "Parcourir la Bibliothèque"
+      },
+      "circles": {
+        "title": "Rejoignez un Cercle",
+        "description": "Des séances en petit groupe avec des personnes vivant des situations similaires, animées par un modérateur.",
+        "cta": "Voir les Cercles ouverts"
+      },
+      "toolkit": {
+        "title": "Essayez la Boîte à outils",
+        "description": "Des exercices courts et pratiques pour l'anxiété, les ruminations et les moments difficiles — choisissez-en un et essayez-le maintenant.",
+        "cta": "Ouvrir la Boîte à outils"
+      },
+      "thera": {
+        "title": "Parlez à Thera",
+        "description": "Le compagnon IA de Theralink est disponible à tout moment pour réfléchir à quelque chose.",
+        "cta": "Démarrer une conversation"
+      },
+      "wellbeing_goal": {
+        "title": "Définissez un objectif",
+        "description": "Choisissez un domaine à travailler et suivez une vraie progression par rapport à votre propre point de départ.",
+        "cta": "Définir un objectif"
+      },
+      "assessments": {
+        "title": "Faites une évaluation rapide",
+        "description": "PHQ-9, GAD-7 et d'autres vous donnent une base plus claire pour suivre les changements au fil du temps.",
+        "cta": "Faire une évaluation"
+      },
+      "journal": {
+        "title": "Écrivez une réflexion",
+        "description": "Une entrée de journal plus longue, à deux questions — différente d'un check-in rapide, pour quand quelque chose demande plus d'espace.",
+        "cta": "Écrire une réflexion"
+      }
+    }
   }
 }

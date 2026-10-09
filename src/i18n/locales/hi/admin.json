@@ -116,7 +116,13 @@
       "profileChanges": "प्रोफ़ाइल बदलाव",
       "stats": "आंकड़े",
       "verify": "सत्यापित करें",
-      "waitlist": "प्रतीक्षा सूची"
+      "waitlist": "प्रतीक्षा सूची",
+      "errors": "त्रुटियाँ",
+      "err": "त्रुटि",
+      "featureFlags": "फ़ीचर फ़्लैग",
+      "ff": "फ़्लैग",
+      "supportTickets": "सपोर्ट टिकट",
+      "tickets": "टिकट"
     },
     "toasts": {
       "accountDeletedDesc": "उपयोगकर्ता खाता स्थायी रूप से हटा दिया गया है।",
@@ -824,5 +830,47 @@
     "stateLabel": "राज्य:",
     "reviewBtn": "समीक्षा करें",
     "noRequestsFound": "कोई सत्यापन अनुरोध नहीं मिला।"
+  },
+  "clientErrorsTab": {
+    "title": "क्लायंट त्रुटियाँ",
+    "description": "लाइव ऐप से रिपोर्ट किए गए अनकॉट क्रैश — एरर बाउंडरी के साथ-साथ अनहैंडल्ड एक्सेप्शन और प्रॉमिस रिजेक्शन भी।",
+    "loading": "लोड हो रहा है…",
+    "none": "कोई त्रुटि रिपोर्ट नहीं हुई।",
+    "noMessage": "कोई संदेश कैप्चर नहीं हुआ।"
+  },
+  "featureFlagsTab": {
+    "title": "फ़ीचर फ़्लैग",
+    "description": "कोड डिप्लॉय किए बिना फ़ीचर को ऑन/ऑफ करें और धीरे-धीरे रोलआउट नियंत्रित करें।",
+    "newFlag": "नया फ़्लैग",
+    "keyLabel": "कुंजी (कोड में उपयोग)",
+    "nameLabel": "नाम",
+    "descriptionLabel": "विवरण",
+    "creating": "बनाया जा रहा है…",
+    "create": "बनाएं",
+    "createdTitle": "फ़्लैग बनाया गया",
+    "createErrorTitle": "फ़्लैग नहीं बनाया जा सका",
+    "updateErrorTitle": "फ़्लैग अपडेट नहीं हो सका",
+    "rolloutLabel": "रोलआउट",
+    "loading": "लोड हो रहा है…",
+    "none": "अभी तक कोई फ़ीचर फ़्लैग नहीं है।"
+  },
+  "supportTicketsTab": {
+    "title": "सपोर्ट टिकट",
+    "none": "अभी तक कोई सपोर्ट टिकट नहीं है।",
+    "unknownUser": "अज्ञात उपयोगकर्ता",
+    "supportTeam": "सपोर्ट",
+    "replyPlaceholder": "एक जवाब लिखें…",
+    "category": {
+      "bug": "बग रिपोर्ट",
+      "billing": "बिलिंग",
+      "account": "खाता",
+      "therapist": "थेरापिस्ट कनेक्शन",
+      "other": "अन्य"
+    },
+    "status": {
+      "open": "खुला",
+      "in_progress": "प्रगति में",
+      "resolved": "हल हो गया"
+    }
   }
 }

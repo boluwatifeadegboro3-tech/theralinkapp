@@ -3314,5 +3314,93 @@
     "doingWell": "Doing well",
     "legend100": "On this 0–100 scale: 0–39 struggling · 40–69 getting by · 70–100 doing well.",
     "legend10": "On this 0–10 scale: below 4 struggling · 4–6 getting by · 7 and above doing well."
+  },
+  "intakeForm": {
+    "title": "Intake form",
+    "description": "Share presenting concerns, history, and goals with your therapist.",
+    "intro": "This helps {{name}} understand what you're bringing into therapy before your first session.",
+    "yourTherapist": "your therapist",
+    "notFound": "We couldn't find that connection.",
+    "back": "Back to My Therapist",
+    "presentingConcerns": {
+      "label": "What's bringing you to therapy?",
+      "hint": "The concerns, symptoms, or situations you want help with.",
+      "placeholder": "e.g. anxiety that's been building for a few months, trouble sleeping..."
+    },
+    "relevantHistory": {
+      "label": "Relevant background",
+      "hint": "Past therapy, diagnoses, major life events — whatever feels relevant.",
+      "placeholder": "e.g. saw a therapist in 2022 for grief, no prior diagnoses..."
+    },
+    "medications": {
+      "label": "Current medications",
+      "hint": "Any medications you're currently taking, if relevant.",
+      "placeholder": "e.g. none, or list medications and dosages"
+    },
+    "safety": {
+      "label": "Safety considerations",
+      "hint": "Anything your therapist should know to keep you safe. Leave blank if none.",
+      "placeholder": "e.g. none right now"
+    },
+    "goals": {
+      "label": "Your goals for therapy",
+      "hint": "What would progress look like to you?",
+      "placeholder": "e.g. feel less overwhelmed day to day, understand my patterns better..."
+    },
+    "consentLabel": "I consent to receiving therapy from {{name}} through Theralink and understand this information will be shared with them.",
+    "consentRequired": "Please confirm your consent before submitting.",
+    "submit": "Submit intake form",
+    "saving": "Submitting…",
+    "submittedTitle": "Intake form submitted",
+    "submittedDesc": "Your therapist can now see this before your next session.",
+    "saveError": "Couldn't save your intake form. Please try again."
+  },
+  "intakeFormCard": {
+    "title": "Help your therapist get to know you",
+    "description": "Fill in a short intake form with your presenting concerns, history, and goals for {{name}}.",
+    "start": "Start intake form",
+    "submittedOn": "Intake form submitted {{date}}",
+    "edit": "Edit"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Something new to try",
+    "dismiss": "Dismiss",
+    "features": {
+      "library": {
+        "title": "Explore the Library",
+        "description": "Guided lessons on mood, sleep, self-esteem and more — pick a track that fits what you're working through.",
+        "cta": "Browse the Library"
+      },
+      "circles": {
+        "title": "Join a Circle",
+        "description": "Small group sessions with people navigating similar things, led by a moderator.",
+        "cta": "See open Circles"
+      },
+      "toolkit": {
+        "title": "Try the Toolkit",
+        "description": "Short, practical exercises for anxiety, overthinking, and hard moments — pick one and try it now.",
+        "cta": "Open the Toolkit"
+      },
+      "thera": {
+        "title": "Talk to Thera",
+        "description": "Theralink's AI companion is there any time you want to think something through.",
+        "cta": "Start a conversation"
+      },
+      "wellbeing_goal": {
+        "title": "Set a focus goal",
+        "description": "Pick one area to work on and track real movement against your own starting point.",
+        "cta": "Set a focus goal"
+      },
+      "assessments": {
+        "title": "Take a quick assessment",
+        "description": "PHQ-9, GAD-7 and others give you a clearer baseline to track change against over time.",
+        "cta": "Take an assessment"
+      },
+      "journal": {
+        "title": "Write a reflection",
+        "description": "A longer, two-question journal entry — different from a quick check-in, for when something needs more space.",
+        "cta": "Write a reflection"
+      }
+    }
   }
 }

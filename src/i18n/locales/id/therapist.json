@@ -292,7 +292,20 @@
     "startedColonTrack": "Dimulai: {{name}}",
     "loadFailedFallback": "Terjadi kesalahan saat memuat klien ini.",
     "missingIdError": "Tautan klien ini tidak memiliki ID.",
-    "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi."
+    "loadAllFailedDesc": "Terjadi kesalahan saat memuat detail klien ini. Silakan coba lagi.",
+    "assessmentHistory": "Riwayat penilaian",
+    "intakeForm": {
+      "heading": "Formulir asesmen awal",
+      "notSubmitted": "Klien ini belum mengirimkan formulir asesmen awal.",
+      "submittedOn": "Terkirim {{date}}",
+      "fields": {
+        "presentingConcerns": "Keluhan utama",
+        "relevantHistory": "Riwayat yang relevan",
+        "medications": "Obat yang sedang dikonsumsi",
+        "safety": "Pertimbangan keselamatan",
+        "goals": "Tujuan terapi"
+      }
+    }
   },
   "invitationsPage": {
     "pageTitle": "Undangan saya · Theralink",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "Sangat terlibat",
     "avgLatestMood": "Rata-rata suasana hati terbaru",
     "scaleHint": "Skala 1–10",
-    "footerNote": "Hanya tampilan agregat. Untuk melihat detail klien tertentu, buka profil mereka dari tampilan Klien."
+    "footerNote": "Hanya tampilan agregat. Untuk melihat detail klien tertentu, buka profil mereka dari tampilan Klien.",
+    "noShowRate": "Tingkat tidak hadir",
+    "last30Days": "30 hari terakhir"
   },
   "therapistCard": {
     "defaultName": "Therapist",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "Belum ada yang dijadwalkan di sini.",
     "defaultClientName": "Client",
     "markComplete": "Tandai selesai",
-    "completeAndAddNotes": "Selesaikan & tambahkan catatan"
+    "completeAndAddNotes": "Selesaikan & tambahkan catatan",
+    "markNoShow": "Tidak hadir",
+    "markedNoShowTitle": "Sesi ditandai sebagai tidak hadir"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1984,7 +2001,10 @@
       "placeholder": "Hai, saya ingin berbicara tentang…",
       "sending": "Mengirim…",
       "requestConnection": "Minta koneksi",
-      "notAccepting": "Belum menerima klien baru saat ini."
+      "notAccepting": "Belum menerima klien baru saat ini.",
+      "joinWaitlist": "Beri tahu saya saat mereka menerima lagi",
+      "onWaitlist": "Anda ada di daftar tunggu — kami akan memberi tahu Anda",
+      "leaveWaitlist": "Keluar dari daftar tunggu"
     },
     "toasts": {
       "requestSentTitle": "Permintaan terkirim",
@@ -1993,7 +2013,10 @@
       "sendFailed": "Gagal mengirim permintaan.",
       "cancelledTitle": "Permintaan dibatalkan",
       "cancelledDesc": "Anda dapat mengirim permintaan baru kapan saja Anda mau.",
-      "cancelFailed": "Gagal membatalkan permintaan."
+      "cancelFailed": "Gagal membatalkan permintaan.",
+      "waitlistJoinedTitle": "Anda ada di daftar tunggu",
+      "waitlistJoinedDesc": "Kami akan mengirim email begitu mereka mulai menerima klien baru lagi.",
+      "waitlistLeftTitle": "Dihapus dari daftar tunggu"
     },
     "verifiedBadge": "Terverifikasi",
     "yearsExperience": "{{years}}+ thn pengalaman",

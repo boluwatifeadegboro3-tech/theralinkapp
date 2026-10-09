@@ -333,7 +333,8 @@
     "meta": {
       "title": "Contattaci",
       "description": "Hai una domanda su Theralink? Contatta il nostro team — di solito rispondiamo entro un giorno lavorativo."
-    }
+    },
+    "openTicket": "Apri un ticket di assistenza"
   },
   "unsubscribePage": {
     "title": "Annulla l'iscrizione alle email di Theralink",
@@ -754,5 +755,37 @@
     "stayButton": "Resta connesso",
     "signOutButton": "Disconnetti ora",
     "signedOutToast": "Sei stato disconnesso dopo un periodo di inattività."
+  },
+  "supportTickets": {
+    "title": "Ticket di assistenza",
+    "description": "Apri un ticket per un bug, un problema di fatturazione o dell'account e segui le risposte qui.",
+    "newTicket": "Nuovo ticket",
+    "subjectLabel": "Oggetto",
+    "categoryLabel": "Categoria",
+    "messageLabel": "Descrivi il problema",
+    "creating": "Creazione…",
+    "create": "Crea ticket",
+    "createdTitle": "Ticket creato",
+    "createError": "Impossibile creare il ticket. Riprova.",
+    "empty": "Non hai ancora aperto alcun ticket di assistenza.",
+    "backToList": "Torna ai ticket",
+    "supportTeam": "Assistenza",
+    "you": "Tu",
+    "replyPlaceholder": "Scrivi una risposta…",
+    "send": "Invia",
+    "sending": "Invio…",
+    "sendError": "Impossibile inviare la risposta. Riprova.",
+    "category": {
+      "bug": "Segnalazione bug",
+      "billing": "Fatturazione",
+      "account": "Account",
+      "therapist": "Connessione con il terapeuta",
+      "other": "Altro"
+    },
+    "status": {
+      "open": "Aperto",
+      "in_progress": "In corso",
+      "resolved": "Risolto"
+    }
   }
 }

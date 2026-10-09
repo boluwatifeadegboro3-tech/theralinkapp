@@ -3305,5 +3305,93 @@
     "doingWell": "Va bien",
     "legend100": "En esta escala de 0 a 100: 0–39 difícil · 40–69 llevándolo bien · 70–100 va bien.",
     "legend10": "En esta escala de 0 a 10: menos de 4 difícil · 4–6 llevándolo bien · 7 o más va bien."
+  },
+  "intakeForm": {
+    "title": "Formulario de admisión",
+    "description": "Comparte tus preocupaciones, antecedentes y objetivos con tu terapeuta.",
+    "intro": "Esto ayuda a {{name}} a entender qué traes a terapia antes de tu primera sesión.",
+    "yourTherapist": "tu terapeuta",
+    "notFound": "No pudimos encontrar esa conexión.",
+    "back": "Volver a Mi Terapeuta",
+    "presentingConcerns": {
+      "label": "¿Qué te trae a terapia?",
+      "hint": "Las preocupaciones, síntomas o situaciones en las que quieres ayuda.",
+      "placeholder": "ej. ansiedad que ha aumentado en los últimos meses, problemas para dormir..."
+    },
+    "relevantHistory": {
+      "label": "Antecedentes relevantes",
+      "hint": "Terapia previa, diagnósticos, eventos importantes — lo que te parezca relevante.",
+      "placeholder": "ej. vi a un terapeuta en 2022 por un duelo, sin diagnósticos previos..."
+    },
+    "medications": {
+      "label": "Medicamentos actuales",
+      "hint": "Cualquier medicamento que estés tomando actualmente, si es relevante.",
+      "placeholder": "ej. ninguno, o lista los medicamentos y dosis"
+    },
+    "safety": {
+      "label": "Consideraciones de seguridad",
+      "hint": "Cualquier cosa que tu terapeuta deba saber para mantenerte seguro/a. Déjalo en blanco si no hay nada.",
+      "placeholder": "ej. ninguna por ahora"
+    },
+    "goals": {
+      "label": "Tus objetivos para la terapia",
+      "hint": "¿Cómo se vería el progreso para ti?",
+      "placeholder": "ej. sentirme menos abrumado/a día a día, entender mejor mis patrones..."
+    },
+    "consentLabel": "Doy mi consentimiento para recibir terapia de {{name}} a través de Theralink y entiendo que esta información será compartida con ellos.",
+    "consentRequired": "Confirma tu consentimiento antes de enviar.",
+    "submit": "Enviar formulario de admisión",
+    "saving": "Enviando…",
+    "submittedTitle": "Formulario de admisión enviado",
+    "submittedDesc": "Tu terapeuta ahora puede verlo antes de tu próxima sesión.",
+    "saveError": "No pudimos guardar tu formulario de admisión. Inténtalo de nuevo."
+  },
+  "intakeFormCard": {
+    "title": "Ayuda a tu terapeuta a conocerte",
+    "description": "Completa un breve formulario de admisión con tus preocupaciones, antecedentes y objetivos para {{name}}.",
+    "start": "Comenzar formulario de admisión",
+    "submittedOn": "Formulario de admisión enviado {{date}}",
+    "edit": "Editar"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Algo nuevo que probar",
+    "dismiss": "Descartar",
+    "features": {
+      "library": {
+        "title": "Explora la Biblioteca",
+        "description": "Lecciones guiadas sobre ánimo, sueño, autoestima y más — elige una serie que se ajuste a lo que estás trabajando.",
+        "cta": "Explorar la Biblioteca"
+      },
+      "circles": {
+        "title": "Únete a un Círculo",
+        "description": "Sesiones grupales pequeñas con personas que atraviesan situaciones similares, guiadas por un moderador.",
+        "cta": "Ver Círculos abiertos"
+      },
+      "toolkit": {
+        "title": "Prueba el Kit de Herramientas",
+        "description": "Ejercicios breves y prácticos para la ansiedad, los pensamientos repetitivos y momentos difíciles — elige uno y pruébalo ahora.",
+        "cta": "Abrir el Kit de Herramientas"
+      },
+      "thera": {
+        "title": "Habla con Thera",
+        "description": "El acompañante de IA de Theralink está disponible cuando quieras pensar en algo.",
+        "cta": "Iniciar una conversación"
+      },
+      "wellbeing_goal": {
+        "title": "Define un objetivo de enfoque",
+        "description": "Elige un área para trabajar y sigue el progreso real desde tu propio punto de partida.",
+        "cta": "Definir un objetivo"
+      },
+      "assessments": {
+        "title": "Haz una evaluación rápida",
+        "description": "PHQ-9, GAD-7 y otras te dan una línea base más clara para seguir los cambios con el tiempo.",
+        "cta": "Hacer una evaluación"
+      },
+      "journal": {
+        "title": "Escribe una reflexión",
+        "description": "Una entrada de diario más larga, de dos preguntas — distinta de un check-in rápido, para cuando algo necesita más espacio.",
+        "cta": "Escribir una reflexión"
+      }
+    }
   }
 }

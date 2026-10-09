@@ -104,6 +104,7 @@ export default function Therapist() {
   const [loading, setLoading] = useState(true);
   const hasLoadedRef = useRef(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
+  const [noShowRate, setNoShowRate] = useState<number | null>(null);
 
   // Dialog states
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -211,6 +212,7 @@ export default function Therapist() {
     try {
     const weekStart = startOfWeek(new Date());
     const weekEnd = endOfWeek(new Date());
+    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
 
     // These five don't depend on each other — run them together instead of
     // one after another (was a strictly sequential waterfall on every load).
@@ -221,6 +223,8 @@ export default function Therapist() {
       { data: tracksData },
       { data: skillsData },
       { count: sessionCount },
+      { count: noShowCount },
+      { count: completedCount },
     ] = await Promise.all([
       supabase
         .from('therapist_clients')
@@ -247,10 +251,22 @@ export default function Therapist() {
         .eq('status', 'scheduled')
         .gte('scheduled_for', weekStart.toISOString())
         .lte('scheduled_for', weekEnd.toISOString()),
+      supabase
+        .from('therapist_client_video_sessions' as any)
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'no_show')
+        .gte('scheduled_for', thirtyDaysAgo.toISOString()),
+      supabase
+        .from('therapist_client_video_sessions' as any)
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'completed')
+        .gte('scheduled_for', thirtyDaysAgo.toISOString()),
     ]);
 
     setPendingInvitations(invitesData ?? []);
     setSessionsThisWeek(sessionCount ?? 0);
+    const resolvedCount = (noShowCount ?? 0) + (completedCount ?? 0);
+    setNoShowRate(resolvedCount > 0 ? Math.round(((noShowCount ?? 0) / resolvedCount) * 100) : null);
     if (tracksData) setTracks(tracksData);
     if (skillsData) setSkills(skillsData);
 
@@ -897,6 +913,7 @@ export default function Therapist() {
             activeClients={activeClients}
             assignments={assignments}
             sessionsThisWeek={sessionsThisWeek}
+            noShowRate={noShowRate}
           />
         );
 

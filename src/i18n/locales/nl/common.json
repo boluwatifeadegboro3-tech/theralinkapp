@@ -333,7 +333,8 @@
     "meta": {
       "title": "Neem contact op",
       "description": "Heb je een vraag over Theralink? Neem contact op met ons team — we reageren meestal binnen één werkdag."
-    }
+    },
+    "openTicket": "Een supportticket openen"
   },
   "unsubscribePage": {
     "title": "Afmelden voor Theralink-e-mails",
@@ -754,5 +755,37 @@
     "stayButton": "Aangemeld blijven",
     "signOutButton": "Nu afmelden",
     "signedOutToast": "Je bent afgemeld na een periode van inactiviteit."
+  },
+  "supportTickets": {
+    "title": "Supporttickets",
+    "description": "Open een ticket over een bug, facturering of accountprobleem en volg antwoorden hier.",
+    "newTicket": "Nieuw ticket",
+    "subjectLabel": "Onderwerp",
+    "categoryLabel": "Categorie",
+    "messageLabel": "Beschrijf het probleem",
+    "creating": "Aanmaken…",
+    "create": "Ticket aanmaken",
+    "createdTitle": "Ticket aangemaakt",
+    "createError": "Kon ticket niet aanmaken. Probeer het opnieuw.",
+    "empty": "Je hebt nog geen supporttickets geopend.",
+    "backToList": "Terug naar tickets",
+    "supportTeam": "Support",
+    "you": "Jij",
+    "replyPlaceholder": "Schrijf een antwoord…",
+    "send": "Verzenden",
+    "sending": "Verzenden…",
+    "sendError": "Kon je antwoord niet verzenden. Probeer het opnieuw.",
+    "category": {
+      "bug": "Bugmelding",
+      "billing": "Facturering",
+      "account": "Account",
+      "therapist": "Therapeutverbinding",
+      "other": "Overig"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In behandeling",
+      "resolved": "Opgelost"
+    }
   }
 }

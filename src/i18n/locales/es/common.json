@@ -333,7 +333,8 @@
     "meta": {
       "title": "Contáctanos",
       "description": "¿Tienes una pregunta sobre Theralink? Ponte en contacto con nuestro equipo — normalmente respondemos en un día hábil."
-    }
+    },
+    "openTicket": "Abrir un ticket de soporte"
   },
   "unsubscribePage": {
     "title": "Cancelar suscripción a los correos de Theralink",
@@ -754,5 +755,37 @@
     "stayButton": "Mantener la sesión",
     "signOutButton": "Cerrar sesión ahora",
     "signedOutToast": "Se cerró tu sesión tras un período de inactividad."
+  },
+  "supportTickets": {
+    "title": "Tickets de soporte",
+    "description": "Abre un ticket sobre un error, facturación o un problema de cuenta y sigue las respuestas aquí.",
+    "newTicket": "Nuevo ticket",
+    "subjectLabel": "Asunto",
+    "categoryLabel": "Categoría",
+    "messageLabel": "Describe el problema",
+    "creating": "Creando…",
+    "create": "Crear ticket",
+    "createdTitle": "Ticket creado",
+    "createError": "No se pudo crear el ticket. Inténtalo de nuevo.",
+    "empty": "Aún no has abierto ningún ticket de soporte.",
+    "backToList": "Volver a los tickets",
+    "supportTeam": "Soporte",
+    "you": "Tú",
+    "replyPlaceholder": "Escribe una respuesta…",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sendError": "No se pudo enviar tu respuesta. Inténtalo de nuevo.",
+    "category": {
+      "bug": "Reporte de error",
+      "billing": "Facturación",
+      "account": "Cuenta",
+      "therapist": "Conexión con terapeuta",
+      "other": "Otro"
+    },
+    "status": {
+      "open": "Abierto",
+      "in_progress": "En progreso",
+      "resolved": "Resuelto"
+    }
   }
 }

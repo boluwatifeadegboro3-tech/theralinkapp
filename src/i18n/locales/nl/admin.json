@@ -546,7 +546,13 @@
       "mods": "Mods",
       "apps": "Aanvragen",
       "feedback": "Feedback",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "Fouten",
+      "err": "Fout",
+      "featureFlags": "Functievlaggen",
+      "ff": "Vlaggen",
+      "supportTickets": "Supporttickets",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Fout",
@@ -824,5 +830,47 @@
     "stateLabel": "Staat:",
     "reviewBtn": "Beoordelen",
     "noRequestsFound": "Geen verificatieverzoeken gevonden."
+  },
+  "clientErrorsTab": {
+    "title": "Clientfouten",
+    "description": "Niet-opgevangen crashes gerapporteerd vanuit de live app — error boundaries plus onverwerkte exceptions en promise rejections.",
+    "loading": "Laden…",
+    "none": "Geen fouten gerapporteerd.",
+    "noMessage": "Geen bericht vastgelegd."
+  },
+  "featureFlagsTab": {
+    "title": "Functievlaggen",
+    "description": "Schakel functies in of uit en beheer geleidelijke uitrol, zonder codedeployment.",
+    "newFlag": "Nieuwe vlag",
+    "keyLabel": "Sleutel (gebruikt in code)",
+    "nameLabel": "Naam",
+    "descriptionLabel": "Beschrijving",
+    "creating": "Aanmaken…",
+    "create": "Aanmaken",
+    "createdTitle": "Vlag aangemaakt",
+    "createErrorTitle": "Kon vlag niet aanmaken",
+    "updateErrorTitle": "Kon vlag niet bijwerken",
+    "rolloutLabel": "Uitrol",
+    "loading": "Laden…",
+    "none": "Nog geen functievlaggen."
+  },
+  "supportTicketsTab": {
+    "title": "Supporttickets",
+    "none": "Nog geen supporttickets.",
+    "unknownUser": "Onbekende gebruiker",
+    "supportTeam": "Support",
+    "replyPlaceholder": "Schrijf een antwoord…",
+    "category": {
+      "bug": "Bugmelding",
+      "billing": "Facturering",
+      "account": "Account",
+      "therapist": "Therapeutverbinding",
+      "other": "Overig"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In behandeling",
+      "resolved": "Opgelost"
+    }
   }
 }

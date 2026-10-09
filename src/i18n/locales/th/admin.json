@@ -546,7 +546,13 @@
       "earlyAccess": "เข้าถึงล่วงหน้า",
       "early": "ล่วงหน้า",
       "feedback": "ความคิดเห็น",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "ข้อผิดพลาด",
+      "err": "ผิดพลาด",
+      "featureFlags": "แฟลกฟีเจอร์",
+      "ff": "แฟลก",
+      "supportTickets": "ตั๋วสนับสนุน",
+      "tickets": "ตั๋ว"
     },
     "toasts": {
       "errorTitle": "เกิดข้อผิดพลาด",
@@ -824,5 +830,47 @@
     "stateLabel": "รัฐ/จังหวัด:",
     "reviewBtn": "ตรวจสอบ",
     "noRequestsFound": "ไม่พบคำขอยืนยันตัวตน"
+  },
+  "clientErrorsTab": {
+    "title": "ข้อผิดพลาดฝั่งไคลเอนต์",
+    "description": "ข้อขัดข้องที่ไม่ได้ถูกจับไว้ซึ่งรายงานจากแอปจริง — error boundary รวมถึง exception และ promise rejection ที่ไม่ได้รับการจัดการ",
+    "loading": "กำลังโหลด…",
+    "none": "ไม่มีข้อผิดพลาดที่รายงาน",
+    "noMessage": "ไม่มีข้อความที่บันทึกไว้"
+  },
+  "featureFlagsTab": {
+    "title": "แฟลกฟีเจอร์",
+    "description": "เปิดหรือปิดฟีเจอร์และควบคุมการเปิดใช้งานแบบค่อยเป็นค่อยไป โดยไม่ต้องดีพลอยโค้ด",
+    "newFlag": "แฟลกใหม่",
+    "keyLabel": "คีย์ (ใช้ในโค้ด)",
+    "nameLabel": "ชื่อ",
+    "descriptionLabel": "คำอธิบาย",
+    "creating": "กำลังสร้าง…",
+    "create": "สร้าง",
+    "createdTitle": "สร้างแฟลกแล้ว",
+    "createErrorTitle": "ไม่สามารถสร้างแฟลกได้",
+    "updateErrorTitle": "ไม่สามารถอัปเดตแฟลกได้",
+    "rolloutLabel": "การเปิดใช้งาน",
+    "loading": "กำลังโหลด…",
+    "none": "ยังไม่มีแฟลกฟีเจอร์"
+  },
+  "supportTicketsTab": {
+    "title": "ตั๋วสนับสนุน",
+    "none": "ยังไม่มีตั๋วสนับสนุน",
+    "unknownUser": "ผู้ใช้ที่ไม่รู้จัก",
+    "supportTeam": "ฝ่ายสนับสนุน",
+    "replyPlaceholder": "เขียนคำตอบ…",
+    "category": {
+      "bug": "รายงานข้อบกพร่อง",
+      "billing": "การเรียกเก็บเงิน",
+      "account": "บัญชี",
+      "therapist": "การเชื่อมต่อนักบำบัด",
+      "other": "อื่นๆ"
+    },
+    "status": {
+      "open": "เปิด",
+      "in_progress": "กำลังดำเนินการ",
+      "resolved": "แก้ไขแล้ว"
+    }
   }
 }

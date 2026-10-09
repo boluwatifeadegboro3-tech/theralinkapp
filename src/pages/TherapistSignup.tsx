@@ -28,6 +28,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { currencyOptions } from '@/lib/currencyUtils';
 import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
+import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -524,6 +525,16 @@ export default function TherapistSignup() {
         rejection_reason: null,
       }, { onConflict: 'user_id' }).select('id').single();
       if (error) throw error;
+
+      try {
+        await supabase.from('legal_acceptances').insert({
+          user_id: userId,
+          kind: 'therapist_agreement',
+          version: THERAPIST_AGREEMENT_VERSION,
+        });
+      } catch {
+        // Best-effort compliance record — never block a successful application submit on this.
+      }
 
       await supabase.from('profiles').update({
         nickname: data.fullName,

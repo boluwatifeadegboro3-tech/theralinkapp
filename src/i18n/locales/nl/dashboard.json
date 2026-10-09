@@ -3305,5 +3305,93 @@
     "doingWell": "Het gaat goed",
     "legend100": "Op deze schaal van 0–100: 0–39 moeilijk · 40–69 het gaat wel · 70–100 het gaat goed.",
     "legend10": "Op deze schaal van 0–10: onder 4 moeilijk · 4–6 het gaat wel · 7 en hoger het gaat goed."
+  },
+  "intakeForm": {
+    "title": "Intakeformulier",
+    "description": "Deel klachten, achtergrond en doelen met je therapeut.",
+    "intro": "Dit helpt {{name}} te begrijpen wat je inbrengt in therapie voor je eerste sessie.",
+    "yourTherapist": "je therapeut",
+    "notFound": "We konden die verbinding niet vinden.",
+    "back": "Terug naar Mijn therapeut",
+    "presentingConcerns": {
+      "label": "Wat brengt je naar therapie?",
+      "hint": "De klachten, symptomen of situaties waarbij je hulp wilt.",
+      "placeholder": "bv. angst die al maanden opbouwt, slaapproblemen..."
+    },
+    "relevantHistory": {
+      "label": "Relevante achtergrond",
+      "hint": "Eerdere therapie, diagnoses, belangrijke levensgebeurtenissen — wat relevant voelt.",
+      "placeholder": "bv. in 2022 bij een therapeut geweest voor rouw, geen eerdere diagnoses..."
+    },
+    "medications": {
+      "label": "Huidige medicatie",
+      "hint": "Medicatie die je momenteel gebruikt, indien relevant.",
+      "placeholder": "bv. geen, of lijst medicatie en doseringen"
+    },
+    "safety": {
+      "label": "Veiligheidsoverwegingen",
+      "hint": "Alles wat je therapeut moet weten om je veilig te houden. Laat leeg indien niet van toepassing.",
+      "placeholder": "bv. momenteel niets"
+    },
+    "goals": {
+      "label": "Je doelen voor therapie",
+      "hint": "Hoe zou vooruitgang voor jou eruitzien?",
+      "placeholder": "bv. me minder overweldigd voelen dag tot dag, mijn patronen beter begrijpen..."
+    },
+    "consentLabel": "Ik geef toestemming om therapie te ontvangen van {{name}} via Theralink en begrijp dat deze informatie met hen gedeeld wordt.",
+    "consentRequired": "Bevestig je toestemming voordat je verzendt.",
+    "submit": "Intakeformulier verzenden",
+    "saving": "Verzenden…",
+    "submittedTitle": "Intakeformulier verzonden",
+    "submittedDesc": "Je therapeut kan dit nu zien voor je volgende sessie.",
+    "saveError": "Je intakeformulier kon niet worden opgeslagen. Probeer het opnieuw."
+  },
+  "intakeFormCard": {
+    "title": "Help je therapeut je te leren kennen",
+    "description": "Vul een kort intakeformulier in met je klachten, achtergrond en doelen voor {{name}}.",
+    "start": "Intakeformulier starten",
+    "submittedOn": "Intakeformulier verzonden op {{date}}",
+    "edit": "Bewerken"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Iets nieuws om te proberen",
+    "dismiss": "Sluiten",
+    "features": {
+      "library": {
+        "title": "Verken de Bibliotheek",
+        "description": "Begeleide lessen over stemming, slaap, zelfvertrouwen en meer — kies een traject dat past bij waar je mee bezig bent.",
+        "cta": "Bibliotheek bekijken"
+      },
+      "circles": {
+        "title": "Word lid van een Circle",
+        "description": "Kleine groepssessies met mensen in vergelijkbare situaties, geleid door een moderator.",
+        "cta": "Open Circles bekijken"
+      },
+      "toolkit": {
+        "title": "Probeer de Toolkit",
+        "description": "Korte, praktische oefeningen voor angst, piekeren en moeilijke momenten — kies er een en probeer het nu.",
+        "cta": "Toolkit openen"
+      },
+      "thera": {
+        "title": "Praat met Thera",
+        "description": "De AI-begeleider van Theralink is er altijd als je iets wilt doordenken.",
+        "cta": "Gesprek starten"
+      },
+      "wellbeing_goal": {
+        "title": "Stel een focusdoel in",
+        "description": "Kies één gebied om aan te werken en volg echte voortgang vanaf je eigen startpunt.",
+        "cta": "Focusdoel instellen"
+      },
+      "assessments": {
+        "title": "Doe een korte beoordeling",
+        "description": "PHQ-9, GAD-7 en andere geven je een duidelijkere basis om veranderingen in de tijd te volgen.",
+        "cta": "Doe een beoordeling"
+      },
+      "journal": {
+        "title": "Schrijf een reflectie",
+        "description": "Een langere dagboekinvoer met twee vragen — anders dan een snelle check-in, voor wanneer iets meer ruimte nodig heeft.",
+        "cta": "Schrijf een reflectie"
+      }
+    }
   }
 }

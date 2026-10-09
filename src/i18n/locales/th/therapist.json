@@ -292,7 +292,20 @@
     "startedColonTrack": "เริ่มแล้ว: {{name}}",
     "loadFailedFallback": "เกิดข้อผิดพลาดขณะโหลดข้อมูลผู้รับบริการรายนี้",
     "missingIdError": "ลิงก์ผู้รับบริการนี้ขาดรหัสประจำตัว",
-    "loadAllFailedDesc": "เกิดข้อผิดพลาดขณะโหลดรายละเอียดของผู้รับบริการรายนี้ กรุณาลองอีกครั้ง"
+    "loadAllFailedDesc": "เกิดข้อผิดพลาดขณะโหลดรายละเอียดของผู้รับบริการรายนี้ กรุณาลองอีกครั้ง",
+    "assessmentHistory": "ประวัติการประเมิน",
+    "intakeForm": {
+      "heading": "แบบฟอร์มรับเคส",
+      "notSubmitted": "ลูกค้ารายนี้ยังไม่ได้ส่งแบบฟอร์มรับเคส",
+      "submittedOn": "ส่งเมื่อ {{date}}",
+      "fields": {
+        "presentingConcerns": "ข้อห่วงใยหลัก",
+        "relevantHistory": "ประวัติที่เกี่ยวข้อง",
+        "medications": "ยาที่ใช้อยู่ในปัจจุบัน",
+        "safety": "ข้อพิจารณาด้านความปลอดภัย",
+        "goals": "เป้าหมายการบำบัด"
+      }
+    }
   },
   "invitationsPage": {
     "pageTitle": "คำเชิญของฉัน · Theralink",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "มีส่วนร่วมสูง",
     "avgLatestMood": "อารมณ์เฉลี่ยล่าสุด",
     "scaleHint": "มาตราส่วน 1–10",
-    "footerNote": "มุมมองภาพรวมเท่านั้น หากต้องการดูรายละเอียดของผู้รับบริการรายใดรายหนึ่ง ให้เปิดโปรไฟล์ของพวกเขาจากหน้าผู้รับบริการ"
+    "footerNote": "มุมมองภาพรวมเท่านั้น หากต้องการดูรายละเอียดของผู้รับบริการรายใดรายหนึ่ง ให้เปิดโปรไฟล์ของพวกเขาจากหน้าผู้รับบริการ",
+    "noShowRate": "อัตราการไม่มาตามนัด",
+    "last30Days": "30 วันที่ผ่านมา"
   },
   "therapistCard": {
     "defaultName": "Therapist",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "ยังไม่มีการจองที่นี่",
     "defaultClientName": "Client",
     "markComplete": "ทำเครื่องหมายเสร็จสิ้น",
-    "completeAndAddNotes": "เสร็จสิ้นและเพิ่มบันทึก"
+    "completeAndAddNotes": "เสร็จสิ้นและเพิ่มบันทึก",
+    "markNoShow": "ไม่มาตามนัด",
+    "markedNoShowTitle": "บันทึกเซสชันเป็นไม่มาตามนัด"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1984,7 +2001,10 @@
       "placeholder": "สวัสดีค่ะ/ครับ ฉันอยากพูดคุยเกี่ยวกับ…",
       "sending": "Sending…",
       "requestConnection": "ขอเชื่อมต่อ",
-      "notAccepting": "ขณะนี้ยังไม่รับผู้รับบริการใหม่"
+      "notAccepting": "ขณะนี้ยังไม่รับผู้รับบริการใหม่",
+      "joinWaitlist": "แจ้งฉันเมื่อเปิดรับอีกครั้ง",
+      "onWaitlist": "คุณอยู่ในรายชื่อรอ — เราจะแจ้งให้คุณทราบ",
+      "leaveWaitlist": "ออกจากรายชื่อรอ"
     },
     "toasts": {
       "requestSentTitle": "ส่งคำขอแล้ว",
@@ -1993,7 +2013,10 @@
       "sendFailed": "ส่งคำขอไม่สำเร็จ",
       "cancelledTitle": "ยกเลิกคำขอแล้ว",
       "cancelledDesc": "คุณสามารถส่งคำขอใหม่ได้ทุกเมื่อที่ต้องการ",
-      "cancelFailed": "ยกเลิกคำขอไม่สำเร็จ"
+      "cancelFailed": "ยกเลิกคำขอไม่สำเร็จ",
+      "waitlistJoinedTitle": "คุณอยู่ในรายชื่อรอ",
+      "waitlistJoinedDesc": "เราจะส่งอีเมลแจ้งทันทีที่พวกเขาเริ่มรับลูกค้าใหม่อีกครั้ง",
+      "waitlistLeftTitle": "ลบออกจากรายชื่อรอแล้ว"
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "ประสบการณ์ {{years}}+ ปี",

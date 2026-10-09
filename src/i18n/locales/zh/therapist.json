@@ -172,7 +172,20 @@
     "startedColonTrack": "已开始：{{name}}",
     "loadFailedFallback": "加载该客户信息时出现问题。",
     "missingIdError": "该客户链接缺少 ID。",
-    "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。"
+    "loadAllFailedDesc": "加载该客户的详细信息时出现问题。请重试。",
+    "assessmentHistory": "评估历史",
+    "intakeForm": {
+      "heading": "接诊表",
+      "notSubmitted": "该客户尚未提交接诊表。",
+      "submittedOn": "提交于{{date}}",
+      "fields": {
+        "presentingConcerns": "主诉",
+        "relevantHistory": "相关病史",
+        "medications": "目前用药",
+        "safety": "安全注意事项",
+        "goals": "治疗目标"
+      }
+    }
   },
   "invite": {
     "title": "邀请客户",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "高度参与",
     "avgLatestMood": "最近平均心情",
     "scaleHint": "1–10 分制",
-    "footerNote": "仅为汇总视图。若要深入了解某位客户，请从“客户”视图打开其档案。"
+    "footerNote": "仅为汇总视图。若要深入了解某位客户，请从“客户”视图打开其档案。",
+    "noShowRate": "未出席率",
+    "last30Days": "过去30天"
   },
   "therapistCard": {
     "defaultName": "治疗师",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "此处暂无预定内容。",
     "defaultClientName": "客户",
     "markComplete": "标记为完成",
-    "completeAndAddNotes": "完成并添加笔记"
+    "completeAndAddNotes": "完成并添加笔记",
+    "markNoShow": "未出席",
+    "markedNoShowTitle": "会话已标记为未出席"
   },
   "therapistSettingsView": {
     "title": "设置",
@@ -1984,7 +2001,10 @@
       "placeholder": "您好，我想聊聊……",
       "sending": "正在发送…",
       "requestConnection": "申请连接",
-      "notAccepting": "目前暂不接受新客户。"
+      "notAccepting": "目前暂不接受新客户。",
+      "joinWaitlist": "重新接受时通知我",
+      "onWaitlist": "您已加入候补名单——我们会通知您",
+      "leaveWaitlist": "退出候补名单"
     },
     "toasts": {
       "requestSentTitle": "请求已发送",
@@ -1993,7 +2013,10 @@
       "sendFailed": "发送请求失败。",
       "cancelledTitle": "请求已取消",
       "cancelledDesc": "您可以随时发送新的请求。",
-      "cancelFailed": "取消请求失败。"
+      "cancelFailed": "取消请求失败。",
+      "waitlistJoinedTitle": "您已加入候补名单",
+      "waitlistJoinedDesc": "一旦他们重新开始接受新客户，我们会立即发邮件通知您。",
+      "waitlistLeftTitle": "已从候补名单中移除"
     },
     "verifiedBadge": "已验证",
     "yearsExperience": "{{years}}+ 年经验",

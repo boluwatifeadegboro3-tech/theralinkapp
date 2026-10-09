@@ -519,7 +519,20 @@
     "startedColonTrack": "بدأ: {{name}}",
     "loadFailedFallback": "حدث خطأ أثناء تحميل هذا العميل.",
     "missingIdError": "رابط هذا العميل يفتقد معرّفاً.",
-    "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى."
+    "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى.",
+    "assessmentHistory": "سجل التقييمات",
+    "intakeForm": {
+      "heading": "نموذج الاستقبال",
+      "notSubmitted": "لم يرسل هذا العميل نموذج الاستقبال بعد.",
+      "submittedOn": "تم الإرسال في {{date}}",
+      "fields": {
+        "presentingConcerns": "المخاوف الحالية",
+        "relevantHistory": "التاريخ ذو الصلة",
+        "medications": "الأدوية الحالية",
+        "safety": "اعتبارات السلامة",
+        "goals": "أهداف العلاج"
+      }
+    }
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "منخرط بشدة",
     "avgLatestMood": "متوسط أحدث مزاج",
     "scaleHint": "مقياس من 1 إلى 10",
-    "footerNote": "عرض مجمّع فقط. للتعمق في أي عميل فردي، افتح ملفه من عرض العملاء."
+    "footerNote": "عرض مجمّع فقط. للتعمق في أي عميل فردي، افتح ملفه من عرض العملاء.",
+    "noShowRate": "معدل عدم الحضور",
+    "last30Days": "آخر 30 يومًا"
   },
   "therapistCard": {
     "defaultName": "معالج",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "لا شيء محجوز هنا بعد.",
     "defaultClientName": "عميل",
     "markComplete": "تحديد كمكتمل",
-    "completeAndAddNotes": "إكمال وإضافة ملاحظات"
+    "completeAndAddNotes": "إكمال وإضافة ملاحظات",
+    "markNoShow": "لم يحضر",
+    "markedNoShowTitle": "تم تمييز الجلسة كعدم حضور"
   },
   "therapistSettingsView": {
     "title": "الإعدادات",
@@ -1984,7 +2001,10 @@
       "placeholder": "مرحباً، أود التحدث عن…",
       "sending": "جارٍ الإرسال…",
       "requestConnection": "اطلب الاتصال",
-      "notAccepting": "لا يقبل عملاء جدد الآن."
+      "notAccepting": "لا يقبل عملاء جدد الآن.",
+      "joinWaitlist": "أعلمني عندما يعاودون القبول",
+      "onWaitlist": "أنت في قائمة الانتظار — سنعلمك",
+      "leaveWaitlist": "مغادرة قائمة الانتظار"
     },
     "toasts": {
       "requestSentTitle": "تم إرسال الطلب",
@@ -1993,7 +2013,10 @@
       "sendFailed": "فشل إرسال الطلب.",
       "cancelledTitle": "تم إلغاء الطلب",
       "cancelledDesc": "يمكنك إرسال طلب جديد متى شئت.",
-      "cancelFailed": "فشل إلغاء الطلب."
+      "cancelFailed": "فشل إلغاء الطلب.",
+      "waitlistJoinedTitle": "أنت في قائمة الانتظار",
+      "waitlistJoinedDesc": "سنرسل لك بريدًا إلكترونيًا بمجرد أن يبدؤوا بقبول عملاء جدد مرة أخرى.",
+      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار"
     },
     "verifiedBadge": "موثّق",
     "yearsExperience": "أكثر من {{years}} سنوات خبرة",

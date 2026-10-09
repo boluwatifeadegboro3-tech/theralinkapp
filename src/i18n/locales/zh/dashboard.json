@@ -3304,5 +3304,93 @@
     "doingWell": "状态良好",
     "legend100": "在这个0到100的量表中：0–39为状态艰难 · 40–69为勉强维持 · 70–100为状态良好。",
     "legend10": "在这个0到10的量表中：低于4为状态艰难 · 4–6为勉强维持 · 7及以上为状态良好。"
+  },
+  "intakeForm": {
+    "title": "接诊表",
+    "description": "与您的治疗师分享您的主诉、病史和目标。",
+    "intro": "这有助于{{name}}在您的第一次会谈前了解您将带入治疗的内容。",
+    "yourTherapist": "您的治疗师",
+    "notFound": "我们找不到该连接。",
+    "back": "返回我的治疗师",
+    "presentingConcerns": {
+      "label": "是什么让您来接受治疗？",
+      "hint": "您希望获得帮助的担忧、症状或情况。",
+      "placeholder": "例如：几个月来逐渐加重的焦虑、睡眠困难……"
+    },
+    "relevantHistory": {
+      "label": "相关病史",
+      "hint": "以往的治疗、诊断、重大生活事件——任何您觉得相关的内容。",
+      "placeholder": "例如：2022年因丧亲之痛接受过治疗，此前无诊断……"
+    },
+    "medications": {
+      "label": "目前用药",
+      "hint": "您目前服用的任何药物（如相关）。",
+      "placeholder": "例如：无，或列出药物及剂量"
+    },
+    "safety": {
+      "label": "安全注意事项",
+      "hint": "您的治疗师需要了解的、有助于保护您安全的任何信息。如无可留空。",
+      "placeholder": "例如：目前没有"
+    },
+    "goals": {
+      "label": "您的治疗目标",
+      "hint": "对您来说，进步会是什么样子？",
+      "placeholder": "例如：日常感觉不那么不堪重负、更好地理解自己的模式……"
+    },
+    "consentLabel": "我同意通过Theralink接受{{name}}的治疗，并理解此信息将与其共享。",
+    "consentRequired": "请在提交前确认您的同意。",
+    "submit": "提交接诊表",
+    "saving": "正在提交…",
+    "submittedTitle": "接诊表已提交",
+    "submittedDesc": "您的治疗师现在可以在下次会谈前查看此信息。",
+    "saveError": "无法保存您的接诊表，请重试。"
+  },
+  "intakeFormCard": {
+    "title": "帮助您的治疗师了解您",
+    "description": "填写一份简短的接诊表，包含您对{{name}}的主诉、病史和目标。",
+    "start": "开始填写接诊表",
+    "submittedOn": "接诊表已于{{date}}提交",
+    "edit": "编辑"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "不妨试试新东西",
+    "dismiss": "关闭",
+    "features": {
+      "library": {
+        "title": "探索资料库",
+        "description": "关于情绪、睡眠、自尊等的引导课程——选择一个适合你当前困扰的系列。",
+        "cta": "浏览资料库"
+      },
+      "circles": {
+        "title": "加入一个圈子",
+        "description": "由主持人带领的小组会谈，与有相似经历的人一起。",
+        "cta": "查看可加入的圈子"
+      },
+      "toolkit": {
+        "title": "试试工具箱",
+        "description": "针对焦虑、过度思考和艰难时刻的简短实用练习——选一个现在就试试。",
+        "cta": "打开工具箱"
+      },
+      "thera": {
+        "title": "和Thera聊聊",
+        "description": "Theralink的AI伙伴随时在那里，陪你梳理想法。",
+        "cta": "开始对话"
+      },
+      "wellbeing_goal": {
+        "title": "设定一个重点目标",
+        "description": "选择一个方面着手，并以自己的起点为基准追踪真实进展。",
+        "cta": "设定目标"
+      },
+      "assessments": {
+        "title": "做一次快速评估",
+        "description": "PHQ-9、GAD-7等评估能为你提供更清晰的基准，以便长期追踪变化。",
+        "cta": "进行评估"
+      },
+      "journal": {
+        "title": "写一篇反思",
+        "description": "更长的两问式日记条目——与快速签到不同，适合需要更多空间的时刻。",
+        "cta": "写反思"
+      }
+    }
   }
 }

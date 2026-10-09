@@ -3,6 +3,24 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { captureAttribution } from "./lib/signupAttribution";
+import { logClientError } from "./lib/logClientError";
+
+// Catches crashes outside the React tree (ErrorBoundary only sees errors
+// thrown during render) — an unhandled promise rejection or a plain
+// window.onerror is otherwise invisible: no boundary catches it, nothing
+// is logged anywhere. Capped per page load so a tight error loop can't
+// flood client_errors.
+(() => {
+  let reported = 0;
+  const MAX_PER_LOAD = 10;
+  const report = (error: unknown) => {
+    if (reported >= MAX_PER_LOAD) return;
+    reported += 1;
+    logClientError("unhandled", error);
+  };
+  window.addEventListener("error", (event) => report(event.error ?? event.message));
+  window.addEventListener("unhandledrejection", (event) => report(event.reason));
+})();
 
 // First-touch attribution: capture UTM + referrer on initial load,
 // before any auth flow. Stored in localStorage and recorded on sign-up.

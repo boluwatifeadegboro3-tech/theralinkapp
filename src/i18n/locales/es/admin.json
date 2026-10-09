@@ -546,7 +546,13 @@
       "earlyAccess": "Acceso Anticipado",
       "early": "Anticipado",
       "feedback": "Comentarios",
-      "fb": "Com."
+      "fb": "Com.",
+      "errors": "Errores",
+      "err": "Err",
+      "featureFlags": "Funciones",
+      "ff": "Func.",
+      "supportTickets": "Tickets de soporte",
+      "tickets": "Tickets"
     },
     "toasts": {
       "errorTitle": "Error",
@@ -824,5 +830,47 @@
     "stateLabel": "Estado:",
     "reviewBtn": "Revisar",
     "noRequestsFound": "No se encontraron solicitudes de verificación."
+  },
+  "clientErrorsTab": {
+    "title": "Errores del cliente",
+    "description": "Fallos no capturados reportados desde la app en vivo: límites de error más excepciones y rechazos de promesas no gestionados.",
+    "loading": "Cargando…",
+    "none": "No se han reportado errores.",
+    "noMessage": "No se capturó ningún mensaje."
+  },
+  "featureFlagsTab": {
+    "title": "Indicadores de funciones",
+    "description": "Activa o desactiva funciones y controla su implementación gradual, sin un despliegue de código.",
+    "newFlag": "Nuevo indicador",
+    "keyLabel": "Clave (usada en el código)",
+    "nameLabel": "Nombre",
+    "descriptionLabel": "Descripción",
+    "creating": "Creando…",
+    "create": "Crear",
+    "createdTitle": "Indicador creado",
+    "createErrorTitle": "No se pudo crear el indicador",
+    "updateErrorTitle": "No se pudo actualizar el indicador",
+    "rolloutLabel": "Implementación",
+    "loading": "Cargando…",
+    "none": "Aún no hay indicadores de funciones."
+  },
+  "supportTicketsTab": {
+    "title": "Tickets de soporte",
+    "none": "Aún no hay tickets de soporte.",
+    "unknownUser": "Usuario desconocido",
+    "supportTeam": "Soporte",
+    "replyPlaceholder": "Escribe una respuesta…",
+    "category": {
+      "bug": "Reporte de error",
+      "billing": "Facturación",
+      "account": "Cuenta",
+      "therapist": "Conexión con terapeuta",
+      "other": "Otro"
+    },
+    "status": {
+      "open": "Abierto",
+      "in_progress": "En progreso",
+      "resolved": "Resuelto"
+    }
   }
 }

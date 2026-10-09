@@ -333,7 +333,8 @@
     "meta": {
       "title": "Bize Ulaşın",
       "description": "Theralink hakkında bir sorunuz mu var? Ekibimizle iletişime geçin — genellikle bir iş günü içinde yanıt veriyoruz."
-    }
+    },
+    "openTicket": "Destek talebi aç"
   },
   "unsubscribePage": {
     "title": "Theralink e-postalarından abonelikten çık",
@@ -754,5 +755,37 @@
     "stayButton": "Oturumu açık tut",
     "signOutButton": "Şimdi çıkış yap",
     "signedOutToast": "Bir süre işlem yapılmadığı için oturumunuz kapatıldı."
+  },
+  "supportTickets": {
+    "title": "Destek talepleri",
+    "description": "Bir hata, fatura veya hesap sorunu hakkında talep açın ve yanıtları buradan takip edin.",
+    "newTicket": "Yeni talep",
+    "subjectLabel": "Konu",
+    "categoryLabel": "Kategori",
+    "messageLabel": "Sorunu açıklayın",
+    "creating": "Oluşturuluyor…",
+    "create": "Talep oluştur",
+    "createdTitle": "Talep oluşturuldu",
+    "createError": "Talep oluşturulamadı. Lütfen tekrar deneyin.",
+    "empty": "Henüz destek talebi açmadınız.",
+    "backToList": "Taleplere geri dön",
+    "supportTeam": "Destek",
+    "you": "Siz",
+    "replyPlaceholder": "Bir yanıt yazın…",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "sendError": "Yanıtınız gönderilemedi. Lütfen tekrar deneyin.",
+    "category": {
+      "bug": "Hata bildirimi",
+      "billing": "Faturalandırma",
+      "account": "Hesap",
+      "therapist": "Terapist bağlantısı",
+      "other": "Diğer"
+    },
+    "status": {
+      "open": "Açık",
+      "in_progress": "İşleniyor",
+      "resolved": "Çözüldü"
+    }
   }
 }

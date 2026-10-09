@@ -333,7 +333,8 @@
     "meta": {
       "title": "联系我们",
       "description": "对 Theralink 有疑问吗？联系我们的团队——我们通常会在一个工作日内回复。"
-    }
+    },
+    "openTicket": "提交支持工单"
   },
   "unsubscribePage": {
     "title": "取消订阅 Theralink 邮件",
@@ -754,5 +755,37 @@
     "stayButton": "保持登录",
     "signOutButton": "立即注销",
     "signedOutToast": "由于长时间未操作，您已被注销。"
+  },
+  "supportTickets": {
+    "title": "支持工单",
+    "description": "提交关于错误、账单或账户问题的工单，并在此处跟踪回复。",
+    "newTicket": "新建工单",
+    "subjectLabel": "主题",
+    "categoryLabel": "类别",
+    "messageLabel": "描述问题",
+    "creating": "创建中…",
+    "create": "创建工单",
+    "createdTitle": "工单已创建",
+    "createError": "无法创建工单，请重试。",
+    "empty": "您还没有提交任何支持工单。",
+    "backToList": "返回工单列表",
+    "supportTeam": "支持团队",
+    "you": "您",
+    "replyPlaceholder": "输入回复…",
+    "send": "发送",
+    "sending": "发送中…",
+    "sendError": "无法发送您的回复，请重试。",
+    "category": {
+      "bug": "错误报告",
+      "billing": "账单",
+      "account": "账户",
+      "therapist": "治疗师连接",
+      "other": "其他"
+    },
+    "status": {
+      "open": "待处理",
+      "in_progress": "处理中",
+      "resolved": "已解决"
+    }
   }
 }

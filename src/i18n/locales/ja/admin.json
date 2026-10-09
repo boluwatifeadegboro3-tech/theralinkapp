@@ -501,7 +501,13 @@
       "earlyAccess": "早期アクセス",
       "early": "早期",
       "feedback": "フィードバック",
-      "fb": "FB"
+      "fb": "FB",
+      "errors": "エラー",
+      "err": "エラー",
+      "featureFlags": "フィーチャーフラグ",
+      "ff": "フラグ",
+      "supportTickets": "サポートチケット",
+      "tickets": "チケット"
     },
     "toasts": {
       "errorTitle": "エラー",
@@ -824,5 +830,47 @@
     "stateLabel": "州：",
     "reviewBtn": "確認する",
     "noRequestsFound": "認証リクエストが見つかりません。"
+  },
+  "clientErrorsTab": {
+    "title": "クライアントエラー",
+    "description": "本番アプリから報告された未捕捉のクラッシュ — エラーバウンダリに加え、未処理の例外やPromiseの拒否も含む。",
+    "loading": "読み込み中…",
+    "none": "報告されたエラーはありません。",
+    "noMessage": "メッセージは取得されていません。"
+  },
+  "featureFlagsTab": {
+    "title": "フィーチャーフラグ",
+    "description": "コードをデプロイせずに機能のオン/オフや段階的な展開を管理できます。",
+    "newFlag": "新しいフラグ",
+    "keyLabel": "キー（コード内で使用）",
+    "nameLabel": "名前",
+    "descriptionLabel": "説明",
+    "creating": "作成中…",
+    "create": "作成",
+    "createdTitle": "フラグを作成しました",
+    "createErrorTitle": "フラグを作成できませんでした",
+    "updateErrorTitle": "フラグを更新できませんでした",
+    "rolloutLabel": "展開率",
+    "loading": "読み込み中…",
+    "none": "フィーチャーフラグはまだありません。"
+  },
+  "supportTicketsTab": {
+    "title": "サポートチケット",
+    "none": "サポートチケットはまだありません。",
+    "unknownUser": "不明なユーザー",
+    "supportTeam": "サポート",
+    "replyPlaceholder": "返信を書く…",
+    "category": {
+      "bug": "バグ報告",
+      "billing": "請求",
+      "account": "アカウント",
+      "therapist": "セラピスト接続",
+      "other": "その他"
+    },
+    "status": {
+      "open": "未対応",
+      "in_progress": "対応中",
+      "resolved": "解決済み"
+    }
   }
 }

@@ -292,7 +292,20 @@
     "startedColonTrack": "Started: {{name}}",
     "loadFailedFallback": "Something went wrong loading this client.",
     "missingIdError": "This client link is missing an ID.",
-    "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again."
+    "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again.",
+    "assessmentHistory": "Assessment History",
+    "intakeForm": {
+      "heading": "Intake form",
+      "notSubmitted": "This client hasn't submitted their intake form yet.",
+      "submittedOn": "Submitted {{date}}",
+      "fields": {
+        "presentingConcerns": "Presenting concerns",
+        "relevantHistory": "Relevant history",
+        "medications": "Current medications",
+        "safety": "Safety considerations",
+        "goals": "Goals for therapy"
+      }
+    }
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "Highly engaged",
     "avgLatestMood": "Avg latest mood",
     "scaleHint": "1–10 scale",
-    "footerNote": "Aggregate view only. To dig into any single client, open their profile from the Clients view."
+    "footerNote": "Aggregate view only. To dig into any single client, open their profile from the Clients view.",
+    "noShowRate": "No-show rate",
+    "last30Days": "Last 30 days"
   },
   "therapistCard": {
     "defaultName": "Therapist",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "Nothing booked here yet.",
     "defaultClientName": "Client",
     "markComplete": "Mark complete",
-    "completeAndAddNotes": "Complete & add notes"
+    "completeAndAddNotes": "Complete & add notes",
+    "markNoShow": "No-show",
+    "markedNoShowTitle": "Session marked as a no-show"
   },
   "therapistSettingsView": {
     "title": "Settings",
@@ -1984,7 +2001,10 @@
       "placeholder": "Hi, I'd like to talk about…",
       "sending": "Sending…",
       "requestConnection": "Request connection",
-      "notAccepting": "Not accepting new clients right now."
+      "notAccepting": "Not accepting new clients right now.",
+      "joinWaitlist": "Notify me when they reopen",
+      "onWaitlist": "You're on the waitlist — we'll let you know",
+      "leaveWaitlist": "Leave waitlist"
     },
     "toasts": {
       "requestSentTitle": "Request sent",
@@ -1993,7 +2013,10 @@
       "sendFailed": "Failed to send request.",
       "cancelledTitle": "Request cancelled",
       "cancelledDesc": "You can send a new request whenever you like.",
-      "cancelFailed": "Failed to cancel request."
+      "cancelFailed": "Failed to cancel request.",
+      "waitlistJoinedTitle": "You're on the waitlist",
+      "waitlistJoinedDesc": "We'll email you the moment they're accepting new clients again.",
+      "waitlistLeftTitle": "Removed from waitlist"
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "{{years}}+ yrs experience",

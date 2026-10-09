@@ -203,7 +203,20 @@
     "startedColonTrack": "Rozpoczęto: {{name}}",
     "loadFailedFallback": "Coś poszło nie tak podczas wczytywania tego klienta.",
     "missingIdError": "Temu linkowi klienta brakuje identyfikatora.",
-    "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie."
+    "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie.",
+    "assessmentHistory": "Historia ocen",
+    "intakeForm": {
+      "heading": "Formularz wstępny",
+      "notSubmitted": "Ten klient jeszcze nie wysłał formularza wstępnego.",
+      "submittedOn": "Wysłano {{date}}",
+      "fields": {
+        "presentingConcerns": "Główne obawy",
+        "relevantHistory": "Istotna historia",
+        "medications": "Obecne leki",
+        "safety": "Kwestie bezpieczeństwa",
+        "goals": "Cele terapii"
+      }
+    }
   },
   "invite": {
     "title": "Zaproś klienta",
@@ -1554,7 +1567,9 @@
     "highlyEngaged": "Wysoko zaangażowani",
     "avgLatestMood": "Śr. ostatni nastrój",
     "scaleHint": "skala 1–10",
-    "footerNote": "Widok wyłącznie zbiorczy. Aby zagłębić się w dane pojedynczego klienta, otwórz jego profil w widoku Klienci."
+    "footerNote": "Widok wyłącznie zbiorczy. Aby zagłębić się w dane pojedynczego klienta, otwórz jego profil w widoku Klienci.",
+    "noShowRate": "Wskaźnik nieobecności",
+    "last30Days": "Ostatnie 30 dni"
   },
   "therapistCard": {
     "defaultName": "Terapeuta",
@@ -1911,7 +1926,9 @@
     "nothingBooked": "Nic tu jeszcze nie zarezerwowano.",
     "defaultClientName": "Klient",
     "markComplete": "Oznacz jako ukończoną",
-    "completeAndAddNotes": "Zakończ i dodaj notatki"
+    "completeAndAddNotes": "Zakończ i dodaj notatki",
+    "markNoShow": "Nieobecność",
+    "markedNoShowTitle": "Sesja oznaczona jako nieobecność"
   },
   "therapistSettingsView": {
     "title": "Ustawienia",
@@ -2224,7 +2241,10 @@
       "placeholder": "Cześć, chciałbym/chciałabym porozmawiać o…",
       "sending": "Wysyłanie…",
       "requestConnection": "Poproś o połączenie",
-      "notAccepting": "Obecnie nie przyjmuje nowych klientów."
+      "notAccepting": "Obecnie nie przyjmuje nowych klientów.",
+      "joinWaitlist": "Powiadom mnie, gdy znów przyjmą klientów",
+      "onWaitlist": "Jesteś na liście czekających — poinformujemy Cię",
+      "leaveWaitlist": "Opuść listę czekających"
     },
     "toasts": {
       "requestSentTitle": "Prośba wysłana",
@@ -2233,7 +2253,10 @@
       "sendFailed": "Nie udało się wysłać prośby.",
       "cancelledTitle": "Prośba anulowana",
       "cancelledDesc": "Możesz wysłać nową prośbę, kiedy tylko zechcesz.",
-      "cancelFailed": "Nie udało się anulować prośby."
+      "cancelFailed": "Nie udało się anulować prośby.",
+      "waitlistJoinedTitle": "Jesteś na liście czekających",
+      "waitlistJoinedDesc": "Wyślemy e-mail, gdy znów zaczną przyjmować nowych klientów.",
+      "waitlistLeftTitle": "Usunięto z listy czekających"
     },
     "verifiedBadge": "Zweryfikowany",
     "yearsExperience": "{{years}}+ lat doświadczenia",

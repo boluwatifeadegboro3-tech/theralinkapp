@@ -2,7 +2,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, UserCheck, MessageSquare, Shield } from 'lucide-react';
+import { BarChart3, UserCheck, MessageSquare, Shield, AlertTriangle, Flag, LifeBuoy } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
@@ -26,6 +26,9 @@ import {
   FeedbackTab,
   EarlyAccessTab,
   CircleWaitlistTab,
+  ClientErrorsTab,
+  FeatureFlagsTab,
+  SupportTicketsTab,
 } from '@/components/admin';
 import type { 
   Profile, 
@@ -381,12 +384,30 @@ export default function Admin() {
                   <span className="hidden sm:inline">{t('adminPage.tabsShort.feedback')}</span>
                   <span className="sm:hidden">{t('adminPage.tabsShort.fb')}</span>
                 </TabsTrigger>
+                <TabsTrigger value="errors" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <AlertTriangle className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.errors')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.err')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="featureFlags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <Flag className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.featureFlags')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.ff')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="supportTickets" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <LifeBuoy className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.supportTickets')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.tickets')}</span>
+                </TabsTrigger>
               </TabsList>
             </div>
 
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
+            <TabsContent value="errors"><ClientErrorsTab /></TabsContent>
+            <TabsContent value="featureFlags"><FeatureFlagsTab /></TabsContent>
+            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} /></TabsContent>
             
             <TabsContent value="users" className="space-y-4">
               <UsersTab

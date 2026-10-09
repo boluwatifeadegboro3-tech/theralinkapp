@@ -546,7 +546,13 @@
       "earlyAccess": "抢先体验",
       "early": "抢先",
       "feedback": "反馈",
-      "fb": "反馈"
+      "fb": "反馈",
+      "errors": "错误",
+      "err": "错误",
+      "featureFlags": "功能开关",
+      "ff": "开关",
+      "supportTickets": "支持工单",
+      "tickets": "工单"
     },
     "toasts": {
       "errorTitle": "出错了",
@@ -824,5 +830,47 @@
     "stateLabel": "所在州：",
     "reviewBtn": "审核",
     "noRequestsFound": "未找到验证申请。"
+  },
+  "clientErrorsTab": {
+    "title": "客户端错误",
+    "description": "来自线上应用的未捕获崩溃报告 —— 错误边界以及未处理的异常和 Promise 拒绝。",
+    "loading": "加载中…",
+    "none": "暂无报告的错误。",
+    "noMessage": "未捕获到任何消息。"
+  },
+  "featureFlagsTab": {
+    "title": "功能开关",
+    "description": "无需代码部署即可开启或关闭功能，并控制逐步发布。",
+    "newFlag": "新建开关",
+    "keyLabel": "键（代码中使用）",
+    "nameLabel": "名称",
+    "descriptionLabel": "描述",
+    "creating": "创建中…",
+    "create": "创建",
+    "createdTitle": "开关已创建",
+    "createErrorTitle": "无法创建开关",
+    "updateErrorTitle": "无法更新开关",
+    "rolloutLabel": "发布比例",
+    "loading": "加载中…",
+    "none": "尚无功能开关。"
+  },
+  "supportTicketsTab": {
+    "title": "支持工单",
+    "none": "暂无支持工单。",
+    "unknownUser": "未知用户",
+    "supportTeam": "支持团队",
+    "replyPlaceholder": "输入回复…",
+    "category": {
+      "bug": "错误报告",
+      "billing": "账单",
+      "account": "账户",
+      "therapist": "治疗师连接",
+      "other": "其他"
+    },
+    "status": {
+      "open": "待处理",
+      "in_progress": "处理中",
+      "resolved": "已解决"
+    }
   }
 }

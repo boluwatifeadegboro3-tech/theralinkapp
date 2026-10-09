@@ -333,7 +333,8 @@
     "meta": {
       "title": "お問い合わせ",
       "description": "Theralinkについてご質問がありますか？チームにお問い合わせください — 通常1営業日以内にご返信します。"
-    }
+    },
+    "openTicket": "サポートチケットを開く"
   },
   "unsubscribePage": {
     "title": "Theralinkからのメール配信を停止する",
@@ -754,5 +755,37 @@
     "stayButton": "サインインを続ける",
     "signOutButton": "今すぐサインアウト",
     "signedOutToast": "非操作が続いたため、サインアウトされました。"
+  },
+  "supportTickets": {
+    "title": "サポートチケット",
+    "description": "バグ、請求、またはアカウントの問題についてチケットを開き、ここで返信を確認できます。",
+    "newTicket": "新しいチケット",
+    "subjectLabel": "件名",
+    "categoryLabel": "カテゴリ",
+    "messageLabel": "問題を説明してください",
+    "creating": "作成中…",
+    "create": "チケットを作成",
+    "createdTitle": "チケットを作成しました",
+    "createError": "チケットを作成できませんでした。もう一度お試しください。",
+    "empty": "まだサポートチケットを開いていません。",
+    "backToList": "チケット一覧に戻る",
+    "supportTeam": "サポート",
+    "you": "あなた",
+    "replyPlaceholder": "返信を書く…",
+    "send": "送信",
+    "sending": "送信中…",
+    "sendError": "返信を送信できませんでした。もう一度お試しください。",
+    "category": {
+      "bug": "バグ報告",
+      "billing": "請求",
+      "account": "アカウント",
+      "therapist": "セラピスト接続",
+      "other": "その他"
+    },
+    "status": {
+      "open": "未対応",
+      "in_progress": "対応中",
+      "resolved": "解決済み"
+    }
   }
 }

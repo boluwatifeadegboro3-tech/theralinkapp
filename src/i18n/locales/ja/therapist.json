@@ -172,7 +172,20 @@
     "startedColonTrack": "開始：{{name}}",
     "loadFailedFallback": "このクライアントの読み込み中に問題が発生しました。",
     "missingIdError": "このクライアントのリンクにIDがありません。",
-    "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。"
+    "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。",
+    "assessmentHistory": "評価履歴",
+    "intakeForm": {
+      "heading": "インテークフォーム",
+      "notSubmitted": "このクライアントはまだインテークフォームを送信していません。",
+      "submittedOn": "{{date}}に送信済み",
+      "fields": {
+        "presentingConcerns": "主訴",
+        "relevantHistory": "関連する経歴",
+        "medications": "現在服用中の薬",
+        "safety": "安全上の配慮",
+        "goals": "セラピーの目標"
+      }
+    }
   },
   "invite": {
     "title": "クライアントを招待",
@@ -1172,7 +1185,9 @@
     "highlyEngaged": "高いエンゲージメント",
     "avgLatestMood": "直近の平均気分",
     "scaleHint": "1〜10のスケール",
-    "footerNote": "これは集計ビューのみです。個々のクライアントについて詳しく見るには、「クライアント」画面からプロフィールを開いてください。"
+    "footerNote": "これは集計ビューのみです。個々のクライアントについて詳しく見るには、「クライアント」画面からプロフィールを開いてください。",
+    "noShowRate": "無断欠席率",
+    "last30Days": "過去30日間"
   },
   "therapistCard": {
     "defaultName": "セラピスト",
@@ -1529,7 +1544,9 @@
     "nothingBooked": "まだ予約はありません。",
     "defaultClientName": "クライアント",
     "markComplete": "完了にする",
-    "completeAndAddNotes": "完了してノートを追加"
+    "completeAndAddNotes": "完了してノートを追加",
+    "markNoShow": "無断欠席",
+    "markedNoShowTitle": "セッションを無断欠席としてマークしました"
   },
   "therapistSettingsView": {
     "title": "設定",
@@ -1984,7 +2001,10 @@
       "placeholder": "こんにちは。相談したいことがあります…",
       "sending": "送信しています…",
       "requestConnection": "つながりをリクエスト",
-      "notAccepting": "現在、新規クライアントを受け付けていません。"
+      "notAccepting": "現在、新規クライアントを受け付けていません。",
+      "joinWaitlist": "再度受付開始時に通知する",
+      "onWaitlist": "キャンセル待ちリストに登録済みです — ご連絡します",
+      "leaveWaitlist": "キャンセル待ちをやめる"
     },
     "toasts": {
       "requestSentTitle": "リクエストを送信しました",
@@ -1993,7 +2013,10 @@
       "sendFailed": "リクエストを送信できませんでした。",
       "cancelledTitle": "リクエストをキャンセルしました",
       "cancelledDesc": "いつでも新しいリクエストを送ることができます。",
-      "cancelFailed": "リクエストをキャンセルできませんでした。"
+      "cancelFailed": "リクエストをキャンセルできませんでした。",
+      "waitlistJoinedTitle": "キャンセル待ちリストに登録されました",
+      "waitlistJoinedDesc": "新規受付を再開した時点でメールでお知らせします。",
+      "waitlistLeftTitle": "キャンセル待ちリストから削除しました"
     },
     "verifiedBadge": "認証済み",
     "yearsExperience": "経験{{years}}年以上",

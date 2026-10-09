@@ -545,7 +545,13 @@
       "list": "Liste",
       "early": "Erken",
       "feedback": "Geri Bildirim",
-      "fb": "GB"
+      "fb": "GB",
+      "errors": "Hatalar",
+      "err": "Hata",
+      "featureFlags": "Özellik Bayrakları",
+      "ff": "Bayraklar",
+      "supportTickets": "Destek talepleri",
+      "tickets": "Talepler"
     },
     "toasts": {
       "somethingWentWrong": "Bir şeyler ters gitti.",
@@ -824,5 +830,47 @@
     "stateLabel": "Eyalet:",
     "reviewBtn": "İncele",
     "noRequestsFound": "Doğrulama talebi bulunamadı."
+  },
+  "clientErrorsTab": {
+    "title": "İstemci hataları",
+    "description": "Canlı uygulamadan bildirilen yakalanamayan çökmeler — error boundary ile ele alınmayan özel durumlar ve promise reddleri.",
+    "loading": "Yükleniyor…",
+    "none": "Bildirilen hata yok.",
+    "noMessage": "Hiçbir mesaj yakalanmadı."
+  },
+  "featureFlagsTab": {
+    "title": "Özellik bayrakları",
+    "description": "Kod dağıtımı yapmadan özellikleri açıp kapatın ve kademeli yayılımı kontrol edin.",
+    "newFlag": "Yeni bayrak",
+    "keyLabel": "Anahtar (kodda kullanılır)",
+    "nameLabel": "Ad",
+    "descriptionLabel": "Açıklama",
+    "creating": "Oluşturuluyor…",
+    "create": "Oluştur",
+    "createdTitle": "Bayrak oluşturuldu",
+    "createErrorTitle": "Bayrak oluşturulamadı",
+    "updateErrorTitle": "Bayrak güncellenemedi",
+    "rolloutLabel": "Yayılım",
+    "loading": "Yükleniyor…",
+    "none": "Henüz özellik bayrağı yok."
+  },
+  "supportTicketsTab": {
+    "title": "Destek talepleri",
+    "none": "Henüz destek talebi yok.",
+    "unknownUser": "Bilinmeyen kullanıcı",
+    "supportTeam": "Destek",
+    "replyPlaceholder": "Bir yanıt yazın…",
+    "category": {
+      "bug": "Hata bildirimi",
+      "billing": "Faturalandırma",
+      "account": "Hesap",
+      "therapist": "Terapist bağlantısı",
+      "other": "Diğer"
+    },
+    "status": {
+      "open": "Açık",
+      "in_progress": "İşleniyor",
+      "resolved": "Çözüldü"
+    }
   }
 }

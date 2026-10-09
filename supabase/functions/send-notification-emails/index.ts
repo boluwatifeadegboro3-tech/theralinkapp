@@ -14,6 +14,10 @@ const DEDICATED = new Set([
   'therapist_invitation',
 ])
 
+// Safety-critical kinds that must still email even when the recipient has
+// turned off the generic "email me about everything" preference.
+const ALWAYS_EMAIL = new Set(['risk_flag'])
+
 const SITE = 'https://theralinkapp.me'
 
 Deno.serve(async (req) => {
@@ -51,7 +55,7 @@ Deno.serve(async (req) => {
       supabase.from('profiles').select('email').eq('id', n.user_id).maybeSingle(),
       supabase.from('notification_preferences').select('email_all_notifications').eq('user_id', n.user_id).maybeSingle(),
     ])
-    if (!prof?.email || prefs?.email_all_notifications === false) { await mark(n.id); skipped++; continue }
+    if (!prof?.email || (prefs?.email_all_notifications === false && !ALWAYS_EMAIL.has(n.kind))) { await mark(n.id); skipped++; continue }
 
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
     const { error: sendErr } = await invokeAppEmail({

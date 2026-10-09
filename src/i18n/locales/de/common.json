@@ -333,7 +333,8 @@
     "meta": {
       "title": "Kontaktiere uns",
       "description": "Hast du eine Frage zu Theralink? Kontaktiere unser Team — wir antworten in der Regel innerhalb eines Werktags."
-    }
+    },
+    "openTicket": "Support-Ticket öffnen"
   },
   "unsubscribePage": {
     "title": "Von Theralink-E-Mails abmelden",
@@ -754,5 +755,37 @@
     "stayButton": "Angemeldet bleiben",
     "signOutButton": "Jetzt abmelden",
     "signedOutToast": "Du wurdest nach einer Phase der Inaktivität abgemeldet."
+  },
+  "supportTickets": {
+    "title": "Support-Tickets",
+    "description": "Öffne ein Ticket zu einem Fehler, einer Abrechnung oder einem Kontoproblem und verfolge die Antworten hier.",
+    "newTicket": "Neues Ticket",
+    "subjectLabel": "Betreff",
+    "categoryLabel": "Kategorie",
+    "messageLabel": "Beschreibe das Problem",
+    "creating": "Wird erstellt…",
+    "create": "Ticket erstellen",
+    "createdTitle": "Ticket erstellt",
+    "createError": "Ticket konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "empty": "Du hast noch keine Support-Tickets eröffnet.",
+    "backToList": "Zurück zu den Tickets",
+    "supportTeam": "Support",
+    "you": "Du",
+    "replyPlaceholder": "Antwort schreiben…",
+    "send": "Senden",
+    "sending": "Wird gesendet…",
+    "sendError": "Deine Antwort konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "category": {
+      "bug": "Fehlerbericht",
+      "billing": "Abrechnung",
+      "account": "Konto",
+      "therapist": "Therapeutenverbindung",
+      "other": "Sonstiges"
+    },
+    "status": {
+      "open": "Offen",
+      "in_progress": "In Bearbeitung",
+      "resolved": "Gelöst"
+    }
   }
 }
