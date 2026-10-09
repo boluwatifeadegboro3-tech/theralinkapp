@@ -14,7 +14,18 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
-      registerType: "autoUpdate",
+      // "autoUpdate" + injectRegister: null makes vite-plugin-pwa silently
+      // force skipWaiting/clientsClaim to true internally (see its own
+      // source), overriding the explicit false values below — the new
+      // service worker then claims every open tab in the background with
+      // no reload and usually no onNeedRefresh event, so an already-open
+      // tab keeps running the old JS bundle indefinitely until the user
+      // opens a fresh tab (e.g. incognito) with no prior controller. With
+      // "prompt", the real false values below actually take effect: the
+      // new worker waits, and main.tsx's existing onNeedRefresh toast
+      // (with its "Refresh" action calling updateSW(true)) fires as
+      // designed — the correct fix here is config, not code.
+      registerType: "prompt",
       injectRegister: null,
       devOptions: { enabled: false },
       includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png", "icon-192.png", "icon-maskable-512.png"],

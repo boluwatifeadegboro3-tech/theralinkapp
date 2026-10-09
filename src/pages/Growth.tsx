@@ -17,7 +17,7 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
-import { bandFor100, bandLabel, bandLegend100, bandStyle } from '@/lib/wellbeingBands';
+import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -33,6 +33,56 @@ const getRhythmLabels = (t: TFunction): Record<DayPoint['state'], string> => ({
   empty: t('growthPage.rhythmLabels.empty'),
 });
 
+/**
+ * A single 0-100 magnitude read as a real meter, not a bare number — the
+ * stat-tile-with-a-ring treatment this page lacked. Stroke color follows the
+ * same band semantics already used for the pill badge below it (never color
+ * alone: the band label always renders beside it), reusing colors already
+ * established elsewhere in this exact page (primary for good, amber for
+ * mixed, destructive for hard) rather than inventing a new palette.
+ */
+const RING_STROKE: Record<WellbeingBand, string> = {
+  doingWell: 'hsl(var(--primary))',
+  gettingBy: '#d97706',
+  struggling: 'hsl(var(--destructive))',
+};
+
+function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand | null }) {
+  const size = 132;
+  const stroke = 10;
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const pct = score != null ? Math.max(0, Math.min(100, score)) / 100 : 0;
+  const offset = circumference * (1 - pct);
+  const color = band ? RING_STROKE[band] : 'hsl(var(--muted-foreground) / 0.25)';
+
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="hsl(var(--border))" strokeWidth={stroke} />
+        {score != null && (
+          <circle
+            cx={size / 2} cy={size / 2} r={radius} fill="none"
+            stroke={color} strokeWidth={stroke} strokeLinecap="round"
+            strokeDasharray={circumference} strokeDashoffset={offset}
+            style={{ transition: 'stroke-dashoffset 0.6s ease' }}
+          />
+        )}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        {score != null ? (
+          <>
+            <span className="font-display text-3xl leading-none text-foreground">{score}</span>
+            <span className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">/ 100</span>
+          </>
+        ) : (
+          <span className="text-2xl text-muted-foreground" aria-hidden="true">—</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) {
   const { t } = useTranslation('dashboard');
   const rhythmLabels = getRhythmLabels(t);
@@ -41,7 +91,7 @@ function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) 
   const startLabel = days.length ? format(new Date(`${days[0].date}T00:00:00`), 'MMM d') : '';
 
   return (
-    <div className="mt-6 rounded-lg border border-border bg-card p-4">
+    <div className="rounded-2xl border border-border bg-card p-5">
       <div className="flex flex-wrap gap-1" role="img" aria-label={t('growthPage.rhythmAriaLabel', { start: startLabel })}>
         {days.map((day, index) => (
           <span
@@ -79,13 +129,6 @@ const GOING_WELL_DOT: Record<PatternItem['signal'], string> = {
   early: 'border border-emerald-600/60 bg-transparent',
 };
 
-/**
- * Patterns and What's going well reuse the same card/list — differentiated
- * only by a `tone`, not a separate component, since the only real
- * difference is which bucket a tag landed in (POSITIVE_TAGS). The tone
- * gives each a distinct accent (neutral/amber vs. emerald) so the two
- * sections don't read as an identical duplicate pair.
- */
 function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pattern' | 'positive' }) {
   const { t } = useTranslation('dashboard');
   const [expanded, setExpanded] = useState(false);
@@ -93,7 +136,7 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
   const dot = tone === 'positive' ? GOING_WELL_DOT[item.signal] : PATTERN_DOT[item.signal];
 
   return (
-    <div className={`rounded-lg border p-4 ${tone === 'positive' ? 'border-emerald-600/20 bg-emerald-600/[0.04]' : 'border-border bg-card'}`}>
+    <div className={`rounded-xl border p-4 ${tone === 'positive' ? 'border-emerald-600/20 bg-emerald-600/[0.04]' : 'border-border bg-background'}`}>
       <button
         type="button"
         onClick={() => canExpand && setExpanded((value) => !value)}
@@ -127,11 +170,6 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
   );
 }
 
-/**
- * Caps the always-visible list to a handful of cards and collapses the rest
- * into one compact row — several tags tied at the same minimum count would
- * otherwise read as a wall of near-identical boilerplate sentences.
- */
 function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: PatternItem[]; maxVisible?: number; tone?: 'pattern' | 'positive' }) {
   const { t } = useTranslation('dashboard');
   const [showAll, setShowAll] = useState(false);
@@ -145,7 +183,7 @@ function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: Patte
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-dashed border-border px-4 py-3 text-left text-sm text-muted-foreground hover:border-foreground/30"
+          className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border px-4 py-3 text-left text-sm text-muted-foreground hover:border-foreground/30"
         >
           <span>{t('growthPage.seeMorePatterns', { count: rest.length, labels: rest.map((item) => item.label).join(', ') })}</span>
           <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -158,7 +196,7 @@ function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: Patte
 function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   const dot = item.trend === 'easing' ? 'bg-emerald-600' : item.trend === 'harder' ? 'bg-destructive' : 'bg-muted-foreground/45';
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-xl border border-border bg-background p-4">
       <div className="flex items-center gap-2.5">
         <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
         <p className="flex-1 font-medium capitalize">{item.label}</p>
@@ -172,22 +210,12 @@ function CardHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return <div><h2 className="font-display text-xl">{title}</h2>{subtitle && <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p>}</div>;
 }
 
-/**
- * Promoted out of the numbered section sequence and up the page — this is
- * the actionable part (do this now), so it shouldn't sit below three other
- * sections a user has to scroll past first. Split into two groups instead
- * of one flat list: a proven thing and a thing with one early success look
- * identical in a flat list — grouping by actual confidence (same "helped
- * before" vs. everything-else split the icon already encodes) makes that
- * distinction legible at a glance instead of requiring reading every
- * sentence.
- */
 function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const { t } = useTranslation('dashboard');
   const proven = helps.filter((item) => item.status === 'helped before');
   const exploring = helps.filter((item) => item.status !== 'helped before');
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} />
       {helps.length ? (
         <div className="mt-4 space-y-5">
@@ -209,20 +237,13 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   );
 }
 
-/**
- * Patterns and What's going well merged into one card with a tappable
- * toggle — previously two separate, visually-identical sections that read
- * as a confusing near-duplicate pair. Reuses the existing PatternList/
- * PatternCard components unchanged; only the surrounding chrome (one card,
- * one heading, a tab switch instead of two stacked "01"/"03" sections) is new.
- */
 function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; goingWell: PatternItem[] }) {
   const { t } = useTranslation('dashboard');
   const [tab, setTab] = useState<'patterns' | 'goingWell'>('patterns');
   const isPatterns = tab === 'patterns';
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5">
       <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
       <div className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="tablist">
         <button type="button" role="tab" aria-selected={isPatterns} onClick={() => setTab('patterns')} className={`rounded-md px-3 py-2 text-xs font-semibold ${isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
@@ -257,18 +278,11 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
   );
 }
 
-/**
- * "What's changing" (the four numeric measures + topic shifts) and the
- * carrying-tag trend rows merged into one comparison card — both are
- * fundamentally the same question ("what's different from last period")
- * just applied to different source data, so they read better as one card
- * with a subheading than two separate stacked sections.
- */
-function ComparedToLastPeriodCard({ changes, carryingTrends }: { changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
+function ChangingCard({ changes, carryingTrends }: { changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
   const { t } = useTranslation('dashboard');
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
-      <CardHeader title={t('growthPage.sections.comparedTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />
+    <div className="rounded-2xl border border-border bg-card p-5">
+      <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} />
       {changes.length ? <div className="mt-4 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
       <div className="mt-5 border-t border-border pt-4">
         <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
@@ -301,13 +315,6 @@ function HelpRow({ item }: { item: HelpItem }) {
   );
 }
 
-/**
- * A compact current-streak chip (consecutive days with a check-in, ending
- * today or yesterday) — sits inline next to the focus chip instead of its
- * own full-width card, so "how's my streak" and "what am I working on" read
- * as two small facts beside the score, not two more stacked cards repeating
- * the page's rhythm.
- */
 function StreakChip() {
   const { t } = useTranslation('dashboard');
   const { data: streak } = useCheckInStreak();
@@ -333,12 +340,6 @@ function StreakChip() {
   );
 }
 
-/**
- * A compact pointer to the active goal (useWellbeingGoal) — the fuller
- * version with the review flow already lives at /focus/goal, so this chip
- * just names it and gets out of the way instead of duplicating its detail
- * (statement, movement-vs-baseline) in a second full-width card here.
- */
 function FocusChip() {
   const { t } = useTranslation('dashboard');
   const { data: goal, isLoading } = useActiveGoal();
@@ -353,10 +354,6 @@ function FocusChip() {
   }
 
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
-  // Not a Link here — the goal's own section just below this (GoalProgressSection)
-  // already links to /focus/goal with its full detail. Two clickable chips to
-  // the identical destination in one view is the duplicate this page was
-  // supposed to stop having, so this one is a plain status indicator.
   return (
     <span
       title={goal.statement}
@@ -368,22 +365,38 @@ function FocusChip() {
 }
 
 /**
- * The rebuilt lower section's one goal-tied block — deliberately not a
- * numbered section like Patterns/What's going well/What helps below it,
- * since it's personally-set, not pattern-mined. Renders nothing when there's
- * no active goal: the header's own FocusChip above already owns the "set a
- * focus" call to action, so a second one here would just duplicate it.
- * Calls useActiveGoal()/useGoalProgressSince() directly (same hooks
- * WellbeingGoal.tsx already uses) rather than folding into useProgressStory,
- * whose data is driven by this page's own selectable day-range tabs — a
- * goal's baseline comparison is intentionally always since the goal
- * started, so it must not drift when the user taps a different range tab.
+ * The page's one goal-tied block. With an active goal, it shows real
+ * progress against it (day count, movement vs. baseline, next checkpoint).
+ * With none, it's an actual invite card rather than empty space — the
+ * header's FocusChip above is just a status pill, so this is where "set a
+ * focus" gets its one real call to action on the page. Calls
+ * useActiveGoal()/useGoalProgressSince() directly rather than folding into
+ * useProgressStory, since a goal's baseline comparison is intentionally
+ * fixed to since-the-goal-started and must not drift when the range tabs
+ * above change.
  */
 function GoalProgressSection() {
   const { t } = useTranslation('dashboard');
   const { data: goal, isLoading } = useActiveGoal();
   const { data: progressSince } = useGoalProgressSince(goal);
-  if (isLoading || !goal) return null;
+  if (isLoading) return null;
+
+  if (!goal) {
+    return (
+      <section className="rounded-2xl border border-dashed border-border p-5">
+        <div className="flex items-start gap-3">
+          <Target className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-foreground">{t('growthPage.focus.noneTitle')}</p>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">{t('growthPage.focus.noneBody')}</p>
+            <Link to="/focus/new" className="mt-3 inline-block text-xs font-semibold text-primary hover:underline">
+              {t('growthPage.focus.noneTitle')}
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const current = progressSince?.current ?? null;
   const movement = goalMovement(goal, current);
@@ -397,9 +410,12 @@ function GoalProgressSection() {
       className="rounded-2xl p-5 space-y-2"
       style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}
     >
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-        {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
-      </p>
+      <div className="flex items-center gap-2">
+        <Target className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+        </p>
+      </div>
       <p className="text-sm font-semibold text-foreground">{goal.statement}</p>
       {movement != null && (
         <p className="text-xs text-muted-foreground">
@@ -427,50 +443,55 @@ function GoalProgressSection() {
 }
 
 /**
- * The page's single headline card: score + trend chart + streak/focus chips
- * + one plain sentence of what's happening + (at most) one next step. This
- * replaces four previously separate, stacked cards (score, streak, focus,
- * "at a glance") that each restated a version of "how are you doing" —
- * four different framings of the same handful of facts read as noise, not
- * depth.
+ * The headline card — a real radial meter instead of a bare number, with
+ * the band/delta/streak/focus context and trend chart folded into the same
+ * card so the page opens on one strong "how am I doing" read rather than a
+ * stack of small facts.
  */
-function StatusCard({ score, previousScore, rangeLabel, daily, summary }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string }) {
+function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string }) {
   const { t } = useTranslation('dashboard');
+  const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null ? score - previousScore : null;
+  const ringLabel = score != null && band
+    ? `${t('growthPage.scoreCard.title')}: ${score}/100 — ${bandLabel(t, band)}`
+    : t('growthPage.scoreCard.title');
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.scoreCard.title')}</p>
-      {score == null ? (
-        <p className="mt-3 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</p>
-      ) : (
-        <>
-          <div className="mt-2 flex items-baseline gap-3">
-            <span className="font-display text-4xl">{score}</span>
-            <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(bandFor100(score))}>
-              {bandLabel(t, bandFor100(score))}
-            </span>
-            {delta !== null && delta !== 0 && (
-              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
-                {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
-              </span>
-            )}
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div role="img" aria-label={ringLabel}>
+          <ScoreRing score={score} band={band} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.scoreCard.title')}</p>
+          {score == null ? (
+            <p className="mt-2 text-sm text-muted-foreground">{t('growthPage.scoreCard.notEnoughData')}</p>
+          ) : (
+            <>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(band!)}>{bandLabel(t, band!)}</span>
+                {delta !== null && delta !== 0 && (
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${delta > 0 ? 'bg-emerald-600/15 text-emerald-700' : 'bg-destructive/10 text-destructive'}`}>
+                    {delta > 0 ? '▲' : '▼'} {Math.abs(delta)} {t('growthPage.scoreCard.vsPrevious', { range: rangeLabel })}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 text-[11px] text-muted-foreground">{bandLegend100(t)}</p>
+            </>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <StreakChip />
+            <FocusChip />
           </div>
-          <p className="mt-1.5 text-[11px] text-muted-foreground">{bandLegend100(t)}</p>
-        </>
-      )}
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        <StreakChip />
-        <FocusChip />
+        </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6 border-t border-border pt-5">
         <p className="mb-2 text-xs font-medium text-muted-foreground">{t('growthPage.moodTrend.title')}</p>
         <MoodTrendChart daily={daily} />
       </div>
 
-      {summary && <p className="mt-4 border-t border-border pt-4 text-sm leading-6">{summary}</p>}
+      {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
     </div>
   );
 }
@@ -486,14 +507,14 @@ export default function Growth() {
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
     <PageHeader title="Progress" />
-    <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-10">
+    <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-8">
       <NextSessionPill className="w-full" />
       <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('growthPage.eyebrow')}</p><h1 className="mt-2 font-display text-3xl">{t('growthPage.title')}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p></div>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
-      {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <StatusCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />
+      {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />
 
-        <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
+        <section className="space-y-3"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <GoalProgressSection />
 
@@ -501,7 +522,7 @@ export default function Growth() {
 
         <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} />
 
-        <ComparedToLastPeriodCard changes={data.changes} carryingTrends={data.carryingTrends} />
+        <ChangingCard changes={data.changes} carryingTrends={data.carryingTrends} />
 
         <MonthInReview />
         <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
@@ -511,4 +532,4 @@ export default function Growth() {
   </div>;
 }
 
-function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-lg border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }
+function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }
