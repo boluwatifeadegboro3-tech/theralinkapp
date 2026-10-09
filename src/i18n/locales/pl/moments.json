@@ -546,7 +546,8 @@
     "breatheBody": "90 sekund powolnego, uważnego oddechu.",
     "talkToThera": "Porozmawiaj z Therą",
     "footer": "albo po prostu tu posiedź. świeca wystarczy.",
-    "howItWorks": "Żalu nie da się naprawić, można go tylko przejść. Wybierz, co teraz wydaje się możliwe — posiedzieć ze wspomnieniem, napisać to, czego nie zdążyłeś powiedzieć, albo po prostu oddychać minutę."
+    "howItWorks": "Żalu nie da się naprawić, można go tylko przejść. Wybierz, co teraz wydaje się możliwe — posiedzieć ze wspomnieniem, napisać to, czego nie zdążyłeś powiedzieć, albo po prostu oddychać minutę.",
+    "checkInCta": "Jak się teraz czuję?"
   },
   "cant_sleep": {
     "headingPlain": "Noc się przedłuża.",
@@ -658,7 +659,8 @@
     "underneathWord5": "wstyd",
     "underneathWord6": "niezaspokojona potrzeba",
     "namingEnough": "samo nazwanie wystarczy. odpowiedź nie jest wymagana.",
-    "howItWorks": "Gniew potrzebuje miejsca, dokąd może pójść, zanim zacznie mówić. Poruszaj ciałem przez 90 sekund, pisz bez filtrowania, albo nazwij, co jest pod spodem — co teraz wydaje się najprawdziwsze."
+    "howItWorks": "Gniew potrzebuje miejsca, dokąd może pójść, zanim zacznie mówić. Poruszaj ciałem przez 90 sekund, pisz bez filtrowania, albo nazwij, co jest pod spodem — co teraz wydaje się najprawdziwsze.",
+    "imDone": "Skończyłem/am"
   },
   "lonely": {
     "headingPlain": "Samotność to prawdziwy ból.",

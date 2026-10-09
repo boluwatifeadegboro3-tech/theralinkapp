@@ -546,7 +546,8 @@
     "breatheBody": "90 giây thở chậm rãi, có ý thức chứng kiến.",
     "talkToThera": "Trò chuyện với Thera",
     "footer": "hoặc chỉ ngồi đây. ngọn nến là đủ.",
-    "howItWorks": "Nỗi đau không thể sửa chữa, chỉ có thể đi qua. Hãy chọn điều gì cảm thấy khả thi lúc này — ngồi cùng một kỷ niệm, viết ra điều bạn chưa nói được, hoặc chỉ hít thở trong một phút."
+    "howItWorks": "Nỗi đau không thể sửa chữa, chỉ có thể đi qua. Hãy chọn điều gì cảm thấy khả thi lúc này — ngồi cùng một kỷ niệm, viết ra điều bạn chưa nói được, hoặc chỉ hít thở trong một phút.",
+    "checkInCta": "Bây giờ tôi cảm thấy thế nào?"
   },
   "cant_sleep": {
     "headingPlain": "Đêm đang trở nên dài.",
@@ -658,7 +659,8 @@
     "underneathWord5": "xấu hổ",
     "underneathWord6": "nhu cầu chưa được đáp ứng",
     "namingEnough": "gọi tên nó là đủ. không cần câu trả lời.",
-    "howItWorks": "Giận dữ cần một nơi để đi trước khi nó có thể nói ra. Di chuyển cơ thể trong 90 giây, viết không lọc, hoặc gọi tên điều ẩn dưới nó — điều gì cảm thấy chân thật nhất lúc này."
+    "howItWorks": "Giận dữ cần một nơi để đi trước khi nó có thể nói ra. Di chuyển cơ thể trong 90 giây, viết không lọc, hoặc gọi tên điều ẩn dưới nó — điều gì cảm thấy chân thật nhất lúc này.",
+    "imDone": "Tôi đã xong"
   },
   "lonely": {
     "headingPlain": "Cô đơn là một nỗi đau thật sự.",

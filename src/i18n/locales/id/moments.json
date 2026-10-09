@@ -546,7 +546,8 @@
     "breatheBody": "90 detik napas perlahan yang disaksikan.",
     "talkToThera": "Bicara dengan Thera",
     "footer": "atau duduk saja di sini. lilinnya sudah cukup.",
-    "howItWorks": "Duka tidak bisa diperbaiki, hanya dilalui. Pilih apa yang terasa mungkin sekarang — duduk bersama kenangan, menulis apa yang tak sempat terkatakan, atau sekadar bernapas selama satu menit."
+    "howItWorks": "Duka tidak bisa diperbaiki, hanya dilalui. Pilih apa yang terasa mungkin sekarang — duduk bersama kenangan, menulis apa yang tak sempat terkatakan, atau sekadar bernapas selama satu menit.",
+    "checkInCta": "Bagaimana perasaan saya sekarang?"
   },
   "cant_sleep": {
     "headingPlain": "Malam ini terasa panjang.",
@@ -658,7 +659,8 @@
     "underneathWord5": "rasa malu",
     "underneathWord6": "kebutuhan yang tidak terpenuhi",
     "namingEnough": "menamainya sudah cukup. tidak perlu jawaban.",
-    "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang."
+    "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang.",
+    "imDone": "Saya sudah selesai"
   },
   "lonely": {
     "headingPlain": "Kesepian adalah rasa sakit yang nyata.",

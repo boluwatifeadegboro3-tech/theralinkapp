@@ -546,7 +546,8 @@
     "breatheBody": "90 segundos de respiração lenta e testemunhada.",
     "talkToThera": "Falar com a Thera",
     "footer": "ou fique sentado aqui. a vela é suficiente.",
-    "howItWorks": "O luto não se conserta, só se atravessa. Escolha o que parece possível agora — ficar com uma lembrança, escrever o que não conseguiu dizer, ou apenas respirar por um minuto."
+    "howItWorks": "O luto não se conserta, só se atravessa. Escolha o que parece possível agora — ficar com uma lembrança, escrever o que não conseguiu dizer, ou apenas respirar por um minuto.",
+    "checkInCta": "Como estou me sentindo agora?"
   },
   "cant_sleep": {
     "headingPlain": "A noite está sendo longa.",
@@ -658,7 +659,8 @@
     "underneathWord5": "vergonha",
     "underneathWord6": "necessidade não atendida",
     "namingEnough": "nomear já é suficiente. nenhuma resposta é necessária.",
-    "howItWorks": "A raiva precisa de um lugar para ir antes de poder falar. Mova seu corpo por 90 segundos, escreva sem filtrar, ou nomeie o que há por baixo — o que parecer mais verdadeiro agora."
+    "howItWorks": "A raiva precisa de um lugar para ir antes de poder falar. Mova seu corpo por 90 segundos, escreva sem filtrar, ou nomeie o que há por baixo — o que parecer mais verdadeiro agora.",
+    "imDone": "Terminei"
   },
   "lonely": {
     "headingPlain": "A solidão é uma dor real.",

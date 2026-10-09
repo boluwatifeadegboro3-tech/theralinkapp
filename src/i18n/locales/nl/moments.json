@@ -546,7 +546,8 @@
     "breatheBody": "90 seconden langzame, bewuste ademhaling.",
     "talkToThera": "Praat met Thera",
     "footer": "of zit hier gewoon. de kaars is genoeg.",
-    "howItWorks": "Verdriet is niet te repareren, alleen te doorleven. Kies wat nu mogelijk voelt — bij een herinnering stilstaan, schrijven wat je niet kon zeggen, of gewoon een minuut ademen."
+    "howItWorks": "Verdriet is niet te repareren, alleen te doorleven. Kies wat nu mogelijk voelt — bij een herinnering stilstaan, schrijven wat je niet kon zeggen, of gewoon een minuut ademen.",
+    "checkInCta": "Hoe voel ik me nu?"
   },
   "cant_sleep": {
     "headingPlain": "De nacht duurt lang.",
@@ -658,7 +659,8 @@
     "underneathWord5": "schaamte",
     "underneathWord6": "onvervulde behoefte",
     "namingEnough": "benoemen is genoeg. geen antwoord vereist.",
-    "howItWorks": "Woede heeft een plek nodig om naartoe te gaan voordat ze kan spreken. Beweeg je lichaam 90 seconden, schrijf ongefilterd, of benoem wat erónder ligt — wat nu het meest waar aanvoelt."
+    "howItWorks": "Woede heeft een plek nodig om naartoe te gaan voordat ze kan spreken. Beweeg je lichaam 90 seconden, schrijf ongefilterd, of benoem wat erónder ligt — wat nu het meest waar aanvoelt.",
+    "imDone": "Ik ben klaar"
   },
   "lonely": {
     "headingPlain": "Eenzaamheid is een echte pijn.",

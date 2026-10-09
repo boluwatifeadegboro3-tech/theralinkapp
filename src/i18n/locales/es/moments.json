@@ -546,7 +546,8 @@
     "breatheBody": "90 segundos de respiración lenta y consciente.",
     "talkToThera": "Habla con Thera",
     "footer": "o quédate aquí. la vela es suficiente.",
-    "howItWorks": "El duelo no se arregla, solo se atraviesa. Elige lo que se sienta posible ahora — sentarte con un recuerdo, escribir lo que no llegaste a decir, o simplemente respirar un minuto."
+    "howItWorks": "El duelo no se arregla, solo se atraviesa. Elige lo que se sienta posible ahora — sentarte con un recuerdo, escribir lo que no llegaste a decir, o simplemente respirar un minuto.",
+    "checkInCta": "¿Cómo me siento ahora?"
   },
   "cant_sleep": {
     "headingPlain": "La noche se está haciendo larga.",
@@ -658,7 +659,8 @@
     "underneathWord5": "vergüenza",
     "underneathWord6": "necesidad insatisfecha",
     "namingEnough": "con nombrarlo basta. no hace falta responder.",
-    "howItWorks": "La ira necesita un lugar adónde ir antes de poder hablar. Mueve tu cuerpo durante 90 segundos, escribe sin filtrar, o nombra lo que hay debajo — lo que se sienta más verdadero ahora."
+    "howItWorks": "La ira necesita un lugar adónde ir antes de poder hablar. Mueve tu cuerpo durante 90 segundos, escribe sin filtrar, o nombra lo que hay debajo — lo que se sienta más verdadero ahora.",
+    "imDone": "He terminado"
   },
   "lonely": {
     "headingPlain": "La soledad es un dolor real.",

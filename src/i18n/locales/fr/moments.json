@@ -546,7 +546,8 @@
     "breatheBody": "90 secondes de respiration lente et consciente.",
     "talkToThera": "Parle à Thera",
     "footer": "ou reste assis ici. la bougie suffit.",
-    "howItWorks": "Le deuil ne se répare pas, il se traverse seulement. Choisis ce qui semble possible maintenant — rester avec un souvenir, écrire ce que tu n'as pas pu dire, ou juste respirer une minute."
+    "howItWorks": "Le deuil ne se répare pas, il se traverse seulement. Choisis ce qui semble possible maintenant — rester avec un souvenir, écrire ce que tu n'as pas pu dire, ou juste respirer une minute.",
+    "checkInCta": "Comment je me sens maintenant ?"
   },
   "cant_sleep": {
     "headingPlain": "La nuit s'étire.",
@@ -658,7 +659,8 @@
     "underneathWord5": "honte",
     "underneathWord6": "besoin insatisfait",
     "namingEnough": "nommer suffit. aucune réponse n'est requise.",
-    "howItWorks": "La colère a besoin d'un endroit où aller avant de pouvoir se dire. Bouge ton corps pendant 90 secondes, écris sans filtrer, ou nomme ce qu'il y a dessous — ce qui semble le plus vrai en ce moment."
+    "howItWorks": "La colère a besoin d'un endroit où aller avant de pouvoir se dire. Bouge ton corps pendant 90 secondes, écris sans filtrer, ou nomme ce qu'il y a dessous — ce qui semble le plus vrai en ce moment.",
+    "imDone": "J'ai terminé"
   },
   "lonely": {
     "headingPlain": "La solitude est une vraie douleur.",

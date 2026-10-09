@@ -16,6 +16,7 @@ export default function Anger() {
   const [vent, setVent] = useState('');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
+  const [writeDone, setWriteDone] = useState(false);
 
   const MOVE_PROMPTS = [
     t('anger.movePrompt1'), t('anger.movePrompt2'), t('anger.movePrompt3'),
@@ -25,6 +26,10 @@ export default function Anger() {
     t('anger.underneathWord1'), t('anger.underneathWord2'), t('anger.underneathWord3'),
     t('anger.underneathWord4'), t('anger.underneathWord5'), t('anger.underneathWord6'),
   ];
+
+  useEffect(() => {
+    if (mode === 'write') setWriteDone(false);
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'move') return;
@@ -230,27 +235,50 @@ export default function Anger() {
               fontFamily: "'Outfit', sans-serif",
             }}
           />
-          <div className="flex items-center justify-between mt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setVent('');
-                setMode('menu');
-              }}
-              className="text-[12px] underline-offset-4 hover:underline"
-              style={{ color: 'hsl(var(--cream))' }}
-            >
-              {t('anger.clearAndClose')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('underneath')}
-              className="text-[12px]"
-              style={{ color: 'rgba(247,244,239,0.85)' }}
-            >
-              {t('anger.whatsUnderneathArrow')}
-            </button>
-          </div>
+          {!writeDone ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setWriteDone(true)}
+                className="w-full mt-3 py-3 rounded-full text-[13px] font-medium"
+                style={{ background: 'hsl(var(--cream))', color: '#a85a3e' }}
+              >
+                {t('anger.imDone')}
+              </button>
+              <div className="flex items-center justify-between mt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVent('');
+                    setMode('menu');
+                  }}
+                  className="text-[12px] underline-offset-4 hover:underline"
+                  style={{ color: 'rgba(247,244,239,0.7)' }}
+                >
+                  {t('anger.clearAndClose')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('underneath')}
+                  className="text-[12px]"
+                  style={{ color: 'rgba(247,244,239,0.85)' }}
+                >
+                  {t('anger.whatsUnderneathArrow')}
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="mt-6">
+              <MomentReflection
+                momentId="anger"
+                textColor="rgba(247,244,239,0.9)"
+                pillBg="rgba(247,244,239,0.15)"
+                pillBorder="rgba(247,244,239,0.35)"
+                pillText="hsl(var(--cream))"
+                accentColor="#5c2018"
+              />
+            </div>
+          )}
         </div>
       )}
 

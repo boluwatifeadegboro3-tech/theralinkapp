@@ -546,7 +546,8 @@
     "breatheBody": "90 saniye yavaş, tanık olunan nefes.",
     "talkToThera": "Thera ile konuş",
     "footer": "ya da burada otur. mum yeterli.",
-    "howItWorks": "Yas onarılmaz, sadece içinden geçilir. Şu an mümkün hissettirenini seç — bir anıyla oturmak, söyleyemediğini yazmak ya da sadece bir dakika nefes almak."
+    "howItWorks": "Yas onarılmaz, sadece içinden geçilir. Şu an mümkün hissettirenini seç — bir anıyla oturmak, söyleyemediğini yazmak ya da sadece bir dakika nefes almak.",
+    "checkInCta": "Şimdi nasıl hissediyorum?"
   },
   "cant_sleep": {
     "headingPlain": "Gece uzuyor.",
@@ -658,7 +659,8 @@
     "underneathWord5": "utanç",
     "underneathWord6": "karşılanmamış ihtiyaç",
     "namingEnough": "adlandırmak yeterli. cevap gerekmiyor.",
-    "howItWorks": "Öfkenin konuşabilmeden önce gidecek bir yere ihtiyacı var. 90 saniye bedenini hareket ettir, filtresiz yaz, ya da altında ne olduğunu adlandır — şu an en doğru hissettireni."
+    "howItWorks": "Öfkenin konuşabilmeden önce gidecek bir yere ihtiyacı var. 90 saniye bedenini hareket ettir, filtresiz yaz, ya da altında ne olduğunu adlandır — şu an en doğru hissettireni.",
+    "imDone": "Bitirdim"
   },
   "lonely": {
     "headingPlain": "Yalnızlık gerçek bir acıdır.",
