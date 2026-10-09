@@ -61,7 +61,7 @@
     "i18next-browser-languagedetector": "^7.2.2",
     "idb": "^8.0.3",
     "input-otp": "^1.5.0",
-    "jsdom": "^20.0.3",
+    "jsdom": "^30.1.2",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.462.0",
     "next-themes": "^0.3.0",
