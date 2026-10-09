@@ -2453,7 +2453,9 @@
       "checkpointToday": "다음 체크포인트는 오늘이에요.",
       "checkpointIn_one": "다음 체크포인트까지 {{count}}일 남았어요.",
       "checkpointIn_other": "다음 체크포인트까지 {{count}}일 남았어요."
-    }
+    },
+    "showMoreExploring_one": "{{count}}개 더 보기",
+    "showMoreExploring_other": "{{count}}개 더 보기"
   },
   "historyPage": {
     "eyebrow": "기록",

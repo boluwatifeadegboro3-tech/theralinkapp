@@ -2451,7 +2451,9 @@
       "checkpointToday": "Checkpoint berikutnya Anda adalah hari ini.",
       "checkpointIn_one": "Checkpoint berikutnya dalam {{count}} hari.",
       "checkpointIn_other": "Checkpoint berikutnya dalam {{count}} hari."
-    }
+    },
+    "showMoreExploring_one": "Tampilkan {{count}} lagi",
+    "showMoreExploring_other": "Tampilkan {{count}} lagi"
   },
   "historyPage": {
     "eyebrow": "Riwayat",

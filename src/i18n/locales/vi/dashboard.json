@@ -2451,7 +2451,9 @@
       "checkpointToday": "Mốc kiểm tra tiếp theo của bạn là hôm nay.",
       "checkpointIn_one": "Mốc kiểm tra tiếp theo sau {{count}} ngày.",
       "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
-    }
+    },
+    "showMoreExploring_one": "Hiển thị thêm {{count}}",
+    "showMoreExploring_other": "Hiển thị thêm {{count}}"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",

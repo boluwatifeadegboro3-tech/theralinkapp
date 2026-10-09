@@ -2454,7 +2454,9 @@
       "checkpointToday": "次のチェックポイントは今日です。",
       "checkpointIn_one": "次のチェックポイントまであと{{count}}日です。",
       "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
-    }
+    },
+    "showMoreExploring_one": "他に{{count}}件表示",
+    "showMoreExploring_other": "他に{{count}}件表示"
   },
   "historyPage": {
     "eyebrow": "履歴",

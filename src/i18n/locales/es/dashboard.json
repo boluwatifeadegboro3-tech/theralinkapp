@@ -2453,7 +2453,9 @@
       "checkpointToday": "Tu próximo hito es hoy.",
       "checkpointIn_one": "Próximo hito en {{count}} día.",
       "checkpointIn_other": "Próximo hito en {{count}} días."
-    }
+    },
+    "showMoreExploring_one": "Mostrar {{count}} más",
+    "showMoreExploring_other": "Mostrar {{count}} más"
   },
   "historyPage": {
     "eyebrow": "Historial",

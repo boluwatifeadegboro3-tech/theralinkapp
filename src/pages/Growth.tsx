@@ -92,22 +92,22 @@ function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) 
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <div className="flex flex-wrap gap-1" role="img" aria-label={t('growthPage.rhythmAriaLabel', { start: startLabel })}>
+      <div className="flex flex-wrap gap-1.5" role="img" aria-label={t('growthPage.rhythmAriaLabel', { start: startLabel })}>
         {days.map((day, index) => (
           <span
             key={day.date}
             title={`${day.date}: ${rhythmLabels[day.state]}`}
             aria-label={`${day.date}: ${rhythmLabels[day.state]}`}
-            className={`h-3.5 w-3.5 rounded-[3px] ${RHYTHM_STYLES[day.state]} ${index === days.length - 1 ? 'ring-2 ring-offset-2 ring-offset-card ring-foreground' : ''}`}
+            className={`h-4 w-4 rounded-[3px] ${RHYTHM_STYLES[day.state]} ${index === days.length - 1 ? 'ring-2 ring-offset-2 ring-offset-card ring-foreground' : ''}`}
           />
         ))}
       </div>
       {truncated && <p className="mt-3 text-[11px] text-muted-foreground">{t('growthPage.rhythmTruncatedNote', { shown: days.length, total: totalDays })}</p>}
-      <div className="mt-3 flex flex-wrap gap-3 border-t border-border pt-3 text-[11px] text-muted-foreground">
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-emerald-600" />{t('growthPage.legend.goodDay')}</span>
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-amber-400" />{t('growthPage.legend.mixedDay')}</span>
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-destructive" />{t('growthPage.legend.hardDay')}</span>
-        <span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-muted-foreground/45" />{t('growthPage.legend.savedNoMood')}</span>
+      <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-border pt-3 text-[11px] text-muted-foreground">
+        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-emerald-600" />{t('growthPage.legend.goodDay')}</span>
+        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-amber-400" />{t('growthPage.legend.mixedDay')}</span>
+        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-destructive" />{t('growthPage.legend.hardDay')}</span>
+        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-muted-foreground/45" />{t('growthPage.legend.savedNoMood')}</span>
       </div>
     </div>
   );
@@ -241,10 +241,15 @@ function CardHeader({ title, subtitle, icon: Icon }: { title: string; subtitle?:
   );
 }
 
+const EXPLORING_VISIBLE = 3;
+
 function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const { t } = useTranslation('dashboard');
+  const [showAllExploring, setShowAllExploring] = useState(false);
   const proven = helps.filter((item) => item.status === 'helped before');
-  const exploring = helps.filter((item) => item.status !== 'helped before');
+  const allExploring = helps.filter((item) => item.status !== 'helped before');
+  const exploring = showAllExploring ? allExploring : allExploring.slice(0, EXPLORING_VISIBLE);
+  const exploringRest = allExploring.length - exploring.length;
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
@@ -256,10 +261,19 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
               <div className="mt-2.5 space-y-2.5">{proven.map((item) => <HelpRow key={item.label} item={item} />)}</div>
             </div>
           )}
-          {exploring.length > 0 && (
+          {allExploring.length > 0 && (
             <div>
               <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.helpsGroups.exploring')}</p>
-              <div className="mt-2.5 space-y-2.5">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+              <div className="mt-2.5 space-y-2">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
+              {!showAllExploring && exploringRest > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllExploring(true)}
+                  className="mt-2 text-xs font-medium text-muted-foreground hover:text-foreground"
+                >
+                  {t('growthPage.showMoreExploring', { count: exploringRest })}
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -333,18 +347,43 @@ function ChangingCard({ changes, carryingTrends }: { changes: ChangeItem[]; carr
 function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
   const proven = item.status === 'helped before';
+
+  if (proven) {
+    return (
+      <div className="rounded-xl p-3.5" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
+        <div className="flex gap-3">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-medium">{item.label}</p>
+            <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{item.sentence}</p>
+          </div>
+        </div>
+        {item.href && (
+          <Link to={item.href} className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-xs font-semibold text-primary-foreground">
+            <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{t('growthPage.doItNow')}
+          </Link>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="py-4">
-      <div className="flex gap-3">
-        {proven ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />}
-        <div>
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-3.5">
+      <div className="flex min-w-0 gap-2.5">
+        <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <div className="min-w-0">
           <p className="text-sm font-medium">{item.label}</p>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.sentence}</p>
+          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
         </div>
       </div>
       {item.href && (
-        <Link to={item.href} className="ml-7 mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
-          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{proven ? t('growthPage.doItNow') : t('growthPage.tryIt')}
+        <Link
+          to={item.href}
+          className="shrink-0 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"
+        >
+          {t('growthPage.tryIt')}
         </Link>
       )}
     </div>
@@ -545,7 +584,7 @@ export default function Growth() {
     <PageHeader title="Progress" />
     <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-8">
       <NextSessionPill className="w-full" />
-      <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('growthPage.eyebrow')}</p><h1 className="mt-2 font-display text-3xl">{t('growthPage.title')}</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p></div>
+      <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />

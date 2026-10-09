@@ -2453,7 +2453,9 @@
       "checkpointToday": "Ваша следующая отметка — сегодня.",
       "checkpointIn_one": "Следующая отметка через {{count}} день.",
       "checkpointIn_other": "Следующая отметка через {{count}} дней."
-    }
+    },
+    "showMoreExploring_one": "Показать ещё {{count}}",
+    "showMoreExploring_other": "Показать ещё {{count}}"
   },
   "historyPage": {
     "eyebrow": "История",

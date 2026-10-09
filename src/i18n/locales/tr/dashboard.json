@@ -2453,7 +2453,9 @@
       "checkpointToday": "Bir sonraki kontrol noktanız bugün.",
       "checkpointIn_one": "Sonraki kontrol noktası {{count}} gün sonra.",
       "checkpointIn_other": "Sonraki kontrol noktası {{count}} gün sonra."
-    }
+    },
+    "showMoreExploring_one": "{{count}} tane daha göster",
+    "showMoreExploring_other": "{{count}} tane daha göster"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",

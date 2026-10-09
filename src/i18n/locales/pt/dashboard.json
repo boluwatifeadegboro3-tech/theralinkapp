@@ -2454,7 +2454,9 @@
       "checkpointToday": "O seu próximo marco é hoje.",
       "checkpointIn_one": "Próximo marco em {{count}} dia.",
       "checkpointIn_other": "Próximo marco em {{count}} dias."
-    }
+    },
+    "showMoreExploring_one": "Mostrar mais {{count}}",
+    "showMoreExploring_other": "Mostrar mais {{count}}"
   },
   "historyPage": {
     "eyebrow": "Histórico",
