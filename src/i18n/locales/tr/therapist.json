@@ -1172,7 +1172,9 @@
     "highlyEngaged": "Yüksek katılımlı",
     "avgLatestMood": "Ort. son ruh hali",
     "scaleHint": "1–10 ölçeği",
-    "footerNote": "Yalnızca toplu görünüm. Tek bir danışanı incelemek için Danışanlar görünümünden profilini açın."
+    "footerNote": "Yalnızca toplu görünüm. Tek bir danışanı incelemek için Danışanlar görünümünden profilini açın.",
+    "noShowRate": "Gelmeme oranı",
+    "last30Days": "Son 30 gün"
   },
   "therapistCard": {
     "defaultName": "Terapist",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "Burada henüz rezerve edilmiş bir şey yok.",
     "defaultClientName": "Danışan",
     "markComplete": "Tamamlandı işaretle",
-    "completeAndAddNotes": "Tamamla ve not ekle"
+    "completeAndAddNotes": "Tamamla ve not ekle",
+    "markNoShow": "Gelmedi",
+    "markedNoShowTitle": "Seans gelmedi olarak işaretlendi"
   },
   "therapistSettingsView": {
     "title": "Ayarlar",

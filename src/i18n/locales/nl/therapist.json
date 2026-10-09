@@ -2052,7 +2052,9 @@
     "nothingBooked": "Hier is nog niets geboekt.",
     "defaultClientName": "Cliënt",
     "markComplete": "Markeren als voltooid",
-    "completeAndAddNotes": "Voltooien & notities toevoegen"
+    "completeAndAddNotes": "Voltooien & notities toevoegen",
+    "markNoShow": "Niet verschenen",
+    "markedNoShowTitle": "Sessie gemarkeerd als niet verschenen"
   },
   "quietModeCard": {
     "loading": "Stille modus laden…",
@@ -2450,7 +2452,9 @@
     "highlyEngaged": "Sterk betrokken",
     "avgLatestMood": "Gem. laatste stemming",
     "scaleHint": "schaal 1–10",
-    "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave."
+    "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave.",
+    "noShowRate": "Niet-verschijningspercentage",
+    "last30Days": "Laatste 30 dagen"
   },
   "therapistIntegrationsCard": {
     "title": "Gekoppelde integraties",

@@ -1172,7 +1172,9 @@
     "highlyEngaged": "높은 참여도",
     "avgLatestMood": "최근 평균 기분",
     "scaleHint": "1~10점 척도",
-    "footerNote": "종합 화면입니다. 개별 내담자를 자세히 보려면 내담자 화면에서 프로필을 열어주세요."
+    "footerNote": "종합 화면입니다. 개별 내담자를 자세히 보려면 내담자 화면에서 프로필을 열어주세요.",
+    "noShowRate": "노쇼율",
+    "last30Days": "최근 30일"
   },
   "therapistCard": {
     "defaultName": "치료사",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "아직 예약된 세션이 없습니다.",
     "defaultClientName": "내담자",
     "markComplete": "완료로 표시",
-    "completeAndAddNotes": "완료 및 노트 추가"
+    "completeAndAddNotes": "완료 및 노트 추가",
+    "markNoShow": "노쇼",
+    "markedNoShowTitle": "세션이 노쇼로 표시되었습니다"
   },
   "therapistSettingsView": {
     "title": "설정",

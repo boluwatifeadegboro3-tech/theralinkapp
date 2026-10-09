@@ -1172,7 +1172,9 @@
     "highlyEngaged": "高いエンゲージメント",
     "avgLatestMood": "直近の平均気分",
     "scaleHint": "1〜10のスケール",
-    "footerNote": "これは集計ビューのみです。個々のクライアントについて詳しく見るには、「クライアント」画面からプロフィールを開いてください。"
+    "footerNote": "これは集計ビューのみです。個々のクライアントについて詳しく見るには、「クライアント」画面からプロフィールを開いてください。",
+    "noShowRate": "無断欠席率",
+    "last30Days": "過去30日間"
   },
   "therapistCard": {
     "defaultName": "セラピスト",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "まだ予約はありません。",
     "defaultClientName": "クライアント",
     "markComplete": "完了にする",
-    "completeAndAddNotes": "完了してノートを追加"
+    "completeAndAddNotes": "完了してノートを追加",
+    "markNoShow": "無断欠席",
+    "markedNoShowTitle": "セッションを無断欠席としてマークしました"
   },
   "therapistSettingsView": {
     "title": "設定",

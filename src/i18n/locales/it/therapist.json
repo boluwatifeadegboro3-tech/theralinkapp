@@ -1172,7 +1172,9 @@
     "highlyEngaged": "Molto coinvolti",
     "avgLatestMood": "Umore medio più recente",
     "scaleHint": "scala 1–10",
-    "footerNote": "Solo vista aggregata. Per approfondire un singolo cliente, apri il suo profilo dalla vista Clienti."
+    "footerNote": "Solo vista aggregata. Per approfondire un singolo cliente, apri il suo profilo dalla vista Clienti.",
+    "noShowRate": "Tasso di assenze",
+    "last30Days": "Ultimi 30 giorni"
   },
   "therapistCard": {
     "defaultName": "Terapeuta",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "Ancora niente prenotato qui.",
     "defaultClientName": "Cliente",
     "markComplete": "Segna come completata",
-    "completeAndAddNotes": "Completa e aggiungi note"
+    "completeAndAddNotes": "Completa e aggiungi note",
+    "markNoShow": "Non presentato",
+    "markedNoShowTitle": "Sessione contrassegnata come non presentata"
   },
   "therapistSettingsView": {
     "title": "Impostazioni",

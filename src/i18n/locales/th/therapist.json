@@ -1172,7 +1172,9 @@
     "highlyEngaged": "มีส่วนร่วมสูง",
     "avgLatestMood": "อารมณ์เฉลี่ยล่าสุด",
     "scaleHint": "มาตราส่วน 1–10",
-    "footerNote": "มุมมองภาพรวมเท่านั้น หากต้องการดูรายละเอียดของผู้รับบริการรายใดรายหนึ่ง ให้เปิดโปรไฟล์ของพวกเขาจากหน้าผู้รับบริการ"
+    "footerNote": "มุมมองภาพรวมเท่านั้น หากต้องการดูรายละเอียดของผู้รับบริการรายใดรายหนึ่ง ให้เปิดโปรไฟล์ของพวกเขาจากหน้าผู้รับบริการ",
+    "noShowRate": "อัตราการไม่มาตามนัด",
+    "last30Days": "30 วันที่ผ่านมา"
   },
   "therapistCard": {
     "defaultName": "Therapist",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "ยังไม่มีการจองที่นี่",
     "defaultClientName": "Client",
     "markComplete": "ทำเครื่องหมายเสร็จสิ้น",
-    "completeAndAddNotes": "เสร็จสิ้นและเพิ่มบันทึก"
+    "completeAndAddNotes": "เสร็จสิ้นและเพิ่มบันทึก",
+    "markNoShow": "ไม่มาตามนัด",
+    "markedNoShowTitle": "บันทึกเซสชันเป็นไม่มาตามนัด"
   },
   "therapistSettingsView": {
     "title": "Settings",

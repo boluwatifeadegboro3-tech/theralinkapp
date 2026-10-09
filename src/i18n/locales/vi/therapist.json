@@ -1172,7 +1172,9 @@
     "highlyEngaged": "Gắn kết cao",
     "avgLatestMood": "Tâm trạng gần nhất TB",
     "scaleHint": "thang điểm 1–10",
-    "footerNote": "Chỉ là góc nhìn tổng hợp. Để tìm hiểu sâu về một khách hàng cụ thể, hãy mở hồ sơ của họ từ mục Khách hàng."
+    "footerNote": "Chỉ là góc nhìn tổng hợp. Để tìm hiểu sâu về một khách hàng cụ thể, hãy mở hồ sơ của họ từ mục Khách hàng.",
+    "noShowRate": "Tỷ lệ không đến",
+    "last30Days": "30 ngày qua"
   },
   "therapistCard": {
     "defaultName": "Chuyên gia trị liệu",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "Chưa có gì được đặt lịch ở đây.",
     "defaultClientName": "Khách hàng",
     "markComplete": "Đánh dấu hoàn thành",
-    "completeAndAddNotes": "Hoàn thành & thêm ghi chú"
+    "completeAndAddNotes": "Hoàn thành & thêm ghi chú",
+    "markNoShow": "Không đến",
+    "markedNoShowTitle": "Buổi đã được đánh dấu là không đến"
   },
   "therapistSettingsView": {
     "title": "Cài đặt",

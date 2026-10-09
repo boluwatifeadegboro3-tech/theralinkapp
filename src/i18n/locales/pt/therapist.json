@@ -1172,7 +1172,9 @@
     "highlyEngaged": "Altamente engajados",
     "avgLatestMood": "Humor médio recente",
     "scaleHint": "escala de 1 a 10",
-    "footerNote": "Visão apenas agregada. Para se aprofundar em um cliente específico, abra o perfil dele na visão Clientes."
+    "footerNote": "Visão apenas agregada. Para se aprofundar em um cliente específico, abra o perfil dele na visão Clientes.",
+    "noShowRate": "Taxa de não comparecimento",
+    "last30Days": "Últimos 30 dias"
   },
   "therapistCard": {
     "defaultName": "Terapeuta",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "Nada agendado aqui ainda.",
     "defaultClientName": "Cliente",
     "markComplete": "Marcar como concluída",
-    "completeAndAddNotes": "Concluir e adicionar notas"
+    "completeAndAddNotes": "Concluir e adicionar notas",
+    "markNoShow": "Não compareceu",
+    "markedNoShowTitle": "Sessão marcada como não comparecimento"
   },
   "therapistSettingsView": {
     "title": "Configurações",

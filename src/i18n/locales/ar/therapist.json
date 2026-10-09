@@ -1172,7 +1172,9 @@
     "highlyEngaged": "منخرط بشدة",
     "avgLatestMood": "متوسط أحدث مزاج",
     "scaleHint": "مقياس من 1 إلى 10",
-    "footerNote": "عرض مجمّع فقط. للتعمق في أي عميل فردي، افتح ملفه من عرض العملاء."
+    "footerNote": "عرض مجمّع فقط. للتعمق في أي عميل فردي، افتح ملفه من عرض العملاء.",
+    "noShowRate": "معدل عدم الحضور",
+    "last30Days": "آخر 30 يومًا"
   },
   "therapistCard": {
     "defaultName": "معالج",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "لا شيء محجوز هنا بعد.",
     "defaultClientName": "عميل",
     "markComplete": "تحديد كمكتمل",
-    "completeAndAddNotes": "إكمال وإضافة ملاحظات"
+    "completeAndAddNotes": "إكمال وإضافة ملاحظات",
+    "markNoShow": "لم يحضر",
+    "markedNoShowTitle": "تم تمييز الجلسة كعدم حضور"
   },
   "therapistSettingsView": {
     "title": "الإعدادات",

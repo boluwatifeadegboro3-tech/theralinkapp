@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
-import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil } from 'lucide-react';
+import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
 import { addMinutes, isSameDay, parseISO } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -149,6 +149,19 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
     }
   };
 
+  const markNoShow = async (session: VideoSession) => {
+    const { error } = await supabase
+      .from('therapist_client_video_sessions')
+      .update({ status: 'no_show' })
+      .eq('id', session.id);
+    if (error) {
+      toast({ title: t('therapistSessionsView.updateErrorTitle'), description: t('therapistSessionsView.updateErrorDesc'), variant: 'destructive' });
+      return;
+    }
+    toast({ title: t('therapistSessionsView.markedNoShowTitle') });
+    load();
+  };
+
   const list = buckets[tab];
 
 
@@ -239,6 +252,14 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
                     disabled={!onOpenSessionNotes || !clientIdFor(s.therapist_client_id)}
                   >
                     <Pencil className="h-3.5 w-3.5" /> {t('therapistSessionsView.completeAndAddNotes')}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="gap-1.5 text-xs text-muted-foreground"
+                    onClick={() => markNoShow(s)}
+                  >
+                    <UserX className="h-3.5 w-3.5" /> {t('therapistSessionsView.markNoShow')}
                   </Button>
                 </div>
               )}

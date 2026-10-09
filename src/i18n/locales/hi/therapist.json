@@ -2064,7 +2064,9 @@
     "riskFlags": "जोखिम फ़्लैग",
     "scaleHint": "1-10 का पैमाना",
     "sessionsThisWeek": "इस सप्ताह के सत्र",
-    "title": "एनालिटिक्स"
+    "title": "एनालिटिक्स",
+    "noShowRate": "नो-शो दर",
+    "last30Days": "पिछले 30 दिन"
   },
   "therapistBottomNav": {
     "items": {
@@ -2519,7 +2521,9 @@
     "title": "सत्र",
     "updateErrorDesc": "सत्र अपडेट नहीं किया जा सका। कृपया फिर से प्रयास करें।",
     "updateErrorTitle": "त्रुटि",
-    "viewRequests": "अनुरोध देखें"
+    "viewRequests": "अनुरोध देखें",
+    "markNoShow": "नो-शो",
+    "markedNoShowTitle": "सत्र को नो-शो के रूप में चिह्नित किया गया"
   },
   "therapistSettingsView": {
     "allowMessagingDesc": "जब आप Theralink खोलते हैं तो संदेश दिखाई देते हैं। संकट-भाषा वाले अलर्ट हमेशा टूट कर आते हैं।",

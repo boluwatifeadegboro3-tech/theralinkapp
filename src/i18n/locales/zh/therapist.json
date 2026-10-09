@@ -1172,7 +1172,9 @@
     "highlyEngaged": "高度参与",
     "avgLatestMood": "最近平均心情",
     "scaleHint": "1–10 分制",
-    "footerNote": "仅为汇总视图。若要深入了解某位客户，请从“客户”视图打开其档案。"
+    "footerNote": "仅为汇总视图。若要深入了解某位客户，请从“客户”视图打开其档案。",
+    "noShowRate": "未出席率",
+    "last30Days": "过去30天"
   },
   "therapistCard": {
     "defaultName": "治疗师",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "此处暂无预定内容。",
     "defaultClientName": "客户",
     "markComplete": "标记为完成",
-    "completeAndAddNotes": "完成并添加笔记"
+    "completeAndAddNotes": "完成并添加笔记",
+    "markNoShow": "未出席",
+    "markedNoShowTitle": "会话已标记为未出席"
   },
   "therapistSettingsView": {
     "title": "设置",

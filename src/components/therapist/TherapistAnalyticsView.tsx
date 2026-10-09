@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Activity, TrendingUp, TrendingDown, Users, ClipboardCheck, CalendarDays } from 'lucide-react';
+import { Activity, TrendingUp, TrendingDown, Users, ClipboardCheck, CalendarDays, UserX } from 'lucide-react';
 import type { Client, Assignment } from './types';
 import { CaseloadHealth } from './CaseloadHealth';
 
@@ -8,13 +8,15 @@ interface TherapistAnalyticsViewProps {
   activeClients: Client[];
   assignments: Assignment[];
   sessionsThisWeek: number;
+  /** % of resolved sessions (completed + no-show) over the last 30 days that were no-shows. null when there's no resolved-session data yet to compute a rate from. */
+  noShowRate?: number | null;
 }
 
 /**
  * Therapist Analytics view — aggregate caseload signals only, no per-client PHI.
  * Composes existing CaseloadHealth with headline metrics derived from loaded data.
  */
-export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek }: TherapistAnalyticsViewProps) {
+export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek, noShowRate }: TherapistAnalyticsViewProps) {
   const { t } = useTranslation('therapist');
   const metrics = useMemo(() => {
     const total = activeClients.length;
@@ -73,6 +75,15 @@ export function TherapistAnalyticsView({ activeClients, assignments, sessionsThi
         />
         <MetricCard icon={ClipboardCheck} label={t('therapistAnalyticsView.homeworkCompletion')} value={`${metrics.completionRate}%`} />
         <MetricCard icon={CalendarDays} label={t('therapistAnalyticsView.sessionsThisWeek')} value={sessionsThisWeek.toString()} />
+        {noShowRate !== null && noShowRate !== undefined && (
+          <MetricCard
+            icon={UserX}
+            label={t('therapistAnalyticsView.noShowRate')}
+            value={`${noShowRate}%`}
+            hint={t('therapistAnalyticsView.last30Days')}
+            tone={noShowRate > 0 ? 'warning' : 'neutral'}
+          />
+        )}
         <MetricCard icon={TrendingUp} label={t('therapistAnalyticsView.highlyEngaged')} value={metrics.engagedHigh.toString()} />
         <MetricCard icon={Activity} label={t('therapistAnalyticsView.avgLatestMood')} value={metrics.avgMood ?? '—'} hint={t('therapistAnalyticsView.scaleHint')} />
       </div>

@@ -1172,7 +1172,9 @@
     "highlyEngaged": "Sehr engagiert",
     "avgLatestMood": "Ø letzte Stimmung",
     "scaleHint": "Skala 1–10",
-    "footerNote": "Nur eine Gesamtübersicht. Um sich mit einem einzelnen Klienten zu befassen, öffnen Sie dessen Profil in der Klienten-Ansicht."
+    "footerNote": "Nur eine Gesamtübersicht. Um sich mit einem einzelnen Klienten zu befassen, öffnen Sie dessen Profil in der Klienten-Ansicht.",
+    "noShowRate": "Nichtteilnahme-Quote",
+    "last30Days": "Letzte 30 Tage"
   },
   "therapistCard": {
     "defaultName": "Therapeut",
@@ -1529,7 +1531,9 @@
     "nothingBooked": "Hier ist noch nichts gebucht.",
     "defaultClientName": "Klient",
     "markComplete": "Als abgeschlossen markieren",
-    "completeAndAddNotes": "Abschließen & Notizen hinzufügen"
+    "completeAndAddNotes": "Abschließen & Notizen hinzufügen",
+    "markNoShow": "Nicht erschienen",
+    "markedNoShowTitle": "Sitzung als nicht erschienen markiert"
   },
   "therapistSettingsView": {
     "title": "Einstellungen",
