@@ -114,7 +114,7 @@ export function InnerCriticTranslator() {
     setCurrentPromptIndex((prev) => (prev + 1) % translationPrompts.length);
   };
 
-  const useExample = (example: { critic: string; compassionate: string }) => {
+  const applyExample = (example: { critic: string; compassionate: string }) => {
     setCriticStatement(example.critic);
     setTranslation(example.compassionate);
   };
@@ -278,7 +278,7 @@ export function InnerCriticTranslator() {
                       key={i}
                       variant="outline"
                       size="sm"
-                      onClick={() => useExample(ex)}
+                      onClick={() => applyExample(ex)}
                       className="text-xs h-7"
                     >
                       "{ex.critic.slice(0, 15)}..."

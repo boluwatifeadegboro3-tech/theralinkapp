@@ -129,11 +129,12 @@ function getWhyExplanation(reason: string, latestCheckIn: CheckIn | null): strin
         : "This can help ease anxious feelings and bring you back to the present.";
     case 'mood':
       return "Especially helpful when your mood is low.gentle and supportive.";
-    case 'time':
+    case 'time': {
       const hour = new Date().getHours();
-      return hour < 12 
+      return hour < 12
         ? "A good morning practice to set the tone for your day."
         : "Perfect for winding down in the evening.";
+    }
     case 'familiarity':
       return "You've practiced this before.building on what works for you.";
     case 'variety':
