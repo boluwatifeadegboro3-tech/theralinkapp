@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { BookOpen, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -55,7 +56,7 @@ export function WeeklyReflection() {
           do_over: doOver,
         },
       });
-      toast({ title: t('weeklyReflection.toastSavedTitle'), description: t('weeklyReflection.toastSavedDescription') });
+      notifySaved(t('weeklyReflection.toastSavedTitle'));
       loadLatest();
     } finally {
       setSaving(false);

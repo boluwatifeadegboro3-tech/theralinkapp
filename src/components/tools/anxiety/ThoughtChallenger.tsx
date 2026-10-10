@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Brain, ChevronRight, ChevronLeft, Plus, History } from 'lucide-react';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -112,7 +113,7 @@ export function ThoughtChallenger() {
     if (error) {
       toast.error(t('thoughtChallenger.toastSaveFailedTitle'));
     } else {
-      toast.success(t('thoughtChallenger.saved'));
+      notifySaved(t('thoughtChallenger.saved'));
       resetForm();
       fetchHistory();
     }

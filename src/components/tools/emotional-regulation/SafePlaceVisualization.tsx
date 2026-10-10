@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,7 +48,7 @@ export function SafePlaceVisualization() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'safe_place', entry_data: place as any }]);
     setSavedPlace(place);
-    toast({ title: t('tools.safePlace.placeSaved'), description: t('tools.safePlace.placeSavedDesc') });
+    notifySaved(t('tools.safePlace.placeSaved'));
   }
 
   if (loading) {

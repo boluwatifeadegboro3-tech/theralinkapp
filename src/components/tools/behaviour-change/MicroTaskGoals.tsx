@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -74,7 +75,7 @@ export function MicroTaskGoals() {
     const updated = [goal, ...goals];
     setGoals(updated);
     setNewGoal('');
-    saveData(updated);
+    saveData(updated).then(() => notifySaved(goal.title));
   }
 
   function deleteGoal(goalId: string) {

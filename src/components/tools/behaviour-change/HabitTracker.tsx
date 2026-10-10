@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -81,7 +82,7 @@ export function HabitTracker() {
     setNewHabit('');
     const ok = await saveData(updated, entries);
     if (ok) {
-      toast({ title: t('habitTracker.habitAdded'), description: habit.name });
+      notifySaved(t('habitTracker.habitAdded'));
     } else {
       setHabits(previousHabits);
       toast({ title: t('habitTracker.toastSaveFailedTitle'), variant: 'destructive' });

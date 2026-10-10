@@ -39,7 +39,6 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
   const themes = [
     { value: 'light', label: t('appearanceSettings.themeLight'), icon: Sun },
     { value: 'dark', label: t('appearanceSettings.themeDark'), icon: Moon },
-    { value: 'system', label: t('appearanceSettings.themeSystem'), icon: Monitor },
   ];
 
   const voices = [
@@ -67,7 +66,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {themes.map(({ value, label, icon: Icon }) => (
               <button
                 key={value}

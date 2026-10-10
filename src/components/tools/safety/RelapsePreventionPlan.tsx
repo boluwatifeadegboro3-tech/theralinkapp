@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -70,10 +71,7 @@ export function RelapsePreventionPlan() {
       tool_type: 'relapse_prevention',
       entry_data: plan as any,
     }]);
-    toast({
-      title: t('relapsePreventionPlan.toastSavedTitle', 'Plan saved'),
-      description: t('relapsePreventionPlan.toastSavedDesc', 'Your relapse prevention plan has been updated.'),
-    });
+    notifySaved(t('relapsePreventionPlan.toastSavedTitle', 'Plan saved'));
   }
 
   function addItem(key: keyof RelapsePlan) {
