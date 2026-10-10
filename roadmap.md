@@ -20,5 +20,9 @@
 - [x] Smart back skips deleted screens
 - [x] Resume unfinished exercises from the dashboard (grounding first)
 - [x] Launch audit: open every main screen, fix dead addresses
+- [x] Deploy the check-in question function and verify it answers live
+- [x] Security surface review: public lookups and therapist client views confirmed safe
+- [x] Confirm tools, moments and focus actions all feed Progress
+- [x] Live test: evening ritual saves to history; check-in follows up and summarises accurately
 - [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
 - [ ] Publish preview changes (waiting: user presses Publish)
