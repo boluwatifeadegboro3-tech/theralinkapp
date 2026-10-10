@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { Plus, Trash2, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -64,6 +65,7 @@ export function TriggerTracker() {
         tool_type: 'trigger_tracker',
         entry_data: { situation, emotion, intensity, response },
       });
+      notifySaved();
       setSituation('');
       setEmotion('');
       setIntensity(5);
