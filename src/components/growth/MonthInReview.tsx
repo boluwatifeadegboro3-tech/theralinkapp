@@ -189,7 +189,7 @@ function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
           <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore', { month: stats.label })}</p>
           {stats.wellbeingScore != null && (
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
-              {bandLabel(t, bandFor100(stats.wellbeingScore))}
+              {bandLabel(t as any, bandFor100(stats.wellbeingScore))}
             </span>
           )}
           {delta !== null && delta !== 0 && (

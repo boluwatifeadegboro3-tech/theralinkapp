@@ -297,7 +297,7 @@ export default function Auth() {
           if (data?.user?.id) {
             await syncQuestionnaireToProfile(data.user.id);
             try {
-              await supabase.from('legal_acceptances').insert({
+              await (supabase as any).from('legal_acceptances').insert({
                 user_id: data.user.id,
                 kind: 'client_terms',
                 version: CLIENT_TERMS_VERSION,
