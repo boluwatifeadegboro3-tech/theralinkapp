@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Timer, Play, Pause, StopCircle, RotateCcw, CheckCircle } from 'lucide-react';
@@ -102,10 +103,7 @@ export function RuminationTimer() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ 
-        title: t('ruminationTimer.sessionSaved'), 
-        description: t('ruminationTimer.sessionSavedDesc') 
-      });
+      notifySaved(t('ruminationTimer.sessionSaved'));
       handleReset();
     }
   });

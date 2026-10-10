@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Battery, BatteryLow, BatteryWarning, ChevronRight, RotateCcw, TrendingDown, History } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -151,6 +152,7 @@ export function BurnoutDiagnostic() {
     } else {
       setResults(data);
       setStep(9);
+      notifySaved(t('burnoutDiagnostic.savedTitle', 'Assessment saved'));
       fetchHistory();
     }
     setLoading(false);

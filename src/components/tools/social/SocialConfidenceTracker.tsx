@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Users, Plus, CheckCircle2, XCircle, Clock, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -110,7 +111,7 @@ export function SocialConfidenceTracker() {
       setNewDifficulty(5);
       setAddingNew(false);
       triggerIntelligenceUpdate();
-      toast.success(t('socialConfidence.toastAddedTitle'));
+      notifySaved(t('socialConfidence.toastAddedTitle'));
     } else {
       toast.error(t('socialConfidence.toastAddFailedTitle'));
     }

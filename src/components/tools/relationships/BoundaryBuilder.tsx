@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Plus, Check, X, AlertCircle } from 'lucide-react';
@@ -103,7 +104,7 @@ export function BoundaryBuilder() {
       setSelectedArea('');
       setBoundary('');
       setResponseScript('');
-      toast({ title: t('boundaryBuilder.boundaryAdded'), description: t('boundaryBuilder.boundaryAddedDesc') });
+      notifySaved(t('boundaryBuilder.boundaryAdded'));
     }
   });
 
@@ -124,7 +125,7 @@ export function BoundaryBuilder() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boundaries'] });
-      toast({ title: t('boundaryBuilder.enforced'), description: t('boundaryBuilder.enforcedDesc') });
+      notifySaved(t('boundaryBuilder.enforced'));
     }
   });
 

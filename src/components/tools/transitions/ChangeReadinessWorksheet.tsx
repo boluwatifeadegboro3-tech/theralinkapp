@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Compass, ChevronRight, Save, RotateCcw, History, ChevronDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -157,7 +158,7 @@ export function ChangeReadinessWorksheet() {
         }, ...prev]);
       }
       triggerIntelligenceUpdate();
-      toast.success(t('changeReadiness.toastSavedTitle'));
+      notifySaved(t('changeReadiness.toastSavedTitle'));
       setTransition('');
       setStage(null);
       setResponses(['', '', '']);

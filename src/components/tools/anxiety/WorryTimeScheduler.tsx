@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Plus, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
@@ -117,7 +118,7 @@ export function WorryTimeScheduler() {
       setNewWorry('');
       setIsAddingWorry(false);
       setRevisitOption('in2Hours');
-      toast({ title: t('worryTimeScheduler.worryParked'), description: t('worryTimeScheduler.worryParkedDesc') });
+      notifySaved(t('worryTimeScheduler.worryParked'));
     },
     onError: (error: Error) => {
       toast({ title: t('worryTimeScheduler.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
@@ -149,7 +150,7 @@ export function WorryTimeScheduler() {
       queryClient.invalidateQueries({ queryKey: ['worry-entries'] });
       setProcessingWorry(null);
       setResolution('');
-      toast({ title: t('worryTimeScheduler.worryProcessed'), description: t('worryTimeScheduler.worryProcessedDesc') });
+      notifySaved(t('worryTimeScheduler.worryProcessed'));
     },
     onError: (error: Error) => {
       toast({ title: t('worryTimeScheduler.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });

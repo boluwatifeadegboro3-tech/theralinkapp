@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
 import { Brain, Play, Pause, RotateCcw, Plus, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -123,7 +124,7 @@ export function FocusBlockScheduler() {
         entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
       });
       if (error) throw error;
-      toast.success(t('focusBlock.toastSavedTitle'));
+      notifySaved(t('focusBlock.toastSavedTitle'));
       // Reset
       setPhase('setup');
       setTask('');

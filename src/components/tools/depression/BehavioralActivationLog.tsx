@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, Plus, Star, Check, Calendar } from 'lucide-react';
@@ -84,7 +85,7 @@ export function BehavioralActivationLog() {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
       setNewActivity('');
       setIsAdding(false);
-      toast({ title: t('behavioralActivation.activityAdded'), description: t('behavioralActivation.activityAddedDesc') });
+      notifySaved(t('behavioralActivation.activityAdded'));
     },
     onError: (error: Error) => {
       toast({ title: t('behavioralActivation.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
@@ -114,7 +115,7 @@ export function BehavioralActivationLog() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
       setRatingActivity(null);
-      toast({ title: t('behavioralActivation.niceWork'), description: t('behavioralActivation.activityLogged') });
+      notifySaved(t('behavioralActivation.niceWork'));
     },
     onError: (error: Error) => {
       toast({ title: t('behavioralActivation.toastSaveFailedTitle'), description: error.message, variant: 'destructive' });
