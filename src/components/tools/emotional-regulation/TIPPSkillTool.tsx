@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
 import { Thermometer, Zap, Wind, Waves, ChevronRight, CheckCircle2, RotateCcw, Save } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -150,7 +151,7 @@ export function TIPPSkillTool() {
         },
       });
       if (error) throw error;
-      toast.success(t('tippSkillTool.toastSaved', 'TIPP session saved'));
+      notifySaved(t('tippSkillTool.toastSaved', 'TIPP session saved'));
       setPhase('saved');
     } catch {
       toast.error(t('tippSkillTool.toastSaveFailed', 'Could not save. try again'));

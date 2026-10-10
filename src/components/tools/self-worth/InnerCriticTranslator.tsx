@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ArrowRight, Sparkles, Save, Book, Trash2 } from 'lucide-react';
@@ -85,10 +86,7 @@ export function InnerCriticTranslator() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
-      toast({
-        title: t('innerCriticTranslator.toastSavedTitle'),
-        description: t('innerCriticTranslator.toastSavedDescription'),
-      });
+      notifySaved(t('innerCriticTranslator.toastSavedTitle'));
       setCriticStatement('');
       setTranslation('');
       setCurrentPromptIndex(0);

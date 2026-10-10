@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TreeDeciduous, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Target, Leaf, RotateCcw } from 'lucide-react';
@@ -55,10 +56,7 @@ export function WorryTree() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-tool-entries'] });
-      toast({
-        title: t('worryTree.toastSavedTitle'),
-        description: t('worryTree.toastSavedDescription'),
-      });
+      notifySaved(t('worryTree.toastSavedTitle'));
     },
   });
 

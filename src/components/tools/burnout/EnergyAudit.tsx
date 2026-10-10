@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Battery, BatteryLow, BatteryMedium, BatteryFull, Plus, Minus, Zap } from 'lucide-react';
@@ -78,7 +79,7 @@ export function EnergyAudit() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: t('energyAudit.saved'), description: t('energyAudit.savedDesc') });
+      notifySaved(t('energyAudit.saved'));
       setEntries([]);
     },
     onError: (error: Error) => {

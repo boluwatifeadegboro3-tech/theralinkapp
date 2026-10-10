@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Plus, Trash2, Check, ChevronUp, ChevronDown, Target, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -77,7 +78,7 @@ export function ExposureLadder() {
     if (error) {
       toast.error(t('exposureLadder.toastAddFailedTitle'));
     } else {
-      toast.success(t('exposureLadder.added'));
+      notifySaved(t('exposureLadder.added'));
       setNewFear('');
       setNewIntensity([5]);
       setIsAdding(false);
@@ -101,7 +102,7 @@ export function ExposureLadder() {
     if (error) {
       toast.error(t('exposureLadder.toastRecordFailedTitle'));
     } else {
-      toast.success(successful ? t('exposureLadder.greatProgress') : t('exposureLadder.everyAttempt'));
+      notifySaved(successful ? t('exposureLadder.greatProgress') : t('exposureLadder.everyAttempt'));
       fetchItems();
     }
   };

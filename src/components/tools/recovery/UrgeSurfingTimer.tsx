@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
 import { Waves, Play, Pause, CheckCircle2, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -129,7 +130,7 @@ export function UrgeSurfingTimer() {
         },
       });
       if (error) throw error;
-      toast.success(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
+      notifySaved(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
       setPhase('saved');
     } catch {
       toast.error(t('urgeSurfingTimer.toastSaveFailed', 'Could not save'));
