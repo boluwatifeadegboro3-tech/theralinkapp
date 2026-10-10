@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -41,7 +42,7 @@ export function SelfSoothingKit() {
   async function saveKit() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'self_soothing_kit', entry_data: kit as any }]);
-    toast({ title: t('tools.selfSoothing.kitSaved'), description: t('tools.selfSoothing.kitSavedDesc') });
+    notifySaved(t('tools.selfSoothing.kitSaved'));
   }
 
   function addItem(sense: string) {

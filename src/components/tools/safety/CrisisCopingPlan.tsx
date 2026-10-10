@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -82,7 +83,7 @@ export function CrisisCopingPlan() {
       tool_type: 'crisis_coping_plan',
       entry_data: plan as any,
     }]);
-    toast({ title: t('crisisCopingPlan.toastSavedTitle'), description: t('crisisCopingPlan.savedDesc') });
+    notifySaved(t('crisisCopingPlan.toastSavedTitle'));
   }
 
   function addItem(key: keyof CrisisPlan) {

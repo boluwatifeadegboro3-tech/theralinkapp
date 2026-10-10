@@ -527,7 +527,7 @@ export default function TherapistSignup() {
       if (error) throw error;
 
       try {
-        await supabase.from('legal_acceptances').insert({
+        await (supabase as any).from('legal_acceptances').insert({
           user_id: userId,
           kind: 'therapist_agreement',
           version: THERAPIST_AGREEMENT_VERSION,

@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { SAVED_NAV_EVENT } from "@/lib/notifySaved";
 import { ThemeProvider } from "next-themes";
 import { motion, useReducedMotion } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -216,6 +217,19 @@ const RouteTransition = () => {
 };
 
 
+const SavedNavListener = () => {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const onNav = (e: Event) => {
+      const to = (e as CustomEvent<string>).detail;
+      if (typeof to === 'string' && to.startsWith('/')) navigate(to);
+    };
+    window.addEventListener(SAVED_NAV_EVENT, onNav);
+    return () => window.removeEventListener(SAVED_NAV_EVENT, onNav);
+  }, [navigate]);
+  return null;
+};
+
 const RootLayout = () => {
   useIdlePrefetch();
   useIsScrolling();
@@ -231,6 +245,7 @@ const RootLayout = () => {
       <Suspense fallback={<InitialLoader />}>
         <AppShell>
           <SkipLink />
+          <SavedNavListener />
           <RouteTransition />
           <ResumeCheckInBanner />
           {/* Mounted once at the root (not per-page) so it survives every
@@ -386,7 +401,7 @@ const router = createBrowserRouter(
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         {/* Route-state updates run inside React.startTransition by default in
             v7, so an already-rendered page stays on screen (instead of snapping
             to the Suspense fallback) while the next route's chunk resolves. */}

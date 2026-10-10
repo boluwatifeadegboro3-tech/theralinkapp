@@ -57,7 +57,7 @@ interface UserPreferences {
 }
 
 const defaultPreferences: UserPreferences = {
-  theme: 'system',
+  theme: 'light',
   text_size: 'medium',
   checkin_reminder_enabled: true,
   email_circle_reminders: true,
@@ -235,7 +235,7 @@ export default function Profile() {
         .single();
 
       if (data) {
-        const nextTheme = data.theme || 'system';
+        const nextTheme = data.theme === 'dark' ? 'dark' : 'light';
         const rawTextSize = (data as Record<string, unknown>).text_size;
         const nextTextSize: TextSize = rawTextSize === 'small' || rawTextSize === 'large' ? rawTextSize : 'medium';
         setPreferences({
@@ -255,7 +255,9 @@ export default function Profile() {
         // and the saved theme persists across devices. Only sync an explicit
         // choice — a never-set preference (data.theme null) must not push
         // 'system' over the app's light default (App.tsx's ThemeProvider).
-        if (data.theme && data.theme !== theme) setTheme(data.theme);
+        // Only an explicit Dark choice may switch the app to dark; 'system' or
+        // unset must never follow the device into dark mode.
+        if (nextTheme !== theme) setTheme(nextTheme);
         // Same idea for text size: sync the server-stored value into the
         // localStorage-backed hook so it persists across devices, without
         // overriding a choice already applied from this device's cache.

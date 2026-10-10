@@ -1,3 +1,4 @@
+import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { ClipboardList, Save, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -84,7 +85,7 @@ export function SessionPrep() {
         },
       });
       if (error) throw error;
-      toast({ title: t('sessionPrep.toastSavedTitle'), description: t('sessionPrep.toastSavedDescription') });
+      notifySaved(t('sessionPrep.toastSavedTitle'));
       loadDraft();
     } catch (e) {
       toast({ title: t('sessionPrep.toastSaveFailedTitle'), description: e instanceof Error ? e.message : undefined, variant: 'destructive' });
