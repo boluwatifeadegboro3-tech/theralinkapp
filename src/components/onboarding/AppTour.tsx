@@ -513,6 +513,12 @@ export function AppTour() {
 
   if (!current) return null;
 
+  // Hard stop: never render during sign-up or setup, whatever triggered it.
+  const SETUP_ROUTES = ['/auth', '/role-select', '/onboarding', '/therapist/onboarding', '/therapist-pending', '/reset-password', '/become-therapist'];
+  const inSetup = SETUP_ROUTES.some((r) => location.pathname === r || location.pathname.startsWith(`${r}/`));
+  const setupDone = isTherapist || !!profile?.onboarding_completed;
+  if (inSetup || !setupDone) return null;
+
   return (
     <AnimatePresence>
       {canShow && (

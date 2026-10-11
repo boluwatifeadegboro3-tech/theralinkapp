@@ -6,9 +6,10 @@ interface Props {
   title?: string
   body?: string
   url?: string
+  cta?: string
 }
 
-const AppNotificationEmail = ({ title, body, url = 'https://theralinkapp.me' }: Props) => (
+const AppNotificationEmail = ({ title, body, cta, url = 'https://theralinkapp.me' }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>{title || 'You have a new notification on Theralink'}</Preview>
@@ -17,8 +18,9 @@ const AppNotificationEmail = ({ title, body, url = 'https://theralinkapp.me' }: 
         <Heading style={h1}>{title || 'You have a new notification'}</Heading>
         {body ? <Text style={text}>{body}</Text> : null}
         <Section style={{ textAlign: 'center', margin: '32px 0' }}>
-          <Button href={url} style={button}>Open Theralink</Button>
+          <Button href={url} style={button}>{cta || "Open in Theralink"}</Button>
         </Section>
+        <Text style={footer}>Or open this link: {url}</Text>
         <Text style={footer}>
           You can choose which emails you get in Theralink under Settings, Notifications.
         </Text>
