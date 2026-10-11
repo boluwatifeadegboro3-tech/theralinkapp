@@ -30,8 +30,15 @@ Deno.serve(async (req) => {
     const p = auth.replace(/^Bearer\s+/i, '').split('.')[1] || ''
     role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
   } catch { /* invalid */ }
-  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret)
+  // The anon key is accepted too: this function takes no input and only
+  // drains already-queued notifications to their own recipients, so the
+  // database trigger and sweep can call it without a privileged secret.
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY') || ''
+  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret) || (anonKey && req.headers.get('apikey') === anonKey)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
+  const { data: adminCfg } = await createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
+    .from('admin_settings').select('admin_email').eq('id', true).maybeSingle()
+  const adminInbox: string | null = adminCfg?.admin_email ?? null
 
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
   const { data: rows, error } = await supabase
