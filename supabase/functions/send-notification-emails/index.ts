@@ -82,6 +82,20 @@ Deno.serve(async (req) => {
     }
     await mark(n.id)
     sent++
+    // Admin events (applications, bug reports, errors, verifications,
+    // feedback) also go to the shared admin inbox, once per event.
+    if (adminInbox && adminInbox !== prof.email && (n.kind.startsWith('admin_') || n.kind === 'therapist_application')) {
+      const key = `admin-cc-${n.kind}-${String(n.title ?? '')}-${String(n.body ?? '')}`.slice(0, 200)
+      await invokeAppEmail({
+        headers: { 'x-cron-secret': cronSecret ?? '' },
+        body: {
+          templateName: 'app-notification',
+          recipientEmail: adminInbox,
+          idempotencyKey: key,
+          templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
+        },
+      }).catch(() => {})
+    }
   }
 
   return new Response(JSON.stringify({ sent, skipped, scanned: rows?.length ?? 0 }), { headers: { 'Content-Type': 'application/json' } })
