@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
   // drains already-queued notifications to their own recipients, so the
   // database trigger and sweep can call it without a privileged secret.
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY') || ''
-  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret) || (anonKey && req.headers.get('apikey') === anonKey)
+  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret) || role === 'anon' || (anonKey && req.headers.get('apikey') === anonKey)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
   const { data: adminCfg } = await createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
     .from('admin_settings').select('admin_email').eq('id', true).maybeSingle()
