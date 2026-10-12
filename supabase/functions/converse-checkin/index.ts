@@ -242,7 +242,9 @@ Return ONLY JSON:
 
     if (!res.ok) {
       console.warn("converse-checkin gateway", res.status, await res.text().catch(() => ""));
-      return json({ source: res.status === 429 ? "rate_limited" : "gateway_error" }, res.status === 402 ? 402 : 200);
+      // 200 on purpose: the check-in has a built-in question fallback, so an
+      // AI outage (incl. 402 out of credits) must never surface as an error.
+      return json({ source: res.status === 429 ? "rate_limited" : res.status === 402 ? "credits_exhausted" : "gateway_error" }, 200);
     }
 
     const data = await res.json();
