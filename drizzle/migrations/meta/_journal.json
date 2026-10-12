@@ -8,6 +8,13 @@
       "when": 1791472357964,
       "tag": "0000_create_founder_signup_journeys",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791764624025,
+      "tag": "0001_focus_recommendations_is_goal",
+      "breakpoints": true
     }
   ]
 }

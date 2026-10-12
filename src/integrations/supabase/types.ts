@@ -1811,6 +1811,7 @@ export type Database = {
           duration_min: number | null
           focus_date: string
           id: string
+          is_goal: boolean
           language: string
           note: string | null
           plan_summary: string | null
@@ -1835,6 +1836,7 @@ export type Database = {
           duration_min?: number | null
           focus_date?: string
           id?: string
+          is_goal?: boolean
           language?: string
           note?: string | null
           plan_summary?: string | null
@@ -1859,6 +1861,7 @@ export type Database = {
           duration_min?: number | null
           focus_date?: string
           id?: string
+          is_goal?: boolean
           language?: string
           note?: string | null
           plan_summary?: string | null
@@ -7470,6 +7473,15 @@ export type Database = {
       }
       moderator_resolve_risk_flag: {
         Args: { p_flag_id: string; p_notes?: string }
+        Returns: undefined
+      }
+      notify_admins: {
+        Args: {
+          p_body: string
+          p_kind: string
+          p_route: string
+          p_title: string
+        }
         Returns: undefined
       }
       promote_circle_waitlist_member: {
