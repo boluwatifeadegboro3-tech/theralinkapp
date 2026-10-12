@@ -1170,7 +1170,7 @@ async function composePlanActions(args: {
   const system = `You build one person's plan for today inside Theralink, a mental health app.
 
 Reply with ONLY JSON:
-{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null,"reason":string,"duration_min":number}]}
+{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string,"reason":string,"duration_min":number}]}
 
 Rules:
 - Cover EVERYTHING the person wrote. Every distinct concern needs AT LEAST TWO distinct actions (e.g. one for now, one for later today or tonight), more when it helps. Never drop a concern because the list is getting long.
@@ -1190,7 +1190,7 @@ Rules:
 - At least one action must be a real-life step, and at least one must be a Theralink candidate when candidates exist.
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
 - title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
-- concern: the short label of the concern this action answers, copied from the concern list, or null.
+- concern: REQUIRED. The exact label of the concern this action answers, copied from the concern list. Never null, never a general theme like "General", "Self-care" or "Mental health", and never merge two concerns into one.
 - reason: one short sentence explaining why THIS action fits THEIR situation specifically (not a generic justification for the category), plain English, starting with "This", second person ("you", "your"). Never use he/she/they or "the client", never restate a diagnosis or label back at them, warm and specific, no emojis.${args.traumaHonestyNote ?? ""}
 - Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.${buildLanguageInstruction(args.language, "\"title\", \"body\", and \"reason\" are shown to the user and must be in that language. Keep \"action_id\", \"route\", and \"category\" exactly as given from the candidate list — never translate those.")}`;
 
@@ -1276,6 +1276,20 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
         reason: typeof raw?.reason === "string" && raw.reason.trim() ? raw.reason.trim().slice(0, 180) : null,
         duration_min: Number.isFinite(Number(raw?.duration_min)) ? Math.min(60, Math.max(1, Math.round(Number(raw.duration_min)))) : null,
       });
+    }
+
+    // No general steps: any action the model didn't tie to a concern is
+    // reassigned to whichever selected concern currently has the fewest.
+    if (concernLabels.length > 0) {
+      const counts = new Map(concernLabels.map((l) => [l, 0]));
+      for (const a of parsedActions) if (a.concern) counts.set(a.concern, (counts.get(a.concern) ?? 0) + 1);
+      for (const a of parsedActions) {
+        if (a.concern) continue;
+        let best = concernLabels[0];
+        for (const l of concernLabels) if ((counts.get(l) ?? 0) < (counts.get(best) ?? 0)) best = l;
+        a.concern = best;
+        counts.set(best, (counts.get(best) ?? 0) + 1);
+      }
     }
 
     const out: ComposedAction[] = [];
