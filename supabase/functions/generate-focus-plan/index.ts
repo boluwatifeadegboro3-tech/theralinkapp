@@ -1183,7 +1183,7 @@ Rules:
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
 - When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
-- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for (not something pulled from a check-in). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text specifically asks for one — build its actions around the real details they gave (their day-to-day, their plan, specific moments in their schedule) so each step is something only THIS person, working toward THIS goal, would be given. This is the plan's main character, not one concern among equals: give it at least three distinct actions spread across the day — more than any other single concern gets — so most of today's plan is visibly working toward it. When a goal is present, every OTHER concern only needs its required single step (two only if it is genuinely urgent) — keep those light so they don't crowd out the goal.
+- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one — build its actions around the real details they gave. Give it at least three distinct actions spread across the day. Every OTHER concern still gets at least two distinct steps of its own — a goal never reduces another concern to one step.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
@@ -1351,7 +1351,7 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
       }
       for (const label of concernLabels) {
         if (out.length >= MAX_ACTIONS) break;
-        if (hasGoal && !isGoalLabel.has(label)) continue;
+        void hasGoal; void isGoalLabel;
         if ((countByConcern.get(label) ?? 0) >= 2) continue;
         const extra = args.secondaryFallbackByConcern.get(label);
         if (!extra) continue;
