@@ -1811,6 +1811,7 @@ export type Database = {
           duration_min: number | null
           focus_date: string
           id: string
+          is_goal: boolean
           language: string
           note: string | null
           plan_summary: string | null
@@ -1835,6 +1836,7 @@ export type Database = {
           duration_min?: number | null
           focus_date?: string
           id?: string
+          is_goal?: boolean
           language?: string
           note?: string | null
           plan_summary?: string | null
@@ -1859,6 +1861,7 @@ export type Database = {
           duration_min?: number | null
           focus_date?: string
           id?: string
+          is_goal?: boolean
           language?: string
           note?: string | null
           plan_summary?: string | null
