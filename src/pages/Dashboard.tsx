@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -278,36 +278,28 @@ export default function Dashboard() {
                 <PushPermissionPrompt />
               </PageErrorBoundary>
 
-              {/* TODAY — one unified hero card: focus plan, quick check-in and
-                  the "pick up where you left off" / "last check-in's steps"
-                  asides all live inside it instead of four separate stacked
-                  cards competing for attention. */}
+              {/* TODAY — exactly one primary "what should I do" slot, plus the
+                  lighter-weight quick check-in. Today's Focus used to compete
+                  for attention with a standalone crisis button, a separate
+                  quick check-in card, and a resume-activity card all stacked
+                  above it with no indication they were related. */}
               <div>
                 <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
-                <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                <div
-                  className="rounded-2xl p-5 text-foreground"
-                  style={{
-                    background: 'hsl(var(--card))',
-                    border: '1px solid rgba(74,124,106,0.14)',
-                    borderLeft: '3px solid hsl(var(--sage))',
-                    boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
-                  }}
-                >
+                <div className="space-y-3">
                   <PageErrorBoundary>
-                    <ResumeActivityCard embedded />
+                    <ResumeActivityCard />
                   </PageErrorBoundary>
+                  <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
                   <PageErrorBoundary>
                     <div data-tour="focus-today">
-                      <YourPathTodayCard embedded />
+                      <YourPathTodayCard />
                     </div>
                   </PageErrorBoundary>
-                  <div className="my-4 border-t border-card-border" />
                   <PageErrorBoundary>
                     <div data-tour="checkin-quick">
-                      <QuickCheckInCard embedded />
+                      <QuickCheckInCard />
                     </div>
-                    <LatestCheckInStepsCard embedded />
+                    <div className="mt-4"><LatestCheckInStepsCard /></div>
                   </PageErrorBoundary>
                 </div>
               </div>
@@ -367,7 +359,7 @@ export default function Dashboard() {
                     <FeatureDiscoveryCard />
                   </PageErrorBoundary>
                   <PageErrorBoundary>
-                    <BetweenSessionGrid compact />
+                    <BetweenSessionGrid />
                   </PageErrorBoundary>
                 </div>
               </div>
@@ -410,20 +402,23 @@ export default function Dashboard() {
 
 function RightNowSection() {
   const { t } = useTranslation('dashboard');
+  const [showAll, setShowAll] = useState(false);
   // "I'm spiralling" is now the crisis tile itself (showCrisisTile below),
   // so it's still excluded from the regular tile list to avoid duplicating
-  // the same action twice in one row.
+  // the same action twice in one grid.
   const EXCLUDE = ['spiralling'];
+  const total = ((MomentsGrid as any).total as number) - EXCLUDE.length;
+  const canToggle = total > 6;
   return (
     <section data-tour="right-now">
       <SectionHeader
         label={t('dashboardPage.rightNow')}
         subtitle={t('dashboardPage.rightNowSubtitle')}
+        showAll={showAll}
+        onToggle={() => setShowAll((v) => !v)}
+        canToggle={canToggle}
       />
-      {/* A horizontally-scrolling chip row instead of a grid of description
-          tiles — every option is still one tap away, just without stacking
-          several rows of tall cards above everything below it. */}
-      <MomentsGrid hideHeader exclude={EXCLUDE} showCrisisTile compact />
+      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} showCrisisTile />
     </section>
   );
 }

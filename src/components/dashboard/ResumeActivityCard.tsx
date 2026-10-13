@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { getActiveActivity, clearActiveActivity, type ActiveActivity } from '@/lib/activeActivity';
 
 /** One calm line offering to pick up an exercise left part-way through. */
-export function ResumeActivityCard({ embedded = false }: { embedded?: boolean } = {}) {
+export function ResumeActivityCard() {
   const [a, setA] = useState<ActiveActivity | null>(() => getActiveActivity());
 
   useEffect(() => {
@@ -18,27 +18,6 @@ export function ResumeActivityCard({ embedded = false }: { embedded?: boolean } 
   }, []);
 
   if (!a) return null;
-
-  // Embedded in the Today hero card: a slim one-line link instead of its
-  // own bordered row, so it reads as a quiet aside above the focus plan
-  // rather than a fourth stacked card.
-  if (embedded) {
-    return (
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <Link to={a.route} className="text-xs font-semibold text-primary hover:underline truncate">
-          Continue: {a.title} · step {Math.min(a.step + 1, a.total)} of {a.total} →
-        </Link>
-        <button
-          type="button"
-          aria-label="Dismiss"
-          onClick={() => clearActiveActivity()}
-          className="shrink-0 rounded-md p-1 text-muted-foreground hover:text-foreground"
-        >
-          <X className="h-3.5 w-3.5" />
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">

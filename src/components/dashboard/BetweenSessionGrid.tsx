@@ -64,49 +64,13 @@ const TILES = [
 interface BetweenSessionGridProps {
   limit?: number;
   hideHeader?: boolean;
-  /** A single horizontally-scrolling row of icon+label chips instead of a
-   * grid of description tiles — same destinations, far less vertical
-   * space. Used on the Dashboard. */
-  compact?: boolean;
 }
 
-export function BetweenSessionGrid({ limit, hideHeader = false, compact = false }: BetweenSessionGridProps = {}) {
+export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
   const { t } = useTranslation('dashboard');
   const { data: goal } = useActiveGoal();
   const day = goal ? Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1) : 0;
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
-
-  if (compact) {
-    return (
-      <section id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
-        {!hideHeader && <p className="eyebrow mb-3">{t('betweenSessionGrid.eyebrow')}</p>}
-        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: 'none' }}>
-          <Link
-            to={goal ? '/focus/goal' : '/focus/new'}
-            className="shrink-0 whitespace-nowrap flex items-center gap-2 rounded-full border-[1.5px] border-card-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/40"
-          >
-            <Target className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            {goal ? `My focus: ${goalAreaLabel(t, goal.area_key)}` : 'Set a focus'}
-          </Link>
-          {visible.map((t2) => {
-            const Icon = t2.icon;
-            return (
-              <Link
-                key={t2.id}
-                to={t2.to}
-                data-tour={t2.id === 'toolkit' ? 'toolkit' : undefined}
-                className="shrink-0 whitespace-nowrap flex items-center gap-2 rounded-full border-[1.5px] border-card-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/40"
-              >
-                <Icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                {t(`betweenSessionGrid.tiles.${t2.id}.label`)}
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
       {!hideHeader && <p className="eyebrow mb-4">{t('betweenSessionGrid.eyebrow')}</p>}
