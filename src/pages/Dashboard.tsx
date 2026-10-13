@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -298,6 +299,7 @@ export default function Dashboard() {
                     <div data-tour="checkin-quick">
                       <QuickCheckInCard />
                     </div>
+                    <div className="mt-4"><LatestCheckInStepsCard /></div>
                   </PageErrorBoundary>
                 </div>
               </div>
