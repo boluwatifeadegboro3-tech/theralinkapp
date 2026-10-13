@@ -54,6 +54,17 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
       }
     }
     console.error('Page file failed after quiet retries', lastError);
+    // Most often a stale tab asking for files replaced by a newer release.
+    // Reload once (guarded per session) so the fresh version loads.
+    try {
+      const KEY = 'theralink:chunk-reload-at';
+      const last = Number(sessionStorage.getItem(KEY) || 0);
+      if (Date.now() - last > 60_000) {
+        sessionStorage.setItem(KEY, String(Date.now()));
+        window.location.reload();
+        return new Promise<never>(() => {});
+      }
+    } catch { /* storage unavailable */ }
     throw lastError;
   });
 }
