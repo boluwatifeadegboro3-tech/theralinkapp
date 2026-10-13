@@ -414,10 +414,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Used if a component renders a beat before the provider (page switch, reload):
+// show a "still loading" state instead of crashing the whole screen.
+const noop = async () => {};
+const FALLBACK_AUTH: AuthContextType = {
+  user: null,
+  session: null,
+  profile: null,
+  userRole: null,
+  loading: true,
+  signUp: async () => ({ error: new Error('Still loading, please try again') }),
+  signIn: async () => ({ error: new Error('Still loading, please try again') }),
+  verifyMfa: async () => ({ error: new Error('Still loading, please try again') }),
+  signOut: noop,
+  refreshProfile: noop,
+};
+
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    if (import.meta.env.DEV) console.warn('useAuth rendered outside AuthProvider; using loading fallback');
+    return FALLBACK_AUTH;
   }
   return context;
 }

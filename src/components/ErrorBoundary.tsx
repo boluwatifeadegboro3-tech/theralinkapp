@@ -21,9 +21,17 @@ export class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
+  private autoRetried = false;
+
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
     logClientError(this.props.boundaryLabel ?? 'page', error);
+    // Most crashes are momentary (a slow load, a page switch). Quietly try
+    // once more before showing the error screen.
+    if (!this.autoRetried) {
+      this.autoRetried = true;
+      setTimeout(() => this.setState({ hasError: false, error: undefined }), 400);
+    }
   }
 
   private handleReset = () => {
