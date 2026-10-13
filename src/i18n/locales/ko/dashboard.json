@@ -1534,7 +1534,7 @@
       "suggested": "추천",
       "step2": "2. 나아진 모습은 어떤 걸까요?",
       "step3": "3. 당신의 말로 표현한 목표",
-      "leaveBlank": "빈칸으로 두면 제안을 사용해요.",
+      "leaveBlank": "직접 작성해 보세요. 원하는 대로 수정하거나, 비워두면 아래 제안이 사용됩니다.",
       "step3b": "일상에 대해 알려주세요",
       "contextWhy": "이것이 바로 매일의 단계를 실제로 구성하는 기반이 돼요 — 실제 정보가 많을수록 더 유용한 단계가 돼요.",
       "contextPlaceholder": "평범한 하루는 어떤 모습인가요? 일상, 그중 힘든 점, 이미 시도하고 있는 것...",
@@ -1610,7 +1610,18 @@
       "youAreHere": "현재 위치",
       "checkpointDay": "{{count}}일째",
       "resumed": "다시 오셨네요. 포커스가 다시 진행 중입니다.",
-      "pausedToast": "포커스가 일시중지되었습니다. 준비되면 언제든 다시 시작하세요."
+      "pausedToast": "포커스가 일시중지되었습니다. 준비되면 언제든 다시 시작하세요.",
+      "todaysSteps": "오늘의 단계",
+      "yourRoadmap": "나의 로드맵",
+      "start": "시작",
+      "dayLabel": "{{day}}일차",
+      "slots": {
+        "rightNow": "지금",
+        "laterToday": "오늘 이따가",
+        "thisAfternoon": "오늘 오후",
+        "tonight": "오늘 밤",
+        "alsoToday": "오늘 중에"
+      }
     }
   },
   "journalNewEntryPage": {

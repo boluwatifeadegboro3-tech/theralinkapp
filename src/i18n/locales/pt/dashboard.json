@@ -1535,7 +1535,7 @@
       "suggested": "sugerido",
       "step2": "2. Como seria melhorar?",
       "step3": "3. Seu objetivo, com suas próprias palavras",
-      "leaveBlank": "Deixe em branco para usar a sugestão.",
+      "leaveBlank": "Escreva você mesmo — edite como quiser, ou deixe em branco para usar a sugestão abaixo.",
       "step3b": "Conte-nos sobre o seu dia a dia",
       "contextWhy": "É nisso que realmente construiremos seus passos diários — quanto mais detalhes reais, mais úteis eles serão.",
       "contextPlaceholder": "Como é um dia típico para você? Sua rotina, o que há de difícil nela, qualquer coisa que você já esteja tentando...",
@@ -1611,7 +1611,18 @@
       "youAreHere": "Você está aqui",
       "checkpointDay": "Dia {{count}}",
       "resumed": "Bem-vindo de volta. Seu foco está ativo novamente.",
-      "pausedToast": "Seu foco está pausado. Retome quando estiver pronto."
+      "pausedToast": "Seu foco está pausado. Retome quando estiver pronto.",
+      "todaysSteps": "Passos de hoje",
+      "yourRoadmap": "Seu roteiro",
+      "start": "Começar",
+      "dayLabel": "Dia {{day}}",
+      "slots": {
+        "rightNow": "Agora mesmo",
+        "laterToday": "Mais tarde hoje",
+        "thisAfternoon": "Esta tarde",
+        "tonight": "Esta noite",
+        "alsoToday": "Também hoje"
+      }
     }
   },
   "journalNewEntryPage": {

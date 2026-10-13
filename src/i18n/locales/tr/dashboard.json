@@ -1534,7 +1534,7 @@
       "suggested": "önerilen",
       "step2": "2. Daha iyi nasıl görünür?",
       "step3": "3. Kendi kelimelerinle hedefin",
-      "leaveBlank": "Öneriyi kullanmak için boş bırak.",
+      "leaveBlank": "Bunu kendin yaz — istediğin gibi düzenle, ya da aşağıdaki öneriyi kullanmak için boş bırak.",
       "step3b": "Bize günlük hayatınızdan bahsedin",
       "contextWhy": "Günlük adımlarınızı gerçekten bunun üzerine inşa edeceğiz — ne kadar gerçek ayrıntı olursa, o kadar yararlı olurlar.",
       "contextPlaceholder": "Sizin için tipik bir gün nasıl görünüyor? Rutininiz, bunda zor olan şey, zaten denediğiniz her şey...",
@@ -1610,7 +1610,18 @@
       "youAreHere": "Buradasınız",
       "checkpointDay": "{{count}}. gün",
       "resumed": "Tekrar hoş geldiniz. Odağınız yeniden çalışıyor.",
-      "pausedToast": "Odağınız duraklatıldı. Hazır olduğunuzda devam edin."
+      "pausedToast": "Odağınız duraklatıldı. Hazır olduğunuzda devam edin.",
+      "todaysSteps": "Bugünün adımları",
+      "yourRoadmap": "Yol haritanız",
+      "start": "Başla",
+      "dayLabel": "{{day}}. gün",
+      "slots": {
+        "rightNow": "Şimdi",
+        "laterToday": "Bugün ilerleyen saatlerde",
+        "thisAfternoon": "Bu öğleden sonra",
+        "tonight": "Bu akşam",
+        "alsoToday": "Bugün ayrıca"
+      }
     }
   },
   "journalNewEntryPage": {

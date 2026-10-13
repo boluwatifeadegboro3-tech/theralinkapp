@@ -1534,7 +1534,7 @@
       "suggested": "voorgesteld",
       "step2": "2. Hoe zou beter eruitzien?",
       "step3": "3. Jouw doel, in je eigen woorden",
-      "leaveBlank": "Laat leeg om de suggestie te gebruiken.",
+      "leaveBlank": "Schrijf dit zelf — bewerk het zoals je wilt, of laat het leeg om de suggestie hieronder te gebruiken.",
       "step3b": "Vertel ons over je dagelijks leven",
       "contextWhy": "Hierop baseren we je dagelijkse stappen echt — hoe meer echte details, hoe nuttiger ze zullen zijn.",
       "contextPlaceholder": "Hoe ziet een typische dag voor jou uit? Je routine, wat er moeilijk aan is, alles wat je al probeert...",
@@ -1610,7 +1610,18 @@
       "youAreHere": "Je bent hier",
       "checkpointDay": "Dag {{count}}",
       "resumed": "Welkom terug. Je focus loopt weer.",
-      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent."
+      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent.",
+      "todaysSteps": "Stappen van vandaag",
+      "yourRoadmap": "Jouw routekaart",
+      "start": "Begin",
+      "dayLabel": "Dag {{day}}",
+      "slots": {
+        "rightNow": "Nu meteen",
+        "laterToday": "Later vandaag",
+        "thisAfternoon": "Vanmiddag",
+        "tonight": "Vanavond",
+        "alsoToday": "Ook vandaag"
+      }
     }
   },
   "journalNewEntryPage": {

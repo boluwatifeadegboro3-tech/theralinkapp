@@ -1789,7 +1789,7 @@
       "suggested": "disarankan",
       "step2": "2. Seperti apa keadaan yang lebih baik?",
       "step3": "3. Tujuan Anda, dengan kata-kata Anda sendiri",
-      "leaveBlank": "Biarkan kosong untuk menggunakan saran.",
+      "leaveBlank": "Tulis ini sendiri — ubah sesuka Anda, atau biarkan kosong untuk menggunakan saran di bawah.",
       "step3b": "Ceritakan tentang keseharian Anda",
       "contextWhy": "Inilah yang akan benar-benar kami jadikan dasar langkah harian Anda — semakin detail dan nyata, semakin bermanfaat langkah-langkahnya.",
       "contextPlaceholder": "Seperti apa hari biasa bagi Anda? Rutinitas Anda, apa yang sulit darinya, apa pun yang sudah Anda coba...",
@@ -1865,7 +1865,18 @@
       "youAreHere": "Anda di sini",
       "checkpointDay": "Hari ke-{{count}}",
       "resumed": "Selamat kembali. Fokus Anda berjalan lagi.",
-      "pausedToast": "Fokus Anda dijeda. Lanjutkan kapan pun Anda siap."
+      "pausedToast": "Fokus Anda dijeda. Lanjutkan kapan pun Anda siap.",
+      "todaysSteps": "Langkah hari ini",
+      "yourRoadmap": "Peta jalan Anda",
+      "start": "Mulai",
+      "dayLabel": "Hari {{day}}",
+      "slots": {
+        "rightNow": "Sekarang",
+        "laterToday": "Nanti hari ini",
+        "thisAfternoon": "Sore ini",
+        "tonight": "Malam ini",
+        "alsoToday": "Juga hari ini"
+      }
     }
   },
   "therapistSuggestionCard": {

@@ -1843,7 +1843,7 @@
       "suggested": "suggested",
       "step2": "2. What would better look like?",
       "step3": "3. Your goal, in your words",
-      "leaveBlank": "Leave it blank to use the suggestion.",
+      "leaveBlank": "Write this yourself — edit it however you like, or leave it blank to use the suggestion below.",
       "step3b": "Tell us about your day-to-day",
       "contextWhy": "This is what we'll actually build your daily steps around — the more real detail, the more useful they'll be.",
       "contextPlaceholder": "What does a typical day look like for you? Your routine, what's hard about it, anything you're already trying...",
@@ -1919,7 +1919,18 @@
       "youAreHere": "You are here",
       "checkpointDay": "Day {{count}}",
       "resumed": "Welcome back. Your focus is running again.",
-      "pausedToast": "Your focus is paused. Resume whenever you are ready."
+      "pausedToast": "Your focus is paused. Resume whenever you are ready.",
+      "todaysSteps": "Today's steps",
+      "yourRoadmap": "Your roadmap",
+      "start": "Start",
+      "dayLabel": "Day {{day}}",
+      "slots": {
+        "rightNow": "Right now",
+        "laterToday": "Later today",
+        "thisAfternoon": "This afternoon",
+        "tonight": "Tonight",
+        "alsoToday": "Also today"
+      }
     }
   },
   "therapistSuggestionCard": {

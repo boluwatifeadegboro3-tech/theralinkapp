@@ -1534,7 +1534,7 @@
       "suggested": "suggerito",
       "step2": "2. Come apparirebbe il miglioramento?",
       "step3": "3. Il tuo obiettivo, con le tue parole",
-      "leaveBlank": "Lascialo vuoto per usare il suggerimento.",
+      "leaveBlank": "Scrivilo tu stesso: modificalo come preferisci, oppure lascialo vuoto per usare il suggerimento qui sotto.",
       "step3b": "Raccontaci della tua giornata tipo",
       "contextWhy": "È proprio su questo che costruiremo i tuoi passi quotidiani — più dettagli reali ci sono, più saranno utili.",
       "contextPlaceholder": "Com'è una giornata tipica per te? La tua routine, cosa c'è di difficile, qualsiasi cosa tu stia già provando...",
@@ -1610,7 +1610,18 @@
       "youAreHere": "Sei qui",
       "checkpointDay": "Giorno {{count}}",
       "resumed": "Bentornato. Il tuo obiettivo è di nuovo attivo.",
-      "pausedToast": "Il tuo obiettivo è in pausa. Riprendi quando sei pronto."
+      "pausedToast": "Il tuo obiettivo è in pausa. Riprendi quando sei pronto.",
+      "todaysSteps": "I passi di oggi",
+      "yourRoadmap": "La tua tabella di marcia",
+      "start": "Inizia",
+      "dayLabel": "Giorno {{day}}",
+      "slots": {
+        "rightNow": "Proprio ora",
+        "laterToday": "Più tardi oggi",
+        "thisAfternoon": "Questo pomeriggio",
+        "tonight": "Stasera",
+        "alsoToday": "Anche oggi"
+      }
     }
   },
   "journalNewEntryPage": {
