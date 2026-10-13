@@ -1986,7 +1986,8 @@
       "checkpointIn_other": "अगला पड़ाव {{count}} दिनों में।"
     },
     "showMoreExploring_one": "{{count}} और दिखाएं",
-    "showMoreExploring_other": "{{count}} और दिखाएं"
+    "showMoreExploring_other": "{{count}} और दिखाएं",
+    "oftenComesUpWith": "अक्सर इसके साथ आता है: {{labels}}"
   },
   "heroGreeting": {
     "checkedInPrefix": "आपने चेक-इन किया है",

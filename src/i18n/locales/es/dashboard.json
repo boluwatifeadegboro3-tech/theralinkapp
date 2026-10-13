@@ -2466,7 +2466,8 @@
       "checkpointIn_other": "Próximo hito en {{count}} días."
     },
     "showMoreExploring_one": "Mostrar {{count}} más",
-    "showMoreExploring_other": "Mostrar {{count}} más"
+    "showMoreExploring_other": "Mostrar {{count}} más",
+    "oftenComesUpWith": "Suele aparecer junto con: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Historial",

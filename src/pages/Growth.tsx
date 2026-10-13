@@ -167,6 +167,11 @@ function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pa
       <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.why}</p>
       {expanded && canExpand && (
         <div className="mt-3 space-y-3 border-t border-border pt-3">
+          {item.relatedTo.length > 0 && (
+            <p className="text-xs leading-5 text-muted-foreground">
+              {t('growthPage.oftenComesUpWith', { labels: item.relatedTo.join(', ') })}
+            </p>
+          )}
           <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.mentionedOn')}</p>
           {item.occurredOn.map((occurrence, index) => (
             <div key={`${occurrence.date}-${index}`}>

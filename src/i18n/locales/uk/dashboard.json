@@ -2478,7 +2478,8 @@
       "checkpointIn_other": "Наступна відмітка через {{count}} дня."
     },
     "showMoreExploring_one": "Показати ще {{count}}",
-    "showMoreExploring_other": "Показати ще {{count}}"
+    "showMoreExploring_other": "Показати ще {{count}}",
+    "oftenComesUpWith": "Часто з'являється разом із: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Історія",

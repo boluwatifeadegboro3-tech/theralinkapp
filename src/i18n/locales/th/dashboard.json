@@ -2464,7 +2464,8 @@
       "checkpointIn_other": "จุดตรวจสอบถัดไปในอีก {{count}} วัน"
     },
     "showMoreExploring_one": "แสดงอีก {{count}} รายการ",
-    "showMoreExploring_other": "แสดงอีก {{count}} รายการ"
+    "showMoreExploring_other": "แสดงอีก {{count}} รายการ",
+    "oftenComesUpWith": "มักเกิดขึ้นพร้อมกับ: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "ประวัติ",

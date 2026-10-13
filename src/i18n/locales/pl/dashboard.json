@@ -2478,7 +2478,8 @@
       "checkpointIn_other": "Następny punkt kontrolny za {{count}} dnia."
     },
     "showMoreExploring_one": "Pokaż jeszcze {{count}}",
-    "showMoreExploring_other": "Pokaż jeszcze {{count}}"
+    "showMoreExploring_other": "Pokaż jeszcze {{count}}",
+    "oftenComesUpWith": "Często pojawia się razem z: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Historia",

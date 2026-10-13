@@ -2467,7 +2467,8 @@
       "checkpointIn_other": "Próximo marco em {{count}} dias."
     },
     "showMoreExploring_one": "Mostrar mais {{count}}",
-    "showMoreExploring_other": "Mostrar mais {{count}}"
+    "showMoreExploring_other": "Mostrar mais {{count}}",
+    "oftenComesUpWith": "Costuma aparecer junto com: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Histórico",

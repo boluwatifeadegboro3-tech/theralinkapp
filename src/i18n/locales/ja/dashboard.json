@@ -2467,7 +2467,8 @@
       "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
     },
     "showMoreExploring_one": "他に{{count}}件表示",
-    "showMoreExploring_other": "他に{{count}}件表示"
+    "showMoreExploring_other": "他に{{count}}件表示",
+    "oftenComesUpWith": "よく一緒に出てくること：{{labels}}"
   },
   "historyPage": {
     "eyebrow": "履歴",

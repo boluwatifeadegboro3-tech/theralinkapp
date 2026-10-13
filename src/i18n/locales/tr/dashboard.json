@@ -2466,7 +2466,8 @@
       "checkpointIn_other": "Sonraki kontrol noktası {{count}} gün sonra."
     },
     "showMoreExploring_one": "{{count}} tane daha göster",
-    "showMoreExploring_other": "{{count}} tane daha göster"
+    "showMoreExploring_other": "{{count}} tane daha göster",
+    "oftenComesUpWith": "Genellikle şunlarla birlikte ortaya çıkar: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",

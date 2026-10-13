@@ -2467,7 +2467,8 @@
       "checkpointIn_other": "Nächster Meilenstein in {{count}} Tagen."
     },
     "showMoreExploring_one": "{{count}} weitere anzeigen",
-    "showMoreExploring_other": "{{count}} weitere anzeigen"
+    "showMoreExploring_other": "{{count}} weitere anzeigen",
+    "oftenComesUpWith": "Taucht oft zusammen auf mit: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Verlauf",

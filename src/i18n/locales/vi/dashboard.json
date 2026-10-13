@@ -2464,7 +2464,8 @@
       "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
     },
     "showMoreExploring_one": "Hiển thị thêm {{count}}",
-    "showMoreExploring_other": "Hiển thị thêm {{count}}"
+    "showMoreExploring_other": "Hiển thị thêm {{count}}",
+    "oftenComesUpWith": "Thường xuất hiện cùng với: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",

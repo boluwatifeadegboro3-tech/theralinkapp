@@ -2466,7 +2466,8 @@
       "checkpointIn_other": "الموعد القادم بعد {{count}} أيام."
     },
     "showMoreExploring_one": "إظهار {{count}} أخرى",
-    "showMoreExploring_other": "إظهار {{count}} أخرى"
+    "showMoreExploring_other": "إظهار {{count}} أخرى",
+    "oftenComesUpWith": "غالبًا ما يظهر مع: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "السجل",

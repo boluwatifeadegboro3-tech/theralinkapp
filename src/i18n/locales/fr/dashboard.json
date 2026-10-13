@@ -2466,7 +2466,8 @@
       "checkpointIn_other": "Prochaine étape dans {{count}} jours."
     },
     "showMoreExploring_one": "Afficher {{count}} de plus",
-    "showMoreExploring_other": "Afficher {{count}} de plus"
+    "showMoreExploring_other": "Afficher {{count}} de plus",
+    "oftenComesUpWith": "Revient souvent avec : {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Historique",

@@ -14,7 +14,7 @@ export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
 export interface PatternOccurrence { date: string; href: string | null; note?: string }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[] }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[]; relatedTo: string[] }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface CarryingTrendItem {
@@ -238,6 +238,28 @@ export function useProgressStory(range: StoryRange) {
       // of what the person actually wrote that check-in — so expanding a
       // pattern shows what was going on, not just a bare date.
       const occurrences = new Map<string, { iso: string; entryId: string | null; note: string | null }[]>();
+      // What else tends to show up on the same check-in as a given pattern —
+      // another feeling tag, or the focus area it was logged under
+      // (carrying_tag). A pattern labeled just "Exhausted" says nothing
+      // about what's behind it; cross-referencing what else was true that
+      // day (e.g. "Work" was the carrying tag on most of those entries)
+      // gets closer to a real cause without needing any new data to collect.
+      const coOccur = new Map<string, Map<string, number>>();
+      const isValidPatternLabel = (value: string) => {
+        const wordCount = value.split(/\s+/).filter(Boolean).length;
+        return !!value && value.length <= 50 && wordCount <= 3 && value !== 'evening ritual';
+      };
+      const addCoOccurrence = (labels: string[]) => {
+        const unique = [...new Set(labels)];
+        for (const a of unique) {
+          for (const b of unique) {
+            if (a === b) continue;
+            const inner = coOccur.get(a) ?? new Map<string, number>();
+            inner.set(b, (inner.get(b) ?? 0) + 1);
+            coOccur.set(a, inner);
+          }
+        }
+      };
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
@@ -295,6 +317,19 @@ export function useProgressStory(range: StoryRange) {
         // verbatim-or-close evidence phrase" for that concern (see
         // converse-checkin's prompt) — the actual cause, not just the label.
         (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id, item?.evidence || rowNote));
+
+        // Same entry's other tags + the focus area it was logged under —
+        // whatever shows up alongside this pattern, not just the pattern
+        // itself in isolation.
+        const rowLabels: string[] = [];
+        (row.feeling_tags ?? []).forEach((item: unknown) => { const v = readable(item); if (isValidPatternLabel(v)) rowLabels.push(v); });
+        (row.additional_notes?.themes ?? []).forEach((item: unknown) => { const v = readable(item); if (isValidPatternLabel(v)) rowLabels.push(v); });
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => { const v = readable(item?.label); if (isValidPatternLabel(v)) rowLabels.push(v); });
+        if (row.carrying_tag) {
+          const carryLabel = focusAreaLabel(t, row.carrying_tag);
+          if (carryLabel) rowLabels.push(carryLabel);
+        }
+        addCoOccurrence(rowLabels);
       }
       for (const row of dimensions) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
@@ -344,7 +379,15 @@ export function useProgressStory(range: StoryRange) {
           .slice(0, 10)
           .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
 
-        return { label, count, confidence, when, signal, why, occurredOn };
+        // Top 1-2 other things that show up alongside this one on the same
+        // check-ins, strong enough to not just be one coincidental overlap.
+        const relatedTo = [...(coOccur.get(label)?.entries() ?? [])]
+          .filter(([, n]) => n >= 2)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(([other]) => other);
+
+        return { label, count, confidence, when, signal, why, occurredOn, relatedTo };
       };
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));

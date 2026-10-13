@@ -2466,7 +2466,8 @@
       "checkpointIn_other": "Prossimo traguardo tra {{count}} giorni."
     },
     "showMoreExploring_one": "Mostra altri {{count}}",
-    "showMoreExploring_other": "Mostra altri {{count}}"
+    "showMoreExploring_other": "Mostra altri {{count}}",
+    "oftenComesUpWith": "Spesso si presenta insieme a: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Cronologia",

@@ -2464,7 +2464,8 @@
       "checkpointIn_other": "Checkpoint berikutnya dalam {{count}} hari."
     },
     "showMoreExploring_one": "Tampilkan {{count}} lagi",
-    "showMoreExploring_other": "Tampilkan {{count}} lagi"
+    "showMoreExploring_other": "Tampilkan {{count}} lagi",
+    "oftenComesUpWith": "Sering muncul bersama: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Riwayat",
