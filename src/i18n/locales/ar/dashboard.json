@@ -943,7 +943,8 @@
       "scoreInfo": "من مزاجك ونومك وطاقتك وتوترك المسجَّلة هذا الشهر، بمعدلها ومقاسة على 100.",
       "steadierDays": "أيام أكثر استقراراً",
       "harderDays": "أيام أصعب",
-      "searchCta": "ابحث في theralinkapp.me"
+      "searchCta": "ابحث في theralinkapp.me",
+      "seeSection": "عرض ملخص شهرك"
     },
     "weeklyFeedback": {
       "thanks": "شكرًا — هذا يساعدنا على تحسين Theralink.",
@@ -2413,7 +2414,8 @@
     },
     "tabs": {
       "patterns": "الأنماط",
-      "goingWell": "ما يسير بشكل جيد"
+      "goingWell": "ما يسير بشكل جيد",
+      "changing": "ما الذي يتغير"
     },
     "changeStatus": {
       "flat": "ثابت",

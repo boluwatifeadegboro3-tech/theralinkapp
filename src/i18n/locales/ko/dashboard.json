@@ -943,7 +943,8 @@
       "scoreInfo": "이번 달 기록한 기분, 수면, 에너지, 스트레스를 평균 내어 100점 만점으로 환산했습니다.",
       "steadierDays": "더 안정적인 날",
       "harderDays": "더 힘든 날",
-      "searchCta": "theralinkapp.me 검색"
+      "searchCta": "theralinkapp.me 검색",
+      "seeSection": "이번 달 요약 보기"
     },
     "weeklyFeedback": {
       "thanks": "감사해요 — Theralink를 개선하는 데 도움이 돼요.",
@@ -2413,7 +2414,8 @@
     },
     "tabs": {
       "patterns": "패턴",
-      "goingWell": "잘 되고 있는 것"
+      "goingWell": "잘 되고 있는 것",
+      "changing": "달라지고 있는 것"
     },
     "changeStatus": {
       "flat": "안정적으로 유지됨",

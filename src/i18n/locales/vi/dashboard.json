@@ -941,7 +941,8 @@
       "tryScreenshot": "Hãy thử chụp ảnh màn hình thay vào đó.",
       "preparing": "Đang chuẩn bị…",
       "shareMonth": "Chia sẻ tháng này",
-      "downloadImage": "Tải xuống dưới dạng hình ảnh"
+      "downloadImage": "Tải xuống dưới dạng hình ảnh",
+      "seeSection": "Xem tổng kết tháng của bạn"
     },
     "weeklyFeedback": {
       "thanks": "Cảm ơn bạn — điều đó giúp chúng tôi cải thiện Theralink.",
@@ -2411,7 +2412,8 @@
     },
     "tabs": {
       "patterns": "Khuôn mẫu",
-      "goingWell": "Những điều đang tốt"
+      "goingWell": "Những điều đang tốt",
+      "changing": "Điều đang thay đổi"
     },
     "changeStatus": {
       "flat": "Đang giữ ổn định",

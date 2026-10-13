@@ -1198,7 +1198,8 @@
       "tryScreenshot": "ลองแคปหน้าจอแทนดู",
       "preparing": "กำลังเตรียม…",
       "shareMonth": "แชร์เดือนนี้",
-      "downloadImage": "ดาวน์โหลดเป็นรูปภาพ"
+      "downloadImage": "ดาวน์โหลดเป็นรูปภาพ",
+      "seeSection": "ดูสรุปประจำเดือนของคุณ"
     },
     "weeklyFeedback": {
       "thanks": "ขอบคุณ นั่นช่วยให้เราพัฒนา Theralink ให้ดีขึ้น",
@@ -2411,7 +2412,8 @@
     },
     "tabs": {
       "patterns": "รูปแบบ",
-      "goingWell": "สิ่งที่ไปได้ดี"
+      "goingWell": "สิ่งที่ไปได้ดี",
+      "changing": "สิ่งที่กำลังเปลี่ยนแปลง"
     },
     "changeStatus": {
       "flat": "คงที่",

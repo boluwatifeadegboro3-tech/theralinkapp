@@ -943,7 +943,8 @@
       "scoreInfo": "De tu ánimo, sueño, energía y estrés registrados este mes, promediados y escalados a 100.",
       "steadierDays": "Días más estables",
       "harderDays": "Días más difíciles",
-      "searchCta": "Buscar en theralinkapp.me"
+      "searchCta": "Buscar en theralinkapp.me",
+      "seeSection": "Ver tu resumen del mes"
     },
     "weeklyFeedback": {
       "thanks": "Gracias — eso nos ayuda a mejorar Theralink.",
@@ -2413,7 +2414,8 @@
     },
     "tabs": {
       "patterns": "Patrones",
-      "goingWell": "Lo que va bien"
+      "goingWell": "Lo que va bien",
+      "changing": "Qué está cambiando"
     },
     "changeStatus": {
       "flat": "Manteniéndose estable",

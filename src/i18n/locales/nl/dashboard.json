@@ -943,7 +943,8 @@
       "scoreInfo": "Gebaseerd op je vastgelegde stemming, slaap, energie en stress deze maand, gemiddeld en geschaald naar 100.",
       "steadierDays": "Stabielere dagen",
       "harderDays": "Zwaardere dagen",
-      "searchCta": "Zoek theralinkapp.me"
+      "searchCta": "Zoek theralinkapp.me",
+      "seeSection": "Bekijk je maandoverzicht"
     },
     "weeklyFeedback": {
       "thanks": "Bedankt — dat helpt ons Theralink te verbeteren.",
@@ -2413,7 +2414,8 @@
     },
     "tabs": {
       "patterns": "Patronen",
-      "goingWell": "Wat goed gaat"
+      "goingWell": "Wat goed gaat",
+      "changing": "Wat er verandert"
     },
     "changeStatus": {
       "flat": "Stabiel blijvend",
