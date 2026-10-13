@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { StepVisual } from './StepVisual';
 
 type Pace = 'slow' | 'gentle' | 'steady';
 const PACES: Record<Pace, { rate: number; pauseMs: number }> = {
@@ -50,8 +51,10 @@ export function GuidedSteps({
   steps,
   onFinish,
   finishLabel,
+  category,
 }: {
   steps: string[];
+  category?: string;
   onFinish: () => void;
   finishLabel: string;
 }) {
@@ -148,7 +151,8 @@ export function GuidedSteps({
         <div className="h-full bg-primary transition-all duration-700" style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
       </div>
 
-      <div className="flex min-h-[140px] items-center justify-center rounded-2xl bg-muted/40 px-6 py-8">
+      <div className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl bg-muted/40 px-6 py-6">
+        <StepVisual key={`v-${index}`} text={steps[index] ?? ''} category={category} />
         <AnimatePresence mode="wait">
           <motion.p
             key={index}
