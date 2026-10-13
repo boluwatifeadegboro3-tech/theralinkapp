@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     const band = ["morning", "afternoon", "evening", "late_night"].includes(body?.time_band)
       ? body.time_band
       : "afternoon";
-    const forceFinish = body?.finish === true || turns.length >= 6;
+    const forceFinish = body?.finish === true || turns.length >= 8;
 
     const key = Deno.env.get("LOVABLE_API_KEY");
     if (!key) return json({ source: "no_key" });
@@ -199,7 +199,9 @@ Your job on each call: either ask ONE next question, or finish.
 
 Asking:
 - The question must follow what they actually just said. If they mention their sister, ask about that. If they mention not sleeping, ask about sleep. Never ask something they already answered.
-- Treat what they say today as the strongest signal. Saved focus areas are starting context, not assumptions.
+- Treat what they say today as the strongest signal, but EVERY question must connect to at least one of their saved focus areas (what they are working on) and their own notes about it. Never ask a question unrelated to their focus areas.
+- Across the check-in, cover ALL of their saved focus areas, one at a time, using their own notes for each. Do not finish until each focus area has had at least one question, unless they clearly ask to stop. If there are many areas, combine closely related ones naturally in one question.
+- The opening question must name or clearly refer to one of their focus areas (the one most relevant to recent signals).
 - Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
 - 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
 - If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme, a recent check-in snippet, or something they told Thera-chat recently, so it reads as a real continuation ("Since you've been focusing on X, how's that felt lately?") rather than a generic prompt. Never fabricate a detail that was not actually given to you. When you know what they go by, use their name in this opening question about half the time — enough to feel like someone who knows them, not so often it feels scripted.
@@ -208,7 +210,7 @@ Asking:
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
 Finishing:
-- Usually finish after 3 to 5 exchanges, but continue when a distinct concern remains uncovered. Finish sooner if they are clearly done.
+- Usually finish after 3 to 7 exchanges, but continue while any saved focus area or distinct concern remains uncovered. Finish sooner if they are clearly done.
 - The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions.
 
 Also estimate, from what they said:
