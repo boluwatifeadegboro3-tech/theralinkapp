@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import {
   Dialog,
   DialogContent,
@@ -118,7 +119,7 @@ export function SuggestResourceDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <TheralinkMark className="h-4 w-4 text-primary" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
               {t('suggestResourceDialog.eyebrow')}
             </span>

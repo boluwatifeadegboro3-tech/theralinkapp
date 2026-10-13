@@ -1,15 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import {
-  Home,
-  BookOpen,
-  BarChart2,
-  AlertTriangle,
-  User,
-  Sparkles,
-  Heart,
-  Compass,
-  NotebookPen,
-} from 'lucide-react';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Heart, Compass, NotebookPen } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
@@ -23,10 +14,10 @@ const primary = [
 
 const quickAccess = [
   { to: '/journal/new', icon: NotebookPen, label: 'New journal entry', tourId: 'nav-journal' },
-  { to: '/thera', icon: Sparkles, label: 'Thera AI', tourId: 'nav-thera' },
+  { to: '/thera', icon: TheralinkMark, label: 'Thera AI', tourId: 'nav-thera' },
   { to: '/find-support', icon: Heart, label: 'Find support', tourId: 'nav-find-support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
-  { to: '/toolkit', icon: Sparkles, label: 'Toolkit', tourId: 'toolkit' },
+  { to: '/toolkit', icon: TheralinkMark, label: 'Toolkit', tourId: 'toolkit' },
 ];
 
 /**

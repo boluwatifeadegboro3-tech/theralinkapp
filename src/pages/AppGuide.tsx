@@ -2,11 +2,8 @@ import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useAuth } from '@/lib/auth';
-import {
-  BookOpen, Users, BarChart3, Heart, Brain,
-  MessageCircle, Target, Compass, Sparkles, Activity,
-  BookMarked, Shield, Zap, Search, FileText, TrendingUp, Wind
-} from 'lucide-react';
+import { BookOpen, Users, BarChart3, Heart, Brain, MessageCircle, Target, Compass, Activity, BookMarked, Shield, Zap, Search, FileText, TrendingUp, Wind } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -235,7 +232,7 @@ export default function AppGuide() {
         {/* All Features Grid */}
         <section>
           <div className="flex items-center gap-2 mb-5">
-            <Sparkles className="h-5 w-5 text-primary" />
+            <TheralinkMark className="h-5 w-5 text-primary" />
             <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.everythingAvailable')}</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

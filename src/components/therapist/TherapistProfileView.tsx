@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2, Globe, GraduationCap } from 'lucide-react';
+import { UserCircle, Stethoscope, CalendarClock, Loader2, Trash2, Globe, GraduationCap } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -473,7 +474,7 @@ export function TherapistProfileView({
           <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
         </Section>
 
-        <Section value="fit" icon={Sparkles} title={t('therapistProfileView.sections.fit.title')} subtitle={t('therapistProfileView.sections.fit.subtitle')}>
+        <Section value="fit" icon={TheralinkMark} title={t('therapistProfileView.sections.fit.title')} subtitle={t('therapistProfileView.sections.fit.subtitle')}>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
               <Label className="text-xs">{t('therapistProfileView.fields.yearsOfExperience')}</Label>

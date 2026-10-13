@@ -5,12 +5,8 @@ import type { TFunction } from 'i18next';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import {
-  UserPlus, ShieldCheck, User, FileSignature, Send,
-  Check, ArrowLeft, ArrowRight, Loader2,
-  Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles, Plus, IdCard, Image as ImageIcon, Globe,
-} from 'lucide-react';
+import { UserPlus, ShieldCheck, User, FileSignature, Send, Check, ArrowLeft, ArrowRight, Loader2, Upload, Paperclip, X, Eye, EyeOff, GraduationCap, FileText, Plus, IdCard, Image as ImageIcon, Globe } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
@@ -830,7 +826,7 @@ export default function TherapistSignup() {
                       { n: 2, icon: IdCard },
                       { n: 3, icon: FileText },
                       { n: 4, icon: GraduationCap },
-                      { n: 5, icon: Sparkles },
+                      { n: 5, icon: TheralinkMark },
                       { n: 6, icon: Plus },
                       { n: 7, icon: Paperclip },
                     ].map(({ n }) => (

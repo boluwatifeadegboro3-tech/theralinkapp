@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target, Sparkles, Repeat, TrendingUp, TrendingDown, Minus, type LucideIcon } from 'lucide-react';
+import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target, Repeat, TrendingUp, TrendingDown, Minus, type LucideIcon } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -176,7 +177,7 @@ function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: Patte
 
 function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   const badgeClass = item.trend === 'easing' ? 'bg-primary/10 text-primary' : item.trend === 'harder' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground';
-  const Icon = item.trend === 'easing' ? TrendingUp : item.trend === 'harder' ? TrendingDown : item.trend === 'new' ? Sparkles : Minus;
+  const Icon = item.trend === 'easing' ? TrendingUp : item.trend === 'harder' ? TrendingDown : item.trend === 'new' ? TheralinkMark : Minus;
   return (
     <div className="rounded-xl border border-border bg-background p-4">
       <div className="flex items-center gap-3">
@@ -217,7 +218,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const exploringRest = allExploring.length - exploring.length;
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
+      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={TheralinkMark} />
       {helps.length ? (
         <div className="mt-4 space-y-5">
           {proven.length > 0 && (

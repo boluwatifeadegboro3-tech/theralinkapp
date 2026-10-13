@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
@@ -300,7 +301,7 @@ export function ModuleContent({
 
             {/* Today's action */}
             <div className="flex items-start gap-3">
-              <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <TheralinkMark className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-foreground text-sm mb-1">{t('moduleContent.todaysAction')}</p>
                 <p className="text-sm text-foreground">{todaysAction}</p>

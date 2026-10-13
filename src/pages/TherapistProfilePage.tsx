@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
-  Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
-  PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen, BellRing, BellOff,
-} from 'lucide-react';
+import { ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen, BellRing, BellOff } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -456,7 +453,7 @@ export default function TherapistProfilePage() {
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
                       )}
                       {t.public_modality && (
-                        <span className="inline-flex items-center gap-1"><Sparkles className="h-3.5 w-3.5" /> {t.public_modality}</span>
+                        <span className="inline-flex items-center gap-1"><TheralinkMark className="h-3.5 w-3.5" /> {t.public_modality}</span>
                       )}
                       {acceptedCountries.length > 0 && (
                         <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> {tr('profilePage.worksWithClientsIn', { list: acceptedCountries.slice(0, 2).join(', ') + (acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : '') })}</span>
@@ -521,7 +518,7 @@ export default function TherapistProfilePage() {
 
             {/* 3. AREAS I CAN HELP WITH */}
             {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0 || t.who_i_work_with || t.min_client_age || t.max_client_age || t.faith_based || (t.cultural_expertise && t.cultural_expertise.length > 0)) && (
-              <SectionCard title={tr('profilePage.areasICanHelpWith')} icon={Sparkles}>
+              <SectionCard title={tr('profilePage.areasICanHelpWith')} icon={TheralinkMark}>
                 <TagRow items={focusAreas} variant="secondary" />
                 {clientTypes.length > 0 && (
                   <div className="pt-1">

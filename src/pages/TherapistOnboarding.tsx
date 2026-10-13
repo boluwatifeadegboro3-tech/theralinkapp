@@ -3,10 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Sparkles,
-  Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward,
-} from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -1141,7 +1139,7 @@ export default function TherapistOnboarding() {
                     </ReviewRow>
                   </div>
                   <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
-                    <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                    <TheralinkMark className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <p className="text-xs text-foreground">
                       {tr('onboarding.step9.reviewNotice')}
                     </p>
