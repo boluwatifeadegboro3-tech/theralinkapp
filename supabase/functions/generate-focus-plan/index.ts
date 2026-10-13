@@ -1368,6 +1368,44 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
   }
 }
 
+interface ContextStep { title: string; body: string; reason: string; duration: number; route: string | null; category: string }
+
+// Rule-based, context-aware steps for one focus area. Used whenever the AI
+// is unavailable or left an area short, so every area still gets real,
+// specific steps that reuse the person's own words.
+function contextualSteps(c: Concern, hour: number): ContextStep[] {
+  const label = c.label;
+  const ctx = (c.context ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const about = ctx ? `"${ctx}"` : label.toLowerCase();
+  const text = `${label} ${ctx}`.toLowerCase();
+  const later = hour < 12 ? "this afternoon" : hour < 18 ? "this evening" : "before bed";
+  const has = (re: RegExp) => re.test(text);
+  const out: ContextStep[] = [];
+  if (has(/family|parent|mum|mom|dad|partner|relationship|friend|conflict|argu|boss|colleague/)) {
+    out.push({ title: "Write one calm sentence to say", body: `Write the one thing you want them to understand about ${about}, in a single sentence starting with "I feel". Keep it on your phone for the next conversation.`, reason: `This gives you clear words ready for ${about}, so the next moment is less likely to escalate.`, duration: 5, route: null, category: "relationships" });
+    out.push({ title: "Set one small boundary", body: `Pick one specific thing about ${about} you will step back from today, and decide exactly what you'll say if it comes up.`, reason: `This protects your energy around ${about} without needing a big confrontation.`, duration: 8, route: "/tools/boundary-builder", category: "relationships" });
+  }
+  if (has(/work|job|study|exam|school|uni|deadline|burnout|overwhelm|money|debt|bill/)) {
+    out.push({ title: "Name the next 10-minute task", body: `Write down the single smallest next step for ${about}, set a 10-minute timer, and do only that.`, reason: `This turns ${about} into something small enough to start.`, duration: 10, route: null, category: "practical" });
+    out.push({ title: `Plan a clear stop ${later}`, body: `Choose a time ${later} when you stop thinking about ${about}, and one thing you'll do instead.`, reason: `This gives ${about} an edge so it doesn't fill the whole day.`, duration: 3, route: null, category: "practical" });
+  }
+  if (has(/anx|worry|panic|fear|nervous|overthink|ruminat/)) {
+    out.push({ title: "Write the worry, then one fact", body: `Write what you're worried will happen with ${about}, then one thing you know is true right now.`, reason: `This separates the fear about ${about} from what's actually in front of you.`, duration: 5, route: "/tools/worry-tree", category: "thoughts" });
+  }
+  if (has(/sleep|tired|insomnia|energy|exhaust/)) {
+    out.push({ title: `Wind down 30 minutes earlier`, body: `Tonight, put your phone away 30 minutes before bed and dim the lights, keeping ${about} in mind as the reason.`, reason: `This gives your body a clearer signal to rest.`, duration: 5, route: null, category: "sleep" });
+  }
+  if (has(/sad|low|lonely|grief|loss|depress|alone|dying|death/)) {
+    out.push({ title: "Message one person today", body: `Send a short message to someone you trust — it doesn't need to mention ${about}, just "thinking of you".`, reason: `This keeps you connected while you carry ${about}.`, duration: 3, route: null, category: "connection" });
+  }
+  if (has(/self|confiden|critic|esteem|body|worth/)) {
+    out.push({ title: "Answer the inner critic once", body: `Write the harshest thought you've had today about ${about}, then rewrite it the way you'd say it to a friend.`, reason: `This softens the voice that makes ${about} heavier.`, duration: 5, route: "/tools/inner-critic", category: "thoughts" });
+  }
+  out.push({ title: `Write what ${label.toLowerCase()} needs today`, body: `Write two lines: what ${about} feels like right now, and one thing that would make it 5% easier today. Then do that one thing.`, reason: `This uses your own words about ${about} to choose a step that actually fits.`, duration: 5, route: null, category: "reflection" });
+  out.push({ title: `Take a 5-minute reset ${later}`, body: `${later[0].toUpperCase()}${later.slice(1)}, step away for five minutes — walk, stretch or slow your breathing — and notice how ${about} sits afterwards.`, reason: `This gives your body a break from carrying ${about}.`, duration: 5, route: "/tools/breathing", category: "body" });
+  return out;
+}
+
 
 
 Deno.serve(async (req) => {
@@ -2050,6 +2088,42 @@ Deno.serve(async (req) => {
 
 
 
+
+    // Final guarantee (both AI and rule-based paths): no step without a
+    // focus area, and every selected or typed area gets at least two
+    // distinct steps, filled from the person's own words when short.
+    if (concerns.length > 0 && cls.severity < 4) {
+      const labels = concerns.map((c) => c.label);
+      const counts = new Map(labels.map((l) => [l, 0]));
+      for (const r of rows) if (r.concern && counts.has(r.concern)) counts.set(r.concern, counts.get(r.concern)! + 1);
+      for (const r of rows) {
+        if (r.concern && counts.has(r.concern)) continue;
+        let best = labels[0];
+        for (const l of labels) if (counts.get(l)! < counts.get(best)!) best = l;
+        r.concern = best;
+        counts.set(best, counts.get(best)! + 1);
+      }
+      const usedSlots = new Set(rows.map((r) => r.slot));
+      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
+      let extra = 1;
+      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
+      for (const c of concerns) {
+        const minSteps = c.isGoal ? 3 : 2;
+        const options = contextualSteps(c, signals.hour).filter((s) => !usedTitles.has(s.title.toLowerCase()));
+        while ((counts.get(c.label) ?? 0) < minSteps && options.length) {
+          const s = options.shift()!;
+          usedTitles.add(s.title.toLowerCase());
+          rows.push({
+            user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
+            action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
+            route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
+            plan_summary: acknowledgement, concern: c.label,
+            is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
+          });
+          counts.set(c.label, (counts.get(c.label) ?? 0) + 1);
+        }
+      }
+    }
 
     if (rows.length > 0) {
       // Upsert on the unique (user_id, focus_date, slot) index so concurrent
