@@ -2116,7 +2116,7 @@ Deno.serve(async (req) => {
           rows.push({
             user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
             action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
-            route: s.route, status: "pending", severity: cls.severity, plan_title: cls.title,
+            route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
             plan_summary: acknowledgement, concern: c.label,
             is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
           });
