@@ -17,6 +17,7 @@ import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
+import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu } from './new-exercises';
 
 export interface ToolDef {
   id: string;
@@ -57,6 +58,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'belief-examination', component: <InnerCriticTranslator /> },
       { id: 'worry-tree', component: <WorryTree /> },
       { id: 'exposure-ladder', component: <ExposureLadder /> },
+      { id: 'leaves-stream', component: <LeavesOnAStream /> },
     ],
   },
   {
@@ -69,6 +71,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
       { id: 'safe-place', component: <SafePlaceVisualization /> },
       { id: 'self-soothing', component: <SelfSoothingKit /> },
+      { id: 'opposite-action', component: <OppositeActionPlanner /> },
     ],
   },
   {
@@ -80,6 +83,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'trigger-tracker', component: <TriggerTracker /> },
       { id: 'energy-audit', component: <EnergyAudit /> },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
+      { id: 'joy-menu', component: <JoyMenu /> },
     ],
   },
   {
@@ -99,6 +103,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
     tools: [
       { id: 'habit-tracker', component: <HabitTracker /> },
       { id: 'micro-goals', component: <MicroTaskGoals /> },
+      { id: 'values-compass', component: <ValuesCompass /> },
     ],
   },
   {
@@ -181,7 +186,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     emoji: '😮‍💨',
     toolIds: [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
-      'safe-place', 'self-soothing', 'anxiety-cycle', 'window-of-tolerance',
+      'safe-place', 'self-soothing', 'opposite-action', 'anxiety-cycle', 'window-of-tolerance',
     ],
   },
   {
@@ -189,18 +194,18 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     emoji: '🧠',
     toolIds: [
       'thought-challenge', 'belief-examination', 'worry-tree',
-      'exposure-ladder', 'rumination-timer', 'cognitive-distortions',
+      'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
     ],
   },
   {
     id: 'running-empty',
     emoji: '🔋',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu'],
   },
   {
     id: 'new-habit',
     emoji: '🌱',
-    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness'],
+    toolIds: ['habit-tracker', 'micro-goals', 'change-readiness', 'values-compass'],
   },
   {
     id: 'relationships',
