@@ -29,7 +29,22 @@
     "tileLow": "Je me sens abattu",
     "tileNumb": "Je me sens engourdi",
     "tileLonely": "Je me sens seul",
-    "tilePanicky": "Mon corps panique"
+    "tilePanicky": "Mon corps panique",
+    "desc": {
+      "spiralling": "Une courte remise à zéro guidée pour ralentir les pensées qui s'emballent",
+      "overwhelmed": "Décompose ce qui s'accumule en une petite étape",
+      "ground": "Un exercice sensoriel rapide pour revenir à l'instant présent",
+      "far-away": "Des invites douces pour vous reconnecter à où vous êtes",
+      "angry": "Une façon sûre de l'évacuer avant que ça déborde",
+      "grieving": "Un espace pour rester avec la perte, à votre rythme",
+      "anxious": "Respiration et ancrage pour calmer votre corps",
+      "overthinking": "Écrivez-le, puis brisez la boucle",
+      "cant-sleep": "Apaisez votre esprit au lieu de rester allongé avec lui",
+      "low": "Un point d'étape doux et une petite chose qui pourrait aider",
+      "numb": "Des moyens simples de ressentir à nouveau, lentement",
+      "lonely": "Quelque chose à faire avec ce sentiment, là où vous êtes",
+      "panicky": "Des moyens rapides de calmer votre système nerveux"
+    }
   },
   "chrome": {
     "label": "Moment",

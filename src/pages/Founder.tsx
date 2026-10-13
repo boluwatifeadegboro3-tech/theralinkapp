@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { Navigate } from "react-router-dom";
-import { ArrowUpDown, RefreshCw, Download, X, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Navigate, Link } from "react-router-dom";
+import { ArrowUpDown, ArrowLeft, RefreshCw, Download, X, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { fmtRelativeExact, fmtDate, humanRate, lightForRate, lightForDelta, frequencyColor, type Light } from "@/lib/founder/formatters";
@@ -328,9 +328,18 @@ export default function Founder() {
 
         {/* ============ Top bar ============ */}
         <div className="flex items-baseline justify-between gap-6 mb-6">
-          <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-            Theralink · Founder
-          </h1>
+          <div className="flex items-baseline gap-4">
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-1 text-sm hover:opacity-70 transition-opacity"
+              style={{ color: taupe }}
+            >
+              <ArrowLeft className="w-4 h-4" /> Back
+            </Link>
+            <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+              Theralink · Founder
+            </h1>
+          </div>
           <div className="flex items-center gap-3 text-xs" style={{ color: taupe }}>
             {data?.generated_at && <span>Updated {fmtRelativeExact(data.generated_at)}</span>}
             <button

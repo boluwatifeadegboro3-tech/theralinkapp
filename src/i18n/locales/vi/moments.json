@@ -29,7 +29,22 @@
     "tileLow": "Tôi đang buồn bã",
     "tileNumb": "Tôi cảm thấy tê liệt",
     "tileLonely": "Tôi cảm thấy cô đơn",
-    "tilePanicky": "Cơ thể tôi đang hoảng loạn"
+    "tilePanicky": "Cơ thể tôi đang hoảng loạn",
+    "desc": {
+      "spiralling": "Một bước reset ngắn có hướng dẫn để làm chậm những suy nghĩ dồn dập",
+      "overwhelmed": "Chia nhỏ những gì đang chồng chất thành một bước nhỏ",
+      "ground": "Một bài tập cảm giác nhanh để đưa bạn trở về hiện tại",
+      "far-away": "Những gợi ý nhẹ nhàng để kết nối lại với nơi bạn đang ở",
+      "angry": "Một cách an toàn để giải tỏa trước khi nó tràn ra",
+      "grieving": "Không gian để ở cùng nỗi mất mát, theo nhịp độ của riêng bạn",
+      "anxious": "Hít thở và neo giữ để làm dịu cơ thể bạn",
+      "overthinking": "Viết nó ra, rồi phá vỡ vòng lặp",
+      "cant-sleep": "Làm dịu tâm trí thay vì nằm thao thức cùng nó",
+      "low": "Một lần check-in nhẹ nhàng và một điều nhỏ có thể giúp ích",
+      "numb": "Những cách đơn giản để dần cảm nhận lại điều gì đó",
+      "lonely": "Điều gì đó để làm cùng cảm giác ấy, ngay nơi bạn đang ở",
+      "panicky": "Những cách nhanh để làm dịu hệ thần kinh của bạn"
+    }
   },
   "chrome": {
     "label": "Khoảnh khắc",

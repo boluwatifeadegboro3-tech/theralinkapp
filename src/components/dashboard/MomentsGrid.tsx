@@ -136,8 +136,11 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
                 <Icon className="h-4 w-4" />
               </div>
-              <p className="mt-auto min-h-[40px] font-display text-base font-normal text-foreground leading-tight break-words">
+              <p className="mt-auto font-display text-base font-normal text-foreground leading-tight break-words">
                 {t(`grid.${m.labelKey}`)}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1 leading-snug break-words">
+                {t(`grid.desc.${m.id}`)}
               </p>
             </Link>
           );
