@@ -67,7 +67,7 @@ export function Conversation({
 
       <div className="text-center pt-2">
         <h1
-          className="italic px-2"
+          className="italic px-2 min-h-[60px] flex items-center justify-center"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
           aria-live="polite"
         >
