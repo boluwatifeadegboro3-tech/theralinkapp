@@ -286,12 +286,11 @@ export default function Dashboard() {
                 <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
                 <div
-                  className="rounded-2xl p-5 text-foreground"
+                  className="rounded-2xl p-4 text-foreground"
                   style={{
-                    background: 'hsl(var(--card))',
-                    border: '1px solid rgba(74,124,106,0.14)',
-                    borderLeft: '3px solid hsl(var(--sage))',
-                    boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+                    background: 'hsl(var(--surface-warm))',
+                    border: '1px solid hsl(var(--border))',
+                    boxShadow: '0 1px 2px rgba(40,36,30,0.04)',
                   }}
                 >
                   <PageErrorBoundary>
