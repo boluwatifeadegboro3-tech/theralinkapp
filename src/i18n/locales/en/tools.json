@@ -620,7 +620,8 @@
       "Ask yourself: is there anything I can actually do about this?",
       "If yes, make a small action plan. If no, practice letting it go.",
       "Notice how it feels to have sorted it either way."
-    ]
+    ],
+    "scheduleThisWorry": "Schedule this worry"
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",

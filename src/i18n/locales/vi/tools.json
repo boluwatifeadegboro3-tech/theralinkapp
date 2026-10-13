@@ -620,7 +620,8 @@
       "Hỏi bản thân: có điều gì tôi thực sự có thể làm về việc này không?",
       "Nếu có, hãy lập một kế hoạch hành động nhỏ. Nếu không, hãy thực hành buông bỏ.",
       "Nhận biết cảm giác thế nào sau khi đã phân loại nó theo cách nào đó."
-    ]
+    ],
+    "scheduleThisWorry": "Lên lịch cho nỗi lo này"
   },
   "anxietyCycle": {
     "title": "Vòng lặp lo âu",

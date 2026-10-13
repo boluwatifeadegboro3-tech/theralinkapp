@@ -1,7 +1,8 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TreeDeciduous, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Target, Leaf, RotateCcw } from 'lucide-react';
+import { TreeDeciduous, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Target, Leaf, RotateCcw, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -265,6 +266,17 @@ export function WorryTree() {
                 ? t('worryTree.actionableMessage')
                 : t('worryTree.releaseMessage')}
             </p>
+            {/* Picking "schedule" here was previously just a saved label —
+                nothing actually scheduled anything. This links straight to
+                the real Worry Time Scheduler tool so the choice made here
+                leads to the tool built to act on it. */}
+            {session.letGoStrategy === 'schedule' && (
+              <Button asChild variant="outline" className="mb-3 w-full">
+                <Link to="/tools?tool=worry-time">
+                  <Clock className="w-4 h-4 mr-2" /> {t('worryTree.scheduleThisWorry')}
+                </Link>
+              </Button>
+            )}
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}
             </Button>

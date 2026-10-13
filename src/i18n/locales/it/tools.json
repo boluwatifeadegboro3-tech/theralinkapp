@@ -620,7 +620,8 @@
       "Chiediti: c'è davvero qualcosa che posso fare al riguardo?",
       "Se sì, crea un piccolo piano d'azione. Se no, esercitati a lasciarla andare.",
       "Nota come ci si sente ad averla classificata in entrambi i modi."
-    ]
+    ],
+    "scheduleThisWorry": "Pianifica questa preoccupazione"
   },
   "anxietyCycle": {
     "title": "Il ciclo dell'ansia",

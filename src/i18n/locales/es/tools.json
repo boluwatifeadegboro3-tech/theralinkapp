@@ -620,7 +620,8 @@
       "Pregúntate: ¿hay algo que realmente pueda hacer al respecto?",
       "Si es sí, haz un pequeño plan de acción. Si es no, practica soltarla.",
       "Nota cómo se siente haberla clasificado de cualquiera de las dos formas."
-    ]
+    ],
+    "scheduleThisWorry": "Programar esta preocupación"
   },
   "anxietyCycle": {
     "title": "El Ciclo de la Ansiedad",

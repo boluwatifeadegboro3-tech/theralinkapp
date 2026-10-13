@@ -620,7 +620,8 @@
       "Zadaj sobie pytanie: czy jest coś, co naprawdę mogę z tym zrobić?",
       "Jeśli tak, stwórz mały plan działania. Jeśli nie, poćwicz puszczenie tego.",
       "Zwróć uwagę, jak to się czuje po uporządkowaniu tego w ten czy inny sposób."
-    ]
+    ],
+    "scheduleThisWorry": "Zaplanuj to zmartwienie"
   },
   "anxietyCycle": {
     "title": "Cykl lęku",

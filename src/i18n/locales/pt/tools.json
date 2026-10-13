@@ -620,7 +620,8 @@
       "Pergunte a si mesmo: há algo que eu realmente possa fazer sobre isso?",
       "Se sim, faça um pequeno plano de ação. Se não, pratique deixar ir.",
       "Observe como é sentir-se tendo classificado isso de qualquer forma."
-    ]
+    ],
+    "scheduleThisWorry": "Agendar essa preocupação"
   },
   "anxietyCycle": {
     "title": "O Ciclo da Ansiedade",

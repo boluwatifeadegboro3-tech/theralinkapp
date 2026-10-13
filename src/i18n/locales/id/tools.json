@@ -620,7 +620,8 @@
       "Tanyakan pada diri sendiri: apakah ada yang benar-benar bisa saya lakukan tentang ini?",
       "Jika ya, buat rencana tindakan kecil. Jika tidak, berlatihlah melepaskannya.",
       "Perhatikan bagaimana rasanya setelah mengelompokkannya dengan cara apa pun."
-    ]
+    ],
+    "scheduleThisWorry": "Jadwalkan kekhawatiran ini"
   },
   "anxietyCycle": {
     "title": "Siklus Kecemasan",
