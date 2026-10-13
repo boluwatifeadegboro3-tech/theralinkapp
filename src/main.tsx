@@ -68,26 +68,28 @@ createRoot(document.getElementById("root")!).render(
   
   if (!el) return;
   const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
-  const MIN_MS = 900;
+  const MIN_MS = 300;
   const MAX_MS = 3000;
 
   let removed = false;
   const remove = () => {
     if (removed) return;
     removed = true;
-    // The in-app splash renders the exact same wordmark underneath, so the
-    // loader is removed outright. Crossfading two identical layers is what
-    // made the handoff look like a flash.
     el.remove();
   };
 
-  const scheduleRemoval = () => {
-    const elapsed = Date.now() - shownAt;
-    const wait = Math.max(0, MIN_MS - elapsed);
-    setTimeout(remove, wait);
+  // Hand off as soon as React has painted something — don't wait for every
+  // font and image (window "load"), which on slow phones adds seconds.
+  const check = () => {
+    const root = document.getElementById("root");
+    if (root && root.childElementCount > 0) {
+      const wait = Math.max(0, MIN_MS - (Date.now() - shownAt));
+      setTimeout(remove, wait);
+    } else if (!removed) {
+      requestAnimationFrame(check);
+    }
   };
-  if (document.readyState === "complete") scheduleRemoval();
-  else window.addEventListener("load", scheduleRemoval, { once: true });
+  requestAnimationFrame(check);
   setTimeout(remove, MAX_MS);
 })();
 
