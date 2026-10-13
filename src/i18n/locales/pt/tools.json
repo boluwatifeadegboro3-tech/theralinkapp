@@ -29,6 +29,11 @@
             "title": "Escada de exposição",
             "description": "Enfrente seus medos gradualmente, passo a passo, com acompanhamento",
             "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Leaves on a stream",
+            "description": "Watch thoughts float past instead of arguing with them",
+            "time": "3 min"
           }
         }
       },
@@ -66,6 +71,11 @@
             "title": "Kit de autoacalmamento",
             "description": "Menu personalizado de enfrentamento com os 5 sentidos para momentos de sofrimento",
             "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Plan one small step against an unhelpful urge",
+            "time": "4 min"
           }
         }
       },
@@ -98,6 +108,11 @@
             "title": "Construtor de limites",
             "description": "Defina, pratique e acompanhe seus limites pessoais",
             "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Joy menu",
+            "description": "A short list of things that lift you, ready for low days",
+            "time": "6 min"
           }
         }
       },
@@ -146,6 +161,11 @@
           "micro-goals": {
             "title": "Metas em microtarefas",
             "description": "Divida metas em pequenos passos. acompanhe seu progresso",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Values compass",
+            "description": "Check today against what matters and pick one step",
             "time": "5 min"
           }
         }

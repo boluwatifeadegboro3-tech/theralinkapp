@@ -137,6 +137,7 @@ export function SkillPracticeModal({
               <p className="text-sm text-muted-foreground">{skill.description}</p>
               <GuidedSteps
                 steps={instructionSteps.map((s) => s.replace(/^\d+\.\s*/, ''))}
+                category={skill.category}
                 onFinish={handleStartPractice}
                 finishLabel={t('practice.beginPractice')}
               />

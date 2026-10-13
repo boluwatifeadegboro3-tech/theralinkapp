@@ -29,6 +29,11 @@
             "title": "บันไดเผชิญหน้าความกลัว",
             "description": "เผชิญหน้าความกลัวทีละขั้นพร้อมการติดตามผล",
             "time": "10 นาที"
+          },
+          "leaves-stream": {
+            "title": "Leaves on a stream",
+            "description": "Watch thoughts float past instead of arguing with them",
+            "time": "3 min"
           }
         }
       },
@@ -66,6 +71,11 @@
             "title": "ชุดปลอบประโลมตนเอง",
             "description": "เมนูการรับมือ 5 ประสาทสัมผัสที่ปรับให้เหมาะกับคุณสำหรับความทุกข์ใจ",
             "time": "5 นาที"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Plan one small step against an unhelpful urge",
+            "time": "4 min"
           }
         }
       },
@@ -98,6 +108,11 @@
             "title": "การสร้างขอบเขต",
             "description": "กำหนด ฝึกฝน และติดตามขอบเขตส่วนตัวของคุณ",
             "time": "8 นาที"
+          },
+          "joy-menu": {
+            "title": "Joy menu",
+            "description": "A short list of things that lift you, ready for low days",
+            "time": "6 min"
           }
         }
       },
@@ -147,6 +162,11 @@
             "title": "เป้าหมายงานย่อย",
             "description": "แบ่งเป้าหมายเป็นขั้นตอนเล็กๆ ติดตามความก้าวหน้าของคุณ",
             "time": "5 นาที"
+          },
+          "values-compass": {
+            "title": "Values compass",
+            "description": "Check today against what matters and pick one step",
+            "time": "5 min"
           }
         }
       },

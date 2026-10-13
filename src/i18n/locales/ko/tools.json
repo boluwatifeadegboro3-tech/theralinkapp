@@ -29,6 +29,11 @@
             "title": "노출 사다리",
             "description": "기록하며 두려움에 단계적으로 조금씩 맞서봅니다",
             "time": "10분"
+          },
+          "leaves-stream": {
+            "title": "Leaves on a stream",
+            "description": "Watch thoughts float past instead of arguing with them",
+            "time": "3 min"
           }
         }
       },
@@ -66,6 +71,11 @@
             "title": "자기 진정 키트",
             "description": "고통을 위한 나만의 오감 대처 메뉴입니다",
             "time": "5분"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Plan one small step against an unhelpful urge",
+            "time": "4 min"
           }
         }
       },
@@ -98,6 +108,11 @@
             "title": "경계 설정 도구",
             "description": "나만의 경계를 정하고, 연습하고, 기록합니다",
             "time": "8분"
+          },
+          "joy-menu": {
+            "title": "Joy menu",
+            "description": "A short list of things that lift you, ready for low days",
+            "time": "6 min"
           }
         }
       },
@@ -147,6 +162,11 @@
             "title": "마이크로 목표",
             "description": "목표를 작은 단계로 나누고 진행 상황을 추적합니다",
             "time": "5분"
+          },
+          "values-compass": {
+            "title": "Values compass",
+            "description": "Check today against what matters and pick one step",
+            "time": "5 min"
           }
         }
       },

@@ -29,6 +29,11 @@
             "title": "Exposureladder",
             "description": "Doorloop je angsten stap voor stap, met voortgangsregistratie",
             "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Leaves on a stream",
+            "description": "Watch thoughts float past instead of arguing with them",
+            "time": "3 min"
           }
         }
       },
@@ -66,6 +71,11 @@
             "title": "Zelfkalmerende kit",
             "description": "Persoonlijk 5-zintuigen coping-menu voor spanning",
             "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Plan one small step against an unhelpful urge",
+            "time": "4 min"
           }
         }
       },
@@ -98,6 +108,11 @@
             "title": "Grenzenbouwer",
             "description": "Bepaal, oefen en volg je persoonlijke grenzen",
             "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Joy menu",
+            "description": "A short list of things that lift you, ready for low days",
+            "time": "6 min"
           }
         }
       },
@@ -146,6 +161,11 @@
           "micro-goals": {
             "title": "Micro-taakdoelen",
             "description": "Verdeel doelen in kleine stappen. volg je voortgang",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Values compass",
+            "description": "Check today against what matters and pick one step",
             "time": "5 min"
           }
         }
