@@ -38,7 +38,11 @@ interface AuthContextType {
 /** Set while the sign-in screen is asking for a two-step code. */
 export const MFA_PENDING_KEY = 'theralink:mfa-pending';
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+// One shared context across hot reloads: when this file is re-evaluated after
+// an edit, a fresh createContext() would orphan already-mounted providers and
+// every useAuth() would throw "must be used within an AuthProvider".
+const AuthContext: React.Context<AuthContextType | undefined> =
+  ((globalThis as any).__theralinkAuthContext ??= createContext<AuthContextType | undefined>(undefined));
 
 /** Races a promise against a timeout, resolving to `null` if the timeout
  * wins — a stalled (not just failed) network request must never hang a
