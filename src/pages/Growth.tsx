@@ -91,7 +91,7 @@ function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) 
   const startLabel = days.length ? format(new Date(`${days[0].date}T00:00:00`), 'MMM d') : '';
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <div className="flex flex-wrap gap-1.5" role="img" aria-label={t('growthPage.rhythmAriaLabel', { start: startLabel })}>
         {days.map((day, index) => (
           <span
@@ -251,7 +251,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const exploring = showAllExploring ? allExploring : allExploring.slice(0, EXPLORING_VISIBLE);
   const exploringRest = allExploring.length - exploring.length;
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
       {helps.length ? (
         <div className="mt-4 space-y-5">
@@ -288,7 +288,7 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
   const isPatterns = tab === 'patterns';
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
           <Repeat className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -331,7 +331,7 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
 function ChangingCard({ changes, carryingTrends }: { changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
   const { t } = useTranslation('dashboard');
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} icon={TrendingUp} />
       {changes.length ? <div className="mt-4 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
       <div className="mt-5 border-t border-border pt-4">
@@ -512,7 +512,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary }:
     : t('growthPage.scoreCard.title');
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <div role="img" aria-label={ringLabel}>
           <ScoreRing score={score} band={band} />
@@ -542,7 +542,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary }:
       </div>
 
       <div className="mt-6 border-t border-border pt-5">
-        <p className="mb-2 text-xs font-medium text-muted-foreground">{t('growthPage.moodTrend.title')}</p>
+        <h2 className="mb-3 font-display text-lg text-foreground">{t("growthPage.moodTrend.title")}</h2>
         <MoodTrendChart daily={daily} />
       </div>
 
@@ -569,7 +569,7 @@ export default function Growth() {
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />
 
-        <section className="space-y-3"><p className="text-xs font-medium text-muted-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
+        <section className="space-y-3"><p className="font-display text-lg text-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
 
         <GoalProgressSection />
 
