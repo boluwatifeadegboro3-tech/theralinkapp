@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { X, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { useUndiscoveredFeatures, type DiscoverableFeatureKey } from '@/hooks/useUndiscoveredFeatures';
 
@@ -88,7 +88,7 @@ export function FeatureDiscoveryCard() {
           </span>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
-              <TheralinkLogo size="xs" /> {t('featureDiscoveryCard.eyebrow')}
+              <TheralinkMark className="h-3 w-3" /> {t('featureDiscoveryCard.eyebrow')}
             </p>
             <p className="font-display mt-1 text-lg font-light leading-tight text-foreground">
               {t(`featureDiscoveryCard.features.${pick}.title`)}

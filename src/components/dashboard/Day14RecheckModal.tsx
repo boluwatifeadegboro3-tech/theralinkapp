@@ -10,7 +10,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 export function Day14RecheckModal() {
@@ -32,7 +32,7 @@ export function Day14RecheckModal() {
       <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <TheralinkLogo size="xs" />
+            <TheralinkMark className="h-4 w-4 text-primary" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
               {t('day14RecheckModal.eyebrow')}
             </span>

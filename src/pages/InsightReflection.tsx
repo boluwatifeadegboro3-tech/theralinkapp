@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Loader2, TrendingUp } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -263,7 +263,7 @@ export default function InsightReflection() {
             <SuccessLine icon={<Clock className="h-4 w-4" />}>
               <Trans i18nKey="insightReflectionPage.success.timeline" ns="dashboard" components={{ strong: <strong /> }} />
             </SuccessLine>
-            <SuccessLine icon={<TheralinkLogo size="xs" />}>
+            <SuccessLine icon={<TheralinkMark className="h-4 w-4" />}>
               {t('insightReflectionPage.success.thera')}
             </SuccessLine>
             <SuccessLine icon={<TrendingUp className="h-4 w-4" />}>
@@ -369,7 +369,7 @@ export default function InsightReflection() {
               lineHeight: 1.5,
             }}
           >
-            <TheralinkLogo size="xs" className="mt-0.5 shrink-0" />
+            <TheralinkMark className="h-3.5 w-3.5" style={{ marginTop: 2, flexShrink: 0, color: SAGE }} />
             <span>
               <strong style={{ color: FOREST, fontWeight: 500 }}>{t('insightReflectionPage.whyThisWasNoticed')}</strong>
               {why}

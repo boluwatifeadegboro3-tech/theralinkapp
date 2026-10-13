@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { MessageSquare, Lock } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
@@ -45,7 +45,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
               className="mt-3"
               onClick={() => onUpgradeClick?.()}
             >
-              <TheralinkLogo size="xs" className="mr-2" />
+              <TheralinkMark className="w-4 h-4 mr-2" />
               {t('usageLimitBanner.upgradeToPremium')}
             </Button>
           </div>
@@ -74,7 +74,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             className="h-7 text-xs"
             onClick={() => onUpgradeClick?.()}
           >
-            <TheralinkLogo size="xs" className="mr-1" />
+            <TheralinkMark className="w-3 h-3 mr-1" />
             {t('usageLimitBanner.upgrade')}
           </Button>
         </div>

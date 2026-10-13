@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -460,7 +460,7 @@ export default function Auth() {
         <div className="space-y-8 relative">
           <div className="space-y-3">
             <div className="eyebrow">
-              <TheralinkLogo size="xs" className="inline-block mr-1.5 -mt-0.5" />
+              <TheralinkMark className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
               {t('authPage.brandEyebrow')}
             </div>
             <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">

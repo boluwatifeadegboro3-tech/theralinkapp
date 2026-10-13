@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, RefreshCw, Send } from 'lucide-react';
+import { RefreshCw, Send } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
 
 const cream = '#FAF7F2';
@@ -75,7 +76,7 @@ export function FounderCopilot() {
     >
       <div className="flex items-center justify-between gap-4 mb-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5" style={{ color: forest }} />
+          <TheralinkMark className="w-3.5 h-3.5" style={{ color: forest }} />
           <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
             {t('founderCopilot.todaysBriefing')}
           </h2>

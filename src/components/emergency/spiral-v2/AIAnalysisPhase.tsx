@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Loader2, AlertCircle, Heart } from 'lucide-react';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
@@ -131,7 +131,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
     <div className="flex flex-col h-full">
       <div className="px-6 pt-6 pb-3">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
-          <TheralinkLogo size="xs" />
+          <TheralinkMark className="h-5 w-5 text-primary" />
           <span className="text-lg text-foreground font-light">{t('analysis.talkWithThera')}</span>
         </motion.div>
         {error && (

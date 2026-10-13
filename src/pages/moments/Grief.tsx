@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -18,7 +18,10 @@ export default function Grief() {
   usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
-  const [checkingIn, setCheckingIn] = useState(false);
+  const [searchParams] = useSearchParams();
+  // Coming back from the journal this moment opened goes straight to "how are you now".
+  const [checkingIn, setCheckingIn] = useState(() => searchParams.get('reflect') === '1');
+  const back = `&returnTo=${encodeURIComponent('/moments/grief?reflect=1')}`;
 
   return (
     <MomentChrome
@@ -104,12 +107,12 @@ export default function Grief() {
               {
                 t: t('grief.memoryTitle'),
                 s: t('grief.memoryBody'),
-                to: '/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with',
+                to: `/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}`,
               },
               {
                 t: t('grief.letterTitle'),
                 s: t('grief.letterBody'),
-                to: '/journal/new?prompt=Unsent%20letter',
+                to: `/journal/new?prompt=Unsent%20letter${back}`,
               },
               {
                 t: t('grief.breatheTitle'),
