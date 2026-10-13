@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Save } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { notifySaved } from '@/lib/notifySaved';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { cn } from '@/lib/utils';
+
+export interface WorksheetField {
+  id: string;
+  label: string;
+  hint?: string;
+  /** Tap-to-fill options shown above the text box. */
+  options?: string[];
+}
+
+export interface WorksheetConfig {
+  toolType: string;
+  title: string;
+  summary: string;
+  howTo: string[];
+  fields: WorksheetField[];
+  saveLabel?: string;
+}
+
+/**
+ * A calm, one-question-at-a-time worksheet shared by the newer Toolkit
+ * exercises. Answers save to Your saved work with a link to open them.
+ */
+export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
+  const { user } = useAuth();
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const field = config.fields[index];
+  const last = index === config.fields.length - 1;
+  const value = answers[field.id] ?? '';
+
+  const set = (v: string) => setAnswers((a) => ({ ...a, [field.id]: v }));
+
+  const save = async () => {
+    if (!user) return;
+    setSaving(true);
+    await supabase.from('user_tool_entries').insert([
+      { user_id: user.id, tool_type: config.toolType, entry_data: { title: config.title, answers } as any },
+    ]);
+    setSaving(false);
+    notifySaved(`${config.title} saved`);
+    setAnswers({});
+    setIndex(0);
+  };
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base font-semibold">{config.title}</CardTitle>
+          <p className="text-sm text-muted-foreground">{config.summary}</p>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <ToolHowToCard howTo={{ summary: config.summary, steps: config.howTo }} />
+
+          <div className="h-1 overflow-hidden rounded-full bg-muted">
+            <div className="h-full bg-primary transition-all duration-500" style={{ width: `${((index + 1) / config.fields.length) * 100}%` }} />
+          </div>
+          <p className="text-xs text-muted-foreground">Step {index + 1} of {config.fields.length}</p>
+
+          <div className="space-y-3">
+            <p className="text-base font-medium text-foreground">{field.label}</p>
+            {field.hint && <p className="text-sm text-muted-foreground">{field.hint}</p>}
+            {field.options && (
+              <div className="flex flex-wrap gap-2">
+                {field.options.map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => set(o)}
+                    className={cn(
+                      'rounded-full border px-3 py-1 text-xs transition-colors',
+                      value === o ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:bg-muted',
+                    )}
+                  >
+                    {o}
+                  </button>
+                ))}
+              </div>
+            )}
+            <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder="Write a few words…" />
+          </div>
+
+          <div className="flex gap-2">
+            <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Back</Button>
+            {!last ? (
+              <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>Next</Button>
+            ) : (
+              <Button className="flex-1" disabled={saving} onClick={save}>
+                <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? 'Save to my work'}
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
