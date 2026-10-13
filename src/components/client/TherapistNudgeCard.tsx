@@ -98,7 +98,7 @@ export function TherapistNudgeCard() {
       >
         {t('therapistNudgeCard.noteFrom', { name: nudge.therapist_name || t('therapistNudgeCard.defaultTherapistName') })}
       </p>
-      <p style={{ fontSize: 15, color: '#1e1e18', lineHeight: 1.55, margin: '10px 0 0' }}>{nudge.content}</p>
+      <p style={{ fontSize: 15, color: 'hsl(var(--foreground))', lineHeight: 1.55, margin: '10px 0 0' }}>{nudge.content}</p>
       <button
         type="button"
         onClick={dismiss}

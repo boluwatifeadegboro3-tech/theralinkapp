@@ -30,9 +30,9 @@ export function bandLabel(t: TFunction, band: WellbeingBand): string {
 
 /** Pill styling for light/cream cards — same palette as useWellbeingAreas.ts's directionStyle(). */
 export function bandStyle(band: WellbeingBand) {
-  if (band === 'doingWell') return { background: '#eef6f1', border: '1px solid #c8e0d4', color: '#2d4a3e' };
-  if (band === 'struggling') return { background: '#fbf3f0', border: '1px solid #f0d9cd', color: '#a8563f' };
-  return { background: 'hsl(var(--cream))', border: '1px solid #ece9e0', color: '#1a1a14' };
+  if (band === 'doingWell') return { background: 'var(--positive-bg)', border: '1px solid var(--positive-border)', color: 'var(--positive-fg)' };
+  if (band === 'struggling') return { background: 'var(--negative-bg)', border: '1px solid var(--negative-border)', color: 'var(--negative-fg)' };
+  return { background: 'hsl(var(--cream))', border: '1px solid var(--neutral-divider)', color: 'hsl(var(--foreground))' };
 }
 
 export function bandLegend100(t: TFunction): string {

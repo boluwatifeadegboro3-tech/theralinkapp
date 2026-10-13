@@ -158,6 +158,20 @@
     --card-border: 45 9% 20%;            /* #38362F */
     --popover: 45 7% 14%;
     --popover-foreground: 45 25% 91%;
+
+    /* Status tints — these had no dark override at all, so every
+       "improving/attention" badge, the crisis tile and similar status
+       pills stayed light-mode-coloured even in dark mode. */
+    --positive-bg: #1c2c23;
+    --positive-border: #2e4a3a;
+    --positive-fg: #8fcda8;
+    --negative-bg: #332019;
+    --negative-border: #5a3327;
+    --negative-fg: #e2a688;
+    --neutral-divider: #38362f;
+    --neutral-skeleton: #2a2822;
+    --neutral-caption: #a6a399;
+    --neutral-paper: #201f1b;
     --primary: 147 15% 56%;              /* #7FA08E */
     --primary-foreground: 45 8% 10%;
     --secondary: 16 53% 58%;
