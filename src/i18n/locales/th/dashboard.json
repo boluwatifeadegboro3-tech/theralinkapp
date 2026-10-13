@@ -2751,7 +2751,11 @@
       "focusPath": "จุดโฟกัสของวันนี้",
       "savedRecommendation": "คำแนะนำที่บันทึกไว้",
       "exercise": "แบบฝึกหัด",
-      "overthinkingReset": "รีเซ็ตความคิดวนเวียน"
+      "overthinkingReset": "รีเซ็ตความคิดวนเวียน",
+      "momentAngerVent": "ความโกรธ — เขียนไว้",
+      "momentAnxiousWrite": "ความวิตกกังวล — เขียนไว้",
+      "momentCantSleepWrite": "นอนไม่หลับ — เขียนไว้",
+      "momentNumbWrite": "ความชา — เขียนไว้"
     },
     "preview": {
       "moodBetter": "รู้สึกดีขึ้นเล็กน้อยหลังจากนั้น",

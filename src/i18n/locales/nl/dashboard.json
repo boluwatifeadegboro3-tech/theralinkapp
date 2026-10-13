@@ -2753,7 +2753,11 @@
       "focusPath": "De focus van vandaag",
       "savedRecommendation": "Opgeslagen aanbeveling",
       "exercise": "Oefening",
-      "overthinkingReset": "Piekerreset"
+      "overthinkingReset": "Piekerreset",
+      "momentAngerVent": "Boosheid — opgeschreven",
+      "momentAnxiousWrite": "Angst — opgeschreven",
+      "momentCantSleepWrite": "Kan niet slapen — opgeschreven",
+      "momentNumbWrite": "Verdoofd — opgeschreven"
     },
     "preview": {
       "moodBetter": "Voelde zich daarna iets beter",

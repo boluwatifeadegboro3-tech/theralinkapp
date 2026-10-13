@@ -2754,7 +2754,11 @@
       "focusPath": "今日重点",
       "savedRecommendation": "已保存的建议",
       "exercise": "练习",
-      "overthinkingReset": "过度思考重置"
+      "overthinkingReset": "过度思考重置",
+      "momentAngerVent": "愤怒 — 已写下",
+      "momentAnxiousWrite": "焦虑 — 已写下",
+      "momentCantSleepWrite": "失眠 — 已写下",
+      "momentNumbWrite": "麻木 — 已写下"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",

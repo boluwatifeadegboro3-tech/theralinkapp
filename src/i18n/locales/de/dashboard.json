@@ -2754,7 +2754,11 @@
       "focusPath": "Der heutige Fokus",
       "savedRecommendation": "Gespeicherte Empfehlung",
       "exercise": "Übung",
-      "overthinkingReset": "Grübel-Reset"
+      "overthinkingReset": "Grübel-Reset",
+      "momentAngerVent": "Wut — aufgeschrieben",
+      "momentAnxiousWrite": "Angst — aufgeschrieben",
+      "momentCantSleepWrite": "Kann nicht schlafen — aufgeschrieben",
+      "momentNumbWrite": "Taub — aufgeschrieben"
     },
     "preview": {
       "moodBetter": "Fühlte sich danach etwas besser",

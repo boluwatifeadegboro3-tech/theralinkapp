@@ -2765,7 +2765,11 @@
       "focusPath": "Dzisiejszy priorytet",
       "savedRecommendation": "Zapisana rekomendacja",
       "exercise": "Ćwiczenie",
-      "overthinkingReset": "Reset nadmiernego myślenia"
+      "overthinkingReset": "Reset nadmiernego myślenia",
+      "momentAngerVent": "Złość — zapisane",
+      "momentAnxiousWrite": "Lęk — zapisane",
+      "momentCantSleepWrite": "Nie mogę spać — zapisane",
+      "momentNumbWrite": "Odrętwienie — zapisane"
     },
     "preview": {
       "moodBetter": "Czuł(a) się nieco lepiej później",

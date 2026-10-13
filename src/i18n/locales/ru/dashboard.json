@@ -2753,7 +2753,11 @@
       "focusPath": "Фокус на сегодня",
       "savedRecommendation": "Сохранённая рекомендация",
       "exercise": "Упражнение",
-      "overthinkingReset": "Сброс навязчивых мыслей"
+      "overthinkingReset": "Сброс навязчивых мыслей",
+      "momentAngerVent": "Гнев — записано",
+      "momentAnxiousWrite": "Тревога — записано",
+      "momentCantSleepWrite": "Не могу уснуть — записано",
+      "momentNumbWrite": "Оцепенение — записано"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

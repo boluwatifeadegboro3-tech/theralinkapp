@@ -2753,7 +2753,11 @@
       "focusPath": "El foco de hoy",
       "savedRecommendation": "Recomendación guardada",
       "exercise": "Ejercicio",
-      "overthinkingReset": "Reinicio de pensamientos excesivos"
+      "overthinkingReset": "Reinicio de pensamientos excesivos",
+      "momentAngerVent": "Ira — escrita",
+      "momentAnxiousWrite": "Ansiedad — escrita",
+      "momentCantSleepWrite": "No puedo dormir — escrito",
+      "momentNumbWrite": "Entumecimiento — escrito"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",

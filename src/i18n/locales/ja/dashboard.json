@@ -2754,7 +2754,11 @@
       "focusPath": "今日のフォーカス",
       "savedRecommendation": "保存したおすすめ",
       "exercise": "エクササイズ",
-      "overthinkingReset": "考えすぎリセット"
+      "overthinkingReset": "考えすぎリセット",
+      "momentAngerVent": "怒り — 書き出した",
+      "momentAnxiousWrite": "不安 — 書き出した",
+      "momentCantSleepWrite": "眠れない — 書き出した",
+      "momentNumbWrite": "無感覚 — 書き出した"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",

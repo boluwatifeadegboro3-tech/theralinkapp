@@ -5,6 +5,8 @@ import { Eye, Hand, Music } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 
 const INK = '#2f2b26';
 const SOFT = 'rgba(47,43,38,0.6)';
@@ -14,10 +16,26 @@ export default function Numb() {
   usePageMeta({ title: 'Feeling numb. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [seen, setSeen] = useState<number[]>([]);
   const [note, setNote] = useState('');
   const [done, setDone] = useState(false);
+
+  // Previously discarded the instant the person left this screen — never
+  // saved, never visible again, same gap already fixed for Overthinking's
+  // own "write it down" step.
+  const persistNote = async (text: string) => {
+    const trimmed = text.trim();
+    if (!user?.id || !trimmed) return;
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'numb_write',
+        entry_data: { thought: trimmed },
+      });
+    } catch { /* best-effort */ }
+  };
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
@@ -104,7 +122,7 @@ export default function Numb() {
           <div className="flex items-center justify-center gap-3 mt-6">
             <button
               type="button"
-              onClick={() => navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb')}
+              onClick={() => { void persistNote(note); navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb'); }}
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{ background: 'rgba(255,255,255,0.45)', border: '1px solid rgba(47,43,38,0.14)', color: INK }}
             >
@@ -112,7 +130,7 @@ export default function Numb() {
             </button>
             <button
               type="button"
-              onClick={() => setDone(true)}
+              onClick={() => { void persistNote(note); setDone(true); }}
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}
             >

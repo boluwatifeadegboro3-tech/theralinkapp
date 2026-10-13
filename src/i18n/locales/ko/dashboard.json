@@ -2753,7 +2753,11 @@
       "focusPath": "오늘의 초점",
       "savedRecommendation": "저장된 추천",
       "exercise": "연습",
-      "overthinkingReset": "과잉 생각 리셋"
+      "overthinkingReset": "과잉 생각 리셋",
+      "momentAngerVent": "분노 — 적어둠",
+      "momentAnxiousWrite": "불안 — 적어둠",
+      "momentCantSleepWrite": "잠이 안 옴 — 적어둠",
+      "momentNumbWrite": "무감각 — 적어둠"
     },
     "preview": {
       "moodBetter": "이후 조금 나아진 느낌이었어요",

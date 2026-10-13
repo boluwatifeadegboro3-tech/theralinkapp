@@ -2751,7 +2751,11 @@
       "focusPath": "Trọng tâm hôm nay",
       "savedRecommendation": "Đề xuất đã lưu",
       "exercise": "Bài tập",
-      "overthinkingReset": "Đặt lại suy nghĩ quá mức"
+      "overthinkingReset": "Đặt lại suy nghĩ quá mức",
+      "momentAngerVent": "Tức giận — đã viết",
+      "momentAnxiousWrite": "Lo lắng — đã viết",
+      "momentCantSleepWrite": "Không ngủ được — đã viết",
+      "momentNumbWrite": "Tê liệt cảm xúc — đã viết"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",

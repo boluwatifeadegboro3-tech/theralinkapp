@@ -2765,7 +2765,11 @@
       "focusPath": "Фокус сьогодні",
       "savedRecommendation": "Збережена рекомендація",
       "exercise": "Вправа",
-      "overthinkingReset": "Скидання нав'язливих думок"
+      "overthinkingReset": "Скидання нав'язливих думок",
+      "momentAngerVent": "Гнів — записано",
+      "momentAnxiousWrite": "Тривога — записано",
+      "momentCantSleepWrite": "Не можу заснути — записано",
+      "momentNumbWrite": "Заціпеніння — записано"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

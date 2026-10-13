@@ -2850,7 +2850,11 @@
       "focusPath": "Today's focus",
       "savedRecommendation": "Saved recommendation",
       "exercise": "Exercise",
-      "overthinkingReset": "Overthinking reset"
+      "overthinkingReset": "Overthinking reset",
+      "momentAngerVent": "Anger — written down",
+      "momentAnxiousWrite": "Anxious — written down",
+      "momentCantSleepWrite": "Can't sleep — written down",
+      "momentNumbWrite": "Numb — written down"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

@@ -2545,7 +2545,11 @@
       "focusPath": "आज का फोकस",
       "savedRecommendation": "सहेजी गई सिफारिश",
       "exercise": "अभ्यास",
-      "overthinkingReset": "ओवरथिंकिंग रीसेट"
+      "overthinkingReset": "ओवरथिंकिंग रीसेट",
+      "momentAngerVent": "गुस्सा — लिखा गया",
+      "momentAnxiousWrite": "चिंता — लिखी गई",
+      "momentCantSleepWrite": "नींद नहीं आ रही — लिखा गया",
+      "momentNumbWrite": "सुन्नपन — लिखा गया"
     },
     "preview": {
       "moodBetter": "बाद में थोड़ा बेहतर महसूस हुआ",

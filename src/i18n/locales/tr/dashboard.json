@@ -2753,7 +2753,11 @@
       "focusPath": "Bugünün odağı",
       "savedRecommendation": "Kaydedilmiş öneri",
       "exercise": "Egzersiz",
-      "overthinkingReset": "Aşırı düşünme sıfırlama"
+      "overthinkingReset": "Aşırı düşünme sıfırlama",
+      "momentAngerVent": "Öfke — yazıldı",
+      "momentAnxiousWrite": "Kaygı — yazıldı",
+      "momentCantSleepWrite": "Uyuyamıyorum — yazıldı",
+      "momentNumbWrite": "Hissizlik — yazıldı"
     },
     "preview": {
       "moodBetter": "Sonrasında biraz daha iyi hissetti",
