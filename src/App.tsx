@@ -172,6 +172,10 @@ const useIdlePrefetch = () => {
       void import("./pages/Auth").catch(() => undefined);
       // Prefetch the heavy shell so navigation off "/" feels instant.
       void import("./components/AppShell").catch(() => undefined);
+      // Warm the main tabs so tapping them doesn't wait on the network.
+      void import("./pages/Progress").catch(() => undefined);
+      void import("./pages/History").catch(() => undefined);
+      void import("./pages/Toolkit").catch(() => undefined);
     };
     const w = window as any;
     if (typeof w.requestIdleCallback === "function") {

@@ -14,6 +14,9 @@ import { logClientError } from "./lib/logClientError";
   let reported = 0;
   const MAX_PER_LOAD = 10;
   const report = (error: unknown) => {
+    const msg = error instanceof Error ? error.message : String(error ?? "");
+    // Benign browser notice during layout animations — not a crash.
+    if (msg.includes("ResizeObserver loop")) return;
     if (reported >= MAX_PER_LOAD) return;
     reported += 1;
     logClientError("unhandled", error);
