@@ -1,8 +1,6 @@
 import { memo, forwardRef } from 'react';
-import { 
-  Footprints, Flame, Trophy, BookOpen, Compass, Award, 
-  Users, Sparkles, Star, Sunrise, Moon, CalendarCheck 
-} from 'lucide-react';
+import { Footprints, Flame, Trophy, BookOpen, Compass, Award, Users, Star, Sunrise, Moon, CalendarCheck } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { cn } from '@/lib/utils';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -13,7 +11,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   compass: Compass,
   award: Award,
   users: Users,
-  sparkles: Sparkles,
+  sparkles: TheralinkMark,
   star: Star,
   sunrise: Sunrise,
   moon: Moon,

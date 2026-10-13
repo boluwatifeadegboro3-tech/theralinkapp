@@ -1,9 +1,6 @@
 import { useMemo } from 'react';
-import {
-  TrendingUp, TrendingDown, Minus, Users, Heart, Brain,
-  Flame, BookOpen, Target, AlertTriangle, CheckCircle2,
-  Activity, BarChart3, Sparkles, Award
-} from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Users, Heart, Brain, Flame, BookOpen, Target, AlertTriangle, CheckCircle2, Activity, BarChart3, Award } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -141,7 +138,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-primary" />
+                <TheralinkMark className="w-4 h-4 text-primary" />
                 <span className="text-xs font-medium text-primary uppercase tracking-wide">{t('wellnessDashboard.reportEyebrow')}</span>
               </div>
               <h2 className="text-xl font-bold text-foreground">{organizationName}</h2>

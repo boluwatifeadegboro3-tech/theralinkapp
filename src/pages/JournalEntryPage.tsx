@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft, Check, Moon, Trash2, MessageCircle, Sparkles, HeartPulse, ListChecks, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Check, Moon, Trash2, MessageCircle, HeartPulse, ListChecks, CheckCircle2 } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useAuth } from '@/lib/auth';
@@ -244,7 +245,7 @@ function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry;
       </div>)}</div> : <p className="whitespace-pre-wrap text-[15px] leading-7 text-foreground/85">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
     </SectionCard>
 
-    {entry.reflection && <SectionCard icon={Sparkles} label={t('journalEntryPage.whatIHeard')}>
+    {entry.reflection && <SectionCard icon={TheralinkMark} label={t('journalEntryPage.whatIHeard')}>
       <p className="font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p>
     </SectionCard>}
 

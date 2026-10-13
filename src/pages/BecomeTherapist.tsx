@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import {
-  Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase,
-  Clock, DollarSign, Award, Loader2, Mail, Sparkles, Star
-} from 'lucide-react';
+import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail, Star } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -168,7 +166,7 @@ export default function BecomeTherapist() {
                           <CheckCircle2 className="h-7 w-7 text-primary" />
                         </div>
                         <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
-                          <Sparkles className="h-3 w-3" />
+                          <TheralinkMark className="h-3 w-3" />
                           {t('becomeTherapistPage.applicationApproved')}
                         </div>
                         <h3 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.welcomeToNetwork')}</h3>
@@ -380,7 +378,7 @@ export default function BecomeTherapist() {
                 <Card className="border-primary/20 bg-primary/5">
                   <CardContent className="pt-8 pb-8 space-y-4">
                     <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      <Sparkles className="h-7 w-7 text-primary" />
+                      <TheralinkMark className="h-7 w-7 text-primary" />
                     </div>
                     <h2 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
                     <p className="text-muted-foreground text-sm">

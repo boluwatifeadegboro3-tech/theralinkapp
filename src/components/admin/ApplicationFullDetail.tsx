@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { format } from '@/lib/dateFormat';
-import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling, Sparkles } from 'lucide-react';
+import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
@@ -155,7 +156,7 @@ export function ApplicationFullDetail({
       )}
 
       {extras && (extras.therapist_modalities?.length || extras.therapist_how_i_work || extras.public_bio || extras.therapist_bio) && (
-        <Section title={t('applicationFullDetail.howTheyWorkSection')} icon={<Sparkles className="h-4 w-4" />}>
+        <Section title={t('applicationFullDetail.howTheyWorkSection')} icon={<TheralinkMark className="h-4 w-4" />}>
           {extras.therapist_modalities && extras.therapist_modalities.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {extras.therapist_modalities.map((m) => (

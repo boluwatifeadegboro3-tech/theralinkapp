@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
+import { ArrowRight, LifeBuoy } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useMomentClose } from '@/hooks/useMomentClose';
@@ -265,7 +266,7 @@ export function MomentReflection({
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
                style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
-            <Sparkles className="h-4 w-4" />
+            <TheralinkMark className="h-4 w-4" />
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {t('reflection.betterTitle')}
@@ -307,7 +308,7 @@ export function MomentReflection({
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
                style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
-            {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+            {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <TheralinkMark className="h-4 w-4" />}
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {title}

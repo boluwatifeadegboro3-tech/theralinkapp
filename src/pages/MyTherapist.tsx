@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -333,7 +334,7 @@ export default function MyTherapist() {
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'track': return <BookOpen className="h-4 w-4" />;
-      case 'skill': return <Sparkles className="h-4 w-4" />;
+      case 'skill': return <TheralinkMark className="h-4 w-4" />;
       case 'module': return <Target className="h-4 w-4" />;
       case 'journal_prompt': return <ClipboardList className="h-4 w-4" />;
       default: return <ClipboardList className="h-4 w-4" />;

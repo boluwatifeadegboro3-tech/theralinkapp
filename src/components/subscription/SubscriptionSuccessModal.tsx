@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Check, Sparkles, MessageCircle, Infinity as InfinityIcon, Moon, Brain } from 'lucide-react';
+import { Check, MessageCircle, Infinity as InfinityIcon, Moon, Brain } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import type { TFunction } from 'i18next';
@@ -18,7 +19,7 @@ function premiumFeatures(t: TFunction) {
     { icon: InfinityIcon, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },
     { icon: Brain, text: t('subscriptionSuccessModal.features.contextAware') },
     { icon: Moon, text: t('subscriptionSuccessModal.features.nightMode') },
-    { icon: Sparkles, text: t('subscriptionSuccessModal.features.priorityAccess') },
+    { icon: TheralinkMark, text: t('subscriptionSuccessModal.features.priorityAccess') },
   ];
 }
 
