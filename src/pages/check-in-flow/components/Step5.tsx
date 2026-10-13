@@ -157,6 +157,9 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             </button>
             );
           })}
+          <p className="pt-1 text-center text-[12px] text-muted-foreground">
+            {t('checkInFlow.result.savedForLater', "Not now? These steps are saved on your home screen for the next 48 hours.")}
+          </p>
         </motion.div>
       )}
 

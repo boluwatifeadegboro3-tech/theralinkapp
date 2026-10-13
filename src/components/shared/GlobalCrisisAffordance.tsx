@@ -50,13 +50,20 @@ function hasRedundantCoverage(pathname: string): boolean {
  * without it. Client-only — therapists/admins have their own console and
  * don't need this client-safety surface.
  */
+// Sign-up, setup and public pages are outside the app itself — the floating
+// button only belongs once the person is actually inside Theralink.
+const PRE_APP_PREFIXES = ['/auth', '/role-select', '/onboarding', '/therapist/onboarding', '/therapist-signup', '/therapist-pending', '/reset-password', '/welcome', '/for-'];
+
 export function GlobalCrisisAffordance() {
-  const { user, userRole, loading } = useAuth();
+  const { user, userRole, profile, loading } = useAuth();
   const location = useLocation();
+  const path = location.pathname;
 
   if (loading || !user) return null;
+  if (!profile?.onboarding_completed) return null;
   if (userRole === 'therapist' || userRole === 'admin') return null;
-  if (hasRedundantCoverage(location.pathname)) return null;
+  if (path === '/' || PRE_APP_PREFIXES.some((p) => path === p || path.startsWith(p))) return null;
+  if (hasRedundantCoverage(path)) return null;
 
   return (
     <CrisisSupportLink

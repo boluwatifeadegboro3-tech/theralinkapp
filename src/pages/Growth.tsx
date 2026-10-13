@@ -216,7 +216,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const exploring = showAllExploring ? allExploring : allExploring.slice(0, EXPLORING_VISIBLE);
   const exploringRest = allExploring.length - exploring.length;
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
       {helps.length ? (
         <div className="mt-4 space-y-5">
@@ -259,7 +259,7 @@ function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends }: { pa
   const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
           <Repeat className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -319,42 +319,22 @@ function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
   const proven = item.status === 'helped before';
 
-  if (proven) {
-    return (
-      <div className="rounded-xl p-3.5" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
-        <div className="flex gap-3">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-medium">{item.label}</p>
-            <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{item.sentence}</p>
-          </div>
-        </div>
-        {item.href && (
-          <Link to={item.href} className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-xs font-semibold text-primary-foreground">
-            <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{t('growthPage.doItNow')}
-          </Link>
-        )}
-      </div>
-    );
-  }
-
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-3.5">
-      <div className="flex min-w-0 gap-2.5">
-        <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <div className="min-w-0">
-          <p className="text-sm font-medium">{item.label}</p>
-          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
-        </div>
+    <div className={`flex items-center gap-3 rounded-xl border p-4 transition-colors ${proven ? 'border-primary/25 bg-primary/[0.04]' : 'border-border bg-background hover:border-primary/25'}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${proven ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+        {proven ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-foreground">{item.label}</p>
+        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
       </div>
       {item.href && (
         <Link
           to={item.href}
-          className="shrink-0 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold ${proven ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border text-foreground hover:border-primary/40 hover:text-primary'}`}
         >
-          {t('growthPage.tryIt')}
+          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />
+          {proven ? t('growthPage.doItNow') : t('growthPage.tryIt')}
         </Link>
       )}
     </div>
@@ -503,7 +483,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, c
     : t('growthPage.scoreCard.title');
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <div role="img" aria-label={ringLabel}>
           <ScoreRing score={score} band={band} />
@@ -533,7 +513,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, c
       </div>
 
       <div className="mt-6 border-t border-border pt-5">
-        <p className="mb-2 text-xs font-medium text-muted-foreground">{t('growthPage.moodTrend.title')}</p>
+        <h2 className="mb-3 font-display text-lg text-foreground">{t("growthPage.moodTrend.title")}</h2>
         <MoodTrendChart daily={daily} />
       </div>
 
@@ -574,7 +554,7 @@ export default function Growth() {
         {/* Collapsed by default — its full shareable-image card and download/
             share mechanics are unchanged underneath, just not competing with
             the rest of the page on first load. */}
-        <details className="group rounded-2xl border border-border bg-card p-5">
+        <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
             {t('progress.monthInReview.seeSection')}
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />

@@ -1,82 +1,78 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { format } from '@/lib/dateFormat';
 import type { DayPoint } from '@/hooks/useProgressStory';
 
 /**
- * The actual "see your progress" visual — a real line, not an abstract grid
- * of colored squares. Shows mood (the one dimension logged on nearly every
- * check-in) across the selected range so a trend is immediately legible.
- * Follows this app's existing chart conventions (AssessmentTrendChart):
- * recharts LineChart, primary-colored line, app-styled tooltip, no second
- * axis, thin recessive gridless frame.
+ * Mood across the selected range as a soft area chart, with three plain
+ * summary figures (average, highest, lowest) computed only from real logs.
  */
 export function MoodTrendChart({ daily }: { daily: DayPoint[] }) {
   const { t } = useTranslation('dashboard');
 
   const points = useMemo(
-    () => daily.map((d) => ({
-      date: d.date,
-      label: format(new Date(`${d.date}T00:00:00`), 'MMM d'),
-      mood: d.value,
-    })),
+    () => daily.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value })),
     [daily],
   );
-  const loggedCount = points.filter((p) => p.mood != null).length;
-
-  // Thin the x-axis ticks so labels never overlap, regardless of range length.
+  const logged = points.map((p) => p.mood).filter((m): m is number => m != null);
   const tickInterval = Math.max(0, Math.ceil(points.length / 6) - 1);
 
-  if (loggedCount < 2) {
+  if (logged.length < 2) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+      <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-border px-6 text-center text-sm text-muted-foreground">
         {t('growthPage.moodTrend.notEnoughData')}
       </div>
     );
   }
 
+  const avg = Math.round((logged.reduce((a, b) => a + b, 0) / logged.length) * 10) / 10;
+  const stats = [
+    { label: 'Average', value: avg },
+    { label: 'Highest', value: Math.max(...logged) },
+    { label: 'Lowest', value: Math.min(...logged) },
+  ];
+
   return (
-    <div className="h-48">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={points} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-          <XAxis
-            dataKey="label"
-            tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
-            tickLine={false}
-            axisLine={false}
-            interval={tickInterval}
-            minTickGap={24}
-          />
-          <YAxis domain={[1, 10]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} width={24} ticks={[1, 5.5, 10]} />
-          <Tooltip
-            content={({ active, payload }) => {
-              if (!active || !payload?.length) return null;
-              const point = payload[0].payload as { label: string; mood: number | null };
-              if (point.mood == null) return null;
-              return (
-                <div className="rounded-lg border bg-background p-2.5 text-xs shadow-lg">
-                  <p className="font-medium">{point.label}</p>
-                  <p className="text-muted-foreground">{t('growthPage.moodTrend.tooltip', { score: point.mood })}</p>
-                </div>
-              );
-            }}
-          />
-          <Line
-            type="monotone"
-            dataKey="mood"
-            stroke="hsl(var(--primary))"
-            strokeWidth={2}
-            dot={(props: { cx?: number; cy?: number; payload?: { mood: number | null }; index?: number }) => {
-              const { cx, cy, payload, index } = props;
-              if (payload?.mood == null || cx == null || cy == null) return <g key={index} />;
-              return <circle key={index} cx={cx} cy={cy} r={3.5} fill="hsl(var(--primary))" stroke="hsl(var(--card))" strokeWidth={1.5} />;
-            }}
-            activeDot={{ r: 4 }}
-            connectNulls={false}
-          />
-        </LineChart>
-      </ResponsiveContainer>
+    <div>
+      <div className="mb-4 grid grid-cols-3 gap-2">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-xl bg-muted/50 px-3 py-2.5">
+            <p className="text-[11px] text-muted-foreground">{s.label}</p>
+            <p className="font-display text-lg leading-tight text-foreground">{s.value}<span className="text-xs text-muted-foreground"> /10</span></p>
+          </div>
+        ))}
+      </div>
+      <div className="h-48">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={points} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+            <defs>
+              <linearGradient id="moodFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.25} />
+                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3" />
+            <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={tickInterval} minTickGap={24} />
+            <YAxis domain={[1, 10]} ticks={[1, 5, 10]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} width={24} />
+            <Tooltip
+              cursor={{ stroke: 'hsl(var(--border))' }}
+              content={({ active, payload }) => {
+                if (!active || !payload?.length) return null;
+                const point = payload[0].payload as { label: string; mood: number | null };
+                if (point.mood == null) return null;
+                return (
+                  <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-md">
+                    <p className="font-medium text-foreground">{point.label}</p>
+                    <p className="text-muted-foreground">{t('growthPage.moodTrend.tooltip', { score: point.mood })}</p>
+                  </div>
+                );
+              }}
+            />
+            <Area type="monotone" dataKey="mood" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#moodFill)" connectNulls dot={{ r: 3, fill: 'hsl(var(--primary))', stroke: 'hsl(var(--card))', strokeWidth: 1.5 }} activeDot={{ r: 5 }} />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }
