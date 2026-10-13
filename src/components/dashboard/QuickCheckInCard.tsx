@@ -97,7 +97,7 @@ const todayKey = (userId: string) => `${userId}:${new Date().toDateString()}`;
  * Five-second check-in: one mood face, then what's on your mind. Writes to the
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
-export function QuickCheckInCard({ embedded = false }: { embedded?: boolean } = {}) {
+export function QuickCheckInCard() {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -315,11 +315,7 @@ export function QuickCheckInCard({ embedded = false }: { embedded?: boolean } = 
   };
 
   if (checking) {
-    return embedded ? (
-      <div className="h-[72px] animate-pulse rounded-xl bg-muted/40" aria-hidden />
-    ) : (
-      <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px] animate-pulse" aria-hidden />
-    );
+    return <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px] animate-pulse" aria-hidden />;
   }
 
   return (
@@ -335,7 +331,7 @@ export function QuickCheckInCard({ embedded = false }: { embedded?: boolean } = 
           initial={false}
           exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-          className={embedded ? 'overflow-hidden' : 'rounded-2xl p-5 bg-card border border-card-border overflow-hidden'}
+          className="rounded-2xl p-5 bg-card border border-card-border overflow-hidden"
         >
       <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
 

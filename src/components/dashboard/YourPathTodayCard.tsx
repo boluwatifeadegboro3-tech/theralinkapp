@@ -57,7 +57,7 @@ const FOREST = 'hsl(var(--forest))';
 // someone selects an extreme number of focus areas.
 const MAX_FOCUS_AREAS = 25;
 
-export function YourPathTodayCard({ embedded = false }: { embedded?: boolean } = {}) {
+export function YourPathTodayCard() {
   const { t } = useTranslation('dashboard');
   const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
 
@@ -65,37 +65,21 @@ export function YourPathTodayCard({ embedded = false }: { embedded?: boolean } =
   const [overrideStage, setOverrideStage] = useState<Stage | null>(null);
   const stage: Stage = overrideStage ?? baseStage;
 
-  if (faLoading) {
-    // Embedded in the Today hero card: a plain skeleton with no card chrome
-    // of its own, since the hero card already provides that.
-    return embedded ? (
-      <div className="animate-pulse space-y-2" aria-hidden>
-        <div className="h-3 w-24 rounded bg-foreground/10" />
-        <div className="h-3 w-full rounded bg-foreground/10" />
-        <div className="h-3 w-2/3 rounded bg-foreground/10" />
-      </div>
-    ) : (
-      <DashboardCardSkeleton lines={3} />
-    );
-  }
+  if (faLoading) return <DashboardCardSkeleton lines={3} />;
 
   return (
     <motion.section
       layout
       aria-label={t('todaysFocus.path.eyebrow')}
-      className={embedded ? 'text-foreground' : 'rounded-2xl p-5 text-foreground'}
-      style={
-        embedded
-          ? undefined
-          : {
-              background: 'hsl(var(--card))',
-              borderLeft: `3px solid ${SAGE}`,
-              border: '1px solid rgba(74,124,106,0.14)',
-              borderLeftWidth: 3,
-              borderLeftColor: SAGE,
-              boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
-            }
-      }
+      className="rounded-2xl p-5 text-foreground"
+      style={{
+        background: 'hsl(var(--card))',
+        borderLeft: `3px solid ${SAGE}`,
+        border: '1px solid rgba(74,124,106,0.14)',
+        borderLeftWidth: 3,
+        borderLeftColor: SAGE,
+        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+      }}
     >
       {/* `layout` on this section animates its height smoothly when the
           stage below switches between the short CarryingStage and the

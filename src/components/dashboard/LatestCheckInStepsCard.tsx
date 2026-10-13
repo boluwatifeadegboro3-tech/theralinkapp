@@ -11,7 +11,7 @@ type Step = { id: string; title: string; detail?: string; durationMin?: number |
  * Keeps the steps chosen after a check-in reachable for 48 hours, so a person
  * who isn't ready to do them right away never loses them.
  */
-export function LatestCheckInStepsCard({ embedded = false }: { embedded?: boolean } = {}) {
+export function LatestCheckInStepsCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const since = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
@@ -40,25 +40,6 @@ export function LatestCheckInStepsCard({ embedded = false }: { embedded?: boolea
   const remaining = steps.filter((s) => !done.has(s.id));
   if (remaining.length === 0) return null;
   const open = () => navigate(`/check-in?resume=${encodeURIComponent(data.id)}`);
-
-  // Embedded in the Today hero card: one slim link instead of its own
-  // bordered card with a repeated step list.
-  if (embedded) {
-    return (
-      <button
-        type="button"
-        onClick={open}
-        className="mt-3 flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-left text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-foreground"
-      >
-        <span>
-          {remaining.length > 1
-            ? `Still want the ${remaining.length} steps from your last check-in?`
-            : "Still want the step from your last check-in?"}
-        </span>
-        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      </button>
-    );
-  }
 
   return (
     <section className="rounded-2xl border border-border bg-card p-5">
