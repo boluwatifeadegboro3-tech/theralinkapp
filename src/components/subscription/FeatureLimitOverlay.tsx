@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Lock, Clock, Sparkles } from 'lucide-react';
+import { Lock, Clock } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { PRICING } from '@/lib/subscription';
 import { useNavigate } from 'react-router-dom';
@@ -72,7 +73,7 @@ export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayP
       {/* Premium Benefits */}
       <div className="w-full p-4 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl border border-primary/20 space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <TheralinkLogo size="xs" />
           <span className="font-medium">{t('featureLimitOverlay.upgradeToPremium')}</span>
         </div>
         <p className="text-sm text-muted-foreground">

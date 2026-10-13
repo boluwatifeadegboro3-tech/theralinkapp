@@ -16,10 +16,20 @@ import { useAuth } from '@/lib/auth';
  * here too meant the same single invite could fire two near-identical
  * "you have a pending connection" cards on the same dashboard.
  */
-export function ConnectionsCard() {
+export function ConnectionsCard({
+  onVisibilityChange,
+}: {
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    onVisibilityChange?.(count > 0);
+  }, [count, onVisibilityChange]);
 
   useEffect(() => {
     if (!user) return;

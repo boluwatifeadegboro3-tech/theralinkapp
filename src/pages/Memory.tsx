@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Sparkles, Trash2, Bookmark } from 'lucide-react';
+import { Trash2, Bookmark } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { subDays } from 'date-fns';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
@@ -126,7 +127,7 @@ export default function Memory() {
         {narrative && (
           <section className="rounded-2xl p-5 border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.02]">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <TheralinkLogo size="xs" />
               <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('memoryPage.whereYouAre')}</p>
             </div>
             <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">{narrative}</p>

@@ -31,12 +31,22 @@ interface InvitationRow {
  * the /invite/:token page so the full flow (with personal message + terms)
  * is respected — never one-click auto-connect from a dashboard button.
  */
-export function PendingInvitationsCard() {
+export function PendingInvitationsCard({
+  onVisibilityChange,
+}: {
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
   const [rows, setRows] = useState<InvitationRow[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!loading) onVisibilityChange?.(rows.length > 0);
+  }, [loading, rows.length, onVisibilityChange]);
 
   const load = useCallback(async () => {
     if (!user) return;

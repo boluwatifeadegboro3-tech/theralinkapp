@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -314,29 +314,11 @@ export default function Dashboard() {
 
               {/* YOUR SUPPORT — everything about the therapist relationship
                   (session, connection status, notes, nudges) under one
-                  heading instead of five separate unlabeled cards. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <NextSessionPill className="w-full" />
-                  </PageErrorBoundary>
-                  {user && (
-                    <PageErrorBoundary>
-                      <PendingInvitationsCard />
-                      <ConnectionsCard />
-                    </PageErrorBoundary>
-                  )}
-                  <PageErrorBoundary>
-                    <TherapistNudgeCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="my-therapist">
-                      <MyTherapistCard />
-                    </div>
-                  </PageErrorBoundary>
-                </div>
-              </div>
+                  heading instead of five separate unlabeled cards. The
+                  section itself disappears once every card inside it has
+                  reported nothing to show, rather than leaving a bare
+                  "Your support" label with empty space under it. */}
+              <YourSupportSection user={user} />
 
               {/* EXPLORE — self-directed browsing: saved work, the toolkit
                   and other between-session content, plus the lower-priority
@@ -423,6 +405,62 @@ function RightNowSection() {
   );
 }
 
+const SUPPORT_KEYS = ['session', 'invites', 'connections', 'nudge', 'therapist'] as const;
+type SupportKey = (typeof SUPPORT_KEYS)[number];
 
+/**
+ * "Your support" is five independently-fetched cards that each decide for
+ * themselves whether they have anything to show. Previously the section
+ * header rendered unconditionally, so a user with no therapist relationship
+ * at all saw a bare "YOUR SUPPORT" label followed immediately by "EXPLORE"
+ * — a labelled section with nothing in it. This waits to hear from every
+ * card before deciding, then hides the whole section (header included) if
+ * none of them have anything to say.
+ */
+function YourSupportSection({ user }: { user: { id: string } | null | undefined }) {
+  const { t: tCommon } = useTranslation('common');
+  const [visible, setVisible] = useState<Partial<Record<SupportKey, boolean>>>({});
+  const reporters = useRef<Partial<Record<SupportKey, (v: boolean) => void>>>({});
+  const reporterFor = useCallback((key: SupportKey) => {
+    if (!reporters.current[key]) {
+      reporters.current[key] = (v: boolean) =>
+        setVisible((prev) => (prev[key] === v ? prev : { ...prev, [key]: v }));
+    }
+    return reporters.current[key]!;
+  }, []);
 
+  // Without an account there's never anything to show here (every card
+  // needs `user`), so skip waiting on reports that will never arrive.
+  const relevantKeys: SupportKey[] = user
+    ? [...SUPPORT_KEYS]
+    : ['session', 'nudge', 'therapist'];
+  const allReported = relevantKeys.every((k) => k in visible);
+  const anyVisible = relevantKeys.some((k) => visible[k]);
 
+  if (!user || (allReported && !anyVisible)) return null;
+
+  return (
+    <div>
+      <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
+      <div className="space-y-3">
+        <PageErrorBoundary>
+          <NextSessionPill className="w-full" onVisibilityChange={reporterFor('session')} />
+        </PageErrorBoundary>
+        {user && (
+          <PageErrorBoundary>
+            <PendingInvitationsCard onVisibilityChange={reporterFor('invites')} />
+            <ConnectionsCard onVisibilityChange={reporterFor('connections')} />
+          </PageErrorBoundary>
+        )}
+        <PageErrorBoundary>
+          <TherapistNudgeCard onVisibilityChange={reporterFor('nudge')} />
+        </PageErrorBoundary>
+        <PageErrorBoundary>
+          <div data-tour="my-therapist">
+            <MyTherapistCard onVisibilityChange={reporterFor('therapist')} />
+          </div>
+        </PageErrorBoundary>
+      </div>
+    </div>
+  );
+}

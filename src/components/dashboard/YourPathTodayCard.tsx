@@ -451,7 +451,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // rest behind "View more steps" (which opens /focus/steps) — nothing is
   // dropped, every concern's steps are still there, just one tap away.
   const [showAllActions, setShowAllActions] = useState(false);
-  const actions = showAllActions ? allActions : previewActions.slice(0, 3);
+  // Two by default, not three — "View more steps" already surfaces the
+  // rest, and the card was taking up a disproportionate share of the
+  // dashboard's first screen.
+  const actions = showAllActions ? allActions : previewActions.slice(0, 2);
   const hiddenActionCount = allActions.length - actions.length;
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
@@ -505,7 +508,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-3">
+      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: 'rgba(74,124,106,0.10)' }}
@@ -542,7 +545,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (
-        <div className="w-full flex flex-wrap items-center gap-1.5 mb-3 px-2 py-1.5 -mx-2">
+        <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
@@ -668,7 +671,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="rounded-xl px-3 py-3"
+                className="rounded-xl px-3 py-2.5"
                 style={{
                   background: done ? 'rgba(74,124,106,0.05)' : 'rgba(74,124,106,0.08)',
                   border: `1px solid ${done ? 'rgba(74,124,106,0.35)' : 'rgba(74,124,106,0.16)'}`,
@@ -711,7 +714,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
                 {/* Action row — Done only. Skip/Save were removed to keep the focus tight. */}
-                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-12">
+                <div className="flex items-center gap-1.5 mt-2 flex-wrap pl-12">
                   {!done && (
                     <>
                       <button

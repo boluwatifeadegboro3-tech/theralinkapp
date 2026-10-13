@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { TheralinkLogo } from "@/components/TheralinkLogo";
 import { useTranslation } from "react-i18next";
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -29,7 +29,7 @@ export function AiConsentSettings() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground flex items-start gap-2">
-        <Sparkles className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
+        <TheralinkLogo size="xs" className="mt-0.5 shrink-0" />
         {t("aiConsentSettings.intro")}
       </p>
       {ROWS.map((row) => {

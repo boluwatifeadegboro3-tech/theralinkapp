@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -58,7 +59,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-full px-6 pb-8">
-        <Sparkles className="h-6 w-6 text-primary mb-4" />
+        <TheralinkLogo size="sm" className="mb-4" />
         <motion.div
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ duration: 1.5, repeat: Infinity }}
@@ -85,7 +86,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
         animate={{ opacity: 1 }}
         className="flex items-center gap-2 mb-4"
       >
-        <Sparkles className="h-5 w-5 text-primary" />
+        <TheralinkLogo size="xs" />
         <span className="text-lg text-foreground font-light">{t('customSituationAI.hereIsWhatISee', "Here's what I see")}</span>
       </motion.div>
 
