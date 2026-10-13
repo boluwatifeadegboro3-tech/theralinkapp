@@ -210,7 +210,7 @@ Asking:
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
 Finishing:
-- Usually finish after 3 to 5 exchanges, but continue when a distinct concern remains uncovered. Finish sooner if they are clearly done.
+- Usually finish after 3 to 7 exchanges, but continue while any saved focus area or distinct concern remains uncovered. Finish sooner if they are clearly done.
 - The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions.
 
 Also estimate, from what they said:
