@@ -61,7 +61,7 @@ export function StressResponseExplainer() {
             steps: t('stressResponseExplainer.howToSteps', { returnObjects: true, defaultValue: [
               'Tap each response to see its signs.',
               'Notice which one feels most familiar to you under stress.',
-              'Try the suggested regulation technique when you notice that response happening.',
+              'Try the TIPP skill below next time you notice yourself in one of these responses.',
             ] }) as string[],
           }} />
           <div className="grid grid-cols-2 gap-2">
