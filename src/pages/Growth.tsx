@@ -348,42 +348,22 @@ function HelpRow({ item }: { item: HelpItem }) {
   const { t } = useTranslation('dashboard');
   const proven = item.status === 'helped before';
 
-  if (proven) {
-    return (
-      <div className="rounded-xl p-3.5" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
-        <div className="flex gap-3">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-medium">{item.label}</p>
-            <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{item.sentence}</p>
-          </div>
-        </div>
-        {item.href && (
-          <Link to={item.href} className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-xs font-semibold text-primary-foreground">
-            <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />{t('growthPage.doItNow')}
-          </Link>
-        )}
-      </div>
-    );
-  }
-
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-3.5">
-      <div className="flex min-w-0 gap-2.5">
-        <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <div className="min-w-0">
-          <p className="text-sm font-medium">{item.label}</p>
-          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
-        </div>
+    <div className={`flex items-center gap-3 rounded-xl border p-4 transition-colors ${proven ? 'border-primary/25 bg-primary/[0.04]' : 'border-border bg-background hover:border-primary/25'}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${proven ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+        {proven ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-foreground">{item.label}</p>
+        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
       </div>
       {item.href && (
         <Link
           to={item.href}
-          className="shrink-0 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold ${proven ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border text-foreground hover:border-primary/40 hover:text-primary'}`}
         >
-          {t('growthPage.tryIt')}
+          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />
+          {proven ? t('growthPage.doItNow') : t('growthPage.tryIt')}
         </Link>
       )}
     </div>
