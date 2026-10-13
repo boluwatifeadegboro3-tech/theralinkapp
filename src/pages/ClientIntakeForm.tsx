@@ -120,7 +120,7 @@ export default function ClientIntakeForm() {
         );
       if (error) throw error;
       toast.success(t('intakeForm.submittedTitle'), { description: t('intakeForm.submittedDesc') });
-      navigate('/my-therapist');
+      navigate('/my-therapist', { replace: true });
     } catch {
       toast.error(t('intakeForm.saveError'));
     } finally {
@@ -147,7 +147,7 @@ export default function ClientIntakeForm() {
 
   return (
     <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-      <PageHeader title={t('intakeForm.title')} />
+      <PageHeader title={t('intakeForm.title')} fallback="/my-therapist" />
       <DesktopShell>
         <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
           <div>

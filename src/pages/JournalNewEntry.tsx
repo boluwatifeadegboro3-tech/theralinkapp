@@ -176,7 +176,7 @@ export default function JournalNewEntry() {
                 // through to plain browser-history back, which can land on a
                 // freshly remounted page with none of that state.
                 const returnTo = searchParams.get('returnTo');
-                if (returnTo) navigate(returnTo);
+                if (returnTo) navigate(returnTo, { replace: true });
                 else goBack();
               }}
               aria-label={t('journalNewEntryPage.backAriaLabel')}
