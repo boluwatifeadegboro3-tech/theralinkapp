@@ -1314,7 +1314,8 @@
       "closeTour": "Rondleiding sluiten",
       "previousStep": "Vorige stap",
       "continueTour": "Rondleiding voortzetten",
-      "skipTour": "Rondleiding overslaan"
+      "skipTour": "Rondleiding overslaan",
+      "newStep": "Nieuw"
     },
     "client": {
       "next": "Volgende",
@@ -1387,6 +1388,10 @@
         "title": "Profiel & instellingen",
         "body": "Je account, meldingsvoorkeuren, en alles over hoe TheraLink voor jou werkt.",
         "actionLabel": "Profiel openen"
+      },
+      "exploreMore": {
+        "title": "Meer manieren om je gesteund te voelen",
+        "body": "Circles voor groepssteun, een bibliotheek met begeleide cursussen, tools om te gronden of te resetten, en een manier om een echte therapeut te vinden als je er nog geen hebt — allemaal hier, wanneer je maar wilt."
       }
     },
     "therapist": {

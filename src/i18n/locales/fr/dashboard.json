@@ -1314,7 +1314,8 @@
       "closeTour": "Fermer la visite",
       "previousStep": "Étape précédente",
       "continueTour": "Continuer la visite",
-      "skipTour": "Passer la visite"
+      "skipTour": "Passer la visite",
+      "newStep": "Nouveau"
     },
     "client": {
       "next": "Suivant",
@@ -1387,6 +1388,10 @@
         "title": "Profil et paramètres",
         "body": "Ton compte, tes préférences de notifications, et tout ce qui concerne le fonctionnement de TheraLink pour toi.",
         "actionLabel": "Ouvrir le profil"
+      },
+      "exploreMore": {
+        "title": "D'autres façons de se sentir soutenu",
+        "body": "Des cercles de soutien de groupe, une bibliothèque de parcours guidés, des outils pour s'ancrer ou se réinitialiser, et un moyen de trouver un vrai thérapeute si vous n'en avez pas encore — tout est là, quand vous en avez besoin."
       }
     },
     "therapist": {

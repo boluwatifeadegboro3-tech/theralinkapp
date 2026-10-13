@@ -1,14 +1,7 @@
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
-import {
-  X, ChevronRight, ChevronLeft, CheckCircle2, Users, Inbox, Calendar,
-  ClipboardCheck, User as UserIcon, ListChecks, Wrench, TrendingUp, AlertTriangle,
-  MessageCircle, Zap, Bookmark, NotebookPen, BookOpen, Sparkles, Heart,
-  LayoutDashboard, CheckSquare, ClipboardEdit, Bell, BarChart3, CreditCard,
-  Settings as SettingsIcon,
-  type LucideIcon,
-} from 'lucide-react';
+import { ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -42,7 +35,6 @@ interface Step {
    * so highlighting never depends on the person having already clicked
    * somewhere to get there first. */
   route?: string;
-  icon?: LucideIcon;
   /** A concrete "go do this now" action shown alongside Next — for steps
    * that are actual setup tasks (availability, profile, invites), not just
    * things to read about. Navigates the person to a different screen. */
@@ -53,6 +45,9 @@ interface Step {
    * resuming automatically at the next step. Without this, `action`
    * behaves as before and ends the tour on click. */
   pausesTourFor?: string;
+  /** Marks a step added after people may already have taken the tour, so
+   * a returning person can tell what's new at a glance. */
+  isNew?: boolean;
 }
 
 export function AppTour() {
@@ -85,7 +80,6 @@ export function AppTour() {
           cta: tt('welcome.cta'),
         },
         {
-          icon: LayoutDashboard,
           title: tt('dashboard.title'),
           body: tt('dashboard.body'),
           cta: tt('next'),
@@ -93,7 +87,6 @@ export function AppTour() {
           route: '/therapist?tab=dashboard',
         },
         {
-          icon: Users,
           title: tt('clients.title'),
           body: tt('clients.body'),
           cta: tt('next'),
@@ -101,7 +94,6 @@ export function AppTour() {
           route: '/therapist?tab=clients',
         },
         {
-          icon: Inbox,
           title: tt('requests.title'),
           body: tt('requests.body'),
           cta: tt('next'),
@@ -109,7 +101,6 @@ export function AppTour() {
           route: '/therapist?tab=requests',
         },
         {
-          icon: CheckSquare,
           title: tt('tasks.title'),
           body: tt('tasks.body'),
           cta: tt('next'),
@@ -117,7 +108,6 @@ export function AppTour() {
           route: '/therapist?tab=tasks',
         },
         {
-          icon: MessageCircle,
           title: tt('messages.title'),
           body: tt('messages.body'),
           cta: tt('next'),
@@ -125,7 +115,6 @@ export function AppTour() {
           route: '/therapist?tab=messages',
         },
         {
-          icon: Calendar,
           title: tt('sessions.title'),
           body: tt('sessions.body'),
           cta: tt('next'),
@@ -133,7 +122,6 @@ export function AppTour() {
           route: '/therapist?tab=sessions',
         },
         {
-          icon: ClipboardEdit,
           title: tt('workspace.title'),
           body: tt('workspace.body'),
           cta: tt('next'),
@@ -141,7 +129,6 @@ export function AppTour() {
           route: '/therapist?tab=workspace',
         },
         {
-          icon: Sparkles,
           title: tt('insights.title'),
           body: tt('insights.body'),
           cta: tt('next'),
@@ -149,7 +136,6 @@ export function AppTour() {
           route: '/therapist?tab=insights',
         },
         {
-          icon: Bell,
           title: tt('notifications.title'),
           body: tt('notifications.body'),
           cta: tt('next'),
@@ -157,7 +143,6 @@ export function AppTour() {
           route: '/therapist?tab=notifications',
         },
         {
-          icon: BarChart3,
           title: tt('analytics.title'),
           body: tt('analytics.body'),
           cta: tt('next'),
@@ -165,7 +150,6 @@ export function AppTour() {
           route: '/therapist?tab=analytics',
         },
         {
-          icon: UserIcon,
           title: tt('publicProfile.title'),
           body: tt('publicProfile.body'),
           cta: tt('next'),
@@ -175,7 +159,6 @@ export function AppTour() {
           pausesTourFor: THERAPIST_SETUP_SAVED_EVENT,
         },
         {
-          icon: CreditCard,
           title: tt('billing.title'),
           body: tt('billing.body'),
           cta: tt('next'),
@@ -183,7 +166,6 @@ export function AppTour() {
           route: '/therapist?tab=admin',
         },
         {
-          icon: SettingsIcon,
           title: tt('settings.title'),
           body: tt('settings.body'),
           cta: tt('next'),
@@ -191,7 +173,6 @@ export function AppTour() {
           route: '/therapist?tab=settings',
         },
         {
-          icon: CheckCircle2,
           title: tt('youreSetUp.title'),
           body: tt('youreSetUp.body'),
           cta: tt('youreSetUp.cta'),
@@ -209,7 +190,6 @@ export function AppTour() {
         cta: ct('welcome.cta'),
       },
       {
-        icon: ClipboardCheck,
         title: ct('quickCheckIn.title'),
         body: ct('quickCheckIn.body'),
         cta: ct('next'),
@@ -218,7 +198,6 @@ export function AppTour() {
         action: { label: ct('quickCheckIn.actionLabel'), onClick: () => navigate('/check-in') },
       },
       {
-        icon: ListChecks,
         title: ct('todaysFocus.title'),
         body: ct('todaysFocus.body'),
         cta: ct('next'),
@@ -229,7 +208,6 @@ export function AppTour() {
         action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
       },
       {
-        icon: Zap,
         title: ct('rightNow.title'),
         body: ct('rightNow.body'),
         cta: ct('next'),
@@ -237,7 +215,6 @@ export function AppTour() {
         route: '/dashboard',
       },
       {
-        icon: Wrench,
         title: ct('toolkit.title'),
         body: ct('toolkit.body'),
         cta: ct('next'),
@@ -246,7 +223,6 @@ export function AppTour() {
         action: { label: ct('toolkit.actionLabel'), onClick: () => navigate('/toolkit') },
       },
       {
-        icon: Bookmark,
         title: ct('savedWork.title'),
         body: ct('savedWork.body'),
         cta: ct('next'),
@@ -255,7 +231,14 @@ export function AppTour() {
         action: { label: ct('savedWork.actionLabel'), onClick: () => navigate('/saved') },
       },
       {
-        icon: NotebookPen,
+        title: ct('exploreMore.title'),
+        body: ct('exploreMore.body'),
+        cta: ct('next'),
+        spotlight: 'between-session-grid',
+        route: '/dashboard',
+        isNew: true,
+      },
+      {
         title: ct('journal.title'),
         body: ct('journal.body'),
         cta: ct('next'),
@@ -264,7 +247,6 @@ export function AppTour() {
         action: { label: ct('journal.actionLabel'), onClick: () => navigate('/journal/new') },
       },
       {
-        icon: BookOpen,
         title: ct('history.title'),
         body: ct('history.body'),
         cta: ct('next'),
@@ -273,7 +255,6 @@ export function AppTour() {
         action: { label: ct('history.actionLabel'), onClick: () => navigate('/history') },
       },
       {
-        icon: TrendingUp,
         title: ct('progress.title'),
         body: ct('progress.body'),
         cta: ct('next'),
@@ -282,7 +263,6 @@ export function AppTour() {
         action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
       },
       {
-        icon: Sparkles,
         title: ct('thera.title'),
         body: ct('thera.body'),
         cta: ct('next'),
@@ -291,7 +271,6 @@ export function AppTour() {
         action: { label: ct('thera.actionLabel'), onClick: () => navigate('/thera') },
       },
       {
-        icon: Heart,
         title: ct('myTherapist.title'),
         body: ct('myTherapist.body'),
         cta: ct('next'),
@@ -299,7 +278,6 @@ export function AppTour() {
         route: '/dashboard',
       },
       {
-        icon: AlertTriangle,
         title: ct('getHelp.title'),
         body: ct('getHelp.body'),
         cta: ct('next'),
@@ -308,7 +286,6 @@ export function AppTour() {
         action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
       },
       {
-        icon: SettingsIcon,
         title: ct('profile.title'),
         body: ct('profile.body'),
         cta: ct('next'),
@@ -317,7 +294,6 @@ export function AppTour() {
         action: { label: ct('profile.actionLabel'), onClick: () => navigate('/profile') },
       },
       {
-        icon: CheckCircle2,
         title: ct('youreReady.title'),
         body: ct('youreReady.body'),
         cta: ct('youreReady.cta'),
@@ -535,6 +511,7 @@ export function AppTour() {
               totalSteps={steps.length}
               current={current}
               isLast={isLast}
+              variant="spotlight"
               onNext={next}
               onBack={back}
               onDismiss={dismiss}
@@ -549,6 +526,7 @@ export function AppTour() {
               totalSteps={steps.length}
               current={current}
               isLast={isLast}
+              variant="centered"
               onNext={next}
               onBack={back}
               onDismiss={dismiss}
@@ -569,7 +547,7 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-foreground/55 backdrop-blur-[2px] z-[60]"
+        className="fixed inset-0 bg-foreground/30 z-[60]"
         onClick={onDismiss}
       />
       <motion.div
@@ -585,7 +563,7 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
           paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
         }}
       >
-        <div className="bg-background/95 rounded-lg w-full max-w-xs mx-auto pointer-events-auto overflow-hidden">
+        <div className="bg-background/95 rounded-xl w-full max-w-[260px] mx-auto pointer-events-auto overflow-hidden shadow-lg">
           {children}
         </div>
       </motion.div>
@@ -593,18 +571,19 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
   );
 }
 
-const SPOTLIGHT_PAD = 8;
-const CARD_GAP = 16;
-const CARD_WIDTH = 280;
-const CARD_ESTIMATED_HEIGHT = 228;
+const SPOTLIGHT_PAD = 7;
+const CARD_GAP = 14;
+const CARD_WIDTH = 220;
+const CARD_ESTIMATED_HEIGHT = 150;
 
 /**
  * Highlights the real element the current step points at: a transparent
- * "hole" (via an oversized box-shadow, no SVG mask needed) that dims
- * everything else, a soft glowing ring around it, and the card positioned
- * just above or below it — whichever side has room — instead of dead
- * center. The highlight animates smoothly from wherever the previous step
- * pointed to, following scroll/resize live via `rect`.
+ * "hole" (via an oversized box-shadow, no SVG mask needed) that dims the
+ * rest only lightly — the app underneath stays legible — plus a thin
+ * glowing ring, and a small anchored tooltip (with a pointer arrow)
+ * positioned just above or below it, whichever side has room, instead of a
+ * full card dead center. The highlight animates smoothly from wherever the
+ * previous step pointed to, following scroll/resize live via `rect`.
  */
 function SpotlightStep({
   rect, springTransition, onDismiss, children,
@@ -666,7 +645,7 @@ function SpotlightStep({
       />
       <motion.div
         data-testid="tour-spotlight-highlight"
-        className="fixed z-[61] rounded-xl pointer-events-none shadow-[0_0_0_9999px_hsl(var(--foreground)/0.58)]"
+        className="fixed z-[61] rounded-xl pointer-events-none shadow-[0_0_0_9999px_hsl(var(--foreground)/0.32)]"
         initial={{ opacity: 0 }}
         animate={{
           opacity: 1,
@@ -679,7 +658,7 @@ function SpotlightStep({
         transition={springTransition}
       />
       <motion.div
-        className="fixed z-[62] rounded-xl pointer-events-none border-2 border-primary ring-4 ring-primary/20"
+        className="fixed z-[62] rounded-xl pointer-events-none border border-primary ring-2 ring-primary/15"
         initial={{ opacity: 0 }}
         animate={{
           opacity: 1,
@@ -699,8 +678,17 @@ function SpotlightStep({
         transition={springTransition}
         style={{ width: cardWidth }}
       >
-        <div ref={cardRef} className="bg-background/95 rounded-lg overflow-hidden">
-          {children}
+        <div ref={cardRef} className="relative">
+          <span
+            aria-hidden="true"
+            className={cn(
+              'absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-background/95',
+              placeBelow ? '-top-[5px]' : 'top-[calc(100%-5px)]',
+            )}
+          />
+          <div className="relative bg-background/95 rounded-lg overflow-hidden shadow-md">
+            {children}
+          </div>
         </div>
       </motion.div>
     </>
@@ -713,36 +701,43 @@ interface TourCardBodyProps {
   totalSteps: number;
   current: Step;
   isLast: boolean;
+  /** `spotlight` gets the minimal anchored-tooltip chrome (dots, no header);
+   * `centered` (welcome / completion, which never have a real on-screen
+   * target) keeps a slightly fuller card since it's shown only twice. */
+  variant: 'spotlight' | 'centered';
   onNext: () => void;
   onBack: () => void;
   onDismiss: () => void;
   onAction: () => void;
 }
 
-/** Compact annotation shared by spotlight and centered steps. */
-function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, onDismiss, onAction }: TourCardBodyProps) {
+/** Minimal annotation shared by spotlight and centered steps: dots instead
+ * of a "Step X of Y" progress bar, one line of copy, and an icon-only Next
+ * for a plain step so nothing but the highlighted element and a short
+ * sentence competes for attention. */
+function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, onBack, onDismiss, onAction }: TourCardBodyProps) {
+  const isCentered = variant === 'centered';
+  // A plain "Next" with nothing else going on collapses to an icon-only
+  // button; a step with its own action, or the final step's real CTA, keeps
+  // a labeled button so its meaning doesn't get lost.
+  const nextIsIconOnly = !isCentered && !current.action;
+
   return (
-    <div className="p-3.5 space-y-2.5 max-h-[55vh] overflow-y-auto">
-      <div>
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[10.5px] font-medium text-muted-foreground">
-            {t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}
-          </span>
-          <button
-            onClick={onDismiss}
-            className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
-            aria-label={t('appTour.chrome.closeTour')}
-          >
-            <X className="w-4 h-4" />
-          </button>
+    <div className={cn('space-y-2', isCentered ? 'p-5' : 'p-3')}>
+      {!isCentered && (
+        <div className="flex items-center justify-center gap-1" aria-hidden="true">
+          {Array.from({ length: totalSteps }).map((_, i) => (
+            <span
+              key={i}
+              className={cn(
+                'h-1 rounded-full bg-muted transition-all duration-200',
+                i === step ? 'w-3.5 bg-primary' : 'w-1',
+              )}
+            />
+          ))}
         </div>
-        <div className="mt-1.5 h-0.5 w-full rounded-full bg-muted overflow-hidden">
-          <div
-            className={cn('h-full rounded-full bg-primary transition-all duration-300')}
-            style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
-          />
-        </div>
-      </div>
+      )}
+      <span className="sr-only">{t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}</span>
       <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -750,27 +745,24 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.18 }}
-            className="space-y-2"
+            className="space-y-1"
           >
-            {current.showLogo ? (
+            {isCentered && current.showLogo && (
               <img
                 src={theralinkLogo}
                 alt="TheraLink"
                 width={72}
                 height={72}
-                className="w-10 h-10 object-contain mx-auto"
+                className="w-9 h-9 object-contain mx-auto mb-1"
               />
-            ) : (
-              <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                {current.icon ? (
-                  <current.icon className="w-4 h-4 text-primary" strokeWidth={1.7} />
-                ) : (
-                  <span className="block w-5 h-1 rounded-full bg-primary" />
-                )}
-              </div>
+            )}
+            {current.isNew && (
+              <span className="block text-center text-[10px] font-semibold uppercase tracking-wide text-primary">
+                {t('appTour.chrome.newStep')}
+              </span>
             )}
             <div className="text-center space-y-1">
-              <h2 className="text-base font-semibold text-foreground leading-snug">{current.title}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground leading-snug">{current.title}</h2>
               {typeof current.body === 'string' ? (
                 <p className="text-xs text-muted-foreground leading-relaxed">{current.body}</p>
               ) : (
@@ -788,26 +780,61 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
           </Button>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-center gap-2 pt-2 mt-1 border-t border-border/60">
-          {step > 0 && (
-            <Button type="button" variant="outline" size="icon" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
-              <ChevronLeft className="w-3.5 h-3.5" />
+      {isCentered ? (
+        <div className="pt-1.5 space-y-1.5">
+          <Button type="button" size="sm" className="w-full h-9 text-xs" onClick={onNext}>
+            {current.cta}
+            {isLast && <CheckCircle2 className="w-3.5 h-3.5" />}
+          </Button>
+          {!isLast && (
+            <button
+              onClick={onDismiss}
+              className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {t('appTour.chrome.skipTour')}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="flex items-center gap-2">
+            {step > 0 && (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label={t('appTour.chrome.previousStep')}
+                className="text-muted-foreground hover:text-foreground transition-colors -ml-1 p-1"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onDismiss}
+              className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {t('appTour.chrome.skipTour')}
+            </button>
+          </div>
+          {nextIsIconOnly ? (
+            <Button
+              type="button"
+              variant="default"
+              size="icon"
+              className="h-7 w-7 rounded-full"
+              onClick={onNext}
+              aria-label={current.cta}
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Button>
+          ) : (
+            <Button type="button" variant="ghost" size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
+              {t('appTour.chrome.continueTour')}
+              <ChevronRight className="w-3.5 h-3.5" />
             </Button>
           )}
-          <Button type="button" variant={current.action ? 'ghost' : 'default'} size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
-            {current.action ? t('appTour.chrome.continueTour') : current.cta}
-            {isLast ? <CheckCircle2 className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-          </Button>
-      </div>
-
-        {!isLast && (
-          <button
-            onClick={onDismiss}
-            className="w-full pt-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {t('appTour.chrome.skipTour')}
-          </button>
-        )}
+        </div>
+      )}
     </div>
   );
 }

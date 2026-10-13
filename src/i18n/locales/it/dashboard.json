@@ -1314,7 +1314,8 @@
       "closeTour": "Chiudi il tour",
       "previousStep": "Passaggio precedente",
       "continueTour": "Continua il tour",
-      "skipTour": "Salta il tour"
+      "skipTour": "Salta il tour",
+      "newStep": "Nuovo"
     },
     "client": {
       "next": "Avanti",
@@ -1387,6 +1388,10 @@
         "title": "Profilo e impostazioni",
         "body": "Il tuo account, le preferenze di notifica e tutto su come TheraLink funziona per te.",
         "actionLabel": "Apri profilo"
+      },
+      "exploreMore": {
+        "title": "Altri modi per sentirti supportato",
+        "body": "Circles per il supporto di gruppo, una libreria di corsi guidati, strumenti per radicarti o azzerarti, e un modo per trovare un vero terapeuta se non ne hai ancora uno — tutto qui, ogni volta che vuoi."
       }
     },
     "therapist": {

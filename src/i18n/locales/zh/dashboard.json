@@ -1315,7 +1315,8 @@
       "closeTour": "关闭导览",
       "previousStep": "上一步",
       "continueTour": "继续导览",
-      "skipTour": "跳过导览"
+      "skipTour": "跳过导览",
+      "newStep": "新增"
     },
     "client": {
       "next": "下一步",
@@ -1388,6 +1389,10 @@
         "title": "个人资料与设置",
         "body": "你的账户、通知偏好，以及 TheraLink 为你服务的各项设置。",
         "actionLabel": "打开个人资料"
+      },
+      "exploreMore": {
+        "title": "更多获得支持的方式",
+        "body": "用于群体支持的 Circles、引导课程库、用于稳定情绪或重置状态的工具，以及如果你还没有治疗师时寻找真正治疗师的方法——需要时随时都在这里。"
       }
     },
     "therapist": {

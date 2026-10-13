@@ -1569,7 +1569,8 @@
       "closeTour": "Tutup tur",
       "previousStep": "Langkah sebelumnya",
       "continueTour": "Lanjutkan tur",
-      "skipTour": "Lewati tur"
+      "skipTour": "Lewati tur",
+      "newStep": "Baru"
     },
     "client": {
       "next": "Berikutnya",
@@ -1642,6 +1643,10 @@
         "title": "Profil & pengaturan",
         "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana TheraLink bekerja untukmu.",
         "actionLabel": "Buka profil"
+      },
+      "exploreMore": {
+        "title": "Lebih banyak cara untuk merasa didukung",
+        "body": "Circles untuk dukungan kelompok, perpustakaan kursus terpandu, alat untuk menenangkan diri atau mereset, dan cara menemukan terapis sungguhan jika Anda belum punya — semua ada di sini kapan pun Anda butuhkan."
       }
     },
     "therapist": {
