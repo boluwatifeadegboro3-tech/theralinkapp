@@ -72,7 +72,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
   const day = goal ? Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1) : 0;
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
-    <section id="everyday-support" style={{ scrollMarginTop: '80px' }}>
+    <section id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
       {!hideHeader && <p className="eyebrow mb-4">{t('betweenSessionGrid.eyebrow')}</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
         <Link

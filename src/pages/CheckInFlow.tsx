@@ -935,8 +935,10 @@ export default function CheckInFlow() {
                       persistCompletion();
                       return;
                     }
+                    const toThera = /^\/(thera|support-chat)(\?|$)/.test(step.route);
+                    const actualRoute = toThera && savedRowId ? `/thera?context=checkin:${savedRowId}` : step.route;
                     if (savedRowId) {
-                      setCheckInReturn(savedRowId, step.id);
+                      setCheckInReturn(savedRowId, step.id, actualRoute);
                       markCheckInStepDone(savedRowId, step.id);
                       setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
                       persistCompletion();
@@ -950,8 +952,7 @@ export default function CheckInFlow() {
                     if (planSteps.length > 0 && planSteps.every((s) => doneAfterThis.has(s.id))) {
                       clearActiveCheckInPlan();
                     }
-                    const toThera = /^\/(thera|support-chat)(\?|$)/.test(step.route);
-                    navigate(toThera && savedRowId ? `/thera?context=checkin:${savedRowId}` : step.route);
+                    navigate(actualRoute);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
                    onTalkToTherapist={async () => {

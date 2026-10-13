@@ -1315,7 +1315,8 @@
       "closeTour": "ツアーを閉じる",
       "previousStep": "前のステップ",
       "continueTour": "ツアーを続ける",
-      "skipTour": "ツアーをスキップ"
+      "skipTour": "ツアーをスキップ",
+      "newStep": "新着"
     },
     "client": {
       "next": "次へ",
@@ -1388,6 +1389,10 @@
         "title": "プロフィールと設定",
         "body": "アカウント、通知の設定、TheraLinkがあなたのためにどう機能するかのすべて。",
         "actionLabel": "プロフィールを開く"
+      },
+      "exploreMore": {
+        "title": "サポートを受けるその他の方法",
+        "body": "グループサポートのためのサークル、ガイド付きコースのライブラリ、グラウンディングやリセットのためのツール、まだセラピストがいない場合に本物のセラピストを見つける方法 — 必要なときはいつでもここにあります。"
       }
     },
     "therapist": {
@@ -1535,7 +1540,7 @@
       "suggested": "提案",
       "step2": "2. 「良くなった」とはどんな状態ですか?",
       "step3": "3. あなたの言葉で目標を書いてください",
-      "leaveBlank": "空欄のままにすると提案が使われます。",
+      "leaveBlank": "自分の言葉で書いてください。自由に編集するか、空欄のままにすると下の提案が使われます。",
       "step3b": "あなたの日常について教えてください",
       "contextWhy": "これが実際に毎日のステップを組み立てる土台になります — 具体的な情報が多いほど、より役立つステップになります。",
       "contextPlaceholder": "典型的な一日はどのような感じですか？あなたの日課、その中で大変なこと、すでに試していること...",
@@ -1611,7 +1616,18 @@
       "youAreHere": "現在地",
       "checkpointDay": "{{count}}日目",
       "resumed": "おかえりなさい。フォーカスが再び進行しています。",
-      "pausedToast": "フォーカスは一時停止中です。準備ができたら再開してください。"
+      "pausedToast": "フォーカスは一時停止中です。準備ができたら再開してください。",
+      "todaysSteps": "今日のステップ",
+      "yourRoadmap": "あなたのロードマップ",
+      "start": "始める",
+      "dayLabel": "{{day}}日目",
+      "slots": {
+        "rightNow": "今すぐ",
+        "laterToday": "今日の後で",
+        "thisAfternoon": "今日の午後",
+        "tonight": "今夜",
+        "alsoToday": "今日も"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2456,7 +2472,8 @@
       "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
     },
     "showMoreExploring_one": "他に{{count}}件表示",
-    "showMoreExploring_other": "他に{{count}}件表示"
+    "showMoreExploring_other": "他に{{count}}件表示",
+    "oftenComesUpWith": "よく一緒に出てくること：{{labels}}"
   },
   "historyPage": {
     "eyebrow": "履歴",

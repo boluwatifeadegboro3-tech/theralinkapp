@@ -24,6 +24,55 @@ import type { UserLifeExperience } from '@/lib/lifeExperiences';
 const ROLE_KEY = 'theralink_role_intent';
 const TOTAL = 7;
 
+/**
+ * Nothing was persisted until the very last step, so abandoning the tab
+ * mid-flow — closing it, a crash, just coming back tomorrow — lost every
+ * answer and forced a full restart. This autosaves the in-progress answers
+ * (not the invite-sending sub-form, since replaying that automatically on
+ * resume could re-trigger an email) to localStorage, keyed per user so it
+ * can't leak across accounts on a shared device. theralink_draft_ prefix
+ * is already swept on sign-out (see auth.tsx's signOut), consistent with
+ * every other autosaved draft in the app.
+ */
+interface OnboardingDraft {
+  step: number;
+  firstName: string;
+  hasTherapist: 'yes' | 'no' | null;
+  goals: string[];
+  customGoals: string[];
+  lifeExperiences: UserLifeExperience[];
+  demoAge: string;
+  demoTherapyType: string;
+  demoRegion: string;
+  eligibility: boolean;
+}
+function onboardingDraftKey(userId: string) {
+  return `theralink_draft_onboarding_${userId}`;
+}
+function readOnboardingDraft(userId: string): OnboardingDraft | null {
+  try {
+    const raw = localStorage.getItem(onboardingDraftKey(userId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as OnboardingDraft) : null;
+  } catch {
+    return null;
+  }
+}
+function writeOnboardingDraft(userId: string, draft: OnboardingDraft) {
+  try {
+    localStorage.setItem(onboardingDraftKey(userId), JSON.stringify(draft));
+  } catch {
+    // private browsing / storage full / blocked — onboarding still works,
+    // it just won't resume after an abandoned tab.
+  }
+}
+function clearOnboardingDraft(userId: string) {
+  try {
+    localStorage.removeItem(onboardingDraftKey(userId));
+  } catch { /* ignore */ }
+}
+
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', labelKey: 'onboarding.goals.supportBetweenSessions' },
   { id: 'track_feelings', labelKey: 'onboarding.goals.trackFeelings' },
@@ -42,7 +91,7 @@ const GOAL_OPTIONS = [
 export default function Onboarding() {
   usePageMeta(PAGE_META.onboarding);
   const { t } = useTranslation('auth');
-  const { user, profile, loading: authLoading, refreshProfile } = useAuth();
+  const { user, profile, loading: authLoading, refreshProfile, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -72,6 +121,7 @@ export default function Onboarding() {
   // we skip the "are you working with a therapist?" questions entirely.
   const [invitedTherapistName, setInvitedTherapistName] = useState<string | null>(null);
   const cameFromInvite = invitedTherapistName !== null;
+  const draftRestoredRef = useRef(false);
 
   // Auth + role gate
   useEffect(() => {
@@ -84,6 +134,34 @@ export default function Onboarding() {
   }, [user, profile, authLoading, navigate]);
 
   useEffect(() => () => { if (completionTimerRef.current) clearTimeout(completionTimerRef.current); }, []);
+
+  // Resume right where they left off if a previous attempt was abandoned
+  // (closed tab, crash, came back tomorrow) rather than restarting blank.
+  useEffect(() => {
+    if (!user || draftRestoredRef.current) return;
+    draftRestoredRef.current = true;
+    const draft = readOnboardingDraft(user.id);
+    if (!draft) return;
+    if (typeof draft.step === 'number' && draft.step >= 1 && draft.step <= TOTAL) setStep(draft.step);
+    if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
+    if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);
+    if (Array.isArray(draft.goals)) setGoals(draft.goals);
+    if (Array.isArray(draft.customGoals)) setCustomGoals(draft.customGoals);
+    if (Array.isArray(draft.lifeExperiences)) setLifeExperiences(draft.lifeExperiences);
+    if (typeof draft.demoAge === 'string') setDemoAge(draft.demoAge);
+    if (typeof draft.demoTherapyType === 'string') setDemoTherapyType(draft.demoTherapyType);
+    if (typeof draft.demoRegion === 'string') setDemoRegion(draft.demoRegion);
+    if (typeof draft.eligibility === 'boolean') setEligibility(draft.eligibility);
+  }, [user]);
+
+  // Quietly autosave as they go — see OnboardingDraft above for why.
+  useEffect(() => {
+    if (!user || !draftRestoredRef.current) return;
+    writeOnboardingDraft(user.id, {
+      step, firstName, hasTherapist, goals, customGoals, lifeExperiences,
+      demoAge, demoTherapyType, demoRegion, eligibility,
+    });
+  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, demoAge, demoTherapyType, demoRegion, eligibility]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -192,6 +270,7 @@ export default function Onboarding() {
       if (error) throw error;
 
       await refreshProfile();
+      clearOnboardingDraft(user.id);
       setDone(true);
       // The welcome celebration plays on the dashboard, and the tour only
       // fades in once the confetti has settled. A real timestamp (rather
@@ -288,6 +367,17 @@ export default function Onboarding() {
       className="min-h-screen bg-background py-8 px-5"
     >
       <div className="max-w-md mx-auto">
+        <div className="flex justify-end mb-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm(t('onboarding.signOutConfirm'))) void signOut();
+            }}
+            className="text-[11px] text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
+          >
+            {t('onboarding.signOut')}
+          </button>
+        </div>
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
           <span className="font-display font-light text-2xl tracking-tight text-foreground">

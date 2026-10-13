@@ -1315,7 +1315,8 @@
       "closeTour": "Tour schließen",
       "previousStep": "Vorheriger Schritt",
       "continueTour": "Tour fortsetzen",
-      "skipTour": "Tour überspringen"
+      "skipTour": "Tour überspringen",
+      "newStep": "Neu"
     },
     "client": {
       "next": "Weiter",
@@ -1388,6 +1389,10 @@
         "title": "Profil & Einstellungen",
         "body": "Dein Konto, deine Benachrichtigungseinstellungen und alles darüber, wie TheraLink für dich funktioniert.",
         "actionLabel": "Profil öffnen"
+      },
+      "exploreMore": {
+        "title": "Weitere Wege, Unterstützung zu finden",
+        "body": "Circles für Gruppenunterstützung, eine Bibliothek mit angeleiteten Kursen, Tools zum Erden oder Zurücksetzen und eine Möglichkeit, eine echte Therapeutin oder einen echten Therapeuten zu finden, falls du noch keine hast — alles hier, wann immer du es brauchst."
       }
     },
     "therapist": {
@@ -1535,7 +1540,7 @@
       "suggested": "vorgeschlagen",
       "step2": "2. Wie würde besser aussehen?",
       "step3": "3. Dein Ziel, in deinen eigenen Worten",
-      "leaveBlank": "Leer lassen, um den Vorschlag zu verwenden.",
+      "leaveBlank": "Schreib das selbst – ändere es nach Belieben, oder lass es leer, um den Vorschlag unten zu verwenden.",
       "step3b": "Erzähl uns von deinem Alltag",
       "contextWhy": "Darauf werden deine täglichen Schritte wirklich aufgebaut — je mehr echte Details, desto hilfreicher werden sie.",
       "contextPlaceholder": "Wie sieht ein typischer Tag für dich aus? Dein Alltag, was daran schwierig ist, alles, was du schon versuchst...",
@@ -1611,7 +1616,18 @@
       "youAreHere": "Du bist hier",
       "checkpointDay": "Tag {{count}}",
       "resumed": "Willkommen zurück. Dein Fokus läuft wieder.",
-      "pausedToast": "Dein Fokus ist pausiert. Setze ihn fort, wenn du bereit bist."
+      "pausedToast": "Dein Fokus ist pausiert. Setze ihn fort, wenn du bereit bist.",
+      "todaysSteps": "Heutige Schritte",
+      "yourRoadmap": "Dein Fahrplan",
+      "start": "Starten",
+      "dayLabel": "Tag {{day}}",
+      "slots": {
+        "rightNow": "Jetzt gerade",
+        "laterToday": "Später heute",
+        "thisAfternoon": "Heute Nachmittag",
+        "tonight": "Heute Abend",
+        "alsoToday": "Auch heute"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2456,7 +2472,8 @@
       "checkpointIn_other": "Nächster Meilenstein in {{count}} Tagen."
     },
     "showMoreExploring_one": "{{count}} weitere anzeigen",
-    "showMoreExploring_other": "{{count}} weitere anzeigen"
+    "showMoreExploring_other": "{{count}} weitere anzeigen",
+    "oftenComesUpWith": "Taucht oft zusammen auf mit: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Verlauf",

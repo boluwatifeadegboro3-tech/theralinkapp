@@ -1315,7 +1315,8 @@
       "closeTour": "Fechar o tour",
       "previousStep": "Passo anterior",
       "continueTour": "Continuar o tour",
-      "skipTour": "Pular o tour"
+      "skipTour": "Pular o tour",
+      "newStep": "Novo"
     },
     "client": {
       "next": "Próximo",
@@ -1388,6 +1389,10 @@
         "title": "Perfil e configurações",
         "body": "Sua conta, preferências de notificação e tudo sobre como o TheraLink funciona para você.",
         "actionLabel": "Abrir perfil"
+      },
+      "exploreMore": {
+        "title": "Mais formas de se sentir apoiado",
+        "body": "Círculos de apoio em grupo, uma biblioteca de cursos guiados, ferramentas para se aterrar ou se reiniciar, e uma forma de encontrar um terapeuta real se ainda não tiver um — tudo aqui, sempre que quiser."
       }
     },
     "therapist": {
@@ -1535,7 +1540,7 @@
       "suggested": "sugerido",
       "step2": "2. Como seria melhorar?",
       "step3": "3. Seu objetivo, com suas próprias palavras",
-      "leaveBlank": "Deixe em branco para usar a sugestão.",
+      "leaveBlank": "Escreva você mesmo — edite como quiser, ou deixe em branco para usar a sugestão abaixo.",
       "step3b": "Conte-nos sobre o seu dia a dia",
       "contextWhy": "É nisso que realmente construiremos seus passos diários — quanto mais detalhes reais, mais úteis eles serão.",
       "contextPlaceholder": "Como é um dia típico para você? Sua rotina, o que há de difícil nela, qualquer coisa que você já esteja tentando...",
@@ -1611,7 +1616,18 @@
       "youAreHere": "Você está aqui",
       "checkpointDay": "Dia {{count}}",
       "resumed": "Bem-vindo de volta. Seu foco está ativo novamente.",
-      "pausedToast": "Seu foco está pausado. Retome quando estiver pronto."
+      "pausedToast": "Seu foco está pausado. Retome quando estiver pronto.",
+      "todaysSteps": "Passos de hoje",
+      "yourRoadmap": "Seu roteiro",
+      "start": "Começar",
+      "dayLabel": "Dia {{day}}",
+      "slots": {
+        "rightNow": "Agora mesmo",
+        "laterToday": "Mais tarde hoje",
+        "thisAfternoon": "Esta tarde",
+        "tonight": "Esta noite",
+        "alsoToday": "Também hoje"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2456,7 +2472,8 @@
       "checkpointIn_other": "Próximo marco em {{count}} dias."
     },
     "showMoreExploring_one": "Mostrar mais {{count}}",
-    "showMoreExploring_other": "Mostrar mais {{count}}"
+    "showMoreExploring_other": "Mostrar mais {{count}}",
+    "oftenComesUpWith": "Costuma aparecer junto com: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Histórico",

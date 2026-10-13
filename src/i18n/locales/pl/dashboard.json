@@ -1322,7 +1322,8 @@
       "closeTour": "Zamknij oprowadzenie",
       "previousStep": "Poprzedni krok",
       "continueTour": "Kontynuuj oprowadzenie",
-      "skipTour": "Pomiń oprowadzenie"
+      "skipTour": "Pomiń oprowadzenie",
+      "newStep": "Nowość"
     },
     "client": {
       "next": "Dalej",
@@ -1395,6 +1396,10 @@
         "title": "Profil i ustawienia",
         "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak TheraLink działa dla ciebie.",
         "actionLabel": "Otwórz profil"
+      },
+      "exploreMore": {
+        "title": "Więcej sposobów na wsparcie",
+        "body": "Kręgi wsparcia grupowego, biblioteka kursów z przewodnikiem, narzędzia do uziemienia lub resetu oraz sposób na znalezienie prawdziwego terapeuty, jeśli jeszcze go nie masz — wszystko tutaj, kiedy tylko chcesz."
       }
     },
     "therapist": {
@@ -1542,7 +1547,7 @@
       "suggested": "zasugerowano",
       "step2": "2. Jak wyglądałaby poprawa?",
       "step3": "3. Twój cel, Twoimi słowami",
-      "leaveBlank": "Zostaw puste, by użyć sugestii.",
+      "leaveBlank": "Napisz to sam — edytuj dowolnie, albo zostaw puste, aby skorzystać z sugestii poniżej.",
       "step3b": "Opowiedz nam o swoim codziennym dniu",
       "contextWhy": "To właśnie na tym podstawie zbudujemy Twoje codzienne kroki — im więcej prawdziwych szczegółów, tym bardziej będą przydatne.",
       "contextPlaceholder": "Jak wygląda typowy dzień dla Ciebie? Twoja codzienność, co w niej trudne, wszystko, co już próbujesz...",
@@ -1620,7 +1625,18 @@
       "youAreHere": "Jesteś tutaj",
       "checkpointDay": "Dzień {{count}}",
       "resumed": "Witaj z powrotem. Twój focus znów działa.",
-      "pausedToast": "Twój focus jest wstrzymany. Wznów, gdy będziesz gotowy."
+      "pausedToast": "Twój focus jest wstrzymany. Wznów, gdy będziesz gotowy.",
+      "todaysSteps": "Dzisiejsze kroki",
+      "yourRoadmap": "Twój plan działania",
+      "start": "Zacznij",
+      "dayLabel": "Dzień {{day}}",
+      "slots": {
+        "rightNow": "Teraz",
+        "laterToday": "Później dzisiaj",
+        "thisAfternoon": "Dziś po południu",
+        "tonight": "Dziś wieczorem",
+        "alsoToday": "Również dzisiaj"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2467,7 +2483,8 @@
       "checkpointIn_other": "Następny punkt kontrolny za {{count}} dnia."
     },
     "showMoreExploring_one": "Pokaż jeszcze {{count}}",
-    "showMoreExploring_other": "Pokaż jeszcze {{count}}"
+    "showMoreExploring_other": "Pokaż jeszcze {{count}}",
+    "oftenComesUpWith": "Często pojawia się razem z: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Historia",

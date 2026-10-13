@@ -1314,7 +1314,8 @@
       "closeTour": "Rondleiding sluiten",
       "previousStep": "Vorige stap",
       "continueTour": "Rondleiding voortzetten",
-      "skipTour": "Rondleiding overslaan"
+      "skipTour": "Rondleiding overslaan",
+      "newStep": "Nieuw"
     },
     "client": {
       "next": "Volgende",
@@ -1387,6 +1388,10 @@
         "title": "Profiel & instellingen",
         "body": "Je account, meldingsvoorkeuren, en alles over hoe TheraLink voor jou werkt.",
         "actionLabel": "Profiel openen"
+      },
+      "exploreMore": {
+        "title": "Meer manieren om je gesteund te voelen",
+        "body": "Circles voor groepssteun, een bibliotheek met begeleide cursussen, tools om te gronden of te resetten, en een manier om een echte therapeut te vinden als je er nog geen hebt — allemaal hier, wanneer je maar wilt."
       }
     },
     "therapist": {
@@ -1534,7 +1539,7 @@
       "suggested": "voorgesteld",
       "step2": "2. Hoe zou beter eruitzien?",
       "step3": "3. Jouw doel, in je eigen woorden",
-      "leaveBlank": "Laat leeg om de suggestie te gebruiken.",
+      "leaveBlank": "Schrijf dit zelf — bewerk het zoals je wilt, of laat het leeg om de suggestie hieronder te gebruiken.",
       "step3b": "Vertel ons over je dagelijks leven",
       "contextWhy": "Hierop baseren we je dagelijkse stappen echt — hoe meer echte details, hoe nuttiger ze zullen zijn.",
       "contextPlaceholder": "Hoe ziet een typische dag voor jou uit? Je routine, wat er moeilijk aan is, alles wat je al probeert...",
@@ -1610,7 +1615,18 @@
       "youAreHere": "Je bent hier",
       "checkpointDay": "Dag {{count}}",
       "resumed": "Welkom terug. Je focus loopt weer.",
-      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent."
+      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent.",
+      "todaysSteps": "Stappen van vandaag",
+      "yourRoadmap": "Jouw routekaart",
+      "start": "Begin",
+      "dayLabel": "Dag {{day}}",
+      "slots": {
+        "rightNow": "Nu meteen",
+        "laterToday": "Later vandaag",
+        "thisAfternoon": "Vanmiddag",
+        "tonight": "Vanavond",
+        "alsoToday": "Ook vandaag"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2455,7 +2471,8 @@
       "checkpointIn_other": "Volgend checkpoint over {{count}} dagen."
     },
     "showMoreExploring_one": "{{count}} meer tonen",
-    "showMoreExploring_other": "{{count}} meer tonen"
+    "showMoreExploring_other": "{{count}} meer tonen",
+    "oftenComesUpWith": "Komt vaak samen voor met: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",

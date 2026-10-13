@@ -193,6 +193,9 @@ export default function WellbeingGoalNew() {
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                   {t('focusGoal.new.step3')}
                 </p>
+                <p className="text-[12px]" style={{ color: MUTED }}>
+                  {t('focusGoal.new.leaveBlank')}
+                </p>
                 <textarea
                   value={statement}
                   onChange={(e) => setStatement(e.target.value.slice(0, 200))}
@@ -201,9 +204,6 @@ export default function WellbeingGoalNew() {
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
                   style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
                 />
-                <p className="text-[12px]" style={{ color: MUTED }}>
-                  {t('focusGoal.new.leaveBlank')}
-                </p>
               </section>
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>

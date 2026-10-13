@@ -1312,7 +1312,8 @@
       "closeTour": "Đóng hướng dẫn",
       "previousStep": "Bước trước",
       "continueTour": "Tiếp tục hướng dẫn",
-      "skipTour": "Bỏ qua hướng dẫn"
+      "skipTour": "Bỏ qua hướng dẫn",
+      "newStep": "Mới"
     },
     "client": {
       "next": "Tiếp theo",
@@ -1385,6 +1386,10 @@
         "title": "Hồ sơ & cài đặt",
         "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách TheraLink hoạt động cho bạn.",
         "actionLabel": "Mở hồ sơ"
+      },
+      "exploreMore": {
+        "title": "Thêm những cách để được hỗ trợ",
+        "body": "Circles để hỗ trợ theo nhóm, thư viện các khóa học có hướng dẫn, công cụ để ổn định hoặc đặt lại bản thân, và cách tìm một nhà trị liệu thật nếu bạn chưa có — tất cả đều ở đây khi bạn cần."
       }
     },
     "therapist": {
@@ -1532,7 +1537,7 @@
       "suggested": "được đề xuất",
       "step2": "2. Tốt hơn sẽ trông như thế nào?",
       "step3": "3. Mục tiêu của bạn, theo lời của bạn",
-      "leaveBlank": "Để trống để sử dụng đề xuất.",
+      "leaveBlank": "Tự viết điều này — chỉnh sửa tùy ý, hoặc để trống để dùng gợi ý bên dưới.",
       "step3b": "Hãy cho chúng tôi biết về ngày thường của bạn",
       "contextWhy": "Đây chính là nền tảng thực sự để chúng tôi xây dựng các bước hàng ngày của bạn — càng nhiều chi tiết thực tế, các bước càng hữu ích.",
       "contextPlaceholder": "Một ngày điển hình của bạn trông như thế nào? Thói quen của bạn, điều gì khó khăn trong đó, bất cứ điều gì bạn đang thử...",
@@ -1608,7 +1613,18 @@
       "youAreHere": "Bạn đang ở đây",
       "checkpointDay": "Ngày {{count}}",
       "resumed": "Chào mừng bạn trở lại. Mục tiêu của bạn đang hoạt động trở lại.",
-      "pausedToast": "Mục tiêu của bạn đang tạm dừng. Tiếp tục bất cứ khi nào bạn sẵn sàng."
+      "pausedToast": "Mục tiêu của bạn đang tạm dừng. Tiếp tục bất cứ khi nào bạn sẵn sàng.",
+      "todaysSteps": "Các bước hôm nay",
+      "yourRoadmap": "Lộ trình của bạn",
+      "start": "Bắt đầu",
+      "dayLabel": "Ngày {{day}}",
+      "slots": {
+        "rightNow": "Ngay bây giờ",
+        "laterToday": "Muộn hơn hôm nay",
+        "thisAfternoon": "Chiều nay",
+        "tonight": "Tối nay",
+        "alsoToday": "Cũng trong hôm nay"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2453,7 +2469,8 @@
       "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
     },
     "showMoreExploring_one": "Hiển thị thêm {{count}}",
-    "showMoreExploring_other": "Hiển thị thêm {{count}}"
+    "showMoreExploring_other": "Hiển thị thêm {{count}}",
+    "oftenComesUpWith": "Thường xuất hiện cùng với: {{labels}}"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",

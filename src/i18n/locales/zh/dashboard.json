@@ -1315,7 +1315,8 @@
       "closeTour": "关闭导览",
       "previousStep": "上一步",
       "continueTour": "继续导览",
-      "skipTour": "跳过导览"
+      "skipTour": "跳过导览",
+      "newStep": "新增"
     },
     "client": {
       "next": "下一步",
@@ -1388,6 +1389,10 @@
         "title": "个人资料与设置",
         "body": "你的账户、通知偏好，以及 TheraLink 为你服务的各项设置。",
         "actionLabel": "打开个人资料"
+      },
+      "exploreMore": {
+        "title": "更多获得支持的方式",
+        "body": "用于群体支持的 Circles、引导课程库、用于稳定情绪或重置状态的工具，以及如果你还没有治疗师时寻找真正治疗师的方法——需要时随时都在这里。"
       }
     },
     "therapist": {
@@ -1535,7 +1540,7 @@
       "suggested": "建议",
       "step2": "2. 变得更好会是什么样子？",
       "step3": "3. 用你自己的话说出你的目标",
-      "leaveBlank": "留空即使用建议内容。",
+      "leaveBlank": "自己写下来——随意编辑，或留空以使用下方的建议。",
       "step3b": "告诉我们你的日常生活",
       "contextWhy": "这正是我们实际用来制定你每日步骤的基础——真实细节越多，步骤就越有用。",
       "contextPlaceholder": "你典型的一天是什么样的？你的日常安排、其中困难的地方、你已经在尝试的任何事情……",
@@ -1611,7 +1616,18 @@
       "youAreHere": "你在这里",
       "checkpointDay": "第{{count}}天",
       "resumed": "欢迎回来。您的专注目标已重新开始运行。",
-      "pausedToast": "您的专注目标已暂停。准备好后可随时恢复。"
+      "pausedToast": "您的专注目标已暂停。准备好后可随时恢复。",
+      "todaysSteps": "今天的步骤",
+      "yourRoadmap": "你的路线图",
+      "start": "开始",
+      "dayLabel": "第 {{day}} 天",
+      "slots": {
+        "rightNow": "现在",
+        "laterToday": "今天稍晚",
+        "thisAfternoon": "今天下午",
+        "tonight": "今晚",
+        "alsoToday": "今天也"
+      }
     }
   },
   "journalNewEntryPage": {
@@ -2456,7 +2472,8 @@
       "checkpointIn_other": "还有{{count}}天到下一个节点。"
     },
     "showMoreExploring_one": "显示另外 {{count}} 个",
-    "showMoreExploring_other": "显示另外 {{count}} 个"
+    "showMoreExploring_other": "显示另外 {{count}} 个",
+    "oftenComesUpWith": "经常与以下一起出现：{{labels}}"
   },
   "historyPage": {
     "eyebrow": "历史记录",

@@ -15,15 +15,18 @@ export interface CheckInReturn {
   checkInId: string;
   stepId: string;
   route: string;
+  /** Pathname of the screen the step actually sent them to, for scoping — see consumeCheckInReturn. */
+  stepPath: string;
   expiresAt: number;
 }
 
-export function setCheckInReturn(checkInId: string, stepId: string) {
+export function setCheckInReturn(checkInId: string, stepId: string, stepRoute: string) {
   try {
     const payload: CheckInReturn = {
       checkInId,
       stepId,
       route: `/check-in?resume=${encodeURIComponent(checkInId)}`,
+      stepPath: stepRoute.split('?')[0] || stepRoute,
       expiresAt: Date.now() + TTL_MS,
     };
     sessionStorage.setItem(RETURN_KEY, JSON.stringify(payload));
@@ -89,11 +92,20 @@ export function clearCompletedCheckInSteps(checkInId: string) {
 /**
  * Called on leaving a recommended step. Records it as done and hands back
  * the route to the step list, or null when no check in step is in play.
+ *
+ * Scoped to the screen the step actually sent them to (stepPath): without
+ * this, a single global record meant "back/close/cancel from literally
+ * anywhere" would consume it, so a step opened, abandoned without
+ * finishing, and left stale in sessionStorage (up to the 6h TTL) could get
+ * silently picked up by closing an unrelated screen later in the same
+ * session — redirecting that unrelated close into this check-in's resume
+ * view instead of wherever it actually belonged.
  */
 export function consumeCheckInReturn(currentPath: string): string | null {
   const pending = getCheckInReturn();
   if (!pending) return null;
   if (currentPath.startsWith('/check-in')) return null;
+  if (pending.stepPath && currentPath.split('?')[0] !== pending.stepPath) return null;
   markCheckInStepDone(pending.checkInId, pending.stepId);
   clearCheckInReturn();
   return pending.route;
