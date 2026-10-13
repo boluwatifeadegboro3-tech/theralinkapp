@@ -93,6 +93,28 @@ export function EnergyAudit() {
     return <BatteryFull className="w-6 h-6 text-green-500" />;
   };
 
+  // A number and a battery icon don't say what today's balance actually
+  // means — same gap the burnout and clinical-assessment results used to
+  // have. One sentence tied to the same thresholds above.
+  const getBalanceDesc = () => {
+    if (balance < -3) {
+      return t(
+        'energyAudit.balanceDescLow',
+        "Today's drains clearly outweigh your gains — this looks like a day that needs real recovery, not just a quieter hour between tasks.",
+      );
+    }
+    if (balance < 0) {
+      return t(
+        'energyAudit.balanceDescDeficit',
+        "You're running a mild deficit today — a couple more small gains could bring things back into balance before tomorrow.",
+      );
+    }
+    return t(
+      'energyAudit.balanceDescGood',
+      "Your gains are matching or outweighing your drains today — a sign this pace is sustainable.",
+    );
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -123,6 +145,9 @@ export function EnergyAudit() {
             <div className="text-xs text-muted-foreground">{t('energyAudit.energyBalance')}</div>
           </div>
         </div>
+        {entries.length > 0 && (
+          <p className="text-sm text-foreground leading-relaxed text-center">{getBalanceDesc()}</p>
+        )}
 
         {/* Drains section */}
         <div className="space-y-2">
