@@ -1212,7 +1212,11 @@
       "low": "Rủi ro thấp",
       "moderate": "Rủi ro trung bình",
       "high": "Rủi ro cao",
-      "critical": "Nghiêm trọng"
+      "critical": "Nghiêm trọng",
+      "lowDesc": "Câu trả lời của bạn cho thấy mọi thứ hiện vẫn khá kiểm soát được.",
+      "moderateDesc": "Có áp lực thực sự đang xuất hiện. Đáng để thực hiện vài thay đổi nhỏ trước khi nó tăng thêm.",
+      "highDesc": "Đây là gánh nặng khá lớn bạn đang mang. Các bước dưới đây đáng để thực hiện, không chỉ để đọc.",
+      "criticalDesc": "Câu trả lời của bạn mô tả một mức độ áp lực khó mà duy trì được. Vui lòng cân nhắc trao đổi với nhà trị liệu của bạn hoặc một chuyên gia khác về điều này."
     },
     "recommendations": {
       "overload": [
@@ -1241,7 +1245,9 @@
       "Hoàn thành cả chín câu hỏi — mỗi câu đóng góp vào một trong ba khía cạnh dưới đây.",
       "Xem lại kết quả của bạn và các bước tiếp theo được đề xuất cho khía cạnh chính của bạn.",
       "Làm lại định kỳ và kiểm tra lịch sử của bạn để xem liệu mọi thứ có đang cải thiện không."
-    ]
+    ],
+    "recommendationsBasedOn": "Chủ yếu dựa trên điểm {{dimension}} của bạn — đó là nơi chúng sẽ giúp ích nhiều nhất.",
+    "recommendationsBalanced": "Ba lĩnh vực của bạn khá cân bằng, vì vậy những điều này bao quát một chút của tất cả."
   },
   "tippSkillTool": {
     "title": "Kỹ năng TIPP. Điều hòa DBT",

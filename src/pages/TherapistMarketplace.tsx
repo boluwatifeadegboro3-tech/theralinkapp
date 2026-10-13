@@ -71,8 +71,8 @@ function Avatar({ name, src, id, size = 52 }: { name: string; src?: string | nul
 function Tag({ label }: { label: string }) {
   return (
     <span
-      className="text-[11px] font-medium rounded-full px-2.5 py-1"
-      style={{ background: 'var(--neutral-skeleton)', border: '1px solid #e4dfd6', color: '#5a564e' }}
+      className="text-[11px] font-medium rounded-full px-2.5 py-1 text-[#5a564e] dark:text-[#c7c2b6]"
+      style={{ background: 'var(--neutral-skeleton)', border: '1px solid var(--neutral-divider)' }}
     >
       {label}
     </span>
@@ -119,7 +119,7 @@ function Card({
           <div className="min-w-0 flex-1">
             <h3
               className="text-[17px] leading-tight font-semibold truncate group-hover:underline"
-              style={{ color: '#1a1a14' }}
+              style={{ color: 'hsl(var(--foreground))' }}
             >
               {name}
             </h3>
@@ -163,7 +163,7 @@ function Card({
         <div className="grid grid-cols-2 gap-2">
           <div
             className="text-[13px] font-semibold rounded-full py-2.5 text-center"
-            style={{ background: 'var(--positive-bg)', color: '#4a7a65', border: '1px solid var(--positive-border)' }}
+            style={{ background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }}
           >
             {translate('marketplace.requested')}
           </div>
@@ -171,7 +171,7 @@ function Card({
             type="button"
             onClick={() => onCancel(t.id)}
             className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
-            style={{ background: '#fff', color: '#8a5a5a', border: '1px solid #e4c8c8' }}
+            style={{ background: 'hsl(var(--card))', color: 'var(--negative-fg)', border: '1px solid var(--negative-border)' }}
           >
             {translate('marketplace.cancelRequest')}
           </button>
@@ -184,7 +184,7 @@ function Card({
           className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
           style={
             requested
-              ? { background: 'var(--positive-bg)', color: '#4a7a65', border: '1px solid var(--positive-border)' }
+              ? { background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }
               : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
           }
         >

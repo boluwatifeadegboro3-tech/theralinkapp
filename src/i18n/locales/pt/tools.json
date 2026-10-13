@@ -1212,7 +1212,11 @@
       "low": "Risco Baixo",
       "moderate": "Risco Moderado",
       "high": "Risco Alto",
-      "critical": "Crítico"
+      "critical": "Crítico",
+      "lowDesc": "As suas respostas sugerem que, por agora, as coisas são em grande parte geríveis.",
+      "moderateDesc": "Há uma tensão real a aparecer. Vale a pena fazer algumas pequenas mudanças antes que aumente.",
+      "highDesc": "É muita coisa para carregar. Os passos abaixo valem a pena ser postos em prática, não só lidos.",
+      "criticalDesc": "As suas respostas descrevem um nível de tensão difícil de sustentar. Considere também falar sobre isto com o seu terapeuta ou outro profissional."
     },
     "recommendations": {
       "overload": [
@@ -1241,7 +1245,9 @@
       "Percorra as nove perguntas — cada uma alimenta uma das três dimensões abaixo.",
       "Revise seus resultados e os próximos passos recomendados para sua dimensão principal.",
       "Refaça periodicamente e confira seu histórico para ver se as coisas estão melhorando."
-    ]
+    ],
+    "recommendationsBasedOn": "Baseado principalmente na sua pontuação de {{dimension}} — é aí que vão ajudar mais.",
+    "recommendationsBalanced": "As suas três áreas estão bastante equilibradas, por isso isto cobre um pouco de tudo."
   },
   "tippSkillTool": {
     "title": "Habilidade TIPP. Regulação DBT",

@@ -1212,7 +1212,11 @@
       "low": "Risque Faible",
       "moderate": "Risque Modéré",
       "high": "Risque Élevé",
-      "critical": "Critique"
+      "critical": "Critique",
+      "lowDesc": "Vos réponses suggèrent que les choses sont globalement gérables en ce moment.",
+      "moderateDesc": "Une réelle tension se manifeste. Quelques petits changements valent la peine avant que cela ne s'aggrave.",
+      "highDesc": "C'est beaucoup à porter. Les étapes ci-dessous méritent d'être mises en pratique, pas seulement lues.",
+      "criticalDesc": "Vos réponses décrivent un niveau de tension difficile à soutenir. Pensez aussi à en parler à votre thérapeute ou à un autre professionnel."
     },
     "recommendations": {
       "overload": [
@@ -1241,7 +1245,9 @@
       "Parcourez les neuf questions — chacune alimente une des trois dimensions ci-dessous.",
       "Examinez vos résultats et les prochaines étapes recommandées pour votre dimension principale.",
       "Reprenez-le périodiquement et consultez votre historique pour voir si les choses s'améliorent."
-    ]
+    ],
+    "recommendationsBasedOn": "Basé principalement sur votre score de {{dimension}} — c'est là qu'elles aideront le plus.",
+    "recommendationsBalanced": "Vos trois domaines sont plutôt équilibrés, donc ceci couvre un peu de tout."
   },
   "tippSkillTool": {
     "title": "Compétence TIPP. Régulation TCD",

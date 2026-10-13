@@ -177,10 +177,16 @@ export function BurnoutDiagnostic() {
   };
 
   const getBurnoutLevel = (score: number, t: TFunction) => {
-    if (score < 25) return { label: t('burnoutDiagnostic.riskLevels.low', 'Low Risk'), color: 'text-emerald-600', icon: Battery };
-    if (score < 50) return { label: t('burnoutDiagnostic.riskLevels.moderate', 'Moderate Risk'), color: 'text-amber-600', icon: BatteryWarning };
-    if (score < 75) return { label: t('burnoutDiagnostic.riskLevels.high', 'High Risk'), color: 'text-orange-600', icon: BatteryLow };
-    return { label: t('burnoutDiagnostic.riskLevels.critical', 'Critical'), color: 'text-rose-600', icon: TrendingDown };
+    if (score < 25) return { label: t('burnoutDiagnostic.riskLevels.low', 'Low Risk'), desc: t('burnoutDiagnostic.riskLevels.lowDesc', 'Your answers suggest things are mostly manageable right now.'), color: 'text-emerald-600', icon: Battery };
+    if (score < 50) return { label: t('burnoutDiagnostic.riskLevels.moderate', 'Moderate Risk'), desc: t('burnoutDiagnostic.riskLevels.moderateDesc', "Some real strain is showing. Worth a few small changes before it builds further."), color: 'text-amber-600', icon: BatteryWarning };
+    if (score < 75) return { label: t('burnoutDiagnostic.riskLevels.high', 'High Risk'), desc: t('burnoutDiagnostic.riskLevels.highDesc', "This is a lot to be carrying. The steps below are worth acting on, not just reading."), color: 'text-orange-600', icon: BatteryLow };
+    return { label: t('burnoutDiagnostic.riskLevels.critical', 'Critical'), desc: t('burnoutDiagnostic.riskLevels.criticalDesc', "Your answers describe a level of strain that's hard to sustain. Please also consider talking to your therapist or another professional about this."), color: 'text-rose-600', icon: TrendingDown };
+  };
+
+  const DIMENSION_I18N: Record<string, { labelKey: string; descKey: string; fallbackLabel: string; fallbackDesc: string }> = {
+    overload: { labelKey: 'burnoutDiagnostic.dimensions.overload.label', descKey: 'burnoutDiagnostic.dimensions.overload.desc', fallbackLabel: 'Overload', fallbackDesc: 'Too much demand, too little capacity' },
+    under_recovery: { labelKey: 'burnoutDiagnostic.dimensions.underRecovery.label', descKey: 'burnoutDiagnostic.dimensions.underRecovery.desc', fallbackLabel: 'Under-recovery', fallbackDesc: 'Insufficient rest and restoration' },
+    meaning_erosion: { labelKey: 'burnoutDiagnostic.dimensions.meaningErosion.label', descKey: 'burnoutDiagnostic.dimensions.meaningErosion.desc', fallbackLabel: 'Meaning erosion', fallbackDesc: 'Disconnection from purpose' },
   };
 
   const handleAnswer = (value: string) => {
@@ -324,36 +330,35 @@ export function BurnoutDiagnostic() {
             <div className={`text-2xl font-bold ${level.color}`}>{level.label}</div>
             <div className="text-4xl font-bold text-foreground mt-1">{results.total_score}%</div>
             <p className="text-sm text-muted-foreground mt-2">{t('burnoutDiagnostic.overallRisk', 'Overall burnout risk')}</p>
+            <p className="text-sm text-foreground mt-3 max-w-sm mx-auto">{level.desc}</p>
           </div>
 
           {/* Dimension breakdown */}
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <div className="flex justify-between text-sm">
-                <span>{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}</span>
-                <span className="font-medium">{results.overload_score}%</span>
-              </div>
-              <Progress value={results.overload_score} className="h-2" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex justify-between text-sm">
-                <span>{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}</span>
-                <span className="font-medium">{results.under_recovery_score}%</span>
-              </div>
-              <Progress value={results.under_recovery_score} className="h-2" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex justify-between text-sm">
-                <span>{t('burnoutDiagnostic.dimensions.meaningErosion.label', 'Meaning erosion')}</span>
-                <span className="font-medium">{results.meaning_erosion_score}%</span>
-              </div>
-              <Progress value={results.meaning_erosion_score} className="h-2" />
-            </div>
+          <div className="space-y-4">
+            {(['overload', 'under_recovery', 'meaning_erosion'] as const).map((key) => {
+              const info = DIMENSION_I18N[key];
+              const score = key === 'overload' ? results.overload_score : key === 'under_recovery' ? results.under_recovery_score : results.meaning_erosion_score;
+              return (
+                <div key={key} className="space-y-1">
+                  <div className="flex justify-between text-sm">
+                    <span>{t(info.labelKey, info.fallbackLabel)}</span>
+                    <span className="font-medium">{score}%</span>
+                  </div>
+                  <Progress value={score} className="h-2" />
+                  <p className="text-xs text-muted-foreground">{t(info.descKey, info.fallbackDesc)}</p>
+                </div>
+              );
+            })}
           </div>
 
           {/* Recommendations */}
           <div className="p-4 bg-primary/5 rounded-lg">
-            <h4 className="font-medium mb-2">{t('burnoutDiagnostic.recommendedNextSteps', 'Recommended Next Steps')}</h4>
+            <h4 className="font-medium mb-1">{t('burnoutDiagnostic.recommendedNextSteps', 'Recommended Next Steps')}</h4>
+            <p className="text-xs text-muted-foreground mb-3">
+              {results.primary_type && results.primary_type !== 'balanced' && DIMENSION_I18N[results.primary_type]
+                ? t('burnoutDiagnostic.recommendationsBasedOn', 'Based mainly on your {{dimension}} score — that\'s where these will help most.', { dimension: t(DIMENSION_I18N[results.primary_type].labelKey, DIMENSION_I18N[results.primary_type].fallbackLabel).toLowerCase() })
+                : t('burnoutDiagnostic.recommendationsBalanced', "Your three areas are fairly balanced, so these cover a bit of everything.")}
+            </p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {recommendations.map((rec, i) => (
                 <li key={i} className="flex items-start gap-2">

@@ -1212,7 +1212,11 @@
       "low": "Riesgo Bajo",
       "moderate": "Riesgo Moderado",
       "high": "Riesgo Alto",
-      "critical": "Crítico"
+      "critical": "Crítico",
+      "lowDesc": "Tus respuestas sugieren que las cosas son manejables en su mayoría ahora mismo.",
+      "moderateDesc": "Se nota una tensión real. Vale la pena hacer algunos cambios pequeños antes de que aumente.",
+      "highDesc": "Es mucho lo que estás cargando. Los pasos de abajo valen la pena ponerlos en práctica, no solo leerlos.",
+      "criticalDesc": "Tus respuestas describen un nivel de tensión difícil de sostener. Considera también hablar con tu terapeuta u otro profesional sobre esto."
     },
     "recommendations": {
       "overload": [
@@ -1241,7 +1245,9 @@
       "Completa las nueve preguntas — cada una alimenta una de las tres dimensiones de abajo.",
       "Revisa tus resultados y los próximos pasos recomendados para tu dimensión principal.",
       "Retómalo periódicamente y revisa tu historial para ver si las cosas están mejorando."
-    ]
+    ],
+    "recommendationsBasedOn": "Basado principalmente en tu puntuación de {{dimension}} — ahí es donde más ayudarán.",
+    "recommendationsBalanced": "Tus tres áreas están bastante equilibradas, así que esto cubre un poco de todo."
   },
   "tippSkillTool": {
     "title": "Habilidad TIPP. Regulación TDC",

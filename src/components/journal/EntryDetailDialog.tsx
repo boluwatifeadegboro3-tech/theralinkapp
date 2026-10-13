@@ -119,7 +119,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
     return (
       <>
         <Dialog open={open} onOpenChange={onOpenChange}>
-          <DialogContent className="max-w-lg p-0 overflow-y-auto max-h-[88vh]" style={{ background: '#f8f5ee', border: '1px solid #e8e3d8' }}>
+          <DialogContent className="max-w-lg p-0 overflow-y-auto max-h-[88vh]" style={{ background: 'hsl(var(--surface-warm))', border: '1px solid hsl(var(--border))' }}>
             <div className="p-6 pb-5">
               <DialogHeader className="space-y-1">
                 <div className="flex items-start justify-between gap-3">
@@ -128,11 +128,11 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     <div className="min-w-0">
                       <DialogTitle
                         className="text-xl font-semibold tracking-tight"
-                        style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e1e18' }}
+                        style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--foreground))' }}
                       >
                         {label}
                       </DialogTitle>
-                      <DialogDescription className="text-xs mt-0.5" style={{ color: '#7a7264' }}>
+                      <DialogDescription className="text-xs mt-0.5" style={{ color: 'hsl(var(--muted-foreground))' }}>
                         {format(date, 'EEEE, d MMMM yyyy · h:mm a')}
                       </DialogDescription>
                     </div>
@@ -163,7 +163,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                       <span
                         key={tag}
                         className="text-xs font-medium px-2.5 py-1 rounded-full"
-                        style={{ background: '#ece6d6', color: '#3a3830' }}
+                        style={{ background: 'hsl(var(--muted))', color: 'hsl(var(--foreground))' }}
                       >
                         {tag}
                       </span>
@@ -209,8 +209,8 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                   className="rounded-xl p-3.5 text-sm leading-relaxed"
                   style={{
                     background: 'hsl(var(--card))',
-                    border: '1px solid #ece6d6',
-                    color: '#3a3830',
+                    border: '1px solid hsl(var(--border))',
+                    color: 'hsl(var(--foreground))',
                     whiteSpace: 'pre-wrap',
                     minHeight: 60,
                   }}
@@ -219,7 +219,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t" style={{ borderColor: '#ece6d6' }}>
+              <div className="mt-5 pt-4 border-t" style={{ borderColor: 'hsl(var(--border))' }}>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -364,9 +364,9 @@ function StatTile({ value, suffix, label }: { value: string; suffix?: string; la
   return (
     <div
       className="rounded-xl px-3 py-3 text-center"
-      style={{ background: 'hsl(var(--card))', border: '1px solid #ece6d6' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
     >
-      <div className="leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: '#1e1e18', letterSpacing: '-0.01em' }}>
+      <div className="leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: 'hsl(var(--foreground))', letterSpacing: '-0.01em' }}>
         {value}
         {suffix && <span className="text-sm font-normal align-baseline" style={{ color: 'var(--neutral-caption)' }}>{suffix}</span>}
       </div>
@@ -381,12 +381,12 @@ function DetailTile({ label, value }: { label: string; value: string }) {
   return (
     <div
       className="rounded-xl px-3 py-3"
-      style={{ background: 'hsl(var(--card))', border: '1px solid #ece6d6' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
     >
       <div className="text-[10px] font-semibold mb-1" style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}>
         {label.toUpperCase()}
       </div>
-      <div className="text-sm capitalize" style={{ color: '#3a3830', lineHeight: 1.4 }}>
+      <div className="text-sm capitalize" style={{ color: 'hsl(var(--foreground))', lineHeight: 1.4 }}>
         {value}
       </div>
     </div>
@@ -406,8 +406,8 @@ function TextBlock({ label, value }: { label: string; value: string }) {
         className="rounded-xl p-3.5 text-sm leading-relaxed"
         style={{
           background: 'hsl(var(--card))',
-          border: '1px solid #ece6d6',
-          color: '#3a3830',
+          border: '1px solid hsl(var(--border))',
+          color: 'hsl(var(--foreground))',
           whiteSpace: 'pre-wrap',
         }}
       >

@@ -13,6 +13,7 @@ import {
   getWHO5Percentage,
   getDASS21Subscores,
   getDASS21SubscoreSeverity,
+  getSeverityExplanation,
 } from '@/hooks/useClinicalAssessments';
 
 interface AssessmentResultsProps {
@@ -195,6 +196,9 @@ export function AssessmentResults({
               <><span>{t('trend.zoneMinimal')}</span><span>{t('trend.zoneMild')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneSevere')}</span></>
             )}
           </div>
+          <p className="text-sm text-foreground leading-relaxed">
+            {getSeverityExplanation(t, assessment.assessment_type, assessment.severity)}
+          </p>
         </div>
 
         {/* DASS-21 subscores */}

@@ -255,6 +255,62 @@ export function getSeverityLabel(t: TFunction, severity: SeverityLevel, isWho5 =
   return t(`assessments:results.${key}`);
 }
 
+const SEVERITY_EXPLANATIONS: Record<AssessmentType, Partial<Record<SeverityLevel, string>>> = {
+  phq9: {
+    minimal: 'Your answers suggest little to no sign of depression right now.',
+    mild: "Your answers suggest some mild depressive symptoms — worth keeping an eye on.",
+    moderate: "Your answers suggest a moderate level of depressive symptoms, worth talking through with a professional.",
+    moderately_severe: 'Your answers suggest a fairly high level of depressive symptoms. Talking to a therapist or doctor is a good next step.',
+    severe: "Your answers suggest a severe level of depressive symptoms. Please consider reaching out to a mental health professional soon — and if you're in crisis, use the crisis support options below.",
+  },
+  gad7: {
+    minimal: 'Your answers suggest little to no sign of anxiety right now.',
+    mild: 'Your answers suggest some mild anxiety — worth keeping an eye on.',
+    moderate: 'Your answers suggest a moderate level of anxiety, worth talking through with a professional.',
+    severe: 'Your answers suggest a high level of anxiety. Please consider reaching out to a mental health professional.',
+  },
+  who5: {
+    minimal: 'Your answers suggest your overall wellbeing is in a good place right now.',
+    mild: "Your answers suggest your wellbeing is below average right now — there may be room to add more support into your week.",
+    moderate: "Your answers suggest your wellbeing is quite low right now. This can be a sign it's worth leaning on extra support, including a professional if it stays this way.",
+  },
+  dass21: {
+    minimal: 'Your combined score suggests things are mostly manageable across depression, anxiety and stress right now.',
+    mild: "Your combined score suggests some mild strain — the breakdown below shows which area it's coming from most.",
+    moderate: 'Your combined score suggests a moderate level of strain. The breakdown below shows where it’s concentrated.',
+    moderately_severe: 'Your combined score suggests a fairly high level of strain across these areas.',
+    severe: "Your combined score suggests a high level of strain. Please consider talking to a professional about this — see the breakdown below for where it's coming from.",
+  },
+  core10: {
+    minimal: "Your answers suggest you're doing well, with very little distress right now.",
+    mild: 'Your answers suggest a low level of distress — within a fairly typical range.',
+    moderate: 'Your answers suggest a moderate level of distress that’s worth paying attention to.',
+    moderately_severe: 'Your answers suggest a fairly high level of distress.',
+    severe: 'Your answers suggest a high level of distress. Please consider talking to a mental health professional soon.',
+  },
+  ors: {
+    minimal: 'Your score suggests things are going well across the areas that matter to you.',
+    mild: 'Your score is around where most people land — things are fairly steady.',
+    moderate: 'Your score is below the typical range, suggesting things have been harder lately.',
+    severe: 'Your score is notably low, suggesting real difficulty across these areas right now — worth raising with your therapist.',
+  },
+  srs: {
+    minimal: "Your score suggests today's session felt like a good fit for you.",
+    mild: 'Your score suggests the session was okay, with a little room to adjust.',
+    moderate: "Your score suggests something about today's session didn't quite work for you — it's worth mentioning to your therapist.",
+    severe: 'Your score suggests today’s session didn’t feel like a good fit. Please consider telling your therapist directly — this scale exists so you can.',
+  },
+};
+
+/** A plain-English sentence for what this score/severity actually means — the
+ * results screen otherwise shows only a number and a clinical-sounding label
+ * ("Moderate · 12/27"), which tells most people nothing on its own. */
+export function getSeverityExplanation(t: TFunction, type: AssessmentType, severity: SeverityLevel): string {
+  const key = severity === 'moderately_severe' ? 'moderatelySevere' : severity;
+  const fallback = SEVERITY_EXPLANATIONS[type]?.[severity] ?? '';
+  return t(`assessments:results.explain.${type}.${key}`, fallback);
+}
+
 export function getSeverityColor(severity: SeverityLevel, isWho5 = false): string {
   if (isWho5) {
     const colors: Record<SeverityLevel, string> = {

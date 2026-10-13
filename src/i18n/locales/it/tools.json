@@ -1212,7 +1212,11 @@
       "low": "Rischio Basso",
       "moderate": "Rischio Moderato",
       "high": "Rischio Alto",
-      "critical": "Critico"
+      "critical": "Critico",
+      "lowDesc": "Le tue risposte suggeriscono che al momento la situazione è per lo più gestibile.",
+      "moderateDesc": "Si nota una tensione reale. Vale la pena fare alcuni piccoli cambiamenti prima che aumenti ulteriormente.",
+      "highDesc": "È molto quello che stai portando. I passi qui sotto vanno messi in pratica, non solo letti.",
+      "criticalDesc": "Le tue risposte descrivono un livello di tensione difficile da sostenere. Valuta anche di parlarne con il tuo terapeuta o un altro professionista."
     },
     "recommendations": {
       "overload": [
@@ -1241,7 +1245,9 @@
       "Passa attraverso tutte le nove domande — ciascuna alimenta una delle tre dimensioni sotto.",
       "Rivedi i tuoi risultati e i prossimi passi raccomandati per la tua dimensione principale.",
       "Ripetilo periodicamente e controlla la tua cronologia per vedere se le cose stanno migliorando."
-    ]
+    ],
+    "recommendationsBasedOn": "Basato principalmente sul tuo punteggio di {{dimension}} — è lì che aiuteranno di più.",
+    "recommendationsBalanced": "Le tue tre aree sono abbastanza equilibrate, quindi questi coprono un po' di tutto."
   },
   "tippSkillTool": {
     "title": "Abilità TIPP. Regolazione DBT",
