@@ -51,12 +51,43 @@ const journalDraftKeys = (userId: string) => ({
   title: `theralink_draft_journal_title_${userId}`,
 });
 
+// Same shortcut as useFocusAreas.ts: an in-memory Map survives in-app
+// navigation, a localStorage mirror survives a full/cold page load. Without
+// either, this hook always starts from loading=true and ran up to a dozen
+// sequential (not parallel) queries below it before first paint — the
+// dashboard's slowest-to-settle card. Guarded throughout: private
+// browsing / blocked storage must not break the hook, only skip the
+// shortcut; load() below still always runs and quietly refreshes it.
+const savedWorkCache = new Map<string, SavedWorkItem[]>();
+function localCacheKey(userId: string, limit: number) {
+  return `theralink_saved_work:${userId}:${limit}`;
+}
+function readLocalCache(userId: string, limit: number): SavedWorkItem[] | null {
+  try {
+    const raw = localStorage.getItem(localCacheKey(userId, limit));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SavedWorkItem[]) : null;
+  } catch {
+    return null;
+  }
+}
+function writeLocalCache(userId: string, limit: number, value: SavedWorkItem[]) {
+  try {
+    localStorage.setItem(localCacheKey(userId, limit), JSON.stringify(value));
+  } catch {
+    // private browsing / storage full / blocked — the hook still works.
+  }
+}
+
 /** Everything the user started but hasn't finished, deep-linked back to where it can be resumed. */
 export function useSavedWork(limit = 50) {
   const { user } = useAuth();
   const { t } = useTranslation('dashboard');
-  const [items, setItems] = useState<SavedWorkItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cacheKey = user?.id ? `${user.id}:${limit}` : undefined;
+  const cached = cacheKey ? savedWorkCache.get(cacheKey) ?? (user ? readLocalCache(user.id, limit) : null) ?? undefined : undefined;
+  const [items, setItems] = useState<SavedWorkItem[]>(cached ?? []);
+  const [loading, setLoading] = useState(!cached);
 
   const load = useCallback(async () => {
     if (!user) {
@@ -64,20 +95,58 @@ export function useSavedWork(limit = 50) {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    const existing = savedWorkCache.get(`${user.id}:${limit}`) ?? readLocalCache(user.id, limit);
+    if (!existing) setLoading(true);
 
     const merged: SavedWorkItem[] = [];
 
-    // 1. Unfinished therapeutic tool entries (covers habit tracker, worry tree, etc).
-    const { data: toolRows } = await (supabase as any)
-      .from('user_tool_entries')
-      .select('id, tool_type, entry_data, created_at')
-      .eq('user_id', user.id)
-      .is('completed_at', null)
-      .is('dismissed_at', null)
-      .order('created_at', { ascending: false })
-      .limit(limit * 4);
+    // Independent queries, run in parallel instead of one after another —
+    // none of these depend on each other's results.
+    const [toolRowsRes, dedicatedResults, practiceLogRes, trackProgressRes, rawResolved] = await Promise.all([
+      // 1. Unfinished therapeutic tool entries (covers habit tracker, worry tree, etc).
+      (supabase as any)
+        .from('user_tool_entries')
+        .select('id, tool_type, entry_data, created_at')
+        .eq('user_id', user.id)
+        .is('completed_at', null)
+        .is('dismissed_at', null)
+        .order('created_at', { ascending: false })
+        .limit(limit * 4),
+      // 1b. Tools that save to their own dedicated table (see DEDICATED_SOURCES).
+      Promise.all(
+        DEDICATED_SOURCES.map((src) => {
+          let query = (supabase as any)
+            .from(src.table)
+            .select('*')
+            .eq('user_id', user.id)
+            .order('created_at', { ascending: false })
+            .limit(limit);
+          // Only two of the four dedicated tables have a natural "not finished"
+          // signal; the other two (energy audits, burnout assessments) are
+          // complete the moment they're saved, so every recent row is shown.
+          if (src.table === 'thought_challenges') query = query.is('balanced_thought', null);
+          if (src.table === 'exposure_ladder_items') query = query.eq('successful_attempts', 0);
+          return query;
+        }),
+      ),
+      // 1c. Recently practiced skills.
+      (supabase as any)
+        .from('skill_practice_log')
+        .select('id, skill_id, practiced_at, notes')
+        .eq('user_id', user.id)
+        .order('practiced_at', { ascending: false })
+        .limit(limit * 4),
+      // 2. Tracks/modules started but not completed.
+      (supabase as any)
+        .from('user_track_progress')
+        .select('id, track_id, is_active, last_active_at, created_at')
+        .eq('user_id', user.id)
+        .eq('is_active', true),
+      // Dismissal keys don't depend on anything built above.
+      loadDismissedKeys('saved_work'),
+    ]);
 
+    const toolRows = toolRowsRes.data;
     for (const row of (toolRows ?? []) as any[]) {
       const info = toolRouteInfo(t, row.tool_type);
       if (!info.isTool || !row.created_at) continue;
@@ -102,20 +171,9 @@ export function useSavedWork(limit = 50) {
     }
 
     // 1b. Tools that save to their own dedicated table (see DEDICATED_SOURCES).
-    for (const src of DEDICATED_SOURCES) {
-      let query = (supabase as any)
-        .from(src.table)
-        .select('*')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(limit);
-      // Only two of the four dedicated tables have a natural "not finished"
-      // signal; the other two (energy audits, burnout assessments) are
-      // complete the moment they're saved, so every recent row is shown.
-      if (src.table === 'thought_challenges') query = query.is('balanced_thought', null);
-      if (src.table === 'exposure_ladder_items') query = query.eq('successful_attempts', 0);
-
-      const { data: dedicatedRows } = await query;
+    for (let i = 0; i < DEDICATED_SOURCES.length; i++) {
+      const src = DEDICATED_SOURCES[i];
+      const dedicatedRows = dedicatedResults[i]?.data;
       const info = toolRouteInfo(t, src.toolTypeKey);
       for (const row of (dedicatedRows ?? []) as any[]) {
         if (!row.created_at) continue;
@@ -139,22 +197,36 @@ export function useSavedWork(limit = 50) {
     // and this is the only place a practiced skill can be found again and
     // redone, so it belongs in "saved work" too. One entry per skill
     // (the most recent practice), not one per log row.
-    const { data: practiceLogRows } = await (supabase as any)
-      .from('skill_practice_log')
-      .select('id, skill_id, practiced_at, notes')
-      .eq('user_id', user.id)
-      .order('practiced_at', { ascending: false })
-      .limit(limit * 4);
+    const practiceLogRows = practiceLogRes.data;
     const latestPracticeBySkill = new Map<string, { id: string; practiced_at: string; notes: string | null }>();
     for (const row of (practiceLogRows ?? []) as any[]) {
       if (!row.skill_id || !row.practiced_at || latestPracticeBySkill.has(row.skill_id)) continue;
       latestPracticeBySkill.set(row.skill_id, row);
     }
+
+    // 2. Tracks/modules started but not completed.
+    const trackProgress = trackProgressRes.data;
+    const trackIds = (trackProgress ?? []).map((r: any) => r.track_id).filter(Boolean);
+
+    // Second stage: these depend on the ids resolved above, but not on each
+    // other — still run together instead of one after another.
+    const [practicedSkillsRes, tracksRes, completionsRes, modulesRes] = await Promise.all([
+      latestPracticeBySkill.size
+        ? (supabase as any).from('skill_library').select('id, name').in('id', [...latestPracticeBySkill.keys()])
+        : Promise.resolve({ data: [] as any[] }),
+      trackProgress?.length
+        ? (supabase as any).from('tracks').select('id, name').in('id', trackIds)
+        : Promise.resolve({ data: [] as any[] }),
+      trackProgress?.length
+        ? (supabase as any).from('module_completions').select('module_id').eq('user_id', user.id)
+        : Promise.resolve({ data: [] as any[] }),
+      trackProgress?.length
+        ? (supabase as any).from('modules').select('id, track_id, title, order_index').in('track_id', trackIds).eq('status', 'published').order('order_index')
+        : Promise.resolve({ data: [] as any[] }),
+    ]);
+
     if (latestPracticeBySkill.size) {
-      const { data: practicedSkills } = await (supabase as any)
-        .from('skill_library')
-        .select('id, name')
-        .in('id', [...latestPracticeBySkill.keys()]);
+      const practicedSkills = practicedSkillsRes.data;
       const skillNameById = new Map<string, string>((practicedSkills ?? []).map((row: any) => [row.id as string, row.name as string]));
       for (const [skillId, log] of latestPracticeBySkill.entries()) {
         const name = skillNameById.get(skillId);
@@ -171,31 +243,11 @@ export function useSavedWork(limit = 50) {
       }
     }
 
-    // 2. Tracks/modules started but not completed.
-    const { data: trackProgress } = await (supabase as any)
-      .from('user_track_progress')
-      .select('id, track_id, is_active, last_active_at, created_at')
-      .eq('user_id', user.id)
-      .eq('is_active', true);
-
     if (trackProgress?.length) {
-      const trackIds = trackProgress.map((r: any) => r.track_id).filter(Boolean);
-      const { data: tracks } = await (supabase as any)
-        .from('tracks')
-        .select('id, name')
-        .in('id', trackIds);
-      const { data: completions } = await (supabase as any)
-        .from('module_completions')
-        .select('module_id')
-        .eq('user_id', user.id);
+      const tracks = tracksRes.data;
+      const completions = completionsRes.data;
+      const modules = modulesRes.data;
       const completedModuleIds = new Set((completions ?? []).map((c: any) => c.module_id));
-      const { data: modules } = await (supabase as any)
-        .from('modules')
-        .select('id, track_id, title, order_index')
-        .in('track_id', trackIds)
-        .eq('status', 'published')
-        .order('order_index');
-
       const trackNameById = new Map<string, string>((tracks ?? []).map((row: any) => [row.id as string, (row.name ?? t('savedWork.trackFallback')) as string]));
 
       for (const progress of trackProgress) {
@@ -247,7 +299,6 @@ export function useSavedWork(limit = 50) {
     // Anything already marked done or removed never comes back, even after a
     // refresh or on another device. Legacy keys stored the full deep link
     // (including the module id), so normalise those to the stable signature.
-    const rawResolved = await loadDismissedKeys('saved_work');
     const resolved = new Set<string>();
     for (const key of rawResolved) {
       resolved.add(key);
@@ -270,7 +321,10 @@ export function useSavedWork(limit = 50) {
     });
 
 
-    setItems(deduped.slice(0, limit));
+    const finalItems = deduped.slice(0, limit);
+    savedWorkCache.set(`${user.id}:${limit}`, finalItems);
+    writeLocalCache(user.id, limit, finalItems);
+    setItems(finalItems);
     setLoading(false);
 
 

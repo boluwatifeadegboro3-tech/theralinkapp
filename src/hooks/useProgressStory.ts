@@ -31,10 +31,18 @@ export interface ProgressStory {
 
 /**
  * A single 0-100 read of mood, stress (inverted), sleep and energy, each
- * kept on their native 1-10 scale and averaged with equal weight over
+ * normalized onto the same 1-10 scale and averaged with equal weight over
  * whichever of the four a check-in actually captured — a mood-only entry
  * still counts, it just doesn't drag sleep/energy into the average. Needs
  * at least 3 check-ins with a mood rating to avoid a score built on noise.
+ *
+ * mood_int/stress_int are saved already doubled onto ~2-10 (the manual
+ * check-in flow picks 1-5 then ×2; converse-checkin's AI writes 1-10
+ * directly). sleep_quality_int/energy_level_int are saved as the raw 1-5
+ * pick with no doubling — ×2 here to match, mirroring the same correction
+ * useWellbeingAreas.ts's valueFor() already applies per-area. Without it
+ * this score silently understated by ~20 points on any check-in that
+ * answered sleep/energy.
  */
 interface WellbeingRow {
   mood_int?: number | null;
@@ -49,8 +57,8 @@ export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
     const parts: number[] = [];
     if (typeof row.mood_int === 'number') parts.push(row.mood_int);
     if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int);
-    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int);
-    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int);
+    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int * 2);
+    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int * 2);
     if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length);
   }
   if (perEntry.length < 3) return null;
