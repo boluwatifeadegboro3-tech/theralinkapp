@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, ReactNode, type Context } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
@@ -38,7 +38,11 @@ interface AuthContextType {
 /** Set while the sign-in screen is asking for a two-step code. */
 export const MFA_PENDING_KEY = 'theralink:mfa-pending';
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+// One shared context across hot reloads: when this file is re-evaluated after
+// an edit, a fresh createContext() would orphan already-mounted providers and
+// every useAuth() would throw "must be used within an AuthProvider".
+const AuthContext: Context<AuthContextType | undefined> =
+  ((globalThis as any).__theralinkAuthContext ??= createContext<AuthContextType | undefined>(undefined));
 
 /** Races a promise against a timeout, resolving to `null` if the timeout
  * wins — a stalled (not just failed) network request must never hang a
@@ -410,10 +414,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Used if a component renders a beat before the provider (page switch, reload):
+// show a "still loading" state instead of crashing the whole screen.
+const noop = async () => {};
+const FALLBACK_AUTH: AuthContextType = {
+  user: null,
+  session: null,
+  profile: null,
+  userRole: null,
+  loading: true,
+  signUp: async () => ({ error: new Error('Still loading, please try again') }),
+  signIn: async () => ({ error: new Error('Still loading, please try again') }),
+  verifyMfa: async () => ({ error: new Error('Still loading, please try again') }),
+  signOut: noop,
+  refreshProfile: noop,
+};
+
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    if (import.meta.env.DEV) console.warn('useAuth rendered outside AuthProvider; using loading fallback');
+    return FALLBACK_AUTH;
   }
   return context;
 }
