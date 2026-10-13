@@ -267,7 +267,7 @@ export default function Founder() {
   const [mounted, setMounted] = useState(false);
   const [selectedTherapist, setSelectedTherapist] = useState<Therapist | null>(null);
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
-  const [showSignupJourneys, setShowSignupJourneys] = useState(false);
+  const [tab, setTab] = useState<"overview" | "people" | "engagement" | "live">("overview");
 
   const thSort = useSort<ThKey>("last_active_at", "desc");
   const clSort = useSort<ClKey>("last_active_at", "desc");
@@ -342,13 +342,13 @@ export default function Founder() {
           </div>
           <div className="flex items-center gap-3 text-xs" style={{ color: taupe }}>
             {data?.generated_at && <span>Updated {fmtRelativeExact(data.generated_at)}</span>}
-            <button
-              onClick={() => setShowSignupJourneys((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
-              style={{ border: `1px solid ${taupeBorder}`, color: forest }}
-            >
-              {showSignupJourneys ? "Hide signup journeys" : "Where did people stop?"}
-            </button>
+
+
+
+
+
+
+
             <button
               onClick={fetchData}
               disabled={loading}
@@ -359,11 +359,21 @@ export default function Founder() {
             </button>
           </div>
         </div>
+        <nav className="flex gap-1 mb-8 p-1 rounded-lg overflow-x-auto" style={{ background: "#F2EBE0" }} aria-label="Founder sections">
+          {([["overview","Overview"],["people","People"],["engagement","Engagement & retention"],["live","Live & platform"]] as const).map(([k,label]) => (
+            <button key={k} type="button" onClick={() => setTab(k)}
+              className="flex-1 whitespace-nowrap px-3 py-2 rounded-md text-xs font-medium transition-colors"
+              style={tab === k ? { background: "#fff", color: forest, boxShadow: "0 1px 2px rgba(0,0,0,0.06)" } : { color: taupe }}>
+              {label}
+            </button>
+          ))}
+        </nav>
 
         {/* ============ Signup journeys (per-person drop-off) ============ */}
-        {showSignupJourneys && <FounderSignupJourneys />}
+
 
         {/* ============ Health banner ============ */}
+        {tab === "overview" && (<>
         {data && (
           <div
             className="rounded-md px-5 py-4 mb-8 flex items-center gap-3"
@@ -378,10 +388,14 @@ export default function Founder() {
 
         {/* ============ AI copilot briefing ============ */}
         <FounderCopilot />
+        </>)}
 
+        {tab === "live" && (<>
         <FounderLiveUsers />
 
         <FounderPlatformAnalytics />
+        <FounderSignupJourneys />
+        </>)}
 
 
         {error && (
@@ -394,6 +408,7 @@ export default function Founder() {
 
         {data && qs && (
           <>
+            {tab === "overview" && (<>
             {/* ============ Quick stats ============ */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
               <StatCard label="Therapist signups" current={qs.therapist_signups.current} prev={qs.therapist_signups.prev} />
@@ -447,8 +462,10 @@ export default function Founder() {
               {/* Per-user signup origin lives in Live presence, not duplicated here. */}
 
             </section>
+            </>)}
 
 
+            {tab === "people" && (<>
             {/* ============ Therapist table ============ */}
             <section className="mb-12">
               <div className="flex items-center justify-between mb-3">
@@ -565,8 +582,10 @@ export default function Founder() {
                 </table>
               </Card>
             </section>
+            </>)}
 
             {/* ============ Engagement ============ */}
+            {tab === "engagement" && (<>
             <section className="mb-12">
               <SectionHeader title="Engagement this week" insight={ins.engagement} />
               <div className="grid md:grid-cols-2 gap-4">
@@ -682,8 +701,10 @@ export default function Founder() {
                 )}
               </Card>
             </section>
+            </>)}
 
             {/* ============ Action prompts ============ */}
+            {tab === "overview" && (
             <section className="mb-12">
               <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium mb-3" style={{ color: taupe }}>This week, consider</h2>
               <Card>
@@ -703,6 +724,7 @@ export default function Founder() {
                 )}
               </Card>
             </section>
+            )}
           </>
         )}
       </div>
