@@ -63,8 +63,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
     id: 'emotions',
     emoji: '💙',
     tools: [
-      { id: 'breathing', component: null, externalPath: '/emergency-calm' },
-      { id: 'grounding', component: null, externalPath: '/emergency-calm' },
+      { id: 'breathing', component: null, externalPath: '/emergency-calm?start=breathing' },
+      { id: 'grounding', component: null, externalPath: '/emergency-calm?start=grounding' },
       { id: 'tipp', component: <TIPPSkillTool /> },
       { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
       { id: 'safe-place', component: <SafePlaceVisualization /> },

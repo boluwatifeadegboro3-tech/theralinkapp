@@ -1200,7 +1200,11 @@
       "low": "Low Risk",
       "moderate": "Moderate Risk",
       "high": "High Risk",
-      "critical": "Critical"
+      "critical": "Critical",
+      "lowDesc": "Your answers suggest things are mostly manageable right now.",
+      "moderateDesc": "Some real strain is showing. Worth a few small changes before it builds further.",
+      "highDesc": "This is a lot to be carrying. The steps below are worth acting on, not just reading.",
+      "criticalDesc": "Your answers describe a level of strain that's hard to sustain. Please also consider talking to your therapist or another professional about this."
     },
     "recommendations": {
       "overload": [
@@ -1229,7 +1233,9 @@
       "Go through all nine questions — each one feeds into one of the three dimensions below.",
       "Review your results and the recommended next steps for your primary dimension.",
       "Retake it periodically and check your history to see whether things are improving."
-    ]
+    ],
+    "recommendationsBasedOn": "Based mainly on your {{dimension}} score — that's where these will help most.",
+    "recommendationsBalanced": "Your three areas are fairly balanced, so these cover a bit of everything."
   },
   "tippSkillTool": {
     "title": "TIPP Skill. DBT Regulation",

@@ -1192,7 +1192,11 @@
       "low": "Risiko Rendah",
       "moderate": "Risiko Sedang",
       "high": "Risiko Tinggi",
-      "critical": "Kritis"
+      "critical": "Kritis",
+      "lowDesc": "Jawaban Anda menunjukkan bahwa semuanya masih cukup bisa dikendalikan saat ini.",
+      "moderateDesc": "Ada tekanan nyata yang terlihat. Beberapa perubahan kecil layak dilakukan sebelum ini bertambah.",
+      "highDesc": "Ini beban yang banyak untuk Anda pikul. Langkah-langkah di bawah layak dijalankan, bukan hanya dibaca.",
+      "criticalDesc": "Jawaban Anda menggambarkan tingkat tekanan yang sulit untuk terus dijalani. Pertimbangkan juga untuk berbicara dengan terapis Anda atau profesional lain tentang hal ini."
     },
     "recommendations": {
       "overload": [
@@ -1221,7 +1225,9 @@
       "Lalui semua sembilan pertanyaan — masing-masing berkontribusi ke salah satu dari tiga dimensi di bawah.",
       "Tinjau hasilmu dan langkah selanjutnya yang disarankan untuk dimensi utamamu.",
       "Ulangi secara berkala dan cek riwayatmu untuk melihat apakah keadaan membaik."
-    ]
+    ],
+    "recommendationsBasedOn": "Terutama berdasarkan skor {{dimension}} Anda — di situlah langkah ini akan paling membantu.",
+    "recommendationsBalanced": "Ketiga area Anda cukup seimbang, jadi ini mencakup sedikit dari semuanya."
   },
   "tippSkillTool": {
     "title": "Keterampilan TIPP. Regulasi DBT",

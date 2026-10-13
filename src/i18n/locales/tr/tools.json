@@ -1188,7 +1188,11 @@
       "low": "Düşük Risk",
       "high": "Yüksek Risk",
       "moderate": "Orta Risk",
-      "critical": "Kritik"
+      "critical": "Kritik",
+      "lowDesc": "Yanıtlarınız şu anda durumun büyük ölçüde idare edilebilir olduğunu gösteriyor.",
+      "moderateDesc": "Gerçek bir gerilim görülüyor. Daha da artmadan birkaç küçük değişiklik yapmaya değer.",
+      "highDesc": "Taşıdığınız yük hayli fazla. Aşağıdaki adımlar sadece okunmaya değil, uygulanmaya değer.",
+      "criticalDesc": "Yanıtlarınız sürdürülmesi zor bir gerilim düzeyini tanımlıyor. Lütfen bunu terapistinizle veya başka bir uzmanla konuşmayı da düşünün."
     },
     "historyMeaningShort": "Anlam",
     "takeAgain": "Tekrar Yap",
@@ -1221,7 +1225,9 @@
       "Dokuz sorunun hepsinden geçin — her biri aşağıdaki üç boyuttan birine katkıda bulunur.",
       "Sonuçlarınızı ve ana boyutunuz için önerilen sonraki adımları gözden geçirin.",
       "Periyodik olarak tekrar yapın ve işlerin iyileşip iyileşmediğini görmek için geçmişinizi kontrol edin."
-    ]
+    ],
+    "recommendationsBasedOn": "Esas olarak {{dimension}} puanınıza dayanıyor — en çok orada yardımcı olacaklar.",
+    "recommendationsBalanced": "Üç alanınız da oldukça dengeli, bu yüzden bunlar her şeyden biraz içeriyor."
   },
   "tippSkillTool": {
     "title": "TIPP Becerisi. DDT Düzenleme",

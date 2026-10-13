@@ -1192,7 +1192,11 @@
       "low": "Niskie ryzyko",
       "moderate": "Umiarkowane ryzyko",
       "high": "Wysokie ryzyko",
-      "critical": "Krytyczne"
+      "critical": "Krytyczne",
+      "lowDesc": "Twoje odpowiedzi sugerują, że obecnie sytuacja jest w większości do opanowania.",
+      "moderateDesc": "Widać realne obciążenie. Warto wprowadzić kilka małych zmian, zanim się ono pogłębi.",
+      "highDesc": "To dużo do udźwignięcia. Poniższe kroki warto wprowadzić w życie, a nie tylko przeczytać.",
+      "criticalDesc": "Twoje odpowiedzi opisują poziom obciążenia trudny do utrzymania. Rozważ też rozmowę o tym ze swoim terapeutą lub innym specjalistą."
     },
     "recommendations": {
       "overload": [
@@ -1221,7 +1225,9 @@
       "Przejdź przez wszystkie dziewięć pytań — każde zasila jeden z trzech wymiarów poniżej.",
       "Przejrzyj swoje wyniki i rekomendowane następne kroki dla swojego głównego wymiaru.",
       "Powtarzaj okresowo i sprawdzaj swoją historię, aby zobaczyć, czy sytuacja się poprawia."
-    ]
+    ],
+    "recommendationsBasedOn": "Oparte głównie na Twoim wyniku w obszarze {{dimension}} — tam pomogą najbardziej.",
+    "recommendationsBalanced": "Twoje trzy obszary są dość wyrównane, więc te kroki obejmują po trochu wszystkiego."
   },
   "tippSkillTool": {
     "title": "Umiejętność TIPP. Regulacja DBT",

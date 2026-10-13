@@ -1192,7 +1192,11 @@
       "low": "Geringes Risiko",
       "moderate": "Mittleres Risiko",
       "high": "Hohes Risiko",
-      "critical": "Kritisch"
+      "critical": "Kritisch",
+      "lowDesc": "Deine Antworten deuten darauf hin, dass die Dinge im Moment weitgehend machbar sind.",
+      "moderateDesc": "Es zeigt sich eine echte Belastung. Ein paar kleine Änderungen lohnen sich, bevor es weiter anwächst.",
+      "highDesc": "Das ist eine Menge, die du trägst. Die folgenden Schritte lohnen sich zum Handeln, nicht nur zum Lesen.",
+      "criticalDesc": "Deine Antworten beschreiben eine Belastung, die schwer zu tragen ist. Bitte erwäge auch, mit deiner Therapeutin oder einer anderen Fachperson darüber zu sprechen."
     },
     "recommendations": {
       "overload": [
@@ -1221,7 +1225,9 @@
       "Gehe alle neun Fragen durch — jede fließt in eine der drei Dimensionen unten ein.",
       "Überprüfe deine Ergebnisse und die empfohlenen nächsten Schritte für deine Hauptdimension.",
       "Wiederhole sie regelmäßig und sieh in deiner Historie nach, ob sich die Dinge verbessern."
-    ]
+    ],
+    "recommendationsBasedOn": "Basiert hauptsächlich auf deinem Wert für {{dimension}} — dort helfen sie am meisten.",
+    "recommendationsBalanced": "Deine drei Bereiche sind recht ausgeglichen, daher decken diese Schritte ein bisschen von allem ab."
   },
   "tippSkillTool": {
     "title": "TIPP-Fertigkeit. DBT-Regulation",

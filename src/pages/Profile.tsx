@@ -42,6 +42,10 @@ import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
 import { useTextSize, type TextSize } from '@/hooks/useTextSize';
 
+// Cross-device theme sync (below) must run once per app session, not on
+// every Profile mount — see the guard where it's checked for why.
+let themeSyncedFromServerThisSession = false;
+
 interface UserPreferences {
   theme: string;
   text_size: TextSize;
@@ -251,13 +255,21 @@ export default function Profile() {
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
           night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
         });
-        // Sync DB-stored theme into next-themes so the toggle reflects reality
-        // and the saved theme persists across devices. Only sync an explicit
-        // choice — a never-set preference (data.theme null) must not push
-        // 'system' over the app's light default (App.tsx's ThemeProvider).
-        // Only an explicit Dark choice may switch the app to dark; 'system' or
-        // unset must never follow the device into dark mode.
-        if (nextTheme !== theme) setTheme(nextTheme);
+        // Sync DB-stored theme into next-themes once per session (not on
+        // every Profile visit — next-themes already persists the live theme
+        // to localStorage for this device, so this is purely for a fresh
+        // device/browser that has no local value yet). Previously this ran
+        // on every mount, so simply tapping the Profile tab again could
+        // silently flip the live theme back to whatever was last saved in
+        // the database, even if the person had toggled it since. Only sync
+        // an explicit choice — a never-set preference (data.theme null)
+        // must not push 'system' over the app's light default (App.tsx's
+        // ThemeProvider). Only an explicit Dark choice may switch the app to
+        // dark; 'system' or unset must never follow the device into dark mode.
+        if (!themeSyncedFromServerThisSession) {
+          themeSyncedFromServerThisSession = true;
+          if (nextTheme !== theme) setTheme(nextTheme);
+        }
         // Same idea for text size: sync the server-stored value into the
         // localStorage-backed hook so it persists across devices, without
         // overriding a choice already applied from this device's cache.

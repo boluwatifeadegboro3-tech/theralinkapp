@@ -1192,7 +1192,11 @@
       "low": "Laag risico",
       "moderate": "Matig risico",
       "high": "Hoog risico",
-      "critical": "Kritiek"
+      "critical": "Kritiek",
+      "lowDesc": "Je antwoorden suggereren dat de dingen nu grotendeels hanteerbaar zijn.",
+      "moderateDesc": "Er is echte spanning merkbaar. Een paar kleine veranderingen zijn de moeite waard voordat het verder oploopt.",
+      "highDesc": "Dit is veel om te dragen. De onderstaande stappen zijn de moeite waard om te doen, niet alleen te lezen.",
+      "criticalDesc": "Je antwoorden beschrijven een niveau van spanning dat moeilijk vol te houden is. Overweeg dit ook te bespreken met je therapeut of een andere professional."
     },
     "recommendations": {
       "overload": [
@@ -1221,7 +1225,9 @@
       "Doorloop alle negen vragen — elke draagt bij aan een van de drie dimensies hieronder.",
       "Bekijk je resultaten en de aanbevolen volgende stappen voor je primaire dimensie.",
       "Herhaal het periodiek en controleer je geschiedenis om te zien of dingen verbeteren."
-    ]
+    ],
+    "recommendationsBasedOn": "Vooral gebaseerd op je {{dimension}}-score — daar helpen ze het meest.",
+    "recommendationsBalanced": "Je drie gebieden zijn vrij in balans, dus dit dekt een beetje van alles."
   },
   "tippSkillTool": {
     "title": "TIPP-vaardigheid. DBT-regulatie",
