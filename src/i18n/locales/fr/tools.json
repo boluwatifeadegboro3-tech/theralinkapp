@@ -620,7 +620,8 @@
       "Demandez-vous : y a-t-il quelque chose que je peux vraiment faire à ce sujet ?",
       "Si oui, établissez un petit plan d'action. Si non, entraînez-vous à la lâcher.",
       "Remarquez ce que ça fait de l'avoir classée, quelle que soit la façon."
-    ]
+    ],
+    "scheduleThisWorry": "Planifier cette inquiétude"
   },
   "anxietyCycle": {
     "title": "Le cycle de l'anxiété",

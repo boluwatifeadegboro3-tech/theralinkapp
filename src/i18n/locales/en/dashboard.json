@@ -1252,7 +1252,8 @@
       "tryScreenshot": "Try taking a screenshot instead.",
       "preparing": "Preparing…",
       "shareMonth": "Share this month",
-      "downloadImage": "Download as image"
+      "downloadImage": "Download as image",
+      "seeSection": "See your month in review"
     },
     "weeklyFeedback": {
       "thanks": "Thank you — that helps us make Theralink better.",
@@ -2467,7 +2468,8 @@
     },
     "tabs": {
       "patterns": "Patterns",
-      "goingWell": "Going well"
+      "goingWell": "Going well",
+      "changing": "What's changing"
     },
     "changeStatus": {
       "flat": "Holding steady",
@@ -2848,7 +2850,11 @@
       "focusPath": "Today's focus",
       "savedRecommendation": "Saved recommendation",
       "exercise": "Exercise",
-      "overthinkingReset": "Overthinking reset"
+      "overthinkingReset": "Overthinking reset",
+      "momentAngerVent": "Anger — written down",
+      "momentAnxiousWrite": "Anxious — written down",
+      "momentCantSleepWrite": "Can't sleep — written down",
+      "momentNumbWrite": "Numb — written down"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

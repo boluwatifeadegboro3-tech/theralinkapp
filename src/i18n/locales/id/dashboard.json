@@ -1198,7 +1198,8 @@
       "tryScreenshot": "Coba ambil tangkapan layar sebagai gantinya.",
       "preparing": "Menyiapkan…",
       "shareMonth": "Bagikan bulan ini",
-      "downloadImage": "Unduh sebagai gambar"
+      "downloadImage": "Unduh sebagai gambar",
+      "seeSection": "Lihat ringkasan bulananmu"
     },
     "weeklyFeedback": {
       "thanks": "Terima kasih — itu membantu kami membuat Theralink lebih baik.",
@@ -2411,7 +2412,8 @@
     },
     "tabs": {
       "patterns": "Pola",
-      "goingWell": "Yang berjalan baik"
+      "goingWell": "Yang berjalan baik",
+      "changing": "Apa yang berubah"
     },
     "changeStatus": {
       "flat": "Tetap stabil",
@@ -2749,7 +2751,11 @@
       "focusPath": "Fokus hari ini",
       "savedRecommendation": "Rekomendasi tersimpan",
       "exercise": "Latihan",
-      "overthinkingReset": "Reset overthinking"
+      "overthinkingReset": "Reset overthinking",
+      "momentAngerVent": "Marah — ditulis",
+      "momentAnxiousWrite": "Cemas — ditulis",
+      "momentCantSleepWrite": "Tidak bisa tidur — ditulis",
+      "momentNumbWrite": "Mati rasa — ditulis"
     },
     "preview": {
       "moodBetter": "Merasa sedikit lebih baik setelahnya",

@@ -620,7 +620,8 @@
       "Vraag jezelf af: is er iets wat ik hier echt aan kan doen?",
       "Als ja, maak een klein actieplan. Als nee, oefen met loslaten.",
       "Merk op hoe het voelt om het op een van beide manieren te hebben gesorteerd."
-    ]
+    ],
+    "scheduleThisWorry": "Plan deze zorg in"
   },
   "anxietyCycle": {
     "title": "De Angstkringloop",

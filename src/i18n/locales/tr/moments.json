@@ -29,7 +29,22 @@
     "tileLow": "Kendimi düşkün hissediyorum",
     "tileNumb": "Hissiz hissediyorum",
     "tileLonely": "Yalnız hissediyorum",
-    "tilePanicky": "Vücudum panikte"
+    "tilePanicky": "Vücudum panikte",
+    "desc": {
+      "spiralling": "Hızlanan düşünceleri yavaşlatmak için kısa, rehberli bir sıfırlama",
+      "overwhelmed": "Üst üste yığılanı küçük tek bir adıma bölün",
+      "ground": "Sizi şimdiye geri getiren hızlı bir duyusal egzersiz",
+      "far-away": "Bulunduğunuz yerle yeniden bağ kurmanız için nazik ipuçları",
+      "angry": "Taşmadan önce güvenli bir şekilde dışa vurma yolu",
+      "grieving": "Kendi hızınızda kayıpla birlikte oturacak bir alan",
+      "anxious": "Bedeninizi sakinleştirmek için nefes ve topraklanma",
+      "overthinking": "Yazın, sonra döngüyü kırın",
+      "cant-sleep": "Onunla uyanık yatmak yerine zihninizi yavaşlatın",
+      "low": "Nazik bir kontrol ve yardımcı olabilecek küçük bir şey",
+      "numb": "Yavaşça yeniden bir şeyler hissetmenin basit yolları",
+      "lonely": "Tam olarak bulunduğunuz yerde bu duyguyla yapılacak bir şey",
+      "panicky": "Sinir sisteminizi hızla sakinleştirmenin yolları"
+    }
   },
   "chrome": {
     "label": "An",

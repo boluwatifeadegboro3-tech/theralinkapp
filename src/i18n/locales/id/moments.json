@@ -29,7 +29,22 @@
     "tileLow": "Saya merasa murung",
     "tileNumb": "Saya merasa mati rasa",
     "tileLonely": "Saya merasa kesepian",
-    "tilePanicky": "Tubuh saya terasa panik"
+    "tilePanicky": "Tubuh saya terasa panik",
+    "desc": {
+      "spiralling": "Reset singkat yang dipandu untuk memperlambat pikiran yang berpacu",
+      "overwhelmed": "Pecah apa yang menumpuk menjadi satu langkah kecil",
+      "ground": "Latihan sensorik singkat untuk membawamu kembali ke saat ini",
+      "far-away": "Dorongan lembut untuk terhubung kembali dengan sekitarmu",
+      "angry": "Cara aman untuk melampiaskannya sebelum meluap",
+      "grieving": "Ruang untuk duduk dengan kehilangan, sesuai kecepatanmu",
+      "anxious": "Pernapasan dan grounding untuk menenangkan tubuhmu",
+      "overthinking": "Tuliskan, lalu putuskan lingkarannya",
+      "cant-sleep": "Tenangkan pikiranmu daripada terbaring bersamanya",
+      "low": "Check-in lembut dan satu hal kecil yang mungkin membantu",
+      "numb": "Cara sederhana untuk mulai merasakan lagi, perlahan",
+      "lonely": "Sesuatu untuk dilakukan dengan perasaan itu, tepat di mana kamu berada",
+      "panicky": "Cara cepat untuk menenangkan sistem sarafmu"
+    }
   },
   "chrome": {
     "label": "Momen",

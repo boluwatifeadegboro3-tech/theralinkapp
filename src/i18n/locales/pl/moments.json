@@ -29,7 +29,22 @@
     "tileLow": "Czuję dołek",
     "tileNumb": "Czuję odrętwienie",
     "tileLonely": "Czuję się samotny(a)",
-    "tilePanicky": "Moje ciało odczuwa panikę"
+    "tilePanicky": "Moje ciało odczuwa panikę",
+    "desc": {
+      "spiralling": "Krótki, prowadzony reset, by spowolnić pędzące myśli",
+      "overwhelmed": "Podziel to, co się piętrzy, na jeden mały krok",
+      "ground": "Szybkie ćwiczenie zmysłowe, by wrócić do teraz",
+      "far-away": "Delikatne podpowiedzi, by znów poczuć się obecnym",
+      "angry": "Bezpieczny sposób, by to wyrzucić, zanim się przeleje",
+      "grieving": "Przestrzeń, by posiedzieć ze stratą, we własnym tempie",
+      "anxious": "Oddech i uziemienie, by uspokoić ciało",
+      "overthinking": "Zapisz to, a potem przerwij pętlę",
+      "cant-sleep": "Wycisz umysł zamiast leżeć z nim bezsennie",
+      "low": "Delikatny check-in i jedna mała rzecz, która może pomóc",
+      "numb": "Proste sposoby, by znów powoli coś poczuć",
+      "lonely": "Coś, co można zrobić z tym uczuciem, dokładnie tam, gdzie jesteś",
+      "panicky": "Szybkie sposoby na uspokojenie układu nerwowego"
+    }
   },
   "chrome": {
     "label": "Chwila",

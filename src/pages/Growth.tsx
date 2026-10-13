@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -8,13 +8,12 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, useCheckInStreak, STORY_RANGE_DAYS, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
+import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
-import { format } from '@/lib/dateFormat';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
@@ -23,15 +22,6 @@ const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
   { value: '90d', label: t('growthPage.ranges.90d') }, { value: '1y', label: t('growthPage.ranges.1y') },
 ];
-
-const RHYTHM_STYLES: Record<DayPoint['state'], string> = { steady: 'bg-emerald-600', mixed: 'bg-amber-400', hard: 'bg-destructive', activity: 'bg-muted-foreground/45', empty: 'border border-border' };
-const getRhythmLabels = (t: TFunction): Record<DayPoint['state'], string> => ({
-  steady: t('growthPage.rhythmLabels.steady'),
-  mixed: t('growthPage.rhythmLabels.mixed'),
-  hard: t('growthPage.rhythmLabels.hard'),
-  activity: t('growthPage.rhythmLabels.activity'),
-  empty: t('growthPage.rhythmLabels.empty'),
-});
 
 /**
  * A single 0-100 magnitude read as a real meter, not a bare number — the
@@ -78,36 +68,6 @@ function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand 
         ) : (
           <span className="text-2xl text-muted-foreground" aria-hidden="true">—</span>
         )}
-      </div>
-    </div>
-  );
-}
-
-function Rhythm({ daily, totalDays }: { daily: DayPoint[]; totalDays: number }) {
-  const { t } = useTranslation('dashboard');
-  const rhythmLabels = getRhythmLabels(t);
-  const truncated = daily.length > 42;
-  const days = useMemo(() => truncated ? daily.slice(-42) : daily, [daily, truncated]);
-  const startLabel = days.length ? format(new Date(`${days[0].date}T00:00:00`), 'MMM d') : '';
-
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <div className="flex flex-wrap gap-1.5" role="img" aria-label={t('growthPage.rhythmAriaLabel', { start: startLabel })}>
-        {days.map((day, index) => (
-          <span
-            key={day.date}
-            title={`${day.date}: ${rhythmLabels[day.state]}`}
-            aria-label={`${day.date}: ${rhythmLabels[day.state]}`}
-            className={`h-4 w-4 rounded-[3px] ${RHYTHM_STYLES[day.state]} ${index === days.length - 1 ? 'ring-2 ring-offset-2 ring-offset-card ring-foreground' : ''}`}
-          />
-        ))}
-      </div>
-      {truncated && <p className="mt-3 text-[11px] text-muted-foreground">{t('growthPage.rhythmTruncatedNote', { shown: days.length, total: totalDays })}</p>}
-      <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-border pt-3 text-[11px] text-muted-foreground">
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-emerald-600" />{t('growthPage.legend.goodDay')}</span>
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-amber-400" />{t('growthPage.legend.mixedDay')}</span>
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-destructive" />{t('growthPage.legend.hardDay')}</span>
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-muted-foreground/45" />{t('growthPage.legend.savedNoMood')}</span>
       </div>
     </div>
   );
@@ -287,10 +247,16 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   );
 }
 
-function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; goingWell: PatternItem[] }) {
+/**
+ * One tabbed card for everything the check-in history itself surfaces —
+ * recurring patterns, what's going well, and what's trending differently —
+ * instead of three separate cards each repeating their own header chrome
+ * and legend. What's changing's "Carrying" sub-section lives inside its
+ * tab rather than as a nested card-within-a-card.
+ */
+function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
   const { t } = useTranslation('dashboard');
-  const [tab, setTab] = useState<'patterns' | 'goingWell'>('patterns');
-  const isPatterns = tab === 'patterns';
+  const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
@@ -300,12 +266,13 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
         </span>
         <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="tablist">
-        <button type="button" role="tab" aria-selected={isPatterns} onClick={() => setTab('patterns')} className={`rounded-md px-3 py-2 text-xs font-semibold ${isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
-        <button type="button" role="tab" aria-selected={!isPatterns} onClick={() => setTab('goingWell')} className={`rounded-md px-3 py-2 text-xs font-semibold ${!isPatterns ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
+      <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'patterns'} onClick={() => setTab('patterns')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'patterns' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
+        <button type="button" role="tab" aria-selected={tab === 'goingWell'} onClick={() => setTab('goingWell')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'goingWell' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
+        <button type="button" role="tab" aria-selected={tab === 'changing'} onClick={() => setTab('changing')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'changing' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.changing')}</button>
       </div>
 
-      {isPatterns ? (
+      {tab === 'patterns' && (
         <>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.patternsSubtitle')}</p>
           {patterns.length ? <>
@@ -317,7 +284,9 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
             </div>
           </> : <Learning text={t('growthPage.learning.patterns')} />}
         </>
-      ) : (
+      )}
+
+      {tab === 'goingWell' && (
         <>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.goingWellSubtitle')}</p>
           {goingWell.length ? <>
@@ -329,22 +298,19 @@ function PatternsTabsCard({ patterns, goingWell }: { patterns: PatternItem[]; go
           </> : <Learning text={t('growthPage.learning.goingWell')} />}
         </>
       )}
-    </div>
-  );
-}
 
-function ChangingCard({ changes, carryingTrends }: { changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
-  const { t } = useTranslation('dashboard');
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} icon={TrendingUp} />
-      {changes.length ? <div className="mt-4 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
-      <div className="mt-5 border-t border-border pt-4">
-        <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
-        {carryingTrends.length > 0
-          ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
-          : <Learning text={t('growthPage.learning.carrying')} />}
-      </div>
+      {tab === 'changing' && (
+        <>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.changesSubtitle')}</p>
+          {changes.length ? <div className="mt-2 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
+            {carryingTrends.length > 0
+              ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
+              : <Learning text={t('growthPage.learning.carrying')} />}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -508,7 +474,7 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string }) {
+function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, checkInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string; checkInCount: number }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null ? score - previousScore : null;
@@ -552,6 +518,11 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary }:
       </div>
 
       {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
+      {checkInCount > 0 && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {checkInCount === 1 ? t('growthPage.savedEntry', { count: checkInCount }) : t('growthPage.savedEntries', { count: checkInCount })}
+        </p>
+      )}
     </div>
   );
 }
@@ -572,19 +543,26 @@ export default function Growth() {
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} />
-
-        <section className="space-y-3"><p className="font-display text-lg text-foreground">{t('growthPage.lastPeriod', { range: rangeLabel })}</p><Rhythm daily={data.daily} totalDays={STORY_RANGE_DAYS[range]} /><p className="text-xs text-muted-foreground">{data.checkInCount === 1 ? t('growthPage.savedEntry', { count: data.checkInCount }) : t('growthPage.savedEntries', { count: data.checkInCount })}</p></section>
+        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} checkInCount={data.checkInCount} />
 
         <GoalProgressSection />
 
+        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carryingTrends={data.carryingTrends} />
+
         <HelpsCard helps={data.helps} />
 
-        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} />
-
-        <ChangingCard changes={data.changes} carryingTrends={data.carryingTrends} />
-
-        <MonthInReview />
+        {/* Collapsed by default — its full shareable-image card and download/
+            share mechanics are unchanged underneath, just not competing with
+            the rest of the page on first load. */}
+        <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
+            {t('progress.monthInReview.seeSection')}
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="mt-4">
+            <MonthInReview />
+          </div>
+        </details>
         <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
         <PrivacyNote />
       </>}

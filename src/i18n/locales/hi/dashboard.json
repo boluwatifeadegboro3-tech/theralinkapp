@@ -944,7 +944,8 @@
       "searchCta": "theralinkapp.me खोजें",
       "steadierDays": "स्थिर दिन",
       "subtitle": "पीछे मुड़कर देखने के लिए आपका - जब तक आप साझा करना न चुनें, यहां से कुछ भी बाहर नहीं जाता।",
-      "wellbeingScore": "{{month}} का आपका स्कोर"
+      "wellbeingScore": "{{month}} का आपका स्कोर",
+      "seeSection": "अपना महीने का सारांश देखें"
     },
     "weeklyFeedback": {
       "thanks": "धन्यवाद — इससे हमें Theralink को बेहतर बनाने में मदद मिलती है।",
@@ -1946,7 +1947,8 @@
     },
     "tabs": {
       "patterns": "पैटर्न",
-      "goingWell": "जो अच्छा चल रहा है"
+      "goingWell": "जो अच्छा चल रहा है",
+      "changing": "क्या बदल रहा है"
     },
     "timesCount": "{{count}} बार",
     "seeMorePatterns_one": "{{count}} और चीज़ कम से कम दो बार सामने आई: {{labels}}",
@@ -2543,7 +2545,11 @@
       "focusPath": "आज का फोकस",
       "savedRecommendation": "सहेजी गई सिफारिश",
       "exercise": "अभ्यास",
-      "overthinkingReset": "ओवरथिंकिंग रीसेट"
+      "overthinkingReset": "ओवरथिंकिंग रीसेट",
+      "momentAngerVent": "गुस्सा — लिखा गया",
+      "momentAnxiousWrite": "चिंता — लिखी गई",
+      "momentCantSleepWrite": "नींद नहीं आ रही — लिखा गया",
+      "momentNumbWrite": "सुन्नपन — लिखा गया"
     },
     "preview": {
       "moodBetter": "बाद में थोड़ा बेहतर महसूस हुआ",

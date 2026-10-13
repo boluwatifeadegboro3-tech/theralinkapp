@@ -944,7 +944,8 @@
       "scoreInfo": "Basierend auf Ihrer erfassten Stimmung, Ihrem Schlaf, Ihrer Energie und Ihrem Stress diesen Monat, gemittelt und auf 100 skaliert.",
       "steadierDays": "Stabilere Tage",
       "harderDays": "Schwierigere Tage",
-      "searchCta": "theralinkapp.me durchsuchen"
+      "searchCta": "theralinkapp.me durchsuchen",
+      "seeSection": "Deinen Monatsrückblick ansehen"
     },
     "weeklyFeedback": {
       "thanks": "Danke — das hilft uns, Theralink zu verbessern.",
@@ -2414,7 +2415,8 @@
     },
     "tabs": {
       "patterns": "Muster",
-      "goingWell": "Was gut läuft"
+      "goingWell": "Was gut läuft",
+      "changing": "Was sich verändert"
     },
     "changeStatus": {
       "flat": "Bleibt stabil",
@@ -2752,7 +2754,11 @@
       "focusPath": "Der heutige Fokus",
       "savedRecommendation": "Gespeicherte Empfehlung",
       "exercise": "Übung",
-      "overthinkingReset": "Grübel-Reset"
+      "overthinkingReset": "Grübel-Reset",
+      "momentAngerVent": "Wut — aufgeschrieben",
+      "momentAnxiousWrite": "Angst — aufgeschrieben",
+      "momentCantSleepWrite": "Kann nicht schlafen — aufgeschrieben",
+      "momentNumbWrite": "Taub — aufgeschrieben"
     },
     "preview": {
       "moodBetter": "Fühlte sich danach etwas besser",

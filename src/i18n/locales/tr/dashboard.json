@@ -943,7 +943,8 @@
       "scoreInfo": "Bu ay kaydettiğin ruh hali, uyku, enerji ve stresten hesaplanır, ortalanır ve 100'e ölçeklendirilir.",
       "steadierDays": "Daha istikrarlı günler",
       "harderDays": "Daha zor günler",
-      "searchCta": "theralinkapp.me'de ara"
+      "searchCta": "theralinkapp.me'de ara",
+      "seeSection": "Ay özetini gör"
     },
     "weeklyFeedback": {
       "thanks": "Teşekkürler — bu, Theralink'i geliştirmemize yardımcı oluyor.",
@@ -2409,7 +2410,8 @@
     },
     "tabs": {
       "patterns": "Kalıplar",
-      "goingWell": "İyi gidenler"
+      "goingWell": "İyi gidenler",
+      "changing": "Neler değişiyor"
     },
     "changeStatus": {
       "flat": "Sabit kalıyor",
@@ -2751,7 +2753,11 @@
       "focusPath": "Bugünün odağı",
       "savedRecommendation": "Kaydedilmiş öneri",
       "exercise": "Egzersiz",
-      "overthinkingReset": "Aşırı düşünme sıfırlama"
+      "overthinkingReset": "Aşırı düşünme sıfırlama",
+      "momentAngerVent": "Öfke — yazıldı",
+      "momentAnxiousWrite": "Kaygı — yazıldı",
+      "momentCantSleepWrite": "Uyuyamıyorum — yazıldı",
+      "momentNumbWrite": "Hissizlik — yazıldı"
     },
     "preview": {
       "moodBetter": "Sonrasında biraz daha iyi hissetti",

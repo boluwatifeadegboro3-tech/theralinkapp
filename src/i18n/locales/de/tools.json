@@ -620,7 +620,8 @@
       "Frag dich: Kann ich hier wirklich etwas tun?",
       "Wenn ja, erstelle einen kleinen Aktionsplan. Wenn nein, übe, sie loszulassen.",
       "Beachte, wie es sich anfühlt, sie auf die eine oder andere Weise eingeordnet zu haben."
-    ]
+    ],
+    "scheduleThisWorry": "Diese Sorge einplanen"
   },
   "anxietyCycle": {
     "title": "Der Angstkreislauf",

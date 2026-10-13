@@ -944,7 +944,8 @@
       "scoreInfo": "Com base no seu humor, sono, energia e estresse registrados este mês, calculados na média e em uma escala até 100.",
       "steadierDays": "Dias mais estáveis",
       "harderDays": "Dias mais difíceis",
-      "searchCta": "Pesquisar theralinkapp.me"
+      "searchCta": "Pesquisar theralinkapp.me",
+      "seeSection": "Ver o resumo do seu mês"
     },
     "weeklyFeedback": {
       "thanks": "Obrigado — isso nos ajuda a melhorar o Theralink.",
@@ -2414,7 +2415,8 @@
     },
     "tabs": {
       "patterns": "Padrões",
-      "goingWell": "O que está indo bem"
+      "goingWell": "O que está indo bem",
+      "changing": "O que está mudando"
     },
     "changeStatus": {
       "flat": "Mantendo-se estável",
@@ -2752,7 +2754,11 @@
       "focusPath": "O foco de hoje",
       "savedRecommendation": "Recomendação salva",
       "exercise": "Exercício",
-      "overthinkingReset": "Reinício de pensamento excessivo"
+      "overthinkingReset": "Reinício de pensamento excessivo",
+      "momentAngerVent": "Raiva — escrita",
+      "momentAnxiousWrite": "Ansiedade — escrita",
+      "momentCantSleepWrite": "Não consigo dormir — escrito",
+      "momentNumbWrite": "Entorpecimento — escrito"
     },
     "preview": {
       "moodBetter": "Sentiu-se um pouco melhor depois",

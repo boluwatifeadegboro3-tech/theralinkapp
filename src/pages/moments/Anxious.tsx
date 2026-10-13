@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 
 const CREAM = '#eef3f8';
 const SOFT = 'rgba(238,243,248,0.62)';
@@ -14,9 +16,25 @@ export default function Anxious() {
   usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
   const [what, setWhat] = useState('');
+
+  // Previously discarded the instant the person left this screen — never
+  // saved, never visible again, same gap already fixed for Overthinking's
+  // own "write it down" step.
+  const persistWhat = async (text: string) => {
+    const trimmed = text.trim();
+    if (!user?.id || !trimmed) return;
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'anxious_write',
+        entry_data: { thought: trimmed },
+      });
+    } catch { /* best-effort */ }
+  };
   const [timing, setTiming] = useState<'now' | 'later' | null>(null);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'exhale'>('inhale');
   const [completedBreaths, setCompletedBreaths] = useState(0);
@@ -98,7 +116,7 @@ export default function Anxious() {
               />
               <button
                 type="button"
-                onClick={() => setStep(1)}
+                onClick={() => { void persistWhat(what); setStep(1); }}
                 disabled={!what.trim()}
                 className="mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
                 style={pill}
@@ -172,7 +190,7 @@ export default function Anxious() {
             <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('anxious.tryGrounding')}
             </button>
-            <button type="button" onClick={() => navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => { void persistWhat(what); navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious'); }} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('anxious.talkToThera')}
             </button>
           </div>

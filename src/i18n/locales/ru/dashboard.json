@@ -943,7 +943,8 @@
       "scoreInfo": "Из ваших записей настроения, сна, энергии и стресса за этот месяц, усреднённых и приведённых к шкале в 100 баллов.",
       "steadierDays": "Более стабильные дни",
       "harderDays": "Более трудные дни",
-      "searchCta": "Искать на theralinkapp.me"
+      "searchCta": "Искать на theralinkapp.me",
+      "seeSection": "Посмотреть итоги месяца"
     },
     "weeklyFeedback": {
       "thanks": "Спасибо — это помогает нам улучшить Theralink.",
@@ -2413,7 +2414,8 @@
     },
     "tabs": {
       "patterns": "Паттерны",
-      "goingWell": "Что идёт хорошо"
+      "goingWell": "Что идёт хорошо",
+      "changing": "Что меняется"
     },
     "changeStatus": {
       "flat": "Держится стабильно",
@@ -2751,7 +2753,11 @@
       "focusPath": "Фокус на сегодня",
       "savedRecommendation": "Сохранённая рекомендация",
       "exercise": "Упражнение",
-      "overthinkingReset": "Сброс навязчивых мыслей"
+      "overthinkingReset": "Сброс навязчивых мыслей",
+      "momentAngerVent": "Гнев — записано",
+      "momentAnxiousWrite": "Тревога — записано",
+      "momentCantSleepWrite": "Не могу уснуть — записано",
+      "momentNumbWrite": "Оцепенение — записано"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

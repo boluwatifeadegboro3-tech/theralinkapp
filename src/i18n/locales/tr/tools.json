@@ -620,7 +620,8 @@
       "Kendinize sorun: bu konuda gerçekten yapabileceğim bir şey var mı?",
       "Varsa küçük bir eylem planı yapın. Yoksa bırakma pratiği yapın.",
       "Herhangi bir şekilde sınıflandırmanın nasıl hissettirdiğine dikkat edin."
-    ]
+    ],
+    "scheduleThisWorry": "Bu endişeyi zamanla"
   },
   "anxietyCycle": {
     "title": "Kaygı Döngüsü",

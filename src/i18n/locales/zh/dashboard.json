@@ -944,7 +944,8 @@
       "scoreInfo": "根据本月记录的心情、睡眠、精力和压力数据，取平均值并换算为百分制。",
       "steadierDays": "更平稳的日子",
       "harderDays": "更艰难的日子",
-      "searchCta": "搜索 theralinkapp.me"
+      "searchCta": "搜索 theralinkapp.me",
+      "seeSection": "查看本月回顾"
     },
     "weeklyFeedback": {
       "thanks": "谢谢——这有助于我们改进 Theralink。",
@@ -2414,7 +2415,8 @@
     },
     "tabs": {
       "patterns": "模式",
-      "goingWell": "进展顺利的事"
+      "goingWell": "进展顺利的事",
+      "changing": "正在发生的变化"
     },
     "changeStatus": {
       "flat": "保持稳定",
@@ -2752,7 +2754,11 @@
       "focusPath": "今日重点",
       "savedRecommendation": "已保存的建议",
       "exercise": "练习",
-      "overthinkingReset": "过度思考重置"
+      "overthinkingReset": "过度思考重置",
+      "momentAngerVent": "愤怒 — 已写下",
+      "momentAnxiousWrite": "焦虑 — 已写下",
+      "momentCantSleepWrite": "失眠 — 已写下",
+      "momentNumbWrite": "麻木 — 已写下"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",

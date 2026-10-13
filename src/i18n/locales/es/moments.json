@@ -29,7 +29,22 @@
     "tileLow": "Me siento decaído",
     "tileNumb": "Me siento entumecido",
     "tileLonely": "Me siento solo",
-    "tilePanicky": "Mi cuerpo está en pánico"
+    "tilePanicky": "Mi cuerpo está en pánico",
+    "desc": {
+      "spiralling": "Un breve reinicio guiado para frenar los pensamientos acelerados",
+      "overwhelmed": "Divide lo que se acumula en un pequeño paso",
+      "ground": "Un ejercicio sensorial rápido para volver al presente",
+      "far-away": "Indicaciones suaves para reconectar con donde estás",
+      "angry": "Una forma segura de soltarlo antes de que se desborde",
+      "grieving": "Espacio para estar con la pérdida, a tu propio ritmo",
+      "anxious": "Respiración y arraigo para calmar tu cuerpo",
+      "overthinking": "Escríbelo, luego rompe el ciclo",
+      "cant-sleep": "Calma tu mente en vez de quedarte despierto con ella",
+      "low": "Un chequeo suave y una pequeña cosa que podría ayudar",
+      "numb": "Formas sencillas de volver a sentir algo, despacio",
+      "lonely": "Algo que hacer con ese sentimiento, justo donde estás",
+      "panicky": "Formas rápidas de calmar tu sistema nervioso"
+    }
   },
   "chrome": {
     "label": "Momento",

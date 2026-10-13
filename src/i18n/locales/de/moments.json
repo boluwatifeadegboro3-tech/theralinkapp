@@ -29,7 +29,22 @@
     "tileLow": "Ich fühle mich niedergeschlagen",
     "tileNumb": "Ich fühle mich taub",
     "tileLonely": "Ich bin einsam",
-    "tilePanicky": "Mein Körper ist in Panik"
+    "tilePanicky": "Mein Körper ist in Panik",
+    "desc": {
+      "spiralling": "Ein kurzer geführter Reset, um rasende Gedanken zu verlangsamen",
+      "overwhelmed": "Teile, was sich auftürmt, in einen kleinen Schritt auf",
+      "ground": "Eine schnelle Sinnesübung, die dich ins Jetzt zurückholt",
+      "far-away": "Sanfte Impulse, um wieder mit deiner Umgebung in Kontakt zu kommen",
+      "angry": "Ein sicherer Weg, es rauszulassen, bevor es überkocht",
+      "grieving": "Raum, um bei dem Verlust zu verweilen, in deinem eigenen Tempo",
+      "anxious": "Atmung und Erdung, um deinen Körper zu beruhigen",
+      "overthinking": "Schreib es auf, dann durchbrich den Kreislauf",
+      "cant-sleep": "Beruhige deinen Kopf, statt wach damit liegen zu bleiben",
+      "low": "Ein sanfter Check-in und eine kleine Sache, die helfen könnte",
+      "numb": "Einfache Wege, langsam wieder etwas zu fühlen",
+      "lonely": "Etwas, das du mit dem Gefühl tun kannst, genau dort, wo du bist",
+      "panicky": "Schnelle Wege, dein Nervensystem zu beruhigen"
+    }
   },
   "chrome": {
     "label": "Moment",

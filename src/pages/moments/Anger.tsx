@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 
 type Mode = 'menu' | 'move' | 'write' | 'underneath';
 
@@ -11,12 +13,29 @@ export default function Anger() {
   usePageMeta({ title: 'Anger is information. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [mode, setMode] = useState<Mode>('menu');
   const [seconds, setSeconds] = useState(90);
   const [vent, setVent] = useState('');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
   const [writeDone, setWriteDone] = useState(false);
+
+  // Previously this textarea's content was pure local state, discarded the
+  // instant the person left this screen — never saved, never visible again,
+  // same gap already fixed for the Overthinking moment's own "write it
+  // down" step.
+  const persistVent = async (text: string) => {
+    const trimmed = text.trim();
+    if (!user?.id || !trimmed) return;
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'anger_vent',
+        entry_data: { thought: trimmed },
+      });
+    } catch { /* best-effort — never block the exercise on this */ }
+  };
 
   const MOVE_PROMPTS = [
     t('anger.movePrompt1'), t('anger.movePrompt2'), t('anger.movePrompt3'),
@@ -152,7 +171,7 @@ export default function Anger() {
           <div className="mt-8 flex items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => navigate(vent.trim() ? `/thera?from=moment_anger&ref=${encodeURIComponent(vent.trim())}` : '/thera?from=moment_anger')}
+              onClick={() => { void persistVent(vent); navigate(vent.trim() ? `/thera?from=moment_anger&ref=${encodeURIComponent(vent.trim())}` : '/thera?from=moment_anger'); }}
               className="px-4 py-2.5 rounded-full text-[12px]"
               style={{
                 background: 'rgba(247,244,239,0.15)',
@@ -239,7 +258,7 @@ export default function Anger() {
             <>
               <button
                 type="button"
-                onClick={() => setWriteDone(true)}
+                onClick={() => { void persistVent(vent); setWriteDone(true); }}
                 className="w-full mt-3 py-3 rounded-full text-[13px] font-medium"
                 style={{ background: 'hsl(var(--cream))', color: '#a85a3e' }}
               >
@@ -259,7 +278,7 @@ export default function Anger() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMode('underneath')}
+                  onClick={() => { void persistVent(vent); setMode('underneath'); }}
                   className="text-[12px]"
                   style={{ color: 'rgba(247,244,239,0.85)' }}
                 >

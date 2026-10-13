@@ -29,7 +29,22 @@
     "tileLow": "Ik voel me somber",
     "tileNumb": "Ik voel me gevoelloos",
     "tileLonely": "Ik voel me eenzaam",
-    "tilePanicky": "Mijn lichaam voelt paniekerig"
+    "tilePanicky": "Mijn lichaam voelt paniekerig",
+    "desc": {
+      "spiralling": "Een korte begeleide reset om razende gedachten te vertragen",
+      "overwhelmed": "Verdeel wat zich opstapelt in één kleine stap",
+      "ground": "Een snelle zintuiglijke oefening om terug te keren naar nu",
+      "far-away": "Zachte aanwijzingen om weer verbinding te maken met je omgeving",
+      "angry": "Een veilige manier om het eruit te laten voordat het overloopt",
+      "grieving": "Ruimte om bij het verlies stil te staan, in jouw eigen tempo",
+      "anxious": "Ademhaling en gronding om je lichaam te kalmeren",
+      "overthinking": "Schrijf het op, doorbreek dan de cirkel",
+      "cant-sleep": "Breng je hoofd tot rust in plaats van ermee wakker te liggen",
+      "low": "Een zachte check-in en één klein ding dat kan helpen",
+      "numb": "Eenvoudige manieren om langzaam weer iets te voelen",
+      "lonely": "Iets om met dat gevoel te doen, precies waar je bent",
+      "panicky": "Snelle manieren om je zenuwstelsel te kalmeren"
+    }
   },
   "chrome": {
     "label": "Moment",

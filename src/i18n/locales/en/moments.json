@@ -29,7 +29,22 @@
     "tileLow": "I'm feeling low",
     "tileNumb": "I feel numb",
     "tileLonely": "I'm lonely",
-    "tilePanicky": "My body feels panicky"
+    "tilePanicky": "My body feels panicky",
+    "desc": {
+      "spiralling": "A short guided reset to slow racing thoughts down",
+      "overwhelmed": "Break down what's piling up into one small step",
+      "ground": "A quick sensory exercise to bring you back to now",
+      "far-away": "Gentle prompts to reconnect with where you are",
+      "angry": "A safe way to let it out before it spills over",
+      "grieving": "Space to sit with the loss, at your own pace",
+      "anxious": "Breathing and grounding to calm your body",
+      "overthinking": "Write it down, then break the loop",
+      "cant-sleep": "Wind your mind down instead of lying there with it",
+      "low": "A gentle check-in and one small thing that might help",
+      "numb": "Simple ways to feel something again, slowly",
+      "lonely": "Something to do with the feeling, right where you are",
+      "panicky": "Fast ways to calm your nervous system"
+    }
   },
   "chrome": {
     "label": "Moment",

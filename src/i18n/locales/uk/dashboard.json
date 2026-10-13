@@ -941,7 +941,8 @@
       "tryScreenshot": "Спробуй зробити знімок екрана натомість.",
       "preparing": "Підготовка…",
       "shareMonth": "Поділитися цим місяцем",
-      "downloadImage": "Завантажити як зображення"
+      "downloadImage": "Завантажити як зображення",
+      "seeSection": "Переглянути підсумки місяця"
     },
     "weeklyFeedback": {
       "thanks": "Дякуємо — це допомагає нам покращувати Theralink.",
@@ -2423,7 +2424,8 @@
     },
     "tabs": {
       "patterns": "Закономірності",
-      "goingWell": "Що йде добре"
+      "goingWell": "Що йде добре",
+      "changing": "Що змінюється"
     },
     "changeStatus": {
       "flat": "Тримається стабільно",
@@ -2763,7 +2765,11 @@
       "focusPath": "Фокус сьогодні",
       "savedRecommendation": "Збережена рекомендація",
       "exercise": "Вправа",
-      "overthinkingReset": "Скидання нав'язливих думок"
+      "overthinkingReset": "Скидання нав'язливих думок",
+      "momentAngerVent": "Гнів — записано",
+      "momentAnxiousWrite": "Тривога — записано",
+      "momentCantSleepWrite": "Не можу заснути — записано",
+      "momentNumbWrite": "Заціпеніння — записано"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

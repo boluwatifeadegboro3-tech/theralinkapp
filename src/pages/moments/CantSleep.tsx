@@ -5,6 +5,8 @@ import { Wind, Pencil, Target } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 
 const CREAM = '#eef2f8';
 const SOFT = 'rgba(238,242,248,0.62)';
@@ -22,12 +24,28 @@ export default function CantSleep() {
   usePageMeta({ title: "Can't sleep. Theralink", description: '' });
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [tool, setTool] = useState<ToolId | null>(null);
   const [done, setDone] = useState(false);
   // "How are you feeling now?" only comes after all three things are done.
   // Finishing one moves straight into the next one — no detour back to the
   // list in between.
   const [completed, setCompleted] = useState<ToolId[]>([]);
+
+  // The Brain Dump step's writing was previously pure local state inside
+  // BrainDump, discarded the instant it unmounted — same gap already fixed
+  // for Overthinking's "write it down" step.
+  const persistDump = async (text: string) => {
+    const trimmed = text.trim();
+    if (!user?.id || !trimmed) return;
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'cant_sleep_write',
+        entry_data: { thought: trimmed },
+      });
+    } catch { /* best-effort */ }
+  };
 
   const TOOLS: { id: ToolId; icon: typeof Wind; label: string; body: string }[] = [
     { id: 'breath', icon: Wind, label: t('cant_sleep.toolBreathLabel'), body: t('cant_sleep.toolBreathBody') },
@@ -36,7 +54,8 @@ export default function CantSleep() {
   ];
   const nextTool = TOOLS.find((tl) => !completed.includes(tl.id)) ?? null;
 
-  const finishTool = (id: ToolId) => {
+  const finishTool = (id: ToolId, text?: string) => {
+    if (id === 'dump' && text) void persistDump(text);
     const next = completed.includes(id) ? completed : [...completed, id];
     setCompleted(next);
     if (next.length >= TOOLS.length) {
@@ -176,7 +195,7 @@ export default function CantSleep() {
       )}
 
       {tool === 'breath' && !done && <SleepBreath onDone={() => finishTool('breath')} />}
-      {tool === 'dump' && !done && <BrainDump onDone={() => finishTool('dump')} />}
+      {tool === 'dump' && !done && <BrainDump onDone={(text) => finishTool('dump', text)} />}
       {tool === 'scan' && !done && <BodyScan onDone={() => finishTool('scan')} />}
 
       {done && (
@@ -276,7 +295,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
   );
 }
 
-function BrainDump({ onDone }: { onDone: () => void }) {
+function BrainDump({ onDone }: { onDone: (text: string) => void }) {
   const { t } = useTranslation('moments');
   const [text, setText] = useState('');
   return (
@@ -298,7 +317,7 @@ function BrainDump({ onDone }: { onDone: () => void }) {
       />
       <button
         type="button"
-        onClick={onDone}
+        onClick={() => onDone(text)}
         className="mt-4 w-full rounded-full py-3 text-[13.5px]"
         style={{ background: 'rgba(223,231,245,0.12)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
       >

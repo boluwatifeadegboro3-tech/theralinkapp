@@ -944,7 +944,8 @@
       "scoreInfo": "今月記録された気分、睡眠、エネルギー、ストレスの平均を、100点満点に換算したものです。",
       "steadierDays": "安定していた日",
       "harderDays": "つらかった日",
-      "searchCta": "theralinkapp.meを検索"
+      "searchCta": "theralinkapp.meを検索",
+      "seeSection": "今月のまとめを見る"
     },
     "weeklyFeedback": {
       "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
@@ -2414,7 +2415,8 @@
     },
     "tabs": {
       "patterns": "パターン",
-      "goingWell": "うまくいっていること"
+      "goingWell": "うまくいっていること",
+      "changing": "変化していること"
     },
     "changeStatus": {
       "flat": "安定しています",
@@ -2752,7 +2754,11 @@
       "focusPath": "今日のフォーカス",
       "savedRecommendation": "保存したおすすめ",
       "exercise": "エクササイズ",
-      "overthinkingReset": "考えすぎリセット"
+      "overthinkingReset": "考えすぎリセット",
+      "momentAngerVent": "怒り — 書き出した",
+      "momentAnxiousWrite": "不安 — 書き出した",
+      "momentCantSleepWrite": "眠れない — 書き出した",
+      "momentNumbWrite": "無感覚 — 書き出した"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",
