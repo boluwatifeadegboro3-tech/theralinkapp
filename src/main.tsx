@@ -166,11 +166,9 @@ idle(() => {
             });
           }).catch(() => {});
         },
-        onOfflineReady() {
-          Promise.all([import("sonner"), pwaCopy()]).then(([{ toast }, copy]) => {
-            toast(copy.offlineReady);
-          }).catch(() => {});
-        },
+        // Offline caching finishes silently. The old "ready to work offline"
+        // toast fired again after every new deployment and kept interrupting.
+        onOfflineReady() {},
       });
 
       // Check for a new deployment every 30 minutes. This only asks the
