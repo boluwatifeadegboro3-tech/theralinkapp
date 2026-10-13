@@ -22,6 +22,7 @@ import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -60,6 +61,7 @@ export default function MyTherapist() {
   const { t } = useTranslation('common');
   const { t: tT } = useTranslation('therapist');
   const { toast } = useToast();
+  const { goBack } = useSmartBack('/dashboard');
 
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
   const [pendingInvite, setPendingInvite] = useState<{ therapistName: string } | null>(null);
@@ -114,7 +116,10 @@ export default function MyTherapist() {
     }
     toast({ title: t('myTherapist.disconnected'), description: t('myTherapist.disconnectedDesc') });
     setConnection(null);
-    navigate('/dashboard');
+    // Explicit destination (not goBack): the connection just ended, so
+    // wherever history came from may assume it's still active. replace so
+    // the forward button can't resurrect the now-stale connected view.
+    navigate('/dashboard', { replace: true });
   };
 
 
@@ -490,9 +495,9 @@ export default function MyTherapist() {
         <p className="text-muted-foreground max-w-sm">
           {t('myTherapist.invitationPendingDesc', { name: pendingInvite.therapistName })}
         </p>
-        <Button onClick={() => navigate('/dashboard')} variant="outline">
+        <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('myTherapist.backToDashboard')}
+          {t('actions.back')}
         </Button>
       </div>
     );
@@ -504,9 +509,9 @@ export default function MyTherapist() {
         <UserCheck className="h-12 w-12 text-muted-foreground" />
         <h2 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h2>
         <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
-        <Button onClick={() => navigate('/dashboard')} variant="outline">
+        <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('myTherapist.backToDashboard')}
+          {t('actions.back')}
         </Button>
       </div>
     );
@@ -524,9 +529,9 @@ export default function MyTherapist() {
       {/* Header */}
       <header className="border-b border-border/30 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-2 text-muted-foreground hover:text-foreground font-sans">
+          <Button variant="ghost" size="sm" onClick={() => goBack()} className="gap-2 text-muted-foreground hover:text-foreground font-sans">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            {t('myTherapist.backToDashboard')}
+            {t('actions.back')}
           </Button>
 
           <h1 className="font-semibold text-foreground">{t('myTherapist.title')}</h1>

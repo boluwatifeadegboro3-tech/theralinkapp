@@ -272,14 +272,15 @@ export function MomentReflection({
           </p>
           <p className="text-sm opacity-80 mb-5">{t('reflection.betterBody')}</p>
           <div className="flex flex-col gap-2">
-            <Link
-              to="/dashboard"
+            <button
+              type="button"
+              onClick={() => close()}
               className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
               style={{ background: accentColor, color: 'hsl(var(--cream))' }}
             >
               <span>{t('reflection.backToDashboard')}</span>
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </button>
             <button
               type="button"
               onClick={() => close()}
