@@ -781,7 +781,10 @@ export default function CheckInFlow() {
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
       <Header stepIdx={stepIdx} path={[0, 1]} onExit={exit} onBack={back} crisisSignal={crisisSignal} />
 
-      <main className="flex-1 flex items-center justify-center px-6 pb-12">
+      {/* Top-anchored, not vertically centred: centring re-positioned the
+          whole screen every time the question text, suggestions or the
+          finish link changed height, which read as the screen vibrating. */}
+      <main className="flex-1 flex items-start justify-center px-6 pt-[8vh] pb-12">
         <div className="w-full max-w-xl">
           {/* initial={false}: the page-level RouteTransition (App.tsx) already
               fades this screen in on entry — animating this phase transition
