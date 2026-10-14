@@ -85,16 +85,16 @@ export const UserCard = memo(function UserCard({
     suspendDays?: number,
   ) => {
     setModerating(true);
-    let suspendedUntil: string | null = null;
-    if (action === 'suspend' && suspendDays && suspendDays > 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + suspendDays);
-      suspendedUntil = d.toISOString();
-    }
+    // The RPC only knows 'ban' | 'suspend' | 'reinstate', and takes a
+    // duration in hours rather than a target timestamp.
+    const rpcAction = action === 'clear' ? 'reinstate' : action;
+    const durationHours = action === 'suspend' && suspendDays && suspendDays > 0
+      ? suspendDays * 24
+      : null;
     const { error } = await supabase.rpc('admin_set_user_moderation' as any, {
       p_user_id: profile.id,
-      p_action: action,
-      p_suspended_until: suspendedUntil,
+      p_action: rpcAction,
+      p_duration_hours: durationHours,
       p_reason: moderateReason.trim() || null,
     });
     setModerating(false);

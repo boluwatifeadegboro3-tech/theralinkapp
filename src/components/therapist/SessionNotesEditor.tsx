@@ -172,6 +172,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           client_id: clientId,
           session_type: sessionType,
           session_date: format(sessionDate, 'yyyy-MM-dd'),
+          content: content || '',
           note_content: content || '',
           key_themes: themes,
           action_items: actionItems,

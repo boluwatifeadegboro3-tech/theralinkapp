@@ -149,9 +149,10 @@ export const CircleCard = memo(function CircleCard({
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="harassment">{t('circleCard.issueHarassment')}</SelectItem>
-                            <SelectItem value="inappropriate_content">{t('circleCard.issueInappropriateContent')}</SelectItem>
-                            <SelectItem value="crisis_behavior">{t('circleCard.issueCrisisBehavior')}</SelectItem>
-                            <SelectItem value="rule_violation">{t('circleCard.issueRuleViolation')}</SelectItem>
+                            <SelectItem value="self_harm_language">{t('circleCard.issueCrisisBehavior')}</SelectItem>
+                            <SelectItem value="medical_advice">{t('circleCard.issueMedicalAdvice')}</SelectItem>
+                            <SelectItem value="boundary_violation">{t('circleCard.issueRuleViolation')}</SelectItem>
+                            <SelectItem value="spam">{t('circleCard.issueSpam')}</SelectItem>
                             <SelectItem value="other">{t('circleCard.issueOther')}</SelectItem>
                           </SelectContent>
                         </Select>

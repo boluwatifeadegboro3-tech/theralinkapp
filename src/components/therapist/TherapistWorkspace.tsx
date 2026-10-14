@@ -360,6 +360,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
       {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-4">
           <SessionNotesEditor
+            key={selectedClientId}
             therapistId={user.id}
             clientId={selectedClientId}
             onSave={() => setNotesRefreshTrigger((n) => n + 1)}

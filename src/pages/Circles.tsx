@@ -46,7 +46,7 @@ export default function Circles() {
   const [reportNotes, setReportNotes] = useState('');
   const [reportType, setReportType] = useState('');
   const [reportingCircle, setReportingCircle] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
@@ -152,6 +152,8 @@ export default function Circles() {
         description: t('circlesPage.toasts.couldNotLoadDesc'),
         variant: 'destructive',
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -204,42 +206,8 @@ export default function Circles() {
     const circle = circles.find((c) => c.id === circleId);
     if (!circle) return;
 
-    const currentCount = memberCounts[circleId] || 0;
-    const isFull = currentCount >= circle.max_size;
-
-    if (isFull) {
-      setLoading(true);
-      try {
-        const { error } = await supabase
-          .from('circle_members')
-          .insert({
-            circle_id: circleId,
-            user_id: user.id,
-            status: 'waitlist'
-          });
-
-        if (error) throw error;
-
-        await fetchData();
-        
-        toast({
-          title: t('circlesPage.toasts.onWaitlistTitle'),
-          description: t('circlesPage.toasts.onWaitlistDesc'),
-        });
-      } catch (error: any) {
-        toast({
-          title: t('circlesPage.toasts.errorTitle'),
-          description: error.message || t('circlesPage.toasts.somethingWentWrong'),
-          variant: 'destructive',
-        });
-      } finally {
-        setLoading(false);
-      }
-      return;
-    }
-
     const isStaff = userRole === 'admin' || userRole === 'moderator';
-    
+
     if (!isStaff && hasActiveCircle()) {
       const activeMembership = memberships.find(m => m.status === 'active');
       const activeCircle = circles.find(c => c.id === activeMembership?.circle_id);
@@ -256,58 +224,41 @@ export default function Circles() {
 
     setLoading(true);
     try {
-      const { data: existingMembership } = await supabase
-        .from('circle_members')
-        .select('id, status')
-        .eq('circle_id', circleId)
-        .eq('user_id', user.id)
-        .maybeSingle();
-
-      if (existingMembership) {
-        if (existingMembership.status === 'active') {
-          setLoading(false);
-          toast({
-            title: t('circlesPage.toasts.alreadyMemberTitle'),
-            description: t('circlesPage.toasts.alreadyMemberDesc'),
-          });
-          return;
-        }
-        
-        const { error } = await supabase
-          .from('circle_members')
-          .update({ status: 'active' })
-          .eq('id', existingMembership.id);
-
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from('circle_members')
-          .insert({
-            circle_id: circleId,
-            user_id: user.id,
-            status: 'active'
-          });
-
-        if (error) throw error;
-      }
+      // join_circle is a SECURITY DEFINER RPC: a regular member's own
+      // RLS/trigger rules block both a direct active-status insert and a
+      // self-promotion update, so the join-or-waitlist decision and the
+      // write both have to happen inside the function, not here.
+      const { data: result, error } = await supabase.rpc('join_circle', { p_circle_id: circleId });
+      if (error) throw error;
 
       await fetchData();
 
-      // Check achievements for circle join
-      const { count: circleCount } = await supabase
-        .from('circle_members')
-        .select('*', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('status', 'active');
+      if (result === 'already_active') {
+        toast({
+          title: t('circlesPage.toasts.alreadyMemberTitle'),
+          description: t('circlesPage.toasts.alreadyMemberDesc'),
+        });
+      } else if (result === 'waitlist') {
+        toast({
+          title: t('circlesPage.toasts.onWaitlistTitle'),
+          description: t('circlesPage.toasts.onWaitlistDesc'),
+        });
+      } else {
+        const { count: circleCount } = await supabase
+          .from('circle_members')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .eq('status', 'active');
 
-      await checkAndUnlockAchievements({
-        circleJoin: circleCount || 0,
-      });
-      
-      toast({
-        title: t('circlesPage.toasts.joinedCircleTitle'),
-        description: t('circlesPage.toasts.joinedCircleDesc'),
-      });
+        await checkAndUnlockAchievements({
+          circleJoin: circleCount || 0,
+        });
+
+        toast({
+          title: t('circlesPage.toasts.joinedCircleTitle'),
+          description: t('circlesPage.toasts.joinedCircleDesc'),
+        });
+      }
     } catch (error: any) {
       toast({
         title: t('circlesPage.toasts.errorTitle'),
@@ -357,25 +308,12 @@ export default function Circles() {
   };
 
   const triggerWaitlistInvite = async (circleId: string) => {
-    const { data: waitlistMembers } = await supabase
-      .from('circle_members')
-      .select('*')
-      .eq('circle_id', circleId)
-      .eq('status', 'waitlist')
-      .order('joined_at', { ascending: true })
-      .limit(1);
-
-    if (waitlistMembers && waitlistMembers.length > 0) {
-      const nextUser = waitlistMembers[0];
-      
-      await supabase
-        .from('circle_waitlist_invites')
-        .insert({
-          circle_id: circleId,
-          user_id: nextUser.user_id,
-          status: 'pending'
-        });
-    }
+    // advance_circle_waitlist is a SECURITY DEFINER RPC: the INSERT policy
+    // on circle_waitlist_invites is admin/moderator-only, so a regular
+    // member who just left or declined can't create the next invite
+    // directly — the RPC does the capacity check and the write for them.
+    const { error } = await supabase.rpc('advance_circle_waitlist', { p_circle_id: circleId });
+    if (error) console.error('Failed to advance circle waitlist:', error);
   };
 
   const handleAcceptInvite = async () => {
@@ -394,16 +332,19 @@ export default function Circles() {
 
     setLoading(true);
     try {
-      await supabase
+      const { error: inviteError } = await supabase
         .from('circle_waitlist_invites')
         .update({ status: 'accepted' })
         .eq('id', pendingInvite.id);
+      if (inviteError) throw inviteError;
 
-      await supabase
-        .from('circle_members')
-        .update({ status: 'active' })
-        .eq('circle_id', pendingInvite.circle_id)
-        .eq('user_id', user.id);
+      // promote_own_circle_membership is a SECURITY DEFINER RPC: the
+      // self-status-change trigger on circle_members blocks a member from
+      // promoting their own row from waitlist to active directly.
+      const { error: promoteError } = await supabase.rpc('promote_own_circle_membership', {
+        p_circle_id: pendingInvite.circle_id,
+      });
+      if (promoteError) throw promoteError;
 
       await fetchData();
       
