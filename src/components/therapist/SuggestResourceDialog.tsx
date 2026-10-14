@@ -79,17 +79,24 @@ export function SuggestResourceDialog({
     }
 
     setSubmitting(true);
-    const { error } = await supabase.from('therapist_assignments').insert({
-      therapist_id: user.id,
-      client_id: clientId,
-      assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
-      suggestion_type: type,
-      suggestion_target: suggestionTarget,
-      title,
-      personal_note: note.trim() || null,
-      status: 'assigned',
-    });
-    setSubmitting(false);
+    let error: { message: string } | null = null;
+    try {
+      const result = await supabase.from('therapist_assignments').insert({
+        therapist_id: user.id,
+        client_id: clientId,
+        assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
+        suggestion_type: type,
+        suggestion_target: suggestionTarget,
+        title,
+        personal_note: note.trim() || null,
+        status: 'assigned',
+      });
+      error = result.error;
+    } catch (e: any) {
+      error = e;
+    } finally {
+      setSubmitting(false);
+    }
 
     if (error) {
       toast({

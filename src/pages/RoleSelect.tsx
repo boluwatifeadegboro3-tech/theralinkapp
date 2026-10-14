@@ -32,7 +32,8 @@ export default function RoleSelect() {
     setSaving(role);
     try {
       localStorage.setItem(ROLE_KEY, role);
-      await supabase.from('profiles').update({ intent_role: role } as any).eq('id', user.id);
+      const { error } = await supabase.from('profiles').update({ intent_role: role } as any).eq('id', user.id);
+      if (error) console.error('Failed to save intent_role:', error);
       await refreshProfile();
       navigate(role === 'therapist' ? '/therapist/onboarding' : '/onboarding', { replace: true });
     } finally {
