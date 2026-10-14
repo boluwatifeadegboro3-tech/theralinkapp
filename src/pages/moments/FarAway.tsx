@@ -158,19 +158,7 @@ export default function FarAway() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/tools?focus=body_scan')}
-          className="px-4 py-2.5 rounded-full text-[12px]"
-          style={{
-            background: 'rgba(255,255,255,0.15)',
-            border: '1px solid rgba(255,255,255,0.3)',
-            color: 'hsl(var(--cream))',
-          }}
-        >
-          {t('faraway.slowBodyScan')}
-        </button>
+      <div className="mt-6 flex items-center justify-center">
         <button
           type="button"
           onClick={() => {

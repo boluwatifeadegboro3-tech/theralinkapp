@@ -200,18 +200,6 @@ export default function Low() {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
-            <button type="button" onClick={() => navigate('/tools/tipp')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('low.twoMinuteReset')}
-            </button>
-            <button type="button" onClick={() => navigate([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ') ? `/thera?from=moment_low&ref=${encodeURIComponent([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · '))}` : '/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('low.talkToThera')}
-            </button>
-            <button type="button" onClick={() => navigate('/history')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('low.seeJournal')}
-            </button>
-          </div>
-
           <MomentReflection
             momentId="low"
             pillBg="rgba(236,234,246,0.08)"
