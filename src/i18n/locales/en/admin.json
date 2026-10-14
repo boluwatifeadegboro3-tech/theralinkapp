@@ -166,6 +166,8 @@
     "pending": "Pending",
     "approved": "Approved",
     "rejected": "Rejected",
+    "reviewedOnLabel": "Reviewed",
+    "rejectionReasonInlineLabel": "Reason",
     "refresh": "Refresh",
     "cardTitle": "Therapist Applications",
     "noApplicationsYet": "No applications yet.",
@@ -418,7 +420,13 @@
     "submitted": "Submitted",
     "insurance": "Insurance",
     "certifications": "Certifications",
-    "noDocuments": "No documents uploaded."
+    "noDocuments": "No documents uploaded.",
+    "identitySection": "Identity verification",
+    "headshotLabel": "Headshot",
+    "governmentIdLabel": "Government ID",
+    "noGovernmentId": "No government ID uploaded.",
+    "attachmentsLabel": "Supporting attachments",
+    "noAttachments": "No attachments uploaded."
   },
   "circleWaitlistTab": {
     "title": "Circle Waitlists",

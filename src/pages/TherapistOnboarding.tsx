@@ -303,8 +303,15 @@ export default function TherapistOnboarding() {
     focusAreas.length > 0;
 
   // Clients see "your therapist has not set how they use Theralink" until
-  // these two are answered, so the application cannot pass this step without them.
-  const step7Valid = !!betweenSessionModel && !!reviewCadence;
+  // these are answered, and the welcome message / first-session / philosophy
+  // fields are what renders in the public profile's "Getting started" section,
+  // so the application cannot pass this step without all five.
+  const step7Valid =
+    !!betweenSessionModel &&
+    !!reviewCadence &&
+    welcomeMessage.trim().length > 0 &&
+    firstSessionExpectations.trim().length > 0 &&
+    treatmentPhilosophy.trim().length > 0;
 
   const canNext = useMemo(() => {
     if (step === 1) return step1Valid;
@@ -515,6 +522,32 @@ export default function TherapistOnboarding() {
         bio: t(publicBio) || null,
         hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
         currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
+        pronouns: t(pronouns) || null,
+        languages: toTextArray(languages) ?? [],
+        session_formats: sessionFormat ? [sessionFormat] : [],
+        office_address: t(officeAddress) || null,
+        insurance_accepted: toTextArray(insuranceAccepted),
+        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
+        cancellation_policy: t(cancellationPolicy) || null,
+        evening_availability: eveningWeekendAvailability,
+        weekend_availability: eveningWeekendAvailability,
+        response_time_hours: null,
+        free_consultation: freeConsultation,
+        welcome_message: t(welcomeMessage) || null,
+        first_session_expectations: t(firstSessionExpectations) || null,
+        treatment_philosophy: t(treatmentPhilosophy) || null,
+        lgbtq_affirming: lgbtqAffirming,
+        faith_based: faithBased,
+        cultural_expertise: toTextArray(culturalExpertise),
+        education: t(educationDetails) || null,
+        additional_certifications: t(additionalCertifications) || null,
+        memberships: t(professionalMemberships) || null,
+        intro_video_url: t(introVideoUrl) || null,
+        banner_url: t(profileBannerUrl) || null,
+        website: t(practiceWebsite) || null,
+        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
+        sliding_scale: slidingScale,
+        headshot_url: photoUrl || null,
       };
       const { data: insertedApp, error: appError } = await supabase
         .from('therapist_applications')

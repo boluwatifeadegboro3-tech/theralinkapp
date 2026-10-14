@@ -155,11 +155,11 @@ export default function Auth() {
 
           if (app) {
             if (app.status === 'approved') {
-              navigate(safeRedirect || '/therapist');
+              navigate(safeRedirect || '/therapist', { replace: true });
               return;
             }
             // pending or rejected → status screen, skip client onboarding
-            navigate('/therapist-pending');
+            navigate('/therapist-pending', { replace: true });
             return;
           }
 
@@ -167,19 +167,19 @@ export default function Auth() {
           // flow after auth so the token can auto-connect them before any
           // normal onboarding routing runs.
           if (safeRedirect?.startsWith('/invite/')) {
-            navigate(safeRedirect);
+            navigate(safeRedirect, { replace: true });
             return;
           }
 
           // No therapist application — branch on role intent
           if (profile.onboarding_completed) {
-            navigate(safeRedirect || '/dashboard');
+            navigate(safeRedirect || '/dashboard', { replace: true });
           } else {
             if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
             const intent = (profile as any).intent_role || localStorage.getItem('theralink_role_intent');
-            if (!intent) navigate('/role-select');
-            else if (intent === 'therapist') navigate('/therapist/onboarding');
-            else navigate('/onboarding');
+            if (!intent) navigate('/role-select', { replace: true });
+            else if (intent === 'therapist') navigate('/therapist/onboarding', { replace: true });
+            else navigate('/onboarding', { replace: true });
           }
         })();
       }

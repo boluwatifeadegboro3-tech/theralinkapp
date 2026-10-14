@@ -695,7 +695,7 @@
   "moderation": {
     "loading": "Loading moderation assignments…",
     "noAssignmentsTitle": "No Circle Assignments",
-    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact the admin if you're interested in becoming a paid moderator.",
+    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact <1>the admin</1> if you're interested in becoming a paid moderator.",
     "myCircles": "My Circles",
     "myCirclesDesc": "Peer support circles you're assigned to moderate.",
     "unknownCircle": "Unknown Circle",
@@ -2273,12 +2273,12 @@
       "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
       "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
       "reviewCadenceLabel": "How often will you review what clients share? (required)",
-      "welcomeMessageLabel": "Welcome message",
+      "welcomeMessageLabel": "Welcome message (required)",
       "welcomeMessageHint": "The first thing prospective clients read on your profile.",
       "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
-      "firstSessionLabel": "What to expect in the first session",
+      "firstSessionLabel": "What to expect in the first session (required)",
       "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
-      "philosophyLabel": "Treatment philosophy",
+      "philosophyLabel": "Treatment philosophy (required)",
       "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
     },
     "step8": {
@@ -2441,7 +2441,10 @@
       "bioMax": "Max 1200 characters",
       "whoIWorkWithRequired": "Please describe who you work best with",
       "availabilitySummaryRequired": "Please add a short availability summary",
-      "hourlyRateRequired": "Hourly rate is required"
+      "hourlyRateRequired": "Hourly rate is required",
+      "welcomeMessageRequired": "Add a short welcome message for your profile (at least 10 characters)",
+      "firstSessionExpectationsRequired": "Let clients know what to expect in the first session (at least 10 characters)",
+      "treatmentPhilosophyRequired": "Share a bit about your treatment philosophy (at least 10 characters)"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2495,7 +2498,7 @@
         "3": "Professional licence details",
         "4": "Specialties, modalities & who you work with",
         "5": "Public profile: bio, formats, availability, rate",
-        "6": "Optional details — everything below is skippable",
+        "6": "Client experience (required) + optional details",
         "7": "Supporting documents (optional)"
       },
       "headshotRequiredTitle": "Headshot required",
@@ -2584,7 +2587,7 @@
         "ratePlaceholder": "150"
       },
       "sub6": {
-        "intro": "Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",
+        "intro": "Everything below is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",
         "professionalExtras": "Professional extras",
         "introVideoLabel": "Intro video URL",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2611,10 +2614,10 @@
         "personalInclusive": "Personal & inclusive details",
         "pronounsLabel": "Pronouns",
         "pronounsPlaceholder": "she/her, he/him, they/them",
-        "welcomeMessageLabel": "Welcome message",
+        "welcomeMessageLabel": "Welcome message *",
         "welcomeMessagePlaceholder": "A short greeting shown at the top of your profile",
-        "firstSessionLabel": "What to expect in the first session",
-        "philosophyLabel": "Treatment philosophy",
+        "firstSessionLabel": "What to expect in the first session *",
+        "philosophyLabel": "Treatment philosophy *",
         "calendarPreferencesLabel": "Calendar preferences",
         "calendarPreferencesPlaceholder": "e.g. Booking at least 24h in advance",
         "culturalExpertiseLabel": "Cultural expertise (comma-separated)",

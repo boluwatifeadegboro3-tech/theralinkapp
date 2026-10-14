@@ -171,14 +171,21 @@ idle(() => {
         onOfflineReady() {},
       });
 
-      // Check for a new deployment every 30 minutes. This only asks the
-      // browser to re-fetch the service worker — it never forces a reload on
-      // its own, so a long session is not interrupted when nothing changed.
-      setInterval(() => {
+      // Check for a new deployment. This only asks the browser to re-fetch
+      // the service worker — it never forces a reload on its own, so a long
+      // session is not interrupted when nothing changed; it just surfaces
+      // the onNeedRefresh toast sooner once something has. Checked every 5
+      // minutes (was 30 — a deploy could sit unnoticed in an open tab for
+      // up to half an hour) and again whenever the tab regains focus, which
+      // covers the common case of switching back to an already-open tab
+      // after a deploy went out while it was in the background.
+      const checkForUpdate = () => {
         if (document.visibilityState !== "visible") return;
         if (typeof navigator.onLine === "boolean" && !navigator.onLine) return;
         navigator.serviceWorker?.getRegistration().then((reg) => reg?.update()).catch(() => {});
-      }, 30 * 60 * 1000);
+      };
+      setInterval(checkForUpdate, 5 * 60 * 1000);
+      document.addEventListener("visibilitychange", checkForUpdate);
 
     } catch {
       // vite-plugin-pwa virtual module isn't available in some build contexts.

@@ -14,7 +14,7 @@ import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AppTour } from "@/components/onboarding/AppTour";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
-import { RequireAuth } from "@/components/auth/RequireAuth";
+import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
@@ -281,13 +281,13 @@ const router = createBrowserRouter(
         { path: "/therapist/onboarding", element: <TherapistOnboarding /> },
         { path: "/therapist-intake", element: <Navigate to="/therapist/onboarding" replace /> },
         { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
-        { path: "/dashboard", element: <Dashboard /> },
+        { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <CheckIn /> },
         { path: "/tracks", element: <Tracks /> },
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },
-        { path: "/profile", element: <RequireAuth><Profile /></RequireAuth> },
-        { path: "/settings", element: <RequireAuth><Profile /></RequireAuth> },
+        { path: "/profile", element: <RequireOnboarding><Profile /></RequireOnboarding> },
+        { path: "/settings", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/moderator", element: <Moderator /> },
         { path: "/admin", element: <Admin /> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
