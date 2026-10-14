@@ -243,7 +243,7 @@ function daysBetweenIso(a: string, b: string): number {
  * wellbeing_goals row, so their chosen focus gets a guaranteed daily action
  * for as long as the goal runs — see buildGoalConcern's one call site below. */
 function buildGoalConcern(
-  goal: { area_key: string; statement: string; context?: string | null; timeframe_days: number; started_on: string; ends_on: string },
+  goal: { area_key: string; statement: string; desired_outcome?: string | null; context?: string | null; timeframe_days: number; started_on: string; ends_on: string },
   today: string,
   language?: string | null,
 ): Concern {
@@ -253,13 +253,20 @@ function buildGoalConcern(
     : goal.timeframe_days > 60
       ? `This is a steady ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days} — pace this gently; consistency matters more than intensity.`
       : `This is a ${goal.timeframe_days}-day focus on: "${goal.statement}". Day ${elapsed} of ${goal.timeframe_days}.`;
+  // What they said "better" would actually look like, asked as its own
+  // question at goal-creation time (separate from the statement itself) —
+  // this is the target every action should be visibly working toward, not
+  // just the day-to-day material below.
+  const outcomeLine = goal.desired_outcome?.trim()
+    ? `What "better" looks like to them: "${goal.desired_outcome.trim()}". `
+    : "";
   // The person's own words about their day-to-day and what they're already
   // planning, asked once at goal-creation time — real material for the
   // "forGoal" prompt instruction above to build actions around, instead of
   // a pacing note alone. Goes first so it's the most prominent detail.
-  const context = goal.context?.trim()
+  const context = `${outcomeLine}${goal.context?.trim()
     ? `In their own words about their day-to-day and plans: "${goal.context.trim()}" ${pace}`
-    : pace;
+    : pace}`;
   return {
     label: goalAreaLabel(goal.area_key, language),
     categories: [],
@@ -1183,7 +1190,7 @@ Rules:
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
 - When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
-- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Its "context" contains what they wrote about their day-to-day (work, routine, people, times, plans). EVERY action for it must visibly build on those specific details — name their routine moments, times or situations in the title or body (e.g. "on your 8am commute", "after the kids are in bed"). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one. Give it at least three distinct actions spread across the day — three is a floor, not a target: when their own context, the day's signals, or the goal's pace genuinely support it, give it four or more spread across right now, later today, this afternoon and tonight, the same way any other rich concern would earn extra steps under the rule above. Every OTHER concern still gets at least two distinct steps of its own — a goal never reduces another concern to one step.
+- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Its "context" leads with what they said "better" would actually look like for them, then what they wrote about their day-to-day (work, routine, people, times, plans). EVERY action for it must visibly build on both — point toward the "better" they described, grounded in their own routine moments, times or situations named in the title or body (e.g. "on your 8am commute", "after the kids are in bed"). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one. Give it at least three distinct actions spread across the day — three is a floor, not a target: when their own context, the day's signals, or the goal's pace genuinely support it, give it four or more spread across right now, later today, this afternoon and tonight, the same way any other rich concern would earn extra steps under the rule above. Every OTHER concern still gets at least two distinct steps of its own — a goal never reduces another concern to one step.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
@@ -1504,7 +1511,7 @@ Deno.serve(async (req) => {
     // to give the person's own set wellbeing goal a guaranteed daily step.
     const { data: activeGoalRow } = await admin
       .from("wellbeing_goals")
-      .select("area_key, statement, context, timeframe_days, started_on, ends_on")
+      .select("area_key, statement, desired_outcome, context, timeframe_days, started_on, ends_on")
       .eq("user_id", user.id)
       .in("status", ["active", "paused"])
       .order("created_at", { ascending: false })
