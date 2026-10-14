@@ -18,10 +18,20 @@ const MUTED = 'hsl(var(--ink-muted))';
 /**
  * A calm inline note from the client's therapist. Never styled as an alert.
  */
-export function TherapistNudgeCard() {
+export function TherapistNudgeCard({
+  onVisibilityChange,
+}: {
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [nudge, setNudge] = useState<Nudge | null>(null);
+
+  useEffect(() => {
+    onVisibilityChange?.(nudge !== null);
+  }, [nudge, onVisibilityChange]);
 
   useEffect(() => {
     if (!user) return;

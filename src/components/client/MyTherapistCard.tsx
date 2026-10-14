@@ -25,7 +25,13 @@ interface TherapistInfo {
   boundaries: TherapistBoundaries | null;
 }
 
-export function MyTherapistCard() {
+export function MyTherapistCard({
+  onVisibilityChange,
+}: {
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -33,6 +39,10 @@ export function MyTherapistCard() {
   const [therapist, setTherapist] = useState<TherapistInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
+
+  useEffect(() => {
+    if (!loading) onVisibilityChange?.(therapist !== null);
+  }, [loading, therapist, onVisibilityChange]);
 
   const fetchTherapist = async () => {
     if (!user) return;

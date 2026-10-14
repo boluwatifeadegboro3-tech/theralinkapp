@@ -11,9 +11,21 @@ interface NextSession {
   therapist_name: string | null;
 }
 
-export function NextSessionPill({ className = '' }: { className?: string }) {
+export function NextSessionPill({
+  className = '',
+  onVisibilityChange,
+}: {
+  className?: string;
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+}) {
   const { user } = useAuth();
   const [session, setSession] = useState<NextSession | null>(null);
+
+  useEffect(() => {
+    onVisibilityChange?.(session !== null);
+  }, [session, onVisibilityChange]);
 
   useEffect(() => {
     if (!user) return;
