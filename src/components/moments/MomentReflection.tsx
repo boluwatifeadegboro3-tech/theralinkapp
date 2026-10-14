@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { ArrowRight, LifeBuoy } from 'lucide-react';
@@ -9,6 +9,8 @@ import { useAuth } from '@/lib/auth';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
+import { completeFocusRecommendation } from '@/lib/focusActionPlan';
+import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -160,6 +162,7 @@ export function MomentReflection({
   const { close } = useMomentClose();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const [savingReflection, setSavingReflection] = useState(false);
   const { user } = useAuth();
   const { logCompletion, logOutcome } = useActionCompletion();
@@ -168,6 +171,27 @@ export function MomentReflection({
   const [offeredKeys, setOfferedKeys] = useState<string[]>([]);
   const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
   const [rounds, setRounds] = useState(0);
+
+  // This step was opened from a Right Now sequence (see rightNowSequence.ts)
+  // — mark it done and, if other steps are still pending, skip straight to
+  // the next one instead of asking "how are you feeling now?" here.
+  const sequenceStepId = searchParams.get('from') === 'right_now' ? searchParams.get('step') : null;
+  const [sequenceAdvancing, setSequenceAdvancing] = useState(!!sequenceStepId);
+  const sequenceHandled = useRef(false);
+
+  useEffect(() => {
+    if (!sequenceStepId || sequenceHandled.current) return;
+    sequenceHandled.current = true;
+    void (async () => {
+      await completeFocusRecommendation(sequenceStepId, user?.id);
+      const nextRoute = advanceRightNowSequence(sequenceStepId);
+      if (nextRoute) {
+        navigate(nextRoute, { replace: true });
+      } else {
+        setSequenceAdvancing(false);
+      }
+    })();
+  }, [sequenceStepId, user?.id, navigate]);
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
@@ -256,6 +280,10 @@ export function MomentReflection({
       action: { label: t('reflection.view'), onClick: () => navigate('/history?tab=reflections') },
     });
   };
+
+  if (sequenceAdvancing) {
+    return null;
+  }
 
   if (answered === 'better') {
     return (
