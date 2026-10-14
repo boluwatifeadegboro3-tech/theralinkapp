@@ -2503,6 +2503,9 @@
     "carrying": {
       "title": "What's changed for what you're carrying"
     },
+    "habitImpact": {
+      "title": "Since you started tracking this"
+    },
     "doItNow": "Do it now",
     "tryIt": "Try it",
     "helpsGroups": {
@@ -3034,6 +3037,10 @@
       "sentenceEasing": "{{count}} check-ins logged for \"{{label}}\" this period — mood has been easing compared with before.",
       "sentenceHarder": "{{count}} check-ins logged for \"{{label}}\" this period — it's felt harder than before.",
       "sentenceFlat": "{{count}} check-ins logged for \"{{label}}\" this period — broadly similar to before."
+    },
+    "habit": {
+      "sentenceBanded": "You've had better {{when}} since you started tracking \"{{habit}}\".",
+      "sentenceOverall": "Your mood has been better since you started tracking \"{{habit}}\"."
     }
   },
   "notices": {
