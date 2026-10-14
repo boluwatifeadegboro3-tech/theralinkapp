@@ -8,6 +8,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
@@ -388,7 +392,7 @@ export function ThoughtChallenger() {
           {step > 0 && (
             <Button variant="outline" onClick={() => setStep(step - 1)}>
               <ChevronLeft className="h-4 w-4 mr-1" />
-              Back
+              {t('thoughtChallenger.back')}
             </Button>
           )}
           <Button
@@ -401,14 +405,27 @@ export function ThoughtChallenger() {
           </Button>
         </div>
 
-        <Button
-          variant="ghost"
-          size="sm"
-          className="w-full text-muted-foreground"
-          onClick={resetForm}
-        >
-          Cancel
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full text-muted-foreground"
+            >
+              {t('thoughtChallenger.cancel')}
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{t('thoughtChallenger.cancelConfirmTitle')}</AlertDialogTitle>
+              <AlertDialogDescription>{t('thoughtChallenger.cancelConfirmDescription')}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>{t('thoughtChallenger.cancelConfirmKeepGoing')}</AlertDialogCancel>
+              <AlertDialogAction onClick={resetForm}>{t('thoughtChallenger.cancelConfirmDiscard')}</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </CardContent>
     </Card>
   );

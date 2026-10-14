@@ -187,7 +187,12 @@ export default function Anxious() {
           )}
 
           <div className="flex items-center justify-center mt-8">
-            <button type="button" onClick={() => { void persistWhat(what); navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious'); }} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button
+              type="button"
+              onClick={() => { void persistWhat(what); navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious'); }}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
+            >
               {t('anxious.talkToThera')}
             </button>
           </div>

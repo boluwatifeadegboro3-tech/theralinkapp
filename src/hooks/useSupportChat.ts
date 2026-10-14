@@ -125,27 +125,30 @@ export function useSupportChat() {
       const mainConcern = String(data.opening_answer || data.one_sentence || '').replace(/\s+/g, ' ').trim().slice(0, 150);
       const feeling = (Array.isArray(data.mood_words) && data.mood_words[0]) || (Array.isArray(data.feeling_tags) && data.feeling_tags[0]);
       const topic = mainConcern ? `"${mainConcern}"` : feeling || '';
-      setMessages(prev => {
-        if (prev.some((m) => m.id === `checkin-context-${checkInId}`)) return prev;
-        return [
-          ...prev,
-          {
-            id: `checkin-context-${checkInId}`,
-            role: 'assistant',
-            content: topic
-              ? t('checkInPrime.withTopic', { topic })
-              : t('checkInPrime.noTopic'),
-            timestamp: new Date(),
-            chips: t('checkInPrime.chips', { returnObjects: true }) as string[],
-          },
-        ];
-      });
+      // Sent to the model as the opening turn (never shown, never saved) so
+      // it reacts in its normal voice instead of running a fixed template —
+      // the check-in itself is still passed as checkInContextIdOverride, so
+      // the server has the full row even though this one line is short.
+      const hiddenContext = mainConcern
+        ? `I just finished a check-in. ${mainConcern}`
+        : feeling
+          ? `I just finished a check-in — feeling ${feeling} today.`
+          : `I just finished a check-in.`;
+      void primeWithAiOpening(
+        hiddenContext,
+        {
+          content: topic ? t('checkInPrime.withTopic', { topic }) : t('checkInPrime.noTopic'),
+          chips: t('checkInPrime.chips', { returnObjects: true }) as string[],
+        },
+        `checkin-context-${checkInId}`,
+        checkInId,
+      );
       return true;
     } catch (error) {
       console.error('Error loading check in context:', error);
       return true;
     }
-  }, [user, t]);
+  }, [user, t, primeWithAiOpening]);
 
   // Contextual openings for entries from anywhere in the app.
   // Keeps Thera aware of *why* the user opened this chat.
@@ -170,8 +173,27 @@ export function useSupportChat() {
       pulse: 'pulse',
       emergency_calm: 'emergencyCalm',
     };
+    // Plain-English stand-ins for the same sources, sent to the model as
+    // the opening turn — never shown, never translated here (the model
+    // replies in the person's own language/tone regardless, same as any
+    // other message), just enough for it to react specifically instead of
+    // generically.
+    const STATIC_HIDDEN_CONTEXT: Record<string, string> = {
+      todays_focus: "I just came from Today's Focus.",
+      right_now: 'I just came from the Right Now suggestions.',
+      later_today: 'I just came from something suggested for later today.',
+      tonight: 'I just came from something suggested for tonight.',
+      reflection: 'I just finished a reflection.',
+      journal_prompt: 'I just came from a journal prompt.',
+      notification: 'I just tapped a notification.',
+      mood_insight: 'I just saw an insight about my mood.',
+      focus_complete: 'I just completed my focus for today.',
+      pulse: 'I just did a quick pulse check.',
+      emergency_calm: 'I just used the emergency calm tool because things felt like too much.',
+    };
 
     let opening: { content: string; chips?: string[] } | undefined;
+    let hiddenContext: string | undefined;
 
     if (source === 'carrying_update' && ref) {
       // Carries the actual named concern through, instead of a generic
@@ -180,11 +202,13 @@ export function useSupportChat() {
         content: t('contextualOpenings.carryingUpdateWithLabel', { label: ref }),
         chips: t('contextualOpenings.carryingUpdate.chips', { returnObjects: true }) as string[],
       };
+      hiddenContext = `I just updated what I'm carrying to include "${ref.slice(0, 200)}".`;
     } else if (staticKeys[source]) {
       opening = {
         content: t(`contextualOpenings.${staticKeys[source]}.content`),
         chips: t(`contextualOpenings.${staticKeys[source]}.chips`, { returnObjects: true }) as string[],
       };
+      hiddenContext = STATIC_HIDDEN_CONTEXT[source];
     } else if (source.startsWith('moment_')) {
       // Moment pages: moment_spiralling, moment_anger, moment_grief… Several
       // of these (overthinking, anxious, anger, numb, low, lonely, faraway)
@@ -197,6 +221,9 @@ export function useSupportChat() {
           content: t('contextualOpenings.withRef.content', { ref: ref.slice(0, 300) }),
           chips: t('contextualOpenings.withRef.chips', { returnObjects: true }) as string[],
         };
+        // Their own words, sent as-is — the model's existing voice rules
+        // already know how to open well in response to real distress.
+        hiddenContext = ref.slice(0, 300);
       } else {
         const slug = source.replace('moment_', '');
         const tileKey = MOMENT_LABEL_KEYS[slug];
@@ -205,6 +232,7 @@ export function useSupportChat() {
           content: t('contextualOpenings.moment.content', { label }),
           chips: t('contextualOpenings.moment.chips', { returnObjects: true }) as string[],
         };
+        hiddenContext = `I just finished the "${label}" exercise.`;
       }
     } else if (ref) {
       // No canned template for this source, but real content was passed
@@ -214,6 +242,7 @@ export function useSupportChat() {
         content: t('contextualOpenings.withRef.content', { ref: ref.slice(0, 200) }),
         chips: t('contextualOpenings.withRef.chips', { returnObjects: true }) as string[],
       };
+      hiddenContext = ref.slice(0, 200);
     }
 
     // Pick up what the person actually wrote in the feature they came from
@@ -246,26 +275,15 @@ export function useSupportChat() {
         opening = opening
           ? { ...opening, content: `${opening.content}\n\n${pickUp}` }
           : { content: pickUp };
+        hiddenContext = hiddenContext ? `${hiddenContext} I also wrote: "${shared}".` : `I shared this: "${shared}".`;
       }
     } catch { /* context is best-effort */ }
 
-    if (!opening) return true;
+    if (!opening || !hiddenContext) return true;
 
-    setMessages((prev) => {
-      if (prev.some((m) => m.id === `context-${key}`)) return prev;
-      return [
-        ...prev,
-        {
-          id: `context-${key}`,
-          role: 'assistant',
-          content: opening.content,
-          timestamp: new Date(),
-          chips: opening.chips,
-        },
-      ];
-    });
+    void primeWithAiOpening(hiddenContext, opening, `context-${key}`);
     return true;
-  }, [user, t]);
+  }, [user, t, primeWithAiOpening]);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
@@ -406,6 +424,95 @@ export function useSupportChat() {
 
     return resp;
   };
+
+  /**
+   * A real, tone-aware opening instead of a fixed template. `hiddenContext`
+   * is sent to support-chat as the conversation's first "user" turn (so the
+   * model reacts to it through its normal voice rules and the same
+   * nickname/pronoun/tone-preference system prompt every other reply goes
+   * through — nothing new needed server-side) but is never rendered as a
+   * user bubble and never saved to chat_messages: the person never typed
+   * it, it's just what's already known about why they're here. On any
+   * failure (timeout, network, empty stream) this falls back to the exact
+   * static template that used to run unconditionally, so a slow/failed AI
+   * call can never leave someone staring at nothing.
+   */
+  const primeWithAiOpening = useCallback(async (
+    hiddenContext: string,
+    fallback: { content: string; chips?: string[] },
+    messageId: string,
+    checkInContextIdOverride?: string | null,
+  ) => {
+    if (!user) return;
+    let assistantContent = '';
+    let receivedAnyChunk = false;
+    let watchdog: ReturnType<typeof setTimeout> | null = null;
+    const armWatchdog = (ms: number) => {
+      if (watchdog) clearTimeout(watchdog);
+      watchdog = setTimeout(() => { try { abortControllerRef.current?.abort(); } catch { /* noop */ } }, ms);
+    };
+    const insertFallback = () => {
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === messageId)) return prev;
+        return [...prev, { id: messageId, role: 'assistant', content: fallback.content, chips: fallback.chips, timestamp: new Date() }];
+      });
+    };
+    try {
+      setIsLoading(true);
+      // Short budget — this is a UI nicety, not the main send path. Any
+      // stall at all means the static fallback is already the better UX.
+      armWatchdog(12000);
+      const resp = await streamChatWithRetry(
+        [{ role: 'user', content: hiddenContext }],
+        null,
+        checkInContextIdOverride !== undefined ? checkInContextIdOverride : (checkInContext?.id ?? null),
+      );
+      if (!resp.ok || !resp.body) { insertFallback(); return; }
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let textBuffer = '';
+      let streamDone = false;
+      while (!streamDone) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        armWatchdog(10000);
+        textBuffer += decoder.decode(value, { stream: true });
+        let newlineIndex: number;
+        while ((newlineIndex = textBuffer.indexOf('\n')) !== -1) {
+          let line = textBuffer.slice(0, newlineIndex);
+          textBuffer = textBuffer.slice(newlineIndex + 1);
+          if (line.endsWith('\r')) line = line.slice(0, -1);
+          if (line.startsWith(':') || line.trim() === '') continue;
+          if (!line.startsWith('data: ')) continue;
+          const jsonStr = line.slice(6).trim();
+          if (jsonStr === '[DONE]') { streamDone = true; break; }
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const content = parsed.choices?.[0]?.delta?.content as string | undefined;
+            if (content) { assistantContent += content; receivedAnyChunk = true; }
+          } catch {
+            textBuffer = line + '\n' + textBuffer;
+            break;
+          }
+        }
+      }
+      if (watchdog) clearTimeout(watchdog);
+
+      if (!receivedAnyChunk || !assistantContent.trim()) { insertFallback(); return; }
+
+      const { content, chips } = parseChips(assistantContent);
+      if (!content.trim()) { insertFallback(); return; }
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === messageId)) return prev;
+        return [...prev, { id: messageId, role: 'assistant', content, chips: chips.length ? chips : fallback.chips, timestamp: new Date() }];
+      });
+    } catch {
+      insertFallback();
+    } finally {
+      setIsLoading(false);
+    }
+  }, [user, checkInContext]);
 
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;

@@ -2,6 +2,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
+import { inReminderWindow, localDateKey } from "../_shared/push.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -210,36 +211,57 @@ serve(async (req) => {
     // Import VAPID keys
     const { privateKey, publicKeyRaw } = await importVapidKeys(vapidPublicKey, vapidPrivateKey);
 
-    const today = new Date().toISOString().split('T')[0];
+    const now = new Date();
+    // Loose DB-side filter (a user whose quote already went out in roughly
+    // the last day can't be due again) — the real "is it actually their
+    // chosen time, in their own timezone, today" check happens per-user
+    // below via inReminderWindow + localDateKey, since this function now
+    // runs every 5 minutes rather than once at a fixed UTC hour.
+    const cutoff = new Date(now.getTime() - 20 * 3600 * 1000).toISOString();
 
-    const { data: users, error: usersError } = await supabase
+    const { data: candidates, error: usersError } = await supabase
       .from('profiles')
-      .select('id, onboarding_goals, last_quote_notification')
-      .or(`last_quote_notification.is.null,last_quote_notification.lt.${today}`);
+      .select('id, onboarding_goals, last_quote_notification, timezone, reminder_time')
+      .or(`last_quote_notification.is.null,last_quote_notification.lt.${cutoff}`);
 
     if (usersError) {
       console.error("Error fetching users:", usersError);
       throw usersError;
     }
 
-    console.log(`Found ${users?.length || 0} users to send quotes to`);
+    const due = (candidates || []).filter((candidate) => {
+      if (!inReminderWindow(candidate.reminder_time, candidate.timezone, now)) return false;
+      // Defence-in-depth against a double-send within the same local day
+      // (e.g. a missed/overlapping cron tick) — the window check above
+      // should already make this a no-op in the normal case.
+      if (candidate.last_quote_notification) {
+        const sentDay = localDateKey(candidate.timezone, new Date(candidate.last_quote_notification));
+        if (sentDay === localDateKey(candidate.timezone, now)) return false;
+      }
+      return true;
+    });
+
+    if (due.length === 0) {
+      return new Response(
+        JSON.stringify({ success: true, sent: 0, push: 0, skipped: 0, message: "nothing due" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    const { data: prefRows } = await supabase
+      .from('user_preferences')
+      .select('user_id, daily_quote_enabled')
+      .in('user_id', due.map((u) => u.id));
+    const disabled = new Set((prefRows || []).filter((p) => p.daily_quote_enabled === false).map((p) => p.user_id));
+
+    const users = due.filter((u) => !disabled.has(u.id));
+    console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${disabled.size} opted out)`);
 
     let sentCount = 0;
     let pushCount = 0;
-    let skippedCount = 0;
+    const skippedCount = disabled.size;
 
-    for (const user of users || []) {
-      const { data: prefs } = await supabase
-        .from('user_preferences')
-        .select('daily_quote_enabled')
-        .eq('user_id', user.id)
-        .single();
-
-      if (prefs?.daily_quote_enabled === false) {
-        skippedCount++;
-        continue;
-      }
-
+    for (const user of users) {
       const quote = getQuoteForUser(user.onboarding_goals || []);
 
       // Send push notifications

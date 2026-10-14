@@ -8,6 +8,10 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import {
   AssessmentType,
   getAssessmentInfo,
   useClinicalAssessments
@@ -103,9 +107,29 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               <CardTitle>{info.name}</CardTitle>
               <CardDescription>{info.fullName}</CardDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={onCancel}>
-              {t('common:actions.cancel')}
-            </Button>
+            {responses.some((r) => r !== null) ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="sm">
+                    {t('common:actions.cancel')}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t('questionnaire.cancelConfirmTitle')}</AlertDialogTitle>
+                    <AlertDialogDescription>{t('questionnaire.cancelConfirmDescription')}</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t('questionnaire.cancelConfirmKeepGoing')}</AlertDialogCancel>
+                    <AlertDialogAction onClick={onCancel}>{t('questionnaire.cancelConfirmDiscard')}</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : (
+              <Button variant="ghost" size="sm" onClick={onCancel}>
+                {t('common:actions.cancel')}
+              </Button>
+            )}
           </div>
           <Progress value={progress} className="mt-4" />
           <p className="text-sm text-muted-foreground mt-2">

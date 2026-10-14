@@ -17,14 +17,23 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
           prominent way out rather than competing with nav chrome. */}
       {stepIdx !== 4 && (
         <div className="flex items-center justify-between">
-        <button
-          onClick={onBack}
-          aria-label={stepIdx === 0 ? t('checkInFlow.header.closeCheckIn') : t('checkInFlow.header.previousStep')}
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
-          style={{ color: FOREST_DEEP }}
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </button>
+        {/* On the very first screen, onBack falls through to the same exit
+            as the X button — showing both reads as two close buttons doing
+            the same thing. The arrow only has real "go back one step"
+            behavior from step 1 on, so it's only shown there; a same-size
+            spacer keeps the dots centered either way. */}
+        {stepIdx > 0 ? (
+          <button
+            onClick={onBack}
+            aria-label={t('checkInFlow.header.previousStep')}
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+            style={{ color: FOREST_DEEP }}
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+        ) : (
+          <span className="w-10 h-10" aria-hidden="true" />
+        )}
         <div className="flex items-center gap-2">
           {dots.map((i) => (
             <span

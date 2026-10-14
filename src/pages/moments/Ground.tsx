@@ -168,12 +168,8 @@ export default function Ground() {
           <button
             type="button"
             onClick={() => navigate('/thera?from=moment_ground')}
-            className="px-4 py-2.5 rounded-full text-[12px]"
-            style={{
-              background: 'rgba(247,244,239,0.6)',
-              border: '1px solid rgba(168,90,62,0.25)',
-              color: '#5c2018',
-            }}
+            className="text-[12px] underline-offset-4 hover:underline"
+            style={{ color: 'rgba(107,58,42,0.75)' }}
           >
             {t('ground.talkToThera')}
           </button>

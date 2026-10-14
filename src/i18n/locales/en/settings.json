@@ -412,7 +412,7 @@
     "description": "Choose what updates you'd like to receive.",
     "dailyQuote": {
       "label": "Daily Inspirational Quote",
-      "description": "Receive a personalized motivational quote each day"
+      "description": "A personalized motivational quote each day, at the time you choose below"
     },
     "circleReminders": {
       "label": "Circle Session Reminders",
@@ -420,7 +420,7 @@
     },
     "weeklySummary": {
       "label": "Weekly Progress Summary",
-      "description": "Receive a weekly summary of your wellness journey"
+      "description": "A weekly summary of your wellness journey, Sundays at the time you choose below"
     },
     "milestones": {
       "label": "Milestone Achievements",
@@ -428,22 +428,17 @@
     },
     "checkinReminder": {
       "label": "Daily Check-in Reminder",
-      "description": "A gentle nudge to complete your daily check in"
+      "description": "A gentle nudge to complete your daily check in, at the time you choose below"
     }
   },
   "nudgeTimeCard": {
-    "title": "Preferred nudge time",
-    "description": "When should we tap you on the shoulder? Friction kills check in rates, so we keep it to one gentle nudge a day.",
-    "sendLabel": "Send my daily nudge in the…",
-    "placeholder": "Pick a time",
-    "options": {
-      "morning": "Morning (around 9 AM)",
-      "lunchtime": "Lunchtime (around 1 PM)",
-      "evening": "Evening (around 7 PM)",
-      "off": "Off. Don't nudge me"
-    },
+    "title": "When should we reach you?",
+    "description": "Pick the exact time for your daily check-in reminder, daily quote, and weekly progress summary — a gentle nudge, on your schedule, not ours.",
+    "sendLabel": "Send my reminders at",
+    "helperText": "In your local time ({{timezone}}). Turn individual reminders on or off above.",
     "toasts": {
-      "saveFailedTitle": "Could not save"
+      "saveFailedTitle": "Could not save",
+      "saved": "Saved"
     }
   },
   "privacySettingsCard": {
