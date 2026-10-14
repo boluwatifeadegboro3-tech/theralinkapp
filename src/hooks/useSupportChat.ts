@@ -134,7 +134,7 @@ export function useSupportChat() {
         : feeling
           ? `I just finished a check-in — feeling ${feeling} today.`
           : `I just finished a check-in.`;
-      void primeWithAiOpening(
+      void primeRef.current?.(
         hiddenContext,
         {
           content: topic ? t('checkInPrime.withTopic', { topic }) : t('checkInPrime.noTopic'),
@@ -148,7 +148,7 @@ export function useSupportChat() {
       console.error('Error loading check in context:', error);
       return true;
     }
-  }, [user, t, primeWithAiOpening]);
+  }, [user, t]);
 
   // Contextual openings for entries from anywhere in the app.
   // Keeps Thera aware of *why* the user opened this chat.
@@ -281,9 +281,9 @@ export function useSupportChat() {
 
     if (!opening || !hiddenContext) return true;
 
-    void primeWithAiOpening(hiddenContext, opening, `context-${key}`);
+    void primeRef.current?.(hiddenContext, opening, `context-${key}`);
     return true;
-  }, [user, t, primeWithAiOpening]);
+  }, [user, t]);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
@@ -437,6 +437,7 @@ export function useSupportChat() {
    * static template that used to run unconditionally, so a slow/failed AI
    * call can never leave someone staring at nothing.
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const primeWithAiOpening = useCallback(async (
     hiddenContext: string,
     fallback: { content: string; chips?: string[] },
