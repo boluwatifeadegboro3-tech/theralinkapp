@@ -9,6 +9,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 import {
   ProfileSection,
@@ -130,6 +131,7 @@ export default function Profile() {
 
   const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const location = useLocation();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
@@ -373,12 +375,15 @@ export default function Profile() {
             <span className="text-base font-bold text-foreground hidden sm:inline">Theralink</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link to="/dashboard" className="shrink-0">
-              <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-                <ArrowLeft className="h-4 w-4" />
-                <span className="hidden sm:inline ml-2">{t('common:nav.dashboard')}</span>
-              </Button>
-            </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 px-2 sm:px-3 shrink-0"
+              onClick={() => goBack()}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">{t('common:nav.back')}</span>
+            </Button>
             <Button 
               variant="ghost" 
               size="sm" 

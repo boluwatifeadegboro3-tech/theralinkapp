@@ -130,12 +130,9 @@ export default function Panicky() {
             “{t('panicky.closingQuote')}”
           </p>
 
-          <div className="flex items-center justify-center gap-3 mt-5">
+          <div className="flex items-center justify-center mt-5">
             <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               {t('panicky.talkToThera')}
-            </button>
-            <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('panicky.needGrounding')}
             </button>
           </div>
         </div>

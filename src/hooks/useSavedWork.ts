@@ -7,7 +7,7 @@ import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export interface SavedWorkItem {
   id: string;
-  kind: 'tool' | 'track' | 'journal' | 'energy_audit' | 'exposure_ladder' | 'thought_challenge' | 'burnout_check' | 'skill';
+  kind: 'tool' | 'track' | 'journal' | 'exposure_ladder' | 'thought_challenge';
   label: string;
   preview: string;
   source: string;
@@ -324,13 +324,7 @@ export function useSavedWork(limit = 50) {
         // The track itself stays active; only this saved-work entry is retired.
         return;
       }
-      if (
-        item.kind === 'energy_audit' ||
-        item.kind === 'exposure_ladder' ||
-        item.kind === 'thought_challenge' ||
-        item.kind === 'burnout_check' ||
-        item.kind === 'skill'
-      ) {
+      if (item.kind === 'exposure_ladder' || item.kind === 'thought_challenge') {
         // These have no completed_at/dismissed_at column to update — the
         // dismissal record above is the only thing that needs to happen.
         return;
