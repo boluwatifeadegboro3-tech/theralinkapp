@@ -1977,6 +1977,12 @@
   },
   "betweenSessionGrid": {
     "eyebrow": "Everyday support",
+    "focusTile": {
+      "myFocus": "My focus: {{area}}",
+      "setFocus": "Set a focus",
+      "dayProgress": "Day {{day}} of {{total}} · today's steps",
+      "pickArea": "Pick one area and get a plan with a schedule."
+    },
     "tiles": {
       "check-in": {
         "label": "Check in",
@@ -2653,7 +2659,9 @@
     "closeTheDay": "Close the day",
     "next": "Next",
     "doneTitle": "That's enough for tonight.",
-    "doneBody": "You closed the day. Sleep when you can."
+    "doneBody": "You closed the day. Sleep when you can.",
+    "seeInHistory": "See it in your history",
+    "backToDashboard": "Back to dashboard"
   },
   "focusAreasCard": {
     "title": "Your Focus Areas",

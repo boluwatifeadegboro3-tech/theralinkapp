@@ -732,7 +732,29 @@
     "scheduleNotSet": "Schedule not set",
     "today": "Today",
     "tomorrow": "Tomorrow",
-    "at": "at"
+    "at": "at",
+    "viewMembers": "Members",
+    "viewReports": "Reports",
+    "noMembers": "No members yet.",
+    "anonymousMember": "Member",
+    "memberActive": "Active",
+    "noReports": "No reports for this circle.",
+    "addNotePlaceholder": "Log a note about this circle…",
+    "noteLogged": "Note logged",
+    "loggedByYou": "Logged by you",
+    "reportedBy": "Reported by {{name}}",
+    "incidentType": {
+      "harassment": "Harassment",
+      "self_harm_language": "Self-harm language",
+      "medical_advice": "Medical advice",
+      "boundary_violation": "Boundary violation",
+      "spam": "Spam",
+      "other": "Other"
+    },
+    "payoutHistory": "Payout History",
+    "payoutHistoryDesc": "Batched payouts for your moderation sessions.",
+    "sessionsLower": "sessions",
+    "paidOn": "paid {{date}}"
   },
   "engagement": {
     "title": "Engagement Score",

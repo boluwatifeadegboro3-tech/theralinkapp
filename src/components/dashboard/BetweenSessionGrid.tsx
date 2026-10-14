@@ -83,10 +83,12 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
             <Target className="h-4 w-4" />
           </div>
           <p className="font-display text-base font-normal text-foreground leading-tight">
-            {goal ? `My focus: ${goalAreaLabel(t, goal.area_key)}` : 'Set a focus'}
+            {goal ? t('betweenSessionGrid.focusTile.myFocus', { area: goalAreaLabel(t, goal.area_key) }) : t('betweenSessionGrid.focusTile.setFocus')}
           </p>
           <p className="text-xs text-muted-foreground mt-1 leading-snug">
-            {goal ? `Day ${Math.min(day, goal.timeframe_days)} of ${goal.timeframe_days} · today's steps` : 'Pick one area and get a plan with a schedule.'}
+            {goal
+              ? t('betweenSessionGrid.focusTile.dayProgress', { day: Math.min(day, goal.timeframe_days), total: goal.timeframe_days })
+              : t('betweenSessionGrid.focusTile.pickArea')}
           </p>
         </Link>
         {visible.map((t2) => {

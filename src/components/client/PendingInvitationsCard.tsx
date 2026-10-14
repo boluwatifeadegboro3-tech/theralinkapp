@@ -51,26 +51,37 @@ export function PendingInvitationsCard({
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    // Rely on RLS — the "invited users can view" policy already scopes.
-    const { data: invites } = await supabase
-      .from('client_invitations')
-      .select('id, token, therapist_user_id, message, status, expires_at, created_at')
-      .eq('status', 'pending')
-      .gt('expires_at', new Date().toISOString())
-      .order('created_at', { ascending: false });
+    // try/finally so a thrown network error (not just a normal {error} result)
+    // can never strand `loading` true forever — that would permanently
+    // withhold this card's visibility report to the "Your support" section,
+    // leaving its header stuck showing with nothing underneath.
+    try {
+      // Rely on RLS — the "invited users can view" policy already scopes.
+      const { data: invites } = await supabase
+        .from('client_invitations')
+        .select('id, token, therapist_user_id, message, status, expires_at, created_at')
+        .eq('status', 'pending')
+        .gt('expires_at', new Date().toISOString())
+        .order('created_at', { ascending: false });
 
-    const list = (invites ?? []) as InvitationRow[];
-    if (list.length === 0) {
-      setRows([]); setLoading(false); return;
+      const list = (invites ?? []) as InvitationRow[];
+      if (list.length === 0) {
+        setRows([]);
+        return;
+      }
+      const therapistIds = Array.from(new Set(list.map((r) => r.therapist_user_id)));
+      const { data: therapists } = await supabase
+        .from('profiles')
+        .select('id, public_display_name, nickname, public_photo_url, public_modality')
+        .in('id', therapistIds);
+      const map = new Map((therapists ?? []).map((t: any) => [t.id, t]));
+      setRows(list.map((r) => ({ ...r, therapist: map.get(r.therapist_user_id) ?? null })));
+    } catch (e) {
+      console.warn('PendingInvitationsCard load failed', e);
+      setRows([]);
+    } finally {
+      setLoading(false);
     }
-    const therapistIds = Array.from(new Set(list.map((r) => r.therapist_user_id)));
-    const { data: therapists } = await supabase
-      .from('profiles')
-      .select('id, public_display_name, nickname, public_photo_url, public_modality')
-      .in('id', therapistIds);
-    const map = new Map((therapists ?? []).map((t: any) => [t.id, t]));
-    setRows(list.map((r) => ({ ...r, therapist: map.get(r.therapist_user_id) ?? null })));
-    setLoading(false);
   }, [user]);
 
   useEffect(() => {
