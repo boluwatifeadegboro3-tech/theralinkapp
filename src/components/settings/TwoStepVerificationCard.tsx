@@ -26,14 +26,19 @@ export function TwoStepVerificationCard() {
 
   const loadFactors = async () => {
     setLoading(true);
-    const { data, error } = await supabase.auth.mfa.listFactors();
-    if (error) {
-      console.error(error);
-    } else {
-      setFactors((data?.totp ?? []) as FactorRow[]);
+    try {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) {
+        console.error(error);
+      } else {
+        setFactors((data?.totp ?? []) as FactorRow[]);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+      window.dispatchEvent(new CustomEvent('security:rechecked'));
     }
-    setLoading(false);
-    window.dispatchEvent(new CustomEvent('security:rechecked'));
   };
 
   useEffect(() => {
@@ -122,7 +127,7 @@ export function TwoStepVerificationCard() {
 
   return (
     <>
-      <Card>
+      <Card id="two-step-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {verified ? (

@@ -59,6 +59,16 @@ export function SecurityHealthCard() {
 
   const runChecks = async () => {
     setLoading(true);
+    try {
+      await runChecksInner();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const runChecksInner = async () => {
     const next: Check[] = [];
 
     const { data: userData } = await supabase.auth.getUser();
@@ -113,7 +123,6 @@ export function SecurityHealthCard() {
     // Skipped intentionally to avoid noise unless explicitly requested.
 
     setChecks(next);
-    setLoading(false);
   };
 
   useEffect(() => {

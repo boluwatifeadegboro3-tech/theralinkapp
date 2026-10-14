@@ -55,16 +55,21 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
 
   const fetchInviteCodes = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('org_invite_codes')
-      .select('*')
-      .eq('organization_id', organizationId)
-      .order('created_at', { ascending: false });
+    try {
+      const { data } = await supabase
+        .from('org_invite_codes')
+        .select('*')
+        .eq('organization_id', organizationId)
+        .order('created_at', { ascending: false });
 
-    if (data) {
-      setInviteCodes(data);
+      if (data) {
+        setInviteCodes(data);
+      }
+    } catch (e) {
+      console.error('Failed to load invite codes:', e);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const handleCreateCode = async () => {

@@ -290,14 +290,26 @@ export default function Onboarding() {
       // The code is normally redeemed inline on the invite step. This is the
       // safety net for anyone who typed one and pressed straight through.
       if (hasTherapist === 'yes' && !inviteConnected && inviteCode.trim().length > 0) {
-        const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
-        const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
-        if (res.ok) {
-          toast({
-            title: t('onboarding.connectedToastTitle'),
-            description: t('onboarding.connectedToastDescription', { name: res.therapist_name || t('onboarding.defaultTherapistName') }),
-          });
-        } else {
+        // This is a best-effort safety net, not the main account write
+        // above — a failure here (bad code, network blip) must never skip
+        // scheduling the redirect below and leave the person stuck on the
+        // "taking you to your space" screen with no way forward.
+        try {
+          const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
+          const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
+          if (res.ok) {
+            toast({
+              title: t('onboarding.connectedToastTitle'),
+              description: t('onboarding.connectedToastDescription', { name: res.therapist_name || t('onboarding.defaultTherapistName') }),
+            });
+          } else {
+            toast({
+              title: t('onboarding.codeNotAddedTitle'),
+              description: t('onboarding.codeNotAddedDescription'),
+            });
+          }
+        } catch (e) {
+          console.error('Failed to redeem invite code:', e);
           toast({
             title: t('onboarding.codeNotAddedTitle'),
             description: t('onboarding.codeNotAddedDescription'),

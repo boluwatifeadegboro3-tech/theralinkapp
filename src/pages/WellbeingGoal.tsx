@@ -60,7 +60,7 @@ export default function WellbeingGoal() {
   const { data: past } = usePastGoals();
   const { data: progressSince } = useGoalProgressSince(goal);
   const { data: insights } = usePersonalInsights();
-  const { data: planRecs, loading: planLoading } = useFocusActionPlan();
+  const { data: planRecs, loading: planLoading, complete: completeStep } = useFocusActionPlan();
   const update = useUpdateGoal();
   const deleteGoal = useDeleteGoal();
   const [reviewNote, setReviewNote] = useState('');
@@ -234,7 +234,11 @@ export default function WellbeingGoal() {
                       ))}
                     </div>
                   ) : usingFallbackSteps ? (
-                    dailySteps(goal.area_key).map((s) => (
+                    <>
+                    <p className="text-[11.5px] italic" style={{ color: MUTED }}>
+                      {t('focusGoal.active.fallbackStepsNote')}
+                    </p>
+                    {dailySteps(goal.area_key).map((s) => (
                       <div key={s.title} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                         <div className="min-w-0">
                           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
@@ -251,7 +255,8 @@ export default function WellbeingGoal() {
                           {t('focusGoal.active.start')}
                         </Link>
                       </div>
-                    ))
+                    ))}
+                    </>
                   ) : (
                     goalSteps.map((r) => {
                       const done = r.status === 'completed';
@@ -275,10 +280,28 @@ export default function WellbeingGoal() {
                             >
                               {t('focusGoal.active.start')}
                             </Link>
-                          ) : null}
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => completeStep(r.id)}
+                              className="shrink-0 rounded-full px-4 py-2 text-[12.5px] font-semibold border"
+                              style={{ borderColor: FOREST, color: FOREST, background: 'transparent' }}
+                            >
+                              {t('focusGoal.active.markDone')}
+                            </button>
+                          )}
                         </div>
                       );
                     })
+                  )}
+                  {!usingFallbackSteps && goalSteps.length > 0 && (
+                    <Link
+                      to="/dashboard"
+                      className="block text-[11.5px] underline-offset-2 hover:underline"
+                      style={{ color: FOREST }}
+                    >
+                      {t('focusGoal.active.stepsAlsoOnDashboard')}
+                    </Link>
                   )}
                 </section>
               )}

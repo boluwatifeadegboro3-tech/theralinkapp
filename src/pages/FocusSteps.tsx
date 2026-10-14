@@ -86,10 +86,29 @@ export default function FocusSteps() {
             const isGoalGroup = recs.some((r) => r.is_goal);
             return (
             <section key={label}>
-              <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                {isGoalGroup && <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                {isGoalGroup ? t('focusStepsPage.yourFocus', { label }) : label}
-              </h2>
+              {isGoalGroup ? (
+                <button
+                  type="button"
+                  onClick={() => navigate('/focus/goal')}
+                  className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary underline-offset-2 hover:underline"
+                >
+                  <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {t('focusStepsPage.yourFocus', { label })}
+                </button>
+              ) : (
+                <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  {label}
+                </h2>
+              )}
+              {isGoalGroup && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/focus/goal')}
+                  className="mt-0.5 block text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+                >
+                  {t('focusStepsPage.seeGoalProgress')}
+                </button>
+              )}
               <ul className="mt-2 space-y-2">
                 {recs.map((rec) => {
                   const done = rec.status === 'completed';

@@ -670,6 +670,9 @@ export default function CheckInFlow() {
       if (cancelled) return;
       if (error || !data) {
         setResumeNotFound(true);
+        // Stop the "back to your check-in plan" banner from sending anyone
+        // else back to this same dead id for the rest of its 6h window.
+        clearActiveCheckInPlan();
         return;
       }
       setSavedRowId(data.id);
@@ -888,7 +891,16 @@ export default function CheckInFlow() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => navigate('/check-in')}
+                    onClick={() => {
+                      // navigate('/check-in') alone wouldn't remount this
+                      // page (same pathname as the current ?resume=<id>
+                      // URL, and the route is keyed only on pathname), so
+                      // the stuck "not found" state has to be reset here
+                      // directly rather than relying on a fresh mount.
+                      setResumeNotFound(false);
+                      setPhase('chat');
+                      navigate('/check-in', { replace: true });
+                    }}
                     className="rounded-full px-6 py-3 text-[14px] font-medium"
                     style={{ background: FOREST, color: WHITE }}
                   >

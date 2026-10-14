@@ -773,6 +773,8 @@
       "manyFocusAreasNote": "Steps are shown for {{count}} things at a time. Pick your {{count}} most pressing in View all.",
       "progressLabel": "Progress",
       "actionsLabel": "actions",
+      "goalStepsNoteOne": "1 of today's steps also counts toward your focus: {{label}}. See your progress →",
+      "goalStepsNoteOther": "{{count}} of today's steps also count toward your focus: {{label}}. See your progress →",
       "completedCopy": "You've done today's plan. See you tomorrow.",
       "completedCopyWithConcerns": "You covered {{concerns}} today. See you tomorrow.",
       "completedConcernsTwo": "{{first}} and {{second}}",
@@ -1927,8 +1929,11 @@
       "resumed": "Welcome back. Your focus is running again.",
       "pausedToast": "Your focus is paused. Resume whenever you are ready.",
       "todaysSteps": "Today's steps",
+      "stepsAlsoOnDashboard": "These steps also show up in Today's Focus on your dashboard →",
+      "fallbackStepsNote": "These are suggestions while your tracked plan loads — they won't check off here.",
       "yourRoadmap": "Your roadmap",
       "start": "Start",
+      "markDone": "Mark done",
       "dayLabel": "Day {{day}}",
       "slots": {
         "rightNow": "Right now",
@@ -2401,7 +2406,8 @@
     "open": "Open",
     "completed": "Completed",
     "steadySteps": "Steady steps",
-    "yourFocus": "Your focus: {{label}}"
+    "yourFocus": "Your focus: {{label}}",
+    "seeGoalProgress": "See your goal's progress →"
   },
   "activityPage": {
     "title": "Activity & Streak",
@@ -2860,6 +2866,10 @@
       "safePlace": "Safe place",
       "selfSoothing": "Self-soothing kit",
       "beliefExamination": "Belief examination",
+      "oppositeAction": "Opposite action",
+      "valuesCompass": "Values compass",
+      "joyMenu": "Joy menu",
+      "leavesOnStream": "Leaves on a stream",
       "focusPath": "Today's focus",
       "savedRecommendation": "Saved recommendation",
       "exercise": "Exercise",

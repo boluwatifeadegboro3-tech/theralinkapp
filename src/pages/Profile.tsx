@@ -16,7 +16,6 @@ import {
   LocationSection,
   NotificationSettings,
   AppearanceSettings,
-  CircleMemberships,
   PrivacySettings,
   SecuritySettings,
   DangerZone,

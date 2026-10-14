@@ -216,7 +216,7 @@ export default function Auth() {
     if (!stored) return;
     try {
       const responses: QuestionnaireResponses = JSON.parse(stored);
-      await supabase.from('profiles').update({
+      const { error } = await supabase.from('profiles').update({
         intent_reasons: responses.intentReasons,
         coping_patterns: responses.copingPatterns,
         intensity_level: responses.intensityLevel,
@@ -225,7 +225,15 @@ export default function Auth() {
         energy_level: responses.energyLevel,
         additional_context: responses.additionalContext,
       }).eq('id', userId);
-      localStorage.removeItem(QUESTIONNAIRE_KEY);
+      // Only clear the draft once it's actually landed — a failed write
+      // here (RLS denial, the profile row not existing yet) would
+      // otherwise discard the whole pre-signup questionnaire with no way
+      // to retry it.
+      if (error) {
+        console.error('Failed to sync questionnaire responses:', error);
+      } else {
+        localStorage.removeItem(QUESTIONNAIRE_KEY);
+      }
     } catch (error) {
       console.error('Failed to sync questionnaire responses:', error);
     }

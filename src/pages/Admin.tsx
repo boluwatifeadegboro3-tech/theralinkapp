@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BarChart3, UserCheck, MessageSquare, Shield, AlertTriangle, Flag, LifeBuoy } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -66,6 +66,12 @@ export default function Admin() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Support-ticket notifications deep-link to /admin?tab=supportTickets&ticket=<id>;
+  // without reading these, the Tabs component always falls back to its
+  // defaultValue and the notification's link goes nowhere useful.
+  const activeTab = searchParams.get('tab') || 'analytics';
+  const focusTicketId = searchParams.get('ticket');
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -333,7 +339,16 @@ export default function Admin() {
 
           <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
 
-          <Tabs defaultValue="analytics" className="space-y-4">
+          <Tabs
+            value={activeTab}
+            onValueChange={(value) => setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.set('tab', value);
+              if (value !== 'supportTickets') next.delete('ticket');
+              return next;
+            })}
+            className="space-y-4"
+          >
             <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
               <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
                 <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
@@ -407,7 +422,7 @@ export default function Admin() {
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
             <TabsContent value="errors"><ClientErrorsTab /></TabsContent>
             <TabsContent value="featureFlags"><FeatureFlagsTab /></TabsContent>
-            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} /></TabsContent>
+            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} focusTicketId={focusTicketId} /></TabsContent>
             
             <TabsContent value="users" className="space-y-4">
               <UsersTab

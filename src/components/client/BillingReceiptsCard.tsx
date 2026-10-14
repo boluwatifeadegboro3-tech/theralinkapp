@@ -41,22 +41,29 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
     if (!user) return;
     (async () => {
       setLoading(true);
-      const { data, error } = await supabase
-        .from('session_charges' as any)
-        .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
-        .eq('client_id', user.id)
-        .eq('therapist_id', therapistUserId)
-        .order('session_date', { ascending: false })
-        .limit(20);
-      if (error) {
-        console.error('Error fetching billing receipts:', error);
+      try {
+        const { data, error } = await supabase
+          .from('session_charges' as any)
+          .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
+          .eq('client_id', user.id)
+          .eq('therapist_id', therapistUserId)
+          .order('session_date', { ascending: false })
+          .limit(20);
+        if (error) {
+          console.error('Error fetching billing receipts:', error);
+          setFetchError(true);
+          setCharges([]);
+        } else {
+          setFetchError(false);
+          setCharges((data as unknown as SessionCharge[]) || []);
+        }
+      } catch (e) {
+        console.error('Error fetching billing receipts:', e);
         setFetchError(true);
         setCharges([]);
-      } else {
-        setFetchError(false);
-        setCharges((data as unknown as SessionCharge[]) || []);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     })();
   }, [user, therapistUserId]);
 

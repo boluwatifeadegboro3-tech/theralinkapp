@@ -28,13 +28,18 @@ export function IntakeFormCard({ connectionId, therapistName }: IntakeFormCardPr
     if (!connectionId) return;
     (async () => {
       setLoading(true);
-      const { data } = await (supabase as any)
-        .from('client_intake_forms')
-        .select('submitted_at')
-        .eq('therapist_client_id', connectionId)
-        .maybeSingle();
-      setSubmittedAt(data?.submitted_at ?? null);
-      setLoading(false);
+      try {
+        const { data } = await (supabase as any)
+          .from('client_intake_forms')
+          .select('submitted_at')
+          .eq('therapist_client_id', connectionId)
+          .maybeSingle();
+        setSubmittedAt(data?.submitted_at ?? null);
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, [connectionId]);
 

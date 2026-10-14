@@ -10,6 +10,7 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useToast } from '@/hooks/use-toast';
 import { type JournalEntryRow } from '@/components/journal';
 import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
@@ -104,6 +105,7 @@ export default function History() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { goBack } = useSmartBack('/dashboard');
+  const { toast } = useToast();
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
@@ -114,6 +116,7 @@ export default function History() {
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
   // Older than the initial DB_FETCH_BATCH rows previously had no way to be
   // reached at all — "View all entries" only paged through what was already
@@ -136,21 +139,28 @@ export default function History() {
 
   useEffect(() => {
     if (!user) return;
-    (async () => {
-      setLoading(true);
-      const { data } = await supabase
-        .from('check_ins')
-        .select(HISTORY_COLUMNS)
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .range(0, DB_FETCH_BATCH - 1);
-      if (data) {
-        setRows(data as Row[]);
-        setHasMoreInDb(data.length === DB_FETCH_BATCH);
-      }
-      setLoading(false);
-    })();
+    loadFirstPage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
+
+  const loadFirstPage = async () => {
+    if (!user) return;
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('check_ins')
+      .select(HISTORY_COLUMNS)
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .range(0, DB_FETCH_BATCH - 1);
+    if (error) {
+      setFetchError(true);
+    } else if (data) {
+      setFetchError(false);
+      setRows(data as Row[]);
+      setHasMoreInDb(data.length === DB_FETCH_BATCH);
+    }
+    setLoading(false);
+  };
 
   const loadMore = async () => {
     const nextVisible = visibleCount + PAGE_SIZE;
@@ -158,13 +168,15 @@ export default function History() {
     // fetched yet — otherwise this is just paging through what's in memory.
     if (nextVisible > filtered.length && hasMoreInDb && user && !fetchingMore) {
       setFetchingMore(true);
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('check_ins')
         .select(HISTORY_COLUMNS)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .range(rows.length, rows.length + DB_FETCH_BATCH - 1);
-      if (data) {
+      if (error) {
+        toast({ title: t('historyPage.loadMoreFailed', { defaultValue: "Couldn't load more entries" }), variant: 'destructive' });
+      } else if (data) {
         setRows((prev) => [...prev, ...(data as Row[])]);
         setHasMoreInDb(data.length === DB_FETCH_BATCH);
       }
@@ -318,6 +330,36 @@ export default function History() {
           >
             {t('historyPage.gathering')}
           </p>
+        ) : fetchError ? (
+          <div style={{ textAlign: 'center', padding: '48px 16px' }}>
+            <p
+              style={{
+                color: INK_SOFT,
+                fontSize: 18,
+                margin: 0,
+                fontFamily: "'Cormorant Garamond', serif",
+                fontStyle: 'italic',
+                lineHeight: 1.55,
+              }}
+            >
+              {t('historyPage.loadError', { defaultValue: "Couldn't load your history. Check your connection and try again." })}
+            </p>
+            <button
+              type="button"
+              onClick={loadFirstPage}
+              style={{
+                marginTop: 16,
+                fontSize: 14,
+                color: INK_SOFT,
+                textDecoration: 'underline',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              {t('historyPage.tryAgain', { defaultValue: 'Try again' })}
+            </button>
+          </div>
         ) : filtered.length === 0 ? (
           <p
             style={{

@@ -30,17 +30,22 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
   const load = useCallback(async () => {
     if (!user) { setFacts([]); setLoading(false); return; }
     setLoading(true);
-    let q = supabase
-      .from('user_memory_facts' as any)
-      .select('*')
-      .eq('user_id', user.id);
-    if (!opts.includeForgotten) q = q.eq('user_forgotten', false);
-    const { data } = await q
-      .order('importance', { ascending: false })
-      .order('last_seen_at', { ascending: false })
-      .limit(200);
-    setFacts((data as any) ?? []);
-    setLoading(false);
+    try {
+      let q = supabase
+        .from('user_memory_facts' as any)
+        .select('*')
+        .eq('user_id', user.id);
+      if (!opts.includeForgotten) q = q.eq('user_forgotten', false);
+      const { data } = await q
+        .order('importance', { ascending: false })
+        .order('last_seen_at', { ascending: false })
+        .limit(200);
+      setFacts((data as any) ?? []);
+    } catch (e) {
+      console.error('Failed to load memory facts:', e);
+    } finally {
+      setLoading(false);
+    }
   }, [user, opts.includeForgotten]);
 
   useEffect(() => { void load(); }, [load]);

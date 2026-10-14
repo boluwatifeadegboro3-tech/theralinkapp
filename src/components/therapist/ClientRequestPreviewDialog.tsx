@@ -58,10 +58,15 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
     let cancelled = false;
     setLoading(true);
     (async () => {
-      const { data: rows } = await supabase.rpc('get_client_request_preview' as never, { _request_id: requestId } as never);
-      if (cancelled) return;
-      setData(((rows as any[]) || [])[0] ?? null);
-      setLoading(false);
+      try {
+        const { data: rows } = await supabase.rpc('get_client_request_preview' as never, { _request_id: requestId } as never);
+        if (cancelled) return;
+        setData(((rows as any[]) || [])[0] ?? null);
+      } catch (e) {
+        if (!cancelled) console.error('Failed to load client request preview:', e);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     })();
     return () => { cancelled = true; };
   }, [requestId]);

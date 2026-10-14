@@ -117,42 +117,52 @@ export function MyTherapistCard({
   const handleAccept = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase.rpc('respond_to_therapist_invite', {
-      _connection_id: therapist.connectionId,
-      _accept: true,
-    });
+    try {
+      const { error } = await supabase.rpc('respond_to_therapist_invite', {
+        _connection_id: therapist.connectionId,
+        _accept: true,
+      });
 
-    if (error) {
+      if (error) {
+        toast({ title: t('errors.generic'), description: t('myTherapist.acceptFailedDescription'), variant: 'destructive' });
+      } else {
+        await supabase.functions.invoke('send-connection-notification', {
+          body: { therapistId: therapist.therapistUserId, type: 'accepted' },
+        }).catch(() => {});
+
+        navigate('/my-therapist');
+      }
+    } catch (e) {
       toast({ title: t('errors.generic'), description: t('myTherapist.acceptFailedDescription'), variant: 'destructive' });
-    } else {
-      await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistId: therapist.therapistUserId, type: 'accepted' },
-      }).catch(() => {});
-
-      navigate('/my-therapist');
+    } finally {
+      setActing(false);
     }
-    setActing(false);
   };
 
   const handleDecline = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase.rpc('respond_to_therapist_invite', {
-      _connection_id: therapist.connectionId,
-      _accept: false,
-    });
+    try {
+      const { error } = await supabase.rpc('respond_to_therapist_invite', {
+        _connection_id: therapist.connectionId,
+        _accept: false,
+      });
 
-    if (error) {
+      if (error) {
+        toast({ title: t('errors.generic'), description: t('myTherapist.declineFailedDescription'), variant: 'destructive' });
+      } else {
+        toast({ title: t('myTherapist.inviteDeclined') });
+        await supabase.functions.invoke('send-connection-notification', {
+          body: { therapistId: therapist.therapistUserId, type: 'declined' },
+        }).catch(() => {});
+
+        setTherapist(null);
+      }
+    } catch (e) {
       toast({ title: t('errors.generic'), description: t('myTherapist.declineFailedDescription'), variant: 'destructive' });
-    } else {
-      toast({ title: t('myTherapist.inviteDeclined') });
-      await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistId: therapist.therapistUserId, type: 'declined' },
-      }).catch(() => {});
-
-      setTherapist(null);
+    } finally {
+      setActing(false);
     }
-    setActing(false);
   };
 
   if (loading) return <DashboardCardSkeleton lines={2} />;
