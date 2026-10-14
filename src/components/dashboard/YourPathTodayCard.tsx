@@ -646,6 +646,25 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       )}
 
+      {(() => {
+        const goalActions = actions.filter((r) => r.is_goal);
+        if (goalActions.length === 0) return null;
+        const goalLabel = goalActions[0].concern;
+        return (
+          <button
+            type="button"
+            onClick={() => navigate('/focus/goal')}
+            className="mb-2 block text-left text-[12px] underline-offset-2 hover:underline"
+            style={{ color: FOREST }}
+          >
+            {t(goalActions.length === 1 ? 'todaysFocus.path.goalStepsNoteOne' : 'todaysFocus.path.goalStepsNoteOther', {
+              count: goalActions.length,
+              label: goalLabel,
+            })}
+          </button>
+        );
+      })()}
+
       {/* Action slots */}
       <ul className="space-y-2">
         <AnimatePresence initial={false}>
@@ -657,10 +676,21 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <Fragment key={r.id}>
               {groupLabel && (
                 <li className="pt-2 first:pt-0">
-                  <p className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: r.is_goal ? FOREST : SAGE }}>
-                    {r.is_goal && <Target className="h-3 w-3 shrink-0" aria-hidden="true" />}
-                    {groupLabel}
-                  </p>
+                  {r.is_goal ? (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/focus/goal')}
+                      className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
+                      style={{ color: FOREST }}
+                    >
+                      <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      {groupLabel}
+                    </button>
+                  ) : (
+                    <p className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                      {groupLabel}
+                    </p>
+                  )}
                 </li>
               )}
               <motion.li
@@ -689,10 +719,21 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </span>
                   <div className="flex-1 min-w-0">
                     {(r.concern || r.duration_min) && (
-                      <p className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: r.is_goal ? FOREST : SAGE }}>
-                        {r.is_goal && <Target className="h-3 w-3 shrink-0" aria-hidden="true" />}
-                        {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
-                      </p>
+                      r.is_goal ? (
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); navigate('/focus/goal'); }}
+                          className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
+                          style={{ color: FOREST }}
+                        >
+                          <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                        </button>
+                      ) : (
+                        <p className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                        </p>
+                      )
                     )}
                     <p
                       className={`text-sm font-medium leading-snug text-foreground ${
