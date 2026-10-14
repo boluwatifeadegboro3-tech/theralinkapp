@@ -1,10 +1,25 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { AREA_ORDER, areaMeta, valueFor, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
 import { AREA_OUTCOMES } from '@/lib/focusGoalPlan';
+import { invokeFn } from '@/lib/invokeFn';
+
+/**
+ * Regenerates today's plan right away instead of waiting for it to notice
+ * the dirty flag on its own next load (e.g. only once the dashboard is
+ * revisited) — mirrors FocusAreas.tsx's scheduleRegenerate, minus the
+ * debounce, since a goal change is a single deliberate action rather than
+ * a run of rapid toggles.
+ */
+function triggerFocusPlanRegenerate(language: string) {
+  void invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), language })
+    .then(() => { try { window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready')); } catch { /* ignore */ } })
+    .catch(() => {});
+}
 
 /**
  * Phase 6 — one wellbeing goal at a time, with a recorded starting point,
@@ -245,6 +260,7 @@ export function usePastGoals() {
 
 export function useCreateGoal() {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (input: {
@@ -294,6 +310,7 @@ export function useCreateGoal() {
       // it a guaranteed daily step — without this, a newly-set goal has no
       // visible effect until the plan's own next natural regeneration.
       markFocusPlanDirty();
+      triggerFocusPlanRegenerate(i18n.language);
     },
   });
 }
@@ -313,6 +330,7 @@ export function useDeleteGoal() {
 
 export function useUpdateGoal() {
   const qc = useQueryClient();
+  const { i18n } = useTranslation();
   return useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
       const { error } = await supabase.from('wellbeing_goals').update(patch as never).eq('id', id);
@@ -324,7 +342,10 @@ export function useUpdateGoal() {
       // A patch that ends the goal (status -> completed/ended) should drop
       // its guaranteed daily step the same day, not linger until tomorrow.
       const status = variables.patch.status;
-      if (status === 'completed' || status === 'ended') markFocusPlanDirty();
+      if (status === 'completed' || status === 'ended') {
+        markFocusPlanDirty();
+        triggerFocusPlanRegenerate(i18n.language);
+      }
     },
   });
 }
