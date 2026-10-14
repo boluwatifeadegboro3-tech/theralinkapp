@@ -6,6 +6,7 @@ import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useFocusActionPlan, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
+import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 
 /**
  * The full list of today's steps, grouped under the focus area each one
@@ -24,6 +25,14 @@ export default function FocusSteps() {
     for (const c of customEntries) if (c) labels.push(c);
     return Array.from(new Set(labels));
   }, [ids, customEntries, t]);
+
+  // Every not-yet-done step with somewhere to go — opening one of these
+  // starts a sequence so finishing it there returns to the next one
+  // instead of asking "how are you feeling now?" after just the first.
+  const pendingStepsForSequence = useMemo(
+    () => data.filter((r) => r.status !== 'completed' && r.status !== 'skipped' && r.route).map((r) => ({ id: r.id, route: r.route! })),
+    [data],
+  );
 
   const groups = useMemo(() => {
     const map = new Map<string, FocusRecommendation[]>();
@@ -150,7 +159,10 @@ export default function FocusSteps() {
                             {rec.route && (
                               <button
                                 type="button"
-                                onClick={() => navigate(rec.route!)}
+                                onClick={() => {
+                                  startRightNowSequence(pendingStepsForSequence);
+                                  navigate(withRightNowMarker(rec.route!, rec.id));
+                                }}
                                 className="inline-flex items-center gap-1 rounded-full border border-primary/35 px-3 py-1.5 text-[12px] font-medium text-primary"
                               >
                                 {t('focusStepsPage.open')} <ArrowRight className="h-3 w-3" />

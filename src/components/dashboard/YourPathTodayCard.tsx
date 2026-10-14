@@ -17,6 +17,7 @@ import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
+import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 
 
 
@@ -456,6 +457,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // dashboard's first screen.
   const actions = showAllActions ? allActions : previewActions.slice(0, 2);
   const hiddenActionCount = allActions.length - actions.length;
+  // Every not-yet-done step with somewhere to go — opening one of these
+  // starts a sequence so finishing it there returns to the next one
+  // instead of asking "how are you feeling now?" after just the first.
+  const pendingStepsForSequence = useMemo(
+    () => allActions.filter((r) => r.status !== 'completed' && r.status !== 'skipped' && r.route).map((r) => ({ id: r.id, route: r.route! })),
+    [allActions],
+  );
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
   const planSummary = recs.find((r) => r.plan_summary)?.plan_summary ?? null;
@@ -769,7 +777,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.route && (
                         <button
                           type="button"
-                          onClick={() => navigate(r.route!)}
+                          onClick={() => {
+                            startRightNowSequence(pendingStepsForSequence);
+                            navigate(withRightNowMarker(r.route!, r.id));
+                          }}
                           className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
                           style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
                         >
