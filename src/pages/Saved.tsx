@@ -6,11 +6,10 @@ import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
 
-const GROUPS: { title: string; kinds: SavedWorkItem['kind'][] }[] = [
-  { title: 'Writing', kinds: ['journal'] },
-  { title: 'Exercises', kinds: ['tool', 'energy_audit', 'exposure_ladder', 'thought_challenge', 'burnout_check'] },
-  { title: 'Skills', kinds: ['skill'] },
-  { title: 'Guided tracks', kinds: ['track'] },
+const GROUP_DEFS: { key: 'writing' | 'exercises' | 'guidedTracks'; kinds: SavedWorkItem['kind'][] }[] = [
+  { key: 'writing', kinds: ['journal'] },
+  { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'] },
+  { key: 'guidedTracks', kinds: ['track'] },
 ];
 
 /** Everything the user started and can come back to, grouped by type. */
@@ -24,9 +23,10 @@ export default function Saved() {
     description: t('savedWorkPage.meta.description'),
   });
 
-  const groups = GROUPS.map((g) => ({ ...g, items: items.filter((i) => g.kinds.includes(i.kind)) })).filter(
-    (g) => g.items.length > 0,
-  );
+  const groups = GROUP_DEFS.map((g) => ({
+    title: t(`savedWorkPage.groups.${g.key}`),
+    items: items.filter((i) => g.kinds.includes(i.kind)),
+  })).filter((g) => g.items.length > 0);
 
   return (
     <div className="min-h-screen bg-background pb-28">

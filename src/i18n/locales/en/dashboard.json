@@ -2195,6 +2195,11 @@
     "done": "Done",
     "removeAriaLabel": "Remove {{label}}",
     "removeTitle": "Remove from saved work",
+    "groups": {
+      "writing": "Writing",
+      "exercises": "Exercises",
+      "guidedTracks": "Guided tracks"
+    },
     "meta": {
       "title": "Saved work",
       "description": "Everything you started and saved — pick back up where you left off."

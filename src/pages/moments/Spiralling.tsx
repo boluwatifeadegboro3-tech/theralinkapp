@@ -172,19 +172,7 @@ export default function Spiralling() {
             {t('spiralling.roundLabel', { round, target })}
           </p>
 
-          <div className="flex items-center justify-center gap-3 pb-2">
-            <button
-              type="button"
-              onClick={() => navigate('/moments/ground')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{
-                background: 'rgba(216,226,220,0.1)',
-                border: '1px solid rgba(216,226,220,0.25)',
-                color: 'hsl(var(--cream))',
-              }}
-            >
-              {t('spiralling.tryGrounding')}
-            </button>
+          <div className="flex items-center justify-center pb-2">
             <button
               type="button"
               onClick={() => navigate('/thera?from=moment_spiralling')}

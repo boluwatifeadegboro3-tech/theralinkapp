@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -52,6 +53,26 @@ import { SubscriptionSuccessModal } from '@/components/subscription';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useDailyReflection } from '@/hooks/useDailyReflection';
+
+/**
+ * Staggered entrance so the dashboard's main sections settle into place on
+ * load instead of appearing all at once — the page previously had no motion
+ * anywhere, which read as static rather than a living product. Respects
+ * prefers-reduced-motion (renders with no animation at all for those users).
+ */
+function FadeInSection({ index, children }: { index: number; children: React.ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <>{children}</>;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -283,34 +304,38 @@ export default function Dashboard() {
                   for attention with a standalone crisis button, a separate
                   quick check-in card, and a resume-activity card all stacked
                   above it with no indication they were related. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <ResumeActivityCard />
-                  </PageErrorBoundary>
-                  <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                  <PageErrorBoundary>
-                    <div data-tour="focus-today">
-                      <YourPathTodayCard />
-                    </div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="checkin-quick">
-                      <QuickCheckInCard />
-                    </div>
-                    <div className="mt-4"><LatestCheckInStepsCard /></div>
-                  </PageErrorBoundary>
+              <FadeInSection index={0}>
+                <div>
+                  <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
+                  <div className="space-y-3">
+                    <PageErrorBoundary>
+                      <ResumeActivityCard />
+                    </PageErrorBoundary>
+                    <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+                    <PageErrorBoundary>
+                      <div data-tour="focus-today">
+                        <YourPathTodayCard />
+                      </div>
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <div data-tour="checkin-quick">
+                        <QuickCheckInCard />
+                      </div>
+                      <div className="mt-4"><LatestCheckInStepsCard /></div>
+                    </PageErrorBoundary>
+                  </div>
                 </div>
-              </div>
+              </FadeInSection>
 
               {/* RIGHT NOW — one unified "what's going on right now" picker.
                   The crisis entry used to be a separate button floating
                   above this whole page; it's now the first, larger tile
                   inside this same grid instead of a fourth competing system. */}
-              <PageErrorBoundary>
-                <RightNowSection />
-              </PageErrorBoundary>
+              <FadeInSection index={1}>
+                <PageErrorBoundary>
+                  <RightNowSection />
+                </PageErrorBoundary>
+              </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
                   (session, connection status, notes, nudges) under one
@@ -318,33 +343,37 @@ export default function Dashboard() {
                   section itself disappears once every card inside it has
                   reported nothing to show, rather than leaving a bare
                   "Your support" label with empty space under it. */}
-              <YourSupportSection user={user} />
+              <FadeInSection index={2}>
+                <YourSupportSection user={user} />
+              </FadeInSection>
 
               {/* EXPLORE — self-directed browsing: saved work, the toolkit
                   and other between-session content, plus the lower-priority
                   notice cards that used to sit in the main stack. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <div data-tour="saved-work">
-                      <SavedWorkCard />
-                    </div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <TheraProactiveNudge />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <TheralinkNoticeCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <FeatureDiscoveryCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <BetweenSessionGrid />
-                  </PageErrorBoundary>
+              <FadeInSection index={3}>
+                <div>
+                  <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
+                  <div className="space-y-3">
+                    <PageErrorBoundary>
+                      <div data-tour="saved-work">
+                        <SavedWorkCard />
+                      </div>
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <TheraProactiveNudge />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <TheralinkNoticeCard />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <FeatureDiscoveryCard />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <BetweenSessionGrid />
+                    </PageErrorBoundary>
+                  </div>
                 </div>
-              </div>
+              </FadeInSection>
 
               {/* Secondary content shown inline on viewports without the right rail (<xl) */}
               <div className="xl:hidden space-y-3">
@@ -353,17 +382,19 @@ export default function Dashboard() {
                 </PageErrorBoundary>
               </div>
 
-              <PageErrorBoundary>
-                <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
-                  <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
-                  <p
-                    className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                    style={{ color: 'hsl(var(--gold))' }}
-                  >
-                    "{dailyReflection}"
-                  </p>
-                </div>
-              </PageErrorBoundary>
+              <FadeInSection index={4}>
+                <PageErrorBoundary>
+                  <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
+                    <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
+                    <p
+                      className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
+                      style={{ color: 'hsl(var(--gold))' }}
+                    >
+                      "{dailyReflection}"
+                    </p>
+                  </div>
+                </PageErrorBoundary>
+              </FadeInSection>
             </div>
           </div>
         </DesktopShell>
