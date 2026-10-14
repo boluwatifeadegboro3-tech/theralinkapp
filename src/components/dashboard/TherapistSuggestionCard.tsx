@@ -13,11 +13,11 @@ function routeForSuggestion(type: string | null, target: string | null) {
     case 'skill':
       return `/tools/${target}`;
     case 'journal_prompt':
-      return `/journal?prompt=${encodeURIComponent(target)}`;
+      return `/journal/new?prompt=${encodeURIComponent(target)}`;
     case 'track':
-      return `/tracks/${target}`;
+      return '/tracks';
     case 'assessment':
-      return `/assessments/${target}`;
+      return `/assessment/${target}`;
     default:
       return '/dashboard';
   }

@@ -4,11 +4,13 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
 
 /** One switch: email me a copy of every in-app notification. */
 export function EmailAllNotificationsSwitch() {
   const { t } = useTranslation('settings');
   const { user } = useAuth();
+  const { toast } = useToast();
   const [on, setOn] = useState(true);
   const [loaded, setLoaded] = useState(false);
 
@@ -31,7 +33,14 @@ export function EmailAllNotificationsSwitch() {
     const { error } = await supabase
       .from('notification_preferences')
       .upsert({ user_id: user.id, email_all_notifications: v } as never, { onConflict: 'user_id' });
-    if (error) setOn(!v);
+    if (error) {
+      setOn(!v);
+      toast({
+        title: t('emailAllNotifications.saveFailed', { defaultValue: "Couldn't save that setting" }),
+        description: error.message,
+        variant: 'destructive',
+      });
+    }
   };
 
   return (

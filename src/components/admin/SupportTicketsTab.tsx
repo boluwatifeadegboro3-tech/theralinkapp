@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import type { Profile } from './types';
 
@@ -38,6 +39,8 @@ function statusTone(status: TicketRow['status']) {
 
 interface SupportTicketsTabProps {
   profiles: Pick<Profile, 'id' | 'email' | 'nickname'>[];
+  /** Ticket id to auto-expand, e.g. from a support-ticket notification's deep link. */
+  focusTicketId?: string | null;
 }
 
 /**
@@ -45,9 +48,10 @@ interface SupportTicketsTabProps {
  * with no reply path and no in-app ticket form existed (Contact.tsx was a
  * bare mailto:). Admins see every ticket here, can reply, and change status.
  */
-export function SupportTicketsTab({ profiles }: SupportTicketsTabProps) {
+export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTabProps) {
   const { t } = useTranslation('admin');
   const { user } = useAuth();
+  const { toast } = useToast();
   const [tickets, setTickets] = useState<TicketRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -58,17 +62,29 @@ export function SupportTicketsTab({ profiles }: SupportTicketsTabProps) {
 
   const loadTickets = async () => {
     setLoading(true);
-    const { data } = await (supabase as any)
+    const { data, error } = await (supabase as any)
       .from('support_tickets')
       .select('id, user_id, subject, category, status, updated_at')
       .order('updated_at', { ascending: false });
+    if (error) {
+      toast({ title: t('supportTicketsTab.loadFailed', 'Could not load tickets'), description: error.message, variant: 'destructive' });
+    }
     setTickets((data as TicketRow[]) || []);
     setLoading(false);
   };
 
   useEffect(() => {
     loadTickets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (focusTicketId && tickets.some((tk) => tk.id === focusTicketId)) {
+      setExpandedId(focusTicketId);
+      loadThread(focusTicketId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusTicketId, tickets]);
 
   const userLabel = (userId: string) => {
     const p = profiles.find((pr) => pr.id === userId);
@@ -77,11 +93,14 @@ export function SupportTicketsTab({ profiles }: SupportTicketsTabProps) {
 
   const loadThread = async (ticketId: string) => {
     setThreadLoading(true);
-    const { data } = await (supabase as any)
+    const { data, error } = await (supabase as any)
       .from('support_ticket_messages')
       .select('id, sender_role, body, created_at')
       .eq('ticket_id', ticketId)
       .order('created_at', { ascending: true });
+    if (error) {
+      toast({ title: t('supportTicketsTab.loadFailed', 'Could not load ticket'), description: error.message, variant: 'destructive' });
+    }
     setMessages((data as MessageRow[]) || []);
     setThreadLoading(false);
   };
@@ -96,7 +115,11 @@ export function SupportTicketsTab({ profiles }: SupportTicketsTabProps) {
   };
 
   const handleStatusChange = async (ticket: TicketRow, status: TicketRow['status']) => {
-    await (supabase as any).from('support_tickets').update({ status }).eq('id', ticket.id);
+    const { error } = await (supabase as any).from('support_tickets').update({ status }).eq('id', ticket.id);
+    if (error) {
+      toast({ title: t('supportTicketsTab.updateFailed', 'Could not update status'), description: error.message, variant: 'destructive' });
+      return;
+    }
     loadTickets();
   };
 
@@ -104,9 +127,13 @@ export function SupportTicketsTab({ profiles }: SupportTicketsTabProps) {
     if (!user || !reply.trim()) return;
     setSending(true);
     try {
-      await (supabase as any)
+      const { error } = await (supabase as any)
         .from('support_ticket_messages')
         .insert({ ticket_id: ticketId, sender_id: user.id, sender_role: 'admin', body: reply.trim() });
+      if (error) {
+        toast({ title: t('supportTicketsTab.replyFailed', 'Could not send reply'), description: error.message, variant: 'destructive' });
+        return;
+      }
       setReply('');
       loadThread(ticketId);
       loadTickets();

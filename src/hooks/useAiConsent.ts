@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { useToast } from "@/hooks/use-toast";
 
 export interface AiConsentSettings {
   ai_features_enabled: boolean;
@@ -18,6 +19,7 @@ const DEFAULTS: AiConsentSettings = {
 
 export function useAiConsent() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [settings, setSettings] = useState<AiConsentSettings>(DEFAULTS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -56,10 +58,11 @@ export function useAiConsent() {
   const update = useCallback(
     async (key: keyof AiConsentSettings, value: boolean) => {
       if (!user) return;
+      const previous = settings;
       const next = { ...settings, [key]: value };
       setSettings(next);
       setSaving(true);
-      await supabase.from("user_preferences").upsert(
+      const { error } = await supabase.from("user_preferences").upsert(
         {
           user_id: user.id,
           ...next,
@@ -68,8 +71,19 @@ export function useAiConsent() {
         { onConflict: "user_id" },
       );
       setSaving(false);
+      if (error) {
+        // These toggles control whether data is shared with a therapist or
+        // retained for personalization — a failed write must never look
+        // like it took effect.
+        setSettings(previous);
+        toast({
+          title: "Couldn't save that setting",
+          description: error.message,
+          variant: "destructive",
+        });
+      }
     },
-    [user, settings],
+    [user, settings, toast],
   );
 
   return { settings, loading, saving, update };
