@@ -9,7 +9,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
+import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem, type HabitImpactItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
@@ -191,6 +191,20 @@ function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
   );
 }
 
+function HabitImpactRow({ item }: { item: HabitImpactItem }) {
+  return (
+    <div className="rounded-xl border border-primary/20 bg-primary/[0.03] p-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+        <p className="flex-1 font-medium capitalize">{item.label}</p>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
+    </div>
+  );
+}
+
 function CardHeader({ title, subtitle, icon: Icon }: { title: string; subtitle?: string; icon?: LucideIcon }) {
   return (
     <div className="flex items-start gap-2.5">
@@ -255,7 +269,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
  * and legend. What's changing's "Carrying" sub-section lives inside its
  * tab rather than as a nested card-within-a-card.
  */
-function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
+function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitImpacts }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[] }) {
   const { t } = useTranslation('dashboard');
   const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
 
@@ -310,6 +324,12 @@ function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends }: { pa
               ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
               : <Learning text={t('growthPage.learning.carrying')} />}
           </div>
+          {habitImpacts.length > 0 && (
+            <div className="mt-5 border-t border-border pt-4">
+              <p className="text-xs font-medium text-muted-foreground">{t('growthPage.habitImpact.title')}</p>
+              <div className="mt-3 space-y-3">{habitImpacts.map((item) => <HabitImpactRow key={item.id} item={item} />)}</div>
+            </div>
+          )}
         </>
       )}
     </div>
@@ -548,7 +568,7 @@ export default function Growth() {
 
         <GoalProgressSection />
 
-        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carryingTrends={data.carryingTrends} />
+        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carryingTrends={data.carryingTrends} habitImpacts={data.habitImpacts} />
 
         <HelpsCard helps={data.helps} />
 

@@ -22,10 +22,15 @@ export interface CarryingTrendItem {
   avgMood: number | null; previousAvgMood: number | null;
   trend: 'easing' | 'harder' | 'flat' | 'new' | null; sentence: string;
 }
+export type TimeBand = 'mornings' | 'afternoons' | 'evenings' | 'lateAtNight';
+export interface HabitImpactItem {
+  id: string; label: string; startedAt: string; band: TimeBand | null;
+  beforeAvg: number; afterAvg: number; beforeCount: number; afterCount: number; sentence: string;
+}
 export interface ProgressStory {
   hasAnyCheckIn: boolean; checkInCount: number; previousCheckInCount: number; summary: string;
   daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; goingWell: PatternItem[]; helps: HelpItem[];
-  focusAreas: string[]; journey: JourneyItem[]; carryingTrends: CarryingTrendItem[];
+  focusAreas: string[]; journey: JourneyItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[];
   wellbeingScore: number | null; previousWellbeingScore: number | null;
 }
 
@@ -100,12 +105,24 @@ export function useProgressStory(range: StoryRange) {
       const now = new Date();
       const start = new Date(now); start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0);
       const previousStart = new Date(start); previousStart.setDate(previousStart.getDate() - days);
-      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes] = await Promise.all([
+      // The habit-impact comparison below ("better mornings since you
+      // started X") needs its own before/after window independent of the
+      // range tabs — a habit started 90 days ago shouldn't lose its
+      // before-data just because someone's looking at the 7-day view — and
+      // habit_tracker writes a brand-new user_tool_entries row on every
+      // single toggle (never updates one in place), so finding when a habit
+      // was first added means scanning every row in that window, not just
+      // the latest.
+      const HABIT_LOOKBACK_DAYS = 120;
+      const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
         supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
+        supabase.from('user_tool_entries').select('entry_data, created_at').eq('user_id', user!.id).eq('tool_type', 'habit_tracker').gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(500),
+        supabase.from('check_ins').select('created_at, mood_int').eq('user_id', user!.id).gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
       ]);
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
@@ -113,6 +130,8 @@ export function useProgressStory(range: StoryRange) {
       const dimensions = (dimensionsRes.data ?? []) as any[];
       const tools = (toolsRes.data ?? []) as any[];
       const actions = (actionsRes.data ?? []) as any[];
+      const habitRows = (habitEntriesRes.data ?? []) as any[];
+      const habitMoodRows = (habitMoodRes.data ?? []) as any[];
 
       const byDay = new Map<string, { moods: number[]; entries: number }>();
       for (const row of current) {
@@ -450,14 +469,88 @@ export function useProgressStory(range: StoryRange) {
         }
         return [{ id, label, count: currentRows.length, previousCount: previousRows.length, avgMood, previousAvgMood, trend, sentence }];
       });
-      const entryJourney: JourneyItem[] = current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
+
+      // "You've had better mornings since you started walking" — the
+      // reciprocal half of checking in: not just tracking a habit for its
+      // own sake, but showing that it actually went somewhere. A habit only
+      // qualifies once it has real before-and-after check-in data on both
+      // sides, and only while it's still being tracked (removed habits
+      // don't get credited). The banded (time-of-day) comparison is tried
+      // first since it's the more specific, more useful claim; the
+      // unbanded one is a fallback so a real improvement isn't lost just
+      // because it doesn't cluster in one part of the day.
+      const latestHabitRow = habitRows[habitRows.length - 1];
+      const currentHabitNames = new Set<string>(
+        ((latestHabitRow?.entry_data?.habits ?? []) as any[])
+          .map((h: any) => (typeof h?.name === 'string' ? h.name.trim() : ''))
+          .filter(Boolean),
+      );
+      const habitFirstSeen = new Map<string, { label: string; startedAt: string }>();
+      for (const row of habitRows) {
+        for (const h of (row.entry_data?.habits ?? []) as any[]) {
+          const name = typeof h?.name === 'string' ? h.name.trim() : '';
+          if (!name) continue;
+          const key = name.toLowerCase();
+          if (!habitFirstSeen.has(key)) habitFirstSeen.set(key, { label: name, startedAt: row.created_at });
+        }
+      }
+      const MIN_HABIT_AGE_DAYS = 10;
+      const MIN_SIDE_COUNT = 3;
+      const BANDED_THRESHOLD = 0.6;
+      const OVERALL_THRESHOLD = 0.8;
+      const TIME_BANDS: TimeBand[] = ['mornings', 'afternoons', 'evenings', 'lateAtNight'];
+      const habitImpacts: HabitImpactItem[] = [];
+      for (const [key, { label, startedAt }] of habitFirstSeen.entries()) {
+        if (!currentHabitNames.has(label)) continue;
+        const ageDays = (now.getTime() - new Date(startedAt).getTime()) / 86_400_000;
+        if (ageDays < MIN_HABIT_AGE_DAYS) continue;
+
+        const before = habitMoodRows.filter((row) => typeof row.mood_int === 'number' && row.created_at < startedAt);
+        const after = habitMoodRows.filter((row) => typeof row.mood_int === 'number' && row.created_at >= startedAt);
+        if (before.length < MIN_SIDE_COUNT || after.length < MIN_SIDE_COUNT) continue;
+
+        let best: { band: TimeBand; diff: number; beforeAvg: number; afterAvg: number; beforeCount: number; afterCount: number } | null = null;
+        for (const band of TIME_BANDS) {
+          const b = before.filter((row) => bandOf(row.created_at) === band);
+          const a = after.filter((row) => bandOf(row.created_at) === band);
+          if (b.length < MIN_SIDE_COUNT || a.length < MIN_SIDE_COUNT) continue;
+          const beforeAvg = mean(b.map((row) => row.mood_int)) as number;
+          const afterAvg = mean(a.map((row) => row.mood_int)) as number;
+          const diff = afterAvg - beforeAvg;
+          if (diff >= BANDED_THRESHOLD && (!best || diff > best.diff)) {
+            best = { band, diff, beforeAvg, afterAvg, beforeCount: b.length, afterCount: a.length };
+          }
+        }
+
+        if (best) {
+          habitImpacts.push({
+            id: key, label, startedAt, band: best.band,
+            beforeAvg: best.beforeAvg, afterAvg: best.afterAvg, beforeCount: best.beforeCount, afterCount: best.afterCount,
+            sentence: t('progressStory.habit.sentenceBanded', { when: t(`progressStory.pattern.band.${best.band}`), habit: label }),
+          });
+          continue;
+        }
+
+        const beforeAvg = mean(before.map((row) => row.mood_int)) as number;
+        const afterAvg = mean(after.map((row) => row.mood_int)) as number;
+        if (afterAvg - beforeAvg >= OVERALL_THRESHOLD) {
+          habitImpacts.push({
+            id: key, label, startedAt, band: null,
+            beforeAvg, afterAvg, beforeCount: before.length, afterCount: after.length,
+            sentence: t('progressStory.habit.sentenceOverall', { habit: label }),
+          });
+        }
+      }
+      habitImpacts.sort((a, b) => (b.afterAvg - b.beforeAvg) - (a.afterAvg - a.beforeAvg));
+
+      const entryJourney: JourneyItem[] =current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || historyKindLabel(t, kind), detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
       const wellbeingScore = wellbeingScoreFor(current);
       const previousWellbeingScore = wellbeingScoreFor(previous);
 
-      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, wellbeingScore, previousWellbeingScore };
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore };
     },
   });
 }
