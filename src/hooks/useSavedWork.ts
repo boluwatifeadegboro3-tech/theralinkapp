@@ -20,16 +20,23 @@ export interface SavedWorkItem {
  * user_tool_entries table. toolRoutes.ts already has correct MAP entries
  * for these tool_type keys (they're only "dead" from user_tool_entries'
  * point of view) — reused here to resolve each row's label/route/section.
- * None of these tables has a completed_at/dismissed_at column, so every
- * recent row is a candidate; retiring one relies entirely on the existing
- * dismissal-key mechanism below, same as it would for any other item.
+ *
+ * Only tables with a real "not finished" signal belong here — energy audits
+ * and burnout assessments are complete the instant they're saved (no
+ * meaningful "resume" state), so including them just crowded out genuinely
+ * unfinished work with items there was nothing left to do with.
  */
 const DEDICATED_SOURCES = [
-  { table: 'energy_audit_entries', toolTypeKey: 'energy_audit', prefix: 'energy' },
   { table: 'exposure_ladder_items', toolTypeKey: 'exposure_ladder', prefix: 'exposure' },
   { table: 'thought_challenges', toolTypeKey: 'thought_challenge', prefix: 'thought' },
-  { table: 'burnout_assessments', toolTypeKey: 'burnout_check', prefix: 'burnout' },
 ] as const;
+
+/** Unfinished work older than this stops resurfacing on its own — it still
+ * exists wherever its own tool keeps a history, it just no longer crowds out
+ * more relevant recent items here. Dismissal remains available for anything
+ * newer than this that the person wants gone sooner. */
+const MAX_AGE_DAYS = 30;
+const recencyCutoffIso = () => new Date(Date.now() - MAX_AGE_DAYS * 24 * 60 * 60 * 1000).toISOString();
 
 /**
  * Stable identity for an item, independent of the underlying row id *and* of
@@ -99,10 +106,11 @@ export function useSavedWork(limit = 50) {
     if (!existing) setLoading(true);
 
     const merged: SavedWorkItem[] = [];
+    const cutoff = recencyCutoffIso();
 
     // Independent queries, run in parallel instead of one after another —
     // none of these depend on each other's results.
-    const [toolRowsRes, dedicatedResults, practiceLogRes, trackProgressRes, rawResolved] = await Promise.all([
+    const [toolRowsRes, dedicatedResults, trackProgressRes, rawResolved] = await Promise.all([
       // 1. Unfinished therapeutic tool entries (covers habit tracker, worry tree, etc).
       (supabase as any)
         .from('user_tool_entries')
@@ -110,6 +118,7 @@ export function useSavedWork(limit = 50) {
         .eq('user_id', user.id)
         .is('completed_at', null)
         .is('dismissed_at', null)
+        .gte('created_at', cutoff)
         .order('created_at', { ascending: false })
         .limit(limit * 4),
       // 1b. Tools that save to their own dedicated table (see DEDICATED_SOURCES).
@@ -119,23 +128,14 @@ export function useSavedWork(limit = 50) {
             .from(src.table)
             .select('*')
             .eq('user_id', user.id)
+            .gte('created_at', cutoff)
             .order('created_at', { ascending: false })
             .limit(limit);
-          // Only two of the four dedicated tables have a natural "not finished"
-          // signal; the other two (energy audits, burnout assessments) are
-          // complete the moment they're saved, so every recent row is shown.
           if (src.table === 'thought_challenges') query = query.is('balanced_thought', null);
           if (src.table === 'exposure_ladder_items') query = query.eq('successful_attempts', 0);
           return query;
         }),
       ),
-      // 1c. Recently practiced skills.
-      (supabase as any)
-        .from('skill_practice_log')
-        .select('id, skill_id, practiced_at, notes')
-        .eq('user_id', user.id)
-        .order('practiced_at', { ascending: false })
-        .limit(limit * 4),
       // 2. Tracks/modules started but not completed.
       (supabase as any)
         .from('user_track_progress')
@@ -192,28 +192,13 @@ export function useSavedWork(limit = 50) {
     }
 
 
-    // 1c. Recently practiced skills — not "unfinished" in the same sense as
-    // the items above, but the Toolkit's skills are meant to be repeated,
-    // and this is the only place a practiced skill can be found again and
-    // redone, so it belongs in "saved work" too. One entry per skill
-    // (the most recent practice), not one per log row.
-    const practiceLogRows = practiceLogRes.data;
-    const latestPracticeBySkill = new Map<string, { id: string; practiced_at: string; notes: string | null }>();
-    for (const row of (practiceLogRows ?? []) as any[]) {
-      if (!row.skill_id || !row.practiced_at || latestPracticeBySkill.has(row.skill_id)) continue;
-      latestPracticeBySkill.set(row.skill_id, row);
-    }
-
     // 2. Tracks/modules started but not completed.
     const trackProgress = trackProgressRes.data;
     const trackIds = (trackProgress ?? []).map((r: any) => r.track_id).filter(Boolean);
 
     // Second stage: these depend on the ids resolved above, but not on each
     // other — still run together instead of one after another.
-    const [practicedSkillsRes, tracksRes, completionsRes, modulesRes] = await Promise.all([
-      latestPracticeBySkill.size
-        ? (supabase as any).from('skill_library').select('id, name').in('id', [...latestPracticeBySkill.keys()])
-        : Promise.resolve({ data: [] as any[] }),
+    const [tracksRes, completionsRes, modulesRes] = await Promise.all([
       trackProgress?.length
         ? (supabase as any).from('tracks').select('id, name').in('id', trackIds)
         : Promise.resolve({ data: [] as any[] }),
@@ -224,24 +209,6 @@ export function useSavedWork(limit = 50) {
         ? (supabase as any).from('modules').select('id, track_id, title, order_index').in('track_id', trackIds).eq('status', 'published').order('order_index')
         : Promise.resolve({ data: [] as any[] }),
     ]);
-
-    if (latestPracticeBySkill.size) {
-      const practicedSkills = practicedSkillsRes.data;
-      const skillNameById = new Map<string, string>((practicedSkills ?? []).map((row: any) => [row.id as string, row.name as string]));
-      for (const [skillId, log] of latestPracticeBySkill.entries()) {
-        const name = skillNameById.get(skillId);
-        if (!name) continue;
-        merged.push({
-          id: `skill-${log.id}`,
-          kind: 'skill',
-          label: name,
-          preview: typeof log.notes === 'string' && log.notes.trim() ? log.notes.trim().slice(0, 90) : t('savedWork.practiceAgainPreview'),
-          source: t('savedWork.fromSkills'),
-          createdAt: log.practiced_at,
-          route: `/toolkit?view=skills&openSkill=${skillId}`,
-        });
-      }
-    }
 
     if (trackProgress?.length) {
       const tracks = tracksRes.data;

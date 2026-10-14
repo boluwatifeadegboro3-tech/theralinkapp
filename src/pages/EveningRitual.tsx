@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -44,6 +44,9 @@ export default function EveningRitual() {
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
+  const [savedToHistory, setSavedToHistory] = useState(false);
+  const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current); }, []);
 
   const update = (v: string) => {
     const next = [...answers];
@@ -70,7 +73,7 @@ export default function EveningRitual() {
     if (!composed) {
       // Nothing written across all three steps — there's nothing to save.
       setDone(true);
-      setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
+      redirectTimerRef.current = setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
       return;
     }
     setSaving(true);
@@ -102,7 +105,18 @@ export default function EveningRitual() {
     }
     toast.success(t('eveningRitualPage.saved'));
     setDone(true);
-    setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
+    setSavedToHistory(true);
+    redirectTimerRef.current = setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
+  };
+
+  const goToDashboard = () => {
+    if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    navigate('/dashboard', { replace: true });
+  };
+
+  const goToHistory = () => {
+    if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    navigate('/history');
   };
 
   // Backing out of the first step is a cancel, not just a step-back — if this
@@ -120,9 +134,19 @@ export default function EveningRitual() {
           <h2 className="font-display font-light text-2xl text-foreground mb-3">
             {t('eveningRitualPage.doneTitle')}
           </h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
             {t('eveningRitualPage.doneBody')}
           </p>
+          <div className="space-y-2">
+            {savedToHistory && (
+              <Button variant="outline" className="w-full" onClick={goToHistory}>
+                {t('eveningRitualPage.seeInHistory')}
+              </Button>
+            )}
+            <Button variant="ghost" className="w-full" onClick={goToDashboard}>
+              {t('eveningRitualPage.backToDashboard')}
+            </Button>
+          </div>
         </div>
       </div>
     );

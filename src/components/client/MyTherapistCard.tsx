@@ -45,38 +45,52 @@ export function MyTherapistCard({
   }, [loading, therapist, onVisibilityChange]);
 
   const fetchTherapist = async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from('therapist_clients')
-      .select('id, therapist_user_id, status')
-      .eq('client_user_id', user.id)
-      .in('status', ['pending', 'active'])
-      .order('status', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (data) {
-      const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
-        p_therapist_user_id: data.therapist_user_id,
-      }).maybeSingle();
-
-      const { data: boundariesRow } = await supabase
-        .from('profiles')
-        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
-        .eq('id', data.therapist_user_id)
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+    // try/finally so a thrown network error (not just a normal {error}
+    // result) can never strand `loading` true forever — that would
+    // permanently withhold this card's visibility report to the "Your
+    // support" section, leaving its header stuck showing with nothing
+    // underneath.
+    try {
+      const { data } = await supabase
+        .from('therapist_clients')
+        .select('id, therapist_user_id, status')
+        .eq('client_user_id', user.id)
+        .in('status', ['pending', 'active'])
+        .order('status', { ascending: false })
+        .limit(1)
         .maybeSingle();
 
-      setTherapist({
-        connectionId: data.id,
-        therapistUserId: data.therapist_user_id,
-        therapistName: display?.display_name || t('myTherapist.defaultName'),
-        therapistAvatar: display?.avatar_url || null,
-        therapistBio: display?.bio || display?.modality || null,
-        status: data.status as 'pending' | 'active',
-        boundaries: (boundariesRow as any) ?? null,
-      });
+      if (data) {
+        const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
+          p_therapist_user_id: data.therapist_user_id,
+        }).maybeSingle();
+
+        const { data: boundariesRow } = await supabase
+          .from('profiles')
+          .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+          .eq('id', data.therapist_user_id)
+          .maybeSingle();
+
+        setTherapist({
+          connectionId: data.id,
+          therapistUserId: data.therapist_user_id,
+          therapistName: display?.display_name || t('myTherapist.defaultName'),
+          therapistAvatar: display?.avatar_url || null,
+          therapistBio: display?.bio || display?.modality || null,
+          status: data.status as 'pending' | 'active',
+          boundaries: (boundariesRow as any) ?? null,
+        });
+      }
+    } catch (e) {
+      console.warn('MyTherapistCard fetch failed', e);
+      setTherapist(null);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {

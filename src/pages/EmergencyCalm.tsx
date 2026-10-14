@@ -57,17 +57,22 @@ export default function EmergencyCalm() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
-  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
+  // Starts straight into breathing — the one reset that works for almost
+  // anyone — instead of a "choose what feels right" menu the person has to
+  // decide between before any guidance begins. Grounding/body-scan stay
+  // reachable via "Try another exercise" once this one finishes, or
+  // immediately if the page was opened with an explicit ?start=.
+  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>('breathing');
   const [currentStep, setCurrentStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [completed, setCompleted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
-  // Auto-start sequence if ?start=... is passed (smart-routed from Moments).
-  // Keyed on the param value itself, not just mount: navigating here again
-  // with a different ?start= while the page is already mounted (React
-  // Router doesn't remount for a same-path query change) must still
-  // re-trigger the new sequence.
+  // Re-applies when ?start=... is passed (smart-routed from Moments) and
+  // differs from the default. Keyed on the param value itself, not just
+  // mount: navigating here again with a different ?start= while the page is
+  // already mounted (React Router doesn't remount for a same-path query
+  // change) must still re-trigger the new sequence.
   const startParam = searchParams.get('start');
   useEffect(() => {
     if (startParam === 'breathing' || startParam === 'grounding' || startParam === 'body-scan') {
