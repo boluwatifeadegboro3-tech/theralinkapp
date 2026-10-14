@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { format } from '@/lib/dateFormat';
-import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling } from 'lucide-react';
+import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling, IdCard } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
@@ -61,7 +61,7 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
   );
 }
 
-function DocumentLinks({ paths }: { paths: string[] }) {
+function DocumentLinks({ paths, bucket = 'therapist-credentials' }: { paths: string[]; bucket?: string }) {
   const { t } = useTranslation('admin');
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -71,7 +71,7 @@ function DocumentLinks({ paths }: { paths: string[] }) {
     (async () => {
       const next: Record<string, string> = {};
       for (const p of paths) {
-        const { data } = await supabase.storage.from('therapist-credentials').createSignedUrl(p, 3600);
+        const { data } = await supabase.storage.from(bucket).createSignedUrl(p, 3600);
         if (data?.signedUrl) next[p] = data.signedUrl;
       }
       if (!cancelled) {
@@ -82,7 +82,7 @@ function DocumentLinks({ paths }: { paths: string[] }) {
     return () => {
       cancelled = true;
     };
-  }, [paths]);
+  }, [paths, bucket]);
 
   if (loading) {
     return (
@@ -118,13 +118,19 @@ function DocumentLinks({ paths }: { paths: string[] }) {
 export function ApplicationFullDetail({
   extras,
   credential,
+  headshotUrl,
+  governmentIdUrl,
+  attachmentUrls,
 }: {
   extras?: ApplicantProfileExtras | null;
   credential?: ApplicantCredential | null;
+  headshotUrl?: string | null;
+  governmentIdUrl?: string | null;
+  attachmentUrls?: string[] | null;
 }) {
   const { t } = useTranslation('admin');
 
-  if (!extras && !credential) return null;
+  if (!extras && !credential && !headshotUrl && !governmentIdUrl && !(attachmentUrls && attachmentUrls.length)) return null;
 
   const fee =
     extras?.public_fee_amount != null
@@ -194,6 +200,37 @@ export function ApplicationFullDetail({
           {extras.evening_weekend_availability && (
             <Row label={t('applicationFullDetail.eveningsWeekends')} value={t('applicationFullDetail.yes')} />
           )}
+        </Section>
+      )}
+
+      {(headshotUrl || governmentIdUrl || (attachmentUrls && attachmentUrls.length > 0)) && (
+        <Section title={t('applicationFullDetail.identitySection')} icon={<IdCard className="h-4 w-4" />}>
+          {headshotUrl && (
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">{t('applicationFullDetail.headshotLabel')}:</span>
+              <img
+                src={headshotUrl}
+                alt={t('applicationFullDetail.headshotLabel')}
+                className="w-12 h-12 rounded-full object-cover border border-border"
+              />
+            </div>
+          )}
+          <div>
+            <p className="text-sm text-muted-foreground mb-1">{t('applicationFullDetail.governmentIdLabel')}</p>
+            {governmentIdUrl ? (
+              <DocumentLinks paths={[governmentIdUrl]} bucket="therapist-credentials" />
+            ) : (
+              <p className="text-xs text-muted-foreground italic">{t('applicationFullDetail.noGovernmentId')}</p>
+            )}
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground mb-1">{t('applicationFullDetail.attachmentsLabel')}</p>
+            {attachmentUrls && attachmentUrls.length > 0 ? (
+              <DocumentLinks paths={attachmentUrls} bucket="therapist-documents" />
+            ) : (
+              <p className="text-xs text-muted-foreground italic">{t('applicationFullDetail.noAttachments')}</p>
+            )}
+          </div>
         </Section>
       )}
 

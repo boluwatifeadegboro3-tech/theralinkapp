@@ -126,7 +126,7 @@ export default function Onboarding() {
   // Auth + role gate
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate('/auth', { replace: true }); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) { navigate('/role-select', { replace: true }); return; }
     if (stored === 'therapist') { navigate('/therapist/onboarding', { replace: true }); return; }

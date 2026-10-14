@@ -70,6 +70,9 @@ interface Application {
   bio: string | null;
   hourly_rate: number | null;
   currency: string | null;
+  headshot_url: string | null;
+  government_id_url: string | null;
+  attachment_urls: string[] | null;
   extras?: ApplicantProfileExtras | null;
   credential?: ApplicantCredential | null;
   profile?: {
@@ -85,6 +88,7 @@ const RENDERED_FIELDS = new Set([
   'rejection_reason', 'extras', 'credential', 'profile', 'full_name', 'professional_title', 'phone',
   'website', 'license_type', 'license_number', 'license_state', 'license_expiry', 'years_experience',
   'degree', 'institution', 'graduation_year', 'specialties', 'bio', 'hourly_rate', 'currency',
+  'headshot_url', 'government_id_url', 'attachment_urls',
 ]);
 
 function humanLabel(key: string) {
@@ -136,7 +140,10 @@ function ApplicationDetails({ application, t }: { application: Application; t: (
     application.license_type ||
     application.bio ||
     application.extras ||
-    application.credential;
+    application.credential ||
+    application.headshot_url ||
+    application.government_id_url ||
+    (application.attachment_urls && application.attachment_urls.length > 0);
 
 
   if (!hasDetails) {
@@ -313,7 +320,13 @@ function ApplicationDetails({ application, t }: { application: Application; t: (
           </div>
         )}
 
-        <ApplicationFullDetail extras={application.extras} credential={application.credential} />
+        <ApplicationFullDetail
+          extras={application.extras}
+          credential={application.credential}
+          headshotUrl={application.headshot_url}
+          governmentIdUrl={application.government_id_url}
+          attachmentUrls={application.attachment_urls}
+        />
 
         <AllSubmittedAnswers application={application} t={t} />
 
@@ -609,6 +622,14 @@ export function TherapistApplicationsTab() {
                         <div className="text-xs text-muted-foreground mt-1">
                           {t('therapistApplications.appliedLabel', { date: format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm') })}
                         </div>
+                        {application.status !== 'pending' && application.reviewed_at && (
+                          <div className="text-xs text-muted-foreground mt-0.5">
+                            {t('therapistApplications.reviewedOnLabel')}: {format(new Date(application.reviewed_at), 'MMM d, yyyy HH:mm')}
+                            {application.status === 'rejected' && application.rejection_reason && (
+                              <span> · {t('therapistApplications.rejectionReasonInlineLabel')}: {application.rejection_reason}</span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
 

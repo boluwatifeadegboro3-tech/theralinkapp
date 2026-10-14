@@ -112,9 +112,9 @@ function buildAboutSchema(tr: TFunction) {
   eveningAvailability: z.boolean().optional(),
   weekendAvailability: z.boolean().optional(),
   accessibilityNotes: z.string().optional(),
-  welcomeMessage: z.string().optional(),
-  firstSessionExpectations: z.string().optional(),
-  treatmentPhilosophy: z.string().optional(),
+  welcomeMessage: z.string().min(10, tr('signup.schema.welcomeMessageRequired')),
+  firstSessionExpectations: z.string().min(10, tr('signup.schema.firstSessionExpectationsRequired')),
+  treatmentPhilosophy: z.string().min(10, tr('signup.schema.treatmentPhilosophyRequired')),
   calendarPreferences: z.string().optional(),
   responseTimeHours: z.coerce.number().optional().or(z.literal('')),
   freeConsultation: z.boolean().optional(),
@@ -337,7 +337,7 @@ export default function TherapistSignup() {
     3: ['licenseType', 'licenseNumber', 'licensingBody', 'licenseState', 'yearsExperience', 'yearsLicensed'],
     4: ['specialties', 'modalities', 'therapyTypes', 'minClientAge', 'maxClientAge'],
     5: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'acceptedClientCountries', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
-    6: [],
+    6: ['welcomeMessage', 'firstSessionExpectations', 'treatmentPhilosophy'],
     7: [],
   };
 
@@ -1148,9 +1148,30 @@ export default function TherapistSignup() {
                     </>
                   )}
 
-                  {/* Sub-step 6: Optional details */}
+                  {/* Sub-step 6: Client-facing essentials (required) + optional details */}
                   {aboutSubStep === 6 && (
                     <>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs">{tr('signup.step3.sub6.welcomeMessageLabel')}</Label>
+                        <Textarea rows={2} placeholder={tr('signup.step3.sub6.welcomeMessagePlaceholder')} {...aboutForm.register('welcomeMessage')} />
+                        {aboutForm.formState.errors.welcomeMessage && (
+                          <p className="text-xs text-destructive">{aboutForm.formState.errors.welcomeMessage.message}</p>
+                        )}
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs">{tr('signup.step3.sub6.firstSessionLabel')}</Label>
+                        <Textarea rows={3} {...aboutForm.register('firstSessionExpectations')} />
+                        {aboutForm.formState.errors.firstSessionExpectations && (
+                          <p className="text-xs text-destructive">{aboutForm.formState.errors.firstSessionExpectations.message}</p>
+                        )}
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs">{tr('signup.step3.sub6.philosophyLabel')}</Label>
+                        <Textarea rows={3} {...aboutForm.register('treatmentPhilosophy')} />
+                        {aboutForm.formState.errors.treatmentPhilosophy && (
+                          <p className="text-xs text-destructive">{aboutForm.formState.errors.treatmentPhilosophy.message}</p>
+                        )}
+                      </div>
                       <p className="text-xs text-muted-foreground">
                         {tr('signup.step3.sub6.intro')}
                       </p>
@@ -1238,18 +1259,6 @@ export default function TherapistSignup() {
                             <div className="space-y-1.5">
                               <Label className="text-xs">{tr('signup.step3.sub6.pronounsLabel')}</Label>
                               <Input placeholder={tr('signup.step3.sub6.pronounsPlaceholder')} {...aboutForm.register('pronouns')} />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-xs">{tr('signup.step3.sub6.welcomeMessageLabel')}</Label>
-                              <Textarea rows={2} placeholder={tr('signup.step3.sub6.welcomeMessagePlaceholder')} {...aboutForm.register('welcomeMessage')} />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-xs">{tr('signup.step3.sub6.firstSessionLabel')}</Label>
-                              <Textarea rows={3} {...aboutForm.register('firstSessionExpectations')} />
-                            </div>
-                            <div className="space-y-1.5">
-                              <Label className="text-xs">{tr('signup.step3.sub6.philosophyLabel')}</Label>
-                              <Textarea rows={3} {...aboutForm.register('treatmentPhilosophy')} />
                             </div>
                             <div className="space-y-1.5">
                               <Label className="text-xs">{tr('signup.step3.sub6.calendarPreferencesLabel')}</Label>

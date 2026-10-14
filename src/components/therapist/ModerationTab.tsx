@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
+import { SUPPORT_EMAIL } from '@/components/shared/SupportLink';
 import { Users, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -278,7 +279,18 @@ export function ModerationTab() {
           <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">{t('moderation.noAssignmentsTitle')}</h3>
           <p className="text-muted-foreground max-w-md mx-auto">
-            {t('moderation.noAssignmentsDesc')}
+            <Trans
+              t={t}
+              i18nKey="moderation.noAssignmentsDesc"
+              components={{
+                1: (
+                  <a
+                    href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Becoming a paid moderator')}`}
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  />
+                ),
+              }}
+            />
           </p>
         </CardContent>
       </Card>

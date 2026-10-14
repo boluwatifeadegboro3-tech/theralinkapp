@@ -20,7 +20,7 @@ export default function RoleSelect() {
   // Auth gate + skip if already chosen
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate('/auth', { replace: true }); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (stored === 'therapist') navigate('/therapist/onboarding', { replace: true });
     else if (stored === 'client' && !profile?.onboarding_completed) navigate('/onboarding', { replace: true });

@@ -3,6 +3,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
 import { consumePendingInvite } from '@/lib/invitation';
+import { channelId } from '@/lib/realtime';
 import { toast as sonnerToast } from 'sonner';
 import { MfaGate } from '@/components/auth/MfaGate';
 
@@ -218,6 +219,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, 60000);
     return () => clearInterval(interval);
   }, [user]);
+
+  // Realtime role refresh: an admin approving a pending therapist application
+  // writes `user_roles` via a delete+insert (see admin_set_user_role), not an
+  // UPDATE — so both events are listened for. Without this, an already
+  // logged-in applicant only picks up their new therapist console access via
+  // the 60s interval above, and only while sitting on a page that reacts to
+  // userRole changing (Dashboard's redirect effect) — everywhere else (nav,
+  // sidebar) just silently stays stale until then.
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`auth-role-${user.id}-${channelId()}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user?.id]);
 
   // Keep profiles.last_active_at genuinely accurate: a 60-second heartbeat
   // while the tab is visible (paused when hidden so nobody looks "online"
