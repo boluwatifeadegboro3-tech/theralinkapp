@@ -3,41 +3,52 @@ import { Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-const OPTION_VALUES = ['morning', 'lunchtime', 'evening', 'off'] as const;
+const DEFAULT_TIME = '09:00';
 
 export function NudgeTimeCard() {
   const { t } = useTranslation('settings');
   const { user } = useAuth();
   const { toast } = useToast();
-  const [value, setValue] = useState<string>('');
+  const [value, setValue] = useState<string>(DEFAULT_TIME);
+  const [timezone, setTimezone] = useState<string>('');
   const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     supabase
       .from('profiles')
-      .select('preferred_nudge_time' as any)
+      .select('reminder_time, timezone')
       .eq('id', user.id)
       .single()
       .then(({ data }) => {
-        setValue((data as any)?.preferred_nudge_time ?? '');
+        const raw = (data as any)?.reminder_time as string | null;
+        // Postgres `time` comes back as 'HH:MM:SS' — <input type="time"> wants 'HH:MM'.
+        setValue(raw ? raw.slice(0, 5) : DEFAULT_TIME);
+        setTimezone((data as any)?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
         setLoaded(true);
       });
   }, [user]);
 
   const handleChange = async (next: string) => {
     setValue(next);
-    if (!user) return;
+    if (!user || !next) return;
+    setSaving(true);
     const { error } = await supabase
       .from('profiles')
-      .update({ preferred_nudge_time: next } as any)
+      .update({ reminder_time: next } as any)
       .eq('id', user.id);
-    if (error) toast({ title: t('nudgeTimeCard.toasts.saveFailedTitle'), description: error.message, variant: 'destructive' });
+    setSaving(false);
+    if (error) {
+      toast({ title: t('nudgeTimeCard.toasts.saveFailedTitle'), description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: t('nudgeTimeCard.toasts.saved') });
+    }
   };
 
   return (
@@ -52,17 +63,21 @@ export function NudgeTimeCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Label className="text-sm mb-2 block">{t('nudgeTimeCard.sendLabel')}</Label>
-        <Select value={value} onValueChange={handleChange} disabled={!loaded}>
-          <SelectTrigger>
-            <SelectValue placeholder={t('nudgeTimeCard.placeholder')} />
-          </SelectTrigger>
-          <SelectContent>
-            {OPTION_VALUES.map((v) => (
-              <SelectItem key={v} value={v}>{t(`nudgeTimeCard.options.${v}`)}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Label htmlFor="reminder-time" className="text-sm mb-2 block">{t('nudgeTimeCard.sendLabel')}</Label>
+        <Input
+          id="reminder-time"
+          type="time"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onBlur={() => { if (value) handleChange(value); }}
+          disabled={!loaded || saving}
+          className="max-w-[160px]"
+        />
+        {timezone && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t('nudgeTimeCard.helperText', { timezone })}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

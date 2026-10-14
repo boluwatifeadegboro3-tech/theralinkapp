@@ -176,12 +176,8 @@ export default function Spiralling() {
             <button
               type="button"
               onClick={() => navigate('/thera?from=moment_spiralling')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{
-                background: 'rgba(216,226,220,0.1)',
-                border: '1px solid rgba(216,226,220,0.25)',
-                color: 'hsl(var(--cream))',
-              }}
+              className="text-[13px] underline-offset-4 hover:underline"
+              style={{ color: 'rgba(247,244,239,0.75)' }}
             >
               {t('spiralling.talkToThera')}
             </button>

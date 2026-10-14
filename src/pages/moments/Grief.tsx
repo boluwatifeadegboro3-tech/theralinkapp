@@ -143,20 +143,22 @@ export default function Grief() {
           <div className="mt-8">
             <button
               type="button"
-              onClick={() => navigate('/thera?from=moment_grief')}
+              onClick={() => setCheckingIn(true)}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
               style={{ background: 'hsl(var(--sage))', color: 'hsl(var(--cream))' }}
             >
-              {t('grief.talkToThera')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setCheckingIn(true)}
-              className="w-full mt-2.5 px-5 py-3 rounded-full text-[13px] font-medium"
-              style={{ background: 'transparent', border: '1px solid rgba(74,124,106,0.25)', color: 'hsl(var(--forest))' }}
-            >
               {t('grief.checkInCta')}
             </button>
+            <div className="flex items-center justify-center mt-3">
+              <button
+                type="button"
+                onClick={() => navigate('/thera?from=moment_grief')}
+                className="text-[13px] underline-offset-4 hover:underline"
+                style={{ color: 'hsl(var(--ink-muted))' }}
+              >
+                {t('grief.talkToThera')}
+              </button>
+            </div>
             <p
               className="text-center text-[12px] italic mt-4"
               style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}

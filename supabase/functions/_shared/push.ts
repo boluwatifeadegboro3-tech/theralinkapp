@@ -164,3 +164,60 @@ export function localWeekday(timezone: string | null | undefined, at = new Date(
     return at.getUTCDay();
   }
 }
+
+/** Minutes since local midnight (0-1439) for a timezone, falling back to UTC. */
+export function localMinuteOfDay(timezone: string | null | undefined, at = new Date()): number {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      hour: "numeric",
+      minute: "numeric",
+      hour12: false,
+      timeZone: timezone || "UTC",
+    }).formatToParts(at);
+    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0");
+    const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
+    return (hour % 24) * 60 + minute;
+  } catch {
+    return at.getUTCHours() * 60 + at.getUTCMinutes();
+  }
+}
+
+/** 'YYYY-MM-DD' for a timezone's current calendar day, falling back to UTC. */
+export function localDateKey(timezone: string | null | undefined, at = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: timezone || "UTC" }).format(at);
+  } catch {
+    return at.toISOString().slice(0, 10);
+  }
+}
+
+/** Parses a 'HH:MM' or 'HH:MM:SS' time-of-day string into minutes since midnight. */
+export function parseHHMM(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const match = /^(\d{1,2}):(\d{2})/.exec(value);
+  if (!match) return null;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  if (!Number.isFinite(hour) || !Number.isFinite(minute)) return null;
+  return hour * 60 + minute;
+}
+
+/**
+ * True when `at` (in `timezone`) falls in the same `windowMinutes`-wide
+ * bucket of the day as `reminderTime` — e.g. with a 5-minute window, a
+ * 09:03 preference matches any run between 09:00 and 09:04:59. The cron
+ * driving these reminder functions runs every `windowMinutes` on the same
+ * boundaries, so each bucket is visited exactly once: this is what turns
+ * "pick an exact time" into real delivery without needing per-second cron.
+ */
+export function inReminderWindow(
+  reminderTime: string | null | undefined,
+  timezone: string | null | undefined,
+  at = new Date(),
+  windowMinutes = 5,
+): boolean {
+  const target = parseHHMM(reminderTime);
+  if (target == null) return false;
+  const nowMinute = localMinuteOfDay(timezone, at);
+  return Math.floor(target / windowMinutes) === Math.floor(nowMinute / windowMinutes);
+}

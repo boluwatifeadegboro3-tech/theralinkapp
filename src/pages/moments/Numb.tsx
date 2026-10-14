@@ -119,22 +119,22 @@ export default function Numb() {
             />
           </div>
 
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <button
-              type="button"
-              onClick={() => { void persistNote(note); navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb'); }}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{ background: 'rgba(255,255,255,0.45)', border: '1px solid rgba(47,43,38,0.14)', color: INK }}
-            >
-              {t('numb.talkToThera')}
-            </button>
+          <div className="flex flex-col items-center gap-3 mt-6">
             <button
               type="button"
               onClick={() => { void persistNote(note); setDone(true); }}
-              className="px-5 py-2.5 rounded-full text-[13px]"
+              className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]"
               style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}
             >
               {t('numb.thatsEnough')}
+            </button>
+            <button
+              type="button"
+              onClick={() => { void persistNote(note); navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb'); }}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
+            >
+              {t('numb.talkToThera')}
             </button>
           </div>
         </div>

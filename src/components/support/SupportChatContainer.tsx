@@ -291,6 +291,26 @@ export function SupportChatContainer() {
           {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>
             {messages.length === 0 ? (
+              isLoading ? (
+                // A moment/check-in opening is being composed — this replaces
+                // the generic empty state (not shown alongside it) so it
+                // reads as "Thera is getting ready," not "empty, and also
+                // loading."
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="flex flex-col items-center justify-center text-center px-6 min-h-full py-12"
+                >
+                  <img
+                    src={theralinkLogo}
+                    alt={t('support:chatContainer.emptyState.logoAlt', 'Theralink')}
+                    width={48}
+                    height={48}
+                    className="w-11 h-11 object-contain mb-6 opacity-90"
+                  />
+                  <TypingIndicator />
+                </motion.div>
+              ) : (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -316,6 +336,7 @@ export function SupportChatContainer() {
                 </p>
 
               </motion.div>
+              )
 
             ) : (
               <div className="flex flex-col min-h-full justify-end">

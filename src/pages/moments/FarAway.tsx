@@ -165,12 +165,8 @@ export default function FarAway() {
             const shared = [where, truth].map((s) => s.trim()).filter(Boolean).join(' · ');
             navigate(shared ? `/thera?from=moment_faraway&ref=${encodeURIComponent(shared)}` : '/thera?from=moment_faraway');
           }}
-          className="px-4 py-2.5 rounded-full text-[12px]"
-          style={{
-            background: 'rgba(255,255,255,0.15)',
-            border: '1px solid rgba(255,255,255,0.3)',
-            color: 'hsl(var(--cream))',
-          }}
+          className="text-[12px] underline-offset-4 hover:underline"
+          style={{ color: 'rgba(247,244,239,0.75)' }}
         >
           {t('faraway.talkToThera')}
         </button>

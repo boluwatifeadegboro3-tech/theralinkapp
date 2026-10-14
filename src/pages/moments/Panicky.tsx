@@ -131,7 +131,7 @@ export default function Panicky() {
           </p>
 
           <div className="flex items-center justify-center mt-5">
-            <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="text-[13px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
               {t('panicky.talkToThera')}
             </button>
           </div>

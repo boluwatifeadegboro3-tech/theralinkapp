@@ -177,8 +177,8 @@ export default function CantSleep() {
             <button
               type="button"
               onClick={() => navigate('/thera?from=moment_cant_sleep')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
+              className="text-[13px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
             >
               {t('cant_sleep.talkToThera')}
             </button>
