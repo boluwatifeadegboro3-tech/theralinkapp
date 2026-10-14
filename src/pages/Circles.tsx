@@ -228,7 +228,7 @@ export default function Circles() {
       // RLS/trigger rules block both a direct active-status insert and a
       // self-promotion update, so the join-or-waitlist decision and the
       // write both have to happen inside the function, not here.
-      const { data: result, error } = await supabase.rpc('join_circle', { p_circle_id: circleId });
+      const { data: result, error } = await (supabase.rpc as any)('join_circle', { p_circle_id: circleId });
       if (error) throw error;
 
       await fetchData();
@@ -312,7 +312,7 @@ export default function Circles() {
     // on circle_waitlist_invites is admin/moderator-only, so a regular
     // member who just left or declined can't create the next invite
     // directly — the RPC does the capacity check and the write for them.
-    const { error } = await supabase.rpc('advance_circle_waitlist', { p_circle_id: circleId });
+    const { error } = await (supabase.rpc as any)('advance_circle_waitlist', { p_circle_id: circleId });
     if (error) console.error('Failed to advance circle waitlist:', error);
   };
 
@@ -341,7 +341,7 @@ export default function Circles() {
       // promote_own_circle_membership is a SECURITY DEFINER RPC: the
       // self-status-change trigger on circle_members blocks a member from
       // promoting their own row from waitlist to active directly.
-      const { error: promoteError } = await supabase.rpc('promote_own_circle_membership', {
+      const { error: promoteError } = await (supabase.rpc as any)('promote_own_circle_membership', {
         p_circle_id: pendingInvite.circle_id,
       });
       if (promoteError) throw promoteError;

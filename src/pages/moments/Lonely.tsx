@@ -195,7 +195,7 @@ export default function Lonely() {
             {completed.includes('thera') && doneBadge}
           </button>
 
-          <button type="button" onClick={() => setDone(true)} className="w-full mt-5 text-[12.5px] underline" style={{ color: SOFT }}>
+          <button type="button" onClick={() => { if (nextStep) markDone(nextStep); else setDone(true); }} className="w-full mt-5 text-[12.5px] underline" style={{ color: SOFT }}>
             {t('lonely.enoughForNow')}
           </button>
         </div>
