@@ -173,7 +173,7 @@ export default function CantSleep() {
             })}
           </div>
 
-          <div className="flex items-center justify-center gap-3 mt-7">
+          <div className="flex items-center justify-center mt-7">
             <button
               type="button"
               onClick={() => navigate('/thera?from=moment_cant_sleep')}
@@ -181,14 +181,6 @@ export default function CantSleep() {
               style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
             >
               {t('cant_sleep.talkToThera')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTool('breath')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
-            >
-              {t('cant_sleep.justBreathe')}
             </button>
           </div>
         </div>

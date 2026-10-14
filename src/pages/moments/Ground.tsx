@@ -164,19 +164,7 @@ export default function Ground() {
       )}
 
       {!done && (
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/tools?focus=cold_water')}
-            className="px-4 py-2.5 rounded-full text-[12px]"
-            style={{
-              background: 'rgba(247,244,239,0.6)',
-              border: '1px solid rgba(168,90,62,0.25)',
-              color: '#5c2018',
-            }}
-          >
-            {t('ground.coldWater')}
-          </button>
+        <div className="mt-6 flex items-center justify-center">
           <button
             type="button"
             onClick={() => navigate('/thera?from=moment_ground')}

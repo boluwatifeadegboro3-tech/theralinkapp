@@ -126,7 +126,11 @@ export default function Overthinking() {
             </span>
           </button>
 
-          <div className="flex flex-wrap items-stretch justify-center gap-3 mt-6">
+          {/* "Circuit break" above is the one guided action — these stay as
+              small secondary links (not equal-weight pills) so the screen
+              reads as one clear default with lightweight alternatives, not a
+              menu of four options to pick between. */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-5">
             <button
               type="button"
               onClick={async () => {
@@ -134,8 +138,8 @@ export default function Overthinking() {
                 const text = thought.trim();
                 navigate(text ? `/thera?from=moment_overthinking&ref=${encodeURIComponent(text)}` : '/thera?from=moment_overthinking');
               }}
-              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap"
-              style={pill}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
             >
               {t('overthinking.talkToThera')}
             </button>
@@ -147,16 +151,11 @@ export default function Overthinking() {
                 const returnTo = encodeURIComponent('/moments/overthinking?reflect=1');
                 navigate(text ? `/journal/new?returnTo=${returnTo}&prompt=${encodeURIComponent(text)}` : `/journal/new?returnTo=${returnTo}`);
               }}
-              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap"
-              style={pill}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
             >
               {t('overthinking.whatsUnderneath')}
             </button>
-            {/* Previously a bare 12.5px underlined text link, the smallest and
-                least noticeable thing on the screen below two full pill
-                buttons — easy to miss entirely. Just saving what they wrote
-                and being done is as valid a choice as the other two, so it
-                gets the same pill weight now. */}
             <button
               type="button"
               disabled={!thought.trim()}
@@ -166,8 +165,8 @@ export default function Overthinking() {
                 setDoneReason('save');
                 setPhase('done');
               }}
-              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap disabled:opacity-40"
-              style={pill}
+              className="text-[12.5px] underline-offset-4 hover:underline disabled:opacity-40"
+              style={{ color: SOFT }}
             >
               {t('overthinking.saveForLater')}
             </button>
