@@ -79,6 +79,8 @@ export function useSupportChat() {
   const { user } = useAuth();
   const { i18n, t } = useTranslation(['support', 'moments']);
   const { country: crisisCountry } = useCrisisCountry();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const primeRef = useRef<((...args: any[]) => Promise<unknown>) | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [lastAnalysis, setLastAnalysis] = useState<ConversationAnalysis | null>(null);
@@ -514,6 +516,7 @@ export function useSupportChat() {
       setIsLoading(false);
     }
   }, [user, checkInContext]);
+  primeRef.current = primeWithAiOpening;
 
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;
