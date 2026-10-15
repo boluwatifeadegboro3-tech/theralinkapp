@@ -129,7 +129,7 @@ const Connections = lazyWithRetry(() => import("./pages/Connections"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
-const AppShell = lazyWithRetry(() => import("./components/AppShell"));
+import AppShell from "./components/AppShell";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -171,7 +171,7 @@ const useIdlePrefetch = () => {
       void import("./pages/Dashboard").catch(() => undefined);
       void import("./pages/Auth").catch(() => undefined);
       // Prefetch the heavy shell so navigation off "/" feels instant.
-      void import("./components/AppShell").catch(() => undefined);
+      // AppShell is bundled with the app entry; nothing to prefetch.
       // Warm the main tabs so tapping them doesn't wait on the network.
       void import("./pages/Progress").catch(() => undefined);
       void import("./pages/History").catch(() => undefined);
