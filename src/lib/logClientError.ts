@@ -8,6 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
  */
 export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled', error: unknown) {
   try {
+    // Search-engine crawlers often fetch old cached pages whose files no
+    // longer exist; those aren't real visitors, so don't report them.
+    if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling/i.test(navigator.userAgent)) return;
     const message = error instanceof Error ? error.message : String(error ?? '');
     void supabase
       .from('client_errors' as never)
