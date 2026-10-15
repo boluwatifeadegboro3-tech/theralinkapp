@@ -1929,7 +1929,7 @@
       "resumed": "Welcome back. Your focus is running again.",
       "pausedToast": "Your focus is paused. Resume whenever you are ready.",
       "todaysSteps": "Today's steps",
-      "stepsAlsoOnDashboard": "These steps also show up in Today's Focus on your dashboard →",
+      "stepsAlsoOnDashboard": "See all of today's steps in Today's Focus →",
       "fallbackStepsNote": "These are suggestions while your tracked plan loads — they won't check off here.",
       "yourRoadmap": "Your roadmap",
       "start": "Start",
@@ -2498,7 +2498,8 @@
       "patterns": "Recurring themes will appear after the same thing shows up more than once.",
       "goingWell": "Calmer, steadier moments will appear here once the same one shows up more than once.",
       "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it.",
-      "carrying": "Once you've logged a few check-ins about the same thing you're carrying, this will show how it's been changing."
+      "carrying": "Once you've logged a few check-ins about the same thing you're carrying, this will show how it's been changing.",
+      "changingEmpty": "Nothing to show yet — once you've checked in a few times across two periods, or kept a habit going for a couple of weeks, what's changing for you will show up here."
     },
     "carrying": {
       "title": "What's changed for what you're carrying"
@@ -3011,15 +3012,16 @@
       "whySteady": "Mentioned {{count}} time this period.",
       "whySteadyPlural": "Mentioned {{count}} times this period.",
       "whySteadyWhen": "Mentioned {{count}} time this period, mostly {{when}}.",
-      "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}."
+      "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}.",
+      "whyMemory": "Keeps coming up across your check-ins, journaling and conversations with Thera — {{count}} times so far."
     },
     "help": {
       "defaultActionLabel": "An action",
       "helpedBefore": "Helped {{helpful}} of the last {{total}} times you tried it.",
-      "worthTrying": "{{label}} helped at least once.",
-      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits.",
-      "momentWorthTrying": "Working through \"{{label}}\" helped at least once.",
-      "momentNotEnoughEvidence": "You worked through \"{{label}}\"; Theralink is still learning how it fits."
+      "triedOnceHelped": "Helped the one time you tried it.",
+      "triedMultipleHelped": "Helped {{helpful}} of the {{total}} times you tried it.",
+      "triedOnceNotEnough": "Tried once so far — Theralink is still learning how this fits for you.",
+      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you."
     },
     "action": {
       "markedHelpful": "Marked helpful",

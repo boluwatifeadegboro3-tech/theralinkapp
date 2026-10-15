@@ -115,7 +115,7 @@ export function useProgressStory(range: StoryRange) {
       // the latest.
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
-      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes] = await Promise.all([
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
@@ -123,11 +123,18 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
         supabase.from('user_tool_entries').select('entry_data, created_at').eq('user_id', user!.id).eq('tool_type', 'habit_tracker').gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(500),
         supabase.from('check_ins').select('created_at, mood_int').eq('user_id', user!.id).gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        // Thera conversations, journal entries and reflections all feed
+        // user_memory_facts via extract-memory-facts (see src/lib/memory.ts) —
+        // the one place a recurring theme from those sources is already
+        // captured, independent of check-in tags. Folding it in here is what
+        // lets "what keeps showing up" reflect more than just check-ins.
+        supabase.from('user_memory_facts' as any).select('kind, subject, detail, meta, mention_count, last_seen_at').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', start.toISOString()).order('mention_count', { ascending: false }).limit(100),
       ]);
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
       const previous = all.filter((row) => row.created_at < start.toISOString());
       const dimensions = (dimensionsRes.data ?? []) as any[];
+      const memoryFacts = (memoryFactsRes.data ?? []) as any[];
       const tools = (toolsRes.data ?? []) as any[];
       const actions = (actionsRes.data ?? []) as any[];
       const habitRows = (habitEntriesRes.data ?? []) as any[];
@@ -287,20 +294,20 @@ export function useProgressStory(range: StoryRange) {
         if (hour < 22) return 'evenings' as const;
         return 'lateAtNight' as const;
       };
-      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null) => {
-        const value = readable(raw);
+      // Core accumulation, shared by every signal source. `bump()` below is
+      // the check-in-tag path (raw slug → readable()); bumpLabel() is also
+      // called directly for sources that arrive already human-readable
+      // (a focus area's translated label, an AI-extracted memory fact's
+      // subject) so they don't get mangled through the feeling-tag lookup.
+      const bumpLabel = (value: string, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null, weight = 1) => {
         // A pattern tag should read like a tag, not a sentence — this is
         // what keeps an AI-extracted concern like "My relationship with my
         // girlfriend" (from additional_notes.concerns, a free-text summary,
         // not a controlled vocabulary) out of a list meant to be scannable
         // at a glance.
-        const wordCount = value.split(/\s+/).filter(Boolean).length;
-        if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') return;
-        counts.set(value, (counts.get(value) ?? 0) + 1);
-        if (!valence.has(value)) {
-          const positiveBySlug = typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase());
-          valence.set(value, positiveBySlug || looksPositive(value));
-        }
+        if (!isValidPatternLabel(value)) return;
+        counts.set(value, (counts.get(value) ?? 0) + weight);
+        if (!valence.has(value)) valence.set(value, looksPositive(value));
         const band = bandOf(at);
         if (band) {
           const inner = bands.get(value) ?? new Map<string, number>();
@@ -320,6 +327,17 @@ export function useProgressStory(range: StoryRange) {
           correlation.set(value, corr);
         }
       };
+      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null) => {
+        const value = readable(raw);
+        if (!value) return;
+        // A raw feeling-tag slug carries its own fixed valence (POSITIVE_TAGS)
+        // that's more reliable than word-matching the translated label —
+        // only bumpLabel's generic looksPositive() applies when that's unset.
+        if (!valence.has(value) && typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase())) {
+          valence.set(value, true);
+        }
+        bumpLabel(value, at, mood, stress, entryId, note);
+      };
       for (const row of current) {
         const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
         const stress = typeof row.stress_int === 'number' ? row.stress_int : null;
@@ -336,6 +354,11 @@ export function useProgressStory(range: StoryRange) {
         // verbatim-or-close evidence phrase" for that concern (see
         // converse-checkin's prompt) — the actual cause, not just the label.
         (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id, item?.evidence || rowNote));
+        // The focus area a check-in was logged under (picked on "What are you
+        // carrying?") is itself a repeated signal worth surfacing as its own
+        // pattern, not just a footnote on other patterns' co-occurrences.
+        const carryLabel = row.carrying_tag ? focusAreaLabel(t, row.carrying_tag) : null;
+        if (carryLabel) bumpLabel(carryLabel, row.created_at, mood, stress, row.id, rowNote);
 
         // Same entry's other tags + the focus area it was logged under —
         // whatever shows up alongside this pattern, not just the pattern
@@ -344,10 +367,7 @@ export function useProgressStory(range: StoryRange) {
         (row.feeling_tags ?? []).forEach((item: unknown) => { const v = readable(item); if (isValidPatternLabel(v)) rowLabels.push(v); });
         (row.additional_notes?.themes ?? []).forEach((item: unknown) => { const v = readable(item); if (isValidPatternLabel(v)) rowLabels.push(v); });
         (row.additional_notes?.concerns ?? []).forEach((item: any) => { const v = readable(item?.label); if (isValidPatternLabel(v)) rowLabels.push(v); });
-        if (row.carrying_tag) {
-          const carryLabel = focusAreaLabel(t, row.carrying_tag);
-          if (carryLabel) rowLabels.push(carryLabel);
-        }
+        if (carryLabel) rowLabels.push(carryLabel);
         addCoOccurrence(rowLabels);
       }
       for (const row of dimensions) {
@@ -359,6 +379,47 @@ export function useProgressStory(range: StoryRange) {
         bump(row.entry_data?.focus_area, row.created_at);
         bump(row.entry_data?.emotion, row.created_at);
       }
+
+      // Memory facts' subjects are the AI's own short phrase (2-5 words per
+      // its extraction prompt) rather than a tag — isValidPatternLabel's
+      // 3-word cap exists to keep sentence-length concern labels out of this
+      // list, which would wrongly reject a legitimate 4-5 word subject too.
+      const isValidMemoryLabel = (value: string) => {
+        const wordCount = value.split(/\s+/).filter(Boolean).length;
+        return !!value && value.length <= 50 && wordCount <= 5;
+      };
+      // Patterns that only showed up via memory facts (no check-in tag ever
+      // bumped them) get their own "why" copy naming where they came from,
+      // since "Mentioned X times this period" would otherwise misleadingly
+      // imply a check-in tag count.
+      const memoryOnlyLabels = new Set<string>();
+      const MEMORY_POSITIVE_KINDS = new Set(['win', 'coping']);
+      const MEMORY_NEGATIVE_KINDS = new Set(['worry', 'trigger']);
+      for (const fact of memoryFacts) {
+        const kind = String(fact.kind ?? '');
+        const label = readable(fact.subject);
+        if (!isValidMemoryLabel(label)) continue;
+        // mention_count is a lifetime total, not scoped to this period — cap
+        // its contribution so one old, heavily-mentioned fact can't dwarf
+        // everything else, while still requiring the same "came up more than
+        // once" floor as every other source before it counts as a pattern.
+        const weight = Math.min(5, Number(fact.mention_count ?? 1));
+        if (weight < 2) continue;
+        let positive: boolean | null;
+        if (MEMORY_POSITIVE_KINDS.has(kind)) positive = true;
+        else if (MEMORY_NEGATIVE_KINDS.has(kind)) positive = false;
+        else if (kind === 'person') {
+          const sentiment = (fact.meta as { sentiment?: string } | null)?.sentiment;
+          positive = sentiment === 'supportive' ? true : sentiment === 'tense' ? false : null;
+          if (positive === null) continue; // too ambiguous to place either way
+        } else {
+          positive = looksPositive(`${fact.subject ?? ''} ${fact.detail ?? ''}`);
+        }
+        if (!counts.has(label)) memoryOnlyLabels.add(label);
+        if (!valence.has(label)) valence.set(label, positive);
+        bumpLabel(label, fact.last_seen_at, null, null, null, fact.detail ?? null, weight);
+      }
+
       const allPatternEntries = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]);
       const buildPatternItem = ([label, count]: [string, number], isPositive: boolean): PatternItem => {
         const inner = [...(bands.get(label)?.entries() ?? [])].sort((a, b) => b[1] - a[1]);
@@ -378,7 +439,12 @@ export function useProgressStory(range: StoryRange) {
         const signal: PatternItem['signal'] = confidence === 'early observation' ? 'early' : notices ? 'notice' : 'steady';
 
         const plural = count !== 1;
-        const why = signal === 'early'
+        // A pattern that only ever came up via memory facts (Thera chats,
+        // journaling, reflections — no check-in tag) says so, rather than
+        // claiming a "this period" check-in count it doesn't actually have.
+        const why = memoryOnlyLabels.has(label)
+          ? t('progressStory.pattern.whyMemory', { count })
+          : signal === 'early'
           ? t(when ? (plural ? 'progressStory.pattern.whyEarlyWhenPlural' : 'progressStory.pattern.whyEarlyWhen') : (plural ? 'progressStory.pattern.whyEarlyPlural' : 'progressStory.pattern.whyEarly'), { count, when })
           : signal === 'notice' && hardRatio >= 0.6
           ? t('progressStory.pattern.whyNoticeHardDay', { count, total: current.length, hardDay: corr!.hardDay })
@@ -411,10 +477,10 @@ export function useProgressStory(range: StoryRange) {
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));
 
-      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null; isMoment: boolean }>();
+      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();
       for (const action of actions) {
         const label = String(action.action_title || t('progressStory.help.defaultActionLabel'));
-        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null, isMoment: action.action_source === 'moment' };
+        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null };
         item.total += 1;
         if (action.found_helpful === true) item.helpful += 1;
         // Most recent completion's route wins — actions are iterated newest-first.
@@ -424,14 +490,19 @@ export function useProgressStory(range: StoryRange) {
       const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {
         const ratio = value.helpful / value.total;
         const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
-        // A moment-tile label (e.g. "Anxious") names the feeling being worked
-        // through, not a technique — "X helped at least once" reads as
-        // nonsense for it, so it gets its own phrasing.
+        // HelpRow already shows `label` as the card's own heading right above
+        // this sentence, so the sentence itself never repeats it — it just
+        // says what actually happened, by the numbers, which also means one
+        // phrasing works whether the thing tried was a technique or a Moment.
         const sentence = status === 'helped before'
           ? t('progressStory.help.helpedBefore', { helpful: value.helpful, total: value.total })
           : status === 'worth trying again'
-            ? t(value.isMoment ? 'progressStory.help.momentWorthTrying' : 'progressStory.help.worthTrying', { label })
-            : t(value.isMoment ? 'progressStory.help.momentNotEnoughEvidence' : 'progressStory.help.notEnoughEvidence', { label });
+            ? (value.total <= 1
+                ? t('progressStory.help.triedOnceHelped')
+                : t('progressStory.help.triedMultipleHelped', { helpful: value.helpful, total: value.total }))
+            : (value.total <= 1
+                ? t('progressStory.help.triedOnceNotEnough')
+                : t('progressStory.help.triedMultipleNotEnough', { total: value.total }));
         return { label, occurrences: value.total, status, sentence, href: value.route };
       });
 
