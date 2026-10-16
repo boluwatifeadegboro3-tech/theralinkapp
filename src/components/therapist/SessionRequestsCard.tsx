@@ -305,11 +305,25 @@ export function SessionRequestsCard() {
 
   const respondConnection = async (row: Row, action: 'accepted' | 'declined') => {
     setBusy(row.id);
-    const { error } = await supabase.from('client_requests')
+    // Gate on the request still being pending and read back which rows were
+    // actually changed — same guard as respondClientSession, for the same
+    // reason: a double-click, retry, or a second open tab racing this same
+    // call would otherwise both pass and silently overwrite each other's
+    // outcome (e.g. a decline landing after an accept already connected
+    // the client).
+    const { data: updated, error } = await supabase.from('client_requests')
       .update({ status: action, responded_at: new Date().toISOString() })
-      .eq('id', row.raw.id);
+      .eq('id', row.raw.id)
+      .eq('status', 'pending')
+      .select('id');
     setBusy(null);
     if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' }); return; }
+    if (!updated || updated.length === 0) {
+      toast({ title: t('sessionRequestsCard.alreadyHandledTitle'), description: t('sessionRequestsCard.alreadyHandledDesc') });
+      setPreviewId(null);
+      load();
+      return;
+    }
     setPreviewId(null);
     toast({
       title: action === 'accepted' ? t('sessionRequestsCard.connectionAccepted') : t('sessionRequestsCard.requestDeclined'),
