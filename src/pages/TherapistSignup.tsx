@@ -207,15 +207,12 @@ export default function TherapistSignup() {
   const [aboutSubStep, setAboutSubStep] = useState(1); // 1=Personal, 2=Verification, 3=License, 4=Education, 5=Profile, 6=Optional, 7=Docs
   const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
 
-  // Loop guard: if therapist already has a bio (credentialed), send to console
-  useEffect(() => {
-    if (!authLoading && user && profile && (profile as any)?.therapist_bio) {
-      navigate('/therapist', { replace: true });
-    }
-  }, [user, profile, authLoading, navigate]);
-
-  // If user already has an application row, route to the appropriate screen
-  // (prevents UNIQUE(user_id) insert failure on re-submit)
+  // Route based on the applicant's real status (prevents UNIQUE(user_id)
+  // insert failure on re-submit, too). The application row is the source
+  // of truth, NOT profile.therapist_bio alone — that field is written at
+  // initial submission regardless of outcome, so a bio-only check can't
+  // tell an approved therapist from a rejected one, and used to redirect
+  // rejected applicants straight back out before they could ever resubmit.
   useEffect(() => {
     if (authLoading || !user) return;
     (async () => {
@@ -224,12 +221,19 @@ export default function TherapistSignup() {
         .select('status')
         .eq('user_id', user.id)
         .maybeSingle();
-      if (!data) return;
-      if (data.status === 'approved') navigate('/therapist', { replace: true });
-      else if (data.status === 'pending') navigate('/therapist-pending', { replace: true });
-      // rejected: allow the user to edit & resubmit here (handled in submit via upsert)
+      if (data) {
+        if (data.status === 'approved') navigate('/therapist', { replace: true });
+        else if (data.status === 'pending') navigate('/therapist-pending', { replace: true });
+        // rejected: allow the user to edit & resubmit here (handled in submit via upsert)
+        return;
+      }
+      // No application row at all — e.g. credentialed through the older
+      // TherapistOnboarding flow, which doesn't create one. Fall back to
+      // the bio check so an already-credentialed therapist isn't shown the
+      // signup wizard again.
+      if ((profile as any)?.therapist_bio) navigate('/therapist', { replace: true });
     })();
-  }, [user, authLoading, navigate]);
+  }, [user, profile, authLoading, navigate]);
 
   // If user is already logged in, skip step 1
   useEffect(() => {

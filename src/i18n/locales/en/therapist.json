@@ -801,6 +801,7 @@
     "acceptError": "Failed to confirm session",
     "proposalDeclined": "Proposal declined",
     "declineError": "Failed to decline proposal",
+    "alreadyHandled": "This proposal was already handled — refreshing.",
     "proposedOn": "Proposed on"
   },
   "verification": {

@@ -80,10 +80,24 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
   const handleDecline = async (proposalId: string) => {
     setActioning(proposalId);
     try {
-      await (supabase as any)
+      // Gate on the proposal still being pending and read back which row
+      // was actually changed — without this, a stale tab or double-click
+      // could flip a proposal the client (or another tab) already accepted
+      // back to 'declined', even though the video session it created still
+      // exists. Mirrors the same guard SessionRequestsCard.tsx's
+      // cancelProposal/respondClientSession use on the therapist side.
+      const { data: updated, error } = await (supabase as any)
         .from('session_slot_proposals')
         .update({ status: 'declined' })
-        .eq('id', proposalId);
+        .eq('id', proposalId)
+        .eq('status', 'pending')
+        .select('id');
+      if (error) throw error;
+      if (!updated || updated.length === 0) {
+        toast.error(t('scheduling.alreadyHandled'));
+        await fetchProposals();
+        return;
+      }
       toast.success(t('scheduling.proposalDeclined'));
       await fetchProposals();
     } catch {
