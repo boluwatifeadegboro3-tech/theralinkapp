@@ -2226,7 +2226,16 @@
       "add": "Add",
       "yearsExperienceLabel": "Years of experience",
       "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "e.g. 8"
+      "yearsExperiencePlaceholder": "e.g. 8",
+      "govIdLabel": "Government-issued ID *",
+      "govIdHint": "Used once to verify your identity before approval. Stored securely — never shown to clients.",
+      "govIdUpload": "Upload ID",
+      "govIdReplace": "Replace ID",
+      "govIdUploading": "Uploading…",
+      "govIdTooLargeTitle": "File too large",
+      "govIdTooLargeDesc": "Please upload a file under 10MB.",
+      "agreementCheckboxPrefix": "I have read and agree to the",
+      "agreementLinkText": "Therapist Agreement"
     },
     "step3": {
       "photoLabel": "Profile photo *",

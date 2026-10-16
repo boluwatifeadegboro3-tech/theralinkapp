@@ -1,20 +1,22 @@
 import { useState, useEffect, useMemo, ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward, IdCard } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -124,6 +126,11 @@ export default function TherapistOnboarding() {
   const [yearsExperience, setYearsExperience] = useState('');
   const [qualifications, setQualifications] = useState<string[]>([]);
   const [qualificationInput, setQualificationInput] = useState('');
+  // Identity verification + agreement — same compliance bar as TherapistSignup.tsx
+  // (the invite-only flow), which this self-serve flow was missing entirely.
+  const [govIdPath, setGovIdPath] = useState<string | null>(null);
+  const [isUploadingGovId, setIsUploadingGovId] = useState(false);
+  const [agreementAccepted, setAgreementAccepted] = useState(false);
 
   // Step 3. Practice profile
   const [displayName, setDisplayName] = useState('');
@@ -212,6 +219,7 @@ export default function TherapistOnboarding() {
     if (p.referral_source) setReferral(p.referral_source);
     if (p.accreditation_body) setAccreditationBody(p.accreditation_body);
     if (p.accreditation_number) setAccreditationNumber(p.accreditation_number);
+    if (p.government_id_url) setGovIdPath(p.government_id_url);
     if (p.discoverable_show_accreditation != null) setShowAccreditation(p.discoverable_show_accreditation);
     if (p.public_years_experience != null) setYearsExperience(String(p.public_years_experience));
     if (Array.isArray(p.public_qualifications)) setQualifications(p.public_qualifications);
@@ -281,6 +289,24 @@ export default function TherapistOnboarding() {
     }
   };
 
+  // Government ID upload — private bucket, same as TherapistSignup.tsx's uploadGovId.
+  const uploadGovId = async (file: File) => {
+    if (!user) return;
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ title: tr('onboarding.step2.govIdTooLargeTitle'), description: tr('onboarding.step2.govIdTooLargeDesc'), variant: 'destructive' });
+      return;
+    }
+    setIsUploadingGovId(true);
+    try {
+      const path = `${user.id}/gov_id_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-credentials').upload(path, file, { upsert: true });
+      if (error) { toast({ title: tr('onboarding.uploadFailedTitle'), description: error.message, variant: 'destructive' }); return; }
+      setGovIdPath(path);
+    } finally {
+      setIsUploadingGovId(false);
+    }
+  };
+
   // ─── validation ───
   const step1Valid =
     !!title && name.trim().length > 0 &&
@@ -291,7 +317,9 @@ export default function TherapistOnboarding() {
 
   const step2Valid =
     accreditationBody.trim().length > 0 &&
-    accreditationNumber.trim().length > 0;
+    accreditationNumber.trim().length > 0 &&
+    !!govIdPath &&
+    agreementAccepted;
 
   const step3Valid =
     displayName.trim().length > 0 &&
@@ -362,6 +390,7 @@ export default function TherapistOnboarding() {
       discoverable_show_accreditation: showAccreditation,
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
       public_qualifications: toTextArray(qualifications) ?? [],
+      government_id_url: govIdPath || undefined,
     });
     if (step >= 3) Object.assign(payload, {
       public_display_name: t(displayName) || undefined,
@@ -460,6 +489,7 @@ export default function TherapistOnboarding() {
         // array literal" on submit.
         public_qualifications: toTextArray(qualifications) ?? [],
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+        government_id_url: govIdPath,
         // Practice profile. pending admin approval before going live in Find a Therapist.
         discoverable: false,
         discoverable_status: 'pending',
@@ -505,6 +535,16 @@ export default function TherapistOnboarding() {
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
 
+      try {
+        await (supabase as any).from('legal_acceptances').insert({
+          user_id: user.id,
+          kind: 'therapist_agreement',
+          version: THERAPIST_AGREEMENT_VERSION,
+        });
+      } catch {
+        // Best-effort compliance record — never block a successful application submit on this.
+      }
+
       // Create/refresh the therapist_applications row so admins can review + approve.
       const appPayload = {
         user_id: user.id,
@@ -517,6 +557,7 @@ export default function TherapistOnboarding() {
         professional_title: title || null,
         license_type: t(accreditationBody) || null,
         license_number: t(accreditationNumber) || null,
+        government_id_url: govIdPath,
         years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
         specialties: focusAreas ?? [],
         bio: t(publicBio) || null,
@@ -778,6 +819,37 @@ export default function TherapistOnboarding() {
                       onChange={(e) => setYearsExperience(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder={tr('onboarding.step2.yearsExperiencePlaceholder')} />
                   </Field>
+                  <Field label={tr('onboarding.step2.govIdLabel')} hint={tr('onboarding.step2.govIdHint')}>
+                    <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-card-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                      <IdCard className="h-4 w-4" />
+                      {isUploadingGovId
+                        ? tr('onboarding.step2.govIdUploading')
+                        : govIdPath
+                        ? tr('onboarding.step2.govIdReplace')
+                        : tr('onboarding.step2.govIdUpload')}
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept=".pdf,image/jpeg,image/png"
+                        disabled={isUploadingGovId}
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
+                      />
+                    </label>
+                  </Field>
+                  <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
+                    <Checkbox
+                      id="agreement-accepted"
+                      checked={agreementAccepted}
+                      onCheckedChange={(v) => setAgreementAccepted(Boolean(v))}
+                      className="mt-0.5 shrink-0"
+                    />
+                    <label htmlFor="agreement-accepted" className="text-sm text-foreground leading-relaxed cursor-pointer">
+                      {tr('onboarding.step2.agreementCheckboxPrefix')}{' '}
+                      <Link to="/therapist-agreement" target="_blank" className="text-primary hover:underline">
+                        {tr('onboarding.step2.agreementLinkText')}
+                      </Link>
+                    </label>
+                  </div>
                 </>
               )}
 
