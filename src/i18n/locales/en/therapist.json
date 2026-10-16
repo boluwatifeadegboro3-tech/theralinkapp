@@ -1951,7 +1951,11 @@
     "viewPendingRequests": "View pending requests",
     "viewProfile": "View profile",
     "loadErrorTitle": "Couldn't load therapists",
-    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again."
+    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again.",
+    "requestErrorTitle": "Couldn't send request",
+    "requestErrorDesc": "Something went wrong sending your request. Please try again.",
+    "cancelErrorTitle": "Couldn't cancel request",
+    "cancelErrorDesc": "Something went wrong cancelling your request. Please try again."
   },
   "pending": {
     "signOut": "Sign out",

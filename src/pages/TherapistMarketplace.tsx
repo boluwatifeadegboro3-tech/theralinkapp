@@ -267,6 +267,7 @@ export default function TherapistMarketplace() {
     if (error) {
       setRequestedIds((prev) => prev.filter((x) => x !== id));
       setPendingIds((prev) => prev.filter((x) => x !== id));
+      toast({ title: t('marketplace.requestErrorTitle'), description: error.message || t('marketplace.requestErrorDesc'), variant: 'destructive' });
       return;
     }
     // Best-effort email notification to the therapist (server-composed, no sensitive data).
@@ -288,6 +289,7 @@ export default function TherapistMarketplace() {
     if (error) {
       setPendingIds(prevPending);
       setRequestedIds(prevRequested);
+      toast({ title: t('marketplace.cancelErrorTitle'), description: error.message || t('marketplace.cancelErrorDesc'), variant: 'destructive' });
     }
   };
 
