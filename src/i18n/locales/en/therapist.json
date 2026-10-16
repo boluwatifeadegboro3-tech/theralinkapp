@@ -802,7 +802,10 @@
     "proposalDeclined": "Proposal declined",
     "declineError": "Failed to decline proposal",
     "alreadyHandled": "This proposal was already handled — refreshing.",
-    "proposedOn": "Proposed on"
+    "proposedOn": "Proposed on",
+    "acceptErrorNotFound": "This proposal no longer exists.",
+    "acceptErrorAlreadyHandled": "This proposal has already been responded to.",
+    "acceptErrorExpired": "This proposal has expired. Ask your therapist to send a new time."
   },
   "verification": {
     "title": "Verification Status",

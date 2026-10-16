@@ -70,8 +70,22 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
 
       toast.success(t('scheduling.slotAccepted'));
       await fetchProposals();
-    } catch {
-      toast.error(t('scheduling.acceptError'));
+    } catch (err: any) {
+      // accept_session_slot_proposal raises one of a handful of
+      // machine-readable codes (see 20260913090153_...sql) for cases that
+      // are all real and reachable — a stale tab, a second device, or the
+      // proposal expiring between fetch and click — rather than one
+      // generic failure. Map the ones a client can actually hit to a
+      // specific message; anything else (including a genuinely unexpected
+      // error) falls back to the generic one.
+      const code = err?.message as string | undefined;
+      const key: Record<string, string> = {
+        proposal_not_found: 'scheduling.acceptErrorNotFound',
+        proposal_not_pending: 'scheduling.acceptErrorAlreadyHandled',
+        proposal_expired: 'scheduling.acceptErrorExpired',
+      };
+      toast.error(t(code && key[code] ? key[code] : 'scheduling.acceptError'));
+      await fetchProposals();
     } finally {
       setActioning(null);
     }
