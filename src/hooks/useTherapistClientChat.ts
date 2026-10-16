@@ -163,12 +163,17 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     };
   }, [therapistClientId, fetchMessages]);
 
-  // Send a message. Runs crisis-language detection before persisting.
-  // - No push notification is fired for regular messages: the therapist sees
-  //   them when they next open Theralink (matches the boundaries model).
-  // - If risk language is detected, the message is inserted, then flagged
-  //   via `flag_client_message_risk` which raises a safeguarding risk_flag
-  //   that breaks through Quiet Mode on the therapist's dashboard.
+  // Send a message. Runs crisis-language detection client-side too, but
+  // only to drive the immediate "show crisis resources to the sender" UI
+  // (see riskFlagged in the return value) — the safeguarding risk_flags
+  // write that actually alerts the therapist (breaking through Quiet Mode)
+  // happens server-side, automatically, via a BEFORE INSERT trigger on
+  // therapist_client_messages (see migration
+  // 20261016120000_server_side_message_risk_scan.sql). That used to be a
+  // separate client-initiated "best-effort" RPC call made *after* the
+  // insert — if it failed or never fired, the message landed completely
+  // unflagged. Doing the real scan server-side on every insert means it
+  // can't be skipped by a flaky connection or a modified client.
   const sendMessage = useCallback(
     async (content: string): Promise<SendResult> => {
       if (!user || !therapistClientId || !content.trim()) {
@@ -225,18 +230,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
               ? prev.filter((m) => m.id !== tempId)
               : prev.map((m) => (m.id === tempId ? (inserted as ChatMessage) : m))
           );
-        }
-
-        if (risk.flagged && inserted?.id) {
-          // Best-effort safeguarding flag; do not fail the message if this errors.
-          await supabase
-            .rpc('flag_client_message_risk', {
-              p_message_id: inserted.id,
-              p_terms: risk.terms,
-            })
-            .then(({ error: e }) => {
-              if (e) console.warn('flag_client_message_risk failed:', e.message);
-            });
         }
 
         return { ok: true, riskFlagged: risk.flagged };

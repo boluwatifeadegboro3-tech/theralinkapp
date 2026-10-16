@@ -422,24 +422,21 @@ export function TherapistApplicationsTab() {
   const handleApprove = async (application: Application) => {
     setProcessingId(application.id);
     try {
-      // Update application status
-      const { error: updateError } = await supabase
-        .from('therapist_applications')
-        .update({
-          status: 'approved',
-          reviewed_at: new Date().toISOString(),
-          reviewed_by: user?.id,
-        })
-        .eq('id', application.id);
+      // Add therapist role and make the profile discoverable BEFORE marking
+      // the application itself 'approved' — the Approve button only renders
+      // for status === 'pending' (see render below), so if either of these
+      // two writes fails, leaving the application 'pending' is what keeps
+      // the admin able to just click Approve again rather than being left
+      // with an "approved" application and no way to retry the part that
+      // actually failed. Both writes are safe to repeat: admin_set_user_role
+      // deletes-then-inserts, and the profile update is a plain overwrite.
 
-      if (updateError) throw updateError;
-
-      // Add therapist role. Uses the admin_set_user_role RPC (delete then
-      // insert) rather than an upsert, since the default conflict target
-      // is the row's own id (always unique) and would never match the
-      // existing 'user' role row from signup - every approval would add a
-      // second user_roles row instead of replacing it, which then makes
-      // fetchProfile's own role lookup ambiguous and unreliable.
+      // Uses the admin_set_user_role RPC (delete then insert) rather than an
+      // upsert, since the default conflict target is the row's own id
+      // (always unique) and would never match the existing 'user' role row
+      // from signup - every approval would add a second user_roles row
+      // instead of replacing it, which then makes fetchProfile's own role
+      // lookup ambiguous and unreliable.
       const { error: roleError } = await supabase.rpc('admin_set_user_role', {
         p_user_id: application.user_id,
         p_role: 'therapist',
@@ -448,8 +445,10 @@ export function TherapistApplicationsTab() {
       if (roleError) throw roleError;
 
       // Update profile with application data + turn on discoverability by default
-      // so approved therapists appear in Find a Therapist immediately.
-      await supabase
+      // so approved therapists appear in Find a Therapist immediately. This
+      // write is what actually makes the therapist visible — if it fails,
+      // it must not be swallowed like a fire-and-forget call.
+      const { error: profileError } = await supabase
         .from('profiles')
         .update({
           therapist_bio: application.bio,
@@ -461,6 +460,22 @@ export function TherapistApplicationsTab() {
           discoverable_rejection_reason: null,
         } as any)
         .eq('id', application.user_id);
+
+      if (profileError) throw profileError;
+
+      // Only now mark the application itself approved — both writes above
+      // that actually matter for the therapist's visibility have already
+      // succeeded.
+      const { error: updateError } = await supabase
+        .from('therapist_applications')
+        .update({
+          status: 'approved',
+          reviewed_at: new Date().toISOString(),
+          reviewed_by: user?.id,
+        })
+        .eq('id', application.id);
+
+      if (updateError) throw updateError;
 
       // Send congratulations email (fire-and-forget — don't block on email errors)
       try {
