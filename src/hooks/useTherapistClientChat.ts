@@ -298,17 +298,12 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
     }
   }, [user, therapistClientId, messages]);
 
-  const unreadCount = user
-    ? messages.filter((m) => m.sender_id !== user.id && !m.read_at).length
-    : 0;
-
   return {
     messages,
     loading,
     sending,
     sendMessage,
     markAsRead,
-    unreadCount,
     status,
     refetch: fetchMessages,
   };
