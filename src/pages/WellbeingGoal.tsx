@@ -296,7 +296,7 @@ export default function WellbeingGoal() {
                   )}
                   {!usingFallbackSteps && goalSteps.length > 0 && (
                     <Link
-                      to="/dashboard"
+                      to="/focus/steps"
                       className="block text-[11.5px] underline-offset-2 hover:underline"
                       style={{ color: FOREST }}
                     >

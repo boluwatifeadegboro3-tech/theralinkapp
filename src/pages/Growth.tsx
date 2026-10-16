@@ -317,18 +317,24 @@ function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitI
       {tab === 'changing' && (
         <>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.changesSubtitle')}</p>
-          {changes.length ? <div className="mt-2 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
-          <div className="mt-5 border-t border-border pt-4">
-            <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
-            {carryingTrends.length > 0
-              ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
-              : <Learning text={t('growthPage.learning.carrying')} />}
-          </div>
-          {habitImpacts.length > 0 && (
-            <div className="mt-5 border-t border-border pt-4">
-              <p className="text-xs font-medium text-muted-foreground">{t('growthPage.habitImpact.title')}</p>
-              <div className="mt-3 space-y-3">{habitImpacts.map((item) => <HabitImpactRow key={item.id} item={item} />)}</div>
-            </div>
+          {changes.length === 0 && carryingTrends.length === 0 && habitImpacts.length === 0 ? (
+            <Learning text={t('growthPage.learning.changingEmpty')} />
+          ) : (
+            <>
+              {changes.length ? <div className="mt-2 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
+              <div className="mt-5 border-t border-border pt-4">
+                <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
+                {carryingTrends.length > 0
+                  ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
+                  : <Learning text={t('growthPage.learning.carrying')} />}
+              </div>
+              {habitImpacts.length > 0 && (
+                <div className="mt-5 border-t border-border pt-4">
+                  <p className="text-xs font-medium text-muted-foreground">{t('growthPage.habitImpact.title')}</p>
+                  <div className="mt-3 space-y-3">{habitImpacts.map((item) => <HabitImpactRow key={item.id} item={item} />)}</div>
+                </div>
+              )}
+            </>
           )}
         </>
       )}
