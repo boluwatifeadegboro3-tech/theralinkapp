@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { channelId } from '@/lib/realtime';
 
 export interface VideoSession {
   id: string;
@@ -67,6 +68,29 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   useEffect(() => {
     fetchSessions();
   }, [fetchSessions]);
+
+  // Realtime subscription. without this, a session created elsewhere (e.g.
+  // the client accepting a therapist's proposed time slot in
+  // SessionSlotPicker, which inserts straight into this table via the
+  // accept_session_slot_proposal RPC) never appears here until the next
+  // full reload — any Sessions tab mounted alongside that picker stayed
+  // stale. RLS scopes which rows a client actually receives.
+  useEffect(() => {
+    if (!user) return;
+    const filter = therapistClientId ? `therapist_client_id=eq.${therapistClientId}` : undefined;
+    const channel = supabase
+      .channel(`video-sessions-${therapistClientId ?? 'all'}-${channelId()}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'therapist_client_video_sessions', filter },
+        () => fetchSessions()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, therapistClientId, fetchSessions]);
 
   // Create a new session
   const createSession = useCallback(
