@@ -243,6 +243,21 @@ serve(async (req) => {
       }
     }
 
+    // Also record an in-app notification for every opted-in user, same as
+    // the daily/weekly reminders do — send-notification-emails then emails
+    // it to anyone with email_all_notifications on, so these nudges reach
+    // people without a push subscription too.
+    const { error: notifyError } = await supabase.from("notifications").insert(
+      userIds.map((userId: string) => ({
+        user_id: userId,
+        kind: "wellness_nudge",
+        title: config.title,
+        body: config.body,
+        route: config.url,
+      })),
+    );
+    if (notifyError) console.error("wellness nudge notification insert failed:", notifyError);
+
     console.log(`Nudge ${nudgeType} complete. Pushed: ${pushCount}, Stale removed: ${staleCount}`);
 
     return new Response(

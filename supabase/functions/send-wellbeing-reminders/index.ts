@@ -57,7 +57,7 @@ serve(async (req) => {
     const { data: prefs, error: prefsError } = await supabase
       .from("user_preferences")
       .select(
-        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary",
+        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary, email_progress_milestones",
       )
       .or("push_enabled.eq.true,checkin_reminder_enabled.eq.true,email_weekly_summary.eq.true");
     if (prefsError) throw prefsError;
@@ -109,6 +109,16 @@ serve(async (req) => {
     // widen to the weekly-progress/focus-reminder messages too.
     const dailyReminderUserIds = new Set<string>();
     const weeklyProgressUserIds = new Set<string>();
+    // Users who already got a milestone notification in the last 7 days —
+    // milestones celebrate crossing a threshold, so one per week at most.
+    const { data: recentMilestones } = await supabase
+      .from("notifications")
+      .select("user_id")
+      .in("user_id", userIds)
+      .eq("kind", "progress_milestone")
+      .gte("created_at", weekAgo);
+    const recentlyMilestoned = new Set((recentMilestones || []).map((r: any) => r.user_id));
+    const milestoneUserIds = new Set<string>();
     for (const pref of prefs || []) {
       const profile: any = profileById.get(pref.user_id);
       const tz = profile?.timezone as string | null;
@@ -186,6 +196,26 @@ serve(async (req) => {
           tag: "daily-check-in",
         });
       }
+
+      // 4. Progress milestone — this is what the Settings > Notifications
+      // "Progress Milestones" switch (email_progress_milestones) actually
+      // drives. Celebrates a real, data-backed threshold: a full week of
+      // daily check-ins. One per week at most, and never invented.
+      if (
+        pref.email_progress_milestones &&
+        (weekCounts.get(pref.user_id) || 0) >= 7 &&
+        !recentlyMilestoned.has(pref.user_id)
+      ) {
+        if (!planned.has(pref.user_id)) {
+          milestoneUserIds.add(pref.user_id);
+          planned.set(pref.user_id, {
+            title: "A full week of check-ins",
+            body: "Seven days in a row — a real milestone. See how the week looked.",
+            url: "/progress",
+            tag: "progress-milestone",
+          });
+        }
+      }
     }
 
     if (planned.size === 0) {
@@ -251,6 +281,22 @@ serve(async (req) => {
       });
       const { error: notifyError } = await supabase.from("notifications").insert(rows);
       if (notifyError) console.error("weekly progress notification insert failed:", notifyError);
+    }
+
+    // Milestones go through the same in-app + email path.
+    if (milestoneUserIds.size > 0) {
+      const rows = [...milestoneUserIds].map((userId) => {
+        const message = planned.get(userId)!;
+        return {
+          user_id: userId,
+          kind: "progress_milestone",
+          title: message.title,
+          body: message.body,
+          route: message.url,
+        };
+      });
+      const { error: notifyError } = await supabase.from("notifications").insert(rows);
+      if (notifyError) console.error("milestone notification insert failed:", notifyError);
     }
 
     console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size + weeklyProgressUserIds.size}`);
