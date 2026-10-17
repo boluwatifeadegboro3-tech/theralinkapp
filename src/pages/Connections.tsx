@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
+import { EmptyState } from '@/components/common/EmptyState';
 
 interface Therapist {
   id: string;
@@ -397,12 +398,3 @@ function Avatar({ t }: { t?: Therapist }) {
   );
 }
 
-function EmptyState({ title, body, cta, onCta }: { title: string; body: string; cta?: string; onCta?: () => void }) {
-  return (
-    <div className="text-center py-12 space-y-3">
-      <p className="font-medium text-foreground">{title}</p>
-      <p className="text-sm text-muted-foreground max-w-sm mx-auto">{body}</p>
-      {cta && onCta && <Button onClick={onCta} variant="outline">{cta}</Button>}
-    </div>
-  );
-}

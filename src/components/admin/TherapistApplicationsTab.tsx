@@ -38,6 +38,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 import {
   ApplicationFullDetail,
   type ApplicantProfileExtras,
@@ -611,9 +612,7 @@ export function TherapistApplicationsTab() {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : applications.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              {t('therapistApplications.noApplicationsYet')}
-            </div>
+            <EmptyState title={t('therapistApplications.noApplicationsYet')} compact />
           ) : (
             <div className="space-y-4">
               {applications.map((application) => (
