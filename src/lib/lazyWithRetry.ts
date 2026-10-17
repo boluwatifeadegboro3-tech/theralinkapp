@@ -25,15 +25,16 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number): Promise<T> =>
 const waitForOnline = () =>
   typeof navigator !== 'undefined' && navigator.onLine === false
     ? new Promise<void>((resolve) => {
-        const done = () => { window.removeEventListener('online', done); resolve(); };
+        const done = () => { window.clearTimeout(timer); window.removeEventListener('online', done); resolve(); };
         window.addEventListener('online', done);
-        window.setTimeout(done, 15000);
+        const timer = window.setTimeout(done, 15000);
       })
     : Promise.resolve();
 
 /**
  * Loads page files defensively: up to three quiet attempts with growing
- * time windows, waiting for connectivity if offline. Never reloads the page.
+ * time windows, waiting for connectivity if offline. One guarded reload may
+ * recover a stale release; if it cannot navigate, the error boundary takes over.
  */
 export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
   importer: () => Promise<{ default: T }>,
@@ -62,7 +63,6 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
       if (Date.now() - last > 60_000) {
         sessionStorage.setItem(KEY, String(Date.now()));
         window.location.reload();
-        return new Promise<never>(() => {});
       }
     } catch { /* storage unavailable */ }
     throw lastError;
