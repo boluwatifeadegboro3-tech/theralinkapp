@@ -103,6 +103,7 @@ export function SessionRequestsCard() {
       status: string;
       accepted_slot_index: number | null;
       created_at: string;
+      expires_at: string | null;
       clientName: string;
     }> = [];
     let userNameMap = new Map<string, string>();
