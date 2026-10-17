@@ -18,19 +18,20 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: () => ({
 
 describe('focus-area context saving', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.useFakeTimers();
     mocks.update.mockResolvedValue({ error: null });
     mocks.invoke.mockResolvedValue({});
   });
-  afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); vi.clearAllMocks(); });
+  afterEach(async () => { cleanup(); await act(async () => { await Promise.resolve(); }); vi.clearAllTimers(); vi.useRealTimers(); vi.clearAllMocks(); });
 
   it('keeps the latest per-area detail when another custom area is added before the debounce finishes', async () => {
     render(<MemoryRouter><FocusAreas /></MemoryRouter>);
     await act(async () => { await Promise.resolve(); });
     fireEvent.change(screen.getByRole('textbox', { name: 'Work stress' }), { target: { value: 'Night shifts make mornings difficult' } });
     expect(mocks.update).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByPlaceholderText('Say it in your own words…'), { target: { value: 'Family worries' } });
-    fireEvent.keyDown(screen.getByPlaceholderText('Say it in your own words…'), { key: 'Enter' });
+    fireEvent.change(screen.getByRole('textbox', { name: '' }), { target: { value: 'Family worries' } });
+    fireEvent.keyDown(screen.getByRole('textbox', { name: '' }), { key: 'Enter' });
     await act(async () => { await vi.advanceTimersByTimeAsync(400); });
     expect(mocks.update).toHaveBeenCalledTimes(1);
     expect(mocks.update.mock.calls[0]?.[0]).toMatchObject({
