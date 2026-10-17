@@ -11,6 +11,7 @@ import theralinkLogo from '@/assets/theralink-logo.webp';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
 import { THERAPIST_SETUP_SAVED_EVENT } from '@/lib/tourEvents';
+import { useTourStepNavigation } from '@/hooks/useTourStepNavigation';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -420,12 +421,8 @@ export function AppTour() {
     setVisible(true);
     params.delete('tour');
     const query = params.toString();
-    window.history.replaceState(
-      {},
-      '',
-      location.pathname + (query ? `?${query}` : '') + window.location.hash,
-    );
-  }, [userRole, location.search, location.pathname]);
+    navigate(location.pathname + (query ? `?${query}` : '') + location.hash, { replace: true });
+  }, [userRole, location.search, location.pathname, location.hash, navigate]);
 
 
   const dismiss = () => {
@@ -440,11 +437,7 @@ export function AppTour() {
   // (stepping forward, back, or resuming), so the spotlight below always has
   // the real element to find instead of depending on them having navigated
   // there themselves first.
-  useEffect(() => {
-    if (!visible || !current?.route) return;
-    const here = `${location.pathname}${location.search}`;
-    if (here !== current.route) navigate(current.route);
-  }, [visible, current?.route, location.pathname, location.search, navigate]);
+  useTourStepNavigation(visible, `${storageKey}:${step}`, current?.route);
 
   const next = () => {
     if (isLast) {
