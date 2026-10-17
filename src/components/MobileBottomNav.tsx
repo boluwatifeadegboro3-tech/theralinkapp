@@ -111,7 +111,26 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
 
   if (!isMobile || loading) return null;
 
+  // A dual-role (therapist/admin/moderator) user browsing the client-facing
+  // pages — whether via the explicit "Client dashboard" preview link or
+  // just because that's where Dashboard.tsx lands them after their one
+  // console auto-open each session (see its own therapistPreviewingClient
+  // check) — must still see the crisis "Get Help" tab like any other
+  // client. Swapping it for a role-specific shortcut here hid it from them
+  // for the entire time they're using the app as a client.
+  const isPreviewingAsClient = (() => {
+    if (typeof window === 'undefined') return false;
+    if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
+    try {
+      return (
+        sessionStorage.getItem('therapist_preview_client') === '1' ||
+        sessionStorage.getItem('theralink:console-auto-opened') === '1'
+      );
+    } catch { return false; }
+  })();
+
   const getPortalItem = (): NavItem | null => {
+    if (isPreviewingAsClient) return null;
     if (userRole === 'admin') return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
     if (profile?.organization_id) return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
     if (userRole === 'therapist') return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };

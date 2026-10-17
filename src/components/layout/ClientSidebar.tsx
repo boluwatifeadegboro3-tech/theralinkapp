@@ -56,7 +56,7 @@ export function ClientSidebar() {
               )
             }
           >
-            <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <Icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
             <span>{t(key, fallback)}</span>
           </NavLink>
         ))}
@@ -81,7 +81,7 @@ export function ClientSidebar() {
                 )
               }
             >
-              <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <Icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
               <span>{label}</span>
             </NavLink>
           ))}
@@ -93,7 +93,7 @@ export function ClientSidebar() {
         data-tour="nav-get-help"
         className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
       >
-        <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+        <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={1.6} />
         <span>Not okay right now?</span>
       </NavLink>
 

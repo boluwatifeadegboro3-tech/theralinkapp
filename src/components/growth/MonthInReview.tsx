@@ -38,6 +38,7 @@ export function MonthInReview() {
   const { toast } = useToast();
   const shareCardRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<MonthStats | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export function MonthInReview() {
           .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
       ]);
 
-      if (!data || data.length < 3) return; // not enough to summarise
+      if (!data || data.length < 3) { setLoaded(true); return; } // not enough to summarise
 
       const moods = data.map((c) => c.mood_int).filter((m): m is number => typeof m === 'number');
 
@@ -89,6 +90,7 @@ export function MonthInReview() {
           ? 'The later part of the month felt a little steadier.'
           : 'The month held a mix of lighter and harder moments.',
       });
+      setLoaded(true);
     };
     load();
   }, [user]);
@@ -121,7 +123,22 @@ export function MonthInReview() {
     }
   };
 
-  if (!stats) return null;
+  if (!loaded) {
+    return (
+      <div className="space-y-3">
+        <div className="h-5 w-40 animate-pulse rounded bg-muted" />
+        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
+      </div>
+    );
+  }
+
+  if (!stats) {
+    return (
+      <p className="rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">
+        {t('progress.monthInReview.notEnoughData')}
+      </p>
+    );
+  }
 
   const delta = stats.wellbeingScore !== null && stats.previousWellbeingScore !== null
     ? stats.wellbeingScore - stats.previousWellbeingScore
