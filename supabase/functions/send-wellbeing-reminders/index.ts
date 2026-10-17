@@ -57,7 +57,7 @@ serve(async (req) => {
     const { data: prefs, error: prefsError } = await supabase
       .from("user_preferences")
       .select(
-        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary",
+        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary, email_progress_milestones",
       )
       .or("push_enabled.eq.true,checkin_reminder_enabled.eq.true,email_weekly_summary.eq.true");
     if (prefsError) throw prefsError;
@@ -109,6 +109,16 @@ serve(async (req) => {
     // widen to the weekly-progress/focus-reminder messages too.
     const dailyReminderUserIds = new Set<string>();
     const weeklyProgressUserIds = new Set<string>();
+    // Users who already got a milestone notification in the last 7 days —
+    // milestones celebrate crossing a threshold, so one per week at most.
+    const { data: recentMilestones } = await supabase
+      .from("notifications")
+      .select("user_id")
+      .in("user_id", userIds)
+      .eq("kind", "progress_milestone")
+      .gte("created_at", weekAgo);
+    const recentlyMilestoned = new Set((recentMilestones || []).map((r: any) => r.user_id));
+    const milestoneUserIds = new Set<string>();
     for (const pref of prefs || []) {
       const profile: any = profileById.get(pref.user_id);
       const tz = profile?.timezone as string | null;
