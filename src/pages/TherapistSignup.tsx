@@ -645,7 +645,9 @@ export default function TherapistSignup() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">Theralink</span>
+            <span className="font-display font-light text-lg tracking-tight text-foreground">
+              Thera<span className="text-primary">link</span>
+            </span>
           </button>
           <Button variant="ghost" size="sm" onClick={() => navigate('/become-therapist')}>
             <ArrowLeft className="h-4 w-4 mr-1" /> {tr('signup.header.overview')}
@@ -661,7 +663,7 @@ export default function TherapistSignup() {
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
                 <Check className="h-8 w-8 text-primary" />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{tr('signup.success.title')}</h2>
+              <h2 className="font-display font-light text-2xl text-foreground">{tr('signup.success.title')}</h2>
               <p className="text-muted-foreground max-w-sm mx-auto">
                 {tr('signup.success.body')}
               </p>
@@ -684,7 +686,7 @@ export default function TherapistSignup() {
         ) : (
           <>
             <div className="text-center mb-6">
-              <h1 className="text-2xl font-bold text-foreground">{tr('signup.hero.title')}</h1>
+              <h1 className="font-display font-light text-2xl md:text-3xl text-foreground">{tr('signup.hero.title')}</h1>
               <p className="text-muted-foreground text-sm mt-1">{tr('signup.hero.subtitle')}</p>
             </div>
 

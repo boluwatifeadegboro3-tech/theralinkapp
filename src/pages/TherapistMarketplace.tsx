@@ -308,8 +308,8 @@ export default function TherapistMarketplace() {
           <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
             <TheralinkLogo size="lg" />
             <span
-              className="text-lg sm:text-xl font-semibold truncate"
-              style={{ color: FOREST_DEEP, letterSpacing: '0.02em' }}
+              className="font-display font-light text-lg sm:text-xl truncate tracking-tight"
+              style={{ color: FOREST_DEEP }}
             >
               Theralink
             </span>
