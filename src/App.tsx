@@ -115,7 +115,6 @@ const Saved = lazyWithRetry(() => import("./pages/Saved"));
 const Subscription = lazyWithRetry(() => import("./pages/Subscription"));
 const Sit = lazyWithRetry(() => import("./pages/Sit"));
 const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
-const AdminModeration = lazyWithRetry(() => import("./pages/AdminModeration"));
 const ColdReset = lazyWithRetry(() => import("./pages/tools/ColdReset"));
 const TIPP = lazyWithRetry(() => import("./pages/tools/TIPP"));
 const NameIt = lazyWithRetry(() => import("./pages/tools/NameIt"));
@@ -381,7 +380,6 @@ const router = createBrowserRouter(
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
-        { path: "/admin/moderation", element: <AdminModeration /> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/tools/name-it", element: <NameIt /> },

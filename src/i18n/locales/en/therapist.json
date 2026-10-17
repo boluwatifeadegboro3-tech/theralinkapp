@@ -802,7 +802,10 @@
     "proposalDeclined": "Proposal declined",
     "declineError": "Failed to decline proposal",
     "alreadyHandled": "This proposal was already handled — refreshing.",
-    "proposedOn": "Proposed on"
+    "proposedOn": "Proposed on",
+    "acceptErrorNotFound": "This proposal no longer exists.",
+    "acceptErrorAlreadyHandled": "This proposal has already been responded to.",
+    "acceptErrorExpired": "This proposal has expired. Ask your therapist to send a new time."
   },
   "verification": {
     "title": "Verification Status",
@@ -1951,7 +1954,11 @@
     "viewPendingRequests": "View pending requests",
     "viewProfile": "View profile",
     "loadErrorTitle": "Couldn't load therapists",
-    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again."
+    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again.",
+    "requestErrorTitle": "Couldn't send request",
+    "requestErrorDesc": "Something went wrong sending your request. Please try again.",
+    "cancelErrorTitle": "Couldn't cancel request",
+    "cancelErrorDesc": "Something went wrong cancelling your request. Please try again."
   },
   "pending": {
     "signOut": "Sign out",
@@ -2222,7 +2229,16 @@
       "add": "Add",
       "yearsExperienceLabel": "Years of experience",
       "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "e.g. 8"
+      "yearsExperiencePlaceholder": "e.g. 8",
+      "govIdLabel": "Government-issued ID *",
+      "govIdHint": "Used once to verify your identity before approval. Stored securely — never shown to clients.",
+      "govIdUpload": "Upload ID",
+      "govIdReplace": "Replace ID",
+      "govIdUploading": "Uploading…",
+      "govIdTooLargeTitle": "File too large",
+      "govIdTooLargeDesc": "Please upload a file under 10MB.",
+      "agreementCheckboxPrefix": "I have read and agree to the",
+      "agreementLinkText": "Therapist Agreement"
     },
     "step3": {
       "photoLabel": "Profile photo *",

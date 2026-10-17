@@ -13,6 +13,8 @@
     "messagingPaused": "Messaging paused",
     "messagingPausedBodyWithNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink> or call <emergency>{{emergencyNumber}}</emergency>.",
     "messagingPausedBodyNoNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink>.",
+    "messagingDisabledTitle": "Messaging isn't available right now",
+    "messagingDisabledBody": "Your therapist has chat messaging turned off between sessions. Existing chat history is still visible — bring this up at your next session if you'd like to use it.",
     "messagePlaceholder": "Type a message...",
     "sendMessageAria": "Send message",
     "willSeeThisNote": "Your therapist will see this when they next open Theralink, typically before your next session.",

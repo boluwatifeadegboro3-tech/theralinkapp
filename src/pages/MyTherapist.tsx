@@ -18,6 +18,7 @@ import { useAuth } from '@/lib/auth';
 import { zonedWallTimeToUtc } from '@/lib/timezone';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
+import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
@@ -72,6 +73,7 @@ export default function MyTherapist() {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
+  const unreadMessageCount = useClientUnreadMessageCount(connection?.connectionId);
   /**
    * Deep links from the therapist's public profile and from message
    * notifications say which therapist to show and whether to open the
@@ -607,10 +609,18 @@ export default function MyTherapist() {
               <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
                 <Button
                   onClick={() => setChatOpen(true)}
-                  className="gap-2 w-full sm:w-auto"
+                  className="gap-2 w-full sm:w-auto relative"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t('myTherapist.messageBtn')}
+                  {unreadMessageCount > 0 && (
+                    <Badge
+                      variant="destructive"
+                      className="absolute -top-2 -right-2 h-5 min-w-5 px-1 rounded-full flex items-center justify-center text-[11px]"
+                    >
+                      {unreadMessageCount > 9 ? '9+' : unreadMessageCount}
+                    </Badge>
+                  )}
                 </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>

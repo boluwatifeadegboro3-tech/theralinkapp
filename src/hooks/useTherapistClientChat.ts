@@ -38,9 +38,11 @@ export interface SendResult {
 
 interface UseTherapistClientChatProps {
   therapistClientId: string;
+  /** Defaults to 'client' — matches ChatWindow's own default (the safer one). */
+  viewerRole?: 'client' | 'therapist';
 }
 
-export function useTherapistClientChat({ therapistClientId }: UseTherapistClientChatProps) {
+export function useTherapistClientChat({ therapistClientId, viewerRole = 'client' }: UseTherapistClientChatProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('communication');
@@ -65,9 +67,32 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         return;
       }
 
-      // Messaging is always allowed otherwise — the "therapist hasn't enabled
-      // between sessions messages" banner has been removed.
-      setStatus({ allowed: true, reason: 'ok' });
+      if (viewerRole !== 'client') {
+        setStatus({ allowed: true, reason: 'ok' });
+        return;
+      }
+
+      // A therapist can disable messaging globally (profiles.allow_client_
+      // messaging) or for this one client (therapist_clients.messaging_
+      // disabled) — the client INSERT RLS policy enforces both, but until
+      // now nothing here checked client_messaging_status (an RPC that's
+      // existed since the toggle shipped), so a disabled client saw a fully
+      // enabled input that silently failed at the DB layer with no
+      // explanation. client_user_id scopes the RPC's own lookup, so calling
+      // it as the therapist would misreport — hence the viewerRole guard above.
+      const { data: messagingStatus } = await supabase.rpc('client_messaging_status', {
+        p_therapist_client_id: therapistClientId,
+      });
+      if (cancelled) return;
+      const result = messagingStatus as { allowed?: boolean; reason?: string } | null;
+      if (result && typeof result.allowed === 'boolean') {
+        setStatus({ allowed: result.allowed, reason: (result.reason ?? 'ok') as MessagingStatus['reason'] });
+      } else {
+        // RPC returned nothing usable (network hiccup, etc.) — fail open.
+        // The INSERT RLS policy is the real enforcement; this status is
+        // only for explaining a block in the UI, not the security boundary.
+        setStatus({ allowed: true, reason: 'ok' });
+      }
     };
 
     resolveStatus();
@@ -91,7 +116,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [therapistClientId, user]);
+  }, [therapistClientId, user, viewerRole]);
 
   const fetchMessages = useCallback(async () => {
     if (!therapistClientId) return;
@@ -273,17 +298,12 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     }
   }, [user, therapistClientId, messages]);
 
-  const unreadCount = user
-    ? messages.filter((m) => m.sender_id !== user.id && !m.read_at).length
-    : 0;
-
   return {
     messages,
     loading,
     sending,
     sendMessage,
     markAsRead,
-    unreadCount,
     status,
     refetch: fetchMessages,
   };

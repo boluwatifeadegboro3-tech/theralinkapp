@@ -30,7 +30,7 @@ const ROUTE_PATTERNS: string[] = [
   '/security-faq', '/security/incident-response', '/incident-response',
   '/dpia', '/gdpr', '/profile/focus-areas', '/ai-transparency',
   '/memory', '/ritual/evening', '/library', '/saved', '/sit', '/find-support',
-  '/admin/moderation', '/tools/cold-reset', '/tools/tipp', '/notifications',
+  '/tools/cold-reset', '/tools/tipp', '/notifications',
   '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
   '/connections', '/integrations/:provider/callback',
   '/moments/anxious', '/moments/cant-sleep', '/moments/lonely', '/moments/low',
