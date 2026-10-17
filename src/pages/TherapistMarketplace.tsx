@@ -295,15 +295,9 @@ export default function TherapistMarketplace() {
 
 
   return (
-    <div
-      className="min-h-screen flex flex-col pb-28 md:pb-0"
-      style={{ background: SAGE_PALE, color: INK, fontFamily: "'Outfit', sans-serif" }}
-    >
+    <div className="min-h-screen flex flex-col pb-28 md:pb-0 bg-sage-pale text-ink">
       <DesktopShell className="flex flex-col flex-1">
-      <header
-        className="border-b sticky top-0 z-40"
-        style={{ borderColor: `${SAGE}66`, background: CREAM }}
-      >
+      <header className="border-b border-sage-soft/40 bg-cream sticky top-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
             <TheralinkLogo size="lg" />
@@ -322,10 +316,7 @@ export default function TherapistMarketplace() {
           </Link>
         </div>
         <div className="container mx-auto px-4 pb-3">
-          <Badge
-            variant="secondary"
-            style={{ background: `${FOREST}1a`, color: FOREST_DEEP }}
-          >
+          <Badge variant="secondary" className="bg-forest-soft/10 text-forest">
             {t('marketplace.badge')}
           </Badge>
         </div>
