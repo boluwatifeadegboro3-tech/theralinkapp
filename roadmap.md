@@ -37,6 +37,9 @@
 - [x] "Progress Milestones" switch now works: 7-day check-in streak milestone, max 1/week, emailed like other notifications
 - [x] Morning/midday/night nudges now also create in-app notifications so they email too (previously push-only)
 - [x] Deployed send-wellbeing-reminders + send-wellness-nudge
-- [ ] My Focus: preserve every saved per-area detail during rapid edits; verify contextual step generation
-- [ ] Loading: recording reviewed; verify bounded account-check and page-file failure recovery
+- [x] Preserve per-area details during rapid focus edits and when leaving; two saving regression tests pass
+- [x] Review loading recording; remove endless page-file recovery wait and add bounded, retryable profile/approval checks; four recovery tests pass
+- [x] Signed-in check: full focus steps load by area and Open reaches the journal with its sequence marker
+- [ ] Complete My Focus layout/progress review and verify newly generated steps against freshly saved context
+- [ ] Finish remaining interface review and real-device loading measurements
 - [ ] Publish + translations still pending
