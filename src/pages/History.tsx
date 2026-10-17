@@ -50,7 +50,7 @@ function categoryFor(r: Row): Exclude<Filter, 'all'> {
 }
 
 const CREAM = 'hsl(var(--cream))';
-const SOFT_BORDER = 'rgba(74,124,106,0.18)';
+const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';

@@ -58,7 +58,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
           height: 1.5px;
           width: 100px;
           margin-top: 18px;
-          background-color: rgba(74, 124, 106, 0.22);
+          background-color: hsl(var(--sage) / 0.22);
         }
         .tl-splash-underline::after {
           content: '';

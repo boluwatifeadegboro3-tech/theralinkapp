@@ -26,7 +26,7 @@ export default function Grief() {
   return (
     <MomentChrome
       background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--sage-pale)) 100%)"
-      labelColor="rgba(74,124,106,0.6)"
+      labelColor="hsl(var(--sage) / 0.6)"
     >
       {/* Gold radial glow upper-right */}
       <div
@@ -125,7 +125,7 @@ export default function Grief() {
                 type="button"
                 onClick={() => navigate(c.to)}
                 className="w-full text-left rounded-2xl p-4 bg-card"
-                style={{ border: '1px solid rgba(74,124,106,0.18)' }}
+                style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
               >
                 <p
                   className="text-[16px] font-medium mb-1"
@@ -172,8 +172,8 @@ export default function Grief() {
           <MomentReflection
             momentId="grief"
             textColor="hsl(var(--ink-soft))"
-            pillBg="rgba(74,124,106,0.08)"
-            pillBorder="rgba(74,124,106,0.22)"
+            pillBg="hsl(var(--sage) / 0.08)"
+            pillBorder="hsl(var(--sage) / 0.22)"
             pillText="hsl(var(--forest))"
             accentColor="hsl(var(--sage))"
           />

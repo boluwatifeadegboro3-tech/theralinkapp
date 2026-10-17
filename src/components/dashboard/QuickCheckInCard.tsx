@@ -347,7 +347,7 @@ export function QuickCheckInCard() {
             aria-pressed={mood === f.mood}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
             style={{
-              background: mood === f.mood ? 'rgba(74,124,106,0.12)' : 'transparent',
+              background: mood === f.mood ? 'hsl(var(--sage) / 0.12)' : 'transparent',
               border: `1px solid ${mood === f.mood ? 'hsl(var(--primary) / 0.45)' : 'hsl(var(--border))'}`,
             }}
           >
@@ -473,7 +473,7 @@ export function QuickCheckInCard() {
               type="button"
               onClick={() => setAdding(true)}
               className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
-              style={{ color: FOREST, border: '1px dashed rgba(74,124,106,0.45)' }}
+              style={{ color: FOREST, border: '1px dashed hsl(var(--sage) / 0.45)' }}
             >
               <Plus className="h-3.5 w-3.5" />
               {t('quickCheckInCard.addYourOwn')}

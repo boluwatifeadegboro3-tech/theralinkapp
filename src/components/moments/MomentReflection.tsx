@@ -154,7 +154,7 @@ export function MomentReflection({
   momentId,
   textColor = 'rgba(42,38,32,0.7)',
   pillBg = 'rgba(255,255,255,0.6)',
-  pillBorder = 'rgba(74,124,106,0.25)',
+  pillBorder = 'hsl(var(--sage) / 0.25)',
   pillText = 'hsl(var(--forest))',
   accentColor = 'hsl(var(--sage))',
 }: MomentReflectionProps) {

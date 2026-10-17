@@ -155,8 +155,8 @@ export default function Overwhelmed() {
               width: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
               height: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
               transitionDuration: !animateIn ? '0ms' : phase === 'hold' ? '400ms' : '3800ms',
-              background: 'radial-gradient(circle, rgba(74,124,106,0.22) 0%, rgba(74,124,106,0.06) 70%)',
-              border: '1px solid rgba(74,124,106,0.3)',
+              background: 'radial-gradient(circle, hsl(var(--sage) / 0.22) 0%, hsl(var(--sage) / 0.06) 70%)',
+              border: '1px solid hsl(var(--sage) / 0.3)',
             }}
           />
           <p className="mt-8 text-[15px]" style={{ color: INK }}>
@@ -183,7 +183,7 @@ export default function Overwhelmed() {
               <div
                 key={i}
                 className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-card"
-                style={{ border: '1px solid rgba(74,124,106,0.18)' }}
+                style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SAGE }} />
                 <input
@@ -200,7 +200,7 @@ export default function Overwhelmed() {
               onClick={add}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-[13px]"
               style={{
-                border: '1px dashed rgba(74,124,106,0.4)',
+                border: '1px dashed hsl(var(--sage) / 0.4)',
                 color: SAGE,
                 background: 'transparent',
               }}
@@ -249,7 +249,7 @@ export default function Overwhelmed() {
           {plan.pick && (
             <div
               className="mt-4 px-4 py-3 rounded-2xl bg-card"
-              style={{ border: '1px solid rgba(74,124,106,0.22)' }}
+              style={{ border: '1px solid hsl(var(--sage) / 0.22)' }}
             >
               <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
                 {t('overwhelmed.theOneToHold')}
@@ -260,7 +260,7 @@ export default function Overwhelmed() {
 
           <div
             className="mt-3 px-4 py-4 rounded-2xl"
-            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)' }}
+            style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)' }}
           >
             <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: SAGE }}>
               {t('overwhelmed.yourNextStep')}
