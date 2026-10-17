@@ -27,4 +27,6 @@
 - [x] Confirm tools, moments and focus actions all feed Progress
 - [x] Live test: evening ritual saves to history; check-in follows up and summarises accurately
 - [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
+- [ ] Review every Right Now moment and repair disconnected action/return paths
+- [ ] Verify exact-time nudges and notification preferences end to end
 - [ ] Publish preview changes (waiting: user presses Publish)
