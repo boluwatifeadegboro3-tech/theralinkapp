@@ -1,6 +1,7 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -22,7 +23,12 @@ export default function Grief() {
   const [searchParams] = useSearchParams();
   // Coming back from the journal this moment opened goes straight to "how are you now".
   const [checkingIn, setCheckingIn] = useMomentState('checkingIn', () => searchParams.get('reflect') === '1');
-  const back = `&returnTo=${encodeURIComponent('/moments/grief?reflect=1')}`;
+  const returnParams = new URLSearchParams(searchParams);
+  returnParams.set('reflect', '1');
+  const back = `&returnTo=${encodeURIComponent(`/moments/grief?${returnParams}`)}`;
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setCheckingIn(true);
+  }, [searchParams, setCheckingIn]);
 
   return (
     <MomentChrome
@@ -116,7 +122,7 @@ export default function Grief() {
               {
                 t: t('grief.breatheTitle'),
                 s: t('grief.breatheBody'),
-                to: '/moments/spiralling',
+                to: `/moments/spiralling?${back.slice(1)}`,
               },
             ].map((c) => (
               <button

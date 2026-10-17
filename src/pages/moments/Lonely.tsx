@@ -23,19 +23,14 @@ export default function Lonely() {
   const { user } = useAuth();
   // Every step must be finished before "How are you feeling now?". Progress
   // survives a trip to Thera or Circles and back.
-  const STORE = 'theralink:moment-lonely-steps';
-  const [completed, setCompleted] = useMomentState<string[]>('completed', () => {
-    try { return JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { return []; }
-  });
+  const [completed, setCompleted] = useMomentState<string[]>('completed', []);
   const [askSave, setAskSave] = useMomentState('askSave', false);
   const [savingLetter, setSavingLetter] = useState(false);
   const STEPS = ['letter', 'connection', 'thera'];
   const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
   useEffect(() => {
-    try { sessionStorage.setItem(STORE, JSON.stringify(completed)); } catch { /* ignore */ }
     if (STEPS.every((s) => completed.includes(s))) {
       setDone(true);
-      try { sessionStorage.removeItem(STORE); } catch { /* ignore */ }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completed]);

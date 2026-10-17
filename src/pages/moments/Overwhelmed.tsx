@@ -25,7 +25,7 @@ export default function Overwhelmed() {
 
   const [step, setStep] = useMomentState<Step>('step', 'settle');
   const [items, setItems] = useMomentState<string[]>('items', ['']);
-  const [plan, setPlan] = useState<{ pick: string; step: string; why: string } | null>(null);
+  const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
   const [animateIn, setAnimateIn] = useState(false);

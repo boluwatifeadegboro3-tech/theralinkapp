@@ -64,7 +64,7 @@ export default function Anger() {
     tickRef.current = window.setInterval(() => {
       setSeconds((s) => {
         if (s <= 1) {
-          window.clearInterval(tickRef.current!);
+          if (tickRef.current !== null) window.clearInterval(tickRef.current);
           setMoveDone(true);
           return 0;
         }
