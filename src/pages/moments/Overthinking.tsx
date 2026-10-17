@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -15,20 +17,20 @@ const SOFT = 'rgba(247,239,228,0.62)';
 export default function Overthinking() {
   usePageMeta({ title: 'Overthinking. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const [thought, setThought] = useState('');
-  const [phase, setPhase] = useState<'capture' | 'break' | 'done'>('capture');
-  const [secs, setSecs] = useState(60);
+  const [thought, setThought] = useMomentState('thought', '');
+  const [phase, setPhase] = useMomentState<'capture' | 'break' | 'done'>('phase', 'capture');
+  const [secs, setSecs] = useMomentState('secs', 60);
   // What they'd written stays visible through the break phase even though
   // the textarea itself (and `thought`) is only shown in `capture`.
-  const [written, setWritten] = useState('');
+  const [written, setWritten] = useMomentState('written', '');
   // Which path led to `done`, so its heading/body can say something true —
   // "the loop is broken" only makes sense after the breathing exercise, not
   // after someone just wanted to write it down and stop there, or after
   // they went off to journal about what's underneath it.
-  const [doneReason, setDoneReason] = useState<'break' | 'save' | 'underneath'>('break');
+  const [doneReason, setDoneReason] = useMomentState<'break' | 'save' | 'underneath'>('doneReason', 'break');
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') {
@@ -102,9 +104,7 @@ export default function Overthinking() {
           >
             “{t('overthinking.quote')}”
           </p>
-          <p className="text-[12.5px] mb-4" style={{ color: SOFT }}>
-            ⓘ {t('overthinking.howItWorks')}
-          </p>
+          <MomentHowTo>{t('overthinking.howItWorks')}</MomentHowTo>
           <textarea
             autoFocus
             value={thought}

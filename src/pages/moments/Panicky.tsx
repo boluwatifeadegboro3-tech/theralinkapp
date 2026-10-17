@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Droplets, Footprints, Wind } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -13,9 +14,9 @@ const SOFT = 'rgba(232,244,241,0.62)';
 export default function Panicky() {
   usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [stage, setStage] = useState(0);
-  const [done, setDone] = useState(false);
+  const navigate = useMomentNavigate();
+  const [stage, setStage] = useMomentState('stage', 0);
+  const [done, setDone] = useMomentState('done', false);
   const [breathIn, setBreathIn] = useState(true);
 
   const ANCHORS = [
@@ -76,9 +77,7 @@ export default function Panicky() {
           >
             “{t('panicky.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('panicky.howItWorks')}
-          </p>
+          <MomentHowTo>{t('panicky.howItWorks')}</MomentHowTo>
 
           <div className="flex flex-col gap-2.5">
             {ANCHORS.map((a, i) => {

@@ -22,6 +22,7 @@ import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -169,11 +170,12 @@ export function SupportChatContainer() {
       return;
     }
     if (c.includes('journal')) {
-      navigate('/journal/new');
+      const returnTo = momentReturnRoute(searchParams.get('returnTo'));
+      navigate(returnTo ? withMomentReturn('/journal/new', returnTo) : '/journal/new');
       return;
     }
     if (c.includes('moment') || c.includes('reset')) {
-      navigate('/dashboard');
+      navigate(momentReturnRoute(searchParams.get('returnTo')) ?? '/dashboard');
       return;
     }
     if (c.includes('not now') || c.includes('dismiss')) {

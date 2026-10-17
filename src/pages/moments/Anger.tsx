@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -12,19 +13,19 @@ type Mode = 'move' | 'write' | 'underneath';
 export default function Anger() {
   usePageMeta({ title: 'Anger is information. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   // Starts straight into the movement exercise — the one response that works
   // for almost everyone — instead of a menu the person has to decide between
   // before anything happens. Write/underneath stay one tap away as small
   // secondary links rather than a gate blocking the first action.
-  const [mode, setMode] = useState<Mode>('move');
+  const [mode, setMode] = useMomentState<Mode>('mode', 'move');
   const [seconds, setSeconds] = useState(90);
-  const [vent, setVent] = useState('');
+  const [vent, setVent] = useMomentState('vent', '');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
   const [moveStopped, setMoveStopped] = useState(false);
-  const [writeDone, setWriteDone] = useState(false);
+  const [writeDone, setWriteDone] = useMomentState('writeDone', false);
 
   // Previously this textarea's content was pure local state, discarded the
   // instant the person left this screen — never saved, never visible again,
@@ -63,7 +64,7 @@ export default function Anger() {
     tickRef.current = window.setInterval(() => {
       setSeconds((s) => {
         if (s <= 1) {
-          window.clearInterval(tickRef.current!);
+          if (tickRef.current !== null) window.clearInterval(tickRef.current);
           setMoveDone(true);
           return 0;
         }
@@ -99,9 +100,7 @@ export default function Anger() {
       {mode === 'move' && (
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-4">
           {!moveDone && !moveStopped && (
-            <p className="text-[12.5px] mb-3 max-w-xs" style={{ color: 'rgba(247,244,239,0.7)' }}>
-              ⓘ {t('anger.howItWorks')}
-            </p>
+            <MomentHowTo>{t('anger.howItWorks')}</MomentHowTo>
           )}
           <p
             className="text-[18px] italic mb-6"
