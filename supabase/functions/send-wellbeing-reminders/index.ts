@@ -283,6 +283,22 @@ serve(async (req) => {
       if (notifyError) console.error("weekly progress notification insert failed:", notifyError);
     }
 
+    // Milestones go through the same in-app + email path.
+    if (milestoneUserIds.size > 0) {
+      const rows = [...milestoneUserIds].map((userId) => {
+        const message = planned.get(userId)!;
+        return {
+          user_id: userId,
+          kind: "progress_milestone",
+          title: message.title,
+          body: message.body,
+          route: message.url,
+        };
+      });
+      const { error: notifyError } = await supabase.from("notifications").insert(rows);
+      if (notifyError) console.error("milestone notification insert failed:", notifyError);
+    }
+
     console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size + weeklyProgressUserIds.size}`);
     return new Response(
       JSON.stringify({ success: true, planned: planned.size, sent, staleRemoved: stale, notified: dailyReminderUserIds.size + weeklyProgressUserIds.size }),
