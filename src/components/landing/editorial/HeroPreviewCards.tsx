@@ -1,5 +1,6 @@
 // Editorial hero preview cards — Theralink product-style mocks
 import { useTranslation } from 'react-i18next';
+import { Lock } from 'lucide-react';
 
 interface Props {
   variant?: 'floating' | 'stacked';
@@ -252,7 +253,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
               lineHeight: 1.45,
             }}
           >
-            <span aria-hidden>🔒</span>
+            <Lock size={11} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
             <span>{t('heroPreviewCards.client.privacyNote')}</span>
           </div>
         </div>

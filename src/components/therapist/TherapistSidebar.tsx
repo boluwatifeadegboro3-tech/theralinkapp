@@ -89,7 +89,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
           }`}
           tooltip={collapsed ? label : undefined}
         >
-          <item.icon className="h-4 w-4 shrink-0" />
+          <item.icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
           {!collapsed && <span className="flex-1">{label}</span>}
           {badge > 0 && (
             collapsed ? (

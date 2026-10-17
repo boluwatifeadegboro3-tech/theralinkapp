@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail, Star } from 'lucide-react';
+import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -114,22 +114,6 @@ export default function BecomeTherapist() {
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 {t('becomeTherapistPage.heroSubtitle')}
               </p>
-
-              {/* Social proof */}
-              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-sm text-muted-foreground">
-                <div className="flex -space-x-2 shrink-0">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-background flex items-center justify-center">
-                      <span className="text-xs text-primary font-medium">{String.fromCharCode(65 + i)}</span>
-                    </div>
-                  ))}
-                </div>
-                <span className="text-center">{t('becomeTherapistPage.joinedByTherapists')}</span>
-                <div className="flex items-center gap-1 text-primary shrink-0 whitespace-nowrap">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <span className="font-medium text-foreground">4.9</span>
-                </div>
-              </div>
 
               {/* Application Status or CTA */}
               {existingApplication ? (
