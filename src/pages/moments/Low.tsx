@@ -1,5 +1,7 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Flame, Sprout, Pencil } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -16,13 +18,13 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
-  const [weight, setWeight] = useState('');
-  const [care, setCare] = useState<string | null>(null);
-  const [helps, setHelps] = useState('');
-  const [done, setDone] = useState(false);
+  const [weight, setWeight] = useMomentState('weight', '');
+  const [care, setCare] = useMomentState<string | null>('care', null);
+  const [helps, setHelps] = useMomentState('helps', '');
+  const [done, setDone] = useMomentState('done', false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -91,9 +93,7 @@ export default function Low() {
           >
             “{t('low.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('low.howItWorks')}
-          </p>
+          <MomentHowTo>{t('low.howItWorks')}</MomentHowTo>
 
           <div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">

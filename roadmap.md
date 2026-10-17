@@ -27,4 +27,7 @@
 - [x] Confirm tools, moments and focus actions all feed Progress
 - [x] Live test: evening ritual saves to history; check-in follows up and summarises accurately
 - [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
+- [x] Review all 13 Right Now screens, fold explanations, preserve moment writing/steps on Thera detours, and add continuity regression tests
+- [ ] Verify signed-in moment-to-Thera return end to end (blocked: account requires authenticator verification)
+- [ ] Verify exact-time nudges and notification preferences end to end (blocked: signed-in delivery check requires authenticator verification)
 - [ ] Publish preview changes (waiting: user presses Publish)

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -8,18 +8,16 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 export default function FarAway() {
   usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [where, setWhere] = useState('');
-  const [truth, setTruth] = useState('');
-  const [touched, setTouched] = useState<Set<number>>(new Set());
+  const navigate = useMomentNavigate();
+  const [where, setWhere] = useMomentState('where', '');
+  const [truth, setTruth] = useMomentState('truth', '');
+  const [touched, setTouched] = useMomentState<number[]>('touched', []);
 
   const tap = (i: number) => {
-    const next = new Set(touched);
-    next.add(i);
-    setTouched(next);
+    setTouched((previous) => previous.includes(i) ? previous : [...previous, i]);
   };
 
-  const allDone = touched.size >= 3;
+  const allDone = touched.length >= 3;
 
   return (
     <MomentChrome
@@ -45,9 +43,7 @@ export default function FarAway() {
         <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
           {t('faraway.subtitle')}
         </p>
-        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(247,244,239,0.6)' }}>
-          ⓘ {t('faraway.howItWorks')}
-        </p>
+        <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
       </div>
 
       <div className="space-y-3 mt-2">
@@ -95,7 +91,7 @@ export default function FarAway() {
           onClick={() => tap(1)}
           className="w-full text-left rounded-2xl p-4"
           style={{
-            background: touched.has(1) ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.18)',
+            background: touched.includes(1) ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.18)',
             backdropFilter: 'blur(14px)',
             WebkitBackdropFilter: 'blur(14px)',
             border: '1px solid rgba(255,255,255,0.25)',

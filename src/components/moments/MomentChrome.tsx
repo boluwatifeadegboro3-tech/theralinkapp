@@ -42,6 +42,7 @@ export function MomentChrome({
     <div
       style={{
         background,
+        color: darkText ? 'hsl(var(--cream))' : 'hsl(var(--ink))',
         fontFamily: "'Outfit', system-ui, sans-serif",
         minHeight: '100dvh',
       }}

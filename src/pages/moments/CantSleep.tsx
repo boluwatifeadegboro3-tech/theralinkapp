@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Wind, Pencil, Target } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -23,14 +24,14 @@ const BREATH_PHASES = [
 export default function CantSleep() {
   usePageMeta({ title: "Can't sleep. Theralink", description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
-  const [tool, setTool] = useState<ToolId | null>(null);
-  const [done, setDone] = useState(false);
+  const [tool, setTool] = useMomentState<ToolId | null>('tool', null);
+  const [done, setDone] = useMomentState('done', false);
   // "How are you feeling now?" only comes after all three things are done.
   // Finishing one moves straight into the next one — no detour back to the
   // list in between.
-  const [completed, setCompleted] = useState<ToolId[]>([]);
+  const [completed, setCompleted] = useMomentState<ToolId[]>('completed', []);
 
   // The Brain Dump step's writing was previously pure local state inside
   // BrainDump, discarded the instant it unmounted — same gap already fixed
@@ -133,9 +134,7 @@ export default function CantSleep() {
           >
             “{t('cant_sleep.quote')}”
           </p>
-          <p className="text-[12.5px] text-center mb-6 px-2" style={{ color: SOFT }}>
-            ⓘ {t('cant_sleep.howItWorks')}
-          </p>
+          <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
 
           {completed.length > 0 && nextTool && (
             <p className="text-center text-[13px] mb-3" style={{ color: SOFT }}>
@@ -289,7 +288,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
 
 function BrainDump({ onDone }: { onDone: (text: string) => void }) {
   const { t } = useTranslation('moments');
-  const [text, setText] = useState('');
+  const [text, setText] = useMomentState('text', '');
   return (
     <div className="flex-1 flex flex-col pt-6">
       <p className="text-[20px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>

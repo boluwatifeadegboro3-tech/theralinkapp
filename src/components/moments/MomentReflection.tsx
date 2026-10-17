@@ -11,6 +11,7 @@ import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { completeFocusRecommendation } from '@/lib/focusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
+import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -186,6 +187,7 @@ export function MomentReflection({
       await completeFocusRecommendation(sequenceStepId, user?.id);
       const nextRoute = advanceRightNowSequence(sequenceStepId);
       if (nextRoute) {
+        clearMomentState(user?.id, location.pathname);
         navigate(nextRoute, { replace: true });
       } else {
         setSequenceAdvancing(false);
@@ -358,7 +360,11 @@ export function MomentReflection({
                 // reload genuinely restarts the moment from its first step.
                 <button
                   type="button"
-                  onClick={() => { window.location.href = currentAction.to!; }}
+                  onClick={() => {
+                    if (!currentAction.to) return;
+                    clearMomentState(user?.id, location.pathname);
+                    window.location.href = currentAction.to;
+                  }}
                   className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
                   style={{ background: accentColor, color: 'hsl(var(--cream))' }}
                 >
@@ -371,8 +377,12 @@ export function MomentReflection({
                     // Journaling and Cold Reset are genuinely separate features
                     // — once they finish there, bring them back here and ask
                     // "how are you now" instead of stranding them there.
-                    currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset')
-                      ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId.replace(/_/g, '-')}?reflect=1`)}`
+                    currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset') || currentAction.to.startsWith('/thera')
+                      ? withMomentReturn(currentAction.to, (() => {
+                        const params = new URLSearchParams(location.search);
+                        params.set('reflect', '1');
+                        return `${location.pathname}?${params}`;
+                      })())
                       : currentAction.to
                   }
                   className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"

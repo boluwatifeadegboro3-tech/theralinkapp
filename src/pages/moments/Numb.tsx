@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Eye, Hand, Music } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -15,12 +17,12 @@ const SOFT = 'rgba(47,43,38,0.6)';
 export default function Numb() {
   usePageMeta({ title: 'Feeling numb. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const [seen, setSeen] = useState<number[]>([]);
-  const [note, setNote] = useState('');
-  const [done, setDone] = useState(false);
+  const [seen, setSeen] = useMomentState<number[]>('seen', []);
+  const [note, setNote] = useMomentState('note', '');
+  const [done, setDone] = useMomentState('done', false);
 
   // Previously discarded the instant the person left this screen — never
   // saved, never visible again, same gap already fixed for Overthinking's
@@ -73,9 +75,7 @@ export default function Numb() {
           >
             “{t('numb.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('numb.howItWorks')}
-          </p>
+          <MomentHowTo>{t('numb.howItWorks')}</MomentHowTo>
 
           <div className="flex flex-col gap-2.5">
             {PROMPTS.map((p, i) => {

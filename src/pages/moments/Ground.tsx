@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -12,9 +13,9 @@ import { saveActiveActivity, resumeStepFor, clearActiveActivity } from '@/lib/ac
 export default function Ground() {
   usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
-  const [active, setActive] = useState(() => resumeStepFor('ground'));
+  const [active, setActive] = useMomentState('active', () => resumeStepFor('ground'));
   const done = active >= 5;
 
   // Remember the step so leaving mid-way never means starting over.
@@ -70,9 +71,7 @@ export default function Ground() {
         >
           {t('ground.countdown')}
         </p>
-        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(107,58,42,0.75)' }}>
-          ⓘ {t('ground.howItWorks')}
-        </p>
+        <MomentHowTo>{t('ground.howItWorks')}</MomentHowTo>
       </div>
 
       {!done ? (
