@@ -91,7 +91,7 @@ export function SecurityHealthCard() {
     // 2. 2FA off
     const { data: mfa } = await supabase.auth.mfa.listFactors();
     const has2FA = (mfa?.totp ?? []).some((f) => f.status === 'verified');
-    if (false && !has2FA) {
+    if (!has2FA) {
       next.push({
         id: '2fa',
         title: t('securityHealthCard.checks.twoStepOff.title'),
