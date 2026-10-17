@@ -91,7 +91,7 @@ export function SecurityHealthCard() {
     // 2. 2FA off
     const { data: mfa } = await supabase.auth.mfa.listFactors();
     const has2FA = (mfa?.totp ?? []).some((f) => f.status === 'verified');
-    if (!has2FA) {
+    if (false && !has2FA) {
       next.push({
         id: '2fa',
         title: t('securityHealthCard.checks.twoStepOff.title'),
@@ -145,6 +145,8 @@ export function SecurityHealthCard() {
   };
 
   const allClear = !loading && checks.length === 0;
+
+  if (loading || allClear) return null;
 
   return (
     <Card>
@@ -214,24 +216,6 @@ export function SecurityHealthCard() {
                 </div>
               );
             })}
-            {/* Always-on row */}
-            {(() => {
-              const Icon = changePasswordRow.icon;
-              return (
-                <div className="flex items-start justify-between gap-3 rounded-lg bg-muted/30 p-3">
-                  <div className="flex items-start gap-3 min-w-0">
-                    <Icon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{changePasswordRow.title}</p>
-                      <p className="text-xs text-muted-foreground">{changePasswordRow.detail}</p>
-                    </div>
-                  </div>
-                  <Button size="sm" variant="outline" onClick={() => changePasswordRow.onFix()} className="shrink-0">
-                    {changePasswordRow.fixLabel}
-                  </Button>
-                </div>
-              );
-            })()}
           </>
         )}
       </CardContent>
