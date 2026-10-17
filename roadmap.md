@@ -31,3 +31,12 @@
 - [ ] Verify signed-in moment-to-Thera return end to end (blocked: account requires authenticator verification)
 - [ ] Verify exact-time nudges and notification preferences end to end (blocked: signed-in delivery check requires authenticator verification)
 - [ ] Publish preview changes (waiting: user presses Publish)
+
+## 2026-10-17 (cont.)
+- [x] Saved Work redesigned: per-item icons, separate cards, preview + source + time on own lines
+- [x] "Progress Milestones" switch now works: 7-day check-in streak milestone, max 1/week, emailed like other notifications
+- [x] Morning/midday/night nudges now also create in-app notifications so they email too (previously push-only)
+- [x] Deployed send-wellbeing-reminders + send-wellness-nudge
+- [ ] "My Focus" complaints — needs specifics from user
+- [ ] Loading recording review
+- [ ] Publish + translations still pending
