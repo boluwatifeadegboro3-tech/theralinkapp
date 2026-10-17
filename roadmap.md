@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
+- [x] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
 
 - [x] Remove the two circled post-check-in blocks
 - [x] Update the role-choice copy and remove the warning

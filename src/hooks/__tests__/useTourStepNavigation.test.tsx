@@ -1,5 +1,5 @@
 import { StrictMode, useEffect } from 'react';
-import { render, waitFor, cleanup } from '@testing-library/react';
+import { act, render, waitFor, cleanup } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider, useLocation, useNavigate } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { useTourStepNavigation } from '../useTourStepNavigation';
@@ -27,7 +27,7 @@ describe('tour navigation with consumed therapist tabs', () => {
     await waitFor(() => expect(opened).toEqual(['clients']));
     expect(router.state.location.search).toBe('');
     step = 2;
-    await router.navigate('/therapist?refresh=1');
+    await act(async () => { await router.navigate('/therapist?refresh=1'); });
     await waitFor(() => expect(opened).toEqual(['clients', 'requests']));
     expect(router.state.location.search).toBe('');
   });
