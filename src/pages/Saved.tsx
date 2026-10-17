@@ -1,16 +1,39 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import { ArrowLeft, Check, ChevronRight, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  Check,
+  ChevronRight,
+  Footprints,
+  PenLine,
+  Sparkles,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
 
-const GROUP_DEFS: { key: 'writing' | 'exercises' | 'guidedTracks'; kinds: SavedWorkItem['kind'][] }[] = [
-  { key: 'writing', kinds: ['journal'] },
-  { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'] },
-  { key: 'guidedTracks', kinds: ['track'] },
+const GROUP_DEFS: {
+  key: 'writing' | 'exercises' | 'guidedTracks';
+  kinds: SavedWorkItem['kind'][];
+  icon: LucideIcon;
+}[] = [
+  { key: 'writing', kinds: ['journal'], icon: PenLine },
+  { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'], icon: Sparkles },
+  { key: 'guidedTracks', kinds: ['track'], icon: Footprints },
 ];
+
+const KIND_ICONS: Record<string, LucideIcon> = {
+  journal: PenLine,
+  track: Footprints,
+};
+
+function itemIcon(item: SavedWorkItem): LucideIcon {
+  return KIND_ICONS[item.kind] ?? BookOpen;
+}
 
 /** Everything the user started and can come back to, grouped by type. */
 export default function Saved() {
@@ -25,6 +48,7 @@ export default function Saved() {
 
   const groups = GROUP_DEFS.map((g) => ({
     title: t(`savedWorkPage.groups.${g.key}`),
+    icon: g.icon,
     items: items.filter((i) => g.kinds.includes(i.kind)),
   })).filter((g) => g.items.length > 0);
 
@@ -54,51 +78,68 @@ export default function Saved() {
           </div>
         )}
 
-        <div className="space-y-10">
+        <div className="space-y-8">
           {groups.map((g) => (
             <section key={g.title}>
-              <div className="mb-3 flex items-baseline justify-between">
-                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{g.title}</h2>
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <g.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {g.title}
+                </h2>
                 <span className="text-[11px] text-muted-foreground">{g.items.length}</span>
               </div>
-              <ul className="divide-y divide-border/60 rounded-2xl border border-border/60 bg-card">
-                {g.items.map((item) => (
-                  <li key={`${item.kind}-${item.id}`} className="flex items-center gap-2 px-4 py-3.5">
-                    <button
-                      type="button"
-                      onClick={() => navigate(item.route)}
-                      className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left"
+              <ul className="space-y-2">
+                {g.items.map((item) => {
+                  const Icon = itemIcon(item);
+                  return (
+                    <li
+                      key={`${item.kind}-${item.id}`}
+                      className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3.5"
                     >
-                      <div className="min-w-0">
-                        <p className="truncate text-[14px] font-medium text-foreground">{item.label}</p>
-                        <p className="truncate text-xs text-muted-foreground">
-                          {item.preview || item.source} · {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
-                        </p>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => navigate(item.route)}
+                        className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-[14px] font-medium text-foreground">{item.label}</p>
+                          {item.preview && (
+                            <p className="truncate text-xs text-muted-foreground">{item.preview}</p>
+                          )}
+                          <p className="mt-0.5 text-[11px] text-muted-foreground/80">
+                            {item.source} · {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
+                          </p>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      </button>
+                      <div className="flex shrink-0 flex-col gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => markDone(item)}
+                          aria-label={t('savedWorkPage.done')}
+                          title={t('savedWorkPage.done')}
+                          className="h-8 w-8 text-muted-foreground hover:text-primary"
+                        >
+                          <Check className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => remove(item)}
+                          aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })}
+                          title={t('savedWorkPage.removeTitle')}
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
                       </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-                    </button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => markDone(item)}
-                      aria-label={t('savedWorkPage.done')}
-                      title={t('savedWorkPage.done')}
-                      className="h-8 w-8 shrink-0 text-muted-foreground hover:text-primary"
-                    >
-                      <Check className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => remove(item)}
-                      aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })}
-                      title={t('savedWorkPage.removeTitle')}
-                      className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}
