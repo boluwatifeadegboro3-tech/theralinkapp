@@ -1256,7 +1256,7 @@
       "shareMonth": "Share this month",
       "downloadImage": "Download as image",
       "seeSection": "See your month in review",
-      "notEnoughData": "Not enough check-ins last month yet to put together a review — come back once you have logged a few."
+      "notEnoughData": "No check-ins logged this month or last yet. Your review fills in as soon as you check in."
     },
     "weeklyFeedback": {
       "thanks": "Thank you — that helps us make Theralink better.",
