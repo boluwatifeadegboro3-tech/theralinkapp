@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
+import { useAuth } from '@/lib/auth';
+import { clearMomentState, momentReturnRoute } from '@/lib/momentContinuity';
 
 /**
  * "Close" for a Moment screen's × button and its reflection footer's
@@ -15,11 +17,14 @@ import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
  */
 export function useMomentClose() {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const close = useCallback(() => {
+    clearMomentState(user?.id, window.location.pathname);
+    const returnTo = momentReturnRoute(new URLSearchParams(window.location.search).get('returnTo'));
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
-    navigate(checkInRoute ?? '/dashboard', { replace: true });
-  }, [navigate]);
+    navigate(returnTo ?? checkInRoute ?? '/dashboard', { replace: true });
+  }, [navigate, user?.id]);
 
   return { close };
 }
