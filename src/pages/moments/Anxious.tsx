@@ -204,6 +204,7 @@ export default function Anxious() {
           </p>
           <MomentReflection
             momentId="anxious"
+            engaged={completedBreaths > 0}
             pillBg="rgba(223,235,245,0.08)"
             pillBorder="rgba(223,235,245,0.22)"
             pillText={CREAM}

@@ -142,6 +142,7 @@ export default function Anger() {
           ) : (
             <MomentReflection
               momentId="anger"
+              engaged={seconds < 90}
               textColor="rgba(247,244,239,0.9)"
               pillBg="rgba(247,244,239,0.15)"
               pillBorder="rgba(247,244,239,0.35)"
@@ -202,6 +203,7 @@ export default function Anger() {
             <div className="mt-6">
               <MomentReflection
                 momentId="anger"
+                engaged={!!vent.trim()}
                 textColor="rgba(247,244,239,0.9)"
                 pillBg="rgba(247,244,239,0.15)"
                 pillBorder="rgba(247,244,239,0.35)"
