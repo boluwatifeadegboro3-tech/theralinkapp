@@ -1,5 +1,7 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -17,12 +19,12 @@ const BREATH_SECONDS = 40;
 export default function Overwhelmed() {
   const { t, i18n } = useTranslation('moments');
   usePageMeta({ title: t('overwhelmed.pageMeta.title'), description: '' });
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
 
-  const [step, setStep] = useState<Step>('settle');
-  const [items, setItems] = useState<string[]>(['']);
+  const [step, setStep] = useMomentState<Step>('step', 'settle');
+  const [items, setItems] = useMomentState<string[]>('items', ['']);
   const [plan, setPlan] = useState<{ pick: string; step: string; why: string } | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
@@ -135,9 +137,7 @@ export default function Overwhelmed() {
             <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
               {t('overwhelmed.settleSubtitle')}
             </p>
-            <p className="text-[12.5px] mt-2" style={{ color: 'hsl(var(--ink-muted))' }}>
-              ⓘ {t('overwhelmed.howItWorks')}
-            </p>
+            <MomentHowTo>{t('overwhelmed.howItWorks')}</MomentHowTo>
           </>
         )}
         {step === 'offload' && (

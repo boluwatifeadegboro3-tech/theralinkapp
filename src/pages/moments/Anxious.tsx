@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useEffect } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -15,11 +17,11 @@ const SOFT = 'rgba(238,243,248,0.62)';
 export default function Anxious() {
   usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useState(0);
-  const [what, setWhat] = useState('');
+  const [step, setStep] = useMomentState('step', 0);
+  const [what, setWhat] = useMomentState('what', '');
 
   // Previously discarded the instant the person left this screen — never
   // saved, never visible again, same gap already fixed for Overthinking's
@@ -35,10 +37,10 @@ export default function Anxious() {
       });
     } catch { /* best-effort */ }
   };
-  const [timing, setTiming] = useState<'now' | 'later' | null>(null);
-  const [breathPhase, setBreathPhase] = useState<'inhale' | 'exhale'>('inhale');
-  const [completedBreaths, setCompletedBreaths] = useState(0);
-  const [done, setDone] = useState(false);
+  const [timing, setTiming] = useMomentState<'now' | 'later' | null>('timing', null);
+  const [breathPhase, setBreathPhase] = useMomentState<'inhale' | 'exhale'>('breathPhase', 'inhale');
+  const [completedBreaths, setCompletedBreaths] = useMomentState('completedBreaths', 0);
+  const [done, setDone] = useMomentState('done', false);
   const reduceMotion = useReducedMotion();
 
   // Returning here from a feature this moment sent the user to (e.g. journaling)
@@ -92,9 +94,7 @@ export default function Anxious() {
           >
             “{t('anxious.quote')}”
           </p>
-          <p className="text-[12.5px] mb-5" style={{ color: SOFT }}>
-            ⓘ {t('anxious.howItWorks')}
-          </p>
+          <MomentHowTo>{t('anxious.howItWorks')}</MomentHowTo>
 
           <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('anxious.stepLabel', { step: step + 1 })}

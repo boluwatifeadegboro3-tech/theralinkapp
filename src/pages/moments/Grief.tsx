@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -17,10 +18,10 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 export default function Grief() {
   usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const [searchParams] = useSearchParams();
   // Coming back from the journal this moment opened goes straight to "how are you now".
-  const [checkingIn, setCheckingIn] = useState(() => searchParams.get('reflect') === '1');
+  const [checkingIn, setCheckingIn] = useMomentState('checkingIn', () => searchParams.get('reflect') === '1');
   const back = `&returnTo=${encodeURIComponent('/moments/grief?reflect=1')}`;
 
   return (
@@ -95,9 +96,7 @@ export default function Grief() {
         >
           {t('grief.quote')}
         </p>
-        <p className="text-[12.5px] mt-3" style={{ color: 'hsl(var(--ink-muted))' }}>
-          ⓘ {t('grief.howItWorks')}
-        </p>
+        <MomentHowTo>{t('grief.howItWorks')}</MomentHowTo>
       </div>
 
       {!checkingIn ? (

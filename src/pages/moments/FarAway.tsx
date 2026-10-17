@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -8,9 +9,9 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 export default function FarAway() {
   usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [where, setWhere] = useState('');
-  const [truth, setTruth] = useState('');
+  const navigate = useMomentNavigate();
+  const [where, setWhere] = useMomentState('where', '');
+  const [truth, setTruth] = useMomentState('truth', '');
   const [touched, setTouched] = useState<Set<number>>(new Set());
 
   const tap = (i: number) => {
@@ -45,9 +46,7 @@ export default function FarAway() {
         <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
           {t('faraway.subtitle')}
         </p>
-        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(247,244,239,0.6)' }}>
-          ⓘ {t('faraway.howItWorks')}
-        </p>
+        <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
       </div>
 
       <div className="space-y-3 mt-2">

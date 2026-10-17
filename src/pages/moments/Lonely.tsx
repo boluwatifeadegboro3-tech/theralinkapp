@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mail, Users, MessageCircleHeart, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -15,18 +16,18 @@ const SOFT = 'rgba(58,44,29,0.62)';
 export default function Lonely() {
   usePageMeta({ title: 'Feeling lonely. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [letter, setLetter] = useState('');
-  const [writing, setWriting] = useState(false);
-  const [done, setDone] = useState(false);
+  const navigate = useMomentNavigate();
+  const [letter, setLetter] = useMomentState('letter', '');
+  const [writing, setWriting] = useMomentState('writing', false);
+  const [done, setDone] = useMomentState('done', false);
   const { user } = useAuth();
   // Every step must be finished before "How are you feeling now?". Progress
   // survives a trip to Thera or Circles and back.
   const STORE = 'theralink:moment-lonely-steps';
-  const [completed, setCompleted] = useState<string[]>(() => {
+  const [completed, setCompleted] = useMomentState<string[]>('completed', () => {
     try { return JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { return []; }
   });
-  const [askSave, setAskSave] = useState(false);
+  const [askSave, setAskSave] = useMomentState('askSave', false);
   const [savingLetter, setSavingLetter] = useState(false);
   const STEPS = ['letter', 'connection', 'thera'];
   const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -90,9 +91,7 @@ export default function Lonely() {
           >
             “{t('lonely.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('lonely.howItWorks')}
-          </p>
+          <MomentHowTo>{t('lonely.howItWorks')}</MomentHowTo>
 
           {nextStep && (
             <p className="text-[12.5px] mb-3" style={{ color: SOFT }}>
