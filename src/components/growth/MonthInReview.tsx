@@ -43,12 +43,10 @@ export function MonthInReview() {
 
   useEffect(() => {
     if (!user) return;
-    const load = async () => {
-      const lastMonth = subMonths(new Date(), 1);
-      const start = startOfMonth(lastMonth);
-      const end = endOfMonth(lastMonth);
-      const prevStart = startOfMonth(subMonths(lastMonth, 1));
-
+    const fetchMonth = async (month: Date) => {
+      const start = startOfMonth(month);
+      const end = endOfMonth(month);
+      const prevStart = startOfMonth(subMonths(month, 1));
       const [{ data }, { data: prevData }] = await Promise.all([
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
@@ -56,8 +54,19 @@ export function MonthInReview() {
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
       ]);
+      return { data, prevData };
+    };
+    const load = async () => {
+      // Last full month first; if it's too sparse, show this month so far
+      // instead of an empty panel.
+      let lastMonth = subMonths(new Date(), 1);
+      let { data, prevData } = await fetchMonth(lastMonth);
+      if (!data || data.length < 3) {
+        lastMonth = new Date();
+        ({ data, prevData } = await fetchMonth(lastMonth));
+      }
 
-      if (!data || data.length < 3) { setLoaded(true); return; } // not enough to summarise
+      if (!data || data.length < 1) { setLoaded(true); return; }
 
       const moods = data.map((c) => c.mood_int).filter((m): m is number => typeof m === 'number');
 
