@@ -49,14 +49,6 @@ function categoryFor(r: Row): Exclude<Filter, 'all'> {
   return 'checkins';
 }
 
-const CREAM = 'hsl(var(--cream))';
-const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
-const INK = 'hsl(var(--ink))';
-const INK_SOFT = 'hsl(var(--ink-soft))';
-const MUTED = 'hsl(var(--ink-muted))';
-const FOREST = 'hsl(var(--forest))';
-const SAGE = 'hsl(var(--sage))';
-
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
 const DB_FETCH_BATCH = 500;
@@ -196,266 +188,141 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
+  const FILTERS: { id: Filter; label: string }[] = [
+    { id: 'all', label: t('historyPage.filters.all') },
+    { id: 'checkins', label: t('historyPage.filters.checkins') },
+    { id: 'journal', label: t('historyPage.filters.journal') },
+    { id: 'ritual', label: t('historyPage.filters.ritual') },
+    { id: 'toolkit', label: t('historyPage.filters.toolkit') },
+  ];
 
   if (authLoading) {
-    return <div className="route-frame" style={{ background: CREAM }} aria-hidden />;
+    return <div className="route-frame" aria-hidden />;
   }
 
   return (
-    <div
-      style={{
-        background: CREAM,
-        minHeight: '100vh',
-        paddingBottom: 110,
-        fontFamily: "'DM Sans', sans-serif",
-        color: INK,
-      }}
-    >
+    <div className="min-h-screen bg-background text-foreground pb-28">
       <DesktopShell>
-      {/* Header */}
-      <header
-        style={{
-          padding: '16px 20px 14px',
-          background: CREAM,
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-        }}
-      >
-        <div
-          className="w-full max-w-screen-md mx-auto lg:max-w-none lg:mx-0"
-          style={{ display: 'flex', alignItems: 'center', gap: 10 }}
-        >
-          <button
-            type="button"
-            onClick={() => goBack()}
-            aria-label={t('historyPage.back')}
-            style={{
-              color: '#6b6558',
-              display: 'inline-flex',
-              padding: 2,
-              background: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            <ArrowLeft size={18} />
-          </button>
-        </div>
-      </header>
-
-      <main className="w-full max-w-screen-md mx-auto xl:max-w-3xl xl:mx-0" style={{ padding: '0 20px' }}>
-        {/* Quiet title */}
-        <div style={{ marginTop: 8, marginBottom: 28 }}>
-          <p
-            style={{
-              fontSize: 10,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              color: SAGE,
-              fontWeight: 700,
-              margin: 0,
-            }}
-          >
-            {t('historyPage.eyebrow')}
-          </p>
-          <h1
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontStyle: 'italic',
-              fontWeight: 500,
-              fontSize: 26,
-              color: FOREST,
-              margin: '6px 0 4px 0',
-              lineHeight: 1.2,
-              letterSpacing: '-0.01em',
-            }}
-          >
-            {t('historyPage.title')}
-          </h1>
-        </div>
-
-
-        {/* One compact filter control */}
-        <div
-          role="tablist"
-          aria-label={t('historyPage.filterAria')}
-          style={{ display: 'flex', gap: 6, marginBottom: 24, flexWrap: 'wrap' }}
-        >
-          {([
-            { id: 'all', label: t('historyPage.filters.all') },
-            { id: 'checkins', label: t('historyPage.filters.checkins') },
-            { id: 'journal', label: t('historyPage.filters.journal') },
-            { id: 'ritual', label: t('historyPage.filters.ritual') },
-            { id: 'toolkit', label: t('historyPage.filters.toolkit') },
-          ] as { id: Filter; label: string }[]).map((f) => {
-            const active = filter === f.id;
-            return (
-              <button
-                key={f.id}
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(f.id)}
-                style={{
-                  border: active ? `1px solid ${SAGE}` : `1px solid ${SOFT_BORDER}`,
-                  background: active ? SAGE : 'transparent',
-                  color: active ? 'hsl(var(--card))' : MUTED,
-                  borderRadius: 999,
-                  padding: '6px 12px',
-                  cursor: 'pointer',
-                  fontSize: 12.5,
-                  fontWeight: active ? 600 : 400,
-                  fontFamily: 'inherit',
-                  transition: 'all 0.15s',
-                }}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Timeline */}
-        {loading ? (
-          <p
-            style={{
-              color: MUTED,
-              fontSize: 14,
-              textAlign: 'center',
-              padding: 40,
-              fontFamily: "'Cormorant Garamond', serif",
-              fontStyle: 'italic',
-              margin: 0,
-            }}
-          >
-            {t('historyPage.gathering')}
-          </p>
-        ) : fetchError ? (
-          <div style={{ textAlign: 'center', padding: '48px 16px' }}>
-            <p
-              style={{
-                color: INK_SOFT,
-                fontSize: 18,
-                margin: 0,
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: 'italic',
-                lineHeight: 1.55,
-              }}
-            >
-              {t('historyPage.loadError', { defaultValue: "Couldn't load your history. Check your connection and try again." })}
-            </p>
+        {/* Header */}
+        <header className="sticky top-0 z-20 bg-background px-5 pt-4 pb-3.5">
+          <div className="w-full max-w-screen-md mx-auto lg:max-w-none lg:mx-0 flex items-center gap-2.5">
             <button
               type="button"
-              onClick={loadFirstPage}
-              style={{
-                marginTop: 16,
-                fontSize: 14,
-                color: INK_SOFT,
-                textDecoration: 'underline',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-              }}
+              onClick={() => goBack()}
+              aria-label={t('historyPage.back')}
+              className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
             >
-              {t('historyPage.tryAgain', { defaultValue: 'Try again' })}
+              <ArrowLeft size={18} />
             </button>
           </div>
-        ) : filtered.length === 0 ? (
-          <p
-            style={{
-              color: INK_SOFT,
-              fontSize: 18,
-              textAlign: 'center',
-              padding: '48px 16px',
-              margin: 0,
-              fontFamily: "'Cormorant Garamond', serif",
-              fontStyle: 'italic',
-              lineHeight: 1.55,
-            }}
-          >
-            {t('historyPage.emptyState')}
-          </p>
-        ) : (
-          <>
-            {grouped.map((group, gi) => (
-              <section key={group.key} style={{ marginBottom: 32 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                    marginBottom: 14,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: 10,
-                      letterSpacing: '0.22em',
-                      color: SAGE,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {group.label}
-                  </span>
-                  <span style={{ flex: 1, height: 1, background: SOFT_BORDER }} />
-                </div>
-                <ul
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 12,
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: 0,
-                  }}
-                >
-                  {group.items.map((r, i) => (
-                    <li
-                      key={r.id}
-                      style={{ animation: `hFade 0.2s ease ${(gi * 0.05) + (i * 0.02)}s both` }}
-                    >
-                      {(() => {
-                        const open = () => navigate(`/journal/entry/${r.id}`);
-                        // Each kind of entry reads as itself, not as one card
-                        // with a different label on top.
-                        switch (categoryFor(r)) {
-                          case 'journal': return <JournalCard entry={r} onOpen={open} />;
-                          case 'ritual': return <RitualCard entry={r} onOpen={open} />;
-                          case 'toolkit': return <ReflectionCard entry={r} onOpen={open} />;
-                          default: return <CheckinCard entry={r} onOpen={open} />;
-                        }
-                      })()}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+        </header>
 
-            {hasMore && (
-              <div style={{ marginTop: 8, textAlign: 'center' }}>
+        <main className="w-full max-w-screen-md mx-auto xl:max-w-3xl xl:mx-0 px-5">
+          {/* Quiet title */}
+          <div className="mt-2 mb-7">
+            <p className="eyebrow">{t('historyPage.eyebrow')}</p>
+            <h1 className="font-display italic font-medium text-[26px] text-forest mt-1.5 leading-tight tracking-tight">
+              {t('historyPage.title')}
+            </h1>
+          </div>
+
+          {/* One compact filter control */}
+          <div
+            role="tablist"
+            aria-label={t('historyPage.filterAria')}
+            className="flex flex-wrap gap-1.5 mb-6"
+          >
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
                 <button
-                  type="button"
-                  onClick={loadMore}
-                  disabled={fetchingMore}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    padding: '8px 16px',
-                    cursor: fetchingMore ? 'default' : 'pointer',
-                    fontSize: 13,
-                    color: MUTED,
-                    fontFamily: 'inherit',
-                    textDecoration: 'underline',
-                    textUnderlineOffset: 4,
-                  }}
+                  key={f.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(f.id)}
+                  className={`rounded-full px-3 py-1.5 text-[12.5px] transition-colors border ${
+                    active
+                      ? 'border-sage bg-sage text-card font-semibold'
+                      : 'border-sage/[0.18] text-ink-muted font-normal'
+                  }`}
                 >
-                  {fetchingMore ? t('historyPage.loadingMore') : t('historyPage.viewAllEntries')}
+                  {f.label}
                 </button>
-              </div>
-            )}
-          </>
-        )}
-      </main>
+              );
+            })}
+          </div>
+
+          {/* Timeline */}
+          {loading ? (
+            <p className="font-display italic text-sm text-ink-muted text-center py-10">
+              {t('historyPage.gathering')}
+            </p>
+          ) : fetchError ? (
+            <div className="text-center py-12 px-4">
+              <p className="font-display italic text-lg text-ink-soft leading-relaxed">
+                {t('historyPage.loadError', { defaultValue: "Couldn't load your history. Check your connection and try again." })}
+              </p>
+              <button
+                type="button"
+                onClick={loadFirstPage}
+                className="mt-4 text-sm text-ink-soft underline underline-offset-2"
+              >
+                {t('historyPage.tryAgain', { defaultValue: 'Try again' })}
+              </button>
+            </div>
+          ) : filtered.length === 0 ? (
+            <p className="font-display italic text-lg text-ink-soft text-center py-12 px-4 leading-relaxed">
+              {t('historyPage.emptyState')}
+            </p>
+          ) : (
+            <>
+              {grouped.map((group, gi) => (
+                <section key={group.key} className="mb-8">
+                  <div className="flex items-center gap-3 mb-3.5">
+                    <span className="text-[10px] tracking-[0.22em] text-sage font-bold">
+                      {group.label}
+                    </span>
+                    <span className="flex-1 h-px bg-sage/[0.18]" />
+                  </div>
+                  <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                    {group.items.map((r, i) => (
+                      <li
+                        key={r.id}
+                        className="animate-fade-in"
+                        style={{ animationDelay: `${(gi * 0.05) + (i * 0.02)}s` }}
+                      >
+                        {(() => {
+                          const open = () => navigate(`/journal/entry/${r.id}`);
+                          // Each kind of entry reads as itself, not as one card
+                          // with a different label on top.
+                          switch (categoryFor(r)) {
+                            case 'journal': return <JournalCard entry={r} onOpen={open} />;
+                            case 'ritual': return <RitualCard entry={r} onOpen={open} />;
+                            case 'toolkit': return <ReflectionCard entry={r} onOpen={open} />;
+                            default: return <CheckinCard entry={r} onOpen={open} />;
+                          }
+                        })()}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+
+              {hasMore && (
+                <div className="mt-2 text-center">
+                  <button
+                    type="button"
+                    onClick={loadMore}
+                    disabled={fetchingMore}
+                    className="px-4 py-2 text-[13px] text-ink-muted underline underline-offset-4 disabled:cursor-default"
+                  >
+                    {fetchingMore ? t('historyPage.loadingMore') : t('historyPage.viewAllEntries')}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </main>
       </DesktopShell>
 
       <MobileBottomNav />
