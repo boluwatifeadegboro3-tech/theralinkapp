@@ -206,8 +206,8 @@ serve(async (req) => {
         (weekCounts.get(pref.user_id) || 0) >= 7 &&
         !recentlyMilestoned.has(pref.user_id)
       ) {
-        milestoneUserIds.add(pref.user_id);
         if (!planned.has(pref.user_id)) {
+          milestoneUserIds.add(pref.user_id);
           planned.set(pref.user_id, {
             title: "A full week of check-ins",
             body: "Seven days in a row — a real milestone. See how the week looked.",
