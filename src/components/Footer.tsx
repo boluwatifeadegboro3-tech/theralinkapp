@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Lock, Globe } from 'lucide-react';
 
 export function Footer() {
   const { t } = useTranslation('common');
@@ -124,10 +125,10 @@ export function Footer() {
           <p className="font-sans text-[13px] text-muted-foreground">© {year} Theralink</p>
           <div className="flex items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border-[1.5px] border-card-border text-muted-foreground text-[13px] font-sans">
-              🔒 {t('footer.badgeGdpr', 'GDPR')}
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeGdpr', 'GDPR')}
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border-[1.5px] border-card-border text-muted-foreground text-[13px] font-sans">
-              🇬🇧 {t('footer.badgeUk', 'UK')}
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeUk', 'UK')}
             </span>
           </div>
         </div>

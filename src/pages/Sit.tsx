@@ -32,7 +32,7 @@ export default function Sit() {
             aria-hidden
             className="mx-auto h-16 w-16 rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(74,124,106,0.25) 0%, rgba(74,124,106,0) 70%)',
+              background: 'radial-gradient(circle, hsl(var(--sage) / 0.25) 0%, hsl(var(--sage) / 0) 70%)',
               animation: 'sit-breath 8s ease-in-out infinite',
             }}
           />

@@ -25,7 +25,7 @@ const SAGE = 'hsl(var(--sage))';
 const FOREST = 'hsl(var(--forest))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
-const SOFT_BORDER = 'rgba(74,124,106,0.18)';
+const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
 
 function isEvening(e: Entry): boolean {
   const mode = (e.mode || '').toLowerCase();

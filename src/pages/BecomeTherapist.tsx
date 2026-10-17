@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail, Star } from 'lucide-react';
+import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -87,7 +87,9 @@ export default function BecomeTherapist() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">Theralink</span>
+            <span className="font-display font-light text-lg tracking-tight text-foreground">
+              Thera<span className="text-primary">link</span>
+            </span>
           </button>
           <div className="flex items-center gap-2">
             {!user && (
@@ -108,28 +110,12 @@ export default function BecomeTherapist() {
                 <Award className="h-4 w-4" />
                 {t('becomeTherapistPage.heroBadge')}
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+              <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
                 {t('becomeTherapistPage.heroTitle')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 {t('becomeTherapistPage.heroSubtitle')}
               </p>
-
-              {/* Social proof */}
-              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-sm text-muted-foreground">
-                <div className="flex -space-x-2 shrink-0">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-background flex items-center justify-center">
-                      <span className="text-xs text-primary font-medium">{String.fromCharCode(65 + i)}</span>
-                    </div>
-                  ))}
-                </div>
-                <span className="text-center">{t('becomeTherapistPage.joinedByTherapists')}</span>
-                <div className="flex items-center gap-1 text-primary shrink-0 whitespace-nowrap">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <span className="font-medium text-foreground">4.9</span>
-                </div>
-              </div>
 
               {/* Application Status or CTA */}
               {existingApplication ? (
@@ -169,7 +155,7 @@ export default function BecomeTherapist() {
                           <TheralinkMark className="h-3 w-3" />
                           {t('becomeTherapistPage.applicationApproved')}
                         </div>
-                        <h3 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.welcomeToNetwork')}</h3>
+                        <h3 className="font-display font-light text-xl text-foreground">{t('becomeTherapistPage.welcomeToNetwork')}</h3>
                         <p className="text-muted-foreground text-sm">
                           {t('becomeTherapistPage.consoleReady')}
                         </p>
@@ -253,25 +239,25 @@ export default function BecomeTherapist() {
 
             {/* ─── Benefits ─── */}
             <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">{t('becomeTherapistPage.whyJoinTitle')}</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.whyJoinTitle')}</h2>
+              <div className="grid sm:grid-cols-2 border-t border-border">
                 {benefits.map((benefit) => (
-                  <Card key={benefit.title} className="border-border hover:border-primary/30 transition-colors">
-                    <CardContent className="pt-6 text-center space-y-3">
-                      <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
-                        <benefit.icon className="h-6 w-6 text-primary" />
-                      </div>
-                      <h3 className="font-semibold text-foreground">{benefit.title}</h3>
-                      <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                    </CardContent>
-                  </Card>
+                  <div key={benefit.title} className="flex items-start gap-4 border-b border-border py-6 sm:px-6">
+                    <div className="w-10 h-10 shrink-0 rounded-[10px] bg-primary/10 flex items-center justify-center">
+                      <benefit.icon className="h-5 w-5 text-primary" strokeWidth={1.6} />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>
 
             {/* ─── How It Works ─── */}
             <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">{t('becomeTherapistPage.howItWorksTitle')}</h2>
+              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.howItWorksTitle')}</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
                 {steps.map((s, i) => (
                   <div key={s.step} className="relative">
@@ -315,7 +301,7 @@ export default function BecomeTherapist() {
 
             {/* ─── Pricing ─── */}
             <section className="mb-16 max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
+              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
               <p className="text-center text-muted-foreground text-sm mb-8">{t('becomeTherapistPage.pricingSubtitle')}</p>
               <div className="grid sm:grid-cols-3 gap-4">
                 <Card className="border-border">
@@ -380,7 +366,7 @@ export default function BecomeTherapist() {
                     <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
                       <TheralinkMark className="h-7 w-7 text-primary" />
                     </div>
-                    <h2 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
+                    <h2 className="font-display font-light text-xl text-foreground">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
                     <p className="text-muted-foreground text-sm">
                       {t('becomeTherapistPage.joinNetworkDesc')}
                     </p>

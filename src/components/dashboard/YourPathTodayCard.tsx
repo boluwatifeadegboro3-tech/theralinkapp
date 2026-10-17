@@ -76,10 +76,10 @@ export function YourPathTodayCard() {
       style={{
         background: 'hsl(var(--card))',
         borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid rgba(74,124,106,0.14)',
+        border: '1px solid hsl(var(--sage) / 0.14)',
         borderLeftWidth: 3,
         borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
       }}
     >
       {/* `layout` on this section animates its height smoothly when the
@@ -519,7 +519,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(74,124,106,0.10)' }}
+          style={{ background: 'hsl(var(--sage) / 0.10)' }}
         >
           <TheralinkLogo size="sm" />
         </div>
@@ -540,11 +540,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             </em>
           </h3>
           {safetyMode ? (
-            <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
+            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
               {t('todaysFocus.path.safetyMessage')}
             </p>
           ) : planSummary ? (
-            <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
+            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
               {planSummary}
             </p>
           ) : null}
@@ -554,14 +554,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (
         <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">
-          <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
+          <span className="text-overline uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
           {visibleCarryingItems.map((item) => (
             <span
               key={item.label}
-              className="inline-flex items-center gap-1 rounded-full pl-2.5 pr-1 py-0.5 text-[11.5px]"
-              style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: 'hsl(var(--forest))' }}
+              className="inline-flex items-center gap-1 rounded-full pl-2.5 pr-1 py-0.5 text-caption"
+              style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)', color: 'hsl(var(--forest))' }}
             >
               <button type="button" onClick={onEditLifeContext}>{item.label}</button>
               <button
@@ -578,7 +578,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <button
               type="button"
               onClick={() => setCarryingOpen(true)}
-              className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
+              className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-caption font-medium text-foreground/80"
             >
               View all
             </button>
@@ -587,7 +587,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       )}
 
       {carryingLabels.length > MAX_FOCUS_AREAS && (
-        <p className="mb-3 text-[12px] leading-5 text-muted-foreground">
+        <p className="mb-3 text-xs leading-5 text-muted-foreground">
           {t('todaysFocus.path.manyFocusAreasNote', { count: MAX_FOCUS_AREAS })}
         </p>
       )}
@@ -614,7 +614,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Progress */}
       {totalActions > 0 && !safetyMode && (
         <div className="flex items-center justify-between mb-2.5">
-          <p className="text-[12px] font-medium text-foreground/80">
+          <p className="text-xs font-medium text-foreground/80">
             {t('todaysFocus.path.progressLabel')} · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> {t('todaysFocus.path.actionsLabel')}
           </p>
           {generating && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
@@ -624,7 +624,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {allDone && (
         <div
           className="flex items-center gap-3 rounded-xl px-3 py-3 mb-2"
-          style={{ background: 'rgba(74,124,106,0.08)', border: '1px solid rgba(74,124,106,0.18)' }}
+          style={{ background: 'hsl(var(--sage) / 0.08)', border: '1px solid hsl(var(--sage) / 0.18)' }}
         >
           <span
             className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
@@ -662,7 +662,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <button
             type="button"
             onClick={() => navigate('/focus/goal')}
-            className="mb-2 block text-left text-[12px] underline-offset-2 hover:underline"
+            className="mb-2 block text-left text-xs underline-offset-2 hover:underline"
             style={{ color: FOREST }}
           >
             {t(goalActions.length === 1 ? 'todaysFocus.path.goalStepsNoteOne' : 'todaysFocus.path.goalStepsNoteOther', {
@@ -688,14 +688,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     <button
                       type="button"
                       onClick={() => navigate('/focus/goal')}
-                      className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
+                      className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                       style={{ color: FOREST }}
                     >
                       <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
                       {groupLabel}
                     </button>
                   ) : (
-                    <p className="flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                    <p className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
                       {groupLabel}
                     </p>
                   )}
@@ -711,19 +711,19 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 onClick={(e) => { if (done) e.stopPropagation(); }}
                 className="rounded-xl px-3 py-2.5"
                 style={{
-                  background: done ? 'rgba(74,124,106,0.05)' : 'rgba(74,124,106,0.08)',
-                  border: `1px solid ${done ? 'rgba(74,124,106,0.35)' : 'rgba(74,124,106,0.16)'}`,
+                  background: done ? 'hsl(var(--sage) / 0.05)' : 'hsl(var(--sage) / 0.08)',
+                  border: `1px solid ${done ? 'hsl(var(--sage) / 0.35)' : 'hsl(var(--sage) / 0.16)'}`,
                 }}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                     style={{
-                      background: done ? SAGE : 'rgba(74,124,106,0.14)',
+                      background: done ? SAGE : 'hsl(var(--sage) / 0.14)',
                       color: done ? 'hsl(var(--cream))' : SAGE,
                     }}
                   >
-                    {done ? <Check className="h-4 w-4" /> : <span className="text-[13px] font-semibold">{idx + 1}</span>}
+                    {done ? <Check className="h-4 w-4" /> : <span className="text-label font-semibold">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
                     {(r.concern || r.duration_min) && (
@@ -731,14 +731,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); navigate('/focus/goal'); }}
-                          className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
+                          className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                           style={{ color: FOREST }}
                         >
                           <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
                           {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
                         </button>
                       ) : (
-                        <p className="mb-1 flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                        <p className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
                           {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
                         </p>
                       )
@@ -751,12 +751,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.title}
                     </p>
                     {r.body && !done && (
-                      <p className="text-[12.5px] mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
+                      <p className="text-body-xs mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
                     )}
 
 
                     {r.reason && !done && (
-                      <p className="text-[11.5px] mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
+                      <p className="text-caption mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
                     )}
                   </div>
                 </div>
@@ -769,7 +769,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       <button
                         type="button"
                         onClick={() => handleComplete(r)}
-                        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium"
+                        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium"
                         style={{ background: SAGE, color: '#fff' }}
                       >
                         <Check className="h-3 w-3" /> {t('todaysFocus.path.done')}
@@ -781,8 +781,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                             startRightNowSequence(pendingStepsForSequence);
                             navigate(withRightNowMarker(r.route!, r.id));
                           }}
-                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
-                          style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium border"
+                          style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
                         >
                           {t('todaysFocus.path.open')} <ArrowRight className="h-3 w-3" />
                         </button>
@@ -791,30 +791,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   )}
                   {done && !actionFeedback[r.id] && (
                     <>
-                      <span className="inline-flex items-center gap-1 text-[12px] mr-1" style={{ color: SAGE }}>
+                      <span className="inline-flex items-center gap-1 text-xs mr-1" style={{ color: SAGE }}>
                         <Check className="h-3 w-3" /> {t('todaysFocus.path.completed')}
                       </span>
-                      <span className="text-[11.5px] text-muted-foreground mr-0.5">{t('todaysFocus.path.didThatHelp')}</span>
+                      <span className="text-caption text-muted-foreground mr-0.5">{t('todaysFocus.path.didThatHelp')}</span>
                       <button
                         type="button"
                         onClick={() => handleActionFeedback(r, 'helpful')}
-                        className="rounded-full px-2.5 py-1 text-[11.5px] font-medium border"
-                        style={{ borderColor: 'rgba(74,124,106,0.3)', color: SAGE, background: 'transparent' }}
+                        className="rounded-full px-2.5 py-1 text-caption font-medium border"
+                        style={{ borderColor: 'hsl(var(--sage) / 0.3)', color: SAGE, background: 'transparent' }}
                       >
                         {t('todaysFocus.path.yes')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleActionFeedback(r, 'difficult')}
-                        className="rounded-full px-2.5 py-1 text-[11.5px] font-medium border"
-                        style={{ borderColor: 'rgba(74,124,106,0.3)', color: 'hsl(var(--muted-foreground))', background: 'transparent' }}
+                        className="rounded-full px-2.5 py-1 text-caption font-medium border"
+                        style={{ borderColor: 'hsl(var(--sage) / 0.3)', color: 'hsl(var(--muted-foreground))', background: 'transparent' }}
                       >
                         {t('todaysFocus.path.notReally')}
                       </button>
                     </>
                   )}
                   {done && actionFeedback[r.id] && (
-                    <span className="inline-flex items-center gap-1 text-[12px]" style={{ color: SAGE }}>
+                    <span className="inline-flex items-center gap-1 text-xs" style={{ color: SAGE }}>
                       <Check className="h-3 w-3" /> {t('todaysFocus.path.completed')}
                       {actionFeedback[r.id] === 'helpful' && t('todaysFocus.path.helpedSuffix')}
                       {actionFeedback[r.id] === 'difficult' && t('todaysFocus.path.notedSuffix')}
@@ -832,8 +832,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <button
               type="button"
               onClick={() => navigate('/focus/steps')}
-              className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium"
-              style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)', color: SAGE }}
+              className="w-full rounded-xl px-3 py-2.5 text-body-xs font-medium"
+              style={{ background: 'hsl(var(--sage) / 0.06)', border: '1px solid hsl(var(--sage) / 0.18)', color: SAGE }}
             >
               View {hiddenActionCount} more steps
             </button>
@@ -846,12 +846,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <li
                 key={`sk-${i}`}
                 className="rounded-xl px-3 py-3.5 flex items-center gap-3 animate-pulse"
-                style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.10)' }}
+                style={{ background: 'hsl(var(--sage) / 0.05)', border: '1px solid hsl(var(--sage) / 0.10)' }}
               >
-                <div className="h-8 w-8 rounded-full" style={{ background: 'rgba(74,124,106,0.14)' }} />
+                <div className="h-8 w-8 rounded-full" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
                 <div className="flex-1 space-y-1.5">
-                  <div className="h-3 w-1/3 rounded" style={{ background: 'rgba(74,124,106,0.14)' }} />
-                  <div className="h-2.5 w-2/3 rounded" style={{ background: 'rgba(74,124,106,0.10)' }} />
+                  <div className="h-3 w-1/3 rounded" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
+                  <div className="h-2.5 w-2/3 rounded" style={{ background: 'hsl(var(--sage) / 0.10)' }} />
                 </div>
               </li>
             ))}
@@ -864,10 +864,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {allDone && !restingUntilTomorrow && (
         <div
           className="mt-3 rounded-xl p-3.5"
-          style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)' }}
+          style={{ background: 'hsl(var(--sage) / 0.06)', border: '1px solid hsl(var(--sage) / 0.18)' }}
         >
           <p className="text-sm font-medium text-foreground mb-1">{t('todaysFocus.path.doneForToday')}</p>
-          <p className="text-[13px] text-foreground/80 leading-snug mb-2.5">
+          <p className="text-label text-foreground/80 leading-snug mb-2.5">
             {t('todaysFocus.path.whatNext')}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -875,7 +875,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               type="button"
               disabled={generating}
               onClick={() => void regeneratePlan()}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-xs font-medium disabled:opacity-60"
               style={{ background: SAGE, color: '#fff' }}
             >
               <ArrowRight className="h-3.5 w-3.5" />
@@ -886,8 +886,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 type="button"
                 disabled={generating}
                 onClick={() => void regeneratePlan({ customText: alternativesHint })}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border disabled:opacity-60"
-                style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-xs font-medium border disabled:opacity-60"
+                style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
               >
                 <Pencil className="h-3.5 w-3.5" /> {t('todaysFocus.path.getOtherRecommendations')}
               </button>
@@ -895,8 +895,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <button
               type="button"
               onClick={() => setRestingUntilTomorrow(true)}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
-              style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-xs font-medium border"
+              style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
             >
               <Moon className="h-3.5 w-3.5" /> {t('todaysFocus.path.comeBackTomorrow')}
             </button>
@@ -906,16 +906,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <button
                 type="button"
                 onClick={() => navigate('/support-chat?from=focus_complete')}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
-                style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-xs font-medium border"
+                style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
               >
                 <MessageCircle className="h-3.5 w-3.5" /> {t('todaysFocus.path.talkToThera')}
               </button>
               <button
                 type="button"
                 onClick={handleTalkToTherapist}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
-                style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-xs font-medium border"
+                style={{ borderColor: 'hsl(var(--sage) / 0.35)', color: SAGE, background: 'transparent' }}
               >
                 <UserRound className="h-3.5 w-3.5" />
                 {hasTherapist ? t('todaysFocus.path.talkToTherapist') : t('todaysFocus.path.findTherapist')}
@@ -933,7 +933,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             type="button"
             onClick={() => navigate('/profile/focus-areas')}
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
+            style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)', color: SAGE }}
           >
             <Pencil className="h-3.5 w-3.5" /> {t('todaysFocus.path.changeFocusAreas')}
           </button>

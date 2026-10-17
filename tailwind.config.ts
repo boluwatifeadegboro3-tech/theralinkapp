@@ -49,6 +49,15 @@ export default {
   				'monospace'
   			]
   		},
+  		fontSize: {
+  			/* Named steps for the micro-copy sizes used in dashboard/focus
+  			   cards (eyebrows, chip labels, inline meta), replacing one-off
+  			   arbitrary pixel values with a consistent scale. */
+  			overline: '11px',
+  			caption: '11.5px',
+  			'body-xs': '12.5px',
+  			label: '13px'
+  		},
   		colors: {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',

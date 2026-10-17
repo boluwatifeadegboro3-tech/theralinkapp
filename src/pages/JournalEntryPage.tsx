@@ -213,9 +213,9 @@ function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
  */
 function SectionCard({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl p-5" style={{ background: '#f7f4ee', border: '1px solid rgba(74,124,106,0.16)' }}>
+    <section className="rounded-2xl p-5" style={{ background: '#f7f4ee', border: '1px solid hsl(var(--sage) / 0.16)' }}>
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: 'rgba(74,124,106,0.12)' }}>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: 'hsl(var(--sage) / 0.12)' }}>
           <Icon className="h-3.5 w-3.5" style={{ color: FOREST }} />
         </span>
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{label}</p>
@@ -239,7 +239,7 @@ function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry;
     <div className="flex items-center gap-3"><MessageCircle className="h-5 w-5" style={{ color: FOREST }} /><h1 className="font-display text-3xl">{checkInHeading(entry, t)}</h1></div>
 
     <SectionCard icon={MessageCircle} label={t('journalEntryPage.conversationAriaLabel')}>
-      {merged.length > 0 ? <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{merged.map((item, index) => <div key={`${index}-${item.question}`} className={index === 0 ? 'pb-4' : 'py-4'}>
+      {merged.length > 0 ? <div className="divide-y" style={{ borderColor: 'hsl(var(--sage) / 0.14)' }}>{merged.map((item, index) => <div key={`${index}-${item.question}`} className={index === 0 ? 'pb-4' : 'py-4'}>
         <p className="text-[16px] font-semibold leading-6 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
         {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap text-[15px] leading-7 text-foreground/85">{answer}</p>)}
       </div>)}</div> : <p className="whitespace-pre-wrap text-[15px] leading-7 text-foreground/85">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
@@ -253,21 +253,21 @@ function CheckInReader({ entry, turns, feelings, bodyZones, t }: { entry: Entry;
       {(entry.mood_int != null || entry.stress_int != null) && <p className="text-[15px] leading-7">{moodStressSentence(entry.mood_int, entry.stress_int, t)}</p>}
       {feelings.length > 0 && <div className="mt-3">
         <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.alsoCameUp')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">{feelings.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid rgba(74,124,106,0.18)' }}>{tag}</span>)}</div>
+        <div className="mt-2 flex flex-wrap gap-2">{feelings.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}>{tag}</span>)}</div>
       </div>}
       {bodyZones.length > 0 && <div className="mt-3">
         <p className="text-xs font-medium text-muted-foreground">{t('journalEntryPage.noticedInBody')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">{bodyZones.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid rgba(74,124,106,0.18)' }}>{tag}</span>)}</div>
+        <div className="mt-2 flex flex-wrap gap-2">{bodyZones.map((tag) => <span key={tag} className="rounded-full bg-card px-3 py-1 text-xs font-medium" style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}>{tag}</span>)}</div>
       </div>}
     </SectionCard>}
 
     {steps.length > 0 && <SectionCard icon={ListChecks} label={t('journalEntryPage.whatWasSuggested')}>
-      <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{steps.map((step, index) => <div key={step.id} className={index === 0 ? 'pb-3' : 'py-3'}><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>
+      <div className="divide-y" style={{ borderColor: 'hsl(var(--sage) / 0.14)' }}>{steps.map((step, index) => <div key={step.id} className={index === 0 ? 'pb-3' : 'py-3'}><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>
       {entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}
     </SectionCard>}
 
     {completions.length > 0 && <SectionCard icon={CheckCircle2} label={t('journalEntryPage.whatYouDid')}>
-      <div className="divide-y" style={{ borderColor: 'rgba(74,124,106,0.14)' }}>{completions.map((item, index) => {
+      <div className="divide-y" style={{ borderColor: 'hsl(var(--sage) / 0.14)' }}>{completions.map((item, index) => {
         const currentTitle = (item.source_id && stepById.get(item.source_id)?.title) || item.action_title;
         return <div key={item.id} className={index === 0 ? 'pb-3' : 'py-3'}><p className="font-medium">{currentTitle}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>;
       })}</div>

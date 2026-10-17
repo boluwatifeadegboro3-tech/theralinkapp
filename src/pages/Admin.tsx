@@ -333,7 +333,7 @@ export default function Admin() {
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-5xl mx-auto xl:max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground mb-1">{t('header.title')}</h1>
+            <h1 className="font-display font-light text-2xl text-foreground mb-1">{t('header.title')}</h1>
             <p className="text-muted-foreground">{t('adminPage.subtitle')}</p>
           </div>
 

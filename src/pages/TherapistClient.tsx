@@ -203,7 +203,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
       <Card>
         <CardContent className="p-8 text-center">
           <Brain className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noAssessmentsYet')}</h3>
+          <h3 className="font-display font-light text-lg mb-2">{t('clientDetail.noAssessmentsYet')}</h3>
           <p className="text-muted-foreground">
             {t('clientDetail.noAssessmentsBody')}
           </p>
@@ -227,7 +227,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-2xl font-bold">{stats.phq9.latest.total_score}/27</p>
+                  <p className="font-display font-light text-2xl tabular-nums">{stats.phq9.latest.total_score}/27</p>
                   <Badge className={
                     stats.phq9.latest.severity === 'minimal' ? 'bg-green-100 text-green-800' :
                     stats.phq9.latest.severity === 'mild' ? 'bg-yellow-100 text-yellow-800' :
@@ -264,7 +264,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-2xl font-bold">{stats.gad7.latest.total_score}/21</p>
+                  <p className="font-display font-light text-2xl tabular-nums">{stats.gad7.latest.total_score}/21</p>
                   <Badge className={
                     stats.gad7.latest.severity === 'minimal' ? 'bg-green-100 text-green-800' :
                     stats.gad7.latest.severity === 'mild' ? 'bg-yellow-100 text-yellow-800' :
@@ -646,7 +646,7 @@ export default function TherapistClient() {
         <Card className="max-w-md w-full">
           <CardContent className="p-8 text-center space-y-4">
             <AlertTriangle className="h-10 w-10 text-muted-foreground mx-auto" />
-            <h2 className="text-lg font-semibold">{t('clientDetail.cantLoadClient')}</h2>
+            <h2 className="font-display font-light text-lg">{t('clientDetail.cantLoadClient')}</h2>
             <p className="text-sm text-muted-foreground">
               {loadError || t('clientDetail.cantLoadClientFallback')}
             </p>
@@ -682,7 +682,7 @@ export default function TherapistClient() {
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2">
               <TheralinkLogo size="sm" />
-              <span className="font-semibold text-foreground">
+              <span className="font-display font-light text-lg tracking-tight text-foreground">
                 {client.nickname || t('clientDetail.clientFallback')}
               </span>
               {client.is_external && (
@@ -730,71 +730,63 @@ export default function TherapistClient() {
 
         {/* Quick Stats. only for internal clients */}
         {!client.is_external && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                    moodTrend === 'up' ? 'bg-success/10' :
-                    moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
-                  }`}>
-                    {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
-                    {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
-                    {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold">
-                      {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.latestMood')}</p>
-                  </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  moodTrend === 'up' ? 'bg-success/10' :
+                  moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
+                }`}>
+                  {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
+                  {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
+                  {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
                 </div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Calendar className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold">{checkIns.length}</p>
-                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.checkInsLabel')}</p>
-                  </div>
+                <div>
+                  <p className="font-display font-light text-2xl tabular-nums">
+                    {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{t('clientDetail.stats.latestMood')}</p>
                 </div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                    <BookOpen className="h-5 w-5 text-accent-foreground" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold">{completions.length}</p>
-                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.modulesDone')}</p>
-                  </div>
+              </div>
+            </div>
+
+            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Calendar className="h-5 w-5 text-primary" />
                 </div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
-                    <FileText className="h-5 w-5 text-warning" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold">
-                      {assignments.filter(a => a.status !== 'completed').length}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.pendingTasks')}</p>
-                  </div>
+                <div>
+                  <p className="font-display font-light text-2xl tabular-nums">{checkIns.length}</p>
+                  <p className="text-xs text-muted-foreground">{t('clientDetail.stats.checkInsLabel')}</p>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+
+            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <BookOpen className="h-5 w-5 text-accent-foreground" />
+                </div>
+                <div>
+                  <p className="font-display font-light text-2xl tabular-nums">{completions.length}</p>
+                  <p className="text-xs text-muted-foreground">{t('clientDetail.stats.modulesDone')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                  <FileText className="h-5 w-5 text-warning" />
+                </div>
+                <div>
+                  <p className="font-display font-light text-2xl tabular-nums">
+                    {assignments.filter(a => a.status !== 'completed').length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{t('clientDetail.stats.pendingTasks')}</p>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -1058,7 +1050,7 @@ export default function TherapistClient() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noCheckInsYet')}</h3>
+                  <h3 className="font-display font-light text-lg mb-2">{t('clientDetail.noCheckInsYet')}</h3>
                   <p className="text-muted-foreground">
                     {t('clientDetail.noCheckInsBody')}
                   </p>
@@ -1080,11 +1072,11 @@ export default function TherapistClient() {
                         </div>
                         <div className="flex gap-4 text-sm">
                           <div className="text-center">
-                            <p className="text-2xl font-bold text-primary">{checkIn.mood_int}</p>
+                            <p className="font-display font-light text-2xl tabular-nums text-primary">{checkIn.mood_int}</p>
                             <p className="text-xs text-muted-foreground">{t('clientDetail.mood')}</p>
                           </div>
                           <div className="text-center">
-                            <p className="text-2xl font-bold text-destructive">{checkIn.stress_int}</p>
+                            <p className="font-display font-light text-2xl tabular-nums text-destructive">{checkIn.stress_int}</p>
                             <p className="text-xs text-muted-foreground">{t('clientDetail.stress')}</p>
                           </div>
                         </div>
@@ -1116,7 +1108,7 @@ export default function TherapistClient() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noAssignments')}</h3>
+                  <h3 className="font-display font-light text-lg mb-2">{t('clientDetail.noAssignments')}</h3>
                   <p className="text-muted-foreground">
                     {t('clientDetail.noAssignmentsBody')}
                   </p>

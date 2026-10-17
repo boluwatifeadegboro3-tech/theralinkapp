@@ -639,7 +639,7 @@ export default function TherapistOnboarding() {
         {/* Brand */}
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
-          <span className="font-display font-bold text-2xl tracking-tight text-foreground">
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">
             Thera<span className="text-primary">link</span>
           </span>
         </div>

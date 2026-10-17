@@ -61,12 +61,12 @@ export default function FocusSteps() {
 
         {focusLabels.length > 0 && (
           <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-3.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">{t('focusStepsPage.whatYouToldUs')}</p>
+            <p className="text-overline font-semibold uppercase tracking-wider text-primary">{t('focusStepsPage.whatYouToldUs')}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {focusLabels.map((label) => (
                 <span
                   key={label}
-                  className="inline-flex items-center rounded-full border border-primary/25 bg-background px-2.5 py-1 text-[12px] text-foreground"
+                  className="inline-flex items-center rounded-full border border-primary/25 bg-background px-2.5 py-1 text-xs text-foreground"
                 >
                   {label}
                 </span>
@@ -75,7 +75,7 @@ export default function FocusSteps() {
             <button
               type="button"
               onClick={() => navigate('/profile/focus-areas')}
-              className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-medium text-primary underline-offset-4 hover:underline"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
             >
               <Pencil className="h-3 w-3" /> {t('focusStepsPage.changeFocusAreas')}
             </button>
@@ -99,13 +99,13 @@ export default function FocusSteps() {
                 <button
                   type="button"
                   onClick={() => navigate('/focus/goal')}
-                  className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary underline-offset-2 hover:underline"
+                  className="flex items-center gap-1.5 text-overline font-semibold uppercase tracking-wider text-primary underline-offset-2 hover:underline"
                 >
                   <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {t('focusStepsPage.yourFocus', { label })}
                 </button>
               ) : (
-                <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                <h2 className="flex items-center gap-1.5 text-overline font-semibold uppercase tracking-wider text-primary">
                   {label}
                 </h2>
               )}
@@ -113,7 +113,7 @@ export default function FocusSteps() {
                 <button
                   type="button"
                   onClick={() => navigate('/focus/goal')}
-                  className="mt-0.5 block text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+                  className="mt-0.5 block text-overline text-muted-foreground underline-offset-2 hover:underline"
                 >
                   {t('focusStepsPage.seeGoalProgress')}
                 </button>
@@ -127,7 +127,7 @@ export default function FocusSteps() {
                       className="rounded-xl border border-border bg-card px-3 py-3"
                     >
                       {(rec.concern || rec.duration_min) && (
-                        <p className="mb-1 text-[11px] uppercase tracking-wider font-semibold text-primary">
+                        <p className="mb-1 text-overline uppercase tracking-wider font-semibold text-primary">
                           {[rec.concern, rec.duration_min ? `${rec.duration_min} min` : null].filter(Boolean).join(' · ')}
                         </p>
                       )}
@@ -139,10 +139,10 @@ export default function FocusSteps() {
                         {rec.title}
                       </p>
                       {rec.body && !done && (
-                        <p className="mt-0.5 text-[12.5px] leading-snug text-foreground/75">{rec.body}</p>
+                        <p className="mt-0.5 text-body-xs leading-snug text-foreground/75">{rec.body}</p>
                       )}
                       {rec.reason && !done && (
-                        <p className="mt-1 text-[11.5px] italic leading-snug text-muted-foreground">
+                        <p className="mt-1 text-caption italic leading-snug text-muted-foreground">
                           {rec.reason}
                         </p>
                       )}
@@ -152,7 +152,7 @@ export default function FocusSteps() {
                             <button
                               type="button"
                               onClick={() => complete(rec.id)}
-                              className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-medium text-primary-foreground"
+                              className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
                             >
                               <Check className="h-3 w-3" /> {t('focusStepsPage.done')}
                             </button>
@@ -163,7 +163,7 @@ export default function FocusSteps() {
                                   startRightNowSequence(pendingStepsForSequence);
                                   navigate(withRightNowMarker(rec.route!, rec.id));
                                 }}
-                                className="inline-flex items-center gap-1 rounded-full border border-primary/35 px-3 py-1.5 text-[12px] font-medium text-primary"
+                                className="inline-flex items-center gap-1 rounded-full border border-primary/35 px-3 py-1.5 text-xs font-medium text-primary"
                               >
                                 {t('focusStepsPage.open')} <ArrowRight className="h-3 w-3" />
                               </button>
@@ -171,7 +171,7 @@ export default function FocusSteps() {
                           </>
                         )}
                         {done && (
-                          <span className="inline-flex items-center gap-1 text-[12px] text-primary">
+                          <span className="inline-flex items-center gap-1 text-xs text-primary">
                             <Check className="h-3 w-3" /> {t('focusStepsPage.completed')}
                           </span>
                         )}

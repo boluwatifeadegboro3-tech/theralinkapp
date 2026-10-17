@@ -54,8 +54,8 @@ function ScaleRow({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[13px] font-medium" style={{ color: INK }}>{label}</p>
-        <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{hint}</span>
+        <p className="text-label font-medium" style={{ color: INK }}>{label}</p>
+        <span className="text-caption" style={{ color: INK_SOFT }}>{hint}</span>
       </div>
       <div className="mt-2.5 grid grid-cols-5 gap-1.5">
         {options.map((opt, i) => {
@@ -67,7 +67,7 @@ function ScaleRow({
               type="button"
               onClick={() => onChange(v)}
               aria-pressed={active}
-              className="rounded-xl px-1 py-2.5 text-[11.5px] transition-colors"
+              className="rounded-xl px-1 py-2.5 text-caption transition-colors"
               style={{
                 background: active ? FOREST : 'transparent',
                 color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -336,7 +336,7 @@ export function QuickCheckInCard() {
       <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
 
       {/* 1. Mood */}
-      <p className="text-[14px] font-medium mt-1" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</p>
+      <p className="text-label font-medium mt-1" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</p>
       <div className="mt-3 grid grid-cols-5 gap-1.5">
         {FACES.map((f) => (
           <button
@@ -347,13 +347,13 @@ export function QuickCheckInCard() {
             aria-pressed={mood === f.mood}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
             style={{
-              background: mood === f.mood ? 'rgba(74,124,106,0.12)' : 'transparent',
+              background: mood === f.mood ? 'hsl(var(--sage) / 0.12)' : 'transparent',
               border: `1px solid ${mood === f.mood ? 'hsl(var(--primary) / 0.45)' : 'hsl(var(--border))'}`,
             }}
           >
             <span className="text-2xl leading-none">{f.emoji}</span>
             <span
-              className="text-[11px]"
+              className="text-overline"
               style={{ color: mood === f.mood ? FOREST : INK_SOFT, fontWeight: mood === f.mood ? 600 : 400 }}
             >
               {t(`quickCheckInCard.faces.${f.key}`)}
@@ -378,8 +378,8 @@ export function QuickCheckInCard() {
 
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-baseline gap-3 flex-wrap">
-            <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.mindPrompt')}</p>
-            <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{t('quickCheckInCard.chooseAtLeastOne')}</span>
+            <p className="text-label font-medium" style={{ color: INK }}>{t('quickCheckInCard.mindPrompt')}</p>
+            <span className="text-caption" style={{ color: INK_SOFT }}>{t('quickCheckInCard.chooseAtLeastOne')}</span>
           </div>
           <button
             type="button"
@@ -402,7 +402,7 @@ export function QuickCheckInCard() {
                   type="button"
                   onClick={() => toggleTag(tag)}
                   aria-pressed={active}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors truncate"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors truncate"
                   style={{
                     background: active ? FOREST : 'transparent',
                     color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -436,7 +436,7 @@ export function QuickCheckInCard() {
                 type="button"
                 onClick={() => toggleTag('Nothing specific')}
                 aria-pressed={active}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors"
                 style={{
                   background: active ? FOREST : 'transparent',
                   color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -465,15 +465,15 @@ export function QuickCheckInCard() {
               }}
               placeholder={t('quickCheckInCard.addYourOwn')}
               aria-label={t('quickCheckInCard.addYourOwnTopicAriaLabel')}
-              className="w-full rounded-full px-3.5 py-2.5 text-[12.5px] bg-transparent outline-none text-center"
+              className="w-full rounded-full px-3.5 py-2.5 text-body-xs bg-transparent outline-none text-center"
               style={{ border: `1px solid ${FOREST}`, color: INK }}
             />
           ) : (
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
-              style={{ color: FOREST, border: '1px dashed rgba(74,124,106,0.45)' }}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors"
+              style={{ color: FOREST, border: '1px dashed hsl(var(--sage) / 0.45)' }}
             >
               <Plus className="h-3.5 w-3.5" />
               {t('quickCheckInCard.addYourOwn')}
@@ -507,15 +507,15 @@ export function QuickCheckInCard() {
             type="button"
             onClick={save}
             disabled={!canSave}
-            className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
+            className="rounded-full px-5 py-2.5 text-label font-medium disabled:opacity-50"
             style={{ background: FOREST, color: 'hsl(var(--primary-foreground))' }}
           >
             {saving ? t('quickCheckInCard.saving') : t('quickCheckInCard.logIt')}
           </button>
         </div>
         <div className="mt-5 border-t border-card-border/70 pt-4">
-          <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.exploreFurther')}</p>
-          <p className="mt-1 text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
+          <p className="text-label font-medium" style={{ color: INK }}>{t('quickCheckInCard.exploreFurther')}</p>
+          <p className="mt-1 text-body-xs leading-relaxed" style={{ color: INK_SOFT }}>
             {t('quickCheckInCard.exploreFurtherBody')}
           </p>
           <button
@@ -534,7 +534,7 @@ export function QuickCheckInCard() {
               if (todayId) p.set('entry', todayId);
               navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
             }}
-            className="mt-3 w-full rounded-full px-5 py-2.5 text-[13px] font-medium"
+            className="mt-3 w-full rounded-full px-5 py-2.5 text-label font-medium"
             style={{ background: 'transparent', color: FOREST, border: `1px solid ${FOREST}` }}
           >
             {t('quickCheckInCard.startFullCheckIn')}
