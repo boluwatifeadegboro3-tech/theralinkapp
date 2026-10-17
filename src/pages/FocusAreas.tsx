@@ -83,7 +83,8 @@ export default function FocusAreas() {
     return () => { cancelled = true; };
   }, [user?.id]);
 
-  const persist = useCallback(async (next: Set<string>, customs: string[], context: Record<string, string> = areaContext) => {
+  const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const persist = useCallback(async (next: Set<string>, customs: string[], context: Record<string, string>) => {
     if (!user?.id) return;
     // Re-group into UserLifeExperience[] shape
     const grouped: { group: LifeExperienceGroup; items: string[] }[] = [];
@@ -122,24 +123,32 @@ export default function FocusAreas() {
     // this flag and passes `force: true` through to the edge function.
     markFocusPlanDirty();
     scheduleRegenerate(i18n.language, Array.from(next), customs);
-  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language, areaContext]);
+  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
 
 
 
   // A pending debounce must never be lost by leaving the screen.
-  const pendingRef = useRef<{ next: Set<string>; customs: string[]; context?: Record<string, string> } | null>(null);
-  useEffect(() => () => {
-    if (saveTimer.current) {
-      window.clearTimeout(saveTimer.current);
-      if (pendingRef.current) void persist(pendingRef.current.next, pendingRef.current.customs, pendingRef.current.context);
-    }
-  }, [persist]);
+  const pendingRef = useRef<{ next: Set<string>; customs: string[]; context: Record<string, string> } | null>(null);
+  const persistRef = useRef(persist);
+  persistRef.current = persist;
+  const flushSave = useCallback(() => {
+    if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+    const pending = pendingRef.current;
+    pendingRef.current = null;
+    if (!pending) return saveQueue.current;
+    const save = persistRef.current;
+    // Writes must finish in order: an older slow save cannot replace newer details.
+    saveQueue.current = saveQueue.current.catch(() => {}).then(() => save(pending.next, pending.customs, pending.context));
+    return saveQueue.current;
+  }, []);
+  useEffect(() => () => { void flushSave(); }, [flushSave]);
 
-  const scheduleSave = useCallback((next: Set<string>, customs: string[], context?: Record<string, string>, delay = 400) => {
+  const scheduleSave = useCallback((next: Set<string>, customs: string[], context: Record<string, string>, delay = 400) => {
     pendingRef.current = { next, customs, context };
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
-    saveTimer.current = window.setTimeout(() => persist(next, customs, context), delay);
-  }, [persist]);
+    saveTimer.current = window.setTimeout(() => { void flushSave(); }, delay);
+  }, [flushSave]);
 
   // Inline context: typed under each situational or written-in focus area,
   // saved as they type so Today's Focus can tailor steps to it.
@@ -153,7 +162,7 @@ export default function FocusAreas() {
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id); else next.add(id);
-      scheduleSave(next, customEntries);
+      scheduleSave(next, customEntries, areaContext);
       return next;
     });
   };
@@ -165,13 +174,13 @@ export default function FocusAreas() {
     const next = [...customEntries, v];
     setCustomEntries(next);
     setCustomDraft('');
-    scheduleSave(selected, next);
+    scheduleSave(selected, next, areaContext);
   };
 
   const removeCustom = (v: string) => {
     const next = customEntries.filter((c) => c !== v);
     setCustomEntries(next);
-    scheduleSave(selected, next);
+    scheduleSave(selected, next, areaContext);
   };
 
   const draftValue = customDraft.trim().slice(0, 80);

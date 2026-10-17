@@ -37,6 +37,6 @@
 - [x] "Progress Milestones" switch now works: 7-day check-in streak milestone, max 1/week, emailed like other notifications
 - [x] Morning/midday/night nudges now also create in-app notifications so they email too (previously push-only)
 - [x] Deployed send-wellbeing-reminders + send-wellness-nudge
-- [ ] "My Focus" complaints — needs specifics from user
-- [ ] Loading recording review
+- [ ] My Focus: preserve every saved per-area detail during rapid edits; verify contextual step generation
+- [ ] Loading: recording reviewed; verify bounded account-check and page-file failure recovery
 - [ ] Publish + translations still pending

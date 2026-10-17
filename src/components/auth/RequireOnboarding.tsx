@@ -1,7 +1,8 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { SplashScreen } from '@/components/SplashScreen';
+import { ErrorFallback } from '@/components/ErrorFallback';
 
 /**
  * Keeps dashboard/settings unreachable until onboarding is actually done.
@@ -13,10 +14,22 @@ import { SplashScreen } from '@/components/SplashScreen';
  * it doesn't redirect away during the brief window profile is still loading.
  */
 export function RequireOnboarding({ children }: { children: ReactNode }) {
-  const { user, profile, loading } = useAuth();
+  const { user, profile, loading, refreshProfile } = useAuth();
+  const [timedOut, setTimedOut] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    setTimedOut(false);
+    if (loading || !user || profile) return;
+    const timer = window.setTimeout(() => setTimedOut(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [loading, user?.id, profile, attempt]);
   if (loading) return <SplashScreen />;
   if (!user) return <Navigate to="/auth" replace />;
-  if (!profile) return <SplashScreen />;
+  if (!profile) return timedOut ? <ErrorFallback onRetry={() => {
+    setTimedOut(false);
+    setAttempt((value) => value + 1);
+    void refreshProfile();
+  }} /> : <SplashScreen />;
   if (!profile.onboarding_completed) return <Navigate to="/onboarding" replace />;
   return <>{children}</>;
 }
