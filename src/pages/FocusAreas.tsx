@@ -94,7 +94,7 @@ export default function FocusAreas() {
     });
     // Drop context for areas no longer selected, so a later re-selection asks fresh.
     const prunedContext = Object.fromEntries(
-      Object.entries(context).filter(([id, v]) => (next.has(id) || customs.includes(id)) && typeof v === 'string' && v.trim()),
+      Object.entries(context).filter(([id, v]) => (id === '__my_day' || next.has(id) || customs.includes(id)) && typeof v === 'string' && v.trim()),
     );
     setSaving(true);
     const { error } = await supabase
@@ -153,7 +153,7 @@ export default function FocusAreas() {
   // Inline context: typed under each situational or written-in focus area,
   // saved as they type so Today's Focus can tailor steps to it.
   const updateContext = (key: string, value: string) => {
-    const nextCtx = { ...areaContext, [key]: value.slice(0, 300) };
+    const nextCtx = { ...areaContext, [key]: value.slice(0, key === '__my_day' ? 500 : 300) };
     setAreaContext(nextCtx);
     scheduleSave(selected, customEntries, nextCtx, 900);
   };
@@ -330,6 +330,19 @@ export default function FocusAreas() {
                 </section>
               );
             })()}
+
+            {/* Your usual day: Today's Focus places steps around it */}
+            <section className="mt-8 pt-6 border-t border-border/60">
+              <h2 className="font-display italic text-lg text-foreground mb-1">{t('focusAreasPage.myDayTitle', 'Your usual day')}</h2>
+              <p className="text-sm text-muted-foreground mb-3">{t('focusAreasPage.myDayHint', 'When you wake, work or study, who you are with, your evenings and when you sleep. Today\'s steps are fitted around this.')}</p>
+              <Textarea
+                value={areaContext['__my_day'] ?? ''}
+                onChange={(e) => updateContext('__my_day', e.target.value)}
+                placeholder={t('focusAreasPage.myDayPlaceholder', 'e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11')}
+                maxLength={500}
+                rows={3}
+              />
+            </section>
 
             {/* Something else */}
             <section className="mt-8 pt-6 border-t border-border/60">

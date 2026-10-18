@@ -1149,6 +1149,7 @@ async function composePlanActions(args: {
   sleep: number | null;
   energy: number | null;
   hour: number;
+  myDay?: string;
   feelingSameOrWorse: boolean;
   tonePrompt: string;
   traumaHonestyNote?: string;
@@ -1210,6 +1211,7 @@ Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
     ...(c.isGoal ? { forGoal: true } : {}),
   })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
+${args.myDay ? `Their usual day, in their own words (wake, work/study, commitments, people, evenings, sleep): "${args.myDay}". Today's steps must fit around this: place each step at a real moment from THEIR day that is still ahead of the local hour (never suggest something for a time already passed), name that moment in the title or body, and never schedule a step during a commitment they named.` : "They have not described their usual day yet, so anchor steps to natural moments still ahead of the local hour."}
 Theralink candidates: ${JSON.stringify(args.candidates)}
 ${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}`;
 
@@ -1972,6 +1974,7 @@ Deno.serve(async (req) => {
           sleep,
           energy,
           hour: signals.hour,
+          myDay: typeof focusAreaContext["__my_day"] === "string" ? focusAreaContext["__my_day"].trim().slice(0, 500) : "",
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
           traumaHonestyNote,
