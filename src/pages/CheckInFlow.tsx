@@ -253,7 +253,7 @@ export default function CheckInFlow() {
       setSuggestions([]);
       setThinking(false);
     };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 1800 : 4000);
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 5000 : 6000);
 
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
