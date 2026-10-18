@@ -212,6 +212,20 @@ export default function FocusAreas() {
     finishDone();
   };
 
+  const isDetails = searchParams.get('step') === 'details';
+  const goToDetails = () => {
+    if (draftCounts) {
+      const customs = [...customEntries, draftValue];
+      setCustomEntries(customs);
+      setCustomDraft('');
+      scheduleSave(selected, customs, areaContext, 0);
+    }
+    const next = new URLSearchParams(searchParams);
+    next.set('step', 'details');
+    navigate(`/focus-areas?${next.toString()}`);
+    window.scrollTo({ top: 0 });
+  };
+
   const defaultOpen = useMemo(() => LIFE_EXPERIENCE_GROUPS.map((g) => g.id), []);
   const contextRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
   const scrollToContext = (key: string) => {
@@ -234,9 +248,16 @@ export default function FocusAreas() {
           <ArrowLeft className="h-4 w-4" /> {t('focusAreasPage.back')}
         </button>
 
-        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">{t('focusAreasPage.title')}</h1>
-        <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6">
-          {t('focusAreasPage.subtitle')}
+        <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-2">
+          {isDetails ? t('focusAreasPage.stepTwo', 'Step 2 of 2 · Details') : t('focusAreasPage.stepOne', 'Step 1 of 2 · Choose')}
+        </p>
+        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">
+          {isDetails ? t('focusAreasPage.detailsTitle', 'Tell us a little more') : t('focusAreasPage.title')}
+        </h1>
+        <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6 max-w-2xl">
+          {isDetails
+            ? t('focusAreasPage.detailsSubtitle', 'A line for each area and a sketch of your usual day. Your steps are built around this.')
+            : t('focusAreasPage.subtitle')}
         </p>
 
         {loading ? (
@@ -245,6 +266,7 @@ export default function FocusAreas() {
           </div>
         ) : (
           <>
+            {!isDetails && (<>
             <Accordion type="single" collapsible defaultValue={Array.isArray(defaultOpen) ? defaultOpen[0] : (defaultOpen as any)} className="space-y-2">
               {LIFE_EXPERIENCE_GROUPS.map((group) => (
                 <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
@@ -282,15 +304,6 @@ export default function FocusAreas() {
                             )}>
                               {getItemLabel(t, group.id, item.id)}
                             </span>
-                            {isSelected && (
-                              <button
-                                type="button"
-                                onClick={(e) => { e.stopPropagation(); scrollToContext(item.id); }}
-                                className="mt-1 text-[11px] text-primary/70 underline decoration-dotted underline-offset-2 hover:text-primary"
-                              >
-                                {t('focusAreasPage.addDetailHint', '+ Add detail below')}
-                              </button>
-                            )}
                           </div>
                         );
                       })}
@@ -299,8 +312,9 @@ export default function FocusAreas() {
                 </AccordionItem>
               ))}
             </Accordion>
+            </>)}
 
-            {(() => {
+            {isDetails && (() => {
               const items: { key: string; label: string }[] = [];
               LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((item) => {
                 if (selected.has(item.id)) items.push({ key: item.id, label: getItemLabel(t, g.id, item.id) });
@@ -331,8 +345,7 @@ export default function FocusAreas() {
               );
             })()}
 
-            {/* Your usual day: Today's Focus places steps around it */}
-            <section className="mt-8 pt-6 border-t border-border/60">
+            {isDetails && <section className="mt-8 pt-6 border-t border-border/60">
               <h2 className="font-display italic text-lg text-foreground mb-1">{t('focusAreasPage.myDayTitle', 'Your usual day')}</h2>
               <p className="text-sm text-muted-foreground mb-3">{t('focusAreasPage.myDayHint', 'When you wake, work or study, who you are with, your evenings and when you sleep. Today\'s steps are fitted around this.')}</p>
               <Textarea
@@ -340,12 +353,12 @@ export default function FocusAreas() {
                 onChange={(e) => updateContext('__my_day', e.target.value)}
                 placeholder={t('focusAreasPage.myDayPlaceholder', 'e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11')}
                 maxLength={500}
-                rows={3}
+                rows={4}
               />
-            </section>
+            </section>}
 
             {/* Something else */}
-            <section className="mt-8 pt-6 border-t border-border/60">
+            {!isDetails && <section className="mt-8 pt-6 border-t border-border/60">
               <h2 className="font-display italic text-lg text-foreground mb-3">{t('focusAreasPage.somethingElse')}</h2>
               <div className="flex gap-2 mb-3">
                 <Input
@@ -371,13 +384,6 @@ export default function FocusAreas() {
                       <span className="block pr-1">{entry}</span>
                       <button
                         type="button"
-                        onClick={() => scrollToContext(entry)}
-                        className="mt-1 text-[11px] font-normal text-primary/70 underline decoration-dotted underline-offset-2 hover:text-primary"
-                      >
-                        {t('focusAreasPage.addDetailHint', '+ Add detail below')}
-                      </button>
-                      <button
-                        type="button"
                         onClick={() => removeCustom(entry)}
                         aria-label={t('focusAreasPage.remove')}
                         className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground"
@@ -388,7 +394,10 @@ export default function FocusAreas() {
                   ))}
                 </div>
               )}
-            </section>
+            </section>}
+            {isDetails && totalCount === 0 && (
+              <p className="text-sm text-muted-foreground">{t('focusAreasPage.noneChosen', 'Choose at least one area first.')}</p>
+            )}
           </>
         )}
       </div>
@@ -405,9 +414,15 @@ export default function FocusAreas() {
                 </span>
               </span>
             </div>
-            <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
-              {t('focusAreasPage.done')}
-            </Button>
+            {isDetails ? (
+              <Button onClick={handleDone} className="w-full" size="lg">
+                {t('focusAreasPage.showMySteps', 'Save and show my steps')}
+              </Button>
+            ) : (
+              <Button onClick={goToDetails} className="w-full" size="lg" disabled={totalCount === 0}>
+                {t('focusAreasPage.continueToDetails', 'Continue to details')}
+              </Button>
+            )}
           </div>
         </div>
       )}
