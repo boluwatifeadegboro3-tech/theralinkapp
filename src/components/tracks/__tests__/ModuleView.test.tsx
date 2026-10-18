@@ -87,7 +87,7 @@ describe("ModuleView", () => {
   it("shows module position (e.g., 1 of 2)", () => {
     render(<ModuleView {...defaultProps} />);
 
-    expect(screen.getByText(/Module 1 of 2/)).toBeInTheDocument();
+    expect(screen.getByText(/Lesson 1 of 2/)).toBeInTheDocument();
   });
 
   it("calls onBack when back button is clicked", () => {
