@@ -369,7 +369,7 @@ export default function Dashboard() {
                       <FeatureDiscoveryCard />
                     </PageErrorBoundary>
                     <PageErrorBoundary>
-                      <BetweenSessionGrid />
+                      <BetweenSessionGrid hideHeader />
                     </PageErrorBoundary>
                   </div>
                 </div>
