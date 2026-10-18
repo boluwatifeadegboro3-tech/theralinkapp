@@ -222,7 +222,7 @@ export default function FocusAreas() {
     }
     const next = new URLSearchParams(searchParams);
     next.set('step', 'details');
-    navigate(`/focus-areas?${next.toString()}`);
+    navigate(`/profile/focus-areas?${next.toString()}`);
     window.scrollTo({ top: 0 });
   };
 
