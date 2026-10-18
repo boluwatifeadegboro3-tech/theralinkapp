@@ -13,18 +13,14 @@ import { useTranslation } from 'react-i18next';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
+// One reset, done in order. Finishing or skipping a step's timer moves on to
+// the next step; the reset only ends after the last one.
 const OPTIONS: Option[] = [
-  { id: 'face', label: 'Cold water on your face', detail: '30 seconds. Splash, hold, repeat.', seconds: 30 },
-  { id: 'ice', label: 'Hold an ice cube', detail: 'In your palm or against your wrist.', seconds: 60 },
-  { id: 'shower', label: 'Cold shower', detail: 'One minute. Just your face and chest is enough.', seconds: 60 },
+  { id: 'face', label: 'Cold water on your face', detail: 'Splash, hold, repeat. A cold cloth works too.', seconds: 30 },
+  { id: 'ice', label: 'Hold something cold', detail: 'An ice cube or cold can, in your palm or against your wrist.', seconds: 60 },
+  { id: 'exhale', label: 'Long slow breaths out', detail: 'Breathe in for 4, out for 6. Let your shoulders drop.', seconds: 30 },
 ];
 
-/**
- * /tools/cold-reset — single-screen cold-exposure reset.
- *
- * Targets the mammalian dive reflex / vagal slowdown. Three concrete options,
- * a simple countdown, and one-tap completion logging to user_tool_entries.
- */
 export default function ColdReset() {
   usePageMeta({
     title: 'Cold reset · Theralink',
@@ -37,7 +33,8 @@ export default function ColdReset() {
   const returnTo = searchParams.get('returnTo');
   const { user } = useAuth();
   const { logCompletion: logActionCompletion } = useActionCompletion();
-  const [selected, setSelected] = useState<Option | null>(null);
+  const [stepIdx, setStepIdx] = useState<number | null>(null);
+  const selected = stepIdx === null ? null : OPTIONS[stepIdx];
   const [remaining, setRemaining] = useState(0);
   const [done, setDone] = useState(false);
   const tickRef = useRef<number | null>(null);
@@ -49,7 +46,7 @@ export default function ColdReset() {
       setRemaining((s) => {
         if (s <= 1) {
           if (tickRef.current) window.clearInterval(tickRef.current);
-          setDone(true);
+          advance();
           return 0;
         }
         return s - 1;
@@ -58,7 +55,15 @@ export default function ColdReset() {
     return () => {
       if (tickRef.current) window.clearInterval(tickRef.current);
     };
-  }, [selected, done]);
+  }, [stepIdx, done]);
+
+  function advance() {
+    setStepIdx((i) => {
+      if (i === null) return i;
+      if (i >= OPTIONS.length - 1) { setDone(true); return i; }
+      return i + 1;
+    });
+  }
 
   const logCompletion = async () => {
     if (!user || !selected) return;
@@ -66,7 +71,7 @@ export default function ColdReset() {
       const { error } = await (supabase as any).from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'cold_reset',
-        entry_data: { option: selected.id, seconds: selected.seconds },
+        entry_data: { steps: OPTIONS.map((o) => o.id), seconds: OPTIONS.reduce((n, o) => n + o.seconds, 0) },
       });
       if (error) throw error;
       triggerIntelligenceUpdate();
@@ -75,9 +80,9 @@ export default function ColdReset() {
       toast.error(t('coldReset.toastLogFailedTitle'));
     }
     void logActionCompletion({
-      actionTitle: `Cold reset · ${selected.label}`,
+      actionTitle: 'Cold reset',
       actionSource: 'tool',
-      sourceId: selected.id,
+      sourceId: 'cold_reset',
       checkinId: null,
       focusArea: 'Emotional regulation',
       route: '/tools/cold-reset',
@@ -114,38 +119,38 @@ export default function ColdReset() {
           <div className="w-full space-y-3 text-center">
             <h1 className="font-display text-2xl text-foreground">Cold reset</h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Cold on the face slows your heart rate within seconds. Pick one.
+              Cold slows your heart rate within seconds. Three short steps, about two minutes.
             </p>
-            <div className="space-y-2.5 text-left">
-              {OPTIONS.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  onClick={() => setSelected(o)}
-                  className="w-full rounded-2xl bg-card border border-border px-4 py-3.5 hover:border-primary/50 transition-colors"
-                >
-                  <p className="font-medium text-foreground">{o.label}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{o.detail}</p>
-                </button>
+            <ol className="space-y-2.5 text-left">
+              {OPTIONS.map((o, i) => (
+                <li key={o.id} className="flex gap-3 rounded-2xl bg-card border border-border px-4 py-3.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{i + 1}</span>
+                  <div>
+                    <p className="font-medium text-foreground">{o.label}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{o.detail} · {o.seconds}s</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
+            <Button className="w-full mt-2" onClick={() => setStepIdx(0)}>Start</Button>
           </div>
         )}
 
         {selected && !done && (
           <div className="w-full text-center space-y-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">{selected.label}</p>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground">Step {stepIdx! + 1} of {OPTIONS.length}</p>
+            <p className="font-display text-xl text-foreground">{selected.label}</p>
             <div className="text-7xl font-display tabular-nums text-primary">{remaining}</div>
             <p className="text-sm text-muted-foreground">{selected.detail}</p>
             <button
               type="button"
               onClick={() => {
                 if (tickRef.current) window.clearInterval(tickRef.current);
-                setDone(true);
+                advance();
               }}
               className="text-xs text-muted-foreground underline underline-offset-2"
             >
-              Skip the timer
+              {stepIdx === OPTIONS.length - 1 ? 'Finish' : 'Next step'}
             </button>
           </div>
         )}
