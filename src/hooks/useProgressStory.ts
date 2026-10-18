@@ -567,6 +567,30 @@ export function useProgressStory(range: StoryRange) {
           if (trend === 'harder') sentence = t('progressStory.dayPart.harder', { label, count: rows.length, defaultValue: 'On the {{count}} check-ins that mentioned {{label}}, your mood was lower than your usual.' });
         }
         carryingTrends.push({ id: `day-${part}`, label, count: rows.length, previousCount: 0, avgMood, previousAvgMood: avgMoodAll, trend, sentence });
+
+        // Same evidence, surfaced where it belongs: harder parts of the day
+        // become a Pattern, steadier ones become Going well. Linked back to
+        // the real check-ins that mentioned them.
+        if (trend === 'harder' || trend === 'easing') {
+          const item: PatternItem = {
+            label, count: rows.length, confidence: 'pattern', when: null,
+            signal: trend === 'harder' ? 'notice' : 'steady',
+            why: t(trend === 'harder' ? 'progressStory.dayPart.patternWhy' : 'progressStory.dayPart.goingWellWhy', { label, count: rows.length, defaultValue: trend === 'harder' ? 'Part of your usual day. Check-ins that mention it tend to be heavier.' : 'Part of your usual day. Check-ins that mention it tend to be steadier.' }),
+            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: format(new Date(row.created_at), 'd MMM'), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
+            relatedTo: [],
+          };
+          const target = trend === 'harder' ? patterns : goingWell;
+          if (!target.some((p) => p.label.toLowerCase() === label.toLowerCase())) target.unshift(item);
+        }
+
+        // What helps: things done on days this part of life came up.
+        const days = new Set(rows.map((row) => dayKey(new Date(row.created_at))));
+        for (const help of helps) {
+          const matched = actions.filter((a) => String(a.action_title) === help.label && a.found_helpful === true && days.has(dayKey(new Date(a.completed_at))));
+          if (matched.length >= 2 && !help.sentence.includes(label)) {
+            help.sentence = `${help.sentence} ${t('progressStory.dayPart.helpsOn', { label, count: matched.length, defaultValue: 'Helped {{count}} times on days you mentioned {{label}}.' })}`;
+          }
+        }
       }
 
       // "You've had better mornings since you started walking" — the
