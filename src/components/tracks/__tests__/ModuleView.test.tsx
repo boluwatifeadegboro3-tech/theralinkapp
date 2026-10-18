@@ -101,14 +101,14 @@ describe("ModuleView", () => {
   it("shows Mark as Complete button for incomplete modules", () => {
     render(<ModuleView {...defaultProps} />);
 
-    expect(screen.getByRole("button", { name: /mark as complete/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /complete module and continue/i })).toBeInTheDocument();
   });
 
   it("calls onComplete when complete button is clicked", () => {
     const onComplete = vi.fn();
     render(<ModuleView {...defaultProps} onComplete={onComplete} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /mark as complete/i }));
+    fireEvent.click(screen.getByRole("button", { name: /complete module and continue/i }));
     expect(onComplete).toHaveBeenCalled();
   });
 
@@ -116,13 +116,13 @@ describe("ModuleView", () => {
     render(<ModuleView {...defaultProps} isCompleted={true} />);
 
     expect(screen.getByText("Completed")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /mark as complete/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /complete module and continue/i })).not.toBeInTheDocument();
   });
 
   it("disables complete button when user has risk flag", () => {
     render(<ModuleView {...defaultProps} hasRiskFlag={true} />);
 
-    const completeButton = screen.getByRole("button", { name: /mark as complete/i });
+    const completeButton = screen.getByRole("button", { name: /complete module and continue/i });
     expect(completeButton).toBeDisabled();
   });
 
