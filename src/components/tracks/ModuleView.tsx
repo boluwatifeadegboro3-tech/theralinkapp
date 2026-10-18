@@ -98,19 +98,6 @@ export function ModuleView({
               onLessonState={setLessonState}
             />
 
-            {/* Practice appears only once every lesson has been read */}
-            {lessonState.isLast && (lessonState.exercise || module.supports_silent_mode) && (
-              <Button
-                variant="outline"
-                className="w-full mt-6 gap-2"
-                onClick={() => onSilentTimer(lessonState.exercise ?? undefined)}
-              >
-                <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
-                {lessonState.exercise
-                  ? `${t('moduleView.practiceWithGuidance')}: ${lessonState.exercise.name}`
-                  : t('moduleView.practiceWithGuidance')}
-              </Button>
-            )}
 
             <div className="mt-6">
               {isCompleted ? (

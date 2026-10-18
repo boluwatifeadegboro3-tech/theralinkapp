@@ -87,7 +87,7 @@ describe("ModuleView", () => {
   it("shows module position (e.g., 1 of 2)", () => {
     render(<ModuleView {...defaultProps} />);
 
-    expect(screen.getByText(/Module 1 of 2/)).toBeInTheDocument();
+    expect(screen.getByText(/Lesson 1 of 2/)).toBeInTheDocument();
   });
 
   it("calls onBack when back button is clicked", () => {
@@ -101,14 +101,14 @@ describe("ModuleView", () => {
   it("shows Mark as Complete button for incomplete modules", () => {
     render(<ModuleView {...defaultProps} />);
 
-    expect(screen.getByRole("button", { name: /mark as complete/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /complete module and continue/i })).toBeInTheDocument();
   });
 
   it("calls onComplete when complete button is clicked", () => {
     const onComplete = vi.fn();
     render(<ModuleView {...defaultProps} onComplete={onComplete} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /mark as complete/i }));
+    fireEvent.click(screen.getByRole("button", { name: /complete module and continue/i }));
     expect(onComplete).toHaveBeenCalled();
   });
 
@@ -116,34 +116,18 @@ describe("ModuleView", () => {
     render(<ModuleView {...defaultProps} isCompleted={true} />);
 
     expect(screen.getByText("Completed")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /mark as complete/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /complete module and continue/i })).not.toBeInTheDocument();
   });
 
   it("disables complete button when user has risk flag", () => {
     render(<ModuleView {...defaultProps} hasRiskFlag={true} />);
 
-    const completeButton = screen.getByRole("button", { name: /mark as complete/i });
+    const completeButton = screen.getByRole("button", { name: /complete module and continue/i });
     expect(completeButton).toBeDisabled();
   });
 
-  it("shows silent timer button when module supports silent mode", () => {
+  it("never shows a practice with guidance button", () => {
     render(<ModuleView {...defaultProps} />);
-
-    expect(screen.getByRole("button", { name: /practice with guidance/i })).toBeInTheDocument();
-  });
-
-  it("calls onSilentTimer when timer button is clicked", () => {
-    const onSilentTimer = vi.fn();
-    render(<ModuleView {...defaultProps} onSilentTimer={onSilentTimer} />);
-
-    fireEvent.click(screen.getByRole("button", { name: /practice with guidance/i }));
-    expect(onSilentTimer).toHaveBeenCalled();
-  });
-
-  it("does not show timer button when module doesn't support silent mode", () => {
-    const moduleWithoutSilent = { ...mockModule, supports_silent_mode: false };
-    render(<ModuleView {...defaultProps} module={moduleWithoutSilent} />);
-
     expect(screen.queryByRole("button", { name: /practice with guidance/i })).not.toBeInTheDocument();
   });
 
