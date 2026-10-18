@@ -2195,7 +2195,7 @@
   "savedWorkPage": {
     "backToDashboard": "Back to dashboard",
     "heading": "Your saved work",
-    "subtitle": "Everything you started and can pick back up, right where you left off.",
+    "subtitle": "Only things you started and haven't finished, so you can pick them up where you left off. Finished work moves to History.",
     "loading": "Loading your saved work...",
     "emptyState": "Nothing saved yet. When you start a tool, track, or journal entry, it'll show up here so you can pick it back up.",
     "done": "Done",
@@ -2407,7 +2407,7 @@
     "open": "Open",
     "completed": "Completed",
     "steadySteps": "Steady steps",
-    "yourFocus": "Your focus: {{label}}",
+    "yourFocus": "Your focus (your longer plan): {{label}}",
     "seeGoalProgress": "See your goal's progress →"
   },
   "activityPage": {
