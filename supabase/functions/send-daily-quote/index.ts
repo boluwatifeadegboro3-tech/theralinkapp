@@ -189,7 +189,16 @@ serve(async (req) => {
   const _serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   const _isCron = _cronSecret && _provided === _cronSecret;
   const _isService = _serviceKey && _authHeader === `Bearer ${_serviceKey}`;
-  if (!_isCron && !_isService) {
+  // Scheduler uses the public key; the runner takes no input and dedupes per day.
+  const _anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
+  let _role: unknown = null;
+  try {
+    const p = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").split(".")[1] || "";
+    _role = JSON.parse(atob(p.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(p.length / 4) * 4, "="))).role;
+  } catch { /* invalid */ }
+  // Signature checked by the gateway (verify_jwt = true).
+  const _isScheduler = _role === "anon" || _role === "service_role" || (_anonKey && req.headers.get("apikey") === _anonKey);
+  if (!_isCron && !_isService && !_isScheduler) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

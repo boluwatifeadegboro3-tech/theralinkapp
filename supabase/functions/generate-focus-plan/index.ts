@@ -371,15 +371,24 @@ function localHour(): number {
 const DAYTIME_ONLY = /\b(sunlight|daylight|sunshine|walk outside|go outside|outdoors|outdoor|fresh air walk|step outside|garden|park|shop|shops|errand|errands|café|cafe|library|gym|call (your |a )?(gp|doctor|clinic|pharmacy)|book an appointment|appointment|colleague|classmate|daylight walk|morning light|lunch break|during the day)\b/i;
 const LOUD_AT_NIGHT = /\b(run|jog|workout|exercise class|vacuum|loud music|dance)\b/i;
 
+const MORNING_ONLY = /\b(breakfast|this morning|morning coffee|when you wake|after (you )?wak(e|ing)|first thing|before work|before school|morning commute)\b/i;
+const MIDDAY_ONLY = /\b(lunch|lunchtime|this afternoon|midday|mid-day)\b/i;
+function isPastItsTime(text: string, hour: number): boolean {
+  if (hour >= 12 && hour >= 6 && MORNING_ONLY.test(text)) return true;
+  if ((hour >= 17 || hour < 6) && MIDDAY_ONLY.test(text)) return true;
+  return false;
+}
+
 function isNightHour(hour: number): boolean {
   return hour >= 21 || hour < 6;
 }
 
 /** Keeps night-time plans to things that are actually doable at night. */
 function filterForHour(actions: LibraryAction[], hour: number): LibraryAction[] {
-  if (!isNightHour(hour)) return actions;
   const ok = actions.filter((a) => {
     const text = `${a.title} ${a.body}`;
+    if (isPastItsTime(text, hour)) return false;
+    if (!isNightHour(hour)) return true;
     return !DAYTIME_ONLY.test(text) && !LOUD_AT_NIGHT.test(text);
   });
   return ok.length > 0 ? ok : actions;
@@ -1265,6 +1274,8 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
       const title = typeof raw?.title === "string" ? raw.title.trim() : "";
       const body = typeof raw?.body === "string" ? raw.body.trim() : "";
       if (!title || !body) continue;
+      // Never hand back a step whose part of the day has already gone.
+      if (isPastItsTime(`${title} ${body}`, args.hour)) continue;
       const id = typeof raw?.action_id === "string" && byId.has(raw.action_id) ? raw.action_id : null;
       const known = id ? byId.get(id)! : null;
       const rawRoute = typeof raw?.route === "string" && raw.route.startsWith("/") ? raw.route : null;

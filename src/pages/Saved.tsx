@@ -82,8 +82,14 @@ export default function Saved() {
             </div>
           )}
 
+          {(activeTab === 'all' ? GROUP_DEFS.filter((g) => counts[g.key] > 0) : GROUP_DEFS.filter((g) => g.key === activeTab)).map((g) => (
+          <section key={g.key} className="mb-8">
+          <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <g.icon className="h-3.5 w-3.5" aria-hidden="true" /> {t(`savedWorkPage.groups.${g.key}`)}
+            <span className="font-normal normal-case tracking-normal">· {counts[g.key]}</span>
+          </h2>
           <ul className="space-y-3">
-            {visible.map((item) => {
+            {visible.filter((i) => g.kinds.includes(i.kind)).map((item) => {
               const Icon = iconFor(item);
               return (
                 <li key={`${item.kind}-${item.id}`} className="rounded-2xl border border-border/60 bg-card p-4 shadow-sm">
@@ -118,6 +124,8 @@ export default function Saved() {
               );
             })}
           </ul>
+          </section>
+          ))}
         </div>
       </div>
     </div>

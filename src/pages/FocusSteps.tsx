@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,8 @@ import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequenc
 export default function FocusSteps() {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
-  const { data, loading, complete } = useFocusActionPlan();
+  const { data: rawData, loading, complete } = useFocusActionPlan();
+  const data = useMemo(() => fitsNow(rawData), [rawData]);
   const { ids, customEntries } = useFocusAreas();
 
   const focusLabels = useMemo(() => {
