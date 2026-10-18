@@ -47,7 +47,7 @@ export default function Library() {
       {guide ? (
       <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-8">
         <button type="button" onClick={() => setParams({}, { replace: false })} className="text-sm text-muted-foreground hover:text-foreground mb-6">
-          ← All reading
+          ← Back to Programs
         </button>
         <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
@@ -79,27 +79,6 @@ export default function Library() {
       </main>
       ) : (
       <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
-        <section>
-          <h2 className="font-display text-xl text-foreground mb-1">Reading</h2>
-          <p className="text-sm text-muted-foreground mb-4">Short, sourced guides on how the mind and body work, each linked to an exercise.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {LIBRARY_GUIDES.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                onClick={() => setParams({ guide: g.id })}
-                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm"
-              >
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                  <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
-                </div>
-                <p className="font-medium text-foreground leading-snug">{g.title}</p>
-                <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
-              </button>
-            ))}
-          </div>
-        </section>
-
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -124,6 +103,27 @@ export default function Library() {
             <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
           </div>
         </button>
+
+        <section>
+          <h2 className="font-display text-xl text-foreground mb-1">Program readings</h2>
+          <p className="text-sm text-muted-foreground mb-4">Part of Programs: sourced guides on how the mind and body work, each linked to an exercise.</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {LIBRARY_GUIDES.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setParams({ guide: g.id })}
+                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm"
+              >
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                  <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
+                </div>
+                <p className="font-medium text-foreground leading-snug">{g.title}</p>
+                <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
+              </button>
+            ))}
+          </div>
+        </section>
 
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
