@@ -9,6 +9,8 @@ interface GuidedPracticeTimerProps {
   onComplete: () => void;
   onCancel: () => void;
   exerciseText?: string;
+  /** The lesson's own exercise. When given, the practice walks through its steps. */
+  exercise?: { name: string; purpose?: string; instructions: string[] | string };
   duration?: number; // in seconds, default 120
 }
 
@@ -20,6 +22,7 @@ export function GuidedPracticeTimer({
   onComplete, 
   onCancel, 
   exerciseText,
+  exercise,
   duration = 120 
 }: GuidedPracticeTimerProps) {
   const { t } = useTranslation(['tracks', 'common']);
@@ -29,7 +32,19 @@ export function GuidedPracticeTimer({
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [showCompletionPrompt, setShowCompletionPrompt] = useState(false);
 
+  const steps: string[] = exercise
+    ? (Array.isArray(exercise.instructions)
+        ? exercise.instructions
+        : String(exercise.instructions).split(/\\n|\n/)).map((x) => String(x).trim()).filter(Boolean)
+    : [];
   const elapsed = duration - timeLeft;
+  const perStep = steps.length ? duration / steps.length : duration;
+  const stepIndex = steps.length ? Math.min(steps.length - 1, Math.floor(elapsed / perStep)) : 0;
+  const nextStep = () => {
+    if (!steps.length) return;
+    if (stepIndex >= steps.length - 1) { setTimeLeft(0); setShowCompletionPrompt(true); return; }
+    setTimeLeft(Math.max(1, Math.round(duration - perStep * (stepIndex + 1))));
+  };
   const progress = (elapsed / duration) * 100;
 
   useEffect(() => {
@@ -58,7 +73,7 @@ export function GuidedPracticeTimer({
     }
   }, [elapsed]);
 
-  const currentMessage = t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
+  const currentMessage = steps.length ? steps[stepIndex] : t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
 
   // Breathing animation cycle (4s inhale, 2s hold, 4s exhale)
   useEffect(() => {
@@ -117,7 +132,13 @@ export function GuidedPracticeTimer({
     <Card className="animate-scale-in bg-card border-primary/20">
       <CardContent className="pt-6 pb-8 space-y-6">
         {/* Exercise text if provided */}
-        {exerciseText && (
+        {exercise ? (
+          <div className="text-center px-4 space-y-1">
+            <p className="text-xs uppercase tracking-wide text-primary font-semibold">{exercise.name}</p>
+            {exercise.purpose && <p className="text-sm text-muted-foreground leading-relaxed">{exercise.purpose}</p>}
+            {steps.length > 0 && <p className="text-xs text-muted-foreground">{t('guidedPracticeTimer.stepOf', { current: stepIndex + 1, total: steps.length, defaultValue: 'Step {{current}} of {{total}}' })}</p>}
+          </div>
+        ) : exerciseText && (
           <div className="text-center px-4">
             <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
               {exerciseText}
@@ -197,7 +218,7 @@ export function GuidedPracticeTimer({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-center text-lg text-muted-foreground italic min-h-[3.5rem] px-4"
+            className={steps.length ? "text-center text-base text-foreground leading-relaxed min-h-[3.5rem] px-4" : "text-center text-lg text-muted-foreground italic min-h-[3.5rem] px-4"}
           >
             {currentMessage}
           </motion.p>
@@ -219,6 +240,11 @@ export function GuidedPracticeTimer({
             )}
           </Button>
           
+          {steps.length > 0 && (
+            <Button variant="outline" onClick={nextStep} className="rounded-full">
+              {stepIndex >= steps.length - 1 ? t('guidedPracticeTimer.finish', 'Finish') : t('guidedPracticeTimer.nextStep', 'Next step')}
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="icon"
