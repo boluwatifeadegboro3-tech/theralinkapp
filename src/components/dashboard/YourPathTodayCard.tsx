@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -412,14 +413,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Steps are grouped by the focus area they belong to, so the expanded list
   // reads as "this area → its steps" rather than one undifferentiated pile.
   const allActions = useMemo(() => {
+    const timely = fitsNow(recs);
     const order = new Map<string, number>();
-    [...recs]
+    [...timely]
       .sort((a, b) => slotRank(a.slot) - slotRank(b.slot))
       .forEach((r) => {
         const key = r.concern ?? '';
         if (!order.has(key)) order.set(key, order.size);
       });
-    return [...recs].sort(
+    return [...timely].sort(
       (a, b) =>
         (order.get(a.concern ?? '') ?? 99) - (order.get(b.concern ?? '') ?? 99) ||
         slotRank(a.slot) - slotRank(b.slot),
@@ -547,7 +549,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               {t('todaysFocus.path.safetyMessage')}
             </p>
           ) : planSummary ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
+            <p className="text-label mt-1.5 leading-snug text-muted-foreground line-clamp-2">
               {planSummary}
             </p>
           ) : null}
