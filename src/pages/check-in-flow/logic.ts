@@ -137,40 +137,40 @@ export function openingQuestionFor(t: TFunction, lifeContext: string[], band: Ti
   const ctx = lifeContext.map((s) => s.toLowerCase()).join(' ');
   const has = (kw: string[]) => kw.some((k) => ctx.includes(k));
   const q = (key: string) => t(`checkInFlow.openingQuestions.${key}`);
+  // Collect every question that fits this person's focus, then rotate so the
+  // same fallback question is not shown on every check-in.
+  const options: string[] = [];
+  const push = (key: string) => { const v = q(key); if (!options.includes(v)) options.push(v); };
 
   if (has(['grief', 'loss', 'bereave', 'missing', 'passed away', 'died', 'death'])) {
-    if (band === 'morning') return q('griefMorning');
-    if (band === 'afternoon') return q('griefAfternoon');
-    if (band === 'late_night') return q('griefLateNight');
-    return q('griefDefault');
+    push(band === 'morning' ? 'griefMorning' : band === 'afternoon' ? 'griefAfternoon' : band === 'late_night' ? 'griefLateNight' : 'griefDefault');
   }
   if (has(['burnout', 'burnt out', 'exhaust', 'overwhelm', 'tired', 'drained', 'no energy'])) {
-    if (band === 'morning') return q('burnoutMorning');
-    if (band === 'evening' || band === 'late_night') return q('burnoutEveningLateNight');
-    return q('burnoutDefault');
+    push(band === 'morning' ? 'burnoutMorning' : band === 'evening' || band === 'late_night' ? 'burnoutEveningLateNight' : 'burnoutDefault');
   }
   if (has(['anxiet', 'panic', 'worry', 'scared', 'fear', 'nervous', 'stressed', 'stress'])) {
-    if (band === 'late_night') return q('anxietyLateNight');
-    if (band === 'morning') return q('anxietyMorning');
-    return q('anxietyDefault');
+    push(band === 'late_night' ? 'anxietyLateNight' : band === 'morning' ? 'anxietyMorning' : 'anxietyDefault');
   }
   if (has([
     'relationship', 'family', 'partner', 'lonely', 'friend',
     'girlfriend', 'boyfriend', 'husband', 'wife', 'spouse', 'fiance', 'fiancee',
     'marriage', 'breakup', 'break up', 'dating',
   ])) {
-    if (band === 'afternoon' || band === 'evening') return q('relationshipAfternoonEvening');
-    return q('relationshipDefault');
+    push(band === 'afternoon' || band === 'evening' ? 'relationshipAfternoonEvening' : 'relationshipDefault');
   }
   if (has(['work', 'career', 'job', 'boss', 'manager', 'coworker', 'colleague', 'workplace', 'deadline'])) {
-    if (band === 'morning') return q('workMorning');
-    return q('workDefault');
+    push(band === 'morning' ? 'workMorning' : 'workDefault');
   }
-  // No life context
-  if (band === 'morning') return q('noneMorning');
-  if (band === 'late_night') return q('noneLateNight');
-  if (band === 'evening') return q('noneEvening');
-  return q('noneDefault');
+  // General questions always join the rotation.
+  push(band === 'morning' ? 'noneMorning' : band === 'late_night' ? 'noneLateNight' : band === 'evening' ? 'noneEvening' : 'noneDefault');
+  push('noneDefault');
+
+  let n = 0;
+  try {
+    n = Number(localStorage.getItem('tl_checkin_opening_rot') || '0') || 0;
+    localStorage.setItem('tl_checkin_opening_rot', String(n + 1));
+  } catch { /* storage unavailable */ }
+  return options[n % options.length];
 }
 
 export function sentenceStem(t: TFunction, moods: string[], analysis?: CheckInAnalysis | null): string {
