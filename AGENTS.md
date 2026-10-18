@@ -6,4 +6,4 @@
 - Moment detours use account-scoped, expiring session state and validated return routes that preserve sequence query markers; closing or signing out clears that state to avoid lost work and shared-device leaks.
 - Focus-area autosaves carry explicit context snapshots and run in order with an unmount-only flush, so rapid edits cannot overwrite newer user details.
 - Account-dependent route guards fail closed with bounded, retryable recovery, so failed profile or approval reads never expose protected content or leave an endless splash.
-- Resolve recommended destinations through appRoutes; real-life focus steps open their account-owned action workspace, keeping instructions and explicit completion separate from directory navigation.
+- Resolve recommended destinations through appRoutes and prescribed homework through assignmentRoutes; real-life focus steps open their account-owned action workspace, keeping instructions and explicit completion separate from directory navigation.
