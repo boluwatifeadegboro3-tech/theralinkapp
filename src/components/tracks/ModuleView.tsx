@@ -98,8 +98,8 @@ export function ModuleView({
               onLessonState={setLessonState}
             />
 
-            {/* Practice follows the exercise in the lesson being read */}
-            {(lessonState.exercise || module.supports_silent_mode) && (
+            {/* Practice appears only once every lesson has been read */}
+            {lessonState.isLast && (lessonState.exercise || module.supports_silent_mode) && (
               <Button
                 variant="outline"
                 className="w-full mt-6 gap-2"
