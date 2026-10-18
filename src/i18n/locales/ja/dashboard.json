@@ -487,7 +487,10 @@
       "needUrgentHelp": "今すぐ助けが必要ですか?",
       "changeFocusAreas": "フォーカスエリアを変更する",
       "talkThroughSomething": "具体的なことについて話す",
-      "setLongerGoal": "長期的な目標を設定する"
+      "setLongerGoal": "長期的な目標を設定する",
+      "forMorning": "今日の午前中",
+      "forAfternoon": "今日の午後",
+      "forEvening": "今日の夕方"
     }
   },
   "checkInFlow": {
@@ -2131,7 +2134,7 @@
   "savedWorkPage": {
     "backToDashboard": "ダッシュボードに戻る",
     "heading": "保存した作業",
-    "subtitle": "これまでに始めたことを、中断したところから続けられます。",
+    "subtitle": "まだ完了していない、途中で中断したものが表示されます。中断したところから再開でき、完了したものは履歴に移動します。",
     "loading": "保存した作業を読み込んでいます...",
     "emptyState": "まだ何も保存されていません。ツール、トラック、日記を始めると、ここに表示されて続きから再開できます。",
     "done": "完了",
@@ -2338,7 +2341,7 @@
     "open": "開く",
     "completed": "完了しました",
     "steadySteps": "安定したステップ",
-    "yourFocus": "あなたのフォーカス: {{label}}"
+    "yourFocus": "あなたの目標（長期的な計画）：{{label}}"
   },
   "activityPage": {
     "title": "アクティビティと連続記録",
@@ -2615,7 +2618,10 @@
     "savedAutomatically": "自動的に保存されました",
     "saveFailed": "保存できませんでした",
     "saveSuccessTitle": "保存しました",
-    "saveSuccessDesc": "Theralinkはこれを使って、表示内容を調整します。"
+    "saveSuccessDesc": "Theralinkはこれを使って、表示内容を調整します。",
+    "myDayTitle": "あなたのいつもの一日",
+    "myDayHint": "起床時間、仕事や勉強の時間、誰と過ごすか、夜の過ごし方、睡眠時間など。今日のステップはこれに合わせて調整されます。",
+    "myDayPlaceholder": "例：7時起床、8時から9時通勤、5時まで仕事、火曜日はジム、8時までに子供を寝かしつけ、11時頃就寝"
   },
   "dashboardPage": {
     "spiraling": "感情の渦にのまれていますか？",
@@ -2909,6 +2915,18 @@
       "journal": "ジャーナル",
       "reflection": "振り返り",
       "eveningRitual": "夜のルーティン"
+    },
+    "dayPart": {
+      "work": "仕事",
+      "study": "勉強",
+      "commute": "通勤",
+      "kids": "子供たち",
+      "gym": "運動",
+      "sleep": "睡眠",
+      "partner": "パートナー",
+      "mentioned": "{{count}}回のチェックインで{{label}}について言及されました。",
+      "better": "{{label}}について言及された{{count}}回のチェックインでは、あなたの気分はいつもより良好でした。",
+      "harder": "{{label}}について言及された{{count}}回のチェックインでは、あなたの気分はいつもより落ち込んでいました。"
     }
   },
   "notices": {

@@ -487,7 +487,10 @@
       "needUrgentHelp": "Brauchen Sie dringend Hilfe?",
       "changeFocusAreas": "Meine Fokusbereiche ändern",
       "talkThroughSomething": "Über etwas Bestimmtes sprechen",
-      "setLongerGoal": "Ein langfristiges Ziel setzen"
+      "setLongerGoal": "Ein langfristiges Ziel setzen",
+      "forMorning": "Für heute Morgen",
+      "forAfternoon": "Für heute Nachmittag",
+      "forEvening": "Für heute Abend"
     }
   },
   "checkInFlow": {
@@ -2131,7 +2134,7 @@
   "savedWorkPage": {
     "backToDashboard": "Zurück zum Dashboard",
     "heading": "Deine gespeicherten Einträge",
-    "subtitle": "Alles, was du begonnen hast, genau dort weitermachen, wo du aufgehört hast.",
+    "subtitle": "Nur Dinge, die du begonnen und noch nicht beendet hast, damit du dort weitermachen kannst, wo du aufgehört hast. Abgeschlossene Aufgaben wandern in den Verlauf.",
     "loading": "Deine gespeicherten Einträge werden geladen...",
     "emptyState": "Noch nichts gespeichert. Wenn du ein Tool, einen Track oder einen Tagebucheintrag beginnst, erscheint er hier, damit du weitermachen kannst.",
     "done": "Erledigt",
@@ -2338,7 +2341,7 @@
     "open": "Öffnen",
     "completed": "Abgeschlossen",
     "steadySteps": "Stetige Schritte",
-    "yourFocus": "Dein Fokus: {{label}}"
+    "yourFocus": "Dein Fokus (dein längerfristiger Plan): {{label}}"
   },
   "activityPage": {
     "title": "Aktivität & Serie",
@@ -2615,7 +2618,10 @@
     "savedAutomatically": "Automatisch gespeichert",
     "saveFailed": "Konnte nicht gespeichert werden",
     "saveSuccessTitle": "Gespeichert",
-    "saveSuccessDesc": "Theralink nutzt dies, um zu gestalten, was Sie sehen."
+    "saveSuccessDesc": "Theralink nutzt dies, um zu gestalten, was Sie sehen.",
+    "myDayTitle": "Dein gewöhnlicher Tag",
+    "myDayHint": "Wann du aufwachst, arbeitest oder lernst, mit wem du zusammen bist, deine Abende und wann du schläfst. Die heutigen Schritte werden darauf abgestimmt.",
+    "myDayPlaceholder": "z.B. Um 7 Uhr aufstehen, 8 bis 9 Uhr pendeln, bis 17 Uhr arbeiten, dienstags Sport, Kinder um 20 Uhr im Bett, gegen 23 Uhr schlafen"
   },
   "dashboardPage": {
     "spiraling": "In einer Abwärtsspirale?",
@@ -2909,6 +2915,18 @@
       "journal": "Journal",
       "reflection": "Reflexion",
       "eveningRitual": "Abendritual"
+    },
+    "dayPart": {
+      "work": "Arbeit",
+      "study": "Studium",
+      "commute": "dein Arbeitsweg",
+      "kids": "die Kinder",
+      "gym": "Sport",
+      "sleep": "Schlaf",
+      "partner": "dein Partner/deine Partnerin",
+      "mentioned": "{{label}} wurde in {{count}} Check-ins erwähnt.",
+      "better": "Bei den {{count}} Check-ins, die {{label}} erwähnten, war deine Stimmung besser als gewöhnlich.",
+      "harder": "Bei den {{count}} Check-ins, die {{label}} erwähnten, war deine Stimmung schlechter als gewöhnlich."
     }
   },
   "notices": {

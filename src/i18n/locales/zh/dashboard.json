@@ -487,7 +487,10 @@
       "needUrgentHelp": "需要紧急帮助吗？",
       "changeFocusAreas": "更改我的关注领域",
       "talkThroughSomething": "谈谈具体的事情",
-      "setLongerGoal": "设定一个长期目标"
+      "setLongerGoal": "设定一个长期目标",
+      "forMorning": "今日上午",
+      "forAfternoon": "今日下午",
+      "forEvening": "今日傍晚"
     }
   },
   "checkInFlow": {
@@ -2131,7 +2134,7 @@
   "savedWorkPage": {
     "backToDashboard": "返回仪表盘",
     "heading": "你保存的内容",
-    "subtitle": "你开始的一切，都能从上次停下的地方继续。",
+    "subtitle": "只有您已开始但尚未完成的事项，以便您能从中断的地方继续。已完成的工作将移至历史记录。",
     "loading": "正在加载你保存的内容...",
     "emptyState": "目前还没有保存任何内容。当你开始使用某个工具、训练路径或日记时，它会显示在这里，方便你继续。",
     "done": "完成",
@@ -2338,7 +2341,7 @@
     "open": "打开",
     "completed": "已完成",
     "steadySteps": "稳步前进",
-    "yourFocus": "你的焦点：{{label}}"
+    "yourFocus": "您的专注点（您的长期计划）：{{label}}"
   },
   "activityPage": {
     "title": "活动与连续记录",
@@ -2615,7 +2618,10 @@
     "savedAutomatically": "已自动保存",
     "saveFailed": "保存失败",
     "saveSuccessTitle": "已保存",
-    "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。"
+    "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。",
+    "myDayTitle": "您的日常",
+    "myDayHint": "您起床、工作或学习的时间，与您在一起的人，您的夜晚以及您的睡眠时间。今天的步骤会围绕这些安排。",
+    "myDayPlaceholder": "例如：早上7点起床，8点到9点通勤，工作到5点，周二健身，晚上8点前孩子入睡，晚上11点左右睡觉"
   },
   "dashboardPage": {
     "spiraling": "情绪失控了吗？",
@@ -2909,6 +2915,18 @@
       "journal": "日记",
       "reflection": "反思",
       "eveningRitual": "晚间仪式"
+    },
+    "dayPart": {
+      "work": "工作",
+      "study": "学习",
+      "commute": "您的通勤",
+      "kids": "孩子",
+      "gym": "锻炼",
+      "sleep": "睡眠",
+      "partner": "您的伴侣",
+      "mentioned": "在{{count}}次打卡中提到了{{label}}。",
+      "better": "在提到{{label}}的{{count}}次打卡中，您的心情高于您的平时水平。",
+      "harder": "在提到{{label}}的{{count}}次打卡中，您的心情低于您的平时水平。"
     }
   },
   "notices": {

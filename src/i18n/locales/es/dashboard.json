@@ -486,7 +486,10 @@
       "needUrgentHelp": "¿Necesitas ayuda urgente?",
       "changeFocusAreas": "Cambiar mis áreas de enfoque",
       "talkThroughSomething": "Hablar sobre algo específico",
-      "setLongerGoal": "Establecer una meta a largo plazo"
+      "setLongerGoal": "Establecer una meta a largo plazo",
+      "forMorning": "Para esta mañana",
+      "forAfternoon": "Para esta tarde",
+      "forEvening": "Para esta noche"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "Volver al panel",
     "heading": "Tu trabajo guardado",
-    "subtitle": "Todo lo que has comenzado y puedes retomar justo donde lo dejaste.",
+    "subtitle": "Solo lo que has empezado y no has terminado, para que puedas retomarlo donde lo dejaste. El trabajo terminado se mueve a Historial.",
     "loading": "Cargando tu trabajo guardado...",
     "emptyState": "Aún no hay nada guardado. Cuando empieces una herramienta, un recorrido o una entrada de diario, aparecerá aquí para que puedas retomarlo.",
     "done": "Hecho",
@@ -2337,7 +2340,7 @@
     "open": "Abrir",
     "completed": "Completado",
     "steadySteps": "Pasos estables",
-    "yourFocus": "Tu enfoque: {{label}}"
+    "yourFocus": "Tu enfoque (tu plan a largo plazo): {{label}}"
   },
   "activityPage": {
     "title": "Actividad y Racha",
@@ -2614,7 +2617,10 @@
     "savedAutomatically": "Guardado automáticamente",
     "saveFailed": "No se pudo guardar",
     "saveSuccessTitle": "Guardado",
-    "saveSuccessDesc": "Theralink usará esto para dar forma a lo que ves."
+    "saveSuccessDesc": "Theralink usará esto para dar forma a lo que ves.",
+    "myDayTitle": "Tu día habitual",
+    "myDayHint": "Cuando te levantas, trabajas o estudias, con quién estás, tus tardes y cuando duermes. Los pasos de hoy se ajustan a esto.",
+    "myDayPlaceholder": "por ejemplo, de pie a las 7, trayecto de 8 a 9, trabajo hasta las 5, gimnasio los martes, niños en la cama a las 8, dormir alrededor de las 11"
   },
   "dashboardPage": {
     "spiraling": "¿En espiral?",
@@ -2908,6 +2914,18 @@
       "journal": "Diario",
       "reflection": "Reflexión",
       "eveningRitual": "Ritual nocturno"
+    },
+    "dayPart": {
+      "work": "trabajo",
+      "study": "estudio",
+      "commute": "tu trayecto",
+      "kids": "los niños",
+      "gym": "ejercicio",
+      "sleep": "dormir",
+      "partner": "tu pareja",
+      "mentioned": "{{label}} apareció en {{count}} registros.",
+      "better": "En los {{count}} registros que mencionaron {{label}}, tu estado de ánimo fue más alto de lo habitual.",
+      "harder": "En los {{count}} registros que mencionaron {{label}}, tu estado de ánimo fue más bajo de lo habitual."
     }
   },
   "notices": {

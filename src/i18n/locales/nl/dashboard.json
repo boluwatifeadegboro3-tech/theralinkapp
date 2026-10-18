@@ -486,7 +486,10 @@
       "needUrgentHelp": "Dringend hulp nodig?",
       "changeFocusAreas": "Mijn focusgebieden wijzigen",
       "talkThroughSomething": "Praat over iets specifieks",
-      "setLongerGoal": "Stel een langetermijndoel in"
+      "setLongerGoal": "Stel een langetermijndoel in",
+      "forMorning": "Voor deze ochtend",
+      "forAfternoon": "Voor deze middag",
+      "forEvening": "Voor deze avond"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "Terug naar dashboard",
     "heading": "Je opgeslagen werk",
-    "subtitle": "Alles wat je bent begonnen, precies oppakken waar je gebleven was.",
+    "subtitle": "Alleen dingen die je bent begonnen en nog niet hebt afgerond, zodat je ze kunt oppakken waar je gebleven bent. Afgerond werk verhuist naar Geschiedenis.",
     "loading": "Je opgeslagen werk wordt geladen...",
     "emptyState": "Nog niets opgeslagen. Zodra je een tool, traject of dagboeknotitie start, verschijnt het hier zodat je het kunt oppakken.",
     "done": "Klaar",
@@ -2337,7 +2340,7 @@
     "open": "Openen",
     "completed": "Voltooid",
     "steadySteps": "Stabiele stappen",
-    "yourFocus": "Jouw focus: {{label}}"
+    "yourFocus": "Jouw focus (jouw langere plan): {{label}}"
   },
   "activityPage": {
     "title": "Activiteit & reeks",
@@ -2614,7 +2617,10 @@
     "savedAutomatically": "Automatisch opgeslagen",
     "saveFailed": "Kon niet worden opgeslagen",
     "saveSuccessTitle": "Opgeslagen",
-    "saveSuccessDesc": "Theralink gebruikt dit om te bepalen wat je te zien krijgt."
+    "saveSuccessDesc": "Theralink gebruikt dit om te bepalen wat je te zien krijgt.",
+    "myDayTitle": "Jouw gebruikelijke dag",
+    "myDayHint": "Wanneer je wakker wordt, werkt of studeert, met wie je bent, je avonden en wanneer je slaapt. De stappen van vandaag worden hieromheen gevormd.",
+    "myDayPlaceholder": "bijv. Om 7 uur op, van 8 tot 9 reizen, werken tot 5 uur, dinsdag naar de sportschool, kinderen om 8 uur in bed, rond 11 uur slapen"
   },
   "dashboardPage": {
     "spiraling": "Aan het spiralen?",
@@ -2908,6 +2914,18 @@
       "journal": "Dagboek",
       "reflection": "Reflectie",
       "eveningRitual": "Avondritueel"
+    },
+    "dayPart": {
+      "work": "werk",
+      "study": "studie",
+      "commute": "je reistijd",
+      "kids": "de kinderen",
+      "gym": "sporten",
+      "sleep": "slapen",
+      "partner": "je partner",
+      "mentioned": "{{label}} kwam voor in {{count}} check-ins.",
+      "better": "Bij de {{count}} check-ins waarin {{label}} werd genoemd, was je humeur beter dan normaal.",
+      "harder": "Bij de {{count}} check-ins waarin {{label}} werd genoemd, was je humeur slechter dan normaal."
     }
   },
   "notices": {
