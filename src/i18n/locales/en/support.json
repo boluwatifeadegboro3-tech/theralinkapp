@@ -270,8 +270,8 @@
     }
   },
   "checkInPrime": {
-    "withTopic": "I'm right here. I've got what you already shared about {{topic}}, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.",
-    "noTopic": "I'm right here. I've got what you already shared, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.",
+    "withTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",
+    "noTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",
     "chips": [
       "There's more to it",
       "I just need to vent",

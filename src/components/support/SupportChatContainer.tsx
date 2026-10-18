@@ -358,7 +358,7 @@ export function SupportChatContainer() {
             )}
           </div>
 
-          <div className="shrink-0 w-full max-w-2xl mx-auto">
+          <div className="shrink-0 w-full border-t border-border bg-background">
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}
