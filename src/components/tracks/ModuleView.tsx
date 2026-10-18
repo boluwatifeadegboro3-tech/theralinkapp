@@ -90,7 +90,7 @@ export function ModuleView({
           </CardHeader>
           <CardContent>
             {/* Education + Solution module content structure */}
-            <ModuleContent
+            <ModuleContent key={module.id}
               whyThisHappens={whyThisHappens}
               todaysAction={todaysAction}
               lowEnergyOption={lowEnergyOption}
