@@ -486,7 +486,10 @@
       "needUrgentHelp": "Besoin d'aide urgente ?",
       "changeFocusAreas": "Changer mes domaines de focus",
       "talkThroughSomething": "Parler d'un sujet précis",
-      "setLongerGoal": "Définir un objectif à long terme"
+      "setLongerGoal": "Définir un objectif à long terme",
+      "forMorning": "Pour ce matin",
+      "forAfternoon": "Pour cet après-midi",
+      "forEvening": "Pour ce soir"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "Retour au tableau de bord",
     "heading": "Votre travail enregistré",
-    "subtitle": "Tout ce que vous avez commencé, pour reprendre exactement là où vous vous êtes arrêté·e.",
+    "subtitle": "Seules les choses que vous avez commencées et non terminées, afin que vous puissiez les reprendre là où vous les avez laissées. Le travail terminé passe à l'Historique.",
     "loading": "Chargement de votre travail enregistré...",
     "emptyState": "Rien d'enregistré pour l'instant. Lorsque vous commencez un outil, un parcours ou une entrée de journal, il apparaîtra ici pour que vous puissiez le reprendre.",
     "done": "Terminé",
@@ -2337,7 +2340,7 @@
     "open": "Ouvrir",
     "completed": "Terminé",
     "steadySteps": "Étapes stables",
-    "yourFocus": "Votre objectif : {{label}}"
+    "yourFocus": "Votre objectif (votre plan à plus long terme) : {{label}}"
   },
   "activityPage": {
     "title": "Activité et Série",
@@ -2614,7 +2617,10 @@
     "savedAutomatically": "Enregistré automatiquement",
     "saveFailed": "Impossible d'enregistrer",
     "saveSuccessTitle": "Enregistré",
-    "saveSuccessDesc": "Theralink utilisera ceci pour façonner ce que vous voyez."
+    "saveSuccessDesc": "Theralink utilisera ceci pour façonner ce que vous voyez.",
+    "myDayTitle": "Votre journée habituelle",
+    "myDayHint": "Lorsque vous vous réveillez, travaillez ou étudiez, avec qui vous êtes, vos soirées et quand vous dormez. Les étapes d'aujourd'hui sont adaptées à cela.",
+    "myDayPlaceholder": "par exemple, Debout à 7h, trajet de 8h à 9h, travail jusqu'à 17h, salle de sport le mardi, enfants au lit à 20h, sommeil vers 23h"
   },
   "dashboardPage": {
     "spiraling": "En spirale ?",
@@ -2908,6 +2914,18 @@
       "journal": "Journal",
       "reflection": "Réflexion",
       "eveningRitual": "Rituel du soir"
+    },
+    "dayPart": {
+      "work": "travail",
+      "study": "études",
+      "commute": "votre trajet",
+      "kids": "les enfants",
+      "gym": "exercice physique",
+      "sleep": "sommeil",
+      "partner": "votre partenaire",
+      "mentioned": "{{label}} est apparu dans {{count}} bilans.",
+      "better": "Sur les {{count}} bilans qui mentionnaient {{label}}, votre humeur était plus élevée que d'habitude.",
+      "harder": "Sur les {{count}} bilans qui mentionnaient {{label}}, votre humeur était plus basse que d'habitude."
     }
   },
   "notices": {

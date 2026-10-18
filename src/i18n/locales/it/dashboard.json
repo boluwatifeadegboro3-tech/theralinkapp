@@ -486,7 +486,10 @@
       "needUrgentHelp": "Hai bisogno di aiuto urgente?",
       "changeFocusAreas": "Cambia le mie aree di focus",
       "talkThroughSomething": "Parla di qualcosa di specifico",
-      "setLongerGoal": "Imposta un obiettivo a lungo termine"
+      "setLongerGoal": "Imposta un obiettivo a lungo termine",
+      "forMorning": "Per questa mattina",
+      "forAfternoon": "Per questo pomeriggio",
+      "forEvening": "Per questa sera"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "Torna alla dashboard",
     "heading": "Il tuo lavoro salvato",
-    "subtitle": "Tutto ciò che hai iniziato, per riprendere esattamente da dove avevi lasciato.",
+    "subtitle": "Solo le cose che hai iniziato e non hai ancora finito, così puoi riprenderle da dove le avevi lasciate. Il lavoro completato si sposta in Storico.",
     "loading": "Caricamento del lavoro salvato...",
     "emptyState": "Non hai ancora salvato nulla. Quando inizi uno strumento, un percorso o una voce di diario, comparirà qui così potrai riprenderlo.",
     "done": "Fatto",
@@ -2337,7 +2340,7 @@
     "open": "Apri",
     "completed": "Completato",
     "steadySteps": "Passi stabili",
-    "yourFocus": "Il tuo obiettivo: {{label}}"
+    "yourFocus": "Il tuo focus (il tuo piano a lungo termine): {{label}}"
   },
   "activityPage": {
     "title": "Attività e Serie",
@@ -2614,7 +2617,10 @@
     "savedAutomatically": "Salvato automaticamente",
     "saveFailed": "Impossibile salvare",
     "saveSuccessTitle": "Salvato",
-    "saveSuccessDesc": "Theralink userà questo per definire cosa vedi."
+    "saveSuccessDesc": "Theralink userà questo per definire cosa vedi.",
+    "myDayTitle": "La tua giornata tipo",
+    "myDayHint": "Quando ti svegli, lavori o studi, con chi sei, le tue serate e quando dormi. I passi di oggi sono adattati a questo.",
+    "myDayPlaceholder": "es. Sveglia alle 7, tragitto casa-lavoro dalle 8 alle 9, lavoro fino alle 17, palestra il martedì, bambini a letto entro le 20, sonno verso le 23"
   },
   "dashboardPage": {
     "spiraling": "In spirale?",
@@ -2908,6 +2914,18 @@
       "journal": "Diario",
       "reflection": "Riflessione",
       "eveningRitual": "Rituale serale"
+    },
+    "dayPart": {
+      "work": "lavoro",
+      "study": "studio",
+      "commute": "il tuo tragitto",
+      "kids": "i bambini",
+      "gym": "esercizio fisico",
+      "sleep": "sonno",
+      "partner": "il tuo partner",
+      "mentioned": "{{label}} è apparso in {{count}} check-in.",
+      "better": "Nei {{count}} check-in in cui è stato menzionato {{label}}, il tuo umore era migliore del solito.",
+      "harder": "Nei {{count}} check-in in cui è stato menzionato {{label}}, il tuo umore era peggiore del solito."
     }
   },
   "notices": {

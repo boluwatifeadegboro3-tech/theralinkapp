@@ -799,7 +799,10 @@
       "needUrgentHelp": "Need urgent help?",
       "changeFocusAreas": "Change my focus areas",
       "talkThroughSomething": "Talk through something specific",
-      "setLongerGoal": "Set a longer-term goal"
+      "setLongerGoal": "Set a longer-term goal",
+      "forMorning": "For this morning",
+      "forAfternoon": "For this afternoon",
+      "forEvening": "For this evening"
     }
   },
   "checkInFlow": {
@@ -2735,7 +2738,10 @@
     "savedAutomatically": "Saved automatically",
     "saveFailed": "Couldn't save",
     "saveSuccessTitle": "Saved",
-    "saveSuccessDesc": "Theralink will use this to shape what you see."
+    "saveSuccessDesc": "Theralink will use this to shape what you see.",
+    "myDayTitle": "Your usual day",
+    "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
+    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11"
   },
   "dashboardPage": {
     "spiraling": "Spiraling?",

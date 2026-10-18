@@ -743,7 +743,10 @@
       "needUrgentHelp": "Butuh bantuan segera?",
       "changeFocusAreas": "Ubah area fokusku",
       "talkThroughSomething": "Bicarakan hal tertentu",
-      "setLongerGoal": "Tetapkan tujuan jangka panjang"
+      "setLongerGoal": "Tetapkan tujuan jangka panjang",
+      "forMorning": "Untuk pagi ini",
+      "forAfternoon": "Untuk siang ini",
+      "forEvening": "Untuk malam ini"
     }
   },
   "checkInFlow": {
@@ -2128,7 +2131,7 @@
   "savedWorkPage": {
     "backToDashboard": "Kembali ke dasbor",
     "heading": "Pekerjaan tersimpan Anda",
-    "subtitle": "Semua yang telah Anda mulai, lanjutkan persis dari tempat Anda berhenti.",
+    "subtitle": "Hanya hal-hal yang Anda mulai tetapi belum selesai, sehingga Anda bisa melanjutkannya. Pekerjaan yang sudah selesai akan dipindahkan ke Riwayat.",
     "loading": "Memuat pekerjaan tersimpan Anda...",
     "emptyState": "Belum ada yang disimpan. Saat Anda memulai alat, jalur, atau entri jurnal, itu akan muncul di sini agar Anda bisa melanjutkannya.",
     "done": "Selesai",
@@ -2335,7 +2338,7 @@
     "open": "Buka",
     "completed": "Selesai",
     "steadySteps": "Langkah stabil",
-    "yourFocus": "Fokusmu: {{label}}"
+    "yourFocus": "Fokus Anda (rencana jangka panjang Anda): {{label}}"
   },
   "activityPage": {
     "title": "Aktivitas & Rentetan",
@@ -2612,7 +2615,10 @@
     "savedAutomatically": "Tersimpan secara otomatis",
     "saveFailed": "Gagal menyimpan",
     "saveSuccessTitle": "Tersimpan",
-    "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat."
+    "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat.",
+    "myDayTitle": "Hari-hari biasa Anda",
+    "myDayHint": "Kapan Anda bangun, bekerja atau belajar, dengan siapa Anda, malam Anda dan kapan Anda tidur. Langkah-langkah hari ini disesuaikan dengan ini.",
+    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11"
   },
   "dashboardPage": {
     "spiraling": "Sedang kalut?",
@@ -2906,6 +2912,18 @@
       "journal": "Jurnal",
       "reflection": "Refleksi",
       "eveningRitual": "Ritual malam"
+    },
+    "dayPart": {
+      "work": "pekerjaan",
+      "study": "belajar",
+      "commute": "perjalanan Anda",
+      "kids": "anak-anak",
+      "gym": "olahraga",
+      "sleep": "tidur",
+      "partner": "pasangan Anda",
+      "mentioned": "{{label}} muncul dalam {{count}} check-in.",
+      "better": "Pada {{count}} check-in yang menyebutkan {{label}}, suasana hati Anda lebih baik dari biasanya.",
+      "harder": "Pada {{count}} check-in yang menyebutkan {{label}}, suasana hati Anda lebih buruk dari biasanya."
     }
   },
   "notices": {

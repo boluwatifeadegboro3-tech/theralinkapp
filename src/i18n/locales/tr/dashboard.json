@@ -486,7 +486,10 @@
       "needUrgentHelp": "Acil yardıma mı ihtiyacın var?",
       "changeFocusAreas": "Odak alanlarımı değiştir",
       "talkThroughSomething": "Belirli bir konuyu konuş",
-      "setLongerGoal": "Uzun vadeli bir hedef belirle"
+      "setLongerGoal": "Uzun vadeli bir hedef belirle",
+      "forMorning": "Bu sabah için",
+      "forAfternoon": "Bu öğleden sonra için",
+      "forEvening": "Bu akşam için"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "Panele dön",
     "heading": "Kaydedilen çalışman",
-    "subtitle": "Başladığın her şeye tam kaldığın yerden devam et.",
+    "subtitle": "Yalnızca başladığınız ve bitirmediğiniz şeyler, böylece kaldığınız yerden devam edebilirsiniz. Bitirilen çalışmalar Geçmiş'e taşınır.",
     "loading": "Kaydedilen çalışman yükleniyor...",
     "emptyState": "Henüz kaydedilen bir şey yok. Bir araç, parkur ya da günlük kaydı başlattığında burada görünecek, böylece kaldığın yerden devam edebilirsin.",
     "done": "Tamamlandı",
@@ -2337,7 +2340,7 @@
     "steadySteps": "İstikrarlı adımlar",
     "back": "Geri",
     "done": "Bitti",
-    "yourFocus": "Odağın: {{label}}"
+    "yourFocus": "Odak noktanız (uzun vadeli planınız): {{label}}"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",
@@ -2614,7 +2617,10 @@
     "done": "Bitti",
     "saving": "Kaydediliyor…",
     "saveFailed": "Kaydedilemedi",
-    "saveSuccessTitle": "Kaydedildi"
+    "saveSuccessTitle": "Kaydedildi",
+    "myDayTitle": "Olağan gününüz",
+    "myDayHint": "Ne zaman uyandığınız, çalıştığınız veya ders çalıştığınız, kiminle olduğunuz, akşamlarınız ve ne zaman uyuduğunuz. Bugünkü adımlarınız buna göre düzenlenir.",
+    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma"
   },
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
@@ -2908,6 +2914,18 @@
       "journal": "Günlük",
       "reflection": "Düşünme",
       "eveningRitual": "Akşam ritüeli"
+    },
+    "dayPart": {
+      "work": "iş",
+      "study": "çalışma",
+      "commute": "yolculuğunuz",
+      "kids": "çocuklar",
+      "gym": "egzersiz",
+      "sleep": "uyku",
+      "partner": "partneriniz",
+      "mentioned": "{{count}} kontrol noktasında {{label}} bahsedildi.",
+      "better": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha iyiydi.",
+      "harder": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha düşüktü."
     }
   },
   "notices": {

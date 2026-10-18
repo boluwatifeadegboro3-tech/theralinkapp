@@ -486,7 +486,10 @@
       "needUrgentHelp": "Cần trợ giúp khẩn cấp?",
       "changeFocusAreas": "Thay đổi lĩnh vực trọng tâm của tôi",
       "talkThroughSomething": "Trò chuyện về một điều cụ thể",
-      "setLongerGoal": "Đặt một mục tiêu dài hạn hơn"
+      "setLongerGoal": "Đặt một mục tiêu dài hạn hơn",
+      "forMorning": "Cho buổi sáng này",
+      "forAfternoon": "Cho buổi chiều này",
+      "forEvening": "Cho buổi tối này"
     }
   },
   "checkInFlow": {
@@ -2128,7 +2131,7 @@
   "savedWorkPage": {
     "backToDashboard": "Quay lại bảng điều khiển",
     "heading": "Công việc đã lưu của bạn",
-    "subtitle": "Mọi thứ bạn đã bắt đầu, tiếp tục đúng từ chỗ bạn đã dừng lại.",
+    "subtitle": "Chỉ những việc bạn đã bắt đầu và chưa hoàn thành, để bạn có thể tiếp tục từ nơi đã dừng lại. Công việc đã hoàn thành sẽ chuyển sang Lịch sử.",
     "loading": "Đang tải công việc đã lưu của bạn...",
     "emptyState": "Chưa có gì được lưu. Khi bạn bắt đầu một công cụ, lộ trình hoặc mục nhật ký, nó sẽ xuất hiện ở đây để bạn tiếp tục.",
     "done": "Xong",
@@ -2335,7 +2338,7 @@
     "open": "Mở",
     "completed": "Đã hoàn thành",
     "steadySteps": "Các bước ổn định",
-    "yourFocus": "Mục tiêu của bạn: {{label}}"
+    "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}"
   },
   "activityPage": {
     "title": "Hoạt động & Chuỗi ngày",
@@ -2612,7 +2615,10 @@
     "savedAutomatically": "Đã tự động lưu",
     "saveFailed": "Không thể lưu",
     "saveSuccessTitle": "Đã lưu",
-    "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy."
+    "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy.",
+    "myDayTitle": "Ngày thường của bạn",
+    "myDayHint": "Khi bạn thức dậy, làm việc hoặc học tập, bạn ở cùng ai, các buổi tối của bạn và khi bạn ngủ. Các bước hôm nay được điều chỉnh theo lịch trình này.",
+    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -2906,6 +2912,18 @@
       "journal": "Nhật ký",
       "reflection": "Suy ngẫm",
       "eveningRitual": "Nghi thức buổi tối"
+    },
+    "dayPart": {
+      "work": "công việc",
+      "study": "học tập",
+      "commute": "việc đi lại",
+      "kids": "bọn trẻ",
+      "gym": "tập thể dục",
+      "sleep": "giấc ngủ",
+      "partner": "người bạn đời của bạn",
+      "mentioned": "{{label}} đã xuất hiện trong {{count}} lần kiểm tra.",
+      "better": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn tốt hơn bình thường.",
+      "harder": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn kém hơn bình thường."
     }
   },
   "notices": {

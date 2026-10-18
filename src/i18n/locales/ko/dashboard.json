@@ -486,7 +486,10 @@
       "needUrgentHelp": "긴급한 도움이 필요하신가요?",
       "changeFocusAreas": "포커스 영역 변경하기",
       "talkThroughSomething": "구체적인 이야기 나누기",
-      "setLongerGoal": "장기 목표 설정하기"
+      "setLongerGoal": "장기 목표 설정하기",
+      "forMorning": "오늘 아침",
+      "forAfternoon": "오늘 오후",
+      "forEvening": "오늘 저녁"
     }
   },
   "checkInFlow": {
@@ -2130,7 +2133,7 @@
   "savedWorkPage": {
     "backToDashboard": "대시보드로 돌아가기",
     "heading": "저장된 작업",
-    "subtitle": "시작했던 모든 작업을 멈췄던 바로 그 지점부터 이어서 할 수 있어요.",
+    "subtitle": "시작했지만 아직 끝내지 않은 작업만 여기 있습니다. 중단했던 부분부터 다시 시작할 수 있습니다. 완료된 작업은 기록으로 이동됩니다.",
     "loading": "저장된 작업을 불러오는 중...",
     "emptyState": "아직 저장된 항목이 없어요. 도구나 트랙, 일기를 시작하면 여기에 표시되어 다시 이어갈 수 있어요.",
     "done": "완료",
@@ -2337,7 +2340,7 @@
     "open": "열기",
     "completed": "완료됨",
     "steadySteps": "꾸준한 단계",
-    "yourFocus": "나의 포커스: {{label}}"
+    "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}"
   },
   "activityPage": {
     "title": "활동 & 연속 기록",
@@ -2614,7 +2617,10 @@
     "savedAutomatically": "자동으로 저장됨",
     "saveFailed": "저장하지 못했습니다",
     "saveSuccessTitle": "저장되었습니다",
-    "saveSuccessDesc": "Theralink가 이를 바탕으로 당신에게 보여드릴 내용을 구성할 거예요."
+    "saveSuccessDesc": "Theralink가 이를 바탕으로 당신에게 보여드릴 내용을 구성할 거예요.",
+    "myDayTitle": "당신의 평범한 하루",
+    "myDayHint": "언제 일어나고, 일하거나 공부하는지, 누구와 함께 있는지, 저녁 시간과 잠자리에 드는 시간을 적어보세요. 오늘의 단계는 여기에 맞춰 조정됩니다.",
+    "myDayPlaceholder": "예: 7시 기상, 8시부터 9시까지 통근, 5시까지 근무, 화요일에 헬스장, 8시까지 아이들 취침, 11시쯤 잠듦"
   },
   "dashboardPage": {
     "spiraling": "소용돌이치고 있나요?",
@@ -2908,6 +2914,18 @@
       "journal": "저널",
       "reflection": "성찰",
       "eveningRitual": "저녁 루틴"
+    },
+    "dayPart": {
+      "work": "일",
+      "study": "공부",
+      "commute": "통근",
+      "kids": "아이들",
+      "gym": "운동",
+      "sleep": "잠",
+      "partner": "파트너",
+      "mentioned": "{{label}}이(가) {{count}}번의 체크인에서 언급되었습니다.",
+      "better": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋았습니다.",
+      "harder": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋지 않았습니다."
     }
   },
   "notices": {

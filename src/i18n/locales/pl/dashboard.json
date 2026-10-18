@@ -486,7 +486,10 @@
       "needUrgentHelp": "Potrzebujesz pilnej pomocy?",
       "changeFocusAreas": "Zmień moje obszary skupienia",
       "talkThroughSomething": "Omów coś konkretnego",
-      "setLongerGoal": "Ustaw cel długoterminowy"
+      "setLongerGoal": "Ustaw cel długoterminowy",
+      "forMorning": "Na ten poranek",
+      "forAfternoon": "Na to popołudnie",
+      "forEvening": "Na ten wieczór"
     }
   },
   "checkInFlow": {
@@ -2140,7 +2143,7 @@
   "savedWorkPage": {
     "backToDashboard": "Powrót do panelu",
     "heading": "Twoja zapisana praca",
-    "subtitle": "Wszystko, co zacząłeś/zaczęłaś, kontynuuj dokładnie tam, gdzie skończyłeś/skończyłaś.",
+    "subtitle": "Tylko to, co zacząłeś i czego nie skończyłeś, abyś mógł do tego wrócić w dowolnym momencie. Ukończone prace trafiają do Historii.",
     "loading": "Wczytywanie zapisanej pracy...",
     "emptyState": "Nic jeszcze nie zapisano. Gdy zaczniesz korzystać z narzędzia, ścieżki lub wpisu w dzienniku, pojawi się tutaj, abyś mógł/mogła do niego wrócić.",
     "done": "Gotowe",
@@ -2347,7 +2350,7 @@
     "open": "Otwórz",
     "completed": "Ukończono",
     "steadySteps": "Stabilne kroki",
-    "yourFocus": "Twój cel: {{label}}"
+    "yourFocus": "Twój cel (Twój dłuższy plan): {{label}}"
   },
   "activityPage": {
     "title": "Aktywność i seria",
@@ -2626,7 +2629,10 @@
     "savedAutomatically": "Zapisano automatycznie",
     "saveFailed": "Nie udało się zapisać",
     "saveSuccessTitle": "Zapisano",
-    "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz."
+    "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz.",
+    "myDayTitle": "Twój typowy dzień",
+    "myDayHint": "Kiedy się budzisz, pracujesz lub uczysz, z kim przebywasz, Twoje wieczory i kiedy śpisz. Dzisiejsze kroki są dopasowane do tego planu.",
+    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23"
   },
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
@@ -2920,6 +2926,18 @@
       "journal": "Dziennik",
       "reflection": "Refleksja",
       "eveningRitual": "Rytuał wieczorny"
+    },
+    "dayPart": {
+      "work": "praca",
+      "study": "nauka",
+      "commute": "dojazdy",
+      "kids": "dzieci",
+      "gym": "ćwiczenia",
+      "sleep": "sen",
+      "partner": "Twój partner/partnerka",
+      "mentioned": "{{label}} pojawiło się w {{count}} raportach.",
+      "better": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był lepszy niż zazwyczaj.",
+      "harder": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był gorszy niż zazwyczaj."
     }
   },
   "notices": {
