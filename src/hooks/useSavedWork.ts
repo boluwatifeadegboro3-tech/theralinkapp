@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 export interface SavedWorkItem {
   id: string;
@@ -163,7 +164,7 @@ export function useSavedWork(limit = 50) {
         createdAt: row.created_at,
         // Deep link straight back to this entry, not just the tool.
         route: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.route === 'string'
-          ? row.entry_data.route
+          ? resolveSuggestionRoute(row.entry_data.route) ?? `/journal/new?title=${encodeURIComponent(row.entry_data?.title ?? info.label)}&prompt=${encodeURIComponent(row.entry_data?.purpose ?? preview)}`
           : info.route.includes('?')
           ? `${info.route}&entryId=${row.id}`
           : `${info.route}?entryId=${row.id}`,
