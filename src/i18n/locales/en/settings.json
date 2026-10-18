@@ -411,8 +411,8 @@
     "title": "Notifications",
     "description": "Choose what updates you'd like to receive.",
     "dailyQuote": {
-      "label": "Daily Inspirational Quote",
-      "description": "A personalized motivational quote each day, at the time you choose below"
+      "label": "A moment for today",
+      "description": "A short reflection and a gentle invite to check in, at the time you choose below"
     },
     "circleReminders": {
       "label": "Circle Session Reminders",
@@ -433,7 +433,7 @@
   },
   "nudgeTimeCard": {
     "title": "When should we reach you?",
-    "description": "Pick the exact time for your daily check-in reminder, daily quote, and weekly progress summary — a gentle nudge, on your schedule, not ours.",
+    "description": "Pick the exact time for your daily check-in reminder, daily moment, and weekly progress summary — a gentle nudge, on your schedule, not ours.",
     "sendLabel": "Send my reminders at",
     "helperText": "In your local time ({{timezone}}). Turn individual reminders on or off above.",
     "toasts": {
