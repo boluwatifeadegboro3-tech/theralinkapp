@@ -36,7 +36,13 @@ serve(async (req) => {
   // input and only sends reminders that are due (deduplicated per day), so
   // an extra call can never send anything early or twice.
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
-  const isScheduler = Boolean(anonKey && req.headers.get("apikey") === anonKey);
+  let _role: unknown = null;
+  try {
+    const p = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").split(".")[1] || "";
+    _role = JSON.parse(atob(p.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(p.length / 4) * 4, "="))).role;
+  } catch { /* invalid */ }
+  // Signature checked by the gateway (verify_jwt = true).
+  const isScheduler = _role === "anon" || _role === "service_role" || Boolean(anonKey && req.headers.get("apikey") === anonKey);
   if (!isCron && !isService && !isScheduler) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
