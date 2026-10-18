@@ -22,9 +22,15 @@ interface Lesson {
   exercise?: Exercise | null;
 }
 
+interface Reference {
+  citation: string;
+  url?: string;
+}
+
 interface LessonsContent {
   format?: 'lessons';
   lessons: Lesson[];
+  references: Reference[];
 }
 
 
@@ -97,7 +103,13 @@ function isLessonsContent(content: string, t: TFunction): LessonsContent | null 
       });
     });
 
-    return lessons.length > 0 ? { format: 'lessons', lessons } : null;
+    const refsRaw = (parsed as { references?: unknown }).references;
+    const references: Reference[] = Array.isArray(refsRaw)
+      ? (refsRaw as any[])
+          .filter((r) => r && typeof r.citation === 'string')
+          .map((r) => ({ citation: r.citation, url: typeof r.url === 'string' && /^https:\/\//.test(r.url) ? r.url : undefined }))
+      : [];
+    return lessons.length > 0 ? { format: 'lessons', lessons, references } : null;
   } catch {
     return null;
   }
@@ -150,7 +162,7 @@ export function ModuleContent({
 
   // If lessons format, render the multi-lesson UI
   if (lessonsContent) {
-    const { lessons } = lessonsContent;
+    const { lessons, references } = lessonsContent;
     const currentLesson = lessons[currentLessonIndex];
     const totalLessons = lessons.length;
 
@@ -225,6 +237,25 @@ export function ModuleContent({
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
+
+        {references.length > 0 && (
+          <details className="rounded-lg border border-border bg-muted/30 p-4 text-sm">
+            <summary className="cursor-pointer font-medium text-foreground">
+              {t('moduleContent.references', 'References and further reading')}
+            </summary>
+            <ul className="mt-3 space-y-2 text-muted-foreground">
+              {references.map((r, i) => (
+                <li key={i} className="leading-relaxed">
+                  {r.url ? (
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">
+                      {r.citation}
+                    </a>
+                  ) : r.citation}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
 
         {/* Supportive closing */}
         <p className="text-center text-sm text-muted-foreground">
