@@ -173,7 +173,11 @@ serve(async (req) => {
       });
     }
 
-    const { messages, conversationId, checkInContextId, language, country } = await req.json();
+    const { messages, conversationId, checkInContextId, language: rawLanguage, country } = await req.json();
+    // Browsers send regional or unusual codes (en-GB, zh-Hant-TW, cimode).
+    // Normalise to a supported base code instead of rejecting the message.
+    const baseLang = typeof rawLanguage === 'string' ? rawLanguage.slice(0, 20).split(/[-_]/)[0].toLowerCase() : '';
+    const language = Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, baseLang) ? baseLang : 'en';
     
     // Input validation
     if (!Array.isArray(messages)) {
@@ -219,12 +223,6 @@ serve(async (req) => {
       });
     }
     
-    if (language && (typeof language !== 'string' || language.length > MAX_LANGUAGE_LENGTH)) {
-      return new Response(JSON.stringify({ error: "Invalid language" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
     // Country is a user-confirmed crisis-resource preference (never derived
     // from IP or any inferred location) — a bare 2-letter ISO code or absent.
     if (country && (typeof country !== 'string' || country.length > 2)) {
