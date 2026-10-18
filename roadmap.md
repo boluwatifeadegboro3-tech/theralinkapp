@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Ensure actionable steps across TheraLink link directly to their execution destinations and verify regression coverage
+
 - [x] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
 
 - [x] Remove the two circled post-check-in blocks
