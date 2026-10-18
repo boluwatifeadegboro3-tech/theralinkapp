@@ -407,7 +407,9 @@ export default function Tracks() {
     }
   };
 
-  const handleSilentTimer = () => {
+  const [practiceExercise, setPracticeExercise] = useState<{ name: string; purpose?: string; instructions: string[] | string } | null>(null);
+  const handleSilentTimer = (exercise?: { name: string; purpose?: string; instructions: string[] | string }) => {
+    setPracticeExercise(exercise ?? null);
     setViewState('silent-timer');
   };
 
@@ -478,6 +480,7 @@ export default function Tracks() {
             onComplete={handleSilentTimerComplete}
             onCancel={() => setViewState('module-view')}
             exerciseText={selectedModule.exercise_text}
+            exercise={practiceExercise ?? undefined}
             duration={120}
           />
         </div>

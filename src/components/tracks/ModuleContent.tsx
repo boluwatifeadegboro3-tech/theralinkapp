@@ -37,7 +37,11 @@ interface ModuleContentProps {
   lowEnergyOption?: string;
   /** Time anchor for the action */
   timeAnchor?: string;
+  /** Reports whether the reader is on the last lesson, and that lesson's exercise. */
+  onLessonState?: (state: { isLast: boolean; exercise: Exercise | null; fallbackText: string }) => void;
 }
+
+export type { Exercise as LessonExercise };
 
 const timeAnchorIcons: Record<string, typeof Sun> = {
   morning: Sun,
@@ -105,9 +109,22 @@ export function ModuleContent({
   todaysAction,
   lowEnergyOption,
   timeAnchor = 'anytime',
+  onLessonState,
 }: ModuleContentProps) {
   const { t } = useTranslation(['tracks', 'common']);
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
+  const parsedForState = whyThisHappens ? isLessonsContent(whyThisHappens, t) : null;
+  const lessonCount = parsedForState?.lessons.length ?? 0;
+  const stateExercise = parsedForState?.lessons[currentLessonIndex]?.exercise ?? null;
+  const stateKey = `${lessonCount}:${currentLessonIndex}:${stateExercise?.name ?? ''}`;
+  useEffect(() => {
+    onLessonState?.({
+      isLast: lessonCount === 0 || currentLessonIndex >= lessonCount - 1,
+      exercise: stateExercise,
+      fallbackText: todaysAction ?? '',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateKey, todaysAction]);
   const { play, pause, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
 
