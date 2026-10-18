@@ -126,24 +126,8 @@ describe("ModuleView", () => {
     expect(completeButton).toBeDisabled();
   });
 
-  it("shows silent timer button when module supports silent mode", () => {
+  it("never shows a practice with guidance button", () => {
     render(<ModuleView {...defaultProps} />);
-
-    expect(screen.getByRole("button", { name: /practice with guidance/i })).toBeInTheDocument();
-  });
-
-  it("calls onSilentTimer when timer button is clicked", () => {
-    const onSilentTimer = vi.fn();
-    render(<ModuleView {...defaultProps} onSilentTimer={onSilentTimer} />);
-
-    fireEvent.click(screen.getByRole("button", { name: /practice with guidance/i }));
-    expect(onSilentTimer).toHaveBeenCalled();
-  });
-
-  it("does not show timer button when module doesn't support silent mode", () => {
-    const moduleWithoutSilent = { ...mockModule, supports_silent_mode: false };
-    render(<ModuleView {...defaultProps} module={moduleWithoutSilent} />);
-
     expect(screen.queryByRole("button", { name: /practice with guidance/i })).not.toBeInTheDocument();
   });
 
