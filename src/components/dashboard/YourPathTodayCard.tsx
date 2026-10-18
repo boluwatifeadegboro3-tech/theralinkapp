@@ -526,6 +526,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
+            <span className="text-[11px] text-muted-foreground">
+              · {(() => { const h = new Date().getHours(); return h < 12 ? t('todaysFocus.path.forMorning', 'For this morning') : h < 17 ? t('todaysFocus.path.forAfternoon', 'For this afternoon') : t('todaysFocus.path.forEvening', 'For this evening'); })()}
+            </span>
             <FeatureExplainer
               title={t('todaysFocus.path.explainerTitle')}
               what={t('todaysFocus.path.explainerWhat')}
