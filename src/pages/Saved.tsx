@@ -1,148 +1,123 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import {
-  ArrowLeft,
-  BookOpen,
-  Check,
-  ChevronRight,
-  Footprints,
-  PenLine,
-  Sparkles,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, Footprints, History, PenLine, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
 
-const GROUP_DEFS: {
-  key: 'writing' | 'exercises' | 'guidedTracks';
-  kinds: SavedWorkItem['kind'][];
-  icon: LucideIcon;
-}[] = [
+type GroupKey = 'all' | 'writing' | 'exercises' | 'guidedTracks';
+
+const GROUP_DEFS: { key: Exclude<GroupKey, 'all'>; kinds: SavedWorkItem['kind'][]; icon: LucideIcon }[] = [
   { key: 'writing', kinds: ['journal'], icon: PenLine },
   { key: 'exercises', kinds: ['tool', 'exposure_ladder', 'thought_challenge'], icon: Sparkles },
   { key: 'guidedTracks', kinds: ['track'], icon: Footprints },
 ];
 
-const KIND_ICONS: Record<string, LucideIcon> = {
-  journal: PenLine,
-  track: Footprints,
-};
-
-function itemIcon(item: SavedWorkItem): LucideIcon {
-  return KIND_ICONS[item.kind] ?? BookOpen;
+function iconFor(item: SavedWorkItem): LucideIcon {
+  return GROUP_DEFS.find((g) => g.kinds.includes(item.kind))?.icon ?? BookOpen;
 }
 
-/** Everything the user started and can come back to, grouped by type. */
+/** Work the person started and hasn't finished, filterable by type, each with one clear Continue action. */
 export default function Saved() {
   const { t } = useTranslation('dashboard');
   const { items, loading, markDone, remove } = useSavedWork(100);
   const navigate = useNavigate();
+  const [tab, setTab] = useState<GroupKey>('all');
 
-  usePageMeta({
-    title: t('savedWorkPage.meta.title'),
-    description: t('savedWorkPage.meta.description'),
-  });
+  usePageMeta({ title: t('savedWorkPage.meta.title'), description: t('savedWorkPage.meta.description') });
 
-  const groups = GROUP_DEFS.map((g) => ({
-    title: t(`savedWorkPage.groups.${g.key}`),
-    icon: g.icon,
-    items: items.filter((i) => g.kinds.includes(i.kind)),
-  })).filter((g) => g.items.length > 0);
+  const counts: Record<GroupKey, number> = {
+    all: items.length,
+    writing: 0, exercises: 0, guidedTracks: 0,
+  };
+  for (const g of GROUP_DEFS) counts[g.key] = items.filter((i) => g.kinds.includes(i.kind)).length;
+  const tabs: GroupKey[] = ['all', ...GROUP_DEFS.filter((g) => counts[g.key] > 0).map((g) => g.key)];
+  const activeTab = tabs.includes(tab) ? tab : 'all';
+  const visible = activeTab === 'all' ? items : items.filter((i) => GROUP_DEFS.find((g) => g.key === activeTab)!.kinds.includes(i.kind));
+  const tabLabel = (key: GroupKey) => key === 'all' ? t('sectionHeader.all') : t(`savedWorkPage.groups.${key}`);
 
   return (
     <div className="min-h-screen bg-background pb-28">
-      <div className="max-w-2xl mx-auto px-5 pt-6">
-        <Button
-          variant="ghost"
-          onClick={() => navigate('/dashboard')}
-          className="mb-6 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
-        >
+      <div className="mx-auto max-w-2xl px-5 pt-6">
+        <Button variant="ghost" onClick={() => navigate('/dashboard')} className="mb-6 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> {t('savedWorkPage.backToDashboard')}
         </Button>
 
-        <h1 className="font-display text-2xl font-light text-foreground mb-1.5">{t('savedWorkPage.heading')}</h1>
-        <p className="text-sm text-muted-foreground mb-8">{t('savedWorkPage.subtitle')}</p>
+        <h1 className="font-display mb-1.5 text-2xl font-light text-foreground">{t('savedWorkPage.heading')}</h1>
+        <p className="text-sm leading-6 text-muted-foreground">{t('savedWorkPage.subtitle')}</p>
+        <button type="button" onClick={() => navigate('/history')} className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline">
+          <History className="h-3.5 w-3.5" aria-hidden="true" />
+          {t('savedWorkPage.seeFinished', { defaultValue: 'See finished work in History' })}
+        </button>
 
-        {loading && (
-          <div className="space-y-3">
-            {[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-muted/50 animate-pulse" />)}
+        {!loading && items.length > 0 && tabs.length > 2 && (
+          <div className="mt-6 flex flex-wrap gap-2" role="tablist">
+            {tabs.map((key) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === key}
+                onClick={() => setTab(key)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${activeTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'}`}
+              >
+                {tabLabel(key)}
+                <span className={`rounded-full px-1.5 text-[10px] ${activeTab === key ? 'bg-primary-foreground/20' : 'bg-muted'}`}>{counts[key]}</span>
+              </button>
+            ))}
           </div>
         )}
 
-        {!loading && items.length === 0 && (
-          <div className="rounded-2xl border border-border/50 bg-card p-8 text-center">
-            <p className="text-sm text-muted-foreground">{t('savedWorkPage.emptyState')}</p>
-          </div>
-        )}
+        <div className="mt-6">
+          {loading && (
+            <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-muted/50" />)}</div>
+          )}
 
-        <div className="space-y-8">
-          {groups.map((g) => (
-            <section key={g.title}>
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  <g.icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  {g.title}
-                </h2>
-                <span className="text-[11px] text-muted-foreground">{g.items.length}</span>
-              </div>
-              <ul className="space-y-2">
-                {g.items.map((item) => {
-                  const Icon = itemIcon(item);
-                  return (
-                    <li
-                      key={`${item.kind}-${item.id}`}
-                      className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card px-4 py-3.5"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => navigate(item.route)}
-                        className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate text-[14px] font-medium text-foreground">{item.label}</p>
-                          {item.preview && (
-                            <p className="truncate text-xs text-muted-foreground">{item.preview}</p>
-                          )}
-                          <p className="mt-0.5 text-[11px] text-muted-foreground/80">
-                            {item.source} · {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
-                          </p>
-                        </div>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-                      </button>
-                      <div className="flex shrink-0 flex-col gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => markDone(item)}
-                          aria-label={t('savedWorkPage.done')}
-                          title={t('savedWorkPage.done')}
-                          className="h-8 w-8 text-muted-foreground hover:text-primary"
-                        >
-                          <Check className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => remove(item)}
-                          aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })}
-                          title={t('savedWorkPage.removeTitle')}
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))}
+          {!loading && items.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+              <BookOpen className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden="true" />
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{t('savedWorkPage.emptyState')}</p>
+            </div>
+          )}
+
+          <ul className="space-y-3">
+            {visible.map((item) => {
+              const Icon = iconFor(item);
+              return (
+                <li key={`${item.kind}-${item.id}`} className="rounded-2xl border border-border/60 bg-card p-4 shadow-sm">
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-medium text-foreground">{item.label}</p>
+                      <p className="mt-0.5 text-[11px] text-muted-foreground">
+                        {item.source} · {t('savedWorkPage.started', { when: formatDistanceToNow(new Date(item.createdAt), { addSuffix: true }), defaultValue: 'Started {{when}}' })}
+                      </p>
+                    </div>
+                  </div>
+                  {item.preview && (
+                    <p className="mt-3 line-clamp-2 border-l-2 border-primary/30 pl-3 text-sm italic leading-6 text-muted-foreground">{item.preview}</p>
+                  )}
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <div className="flex gap-1">
+                      <Button variant="ghost" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-primary">
+                        <Check className="h-3.5 w-3.5" /> {t('savedWorkPage.markDone', { defaultValue: 'Mark finished' })}
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={() => remove(item)} aria-label={t('savedWorkPage.removeAriaLabel', { label: item.label })} className="h-8 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-destructive">
+                        <X className="h-3.5 w-3.5" /> {t('savedWorkPage.removeShort', { defaultValue: 'Remove' })}
+                      </Button>
+                    </div>
+                    <Button size="sm" onClick={() => navigate(item.route)} className="h-9 gap-1.5 rounded-full px-4">
+                      {t('savedWorkPage.continue', { defaultValue: 'Continue' })} <ArrowRight className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </div>
