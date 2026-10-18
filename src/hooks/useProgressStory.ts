@@ -120,7 +120,7 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
-        supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
+        supabase.from('profiles').select('life_experiences, custom_focus_areas, focus_area_context').eq('id', user!.id).maybeSingle(),
         supabase.from('user_tool_entries').select('entry_data, created_at').eq('user_id', user!.id).eq('tool_type', 'habit_tracker').gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(500),
         supabase.from('check_ins').select('created_at, mood_int').eq('user_id', user!.id).gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         // Thera conversations, journal entries and reflections all feed
@@ -540,6 +540,34 @@ export function useProgressStory(range: StoryRange) {
         }
         return [{ id, label, count: currentRows.length, previousCount: previousRows.length, avgMood, previousAvgMood, trend, sentence }];
       });
+
+      // Parts of the person's own usual day ("Your usual day" on Focus Areas):
+      // only reported when at least 3 check-ins this period actually mention
+      // that part of their day, compared against their other check-ins.
+      const myDay = typeof profile?.focus_area_context?.__my_day === 'string' ? profile.focus_area_context.__my_day.toLowerCase() : '';
+      const DAY_PARTS: Record<string, string[]> = {
+        work: ['work', 'job', 'shift', 'office', 'boss'], study: ['school', 'uni', 'class', 'study', 'exam', 'college'],
+        commute: ['commute', 'train', 'bus', 'drive', 'traffic'], kids: ['kids', 'children', 'son', 'daughter', 'school run'],
+        gym: ['gym', 'run', 'walk', 'exercise', 'workout'], sleep: ['sleep', 'bed', 'night'], partner: ['partner', 'husband', 'wife', 'boyfriend', 'girlfriend'],
+      };
+      const textOf = (row: any) => [row.opening_answer, row.one_sentence, row.reflection_text, row.reflection, row.title].filter((v) => typeof v === 'string').join(' ').toLowerCase();
+      const avgMoodAll = mean(current.map((row) => row.mood_int).filter((v: unknown): v is number => typeof v === 'number'));
+      for (const [part, words] of Object.entries(DAY_PARTS)) {
+        if (!myDay || !words.some((w) => myDay.includes(w))) continue;
+        const rows = current.filter((row) => words.some((w) => textOf(row).includes(w)));
+        if (rows.length < MIN_TAGGED_FOR_TREND) continue;
+        const avgMood = mean(rows.map((row) => row.mood_int).filter((v: unknown): v is number => typeof v === 'number'));
+        const label = t(`progressStory.dayPart.${part}`, part);
+        let trend: CarryingTrendItem['trend'] = 'new';
+        let sentence = t('progressStory.dayPart.mentioned', { label, count: rows.length, defaultValue: '{{label}} came up in {{count}} check-ins.' });
+        if (avgMood != null && avgMoodAll != null) {
+          const diff = avgMood - avgMoodAll;
+          trend = Math.abs(diff) < .4 ? 'flat' : diff > 0 ? 'easing' : 'harder';
+          if (trend === 'easing') sentence = t('progressStory.dayPart.better', { label, count: rows.length, defaultValue: 'On the {{count}} check-ins that mentioned {{label}}, your mood was higher than your usual.' });
+          if (trend === 'harder') sentence = t('progressStory.dayPart.harder', { label, count: rows.length, defaultValue: 'On the {{count}} check-ins that mentioned {{label}}, your mood was lower than your usual.' });
+        }
+        carryingTrends.push({ id: `day-${part}`, label, count: rows.length, previousCount: 0, avgMood, previousAvgMood: avgMoodAll, trend, sentence });
+      }
 
       // "You've had better mornings since you started walking" — the
       // reciprocal half of checking in: not just tracking a habit for its

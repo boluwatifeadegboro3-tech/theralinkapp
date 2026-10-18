@@ -3044,6 +3044,18 @@
     "habit": {
       "sentenceBanded": "You've had better {{when}} since you started tracking \"{{habit}}\".",
       "sentenceOverall": "Your mood has been better since you started tracking \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "work",
+      "study": "study",
+      "commute": "your commute",
+      "kids": "the kids",
+      "gym": "exercise",
+      "sleep": "sleep",
+      "partner": "your partner",
+      "mentioned": "{{label}} came up in {{count}} check-ins.",
+      "better": "On the {{count}} check-ins that mentioned {{label}}, your mood was higher than your usual.",
+      "harder": "On the {{count}} check-ins that mentioned {{label}}, your mood was lower than your usual."
     }
   },
   "notices": {
