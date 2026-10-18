@@ -285,8 +285,8 @@ serve(async (req) => {
             const result = await sendPushNotification(
               { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
               {
-                title: "Your Daily Quote ✨",
-                body: quote.text,
+                title: "A moment for today",
+                body: `${quote.text} Tap to check in.`,
                 icon: "/favicon.ico",
                 tag: "daily-quote",
                 url: "/dashboard",
@@ -319,7 +319,7 @@ serve(async (req) => {
       const { error: notifyError } = await supabase.from('notifications').insert({
         user_id: user.id,
         kind: 'daily_quote',
-        title: 'Your daily quote',
+        title: 'A moment for today',
         body: `"${quote.text}" — ${quote.author}`,
         route: '/dashboard',
       });

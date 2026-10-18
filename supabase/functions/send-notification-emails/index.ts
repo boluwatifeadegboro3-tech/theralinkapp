@@ -67,12 +67,22 @@ Deno.serve(async (req) => {
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
     const { error: sendErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': cronSecret ?? '' },
-      body: {
-        templateName: 'app-notification',
-        recipientEmail: prof.email,
-        idempotencyKey: `app-notification-${n.id}`,
-        templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
-      },
+      body: n.kind === 'daily_quote'
+        ? (() => {
+            const m = String(n.body ?? '').match(/^"([\s\S]*)"\s*[—-]\s*(.*)$/)
+            return {
+              templateName: 'daily-moment',
+              recipientEmail: prof.email,
+              idempotencyKey: `daily-moment-${n.id}`,
+              templateData: { quote: (m ? m[1] : String(n.body ?? '')).slice(0, 300), author: (m ? m[2] : '').slice(0, 80), url: `${SITE}/check-in`, settingsUrl: `${SITE}/settings` },
+            }
+          })()
+        : {
+            templateName: 'app-notification',
+            recipientEmail: prof.email,
+            idempotencyKey: `app-notification-${n.id}`,
+            templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
+          },
     })
     if (sendErr) {
       let detail = ''
