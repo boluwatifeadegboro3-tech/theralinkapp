@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -90,7 +91,11 @@ export default function WellbeingGoal() {
   // goal's own statement/day-to-day context) — real steps, not a generic
   // 3-item catalog by area. Falls back to that static catalog only in the
   // rare case the plan hasn't produced any goal-tagged steps at all.
-  const goalSteps = planRecs.filter((r) => r.is_goal);
+  // Ordered by time of day, and anything whose moment has passed is dropped.
+  const SLOT_ORDER: Record<string, number> = { right_now: 0, later_today: 1, this_afternoon: 2, tonight: 3 };
+  const goalSteps = fitsNow(planRecs.filter((r) => r.is_goal)).sort(
+    (a, b) => (SLOT_ORDER[a.slot] ?? 1.5) - (SLOT_ORDER[b.slot] ?? 1.5),
+  );
   const usingFallbackSteps = !planLoading && goalSteps.length === 0;
 
   const checkpoints = goal ? computeCheckpoints(goal) : [];
