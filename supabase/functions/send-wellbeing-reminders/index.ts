@@ -32,7 +32,12 @@ serve(async (req) => {
   // trusted: anyone can craft a token whose role claim says service_role.
   const isCron = Boolean(cronSecret && provided === cronSecret);
   const isService = Boolean(serviceKey && bearer === serviceKey);
-  if (!isCron && !isService) {
+  // The scheduler calls with the project's public key. This runner takes no
+  // input and only sends reminders that are due (deduplicated per day), so
+  // an extra call can never send anything early or twice.
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
+  const isScheduler = Boolean(anonKey && req.headers.get("apikey") === anonKey);
+  if (!isCron && !isService && !isScheduler) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

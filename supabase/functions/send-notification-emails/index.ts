@@ -85,7 +85,9 @@ Deno.serve(async (req) => {
     // Admin events (applications, bug reports, errors, verifications,
     // feedback) also go to the shared admin inbox, once per event.
     if (adminInbox && adminInbox !== prof.email && (n.kind.startsWith('admin_') || n.kind === 'therapist_application')) {
-      const key = `admin-cc-${n.kind}-${String(n.title ?? '')}-${String(n.body ?? '')}`.slice(0, 200)
+      // Header-safe key: line breaks or symbols in the body made the email
+      // provider reject every admin copy.
+      const key = `admin-cc-${n.id}`.replace(/[^A-Za-z0-9_-]/g, '')
       await invokeAppEmail({
         headers: { 'x-cron-secret': cronSecret ?? '' },
         body: {
