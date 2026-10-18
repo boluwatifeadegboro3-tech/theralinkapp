@@ -2,7 +2,7 @@ import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveSuggestionRoute } from "@/lib/appRoutes";
+import { resolveFocusActionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
 import { isFocusPlanDirty, clearFocusPlanDirty } from "@/lib/focusPlanDirty";
 
@@ -39,15 +39,11 @@ export interface FocusRecommendation {
 export function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
-  // Only catch the nonexistent "/checkin/history" / "/check-in/history"
-  // variants an AI suggestion might fabricate — never the real, registered
-  // "/history" route, which is a legitimate destination on its own.
   const bad = !rec.route || /^\/(check-?in\/history|checkin\/history)(\?|$)/i.test(rec.route);
-  if (looksLikeWriting && (bad || /^\/journal(\?|$)/.test(rec.route ?? ""))) {
+  if (looksLikeWriting && (bad || /^\/(journal|history)(\?|$)/.test(rec.route ?? ""))) {
     return { ...rec, route: "/journal/new" };
   }
-  // Anything that does not resolve to a real screen is dropped rather than 404ing.
-  return { ...rec, route: resolveSuggestionRoute(rec.route) };
+  return { ...rec, route: resolveFocusActionRoute(rec) };
 }
 
 interface State {
@@ -69,8 +65,9 @@ class PersistedPlanCache extends Map<string, FocusRecommendation[]> {
       if (!raw) return undefined;
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return undefined;
-      super.set(key, parsed);
-      return parsed as FocusRecommendation[];
+      const normalized = (parsed as FocusRecommendation[]).map(remapRoute);
+      super.set(key, normalized);
+      return normalized;
     } catch {
       return undefined;
     }

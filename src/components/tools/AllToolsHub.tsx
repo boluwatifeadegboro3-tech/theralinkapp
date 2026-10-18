@@ -8,10 +8,14 @@ import { useAuth } from '@/lib/auth';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
+import { assignmentRoute } from '@/lib/assignmentRoutes';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
   id: string;
+  assignment_id?: string | null;
+  suggestion_type?: string | null;
+  suggestion_target?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -27,7 +31,7 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
     if (!user) return;
     supabase
       .from('therapist_assignments')
-      .select('id, title, instructions, assignment_type, status')
+      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status')
       .eq('client_id', user.id)
       .neq('status', 'completed')
       .limit(5)
@@ -223,7 +227,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
       </div>
 
       {/* Therapist-assigned tools */}
-      <TherapistAssignedSection onOpen={setTherapistAssignment} />
+      <TherapistAssignedSection onOpen={(assignment) => navigate(assignmentRoute(assignment))} />
 
       {/* Section pills */}
       <div className="space-y-3">

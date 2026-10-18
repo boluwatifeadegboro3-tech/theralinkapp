@@ -1,0 +1,26 @@
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
+
+export interface AssignmentDestination {
+  assignment_type: string;
+  assignment_id?: string | null;
+  suggestion_type?: string | null;
+  suggestion_target?: string | null;
+  instructions?: string | null;
+  title: string;
+}
+
+export function assignmentRoute(assignment: AssignmentDestination): string {
+  const id = assignment.assignment_id;
+  const target = assignment.suggestion_target;
+  if (assignment.suggestion_type === 'skill' && target) {
+    return resolveSuggestionRoute(target.startsWith('/') ? target : `/tools?tool=${encodeURIComponent(target)}`)
+      ?? '/my-therapist?tab=exercises';
+  }
+  if (assignment.assignment_type === 'track' && id) return `/tracks?trackId=${encodeURIComponent(id)}`;
+  if (assignment.assignment_type === 'module' && id) return `/tracks?moduleId=${encodeURIComponent(id)}`;
+  if (assignment.assignment_type === 'skill' && id) return `/toolkit?view=skills&openSkill=${encodeURIComponent(id)}`;
+  const params = new URLSearchParams({ title: assignment.title, returnTo: '/my-therapist?tab=exercises' });
+  const prompt = assignment.suggestion_type === 'journal_prompt' ? target : assignment.instructions;
+  if (prompt) params.set('prompt', prompt);
+  return `/journal/new?${params}`;
+}

@@ -12,7 +12,7 @@ const TILES = [
   {
     id: 'check-in-history',
     icon: History,
-    to: '/journal',
+    to: '/history?tab=checkins',
   },
   {
     id: 'journal',

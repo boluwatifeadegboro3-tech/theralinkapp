@@ -36,6 +36,7 @@ const GetHelp = lazyWithRetry(() => import("./pages/GetHelp"));
 const Profile = lazyWithRetry(() => import("./pages/Profile"));
 const History = lazyWithRetry(() => import("./pages/History"));
 const FocusSteps = lazyWithRetry(() => import("./pages/FocusSteps"));
+const FocusAction = lazyWithRetry(() => import("./pages/FocusAction"));
 const Toolkit = lazyWithRetry(() => import("./pages/Toolkit"));
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
 const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDetail"));
@@ -330,6 +331,7 @@ const router = createBrowserRouter(
         { path: "/focus/areas", element: <Navigate to="/profile/focus-areas" replace /> },
         { path: "/history", element: <History /> },
         { path: "/focus/steps", element: <FocusSteps /> },
+        { path: "/focus/action/:id", element: <FocusAction /> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
         { path: "/sprint", element: <StabilitySprint /> },
         { path: "/growth", element: <Navigate to="/progress" replace /> },

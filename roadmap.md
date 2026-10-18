@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add direct execution destinations for focus actions, saved recommendations and prescribed therapist activities; 132 regression tests pass
+- [ ] Verify direct action links in a signed-in session (blocked: account requires authenticator verification)
+
 - [x] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
 
 - [x] Remove the two circled post-check-in blocks

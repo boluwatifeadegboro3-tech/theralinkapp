@@ -87,8 +87,9 @@ export default function Tracks() {
 
   // Handle deep linking: ?trackId=... opens the track, +&moduleId=... opens a lesson.
   useEffect(() => {
-    const trackId = searchParams.get('trackId');
     const moduleId = searchParams.get('moduleId');
+    const requestedModule = moduleId ? modules.find((m) => m.id === moduleId) : undefined;
+    const trackId = searchParams.get('trackId') ?? requestedModule?.track_id;
 
     if (!trackId || tracks.length === 0) return;
     const track = tracks.find(t => t.id === trackId);
