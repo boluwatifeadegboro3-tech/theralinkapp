@@ -31,7 +31,6 @@ import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
-import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
@@ -311,11 +310,6 @@ export default function Dashboard() {
                       <ResumeActivityCard />
                     </PageErrorBoundary>
                     <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                    <PageErrorBoundary>
-                      <div data-tour="focus-today">
-                        <YourPathTodayCard />
-                      </div>
-                    </PageErrorBoundary>
                     <PageErrorBoundary>
                       <div data-tour="checkin-quick">
                         <QuickCheckInCard />

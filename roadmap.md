@@ -46,3 +46,6 @@
 - [ ] Complete My Focus layout/progress review and verify newly generated steps against freshly saved context
 - [ ] Finish remaining interface review and real-device loading measurements
 - [ ] Publish + translations still pending
+- [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
+- [x] Remove My Focus from the dashboard (and its tour step) for now
+- [x] Smoother, cleaner loading across Theralink

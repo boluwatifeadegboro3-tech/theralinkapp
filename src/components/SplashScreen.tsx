@@ -66,13 +66,15 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
           top: 0; bottom: 0; left: 0;
           width: 45%;
           background-color: hsl(var(--sage));
-          animation: tl-splash-sweep 1.4s linear infinite;
+          animation: tl-splash-sweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
         @keyframes tl-splash-mark-in { to { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes tl-splash-rise { to { opacity: 1; transform: translateY(0); } }
         @keyframes tl-splash-sweep {
-          0%   { transform: translateX(-100%); }
-          100% { transform: translateX(222%); }
+          0%   { transform: translateX(-100%); opacity: 0; }
+          20%  { opacity: 1; }
+          80%  { opacity: 1; }
+          100% { transform: translateX(222%); opacity: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
           .tl-splash-mark { animation: none; opacity: 1; transform: none; }
