@@ -43,34 +43,6 @@ vi.mock("@/hooks/useAnalytics", () => ({
 }));
 
 // Mock i18n
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (key: string) => {
-      const translations: Record<string, string> = {
-        "login.title": "Sign In",
-        "login.subtitle": "Welcome back",
-        "signup.title": "Create Account",
-        "signup.subtitle": "Get started",
-        "login.email": "Email",
-        "login.emailPlaceholder": "your@email.com",
-        "login.password": "Password",
-        "login.passwordPlaceholder": "••••••••",
-        "login.submit": "Sign In",
-        "signup.submit": "Create Account",
-        "login.switchToSignup": "Don't have an account?",
-        "signup.switchToLogin": "Already have an account?",
-        "reset.title": "Reset Password",
-        "reset.subtitle": "Enter your email",
-        "reset.submit": "Send Reset Link",
-        "errors.invalidEmail": "Please enter a valid email",
-        "errors.passwordTooShort": "Password must be at least 6 characters",
-        "errors.invalidCredentials": "Invalid credentials",
-        "errors.emailInUse": "Email already registered",
-      };
-      return translations[key] || key;
-    },
-  }),
-}));
 
 import Auth from "../Auth";
 
