@@ -93,29 +93,23 @@ describe("Profile Page", () => {
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
-  it("displays subscription section", async () => {
-    render(<Profile />, { initialEntries: ["/profile"] });
+  it("never shows a subscription section to clients (clients are free)", async () => {
+    render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
-      // Profile page shows subscription section
-      expect(screen.getByText(/manage your theralink subscription/i)).toBeInTheDocument();
+      expect(screen.getByText("Settings")).toBeInTheDocument();
     });
+    expect(screen.queryByText("Subscription")).not.toBeInTheDocument();
+    expect(screen.queryByText(/manage your theralink subscription/i)).not.toBeInTheDocument();
   });
 
-  it("shows subscription section", async () => {
-    render(<Profile />, { initialEntries: ["/profile"] });
+  it("autosaves instead of showing a save button", async () => {
+    render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
-      expect(screen.getByText("Subscription")).toBeInTheDocument();
+      expect(screen.getByText("Settings")).toBeInTheDocument();
     });
-  });
-
-  it("shows save button", async () => {
-    render(<Profile />, { initialEntries: ["/profile"] });
-
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: /save changes/i })).toBeInTheDocument();
-    });
+    expect(screen.queryByRole("button", { name: /save changes/i })).not.toBeInTheDocument();
   });
 
   it("shows console access for admin users", async () => {
@@ -135,7 +129,7 @@ describe("Profile Page", () => {
       refreshProfile: vi.fn(),
     });
 
-    render(<Profile />, { initialEntries: ["/profile"] });
+    render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
@@ -160,7 +154,7 @@ describe("Profile Page", () => {
       refreshProfile: vi.fn(),
     });
 
-    render(<Profile />, { initialEntries: ["/profile"] });
+    render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
@@ -185,7 +179,7 @@ describe("Profile Page", () => {
       refreshProfile: vi.fn(),
     });
 
-    render(<Profile />, { initialEntries: ["/profile"] });
+    render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
