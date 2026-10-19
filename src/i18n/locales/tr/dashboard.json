@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "Desteklenmiş hissetmenin başka yolları",
         "body": "Grup desteği için Circles, rehberli kurslardan oluşan bir kitaplık, topraklanma veya sıfırlanma araçları ve henüz bir terapistiniz yoksa gerçek bir terapist bulmanın bir yolu — ne zaman isterseniz hepsi burada."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

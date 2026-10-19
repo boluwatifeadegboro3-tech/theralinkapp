@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "더 많은 지원 방법",
         "body": "그룹 지원을 위한 서클, 안내가 포함된 코스 라이브러리, 그라운딩이나 리셋을 위한 도구, 아직 상담사가 없다면 실제 상담사를 찾는 방법까지 — 필요할 때 언제든 여기에 있습니다."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

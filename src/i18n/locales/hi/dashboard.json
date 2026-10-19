@@ -1397,6 +1397,11 @@
       "exploreMore": {
         "title": "समर्थन पाने के और तरीके",
         "body": "समूह सहायता के लिए सर्कल्स, निर्देशित कोर्सों की एक लाइब्रेरी, ग्राउंडिंग या रीसेट करने के उपकरण, और यदि आपके पास अभी थेरेपिस्ट नहीं है तो एक असली थेरेपिस्ट खोजने का तरीका — जब भी चाहें, सब यहीं है।"
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

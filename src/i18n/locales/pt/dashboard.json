@@ -1397,6 +1397,11 @@
       "exploreMore": {
         "title": "Mais formas de se sentir apoiado",
         "body": "Círculos de apoio em grupo, uma biblioteca de cursos guiados, ferramentas para se aterrar ou se reiniciar, e uma forma de encontrar um terapeuta real se ainda não tiver um — tudo aqui, sempre que quiser."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

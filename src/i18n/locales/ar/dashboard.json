@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "طرق أخرى للحصول على الدعم",
         "body": "دوائر للدعم الجماعي، ومكتبة من الدورات الموجهة، وأدوات للتأريض أو إعادة الضبط، وطريقة للعثور على معالج حقيقي إذا لم يكن لديك واحد بعد — كل ذلك هنا متى احتجته."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

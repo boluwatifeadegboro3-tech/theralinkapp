@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "D'autres façons de se sentir soutenu",
         "body": "Des cercles de soutien de groupe, une bibliothèque de parcours guidés, des outils pour s'ancrer ou se réinitialiser, et un moyen de trouver un vrai thérapeute si vous n'en avez pas encore — tout est là, quand vous en avez besoin."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

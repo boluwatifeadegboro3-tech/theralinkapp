@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "Meer manieren om je gesteund te voelen",
         "body": "Circles voor groepssteun, een bibliotheek met begeleide cursussen, tools om te gronden of te resetten, en een manier om een echte therapeut te vinden als je er nog geen hebt — allemaal hier, wanneer je maar wilt."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

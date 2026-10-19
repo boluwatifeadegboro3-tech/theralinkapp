@@ -1397,6 +1397,11 @@
       "exploreMore": {
         "title": "更多获得支持的方式",
         "body": "用于群体支持的 Circles、引导课程库、用于稳定情绪或重置状态的工具，以及如果你还没有治疗师时寻找真正治疗师的方法——需要时随时都在这里。"
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

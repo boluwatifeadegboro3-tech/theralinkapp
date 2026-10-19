@@ -1397,6 +1397,11 @@
       "exploreMore": {
         "title": "サポートを受けるその他の方法",
         "body": "グループサポートのためのサークル、ガイド付きコースのライブラリ、グラウンディングやリセットのためのツール、まだセラピストがいない場合に本物のセラピストを見つける方法 — 必要なときはいつでもここにあります。"
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

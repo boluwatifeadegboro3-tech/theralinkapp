@@ -1404,6 +1404,11 @@
       "exploreMore": {
         "title": "Więcej sposobów na wsparcie",
         "body": "Kręgi wsparcia grupowego, biblioteka kursów z przewodnikiem, narzędzia do uziemienia lub resetu oraz sposób na znalezienie prawdziwego terapeuty, jeśli jeszcze go nie masz — wszystko tutaj, kiedy tylko chcesz."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
