@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor, cleanup } from "@/test/test-utils";
-import Auth from "../Auth";
 import { mockSupabaseClient, resetSupabaseMocks } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -9,8 +8,10 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 
 // Mock auth context
-const mockSignIn = vi.fn().mockResolvedValue({ error: null });
-const mockSignUp = vi.fn().mockResolvedValue({ error: null });
+const { mockSignIn, mockSignUp } = vi.hoisted(() => ({
+  mockSignIn: vi.fn().mockResolvedValue({ error: null }),
+  mockSignUp: vi.fn().mockResolvedValue({ error: null }),
+}));
 
 vi.mock("@/lib/auth", () => ({
   useAuth: () => ({
@@ -24,7 +25,7 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 // Mock react-router-dom
-const mockNavigate = vi.fn();
+const { mockNavigate } = vi.hoisted(() => ({ mockNavigate: vi.fn() }));
 vi.mock("react-router-dom", async () => {
   const actual = await vi.importActual("react-router-dom");
   return {
@@ -70,6 +71,8 @@ vi.mock("react-i18next", () => ({
     },
   }),
 }));
+
+import Auth from "../Auth";
 
 describe("Auth Integration Tests", () => {
   beforeEach(() => {
