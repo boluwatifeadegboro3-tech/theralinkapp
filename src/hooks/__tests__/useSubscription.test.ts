@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, waitFor } from "@/test/test-utils";
+import { waitFor } from "@/test/test-utils";
+import { renderHook as rtlRenderHook } from "@testing-library/react";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -19,6 +20,9 @@ import { SubscriptionProvider } from "@/lib/subscription-context";
 
 const wrapper = ({ children }: { children: ReactNode }) =>
   createElement(SubscriptionProvider, null, children);
+
+// The shared helper sets its own wrapper, so use the library's renderHook here.
+const renderWithProvider = () => rtlRenderHook(() => useSubscription(), { wrapper });
 
 describe("useSubscription", () => {
   beforeEach(() => {
@@ -60,7 +64,7 @@ describe("useSubscription", () => {
   });
 
   it("returns free tier for non-subscribed users", async () => {
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -77,7 +81,7 @@ describe("useSubscription", () => {
       error: null,
     });
 
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -95,7 +99,7 @@ describe("useSubscription", () => {
       profile: null,
     });
 
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.isAdmin).toBe(true);
@@ -112,7 +116,7 @@ describe("useSubscription", () => {
       profile: null,
     });
 
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -128,7 +132,7 @@ describe("useSubscription", () => {
       error: new Error("Network error"),
     });
 
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -159,7 +163,7 @@ describe("useSubscription", () => {
       }),
     });
 
-    const { result } = renderHook(() => useSubscription(), { wrapper });
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
