@@ -37,6 +37,9 @@ import Onboarding from "@/pages/Onboarding";
 describe("Onboarding Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Onboarding saves a draft so people can resume; start each check fresh.
+    localStorage.clear();
+    sessionStorage.clear();
 
     mockUseAuth.mockReturnValue({
       user: { id: "test-user-id", email: "test@example.com" },
