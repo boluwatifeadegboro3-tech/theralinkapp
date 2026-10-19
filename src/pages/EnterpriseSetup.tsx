@@ -55,6 +55,7 @@ export default function EnterpriseSetup() {
   const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
+  const [joinError, setJoinError] = useState<string | null>(null);
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
@@ -294,9 +295,11 @@ export default function EnterpriseSetup() {
 
       navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
+      const msg = error.message || t('setupPage.failedToJoinOrg');
+      setJoinError(msg);
       toast({
         title: t('setupPage.errorTitle'),
-        description: error.message || t('setupPage.failedToJoinOrg'),
+        description: msg,
         variant: 'destructive',
       });
     } finally {
@@ -584,10 +587,11 @@ export default function EnterpriseSetup() {
                 <Input
                   placeholder={t('setupPage.enterInviteCode')}
                   value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                  onChange={(e) => { setInviteCode(e.target.value.toUpperCase().replace(/\s+/g, '')); setJoinError(null); }}
                   className="text-center text-lg tracking-widest"
-                  maxLength={10}
+                  maxLength={24}
                 />
+                {joinError && <p role="alert" className="text-sm text-destructive">{joinError}</p>}
               </div>
 
               <div className="flex gap-3">
