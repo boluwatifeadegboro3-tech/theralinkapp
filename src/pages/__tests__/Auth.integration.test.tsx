@@ -78,7 +78,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/valid email/i)).toBeInTheDocument();
@@ -97,7 +97,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(passwordInput, { target: { value: "123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/6 characters/i)).toBeInTheDocument();
@@ -116,7 +116,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalledWith("test@example.com", "password123");
@@ -168,8 +168,9 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "" } });
       fireEvent.change(passwordInput, { target: { value: "short" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/6 characters/i)).toBeInTheDocument();
@@ -193,8 +194,9 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "newuser@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "securepassword123" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignUp).toHaveBeenCalledWith("newuser@example.com", "securepassword123");
@@ -247,7 +249,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "not-an-email" } });
       
       const submitButton = screen.getByRole("button", { name: /reset|send/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/valid email/i)).toBeInTheDocument();
@@ -270,7 +272,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "reset@example.com" } });
       
       const submitButton = screen.getByRole("button", { name: /reset|send/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSupabaseClient.auth.resetPasswordForEmail).toHaveBeenCalledWith(
@@ -306,7 +308,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalled();
@@ -327,7 +329,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(passwordInput, { target: { value: "wrongpassword" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalled();
@@ -355,8 +357,9 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "existing@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignUp).toHaveBeenCalled();
