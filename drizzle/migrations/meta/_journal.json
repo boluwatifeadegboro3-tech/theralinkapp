@@ -43,6 +43,13 @@
       "when": 1792306111075,
       "tag": "0005_reminder_crons_every_5_min",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792417497219,
+      "tag": "0006_checkin_reminders_off_by_default",
+      "breakpoints": true
     }
   ]
 }

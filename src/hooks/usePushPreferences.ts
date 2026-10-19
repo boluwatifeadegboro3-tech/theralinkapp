@@ -14,7 +14,7 @@ export interface PushPreferences {
 const DEFAULTS: PushPreferences = {
   push_enabled: false,
   push_reminder_hour: 9,
-  push_daily_reminder: true,
+  push_daily_reminder: false,
   push_weekly_progress: true,
   push_goal_reminders: true,
   push_prompt_dismissed_at: null,
