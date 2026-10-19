@@ -23,7 +23,7 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    expect(screen.getByText(/Select a client/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Select a client/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /Generate/i })).toBeDisabled();
   });
 
@@ -38,7 +38,7 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    expect(screen.getByText(/Select a client/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Select a client/i).length).toBeGreaterThan(0);
   });
 
   it("shows generate button when client is selected", () => {

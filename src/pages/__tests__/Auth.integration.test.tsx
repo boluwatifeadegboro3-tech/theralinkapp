@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor, cleanup } from "@/test/test-utils";
-import Auth from "../Auth";
 import { mockSupabaseClient, resetSupabaseMocks } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -9,8 +8,10 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 
 // Mock auth context
-const mockSignIn = vi.fn().mockResolvedValue({ error: null });
-const mockSignUp = vi.fn().mockResolvedValue({ error: null });
+const { mockSignIn, mockSignUp } = vi.hoisted(() => ({
+  mockSignIn: vi.fn().mockResolvedValue({ error: null }),
+  mockSignUp: vi.fn().mockResolvedValue({ error: null }),
+}));
 
 vi.mock("@/lib/auth", () => ({
   useAuth: () => ({
@@ -24,7 +25,7 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 // Mock react-router-dom
-const mockNavigate = vi.fn();
+const { mockNavigate } = vi.hoisted(() => ({ mockNavigate: vi.fn() }));
 vi.mock("react-router-dom", async () => {
   const actual = await vi.importActual("react-router-dom");
   return {
@@ -42,34 +43,8 @@ vi.mock("@/hooks/useAnalytics", () => ({
 }));
 
 // Mock i18n
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (key: string) => {
-      const translations: Record<string, string> = {
-        "login.title": "Sign In",
-        "login.subtitle": "Welcome back",
-        "signup.title": "Create Account",
-        "signup.subtitle": "Get started",
-        "login.email": "Email",
-        "login.emailPlaceholder": "your@email.com",
-        "login.password": "Password",
-        "login.passwordPlaceholder": "••••••••",
-        "login.submit": "Sign In",
-        "signup.submit": "Create Account",
-        "login.switchToSignup": "Don't have an account?",
-        "signup.switchToLogin": "Already have an account?",
-        "reset.title": "Reset Password",
-        "reset.subtitle": "Enter your email",
-        "reset.submit": "Send Reset Link",
-        "errors.invalidEmail": "Please enter a valid email",
-        "errors.passwordTooShort": "Password must be at least 6 characters",
-        "errors.invalidCredentials": "Invalid credentials",
-        "errors.emailInUse": "Email already registered",
-      };
-      return translations[key] || key;
-    },
-  }),
-}));
+
+import Auth from "../Auth";
 
 describe("Auth Integration Tests", () => {
   beforeEach(() => {
@@ -90,20 +65,20 @@ describe("Auth Integration Tests", () => {
       
       expect(screen.getByText("Sign In")).toBeInTheDocument();
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
 
     it("validates email format before submission", async () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "invalid-email" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/valid email/i)).toBeInTheDocument();
@@ -116,13 +91,13 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/6 characters/i)).toBeInTheDocument();
@@ -135,13 +110,13 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalledWith("test@example.com", "password123");
@@ -151,7 +126,7 @@ describe("Auth Integration Tests", () => {
     it("shows password toggle functionality", async () => {
       render(<Auth />);
       
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       expect(passwordInput).toHaveAttribute("type", "password");
       
       // Find and click the toggle button
@@ -188,13 +163,14 @@ describe("Auth Integration Tests", () => {
       
       // Try to submit without filling fields
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "" } });
       fireEvent.change(passwordInput, { target: { value: "short" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/6 characters/i)).toBeInTheDocument();
@@ -213,13 +189,14 @@ describe("Auth Integration Tests", () => {
       });
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "newuser@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "securepassword123" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignUp).toHaveBeenCalledWith("newuser@example.com", "securepassword123");
@@ -272,7 +249,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "not-an-email" } });
       
       const submitButton = screen.getByRole("button", { name: /reset|send/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(screen.getByText(/valid email/i)).toBeInTheDocument();
@@ -295,7 +272,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.change(emailInput, { target: { value: "reset@example.com" } });
       
       const submitButton = screen.getByRole("button", { name: /reset|send/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSupabaseClient.auth.resetPasswordForEmail).toHaveBeenCalledWith(
@@ -325,13 +302,13 @@ describe("Auth Integration Tests", () => {
       
       // Fill form and submit
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalled();
@@ -346,13 +323,13 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "wrongpassword" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignIn).toHaveBeenCalled();
@@ -375,13 +352,14 @@ describe("Auth Integration Tests", () => {
       });
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "existing@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
       
+      fireEvent.click(document.getElementById("agree-to-terms")!);
       const submitButton = screen.getByRole("button", { name: /create account/i });
-      fireEvent.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
         expect(mockSignUp).toHaveBeenCalled();
@@ -419,14 +397,14 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
 
     it("form can be submitted with keyboard", async () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });

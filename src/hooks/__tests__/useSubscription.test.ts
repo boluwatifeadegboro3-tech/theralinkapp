@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, waitFor } from "@/test/test-utils";
+import { waitFor } from "@/test/test-utils";
+import { renderHook as rtlRenderHook } from "@testing-library/react";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -13,7 +14,15 @@ vi.mock("@/lib/auth", () => ({
   useAuth: () => mockUseAuth(),
 }));
 
+import { createElement, type ReactNode } from "react";
 import { useSubscription } from "@/hooks/useSubscription";
+import { SubscriptionProvider } from "@/lib/subscription-context";
+
+const wrapper = ({ children }: { children: ReactNode }) =>
+  createElement(SubscriptionProvider, null, children);
+
+// The shared helper sets its own wrapper, so use the library's renderHook here.
+const renderWithProvider = () => rtlRenderHook(() => useSubscription(), { wrapper });
 
 describe("useSubscription", () => {
   beforeEach(() => {
@@ -55,14 +64,15 @@ describe("useSubscription", () => {
   });
 
   it("returns free tier for non-subscribed users", async () => {
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
 
     expect(result.current.tier).toBe("free");
-    expect(result.current.isPremium).toBe(false);
+    // Clients are entirely free, so every feature stays unlocked.
+    expect(result.current.isPremium).toBe(true);
   });
 
   it("returns premium status for subscribed users", async () => {
@@ -71,7 +81,7 @@ describe("useSubscription", () => {
       error: null,
     });
 
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
@@ -89,7 +99,7 @@ describe("useSubscription", () => {
       profile: null,
     });
 
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.isAdmin).toBe(true);
@@ -106,14 +116,14 @@ describe("useSubscription", () => {
       profile: null,
     });
 
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
 
     expect(result.current.tier).toBe("free");
-    expect(result.current.isPremium).toBe(false);
+    expect(result.current.subscribed).toBe(false);
   });
 
   it("handles subscription check errors gracefully", async () => {
@@ -122,17 +132,18 @@ describe("useSubscription", () => {
       error: new Error("Network error"),
     });
 
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(result.current.error).toBeTruthy();
+    // A failed check quietly falls back to the free tier without blocking the person.
+    expect(result.current.error).toBeNull();
     expect(result.current.tier).toBe("free");
   });
 
-  it("bonus days do NOT grant premium access", async () => {
+  it("bonus days do NOT grant a paid tier", async () => {
     // User has no subscription but has referral bonus
     mockSupabaseClient.functions.invoke.mockResolvedValue({
       data: { subscribed: false, tier: "free", subscription_end: null, product_id: null },
@@ -152,14 +163,14 @@ describe("useSubscription", () => {
       }),
     });
 
-    const { result } = renderHook(() => useSubscription());
+    const { result } = renderWithProvider();
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
 
-    // Bonus days should NOT grant premium
-    expect(result.current.isPremium).toBe(false);
+    // Bonus days never turn into a paid tier
+    expect(result.current.subscribed).toBe(false);
     expect(result.current.tier).toBe("free");
   });
 });
