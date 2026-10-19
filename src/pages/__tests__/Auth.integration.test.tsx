@@ -65,14 +65,14 @@ describe("Auth Integration Tests", () => {
       
       expect(screen.getByText("Sign In")).toBeInTheDocument();
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
 
     it("validates email format before submission", async () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "invalid-email" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
@@ -91,7 +91,7 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "123" } });
@@ -110,7 +110,7 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
@@ -126,7 +126,7 @@ describe("Auth Integration Tests", () => {
     it("shows password toggle functionality", async () => {
       render(<Auth />);
       
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       expect(passwordInput).toHaveAttribute("type", "password");
       
       // Find and click the toggle button
@@ -163,7 +163,7 @@ describe("Auth Integration Tests", () => {
       
       // Try to submit without filling fields
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "" } });
       fireEvent.change(passwordInput, { target: { value: "short" } });
@@ -189,7 +189,7 @@ describe("Auth Integration Tests", () => {
       });
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "newuser@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "securepassword123" } });
@@ -302,7 +302,7 @@ describe("Auth Integration Tests", () => {
       
       // Fill form and submit
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
@@ -323,7 +323,7 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "wrongpassword" } });
@@ -352,7 +352,7 @@ describe("Auth Integration Tests", () => {
       });
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "existing@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
@@ -397,14 +397,14 @@ describe("Auth Integration Tests", () => {
       render(<Auth />);
       
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
 
     it("form can be submitted with keyboard", async () => {
       render(<Auth />);
       
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
       fireEvent.change(passwordInput, { target: { value: "password123" } });
