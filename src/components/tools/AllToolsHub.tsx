@@ -102,7 +102,9 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 }
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
-export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: boolean) => void } = {}) {
+export interface HubNav { title: string; back: () => void }
+
+export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
   const { t } = useTranslation('tools');
   const SECTIONS = useNeedGroups(t);
   const navigate = useNavigate();
@@ -138,10 +140,21 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
 
+  // The page header shows one back button that steps up a single level:
+  // tool -> its section -> all exercises.
+  useEffect(() => {
+    if (!onNavChange) return;
+    if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => setActiveToolId(null) });
+    else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
+    else onNavChange(null);
+  }, [activeTool, activeSection, therapistAssignment, onNavChange]);
+
   // Therapist assignment detail view
   if (therapistAssignment) {
     return (
       <div className="space-y-4">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -150,6 +163,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {t('allToolsHub.back')}
         </Button>
+        )}
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
             <Star className="h-4 w-4 text-primary" />
@@ -172,6 +186,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
     }
     return (
       <div className="space-y-4">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -180,6 +195,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
+        )}
         {activeTool.component}
       </div>
     );
@@ -189,6 +205,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   if (activeSection) {
     return (
       <div className="space-y-3">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -197,6 +214,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {t('allToolsHub.allExercises')}
         </Button>
+        )}
         <div className="mb-4">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-semibold text-foreground flex items-center gap-2">

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Repeat, Zap } from 'lucide-react';
+import { ArrowLeft, Repeat, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { AllToolsHub } from '@/components/tools/AllToolsHub';
+import { AllToolsHub, type HubNav } from '@/components/tools/AllToolsHub';
 import { useToolIndex } from '@/components/tools/useToolSections';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
@@ -33,6 +34,7 @@ export default function Toolkit() {
   const [params, setParams] = useSearchParams();
   const { skills } = useSkillPractice();
   const [toolOpen, setToolOpen] = useState(false);
+  const [hubNav, setHubNav] = useState<HubNav | null>(null);
 
   const rawView = params.get('view');
   const view: View = rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
@@ -93,8 +95,14 @@ export default function Toolkit() {
       <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
         <div className="container mx-auto flex h-14 items-center gap-3 px-4">
-          <SmartBackButton label="" size="icon" ariaLabel={t('toolkitPage.backAriaLabel')} className="shrink-0" />
-          <h1 className="font-display text-xl font-light tracking-tight text-foreground">{t('toolkitPage.heading')}</h1>
+          {hubNav && view === 'exercises' ? (
+            <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          ) : (
+            <SmartBackButton label="" size="icon" ariaLabel={t('toolkitPage.backAriaLabel')} className="shrink-0" />
+          )}
+          <h1 className="truncate font-display text-xl font-light tracking-tight text-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</h1>
         </div>
       </header>
 
@@ -168,7 +176,7 @@ export default function Toolkit() {
                 {t('toolkitPage.exercisesIntro')}
               </p>
             )}
-            <AllToolsHub onActiveChange={setToolOpen} />
+            <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
           </section>
         ) : (
           <section className="mt-5" aria-labelledby="toolkit-skills">
