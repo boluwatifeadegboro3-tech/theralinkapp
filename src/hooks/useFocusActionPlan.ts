@@ -38,6 +38,10 @@ export interface FocusRecommendation {
  */
 export function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
+  // "Talk to Thera" steps open the chat itself, primed with the step.
+  if (/\bthera\b/.test(`${rec.title ?? ""}`.toLowerCase()) && !/^\/(thera|support-chat|chat)(\?|$)/.test(rec.route ?? "")) {
+    return { ...rec, route: `/thera?prompt=${encodeURIComponent(rec.body || rec.title)}` };
+  }
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
   const bad = !rec.route || /^\/(check-?in\/history|checkin\/history)(\?|$)/i.test(rec.route);
   if (looksLikeWriting && (bad || /^\/(journal|history)(\?|$)/.test(rec.route ?? ""))) {
@@ -131,8 +135,11 @@ export function useFocusActionPlan() {
     // is currently showing is stale, even if it's otherwise fresh for today —
     // treat it the same as no plan so it gets regenerated instead of shown
     // in the wrong language.
+    // Compare base languages: "en-GB" and "en" are the same plan, otherwise
+    // every visit looked stale and the steps were regenerated.
+    const base = (l?: string | null) => (l ?? "en").toLowerCase().split("-")[0];
     const matchesLanguage = (rows: FocusRecommendation[]) =>
-      rows.every((r) => (r.language ?? "en") === i18n.language);
+      rows.every((r) => base(r.language) === base(i18n.language));
     // Cache hit — render instantly, refresh quietly in the background.
     if (hit && !dirty && matchesLanguage(hit)) {
       setState({ data: hit, loading: false, generating: false });
