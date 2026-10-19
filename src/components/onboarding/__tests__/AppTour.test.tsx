@@ -57,7 +57,7 @@ import { announceTherapistSetupSaved } from "@/lib/tourEvents";
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
-    profile: { id },
+    profile: { id, onboarding_completed: true },
     userRole: role === "therapist" ? "therapist" : "client",
   });
 }
