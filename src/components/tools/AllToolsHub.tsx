@@ -9,6 +9,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute } from '@/lib/assignmentRoutes';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -112,6 +113,9 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
+  // Opened straight into a tool from elsewhere: back leaves to where the person came from.
+  const [openedDirectly, setOpenedDirectly] = useState(false);
+  const { goBack } = useSmartBack('/toolkit');
 
   // Deep link straight into a tool: /tools?tool=behaviour-log
   const requestedTool = searchParams.get('tool');
@@ -121,6 +125,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     if (section) {
       setActiveSectionId(section.id);
       setActiveToolId(requestedTool);
+      setOpenedDirectly(true);
     }
     const next = new URLSearchParams(searchParams);
     next.delete('tool');
@@ -145,11 +150,11 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   useEffect(() => {
     if (!onNavChange) return;
     if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
-    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => setActiveToolId(null) });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => { if (openedDirectly) { setOpenedDirectly(false); goBack(); } else setActiveToolId(null); } });
     else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
     else onNavChange(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange]);
+  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange, openedDirectly]);
 
   // Therapist assignment detail view
   if (therapistAssignment) {

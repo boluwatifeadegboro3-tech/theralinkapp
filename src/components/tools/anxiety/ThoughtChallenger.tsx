@@ -283,7 +283,7 @@ export function ThoughtChallenger() {
               Previous Challenges
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => setShowHistory(false)}>
-              Close
+              Done
             </Button>
           </div>
         </CardHeader>
