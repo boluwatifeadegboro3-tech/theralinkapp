@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@/test/test-utils";
+import { render, screen, waitFor, fireEvent } from "@/test/test-utils";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -133,7 +133,10 @@ describe("Profile Page", () => {
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
-      expect(screen.getByText("Admin Console")).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByText("Console Access"));
+    await waitFor(() => {
+      expect(screen.getAllByRole("link").some((l) => l.getAttribute("href") === "/admin")).toBe(true);
     });
   });
 
@@ -158,7 +161,10 @@ describe("Profile Page", () => {
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
-      expect(screen.getByText("Therapist Portal")).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByText("Console Access"));
+    await waitFor(() => {
+      expect(screen.getAllByRole("link").some((l) => l.getAttribute("href") === "/therapist")).toBe(true);
     });
   });
 
@@ -183,7 +189,10 @@ describe("Profile Page", () => {
 
     await waitFor(() => {
       expect(screen.getByText("Console Access")).toBeInTheDocument();
-      expect(screen.getByText("Moderator Console")).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByText("Console Access"));
+    await waitFor(() => {
+      expect(screen.getAllByRole("link").some((l) => l.getAttribute("href") === "/moderator")).toBe(true);
     });
   });
 
