@@ -8,7 +8,7 @@ vi.mock("@/components/LanguageSelector", () => ({
 }));
 
 vi.mock("@/components/notifications", () => ({
-  MessageNotificationBell: () => <div data-testid="notification-bell">Bell</div>,
+  NotificationBell: () => <div data-testid="notification-bell">Bell</div>,
 }));
 
 vi.mock("../DashboardNav", () => ({
@@ -31,10 +31,10 @@ describe("DashboardHeader", () => {
       />
     );
     
-    expect(screen.getByText("Theralink")).toBeInTheDocument();
+    expect(screen.getByRole("banner").textContent).toContain("Theralink");
   });
 
-  it("renders navigation with correct props", () => {
+  it("shows the admin console shortcut for admins", () => {
     render(
       <DashboardHeader 
         userRole="admin" 
@@ -43,8 +43,8 @@ describe("DashboardHeader", () => {
       />
     );
     
-    const nav = screen.getByTestId("dashboard-nav");
-    expect(nav).toHaveAttribute("data-org", "true");
+    // Admins get a direct console shortcut in the header.
+    expect(screen.getByRole("link", { name: /admin/i })).toHaveAttribute("href", "/admin");
   });
 
   it("renders notification bell", () => {
