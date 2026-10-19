@@ -24,6 +24,8 @@ const mockAchievements = [
 describe("useAchievements", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // The server confirms each grant; default to "requirement met".
+    mockSupabaseClient.rpc.mockResolvedValue({ data: true, error: null });
     
     mockUseAuth.mockReturnValue({
       user: { id: "test-user-id" },
@@ -117,6 +119,16 @@ describe("useAchievements", () => {
     });
 
     expect(result.current.newlyUnlocked).not.toBeNull();
+  });
+
+  it("does not unlock when the server rejects the grant", async () => {
+    mockSupabaseClient.rpc.mockResolvedValue({ data: false, error: null });
+    const { result } = renderHook(() => useAchievements());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => {
+      expect(await result.current.unlockAchievement("ach-1")).toBe(false);
+    });
+    expect(result.current.newlyUnlocked).toBeNull();
   });
 
   it("does not unlock already unlocked achievements", async () => {
