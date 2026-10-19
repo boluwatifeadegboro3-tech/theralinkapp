@@ -148,7 +148,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => setActiveToolId(null) });
     else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
     else onNavChange(null);
-  }, [activeTool, activeSection, therapistAssignment, onNavChange]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange]);
 
   // Therapist assignment detail view
   if (therapistAssignment) {
