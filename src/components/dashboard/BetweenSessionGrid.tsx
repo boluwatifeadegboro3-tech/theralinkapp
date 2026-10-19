@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen, Target } from 'lucide-react';
-import { useActiveGoal, goalAreaLabel, daysBetween } from '@/hooks/useWellbeingGoal';
+import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 
 const TILES = [
   {
@@ -68,8 +67,6 @@ interface BetweenSessionGridProps {
 
 export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
   const { t } = useTranslation('dashboard');
-  const { data: goal } = useActiveGoal();
-  const day = goal ? Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1) : 0;
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
     <section id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
