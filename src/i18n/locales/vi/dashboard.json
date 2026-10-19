@@ -1322,7 +1322,7 @@
     "client": {
       "next": "Tiếp theo",
       "welcome": {
-        "title": "Chào mừng đến với TheraLink",
+        "title": "Chào mừng đến với Theralink",
         "body": "Một chuyến tham quan nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
@@ -1348,7 +1348,7 @@
       },
       "youreReady": {
         "title": "Vậy là xong",
-        "body": "Bạn càng điểm danh nhiều, TheraLink càng hiểu rõ hơn điều gì giúp ích cho bạn.",
+        "body": "Bạn càng điểm danh nhiều, Theralink càng hiểu rõ hơn điều gì giúp ích cho bạn.",
         "cta": "Thực hiện lần điểm danh đầu tiên của tôi"
       },
       "getHelp": {
@@ -1388,7 +1388,7 @@
       },
       "profile": {
         "title": "Hồ sơ & cài đặt",
-        "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách TheraLink hoạt động cho bạn.",
+        "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách Theralink hoạt động cho bạn.",
         "actionLabel": "Mở hồ sơ"
       },
       "exploreMore": {
@@ -1404,7 +1404,7 @@
     "therapist": {
       "next": "Tiếp theo",
       "welcome": {
-        "title": "Chào mừng đến với TheraLink",
+        "title": "Chào mừng đến với Theralink",
         "body": "Một chuyến tham quan nhanh quanh bảng điều khiển của bạn. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
@@ -1420,7 +1420,7 @@
       },
       "sessions": {
         "title": "Buổi trị liệu",
-        "body": "Hôm nay, sắp tới và đã qua trong một nơi, với video bảo mật ngay trong TheraLink.",
+        "body": "Hôm nay, sắp tới và đã qua trong một nơi, với video bảo mật ngay trong Theralink.",
         "actionLabel": "Mở các buổi trị liệu của tôi"
       },
       "publicProfile": {

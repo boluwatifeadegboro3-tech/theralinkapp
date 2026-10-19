@@ -1325,13 +1325,13 @@
     "client": {
       "next": "下一步",
       "welcome": {
-        "title": "欢迎使用 TheraLink",
+        "title": "欢迎使用 Theralink",
         "body": "快速浏览一遍，让你知道一切都在哪里。你可以随时退出。",
         "cta": "开始导览"
       },
       "quickCheckIn": {
         "title": "快速打卡",
-        "body": "只需几秒钟：记录您的感受，并可选择性地写下您心中所想。您可以添加自己的主题。TheraLink 中的其他一切功能都从这些信息中学习。",
+        "body": "只需几秒钟：记录您的感受，并可选择性地写下您心中所想。您可以添加自己的主题。Theralink 中的其他一切功能都从这些信息中学习。",
         "actionLabel": "打开打卡"
       },
       "todaysFocus": {
@@ -1391,7 +1391,7 @@
       },
       "profile": {
         "title": "个人资料与设置",
-        "body": "你的账户、通知偏好，以及 TheraLink 为你服务的各项设置。",
+        "body": "你的账户、通知偏好，以及 Theralink 为你服务的各项设置。",
         "actionLabel": "打开个人资料"
       },
       "exploreMore": {
@@ -1407,7 +1407,7 @@
     "therapist": {
       "next": "下一步",
       "welcome": {
-        "title": "欢迎使用 TheraLink",
+        "title": "欢迎使用 Theralink",
         "body": "快速浏览一遍你的控制台。你可以随时退出。",
         "cta": "开始导览"
       },
@@ -1423,7 +1423,7 @@
       },
       "sessions": {
         "title": "会诊",
-        "body": "今日、即将到来和过往会诊都在同一个地方。您可以安排会诊、直接在 TheraLink 内通过安全视频进行，并在改期或取消时自动通知客户。",
+        "body": "今日、即将到来和过往会诊都在同一个地方。您可以安排会诊、直接在 Theralink 内通过安全视频进行，并在改期或取消时自动通知客户。",
         "actionLabel": "打开我的会谈"
       },
       "publicProfile": {

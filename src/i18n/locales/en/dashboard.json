@@ -1636,7 +1636,7 @@
     "client": {
       "next": "Next",
       "welcome": {
-        "title": "Welcome to TheraLink",
+        "title": "Welcome to Theralink",
         "body": "A quick tour so you know where everything lives. You can leave at any point.",
         "cta": "Show me"
       },
@@ -1662,7 +1662,7 @@
       },
       "youreReady": {
         "title": "That's it",
-        "body": "The more you check in, the better TheraLink understands what helps you.",
+        "body": "The more you check in, the better Theralink understands what helps you.",
         "cta": "Do my first check-in"
       },
       "getHelp": {
@@ -1702,7 +1702,7 @@
       },
       "profile": {
         "title": "Profile & settings",
-        "body": "Your account, notification preferences, and everything about how TheraLink works for you.",
+        "body": "Your account, notification preferences, and everything about how Theralink works for you.",
         "actionLabel": "Open profile"
       },
       "exploreMore": {
@@ -1718,7 +1718,7 @@
     "therapist": {
       "next": "Next",
       "welcome": {
-        "title": "Welcome to TheraLink",
+        "title": "Welcome to Theralink",
         "body": "A quick tour around your console. You can leave at any point.",
         "cta": "Show me"
       },
@@ -1734,7 +1734,7 @@
       },
       "sessions": {
         "title": "Sessions",
-        "body": "Today, upcoming and past in one place, with secure video from inside TheraLink.",
+        "body": "Today, upcoming and past in one place, with secure video from inside Theralink.",
         "actionLabel": "Open my sessions"
       },
       "publicProfile": {

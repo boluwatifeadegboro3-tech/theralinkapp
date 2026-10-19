@@ -1324,13 +1324,13 @@
     "client": {
       "next": "İleri",
       "welcome": {
-        "title": "TheraLink'e hoş geldiniz",
+        "title": "Theralink'e hoş geldiniz",
         "body": "Her şeyin nerede olduğunu bilmen için hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
       "quickCheckIn": {
         "title": "Hızlı check-in",
-        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. TheraLink'teki her şey buradan öğrenir.",
+        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. Theralink'teki her şey buradan öğrenir.",
         "actionLabel": "Check-in'i aç"
       },
       "todaysFocus": {
@@ -1390,7 +1390,7 @@
       },
       "profile": {
         "title": "Profil ve ayarlar",
-        "body": "Hesabın, bildirim tercihlerin ve TheraLink'in senin için nasıl çalıştığına dair her şey.",
+        "body": "Hesabın, bildirim tercihlerin ve Theralink'in senin için nasıl çalıştığına dair her şey.",
         "actionLabel": "Profili aç"
       },
       "exploreMore": {
@@ -1406,7 +1406,7 @@
     "therapist": {
       "next": "İleri",
       "welcome": {
-        "title": "TheraLink'e hoş geldiniz",
+        "title": "Theralink'e hoş geldiniz",
         "body": "Panelinde hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
@@ -1422,7 +1422,7 @@
       },
       "sessions": {
         "title": "Seanslar",
-        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, TheraLink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
+        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, Theralink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
         "actionLabel": "Seanslarımı aç"
       },
       "publicProfile": {

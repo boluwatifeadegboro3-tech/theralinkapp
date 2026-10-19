@@ -1324,13 +1324,13 @@
     "client": {
       "next": "Volgende",
       "welcome": {
-        "title": "Welkom bij TheraLink",
+        "title": "Welkom bij Theralink",
         "body": "Een korte rondleiding zodat je weet waar alles staat. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
       "quickCheckIn": {
         "title": "Snelle check-in",
-        "body": "Duurt slechts seconden: hoe je je voelt, en optioneel wat er in je omgaat. Je kunt je eigen onderwerpen toevoegen. Al het andere in TheraLink leert hiervan.",
+        "body": "Duurt slechts seconden: hoe je je voelt, en optioneel wat er in je omgaat. Je kunt je eigen onderwerpen toevoegen. Al het andere in Theralink leert hiervan.",
         "actionLabel": "Open de check-in"
       },
       "todaysFocus": {
@@ -1390,7 +1390,7 @@
       },
       "profile": {
         "title": "Profiel & instellingen",
-        "body": "Je account, meldingsvoorkeuren, en alles over hoe TheraLink voor jou werkt.",
+        "body": "Je account, meldingsvoorkeuren, en alles over hoe Theralink voor jou werkt.",
         "actionLabel": "Profiel openen"
       },
       "exploreMore": {
@@ -1406,7 +1406,7 @@
     "therapist": {
       "next": "Volgende",
       "welcome": {
-        "title": "Welkom bij TheraLink",
+        "title": "Welkom bij Theralink",
         "body": "Een korte rondleiding door je dashboard. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
@@ -1422,7 +1422,7 @@
       },
       "sessions": {
         "title": "Sessies",
-        "body": "Vandaag, Aankomend en Verleden op één plek. Plan sessies, voer ze uit via beveiligde video vanuit TheraLink zelf, en verzet of annuleer met automatische melding aan de cliënt.",
+        "body": "Vandaag, Aankomend en Verleden op één plek. Plan sessies, voer ze uit via beveiligde video vanuit Theralink zelf, en verzet of annuleer met automatische melding aan de cliënt.",
         "actionLabel": "Open mijn sessies"
       },
       "publicProfile": {

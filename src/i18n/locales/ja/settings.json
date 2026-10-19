@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "不具合を報告する",
-    "description": "何が起きたか教えてください。ご報告は直接TheraLinkチームに届きます。",
+    "description": "何が起きたか教えてください。ご報告は直接Theralinkチームに届きます。",
     "placeholder": "何が起きましたか？どの画面ですか？本来どうなるはずでしたか？",
     "emailLink": "または添付ファイル付きでメールを送る",
     "sending": "送信しています…",

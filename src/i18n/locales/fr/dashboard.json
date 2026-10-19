@@ -1136,7 +1136,7 @@
       },
       "timeline": {
         "join": {
-          "title": "Vous avez rejoint TheraLink",
+          "title": "Vous avez rejoint Theralink",
           "body": "Le premier pas. Vous avez décidé de prêter attention à ce que vous ressentez."
         },
         "firstCheckin": {
@@ -1324,13 +1324,13 @@
     "client": {
       "next": "Suivant",
       "welcome": {
-        "title": "Bienvenue sur TheraLink",
+        "title": "Bienvenue sur Theralink",
         "body": "Une visite rapide pour savoir où tout se trouve. Tu peux quitter à tout moment.",
         "cta": "Commencer la visite"
       },
       "quickCheckIn": {
         "title": "Check-in rapide",
-        "body": "Quelques secondes : comment vous vous sentez, et en option ce qui vous préoccupe. Vous pouvez ajouter vos propres sujets. Tout le reste dans TheraLink apprend de ces informations.",
+        "body": "Quelques secondes : comment vous vous sentez, et en option ce qui vous préoccupe. Vous pouvez ajouter vos propres sujets. Tout le reste dans Theralink apprend de ces informations.",
         "actionLabel": "Ouvrir le check-in"
       },
       "todaysFocus": {
@@ -1390,7 +1390,7 @@
       },
       "profile": {
         "title": "Profil et paramètres",
-        "body": "Ton compte, tes préférences de notifications, et tout ce qui concerne le fonctionnement de TheraLink pour toi.",
+        "body": "Ton compte, tes préférences de notifications, et tout ce qui concerne le fonctionnement de Theralink pour toi.",
         "actionLabel": "Ouvrir le profil"
       },
       "exploreMore": {
@@ -1406,7 +1406,7 @@
     "therapist": {
       "next": "Suivant",
       "welcome": {
-        "title": "Bienvenue sur TheraLink",
+        "title": "Bienvenue sur Theralink",
         "body": "Une visite rapide de ton tableau de bord. Tu peux quitter à tout moment.",
         "cta": "Commencer la visite"
       },
@@ -1422,7 +1422,7 @@
       },
       "sessions": {
         "title": "Séances",
-        "body": "Aujourd'hui, à venir et passées, au même endroit. Planifiez des séances, menez-les en visio sécurisée depuis TheraLink, et reprogrammez ou annulez avec notification automatique du client.",
+        "body": "Aujourd'hui, à venir et passées, au même endroit. Planifiez des séances, menez-les en visio sécurisée depuis Theralink, et reprogrammez ou annulez avec notification automatique du client.",
         "actionLabel": "Ouvrir mes séances"
       },
       "publicProfile": {

@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "反馈问题",
-    "description": "告诉我们出了什么问题，您的反馈会直接发送给 TheraLink 团队。",
+    "description": "告诉我们出了什么问题，您的反馈会直接发送给 Theralink 团队。",
     "placeholder": "发生了什么？在哪个页面？您原本期望的结果是什么？",
     "emailLink": "或通过邮件发送附件给我们",
     "sending": "正在发送…",

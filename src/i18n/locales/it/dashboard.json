@@ -1324,13 +1324,13 @@
     "client": {
       "next": "Avanti",
       "welcome": {
-        "title": "Benvenuto/a su TheraLink",
+        "title": "Benvenuto/a su Theralink",
         "body": "Un rapido tour per sapere dove si trova tutto. Puoi uscire in qualsiasi momento.",
         "cta": "Inizia il tour"
       },
       "quickCheckIn": {
         "title": "Check-in veloce",
-        "body": "Dura pochi secondi: come ti senti e, facoltativamente, cosa hai in mente. Puoi aggiungere i tuoi argomenti. Tutto il resto di TheraLink impara da questi dati.",
+        "body": "Dura pochi secondi: come ti senti e, facoltativamente, cosa hai in mente. Puoi aggiungere i tuoi argomenti. Tutto il resto di Theralink impara da questi dati.",
         "actionLabel": "Apri il check-in"
       },
       "todaysFocus": {
@@ -1390,7 +1390,7 @@
       },
       "profile": {
         "title": "Profilo e impostazioni",
-        "body": "Il tuo account, le preferenze di notifica e tutto su come TheraLink funziona per te.",
+        "body": "Il tuo account, le preferenze di notifica e tutto su come Theralink funziona per te.",
         "actionLabel": "Apri profilo"
       },
       "exploreMore": {
@@ -1406,7 +1406,7 @@
     "therapist": {
       "next": "Avanti",
       "welcome": {
-        "title": "Benvenuto/a su TheraLink",
+        "title": "Benvenuto/a su Theralink",
         "body": "Un rapido tour della tua dashboard. Puoi uscire in qualsiasi momento.",
         "cta": "Inizia il tour"
       },
@@ -1422,7 +1422,7 @@
       },
       "sessions": {
         "title": "Sessioni",
-        "body": "Oggi, In arrivo e Passate in un unico posto. Pianifica sessioni, svolgile tramite video sicuro direttamente da TheraLink e riprogramma o annulla con notifica automatica al cliente.",
+        "body": "Oggi, In arrivo e Passate in un unico posto. Pianifica sessioni, svolgile tramite video sicuro direttamente da Theralink e riprogramma o annulla con notifica automatica al cliente.",
         "actionLabel": "Apri le mie sessioni"
       },
       "publicProfile": {

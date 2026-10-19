@@ -915,7 +915,7 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}
                   personalizing={planPersonalizing}
-                  showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
+                  showFeedback={(() => { const steps = (feelingOkay && !wantsStepsAnyway) ? [] : (nextPlan?.steps ?? []); const done = new Set([...completedStepIds, ...doneRealLifeIds]); return steps.length > 0 && steps.every((s) => done.has(s.id)); })()}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}

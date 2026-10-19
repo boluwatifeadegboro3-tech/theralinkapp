@@ -267,7 +267,7 @@
   },
   "bugReportCard": {
     "title": "Report a bug",
-    "description": "Tell us what went wrong. Your report goes straight to the TheraLink team.",
+    "description": "Tell us what went wrong. Your report goes straight to the Theralink team.",
     "placeholder": "What happened? Which screen? What did you expect?",
     "emailLink": "Or email us with an attachment",
     "sending": "Sending…",

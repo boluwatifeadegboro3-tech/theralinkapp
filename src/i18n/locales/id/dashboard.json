@@ -1391,7 +1391,7 @@
       },
       "timeline": {
         "join": {
-          "title": "Anda bergabung dengan TheraLink",
+          "title": "Anda bergabung dengan Theralink",
           "body": "Langkah pertama. Anda memutuskan untuk memperhatikan perasaan Anda."
         },
         "firstCheckin": {
@@ -1579,13 +1579,13 @@
     "client": {
       "next": "Berikutnya",
       "welcome": {
-        "title": "Selamat datang di TheraLink",
+        "title": "Selamat datang di Theralink",
         "body": "Tur singkat agar kamu tahu di mana semuanya berada. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
       "quickCheckIn": {
         "title": "Check-in cepat",
-        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di TheraLink belajar dari ini.",
+        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di Theralink belajar dari ini.",
         "actionLabel": "Buka check-in"
       },
       "todaysFocus": {
@@ -1645,7 +1645,7 @@
       },
       "profile": {
         "title": "Profil & pengaturan",
-        "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana TheraLink bekerja untukmu.",
+        "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana Theralink bekerja untukmu.",
         "actionLabel": "Buka profil"
       },
       "exploreMore": {
@@ -1661,7 +1661,7 @@
     "therapist": {
       "next": "Berikutnya",
       "welcome": {
-        "title": "Selamat datang di TheraLink",
+        "title": "Selamat datang di Theralink",
         "body": "Tur singkat seputar dasbormu. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
@@ -1677,7 +1677,7 @@
       },
       "sessions": {
         "title": "Sesi",
-        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari TheraLink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
+        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari Theralink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
         "actionLabel": "Buka sesi saya"
       },
       "publicProfile": {
