@@ -199,16 +199,6 @@ export function AppTour() {
         action: { label: ct('quickCheckIn.actionLabel'), onClick: () => navigate('/check-in') },
       },
       {
-        title: ct('todaysFocus.title'),
-        body: ct('todaysFocus.body'),
-        cta: ct('next'),
-        // Only the top of the card — highlighting the whole card swallowed
-        // the screen once the day's steps were listed beneath it.
-        spotlight: 'focus-today-head',
-        route: '/dashboard',
-        action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
-      },
-      {
         title: ct('rightNow.title'),
         body: ct('rightNow.body'),
         cta: ct('next'),

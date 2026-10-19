@@ -17,7 +17,7 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
   const wrapperClass =
     variant === 'floating'
       ? 'hidden lg:block lg:flex-shrink-0 lg:w-[300px] xl:w-[380px] ll-fade-in'
-      : 'lg:hidden mx-auto max-w-[360px] mt-8 mb-2';
+      : 'lg:hidden mx-auto max-w-[360px] w-full';
 
   if (audience === 'client') return <ClientMock wrapperClass={wrapperClass} variant={variant} />;
   return <TherapistMock wrapperClass={wrapperClass} variant={variant} />;
