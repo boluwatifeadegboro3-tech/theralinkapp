@@ -63,7 +63,7 @@ interface UserPreferences {
 const defaultPreferences: UserPreferences = {
   theme: 'light',
   text_size: 'medium',
-  checkin_reminder_enabled: true,
+  checkin_reminder_enabled: false,
   email_circle_reminders: true,
   email_weekly_summary: true,
   email_progress_milestones: true,
@@ -246,7 +246,7 @@ export default function Profile() {
         setPreferences({
           theme: nextTheme,
           text_size: nextTextSize,
-          checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
+          checkin_reminder_enabled: data.checkin_reminder_enabled ?? false,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,

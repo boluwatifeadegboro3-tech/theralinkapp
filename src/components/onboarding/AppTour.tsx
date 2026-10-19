@@ -287,6 +287,15 @@ export function AppTour() {
         action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
       },
       {
+        title: ct('reminders.title'),
+        body: ct('reminders.body'),
+        cta: ct('next'),
+        spotlight: 'nav-profile',
+        route: '/dashboard',
+        isNew: true,
+        action: { label: ct('reminders.actionLabel'), onClick: () => navigate('/settings/notifications') },
+      },
+      {
         title: ct('profile.title'),
         body: ct('profile.body'),
         cta: ct('next'),

@@ -282,7 +282,7 @@ const router = createBrowserRouter(
         { path: "/therapist-intake", element: <Navigate to="/therapist/onboarding" replace /> },
         { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
-        { path: "/check-in", element: <CheckIn /> },
+        { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
         { path: "/tracks", element: <Tracks /> },
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },

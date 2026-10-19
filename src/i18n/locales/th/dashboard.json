@@ -1651,6 +1651,11 @@
       "exploreMore": {
         "title": "วิธีอื่น ๆ ในการรู้สึกได้รับการสนับสนุน",
         "body": "เซอร์เคิลสำหรับการสนับสนุนแบบกลุ่ม ไลบรารีคอร์สแนะนำ เครื่องมือสำหรับตั้งหลักหรือรีเซ็ตตัวเอง และวิธีค้นหานักบำบัดจริงหากคุณยังไม่มี — ทั้งหมดอยู่ที่นี่เมื่อคุณต้องการ"
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

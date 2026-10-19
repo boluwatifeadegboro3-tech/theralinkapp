@@ -1397,6 +1397,11 @@
       "exploreMore": {
         "title": "Weitere Wege, Unterstützung zu finden",
         "body": "Circles für Gruppenunterstützung, eine Bibliothek mit angeleiteten Kursen, Tools zum Erden oder Zurücksetzen und eine Möglichkeit, eine echte Therapeutin oder einen echten Therapeuten zu finden, falls du noch keine hast — alles hier, wann immer du es brauchst."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

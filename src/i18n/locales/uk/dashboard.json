@@ -1404,6 +1404,11 @@
       "exploreMore": {
         "title": "Більше способів отримати підтримку",
         "body": "Кола групової підтримки, бібліотека курсів із супроводом, інструменти для «заземлення» чи перезавантаження та спосіб знайти справжнього терапевта, якщо у вас його ще немає — усе тут, коли вам це знадобиться."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

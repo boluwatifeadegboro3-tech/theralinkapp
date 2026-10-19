@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "Altri modi per sentirti supportato",
         "body": "Circles per il supporto di gruppo, una libreria di corsi guidati, strumenti per radicarti o azzerarti, e un modo per trovare un vero terapeuta se non ne hai ancora uno — tutto qui, ogni volta che vuoi."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

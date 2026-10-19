@@ -1396,6 +1396,11 @@
       "exploreMore": {
         "title": "Больше способов получить поддержку",
         "body": "Круги групповой поддержки, библиотека курсов с инструкциями, инструменты для «заземления» или перезагрузки и способ найти настоящего терапевта, если у вас его пока нет — всё здесь, когда бы вам это ни понадобилось."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

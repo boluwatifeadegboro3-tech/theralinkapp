@@ -73,6 +73,13 @@ serve(async (req) => {
       .or("push_enabled.eq.true,checkin_reminder_enabled.eq.true,email_weekly_summary.eq.true");
     if (prefsError) throw prefsError;
 
+    // Check-in reminders are for clients only — therapists never get them.
+    const { data: therapistRows } = await supabase
+      .from("user_roles")
+      .select("user_id")
+      .eq("role", "therapist")
+      .in("user_id", (prefs || []).map((p: any) => p.user_id));
+    const therapistIds = new Set((therapistRows || []).map((r: any) => r.user_id));
     const userIds = (prefs || []).map((p: any) => p.user_id);
     if (userIds.length === 0) {
       return new Response(JSON.stringify({ success: true, sent: 0, reason: "nobody opted in" }), {
@@ -195,6 +202,7 @@ serve(async (req) => {
       // are independent surfaces for the same reminder.
       if (
         (pref.push_daily_reminder || pref.checkin_reminder_enabled) &&
+        !therapistIds.has(pref.user_id) &&
         dueNow &&
         !checkedInSinceYesterday.has(pref.user_id)
       ) {

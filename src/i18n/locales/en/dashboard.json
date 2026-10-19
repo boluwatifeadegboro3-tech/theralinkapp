@@ -1708,6 +1708,11 @@
       "exploreMore": {
         "title": "More ways to feel supported",
         "body": "Circles for group support, a library of guided courses, tools to ground or reset, and a way to find a real therapist if you don't have one yet — all here whenever you want them."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {

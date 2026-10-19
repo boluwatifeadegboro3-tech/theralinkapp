@@ -1651,6 +1651,11 @@
       "exploreMore": {
         "title": "Lebih banyak cara untuk merasa didukung",
         "body": "Circles untuk dukungan kelompok, perpustakaan kursus terpandu, alat untuk menenangkan diri atau mereset, dan cara menemukan terapis sungguhan jika Anda belum punya — semua ada di sini kapan pun Anda butuhkan."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
