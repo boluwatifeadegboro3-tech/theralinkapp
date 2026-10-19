@@ -48,7 +48,7 @@ describe("Auth Page", () => {
 
   it("renders login form by default", () => {
     render(<Auth />, { initialEntries: ["/auth"] });
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/welcome back/i);
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toMatch(/welcome back/i);
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });

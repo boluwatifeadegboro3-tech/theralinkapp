@@ -121,7 +121,8 @@ describe("Dashboard Page", () => {
     });
 
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    // While sign-in is still resolving, only the branded splash shows: no header, no private content.
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
   });
 
   it("shows premium content for premium users", async () => {
