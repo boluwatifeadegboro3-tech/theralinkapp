@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Fehler melden",
-    "description": "Sagen Sie uns, was schiefgelaufen ist. Ihre Meldung geht direkt an das TheraLink-Team.",
+    "description": "Sagen Sie uns, was schiefgelaufen ist. Ihre Meldung geht direkt an das Theralink-Team.",
     "placeholder": "Was ist passiert? Welcher Bildschirm? Was hatten Sie erwartet?",
     "emailLink": "Oder senden Sie uns eine E-Mail mit Anhang",
     "sending": "Wird gesendet…",

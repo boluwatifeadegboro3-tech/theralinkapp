@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Reportar un error",
-    "description": "Cuéntanos qué salió mal. Tu reporte va directo al equipo de TheraLink.",
+    "description": "Cuéntanos qué salió mal. Tu reporte va directo al equipo de Theralink.",
     "placeholder": "¿Qué pasó? ¿En qué pantalla? ¿Qué esperabas?",
     "emailLink": "O escríbenos con un archivo adjunto",
     "sending": "Enviando…",

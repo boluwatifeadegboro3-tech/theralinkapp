@@ -180,7 +180,7 @@ serve(async (req) => {
         <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
           <tr>
             <td align="center" style="padding-bottom:28px;">
-              <img src="https://theralinkapp.lovable.app/theralink-logo-plain.png" alt="Theralink" style="height:48px;width:auto;display:block;" />
+              <table cellpadding="0" cellspacing="0"><tr><td style="padding-right:10px;vertical-align:middle;"><img src="https://theralinkapp.me/theralink-logo.png" alt="" width="36" height="36" style="height:36px;width:36px;display:block;" /></td><td style="vertical-align:middle;color:${brandGreen};font-size:24px;font-weight:600;font-family:Georgia,\'Times New Roman\',serif;">Theralink</td></tr></table>
             </td>
           </tr>
           <tr>

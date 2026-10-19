@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -83,34 +83,30 @@ export default function EmergencyCalm() {
     }
   }, [startParam]);
 
-  const SEQUENCES = getSequences(t);
+  const SEQUENCES = useMemo(() => getSequences(t), [t]);
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
   const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;
 
-  // Handle step progression
+  // Handle step progression. Keyed only on the step index: depending on the
+  // step/sequence objects re-ran this every tick and reset the countdown,
+  // which froze the timer on its first number.
+  const stepDuration = step?.duration ?? 0;
+  const sequenceLength = sequence?.length ?? 0;
   useEffect(() => {
-    if (!isPlaying || !step) return;
-
-    setTimeRemaining(step.duration);
-
+    if (!isPlaying || !stepDuration) return;
+    setTimeRemaining(stepDuration);
+    let remaining = stepDuration;
     const stepTimer = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          // Move to next step
-          if (sequence && currentStep < sequence.length - 1) {
-            setCurrentStep((prev) => prev + 1);
-          } else {
-            setIsPlaying(false);
-            setCompleted(true);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
+      remaining -= 1;
+      setTimeRemaining(Math.max(remaining, 0));
+      if (remaining <= 0) {
+        clearInterval(stepTimer);
+        if (currentStep < sequenceLength - 1) setCurrentStep((prev) => prev + 1);
+        else { setIsPlaying(false); setCompleted(true); }
+      }
     }, 1000);
-
     return () => clearInterval(stepTimer);
-  }, [isPlaying, currentStep, step, sequence]);
+  }, [isPlaying, currentStep, stepDuration, sequenceLength, selectedSequence]);
 
   const startSequence = (type: SequenceType) => {
     setSelectedSequence(type);

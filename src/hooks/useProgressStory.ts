@@ -472,7 +472,20 @@ export function useProgressStory(range: StoryRange) {
           .slice(0, 2)
           .map(([other]) => other);
 
-        return { label, count, confidence, when, signal, why, occurredOn, relatedTo };
+        // Give the person something concrete about each one — their own words
+        // from the latest mention, and what tends to come up alongside it.
+        const latestNote = occurredOn.find((o) => o.note && o.note.trim())?.note?.trim();
+        const contextBits: string[] = [];
+        if (latestNote) {
+          const short = latestNote.length > 120 ? `${latestNote.slice(0, 117).trimEnd()}…` : latestNote;
+          contextBits.push(t('progressStory.pattern.contextNote', { note: short, defaultValue: 'Last time you said: “{{note}}”.' }));
+        }
+        if (relatedTo.length > 0) {
+          contextBits.push(t('progressStory.pattern.contextRelated', { related: relatedTo.join(' and '), defaultValue: 'Often comes up alongside {{related}}.' }));
+        }
+        const whyWithContext = contextBits.length ? `${why} ${contextBits.join(' ')}` : why;
+
+        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo };
       };
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));

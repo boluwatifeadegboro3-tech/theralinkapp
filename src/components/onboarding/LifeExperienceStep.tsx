@@ -15,10 +15,15 @@ import {
 interface Props {
   value: UserLifeExperience[];
   onChange: (next: UserLifeExperience[]) => void;
+  /** Optional note per selected item, keyed like Focus Areas' context. */
+  details?: Record<string, string>;
+  onDetailsChange?: (next: Record<string, string>) => void;
 }
 
-export function LifeExperienceStep({ value, onChange }: Props) {
+export function LifeExperienceStep({ value, onChange, details = {}, onDetailsChange }: Props) {
   const { t } = useTranslation('common');
+  // Only one group open at a time — opening another closes the last.
+  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(null);
   const byGroup = useMemo(() => {
     const map = new Map<LifeExperienceGroup, Set<string>>();
     value.forEach((v) => map.set(v.group, new Set(v.items)));
@@ -59,6 +64,10 @@ export function LifeExperienceStep({ value, onChange }: Props) {
             group={group}
             byGroup={byGroup}
             toggle={toggle}
+            open={openGroup === group.id}
+            onToggleOpen={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
+            details={details}
+            onDetailsChange={onDetailsChange}
           />
         ))}
       </div>
@@ -70,11 +79,14 @@ interface GroupBlockProps {
   group: LifeExperienceGroupDef;
   byGroup: Map<LifeExperienceGroup, Set<string>>;
   toggle: (group: LifeExperienceGroup, itemId: string) => void;
+  open: boolean;
+  onToggleOpen: () => void;
+  details: Record<string, string>;
+  onDetailsChange?: (next: Record<string, string>) => void;
 }
 
-function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
+function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDetailsChange }: GroupBlockProps) {
   const { t } = useTranslation('common');
-  const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
   const customItems: string[] = Array.from(items ?? []).filter((id) => id.startsWith('custom:'));
@@ -88,7 +100,7 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
     <div className="rounded-xl border border-card-border bg-card px-3">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={onToggleOpen}
         className="flex w-full items-center justify-between gap-3 py-3 text-left"
         aria-expanded={open}
       >
@@ -131,6 +143,28 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
           </button>
         ))}
       </div>
+      {onDetailsChange && items && items.size > 0 && (
+        <div className="space-y-2 pt-1">
+          {Array.from(items).map((id) => {
+            const label = id.startsWith('custom:') ? id.replace(/^custom:/, '') : getItemLabel(t, group.id, id);
+            const key = id.startsWith('custom:') ? id.replace(/^custom:/, '') : id;
+            return (
+              <label key={id} className="block">
+                <span className="block text-[11px] text-muted-foreground mb-1">
+                  {t('onboarding.lifeExperience.detailLabel', { label, defaultValue: 'A little more about “{{label}}” (optional)' })}
+                </span>
+                <textarea
+                  value={details[key] ?? ''}
+                  onChange={(e) => onDetailsChange({ ...details, [key]: e.target.value.slice(0, 300) })}
+                  rows={2}
+                  placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
+                  className="w-full rounded-xl border-[1.5px] border-card-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+                />
+              </label>
+            );
+          })}
+        </div>
+      )}
       <div className="flex items-center gap-2 pt-1">
         <input
           value={custom}

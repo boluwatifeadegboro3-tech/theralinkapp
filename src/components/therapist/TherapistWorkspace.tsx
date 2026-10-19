@@ -509,7 +509,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
                 Chat with {selectedClient.profile.nickname || 'this client'}
               </CardTitle>
               <CardDescription className="text-xs">
-                Secure messaging. Clients see these in their TheraLink inbox.
+                Secure messaging. Clients see these in their Theralink inbox.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -527,7 +527,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
             <CardContent className="p-8 text-center">
               <MessageCircle className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
               <p className="text-sm text-muted-foreground">
-                Messaging is available for connected TheraLink clients.
+                Messaging is available for connected Theralink clients.
               </p>
             </CardContent>
           </Card>

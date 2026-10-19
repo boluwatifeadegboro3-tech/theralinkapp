@@ -556,6 +556,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
+      {carryingLabels.length > 2 && !safetyMode && (
+        <p className="mb-2.5 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-caption leading-snug text-foreground">
+          {t('todaysFocus.path.focusLimitNotice', 'It usually works best to focus on 1 or 2 of these at a time. Real change takes root more easily when your day is not split across everything at once.')}
+        </p>
+      )}
+
       {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (
         <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">

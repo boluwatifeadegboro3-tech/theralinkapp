@@ -1636,7 +1636,7 @@
     "client": {
       "next": "Next",
       "welcome": {
-        "title": "Welcome to TheraLink",
+        "title": "Welcome to Theralink",
         "body": "A quick tour so you know where everything lives. You can leave at any point.",
         "cta": "Show me"
       },
@@ -1662,7 +1662,7 @@
       },
       "youreReady": {
         "title": "That's it",
-        "body": "The more you check in, the better TheraLink understands what helps you.",
+        "body": "The more you check in, the better Theralink understands what helps you.",
         "cta": "Do my first check-in"
       },
       "getHelp": {
@@ -1702,7 +1702,7 @@
       },
       "profile": {
         "title": "Profile & settings",
-        "body": "Your account, notification preferences, and everything about how TheraLink works for you.",
+        "body": "Your account, notification preferences, and everything about how Theralink works for you.",
         "actionLabel": "Open profile"
       },
       "exploreMore": {
@@ -1718,7 +1718,7 @@
     "therapist": {
       "next": "Next",
       "welcome": {
-        "title": "Welcome to TheraLink",
+        "title": "Welcome to Theralink",
         "body": "A quick tour around your console. You can leave at any point.",
         "cta": "Show me"
       },
@@ -1734,7 +1734,7 @@
       },
       "sessions": {
         "title": "Sessions",
-        "body": "Today, upcoming and past in one place, with secure video from inside TheraLink.",
+        "body": "Today, upcoming and past in one place, with secure video from inside Theralink.",
         "actionLabel": "Open my sessions"
       },
       "publicProfile": {
@@ -3014,10 +3014,10 @@
         "evenings": "evenings",
         "lateAtNight": "late at night"
       },
-      "whyEarly": "Mentioned {{count}} time so far. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyPlural": "Mentioned {{count}} times so far. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyEarly": "Mentioned {{count}} time so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyPlural": "Mentioned {{count}} times so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
       "whyNoticeHardDay": "Mentioned in {{count}} of your {{total}} entries this period — and {{hardDay}} of those were also marked a harder day. Often an early sign a day is turning.",
       "whyNoticeStress": "Mentioned {{count}} time, most often alongside your highest stress ratings.",
       "whyNoticeStressPlural": "Mentioned {{count}} times, most often alongside your highest stress ratings.",
@@ -3025,6 +3025,8 @@
       "whySteadyPlural": "Mentioned {{count}} times this period.",
       "whySteadyWhen": "Mentioned {{count}} time this period, mostly {{when}}.",
       "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}.",
+      "contextNote": "Last time you said: “{{note}}”.",
+      "contextRelated": "Often comes up alongside {{related}}.",
       "whyMemory": "Keeps coming up across your check-ins, journaling and conversations with Thera — {{count}} times so far."
     },
     "help": {

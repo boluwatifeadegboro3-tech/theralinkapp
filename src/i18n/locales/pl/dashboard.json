@@ -1332,7 +1332,7 @@
     "client": {
       "next": "Dalej",
       "welcome": {
-        "title": "Witamy w TheraLink",
+        "title": "Witamy w Theralink",
         "body": "Krótkie oprowadzanie, byś wiedział/a, gdzie wszystko jest. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
@@ -1358,7 +1358,7 @@
       },
       "youreReady": {
         "title": "To wszystko",
-        "body": "Im częściej robisz check-in, tym lepiej TheraLink rozumie, co Ci pomaga.",
+        "body": "Im częściej robisz check-in, tym lepiej Theralink rozumie, co Ci pomaga.",
         "cta": "Zrób mój pierwszy check-in"
       },
       "getHelp": {
@@ -1398,7 +1398,7 @@
       },
       "profile": {
         "title": "Profil i ustawienia",
-        "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak TheraLink działa dla ciebie.",
+        "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak Theralink działa dla ciebie.",
         "actionLabel": "Otwórz profil"
       },
       "exploreMore": {
@@ -1414,7 +1414,7 @@
     "therapist": {
       "next": "Dalej",
       "welcome": {
-        "title": "Witamy w TheraLink",
+        "title": "Witamy w Theralink",
         "body": "Krótkie oprowadzanie po twoim pulpicie. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
@@ -1430,7 +1430,7 @@
       },
       "sessions": {
         "title": "Sesje",
-        "body": "Dzisiejsze, nadchodzące i przeszłe w jednym miejscu, z bezpiecznym wideo bezpośrednio w TheraLink.",
+        "body": "Dzisiejsze, nadchodzące i przeszłe w jednym miejscu, z bezpiecznym wideo bezpośrednio w Theralink.",
         "actionLabel": "Otwórz moje sesje"
       },
       "publicProfile": {

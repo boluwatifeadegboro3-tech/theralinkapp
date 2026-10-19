@@ -41,6 +41,7 @@ interface OnboardingDraft {
   goals: string[];
   customGoals: string[];
   lifeExperiences: UserLifeExperience[];
+  focusDetails?: Record<string, string>;
   demoAge: string;
   demoTherapyType: string;
   demoRegion: string;
@@ -111,6 +112,7 @@ export default function Onboarding() {
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
+  const [focusDetails, setFocusDetails] = useState<Record<string, string>>({});
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
@@ -148,6 +150,7 @@ export default function Onboarding() {
     if (Array.isArray(draft.goals)) setGoals(draft.goals);
     if (Array.isArray(draft.customGoals)) setCustomGoals(draft.customGoals);
     if (Array.isArray(draft.lifeExperiences)) setLifeExperiences(draft.lifeExperiences);
+    if (draft.focusDetails && typeof draft.focusDetails === 'object') setFocusDetails(draft.focusDetails);
     if (typeof draft.demoAge === 'string') setDemoAge(draft.demoAge);
     if (typeof draft.demoTherapyType === 'string') setDemoTherapyType(draft.demoTherapyType);
     if (typeof draft.demoRegion === 'string') setDemoRegion(draft.demoRegion);
@@ -158,10 +161,10 @@ export default function Onboarding() {
   useEffect(() => {
     if (!user || !draftRestoredRef.current) return;
     writeOnboardingDraft(user.id, {
-      step, firstName, hasTherapist, goals, customGoals, lifeExperiences,
+      step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
       demoAge, demoTherapyType, demoRegion, eligibility,
     });
-  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, demoAge, demoTherapyType, demoRegion, eligibility]);
+  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -258,6 +261,9 @@ export default function Onboarding() {
       };
       if (lifeExperiences.length > 0) {
         profileUpdate.life_experiences = lifeExperiences as unknown as Record<string, unknown>;
+        const selectedKeys = new Set(lifeExperiences.flatMap((g) => g.items.map((id) => id.replace(/^custom:/, ''))));
+        const ctx = Object.fromEntries(Object.entries(focusDetails).filter(([k, v]) => selectedKeys.has(k) && v.trim()));
+        if (Object.keys(ctx).length) profileUpdate.focus_area_context = ctx;
       }
       if (demoAge) profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
@@ -648,7 +654,7 @@ export default function Onboarding() {
 
             {step === 5 && (
               <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} />
+                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 

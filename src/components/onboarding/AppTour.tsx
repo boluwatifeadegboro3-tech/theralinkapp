@@ -752,7 +752,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
             {isCentered && current.showLogo && (
               <img
                 src={theralinkLogo}
-                alt="TheraLink"
+                alt="Theralink"
                 width={72}
                 height={72}
                 className="w-9 h-9 object-contain mx-auto mb-1"

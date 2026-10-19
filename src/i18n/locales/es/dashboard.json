@@ -1136,7 +1136,7 @@
       },
       "timeline": {
         "join": {
-          "title": "Te uniste a TheraLink",
+          "title": "Te uniste a Theralink",
           "body": "El primer paso. Decidiste prestar atención a cómo te sientes."
         },
         "firstCheckin": {
@@ -1324,13 +1324,13 @@
     "client": {
       "next": "Siguiente",
       "welcome": {
-        "title": "Bienvenido/a a TheraLink",
+        "title": "Bienvenido/a a Theralink",
         "body": "Un recorrido rápido para que sepas dónde está todo. Puedes salir en cualquier momento.",
         "cta": "Iniciar el recorrido"
       },
       "quickCheckIn": {
         "title": "Check-in rápido",
-        "body": "Dura segundos: cómo te sientes y, opcionalmente, qué tienes en mente. Puedes añadir tus propios temas. Todo lo demás en TheraLink aprende de esto.",
+        "body": "Dura segundos: cómo te sientes y, opcionalmente, qué tienes en mente. Puedes añadir tus propios temas. Todo lo demás en Theralink aprende de esto.",
         "actionLabel": "Abrir el registro"
       },
       "todaysFocus": {
@@ -1390,7 +1390,7 @@
       },
       "profile": {
         "title": "Perfil y ajustes",
-        "body": "Tu cuenta, tus preferencias de notificaciones y todo sobre cómo funciona TheraLink para ti.",
+        "body": "Tu cuenta, tus preferencias de notificaciones y todo sobre cómo funciona Theralink para ti.",
         "actionLabel": "Abrir perfil"
       },
       "exploreMore": {
@@ -1406,7 +1406,7 @@
     "therapist": {
       "next": "Siguiente",
       "welcome": {
-        "title": "Bienvenido/a a TheraLink",
+        "title": "Bienvenido/a a Theralink",
         "body": "Un recorrido rápido por tu panel. Puedes salir en cualquier momento.",
         "cta": "Iniciar el recorrido"
       },
@@ -1422,7 +1422,7 @@
       },
       "sessions": {
         "title": "Sesiones",
-        "body": "Hoy, Próximas y Pasadas en un solo lugar. Programa sesiones, realízalas por videollamada segura desde dentro de TheraLink, y reprograma o cancela con el cliente notificado automáticamente.",
+        "body": "Hoy, Próximas y Pasadas en un solo lugar. Programa sesiones, realízalas por videollamada segura desde dentro de Theralink, y reprograma o cancela con el cliente notificado automáticamente.",
         "actionLabel": "Abrir mis sesiones"
       },
       "publicProfile": {
