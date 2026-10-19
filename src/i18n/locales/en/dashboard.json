@@ -3014,10 +3014,10 @@
         "evenings": "evenings",
         "lateAtNight": "late at night"
       },
-      "whyEarly": "Mentioned {{count}} time so far. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyPlural": "Mentioned {{count}} times so far. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
-      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyEarly": "Mentioned {{count}} time so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyPlural": "Mentioned {{count}} times so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
       "whyNoticeHardDay": "Mentioned in {{count}} of your {{total}} entries this period — and {{hardDay}} of those were also marked a harder day. Often an early sign a day is turning.",
       "whyNoticeStress": "Mentioned {{count}} time, most often alongside your highest stress ratings.",
       "whyNoticeStressPlural": "Mentioned {{count}} times, most often alongside your highest stress ratings.",
@@ -3025,6 +3025,8 @@
       "whySteadyPlural": "Mentioned {{count}} times this period.",
       "whySteadyWhen": "Mentioned {{count}} time this period, mostly {{when}}.",
       "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}.",
+      "contextNote": "Last time you said: “{{note}}”.",
+      "contextRelated": "Often comes up alongside {{related}}.",
       "whyMemory": "Keeps coming up across your check-ins, journaling and conversations with Thera — {{count}} times so far."
     },
     "help": {
