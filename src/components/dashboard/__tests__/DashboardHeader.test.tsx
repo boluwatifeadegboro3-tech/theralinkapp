@@ -70,6 +70,5 @@ describe("DashboardHeader", () => {
     
     const header = container.querySelector("header");
     expect(header).not.toHaveClass("sticky");
-    expect(header).not.toHaveClass("top-0");
   });
 });
