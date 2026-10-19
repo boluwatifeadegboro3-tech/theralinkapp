@@ -3,15 +3,17 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 
 /**
  * Fades its content in as it scrolls into view and back out as it leaves,
- * so the landing page reads as one calm screen at a time. Reduced-motion
- * users get the content with no animation.
+ * so the landing page reads as one calm screen at a time. Works for tall
+ * sections too: the fade happens only at the entering and leaving edges.
+ * Reduced-motion users get the content with no animation.
  */
 export function ScrollFade({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [28, 0, 0, -28]);
+  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ['start end', 'start 65%'] });
+  const { scrollYProgress: leave } = useScroll({ target: ref, offset: ['end 35%', 'end start'] });
+  const opacity = useTransform([enter, leave], ([a, b]: number[]) => Math.min(a, 1 - b));
+  const y = useTransform([enter, leave], ([a, b]: number[]) => (1 - a) * 28 - b * 28);
 
   if (reduce) return <div className={className}>{children}</div>;
   return (
