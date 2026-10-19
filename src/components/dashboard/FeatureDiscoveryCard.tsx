@@ -88,7 +88,7 @@ export function FeatureDiscoveryCard() {
           </span>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
-              <TheralinkMark className="h-4 w-4 shrink-0" /> {t('featureDiscoveryCard.eyebrow')}
+              <TheralinkMark className="h-6 w-6 shrink-0" /> {t('featureDiscoveryCard.eyebrow')}
             </p>
             <p className="font-display mt-1 text-lg font-light leading-tight text-foreground">
               {t(`featureDiscoveryCard.features.${pick}.title`)}

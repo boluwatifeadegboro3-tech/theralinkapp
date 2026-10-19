@@ -253,42 +253,42 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
-            "description": "Gold-standard 9-item depression severity screening",
+            "description": "Checks low mood, tiredness and loss of interest over the last two weeks. Use it to see if heavy periods are lifting.",
             "time": "2–3 min"
           },
           "gad7": {
             "title": "GAD-7. Anxiety",
-            "description": "Validated 7-item anxiety severity measure",
+            "description": "Checks worry, tension and feeling on edge over the last two weeks. Use it to track anxiety over time.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Wellbeing",
-            "description": "Positive wellbeing index. higher scores = better",
+            "description": "Five quick questions on calm, energy and interest in daily life. A good regular check. Higher is better.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Depression, Anxiety & Stress",
-            "description": "Three subscales in one comprehensive assessment",
+            "description": "A deeper look when stress, low mood and tension are all mixed together. Gives a separate result for each.",
             "time": "5 min"
           },
           "core10": {
             "title": "CORE-10. Psychological distress",
-            "description": "BACP-aligned distress measure widely used in UK therapy",
+            "description": "Checks general distress and how you are coping day to day. Widely used in UK therapy.",
             "time": "3 min"
           },
           "ors": {
             "title": "ORS. Outcome Rating Scale",
-            "description": "Quick 4-item session outcome measure (start of session)",
+            "description": "How your personal life, relationships and routine are going. Best taken before a therapy session.",
             "time": "1 min"
           },
           "srs": {
             "title": "SRS. Session Rating Scale",
-            "description": "Quick 4-item therapeutic alliance measure (end of session)",
+            "description": "How your last therapy session felt: being heard, goals and approach. Best taken right after a session.",
             "time": "1 min"
           },
           "assessment-history": {
             "title": "View assessment history",
-            "description": "Review past scores and track your progress over time",
+            "description": "See your past results side by side to notice how things have shifted.",
             "time": ""
           }
         }
@@ -332,8 +332,8 @@
       },
       "check-in-self": {
         "label": "Checking in with yourself",
-        "subtitle": "Short, validated assessments",
-        "info": "Quick clinical assessments like PHQ-9 and GAD-7 to track how you're doing over time."
+        "subtitle": "Short question sets used across mental healthcare. Each one puts a number on one part of how you are doing, so you can compare over time. Results stay private to you, and your therapist if you are connected.",
+        "info": "These are standard questionnaires, not a diagnosis. Pick the one that matches what you want to keep an eye on, and repeat it every couple of weeks to see change."
       }
     }
   },

@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => ({
       // new worker waits, and main.tsx's existing onNeedRefresh toast
       // (with its "Refresh" action calling updateSW(true)) fires as
       // designed — the correct fix here is config, not code.
-      registerType: "prompt",
+      registerType: "autoUpdate",
       injectRegister: null,
       devOptions: { enabled: false },
       includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png", "icon-192.png", "icon-maskable-512.png"],
@@ -73,8 +73,8 @@ export default defineConfig(({ mode }) => ({
         importScripts: ["/sw-push.js"],
         // Let open sessions keep the worker and assets they started with.
         // The waiting update becomes active after the last old tab closes.
-        skipWaiting: false,
-        clientsClaim: false,
+        skipWaiting: true,
+        clientsClaim: true,
         navigateFallback: "/index.html",
         navigateFallbackAllowlist: [/^\/(?!api\/).*/],
         navigateFallbackDenylist: [/^\/~oauth/, /^\/\.well-known\//, /\.txt$/, /\.xml$/],
