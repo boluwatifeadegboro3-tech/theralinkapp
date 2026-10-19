@@ -9,12 +9,12 @@ interface TheralinkLogoProps {
 // Intrinsic logo aspect: ~1:1 (square). Providing explicit width/height
 // reserves layout space and eliminates CLS.
 const sizeDimensions: Record<string, { h: number; w: number; cls: string }> = {
-  xs: { h: 16, w: 16, cls: "h-4 w-auto" },
-  sm: { h: 32, w: 32, cls: "h-8 w-auto" },
+  xs: { h: 20, w: 20, cls: "h-5 w-auto" },
+  sm: { h: 36, w: 36, cls: "h-9 w-auto" },
   md: { h: 40, w: 40, cls: "h-10 w-auto" },
   lg: { h: 48, w: 48, cls: "h-12 w-auto" },
   xl: { h: 56, w: 56, cls: "h-14 w-auto" },
-  "2xl": { h: 72, w: 72, cls: "h-18 w-auto" },
+  "2xl": { h: 72, w: 72, cls: "h-[72px] w-auto" },
 };
 
 export const TheralinkLogo = forwardRef<HTMLImageElement, TheralinkLogoProps>(
