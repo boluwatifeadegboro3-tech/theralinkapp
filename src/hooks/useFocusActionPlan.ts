@@ -40,7 +40,7 @@ export function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
   // "Talk to Thera" steps open the chat itself, primed with the step.
   if (/\bthera\b/.test(`${rec.title ?? ""}`.toLowerCase()) && !/^\/(thera|support-chat|chat)(\?|$)/.test(rec.route ?? "")) {
-    return { ...rec, route: `/thera?prompt=${encodeURIComponent(rec.body || rec.title)}` };
+    return { ...rec, route: `/thera?from=focus_step&ref=${encodeURIComponent(rec.body || rec.title)}` };
   }
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
   const bad = !rec.route || /^\/(check-?in\/history|checkin\/history)(\?|$)/i.test(rec.route);
