@@ -196,15 +196,25 @@ export function useProgressStory(range: StoryRange) {
       // specific worry) matter just as much. Track how often each one comes
       // up now vs. the period before, the same comparative logic as above,
       // just applied to what they're actually saying instead of a 1-10 scale.
+      // Concerns name the actual real-life thing ("family issues", "money
+      // worries") the person wrote or selected, with its own evidence quote
+      // — the opposite of a generic feeling_tags word like "exhausted". Both
+      // feed the same topic tally, but specificTopics remembers which labels
+      // came from a concern so topicChanges below can rank them first.
+      const specificTopics = new Set<string>();
       const tallyTopics = (rows: any[]) => {
         const map = new Map<string, number>();
         for (const row of rows) {
-          const items: unknown[] = [...(row.feeling_tags ?? []), ...((row.additional_notes?.concerns ?? []).map((c: any) => c?.label))];
-          for (const raw of items) {
+          const entries: { raw: unknown; specific: boolean }[] = [
+            ...(row.feeling_tags ?? []).map((raw: unknown) => ({ raw, specific: false })),
+            ...((row.additional_notes?.concerns ?? []).map((c: any) => ({ raw: c?.label, specific: true }))),
+          ];
+          for (const { raw, specific } of entries) {
             const value = readable(raw);
             const wordCount = value.split(/\s+/).filter(Boolean).length;
             if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') continue;
             map.set(value, (map.get(value) ?? 0) + 1);
+            if (specific) specificTopics.add(value);
           }
         }
         return map;
@@ -230,7 +240,15 @@ export function useProgressStory(range: StoryRange) {
         }
       }
       // Cap it so the section stays scannable — a handful of the clearest
-      // shifts, not every tag that moved by one mention.
+      // shifts, not every tag that moved by one mention. A real-life thing
+      // the person actually named (a concern) is worth more here than a
+      // generic mood word that happens to repeat often, so those sort first;
+      // a stable sort keeps each group's own insertion order otherwise.
+      topicChanges.sort((a, b) => {
+        const aSpecific = specificTopics.has(a.label);
+        const bSpecific = specificTopics.has(b.label);
+        return aSpecific === bSpecific ? 0 : aSpecific ? -1 : 1;
+      });
       changes.push(...topicChanges.slice(0, 3));
 
       const counts = new Map<string, number>();
@@ -250,6 +268,13 @@ export function useProgressStory(range: StoryRange) {
       const POSITIVE_WORD_PATTERN = new RegExp(`\\b(${POSITIVE_WORDS.join('|')})\\b`, 'i');
       const looksPositive = (value: string) => POSITIVE_WORD_PATTERN.test(value);
       const valence = new Map<string, boolean>();
+      // Labels that name an actual real-life thing the person selected or
+      // wrote about (a concern's own label, their own named focus area, or
+      // an AI-extracted memory-fact subject from Thera chats/journaling) —
+      // as opposed to a generic single-word feeling_tags/theme/dimension
+      // entry. Used below to rank real content ahead of generic mood words
+      // in Patterns/Going well, instead of raw mention count alone.
+      const specificLabels = new Set<string>();
       // When each theme tends to show up, taken from the hour it was saved.
       const bands = new Map<string, Map<string, number>>();
       // How often each theme's own check-in was also a harder day (mood < 5)
@@ -299,7 +324,7 @@ export function useProgressStory(range: StoryRange) {
       // called directly for sources that arrive already human-readable
       // (a focus area's translated label, an AI-extracted memory fact's
       // subject) so they don't get mangled through the feeling-tag lookup.
-      const bumpLabel = (value: string, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null, weight = 1) => {
+      const bumpLabel = (value: string, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null, weight = 1, specific = false) => {
         // A pattern tag should read like a tag, not a sentence — this is
         // what keeps an AI-extracted concern like "My relationship with my
         // girlfriend" (from additional_notes.concerns, a free-text summary,
@@ -307,6 +332,7 @@ export function useProgressStory(range: StoryRange) {
         // at a glance.
         if (!isValidPatternLabel(value)) return;
         counts.set(value, (counts.get(value) ?? 0) + weight);
+        if (specific) specificLabels.add(value);
         if (!valence.has(value)) valence.set(value, looksPositive(value));
         const band = bandOf(at);
         if (band) {
@@ -327,7 +353,7 @@ export function useProgressStory(range: StoryRange) {
           correlation.set(value, corr);
         }
       };
-      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null) => {
+      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null, note?: string | null, specific = false) => {
         const value = readable(raw);
         if (!value) return;
         // A raw feeling-tag slug carries its own fixed valence (POSITIVE_TAGS)
@@ -336,7 +362,7 @@ export function useProgressStory(range: StoryRange) {
         if (!valence.has(value) && typeof raw === 'string' && POSITIVE_TAGS.has(raw.trim().toLowerCase())) {
           valence.set(value, true);
         }
-        bumpLabel(value, at, mood, stress, entryId, note);
+        bumpLabel(value, at, mood, stress, entryId, note, 1, specific);
       };
       for (const row of current) {
         const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
@@ -353,12 +379,15 @@ export function useProgressStory(range: StoryRange) {
         // additional_notes.concerns[].evidence is the AI's own "short
         // verbatim-or-close evidence phrase" for that concern (see
         // converse-checkin's prompt) — the actual cause, not just the label.
-        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id, item?.evidence || rowNote));
+        // These are real, named things ("family issues", a specific worry),
+        // not a generic feeling word, so they're marked specific.
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id, item?.evidence || rowNote, true));
         // The focus area a check-in was logged under (picked on "What are you
         // carrying?") is itself a repeated signal worth surfacing as its own
-        // pattern, not just a footnote on other patterns' co-occurrences.
+        // pattern, not just a footnote on other patterns' co-occurrences —
+        // and, like a concern, it's the person's own named real-life thing.
         const carryLabel = row.carrying_tag ? focusAreaLabel(t, row.carrying_tag) : null;
-        if (carryLabel) bumpLabel(carryLabel, row.created_at, mood, stress, row.id, rowNote);
+        if (carryLabel) bumpLabel(carryLabel, row.created_at, mood, stress, row.id, rowNote, 1, true);
 
         // Same entry's other tags + the focus area it was logged under —
         // whatever shows up alongside this pattern, not just the pattern
@@ -417,10 +446,25 @@ export function useProgressStory(range: StoryRange) {
         }
         if (!counts.has(label)) memoryOnlyLabels.add(label);
         if (!valence.has(label)) valence.set(label, positive);
-        bumpLabel(label, fact.last_seen_at, null, null, null, fact.detail ?? null, weight);
+        // An AI-extracted memory fact (from Thera chats, journaling or
+        // reflections) names a specific real-life subject, not a generic
+        // mood word, so it's marked specific like concerns/carrying_tag.
+        bumpLabel(label, fact.last_seen_at, null, null, null, fact.detail ?? null, weight, true);
       }
 
-      const allPatternEntries = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]);
+      // Patterns/Going well should lead with the real-life things a person
+      // actually named (a concern, their own focus area, a recurring memory
+      // fact) rather than whichever generic feeling_tags word happens to
+      // repeat most — those still count, but only fill in once the specific
+      // ones are shown. A stable sort keeps each tier's own count ordering.
+      const allPatternEntries = [...counts.entries()]
+        .filter(([, count]) => count >= 2)
+        .sort((a, b) => {
+          const aSpecific = specificLabels.has(a[0]);
+          const bSpecific = specificLabels.has(b[0]);
+          if (aSpecific !== bSpecific) return aSpecific ? -1 : 1;
+          return b[1] - a[1];
+        });
       const buildPatternItem = ([label, count]: [string, number], isPositive: boolean): PatternItem => {
         const inner = [...(bands.get(label)?.entries() ?? [])].sort((a, b) => b[1] - a[1]);
         const top = inner[0];
