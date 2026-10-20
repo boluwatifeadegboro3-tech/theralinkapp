@@ -30,7 +30,7 @@ describe('focus-area context saving', () => {
     await act(async () => { await Promise.resolve(); });
     fireEvent.change(screen.getByRole('textbox', { name: 'Work stress' }), { target: { value: 'Night shifts make mornings difficult' } });
     expect(mocks.update).not.toHaveBeenCalled();
-    fireEvent.change(screen.getAllByRole('textbox').at(-1)!, { target: { value: 'Up at 7, work 9 to 5' } });
+    fireEvent.change(screen.getAllByRole('textbox').slice(-1)[0], { target: { value: 'Up at 7, work 9 to 5' } });
     await act(async () => { await vi.advanceTimersByTimeAsync(900); });
     expect(mocks.update).toHaveBeenCalledTimes(1);
     expect(mocks.update.mock.calls[0]?.[0]).toMatchObject({
