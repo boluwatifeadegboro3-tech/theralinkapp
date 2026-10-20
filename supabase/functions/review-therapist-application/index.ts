@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
     if (!app) return json({ error: 'Application not found' }, 404);
     const { data: cred } = await admin.from('therapist_credentials')
       .select('status, insurance_provider, additional_certifications, document_urls')
-      .eq('user_id', app.user_id).maybeSingle();
+      .eq('therapist_user_id', app.user_id).maybeSingle();
 
     // Strip file paths; only say whether a file exists.
     const facts = {
