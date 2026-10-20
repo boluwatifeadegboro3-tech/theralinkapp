@@ -68,28 +68,36 @@ createRoot(document.getElementById("root")!).render(
   
   if (!el) return;
   const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
-  const MIN_MS = 300;
-  const MAX_MS = 3000;
+  const MIN_MS = 500;
+  // Keep the boot loader up until a real screen has painted (not an
+  // in-app splash or an empty placeholder), so the wordmark never vanishes
+  // into a blank frame and then pops back in.
+  const MAX_MS = 10000;
 
   let removed = false;
   const remove = () => {
     if (removed) return;
     removed = true;
-    el.remove();
+    el.classList.add("tl-loader--out");
+    setTimeout(() => el.remove(), 450);
   };
 
-  // Hand off as soon as React has painted something — don't wait for every
-  // font and image (window "load"), which on slow phones adds seconds.
+  const hasRealContent = (root: HTMLElement) =>
+    root.childElementCount > 0 &&
+    !root.querySelector('[data-tl-splash="true"]') &&
+    (root.innerText || "").trim().length > 0;
+
   const check = () => {
+    if (removed) return;
     const root = document.getElementById("root");
-    if (root && root.childElementCount > 0) {
+    if (root && hasRealContent(root)) {
       const wait = Math.max(0, MIN_MS - (Date.now() - shownAt));
       setTimeout(remove, wait);
-    } else if (!removed) {
-      requestAnimationFrame(check);
+    } else {
+      setTimeout(check, 100);
     }
   };
-  requestAnimationFrame(check);
+  check();
   setTimeout(remove, MAX_MS);
 })();
 
