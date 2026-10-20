@@ -65,6 +65,8 @@ export function AppTour() {
   // resumes at the next step on its own.
   const [awaitingResume, setAwaitingResume] = useState<string | null>(null);
 
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
@@ -388,7 +390,7 @@ export function AppTour() {
         if (cancelled) return;
         // The person may have moved on while we waited — never pop the
         // welcome card over another screen.
-        if (!home.includes(window.location.pathname)) return;
+        if (!home.includes(pathRef.current)) return;
         setVisible(true);
         localStorage.setItem(key, '1');
         void supabase
