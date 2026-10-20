@@ -170,8 +170,15 @@ export default function EveningRitual() {
           <p className="text-sm text-muted-foreground leading-relaxed">{s.helper}</p>
 
           <Textarea
+            // A fresh box per question, so the keyboard's suggestions and
+            // browser autofill cannot carry one answer into the next.
+            key={`ritual-step-${step}`}
+            name={`evening-ritual-${step}`}
             autoFocus
-            value={answers[step]}
+            autoComplete="off"
+            autoCorrect="off"
+            data-form-type="other"
+            value={answers[step] ?? ''}
             onChange={(e) => update(e.target.value)}
             placeholder={s.placeholder}
             rows={5}
