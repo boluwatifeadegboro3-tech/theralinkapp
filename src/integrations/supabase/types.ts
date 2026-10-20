@@ -7265,15 +7265,32 @@ export type Database = {
         Args: never
         Returns: {
           accepted_client_countries: string[]
+          accessibility_notes: string
           accreditation_body: string
           accreditation_number: string
+          additional_certifications: string
           availability_windows: Json
+          avg_response_time_label: string
+          awards: string
+          cancellation_policy: string
           client_location_note: string
+          cultural_expertise: string[]
+          education_details: string
+          evening_weekend_availability: boolean
+          faith_based: boolean
+          first_session_expectations: string
+          free_consultation: boolean
           id: string
+          insurance_accepted: string[]
           intro_video_url: string
           lgbtq_affirming: boolean
+          max_client_age: number
+          min_client_age: number
           nickname: string
+          practice_website: string
+          professional_memberships: string[]
           professional_title: string
+          profile_banner_url: string
           public_accepting_clients: boolean
           public_bio: string
           public_city: string
@@ -7285,15 +7302,23 @@ export type Database = {
           public_languages: string[]
           public_modality: string
           public_photo_url: string
+          public_pronouns: string
           public_qualifications: string[]
           public_region: string
           public_session_format: string
           public_style_descriptors: string[]
           public_what_to_expect: string
           public_years_experience: number
+          publications: string
           response_time_hours: number
+          session_fee_max: number
+          session_fee_min: number
           session_formats: string[]
           session_length_minutes: number
+          short_bio: string
+          sliding_scale: boolean
+          sliding_scale_note: string
+          social_links: Json
           therapist_avatar_url: string
           therapist_currency: string
           therapist_fees_note: string
@@ -7302,7 +7327,13 @@ export type Database = {
           therapist_modalities: string[]
           therapist_specialties: string[]
           therapist_verified: boolean
+          therapy_types: string[]
           timezone: string
+          treatment_philosophy: string
+          website_url: string
+          welcome_message: string
+          who_i_work_with: string
+          years_licensed: number
         }[]
       }
       get_marketplace_therapists: {
