@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Silakan coba lagi.",
     "openWorkspace": "Buka ruang kerja",
     "openWorkspaceDesc": "Catatan sesi, agenda, tugas, dan alat klinis dalam satu tempat.",
-    "defaultClientName": "Klien"
+    "defaultClientName": "Klien",
+    "moodLabel": "Suasana Hati",
+    "stressLabel": "Stres"
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",

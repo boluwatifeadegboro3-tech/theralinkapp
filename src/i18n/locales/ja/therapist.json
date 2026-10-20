@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "もう一度お試しください。",
     "openWorkspace": "ワークスペースを開く",
     "openWorkspaceDesc": "セッションノート、アジェンダ、課題、臨床ツールを1か所にまとめています。",
-    "defaultClientName": "クライアント"
+    "defaultClientName": "クライアント",
+    "moodLabel": "気分",
+    "stressLabel": "ストレス"
   },
   "sessionSavingsCard": {
     "footer": "このダイジェストを読むことは、セッション開始時に<1>約{{minutes}}分の時間短縮</1>になります。",

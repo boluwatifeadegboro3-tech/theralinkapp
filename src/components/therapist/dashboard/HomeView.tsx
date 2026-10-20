@@ -423,13 +423,21 @@ export function HomeView({
                   {(mood !== undefined || stress !== undefined) && (
                     <div className="flex items-center gap-1.5 shrink-0">
                       {mood !== undefined && (
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
-                          M {mood}
+                        <span
+                          className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}
+                          title={`${t('homeView.moodLabel')}: ${mood}`}
+                        >
+                          <span aria-hidden="true">{t('homeView.moodLabel').charAt(0)} {mood}</span>
+                          <span className="sr-only">{t('homeView.moodLabel')}: {mood}</span>
                         </span>
                       )}
                       {stress !== undefined && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground">
-                          S {stress}
+                        <span
+                          className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground"
+                          title={`${t('homeView.stressLabel')}: ${stress}`}
+                        >
+                          <span aria-hidden="true">{t('homeView.stressLabel').charAt(0)} {stress}</span>
+                          <span className="sr-only">{t('homeView.stressLabel')}: {stress}</span>
                         </span>
                       )}
                     </div>

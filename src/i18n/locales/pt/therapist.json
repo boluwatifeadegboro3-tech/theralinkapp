@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Tente novamente.",
     "openWorkspace": "Abrir espaço de trabalho",
     "openWorkspaceDesc": "Notas de sessão, pautas, tarefas e ferramentas clínicas em um só lugar.",
-    "defaultClientName": "Cliente"
+    "defaultClientName": "Cliente",
+    "moodLabel": "Humor",
+    "stressLabel": "Estresse"
   },
   "sessionSavingsCard": {
     "footer": "Ler este resumo = <1>~{{minutes}} minutos economizados</1> no início da sua sessão.",

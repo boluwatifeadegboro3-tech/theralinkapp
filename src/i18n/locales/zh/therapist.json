@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "请重试。",
     "openWorkspace": "打开工作区",
     "openWorkspaceDesc": "疗程笔记、议程、任务和临床工具，全部集中在一处。",
-    "defaultClientName": "客户"
+    "defaultClientName": "客户",
+    "moodLabel": "心情",
+    "stressLabel": "压力"
   },
   "sessionSavingsCard": {
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",

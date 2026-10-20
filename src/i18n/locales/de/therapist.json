@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Bitte versuchen Sie es erneut.",
     "openWorkspace": "Arbeitsbereich öffnen",
     "openWorkspaceDesc": "Sitzungsnotizen, Ablaufpläne, Hausaufgaben und klinische Werkzeuge an einem Ort.",
-    "defaultClientName": "Klient"
+    "defaultClientName": "Klient",
+    "moodLabel": "Stimmung",
+    "stressLabel": "Stress"
   },
   "sessionSavingsCard": {
     "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",

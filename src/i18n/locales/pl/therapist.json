@@ -1058,7 +1058,9 @@
     "pleaseTryAgain": "Spróbuj ponownie.",
     "openWorkspace": "Otwórz przestrzeń roboczą",
     "openWorkspaceDesc": "Notatki z sesji, plany, zadania domowe i narzędzia kliniczne w jednym miejscu.",
-    "defaultClientName": "Klient"
+    "defaultClientName": "Klient",
+    "moodLabel": "Nastrój",
+    "stressLabel": "Stres"
   },
   "console": {
     "welcomeBack": "Witaj ponownie",

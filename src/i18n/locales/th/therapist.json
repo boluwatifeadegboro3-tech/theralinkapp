@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "กรุณาลองใหม่อีกครั้ง",
     "openWorkspace": "เปิดพื้นที่ทำงาน",
     "openWorkspaceDesc": "บันทึกเซสชัน วาระการประชุม การบ้าน และเครื่องมือทางคลินิก ทั้งหมดในที่เดียว",
-    "defaultClientName": "Client"
+    "defaultClientName": "Client",
+    "moodLabel": "อารมณ์",
+    "stressLabel": "ความเครียด"
   },
   "sessionSavingsCard": {
     "footer": "การอ่านสรุปนี้ = <1>ประหยัดได้ ~{{minutes}} นาที</1> ในช่วงเริ่มต้นเซสชันของคุณ",

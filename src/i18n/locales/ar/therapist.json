@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "يرجى المحاولة مرة أخرى.",
     "openWorkspace": "افتح مساحة العمل",
     "openWorkspaceDesc": "ملاحظات الجلسة وأجنداتها والواجبات والأدوات السريرية في مكان واحد.",
-    "defaultClientName": "عميل"
+    "defaultClientName": "عميل",
+    "moodLabel": "المزاج",
+    "stressLabel": "التوتر"
   },
   "sessionSavingsCard": {
     "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",
