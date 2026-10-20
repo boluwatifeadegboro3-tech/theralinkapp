@@ -70,7 +70,7 @@ const FEE_CURRENCIES = ['GBP', 'EUR', 'USD', 'CAD', 'AUD', 'NGN', 'ZAR', 'AED'];
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONE_ICONS = [Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, Check];
-const MILESTONE_OPTIONAL = [false, false, false, true, true, true, false, true, false];
+const MILESTONE_OPTIONAL = [false, false, false, false, true, true, false, true, false];
 function getMilestones(tr: TFunction) {
   const translated = tr('onboarding.milestones', { returnObjects: true }) as { label: string; why: string }[];
   return translated.map((m, i) => ({
@@ -345,9 +345,10 @@ export default function TherapistOnboarding() {
     if (step === 1) return step1Valid;
     if (step === 2) return step2Valid;
     if (step === 3) return step3Valid;
+    if (step === 4) return educationDetails.trim().length >= 10 && additionalCertifications.trim().length >= 3;
     if (step === 7) return step7Valid;
     return true;
-  }, [step, step1Valid, step2Valid, step3Valid, step7Valid]);
+  }, [step, step1Valid, step2Valid, step3Valid, step7Valid, educationDetails, additionalCertifications]);
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
