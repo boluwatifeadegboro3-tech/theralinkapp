@@ -8,11 +8,12 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 /**
- * Grief — the candle is the experience. Three soft cards are optional, and
- * clicking one navigates straight to a real, full-size composer/moment
+ * Grief — the candle is the experience. Breathing with the wave is the one
+ * default action (no decision needed); the memory prompt and the letter
+ * stay one tap away as secondary links rather than equal alternatives in a
+ * menu. All three navigate straight to a real, full-size composer/moment
  * (journal entry or the Spiralling breathing flow), not a sub-step of this
- * page — so completion here is never tracked or required, by design. What
- * was missing: there was no way back to "how am I feeling now" at all. This
+ * page — so completion here is never tracked or required, by design. The
  * closing check-in is offered, never forced, so the "allowed to sit and do
  * nothing" design is unchanged for anyone who doesn't want it.
  */
@@ -105,73 +106,84 @@ export default function Grief() {
         <MomentHowTo>{t('grief.howItWorks')}</MomentHowTo>
       </div>
 
-      {!checkingIn ? (
-        <>
-          <div className="space-y-3 mt-4">
-            {[
-              {
-                t: t('grief.memoryTitle'),
-                s: t('grief.memoryBody'),
-                to: `/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}`,
-              },
-              {
-                t: t('grief.letterTitle'),
-                s: t('grief.letterBody'),
-                to: `/journal/new?prompt=Unsent%20letter${back}`,
-              },
-              {
-                t: t('grief.breatheTitle'),
-                s: t('grief.breatheBody'),
-                to: `/moments/spiralling?${back.slice(1)}`,
-              },
-            ].map((c) => (
-              <button
-                key={c.t}
-                type="button"
-                onClick={() => navigate(c.to)}
-                className="w-full text-left rounded-2xl p-4 bg-card"
-                style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
-              >
-                <p
-                  className="text-[16px] font-medium mb-1"
-                  style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
-                >
-                  {c.t}
-                </p>
-                <p className="text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-                  {c.s}
-                </p>
-              </button>
-            ))}
-          </div>
+      {/* Breathing with the wave needs no decision and no words, so it's the
+          one default action — not an equal third of a menu the person has
+          to choose between before anything happens, same "one guided
+          default + small secondary links" pattern as Anger/Overthinking/
+          Overwhelmed. Memory and letter stay one tap away as text links,
+          not gone, and (like the primary action) never disappear if the
+          person comes back here afterwards — see the note below on
+          `checkingIn` for why that used to happen. */}
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={() => navigate(`/moments/spiralling?${back.slice(1)}`)}
+          className="w-full text-left rounded-2xl p-4 bg-card"
+          style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
+        >
+          <p
+            className="text-[16px] font-medium mb-1"
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
+          >
+            {t('grief.breatheTitle')}
+          </p>
+          <p className="text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
+            {t('grief.breatheBody')}
+          </p>
+        </button>
+        <div className="flex items-center justify-center gap-5 mt-3">
+          <button
+            type="button"
+            onClick={() => navigate(`/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}`)}
+            className="text-[12.5px] underline-offset-4 hover:underline"
+            style={{ color: 'hsl(var(--ink-muted))' }}
+          >
+            {t('grief.memoryTitle')}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(`/journal/new?prompt=Unsent%20letter${back}`)}
+            className="text-[12.5px] underline-offset-4 hover:underline"
+            style={{ color: 'hsl(var(--ink-muted))' }}
+          >
+            {t('grief.letterTitle')}
+          </button>
+        </div>
+      </div>
 
-          <div className="mt-8">
+      {/* checkingIn: coming back here from the primary action or either
+          secondary link used to force straight into the closing check-in,
+          replacing the options above entirely — so trying a second thing
+          after the first had no way back. The options above now always
+          stay up; the check-in appears alongside them, not in place of
+          them, and only once it's actually been asked for. */}
+      {!checkingIn ? (
+        <div className="mt-8">
+          <button
+            type="button"
+            onClick={() => setCheckingIn(true)}
+            className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
+            style={{ background: 'hsl(var(--sage))', color: 'hsl(var(--cream))' }}
+          >
+            {t('grief.checkInCta')}
+          </button>
+          <div className="flex items-center justify-center mt-3">
             <button
               type="button"
-              onClick={() => setCheckingIn(true)}
-              className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
-              style={{ background: 'hsl(var(--sage))', color: 'hsl(var(--cream))' }}
+              onClick={() => navigate('/thera?from=moment_grief')}
+              className="text-[13px] underline-offset-4 hover:underline"
+              style={{ color: 'hsl(var(--ink-muted))' }}
             >
-              {t('grief.checkInCta')}
+              {t('grief.talkToThera')}
             </button>
-            <div className="flex items-center justify-center mt-3">
-              <button
-                type="button"
-                onClick={() => navigate('/thera?from=moment_grief')}
-                className="text-[13px] underline-offset-4 hover:underline"
-                style={{ color: 'hsl(var(--ink-muted))' }}
-              >
-                {t('grief.talkToThera')}
-              </button>
-            </div>
-            <p
-              className="text-center text-[12px] italic mt-4"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
-            >
-              {t('grief.footer')}
-            </p>
           </div>
-        </>
+          <p
+            className="text-center text-[12px] italic mt-4"
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
+          >
+            {t('grief.footer')}
+          </p>
+        </div>
       ) : (
         <div className="mt-6">
           <MomentReflection
