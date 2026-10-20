@@ -11,6 +11,7 @@ import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
 import { FounderSignupJourneys } from "@/components/founder/FounderSignupJourneys";
 import { FOUNDER_EMAIL } from "@/config/founder";
+import { AdminSectionGuide, FOUNDER_GUIDES } from "@/components/admin/AdminSectionGuide";
 
 // ============== Palette ==============
 const cream = "#FAF6EF";
@@ -368,6 +369,7 @@ export default function Founder() {
             </button>
           ))}
         </nav>
+        <AdminSectionGuide guide={FOUNDER_GUIDES[tab]} />
 
         {/* ============ Signup journeys (per-person drop-off) ============ */}
 
