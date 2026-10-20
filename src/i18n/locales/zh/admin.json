@@ -208,7 +208,13 @@
     "submitted": "已提交",
     "insurance": "保险",
     "certifications": "认证证书",
-    "noDocuments": "未上传任何文件。"
+    "noDocuments": "未上传任何文件。",
+    "attachmentsLabel": "辅助附件",
+    "governmentIdLabel": "政府颁发的身份证件",
+    "headshotLabel": "头像照片",
+    "identitySection": "身份验证",
+    "noAttachments": "尚未上传附件。",
+    "noGovernmentId": "尚未上传身份证件。"
   },
   "circleWaitlistTab": {
     "title": "圈子候补名单",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "可选择填写拒绝理由，申请人将能看到此内容。",
     "rejectReasonPlaceholder": "拒绝理由（可选）",
     "cancel": "取消",
-    "rejectApplicationBtn": "拒绝申请"
+    "rejectApplicationBtn": "拒绝申请",
+    "rejectionReasonInlineLabel": "原因",
+    "reviewedOnLabel": "审核时间"
   },
   "credentialReview": {
     "dialogTitle": "审核资质申请",

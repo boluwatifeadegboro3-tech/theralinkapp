@@ -364,8 +364,10 @@
       "off": "オフ。リマインドは不要です"
     },
     "toasts": {
-      "saveFailedTitle": "保存できませんでした"
-    }
+      "saveFailedTitle": "保存できませんでした",
+      "saved": "保存しました"
+    },
+    "helperText": "あなたのローカル時間（{{timezone}}）です。上で個別のリマインドをオン・オフにできます。"
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "チェックイン履歴を消去する",
@@ -543,5 +545,29 @@
     "textSizeMedium": "中",
     "textSizeLarge": "大",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Theralinkに保存したすべての内容（チェックイン、評価、今日のフォーカスの履歴、完了したアクション、ツールの記録）をPDFとしてコピーできます。",
+    "downloadMyData": "自分のデータをダウンロード",
+    "downloadPdf": "PDFとしてダウンロード",
+    "exportFailedDesc": "問題が発生しました。もう一度お試しください。",
+    "exportFailedTitle": "データを準備できませんでした",
+    "exportReadyDesc": "ダウンロードは自動的に開始されます。",
+    "exportReadyTitle": "データの準備ができました",
+    "pdf": {
+      "account": "アカウント：{{account}}",
+      "exported": "エクスポート日：{{date}}",
+      "noRecords": "記録がありません。",
+      "sections": {
+        "actionCompletions": "完了したアクション",
+        "assessments": "臨床評価",
+        "checkIns": "チェックイン",
+        "focusRecommendations": "今日のフォーカスの履歴",
+        "profile": "プロフィール",
+        "toolEntries": "ツールの記録"
+      },
+      "title": "あなたのTheralinkデータ"
+    },
+    "preparing": "準備中..."
   }
 }

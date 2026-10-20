@@ -31,8 +31,8 @@
             "time": "10 min"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
+            "title": "Hojas en una corriente",
+            "description": "Observa cómo los pensamientos flotan en lugar de discutir con ellos",
             "time": "3 min"
           }
         }
@@ -73,8 +73,8 @@
             "time": "5 min"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
+            "title": "Acción opuesta",
+            "description": "Planea un pequeño paso contra un impulso poco útil",
             "time": "4 min"
           }
         }
@@ -110,8 +110,8 @@
             "time": "8 min"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
+            "title": "Menú de alegría",
+            "description": "Una lista breve de cosas que te animan, lista para los días difíciles",
             "time": "6 min"
           }
         }
@@ -164,8 +164,8 @@
             "time": "5 min"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
+            "title": "Brújula de valores",
+            "description": "Compara el día de hoy con lo que te importa y elige un paso",
             "time": "5 min"
           }
         }
@@ -431,7 +431,13 @@
     "feelNowLabel": "¿Cómo te sientes ahora?",
     "reducedIntensity": "¡Has reducido tu intensidad emocional en {{points}} puntos!",
     "thoughtLabel": "Pensamiento:",
-    "balancedLabel": "Equilibrado:"
+    "balancedLabel": "Equilibrado:",
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "cancelConfirmDescription": "Lo que has escrito hasta ahora — la situación, el pensamiento, cualquier evidencia — se perderá. Esto no se puede deshacer.",
+    "cancelConfirmDiscard": "Descartar",
+    "cancelConfirmKeepGoing": "Seguir adelante",
+    "cancelConfirmTitle": "¿Descartar este reto de pensamiento?"
   },
   "worryTimeScheduler": {
     "title": "Programador de Tiempo de Preocupación",

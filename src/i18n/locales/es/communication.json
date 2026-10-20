@@ -29,7 +29,9 @@
     "sendErrorTitle": "Error",
     "sendErrorDescription": "No se pudo enviar el mensaje",
     "hours24_7": "24 horas, todos los días",
-    "emergencyLabel": "Servicios de emergencia"
+    "emergencyLabel": "Servicios de emergencia",
+    "messagingDisabledBody": "Tu terapeuta ha desactivado los mensajes de chat entre sesiones. El historial de chat existente sigue siendo visible — puedes mencionarlo en tu próxima sesión si te gustaría usarlo.",
+    "messagingDisabledTitle": "Los mensajes no están disponibles ahora mismo"
   },
   "videoSessionCard": {
     "cancelled": "Cancelada",

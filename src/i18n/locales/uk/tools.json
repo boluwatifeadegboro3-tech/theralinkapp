@@ -31,9 +31,9 @@
             "time": "10 хв"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Листя на воді",
+            "description": "Спостерігай, як думки пропливають повз, замість того, щоб сперечатися з ними",
+            "time": "3 хв"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 хв"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Протилежна дія",
+            "description": "Сплануй один маленький крок проти непотрібного пориву",
+            "time": "4 хв"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 хв"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Меню радості",
+            "description": "Короткий список того, що тебе підбадьорює, напоготові для важких днів",
+            "time": "6 хв"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 хв"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Компас цінностей",
+            "description": "Звір сьогоднішній день з тим, що для тебе важливо, і обери один крок",
+            "time": "5 хв"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Як ви почуваєтеся зараз?",
     "reducedIntensity": "Ви знизили емоційну інтенсивність на {{points}} балів!",
     "thoughtLabel": "Думка:",
-    "balancedLabel": "Збалансована думка:"
+    "balancedLabel": "Збалансована думка:",
+    "back": "Назад",
+    "cancel": "Скасувати",
+    "cancelConfirmDescription": "Те, що ти вже написав(-ла) — ситуація, думка, будь-які докази — буде втрачено. Це неможливо скасувати.",
+    "cancelConfirmDiscard": "Відхилити",
+    "cancelConfirmKeepGoing": "Продовжити",
+    "cancelConfirmTitle": "Відхилити цей виклик думкам?"
   },
   "worryTimeScheduler": {
     "title": "Планувальник часу для хвилювань",

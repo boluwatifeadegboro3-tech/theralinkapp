@@ -208,7 +208,13 @@
     "submitted": "Inviato",
     "insurance": "Assicurazione",
     "certifications": "Certificazioni",
-    "noDocuments": "Nessun documento caricato."
+    "noDocuments": "Nessun documento caricato.",
+    "attachmentsLabel": "Allegati di supporto",
+    "governmentIdLabel": "Documento d'identità",
+    "headshotLabel": "Foto del viso",
+    "identitySection": "Verifica dell'identità",
+    "noAttachments": "Nessun allegato caricato.",
+    "noGovernmentId": "Nessun documento d'identità caricato."
   },
   "circleWaitlistTab": {
     "title": "Liste d'Attesa dei Cerchi",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Puoi indicare facoltativamente un motivo per il rifiuto. Sarà visibile al candidato.",
     "rejectReasonPlaceholder": "Motivo del rifiuto (opzionale)",
     "cancel": "Annulla",
-    "rejectApplicationBtn": "Rifiuta Candidatura"
+    "rejectApplicationBtn": "Rifiuta Candidatura",
+    "rejectionReasonInlineLabel": "Motivo",
+    "reviewedOnLabel": "Esaminata"
   },
   "credentialReview": {
     "dialogTitle": "Verifica Candidatura per le Credenziali",

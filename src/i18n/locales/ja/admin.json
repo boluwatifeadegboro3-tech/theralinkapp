@@ -208,7 +208,13 @@
     "submitted": "提出済み",
     "insurance": "保険",
     "certifications": "資格・認定",
-    "noDocuments": "書類がアップロードされていません。"
+    "noDocuments": "書類がアップロードされていません。",
+    "attachmentsLabel": "添付資料",
+    "governmentIdLabel": "公的身分証明書",
+    "headshotLabel": "顔写真",
+    "identitySection": "本人確認",
+    "noAttachments": "添付資料はアップロードされていません。",
+    "noGovernmentId": "公的身分証明書はアップロードされていません。"
   },
   "circleWaitlistTab": {
     "title": "サークルのウェイトリスト",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "却下理由を任意で入力できます。この内容は申請者に表示されます。",
     "rejectReasonPlaceholder": "却下理由(任意)",
     "cancel": "キャンセル",
-    "rejectApplicationBtn": "申請を却下する"
+    "rejectApplicationBtn": "申請を却下する",
+    "rejectionReasonInlineLabel": "理由",
+    "reviewedOnLabel": "審査済み"
   },
   "credentialReview": {
     "dialogTitle": "資格申請の確認",

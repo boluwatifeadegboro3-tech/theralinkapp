@@ -170,6 +170,8 @@
     "onWaitlist": "In Lista d'Attesa",
     "fullTryAnother": "Completo. prova un'altra sessione",
     "joinWaitlist": "Iscriviti alla Lista d'Attesa",
-    "join": "Partecipa"
+    "join": "Partecipa",
+    "issueMedicalAdvice": "Consigli Medici Pericolosi o non Qualificati",
+    "issueSpam": "Spam"
   }
 }

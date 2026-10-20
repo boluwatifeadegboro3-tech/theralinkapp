@@ -364,8 +364,10 @@
       "off": "Uit. Geef mij geen duwtje"
     },
     "toasts": {
-      "saveFailedTitle": "Kon niet worden opgeslagen"
-    }
+      "saveFailedTitle": "Kon niet worden opgeslagen",
+      "saved": "Opgeslagen"
+    },
+    "helperText": "In je lokale tijd ({{timezone}}). Zet individuele herinneringen hierboven aan of uit."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Check-ingeschiedenis wissen",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Gemiddeld",
     "textSizeLarge": "Groot",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Download mijn gegevens",
+    "description": "Ontvang een kopie van alles wat je in Theralink hebt opgeslagen - check-ins, assessments, geschiedenis van je focus van vandaag, voltooide acties en toolinvoer - als PDF.",
+    "downloadPdf": "Downloaden als PDF",
+    "preparing": "Voorbereiden...",
+    "exportReadyTitle": "Je gegevens zijn klaar",
+    "exportReadyDesc": "De download zou automatisch moeten starten.",
+    "exportFailedTitle": "Kon je gegevens niet voorbereiden",
+    "exportFailedDesc": "Er is iets misgegaan. Probeer het opnieuw.",
+    "pdf": {
+      "title": "Jouw Theralink-gegevens",
+      "exported": "Geëxporteerd: {{date}}",
+      "account": "Account: {{account}}",
+      "noRecords": "Geen gegevens.",
+      "sections": {
+        "profile": "Profiel",
+        "checkIns": "Check-ins",
+        "assessments": "Klinische Assessments",
+        "focusRecommendations": "Geschiedenis van Je Focus van Vandaag",
+        "actionCompletions": "Voltooide Acties",
+        "toolEntries": "Toolinvoer"
+      }
+    }
   }
 }

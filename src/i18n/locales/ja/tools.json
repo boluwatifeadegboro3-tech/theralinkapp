@@ -31,9 +31,9 @@
             "time": "10分"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "川に流れる葉っぱ",
+            "description": "考えに言い返す代わりに、流れていくのを眺めます",
+            "time": "3分"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5分"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "反対行動",
+            "description": "役に立たない衝動に逆らう小さな一歩を計画します",
+            "time": "4分"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8分"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "喜びのメニュー",
+            "description": "気分が沈む日のための、元気が出ることの短いリスト",
+            "time": "6分"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5分"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "価値観のコンパス",
+            "description": "今日を大切なことと照らし合わせ、一歩を選びます",
+            "time": "5分"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "今はどう感じていますか？",
     "reducedIntensity": "感情の強さを{{points}}ポイント下げられました！",
     "thoughtLabel": "思考：",
-    "balancedLabel": "バランスの取れた思考："
+    "balancedLabel": "バランスの取れた思考：",
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "cancelConfirmDescription": "これまでに書いた内容（状況、考え、根拠）は失われます。この操作は取り消せません。",
+    "cancelConfirmDiscard": "破棄する",
+    "cancelConfirmKeepGoing": "続ける",
+    "cancelConfirmTitle": "この思考チャレンジを破棄しますか？"
   },
   "worryTimeScheduler": {
     "title": "心配事タイムスケジューラー",

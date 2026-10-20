@@ -551,7 +551,29 @@
     "scheduleNotSet": "Розклад не встановлено",
     "today": "Сьогодні",
     "tomorrow": "Завтра",
-    "at": "о"
+    "at": "о",
+    "addNotePlaceholder": "Запишіть примітку про це коло…",
+    "anonymousMember": "Учасник",
+    "incidentType": {
+      "boundary_violation": "Порушення меж",
+      "harassment": "Переслідування",
+      "medical_advice": "Медична порада",
+      "other": "Інше",
+      "self_harm_language": "Мова про самоушкодження",
+      "spam": "Спам"
+    },
+    "loggedByYou": "Записано вами",
+    "memberActive": "Активний",
+    "noMembers": "Поки немає учасників.",
+    "noReports": "Немає скарг щодо цього кола.",
+    "noteLogged": "Примітку записано",
+    "paidOn": "виплачено {{date}}",
+    "payoutHistory": "Історія виплат",
+    "payoutHistoryDesc": "Пакетні виплати за ваші сесії модерування.",
+    "reportedBy": "Повідомлено: {{name}}",
+    "sessionsLower": "сесій",
+    "viewMembers": "Учасники",
+    "viewReports": "Скарги"
   },
   "engagement": {
     "title": "Оцінка залученості",
@@ -598,7 +620,11 @@
     "acceptError": "Не вдалося підтвердити сесію",
     "proposalDeclined": "Пропозицію відхилено",
     "declineError": "Не вдалося відхилити пропозицію",
-    "proposedOn": "Запропоновано"
+    "proposedOn": "Запропоновано",
+    "acceptErrorAlreadyHandled": "На цю пропозицію вже надано відповідь.",
+    "acceptErrorExpired": "Термін дії цієї пропозиції минув. Попросіть вашого терапевта надіслати новий час.",
+    "acceptErrorNotFound": "Цієї пропозиції більше не існує.",
+    "alreadyHandled": "Цю пропозицію вже опрацьовано — оновлюємо."
   },
   "verification": {
     "title": "Статус верифікації",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Переглянути запити, що очікують",
     "viewProfile": "Переглянути профіль",
     "loadErrorTitle": "Не вдалося завантажити терапевтів",
-    "loadErrorDesc": "Під час завантаження каталогу терапевтів сталася помилка. Спробуйте ще раз."
+    "loadErrorDesc": "Під час завантаження каталогу терапевтів сталася помилка. Спробуйте ще раз.",
+    "cancelErrorDesc": "Щось пішло не так під час скасування твого запиту. Спробуй ще раз.",
+    "cancelErrorTitle": "Не вдалося скасувати запит",
+    "requestErrorDesc": "Щось пішло не так під час надсилання твого запиту. Спробуй ще раз.",
+    "requestErrorTitle": "Не вдалося надіслати запит"
   },
   "pending": {
     "signOut": "Вийти",
@@ -2161,7 +2191,16 @@
       "add": "Додати",
       "yearsExperienceLabel": "Роки досвіду",
       "yearsExperienceHint": "Необов'язково.",
-      "yearsExperiencePlaceholder": "напр. 8"
+      "yearsExperiencePlaceholder": "напр. 8",
+      "agreementCheckboxPrefix": "Я прочитав(-ла) та погоджуюся з",
+      "agreementLinkText": "Угодою для терапевтів",
+      "govIdHint": "Використовується одноразово для підтвердження вашої особи перед схваленням. Зберігається надійно — ніколи не показується клієнтам.",
+      "govIdLabel": "Державне посвідчення особи *",
+      "govIdReplace": "Замінити посвідчення",
+      "govIdTooLargeDesc": "Будь ласка, завантажте файл розміром менше 10 МБ.",
+      "govIdTooLargeTitle": "Файл завеликий",
+      "govIdUpload": "Завантажити посвідчення",
+      "govIdUploading": "Завантаження…"
     },
     "step3": {
       "photoLabel": "Фото профілю *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Максимум 1200 символів",
       "whoIWorkWithRequired": "Будь ласка, опишіть, з ким вам найкраще працюється",
       "availabilitySummaryRequired": "Будь ласка, додайте короткий опис доступності",
-      "hourlyRateRequired": "Погодинна ставка обов'язкова"
+      "hourlyRateRequired": "Погодинна ставка обов'язкова",
+      "firstSessionExpectationsRequired": "Повідомте клієнтам, чого очікувати на першій сесії (щонайменше 10 символів)",
+      "treatmentPhilosophyRequired": "Поділіться трохи про свою терапевтичну філософію (щонайменше 10 символів)",
+      "welcomeMessageRequired": "Додайте коротке вітальне повідомлення для свого профілю (щонайменше 10 символів)"
     },
     "wizardSteps": {
       "account": "Обліковий запис",

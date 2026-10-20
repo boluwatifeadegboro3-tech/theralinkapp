@@ -364,8 +364,10 @@
       "off": "Tắt. Đừng nhắc tôi"
     },
     "toasts": {
-      "saveFailedTitle": "Không thể lưu"
-    }
+      "saveFailedTitle": "Không thể lưu",
+      "saved": "Đã lưu"
+    },
+    "helperText": "Theo giờ địa phương của bạn ({{timezone}}). Bật hoặc tắt từng lời nhắc ở phía trên."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Xóa lịch sử điểm danh",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Trung bình",
     "textSizeLarge": "Lớn",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Nhận một bản sao mọi thứ bạn đã lưu trong Theralink - các lượt điểm danh, đánh giá, lịch sử Trọng tâm hôm nay, các hành động đã hoàn thành và các mục công cụ - dưới dạng PDF.",
+    "downloadMyData": "Tải xuống dữ liệu của tôi",
+    "downloadPdf": "Tải xuống dạng PDF",
+    "exportFailedDesc": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "exportFailedTitle": "Không thể chuẩn bị dữ liệu của bạn",
+    "exportReadyDesc": "Quá trình tải xuống sẽ tự động bắt đầu.",
+    "exportReadyTitle": "Dữ liệu của bạn đã sẵn sàng",
+    "pdf": {
+      "account": "Tài khoản: {{account}}",
+      "exported": "Đã xuất: {{date}}",
+      "noRecords": "Không có bản ghi nào.",
+      "sections": {
+        "actionCompletions": "Hành động đã hoàn thành",
+        "assessments": "Đánh giá lâm sàng",
+        "checkIns": "Điểm danh",
+        "focusRecommendations": "Lịch sử Trọng tâm hôm nay",
+        "profile": "Hồ sơ",
+        "toolEntries": "Mục công cụ"
+      },
+      "title": "Dữ liệu Theralink của bạn"
+    },
+    "preparing": "Đang chuẩn bị..."
   }
 }

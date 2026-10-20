@@ -31,9 +31,9 @@
             "time": "10 phút"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Lá trôi trên dòng suối",
+            "description": "Quan sát những suy nghĩ trôi qua thay vì tranh cãi với chúng",
+            "time": "3 phút"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 phút"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Hành động đối lập",
+            "description": "Lên kế hoạch cho một bước nhỏ chống lại một thôi thúc không có ích",
+            "time": "4 phút"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 phút"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Danh sách niềm vui",
+            "description": "Một danh sách ngắn những điều khiến bạn phấn chấn, sẵn sàng cho những ngày khó khăn",
+            "time": "6 phút"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 phút"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "La bàn giá trị",
+            "description": "Đối chiếu hôm nay với những điều quan trọng với bạn và chọn một bước đi",
+            "time": "5 phút"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Bây giờ bạn cảm thấy thế nào?",
     "reducedIntensity": "Bạn đã giảm mức độ cảm xúc của mình xuống {{points}} điểm!",
     "thoughtLabel": "Suy nghĩ:",
-    "balancedLabel": "Suy nghĩ cân bằng:"
+    "balancedLabel": "Suy nghĩ cân bằng:",
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "cancelConfirmDescription": "Những gì bạn đã viết — tình huống, suy nghĩ, mọi bằng chứng — sẽ bị mất. Không thể hoàn tác việc này.",
+    "cancelConfirmDiscard": "Bỏ qua",
+    "cancelConfirmKeepGoing": "Tiếp tục",
+    "cancelConfirmTitle": "Bỏ qua thử thách suy nghĩ này?"
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",

@@ -520,7 +520,29 @@
     "scheduleNotSet": "Horario no definido",
     "today": "Hoy",
     "tomorrow": "Mañana",
-    "at": "a las"
+    "at": "a las",
+    "addNotePlaceholder": "Registra una nota sobre este círculo…",
+    "anonymousMember": "Miembro",
+    "incidentType": {
+      "boundary_violation": "Violación de límites",
+      "harassment": "Acoso",
+      "medical_advice": "Consejo médico",
+      "other": "Otro",
+      "self_harm_language": "Lenguaje de autolesión",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Registrado por ti",
+    "memberActive": "Activo",
+    "noMembers": "Aún no hay miembros.",
+    "noReports": "No hay reportes para este círculo.",
+    "noteLogged": "Nota registrada",
+    "paidOn": "pagado el {{date}}",
+    "payoutHistory": "Historial de pagos",
+    "payoutHistoryDesc": "Pagos agrupados por tus sesiones de moderación.",
+    "reportedBy": "Reportado por {{name}}",
+    "sessionsLower": "sesiones",
+    "viewMembers": "Miembros",
+    "viewReports": "Reportes"
   },
   "engagement": {
     "title": "Puntuación de Compromiso",
@@ -567,7 +589,11 @@
     "acceptError": "Error al confirmar sesión",
     "proposalDeclined": "Propuesta rechazada",
     "declineError": "Error al rechazar propuesta",
-    "proposedOn": "Propuesto el"
+    "proposedOn": "Propuesto el",
+    "acceptErrorAlreadyHandled": "Ya se ha respondido a esta propuesta.",
+    "acceptErrorExpired": "Esta propuesta ha caducado. Pídele a tu terapeuta que envíe un nuevo horario.",
+    "acceptErrorNotFound": "Esta propuesta ya no existe.",
+    "alreadyHandled": "Esta propuesta ya fue gestionada — actualizando."
   },
   "verification": {
     "title": "Estado de Verificación",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Ver solicitudes pendientes",
     "viewProfile": "Ver perfil",
     "loadErrorTitle": "No se pudieron cargar los terapeutas",
-    "loadErrorDesc": "Algo salió mal al cargar el directorio de terapeutas. Inténtalo de nuevo."
+    "loadErrorDesc": "Algo salió mal al cargar el directorio de terapeutas. Inténtalo de nuevo.",
+    "cancelErrorDesc": "Algo salió mal al cancelar tu solicitud. Por favor, inténtalo de nuevo.",
+    "cancelErrorTitle": "No se pudo cancelar la solicitud",
+    "requestErrorDesc": "Algo salió mal al enviar tu solicitud. Por favor, inténtalo de nuevo.",
+    "requestErrorTitle": "No se pudo enviar la solicitud"
   },
   "pending": {
     "signOut": "Cerrar sesión",
@@ -2199,7 +2229,16 @@
       "add": "Añadir",
       "yearsExperienceLabel": "Años de experiencia",
       "yearsExperienceHint": "Opcional.",
-      "yearsExperiencePlaceholder": "ej. 8"
+      "yearsExperiencePlaceholder": "ej. 8",
+      "agreementCheckboxPrefix": "He leído y acepto el",
+      "agreementLinkText": "Acuerdo de terapeuta",
+      "govIdHint": "Se usa una sola vez para verificar tu identidad antes de la aprobación. Se guarda de forma segura — nunca se muestra a los clientes.",
+      "govIdLabel": "Identificación oficial *",
+      "govIdReplace": "Reemplazar identificación",
+      "govIdTooLargeDesc": "Por favor, sube un archivo de menos de 10 MB.",
+      "govIdTooLargeTitle": "Archivo demasiado grande",
+      "govIdUpload": "Subir identificación",
+      "govIdUploading": "Subiendo…"
     },
     "step3": {
       "photoLabel": "Foto de perfil *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Máximo 1200 caracteres",
       "whoIWorkWithRequired": "Por favor describe con quién trabajas mejor",
       "availabilitySummaryRequired": "Por favor añade un breve resumen de disponibilidad",
-      "hourlyRateRequired": "La tarifa por hora es obligatoria"
+      "hourlyRateRequired": "La tarifa por hora es obligatoria",
+      "firstSessionExpectationsRequired": "Cuéntales a los clientes qué esperar en la primera sesión (al menos 10 caracteres)",
+      "treatmentPhilosophyRequired": "Comparte algo sobre tu filosofía de tratamiento (al menos 10 caracteres)",
+      "welcomeMessageRequired": "Añade un breve mensaje de bienvenida para tu perfil (al menos 10 caracteres)"
     },
     "wizardSteps": {
       "account": "Cuenta",

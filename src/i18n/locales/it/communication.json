@@ -29,7 +29,9 @@
     "sendErrorTitle": "Errore",
     "sendErrorDescription": "Impossibile inviare il messaggio",
     "hours24_7": "24 ore su 24, ogni giorno",
-    "emergencyLabel": "Servizi di emergenza"
+    "emergencyLabel": "Servizi di emergenza",
+    "messagingDisabledBody": "Il tuo terapeuta ha disattivato la messaggistica tra una sessione e l'altra. La cronologia della chat resta comunque visibile — parlane alla prossima sessione se vuoi riattivarla.",
+    "messagingDisabledTitle": "La messaggistica non è disponibile al momento"
   },
   "videoSessionCard": {
     "cancelled": "Annullata",

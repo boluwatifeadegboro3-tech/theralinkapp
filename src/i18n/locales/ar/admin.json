@@ -208,7 +208,13 @@
     "submitted": "تم الإرسال",
     "insurance": "التأمين",
     "certifications": "الشهادات",
-    "noDocuments": "لم يتم رفع أي مستندات."
+    "noDocuments": "لم يتم رفع أي مستندات.",
+    "attachmentsLabel": "المرفقات الداعمة",
+    "governmentIdLabel": "الهوية الحكومية",
+    "headshotLabel": "الصورة الشخصية",
+    "identitySection": "التحقق من الهوية",
+    "noAttachments": "لم يتم رفع أي مرفقات.",
+    "noGovernmentId": "لم يتم رفع هوية حكومية."
   },
   "circleWaitlistTab": {
     "title": "قوائم انتظار الدوائر",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "يمكنك اختياريًا تقديم سبب للرفض. سيكون هذا مرئيًا لمقدّم الطلب.",
     "rejectReasonPlaceholder": "سبب الرفض (اختياري)",
     "cancel": "إلغاء",
-    "rejectApplicationBtn": "رفض الطلب"
+    "rejectApplicationBtn": "رفض الطلب",
+    "rejectionReasonInlineLabel": "السبب",
+    "reviewedOnLabel": "تمت المراجعة"
   },
   "credentialReview": {
     "dialogTitle": "مراجعة طلب الاعتماد",

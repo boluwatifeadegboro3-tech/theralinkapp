@@ -520,7 +520,29 @@
     "scheduleNotSet": "Programmazione non impostata",
     "today": "Oggi",
     "tomorrow": "Domani",
-    "at": "alle"
+    "at": "alle",
+    "addNotePlaceholder": "Registra una nota su questo cerchio…",
+    "anonymousMember": "Membro",
+    "incidentType": {
+      "boundary_violation": "Violazione dei limiti",
+      "harassment": "Molestie",
+      "medical_advice": "Consiglio medico",
+      "other": "Altro",
+      "self_harm_language": "Linguaggio di autolesionismo",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Registrato da te",
+    "memberActive": "Attivo",
+    "noMembers": "Ancora nessun membro.",
+    "noReports": "Nessuna segnalazione per questo cerchio.",
+    "noteLogged": "Nota registrata",
+    "paidOn": "pagato il {{date}}",
+    "payoutHistory": "Cronologia dei Pagamenti",
+    "payoutHistoryDesc": "Pagamenti raggruppati per le tue sessioni di moderazione.",
+    "reportedBy": "Segnalato da {{name}}",
+    "sessionsLower": "sessioni",
+    "viewMembers": "Membri",
+    "viewReports": "Segnalazioni"
   },
   "engagement": {
     "title": "Punteggio di Coinvolgimento",
@@ -567,7 +589,11 @@
     "acceptError": "Impossibile confermare la sessione",
     "proposalDeclined": "Proposta rifiutata",
     "declineError": "Impossibile rifiutare la proposta",
-    "proposedOn": "Proposto il"
+    "proposedOn": "Proposto il",
+    "acceptErrorAlreadyHandled": "Si è già risposto a questa proposta.",
+    "acceptErrorExpired": "Questa proposta è scaduta. Chiedi al tuo terapeuta di inviarne una nuova.",
+    "acceptErrorNotFound": "Questa proposta non esiste più.",
+    "alreadyHandled": "Questa proposta è già stata gestita — aggiornamento in corso."
   },
   "verification": {
     "title": "Stato Verifica",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Vedi richieste in attesa",
     "viewProfile": "Vedi profilo",
     "loadErrorTitle": "Impossibile caricare i terapeuti",
-    "loadErrorDesc": "Si è verificato un errore durante il caricamento della directory dei terapeuti. Riprova."
+    "loadErrorDesc": "Si è verificato un errore durante il caricamento della directory dei terapeuti. Riprova.",
+    "cancelErrorDesc": "Qualcosa è andato storto durante l'annullamento della richiesta. Riprova.",
+    "cancelErrorTitle": "Impossibile annullare la richiesta",
+    "requestErrorDesc": "Qualcosa è andato storto durante l'invio della richiesta. Riprova.",
+    "requestErrorTitle": "Impossibile inviare la richiesta"
   },
   "pending": {
     "signOut": "Esci",
@@ -2199,7 +2229,16 @@
       "add": "Aggiungi",
       "yearsExperienceLabel": "Anni di esperienza",
       "yearsExperienceHint": "Facoltativo.",
-      "yearsExperiencePlaceholder": "es. 8"
+      "yearsExperiencePlaceholder": "es. 8",
+      "agreementCheckboxPrefix": "Ho letto e accetto il",
+      "agreementLinkText": "Accordo per Terapeuti",
+      "govIdHint": "Usato una sola volta per verificare la tua identità prima dell'approvazione. Conservato in modo sicuro — mai mostrato ai clienti.",
+      "govIdLabel": "Documento d'identità rilasciato dal governo *",
+      "govIdReplace": "Sostituisci documento",
+      "govIdTooLargeDesc": "Carica un file inferiore a 10MB.",
+      "govIdTooLargeTitle": "File troppo grande",
+      "govIdUpload": "Carica documento",
+      "govIdUploading": "Caricamento in corso…"
     },
     "step3": {
       "photoLabel": "Foto del profilo *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Massimo 1200 caratteri",
       "whoIWorkWithRequired": "Descrivi con chi lavori meglio",
       "availabilitySummaryRequired": "Aggiungi un breve riepilogo della disponibilità",
-      "hourlyRateRequired": "La tariffa oraria è obbligatoria"
+      "hourlyRateRequired": "La tariffa oraria è obbligatoria",
+      "firstSessionExpectationsRequired": "Fai sapere ai clienti cosa aspettarsi dalla prima sessione (almeno 10 caratteri)",
+      "treatmentPhilosophyRequired": "Condividi qualcosa sulla tua filosofia di trattamento (almeno 10 caratteri)",
+      "welcomeMessageRequired": "Aggiungi un breve messaggio di benvenuto per il tuo profilo (almeno 10 caratteri)"
     },
     "wizardSteps": {
       "account": "Account",

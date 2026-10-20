@@ -31,9 +31,9 @@
             "time": "10분"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "시냇물 위의 나뭇잎",
+            "description": "생각과 다투는 대신 흘러가는 걸 지켜봅니다",
+            "time": "3분"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5분"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "반대 행동",
+            "description": "도움이 안 되는 충동에 맞서는 작은 한 걸음을 계획합니다",
+            "time": "4분"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8분"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "기쁨 메뉴",
+            "description": "기운 없는 날을 위한, 기분을 북돋아주는 짧은 목록",
+            "time": "6분"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5분"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "가치관 나침반",
+            "description": "오늘을 중요한 것과 비교해보고 한 걸음을 선택합니다",
+            "time": "5분"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "지금은 어떤 느낌인가요?",
     "reducedIntensity": "감정 강도를 {{points}}점 줄였어요!",
     "thoughtLabel": "생각:",
-    "balancedLabel": "균형 잡힌 생각:"
+    "balancedLabel": "균형 잡힌 생각:",
+    "back": "뒤로",
+    "cancel": "취소",
+    "cancelConfirmDescription": "지금까지 작성한 내용(상황, 생각, 근거)이 사라집니다. 이 작업은 되돌릴 수 없습니다.",
+    "cancelConfirmDiscard": "삭제",
+    "cancelConfirmKeepGoing": "계속하기",
+    "cancelConfirmTitle": "이 생각 다루기를 삭제하시겠습니까?"
   },
   "worryTimeScheduler": {
     "title": "걱정 시간 스케줄러",

@@ -84,7 +84,11 @@
     "submitting": "Verzenden...",
     "completeAssessment": "Beoordeling voltooien",
     "saveErrorTitle": "Je antwoorden konden niet worden opgeslagen",
-    "saveErrorDescription": "Er ging iets mis bij het opslaan van deze beoordeling. Probeer het opnieuw."
+    "saveErrorDescription": "Er ging iets mis bij het opslaan van deze beoordeling. Probeer het opnieuw.",
+    "cancelConfirmTitle": "Deze vragenlijst stoppen?",
+    "cancelConfirmDescription": "Je antwoorden tot nu toe worden niet opgeslagen.",
+    "cancelConfirmKeepGoing": "Doorgaan",
+    "cancelConfirmDiscard": "Stoppen en verwijderen"
   },
   "trend": {
     "trendTitle": "{{name}}-trend",

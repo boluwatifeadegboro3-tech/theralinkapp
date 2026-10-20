@@ -486,7 +486,9 @@
       "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
       "changeFocusAreas": "تغيير مجالات تركيزي",
       "talkThroughSomething": "تحدث عن أمر محدد",
-      "setLongerGoal": "حدد هدفًا طويل المدى"
+      "setLongerGoal": "حدد هدفًا طويل المدى",
+      "goalStepsNoteOne": "خطوة واحدة من خطوات اليوم تُحتسب أيضًا ضمن تركيزك: {{label}}. اطّلع على تقدّمك ←",
+      "goalStepsNoteOther": "{{count}} من خطوات اليوم تُحتسب أيضًا ضمن تركيزك: {{label}}. اطّلع على تقدّمك ←"
     }
   },
   "checkInFlow": {
@@ -944,7 +946,8 @@
       "steadierDays": "أيام أكثر استقراراً",
       "harderDays": "أيام أصعب",
       "searchCta": "ابحث في theralinkapp.me",
-      "seeSection": "عرض ملخص شهرك"
+      "seeSection": "عرض ملخص شهرك",
+      "notEnoughData": "لا توجد تسجيلات وصول كافية من الشهر الماضي بعد لإعداد مراجعة — عُد بعد أن تسجّل بضعة منها."
     },
     "weeklyFeedback": {
       "thanks": "شكرًا — هذا يساعدنا على تحسين Theralink.",
@@ -1627,7 +1630,10 @@
         "thisAfternoon": "بعد الظهر",
         "tonight": "الليلة",
         "alsoToday": "أيضًا اليوم"
-      }
+      },
+      "fallbackStepsNote": "هذه اقتراحات أثناء تحميل خطتك المتابَعة — لن يتم وضع علامة عليها هنا.",
+      "markDone": "وضع علامة منجَز",
+      "stepsAlsoOnDashboard": "اطّلع على جميع خطوات اليوم في «تركيز اليوم» ←"
     }
   },
   "journalNewEntryPage": {
@@ -1970,6 +1976,12 @@
         "label": "المكتبة",
         "description": "قراءات وبرامج أطول، عند الطلب."
       }
+    },
+    "focusTile": {
+      "dayProgress": "اليوم {{day}} من {{total}} · خطوات اليوم",
+      "myFocus": "تركيزي: {{area}}",
+      "pickArea": "اختر مجالاً واحصل على خطة بجدول زمني.",
+      "setFocus": "حدد تركيزًا"
     }
   },
   "carryingManagerDialog": {
@@ -2125,7 +2137,8 @@
     "done": "تم",
     "removeAriaLabel": "إزالة {{label}} من العمل المحفوظ",
     "removeTitle": "إزالة من العمل المحفوظ",
-    "seeAll": "عرض الكل"
+    "seeAll": "عرض الكل",
+    "mostRecent": "الأحدث: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "العودة إلى لوحة التحكم",
@@ -2139,6 +2152,11 @@
     "meta": {
       "title": "الأعمال المحفوظة",
       "description": "كل ما بدأته وحفظته — تابع من حيث توقفت."
+    },
+    "groups": {
+      "exercises": "تمارين",
+      "guidedTracks": "مسارات موجَّهة",
+      "writing": "الكتابة"
     }
   },
   "sectionHeader": {
@@ -2337,7 +2355,8 @@
     "open": "فتح",
     "completed": "مكتمل",
     "steadySteps": "خطوات ثابتة",
-    "yourFocus": "تركيزك: {{label}}"
+    "yourFocus": "تركيزك: {{label}}",
+    "seeGoalProgress": "اطّلع على تقدّم هدفك ←"
   },
   "activityPage": {
     "title": "النشاط والسلسلة",
@@ -2426,7 +2445,9 @@
       "changes": "بضعة تسجيلات أخرى للمزاج والنوم والتوتر أو الطاقة ستجعل التغيرات مرئية هنا.",
       "patterns": "ستظهر الموضوعات المتكررة بعد أن يظهر نفس الشيء أكثر من مرة.",
       "goingWell": "ستظهر اللحظات الأكثر هدوءاً واستقراراً هنا بعد ظهور نفس اللحظة أكثر من مرة.",
-      "helps": "أكمل إجراءً وأخبرنا كيف شعرت به. سيصف ثيرالينك شيئاً بأنه مفيد فقط عندما تدعمه ملاحظاتك."
+      "helps": "أكمل إجراءً وأخبرنا كيف شعرت به. سيصف ثيرالينك شيئاً بأنه مفيد فقط عندما تدعمه ملاحظاتك.",
+      "carrying": "بمجرد أن تسجّل بضعة تسجيلات وصول عن نفس الشيء الذي تحمله، سيظهر هنا كيف تغيّر الأمر.",
+      "changingEmpty": "لا يوجد شيء لعرضه بعد — بمجرد أن تسجّل وصولك عدة مرات عبر فترتين، أو تحافظ على عادة لبضعة أسابيع، سيظهر هنا ما يتغيّر لديك."
     },
     "doItNow": "افعلها الآن",
     "tryIt": "جرّبها",
@@ -2474,7 +2495,13 @@
     },
     "showMoreExploring_one": "إظهار {{count}} أخرى",
     "showMoreExploring_other": "إظهار {{count}} أخرى",
-    "oftenComesUpWith": "غالبًا ما يظهر مع: {{labels}}"
+    "oftenComesUpWith": "غالبًا ما يظهر مع: {{labels}}",
+    "carrying": {
+      "title": "ما الذي تغيّر فيما تحمله"
+    },
+    "habitImpact": {
+      "title": "منذ أن بدأت بمتابعة هذا"
+    }
   },
   "historyPage": {
     "eyebrow": "السجل",
@@ -2596,7 +2623,9 @@
     "closeTheDay": "أغلق اليوم",
     "next": "التالي",
     "doneTitle": "هذا يكفي لهذه الليلة.",
-    "doneBody": "لقد أغلقت اليوم. نَم عندما تستطيع."
+    "doneBody": "لقد أغلقت اليوم. نَم عندما تستطيع.",
+    "backToDashboard": "العودة إلى لوحة التحكم",
+    "seeInHistory": "اطّلع عليه في سجلك"
   },
   "focusAreasPage": {
     "back": "رجوع",
@@ -2757,7 +2786,11 @@
       "momentAngerVent": "الغضب — تم تدوينه",
       "momentAnxiousWrite": "القلق — تم تدوينه",
       "momentCantSleepWrite": "لا أستطيع النوم — تم تدوينه",
-      "momentNumbWrite": "الخدر — تم تدوينه"
+      "momentNumbWrite": "الخدر — تم تدوينه",
+      "joyMenu": "قائمة البهجة",
+      "leavesOnStream": "أوراق على جدول",
+      "oppositeAction": "الفعل المعاكس",
+      "valuesCompass": "بوصلة القيم"
     },
     "preview": {
       "moodBetter": "شعر بتحسن طفيف بعد ذلك",
@@ -2888,7 +2921,8 @@
       "whySteady": "ذُكر {{count}} مرة خلال هذه الفترة.",
       "whySteadyPlural": "ذُكر {{count}} مرة خلال هذه الفترة.",
       "whySteadyWhen": "ذُكر {{count}} مرة خلال هذه الفترة، في الغالب {{when}}.",
-      "whySteadyWhenPlural": "ذُكر {{count}} مرة خلال هذه الفترة، في الغالب {{when}}."
+      "whySteadyWhenPlural": "ذُكر {{count}} مرة خلال هذه الفترة، في الغالب {{when}}.",
+      "whyMemory": "يستمر بالظهور في تسجيلات وصولك ويومياتك ومحادثاتك مع Thera — {{count}} مرة حتى الآن."
     },
     "help": {
       "defaultActionLabel": "إجراء ما",
@@ -2896,7 +2930,11 @@
       "worthTrying": "ساعد {{label}} مرة واحدة على الأقل.",
       "notEnoughEvidence": "جربت {{label}}؛ ما زال Theralink يتعلم كيف يناسبك هذا.",
       "momentWorthTrying": "العمل على \"{{label}}\" ساعد مرة واحدة على الأقل.",
-      "momentNotEnoughEvidence": "تعاملت مع \"{{label}}\"؛ ما زال Theralink يتعلم كيف يناسبك هذا."
+      "momentNotEnoughEvidence": "تعاملت مع \"{{label}}\"؛ ما زال Theralink يتعلم كيف يناسبك هذا.",
+      "triedMultipleHelped": "ساعدك في {{helpful}} من أصل {{total}} مرة جرّبته فيها.",
+      "triedMultipleNotEnough": "جرّبته {{total}} مرة حتى الآن — ما زال Theralink يتعلّم كيف يناسبك هذا.",
+      "triedOnceHelped": "ساعدك في المرة الوحيدة التي جرّبته فيها.",
+      "triedOnceNotEnough": "جرّبته مرة واحدة حتى الآن — ما زال Theralink يتعلّم كيف يناسبك هذا."
     },
     "action": {
       "markedHelpful": "تم تصنيفه كمفيد",
@@ -2908,6 +2946,16 @@
       "journal": "يوميات",
       "reflection": "تأمل",
       "eveningRitual": "طقس مسائي"
+    },
+    "carrying": {
+      "sentenceCount": "تم تسجيل {{count}} تسجيلات وصول حول «{{label}}» خلال هذه الفترة.",
+      "sentenceEasing": "تم تسجيل {{count}} تسجيلات وصول حول «{{label}}» خلال هذه الفترة — وقد أخذ المزاج يتحسن مقارنة بما قبل.",
+      "sentenceFlat": "تم تسجيل {{count}} تسجيلات وصول حول «{{label}}» خلال هذه الفترة — مشابه إلى حد كبير لما قبل.",
+      "sentenceHarder": "تم تسجيل {{count}} تسجيلات وصول حول «{{label}}» خلال هذه الفترة — وقد شعرت بصعوبة أكبر مما قبل."
+    },
+    "habit": {
+      "sentenceBanded": "أصبح لديك {{when}} أفضل منذ أن بدأت بمتابعة «{{habit}}».",
+      "sentenceOverall": "تحسّن مزاجك منذ أن بدأت بمتابعة «{{habit}}»."
     }
   },
   "notices": {
@@ -3108,8 +3156,10 @@
       "insight": "رؤية",
       "attemptCount": "المحاولة {{count}}/3",
       "triedSoFar": "لقد جربت شيئًا واحدًا حتى الآن.",
-      "triedSoFar_plural": "لقد جربت {{count}} أشياء حتى الآن.",
-      "saveForLater": "حفظ مساري لوقت لاحق"
+      "triedSoFar_plural": "جرّبت {{count}} أشياء حتى الآن.",
+      "saveForLater": "حفظ مساري لوقت لاحق",
+      "triedSoFar_one": "جرّبت شيئًا واحدًا حتى الآن.",
+      "triedSoFar_other": "جرّبت {{count}} أشياء حتى الآن."
     },
     "escalation": {
       "heavy": "جربنا بضعة أشياء وما زال الأمر ثقيلًا. هذا يستحق أكثر مما يمكنني حمله.",
@@ -3129,7 +3179,9 @@
   "offlineSync": {
     "dataSyncedTitle": "تمت مزامنة البيانات",
     "dataSyncedDescription": "تمت مزامنة {{count}} تسجيل دخول بنجاح.",
-    "dataSyncedDescription_plural": "تمت مزامنة {{count}} تسجيلات دخول بنجاح."
+    "dataSyncedDescription_plural": "تمت مزامنة {{count}} تسجيلات وصول بنجاح.",
+    "dataSyncedDescription_one": "تمت مزامنة تسجيل حضور واحد بنجاح.",
+    "dataSyncedDescription_other": "تمت مزامنة {{count}} تسجيلات حضور بنجاح."
   },
   "focusAreasCard": {
     "title": "مجالات تركيزك",

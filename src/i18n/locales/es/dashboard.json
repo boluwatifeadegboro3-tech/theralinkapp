@@ -486,7 +486,9 @@
       "needUrgentHelp": "¿Necesitas ayuda urgente?",
       "changeFocusAreas": "Cambiar mis áreas de enfoque",
       "talkThroughSomething": "Hablar sobre algo específico",
-      "setLongerGoal": "Establecer una meta a largo plazo"
+      "setLongerGoal": "Establecer una meta a largo plazo",
+      "goalStepsNoteOne": "1 de los pasos de hoy también cuenta para tu objetivo: {{label}}. Ver tu progreso →",
+      "goalStepsNoteOther": "{{count}} de los pasos de hoy también cuentan para tu objetivo: {{label}}. Ver tu progreso →"
     }
   },
   "checkInFlow": {
@@ -944,7 +946,8 @@
       "steadierDays": "Días más estables",
       "harderDays": "Días más difíciles",
       "searchCta": "Buscar en theralinkapp.me",
-      "seeSection": "Ver tu resumen del mes"
+      "seeSection": "Ver tu resumen del mes",
+      "notEnoughData": "Aún no hay suficientes check-ins del mes pasado para hacer un resumen — vuelve cuando hayas registrado algunos más."
     },
     "weeklyFeedback": {
       "thanks": "Gracias — eso nos ayuda a mejorar Theralink.",
@@ -1627,7 +1630,10 @@
         "thisAfternoon": "Esta tarde",
         "tonight": "Esta noche",
         "alsoToday": "También hoy"
-      }
+      },
+      "fallbackStepsNote": "Estas son sugerencias mientras se carga tu plan registrado — aquí no podrás marcarlas como hechas.",
+      "markDone": "Marcar como hecho",
+      "stepsAlsoOnDashboard": "Ver todos los pasos de hoy en Enfoque de hoy →"
     }
   },
   "journalNewEntryPage": {
@@ -1970,6 +1976,12 @@
         "label": "Biblioteca",
         "description": "Lecturas y programas más largos, bajo demanda."
       }
+    },
+    "focusTile": {
+      "dayProgress": "Día {{day}} de {{total}} · pasos de hoy",
+      "myFocus": "Mi foco: {{area}}",
+      "pickArea": "Elige un área y obtén un plan con calendario.",
+      "setFocus": "Establecer un foco"
     }
   },
   "carryingManagerDialog": {
@@ -2125,7 +2137,8 @@
     "done": "Hecho",
     "removeAriaLabel": "Quitar {{label}} del trabajo guardado",
     "removeTitle": "Quitar del trabajo guardado",
-    "seeAll": "Ver todo"
+    "seeAll": "Ver todo",
+    "mostRecent": "Más reciente: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Volver al panel",
@@ -2139,6 +2152,11 @@
     "meta": {
       "title": "Trabajo guardado",
       "description": "Todo lo que has comenzado y guardado — retómalo justo donde lo dejaste."
+    },
+    "groups": {
+      "exercises": "Ejercicios",
+      "guidedTracks": "Programas guiados",
+      "writing": "Escritura"
     }
   },
   "sectionHeader": {
@@ -2337,7 +2355,8 @@
     "open": "Abrir",
     "completed": "Completado",
     "steadySteps": "Pasos estables",
-    "yourFocus": "Tu enfoque: {{label}}"
+    "yourFocus": "Tu enfoque: {{label}}",
+    "seeGoalProgress": "Ver el progreso de tu objetivo →"
   },
   "activityPage": {
     "title": "Actividad y Racha",
@@ -2426,7 +2445,9 @@
       "changes": "Unos cuantos registros más con ánimo, sueño, estrés o energía harán visibles los cambios aquí.",
       "patterns": "Los temas recurrentes aparecerán después de que lo mismo aparezca más de una vez.",
       "goingWell": "Los momentos más tranquilos y estables aparecerán aquí después de que el mismo se repita más de una vez.",
-      "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
+      "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde.",
+      "carrying": "Cuando hayas registrado algunos check-ins sobre lo mismo que estás llevando, aquí se mostrará cómo ha ido cambiando.",
+      "changingEmpty": "Aún no hay nada que mostrar — cuando hayas hecho algunos check-ins en dos periodos distintos, o mantenido un hábito durante un par de semanas, lo que está cambiando para ti aparecerá aquí."
     },
     "doItNow": "Hazlo ahora",
     "tryIt": "Probarlo",
@@ -2474,7 +2495,13 @@
     },
     "showMoreExploring_one": "Mostrar {{count}} más",
     "showMoreExploring_other": "Mostrar {{count}} más",
-    "oftenComesUpWith": "Suele aparecer junto con: {{labels}}"
+    "oftenComesUpWith": "Suele aparecer junto con: {{labels}}",
+    "carrying": {
+      "title": "Qué ha cambiado en lo que estás llevando"
+    },
+    "habitImpact": {
+      "title": "Desde que empezaste a registrarlo"
+    }
   },
   "historyPage": {
     "eyebrow": "Historial",
@@ -2596,7 +2623,9 @@
     "closeTheDay": "Cerrar el día",
     "next": "Siguiente",
     "doneTitle": "Eso es suficiente por esta noche.",
-    "doneBody": "Cerraste el día. Duerme cuando puedas."
+    "doneBody": "Cerraste el día. Duerme cuando puedas.",
+    "backToDashboard": "Volver al panel",
+    "seeInHistory": "Verlo en tu historial"
   },
   "focusAreasPage": {
     "back": "Atrás",
@@ -2757,7 +2786,11 @@
       "momentAngerVent": "Ira — escrita",
       "momentAnxiousWrite": "Ansiedad — escrita",
       "momentCantSleepWrite": "No puedo dormir — escrito",
-      "momentNumbWrite": "Entumecimiento — escrito"
+      "momentNumbWrite": "Entumecimiento — escrito",
+      "joyMenu": "Menú de alegría",
+      "leavesOnStream": "Hojas en una corriente",
+      "oppositeAction": "Acción opuesta",
+      "valuesCompass": "Brújula de valores"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",
@@ -2888,7 +2921,8 @@
       "whySteady": "Mencionado {{count}} vez en este período.",
       "whySteadyPlural": "Mencionado {{count}} veces en este período.",
       "whySteadyWhen": "Mencionado {{count}} vez en este período, mayormente {{when}}.",
-      "whySteadyWhenPlural": "Mencionado {{count}} veces en este período, mayormente {{when}}."
+      "whySteadyWhenPlural": "Mencionado {{count}} veces en este período, mayormente {{when}}.",
+      "whyMemory": "Sigue apareciendo en tus check-ins, tu diario y tus conversaciones con Thera — {{count}} veces hasta ahora."
     },
     "help": {
       "defaultActionLabel": "Una acción",
@@ -2896,7 +2930,11 @@
       "worthTrying": "{{label}} ayudó al menos una vez.",
       "notEnoughEvidence": "Probaste {{label}}; Theralink todavía está aprendiendo cómo encaja.",
       "momentWorthTrying": "Trabajar en «{{label}}» ayudó al menos una vez.",
-      "momentNotEnoughEvidence": "Trabajaste en «{{label}}»; Theralink todavía está aprendiendo cómo encaja."
+      "momentNotEnoughEvidence": "Trabajaste en «{{label}}»; Theralink todavía está aprendiendo cómo encaja.",
+      "triedMultipleHelped": "Ayudó {{helpful}} de las {{total}} veces que lo probaste.",
+      "triedMultipleNotEnough": "Lo has probado {{total}} veces hasta ahora — Theralink todavía está aprendiendo cómo te funciona.",
+      "triedOnceHelped": "Ayudó la única vez que lo probaste.",
+      "triedOnceNotEnough": "Lo has probado una vez hasta ahora — Theralink todavía está aprendiendo cómo te funciona."
     },
     "action": {
       "markedHelpful": "Marcado como útil",
@@ -2908,6 +2946,16 @@
       "journal": "Diario",
       "reflection": "Reflexión",
       "eveningRitual": "Ritual nocturno"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-ins registrados sobre \"{{label}}\" en este periodo.",
+      "sentenceEasing": "{{count}} check-ins registrados sobre \"{{label}}\" en este periodo — el ánimo se ha ido calmando respecto a antes.",
+      "sentenceFlat": "{{count}} check-ins registrados sobre \"{{label}}\" en este periodo — bastante similar a antes.",
+      "sentenceHarder": "{{count}} check-ins registrados sobre \"{{label}}\" en este periodo — se ha sentido más difícil que antes."
+    },
+    "habit": {
+      "sentenceBanded": "Has tenido mejores {{when}} desde que empezaste a registrar \"{{habit}}\".",
+      "sentenceOverall": "Tu ánimo ha mejorado desde que empezaste a registrar \"{{habit}}\"."
     }
   },
   "notices": {

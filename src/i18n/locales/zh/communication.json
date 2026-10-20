@@ -29,7 +29,9 @@
     "sendErrorTitle": "错误",
     "sendErrorDescription": "发送消息失败",
     "hours24_7": "全天24小时",
-    "emergencyLabel": "紧急服务"
+    "emergencyLabel": "紧急服务",
+    "messagingDisabledBody": "您的治疗师已关闭会话之间的聊天功能。已有的聊天记录仍可查看——如果您想使用此功能，请在下次会话时提出。",
+    "messagingDisabledTitle": "目前无法使用消息功能"
   },
   "videoSessionCard": {
     "cancelled": "已取消",

@@ -364,8 +364,10 @@
       "off": "关闭，不要提醒我"
     },
     "toasts": {
-      "saveFailedTitle": "无法保存"
-    }
+      "saveFailedTitle": "无法保存",
+      "saved": "已保存"
+    },
+    "helperText": "按你的当地时间（{{timezone}}）。可在上方开启或关闭各项提醒。"
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "清除签到历史",
@@ -543,5 +545,29 @@
     "textSizeMedium": "中",
     "textSizeLarge": "大",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "获取你在 Theralink 中保存的一切内容的副本——签到、评估、今日焦点历史、已完成的行动和工具记录——以 PDF 形式导出。",
+    "downloadMyData": "下载我的数据",
+    "downloadPdf": "下载为 PDF",
+    "exportFailedDesc": "出了点问题，请重试。",
+    "exportFailedTitle": "无法准备你的数据",
+    "exportReadyDesc": "下载应会自动开始。",
+    "exportReadyTitle": "你的数据已准备好",
+    "pdf": {
+      "account": "账户：{{account}}",
+      "exported": "导出时间：{{date}}",
+      "noRecords": "暂无记录。",
+      "sections": {
+        "actionCompletions": "已完成的行动",
+        "assessments": "临床评估",
+        "checkIns": "签到",
+        "focusRecommendations": "今日焦点历史",
+        "profile": "个人资料",
+        "toolEntries": "工具记录"
+      },
+      "title": "你的 Theralink 数据"
+    },
+    "preparing": "准备中..."
   }
 }

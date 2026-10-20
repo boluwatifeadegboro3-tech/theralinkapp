@@ -208,7 +208,13 @@
     "submitted": "Подано",
     "insurance": "Страхування",
     "certifications": "Сертифікати",
-    "noDocuments": "Документів не завантажено."
+    "noDocuments": "Документів не завантажено.",
+    "attachmentsLabel": "Супровідні вкладення",
+    "governmentIdLabel": "Державне посвідчення особи",
+    "headshotLabel": "Фото",
+    "identitySection": "Підтвердження особи",
+    "noAttachments": "Вкладення не завантажено.",
+    "noGovernmentId": "Державне посвідчення особи не завантажено."
   },
   "circleWaitlistTab": {
     "title": "Списки очікування кіл",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "За бажанням вкажіть причину відхилення. Вона буде видна заявнику.",
     "rejectReasonPlaceholder": "Причина відхилення (необов'язково)",
     "cancel": "Скасувати",
-    "rejectApplicationBtn": "Відхилити заявку"
+    "rejectApplicationBtn": "Відхилити заявку",
+    "rejectionReasonInlineLabel": "Причина",
+    "reviewedOnLabel": "Розглянуто"
   },
   "credentialReview": {
     "dialogTitle": "Розгляд заявки на підтвердження кваліфікації",
