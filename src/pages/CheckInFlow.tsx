@@ -253,7 +253,7 @@ export default function CheckInFlow() {
       setSuggestions([]);
       setThinking(false);
     };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 1800 : 4000);
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 5000 : 6000);
 
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
@@ -915,7 +915,7 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}
                   personalizing={planPersonalizing}
-                  showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
+                  showFeedback={(() => { const steps = (feelingOkay && !wantsStepsAnyway) ? [] : (nextPlan?.steps ?? []); const done = new Set([...completedStepIds, ...doneRealLifeIds]); return steps.length > 0 && steps.every((s) => done.has(s.id)); })()}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}

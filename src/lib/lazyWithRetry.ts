@@ -1,4 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { recoverStalePage } from './recoverStalePage';
 
 // Slow mobile connections can take well over 8s to fetch and parse a page
 // file. Each attempt gets a generous window, and a stalled attempt is retried
@@ -54,17 +55,13 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
         lastError = error;
       }
     }
+    const message = lastError instanceof Error ? lastError.message : String(lastError);
+    const isPageFetchFailure = /dynamically imported module|loading chunk|chunk load timed out|module script|importing a module script/i.test(message);
+    if (isPageFetchFailure && recoverStalePage()) {
+      // Keep the loading UI during navigation instead of flashing a crash.
+      return new Promise<{ default: T }>(() => {});
+    }
     console.error('Page file failed after quiet retries', lastError);
-    // Most often a stale tab asking for files replaced by a newer release.
-    // Reload once (guarded per session) so the fresh version loads.
-    try {
-      const KEY = 'theralink:chunk-reload-at';
-      const last = Number(sessionStorage.getItem(KEY) || 0);
-      if (Date.now() - last > 60_000) {
-        sessionStorage.setItem(KEY, String(Date.now()));
-        window.location.reload();
-      }
-    } catch { /* storage unavailable */ }
     throw lastError;
   });
 }

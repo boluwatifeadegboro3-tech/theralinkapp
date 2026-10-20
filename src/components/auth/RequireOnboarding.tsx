@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { SplashScreen } from '@/components/SplashScreen';
 import { ErrorFallback } from '@/components/ErrorFallback';
@@ -15,6 +15,7 @@ import { ErrorFallback } from '@/components/ErrorFallback';
  */
 export function RequireOnboarding({ children }: { children: ReactNode }) {
   const { user, profile, loading, refreshProfile } = useAuth();
+  const location = useLocation();
   const [timedOut, setTimedOut] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -24,7 +25,7 @@ export function RequireOnboarding({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [loading, user?.id, profile, attempt]);
   if (loading) return <SplashScreen />;
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   if (!profile) return timedOut ? <ErrorFallback onRetry={() => {
     setTimedOut(false);
     setAttempt((value) => value + 1);

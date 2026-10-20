@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -31,7 +30,6 @@ import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
-
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
@@ -321,7 +319,6 @@ export default function Dashboard() {
                       <div data-tour="checkin-quick">
                         <QuickCheckInCard />
                       </div>
-                      <div className="mt-4"><LatestCheckInStepsCard /></div>
                     </PageErrorBoundary>
                   </div>
                 </div>
@@ -369,7 +366,7 @@ export default function Dashboard() {
                       <FeatureDiscoveryCard />
                     </PageErrorBoundary>
                     <PageErrorBoundary>
-                      <BetweenSessionGrid />
+                      <BetweenSessionGrid hideHeader />
                     </PageErrorBoundary>
                   </div>
                 </div>

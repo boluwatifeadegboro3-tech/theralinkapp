@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add direct execution destinations for focus actions, saved recommendations and prescribed therapist activities; 132 regression tests pass
+- [ ] Verify direct action links in a signed-in session (blocked: account requires authenticator verification)
+
 - [x] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
 
 - [x] Remove the two circled post-check-in blocks
@@ -43,3 +46,6 @@
 - [ ] Complete My Focus layout/progress review and verify newly generated steps against freshly saved context
 - [ ] Finish remaining interface review and real-device loading measurements
 - [ ] Publish + translations still pending
+- [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
+- [x] Remove My Focus from the dashboard (and its tour step) for now
+- [x] Smoother, cleaner loading across Theralink

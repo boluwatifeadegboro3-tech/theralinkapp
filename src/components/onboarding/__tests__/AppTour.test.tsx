@@ -57,7 +57,7 @@ import { announceTherapistSetupSaved } from "@/lib/tourEvents";
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
-    profile: { id },
+    profile: { id, onboarding_completed: true },
     userRole: role === "therapist" ? "therapist" : "client",
   });
 }
@@ -74,7 +74,7 @@ describe("AppTour", () => {
     render(<AppTour />, { initialEntries: ["/dashboard"] });
 
     // The 900ms reveal delay (see AppTour's useEffect) runs on real timers.
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
 
     // Body copy is role-specific even though the title is shared wording.
     expect(screen.getByText(/so you know where everything lives/i)).toBeInTheDocument();
@@ -88,7 +88,7 @@ describe("AppTour", () => {
     authAs("therapist");
     render(<AppTour />, { initialEntries: ["/therapist"] });
 
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.getByText(/quick tour around your console/i)).toBeInTheDocument();
     expect(screen.queryByText(/so you know where everything lives/i)).not.toBeInTheDocument();
 
@@ -134,7 +134,7 @@ describe("AppTour", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Retake tour" }));
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
   });
 
   it("highlights the real element when one exists, and falls back to a centered card when it doesn't", async () => {
@@ -150,7 +150,7 @@ describe("AppTour", () => {
 
     // Step 0 ("welcome") has no spotlight target at all — always the
     // plain centered card, regardless of what's on screen.
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByTestId("tour-spotlight-highlight")).not.toBeInTheDocument();
 
     // Step 1 ("check-in") points at the real `checkin-quick` element rendered above,
@@ -185,7 +185,7 @@ describe("AppTour", () => {
       { initialEntries: ["/therapist"] },
     );
 
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
 
     // "Your dashboard" step: not on a tab=dashboard URL yet, so the panel
@@ -211,7 +211,7 @@ describe("AppTour", () => {
     authAs("therapist");
     render(<AppTour />, { initialEntries: ["/therapist"] });
 
-    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
 
     // Step through every stop via "Continue the tour" (the secondary button

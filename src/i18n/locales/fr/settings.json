@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Signaler un bug",
-    "description": "Dites-nous ce qui n'a pas fonctionné. Votre signalement va directement à l'équipe TheraLink.",
+    "description": "Dites-nous ce qui n'a pas fonctionné. Votre signalement va directement à l'équipe Theralink.",
     "placeholder": "Que s'est-il passé ? Quel écran ? Qu'attendiez-vous ?",
     "emailLink": "Ou écrivez-nous avec une pièce jointe",
     "sending": "Envoi en cours…",

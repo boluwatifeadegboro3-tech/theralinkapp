@@ -35,7 +35,7 @@ const ROUTE_PATTERNS: string[] = [
   '/connections', '/integrations/:provider/callback',
   '/moments/anxious', '/moments/cant-sleep', '/moments/lonely', '/moments/low',
   '/moments/numb', '/moments/overthinking', '/moments/panicky',
-  '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps',
+  '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
   '/official-theralink', '/security/responsible-disclosure',
 ];
@@ -57,6 +57,10 @@ const REWRITES: Record<string, string> = {
   '/focus/path': '/dashboard',
   '/privacy': '/privacy-policy',
   '/focus/areas': '/profile/focus-areas',
+  '/tools/boundary-builder': '/tools?tool=boundary-builder',
+  '/tools/worry-tree': '/tools?tool=worry-tree',
+  '/tools/inner-critic': '/tools?tool=belief-examination',
+  '/tools/breathing': '/emergency-calm?start=breathing',
 };
 
 function pathMatches(pattern: string, path: string): boolean {
@@ -89,11 +93,22 @@ export function resolveSuggestionRoute(route: string | null | undefined): string
   let candidate = route.trim();
   if (!candidate.startsWith('/')) return null;
 
-  const [path, query] = candidate.split('?');
+  const [beforeHash, hash] = candidate.split('#');
+  const [path, query] = beforeHash.split('?');
   const rewritten = REWRITES[path];
   if (rewritten) {
-    candidate = query && !rewritten.includes('?') ? `${rewritten}?${query}` : rewritten;
+    const [destination, defaults] = rewritten.split('?');
+    const params = new URLSearchParams(query);
+    new URLSearchParams(defaults).forEach((value, key) => params.set(key, value));
+    candidate = `${destination}${params.size ? `?${params}` : ''}${hash ? `#${hash}` : ''}`;
   }
 
   return isValidAppRoute(candidate) ? candidate : null;
+}
+
+/** A real-life instruction gets its own workspace, never a directory or dead Open button. */
+export function resolveFocusActionRoute(action: { id: string; route: string | null; category?: string | null }): string {
+  const route = resolveSuggestionRoute(action.route);
+  if (route && !['/tools', '/toolkit', '/dashboard', '/library'].includes(route)) return route;
+  return `/focus/action/${encodeURIComponent(action.id)}`;
 }

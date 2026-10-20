@@ -120,7 +120,7 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
-        supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
+        supabase.from('profiles').select('life_experiences, custom_focus_areas, focus_area_context').eq('id', user!.id).maybeSingle(),
         supabase.from('user_tool_entries').select('entry_data, created_at').eq('user_id', user!.id).eq('tool_type', 'habit_tracker').gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(500),
         supabase.from('check_ins').select('created_at, mood_int').eq('user_id', user!.id).gte('created_at', habitLookbackStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         // Thera conversations, journal entries and reflections all feed
@@ -472,7 +472,20 @@ export function useProgressStory(range: StoryRange) {
           .slice(0, 2)
           .map(([other]) => other);
 
-        return { label, count, confidence, when, signal, why, occurredOn, relatedTo };
+        // Give the person something concrete about each one — their own words
+        // from the latest mention, and what tends to come up alongside it.
+        const latestNote = occurredOn.find((o) => o.note && o.note.trim())?.note?.trim();
+        const contextBits: string[] = [];
+        if (latestNote) {
+          const short = latestNote.length > 120 ? `${latestNote.slice(0, 117).trimEnd()}…` : latestNote;
+          contextBits.push(t('progressStory.pattern.contextNote', { note: short, defaultValue: 'Last time you said: “{{note}}”.' }));
+        }
+        if (relatedTo.length > 0) {
+          contextBits.push(t('progressStory.pattern.contextRelated', { related: relatedTo.join(' and '), defaultValue: 'Often comes up alongside {{related}}.' }));
+        }
+        const whyWithContext = contextBits.length ? `${why} ${contextBits.join(' ')}` : why;
+
+        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo };
       };
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));
@@ -540,6 +553,58 @@ export function useProgressStory(range: StoryRange) {
         }
         return [{ id, label, count: currentRows.length, previousCount: previousRows.length, avgMood, previousAvgMood, trend, sentence }];
       });
+
+      // Parts of the person's own usual day ("Your usual day" on Focus Areas):
+      // only reported when at least 3 check-ins this period actually mention
+      // that part of their day, compared against their other check-ins.
+      const myDay = typeof profile?.focus_area_context?.__my_day === 'string' ? profile.focus_area_context.__my_day.toLowerCase() : '';
+      const DAY_PARTS: Record<string, string[]> = {
+        work: ['work', 'job', 'shift', 'office', 'boss'], study: ['school', 'uni', 'class', 'study', 'exam', 'college'],
+        commute: ['commute', 'train', 'bus', 'drive', 'traffic'], kids: ['kids', 'children', 'son', 'daughter', 'school run'],
+        gym: ['gym', 'run', 'walk', 'exercise', 'workout'], sleep: ['sleep', 'bed', 'night'], partner: ['partner', 'husband', 'wife', 'boyfriend', 'girlfriend'],
+      };
+      const textOf = (row: any) => [row.opening_answer, row.one_sentence, row.reflection_text, row.reflection, row.title].filter((v) => typeof v === 'string').join(' ').toLowerCase();
+      const avgMoodAll = mean(current.map((row) => row.mood_int).filter((v: unknown): v is number => typeof v === 'number'));
+      for (const [part, words] of Object.entries(DAY_PARTS)) {
+        if (!myDay || !words.some((w) => myDay.includes(w))) continue;
+        const rows = current.filter((row) => words.some((w) => textOf(row).includes(w)));
+        if (rows.length < MIN_TAGGED_FOR_TREND) continue;
+        const avgMood = mean(rows.map((row) => row.mood_int).filter((v: unknown): v is number => typeof v === 'number'));
+        const label = t(`progressStory.dayPart.${part}`, part);
+        let trend: CarryingTrendItem['trend'] = 'new';
+        let sentence = t('progressStory.dayPart.mentioned', { label, count: rows.length, defaultValue: '{{label}} came up in {{count}} check-ins.' });
+        if (avgMood != null && avgMoodAll != null) {
+          const diff = avgMood - avgMoodAll;
+          trend = Math.abs(diff) < .4 ? 'flat' : diff > 0 ? 'easing' : 'harder';
+          if (trend === 'easing') sentence = t('progressStory.dayPart.better', { label, count: rows.length, defaultValue: 'On the {{count}} check-ins that mentioned {{label}}, your mood was higher than your usual.' });
+          if (trend === 'harder') sentence = t('progressStory.dayPart.harder', { label, count: rows.length, defaultValue: 'On the {{count}} check-ins that mentioned {{label}}, your mood was lower than your usual.' });
+        }
+        carryingTrends.push({ id: `day-${part}`, label, count: rows.length, previousCount: 0, avgMood, previousAvgMood: avgMoodAll, trend, sentence });
+
+        // Same evidence, surfaced where it belongs: harder parts of the day
+        // become a Pattern, steadier ones become Going well. Linked back to
+        // the real check-ins that mentioned them.
+        if (trend === 'harder' || trend === 'easing') {
+          const item: PatternItem = {
+            label, count: rows.length, confidence: 'pattern', when: null,
+            signal: trend === 'harder' ? 'notice' : 'steady',
+            why: t(trend === 'harder' ? 'progressStory.dayPart.patternWhy' : 'progressStory.dayPart.goingWellWhy', { label, count: rows.length, defaultValue: trend === 'harder' ? 'Part of your usual day. Check-ins that mention it tend to be heavier.' : 'Part of your usual day. Check-ins that mention it tend to be steadier.' }),
+            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: format(new Date(row.created_at), 'd MMM'), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
+            relatedTo: [],
+          };
+          const target = trend === 'harder' ? patterns : goingWell;
+          if (!target.some((p) => p.label.toLowerCase() === label.toLowerCase())) target.unshift(item);
+        }
+
+        // What helps: things done on days this part of life came up.
+        const days = new Set(rows.map((row) => dayKey(new Date(row.created_at))));
+        for (const help of helps) {
+          const matched = actions.filter((a) => String(a.action_title) === help.label && a.found_helpful === true && days.has(dayKey(new Date(a.completed_at))));
+          if (matched.length >= 2 && !help.sentence.includes(label)) {
+            help.sentence = `${help.sentence} ${t('progressStory.dayPart.helpsOn', { label, count: matched.length, defaultValue: 'Helped {{count}} times on days you mentioned {{label}}.' })}`;
+          }
+        }
+      }
 
       // "You've had better mornings since you started walking" — the
       // reciprocal half of checking in: not just tracking a habit for its

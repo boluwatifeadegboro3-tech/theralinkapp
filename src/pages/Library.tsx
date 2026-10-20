@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Layers } from 'lucide-react';
+import { LIBRARY_GUIDES } from '@/config/libraryGuides';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -20,6 +21,9 @@ export default function Library() {
     description: t('libraryPage.pageDescription'),
   });
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [guide?.id]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
 
   useEffect(() => {
@@ -40,7 +44,41 @@ export default function Library() {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
+      {guide ? (
+      <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-8">
+        <button type="button" onClick={() => setParams({}, { replace: false })} className="text-sm text-muted-foreground hover:text-foreground mb-6">
+          ← Back to Programs
+        </button>
+        <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
+          <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
+        </p>
+        <h2 className="font-display text-3xl text-foreground mt-2 leading-tight">{guide.title}</h2>
+        <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
+        <div className="mt-8 space-y-7">
+          {guide.sections.map((sec) => (
+            <section key={sec.heading}>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{sec.heading}</h3>
+              <p className="text-[15px] leading-7 text-foreground/85">{sec.body}</p>
+            </section>
+          ))}
+        </div>
+        {guide.tryIt && (
+          <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-2xl border border-primary/30 bg-primary/5 p-4 text-primary font-medium hover:bg-primary/10">
+            {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+        <section className="mt-10 pt-6 border-t border-border">
+          <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">References</h3>
+          <ol className="space-y-2 list-decimal pl-5">
+            {guide.references.map((r) => (
+              <li key={r} className="text-xs leading-5 text-muted-foreground">{r}</li>
+            ))}
+          </ol>
+          <p className="text-xs text-muted-foreground mt-4 italic">For learning only. It does not replace advice from your therapist or doctor.</p>
+        </section>
+      </main>
+      ) : (
+      <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -66,10 +104,32 @@ export default function Library() {
           </div>
         </button>
 
+        <section>
+          <h2 className="font-display text-xl text-foreground mb-1">Program readings</h2>
+          <p className="text-sm text-muted-foreground mb-4">Part of Programs: sourced guides on how the mind and body work, each linked to an exercise.</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {LIBRARY_GUIDES.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setParams({ guide: g.id })}
+                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm"
+              >
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                  <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
+                </div>
+                <p className="font-medium text-foreground leading-snug">{g.title}</p>
+                <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
+              </button>
+            ))}
+          </div>
+        </section>
+
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
         </p>
       </main>
+      )}
       </DesktopShell>
 
       <MobileBottomNav />

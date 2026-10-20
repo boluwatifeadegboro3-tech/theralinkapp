@@ -45,8 +45,8 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
     );
-    expect(screen.getByText("No clients yet")).toBeInTheDocument();
-    expect(screen.getByText(/Invite your first client/)).toBeInTheDocument();
+    expect(screen.getByText("Your client workspace")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Invite Client/i })).toBeInTheDocument();
   });
 
   it("renders active clients section", () => {
@@ -56,11 +56,11 @@ describe("ClientsTab", () => {
     expect(screen.getByText("Active Clients (1)")).toBeInTheDocument();
   });
 
-  it("renders pending invitations section", () => {
+  it("shows a quiet strip for pending invitations", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={pendingClients} />
     );
-    expect(screen.getByText("Pending Invitations (1)")).toBeInTheDocument();
+    expect(screen.getByText("1 invitation awaiting a response")).toBeInTheDocument();
   });
 
   it("calls onInviteClick when invite button clicked in empty state", () => {

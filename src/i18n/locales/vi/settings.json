@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Báo cáo lỗi",
-    "description": "Cho chúng tôi biết điều gì đã xảy ra sai sót. Báo cáo của bạn sẽ được gửi thẳng đến đội ngũ TheraLink.",
+    "description": "Cho chúng tôi biết điều gì đã xảy ra sai sót. Báo cáo của bạn sẽ được gửi thẳng đến đội ngũ Theralink.",
     "placeholder": "Điều gì đã xảy ra? Màn hình nào? Bạn mong đợi điều gì?",
     "emailLink": "Hoặc gửi email cho chúng tôi kèm tệp đính kèm",
     "sending": "Đang gửi…",

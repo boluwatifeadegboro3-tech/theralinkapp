@@ -67,12 +67,22 @@ Deno.serve(async (req) => {
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
     const { error: sendErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': cronSecret ?? '' },
-      body: {
-        templateName: 'app-notification',
-        recipientEmail: prof.email,
-        idempotencyKey: `app-notification-${n.id}`,
-        templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
-      },
+      body: n.kind === 'daily_quote'
+        ? (() => {
+            const m = String(n.body ?? '').match(/^"([\s\S]*)"\s*[—-]\s*(.*)$/)
+            return {
+              templateName: 'daily-moment',
+              recipientEmail: prof.email,
+              idempotencyKey: `daily-moment-${n.id}`,
+              templateData: { quote: (m ? m[1] : String(n.body ?? '')).slice(0, 300), author: (m ? m[2] : '').slice(0, 80), url: `${SITE}/check-in`, settingsUrl: `${SITE}/settings` },
+            }
+          })()
+        : {
+            templateName: 'app-notification',
+            recipientEmail: prof.email,
+            idempotencyKey: `app-notification-${n.id}`,
+            templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
+          },
     })
     if (sendErr) {
       let detail = ''
@@ -85,7 +95,9 @@ Deno.serve(async (req) => {
     // Admin events (applications, bug reports, errors, verifications,
     // feedback) also go to the shared admin inbox, once per event.
     if (adminInbox && adminInbox !== prof.email && (n.kind.startsWith('admin_') || n.kind === 'therapist_application')) {
-      const key = `admin-cc-${n.kind}-${String(n.title ?? '')}-${String(n.body ?? '')}`.slice(0, 200)
+      // Header-safe key: line breaks or symbols in the body made the email
+      // provider reject every admin copy.
+      const key = `admin-cc-${n.id}`.replace(/[^A-Za-z0-9_-]/g, '')
       await invokeAppEmail({
         headers: { 'x-cron-secret': cronSecret ?? '' },
         body: {

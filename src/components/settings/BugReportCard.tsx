@@ -73,7 +73,7 @@ export function BugReportCard() {
         )}
         <div className="flex items-center justify-between">
           <a
-            href="mailto:info@theralinkapp.me?subject=TheraLink%20bug%20report"
+            href="mailto:info@theralinkapp.me?subject=Theralink%20bug%20report"
             className="text-xs text-muted-foreground underline underline-offset-2"
           >
             {t('bugReportCard.emailLink')}

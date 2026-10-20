@@ -420,7 +420,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         {topSkill && (
           <div className="p-2.5 bg-success/5 rounded-lg border border-success/20">
             <p className="text-xs text-foreground flex items-center gap-1.5">
-              <TheralinkLogo size="xs" className="!h-3.5" />
+              <TheralinkLogo size="xs" />
               <span>
                 <Trans
                   t={t}

@@ -271,7 +271,16 @@ serve(async (req) => {
       .limit(500);
     if (profilesError) throw profilesError;
 
-    const recipients = (profiles || []).filter((p: { last_reengagement_email: string | null }) => {
+    // Only people who turned on check-in reminders (off by default).
+    const { data: optedIn } = await supabase
+      .from("user_preferences")
+      .select("user_id")
+      .in("user_id", clientIds)
+      .eq("checkin_reminder_enabled", true);
+    const optedInIds = new Set((optedIn || []).map((r: { user_id: string }) => r.user_id));
+
+    const recipients = (profiles || []).filter((p: { id: string; last_reengagement_email: string | null }) => {
+      if (!optedInIds.has(p.id)) return false;
       if (!p.last_reengagement_email) return true;
       return p.last_reengagement_email.split("T")[0] < today;
     });

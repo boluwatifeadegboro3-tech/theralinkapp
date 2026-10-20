@@ -2,6 +2,8 @@
 
 - Tour step navigation is one-shot per active step through `useTourStepNavigation`; destinations may consume query parameters without the tour restoring them and creating a navigation loop.
 - Keep AppShell statically imported by App so root providers do not depend on a separate lazy-loaded shell file.
+- Failed page-file loads may request cache-busted HTML once per session while preserving the destination; offline and ordinary render errors never trigger automatic navigation, preventing stale-release reload loops.
 - Moment detours use account-scoped, expiring session state and validated return routes that preserve sequence query markers; closing or signing out clears that state to avoid lost work and shared-device leaks.
 - Focus-area autosaves carry explicit context snapshots and run in order with an unmount-only flush, so rapid edits cannot overwrite newer user details.
 - Account-dependent route guards fail closed with bounded, retryable recovery, so failed profile or approval reads never expose protected content or leave an endless splash.
+- Resolve recommended destinations through appRoutes and prescribed homework through assignmentRoutes; real-life focus steps open their account-owned action workspace, keeping instructions and explicit completion separate from directory navigation.

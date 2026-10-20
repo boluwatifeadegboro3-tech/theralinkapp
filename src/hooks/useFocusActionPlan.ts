@@ -2,7 +2,7 @@ import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveSuggestionRoute } from "@/lib/appRoutes";
+import { resolveFocusActionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
 import { isFocusPlanDirty, clearFocusPlanDirty } from "@/lib/focusPlanDirty";
 
@@ -38,16 +38,16 @@ export interface FocusRecommendation {
  */
 export function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
+  // "Talk to Thera" steps open the chat itself, primed with the step.
+  if (/\bthera\b/.test(`${rec.title ?? ""}`.toLowerCase()) && !/^\/(thera|support-chat|chat)(\?|$)/.test(rec.route ?? "")) {
+    return { ...rec, route: `/thera?from=focus_step&ref=${encodeURIComponent(rec.body || rec.title)}` };
+  }
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
-  // Only catch the nonexistent "/checkin/history" / "/check-in/history"
-  // variants an AI suggestion might fabricate — never the real, registered
-  // "/history" route, which is a legitimate destination on its own.
   const bad = !rec.route || /^\/(check-?in\/history|checkin\/history)(\?|$)/i.test(rec.route);
-  if (looksLikeWriting && (bad || /^\/journal(\?|$)/.test(rec.route ?? ""))) {
+  if (looksLikeWriting && (bad || /^\/(journal|history)(\?|$)/.test(rec.route ?? ""))) {
     return { ...rec, route: "/journal/new" };
   }
-  // Anything that does not resolve to a real screen is dropped rather than 404ing.
-  return { ...rec, route: resolveSuggestionRoute(rec.route) };
+  return { ...rec, route: resolveFocusActionRoute(rec) };
 }
 
 interface State {
@@ -69,8 +69,9 @@ class PersistedPlanCache extends Map<string, FocusRecommendation[]> {
       if (!raw) return undefined;
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return undefined;
-      super.set(key, parsed);
-      return parsed as FocusRecommendation[];
+      const normalized = (parsed as FocusRecommendation[]).map(remapRoute);
+      super.set(key, normalized);
+      return normalized;
     } catch {
       return undefined;
     }
@@ -134,8 +135,11 @@ export function useFocusActionPlan() {
     // is currently showing is stale, even if it's otherwise fresh for today —
     // treat it the same as no plan so it gets regenerated instead of shown
     // in the wrong language.
+    // Compare base languages: "en-GB" and "en" are the same plan, otherwise
+    // every visit looked stale and the steps were regenerated.
+    const base = (l?: string | null) => (l ?? "en").toLowerCase().split("-")[0];
     const matchesLanguage = (rows: FocusRecommendation[]) =>
-      rows.every((r) => (r.language ?? "en") === i18n.language);
+      rows.every((r) => base(r.language) === base(i18n.language));
     // Cache hit — render instantly, refresh quietly in the background.
     if (hit && !dirty && matchesLanguage(hit)) {
       setState({ data: hit, loading: false, generating: false });

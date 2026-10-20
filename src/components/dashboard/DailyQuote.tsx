@@ -64,7 +64,7 @@ export function DailyQuote() {
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-2">
-                <TheralinkLogo size="xs" className="!h-3.5" />
+                <TheralinkLogo size="xs" />
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
                   {t('dailyQuote.dailyInspiration')}
                 </span>

@@ -202,8 +202,6 @@ export function AppTour() {
         title: ct('todaysFocus.title'),
         body: ct('todaysFocus.body'),
         cta: ct('next'),
-        // Only the top of the card — highlighting the whole card swallowed
-        // the screen once the day's steps were listed beneath it.
         spotlight: 'focus-today-head',
         route: '/dashboard',
         action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
@@ -285,6 +283,15 @@ export function AppTour() {
         spotlight: 'nav-get-help',
         route: '/dashboard',
         action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
+      },
+      {
+        title: ct('reminders.title'),
+        body: ct('reminders.body'),
+        cta: ct('next'),
+        spotlight: 'nav-profile',
+        route: '/dashboard',
+        isNew: true,
+        action: { label: ct('reminders.actionLabel'), onClick: () => navigate('/settings/notifications') },
       },
       {
         title: ct('profile.title'),
@@ -743,7 +750,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
             {isCentered && current.showLogo && (
               <img
                 src={theralinkLogo}
-                alt="TheraLink"
+                alt="Theralink"
                 width={72}
                 height={72}
                 className="w-9 h-9 object-contain mx-auto mb-1"

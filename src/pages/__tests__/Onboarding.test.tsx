@@ -37,6 +37,9 @@ import Onboarding from "@/pages/Onboarding";
 describe("Onboarding Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Onboarding saves a draft so people can resume; start each check fresh.
+    localStorage.clear();
+    sessionStorage.clear();
 
     mockUseAuth.mockReturnValue({
       user: { id: "test-user-id", email: "test@example.com" },
@@ -46,51 +49,62 @@ describe("Onboarding Page", () => {
     });
   });
 
-  it("renders eligibility step first", () => {
+  const goPastName = async () => {
+    fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Sam" } });
+    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+    await screen.findByRole("button", { name: "Not yet" });
+  };
+
+  it("starts by asking for a first name, with the not-a-crisis-service note", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
-    expect(screen.getByText("Eligibility Confirmation")).toBeInTheDocument();
-    expect(screen.getByRole("checkbox")).toBeInTheDocument();
+    expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("e.g. Alex")).toBeInTheDocument();
+    expect(screen.getByText(/not a crisis service/i)).toBeInTheDocument();
   });
 
-  it("disables continue button until eligibility is confirmed", () => {
+  it("keeps Continue disabled until a first name is entered", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
     const continueButton = screen.getByRole("button", { name: /continue/i });
     expect(continueButton).toBeDisabled();
-  });
 
-  it("enables continue button after eligibility confirmation", () => {
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
-
-    const checkbox = screen.getByRole("checkbox");
-    fireEvent.click(checkbox);
-
-    const continueButton = screen.getByRole("button", { name: /continue/i });
+    fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Sam" } });
     expect(continueButton).not.toBeDisabled();
   });
 
-  it("progresses to country step after eligibility", () => {
+  it("asks about a therapist next and needs an answer to continue", async () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    await goPastName();
 
-    // Confirm eligibility
-    fireEvent.click(screen.getByRole("checkbox"));
-    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
-
-    expect(screen.getByText("Your Country")).toBeInTheDocument();
+    expect(screen.getByText("Step 2 of 7")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
+    expect(screen.getByRole("button", { name: /continue/i })).not.toBeDisabled();
   });
 
-  it("shows nickname input in country step", () => {
+  it("skips the invite step when the person has no therapist", async () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    await goPastName();
 
-    // Navigate to step 2
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
 
-    expect(screen.getByPlaceholderText("Enter a nickname")).toBeInTheDocument();
+    expect(await screen.findByText("Step 4 of 7")).toBeInTheDocument();
   });
 
-  it("shows loading state when auth is loading", () => {
+  it("goes back to the therapist question from step 4 when there is no therapist", async () => {
+    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    await goPastName();
+    fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
+    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+    await screen.findByText("Step 4 of 7");
+
+    fireEvent.click(screen.getByRole("button", { name: /back/i }));
+    expect(await screen.findByText("Step 2 of 7")).toBeInTheDocument();
+  });
+
+  it("shows a loading message while sign-in is resolving", () => {
     mockUseAuth.mockReturnValue({
       user: null,
       profile: null,
@@ -99,35 +113,6 @@ describe("Onboarding Page", () => {
     });
 
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
-  });
-
-  it("displays progress indicators", () => {
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
-
-    // Should have 5 progress dots
-    const progressDots = document.querySelectorAll(".rounded-full.h-2.w-10");
-    expect(progressDots.length).toBe(5);
-  });
-
-  it("allows navigation back from step 2", () => {
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
-
-    // Navigate to step 2
-    fireEvent.click(screen.getByRole("checkbox"));
-    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
-
-    // Click back
-    fireEvent.click(screen.getByRole("button", { name: /back/i }));
-
-    // Should be back at step 1
-    expect(screen.getByText("Eligibility Confirmation")).toBeInTheDocument();
-  });
-
-  it("shows community agreement in final step", async () => {
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
-
-    // Navigate through steps - we'll just verify the component renders
-    expect(screen.getByText("Eligibility Confirmation")).toBeInTheDocument();
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
   });
 });

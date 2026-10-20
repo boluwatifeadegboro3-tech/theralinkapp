@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -412,14 +413,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Steps are grouped by the focus area they belong to, so the expanded list
   // reads as "this area → its steps" rather than one undifferentiated pile.
   const allActions = useMemo(() => {
+    const timely = fitsNow(recs);
     const order = new Map<string, number>();
-    [...recs]
+    [...timely]
       .sort((a, b) => slotRank(a.slot) - slotRank(b.slot))
       .forEach((r) => {
         const key = r.concern ?? '';
         if (!order.has(key)) order.set(key, order.size);
       });
-    return [...recs].sort(
+    return [...timely].sort(
       (a, b) =>
         (order.get(a.concern ?? '') ?? 99) - (order.get(b.concern ?? '') ?? 99) ||
         slotRank(a.slot) - slotRank(b.slot),
@@ -526,6 +528,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
+            <span className="text-[11px] text-muted-foreground">
+              · {(() => { const h = new Date().getHours(); return h < 12 ? t('todaysFocus.path.forMorning', 'For this morning') : h < 17 ? t('todaysFocus.path.forAfternoon', 'For this afternoon') : t('todaysFocus.path.forEvening', 'For this evening'); })()}
+            </span>
             <FeatureExplainer
               title={t('todaysFocus.path.explainerTitle')}
               what={t('todaysFocus.path.explainerWhat')}
@@ -544,12 +549,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               {t('todaysFocus.path.safetyMessage')}
             </p>
           ) : planSummary ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
+            <p className="text-label mt-1.5 leading-snug text-muted-foreground line-clamp-2">
               {planSummary}
             </p>
           ) : null}
         </div>
       </div>
+
+      {carryingLabels.length > 2 && !safetyMode && (
+        <p className="mb-2.5 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-caption leading-snug text-foreground">
+          {t('todaysFocus.path.focusLimitNotice', 'It usually works best to focus on 1 or 2 of these at a time. Real change takes root more easily when your day is not split across everything at once.')}
+        </p>
+      )}
 
       {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (

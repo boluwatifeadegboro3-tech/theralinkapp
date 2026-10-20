@@ -25,6 +25,7 @@ import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { assignmentRoute } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -41,6 +42,9 @@ interface TherapistConnection {
 
 interface Assignment {
   id: string;
+  assignment_id?: string | null;
+  suggestion_type?: string | null;
+  suggestion_target?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -264,7 +268,7 @@ export default function MyTherapist() {
     const [{ data: assignmentsData }, { data: slotsData }, { data: pendingReqs }] = await Promise.all([
       supabase
         .from('therapist_assignments')
-        .select('id, title, instructions, assignment_type, status, due_date, created_at')
+        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status, due_date, created_at')
         .eq('client_id', user.id)
         .order('created_at', { ascending: false }),
       (supabase as any)
@@ -344,16 +348,7 @@ export default function MyTherapist() {
   };
 
   const getStartPath = (assignment: Assignment): string | null => {
-    switch (assignment.assignment_type) {
-      case 'track': return '/tracks';
-      case 'module': return '/tracks';
-      case 'skill': return '/skill-library';
-      case 'journal_prompt':
-        return assignment.instructions
-          ? `/journal/new?prompt=${encodeURIComponent(assignment.instructions)}`
-          : '/journal/new';
-      default: return null;
-    }
+    return assignmentRoute(assignment);
   };
 
   const openCompletionDialog = (assignment: Assignment) => {

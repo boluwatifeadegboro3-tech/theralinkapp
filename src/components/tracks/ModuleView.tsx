@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ModuleContent } from './ModuleContent';
+import { ModuleContent, type LessonExercise } from './ModuleContent';
 import { AdaptivePacingBanner } from './AdaptivePacingBanner';
 import { PastSuccessRecall } from './PastSuccessRecall';
 import { TimeAnchorBadge } from './TimeAnchorBadge';
@@ -20,7 +21,7 @@ interface ModuleViewProps {
   isCompleted: boolean;
   onBack: () => void;
   onComplete: () => void;
-  onSilentTimer: () => void;
+  onSilentTimer: (exercise?: LessonExercise) => void;
   onBookmarkToggle: (isBookmarked: boolean) => void;
 }
 
@@ -40,6 +41,7 @@ export function ModuleView({
 }: ModuleViewProps) {
   const { t } = useTranslation('tracks');
   const currentIndex = trackModules.findIndex((m) => m.id === module.id);
+  const [lessonState, setLessonState] = useState<{ isLast: boolean; exercise: LessonExercise | null; fallbackText: string }>({ isLast: false, exercise: null, fallbackText: '' });
 
   // Education + Solution structure
   const whyThisHappens = module.content_text || '';
@@ -88,24 +90,14 @@ export function ModuleView({
           </CardHeader>
           <CardContent>
             {/* Education + Solution module content structure */}
-            <ModuleContent
+            <ModuleContent key={module.id}
               whyThisHappens={whyThisHappens}
               todaysAction={todaysAction}
               lowEnergyOption={lowEnergyOption}
               timeAnchor={module.time_anchor}
+              onLessonState={setLessonState}
             />
 
-            {/* Silent support timer button */}
-            {module.supports_silent_mode && (
-              <Button
-                variant="outline"
-                className="w-full mt-6 gap-2"
-                onClick={onSilentTimer}
-              >
-                <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
-                {t('moduleView.practiceWithGuidance')}
-              </Button>
-            )}
 
             <div className="mt-6">
               {isCompleted ? (
@@ -113,16 +105,20 @@ export function ModuleView({
                   <CheckCircle2 className="h-5 w-5" />
                   <span className="font-medium">{t('moduleView.completed')}</span>
                 </div>
-              ) : (
+              ) : lessonState.isLast ? (
                 <Button
                   variant="hero"
                   className="w-full"
                   onClick={onComplete}
                   disabled={hasRiskFlag}
                 >
-                  {t('moduleView.markAsComplete')}
+                  {t('moduleView.completeAndContinue', 'Complete module and continue')}
                   <CheckCircle2 className="h-4 w-4" />
                 </Button>
+              ) : (
+                <p className="text-center text-xs text-muted-foreground">
+                  {t('moduleView.finishLessonsFirst', 'Read every lesson to finish this module.')}
+                </p>
               )}
             </div>
           </CardContent>

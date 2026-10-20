@@ -25,23 +25,22 @@ describe('focus-area context saving', () => {
   });
   afterEach(async () => { cleanup(); await act(async () => { await Promise.resolve(); }); vi.clearAllTimers(); vi.useRealTimers(); vi.clearAllMocks(); });
 
-  it('keeps the latest per-area detail when another custom area is added before the debounce finishes', async () => {
-    render(<MemoryRouter><FocusAreas /></MemoryRouter>);
+  it('keeps the latest per-area detail when the usual day is edited before the debounce finishes', async () => {
+    render(<MemoryRouter initialEntries={['/profile/focus-areas?step=details']}><FocusAreas /></MemoryRouter>);
     await act(async () => { await Promise.resolve(); });
     fireEvent.change(screen.getByRole('textbox', { name: 'Work stress' }), { target: { value: 'Night shifts make mornings difficult' } });
     expect(mocks.update).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByRole('textbox', { name: '' }), { target: { value: 'Family worries' } });
-    fireEvent.keyDown(screen.getByRole('textbox', { name: '' }), { key: 'Enter' });
-    await act(async () => { await vi.advanceTimersByTimeAsync(400); });
+    fireEvent.change(screen.getAllByRole('textbox').at(-1)!, { target: { value: 'Up at 7, work 9 to 5' } });
+    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
     expect(mocks.update).toHaveBeenCalledTimes(1);
     expect(mocks.update.mock.calls[0]?.[0]).toMatchObject({
-      custom_focus_areas: ['Work stress', 'Family worries'],
-      focus_area_context: { 'Work stress': 'Night shifts make mornings difficult' },
+      custom_focus_areas: ['Work stress'],
+      focus_area_context: { 'Work stress': 'Night shifts make mornings difficult', __my_day: 'Up at 7, work 9 to 5' },
     });
   });
 
   it('flushes a pending context edit once when leaving rather than discarding it', async () => {
-    const view = render(<MemoryRouter><FocusAreas /></MemoryRouter>);
+    const view = render(<MemoryRouter initialEntries={['/profile/focus-areas?step=details']}><FocusAreas /></MemoryRouter>);
     await act(async () => { await Promise.resolve(); });
     fireEvent.change(screen.getByRole('textbox', { name: 'Work stress' }), { target: { value: 'I work until midnight' } });
     view.unmount();

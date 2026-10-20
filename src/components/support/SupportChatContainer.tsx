@@ -64,6 +64,14 @@ export function SupportChatContainer() {
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
 
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
+  // An opening that is taking too long never leaves a blank screen: after a
+  // few seconds the normal welcome shows and Thera's reply lands when ready.
+  const [openingStalled, setOpeningStalled] = useState(false);
+  useEffect(() => {
+    if (!(isLoading && messages.length === 0)) { setOpeningStalled(false); return; }
+    const id = window.setTimeout(() => setOpeningStalled(true), 4000);
+    return () => window.clearTimeout(id);
+  }, [isLoading, messages.length]);
 
   const displayGreeting = greetingLoading ? t('support:chat.defaultGreeting', "Hey. What's on your mind?") : greeting;
 
@@ -293,7 +301,7 @@ export function SupportChatContainer() {
           {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>
             {messages.length === 0 ? (
-              isLoading ? (
+              isLoading && !openingStalled ? (
                 // A moment/check-in opening is being composed — this replaces
                 // the generic empty state (not shown alongside it) so it
                 // reads as "Thera is getting ready," not "empty, and also
@@ -358,7 +366,7 @@ export function SupportChatContainer() {
             )}
           </div>
 
-          <div className="shrink-0 w-full max-w-2xl mx-auto">
+          <div className="shrink-0 w-full border-t border-border bg-background">
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}

@@ -18,11 +18,11 @@ function rec(overrides: Partial<FocusRecommendation>): FocusRecommendation {
 }
 
 describe('remapRoute', () => {
-  it('never rewrites a real /history route for a "write it down" style action', () => {
+  it('opens the composer instead of history for a writing step', () => {
     const result = remapRoute(
       rec({ title: 'Write down how the day went', category: 'journal', route: '/history' }),
     );
-    expect(result.route).toBe('/history');
+    expect(result.route).toBe('/journal/new');
   });
 
   it('still redirects a fabricated "/checkin/history" suggestion to the journal composer', () => {
@@ -44,5 +44,18 @@ describe('remapRoute', () => {
       rec({ title: 'Look back at how your week went', route: '/history' }),
     );
     expect(result.route).toBe('/history');
+  });
+
+  it('gives a real-life step without a route its own execution workspace', () => {
+    expect(remapRoute(rec({ id: 'walk-1', title: 'Take a short walk' })).route).toBe('/focus/action/walk-1');
+  });
+
+  it('replaces a generic toolkit destination with the specific step workspace', () => {
+    expect(remapRoute(rec({ id: 'step-2', route: '/tools' })).route).toBe('/focus/action/step-2');
+  });
+
+  it('opens a known exercise directly even when its old address is stored', () => {
+    expect(remapRoute(rec({ route: '/tools/worry-tree?from=right_now&step=rec-1' })).route)
+      .toBe('/tools?from=right_now&step=rec-1&tool=worry-tree');
   });
 });

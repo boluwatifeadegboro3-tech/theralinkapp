@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Bir hata bildirin",
-    "description": "Neyin ters gittiğini bize anlatın. Raporunuz doğrudan TheraLink ekibine ulaşır.",
+    "description": "Neyin ters gittiğini bize anlatın. Raporunuz doğrudan Theralink ekibine ulaşır.",
     "emailLink": "Ya da bir ek dosyayla bize e-posta gönderin",
     "sending": "Gönderiliyor…",
     "submit": "Rapor gönder",
