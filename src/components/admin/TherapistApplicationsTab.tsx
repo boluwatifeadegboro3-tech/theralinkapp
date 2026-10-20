@@ -44,6 +44,11 @@ import {
   type ApplicantProfileExtras,
   type ApplicantCredential,
 } from './ApplicationFullDetail';
+import { ApplicationReviewPanel } from './ApplicationReviewPanel';
+import { reviewApplication, missingRequired } from '@/lib/applicationReview';
+
+const checksFor = (a: Application) =>
+  reviewApplication(a as unknown as Record<string, unknown>, (a.extras ?? {}) as unknown as Record<string, unknown>);
 
 
 interface Application {
@@ -330,6 +335,7 @@ function ApplicationDetails({ application, t }: { application: Application; t: (
         />
 
         <AllSubmittedAnswers application={application} t={t} />
+        {application.extras && <AllSubmittedAnswers application={application.extras as unknown as Application} t={t} />}
 
       </CollapsibleContent>
     </Collapsible>
@@ -375,6 +381,10 @@ export function TherapistApplicationsTab() {
           'public_fee_amount', 'public_fee_currency', 'public_sliding_scale', 'public_availability',
           'availability_summary', 'typical_availability', 'evening_weekend_availability',
           'public_session_format', 'public_languages', 'therapist_bio', 'public_bio',
+          'public_years_experience', 'public_focus_areas', 'public_photo_url', 'public_region',
+          'public_display_name', 'public_modality', 'practice_modality', 'education_details',
+          'professional_memberships', 'between_session_model', 'review_cadence',
+          'current_client_count', 'between_session_challenges', 'referral_source',
         ].join(', ');
 
         const [{ data: profiles }, { data: credentials }] = await Promise.all([
@@ -665,7 +675,8 @@ export function TherapistApplicationsTab() {
                             variant="default"
                             className="bg-primary hover:bg-primary/90"
                             onClick={() => handleApprove(application)}
-                            disabled={processingId === application.id}
+                            disabled={processingId === application.id || missingRequired(checksFor(application)).length > 0}
+                            title={missingRequired(checksFor(application)).length > 0 ? 'Required items are missing' : undefined}
                           >
                             {processingId === application.id ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
@@ -691,6 +702,9 @@ export function TherapistApplicationsTab() {
                     </div>
                   </div>
 
+                  {application.status === 'pending' && (
+                    <div className="mt-3"><ApplicationReviewPanel checks={checksFor(application)} /></div>
+                  )}
                   {/* Application Details */}
                   <ApplicationDetails application={application} t={t} />
                 </div>

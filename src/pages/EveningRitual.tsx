@@ -170,8 +170,13 @@ export default function EveningRitual() {
           <p className="text-sm text-muted-foreground leading-relaxed">{s.helper}</p>
 
           <Textarea
+            key={`ritual-step-${step}`}
+            name={`evening-ritual-${step}`}
+            autoComplete="off"
+            autoCorrect="off"
+            data-form-type="other"
             autoFocus
-            value={answers[step]}
+            value={answers[step] ?? ''}
             onChange={(e) => update(e.target.value)}
             placeholder={s.placeholder}
             rows={5}
