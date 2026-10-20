@@ -43,15 +43,32 @@ function SectionCard({ title, icon: Icon, children }: any) {
   );
 }
 
+const TAG_LIMIT = 8;
+
 function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; variant?: 'secondary' | 'outline' | 'default' }) {
-  if (!items || items.length === 0) return null;
+  const [expanded, setExpanded] = useState(false);
+  // Long onboarding lists are de-duplicated, sorted and collapsed so the
+  // profile reads as a tidy list rather than a wall of chips.
+  const clean = Array.from(new Set((items || []).map((s) => s?.trim()).filter(Boolean) as string[]))
+    .sort((a, b) => a.localeCompare(b));
+  if (clean.length === 0) return null;
+  const visible = expanded ? clean : clean.slice(0, TAG_LIMIT);
+  const hidden = clean.length - visible.length;
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((it) => (
-        <Badge key={it} variant={variant} className="rounded-full font-normal">
-          {it}
-        </Badge>
-      ))}
+    <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+        {visible.map((it) => (
+          <Badge key={it} variant={variant} className="rounded-md font-normal justify-start whitespace-normal text-left py-1">
+            {it}
+          </Badge>
+        ))}
+      </div>
+      {clean.length > TAG_LIMIT && (
+        <button type="button" onClick={() => setExpanded((v) => !v)}
+          className="mt-2 text-xs font-medium text-primary hover:underline">
+          {expanded ? 'Show fewer' : `Show all ${clean.length} (${hidden} more)`}
+        </button>
+      )}
     </div>
   );
 }
