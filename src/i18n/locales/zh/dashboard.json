@@ -488,6 +488,9 @@
       "changeFocusAreas": "更改我的关注领域",
       "talkThroughSomething": "谈谈具体的事情",
       "setLongerGoal": "设定一个长期目标",
+      "forMorning": "今日上午",
+      "forAfternoon": "今日下午",
+      "forEvening": "今日傍晚",
       "goalStepsNoteOne": "今天的 1 个步骤也计入你的焦点：{{label}}。查看你的进度 →",
       "goalStepsNoteOther": "今天的 {{count}} 个步骤也计入你的焦点：{{label}}。查看你的进度 →"
     }
@@ -1325,13 +1328,13 @@
     "client": {
       "next": "下一步",
       "welcome": {
-        "title": "欢迎使用 TheraLink",
+        "title": "欢迎使用 Theralink",
         "body": "快速浏览一遍，让你知道一切都在哪里。你可以随时退出。",
         "cta": "开始导览"
       },
       "quickCheckIn": {
         "title": "快速打卡",
-        "body": "只需几秒钟：记录您的感受，并可选择性地写下您心中所想。您可以添加自己的主题。TheraLink 中的其他一切功能都从这些信息中学习。",
+        "body": "只需几秒钟：记录您的感受，并可选择性地写下您心中所想。您可以添加自己的主题。Theralink 中的其他一切功能都从这些信息中学习。",
         "actionLabel": "打开打卡"
       },
       "todaysFocus": {
@@ -1391,18 +1394,23 @@
       },
       "profile": {
         "title": "个人资料与设置",
-        "body": "你的账户、通知偏好，以及 TheraLink 为你服务的各项设置。",
+        "body": "你的账户、通知偏好，以及 Theralink 为你服务的各项设置。",
         "actionLabel": "打开个人资料"
       },
       "exploreMore": {
         "title": "更多获得支持的方式",
         "body": "用于群体支持的 Circles、引导课程库、用于稳定情绪或重置状态的工具，以及如果你还没有治疗师时寻找真正治疗师的方法——需要时随时都在这里。"
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "下一步",
       "welcome": {
-        "title": "欢迎使用 TheraLink",
+        "title": "欢迎使用 Theralink",
         "body": "快速浏览一遍你的控制台。你可以随时退出。",
         "cta": "开始导览"
       },
@@ -1418,7 +1426,7 @@
       },
       "sessions": {
         "title": "会诊",
-        "body": "今日、即将到来和过往会诊都在同一个地方。您可以安排会诊、直接在 TheraLink 内通过安全视频进行，并在改期或取消时自动通知客户。",
+        "body": "今日、即将到来和过往会诊都在同一个地方。您可以安排会诊、直接在 Theralink 内通过安全视频进行，并在改期或取消时自动通知客户。",
         "actionLabel": "打开我的会谈"
       },
       "publicProfile": {
@@ -2144,7 +2152,7 @@
   "savedWorkPage": {
     "backToDashboard": "返回仪表盘",
     "heading": "你保存的内容",
-    "subtitle": "你开始的一切，都能从上次停下的地方继续。",
+    "subtitle": "只有您已开始但尚未完成的事项，以便您能从中断的地方继续。已完成的工作将移至历史记录。",
     "loading": "正在加载你保存的内容...",
     "emptyState": "目前还没有保存任何内容。当你开始使用某个工具、训练路径或日记时，它会显示在这里，方便你继续。",
     "done": "完成",
@@ -2356,7 +2364,7 @@
     "open": "打开",
     "completed": "已完成",
     "steadySteps": "稳步前进",
-    "yourFocus": "你的焦点：{{label}}",
+    "yourFocus": "您的专注点（您的长期计划）：{{label}}",
     "seeGoalProgress": "查看你的目标进度 →"
   },
   "activityPage": {
@@ -2644,7 +2652,10 @@
     "savedAutomatically": "已自动保存",
     "saveFailed": "保存失败",
     "saveSuccessTitle": "已保存",
-    "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。"
+    "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。",
+    "myDayTitle": "您的日常",
+    "myDayHint": "您起床、工作或学习的时间，与您在一起的人，您的夜晚以及您的睡眠时间。今天的步骤会围绕这些安排。",
+    "myDayPlaceholder": "例如：早上7点起床，8点到9点通勤，工作到5点，周二健身，晚上8点前孩子入睡，晚上11点左右睡觉"
   },
   "dashboardPage": {
     "spiraling": "情绪失控了吗？",
@@ -2923,7 +2934,9 @@
       "whySteadyPlural": "这段时间提到了 {{count}} 次。",
       "whySteadyWhen": "这段时间提到了 {{count}} 次，大多在{{when}}。",
       "whySteadyWhenPlural": "这段时间提到了 {{count}} 次，大多在{{when}}。",
-      "whyMemory": "在你的签到、日记和与 Thera 的对话中反复出现——目前已出现 {{count}} 次。"
+      "whyMemory": "在你的签到、日记和与 Thera 的对话中反复出现——目前已出现 {{count}} 次。",
+      "contextNote": "上次你说:\"{{note}}\"。",
+      "contextRelated": "经常和 {{related}} 一起出现。"
     },
     "help": {
       "defaultActionLabel": "一项行动",
@@ -2947,6 +2960,18 @@
       "journal": "日记",
       "reflection": "反思",
       "eveningRitual": "晚间仪式"
+    },
+    "dayPart": {
+      "work": "工作",
+      "study": "学习",
+      "commute": "您的通勤",
+      "kids": "孩子",
+      "gym": "锻炼",
+      "sleep": "睡眠",
+      "partner": "您的伴侣",
+      "mentioned": "在{{count}}次打卡中提到了{{label}}。",
+      "better": "在提到{{label}}的{{count}}次打卡中，您的心情高于您的平时水平。",
+      "harder": "在提到{{label}}的{{count}}次打卡中，您的心情低于您的平时水平。"
     },
     "carrying": {
       "sentenceCount": "本期已为「{{label}}」记录了 {{count}} 次签到。",

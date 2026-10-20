@@ -487,6 +487,9 @@
       "changeFocusAreas": "Zmień moje obszary skupienia",
       "talkThroughSomething": "Omów coś konkretnego",
       "setLongerGoal": "Ustaw cel długoterminowy",
+      "forMorning": "Na ten poranek",
+      "forAfternoon": "Na to popołudnie",
+      "forEvening": "Na ten wieczór",
       "goalStepsNoteOne": "1 z dzisiejszych kroków liczy się też do Twojego fokusu: {{label}}. Zobacz swój postęp →",
       "goalStepsNoteOther": "{{count}} z dzisiejszych kroków liczy się też do Twojego fokusu: {{label}}. Zobacz swój postęp →"
     }
@@ -1332,7 +1335,7 @@
     "client": {
       "next": "Dalej",
       "welcome": {
-        "title": "Witamy w TheraLink",
+        "title": "Witamy w Theralink",
         "body": "Krótkie oprowadzanie, byś wiedział/a, gdzie wszystko jest. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
@@ -1358,7 +1361,7 @@
       },
       "youreReady": {
         "title": "To wszystko",
-        "body": "Im częściej robisz check-in, tym lepiej TheraLink rozumie, co Ci pomaga.",
+        "body": "Im częściej robisz check-in, tym lepiej Theralink rozumie, co Ci pomaga.",
         "cta": "Zrób mój pierwszy check-in"
       },
       "getHelp": {
@@ -1398,18 +1401,23 @@
       },
       "profile": {
         "title": "Profil i ustawienia",
-        "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak TheraLink działa dla ciebie.",
+        "body": "Twoje konto, preferencje powiadomień i wszystko o tym, jak Theralink działa dla ciebie.",
         "actionLabel": "Otwórz profil"
       },
       "exploreMore": {
         "title": "Więcej sposobów na wsparcie",
         "body": "Kręgi wsparcia grupowego, biblioteka kursów z przewodnikiem, narzędzia do uziemienia lub resetu oraz sposób na znalezienie prawdziwego terapeuty, jeśli jeszcze go nie masz — wszystko tutaj, kiedy tylko chcesz."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Dalej",
       "welcome": {
-        "title": "Witamy w TheraLink",
+        "title": "Witamy w Theralink",
         "body": "Krótkie oprowadzanie po twoim pulpicie. Możesz wyjść w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
@@ -1425,7 +1433,7 @@
       },
       "sessions": {
         "title": "Sesje",
-        "body": "Dzisiejsze, nadchodzące i przeszłe w jednym miejscu, z bezpiecznym wideo bezpośrednio w TheraLink.",
+        "body": "Dzisiejsze, nadchodzące i przeszłe w jednym miejscu, z bezpiecznym wideo bezpośrednio w Theralink.",
         "actionLabel": "Otwórz moje sesje"
       },
       "publicProfile": {
@@ -2153,7 +2161,7 @@
   "savedWorkPage": {
     "backToDashboard": "Powrót do panelu",
     "heading": "Twoja zapisana praca",
-    "subtitle": "Wszystko, co zacząłeś/zaczęłaś, kontynuuj dokładnie tam, gdzie skończyłeś/skończyłaś.",
+    "subtitle": "Tylko to, co zacząłeś i czego nie skończyłeś, abyś mógł do tego wrócić w dowolnym momencie. Ukończone prace trafiają do Historii.",
     "loading": "Wczytywanie zapisanej pracy...",
     "emptyState": "Nic jeszcze nie zapisano. Gdy zaczniesz korzystać z narzędzia, ścieżki lub wpisu w dzienniku, pojawi się tutaj, abyś mógł/mogła do niego wrócić.",
     "done": "Gotowe",
@@ -2365,7 +2373,7 @@
     "open": "Otwórz",
     "completed": "Ukończono",
     "steadySteps": "Stabilne kroki",
-    "yourFocus": "Twój cel: {{label}}",
+    "yourFocus": "Twój cel (Twój dłuższy plan): {{label}}",
     "seeGoalProgress": "Zobacz postęp swojego celu →"
   },
   "activityPage": {
@@ -2655,7 +2663,10 @@
     "savedAutomatically": "Zapisano automatycznie",
     "saveFailed": "Nie udało się zapisać",
     "saveSuccessTitle": "Zapisano",
-    "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz."
+    "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz.",
+    "myDayTitle": "Twój typowy dzień",
+    "myDayHint": "Kiedy się budzisz, pracujesz lub uczysz, z kim przebywasz, Twoje wieczory i kiedy śpisz. Dzisiejsze kroki są dopasowane do tego planu.",
+    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23"
   },
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
@@ -2934,7 +2945,9 @@
       "whySteadyPlural": "Wspomniane {{count}} razy w tym okresie.",
       "whySteadyWhen": "Wspomniane {{count}} raz w tym okresie, głównie {{when}}.",
       "whySteadyWhenPlural": "Wspomniane {{count}} razy w tym okresie, głównie {{when}}.",
-      "whyMemory": "Powraca w Twoich check-inach, dzienniku i rozmowach z Therą — już {{count}} razy."
+      "whyMemory": "Powraca w Twoich check-inach, dzienniku i rozmowach z Therą — już {{count}} razy.",
+      "contextNote": "Ostatnio powiedziałeś/aś: \"{{note}}\".",
+      "contextRelated": "Często pojawia się razem z {{related}}."
     },
     "help": {
       "defaultActionLabel": "Pewne działanie",
@@ -2958,6 +2971,18 @@
       "journal": "Dziennik",
       "reflection": "Refleksja",
       "eveningRitual": "Rytuał wieczorny"
+    },
+    "dayPart": {
+      "work": "praca",
+      "study": "nauka",
+      "commute": "dojazdy",
+      "kids": "dzieci",
+      "gym": "ćwiczenia",
+      "sleep": "sen",
+      "partner": "Twój partner/partnerka",
+      "mentioned": "{{label}} pojawiło się w {{count}} raportach.",
+      "better": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był lepszy niż zazwyczaj.",
+      "harder": "W {{count}} raportach, które wspominały o {{label}}, Twój nastrój był gorszy niż zazwyczaj."
     },
     "carrying": {
       "sentenceCount": "{{count}} check-inów zapisanych dla „{{label}}” w tym okresie.",

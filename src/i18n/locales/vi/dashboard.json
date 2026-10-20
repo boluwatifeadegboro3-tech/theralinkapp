@@ -487,6 +487,9 @@
       "changeFocusAreas": "Thay đổi lĩnh vực trọng tâm của tôi",
       "talkThroughSomething": "Trò chuyện về một điều cụ thể",
       "setLongerGoal": "Đặt một mục tiêu dài hạn hơn",
+      "forMorning": "Cho buổi sáng này",
+      "forAfternoon": "Cho buổi chiều này",
+      "forEvening": "Cho buổi tối này",
       "goalStepsNoteOne": "1 trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →",
       "goalStepsNoteOther": "{{count}} trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →"
     }
@@ -1322,7 +1325,7 @@
     "client": {
       "next": "Tiếp theo",
       "welcome": {
-        "title": "Chào mừng đến với TheraLink",
+        "title": "Chào mừng đến với Theralink",
         "body": "Một chuyến tham quan nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
@@ -1348,7 +1351,7 @@
       },
       "youreReady": {
         "title": "Vậy là xong",
-        "body": "Bạn càng điểm danh nhiều, TheraLink càng hiểu rõ hơn điều gì giúp ích cho bạn.",
+        "body": "Bạn càng điểm danh nhiều, Theralink càng hiểu rõ hơn điều gì giúp ích cho bạn.",
         "cta": "Thực hiện lần điểm danh đầu tiên của tôi"
       },
       "getHelp": {
@@ -1388,18 +1391,23 @@
       },
       "profile": {
         "title": "Hồ sơ & cài đặt",
-        "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách TheraLink hoạt động cho bạn.",
+        "body": "Tài khoản của bạn, tùy chọn thông báo, và mọi thứ về cách Theralink hoạt động cho bạn.",
         "actionLabel": "Mở hồ sơ"
       },
       "exploreMore": {
         "title": "Thêm những cách để được hỗ trợ",
         "body": "Circles để hỗ trợ theo nhóm, thư viện các khóa học có hướng dẫn, công cụ để ổn định hoặc đặt lại bản thân, và cách tìm một nhà trị liệu thật nếu bạn chưa có — tất cả đều ở đây khi bạn cần."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Tiếp theo",
       "welcome": {
-        "title": "Chào mừng đến với TheraLink",
+        "title": "Chào mừng đến với Theralink",
         "body": "Một chuyến tham quan nhanh quanh bảng điều khiển của bạn. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
@@ -1415,7 +1423,7 @@
       },
       "sessions": {
         "title": "Buổi trị liệu",
-        "body": "Hôm nay, sắp tới và đã qua trong một nơi, với video bảo mật ngay trong TheraLink.",
+        "body": "Hôm nay, sắp tới và đã qua trong một nơi, với video bảo mật ngay trong Theralink.",
         "actionLabel": "Mở các buổi trị liệu của tôi"
       },
       "publicProfile": {
@@ -2141,7 +2149,7 @@
   "savedWorkPage": {
     "backToDashboard": "Quay lại bảng điều khiển",
     "heading": "Công việc đã lưu của bạn",
-    "subtitle": "Mọi thứ bạn đã bắt đầu, tiếp tục đúng từ chỗ bạn đã dừng lại.",
+    "subtitle": "Chỉ những việc bạn đã bắt đầu và chưa hoàn thành, để bạn có thể tiếp tục từ nơi đã dừng lại. Công việc đã hoàn thành sẽ chuyển sang Lịch sử.",
     "loading": "Đang tải công việc đã lưu của bạn...",
     "emptyState": "Chưa có gì được lưu. Khi bạn bắt đầu một công cụ, lộ trình hoặc mục nhật ký, nó sẽ xuất hiện ở đây để bạn tiếp tục.",
     "done": "Xong",
@@ -2353,7 +2361,7 @@
     "open": "Mở",
     "completed": "Đã hoàn thành",
     "steadySteps": "Các bước ổn định",
-    "yourFocus": "Mục tiêu của bạn: {{label}}",
+    "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}",
     "seeGoalProgress": "Xem tiến độ mục tiêu của bạn →"
   },
   "activityPage": {
@@ -2641,7 +2649,10 @@
     "savedAutomatically": "Đã tự động lưu",
     "saveFailed": "Không thể lưu",
     "saveSuccessTitle": "Đã lưu",
-    "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy."
+    "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy.",
+    "myDayTitle": "Ngày thường của bạn",
+    "myDayHint": "Khi bạn thức dậy, làm việc hoặc học tập, bạn ở cùng ai, các buổi tối của bạn và khi bạn ngủ. Các bước hôm nay được điều chỉnh theo lịch trình này.",
+    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -2920,7 +2931,9 @@
       "whySteadyPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
       "whySteadyWhen": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
       "whySteadyWhenPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
-      "whyMemory": "Liên tục xuất hiện trong các lượt điểm danh, nhật ký và các cuộc trò chuyện của bạn với Thera — {{count}} lần tính đến nay."
+      "whyMemory": "Liên tục xuất hiện trong các lượt điểm danh, nhật ký và các cuộc trò chuyện của bạn với Thera — {{count}} lần tính đến nay.",
+      "contextNote": "Lần trước bạn đã nói: \"{{note}}\".",
+      "contextRelated": "Thường xuất hiện cùng với {{related}}."
     },
     "help": {
       "defaultActionLabel": "Một hành động",
@@ -2944,6 +2957,18 @@
       "journal": "Nhật ký",
       "reflection": "Suy ngẫm",
       "eveningRitual": "Nghi thức buổi tối"
+    },
+    "dayPart": {
+      "work": "công việc",
+      "study": "học tập",
+      "commute": "việc đi lại",
+      "kids": "bọn trẻ",
+      "gym": "tập thể dục",
+      "sleep": "giấc ngủ",
+      "partner": "người bạn đời của bạn",
+      "mentioned": "{{label}} đã xuất hiện trong {{count}} lần kiểm tra.",
+      "better": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn tốt hơn bình thường.",
+      "harder": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn kém hơn bình thường."
     },
     "carrying": {
       "sentenceCount": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này.",

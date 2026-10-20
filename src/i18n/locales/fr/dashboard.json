@@ -487,6 +487,9 @@
       "changeFocusAreas": "Changer mes domaines de focus",
       "talkThroughSomething": "Parler d'un sujet précis",
       "setLongerGoal": "Définir un objectif à long terme",
+      "forMorning": "Pour ce matin",
+      "forAfternoon": "Pour cet après-midi",
+      "forEvening": "Pour ce soir",
       "goalStepsNoteOne": "1 étape du jour compte aussi pour votre focus : {{label}}. Voir votre progression →",
       "goalStepsNoteOther": "{{count}} étapes du jour comptent aussi pour votre focus : {{label}}. Voir votre progression →"
     }
@@ -1136,7 +1139,7 @@
       },
       "timeline": {
         "join": {
-          "title": "Vous avez rejoint TheraLink",
+          "title": "Vous avez rejoint Theralink",
           "body": "Le premier pas. Vous avez décidé de prêter attention à ce que vous ressentez."
         },
         "firstCheckin": {
@@ -1324,13 +1327,13 @@
     "client": {
       "next": "Suivant",
       "welcome": {
-        "title": "Bienvenue sur TheraLink",
+        "title": "Bienvenue sur Theralink",
         "body": "Une visite rapide pour savoir où tout se trouve. Tu peux quitter à tout moment.",
         "cta": "Commencer la visite"
       },
       "quickCheckIn": {
         "title": "Check-in rapide",
-        "body": "Quelques secondes : comment vous vous sentez, et en option ce qui vous préoccupe. Vous pouvez ajouter vos propres sujets. Tout le reste dans TheraLink apprend de ces informations.",
+        "body": "Quelques secondes : comment vous vous sentez, et en option ce qui vous préoccupe. Vous pouvez ajouter vos propres sujets. Tout le reste dans Theralink apprend de ces informations.",
         "actionLabel": "Ouvrir le check-in"
       },
       "todaysFocus": {
@@ -1390,18 +1393,23 @@
       },
       "profile": {
         "title": "Profil et paramètres",
-        "body": "Ton compte, tes préférences de notifications, et tout ce qui concerne le fonctionnement de TheraLink pour toi.",
+        "body": "Ton compte, tes préférences de notifications, et tout ce qui concerne le fonctionnement de Theralink pour toi.",
         "actionLabel": "Ouvrir le profil"
       },
       "exploreMore": {
         "title": "D'autres façons de se sentir soutenu",
         "body": "Des cercles de soutien de groupe, une bibliothèque de parcours guidés, des outils pour s'ancrer ou se réinitialiser, et un moyen de trouver un vrai thérapeute si vous n'en avez pas encore — tout est là, quand vous en avez besoin."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Suivant",
       "welcome": {
-        "title": "Bienvenue sur TheraLink",
+        "title": "Bienvenue sur Theralink",
         "body": "Une visite rapide de ton tableau de bord. Tu peux quitter à tout moment.",
         "cta": "Commencer la visite"
       },
@@ -1417,7 +1425,7 @@
       },
       "sessions": {
         "title": "Séances",
-        "body": "Aujourd'hui, à venir et passées, au même endroit. Planifiez des séances, menez-les en visio sécurisée depuis TheraLink, et reprogrammez ou annulez avec notification automatique du client.",
+        "body": "Aujourd'hui, à venir et passées, au même endroit. Planifiez des séances, menez-les en visio sécurisée depuis Theralink, et reprogrammez ou annulez avec notification automatique du client.",
         "actionLabel": "Ouvrir mes séances"
       },
       "publicProfile": {
@@ -2143,7 +2151,7 @@
   "savedWorkPage": {
     "backToDashboard": "Retour au tableau de bord",
     "heading": "Votre travail enregistré",
-    "subtitle": "Tout ce que vous avez commencé, pour reprendre exactement là où vous vous êtes arrêté·e.",
+    "subtitle": "Seules les choses que vous avez commencées et non terminées, afin que vous puissiez les reprendre là où vous les avez laissées. Le travail terminé passe à l'Historique.",
     "loading": "Chargement de votre travail enregistré...",
     "emptyState": "Rien d'enregistré pour l'instant. Lorsque vous commencez un outil, un parcours ou une entrée de journal, il apparaîtra ici pour que vous puissiez le reprendre.",
     "done": "Terminé",
@@ -2355,7 +2363,7 @@
     "open": "Ouvrir",
     "completed": "Terminé",
     "steadySteps": "Étapes stables",
-    "yourFocus": "Votre objectif : {{label}}",
+    "yourFocus": "Votre objectif (votre plan à plus long terme) : {{label}}",
     "seeGoalProgress": "Voir la progression de votre objectif →"
   },
   "activityPage": {
@@ -2643,7 +2651,10 @@
     "savedAutomatically": "Enregistré automatiquement",
     "saveFailed": "Impossible d'enregistrer",
     "saveSuccessTitle": "Enregistré",
-    "saveSuccessDesc": "Theralink utilisera ceci pour façonner ce que vous voyez."
+    "saveSuccessDesc": "Theralink utilisera ceci pour façonner ce que vous voyez.",
+    "myDayTitle": "Votre journée habituelle",
+    "myDayHint": "Lorsque vous vous réveillez, travaillez ou étudiez, avec qui vous êtes, vos soirées et quand vous dormez. Les étapes d'aujourd'hui sont adaptées à cela.",
+    "myDayPlaceholder": "par exemple, Debout à 7h, trajet de 8h à 9h, travail jusqu'à 17h, salle de sport le mardi, enfants au lit à 20h, sommeil vers 23h"
   },
   "dashboardPage": {
     "spiraling": "En spirale ?",
@@ -2922,7 +2933,9 @@
       "whySteadyPlural": "Mentionné {{count}} fois durant cette période.",
       "whySteadyWhen": "Mentionné {{count}} fois durant cette période, le plus souvent {{when}}.",
       "whySteadyWhenPlural": "Mentionné {{count}} fois durant cette période, le plus souvent {{when}}.",
-      "whyMemory": "Revient régulièrement dans vos check-ins, votre journal et vos conversations avec Thera — {{count}} fois jusqu'ici."
+      "whyMemory": "Revient régulièrement dans vos check-ins, votre journal et vos conversations avec Thera — {{count}} fois jusqu'ici.",
+      "contextNote": "La dernière fois, vous avez dit : « {{note}} ».",
+      "contextRelated": "Revient souvent avec {{related}}."
     },
     "help": {
       "defaultActionLabel": "Une action",
@@ -2946,6 +2959,18 @@
       "journal": "Journal",
       "reflection": "Réflexion",
       "eveningRitual": "Rituel du soir"
+    },
+    "dayPart": {
+      "work": "travail",
+      "study": "études",
+      "commute": "votre trajet",
+      "kids": "les enfants",
+      "gym": "exercice physique",
+      "sleep": "sommeil",
+      "partner": "votre partenaire",
+      "mentioned": "{{label}} est apparu dans {{count}} bilans.",
+      "better": "Sur les {{count}} bilans qui mentionnaient {{label}}, votre humeur était plus élevée que d'habitude.",
+      "harder": "Sur les {{count}} bilans qui mentionnaient {{label}}, votre humeur était plus basse que d'habitude."
     },
     "carrying": {
       "sentenceCount": "{{count}} check-ins enregistrés pour « {{label}} » cette période.",

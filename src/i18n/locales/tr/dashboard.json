@@ -487,6 +487,9 @@
       "changeFocusAreas": "Odak alanlarımı değiştir",
       "talkThroughSomething": "Belirli bir konuyu konuş",
       "setLongerGoal": "Uzun vadeli bir hedef belirle",
+      "forMorning": "Bu sabah için",
+      "forAfternoon": "Bu öğleden sonra için",
+      "forEvening": "Bu akşam için",
       "goalStepsNoteOne": "Bugünün adımlarından 1 tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →",
       "goalStepsNoteOther": "Bugünün adımlarından {{count}} tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →"
     }
@@ -1324,13 +1327,13 @@
     "client": {
       "next": "İleri",
       "welcome": {
-        "title": "TheraLink'e hoş geldiniz",
+        "title": "Theralink'e hoş geldiniz",
         "body": "Her şeyin nerede olduğunu bilmen için hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
       "quickCheckIn": {
         "title": "Hızlı check-in",
-        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. TheraLink'teki her şey buradan öğrenir.",
+        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. Theralink'teki her şey buradan öğrenir.",
         "actionLabel": "Check-in'i aç"
       },
       "todaysFocus": {
@@ -1390,18 +1393,23 @@
       },
       "profile": {
         "title": "Profil ve ayarlar",
-        "body": "Hesabın, bildirim tercihlerin ve TheraLink'in senin için nasıl çalıştığına dair her şey.",
+        "body": "Hesabın, bildirim tercihlerin ve Theralink'in senin için nasıl çalıştığına dair her şey.",
         "actionLabel": "Profili aç"
       },
       "exploreMore": {
         "title": "Desteklenmiş hissetmenin başka yolları",
         "body": "Grup desteği için Circles, rehberli kurslardan oluşan bir kitaplık, topraklanma veya sıfırlanma araçları ve henüz bir terapistiniz yoksa gerçek bir terapist bulmanın bir yolu — ne zaman isterseniz hepsi burada."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "İleri",
       "welcome": {
-        "title": "TheraLink'e hoş geldiniz",
+        "title": "Theralink'e hoş geldiniz",
         "body": "Panelinde hızlı bir tur. İstediğin zaman çıkabilirsin.",
         "cta": "Turu başlat"
       },
@@ -1417,7 +1425,7 @@
       },
       "sessions": {
         "title": "Seanslar",
-        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, TheraLink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
+        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, Theralink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
         "actionLabel": "Seanslarımı aç"
       },
       "publicProfile": {
@@ -2143,7 +2151,7 @@
   "savedWorkPage": {
     "backToDashboard": "Panele dön",
     "heading": "Kaydedilen çalışman",
-    "subtitle": "Başladığın her şeye tam kaldığın yerden devam et.",
+    "subtitle": "Yalnızca başladığınız ve bitirmediğiniz şeyler, böylece kaldığınız yerden devam edebilirsiniz. Bitirilen çalışmalar Geçmiş'e taşınır.",
     "loading": "Kaydedilen çalışman yükleniyor...",
     "emptyState": "Henüz kaydedilen bir şey yok. Bir araç, parkur ya da günlük kaydı başlattığında burada görünecek, böylece kaldığın yerden devam edebilirsin.",
     "done": "Tamamlandı",
@@ -2355,7 +2363,7 @@
     "steadySteps": "İstikrarlı adımlar",
     "back": "Geri",
     "done": "Bitti",
-    "yourFocus": "Odağın: {{label}}",
+    "yourFocus": "Odak noktanız (uzun vadeli planınız): {{label}}",
     "seeGoalProgress": "Hedefindeki ilerlemeyi gör →"
   },
   "activityPage": {
@@ -2643,7 +2651,10 @@
     "done": "Bitti",
     "saving": "Kaydediliyor…",
     "saveFailed": "Kaydedilemedi",
-    "saveSuccessTitle": "Kaydedildi"
+    "saveSuccessTitle": "Kaydedildi",
+    "myDayTitle": "Olağan gününüz",
+    "myDayHint": "Ne zaman uyandığınız, çalıştığınız veya ders çalıştığınız, kiminle olduğunuz, akşamlarınız ve ne zaman uyuduğunuz. Bugünkü adımlarınız buna göre düzenlenir.",
+    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma"
   },
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
@@ -2922,7 +2933,9 @@
       "whySteadyPlural": "Bu dönemde {{count}} kez bahsedildi.",
       "whySteadyWhen": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
       "whySteadyWhenPlural": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
-      "whyMemory": "Check-inlerinde, günlüğünde ve Thera ile sohbetlerinde tekrar tekrar karşına çıkıyor — şimdiye kadar {{count}} kez."
+      "whyMemory": "Check-inlerinde, günlüğünde ve Thera ile sohbetlerinde tekrar tekrar karşına çıkıyor — şimdiye kadar {{count}} kez.",
+      "contextNote": "Son seferinde şöyle demiştin: \"{{note}}\".",
+      "contextRelated": "Genellikle {{related}} ile birlikte ortaya çıkıyor."
     },
     "help": {
       "defaultActionLabel": "Bir eylem",
@@ -2946,6 +2959,18 @@
       "journal": "Günlük",
       "reflection": "Düşünme",
       "eveningRitual": "Akşam ritüeli"
+    },
+    "dayPart": {
+      "work": "iş",
+      "study": "çalışma",
+      "commute": "yolculuğunuz",
+      "kids": "çocuklar",
+      "gym": "egzersiz",
+      "sleep": "uyku",
+      "partner": "partneriniz",
+      "mentioned": "{{count}} kontrol noktasında {{label}} bahsedildi.",
+      "better": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha iyiydi.",
+      "harder": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha düşüktü."
     },
     "carrying": {
       "sentenceCount": "Bu dönemde \"{{label}}\" için {{count}} check-in kaydedildi.",

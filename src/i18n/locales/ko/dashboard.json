@@ -487,6 +487,9 @@
       "changeFocusAreas": "포커스 영역 변경하기",
       "talkThroughSomething": "구체적인 이야기 나누기",
       "setLongerGoal": "장기 목표 설정하기",
+      "forMorning": "오늘 아침",
+      "forAfternoon": "오늘 오후",
+      "forEvening": "오늘 저녁",
       "goalStepsNoteOne": "오늘의 단계 중 1개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →",
       "goalStepsNoteOther": "오늘의 단계 중 {{count}}개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →"
     }
@@ -1324,13 +1327,13 @@
     "client": {
       "next": "다음",
       "welcome": {
-        "title": "TheraLink에 오신 것을 환영합니다",
+        "title": "Theralink에 오신 것을 환영합니다",
         "body": "모든 것이 어디 있는지 알 수 있도록 빠르게 둘러볼게요. 언제든 나갈 수 있어요.",
         "cta": "투어 시작"
       },
       "quickCheckIn": {
         "title": "빠른 체크인",
-        "body": "몇 초면 충분합니다: 기분이 어떤지, 그리고 원한다면 마음에 걸리는 것을 적어보세요. 직접 주제를 추가할 수도 있습니다. TheraLink의 다른 모든 기능이 여기서 배웁니다.",
+        "body": "몇 초면 충분합니다: 기분이 어떤지, 그리고 원한다면 마음에 걸리는 것을 적어보세요. 직접 주제를 추가할 수도 있습니다. Theralink의 다른 모든 기능이 여기서 배웁니다.",
         "actionLabel": "체크인 열기"
       },
       "todaysFocus": {
@@ -1390,18 +1393,23 @@
       },
       "profile": {
         "title": "프로필 및 설정",
-        "body": "계정, 알림 환경설정, 그리고 TheraLink가 당신을 위해 작동하는 모든 방식.",
+        "body": "계정, 알림 환경설정, 그리고 Theralink가 당신을 위해 작동하는 모든 방식.",
         "actionLabel": "프로필 열기"
       },
       "exploreMore": {
         "title": "더 많은 지원 방법",
         "body": "그룹 지원을 위한 서클, 안내가 포함된 코스 라이브러리, 그라운딩이나 리셋을 위한 도구, 아직 상담사가 없다면 실제 상담사를 찾는 방법까지 — 필요할 때 언제든 여기에 있습니다."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "다음",
       "welcome": {
-        "title": "TheraLink에 오신 것을 환영합니다",
+        "title": "Theralink에 오신 것을 환영합니다",
         "body": "대시보드를 빠르게 둘러볼게요. 언제든 나갈 수 있어요.",
         "cta": "투어 시작"
       },
@@ -1417,7 +1425,7 @@
       },
       "sessions": {
         "title": "세션",
-        "body": "오늘, 예정된 세션, 지난 세션을 한곳에서 확인하세요. 세션을 예약하고, TheraLink 안에서 안전한 화상으로 진행하며, 일정 변경이나 취소 시 클라이언트에게 자동으로 알림이 갑니다.",
+        "body": "오늘, 예정된 세션, 지난 세션을 한곳에서 확인하세요. 세션을 예약하고, Theralink 안에서 안전한 화상으로 진행하며, 일정 변경이나 취소 시 클라이언트에게 자동으로 알림이 갑니다.",
         "actionLabel": "내 세션 열기"
       },
       "publicProfile": {
@@ -2143,7 +2151,7 @@
   "savedWorkPage": {
     "backToDashboard": "대시보드로 돌아가기",
     "heading": "저장된 작업",
-    "subtitle": "시작했던 모든 작업을 멈췄던 바로 그 지점부터 이어서 할 수 있어요.",
+    "subtitle": "시작했지만 아직 끝내지 않은 작업만 여기 있습니다. 중단했던 부분부터 다시 시작할 수 있습니다. 완료된 작업은 기록으로 이동됩니다.",
     "loading": "저장된 작업을 불러오는 중...",
     "emptyState": "아직 저장된 항목이 없어요. 도구나 트랙, 일기를 시작하면 여기에 표시되어 다시 이어갈 수 있어요.",
     "done": "완료",
@@ -2355,7 +2363,7 @@
     "open": "열기",
     "completed": "완료됨",
     "steadySteps": "꾸준한 단계",
-    "yourFocus": "나의 포커스: {{label}}",
+    "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}",
     "seeGoalProgress": "목표 진행 상황 보기 →"
   },
   "activityPage": {
@@ -2643,7 +2651,10 @@
     "savedAutomatically": "자동으로 저장됨",
     "saveFailed": "저장하지 못했습니다",
     "saveSuccessTitle": "저장되었습니다",
-    "saveSuccessDesc": "Theralink가 이를 바탕으로 당신에게 보여드릴 내용을 구성할 거예요."
+    "saveSuccessDesc": "Theralink가 이를 바탕으로 당신에게 보여드릴 내용을 구성할 거예요.",
+    "myDayTitle": "당신의 평범한 하루",
+    "myDayHint": "언제 일어나고, 일하거나 공부하는지, 누구와 함께 있는지, 저녁 시간과 잠자리에 드는 시간을 적어보세요. 오늘의 단계는 여기에 맞춰 조정됩니다.",
+    "myDayPlaceholder": "예: 7시 기상, 8시부터 9시까지 통근, 5시까지 근무, 화요일에 헬스장, 8시까지 아이들 취침, 11시쯤 잠듦"
   },
   "dashboardPage": {
     "spiraling": "소용돌이치고 있나요?",
@@ -2922,7 +2933,9 @@
       "whySteadyPlural": "이 기간에 {{count}}번 언급되었어요.",
       "whySteadyWhen": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요.",
       "whySteadyWhenPlural": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요.",
-      "whyMemory": "체크인, 저널, Thera와의 대화에서 계속 나타나고 있어요 — 지금까지 {{count}}번이에요."
+      "whyMemory": "체크인, 저널, Thera와의 대화에서 계속 나타나고 있어요 — 지금까지 {{count}}번이에요.",
+      "contextNote": "지난번에 이렇게 말씀하셨어요: \"{{note}}\".",
+      "contextRelated": "{{related}}와 함께 나타나는 경우가 많아요."
     },
     "help": {
       "defaultActionLabel": "어떤 행동",
@@ -2946,6 +2959,18 @@
       "journal": "저널",
       "reflection": "성찰",
       "eveningRitual": "저녁 루틴"
+    },
+    "dayPart": {
+      "work": "일",
+      "study": "공부",
+      "commute": "통근",
+      "kids": "아이들",
+      "gym": "운동",
+      "sleep": "잠",
+      "partner": "파트너",
+      "mentioned": "{{label}}이(가) {{count}}번의 체크인에서 언급되었습니다.",
+      "better": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋았습니다.",
+      "harder": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋지 않았습니다."
     },
     "carrying": {
       "sentenceCount": "이번 기간 동안 \"{{label}}\"에 대해 체크인 {{count}}건을 기록했어요.",

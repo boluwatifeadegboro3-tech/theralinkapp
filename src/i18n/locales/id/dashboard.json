@@ -744,6 +744,9 @@
       "changeFocusAreas": "Ubah area fokusku",
       "talkThroughSomething": "Bicarakan hal tertentu",
       "setLongerGoal": "Tetapkan tujuan jangka panjang",
+      "forMorning": "Untuk pagi ini",
+      "forAfternoon": "Untuk siang ini",
+      "forEvening": "Untuk malam ini",
       "goalStepsNoteOne": "1 langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →",
       "goalStepsNoteOther": "{{count}} langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →"
     }
@@ -1391,7 +1394,7 @@
       },
       "timeline": {
         "join": {
-          "title": "Anda bergabung dengan TheraLink",
+          "title": "Anda bergabung dengan Theralink",
           "body": "Langkah pertama. Anda memutuskan untuk memperhatikan perasaan Anda."
         },
         "firstCheckin": {
@@ -1579,13 +1582,13 @@
     "client": {
       "next": "Berikutnya",
       "welcome": {
-        "title": "Selamat datang di TheraLink",
+        "title": "Selamat datang di Theralink",
         "body": "Tur singkat agar kamu tahu di mana semuanya berada. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
       "quickCheckIn": {
         "title": "Check-in cepat",
-        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di TheraLink belajar dari ini.",
+        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di Theralink belajar dari ini.",
         "actionLabel": "Buka check-in"
       },
       "todaysFocus": {
@@ -1645,18 +1648,23 @@
       },
       "profile": {
         "title": "Profil & pengaturan",
-        "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana TheraLink bekerja untukmu.",
+        "body": "Akunmu, preferensi notifikasi, dan segala hal tentang bagaimana Theralink bekerja untukmu.",
         "actionLabel": "Buka profil"
       },
       "exploreMore": {
         "title": "Lebih banyak cara untuk merasa didukung",
         "body": "Circles untuk dukungan kelompok, perpustakaan kursus terpandu, alat untuk menenangkan diri atau mereset, dan cara menemukan terapis sungguhan jika Anda belum punya — semua ada di sini kapan pun Anda butuhkan."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Berikutnya",
       "welcome": {
-        "title": "Selamat datang di TheraLink",
+        "title": "Selamat datang di Theralink",
         "body": "Tur singkat seputar dasbormu. Kamu bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
@@ -1672,7 +1680,7 @@
       },
       "sessions": {
         "title": "Sesi",
-        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari TheraLink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
+        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari Theralink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
         "actionLabel": "Buka sesi saya"
       },
       "publicProfile": {
@@ -2141,7 +2149,7 @@
   "savedWorkPage": {
     "backToDashboard": "Kembali ke dasbor",
     "heading": "Pekerjaan tersimpan Anda",
-    "subtitle": "Semua yang telah Anda mulai, lanjutkan persis dari tempat Anda berhenti.",
+    "subtitle": "Hanya hal-hal yang Anda mulai tetapi belum selesai, sehingga Anda bisa melanjutkannya. Pekerjaan yang sudah selesai akan dipindahkan ke Riwayat.",
     "loading": "Memuat pekerjaan tersimpan Anda...",
     "emptyState": "Belum ada yang disimpan. Saat Anda memulai alat, jalur, atau entri jurnal, itu akan muncul di sini agar Anda bisa melanjutkannya.",
     "done": "Selesai",
@@ -2353,7 +2361,7 @@
     "open": "Buka",
     "completed": "Selesai",
     "steadySteps": "Langkah stabil",
-    "yourFocus": "Fokusmu: {{label}}",
+    "yourFocus": "Fokus Anda (rencana jangka panjang Anda): {{label}}",
     "seeGoalProgress": "Lihat progres tujuanmu →"
   },
   "activityPage": {
@@ -2641,7 +2649,10 @@
     "savedAutomatically": "Tersimpan secara otomatis",
     "saveFailed": "Gagal menyimpan",
     "saveSuccessTitle": "Tersimpan",
-    "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat."
+    "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat.",
+    "myDayTitle": "Hari-hari biasa Anda",
+    "myDayHint": "Kapan Anda bangun, bekerja atau belajar, dengan siapa Anda, malam Anda dan kapan Anda tidur. Langkah-langkah hari ini disesuaikan dengan ini.",
+    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11"
   },
   "dashboardPage": {
     "spiraling": "Sedang kalut?",
@@ -2920,7 +2931,9 @@
       "whySteadyPlural": "Disebut {{count}} kali dalam periode ini.",
       "whySteadyWhen": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}.",
       "whySteadyWhenPlural": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}.",
-      "whyMemory": "Terus muncul di check-in, jurnal, dan percakapanmu dengan Thera — sudah {{count}} kali sejauh ini."
+      "whyMemory": "Terus muncul di check-in, jurnal, dan percakapanmu dengan Thera — sudah {{count}} kali sejauh ini.",
+      "contextNote": "Terakhir kali kamu bilang: \"{{note}}\".",
+      "contextRelated": "Sering muncul bersamaan dengan {{related}}."
     },
     "help": {
       "defaultActionLabel": "Sebuah tindakan",
@@ -2944,6 +2957,18 @@
       "journal": "Jurnal",
       "reflection": "Refleksi",
       "eveningRitual": "Ritual malam"
+    },
+    "dayPart": {
+      "work": "pekerjaan",
+      "study": "belajar",
+      "commute": "perjalanan Anda",
+      "kids": "anak-anak",
+      "gym": "olahraga",
+      "sleep": "tidur",
+      "partner": "pasangan Anda",
+      "mentioned": "{{label}} muncul dalam {{count}} check-in.",
+      "better": "Pada {{count}} check-in yang menyebutkan {{label}}, suasana hati Anda lebih baik dari biasanya.",
+      "harder": "Pada {{count}} check-in yang menyebutkan {{label}}, suasana hati Anda lebih buruk dari biasanya."
     },
     "carrying": {
       "sentenceCount": "{{count}} check-in tercatat untuk \"{{label}}\" pada periode ini.",

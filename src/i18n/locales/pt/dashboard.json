@@ -488,6 +488,9 @@
       "changeFocusAreas": "Alterar minhas áreas de foco",
       "talkThroughSomething": "Conversar sobre algo específico",
       "setLongerGoal": "Definir uma meta de longo prazo",
+      "forMorning": "Para esta manhã",
+      "forAfternoon": "Para esta tarde",
+      "forEvening": "Para esta noite",
       "goalStepsNoteOne": "1 dos passos de hoje também conta para o seu foco: {{label}}. Veja seu progresso →",
       "goalStepsNoteOther": "{{count}} dos passos de hoje também contam para o seu foco: {{label}}. Veja seu progresso →"
     }
@@ -1325,13 +1328,13 @@
     "client": {
       "next": "Próximo",
       "welcome": {
-        "title": "Bem-vindo(a) ao TheraLink",
+        "title": "Bem-vindo(a) ao Theralink",
         "body": "Um tour rápido para você saber onde tudo fica. Pode sair a qualquer momento.",
         "cta": "Iniciar o tour"
       },
       "quickCheckIn": {
         "title": "Check-in rápido",
-        "body": "Dura segundos: como você se sente e, opcionalmente, o que está em sua mente. Você pode adicionar seus próprios tópicos. Tudo o mais no TheraLink aprende com isso.",
+        "body": "Dura segundos: como você se sente e, opcionalmente, o que está em sua mente. Você pode adicionar seus próprios tópicos. Tudo o mais no Theralink aprende com isso.",
         "actionLabel": "Abrir o check-in"
       },
       "todaysFocus": {
@@ -1391,18 +1394,23 @@
       },
       "profile": {
         "title": "Perfil e configurações",
-        "body": "Sua conta, preferências de notificação e tudo sobre como o TheraLink funciona para você.",
+        "body": "Sua conta, preferências de notificação e tudo sobre como o Theralink funciona para você.",
         "actionLabel": "Abrir perfil"
       },
       "exploreMore": {
         "title": "Mais formas de se sentir apoiado",
         "body": "Círculos de apoio em grupo, uma biblioteca de cursos guiados, ferramentas para se aterrar ou se reiniciar, e uma forma de encontrar um terapeuta real se ainda não tiver um — tudo aqui, sempre que quiser."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Próximo",
       "welcome": {
-        "title": "Bem-vindo(a) ao TheraLink",
+        "title": "Bem-vindo(a) ao Theralink",
         "body": "Um tour rápido pelo seu painel. Pode sair a qualquer momento.",
         "cta": "Iniciar o tour"
       },
@@ -1418,7 +1426,7 @@
       },
       "sessions": {
         "title": "Sessões",
-        "body": "Hoje, Próximas e Passadas em um só lugar. Agende sessões, realize-as por vídeo seguro direto no TheraLink, e reagende ou cancele com o cliente notificado automaticamente.",
+        "body": "Hoje, Próximas e Passadas em um só lugar. Agende sessões, realize-as por vídeo seguro direto no Theralink, e reagende ou cancele com o cliente notificado automaticamente.",
         "actionLabel": "Abrir minhas sessões"
       },
       "publicProfile": {
@@ -2144,7 +2152,7 @@
   "savedWorkPage": {
     "backToDashboard": "Voltar ao painel",
     "heading": "Seu trabalho salvo",
-    "subtitle": "Tudo o que você começou, para retomar exatamente de onde parou.",
+    "subtitle": "Apenas o que você começou e não terminou, para que possa continuar de onde parou. O trabalho concluído move-se para o Histórico.",
     "loading": "Carregando seu trabalho salvo...",
     "emptyState": "Ainda não há nada salvo. Quando você começar uma ferramenta, uma trilha ou uma entrada de diário, ela aparecerá aqui para você retomar.",
     "done": "Concluído",
@@ -2356,7 +2364,7 @@
     "open": "Abrir",
     "completed": "Concluído",
     "steadySteps": "Passos estáveis",
-    "yourFocus": "Seu foco: {{label}}",
+    "yourFocus": "Seu foco (seu plano mais longo): {{label}}",
     "seeGoalProgress": "Veja o progresso do seu objetivo →"
   },
   "activityPage": {
@@ -2644,7 +2652,10 @@
     "savedAutomatically": "Salvo automaticamente",
     "saveFailed": "Não foi possível salvar",
     "saveSuccessTitle": "Salvo",
-    "saveSuccessDesc": "O Theralink vai usar isso para moldar o que você vê."
+    "saveSuccessDesc": "O Theralink vai usar isso para moldar o que você vê.",
+    "myDayTitle": "Seu dia habitual",
+    "myDayHint": "Quando você acorda, trabalha ou estuda, com quem você está, suas noites e quando você dorme. Os passos de hoje são ajustados a isso.",
+    "myDayPlaceholder": "ex: Acorda às 7h, deslocamento das 8h às 9h, trabalho até as 17h, academia às terças-feiras, crianças na cama às 20h, dorme por volta das 23h"
   },
   "dashboardPage": {
     "spiraling": "Em espiral?",
@@ -2923,7 +2934,9 @@
       "whySteadyPlural": "Mencionado {{count}} vezes neste período.",
       "whySteadyWhen": "Mencionado {{count}} vez neste período, principalmente {{when}}.",
       "whySteadyWhenPlural": "Mencionado {{count}} vezes neste período, principalmente {{when}}.",
-      "whyMemory": "Continua aparecendo nos seus check-ins, no diário e nas conversas com a Thera — {{count}} vezes até agora."
+      "whyMemory": "Continua aparecendo nos seus check-ins, no diário e nas conversas com a Thera — {{count}} vezes até agora.",
+      "contextNote": "Da última vez você disse: \"{{note}}\".",
+      "contextRelated": "Costuma aparecer junto com {{related}}."
     },
     "help": {
       "defaultActionLabel": "Uma ação",
@@ -2947,6 +2960,18 @@
       "journal": "Diário",
       "reflection": "Reflexão",
       "eveningRitual": "Ritual noturno"
+    },
+    "dayPart": {
+      "work": "trabalho",
+      "study": "estudo",
+      "commute": "seu deslocamento",
+      "kids": "as crianças",
+      "gym": "exercício",
+      "sleep": "sono",
+      "partner": "seu parceiro(a)",
+      "mentioned": "{{label}} apareceu em {{count}} check-ins.",
+      "better": "Nos {{count}} check-ins que mencionaram {{label}}, seu humor estava melhor do que o habitual.",
+      "harder": "Nos {{count}} check-ins que mencionaram {{label}}, seu humor estava pior do que o habitual."
     },
     "carrying": {
       "sentenceCount": "{{count}} check-ins registrados para \"{{label}}\" neste período.",
