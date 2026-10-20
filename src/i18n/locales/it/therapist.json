@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Riprova.",
     "openWorkspace": "Apri lo spazio di lavoro",
     "openWorkspaceDesc": "Note di sessione, agende, compiti e strumenti clinici in un unico posto.",
-    "defaultClientName": "Cliente"
+    "defaultClientName": "Cliente",
+    "moodLabel": "Umore",
+    "stressLabel": "Stress"
   },
   "sessionSavingsCard": {
     "footer": "Leggere questo digest = <1>~{{minutes}} minuti risparmiati</1> all'inizio della tua sessione.",

@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Lütfen tekrar deneyin.",
     "openWorkspace": "Çalışma alanını aç",
     "openWorkspaceDesc": "Seans notları, gündemler, ödevler ve klinik araçlar tek bir yerde.",
-    "defaultClientName": "Danışan"
+    "defaultClientName": "Danışan",
+    "moodLabel": "Ruh Hali",
+    "stressLabel": "Stres"
   },
   "sessionSavingsCard": {
     "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",

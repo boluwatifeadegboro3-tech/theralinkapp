@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { Check } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 
@@ -143,7 +144,7 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
                         : 'bg-card/60 border border-card-border text-muted-foreground'
                   }`}
                 >
-                  {d.checked ? '✓' : labels[i]}
+                  {d.checked ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /> : labels[i]}
                 </div>
               )}
             </div>

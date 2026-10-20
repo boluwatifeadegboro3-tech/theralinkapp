@@ -1036,7 +1036,9 @@
     "pleaseTryAgain": "Будь ласка, спробуйте ще раз.",
     "openWorkspace": "Відкрити робочий простір",
     "openWorkspaceDesc": "Нотатки сесій, порядок денний, домашні завдання та клінічні інструменти в одному місці.",
-    "defaultClientName": "Клієнт"
+    "defaultClientName": "Клієнт",
+    "moodLabel": "Настрій",
+    "stressLabel": "Стрес"
   },
   "console": {
     "welcomeBack": "З поверненням",

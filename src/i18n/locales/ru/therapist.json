@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Пожалуйста, попробуйте снова.",
     "openWorkspace": "Открыть рабочее пространство",
     "openWorkspaceDesc": "Заметки о сессиях, повестки, задания и клинические инструменты в одном месте.",
-    "defaultClientName": "Клиент"
+    "defaultClientName": "Клиент",
+    "moodLabel": "Настроение",
+    "stressLabel": "Стресс"
   },
   "sessionSavingsCard": {
     "footer": "Чтение этой сводки = <1>экономия ~{{minutes}} минут</1> в начале вашей сессии.",

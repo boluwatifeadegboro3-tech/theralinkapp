@@ -15,7 +15,7 @@ export function EmptyProgressState() {
   const navigate = useNavigate();
   return (
     <div className="rounded-2xl p-6 text-center" style={CARD}>
-      <p className="text-[20px] font-semibold leading-snug" style={{ color: INK }}>
+      <p className="font-display font-light text-[22px] leading-snug" style={{ color: INK }}>
         {t('progress.emptyState.title')}
       </p>
       <p className="text-[13.5px] mt-2 leading-relaxed" style={{ color: INK_SOFT }}>

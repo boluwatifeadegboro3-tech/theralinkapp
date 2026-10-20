@@ -26,18 +26,25 @@ const PRIMARY_ITEMS: NavItem[] = [
 
 // Everything else the sidebar exposes on desktop — surfaced via a "More" sheet
 // so mobile / tablet users can still reach Insights, Notifications, Analytics
-// and workspace/settings/billing without opening the sidebar.
-const MORE_ITEMS: NavItem[] = [
+// and workspace/settings/billing without opening the sidebar. Split into the
+// same Main/Manage groups the desktop sidebar already uses, instead of one
+// ungrouped grid of 9 destinations.
+const MORE_MAIN_ITEMS: NavItem[] = [
+  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
-  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
-  { key: 'profile', labelKey: 'therapistBottomNav.items.profile', icon: UserCircle },
-  { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
-  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
+  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
+  { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
+];
+
+const MORE_MANAGE_ITEMS: NavItem[] = [
+  { key: 'profile', labelKey: 'therapistBottomNav.items.profile', icon: UserCircle },
   { key: 'admin', labelKey: 'therapistBottomNav.items.admin', icon: CreditCard },
   { key: 'settings', labelKey: 'therapistBottomNav.items.settings', icon: Settings },
 ];
+
+const MORE_ITEMS: NavItem[] = [...MORE_MAIN_ITEMS, ...MORE_MANAGE_ITEMS];
 
 interface TherapistBottomNavProps {
   activeView: TherapistView;
@@ -148,36 +155,48 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
             <SheetHeader>
               <SheetTitle>{t('therapistBottomNav.more')}</SheetTitle>
             </SheetHeader>
-            <div className="grid grid-cols-2 gap-2 mt-4 pb-4">
-              {MORE_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeView === item.key;
-                const badge = moreItemBadge(item.key);
-                const label = t(item.labelKey);
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => {
-                      onViewChange(item.key);
-                      setMoreOpen(false);
-                    }}
-                    className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
-                      isActive
-                        ? 'border-primary/40 bg-primary/5 text-primary'
-                        : 'border-border text-foreground hover:bg-muted'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-medium flex-1">{label}</span>
-                    {badge > 0 && (
-                      <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
-                        {badge > 9 ? '9+' : badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="mt-4 pb-4 space-y-4">
+              {[
+                { labelKey: 'therapistSidebar.groups.main', items: MORE_MAIN_ITEMS },
+                { labelKey: 'therapistSidebar.groups.manage', items: MORE_MANAGE_ITEMS },
+              ].map((group) => (
+                <div key={group.labelKey}>
+                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-1 mb-1.5">
+                    {t(group.labelKey)}
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeView === item.key;
+                      const badge = moreItemBadge(item.key);
+                      const label = t(item.labelKey);
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          onClick={() => {
+                            onViewChange(item.key);
+                            setMoreOpen(false);
+                          }}
+                          className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+                            isActive
+                              ? 'border-primary/40 bg-primary/5 text-primary'
+                              : 'border-border text-foreground hover:bg-muted'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="text-sm font-medium flex-1">{label}</span>
+                          {badge > 0 && (
+                            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
+                              {badge > 9 ? '9+' : badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </SheetContent>
         </Sheet>

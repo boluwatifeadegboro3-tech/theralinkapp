@@ -1748,7 +1748,9 @@
     "pleaseTryAgain": "Vui lòng thử lại.",
     "openWorkspace": "Mở không gian làm việc",
     "openWorkspaceDesc": "Ghi chú buổi trị liệu, chương trình, bài tập về nhà và công cụ lâm sàng ở cùng một nơi.",
-    "defaultClientName": "Khách hàng"
+    "defaultClientName": "Khách hàng",
+    "moodLabel": "Tâm trạng",
+    "stressLabel": "Căng thẳng"
   },
   "sessionSavingsCard": {
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",

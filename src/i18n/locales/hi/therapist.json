@@ -1021,7 +1021,9 @@
     "todaysSessions": "आज के सत्र",
     "unreadMessages_one": "{{count}} अपठित संदेश",
     "unreadMessages_other": "{{count}} अपठित संदेश",
-    "viewRequest": "अनुरोध देखें"
+    "viewRequest": "अनुरोध देखें",
+    "moodLabel": "मूड",
+    "stressLabel": "तनाव"
   },
   "invitationPage": {
     "acceptDisclaimer": "स्वीकार करने पर आपका Theralink खाता आपके थेरेपिस्ट से जुड़ जाता है। आप सेटिंग्स से कभी भी कनेक्शन समाप्त कर सकते हैं।",
