@@ -84,7 +84,11 @@
     "submitting": "A enviar...",
     "completeAssessment": "Concluir Avaliação",
     "saveErrorTitle": "Não foi possível guardar as suas respostas",
-    "saveErrorDescription": "Algo correu mal ao guardar esta avaliação. Tente novamente."
+    "saveErrorDescription": "Algo correu mal ao guardar esta avaliação. Tente novamente.",
+    "cancelConfirmDescription": "Suas respostas até agora não serão salvas.",
+    "cancelConfirmDiscard": "Parar e descartar",
+    "cancelConfirmKeepGoing": "Continuar",
+    "cancelConfirmTitle": "Parar esta avaliação?"
   },
   "trend": {
     "trendTitle": "Tendência de {{name}}",

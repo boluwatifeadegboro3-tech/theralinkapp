@@ -208,7 +208,13 @@
     "submitted": "Enviado",
     "insurance": "Seguro",
     "certifications": "Certificações",
-    "noDocuments": "Nenhum documento enviado."
+    "noDocuments": "Nenhum documento enviado.",
+    "attachmentsLabel": "Anexos de apoio",
+    "governmentIdLabel": "Documento de identidade oficial",
+    "headshotLabel": "Foto de perfil",
+    "identitySection": "Verificação de identidade",
+    "noAttachments": "Nenhum anexo enviado.",
+    "noGovernmentId": "Nenhum documento de identidade enviado."
   },
   "circleWaitlistTab": {
     "title": "Listas de Espera dos Círculos",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Opcionalmente, informe um motivo para a rejeição. Isso será visível para o candidato.",
     "rejectReasonPlaceholder": "Motivo da rejeição (opcional)",
     "cancel": "Cancelar",
-    "rejectApplicationBtn": "Rejeitar Candidatura"
+    "rejectApplicationBtn": "Rejeitar Candidatura",
+    "rejectionReasonInlineLabel": "Motivo",
+    "reviewedOnLabel": "Revisado"
   },
   "credentialReview": {
     "dialogTitle": "Revisar Candidatura de Credenciais",

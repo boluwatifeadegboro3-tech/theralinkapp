@@ -31,9 +31,9 @@
             "time": "10 मिनट"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "धारा में पत्तियां",
+            "description": "विचारों से उलझने के बजाय उन्हें बहते हुए देखें",
+            "time": "3 मिनट"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 मिनट"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "विपरीत कार्रवाई",
+            "description": "किसी बेकार आवेग के विरुद्ध एक छोटा कदम तय करें",
+            "time": "4 मिनट"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 मिनट"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "खुशी की सूची",
+            "description": "मुश्किल दिनों के लिए तैयार, आपको खुश करने वाली चीज़ों की एक छोटी सूची",
+            "time": "6 मिनट"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 मिनट"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "मूल्यों की कम्पास",
+            "description": "आज की तुलना उससे करें जो मायने रखता है, और एक कदम चुनें",
+            "time": "5 मिनट"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "अब आप कैसा महसूस कर रहे हैं?",
     "reducedIntensity": "आपने अपनी भावनात्मक तीव्रता को {{points}} अंकों से कम कर दिया है!",
     "thoughtLabel": "विचार:",
-    "balancedLabel": "संतुलित विचार:"
+    "balancedLabel": "संतुलित विचार:",
+    "back": "वापस",
+    "cancel": "रद्द करें",
+    "cancelConfirmDescription": "अब तक आपने जो लिखा है — स्थिति, विचार, कोई भी सबूत — वह खो जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+    "cancelConfirmDiscard": "छोड़ें",
+    "cancelConfirmKeepGoing": "जारी रखें",
+    "cancelConfirmTitle": "क्या इस थॉट चैलेंज को छोड़ना है?"
   },
   "worryTimeScheduler": {
     "title": "चिंता समय योजनाकार",

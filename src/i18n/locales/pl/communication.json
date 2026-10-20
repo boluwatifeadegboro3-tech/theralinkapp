@@ -29,7 +29,9 @@
     "sendErrorTitle": "Błąd",
     "sendErrorDescription": "Nie udało się wysłać wiadomości",
     "hours24_7": "24 godziny na dobę, każdego dnia",
-    "emergencyLabel": "Służby ratunkowe"
+    "emergencyLabel": "Służby ratunkowe",
+    "messagingDisabledBody": "Twój terapeuta wyłączył czat między sesjami. Historia czatu jest nadal widoczna — poruszcie to na następnej sesji, jeśli chcesz z niego skorzystać.",
+    "messagingDisabledTitle": "Czat jest obecnie niedostępny"
   },
   "videoSessionCard": {
     "cancelled": "Anulowana",

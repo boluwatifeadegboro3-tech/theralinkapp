@@ -743,7 +743,9 @@
       "needUrgentHelp": "Butuh bantuan segera?",
       "changeFocusAreas": "Ubah area fokusku",
       "talkThroughSomething": "Bicarakan hal tertentu",
-      "setLongerGoal": "Tetapkan tujuan jangka panjang"
+      "setLongerGoal": "Tetapkan tujuan jangka panjang",
+      "goalStepsNoteOne": "1 langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →",
+      "goalStepsNoteOther": "{{count}} langkah hari ini juga terhitung untuk fokusmu: {{label}}. Lihat progresmu →"
     }
   },
   "checkInFlow": {
@@ -1199,7 +1201,8 @@
       "preparing": "Menyiapkan…",
       "shareMonth": "Bagikan bulan ini",
       "downloadImage": "Unduh sebagai gambar",
-      "seeSection": "Lihat ringkasan bulananmu"
+      "seeSection": "Lihat ringkasan bulananmu",
+      "notEnoughData": "Check-in bulan lalu belum cukup untuk membuat ringkasan — kembali lagi setelah kamu mencatat beberapa lagi."
     },
     "weeklyFeedback": {
       "thanks": "Terima kasih — itu membantu kami membuat Theralink lebih baik.",
@@ -1882,7 +1885,10 @@
         "thisAfternoon": "Sore ini",
         "tonight": "Malam ini",
         "alsoToday": "Juga hari ini"
-      }
+      },
+      "fallbackStepsNote": "Ini saran sementara rencana yang kamu lacak sedang dimuat — langkah ini tidak akan tercentang di sini.",
+      "markDone": "Tandai selesai",
+      "stepsAlsoOnDashboard": "Lihat semua langkah hari ini di Fokus Hari Ini →"
     }
   },
   "therapistSuggestionCard": {
@@ -1968,6 +1974,12 @@
         "label": "Perpustakaan",
         "description": "Bacaan & program yang lebih panjang, sesuai permintaan."
       }
+    },
+    "focusTile": {
+      "dayProgress": "Hari {{day}} dari {{total}} · langkah hari ini",
+      "myFocus": "Fokusku: {{area}}",
+      "pickArea": "Pilih satu area dan dapatkan rencana dengan jadwalnya.",
+      "setFocus": "Tetapkan fokus"
     }
   },
   "carryingManagerDialog": {
@@ -2123,7 +2135,8 @@
     "done": "Selesai",
     "removeAriaLabel": "Hapus {{label}} dari pekerjaan tersimpan",
     "removeTitle": "Hapus dari pekerjaan tersimpan",
-    "seeAll": "Lihat semua"
+    "seeAll": "Lihat semua",
+    "mostRecent": "Terbaru: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Kembali ke dasbor",
@@ -2137,6 +2150,11 @@
     "meta": {
       "title": "Pekerjaan tersimpan",
       "description": "Semua yang telah Anda mulai dan simpan — lanjutkan dari tempat Anda berhenti."
+    },
+    "groups": {
+      "exercises": "Latihan",
+      "guidedTracks": "Jalur terpandu",
+      "writing": "Menulis"
     }
   },
   "sectionHeader": {
@@ -2335,7 +2353,8 @@
     "open": "Buka",
     "completed": "Selesai",
     "steadySteps": "Langkah stabil",
-    "yourFocus": "Fokusmu: {{label}}"
+    "yourFocus": "Fokusmu: {{label}}",
+    "seeGoalProgress": "Lihat progres tujuanmu →"
   },
   "activityPage": {
     "title": "Aktivitas & Rentetan",
@@ -2424,7 +2443,9 @@
       "changes": "Beberapa check-in lagi dengan suasana hati, tidur, stres, atau energi akan membuat perubahan terlihat di sini.",
       "patterns": "Tema yang berulang akan muncul setelah hal yang sama terjadi lebih dari sekali.",
       "goingWell": "Momen yang lebih tenang dan stabil akan muncul di sini setelah hal yang sama terjadi lebih dari sekali.",
-      "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
+      "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya.",
+      "carrying": "Setelah kamu mencatat beberapa check-in tentang hal yang sama, bagian ini akan menunjukkan bagaimana perubahannya.",
+      "changingEmpty": "Belum ada yang bisa ditampilkan — setelah kamu check-in beberapa kali dalam dua periode, atau menjalankan satu kebiasaan selama beberapa minggu, perubahan yang kamu alami akan muncul di sini."
     },
     "doItNow": "Lakukan sekarang",
     "tryIt": "Coba ini",
@@ -2472,7 +2493,13 @@
     },
     "showMoreExploring_one": "Tampilkan {{count}} lagi",
     "showMoreExploring_other": "Tampilkan {{count}} lagi",
-    "oftenComesUpWith": "Sering muncul bersama: {{labels}}"
+    "oftenComesUpWith": "Sering muncul bersama: {{labels}}",
+    "carrying": {
+      "title": "Yang berubah dari apa yang kamu rasakan"
+    },
+    "habitImpact": {
+      "title": "Sejak kamu mulai melacak ini"
+    }
   },
   "historyPage": {
     "eyebrow": "Riwayat",
@@ -2594,7 +2621,9 @@
     "closeTheDay": "Tutup hari",
     "next": "Berikutnya",
     "doneTitle": "Itu sudah cukup untuk malam ini.",
-    "doneBody": "Anda telah menutup hari ini. Tidurlah saat Anda bisa."
+    "doneBody": "Anda telah menutup hari ini. Tidurlah saat Anda bisa.",
+    "backToDashboard": "Kembali ke dashboard",
+    "seeInHistory": "Lihat di riwayatmu"
   },
   "focusAreasPage": {
     "back": "Kembali",
@@ -2755,7 +2784,11 @@
       "momentAngerVent": "Marah — ditulis",
       "momentAnxiousWrite": "Cemas — ditulis",
       "momentCantSleepWrite": "Tidak bisa tidur — ditulis",
-      "momentNumbWrite": "Mati rasa — ditulis"
+      "momentNumbWrite": "Mati rasa — ditulis",
+      "joyMenu": "Menu kebahagiaan",
+      "leavesOnStream": "Daun di aliran sungai",
+      "oppositeAction": "Tindakan berlawanan",
+      "valuesCompass": "Kompas nilai"
     },
     "preview": {
       "moodBetter": "Merasa sedikit lebih baik setelahnya",
@@ -2886,7 +2919,8 @@
       "whySteady": "Disebut {{count}} kali dalam periode ini.",
       "whySteadyPlural": "Disebut {{count}} kali dalam periode ini.",
       "whySteadyWhen": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}.",
-      "whySteadyWhenPlural": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}."
+      "whySteadyWhenPlural": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}.",
+      "whyMemory": "Terus muncul di check-in, jurnal, dan percakapanmu dengan Thera — sudah {{count}} kali sejauh ini."
     },
     "help": {
       "defaultActionLabel": "Sebuah tindakan",
@@ -2894,7 +2928,11 @@
       "worthTrying": "{{label}} membantu setidaknya sekali.",
       "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu.",
       "momentWorthTrying": "Mengatasi \"{{label}}\" membantu setidaknya sekali.",
-      "momentNotEnoughEvidence": "Kamu mengatasi \"{{label}}\"; Theralink masih mempelajari seberapa cocok ini untukmu."
+      "momentNotEnoughEvidence": "Kamu mengatasi \"{{label}}\"; Theralink masih mempelajari seberapa cocok ini untukmu.",
+      "triedMultipleHelped": "Membantu {{helpful}} dari {{total}} kali kamu mencobanya.",
+      "triedMultipleNotEnough": "Sudah dicoba {{total}} kali sejauh ini — Theralink masih mempelajari cara ini cocok untukmu.",
+      "triedOnceHelped": "Membantu pada satu kali kamu mencobanya.",
+      "triedOnceNotEnough": "Baru dicoba sekali sejauh ini — Theralink masih mempelajari cara ini cocok untukmu."
     },
     "action": {
       "markedHelpful": "Ditandai membantu",
@@ -2906,6 +2944,16 @@
       "journal": "Jurnal",
       "reflection": "Refleksi",
       "eveningRitual": "Ritual malam"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-in tercatat untuk \"{{label}}\" pada periode ini.",
+      "sentenceEasing": "{{count}} check-in tercatat untuk \"{{label}}\" pada periode ini — mood terasa lebih ringan dibanding sebelumnya.",
+      "sentenceFlat": "{{count}} check-in tercatat untuk \"{{label}}\" pada periode ini — secara umum mirip seperti sebelumnya.",
+      "sentenceHarder": "{{count}} check-in tercatat untuk \"{{label}}\" pada periode ini — terasa lebih berat dibanding sebelumnya."
+    },
+    "habit": {
+      "sentenceBanded": "{{when}} kamu membaik sejak mulai melacak \"{{habit}}\".",
+      "sentenceOverall": "Mood kamu membaik sejak mulai melacak \"{{habit}}\"."
     }
   },
   "notices": {

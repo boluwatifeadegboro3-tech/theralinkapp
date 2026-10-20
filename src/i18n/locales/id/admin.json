@@ -208,7 +208,13 @@
     "submitted": "Dikirim",
     "insurance": "Asuransi",
     "certifications": "Sertifikasi",
-    "noDocuments": "Tidak ada dokumen yang diunggah."
+    "noDocuments": "Tidak ada dokumen yang diunggah.",
+    "attachmentsLabel": "Lampiran pendukung",
+    "governmentIdLabel": "KTP/identitas resmi",
+    "headshotLabel": "Foto diri",
+    "identitySection": "Verifikasi identitas",
+    "noAttachments": "Belum ada lampiran yang diunggah.",
+    "noGovernmentId": "Belum ada identitas resmi yang diunggah."
   },
   "circleWaitlistTab": {
     "title": "Daftar Tunggu Lingkaran",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Secara opsional, berikan alasan penolakan. Ini akan terlihat oleh pelamar.",
     "rejectReasonPlaceholder": "Alasan penolakan (opsional)",
     "cancel": "Batal",
-    "rejectApplicationBtn": "Tolak Aplikasi"
+    "rejectApplicationBtn": "Tolak Aplikasi",
+    "rejectionReasonInlineLabel": "Alasan",
+    "reviewedOnLabel": "Ditinjau"
   },
   "credentialReview": {
     "dialogTitle": "Tinjau Aplikasi Kredensial",

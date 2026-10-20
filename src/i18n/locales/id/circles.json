@@ -170,6 +170,8 @@
     "onWaitlist": "Di Daftar Tunggu",
     "fullTryAnother": "Penuh. coba sesi lain",
     "joinWaitlist": "Gabung Daftar Tunggu",
-    "join": "Gabung"
+    "join": "Gabung",
+    "issueMedicalAdvice": "Saran medis yang tidak aman atau tidak berkompeten",
+    "issueSpam": "Spam"
   }
 }

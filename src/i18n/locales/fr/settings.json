@@ -364,8 +364,10 @@
       "off": "Désactivé. Ne me rappelez rien"
     },
     "toasts": {
-      "saveFailedTitle": "Impossible d'enregistrer"
-    }
+      "saveFailedTitle": "Impossible d'enregistrer",
+      "saved": "Enregistré"
+    },
+    "helperText": "Dans votre heure locale ({{timezone}}). Activez ou désactivez les rappels individuels ci-dessus."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Effacer l'Historique des Bilans",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Moyen",
     "textSizeLarge": "Grand",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Obtenez une copie de tout ce que vous avez enregistré dans Theralink - check-ins, évaluations, historique du Focus du jour, actions terminées et entrées d'outils - au format PDF.",
+    "downloadMyData": "Télécharger mes données",
+    "downloadPdf": "Télécharger en PDF",
+    "exportFailedDesc": "Une erreur s'est produite. Veuillez réessayer.",
+    "exportFailedTitle": "Impossible de préparer vos données",
+    "exportReadyDesc": "Le téléchargement devrait démarrer automatiquement.",
+    "exportReadyTitle": "Vos données sont prêtes",
+    "pdf": {
+      "account": "Compte : {{account}}",
+      "exported": "Exporté le : {{date}}",
+      "noRecords": "Aucune donnée.",
+      "sections": {
+        "actionCompletions": "Actions terminées",
+        "assessments": "Évaluations cliniques",
+        "checkIns": "Check-ins",
+        "focusRecommendations": "Historique du Focus du jour",
+        "profile": "Profil",
+        "toolEntries": "Entrées d'outils"
+      },
+      "title": "Vos données Theralink"
+    },
+    "preparing": "Préparation en cours..."
   }
 }

@@ -29,7 +29,9 @@
     "sendErrorTitle": "Kesalahan",
     "sendErrorDescription": "Gagal mengirim pesan",
     "hours24_7": "24 jam, setiap hari",
-    "emergencyLabel": "Layanan darurat"
+    "emergencyLabel": "Layanan darurat",
+    "messagingDisabledBody": "Terapismu mematikan fitur chat di antara sesi. Riwayat chat yang sudah ada tetap terlihat — sampaikan ini di sesi berikutnya kalau kamu ingin menggunakannya.",
+    "messagingDisabledTitle": "Pesan belum tersedia saat ini"
   },
   "videoSessionCard": {
     "cancelled": "Dibatalkan",

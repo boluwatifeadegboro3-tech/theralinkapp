@@ -520,7 +520,29 @@
     "scheduleNotSet": "शेड्यूल सेट नहीं किया गया",
     "today": "आज",
     "tomorrow": "कल",
-    "at": "पर"
+    "at": "पर",
+    "addNotePlaceholder": "इस सर्कल के बारे में एक नोट लॉग करें…",
+    "anonymousMember": "सदस्य",
+    "incidentType": {
+      "boundary_violation": "सीमा का उल्लंघन",
+      "harassment": "उत्पीड़न",
+      "medical_advice": "चिकित्सा सलाह",
+      "other": "अन्य",
+      "self_harm_language": "आत्म-हानि से जुड़ी भाषा",
+      "spam": "स्पैम"
+    },
+    "loggedByYou": "आपके द्वारा लॉग किया गया",
+    "memberActive": "सक्रिय",
+    "noMembers": "अभी तक कोई सदस्य नहीं।",
+    "noReports": "इस सर्कल के लिए कोई रिपोर्ट नहीं।",
+    "noteLogged": "नोट लॉग किया गया",
+    "paidOn": "{{date}} को भुगतान किया गया",
+    "payoutHistory": "भुगतान इतिहास",
+    "payoutHistoryDesc": "आपके मॉडरेशन सत्रों के लिए बैच किए गए भुगतान।",
+    "reportedBy": "{{name}} द्वारा रिपोर्ट किया गया",
+    "sessionsLower": "सत्र",
+    "viewMembers": "सदस्य",
+    "viewReports": "रिपोर्ट्स"
   },
   "engagement": {
     "title": "संलग्नता स्कोर",
@@ -567,7 +589,11 @@
     "acceptError": "सेशन की पुष्टि करने में विफल रहा",
     "proposalDeclined": "प्रस्ताव अस्वीकार किया गया",
     "declineError": "प्रस्ताव अस्वीकार करने में विफल रहा",
-    "proposedOn": "पर प्रस्तावित"
+    "proposedOn": "पर प्रस्तावित",
+    "acceptErrorAlreadyHandled": "इस प्रस्ताव का पहले ही जवाब दिया जा चुका है।",
+    "acceptErrorExpired": "यह प्रस्ताव समाप्त हो गया है। अपने थेरेपिस्ट से नया समय भेजने के लिए कहें।",
+    "acceptErrorNotFound": "यह प्रस्ताव अब मौजूद नहीं है।",
+    "alreadyHandled": "इस प्रस्ताव को पहले ही संभाला जा चुका है — रिफ़्रेश किया जा रहा है।"
   },
   "verification": {
     "title": "सत्यापन स्थिति",
@@ -1108,7 +1134,11 @@
     "viewPendingRequests": "लंबित अनुरोध देखें",
     "viewProfile": "प्रोफ़ाइल देखें",
     "loadErrorTitle": "थेरेपिस्ट लोड नहीं हो सके",
-    "loadErrorDesc": "थेरेपिस्ट निर्देशिका लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+    "loadErrorDesc": "थेरेपिस्ट निर्देशिका लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+    "cancelErrorDesc": "आपका अनुरोध रद्द करने में कुछ गलत हो गया। कृपया फिर से कोशिश करें।",
+    "cancelErrorTitle": "अनुरोध रद्द नहीं किया जा सका",
+    "requestErrorDesc": "आपका अनुरोध भेजने में कुछ गलत हो गया। कृपया फिर से कोशिश करें।",
+    "requestErrorTitle": "अनुरोध नहीं भेजा जा सका"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "हो सकता है एडमिन को अभी यह न दिखे। अगर आपको जवाब न मिले तो कृपया सहायता से संपर्क करें।",
@@ -1232,7 +1262,16 @@
       "showAccreditationLabel": "मेरी सार्वजनिक प्रोफ़ाइल पर मान्यता दिखाएं",
       "yearsExperienceHint": "वैकल्पिक।",
       "yearsExperienceLabel": "अनुभव के वर्ष",
-      "yearsExperiencePlaceholder": "जैसे: 8"
+      "yearsExperiencePlaceholder": "जैसे: 8",
+      "agreementCheckboxPrefix": "मैंने पढ़ लिया है और सहमत हूं",
+      "agreementLinkText": "थेरेपिस्ट समझौता",
+      "govIdHint": "अनुमोदन से पहले आपकी पहचान सत्यापित करने के लिए एक बार इस्तेमाल किया जाता है। सुरक्षित रूप से संग्रहीत — क्लाइंट्स को कभी नहीं दिखाया जाता।",
+      "govIdLabel": "सरकार द्वारा जारी पहचान पत्र *",
+      "govIdReplace": "पहचान पत्र बदलें",
+      "govIdTooLargeDesc": "कृपया 10MB से छोटी फ़ाइल अपलोड करें।",
+      "govIdTooLargeTitle": "फ़ाइल बहुत बड़ी है",
+      "govIdUpload": "पहचान पत्र अपलोड करें",
+      "govIdUploading": "अपलोड हो रहा है…"
     },
     "step3": {
       "acceptingClientsLabel": "वर्तमान में नए क्लाइंट स्वीकार कर रहे हैं",
@@ -1792,7 +1831,10 @@
       "selectSpecialty": "कम से कम एक विशेषज्ञता चुनें",
       "selectTherapyType": "कम से कम एक थेरेपी प्रकार चुनें",
       "timezoneRequired": "समय क्षेत्र आवश्यक है",
-      "whoIWorkWithRequired": "कृपया बताएं कि आप किनके साथ सबसे अच्छा काम करते हैं"
+      "whoIWorkWithRequired": "कृपया बताएं कि आप किनके साथ सबसे अच्छा काम करते हैं",
+      "firstSessionExpectationsRequired": "क्लाइंट्स को बताएं कि पहले सत्र में क्या उम्मीद करें (कम से कम 10 अक्षर)",
+      "treatmentPhilosophyRequired": "अपनी उपचार दर्शन के बारे में थोड़ा साझा करें (कम से कम 10 अक्षर)",
+      "welcomeMessageRequired": "अपनी प्रोफ़ाइल के लिए एक छोटा स्वागत संदेश जोड़ें (कम से कम 10 अक्षर)"
     },
     "step1": {
       "alreadyHaveAccount": "पहले से खाता है?",

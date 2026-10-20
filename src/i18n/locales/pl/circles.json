@@ -172,6 +172,8 @@
     "onWaitlist": "Na liście oczekujących",
     "fullTryAnother": "Komplet. spróbuj innego terminu",
     "joinWaitlist": "Dołącz do listy oczekujących",
-    "join": "Dołącz"
+    "join": "Dołącz",
+    "issueMedicalAdvice": "Niebezpieczna lub nieuprawniona porada medyczna",
+    "issueSpam": "Spam"
   }
 }

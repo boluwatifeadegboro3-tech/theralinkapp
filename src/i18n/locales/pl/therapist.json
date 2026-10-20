@@ -551,7 +551,29 @@
     "scheduleNotSet": "Harmonogram nie ustawiony",
     "today": "Dzisiaj",
     "tomorrow": "Jutro",
-    "at": "o"
+    "at": "o",
+    "addNotePlaceholder": "Zapisz notatkę o tym kręgu…",
+    "anonymousMember": "Członek",
+    "incidentType": {
+      "boundary_violation": "Naruszenie granic",
+      "harassment": "Nękanie",
+      "medical_advice": "Porada medyczna",
+      "other": "Inne",
+      "self_harm_language": "Język dotyczący samookaleczenia",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Zapisane przez Ciebie",
+    "memberActive": "Aktywny",
+    "noMembers": "Brak jeszcze członków.",
+    "noReports": "Brak zgłoszeń dla tego kręgu.",
+    "noteLogged": "Notatka zapisana",
+    "paidOn": "wypłacono {{date}}",
+    "payoutHistory": "Historia wypłat",
+    "payoutHistoryDesc": "Zbiorcze wypłaty za Twoje sesje moderacji.",
+    "reportedBy": "Zgłoszone przez {{name}}",
+    "sessionsLower": "sesji",
+    "viewMembers": "Członkowie",
+    "viewReports": "Zgłoszenia"
   },
   "engagement": {
     "title": "Wynik zaangażowania",
@@ -598,7 +620,11 @@
     "acceptError": "Nie udało się potwierdzić sesji",
     "proposalDeclined": "Propozycja odrzucona",
     "declineError": "Nie udało się odrzucić propozycji",
-    "proposedOn": "Zaproponowano"
+    "proposedOn": "Zaproponowano",
+    "acceptErrorAlreadyHandled": "Na tę propozycję już udzielono odpowiedzi.",
+    "acceptErrorExpired": "Ta propozycja wygasła. Poproś terapeutę o przesłanie nowego terminu.",
+    "acceptErrorNotFound": "Ta propozycja już nie istnieje.",
+    "alreadyHandled": "Ta propozycja została już obsłużona — odświeżanie."
   },
   "verification": {
     "title": "Status weryfikacji",
@@ -1108,7 +1134,11 @@
     "viewPendingRequests": "Zobacz oczekujące prośby",
     "viewProfile": "Zobacz profil",
     "loadErrorTitle": "Nie udało się wczytać terapeutów",
-    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania katalogu terapeutów. Spróbuj ponownie."
+    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania katalogu terapeutów. Spróbuj ponownie.",
+    "cancelErrorDesc": "Coś poszło nie tak podczas anulowania prośby. Spróbuj ponownie.",
+    "cancelErrorTitle": "Nie udało się anulować prośby",
+    "requestErrorDesc": "Coś poszło nie tak podczas wysyłania prośby. Spróbuj ponownie.",
+    "requestErrorTitle": "Nie udało się wysłać prośby"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "Administratorzy mogą jeszcze tego nie widzieć. Skontaktuj się z pomocą techniczną, jeśli nie otrzymasz odpowiedzi.",
@@ -1227,7 +1257,16 @@
       "add": "Dodaj",
       "yearsExperienceLabel": "Lata doświadczenia",
       "yearsExperienceHint": "Opcjonalnie.",
-      "yearsExperiencePlaceholder": "np. 8"
+      "yearsExperiencePlaceholder": "np. 8",
+      "agreementCheckboxPrefix": "Przeczytałem/am i akceptuję",
+      "agreementLinkText": "Umowę terapeuty",
+      "govIdHint": "Używane jednorazowo do weryfikacji Twojej tożsamości przed zatwierdzeniem. Przechowywane bezpiecznie — nigdy nie pokazywane klientom.",
+      "govIdLabel": "Dokument tożsamości wydany przez rząd *",
+      "govIdReplace": "Zamień dokument",
+      "govIdTooLargeDesc": "Prześlij plik mniejszy niż 10 MB.",
+      "govIdTooLargeTitle": "Plik jest za duży",
+      "govIdUpload": "Prześlij dokument",
+      "govIdUploading": "Przesyłanie…"
     },
     "step3": {
       "photoLabel": "Zdjęcie profilowe *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Maksymalnie 1200 znaków",
       "whoIWorkWithRequired": "Opisz, z kim pracujesz najlepiej",
       "availabilitySummaryRequired": "Dodaj krótkie podsumowanie dostępności",
-      "hourlyRateRequired": "Stawka godzinowa jest wymagana"
+      "hourlyRateRequired": "Stawka godzinowa jest wymagana",
+      "firstSessionExpectationsRequired": "Daj klientom znać, czego mogą się spodziewać na pierwszej sesji (co najmniej 10 znaków)",
+      "treatmentPhilosophyRequired": "Podziel się czymś o swojej filozofii leczenia (co najmniej 10 znaków)",
+      "welcomeMessageRequired": "Dodaj krótką wiadomość powitalną do swojego profilu (co najmniej 10 znaków)"
     },
     "wizardSteps": {
       "account": "Konto",

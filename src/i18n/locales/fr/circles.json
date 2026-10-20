@@ -170,6 +170,8 @@
     "onWaitlist": "Sur liste d'attente",
     "fullTryAnother": "Complet. essaie une autre session",
     "joinWaitlist": "Rejoindre la liste d'attente",
-    "join": "Rejoindre"
+    "join": "Rejoindre",
+    "issueMedicalAdvice": "Conseil médical dangereux ou non qualifié",
+    "issueSpam": "Spam"
   }
 }
