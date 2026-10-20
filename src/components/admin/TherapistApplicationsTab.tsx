@@ -39,6 +39,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
+import { reviewApplication, missingRequired } from '@/lib/applicationReview';
+import { ApplicationReviewPanel } from './ApplicationReviewPanel';
 import {
   ApplicationFullDetail,
   type ApplicantProfileExtras,
@@ -80,6 +82,15 @@ interface Application {
     email: string;
     nickname: string | null;
   };
+}
+
+function checksFor(a: Application) {
+  return reviewApplication({
+    ...a,
+    licensing_body: (a as any).licensing_body ?? a.extras?.licensing_body ?? null,
+    country: (a as any).country ?? null,
+    credential: a.credential ?? null,
+  });
 }
 
 
@@ -665,7 +676,8 @@ export function TherapistApplicationsTab() {
                             variant="default"
                             className="bg-primary hover:bg-primary/90"
                             onClick={() => handleApprove(application)}
-                            disabled={processingId === application.id}
+                            disabled={processingId === application.id || missingRequired(checksFor(application)).length > 0}
+                            title={missingRequired(checksFor(application)).length > 0 ? 'Required items are missing' : undefined}
                           >
                             {processingId === application.id ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
@@ -690,6 +702,10 @@ export function TherapistApplicationsTab() {
                       )}
                     </div>
                   </div>
+
+                  {application.status === 'pending' && (
+                    <ApplicationReviewPanel applicationId={application.id} checks={checksFor(application)} />
+                  )}
 
                   {/* Application Details */}
                   <ApplicationDetails application={application} t={t} />
