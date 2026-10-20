@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
@@ -378,6 +379,9 @@ export default function Admin() {
                   <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
                   <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
                 </TabsTrigger>
+                <TabsTrigger value="marketplace" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  Listings
+                </TabsTrigger>
                 <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">{t('tabs.verifications')}</span>
                   <span className="sm:hidden">{t('adminPage.tabsShort.verify')}</span>
@@ -472,6 +476,9 @@ export default function Admin() {
             </TabsContent>
             <TabsContent value="applications" className="space-y-4">
               <TherapistApplicationsTab />
+            </TabsContent>
+            <TabsContent value="marketplace" className="space-y-4">
+              <MarketplaceTab />
             </TabsContent>
             <TabsContent value="verification" className="space-y-4">
               <VerificationRequestsTab />
