@@ -124,6 +124,33 @@
         animation: tl-sweep 1.4s linear infinite;
       }
 
+      /* Shown after a stretch of no progress, so a slow or failing load on a
+         weak connection always leaves something on screen to read and tap —
+         never just the sweep running forever with no way out, and never
+         nothing at all. A sibling of #theralink-loader and #root (not
+         nested in either) so it survives the hand-off from the static HTML
+         loader to the in-app SplashScreen component — that swap happens
+         within ~3s of any React content mounting, which is long before this
+         ever has reason to show, but React mounting the splash is no
+         guarantee the app itself isn't still stuck behind it. */
+      #tl-stuck-hint {
+        display: none;
+        position: fixed; left: 0; right: 0; bottom: 64px; z-index: 10000;
+        flex-direction: column; align-items: center;
+        max-width: 260px; margin: 0 auto;
+        text-align: center;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+      }
+      #tl-stuck-hint.tl-stuck-hint--shown { display: flex; }
+      #tl-stuck-hint p {
+        margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: rgba(30, 58, 47, 0.65);
+      }
+      #tl-stuck-hint button {
+        font-family: inherit; font-size: 13px; color: #1e3a2f;
+        background: transparent; border: 1px solid rgba(74, 124, 106, 0.4);
+        border-radius: 999px; padding: 8px 18px; cursor: pointer;
+      }
+
       @keyframes tl-mark-in { to { opacity: 1; transform: scale(1) translateY(0); } }
       @keyframes tl-rise   { to { opacity: 1; transform: translateY(0); } }
       @keyframes tl-sweep {
@@ -162,21 +189,25 @@
       <div class="tl-wordmark">Theralink</div>
       <div class="tl-underline"></div>
     </div>
+    <div id="tl-stuck-hint">
+      <p>Taking longer than usual to load.</p>
+      <button type="button" id="tl-stuck-retry">Try again</button>
+    </div>
     <script>window.__tlLoaderShownAt = Date.now();</script>
     <div id="root" style="background-color:#f7f4ef"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
-      // Stuck-boot recovery: clear the offline cache once and reload if the
-      // app is wedged. Guarded per tab (sessionStorage) so it can never loop.
+      // Stuck-boot recovery: clear the offline cache and reload if the app is
+      // wedged. The automatic background reload is guarded per tab
+      // (sessionStorage) so it can never loop on its own — but a loop isn't
+      // the failure mode that matters most on a genuinely weak connection:
+      // the reload itself can fail to load too, which previously left the
+      // tab on a blank, silent, un-retryable screen with no sign anything
+      // was ever wrong. The visible hint + manual retry button below are
+      // never gated by that one-shot flag, so there's always a way out that
+      // doesn't depend on a background fetch succeeding unobserved.
       (function () {
-        var recovered = false;
-        var recover = function () {
-          if (recovered) return;
-          recovered = true;
-          try {
-            if (sessionStorage.getItem('tl_boot_recovered') === '1') return;
-            sessionStorage.setItem('tl_boot_recovered', '1');
-          } catch (e) {}
+        var cleanupAndReload = function () {
           var done = function () { window.location.reload(); };
           var tasks = [];
           if (navigator.serviceWorker) {
@@ -192,12 +223,28 @@
           Promise.all(tasks).then(done, done);
         };
 
+        var autoRecovered = false;
+        var autoRecover = function () {
+          if (autoRecovered) return;
+          autoRecovered = true;
+          try {
+            if (sessionStorage.getItem('tl_boot_recovered') === '1') return;
+            sessionStorage.setItem('tl_boot_recovered', '1');
+          } catch (e) {}
+          cleanupAndReload();
+        };
+
+        var isStuck = function () {
+          var root = document.getElementById('root');
+          return !root || root.childElementCount === 0 || !!document.querySelector('[data-tl-splash="true"]');
+        };
+
         // Case 1: the app never mounted at all (stale cached shell from an
         // old service worker, or a chunk that no longer exists) — #root is
         // still empty.
         setTimeout(function () {
           var root = document.getElementById('root');
-          if (!root || root.childElementCount === 0) recover();
+          if (!root || root.childElementCount === 0) autoRecover();
         }, 12000);
 
         // Case 2: the app mounted but is permanently wedged showing only its
@@ -207,8 +254,37 @@
         // internal ~8s auth timeout so a legitimately slow-but-working load
         // is never mistaken for a stuck one.
         setTimeout(function () {
-          if (document.querySelector('[data-tl-splash="true"]')) recover();
+          if (document.querySelector('[data-tl-splash="true"]')) autoRecover();
         }, 18000);
+
+        // Visible hint: fires a little earlier than either automatic case
+        // above (and again on every subsequent load, including the one the
+        // automatic reload itself triggers) so a person is never just
+        // staring at an animated sweep — or, worse, nothing at all — with no
+        // feedback and no action available for 12+ silent seconds. Once
+        // shown it keeps checking and hides itself again if the app goes on
+        // to load successfully a little later — a load that's merely slow,
+        // not actually stuck, shouldn't leave a stale message on screen.
+        setTimeout(function () {
+          if (!isStuck()) return;
+          var hint = document.getElementById('tl-stuck-hint');
+          if (!hint) return;
+          hint.className += ' tl-stuck-hint--shown';
+          var watch = setInterval(function () {
+            if (isStuck()) return;
+            hint.className = hint.className.replace(' tl-stuck-hint--shown', '');
+            clearInterval(watch);
+          }, 1000);
+        }, 9000);
+
+        var retryBtn = document.getElementById('tl-stuck-retry');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', function () {
+            retryBtn.disabled = true;
+            retryBtn.textContent = 'Retrying…';
+            cleanupAndReload();
+          });
+        }
       })();
     </script>
   </body>
