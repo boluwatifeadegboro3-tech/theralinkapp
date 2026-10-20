@@ -336,6 +336,13 @@ export function AppTour() {
     const key = `${storageKey}:${profile.id}`;
     // Fast local guard so the tour never flashes for someone who has seen it.
     if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
+    // Only for new accounts: someone who joined more than 30 days ago never
+    // gets the first-run walkthrough automatically (they can still replay it).
+    const createdAt = (profile as any).created_at ? Date.parse((profile as any).created_at) : NaN;
+    if (Number.isFinite(createdAt) && Date.now() - createdAt > 30 * 24 * 60 * 60 * 1000) {
+      localStorage.setItem(key, '1');
+      return;
+    }
 
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -379,6 +386,9 @@ export function AppTour() {
       }
       timer = setTimeout(() => {
         if (cancelled) return;
+        // The person may have moved on while we waited — never pop the
+        // welcome card over another screen.
+        if (!home.includes(window.location.pathname)) return;
         setVisible(true);
         localStorage.setItem(key, '1');
         void supabase
@@ -494,6 +504,9 @@ export function AppTour() {
   const inSetup = SETUP_ROUTES.some((r) => location.pathname === r || location.pathname.startsWith(`${r}/`));
   const setupDone = isTherapist || !!profile?.onboarding_completed;
   if (inSetup || !setupDone) return null;
+  // The tour only ever lives on the home screen it explains.
+  const homeRoutes = isTherapist ? ['/therapist', '/dashboard'] : ['/dashboard'];
+  if (!homeRoutes.includes(location.pathname)) return null;
 
   return (
     <AnimatePresence>
