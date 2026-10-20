@@ -208,7 +208,13 @@
     "availabilitySection": "Uygunluk",
     "typicalAvailability": "Tipik uygunluk",
     "insurance": "Sigorta",
-    "certifications": "Sertifikalar"
+    "certifications": "Sertifikalar",
+    "attachmentsLabel": "Destekleyici ekler",
+    "governmentIdLabel": "Resmi kimlik belgesi",
+    "headshotLabel": "Vesikalık fotoğraf",
+    "identitySection": "Kimlik doğrulama",
+    "noAttachments": "Yüklenmiş ek yok.",
+    "noGovernmentId": "Yüklenmiş resmi kimlik belgesi yok."
   },
   "circleWaitlistTab": {
     "title": "Çevre Bekleme Listeleri",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "İsteğe bağlı olarak reddetme nedeni belirtebilirsiniz. Bu, başvuru sahibine gösterilecektir.",
     "rejectReasonPlaceholder": "Reddetme nedeni (isteğe bağlı)",
     "cancel": "İptal",
-    "rejectApplicationBtn": "Başvuruyu Reddet"
+    "rejectApplicationBtn": "Başvuruyu Reddet",
+    "rejectionReasonInlineLabel": "Sebep",
+    "reviewedOnLabel": "İncelendi"
   },
   "credentialReview": {
     "dialogTitle": "Belge Başvurusunu İncele",

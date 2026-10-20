@@ -84,7 +84,11 @@
     "saveErrorTitle": "Yanıtlarınız kaydedilemedi",
     "saveErrorDescription": "Bu değerlendirme kaydedilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "point_one": "{{count}} puan",
-    "point_other": "{{count}} puan"
+    "point_other": "{{count}} puan",
+    "cancelConfirmDescription": "Şimdiye kadar verdiğin yanıtlar kaydedilmeyecek.",
+    "cancelConfirmDiscard": "Durdur ve sil",
+    "cancelConfirmKeepGoing": "Devam et",
+    "cancelConfirmTitle": "Bu değerlendirmeyi durdurmak istiyor musun?"
   },
   "trend": {
     "trendTitle": "{{name}} Eğilimi",

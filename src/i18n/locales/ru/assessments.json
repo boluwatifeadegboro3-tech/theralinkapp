@@ -84,7 +84,11 @@
     "submitting": "Отправка...",
     "completeAssessment": "Завершить оценку",
     "saveErrorTitle": "Не удалось сохранить ваши ответы",
-    "saveErrorDescription": "При сохранении этой оценки что-то пошло не так. Пожалуйста, попробуйте снова."
+    "saveErrorDescription": "При сохранении этой оценки что-то пошло не так. Пожалуйста, попробуйте снова.",
+    "cancelConfirmDescription": "Ваши ответы на данный момент не будут сохранены.",
+    "cancelConfirmDiscard": "Остановить и отменить",
+    "cancelConfirmKeepGoing": "Продолжить",
+    "cancelConfirmTitle": "Остановить эту оценку?"
   },
   "trend": {
     "trendTitle": "Динамика {{name}}",

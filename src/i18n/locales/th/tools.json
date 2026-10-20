@@ -31,9 +31,9 @@
             "time": "10 นาที"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "ใบไม้บนลำธาร",
+            "description": "เฝ้ามองความคิดลอยผ่านไปแทนที่จะโต้แย้งกับมัน",
+            "time": "3 นาที"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 นาที"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "การกระทำสวนทาง",
+            "description": "วางแผนก้าวเล็ก ๆ หนึ่งก้าวเพื่อต้านแรงกระตุ้นที่ไม่ช่วยอะไร",
+            "time": "4 นาที"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 นาที"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "เมนูความสุข",
+            "description": "รายการสั้น ๆ ของสิ่งที่ทำให้คุณรู้สึกดีขึ้น พร้อมใช้ในวันที่ท้อแท้",
+            "time": "6 นาที"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 นาที"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "เข็มทิศคุณค่า",
+            "description": "เทียบวันนี้กับสิ่งที่สำคัญ แล้วเลือกหนึ่งก้าว",
+            "time": "5 นาที"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "ตอนนี้คุณรู้สึกอย่างไร?",
     "reducedIntensity": "คุณลดความรุนแรงทางอารมณ์ลงได้ {{points}} คะแนน!",
     "thoughtLabel": "ความคิด:",
-    "balancedLabel": "ความคิดที่สมดุล:"
+    "balancedLabel": "ความคิดที่สมดุล:",
+    "back": "ย้อนกลับ",
+    "cancel": "ยกเลิก",
+    "cancelConfirmDescription": "สิ่งที่คุณเขียนไว้จนถึงตอนนี้ — สถานการณ์ ความคิด หลักฐานต่าง ๆ — จะหายไป การกระทำนี้ย้อนกลับไม่ได้",
+    "cancelConfirmDiscard": "ทิ้ง",
+    "cancelConfirmKeepGoing": "ทำต่อ",
+    "cancelConfirmTitle": "ทิ้งการท้าทายความคิดนี้หรือไม่?"
   },
   "worryTimeScheduler": {
     "title": "ตัวจัดตารางเวลากังวล",

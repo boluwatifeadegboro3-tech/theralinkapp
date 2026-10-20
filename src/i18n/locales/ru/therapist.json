@@ -520,7 +520,29 @@
     "scheduleNotSet": "Расписание не установлено",
     "today": "Сегодня",
     "tomorrow": "Завтра",
-    "at": "в"
+    "at": "в",
+    "addNotePlaceholder": "Запишите заметку об этом круге…",
+    "anonymousMember": "Участник",
+    "incidentType": {
+      "boundary_violation": "Нарушение границ",
+      "harassment": "Домогательства",
+      "medical_advice": "Медицинский совет",
+      "other": "Другое",
+      "self_harm_language": "Высказывания о самоповреждении",
+      "spam": "Спам"
+    },
+    "loggedByYou": "Записано вами",
+    "memberActive": "Активен",
+    "noMembers": "Пока нет участников.",
+    "noReports": "Нет жалоб по этому кругу.",
+    "noteLogged": "Заметка сохранена",
+    "paidOn": "выплачено {{date}}",
+    "payoutHistory": "История выплат",
+    "payoutHistoryDesc": "Сгруппированные выплаты за ваши сессии модерации.",
+    "reportedBy": "Сообщил(а) {{name}}",
+    "sessionsLower": "сессий",
+    "viewMembers": "Участники",
+    "viewReports": "Жалобы"
   },
   "engagement": {
     "title": "Показатель вовлеченности",
@@ -567,7 +589,11 @@
     "acceptError": "Не удалось подтвердить сессию",
     "proposalDeclined": "Предложение отклонено",
     "declineError": "Не удалось отклонить предложение",
-    "proposedOn": "Предложено"
+    "proposedOn": "Предложено",
+    "acceptErrorAlreadyHandled": "На это предложение уже был дан ответ.",
+    "acceptErrorExpired": "Срок действия этого предложения истёк. Попросите терапевта прислать новое время.",
+    "acceptErrorNotFound": "Это предложение больше не существует.",
+    "alreadyHandled": "Это предложение уже обработано — обновляем."
   },
   "verification": {
     "title": "Статус верификации",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Смотреть ожидающие запросы",
     "viewProfile": "Смотреть профиль",
     "loadErrorTitle": "Не удалось загрузить терапевтов",
-    "loadErrorDesc": "Что-то пошло не так при загрузке каталога терапевтов. Попробуйте снова."
+    "loadErrorDesc": "Что-то пошло не так при загрузке каталога терапевтов. Попробуйте снова.",
+    "cancelErrorDesc": "Что-то пошло не так при отмене запроса. Попробуйте ещё раз.",
+    "cancelErrorTitle": "Не удалось отменить запрос",
+    "requestErrorDesc": "Что-то пошло не так при отправке запроса. Попробуйте ещё раз.",
+    "requestErrorTitle": "Не удалось отправить запрос"
   },
   "pending": {
     "signOut": "Выйти",
@@ -2125,7 +2155,16 @@
       "add": "Добавить",
       "yearsExperienceLabel": "Лет опыта",
       "yearsExperienceHint": "Необязательно.",
-      "yearsExperiencePlaceholder": "например, 8"
+      "yearsExperiencePlaceholder": "например, 8",
+      "agreementCheckboxPrefix": "Я прочитал(а) и согласен(на) с",
+      "agreementLinkText": "Договором с терапевтом",
+      "govIdHint": "Используется один раз для подтверждения личности перед одобрением. Хранится в безопасности — никогда не показывается клиентам.",
+      "govIdLabel": "Документ, удостоверяющий личность *",
+      "govIdReplace": "Заменить документ",
+      "govIdTooLargeDesc": "Пожалуйста, загрузите файл размером менее 10МБ.",
+      "govIdTooLargeTitle": "Файл слишком большой",
+      "govIdUpload": "Загрузить документ",
+      "govIdUploading": "Загрузка…"
     },
     "step3": {
       "photoLabel": "Фото профиля *",
@@ -2350,7 +2389,10 @@
       "bioMax": "Максимум 1200 символов",
       "whoIWorkWithRequired": "Пожалуйста, опишите, с кем вы работаете лучше всего",
       "availabilitySummaryRequired": "Пожалуйста, добавьте краткое описание доступности",
-      "hourlyRateRequired": "Необходимо указать почасовую ставку"
+      "hourlyRateRequired": "Необходимо указать почасовую ставку",
+      "firstSessionExpectationsRequired": "Расскажите клиентам, чего ожидать на первой сессии (не менее 10 символов)",
+      "treatmentPhilosophyRequired": "Поделитесь немного о вашей философии лечения (не менее 10 символов)",
+      "welcomeMessageRequired": "Добавьте короткое приветственное сообщение для вашего профиля (не менее 10 символов)"
     },
     "wizardSteps": {
       "account": "Аккаунт",

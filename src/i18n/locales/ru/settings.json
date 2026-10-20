@@ -364,8 +364,10 @@
       "off": "Не напоминать"
     },
     "toasts": {
-      "saveFailedTitle": "Не удалось сохранить"
-    }
+      "saveFailedTitle": "Не удалось сохранить",
+      "saved": "Сохранено"
+    },
+    "helperText": "По вашему местному времени ({{timezone}}). Включайте и выключайте отдельные напоминания выше."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Очистить историю отметок",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Средний",
     "textSizeLarge": "Большой",
     "textSizeSample": "Аа"
+  },
+  "clientDataExportCard": {
+    "description": "Получите копию всего, что вы сохранили в Theralink — чек-ины, оценки, историю «Фокуса дня», выполненные действия и записи инструментов — в формате PDF.",
+    "downloadMyData": "Скачать мои данные",
+    "downloadPdf": "Скачать в PDF",
+    "exportFailedDesc": "Что-то пошло не так. Попробуйте ещё раз.",
+    "exportFailedTitle": "Не удалось подготовить данные",
+    "exportReadyDesc": "Загрузка должна начаться автоматически.",
+    "exportReadyTitle": "Ваши данные готовы",
+    "pdf": {
+      "account": "Аккаунт: {{account}}",
+      "exported": "Экспортировано: {{date}}",
+      "noRecords": "Нет записей.",
+      "sections": {
+        "actionCompletions": "Выполненные действия",
+        "assessments": "Клинические оценки",
+        "checkIns": "Чек-ины",
+        "focusRecommendations": "История «Фокуса дня»",
+        "profile": "Профиль",
+        "toolEntries": "Записи инструментов"
+      },
+      "title": "Ваши данные Theralink"
+    },
+    "preparing": "Подготовка..."
   }
 }

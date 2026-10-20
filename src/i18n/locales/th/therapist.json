@@ -732,7 +732,29 @@
     "scheduleNotSet": "ยังไม่ได้กำหนดตารางเวลา",
     "today": "วันนี้",
     "tomorrow": "พรุ่งนี้",
-    "at": "เวลา"
+    "at": "เวลา",
+    "addNotePlaceholder": "บันทึกข้อความเกี่ยวกับกลุ่มนี้…",
+    "anonymousMember": "สมาชิก",
+    "incidentType": {
+      "boundary_violation": "การล่วงละเมิดขอบเขต",
+      "harassment": "การคุกคาม",
+      "medical_advice": "คำแนะนำทางการแพทย์",
+      "other": "อื่น ๆ",
+      "self_harm_language": "ถ้อยคำเกี่ยวกับการทำร้ายตนเอง",
+      "spam": "สแปม"
+    },
+    "loggedByYou": "บันทึกโดยคุณ",
+    "memberActive": "ใช้งานอยู่",
+    "noMembers": "ยังไม่มีสมาชิก",
+    "noReports": "ไม่มีรายงานสำหรับกลุ่มนี้",
+    "noteLogged": "บันทึกข้อความแล้ว",
+    "paidOn": "จ่ายแล้วเมื่อ {{date}}",
+    "payoutHistory": "ประวัติการจ่ายเงิน",
+    "payoutHistoryDesc": "ยอดจ่ายรวมสำหรับเซสชันการกลั่นกรองของคุณ",
+    "reportedBy": "รายงานโดย {{name}}",
+    "sessionsLower": "เซสชัน",
+    "viewMembers": "สมาชิก",
+    "viewReports": "รายงาน"
   },
   "engagement": {
     "title": "คะแนนการมีส่วนร่วม",
@@ -779,7 +801,11 @@
     "acceptError": "ยืนยันเซสชันไม่สำเร็จ",
     "proposalDeclined": "ปฏิเสธข้อเสนอแล้ว",
     "declineError": "ปฏิเสธข้อเสนอไม่สำเร็จ",
-    "proposedOn": "เสนอเมื่อ"
+    "proposedOn": "เสนอเมื่อ",
+    "acceptErrorAlreadyHandled": "ข้อเสนอนี้ได้รับการตอบกลับไปแล้ว",
+    "acceptErrorExpired": "ข้อเสนอนี้หมดอายุแล้ว ลองขอให้นักบำบัดของคุณส่งเวลาใหม่",
+    "acceptErrorNotFound": "ข้อเสนอนี้ไม่มีอยู่แล้ว",
+    "alreadyHandled": "ข้อเสนอนี้ได้รับการจัดการไปแล้ว — กำลังรีเฟรช"
   },
   "verification": {
     "title": "สถานะการยืนยันตัวตน",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "ดูคำขอที่รอดำเนินการ",
     "viewProfile": "ดูโปรไฟล์",
     "loadErrorTitle": "ไม่สามารถโหลดรายชื่อนักบำบัดได้",
-    "loadErrorDesc": "เกิดข้อผิดพลาดขณะโหลดไดเรกทอรีนักบำบัด กรุณาลองอีกครั้ง"
+    "loadErrorDesc": "เกิดข้อผิดพลาดขณะโหลดไดเรกทอรีนักบำบัด กรุณาลองอีกครั้ง",
+    "cancelErrorDesc": "เกิดข้อผิดพลาดขณะยกเลิกคำขอของคุณ กรุณาลองอีกครั้ง",
+    "cancelErrorTitle": "ไม่สามารถยกเลิกคำขอได้",
+    "requestErrorDesc": "เกิดข้อผิดพลาดขณะส่งคำขอของคุณ กรุณาลองอีกครั้ง",
+    "requestErrorTitle": "ไม่สามารถส่งคำขอได้"
   },
   "pending": {
     "signOut": "ออกจากระบบ",
@@ -2199,7 +2229,16 @@
       "add": "Add",
       "yearsExperienceLabel": "ประสบการณ์ (ปี)",
       "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "เช่น 8"
+      "yearsExperiencePlaceholder": "เช่น 8",
+      "agreementCheckboxPrefix": "ฉันได้อ่านและยอมรับ",
+      "agreementLinkText": "ข้อตกลงนักบำบัด",
+      "govIdHint": "ใช้เพียงครั้งเดียวเพื่อยืนยันตัวตนก่อนการอนุมัติ จัดเก็บอย่างปลอดภัย — ไม่แสดงให้ลูกค้าเห็นเด็ดขาด",
+      "govIdLabel": "บัตรประจำตัวที่ออกโดยรัฐ *",
+      "govIdReplace": "เปลี่ยนบัตรประจำตัว",
+      "govIdTooLargeDesc": "กรุณาอัปโหลดไฟล์ขนาดต่ำกว่า 10MB",
+      "govIdTooLargeTitle": "ไฟล์มีขนาดใหญ่เกินไป",
+      "govIdUpload": "อัปโหลดบัตรประจำตัว",
+      "govIdUploading": "กำลังอัปโหลด…"
     },
     "step3": {
       "photoLabel": "รูปโปรไฟล์ *",
@@ -2441,7 +2480,10 @@
       "bioMax": "สูงสุด 1200 ตัวอักษร",
       "whoIWorkWithRequired": "กรุณาอธิบายว่าคุณทำงานได้ดีที่สุดกับใคร",
       "availabilitySummaryRequired": "กรุณาเพิ่มสรุปเวลาว่างแบบสั้น ๆ",
-      "hourlyRateRequired": "กรุณากรอกอัตราค่าบริการต่อชั่วโมง"
+      "hourlyRateRequired": "กรุณากรอกอัตราค่าบริการต่อชั่วโมง",
+      "firstSessionExpectationsRequired": "บอกลูกค้าว่าควรคาดหวังอะไรในเซสชันแรก (อย่างน้อย 10 ตัวอักษร)",
+      "treatmentPhilosophyRequired": "แบ่งปันแนวคิดในการบำบัดของคุณสักเล็กน้อย (อย่างน้อย 10 ตัวอักษร)",
+      "welcomeMessageRequired": "เพิ่มข้อความต้อนรับสั้น ๆ สำหรับโปรไฟล์ของคุณ (อย่างน้อย 10 ตัวอักษร)"
     },
     "wizardSteps": {
       "account": "Account",

@@ -31,9 +31,9 @@
             "time": "10 dk"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Dere üzerindeki yapraklar",
+            "description": "Düşüncelerle tartışmak yerine akıp gitmelerini izle",
+            "time": "3 dk"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 dk"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Ters eylem",
+            "description": "İşe yaramayan bir dürtüye karşı küçük bir adım planla",
+            "time": "4 dk"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 dk"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Neşe menüsü",
+            "description": "Zor günler için hazır, seni iyi hissettiren şeylerin kısa bir listesi",
+            "time": "6 dk"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 dk"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Değerler pusulası",
+            "description": "Bugünü önemli olanla karşılaştır ve bir adım seç",
+            "time": "5 dk"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Şimdi nasıl hissediyorsunuz?",
     "reducedIntensity": "Duygusal yoğunluğunuzu {{points}} puan azalttınız!",
     "thoughtLabel": "Düşünce:",
-    "balancedLabel": "Dengeli düşünce:"
+    "balancedLabel": "Dengeli düşünce:",
+    "back": "Geri",
+    "cancel": "İptal",
+    "cancelConfirmDescription": "Şimdiye kadar yazdıkların — durum, düşünce, kanıtlar — kaybolacak. Bu geri alınamaz.",
+    "cancelConfirmDiscard": "Sil",
+    "cancelConfirmKeepGoing": "Devam et",
+    "cancelConfirmTitle": "Bu düşünce sorgulamasını silmek istiyor musun?"
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",

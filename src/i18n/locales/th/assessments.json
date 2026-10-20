@@ -84,7 +84,11 @@
     "submitting": "กำลังส่ง...",
     "completeAssessment": "ทำแบบประเมินให้เสร็จสมบูรณ์",
     "saveErrorTitle": "ไม่สามารถบันทึกคำตอบของคุณได้",
-    "saveErrorDescription": "เกิดข้อผิดพลาดขณะบันทึกการประเมินนี้ กรุณาลองใหม่อีกครั้ง"
+    "saveErrorDescription": "เกิดข้อผิดพลาดขณะบันทึกการประเมินนี้ กรุณาลองใหม่อีกครั้ง",
+    "cancelConfirmDescription": "คำตอบที่คุณกรอกไว้จะไม่ถูกบันทึก",
+    "cancelConfirmDiscard": "หยุดและยกเลิก",
+    "cancelConfirmKeepGoing": "ทำต่อ",
+    "cancelConfirmTitle": "หยุดการประเมินนี้หรือไม่?"
   },
   "trend": {
     "trendTitle": "แนวโน้ม {{name}}",
