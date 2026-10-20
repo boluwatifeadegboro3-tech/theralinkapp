@@ -364,8 +364,10 @@
       "off": "ปิด อย่ากระตุ้นฉัน"
     },
     "toasts": {
-      "saveFailedTitle": "บันทึกไม่สำเร็จ"
-    }
+      "saveFailedTitle": "บันทึกไม่สำเร็จ",
+      "saved": "บันทึกแล้ว"
+    },
+    "helperText": "ตามเวลาท้องถิ่นของคุณ ({{timezone}}) เปิดหรือปิดการแจ้งเตือนแต่ละรายการได้ด้านบน"
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "ล้างประวัติการเช็กอิน",
@@ -543,5 +545,29 @@
     "textSizeMedium": "กลาง",
     "textSizeLarge": "ใหญ่",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "รับสำเนาทุกอย่างที่คุณบันทึกไว้ใน Theralink — เช็กอิน แบบประเมิน ประวัติโฟกัสวันนี้ สิ่งที่ทำสำเร็จ และบันทึกเครื่องมือต่าง ๆ — เป็นไฟล์ PDF",
+    "downloadMyData": "ดาวน์โหลดข้อมูลของฉัน",
+    "downloadPdf": "ดาวน์โหลดเป็น PDF",
+    "exportFailedDesc": "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",
+    "exportFailedTitle": "ไม่สามารถเตรียมข้อมูลของคุณได้",
+    "exportReadyDesc": "การดาวน์โหลดจะเริ่มโดยอัตโนมัติ",
+    "exportReadyTitle": "ข้อมูลของคุณพร้อมแล้ว",
+    "pdf": {
+      "account": "บัญชี: {{account}}",
+      "exported": "ส่งออกเมื่อ: {{date}}",
+      "noRecords": "ไม่มีข้อมูล",
+      "sections": {
+        "actionCompletions": "การกระทำที่เสร็จสิ้น",
+        "assessments": "แบบประเมินทางคลินิก",
+        "checkIns": "เช็กอิน",
+        "focusRecommendations": "ประวัติโฟกัสวันนี้",
+        "profile": "โปรไฟล์",
+        "toolEntries": "บันทึกเครื่องมือ"
+      },
+      "title": "ข้อมูล Theralink ของคุณ"
+    },
+    "preparing": "กำลังเตรียม..."
   }
 }

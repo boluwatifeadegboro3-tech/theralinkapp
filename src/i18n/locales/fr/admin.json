@@ -208,7 +208,13 @@
     "submitted": "Soumis",
     "insurance": "Assurance",
     "certifications": "Certifications",
-    "noDocuments": "Aucun document téléversé."
+    "noDocuments": "Aucun document téléversé.",
+    "attachmentsLabel": "Pièces jointes à l'appui",
+    "governmentIdLabel": "Pièce d'identité officielle",
+    "headshotLabel": "Photo de profil",
+    "identitySection": "Vérification d'identité",
+    "noAttachments": "Aucune pièce jointe téléversée.",
+    "noGovernmentId": "Aucune pièce d'identité téléversée."
   },
   "circleWaitlistTab": {
     "title": "Listes d'Attente des Cercles",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Indiquez éventuellement un motif de rejet. Il sera visible par le candidat.",
     "rejectReasonPlaceholder": "Motif du rejet (facultatif)",
     "cancel": "Annuler",
-    "rejectApplicationBtn": "Rejeter la Candidature"
+    "rejectApplicationBtn": "Rejeter la Candidature",
+    "rejectionReasonInlineLabel": "Motif",
+    "reviewedOnLabel": "Examinée"
   },
   "credentialReview": {
     "dialogTitle": "Examiner la Candidature de Qualification",

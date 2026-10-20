@@ -489,7 +489,9 @@
       "setLongerGoal": "Đặt một mục tiêu dài hạn hơn",
       "forMorning": "Cho buổi sáng này",
       "forAfternoon": "Cho buổi chiều này",
-      "forEvening": "Cho buổi tối này"
+      "forEvening": "Cho buổi tối này",
+      "goalStepsNoteOne": "1 trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →",
+      "goalStepsNoteOther": "{{count}} trong các bước hôm nay cũng được tính vào trọng tâm của bạn: {{label}}. Xem tiến độ của bạn →"
     }
   },
   "checkInFlow": {
@@ -945,7 +947,8 @@
       "preparing": "Đang chuẩn bị…",
       "shareMonth": "Chia sẻ tháng này",
       "downloadImage": "Tải xuống dưới dạng hình ảnh",
-      "seeSection": "Xem tổng kết tháng của bạn"
+      "seeSection": "Xem tổng kết tháng của bạn",
+      "notEnoughData": "Chưa đủ lượt điểm danh trong tháng trước để tổng hợp đánh giá — hãy quay lại khi bạn đã ghi thêm vài lần."
     },
     "weeklyFeedback": {
       "thanks": "Cảm ơn bạn — điều đó giúp chúng tôi cải thiện Theralink.",
@@ -1633,7 +1636,10 @@
         "thisAfternoon": "Chiều nay",
         "tonight": "Tối nay",
         "alsoToday": "Cũng trong hôm nay"
-      }
+      },
+      "fallbackStepsNote": "Đây là gợi ý trong lúc kế hoạch đã theo dõi của bạn đang tải — chúng sẽ không được đánh dấu hoàn thành ở đây.",
+      "markDone": "Đánh dấu hoàn thành",
+      "stepsAlsoOnDashboard": "Xem tất cả các bước hôm nay trong Trọng tâm hôm nay →"
     }
   },
   "journalNewEntryPage": {
@@ -1976,6 +1982,12 @@
         "label": "Thư viện",
         "description": "Bài đọc và chương trình dài hơn, theo yêu cầu."
       }
+    },
+    "focusTile": {
+      "dayProgress": "Ngày {{day}}/{{total}} · các bước hôm nay",
+      "myFocus": "Trọng tâm của tôi: {{area}}",
+      "pickArea": "Chọn một lĩnh vực và nhận kế hoạch kèm lịch trình.",
+      "setFocus": "Đặt trọng tâm"
     }
   },
   "carryingManagerDialog": {
@@ -2131,7 +2143,8 @@
     "done": "Xong",
     "removeAriaLabel": "Xóa {{label}} khỏi công việc đã lưu",
     "removeTitle": "Xóa khỏi công việc đã lưu",
-    "seeAll": "Xem tất cả"
+    "seeAll": "Xem tất cả",
+    "mostRecent": "Gần đây nhất: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Quay lại bảng điều khiển",
@@ -2145,6 +2158,11 @@
     "meta": {
       "title": "Công việc đã lưu",
       "description": "Mọi thứ bạn đã bắt đầu và lưu lại — tiếp tục từ chỗ bạn đã dừng."
+    },
+    "groups": {
+      "exercises": "Bài tập",
+      "guidedTracks": "Chương trình có hướng dẫn",
+      "writing": "Viết"
     }
   },
   "sectionHeader": {
@@ -2343,7 +2361,8 @@
     "open": "Mở",
     "completed": "Đã hoàn thành",
     "steadySteps": "Các bước ổn định",
-    "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}"
+    "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}",
+    "seeGoalProgress": "Xem tiến độ mục tiêu của bạn →"
   },
   "activityPage": {
     "title": "Hoạt động & Chuỗi ngày",
@@ -2432,7 +2451,9 @@
       "changes": "Thêm vài lượt điểm danh với tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng sẽ giúp những thay đổi hiển thị ở đây.",
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "goingWell": "Những khoảnh khắc bình yên, ổn định hơn sẽ xuất hiện ở đây sau khi cùng một điều xảy ra nhiều hơn một lần.",
-      "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó."
+      "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó.",
+      "carrying": "Khi bạn đã ghi lại vài lần điểm danh về cùng một điều bạn đang mang theo, mục này sẽ cho thấy nó đang thay đổi ra sao.",
+      "changingEmpty": "Chưa có gì để hiển thị — khi bạn đã điểm danh vài lần trong hai giai đoạn, hoặc duy trì một thói quen trong vài tuần, những gì đang thay đổi với bạn sẽ xuất hiện ở đây."
     },
     "doItNow": "Làm ngay",
     "tryIt": "Thử ngay",
@@ -2480,7 +2501,13 @@
     },
     "showMoreExploring_one": "Hiển thị thêm {{count}}",
     "showMoreExploring_other": "Hiển thị thêm {{count}}",
-    "oftenComesUpWith": "Thường xuất hiện cùng với: {{labels}}"
+    "oftenComesUpWith": "Thường xuất hiện cùng với: {{labels}}",
+    "carrying": {
+      "title": "Những gì đã thay đổi với điều bạn đang mang theo"
+    },
+    "habitImpact": {
+      "title": "Kể từ khi bạn bắt đầu theo dõi điều này"
+    }
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -2602,7 +2629,9 @@
     "closeTheDay": "Khép lại ngày",
     "next": "Tiếp theo",
     "doneTitle": "Vậy là đủ cho tối nay rồi.",
-    "doneBody": "Bạn đã khép lại ngày. Hãy ngủ khi bạn có thể."
+    "doneBody": "Bạn đã khép lại ngày. Hãy ngủ khi bạn có thể.",
+    "backToDashboard": "Quay lại trang chính",
+    "seeInHistory": "Xem trong lịch sử của bạn"
   },
   "focusAreasPage": {
     "back": "Quay lại",
@@ -2766,7 +2795,11 @@
       "momentAngerVent": "Tức giận — đã viết",
       "momentAnxiousWrite": "Lo lắng — đã viết",
       "momentCantSleepWrite": "Không ngủ được — đã viết",
-      "momentNumbWrite": "Tê liệt cảm xúc — đã viết"
+      "momentNumbWrite": "Tê liệt cảm xúc — đã viết",
+      "joyMenu": "Danh sách niềm vui",
+      "leavesOnStream": "Lá trôi trên dòng suối",
+      "oppositeAction": "Hành động đối lập",
+      "valuesCompass": "La bàn giá trị"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",
@@ -2897,7 +2930,10 @@
       "whySteady": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
       "whySteadyPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
       "whySteadyWhen": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
-      "whySteadyWhenPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}."
+      "whySteadyWhenPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
+      "whyMemory": "Liên tục xuất hiện trong các lượt điểm danh, nhật ký và các cuộc trò chuyện của bạn với Thera — {{count}} lần tính đến nay.",
+      "contextNote": "Lần trước bạn đã nói: \"{{note}}\".",
+      "contextRelated": "Thường xuất hiện cùng với {{related}}."
     },
     "help": {
       "defaultActionLabel": "Một hành động",
@@ -2905,7 +2941,11 @@
       "worthTrying": "{{label}} đã hữu ích ít nhất một lần.",
       "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không.",
       "momentWorthTrying": "Vượt qua \"{{label}}\" đã hữu ích ít nhất một lần.",
-      "momentNotEnoughEvidence": "Bạn đã vượt qua \"{{label}}\"; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
+      "momentNotEnoughEvidence": "Bạn đã vượt qua \"{{label}}\"; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không.",
+      "triedMultipleHelped": "Đã giúp ích {{helpful}} trong số {{total}} lần bạn thử.",
+      "triedMultipleNotEnough": "Đã thử {{total}} lần — Theralink vẫn đang tìm hiểu điều này phù hợp với bạn như thế nào.",
+      "triedOnceHelped": "Đã giúp ích trong lần duy nhất bạn thử.",
+      "triedOnceNotEnough": "Mới thử một lần — Theralink vẫn đang tìm hiểu điều này phù hợp với bạn như thế nào."
     },
     "action": {
       "markedHelpful": "Đánh dấu là hữu ích",
@@ -2929,6 +2969,16 @@
       "mentioned": "{{label}} đã xuất hiện trong {{count}} lần kiểm tra.",
       "better": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn tốt hơn bình thường.",
       "harder": "Trong {{count}} lần kiểm tra có đề cập đến {{label}}, tâm trạng của bạn kém hơn bình thường."
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này.",
+      "sentenceEasing": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này — tâm trạng đã nhẹ nhõm hơn so với trước.",
+      "sentenceFlat": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này — nhìn chung tương tự như trước.",
+      "sentenceHarder": "{{count}} lượt điểm danh đã ghi cho \"{{label}}\" trong giai đoạn này — cảm thấy khó khăn hơn trước."
+    },
+    "habit": {
+      "sentenceBanded": "Bạn đã có {{when}} tốt hơn kể từ khi bắt đầu theo dõi \"{{habit}}\".",
+      "sentenceOverall": "Tâm trạng của bạn đã tốt hơn kể từ khi bắt đầu theo dõi \"{{habit}}\"."
     }
   },
   "notices": {

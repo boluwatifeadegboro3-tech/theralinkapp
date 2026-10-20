@@ -364,8 +364,10 @@
       "off": "Aus. Keine Erinnerung senden"
     },
     "toasts": {
-      "saveFailedTitle": "Konnte nicht gespeichert werden"
-    }
+      "saveFailedTitle": "Konnte nicht gespeichert werden",
+      "saved": "Gespeichert"
+    },
+    "helperText": "In Ihrer Ortszeit ({{timezone}}). Einzelne Erinnerungen oben ein- oder ausschalten."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Check-in-Verlauf löschen",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Mittel",
     "textSizeLarge": "Groß",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Erhalten Sie eine Kopie von allem, was Sie in Theralink gespeichert haben - Check-ins, Einschätzungen, Verlauf des Fokus des Tages, abgeschlossene Aktionen und Tool-Einträge - als PDF.",
+    "downloadMyData": "Meine Daten herunterladen",
+    "downloadPdf": "Als PDF herunterladen",
+    "exportFailedDesc": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "exportFailedTitle": "Ihre Daten konnten nicht vorbereitet werden",
+    "exportReadyDesc": "Der Download sollte automatisch starten.",
+    "exportReadyTitle": "Ihre Daten sind bereit",
+    "pdf": {
+      "account": "Konto: {{account}}",
+      "exported": "Exportiert: {{date}}",
+      "noRecords": "Keine Einträge.",
+      "sections": {
+        "actionCompletions": "Abgeschlossene Aktionen",
+        "assessments": "Klinische Einschätzungen",
+        "checkIns": "Check-ins",
+        "focusRecommendations": "Verlauf des Fokus des Tages",
+        "profile": "Profil",
+        "toolEntries": "Tool-Einträge"
+      },
+      "title": "Ihre Theralink-Daten"
+    },
+    "preparing": "Wird vorbereitet..."
   }
 }

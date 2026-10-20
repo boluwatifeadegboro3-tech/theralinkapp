@@ -208,7 +208,13 @@
     "submitted": "제출됨",
     "insurance": "보험",
     "certifications": "자격증",
-    "noDocuments": "업로드된 서류가 없습니다."
+    "noDocuments": "업로드된 서류가 없습니다.",
+    "attachmentsLabel": "첨부 자료",
+    "governmentIdLabel": "정부 발급 신분증",
+    "headshotLabel": "증명사진",
+    "identitySection": "신원 확인",
+    "noAttachments": "업로드된 첨부 자료가 없습니다.",
+    "noGovernmentId": "업로드된 신분증이 없습니다."
   },
   "circleWaitlistTab": {
     "title": "서클 대기자 명단",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "거부 이유를 선택적으로 입력할 수 있습니다. 이 내용은 신청자에게 표시됩니다.",
     "rejectReasonPlaceholder": "거부 이유(선택)",
     "cancel": "취소",
-    "rejectApplicationBtn": "신청 거부하기"
+    "rejectApplicationBtn": "신청 거부하기",
+    "rejectionReasonInlineLabel": "사유",
+    "reviewedOnLabel": "검토 완료"
   },
   "credentialReview": {
     "dialogTitle": "자격 신청 검토",

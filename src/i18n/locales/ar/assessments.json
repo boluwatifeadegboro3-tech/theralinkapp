@@ -84,7 +84,11 @@
     "submitting": "جارٍ الإرسال...",
     "completeAssessment": "إكمال التقييم",
     "saveErrorTitle": "تعذّر حفظ إجاباتك",
-    "saveErrorDescription": "حدث خطأ ما أثناء حفظ هذا التقييم. يرجى المحاولة مرة أخرى."
+    "saveErrorDescription": "حدث خطأ ما أثناء حفظ هذا التقييم. يرجى المحاولة مرة أخرى.",
+    "cancelConfirmDescription": "لن تُحفظ إجاباتك حتى الآن.",
+    "cancelConfirmDiscard": "إيقاف وتجاهل",
+    "cancelConfirmKeepGoing": "متابعة",
+    "cancelConfirmTitle": "إيقاف هذا التقييم؟"
   },
   "trend": {
     "trendTitle": "اتجاه {{name}}",

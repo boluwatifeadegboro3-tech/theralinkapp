@@ -208,7 +208,13 @@
     "submitted": "ส่งแล้ว",
     "insurance": "ประกัน",
     "certifications": "ใบรับรอง",
-    "noDocuments": "ไม่มีเอกสารที่อัปโหลด"
+    "noDocuments": "ไม่มีเอกสารที่อัปโหลด",
+    "attachmentsLabel": "เอกสารแนบประกอบ",
+    "governmentIdLabel": "บัตรประจำตัวที่ออกโดยรัฐ",
+    "headshotLabel": "รูปถ่ายหน้าตรง",
+    "identitySection": "การยืนยันตัวตน",
+    "noAttachments": "ยังไม่มีการอัปโหลดเอกสารแนบ",
+    "noGovernmentId": "ยังไม่มีการอัปโหลดบัตรประจำตัว"
   },
   "circleWaitlistTab": {
     "title": "รายชื่อรอของ Circle",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "คุณสามารถระบุเหตุผลในการปฏิเสธได้ (ไม่บังคับ) ผู้สมัครจะเห็นข้อมูลนี้",
     "rejectReasonPlaceholder": "เหตุผลในการปฏิเสธ (ไม่บังคับ)",
     "cancel": "ยกเลิก",
-    "rejectApplicationBtn": "ปฏิเสธใบสมัคร"
+    "rejectApplicationBtn": "ปฏิเสธใบสมัคร",
+    "rejectionReasonInlineLabel": "เหตุผล",
+    "reviewedOnLabel": "ตรวจสอบแล้วเมื่อ"
   },
   "credentialReview": {
     "dialogTitle": "ตรวจสอบใบสมัครหลักฐานคุณสมบัติ",

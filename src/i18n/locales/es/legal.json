@@ -89,7 +89,8 @@
     "section13Title": "13. Contacto",
     "section13Intro": "Si tiene preguntas sobre esta política o sobre sus datos:",
     "section13Email": "Correo electrónico: <1>info@theralinkapp.me</1>",
-    "section13Location": "Ubicación: Reino Unido"
+    "section13Location": "Ubicación: Reino Unido",
+    "section8Ai": "Un proveedor de procesamiento de IA (actualmente Lovable AI Gateway), utilizado para generar preguntas de check-in, reflexiones y las respuestas de chat de Thera - el contenido de tus check-ins y chats se envía a este proveedor para generar esas respuestas, bajo un acuerdo de procesamiento de datos, y no se utiliza para entrenar sus modelos"
   },
   "terms": {
     "brandName": "Theralink",

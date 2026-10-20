@@ -170,6 +170,8 @@
     "onWaitlist": "Bekleme Listesinde",
     "fullTryAnother": "Dolu. başka bir seans dene",
     "joinWaitlist": "Bekleme Listesine Katıl",
-    "join": "Katıl"
+    "join": "Katıl",
+    "issueMedicalAdvice": "Güvensiz veya yetkisiz tıbbi tavsiye",
+    "issueSpam": "Spam"
   }
 }

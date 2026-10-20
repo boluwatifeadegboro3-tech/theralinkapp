@@ -489,7 +489,9 @@
       "setLongerGoal": "Establecer una meta a largo plazo",
       "forMorning": "Para esta mañana",
       "forAfternoon": "Para esta tarde",
-      "forEvening": "Para esta noche"
+      "forEvening": "Para esta noche",
+      "goalStepsNoteOne": "1 de los pasos de hoy también cuenta para tu enfoque: {{label}}. Ver tu progreso →",
+      "goalStepsNoteOther": "{{count}} de los pasos de hoy también cuentan para tu enfoque: {{label}}. Ver tu progreso →"
     }
   },
   "checkInFlow": {
@@ -947,7 +949,8 @@
       "steadierDays": "Días más estables",
       "harderDays": "Días más difíciles",
       "searchCta": "Buscar en theralinkapp.me",
-      "seeSection": "Ver tu resumen del mes"
+      "seeSection": "Ver tu resumen del mes",
+      "notEnoughData": "Todavía no hay suficientes check-ins del mes pasado para armar un resumen — vuelve cuando hayas registrado algunos."
     },
     "weeklyFeedback": {
       "thanks": "Gracias — eso nos ayuda a mejorar Theralink.",
@@ -1635,7 +1638,10 @@
         "thisAfternoon": "Esta tarde",
         "tonight": "Esta noche",
         "alsoToday": "También hoy"
-      }
+      },
+      "fallbackStepsNote": "Estas son sugerencias mientras carga tu plan registrado — no se podrán marcar aquí.",
+      "markDone": "Marcar como hecho",
+      "stepsAlsoOnDashboard": "Ver todos los pasos de hoy en el Enfoque del día →"
     }
   },
   "journalNewEntryPage": {
@@ -1978,6 +1984,12 @@
         "label": "Biblioteca",
         "description": "Lecturas y programas más largos, bajo demanda."
       }
+    },
+    "focusTile": {
+      "dayProgress": "Día {{day}} de {{total}} · pasos de hoy",
+      "myFocus": "Mi enfoque: {{area}}",
+      "pickArea": "Elige un área y obtén un plan con calendario.",
+      "setFocus": "Definir un enfoque"
     }
   },
   "carryingManagerDialog": {
@@ -2133,7 +2145,8 @@
     "done": "Hecho",
     "removeAriaLabel": "Quitar {{label}} del trabajo guardado",
     "removeTitle": "Quitar del trabajo guardado",
-    "seeAll": "Ver todo"
+    "seeAll": "Ver todo",
+    "mostRecent": "Más reciente: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Volver al panel",
@@ -2147,6 +2160,11 @@
     "meta": {
       "title": "Trabajo guardado",
       "description": "Todo lo que has comenzado y guardado — retómalo justo donde lo dejaste."
+    },
+    "groups": {
+      "exercises": "Ejercicios",
+      "guidedTracks": "Programas guiados",
+      "writing": "Escritura"
     }
   },
   "sectionHeader": {
@@ -2345,7 +2363,8 @@
     "open": "Abrir",
     "completed": "Completado",
     "steadySteps": "Pasos estables",
-    "yourFocus": "Tu enfoque (tu plan a largo plazo): {{label}}"
+    "yourFocus": "Tu enfoque (tu plan a largo plazo): {{label}}",
+    "seeGoalProgress": "Ver el progreso de tu objetivo →"
   },
   "activityPage": {
     "title": "Actividad y Racha",
@@ -2434,7 +2453,9 @@
       "changes": "Unos cuantos registros más con ánimo, sueño, estrés o energía harán visibles los cambios aquí.",
       "patterns": "Los temas recurrentes aparecerán después de que lo mismo aparezca más de una vez.",
       "goingWell": "Los momentos más tranquilos y estables aparecerán aquí después de que el mismo se repita más de una vez.",
-      "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde."
+      "helps": "Completa una acción y di cómo se sintió. Theralink solo llamará útil a algo cuando tu comentario lo respalde.",
+      "carrying": "Una vez que hayas registrado algunos check-ins sobre lo mismo que estás llevando, aquí se mostrará cómo va cambiando.",
+      "changingEmpty": "Todavía no hay nada que mostrar — una vez que te hayas registrado varias veces en dos períodos, o hayas mantenido un hábito durante un par de semanas, lo que está cambiando para ti aparecerá aquí."
     },
     "doItNow": "Hazlo ahora",
     "tryIt": "Probarlo",
@@ -2482,7 +2503,13 @@
     },
     "showMoreExploring_one": "Mostrar {{count}} más",
     "showMoreExploring_other": "Mostrar {{count}} más",
-    "oftenComesUpWith": "Suele aparecer junto con: {{labels}}"
+    "oftenComesUpWith": "Suele aparecer junto con: {{labels}}",
+    "carrying": {
+      "title": "Qué ha cambiado en lo que estás llevando"
+    },
+    "habitImpact": {
+      "title": "Desde que empezaste a seguir esto"
+    }
   },
   "historyPage": {
     "eyebrow": "Historial",
@@ -2604,7 +2631,9 @@
     "closeTheDay": "Cerrar el día",
     "next": "Siguiente",
     "doneTitle": "Eso es suficiente por esta noche.",
-    "doneBody": "Cerraste el día. Duerme cuando puedas."
+    "doneBody": "Cerraste el día. Duerme cuando puedas.",
+    "backToDashboard": "Volver al panel",
+    "seeInHistory": "Verlo en tu historial"
   },
   "focusAreasPage": {
     "back": "Atrás",
@@ -2768,7 +2797,11 @@
       "momentAngerVent": "Ira — escrita",
       "momentAnxiousWrite": "Ansiedad — escrita",
       "momentCantSleepWrite": "No puedo dormir — escrito",
-      "momentNumbWrite": "Entumecimiento — escrito"
+      "momentNumbWrite": "Entumecimiento — escrito",
+      "joyMenu": "Menú de alegría",
+      "leavesOnStream": "Hojas en el arroyo",
+      "oppositeAction": "Acción opuesta",
+      "valuesCompass": "Brújula de valores"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",
@@ -2899,7 +2932,10 @@
       "whySteady": "Mencionado {{count}} vez en este período.",
       "whySteadyPlural": "Mencionado {{count}} veces en este período.",
       "whySteadyWhen": "Mencionado {{count}} vez en este período, mayormente {{when}}.",
-      "whySteadyWhenPlural": "Mencionado {{count}} veces en este período, mayormente {{when}}."
+      "whySteadyWhenPlural": "Mencionado {{count}} veces en este período, mayormente {{when}}.",
+      "whyMemory": "Sigue apareciendo en tus check-ins, tu diario y tus conversaciones con Thera — {{count}} veces hasta ahora.",
+      "contextNote": "La última vez dijiste: \"{{note}}\".",
+      "contextRelated": "Suele aparecer junto a {{related}}."
     },
     "help": {
       "defaultActionLabel": "Una acción",
@@ -2907,7 +2943,11 @@
       "worthTrying": "{{label}} ayudó al menos una vez.",
       "notEnoughEvidence": "Probaste {{label}}; Theralink todavía está aprendiendo cómo encaja.",
       "momentWorthTrying": "Trabajar en «{{label}}» ayudó al menos una vez.",
-      "momentNotEnoughEvidence": "Trabajaste en «{{label}}»; Theralink todavía está aprendiendo cómo encaja."
+      "momentNotEnoughEvidence": "Trabajaste en «{{label}}»; Theralink todavía está aprendiendo cómo encaja.",
+      "triedMultipleHelped": "Ayudó {{helpful}} de las {{total}} veces que lo intentaste.",
+      "triedMultipleNotEnough": "Lo has intentado {{total}} veces hasta ahora — Theralink todavía está aprendiendo cómo te funciona esto.",
+      "triedOnceHelped": "Ayudó la única vez que lo intentaste.",
+      "triedOnceNotEnough": "Lo has intentado una vez hasta ahora — Theralink todavía está aprendiendo cómo te funciona esto."
     },
     "action": {
       "markedHelpful": "Marcado como útil",
@@ -2931,6 +2971,16 @@
       "mentioned": "{{label}} apareció en {{count}} registros.",
       "better": "En los {{count}} registros que mencionaron {{label}}, tu estado de ánimo fue más alto de lo habitual.",
       "harder": "En los {{count}} registros que mencionaron {{label}}, tu estado de ánimo fue más bajo de lo habitual."
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-ins registrados sobre «{{label}}» en este período.",
+      "sentenceEasing": "{{count}} check-ins registrados sobre «{{label}}» en este período — el ánimo ha ido mejorando respecto a antes.",
+      "sentenceFlat": "{{count}} check-ins registrados sobre «{{label}}» en este período — en general similar a antes.",
+      "sentenceHarder": "{{count}} check-ins registrados sobre «{{label}}» en este período — se ha sentido más difícil que antes."
+    },
+    "habit": {
+      "sentenceBanded": "Has tenido mejor {{when}} desde que empezaste a seguir «{{habit}}».",
+      "sentenceOverall": "Tu ánimo ha mejorado desde que empezaste a seguir «{{habit}}»."
     }
   },
   "notices": {

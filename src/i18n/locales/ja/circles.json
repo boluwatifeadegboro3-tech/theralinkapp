@@ -170,6 +170,8 @@
     "onWaitlist": "キャンセル待ち中",
     "fullTryAnother": "満席です。別のセッションをお試しください",
     "joinWaitlist": "キャンセル待ちに登録",
-    "join": "参加する"
+    "join": "参加する",
+    "issueMedicalAdvice": "安全でない、または不適切な医療アドバイス",
+    "issueSpam": "スパム"
   }
 }

@@ -520,7 +520,29 @@
     "scheduleNotSet": "Horaire non défini",
     "today": "Aujourd'hui",
     "tomorrow": "Demain",
-    "at": "à"
+    "at": "à",
+    "addNotePlaceholder": "Noter une remarque sur ce cercle…",
+    "anonymousMember": "Membre",
+    "incidentType": {
+      "boundary_violation": "Violation de limites",
+      "harassment": "Harcèlement",
+      "medical_advice": "Conseil médical",
+      "other": "Autre",
+      "self_harm_language": "Propos d'automutilation",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Noté par vous",
+    "memberActive": "Actif",
+    "noMembers": "Aucun membre pour l'instant.",
+    "noReports": "Aucun signalement pour ce cercle.",
+    "noteLogged": "Remarque enregistrée",
+    "paidOn": "payé le {{date}}",
+    "payoutHistory": "Historique des versements",
+    "payoutHistoryDesc": "Versements groupés pour vos séances de modération.",
+    "reportedBy": "Signalé par {{name}}",
+    "sessionsLower": "séances",
+    "viewMembers": "Membres",
+    "viewReports": "Signalements"
   },
   "engagement": {
     "title": "Score d'Engagement",
@@ -567,7 +589,11 @@
     "acceptError": "Erreur lors de la confirmation",
     "proposalDeclined": "Proposition refusée",
     "declineError": "Erreur lors du refus",
-    "proposedOn": "Proposé le"
+    "proposedOn": "Proposé le",
+    "acceptErrorAlreadyHandled": "Il a déjà été répondu à cette proposition.",
+    "acceptErrorExpired": "Cette proposition a expiré. Demandez à votre thérapeute de proposer un nouveau créneau.",
+    "acceptErrorNotFound": "Cette proposition n'existe plus.",
+    "alreadyHandled": "Cette proposition a déjà été traitée — actualisation en cours."
   },
   "verification": {
     "title": "Statut de Vérification",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Voir les demandes en attente",
     "viewProfile": "Voir le profil",
     "loadErrorTitle": "Impossible de charger les thérapeutes",
-    "loadErrorDesc": "Une erreur s'est produite lors du chargement de l'annuaire des thérapeutes. Veuillez réessayer."
+    "loadErrorDesc": "Une erreur s'est produite lors du chargement de l'annuaire des thérapeutes. Veuillez réessayer.",
+    "cancelErrorDesc": "Une erreur s'est produite lors de l'annulation de votre demande. Veuillez réessayer.",
+    "cancelErrorTitle": "Impossible d'annuler la demande",
+    "requestErrorDesc": "Une erreur s'est produite lors de l'envoi de votre demande. Veuillez réessayer.",
+    "requestErrorTitle": "Impossible d'envoyer la demande"
   },
   "pending": {
     "signOut": "Se déconnecter",
@@ -2199,7 +2229,16 @@
       "add": "Ajouter",
       "yearsExperienceLabel": "Années d'expérience",
       "yearsExperienceHint": "Facultatif.",
-      "yearsExperiencePlaceholder": "ex. 8"
+      "yearsExperiencePlaceholder": "ex. 8",
+      "agreementCheckboxPrefix": "J'ai lu et j'accepte le",
+      "agreementLinkText": "Accord thérapeute",
+      "govIdHint": "Utilisée une seule fois pour vérifier votre identité avant approbation. Stockée en sécurité — jamais visible des client·e·s.",
+      "govIdLabel": "Pièce d'identité officielle *",
+      "govIdReplace": "Remplacer la pièce d'identité",
+      "govIdTooLargeDesc": "Veuillez téléverser un fichier de moins de 10 Mo.",
+      "govIdTooLargeTitle": "Fichier trop volumineux",
+      "govIdUpload": "Téléverser une pièce d'identité",
+      "govIdUploading": "Téléversement…"
     },
     "step3": {
       "photoLabel": "Photo de profil *",
@@ -2441,7 +2480,10 @@
       "bioMax": "1200 caractères maximum",
       "whoIWorkWithRequired": "Veuillez décrire avec qui vous travaillez le mieux",
       "availabilitySummaryRequired": "Veuillez ajouter un court résumé de disponibilité",
-      "hourlyRateRequired": "Le tarif horaire est requis"
+      "hourlyRateRequired": "Le tarif horaire est requis",
+      "firstSessionExpectationsRequired": "Indiquez à vos client·e·s à quoi s'attendre lors de la première séance (au moins 10 caractères)",
+      "treatmentPhilosophyRequired": "Partagez un peu votre philosophie de traitement (au moins 10 caractères)",
+      "welcomeMessageRequired": "Ajoutez un court message de bienvenue pour votre profil (au moins 10 caractères)"
     },
     "wizardSteps": {
       "account": "Compte",

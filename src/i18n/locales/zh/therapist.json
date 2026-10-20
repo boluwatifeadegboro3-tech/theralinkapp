@@ -520,7 +520,29 @@
     "scheduleNotSet": "排程未设置",
     "today": "今天",
     "tomorrow": "明天",
-    "at": "于"
+    "at": "于",
+    "addNotePlaceholder": "记录关于这个圈子的备注…",
+    "anonymousMember": "成员",
+    "incidentType": {
+      "boundary_violation": "边界侵犯",
+      "harassment": "骚扰",
+      "medical_advice": "医疗建议",
+      "other": "其他",
+      "self_harm_language": "自残相关言论",
+      "spam": "垃圾信息"
+    },
+    "loggedByYou": "由您记录",
+    "memberActive": "活跃",
+    "noMembers": "暂无成员。",
+    "noReports": "此圈子暂无举报。",
+    "noteLogged": "备注已记录",
+    "paidOn": "已于 {{date}} 支付",
+    "payoutHistory": "付款历史",
+    "payoutHistoryDesc": "您的主持工作的批量付款记录。",
+    "reportedBy": "由 {{name}} 举报",
+    "sessionsLower": "次会话",
+    "viewMembers": "成员",
+    "viewReports": "举报"
   },
   "engagement": {
     "title": "参与度评分",
@@ -567,7 +589,11 @@
     "acceptError": "确认会话失败",
     "proposalDeclined": "提议已拒绝",
     "declineError": "拒绝提议失败",
-    "proposedOn": "提议日期"
+    "proposedOn": "提议日期",
+    "acceptErrorAlreadyHandled": "此提议已被回复。",
+    "acceptErrorExpired": "此提议已过期。请让您的治疗师发送新的时间。",
+    "acceptErrorNotFound": "此提议已不存在。",
+    "alreadyHandled": "此提议已被处理——正在刷新。"
   },
   "verification": {
     "title": "验证状态",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "查看待处理请求",
     "viewProfile": "查看资料",
     "loadErrorTitle": "无法加载治疗师列表",
-    "loadErrorDesc": "加载治疗师目录时出现问题。请重试。"
+    "loadErrorDesc": "加载治疗师目录时出现问题。请重试。",
+    "cancelErrorDesc": "取消请求时出了点问题，请重试。",
+    "cancelErrorTitle": "无法取消请求",
+    "requestErrorDesc": "发送请求时出了点问题，请重试。",
+    "requestErrorTitle": "无法发送请求"
   },
   "pending": {
     "signOut": "退出登录",
@@ -2199,7 +2229,16 @@
       "add": "添加",
       "yearsExperienceLabel": "从业年限",
       "yearsExperienceHint": "可选。",
-      "yearsExperiencePlaceholder": "例如：8"
+      "yearsExperiencePlaceholder": "例如：8",
+      "agreementCheckboxPrefix": "我已阅读并同意",
+      "agreementLinkText": "治疗师协议",
+      "govIdHint": "仅用于在批准前验证您的身份一次。安全存储——绝不会向客户展示。",
+      "govIdLabel": "政府颁发的身份证件 *",
+      "govIdReplace": "更换证件",
+      "govIdTooLargeDesc": "请上传小于 10MB 的文件。",
+      "govIdTooLargeTitle": "文件过大",
+      "govIdUpload": "上传证件",
+      "govIdUploading": "上传中…"
     },
     "step3": {
       "photoLabel": "档案照片 *",
@@ -2441,7 +2480,10 @@
       "bioMax": "最多 1200 个字符",
       "whoIWorkWithRequired": "请描述与您最合适的客户类型",
       "availabilitySummaryRequired": "请添加简短的可预约时间说明",
-      "hourlyRateRequired": "请填写每小时收费"
+      "hourlyRateRequired": "请填写每小时收费",
+      "firstSessionExpectationsRequired": "让客户了解首次会话可以期待什么（至少 10 个字符）",
+      "treatmentPhilosophyRequired": "分享一些您的治疗理念（至少 10 个字符）",
+      "welcomeMessageRequired": "为您的个人资料添加一条简短的欢迎语（至少 10 个字符）"
     },
     "wizardSteps": {
       "account": "账户",

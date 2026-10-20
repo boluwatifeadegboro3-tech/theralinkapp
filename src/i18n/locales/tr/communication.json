@@ -29,7 +29,9 @@
     "sendErrorTitle": "Hata",
     "sendErrorDescription": "Mesaj gönderilemedi",
     "hours24_7": "Her gün, 24 saat",
-    "emergencyLabel": "Acil servisler"
+    "emergencyLabel": "Acil servisler",
+    "messagingDisabledBody": "Terapistin, seanslar arasında sohbet mesajlaşmasını kapattı. Geçmiş sohbetler hâlâ görünür durumda — bunu tekrar kullanmak istersen bir sonraki seansında konu edebilirsin.",
+    "messagingDisabledTitle": "Mesajlaşma şu anda kullanılamıyor"
   },
   "videoSessionCard": {
     "cancelled": "İptal edildi",

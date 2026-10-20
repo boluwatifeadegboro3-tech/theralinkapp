@@ -31,9 +31,9 @@
             "time": "10分钟"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "溪流落叶",
+            "description": "看着思绪飘过，而不是与它们争辩",
+            "time": "3 分钟"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5分钟"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "反向行动",
+            "description": "针对一个没有帮助的冲动，计划一个小步骤来对抗它",
+            "time": "4 分钟"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8分钟"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "快乐清单",
+            "description": "一份能让你振作起来的简短清单，为低落的日子准备好",
+            "time": "6 分钟"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5分钟"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "价值观指南针",
+            "description": "对照今天与真正重要的事情，选出一个步骤",
+            "time": "5 分钟"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "您现在感觉如何？",
     "reducedIntensity": "您已将情绪强度降低了{{points}}点！",
     "thoughtLabel": "想法：",
-    "balancedLabel": "平衡想法："
+    "balancedLabel": "平衡想法：",
+    "back": "返回",
+    "cancel": "取消",
+    "cancelConfirmDescription": "你目前写下的内容——情境、想法以及任何证据——都将丢失，且无法撤销。",
+    "cancelConfirmDiscard": "放弃",
+    "cancelConfirmKeepGoing": "继续",
+    "cancelConfirmTitle": "要放弃这次思维挑战吗？"
   },
   "worryTimeScheduler": {
     "title": "忧虑时间安排器",

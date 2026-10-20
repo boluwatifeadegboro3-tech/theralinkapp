@@ -262,7 +262,7 @@
     "adminOnly": "يمكن فقط لمسؤولي المؤسسة إدارة رموز الدعوة.",
     "createCardTitle": "إنشاء رمز دعوة",
     "createCardDescription": "أنشئ رمزًا لانضمام الأعضاء الجدد إلى مؤسستك.",
-    "seatsAvailable_one": "مقعد واحد متاح",
+    "seatsAvailable_one": "{{count}} مقعد متاح",
     "seatsAvailable_other": "{{count}} مقاعد متاحة",
     "maxUsesLabel": "الحد الأقصى للاستخدام (اختياري)",
     "unlimitedPlaceholder": "غير محدود",

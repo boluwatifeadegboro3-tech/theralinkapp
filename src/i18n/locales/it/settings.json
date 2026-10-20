@@ -364,8 +364,10 @@
       "off": "Disattivato. Non avvisarmi"
     },
     "toasts": {
-      "saveFailedTitle": "Impossibile salvare"
-    }
+      "saveFailedTitle": "Impossibile salvare",
+      "saved": "Salvato"
+    },
+    "helperText": "Nel tuo fuso orario ({{timezone}}). Attiva o disattiva i singoli promemoria qui sopra."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Cancella Cronologia Check-in",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Medio",
     "textSizeLarge": "Grande",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Ottieni una copia di tutto ciò che hai salvato in Theralink - check-in, valutazioni, cronologia del Focus di oggi, azioni completate e voci degli strumenti - in formato PDF.",
+    "downloadMyData": "Scarica i miei dati",
+    "downloadPdf": "Scarica come PDF",
+    "exportFailedDesc": "Qualcosa è andato storto. Riprova.",
+    "exportFailedTitle": "Impossibile preparare i tuoi dati",
+    "exportReadyDesc": "Il download dovrebbe iniziare automaticamente.",
+    "exportReadyTitle": "I tuoi dati sono pronti",
+    "pdf": {
+      "account": "Account: {{account}}",
+      "exported": "Esportato: {{date}}",
+      "noRecords": "Nessun dato registrato.",
+      "sections": {
+        "actionCompletions": "Azioni Completate",
+        "assessments": "Valutazioni Cliniche",
+        "checkIns": "Check-in",
+        "focusRecommendations": "Cronologia del Focus di Oggi",
+        "profile": "Profilo",
+        "toolEntries": "Voci degli Strumenti"
+      },
+      "title": "I Tuoi Dati Theralink"
+    },
+    "preparing": "Preparazione in corso..."
   }
 }

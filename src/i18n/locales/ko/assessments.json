@@ -84,7 +84,11 @@
     "submitting": "제출 중...",
     "completeAssessment": "평가 완료",
     "saveErrorTitle": "답변을 저장하지 못했습니다",
-    "saveErrorDescription": "이 평가를 저장하는 중 문제가 발생했습니다. 다시 시도해 주세요."
+    "saveErrorDescription": "이 평가를 저장하는 중 문제가 발생했습니다. 다시 시도해 주세요.",
+    "cancelConfirmDescription": "지금까지 작성한 답변은 저장되지 않습니다.",
+    "cancelConfirmDiscard": "중단하고 삭제",
+    "cancelConfirmKeepGoing": "계속하기",
+    "cancelConfirmTitle": "이 평가를 중단하시겠습니까?"
   },
   "trend": {
     "trendTitle": "{{name}} 추이",

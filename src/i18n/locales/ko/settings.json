@@ -364,8 +364,10 @@
       "off": "끄기. 알림 받지 않기"
     },
     "toasts": {
-      "saveFailedTitle": "저장하지 못했습니다"
-    }
+      "saveFailedTitle": "저장하지 못했습니다",
+      "saved": "저장되었습니다"
+    },
+    "helperText": "현지 시간 기준입니다 ({{timezone}}). 위에서 개별 알림을 켜거나 끌 수 있어요."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "체크인 기록 삭제",
@@ -543,5 +545,29 @@
     "textSizeMedium": "중간",
     "textSizeLarge": "크게",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Theralink에 저장한 모든 것 - 체크인, 평가, 오늘의 포커스 기록, 완료한 활동, 도구 기록 - 을(를) PDF로 받아보세요.",
+    "downloadMyData": "내 데이터 다운로드",
+    "downloadPdf": "PDF로 다운로드",
+    "exportFailedDesc": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "exportFailedTitle": "데이터를 준비하지 못했습니다",
+    "exportReadyDesc": "다운로드가 자동으로 시작됩니다.",
+    "exportReadyTitle": "데이터가 준비되었습니다",
+    "pdf": {
+      "account": "계정: {{account}}",
+      "exported": "내보낸 날짜: {{date}}",
+      "noRecords": "기록이 없습니다.",
+      "sections": {
+        "actionCompletions": "완료한 활동",
+        "assessments": "임상 평가",
+        "checkIns": "체크인",
+        "focusRecommendations": "오늘의 포커스 기록",
+        "profile": "프로필",
+        "toolEntries": "도구 기록"
+      },
+      "title": "회원님의 Theralink 데이터"
+    },
+    "preparing": "준비 중..."
   }
 }

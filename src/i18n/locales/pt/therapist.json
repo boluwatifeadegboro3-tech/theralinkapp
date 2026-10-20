@@ -520,7 +520,29 @@
     "scheduleNotSet": "Horário não definido",
     "today": "Hoje",
     "tomorrow": "Amanhã",
-    "at": "às"
+    "at": "às",
+    "addNotePlaceholder": "Registre uma nota sobre este círculo…",
+    "anonymousMember": "Membro",
+    "incidentType": {
+      "boundary_violation": "Violação de limites",
+      "harassment": "Assédio",
+      "medical_advice": "Conselho médico",
+      "other": "Outro",
+      "self_harm_language": "Linguagem de automutilação",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Registrado por você",
+    "memberActive": "Ativo",
+    "noMembers": "Ainda não há membros.",
+    "noReports": "Nenhuma denúncia para este círculo.",
+    "noteLogged": "Nota registrada",
+    "paidOn": "pago em {{date}}",
+    "payoutHistory": "Histórico de pagamentos",
+    "payoutHistoryDesc": "Pagamentos agrupados das suas sessões de moderação.",
+    "reportedBy": "Denunciado por {{name}}",
+    "sessionsLower": "sessões",
+    "viewMembers": "Membros",
+    "viewReports": "Denúncias"
   },
   "engagement": {
     "title": "Pontuação de Envolvimento",
@@ -567,7 +589,11 @@
     "acceptError": "Falha ao confirmar sessão",
     "proposalDeclined": "Proposta recusada",
     "declineError": "Falha ao recusar proposta",
-    "proposedOn": "Proposto em"
+    "proposedOn": "Proposto em",
+    "acceptErrorAlreadyHandled": "Esta proposta já foi respondida.",
+    "acceptErrorExpired": "Esta proposta expirou. Peça ao seu terapeuta para enviar um novo horário.",
+    "acceptErrorNotFound": "Esta proposta não existe mais.",
+    "alreadyHandled": "Esta proposta já foi tratada — atualizando."
   },
   "verification": {
     "title": "Estado da Verificação",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Ver solicitações pendentes",
     "viewProfile": "Ver perfil",
     "loadErrorTitle": "Não foi possível carregar os terapeutas",
-    "loadErrorDesc": "Algo deu errado ao carregar o diretório de terapeutas. Tente novamente."
+    "loadErrorDesc": "Algo deu errado ao carregar o diretório de terapeutas. Tente novamente.",
+    "cancelErrorDesc": "Algo deu errado ao cancelar sua solicitação. Tente novamente.",
+    "cancelErrorTitle": "Não foi possível cancelar a solicitação",
+    "requestErrorDesc": "Algo deu errado ao enviar sua solicitação. Tente novamente.",
+    "requestErrorTitle": "Não foi possível enviar a solicitação"
   },
   "pending": {
     "signOut": "Sair",
@@ -2199,7 +2229,16 @@
       "add": "Adicionar",
       "yearsExperienceLabel": "Anos de experiência",
       "yearsExperienceHint": "Opcional.",
-      "yearsExperiencePlaceholder": "ex.: 8"
+      "yearsExperiencePlaceholder": "ex.: 8",
+      "agreementCheckboxPrefix": "Li e concordo com o",
+      "agreementLinkText": "Contrato do Terapeuta",
+      "govIdHint": "Usado uma vez para verificar sua identidade antes da aprovação. Armazenado com segurança — nunca mostrado aos clientes.",
+      "govIdLabel": "Documento de identidade oficial *",
+      "govIdReplace": "Substituir documento",
+      "govIdTooLargeDesc": "Envie um arquivo com menos de 10 MB.",
+      "govIdTooLargeTitle": "Arquivo muito grande",
+      "govIdUpload": "Enviar documento",
+      "govIdUploading": "Enviando…"
     },
     "step3": {
       "photoLabel": "Foto de perfil *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Máximo de 1200 caracteres",
       "whoIWorkWithRequired": "Descreva com quem você trabalha melhor",
       "availabilitySummaryRequired": "Adicione um breve resumo de disponibilidade",
-      "hourlyRateRequired": "O valor por hora é obrigatório"
+      "hourlyRateRequired": "O valor por hora é obrigatório",
+      "firstSessionExpectationsRequired": "Diga aos clientes o que esperar na primeira sessão (pelo menos 10 caracteres)",
+      "treatmentPhilosophyRequired": "Compartilhe um pouco sobre sua filosofia de tratamento (pelo menos 10 caracteres)",
+      "welcomeMessageRequired": "Adicione uma breve mensagem de boas-vindas ao seu perfil (pelo menos 10 caracteres)"
     },
     "wizardSteps": {
       "account": "Conta",

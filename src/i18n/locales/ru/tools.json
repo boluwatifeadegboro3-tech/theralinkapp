@@ -31,9 +31,9 @@
             "time": "10 мин"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Листья на воде",
+            "description": "Наблюдайте, как мысли проплывают мимо, вместо того чтобы спорить с ними",
+            "time": "3 мин"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 мин"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Противоположное действие",
+            "description": "Спланируйте один небольшой шаг против бесполезного порыва",
+            "time": "4 мин"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 мин"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Меню радости",
+            "description": "Короткий список того, что вас поддерживает, на случай трудных дней",
+            "time": "6 мин"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 мин"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Компас ценностей",
+            "description": "Сравните сегодняшний день с тем, что важно, и выберите один шаг",
+            "time": "5 мин"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Как вы себя чувствуете сейчас?",
     "reducedIntensity": "Вы снизили интенсивность эмоций на {{points}} баллов!",
     "thoughtLabel": "Мысль:",
-    "balancedLabel": "Сбалансированная мысль:"
+    "balancedLabel": "Сбалансированная мысль:",
+    "back": "Назад",
+    "cancel": "Отмена",
+    "cancelConfirmDescription": "То, что вы написали — ситуация, мысль, любые доказательства — будет потеряно. Это нельзя отменить.",
+    "cancelConfirmDiscard": "Отменить",
+    "cancelConfirmKeepGoing": "Продолжить",
+    "cancelConfirmTitle": "Отменить это упражнение на оспаривание мыслей?"
   },
   "worryTimeScheduler": {
     "title": "Планировщик времени для тревог",

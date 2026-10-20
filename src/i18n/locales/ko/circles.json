@@ -170,6 +170,8 @@
     "onWaitlist": "대기 중",
     "fullTryAnother": "정원이 찼습니다. 다른 세션을 이용해 보세요",
     "joinWaitlist": "대기 목록 등록",
-    "join": "참여하기"
+    "join": "참여하기",
+    "issueMedicalAdvice": "안전하지 않거나 자격 없는 의학적 조언",
+    "issueSpam": "스팸"
   }
 }

@@ -84,7 +84,11 @@
     "submitting": "正在提交...",
     "completeAssessment": "完成评估",
     "saveErrorTitle": "无法保存您的答案",
-    "saveErrorDescription": "保存此次评估时出现问题，请重试。"
+    "saveErrorDescription": "保存此次评估时出现问题，请重试。",
+    "cancelConfirmDescription": "到目前为止的回答将不会被保存。",
+    "cancelConfirmDiscard": "停止并放弃",
+    "cancelConfirmKeepGoing": "继续",
+    "cancelConfirmTitle": "要停止此次评估吗？"
   },
   "trend": {
     "trendTitle": "{{name}}趋势",

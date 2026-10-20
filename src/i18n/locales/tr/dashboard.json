@@ -489,7 +489,9 @@
       "setLongerGoal": "Uzun vadeli bir hedef belirle",
       "forMorning": "Bu sabah için",
       "forAfternoon": "Bu öğleden sonra için",
-      "forEvening": "Bu akşam için"
+      "forEvening": "Bu akşam için",
+      "goalStepsNoteOne": "Bugünün adımlarından 1 tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →",
+      "goalStepsNoteOther": "Bugünün adımlarından {{count}} tanesi odağına da katkı sağlıyor: {{label}}. İlerlemeni gör →"
     }
   },
   "checkInFlow": {
@@ -947,7 +949,8 @@
       "steadierDays": "Daha istikrarlı günler",
       "harderDays": "Daha zor günler",
       "searchCta": "theralinkapp.me'de ara",
-      "seeSection": "Ay özetini gör"
+      "seeSection": "Ay özetini gör",
+      "notEnoughData": "Geçen ay için bir özet çıkaracak kadar check-in yok — birkaç kayıt daha biriktirince tekrar gel."
     },
     "weeklyFeedback": {
       "thanks": "Teşekkürler — bu, Theralink'i geliştirmemize yardımcı oluyor.",
@@ -1635,7 +1638,10 @@
         "thisAfternoon": "Bu öğleden sonra",
         "tonight": "Bu akşam",
         "alsoToday": "Bugün ayrıca"
-      }
+      },
+      "fallbackStepsNote": "Takip edilen planın yüklenirken bunlar öneri olarak gösteriliyor — burada tamamlandı olarak işaretlenemezler.",
+      "markDone": "Tamamlandı olarak işaretle",
+      "stepsAlsoOnDashboard": "Bugünün tüm adımlarını Bugünkü Odak'ta gör →"
     }
   },
   "journalNewEntryPage": {
@@ -1978,6 +1984,12 @@
         "label": "Kitaplık",
         "description": "İstediğin zaman okunacak yazılar ve daha uzun programlar."
       }
+    },
+    "focusTile": {
+      "dayProgress": "{{total}} günün {{day}}. günü · bugünün adımları",
+      "myFocus": "Odağım: {{area}}",
+      "pickArea": "Bir alan seç, takvimli bir plan al.",
+      "setFocus": "Bir odak belirle"
     }
   },
   "carryingManagerDialog": {
@@ -2133,7 +2145,8 @@
     "removeAriaLabel": "{{label}} öğesini kaydedilen işlerden kaldır",
     "removeTitle": "Kaydedilen işlerden kaldır",
     "seeAll": "Tümünü gör",
-    "done": "Bitti"
+    "done": "Bitti",
+    "mostRecent": "En son: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Panele dön",
@@ -2147,6 +2160,11 @@
     "meta": {
       "title": "Kaydedilen çalışma",
       "description": "Başlayıp kaydettiğin her şey — kaldığın yerden devam et."
+    },
+    "groups": {
+      "exercises": "Alıştırmalar",
+      "guidedTracks": "Rehberli programlar",
+      "writing": "Yazma"
     }
   },
   "sectionHeader": {
@@ -2345,7 +2363,8 @@
     "steadySteps": "İstikrarlı adımlar",
     "back": "Geri",
     "done": "Bitti",
-    "yourFocus": "Odak noktanız (uzun vadeli planınız): {{label}}"
+    "yourFocus": "Odak noktanız (uzun vadeli planınız): {{label}}",
+    "seeGoalProgress": "Hedefindeki ilerlemeyi gör →"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",
@@ -2430,7 +2449,9 @@
       "changes": "Ruh hali, uyku, stres veya enerjiyle birkaç check-in daha, değişiklikleri burada görünür kılacak.",
       "patterns": "Tekrarlayan temalar, aynı şey birden fazla kez ortaya çıktıktan sonra görünecek.",
       "goingWell": "Daha sakin, dengeli anlar, aynısı birden fazla kez ortaya çıktıktan sonra burada görünecek.",
-      "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak."
+      "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak.",
+      "carrying": "Aynı şey hakkında birkaç check-in kaydettiğinde, burada bunun nasıl değiştiğini göreceksin.",
+      "changingEmpty": "Şu an gösterecek bir şey yok — iki dönem boyunca birkaç kez check-in yaptığında ya da bir alışkanlığı birkaç hafta sürdürdüğünde, senin için neyin değiştiği burada görünecek."
     },
     "doItNow": "Şimdi yap",
     "tryIt": "Dene",
@@ -2482,7 +2503,13 @@
     },
     "showMoreExploring_one": "{{count}} tane daha göster",
     "showMoreExploring_other": "{{count}} tane daha göster",
-    "oftenComesUpWith": "Genellikle şunlarla birlikte ortaya çıkar: {{labels}}"
+    "oftenComesUpWith": "Genellikle şunlarla birlikte ortaya çıkar: {{labels}}",
+    "carrying": {
+      "title": "Taşıdığın şeyde neler değişti"
+    },
+    "habitImpact": {
+      "title": "Bunu takip etmeye başladığından beri"
+    }
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -2604,7 +2631,9 @@
     "doneTitle": "Bu gece için bu kadarı yeterli.",
     "doneBody": "Günü kapattın. Fırsat bulduğunda uyu.",
     "back": "Geri",
-    "skip": "Atla"
+    "skip": "Atla",
+    "backToDashboard": "Panele dön",
+    "seeInHistory": "Geçmişinde gör"
   },
   "focusAreasPage": {
     "title": "Odak Alanları",
@@ -2768,7 +2797,11 @@
       "momentAngerVent": "Öfke — yazıldı",
       "momentAnxiousWrite": "Kaygı — yazıldı",
       "momentCantSleepWrite": "Uyuyamıyorum — yazıldı",
-      "momentNumbWrite": "Hissizlik — yazıldı"
+      "momentNumbWrite": "Hissizlik — yazıldı",
+      "joyMenu": "Neşe menüsü",
+      "leavesOnStream": "Dere üzerindeki yapraklar",
+      "oppositeAction": "Ters eylem",
+      "valuesCompass": "Değerler pusulası"
     },
     "preview": {
       "moodBetter": "Sonrasında biraz daha iyi hissetti",
@@ -2899,7 +2932,10 @@
       "whySteady": "Bu dönemde {{count}} kez bahsedildi.",
       "whySteadyPlural": "Bu dönemde {{count}} kez bahsedildi.",
       "whySteadyWhen": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
-      "whySteadyWhenPlural": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}."
+      "whySteadyWhenPlural": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
+      "whyMemory": "Check-inlerinde, günlüğünde ve Thera ile sohbetlerinde tekrar tekrar karşına çıkıyor — şimdiye kadar {{count}} kez.",
+      "contextNote": "Son seferinde şöyle demiştin: \"{{note}}\".",
+      "contextRelated": "Genellikle {{related}} ile birlikte ortaya çıkıyor."
     },
     "help": {
       "defaultActionLabel": "Bir eylem",
@@ -2907,7 +2943,11 @@
       "worthTrying": "{{label}} en az bir kez yardımcı oldu.",
       "notEnoughEvidence": "{{label}} denedin; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor.",
       "momentWorthTrying": "\"{{label}}\" ile başa çıkmak en az bir kez yardımcı oldu.",
-      "momentNotEnoughEvidence": "\"{{label}}\" ile başa çıktın; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
+      "momentNotEnoughEvidence": "\"{{label}}\" ile başa çıktın; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor.",
+      "triedMultipleHelped": "Denediğin {{total}} seferin {{helpful}} tanesinde işe yaradı.",
+      "triedMultipleNotEnough": "Şimdiye kadar {{total}} kez denedin — Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor.",
+      "triedOnceHelped": "Denediğin tek seferde işe yaradı.",
+      "triedOnceNotEnough": "Şimdiye kadar bir kez denedin — Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
     },
     "action": {
       "markedHelpful": "Yardımcı olarak işaretlendi",
@@ -2931,6 +2971,16 @@
       "mentioned": "{{count}} kontrol noktasında {{label}} bahsedildi.",
       "better": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha iyiydi.",
       "harder": "{{label}}'dan bahsedilen {{count}} kontrol noktasında, ruh haliniz her zamankinden daha düşüktü."
+    },
+    "carrying": {
+      "sentenceCount": "Bu dönemde \"{{label}}\" için {{count}} check-in kaydedildi.",
+      "sentenceEasing": "Bu dönemde \"{{label}}\" için {{count}} check-in kaydedildi — ruh hâlin öncekine göre hafiflemiş görünüyor.",
+      "sentenceFlat": "Bu dönemde \"{{label}}\" için {{count}} check-in kaydedildi — genel olarak öncekine benzer.",
+      "sentenceHarder": "Bu dönemde \"{{label}}\" için {{count}} check-in kaydedildi — öncekinden daha zor hissettirdi."
+    },
+    "habit": {
+      "sentenceBanded": "\"{{habit}}\"yi takip etmeye başladığından beri {{when}} daha iyi geçiyor.",
+      "sentenceOverall": "\"{{habit}}\"yi takip etmeye başladığından beri ruh hâlin daha iyi."
     }
   },
   "notices": {
@@ -3131,7 +3181,8 @@
       "insight": "İçgörü",
       "attemptCount": "Deneme {{count}}/3",
       "triedSoFar": "Şimdiye kadar {{count}} şey denedin.",
-      "saveForLater": "Yolumu sonra için kaydet"
+      "saveForLater": "Yolumu sonra için kaydet",
+      "triedSoFar_plural": "Şimdiye kadar {{count}} şey denedin."
     },
     "escalation": {
       "heavy": "Birkaç şey denedik ve hâlâ ağır. Bu, tutabileceğimden daha fazlasını hak ediyor.",
@@ -3150,7 +3201,8 @@
   },
   "offlineSync": {
     "dataSyncedTitle": "Veriler senkronize edildi",
-    "dataSyncedDescription": "{{count}} check-in başarıyla senkronize edildi."
+    "dataSyncedDescription": "{{count}} check-in başarıyla senkronize edildi.",
+    "dataSyncedDescription_plural": "{{count}} check-in başarıyla senkronize edildi."
   },
   "focusAreasCard": {
     "title": "Odak Alanların",

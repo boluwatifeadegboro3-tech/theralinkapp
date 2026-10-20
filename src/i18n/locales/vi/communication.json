@@ -29,7 +29,9 @@
     "sendErrorTitle": "Lỗi",
     "sendErrorDescription": "Không thể gửi tin nhắn",
     "hours24_7": "24 giờ, mỗi ngày",
-    "emergencyLabel": "Dịch vụ cấp cứu"
+    "emergencyLabel": "Dịch vụ cấp cứu",
+    "messagingDisabledBody": "Nhà trị liệu của bạn đã tắt tính năng nhắn tin giữa các buổi trị liệu. Lịch sử trò chuyện hiện có vẫn hiển thị — hãy nhắc đến điều này trong buổi trị liệu tiếp theo nếu bạn muốn sử dụng tính năng này.",
+    "messagingDisabledTitle": "Nhắn tin hiện không khả dụng"
   },
   "videoSessionCard": {
     "cancelled": "Đã hủy",

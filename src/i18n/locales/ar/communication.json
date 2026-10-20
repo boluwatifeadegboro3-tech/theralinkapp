@@ -29,7 +29,9 @@
     "sendErrorTitle": "خطأ",
     "sendErrorDescription": "فشل إرسال الرسالة",
     "hours24_7": "على مدار الساعة، كل يوم",
-    "emergencyLabel": "خدمات الطوارئ"
+    "emergencyLabel": "خدمات الطوارئ",
+    "messagingDisabledBody": "قام معالجك بإيقاف الدردشة بين الجلسات. سجل الدردشة السابق ما زال مرئيًا — يمكنك طرح هذا الأمر في جلستك القادمة إذا أردت استخدامه.",
+    "messagingDisabledTitle": "الرسائل غير متاحة في الوقت الحالي"
   },
   "videoSessionCard": {
     "cancelled": "ملغاة",

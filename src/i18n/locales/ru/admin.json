@@ -208,7 +208,13 @@
     "submitted": "Отправлено",
     "insurance": "Страхование",
     "certifications": "Сертификаты",
-    "noDocuments": "Документы не загружены."
+    "noDocuments": "Документы не загружены.",
+    "attachmentsLabel": "Сопроводительные вложения",
+    "governmentIdLabel": "Документ, удостоверяющий личность",
+    "headshotLabel": "Фотография",
+    "identitySection": "Подтверждение личности",
+    "noAttachments": "Вложения не загружены.",
+    "noGovernmentId": "Документ, удостоверяющий личность, не загружен."
   },
   "circleWaitlistTab": {
     "title": "Листы ожидания кругов",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "При желании укажите причину отказа. Она будет видна заявителю.",
     "rejectReasonPlaceholder": "Причина отказа (необязательно)",
     "cancel": "Отмена",
-    "rejectApplicationBtn": "Отклонить заявку"
+    "rejectApplicationBtn": "Отклонить заявку",
+    "rejectionReasonInlineLabel": "Причина",
+    "reviewedOnLabel": "Рассмотрено"
   },
   "credentialReview": {
     "dialogTitle": "Рассмотрение заявки на подтверждение квалификации",

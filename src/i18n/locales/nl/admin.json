@@ -208,7 +208,13 @@
     "insurance": "Verzekering",
     "certifications": "Certificeringen",
     "noDocuments": "Geen documenten geüpload.",
-    "documentFallback": "Document {{index}}"
+    "documentFallback": "Document {{index}}",
+    "attachmentsLabel": "Bijlagen",
+    "governmentIdLabel": "Overheidslegitimatie",
+    "headshotLabel": "Pasfoto",
+    "identitySection": "Identiteitsverificatie",
+    "noAttachments": "Geen bijlagen geüpload.",
+    "noGovernmentId": "Geen overheidslegitimatie geüpload."
   },
   "circleWaitlistTab": {
     "title": "Wachtlijsten voor cirkels",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Geef eventueel een reden voor afwijzing op. Dit is zichtbaar voor de aanvrager.",
     "rejectReasonPlaceholder": "Reden voor afwijzing (optioneel)",
     "cancel": "Annuleren",
-    "rejectApplicationBtn": "Aanvraag afwijzen"
+    "rejectApplicationBtn": "Aanvraag afwijzen",
+    "rejectionReasonInlineLabel": "Reden",
+    "reviewedOnLabel": "Beoordeeld"
   },
   "credentialReview": {
     "dialogTitle": "Aanvraag voor kwalificaties beoordelen",

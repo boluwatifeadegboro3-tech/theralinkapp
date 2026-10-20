@@ -490,7 +490,9 @@
       "setLongerGoal": "设定一个长期目标",
       "forMorning": "今日上午",
       "forAfternoon": "今日下午",
-      "forEvening": "今日傍晚"
+      "forEvening": "今日傍晚",
+      "goalStepsNoteOne": "今天的 1 个步骤也计入你的焦点：{{label}}。查看你的进度 →",
+      "goalStepsNoteOther": "今天的 {{count}} 个步骤也计入你的焦点：{{label}}。查看你的进度 →"
     }
   },
   "checkInFlow": {
@@ -948,7 +950,8 @@
       "steadierDays": "更平稳的日子",
       "harderDays": "更艰难的日子",
       "searchCta": "搜索 theralinkapp.me",
-      "seeSection": "查看本月回顾"
+      "seeSection": "查看本月回顾",
+      "notEnoughData": "上个月的签到次数还不够，无法整理出总结——再记录几次后回来看看。"
     },
     "weeklyFeedback": {
       "thanks": "谢谢——这有助于我们改进 Theralink。",
@@ -1636,7 +1639,10 @@
         "thisAfternoon": "今天下午",
         "tonight": "今晚",
         "alsoToday": "今天也"
-      }
+      },
+      "fallbackStepsNote": "在你的追踪计划加载期间，这些是建议步骤——在此处无法将它们标记为完成。",
+      "markDone": "标记为完成",
+      "stepsAlsoOnDashboard": "在今日焦点中查看今天的全部步骤 →"
     }
   },
   "journalNewEntryPage": {
@@ -1979,6 +1985,12 @@
         "label": "资料库",
         "description": "随时可读的文章与更长的课程"
       }
+    },
+    "focusTile": {
+      "dayProgress": "第 {{day}}/{{total}} 天 · 今日步骤",
+      "myFocus": "我的焦点：{{area}}",
+      "pickArea": "选择一个领域，获取带有日程安排的计划。",
+      "setFocus": "设置焦点"
     }
   },
   "carryingManagerDialog": {
@@ -2134,7 +2146,8 @@
     "done": "完成",
     "removeAriaLabel": "从保存内容中移除 {{label}}",
     "removeTitle": "从保存内容中移除",
-    "seeAll": "查看全部"
+    "seeAll": "查看全部",
+    "mostRecent": "最近：{{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "返回仪表盘",
@@ -2148,6 +2161,11 @@
     "meta": {
       "title": "已保存内容",
       "description": "你开始并保存的一切 —— 从上次停下的地方继续。"
+    },
+    "groups": {
+      "exercises": "练习",
+      "guidedTracks": "引导课程",
+      "writing": "写作"
     }
   },
   "sectionHeader": {
@@ -2346,7 +2364,8 @@
     "open": "打开",
     "completed": "已完成",
     "steadySteps": "稳步前进",
-    "yourFocus": "您的专注点（您的长期计划）：{{label}}"
+    "yourFocus": "您的专注点（您的长期计划）：{{label}}",
+    "seeGoalProgress": "查看你的目标进度 →"
   },
   "activityPage": {
     "title": "活动与连续记录",
@@ -2435,7 +2454,9 @@
       "changes": "再多几次记录心情、睡眠、压力或精力的签到，变化就会在这里显现出来。",
       "patterns": "当同一件事出现不止一次时，反复出现的主题就会显示在这里。",
       "goingWell": "当同一个平静时刻出现不止一次时，它就会显示在这里。",
-      "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。"
+      "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。",
+      "carrying": "一旦你针对同一件你所承受的事情记录了几次签到，这里就会显示它的变化情况。",
+      "changingEmpty": "目前还没有内容可以显示——一旦你在两个时间段内签到几次，或坚持一个习惯几周，你的变化就会显示在这里。"
     },
     "doItNow": "立即执行",
     "tryIt": "试一试",
@@ -2483,7 +2504,13 @@
     },
     "showMoreExploring_one": "显示另外 {{count}} 个",
     "showMoreExploring_other": "显示另外 {{count}} 个",
-    "oftenComesUpWith": "经常与以下一起出现：{{labels}}"
+    "oftenComesUpWith": "经常与以下一起出现：{{labels}}",
+    "carrying": {
+      "title": "关于你所承受的事情，有哪些变化"
+    },
+    "habitImpact": {
+      "title": "自从你开始追踪这件事以来"
+    }
   },
   "historyPage": {
     "eyebrow": "历史记录",
@@ -2605,7 +2632,9 @@
     "closeTheDay": "结束这一天",
     "next": "下一步",
     "doneTitle": "今晚做到这些就够了。",
-    "doneBody": "你已结束这一天，有机会就好好休息吧。"
+    "doneBody": "你已结束这一天，有机会就好好休息吧。",
+    "backToDashboard": "返回主页",
+    "seeInHistory": "在历史记录中查看"
   },
   "focusAreasPage": {
     "back": "返回",
@@ -2769,7 +2798,11 @@
       "momentAngerVent": "愤怒 — 已写下",
       "momentAnxiousWrite": "焦虑 — 已写下",
       "momentCantSleepWrite": "失眠 — 已写下",
-      "momentNumbWrite": "麻木 — 已写下"
+      "momentNumbWrite": "麻木 — 已写下",
+      "joyMenu": "快乐清单",
+      "leavesOnStream": "溪流落叶",
+      "oppositeAction": "反向行动",
+      "valuesCompass": "价值观指南针"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",
@@ -2900,7 +2933,10 @@
       "whySteady": "这段时间提到了 {{count}} 次。",
       "whySteadyPlural": "这段时间提到了 {{count}} 次。",
       "whySteadyWhen": "这段时间提到了 {{count}} 次，大多在{{when}}。",
-      "whySteadyWhenPlural": "这段时间提到了 {{count}} 次，大多在{{when}}。"
+      "whySteadyWhenPlural": "这段时间提到了 {{count}} 次，大多在{{when}}。",
+      "whyMemory": "在你的签到、日记和与 Thera 的对话中反复出现——目前已出现 {{count}} 次。",
+      "contextNote": "上次你说:\"{{note}}\"。",
+      "contextRelated": "经常和 {{related}} 一起出现。"
     },
     "help": {
       "defaultActionLabel": "一项行动",
@@ -2908,7 +2944,11 @@
       "worthTrying": "{{label}}至少帮助过一次。",
       "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。",
       "momentWorthTrying": "处理\"{{label}}\"至少帮助过一次。",
-      "momentNotEnoughEvidence": "你处理了\"{{label}}\"；Theralink 还在了解这对你的适用情况。"
+      "momentNotEnoughEvidence": "你处理了\"{{label}}\"；Theralink 还在了解这对你的适用情况。",
+      "triedMultipleHelped": "在你尝试的 {{total}} 次中，有 {{helpful}} 次起到了帮助。",
+      "triedMultipleNotEnough": "目前已尝试 {{total}} 次——Theralink 仍在了解这对你的适用情况。",
+      "triedOnceHelped": "你唯一尝试的那一次起到了帮助。",
+      "triedOnceNotEnough": "目前只尝试过一次——Theralink 仍在了解这对你的适用情况。"
     },
     "action": {
       "markedHelpful": "标记为有帮助",
@@ -2932,6 +2972,16 @@
       "mentioned": "在{{count}}次打卡中提到了{{label}}。",
       "better": "在提到{{label}}的{{count}}次打卡中，您的心情高于您的平时水平。",
       "harder": "在提到{{label}}的{{count}}次打卡中，您的心情低于您的平时水平。"
+    },
+    "carrying": {
+      "sentenceCount": "本期已为「{{label}}」记录了 {{count}} 次签到。",
+      "sentenceEasing": "本期已为「{{label}}」记录了 {{count}} 次签到——情绪相比之前有所缓解。",
+      "sentenceFlat": "本期已为「{{label}}」记录了 {{count}} 次签到——与之前大致相似。",
+      "sentenceHarder": "本期已为「{{label}}」记录了 {{count}} 次签到——感觉比之前更艰难。"
+    },
+    "habit": {
+      "sentenceBanded": "自从开始追踪「{{habit}}」以来，你的{{when}}有所改善。",
+      "sentenceOverall": "自从开始追踪「{{habit}}」以来，你的情绪有所改善。"
     }
   },
   "notices": {

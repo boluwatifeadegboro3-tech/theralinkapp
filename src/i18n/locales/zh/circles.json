@@ -170,6 +170,8 @@
     "onWaitlist": "已加入候补名单",
     "fullTryAnother": "已满，试试其他场次",
     "joinWaitlist": "加入候补名单",
-    "join": "加入"
+    "join": "加入",
+    "issueMedicalAdvice": "不安全或不专业的医疗建议",
+    "issueSpam": "垃圾信息"
   }
 }

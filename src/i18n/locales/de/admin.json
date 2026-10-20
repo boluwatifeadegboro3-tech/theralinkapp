@@ -208,7 +208,13 @@
     "submitted": "Eingereicht",
     "insurance": "Versicherung",
     "certifications": "Zertifizierungen",
-    "noDocuments": "Keine Dokumente hochgeladen."
+    "noDocuments": "Keine Dokumente hochgeladen.",
+    "attachmentsLabel": "Zusätzliche Anhänge",
+    "governmentIdLabel": "Amtlicher Ausweis",
+    "headshotLabel": "Porträtfoto",
+    "identitySection": "Identitätsprüfung",
+    "noAttachments": "Keine Anhänge hochgeladen.",
+    "noGovernmentId": "Kein amtlicher Ausweis hochgeladen."
   },
   "circleWaitlistTab": {
     "title": "Kreis-Wartelisten",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Geben Sie optional einen Grund für die Ablehnung an. Dieser wird für den Bewerber sichtbar sein.",
     "rejectReasonPlaceholder": "Grund für die Ablehnung (optional)",
     "cancel": "Abbrechen",
-    "rejectApplicationBtn": "Bewerbung Ablehnen"
+    "rejectApplicationBtn": "Bewerbung Ablehnen",
+    "rejectionReasonInlineLabel": "Grund",
+    "reviewedOnLabel": "Geprüft"
   },
   "credentialReview": {
     "dialogTitle": "Qualifikationsnachweis Prüfen",

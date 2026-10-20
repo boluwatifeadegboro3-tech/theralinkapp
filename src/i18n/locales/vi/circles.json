@@ -170,6 +170,8 @@
     "onWaitlist": "Trong danh sách chờ",
     "fullTryAnother": "Đã đầy. hãy thử buổi khác",
     "joinWaitlist": "Tham gia danh sách chờ",
-    "join": "Tham gia"
+    "join": "Tham gia",
+    "issueMedicalAdvice": "Lời khuyên y tế không an toàn hoặc không đủ chuyên môn",
+    "issueSpam": "Thư rác"
   }
 }

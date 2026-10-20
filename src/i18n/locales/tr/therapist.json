@@ -520,7 +520,29 @@
     "scheduleNotSet": "Program ayarlanmadı",
     "today": "Bugün",
     "tomorrow": "Yarın",
-    "at": "saat"
+    "at": "saat",
+    "addNotePlaceholder": "Bu çember hakkında bir not kaydedin…",
+    "anonymousMember": "Üye",
+    "incidentType": {
+      "boundary_violation": "Sınır ihlali",
+      "harassment": "Taciz",
+      "medical_advice": "Tıbbi tavsiye",
+      "other": "Diğer",
+      "self_harm_language": "Kendine zarar verme ifadeleri",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Sizin tarafınızdan kaydedildi",
+    "memberActive": "Aktif",
+    "noMembers": "Henüz üye yok.",
+    "noReports": "Bu çember için rapor yok.",
+    "noteLogged": "Not kaydedildi",
+    "paidOn": "{{date}} tarihinde ödendi",
+    "payoutHistory": "Ödeme Geçmişi",
+    "payoutHistoryDesc": "Moderatörlük seanslarınız için toplu ödemeler.",
+    "reportedBy": "{{name}} tarafından bildirildi",
+    "sessionsLower": "seans",
+    "viewMembers": "Üyeler",
+    "viewReports": "Raporlar"
   },
   "engagement": {
     "title": "Etkileşim Puanı",
@@ -567,7 +589,11 @@
     "acceptError": "Seans onaylanamadı",
     "proposalDeclined": "Teklif reddedildi",
     "declineError": "Teklif reddedilemedi",
-    "proposedOn": "Teklif edildiği tarih"
+    "proposedOn": "Teklif edildiği tarih",
+    "acceptErrorAlreadyHandled": "Bu teklif zaten yanıtlandı.",
+    "acceptErrorExpired": "Bu teklifin süresi doldu. Terapistinizden yeni bir zaman göndermesini isteyin.",
+    "acceptErrorNotFound": "Bu teklif artık mevcut değil.",
+    "alreadyHandled": "Bu teklif zaten işlendi — yenileniyor."
   },
   "verification": {
     "title": "Doğrulama Durumu",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Bekleyen istekleri görüntüle",
     "viewProfile": "Profili görüntüle",
     "loadErrorTitle": "Terapistler yüklenemedi",
-    "loadErrorDesc": "Terapist dizini yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "loadErrorDesc": "Terapist dizini yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "cancelErrorDesc": "Talebiniz iptal edilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "cancelErrorTitle": "Talep iptal edilemedi",
+    "requestErrorDesc": "Talebiniz gönderilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "requestErrorTitle": "Talep gönderilemedi"
   },
   "pending": {
     "signOut": "Oturumu kapat",
@@ -2199,7 +2229,16 @@
       "add": "Ekle",
       "yearsExperienceLabel": "Deneyim yılı",
       "yearsExperienceHint": "İsteğe bağlı.",
-      "yearsExperiencePlaceholder": "örn. 8"
+      "yearsExperiencePlaceholder": "örn. 8",
+      "agreementCheckboxPrefix": "Okudum ve kabul ediyorum:",
+      "agreementLinkText": "Terapist Sözleşmesi",
+      "govIdHint": "Onaydan önce kimliğinizi doğrulamak için yalnızca bir kez kullanılır. Güvenli şekilde saklanır — danışanlara asla gösterilmez.",
+      "govIdLabel": "Resmi kimlik belgesi *",
+      "govIdReplace": "Kimliği değiştir",
+      "govIdTooLargeDesc": "Lütfen 10MB'tan küçük bir dosya yükleyin.",
+      "govIdTooLargeTitle": "Dosya çok büyük",
+      "govIdUpload": "Kimlik yükle",
+      "govIdUploading": "Yükleniyor…"
     },
     "step3": {
       "photoLabel": "Profil fotoğrafı *",
@@ -2441,7 +2480,10 @@
       "bioMax": "En fazla 1200 karakter",
       "whoIWorkWithRequired": "Lütfen en iyi çalıştığınız kişileri tanımlayın",
       "availabilitySummaryRequired": "Lütfen kısa bir uygunluk özeti ekleyin",
-      "hourlyRateRequired": "Saatlik ücret gereklidir"
+      "hourlyRateRequired": "Saatlik ücret gereklidir",
+      "firstSessionExpectationsRequired": "Danışanlarınıza ilk seansta ne bekleyebileceklerini anlatın (en az 10 karakter)",
+      "treatmentPhilosophyRequired": "Tedavi felsefeniz hakkında biraz bilgi paylaşın (en az 10 karakter)",
+      "welcomeMessageRequired": "Profiliniz için kısa bir karşılama mesajı ekleyin (en az 10 karakter)"
     },
     "wizardSteps": {
       "account": "Hesap",

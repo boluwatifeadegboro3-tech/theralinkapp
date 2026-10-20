@@ -84,7 +84,11 @@
     "submitting": "Mengirim...",
     "completeAssessment": "Selesaikan Penilaian",
     "saveErrorTitle": "Jawaban Anda gagal disimpan",
-    "saveErrorDescription": "Terjadi kesalahan saat menyimpan penilaian ini. Silakan coba lagi."
+    "saveErrorDescription": "Terjadi kesalahan saat menyimpan penilaian ini. Silakan coba lagi.",
+    "cancelConfirmDescription": "Jawabanmu sejauh ini tidak akan disimpan.",
+    "cancelConfirmDiscard": "Berhenti dan buang",
+    "cancelConfirmKeepGoing": "Lanjutkan",
+    "cancelConfirmTitle": "Hentikan asesmen ini?"
   },
   "trend": {
     "trendTitle": "Tren {{name}}",

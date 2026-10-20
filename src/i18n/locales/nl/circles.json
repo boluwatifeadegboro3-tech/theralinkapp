@@ -170,6 +170,8 @@
     "onWaitlist": "Op Wachtlijst",
     "fullTryAnother": "Vol. probeer een andere sessie",
     "joinWaitlist": "Aanmelden voor Wachtlijst",
-    "join": "Deelnemen"
+    "join": "Deelnemen",
+    "issueMedicalAdvice": "Onveilig of ongekwalificeerd medisch advies",
+    "issueSpam": "Spam"
   }
 }

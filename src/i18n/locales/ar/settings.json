@@ -364,8 +364,10 @@
       "off": "متوقف. لا تذكّرني"
     },
     "toasts": {
-      "saveFailedTitle": "تعذّر الحفظ"
-    }
+      "saveFailedTitle": "تعذّر الحفظ",
+      "saved": "تم الحفظ"
+    },
+    "helperText": "بتوقيتك المحلي ({{timezone}}). يمكنك تشغيل أو إيقاف التذكيرات الفردية أعلاه."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "مسح سجل التسجيلات",
@@ -543,5 +545,29 @@
     "textSizeMedium": "متوسط",
     "textSizeLarge": "كبير",
     "textSizeSample": "أب"
+  },
+  "clientDataExportCard": {
+    "description": "احصل على نسخة من كل ما حفظته في Theralink - تسجيلات الوصول والتقييمات وسجل «تركيز اليوم» والإجراءات المكتملة وإدخالات الأدوات - كملف PDF.",
+    "downloadMyData": "تنزيل بياناتي",
+    "downloadPdf": "تنزيل كملف PDF",
+    "exportFailedDesc": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "exportFailedTitle": "تعذّر تجهيز بياناتك",
+    "exportReadyDesc": "يجب أن يبدأ التنزيل تلقائيًا.",
+    "exportReadyTitle": "بياناتك جاهزة",
+    "pdf": {
+      "account": "الحساب: {{account}}",
+      "exported": "تاريخ التصدير: {{date}}",
+      "noRecords": "لا توجد سجلات.",
+      "sections": {
+        "actionCompletions": "الإجراءات المكتملة",
+        "assessments": "التقييمات السريرية",
+        "checkIns": "تسجيلات الوصول",
+        "focusRecommendations": "سجل «تركيز اليوم»",
+        "profile": "الملف الشخصي",
+        "toolEntries": "إدخالات الأدوات"
+      },
+      "title": "بيانات Theralink الخاصة بك"
+    },
+    "preparing": "جارٍ التحضير..."
   }
 }

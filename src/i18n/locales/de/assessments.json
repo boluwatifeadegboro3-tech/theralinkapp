@@ -84,7 +84,11 @@
     "submitting": "Wird übermittelt...",
     "completeAssessment": "Assessment abschließen",
     "saveErrorTitle": "Ihre Antworten konnten nicht gespeichert werden",
-    "saveErrorDescription": "Beim Speichern dieses Assessments ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+    "saveErrorDescription": "Beim Speichern dieses Assessments ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "cancelConfirmDescription": "Ihre bisherigen Antworten werden nicht gespeichert.",
+    "cancelConfirmDiscard": "Abbrechen und verwerfen",
+    "cancelConfirmKeepGoing": "Weitermachen",
+    "cancelConfirmTitle": "Diese Einschätzung abbrechen?"
   },
   "trend": {
     "trendTitle": "{{name}}-Trend",

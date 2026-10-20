@@ -490,7 +490,9 @@
       "setLongerGoal": "長期的な目標を設定する",
       "forMorning": "今日の午前中",
       "forAfternoon": "今日の午後",
-      "forEvening": "今日の夕方"
+      "forEvening": "今日の夕方",
+      "goalStepsNoteOne": "今日のステップのうち1つは、あなたの目標にもカウントされます：{{label}}。進捗を見る →",
+      "goalStepsNoteOther": "今日のステップのうち{{count}}個は、あなたの目標にもカウントされます：{{label}}。進捗を見る →"
     }
   },
   "checkInFlow": {
@@ -948,7 +950,8 @@
       "steadierDays": "安定していた日",
       "harderDays": "つらかった日",
       "searchCta": "theralinkapp.meを検索",
-      "seeSection": "今月のまとめを見る"
+      "seeSection": "今月のまとめを見る",
+      "notEnoughData": "先月のチェックインがまだ少なく、振り返りを作成できません — いくつか記録してからまた見てください。"
     },
     "weeklyFeedback": {
       "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
@@ -1636,7 +1639,10 @@
         "thisAfternoon": "今日の午後",
         "tonight": "今夜",
         "alsoToday": "今日も"
-      }
+      },
+      "fallbackStepsNote": "プランの読み込み中に表示される提案です — ここではチェックできません。",
+      "markDone": "完了にする",
+      "stepsAlsoOnDashboard": "今日のフォーカスで今日のすべてのステップを見る →"
     }
   },
   "journalNewEntryPage": {
@@ -1979,6 +1985,12 @@
         "label": "ライブラリ",
         "description": "いつでも読める記事と、じっくり取り組むプログラム。"
       }
+    },
+    "focusTile": {
+      "dayProgress": "{{total}}日中{{day}}日目 ・ 今日のステップ",
+      "myFocus": "フォーカス：{{area}}",
+      "pickArea": "1つのエリアを選んで、スケジュール付きのプランを作成しましょう。",
+      "setFocus": "フォーカスを設定"
     }
   },
   "carryingManagerDialog": {
@@ -2134,7 +2146,8 @@
     "done": "完了",
     "removeAriaLabel": "保存済みの取り組みから{{label}}を削除",
     "removeTitle": "保存済みの取り組みから削除",
-    "seeAll": "すべて見る"
+    "seeAll": "すべて見る",
+    "mostRecent": "最新：{{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "ダッシュボードに戻る",
@@ -2148,6 +2161,11 @@
     "meta": {
       "title": "保存した作業",
       "description": "これまでに始めて保存したものすべて — 中断したところから再開できます。"
+    },
+    "groups": {
+      "exercises": "エクササイズ",
+      "guidedTracks": "ガイド付きトラック",
+      "writing": "ライティング"
     }
   },
   "sectionHeader": {
@@ -2346,7 +2364,8 @@
     "open": "開く",
     "completed": "完了しました",
     "steadySteps": "安定したステップ",
-    "yourFocus": "あなたの目標（長期的な計画）：{{label}}"
+    "yourFocus": "あなたの目標（長期的な計画）：{{label}}",
+    "seeGoalProgress": "目標の進捗を見る →"
   },
   "activityPage": {
     "title": "アクティビティと連続記録",
@@ -2435,7 +2454,9 @@
       "changes": "気分、睡眠、ストレス、エネルギーのチェックインをもう少し重ねると、ここに変化が見えるようになります。",
       "patterns": "同じことが2回以上現れると、繰り返しのテーマとして表示されます。",
       "goingWell": "同じ穏やかな出来事が2回以上現れると、ここに表示されます。",
-      "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
+      "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。",
+      "carrying": "同じ抱えごとについてチェックインをいくつか記録すると、ここでその変化が分かるようになります。",
+      "changingEmpty": "まだ表示する内容がありません — 2つの期間にわたって数回チェックインするか、習慣を数週間続けると、変化がここに表示されます。"
     },
     "doItNow": "今すぐ行う",
     "tryIt": "試す",
@@ -2483,7 +2504,13 @@
     },
     "showMoreExploring_one": "他に{{count}}件表示",
     "showMoreExploring_other": "他に{{count}}件表示",
-    "oftenComesUpWith": "よく一緒に出てくること：{{labels}}"
+    "oftenComesUpWith": "よく一緒に出てくること：{{labels}}",
+    "carrying": {
+      "title": "抱えていることで変わったこと"
+    },
+    "habitImpact": {
+      "title": "記録を始めてから"
+    }
   },
   "historyPage": {
     "eyebrow": "履歴",
@@ -2605,7 +2632,9 @@
     "closeTheDay": "一日を締めくくる",
     "next": "次へ",
     "doneTitle": "今夜はこれで十分です。",
-    "doneBody": "一日を締めくくりました。できるときに眠ってください。"
+    "doneBody": "一日を締めくくりました。できるときに眠ってください。",
+    "backToDashboard": "ダッシュボードに戻る",
+    "seeInHistory": "履歴で見る"
   },
   "focusAreasPage": {
     "back": "戻る",
@@ -2769,7 +2798,11 @@
       "momentAngerVent": "怒り — 書き出した",
       "momentAnxiousWrite": "不安 — 書き出した",
       "momentCantSleepWrite": "眠れない — 書き出した",
-      "momentNumbWrite": "無感覚 — 書き出した"
+      "momentNumbWrite": "無感覚 — 書き出した",
+      "joyMenu": "喜びメニュー",
+      "leavesOnStream": "小川に流れる葉っぱ",
+      "oppositeAction": "反対の行動",
+      "valuesCompass": "価値観コンパス"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",
@@ -2900,7 +2933,10 @@
       "whySteady": "この期間に{{count}}回言及されています。",
       "whySteadyPlural": "この期間に{{count}}回言及されています。",
       "whySteadyWhen": "この期間に{{count}}回言及されており、主に{{when}}です。",
-      "whySteadyWhenPlural": "この期間に{{count}}回言及されており、主に{{when}}です。"
+      "whySteadyWhenPlural": "この期間に{{count}}回言及されており、主に{{when}}です。",
+      "whyMemory": "チェックイン、日記、Theraとの会話で繰り返し現れています — これまでに{{count}}回。",
+      "contextNote": "前回のあなたの言葉:「{{note}}」。",
+      "contextRelated": "{{related}}と一緒に現れることが多いです。"
     },
     "help": {
       "defaultActionLabel": "あるアクション",
@@ -2908,7 +2944,11 @@
       "worthTrying": "{{label}}は少なくとも一度は役に立ちました。",
       "notEnoughEvidence": "{{label}}を試しましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。",
       "momentWorthTrying": "「{{label}}」に向き合ったことが少なくとも一度は役に立ちました。",
-      "momentNotEnoughEvidence": "「{{label}}」に向き合いましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。"
+      "momentNotEnoughEvidence": "「{{label}}」に向き合いましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。",
+      "triedMultipleHelped": "{{total}}回中{{helpful}}回、役に立ちました。",
+      "triedMultipleNotEnough": "これまでに{{total}}回試しました — Theralinkはまだあなたに合うかどうかを学習中です。",
+      "triedOnceHelped": "試した唯一の機会で役に立ちました。",
+      "triedOnceNotEnough": "これまでに1回試しました — Theralinkはまだあなたに合うかどうかを学習中です。"
     },
     "action": {
       "markedHelpful": "役に立ったとマーク済み",
@@ -2932,6 +2972,16 @@
       "mentioned": "{{count}}回のチェックインで{{label}}について言及されました。",
       "better": "{{label}}について言及された{{count}}回のチェックインでは、あなたの気分はいつもより良好でした。",
       "harder": "{{label}}について言及された{{count}}回のチェックインでは、あなたの気分はいつもより落ち込んでいました。"
+    },
+    "carrying": {
+      "sentenceCount": "今期、「{{label}}」について{{count}}件のチェックインを記録しました。",
+      "sentenceEasing": "今期、「{{label}}」について{{count}}件のチェックインを記録しました — 気分は以前より和らいでいます。",
+      "sentenceFlat": "今期、「{{label}}」について{{count}}件のチェックインを記録しました — 以前と大きくは変わっていません。",
+      "sentenceHarder": "今期、「{{label}}」について{{count}}件のチェックインを記録しました — 以前より辛く感じています。"
+    },
+    "habit": {
+      "sentenceBanded": "「{{habit}}」の記録を始めてから、{{when}}が良くなっています。",
+      "sentenceOverall": "「{{habit}}」の記録を始めてから、気分が良くなっています。"
     }
   },
   "notices": {
@@ -3438,6 +3488,46 @@
         "title": "振り返りを書く",
         "description": "2つの質問からなる長めの日記エントリー — 簡単なチェックインとは異なり、もっと向き合う必要があるときのために。",
         "cta": "振り返りを書く"
+      }
+    }
+  },
+  "allToolsHub": {
+    "sections": {
+      "thinking": {
+        "tools": {
+          "leaves-stream": {
+            "title": "小川に流れる葉っぱ",
+            "description": "考えに言い返す代わりに、流れていくのを眺めてみましょう",
+            "time": "3分"
+          }
+        }
+      },
+      "emotions": {
+        "tools": {
+          "opposite-action": {
+            "title": "反対の行動",
+            "description": "望ましくない衝動に対抗する小さな一歩を計画しましょう",
+            "time": "4分"
+          }
+        }
+      },
+      "patterns": {
+        "tools": {
+          "joy-menu": {
+            "title": "喜びメニュー",
+            "description": "気分が沈む日のために、元気が出ることの短いリストを作りましょう",
+            "time": "6分"
+          }
+        }
+      },
+      "behaviour-change": {
+        "tools": {
+          "values-compass": {
+            "title": "価値観コンパス",
+            "description": "今日を大切なことと照らし合わせ、一歩を選びましょう",
+            "time": "5分"
+          }
+        }
       }
     }
   }

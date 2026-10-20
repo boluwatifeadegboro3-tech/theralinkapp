@@ -31,9 +31,9 @@
             "time": "10 Min."
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Blätter auf dem Fluss",
+            "description": "Beobachte, wie Gedanken vorbeiziehen, statt mit ihnen zu streiten",
+            "time": "3 Min."
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 Min."
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Gegenteilige Handlung",
+            "description": "Plane einen kleinen Schritt gegen einen wenig hilfreichen Impuls",
+            "time": "4 Min."
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 Min."
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Freudenliste",
+            "description": "Eine kurze Liste von Dingen, die dich aufheitern, griffbereit für schlechte Tage",
+            "time": "6 Min."
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 Min."
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Werte-Kompass",
+            "description": "Gleiche den heutigen Tag mit dem ab, was dir wichtig ist, und wähle einen Schritt",
+            "time": "5 Min."
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Wie fühlst du dich jetzt?",
     "reducedIntensity": "Du hast deine emotionale Intensität um {{points}} Punkte reduziert!",
     "thoughtLabel": "Gedanke:",
-    "balancedLabel": "Ausgeglichen:"
+    "balancedLabel": "Ausgeglichen:",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "cancelConfirmDescription": "Was du bisher geschrieben hast — die Situation, der Gedanke, alle Belege — geht verloren. Das lässt sich nicht rückgängig machen.",
+    "cancelConfirmDiscard": "Verwerfen",
+    "cancelConfirmKeepGoing": "Weitermachen",
+    "cancelConfirmTitle": "Diese Gedankenprüfung verwerfen?"
   },
   "worryTimeScheduler": {
     "title": "Sorgenzeit-Planer",

@@ -84,7 +84,11 @@
     "submitting": "Invio in corso...",
     "completeAssessment": "Completa Valutazione",
     "saveErrorTitle": "Impossibile salvare le tue risposte",
-    "saveErrorDescription": "Qualcosa è andato storto durante il salvataggio di questa valutazione. Riprova."
+    "saveErrorDescription": "Qualcosa è andato storto durante il salvataggio di questa valutazione. Riprova.",
+    "cancelConfirmDescription": "Le risposte date finora non verranno salvate.",
+    "cancelConfirmDiscard": "Interrompi e scarta",
+    "cancelConfirmKeepGoing": "Continua",
+    "cancelConfirmTitle": "Interrompere questa valutazione?"
   },
   "trend": {
     "trendTitle": "Andamento {{name}}",

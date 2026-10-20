@@ -520,7 +520,29 @@
     "scheduleNotSet": "Zeitplan nicht festgelegt",
     "today": "Heute",
     "tomorrow": "Morgen",
-    "at": "um"
+    "at": "um",
+    "addNotePlaceholder": "Notiz zu diesem Circle protokollieren…",
+    "anonymousMember": "Mitglied",
+    "incidentType": {
+      "boundary_violation": "Grenzverletzung",
+      "harassment": "Belästigung",
+      "medical_advice": "Medizinischer Rat",
+      "other": "Sonstiges",
+      "self_harm_language": "Sprache zu Selbstverletzung",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Von dir protokolliert",
+    "memberActive": "Aktiv",
+    "noMembers": "Noch keine Mitglieder.",
+    "noReports": "Keine Meldungen für diesen Circle.",
+    "noteLogged": "Notiz protokolliert",
+    "paidOn": "ausgezahlt am {{date}}",
+    "payoutHistory": "Auszahlungsverlauf",
+    "payoutHistoryDesc": "Gesammelte Auszahlungen für deine Moderationssitzungen.",
+    "reportedBy": "Gemeldet von {{name}}",
+    "sessionsLower": "Sitzungen",
+    "viewMembers": "Mitglieder",
+    "viewReports": "Meldungen"
   },
   "engagement": {
     "title": "Engagement-Score",
@@ -567,7 +589,11 @@
     "acceptError": "Bestätigung der Sitzung fehlgeschlagen",
     "proposalDeclined": "Vorschlag abgelehnt",
     "declineError": "Ablehnung des Vorschlags fehlgeschlagen",
-    "proposedOn": "Vorgeschlagen am"
+    "proposedOn": "Vorgeschlagen am",
+    "acceptErrorAlreadyHandled": "Auf diesen Vorschlag wurde bereits reagiert.",
+    "acceptErrorExpired": "Dieser Vorschlag ist abgelaufen. Bitte deinen Therapeuten, einen neuen Termin zu senden.",
+    "acceptErrorNotFound": "Dieser Vorschlag existiert nicht mehr.",
+    "alreadyHandled": "Dieser Vorschlag wurde bereits bearbeitet — wird aktualisiert."
   },
   "verification": {
     "title": "Verifizierungsstatus",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Ausstehende Anfragen ansehen",
     "viewProfile": "Profil ansehen",
     "loadErrorTitle": "Therapeuten konnten nicht geladen werden",
-    "loadErrorDesc": "Beim Laden des Therapeutenverzeichnisses ist ein Fehler aufgetreten. Bitte versuche es erneut."
+    "loadErrorDesc": "Beim Laden des Therapeutenverzeichnisses ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+    "cancelErrorDesc": "Beim Abbrechen Ihrer Anfrage ist etwas schiefgelaufen. Bitte versuche es erneut.",
+    "cancelErrorTitle": "Anfrage konnte nicht abgebrochen werden",
+    "requestErrorDesc": "Beim Senden deiner Anfrage ist etwas schiefgelaufen. Bitte versuche es erneut.",
+    "requestErrorTitle": "Anfrage konnte nicht gesendet werden"
   },
   "pending": {
     "signOut": "Abmelden",
@@ -2199,7 +2229,16 @@
       "add": "Hinzufügen",
       "yearsExperienceLabel": "Jahre Erfahrung",
       "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "z. B. 8"
+      "yearsExperiencePlaceholder": "z. B. 8",
+      "agreementCheckboxPrefix": "Ich habe die",
+      "agreementLinkText": "Therapeutenvereinbarung",
+      "govIdHint": "Wird einmalig zur Identitätsprüfung vor der Freigabe verwendet. Sicher gespeichert — Klienten sehen es nie.",
+      "govIdLabel": "Amtlicher Ausweis *",
+      "govIdReplace": "Ausweis ersetzen",
+      "govIdTooLargeDesc": "Bitte lade eine Datei unter 10 MB hoch.",
+      "govIdTooLargeTitle": "Datei zu groß",
+      "govIdUpload": "Ausweis hochladen",
+      "govIdUploading": "Wird hochgeladen…"
     },
     "step3": {
       "photoLabel": "Profilfoto *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Maximal 1200 Zeichen",
       "whoIWorkWithRequired": "Bitte beschreiben Sie, mit wem Sie am besten arbeiten",
       "availabilitySummaryRequired": "Bitte fügen Sie eine kurze Zusammenfassung Ihrer Verfügbarkeit hinzu",
-      "hourlyRateRequired": "Der Stundensatz ist erforderlich"
+      "hourlyRateRequired": "Der Stundensatz ist erforderlich",
+      "firstSessionExpectationsRequired": "Lass Klienten wissen, was sie in der ersten Sitzung erwartet (mindestens 10 Zeichen)",
+      "treatmentPhilosophyRequired": "Teile etwas über deine Behandlungsphilosophie mit (mindestens 10 Zeichen)",
+      "welcomeMessageRequired": "Füge eine kurze Willkommensnachricht für dein Profil hinzu (mindestens 10 Zeichen)"
     },
     "wizardSteps": {
       "account": "Konto",

@@ -520,7 +520,29 @@
     "scheduleNotSet": "スケジュールが設定されていません",
     "today": "今日",
     "tomorrow": "明日",
-    "at": "に"
+    "at": "に",
+    "addNotePlaceholder": "このサークルについてメモを記録…",
+    "anonymousMember": "メンバー",
+    "incidentType": {
+      "boundary_violation": "境界線の侵害",
+      "harassment": "ハラスメント",
+      "medical_advice": "医療アドバイス",
+      "other": "その他",
+      "self_harm_language": "自傷に関する言葉",
+      "spam": "スパム"
+    },
+    "loggedByYou": "あなたが記録しました",
+    "memberActive": "アクティブ",
+    "noMembers": "まだメンバーがいません。",
+    "noReports": "このサークルへの報告はありません。",
+    "noteLogged": "メモを記録しました",
+    "paidOn": "{{date}}に支払い済み",
+    "payoutHistory": "支払い履歴",
+    "payoutHistoryDesc": "モデレーションセッションに対するまとめ払いの履歴です。",
+    "reportedBy": "{{name}}による報告",
+    "sessionsLower": "セッション",
+    "viewMembers": "メンバー",
+    "viewReports": "報告"
   },
   "engagement": {
     "title": "エンゲージメントスコア",
@@ -567,7 +589,11 @@
     "acceptError": "セッションの確認に失敗しました",
     "proposalDeclined": "提案が辞退されました",
     "declineError": "提案の辞退に失敗しました",
-    "proposedOn": "提案日"
+    "proposedOn": "提案日",
+    "acceptErrorAlreadyHandled": "この提案にはすでに返答済みです。",
+    "acceptErrorExpired": "この提案は期限切れです。セラピストに新しい日時の提案を依頼してください。",
+    "acceptErrorNotFound": "この提案はもう存在しません。",
+    "alreadyHandled": "この提案はすでに処理されています — 更新しています。"
   },
   "verification": {
     "title": "認証ステータス",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "承認待ちのリクエストを見る",
     "viewProfile": "プロフィールを見る",
     "loadErrorTitle": "セラピストを読み込めませんでした",
-    "loadErrorDesc": "セラピスト一覧の読み込み中に問題が発生しました。もう一度お試しください。"
+    "loadErrorDesc": "セラピスト一覧の読み込み中に問題が発生しました。もう一度お試しください。",
+    "cancelErrorDesc": "リクエストのキャンセル中に問題が発生しました。もう一度お試しください。",
+    "cancelErrorTitle": "リクエストをキャンセルできませんでした",
+    "requestErrorDesc": "リクエストの送信中に問題が発生しました。もう一度お試しください。",
+    "requestErrorTitle": "リクエストを送信できませんでした"
   },
   "pending": {
     "signOut": "サインアウト",
@@ -2199,7 +2229,16 @@
       "add": "追加",
       "yearsExperienceLabel": "経験年数",
       "yearsExperienceHint": "任意です。",
-      "yearsExperiencePlaceholder": "例：8"
+      "yearsExperiencePlaceholder": "例：8",
+      "agreementCheckboxPrefix": "以下を読み、同意します：",
+      "agreementLinkText": "セラピスト契約",
+      "govIdHint": "承認前に本人確認のため一度だけ使用されます。安全に保管され、クライアントに表示されることはありません。",
+      "govIdLabel": "公的身分証明書 *",
+      "govIdReplace": "身分証明書を変更",
+      "govIdTooLargeDesc": "10MB未満のファイルをアップロードしてください。",
+      "govIdTooLargeTitle": "ファイルが大きすぎます",
+      "govIdUpload": "身分証明書をアップロード",
+      "govIdUploading": "アップロード中…"
     },
     "step3": {
       "photoLabel": "プロフィール写真 *",
@@ -2441,7 +2480,10 @@
       "bioMax": "最大1200文字までです",
       "whoIWorkWithRequired": "どのようなクライアントと相性が良いか説明してください",
       "availabilitySummaryRequired": "簡単な空き状況の概要を追加してください",
-      "hourlyRateRequired": "時間あたりの料金を入力してください"
+      "hourlyRateRequired": "時間あたりの料金を入力してください",
+      "firstSessionExpectationsRequired": "初回セッションで期待できることをクライアントに伝えてください（10文字以上）",
+      "treatmentPhilosophyRequired": "あなたの治療方針について少し教えてください（10文字以上）",
+      "welcomeMessageRequired": "プロフィール用に短いウェルカムメッセージを追加してください（10文字以上）"
     },
     "wizardSteps": {
       "account": "アカウント",

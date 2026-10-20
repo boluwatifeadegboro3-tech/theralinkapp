@@ -551,7 +551,29 @@
     "scheduleNotSet": "Chưa thiết lập lịch trình",
     "today": "Hôm nay",
     "tomorrow": "Ngày mai",
-    "at": "lúc"
+    "at": "lúc",
+    "addNotePlaceholder": "Ghi chú về vòng tròn này…",
+    "anonymousMember": "Thành viên",
+    "incidentType": {
+      "boundary_violation": "Vi phạm ranh giới",
+      "harassment": "Quấy rối",
+      "medical_advice": "Lời khuyên y tế",
+      "other": "Khác",
+      "self_harm_language": "Ngôn từ về tự gây hại",
+      "spam": "Thư rác"
+    },
+    "loggedByYou": "Do bạn ghi lại",
+    "memberActive": "Đang hoạt động",
+    "noMembers": "Chưa có thành viên nào.",
+    "noReports": "Không có báo cáo nào cho vòng tròn này.",
+    "noteLogged": "Đã ghi chú",
+    "paidOn": "đã thanh toán {{date}}",
+    "payoutHistory": "Lịch sử thanh toán",
+    "payoutHistoryDesc": "Các khoản thanh toán theo đợt cho các phiên kiểm duyệt của bạn.",
+    "reportedBy": "Được báo cáo bởi {{name}}",
+    "sessionsLower": "phiên",
+    "viewMembers": "Thành viên",
+    "viewReports": "Báo cáo"
   },
   "engagement": {
     "title": "Điểm gắn kết",
@@ -598,7 +620,11 @@
     "acceptError": "Không thể xác nhận buổi trị liệu",
     "proposalDeclined": "Đã từ chối đề xuất",
     "declineError": "Không thể từ chối đề xuất",
-    "proposedOn": "Đề xuất vào"
+    "proposedOn": "Đề xuất vào",
+    "acceptErrorAlreadyHandled": "Đề xuất này đã được phản hồi.",
+    "acceptErrorExpired": "Đề xuất này đã hết hạn. Hãy nhờ nhà trị liệu của bạn gửi thời gian mới.",
+    "acceptErrorNotFound": "Đề xuất này không còn tồn tại.",
+    "alreadyHandled": "Đề xuất này đã được xử lý — đang làm mới."
   },
   "verification": {
     "title": "Trạng thái xác minh",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Xem các yêu cầu đang chờ",
     "viewProfile": "Xem hồ sơ",
     "loadErrorTitle": "Không thể tải danh sách chuyên gia trị liệu",
-    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh bạ chuyên gia trị liệu. Vui lòng thử lại."
+    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh bạ chuyên gia trị liệu. Vui lòng thử lại.",
+    "cancelErrorDesc": "Đã xảy ra lỗi khi hủy yêu cầu của bạn. Vui lòng thử lại.",
+    "cancelErrorTitle": "Không thể hủy yêu cầu",
+    "requestErrorDesc": "Đã xảy ra lỗi khi gửi yêu cầu của bạn. Vui lòng thử lại.",
+    "requestErrorTitle": "Không thể gửi yêu cầu"
   },
   "pending": {
     "signOut": "Đăng xuất",
@@ -2199,7 +2229,16 @@
       "add": "Thêm",
       "yearsExperienceLabel": "Số năm kinh nghiệm",
       "yearsExperienceHint": "Không bắt buộc.",
-      "yearsExperiencePlaceholder": "ví dụ: 8"
+      "yearsExperiencePlaceholder": "ví dụ: 8",
+      "agreementCheckboxPrefix": "Tôi đã đọc và đồng ý với",
+      "agreementLinkText": "Thỏa thuận Chuyên gia Trị liệu",
+      "govIdHint": "Chỉ dùng một lần để xác minh danh tính của bạn trước khi được chấp thuận. Được lưu trữ an toàn — không bao giờ hiển thị cho khách hàng.",
+      "govIdLabel": "Giấy tờ tùy thân do nhà nước cấp *",
+      "govIdReplace": "Thay thế giấy tờ",
+      "govIdTooLargeDesc": "Vui lòng tải lên tệp nhỏ hơn 10MB.",
+      "govIdTooLargeTitle": "Tệp quá lớn",
+      "govIdUpload": "Tải lên giấy tờ",
+      "govIdUploading": "Đang tải lên…"
     },
     "step3": {
       "photoLabel": "Ảnh hồ sơ *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Tối đa 1200 ký tự",
       "whoIWorkWithRequired": "Vui lòng mô tả đối tượng khách hàng bạn làm việc hiệu quả nhất",
       "availabilitySummaryRequired": "Vui lòng thêm một tóm tắt ngắn gọn về lịch trống của bạn",
-      "hourlyRateRequired": "Vui lòng nhập mức phí theo giờ"
+      "hourlyRateRequired": "Vui lòng nhập mức phí theo giờ",
+      "firstSessionExpectationsRequired": "Cho khách hàng biết họ nên kỳ vọng gì ở buổi trị liệu đầu tiên (ít nhất 10 ký tự)",
+      "treatmentPhilosophyRequired": "Chia sẻ đôi chút về triết lý điều trị của bạn (ít nhất 10 ký tự)",
+      "welcomeMessageRequired": "Thêm một lời chào ngắn gọn cho hồ sơ của bạn (ít nhất 10 ký tự)"
     },
     "wizardSteps": {
       "account": "Tài khoản",

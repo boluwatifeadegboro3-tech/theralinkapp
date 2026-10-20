@@ -520,7 +520,29 @@
     "scheduleNotSet": "Schema niet ingesteld",
     "today": "Vandaag",
     "tomorrow": "Morgen",
-    "at": "om"
+    "at": "om",
+    "addNotePlaceholder": "Noteer iets over deze kring…",
+    "anonymousMember": "Lid",
+    "incidentType": {
+      "boundary_violation": "Grensoverschrijding",
+      "harassment": "Intimidatie",
+      "medical_advice": "Medisch advies",
+      "other": "Overig",
+      "self_harm_language": "Taal over zelfbeschadiging",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Door jou genoteerd",
+    "memberActive": "Actief",
+    "noMembers": "Nog geen leden.",
+    "noReports": "Geen meldingen voor deze kring.",
+    "noteLogged": "Notitie opgeslagen",
+    "paidOn": "betaald op {{date}}",
+    "payoutHistory": "Uitbetalingsgeschiedenis",
+    "payoutHistoryDesc": "Gebundelde uitbetalingen voor je moderatiesessies.",
+    "reportedBy": "Gemeld door {{name}}",
+    "sessionsLower": "sessies",
+    "viewMembers": "Leden",
+    "viewReports": "Meldingen"
   },
   "engagement": {
     "title": "Betrokkenheid Score",
@@ -567,7 +589,11 @@
     "acceptError": "Sessie Bevestigen Mislukt",
     "proposalDeclined": "Voorstel Afgewezen",
     "declineError": "Voorstel Afwijzen Mislukt",
-    "proposedOn": "Voorgesteld op"
+    "proposedOn": "Voorgesteld op",
+    "acceptErrorAlreadyHandled": "Op dit voorstel is al gereageerd.",
+    "acceptErrorExpired": "Dit voorstel is verlopen. Vraag je therapeut om een nieuwe tijd te sturen.",
+    "acceptErrorNotFound": "Dit voorstel bestaat niet meer.",
+    "alreadyHandled": "Dit voorstel is al afgehandeld — bezig met vernieuwen."
   },
   "verification": {
     "title": "Verificatie Status",
@@ -695,7 +721,10 @@
       "bioMax": "Max. 1200 tekens",
       "whoIWorkWithRequired": "Beschrijf met wie u het beste werkt",
       "availabilitySummaryRequired": "Voeg een korte samenvatting van uw beschikbaarheid toe",
-      "hourlyRateRequired": "Uurtarief is verplicht"
+      "hourlyRateRequired": "Uurtarief is verplicht",
+      "firstSessionExpectationsRequired": "Laat cliënten weten wat ze kunnen verwachten tijdens de eerste sessie (minimaal 10 tekens)",
+      "treatmentPhilosophyRequired": "Deel iets over uw behandelfilosofie (minimaal 10 tekens)",
+      "welcomeMessageRequired": "Voeg een kort welkomstbericht toe voor uw profiel (minimaal 10 tekens)"
     },
     "wizardSteps": {
       "account": "Account",
@@ -1035,7 +1064,16 @@
       "add": "Toevoegen",
       "yearsExperienceLabel": "Jaren ervaring",
       "yearsExperienceHint": "Optioneel.",
-      "yearsExperiencePlaceholder": "bijv. 8"
+      "yearsExperiencePlaceholder": "bijv. 8",
+      "agreementCheckboxPrefix": "Ik heb gelezen en ga akkoord met de",
+      "agreementLinkText": "Therapeutovereenkomst",
+      "govIdHint": "Eenmalig gebruikt om uw identiteit te verifiëren vóór goedkeuring. Veilig opgeslagen — nooit zichtbaar voor cliënten.",
+      "govIdLabel": "Overheidslegitimatie *",
+      "govIdReplace": "ID vervangen",
+      "govIdTooLargeDesc": "Upload een bestand kleiner dan 10 MB.",
+      "govIdTooLargeTitle": "Bestand te groot",
+      "govIdUpload": "ID uploaden",
+      "govIdUploading": "Uploaden…"
     },
     "step3": {
       "photoLabel": "Profielfoto *",
@@ -2379,7 +2417,11 @@
     "viewPendingRequests": "Openstaande verzoeken bekijken",
     "viewProfile": "Profiel bekijken",
     "loadErrorTitle": "Therapeuten konden niet worden geladen",
-    "loadErrorDesc": "Er is iets misgegaan bij het laden van de therapeutengids. Probeer het opnieuw."
+    "loadErrorDesc": "Er is iets misgegaan bij het laden van de therapeutengids. Probeer het opnieuw.",
+    "cancelErrorDesc": "Er is iets misgegaan bij het annuleren van je aanvraag. Probeer het opnieuw.",
+    "cancelErrorTitle": "Kon aanvraag niet annuleren",
+    "requestErrorDesc": "Er is iets misgegaan bij het verzenden van je aanvraag. Probeer het opnieuw.",
+    "requestErrorTitle": "Kon aanvraag niet verzenden"
   },
   "boundariesCard": {
     "heading": "Grenzen & model tussen sessies",

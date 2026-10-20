@@ -220,7 +220,13 @@
     "typicalAvailability": "सामान्य उपलब्धता",
     "verificationStatus": "सत्यापन स्थिति",
     "yearsRegistered": "पंजीकृत वर्ष",
-    "yes": "हां"
+    "yes": "हां",
+    "attachmentsLabel": "सहायक अटैचमेंट",
+    "governmentIdLabel": "सरकारी पहचान पत्र",
+    "headshotLabel": "हेडशॉट",
+    "identitySection": "पहचान सत्यापन",
+    "noAttachments": "कोई अटैचमेंट अपलोड नहीं किया गया।",
+    "noGovernmentId": "कोई सरकारी पहचान पत्र अपलोड नहीं किया गया।"
   },
   "circleAnalytics": {
     "insightActivePart_one": "{{total}} में से {{active}} व्यक्ति एक सक्रिय सर्कल में है।",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "वैकल्पिक रूप से अस्वीकृति का कारण बताएं। यह आवेदक को दिखाई देगा।",
     "rejectReasonPlaceholder": "अस्वीकृति का कारण (वैकल्पिक)",
     "cancel": "रद्द करें",
-    "rejectApplicationBtn": "आवेदन अस्वीकृत करें"
+    "rejectApplicationBtn": "आवेदन अस्वीकृत करें",
+    "rejectionReasonInlineLabel": "कारण",
+    "reviewedOnLabel": "समीक्षा की गई"
   },
   "credentialReview": {
     "dialogTitle": "प्रमाण-पत्र आवेदन की समीक्षा करें",

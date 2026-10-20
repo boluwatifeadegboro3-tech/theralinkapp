@@ -420,7 +420,11 @@
     "acceptError": "خطأ في تأكيد الجلسة",
     "proposalDeclined": "تم رفض الاقتراح",
     "declineError": "خطأ في رفض الاقتراح",
-    "proposedOn": "اقترح في"
+    "proposedOn": "اقترح في",
+    "acceptErrorAlreadyHandled": "تم الرد على هذا الاقتراح بالفعل.",
+    "acceptErrorExpired": "انتهت صلاحية هذا الاقتراح. اطلب من معالجك إرسال موعد جديد.",
+    "acceptErrorNotFound": "لم يعد هذا الاقتراح موجودًا.",
+    "alreadyHandled": "تمت معالجة هذا الاقتراح بالفعل — جارٍ التحديث."
   },
   "verification": {
     "title": "حالة التحقق",
@@ -574,7 +578,29 @@
     "scheduleNotSet": "لم يتم تحديد الموعد",
     "today": "Today",
     "tomorrow": "Tomorrow",
-    "at": "at"
+    "at": "at",
+    "addNotePlaceholder": "سجّل ملاحظة حول هذه الدائرة…",
+    "anonymousMember": "عضو",
+    "incidentType": {
+      "boundary_violation": "انتهاك للحدود",
+      "harassment": "تحرّش",
+      "medical_advice": "نصيحة طبية",
+      "other": "أخرى",
+      "self_harm_language": "لغة تتعلق بإيذاء النفس",
+      "spam": "رسائل مزعجة"
+    },
+    "loggedByYou": "سجّلتها أنت",
+    "memberActive": "نشط",
+    "noMembers": "لا يوجد أعضاء بعد.",
+    "noReports": "لا توجد بلاغات لهذه الدائرة.",
+    "noteLogged": "تم تسجيل الملاحظة",
+    "paidOn": "دُفع في {{date}}",
+    "payoutHistory": "سجل المدفوعات",
+    "payoutHistoryDesc": "المدفوعات المجمَّعة لجلسات الإشراف التي قمت بها.",
+    "reportedBy": "أبلغ عنه {{name}}",
+    "sessionsLower": "جلسات",
+    "viewMembers": "الأعضاء",
+    "viewReports": "البلاغات"
   },
   "connectionsPage": {
     "metaTitle": "الاتصالات · ثيرالينك",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "عرض الطلبات المعلقة",
     "viewProfile": "عرض الملف الشخصي",
     "loadErrorTitle": "تعذر تحميل المعالجين",
-    "loadErrorDesc": "حدث خطأ أثناء تحميل دليل المعالجين. يرجى المحاولة مرة أخرى."
+    "loadErrorDesc": "حدث خطأ أثناء تحميل دليل المعالجين. يرجى المحاولة مرة أخرى.",
+    "cancelErrorDesc": "حدث خطأ ما أثناء إلغاء طلبك. يُرجى المحاولة مرة أخرى.",
+    "cancelErrorTitle": "تعذّر إلغاء الطلب",
+    "requestErrorDesc": "حدث خطأ ما أثناء إرسال طلبك. يُرجى المحاولة مرة أخرى.",
+    "requestErrorTitle": "تعذّر إرسال الطلب"
   },
   "pending": {
     "signOut": "تسجيل الخروج",
@@ -2199,7 +2229,16 @@
       "add": "إضافة",
       "yearsExperienceLabel": "سنوات الخبرة",
       "yearsExperienceHint": "اختياري.",
-      "yearsExperiencePlaceholder": "مثال: 8"
+      "yearsExperiencePlaceholder": "مثال: 8",
+      "agreementCheckboxPrefix": "لقد قرأت ووافقت على",
+      "agreementLinkText": "اتفاقية المعالِج",
+      "govIdHint": "تُستخدم مرة واحدة للتحقق من هويتك قبل الموافقة. محفوظة بأمان — لا تُعرض للعملاء أبدًا.",
+      "govIdLabel": "هوية حكومية *",
+      "govIdReplace": "استبدال الهوية",
+      "govIdTooLargeDesc": "يُرجى رفع ملف أصغر من 10 ميجابايت.",
+      "govIdTooLargeTitle": "الملف كبير جدًا",
+      "govIdUpload": "رفع الهوية",
+      "govIdUploading": "جارٍ الرفع…"
     },
     "step3": {
       "photoLabel": "صورة الملف الشخصي *",
@@ -2441,7 +2480,10 @@
       "bioMax": "الحد الأقصى 1200 حرف",
       "whoIWorkWithRequired": "يرجى وصف من تعمل معهم بشكل أفضل",
       "availabilitySummaryRequired": "يرجى إضافة ملخص قصير لأوقات توفرك",
-      "hourlyRateRequired": "السعر بالساعة مطلوب"
+      "hourlyRateRequired": "السعر بالساعة مطلوب",
+      "firstSessionExpectationsRequired": "أخبر العملاء بما يمكن توقعه في الجلسة الأولى (10 أحرف على الأقل)",
+      "treatmentPhilosophyRequired": "شارك شيئًا عن فلسفتك العلاجية (10 أحرف على الأقل)",
+      "welcomeMessageRequired": "أضف رسالة ترحيب قصيرة لملفك الشخصي (10 أحرف على الأقل)"
     },
     "wizardSteps": {
       "account": "الحساب",

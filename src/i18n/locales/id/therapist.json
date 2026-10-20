@@ -732,7 +732,29 @@
     "scheduleNotSet": "Jadwal tidak diatur",
     "today": "Hari ini",
     "tomorrow": "Besok",
-    "at": "pada"
+    "at": "pada",
+    "addNotePlaceholder": "Catat sesuatu tentang circle ini…",
+    "anonymousMember": "Anggota",
+    "incidentType": {
+      "boundary_violation": "Pelanggaran batasan",
+      "harassment": "Pelecehan",
+      "medical_advice": "Saran medis",
+      "other": "Lainnya",
+      "self_harm_language": "Bahasa menyakiti diri sendiri",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Dicatat olehmu",
+    "memberActive": "Aktif",
+    "noMembers": "Belum ada anggota.",
+    "noReports": "Belum ada laporan untuk circle ini.",
+    "noteLogged": "Catatan tersimpan",
+    "paidOn": "dibayar {{date}}",
+    "payoutHistory": "Riwayat Pembayaran",
+    "payoutHistoryDesc": "Pembayaran yang digabung untuk sesi moderasimu.",
+    "reportedBy": "Dilaporkan oleh {{name}}",
+    "sessionsLower": "sesi",
+    "viewMembers": "Anggota",
+    "viewReports": "Laporan"
   },
   "engagement": {
     "title": "Skor Keterlibatan",
@@ -779,7 +801,11 @@
     "acceptError": "Gagal mengonfirmasi sesi",
     "proposalDeclined": "Proposal ditolak",
     "declineError": "Gagal menolak proposal",
-    "proposedOn": "Diusulkan pada"
+    "proposedOn": "Diusulkan pada",
+    "acceptErrorAlreadyHandled": "Proposal ini sudah direspons.",
+    "acceptErrorExpired": "Proposal ini sudah kedaluwarsa. Minta terapismu mengirim waktu baru.",
+    "acceptErrorNotFound": "Proposal ini sudah tidak ada lagi.",
+    "alreadyHandled": "Proposal ini sudah ditangani — sedang memuat ulang."
   },
   "verification": {
     "title": "Status Verifikasi",
@@ -1928,7 +1954,11 @@
     "viewPendingRequests": "Lihat permintaan tertunda",
     "viewProfile": "Lihat profil",
     "loadErrorTitle": "Terapis tidak dapat dimuat",
-    "loadErrorDesc": "Terjadi kesalahan saat memuat direktori terapis. Silakan coba lagi."
+    "loadErrorDesc": "Terjadi kesalahan saat memuat direktori terapis. Silakan coba lagi.",
+    "cancelErrorDesc": "Terjadi kesalahan saat membatalkan permintaanmu. Silakan coba lagi.",
+    "cancelErrorTitle": "Permintaan tidak dapat dibatalkan",
+    "requestErrorDesc": "Terjadi kesalahan saat mengirim permintaanmu. Silakan coba lagi.",
+    "requestErrorTitle": "Permintaan tidak dapat dikirim"
   },
   "pending": {
     "signOut": "Keluar",
@@ -2199,7 +2229,16 @@
       "add": "Tambah",
       "yearsExperienceLabel": "Tahun pengalaman",
       "yearsExperienceHint": "Opsional.",
-      "yearsExperiencePlaceholder": "mis. 8"
+      "yearsExperiencePlaceholder": "mis. 8",
+      "agreementCheckboxPrefix": "Saya telah membaca dan menyetujui",
+      "agreementLinkText": "Perjanjian Terapis",
+      "govIdHint": "Digunakan sekali untuk memverifikasi identitasmu sebelum disetujui. Disimpan dengan aman — tidak pernah ditampilkan ke klien.",
+      "govIdLabel": "Identitas resmi dari pemerintah *",
+      "govIdReplace": "Ganti identitas",
+      "govIdTooLargeDesc": "Silakan unggah file di bawah 10MB.",
+      "govIdTooLargeTitle": "File terlalu besar",
+      "govIdUpload": "Unggah identitas",
+      "govIdUploading": "Mengunggah…"
     },
     "step3": {
       "photoLabel": "Foto profil *",
@@ -2441,7 +2480,10 @@
       "bioMax": "Maksimal 1200 karakter",
       "whoIWorkWithRequired": "Silakan jelaskan dengan siapa Anda bekerja paling baik",
       "availabilitySummaryRequired": "Silakan tambahkan ringkasan ketersediaan singkat",
-      "hourlyRateRequired": "Tarif per jam wajib diisi"
+      "hourlyRateRequired": "Tarif per jam wajib diisi",
+      "firstSessionExpectationsRequired": "Beri tahu klien apa yang bisa diharapkan pada sesi pertama (minimal 10 karakter)",
+      "treatmentPhilosophyRequired": "Ceritakan sedikit tentang filosofi perawatanmu (minimal 10 karakter)",
+      "welcomeMessageRequired": "Tambahkan pesan selamat datang singkat untuk profilmu (minimal 10 karakter)"
     },
     "wizardSteps": {
       "account": "Account",

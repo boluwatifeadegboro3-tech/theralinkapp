@@ -31,9 +31,9 @@
             "time": "10 menit"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Daun di aliran sungai",
+            "description": "Amati pikiran mengalir lewat, bukan diperdebatkan",
+            "time": "3 menit"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 menit"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Tindakan berlawanan",
+            "description": "Rencanakan satu langkah kecil melawan dorongan yang tidak membantu",
+            "time": "4 menit"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 menit"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Menu kebahagiaan",
+            "description": "Daftar singkat hal-hal yang membuatmu semangat, siap untuk hari-hari yang berat",
+            "time": "6 menit"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 menit"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Kompas nilai",
+            "description": "Bandingkan hari ini dengan apa yang penting, lalu pilih satu langkah",
+            "time": "5 menit"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "Bagaimana perasaan Anda sekarang?",
     "reducedIntensity": "Anda telah mengurangi intensitas emosi Anda sebesar {{points}} poin!",
     "thoughtLabel": "Pikiran:",
-    "balancedLabel": "Seimbang:"
+    "balancedLabel": "Seimbang:",
+    "back": "Kembali",
+    "cancel": "Batal",
+    "cancelConfirmDescription": "Apa yang sudah kamu tulis sejauh ini — situasi, pikiran, bukti apa pun — akan hilang. Ini tidak dapat dibatalkan.",
+    "cancelConfirmDiscard": "Buang",
+    "cancelConfirmKeepGoing": "Lanjutkan",
+    "cancelConfirmTitle": "Buang tantangan pikiran ini?"
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",

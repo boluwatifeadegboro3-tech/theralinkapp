@@ -208,7 +208,13 @@
     "submitted": "Đã nộp",
     "insurance": "Bảo hiểm",
     "certifications": "Chứng nhận",
-    "noDocuments": "Chưa có tài liệu nào được tải lên."
+    "noDocuments": "Chưa có tài liệu nào được tải lên.",
+    "attachmentsLabel": "Tệp đính kèm hỗ trợ",
+    "governmentIdLabel": "Giấy tờ tùy thân do nhà nước cấp",
+    "headshotLabel": "Ảnh chân dung",
+    "identitySection": "Xác minh danh tính",
+    "noAttachments": "Chưa tải lên tệp đính kèm nào.",
+    "noGovernmentId": "Chưa tải lên giấy tờ tùy thân."
   },
   "circleWaitlistTab": {
     "title": "Danh sách chờ vòng kết nối",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Bạn có thể cung cấp lý do từ chối (không bắt buộc). Điều này sẽ hiển thị cho người nộp đơn.",
     "rejectReasonPlaceholder": "Lý do từ chối (không bắt buộc)",
     "cancel": "Hủy",
-    "rejectApplicationBtn": "Từ Chối Đơn Đăng Ký"
+    "rejectApplicationBtn": "Từ Chối Đơn Đăng Ký",
+    "rejectionReasonInlineLabel": "Lý do",
+    "reviewedOnLabel": "Đã xem xét"
   },
   "credentialReview": {
     "dialogTitle": "Xem Xét Đơn Đăng Ký Chứng Chỉ",

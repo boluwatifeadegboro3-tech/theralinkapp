@@ -31,9 +31,9 @@
             "time": "10 دقائق"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "أوراق على جدول",
+            "description": "راقب الأفكار وهي تطفو بدلاً من الجدال معها",
+            "time": "3 دقائق"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 دقائق"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "الفعل المعاكس",
+            "description": "خطّط لخطوة صغيرة ضد دافع غير مفيد",
+            "time": "4 دقائق"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 دقائق"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "قائمة البهجة",
+            "description": "قائمة قصيرة بالأشياء التي ترفع معنوياتك، جاهزة للأيام الصعبة",
+            "time": "6 دقائق"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 دقائق"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "بوصلة القيم",
+            "description": "قارن يومك الحالي بما يهمّك واختر خطوة واحدة",
+            "time": "5 دقائق"
           }
         }
       },
@@ -431,7 +431,13 @@
     "feelNowLabel": "كيف تشعر الآن؟",
     "reducedIntensity": "لقد قللت من شدة مشاعرك بمقدار {{points}} نقطة!",
     "thoughtLabel": "الفكرة:",
-    "balancedLabel": "الفكرة المتوازنة:"
+    "balancedLabel": "الفكرة المتوازنة:",
+    "back": "رجوع",
+    "cancel": "إلغاء",
+    "cancelConfirmDescription": "ما كتبته حتى الآن — الموقف والفكرة وأي أدلة — سيُفقد. لا يمكن التراجع عن هذا.",
+    "cancelConfirmDiscard": "تجاهل",
+    "cancelConfirmKeepGoing": "متابعة",
+    "cancelConfirmTitle": "تجاهل تحدّي الفكرة هذا؟"
   },
   "worryTimeScheduler": {
     "title": "مخطط وقت القلق",

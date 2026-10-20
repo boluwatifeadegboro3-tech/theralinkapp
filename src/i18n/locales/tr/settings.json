@@ -364,8 +364,10 @@
       "off": "Kapalı. Beni dürtme"
     },
     "toasts": {
-      "saveFailedTitle": "Kaydedilemedi"
-    }
+      "saveFailedTitle": "Kaydedilemedi",
+      "saved": "Kaydedildi"
+    },
+    "helperText": "Yerel saatine göre ({{timezone}}). Tek tek hatırlatıcıları yukarıdan açıp kapatabilirsin."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Check-in Geçmişini Temizle",
@@ -543,5 +545,29 @@
     "textSizeMedium": "Orta",
     "textSizeLarge": "Büyük",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Theralink'te kaydettiğin her şeyin — check-inler, değerlendirmeler, Bugünkü Odak geçmişi, tamamlanan eylemler ve araç kayıtları — bir kopyasını PDF olarak al.",
+    "downloadMyData": "Verilerimi indir",
+    "downloadPdf": "PDF olarak indir",
+    "exportFailedDesc": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "exportFailedTitle": "Verilerin hazırlanamadı",
+    "exportReadyDesc": "İndirme otomatik olarak başlamalı.",
+    "exportReadyTitle": "Verilerin hazır",
+    "pdf": {
+      "account": "Hesap: {{account}}",
+      "exported": "Dışa aktarıldı: {{date}}",
+      "noRecords": "Kayıt yok.",
+      "sections": {
+        "actionCompletions": "Tamamlanan Eylemler",
+        "assessments": "Klinik Değerlendirmeler",
+        "checkIns": "Check-inler",
+        "focusRecommendations": "Bugünkü Odak Geçmişi",
+        "profile": "Profil",
+        "toolEntries": "Araç Kayıtları"
+      },
+      "title": "Theralink Verilerin"
+    },
+    "preparing": "Hazırlanıyor..."
   }
 }

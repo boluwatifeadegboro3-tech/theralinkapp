@@ -29,7 +29,9 @@
     "sendErrorTitle": "Fout",
     "sendErrorDescription": "Bericht kon niet worden verzonden",
     "hours24_7": "24 uur per dag, elke dag",
-    "emergencyLabel": "Alarmdiensten"
+    "emergencyLabel": "Alarmdiensten",
+    "messagingDisabledTitle": "Berichten zijn nu niet beschikbaar",
+    "messagingDisabledBody": "Je therapeut heeft chatberichten tussen sessies uitgeschakeld. Eerdere gesprekken blijven zichtbaar — bespreek dit tijdens je volgende sessie als je dit wilt gebruiken."
   },
   "videoSessionCard": {
     "cancelled": "Geannuleerd",

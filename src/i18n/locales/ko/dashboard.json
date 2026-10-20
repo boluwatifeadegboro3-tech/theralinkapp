@@ -489,7 +489,9 @@
       "setLongerGoal": "장기 목표 설정하기",
       "forMorning": "오늘 아침",
       "forAfternoon": "오늘 오후",
-      "forEvening": "오늘 저녁"
+      "forEvening": "오늘 저녁",
+      "goalStepsNoteOne": "오늘의 단계 중 1개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →",
+      "goalStepsNoteOther": "오늘의 단계 중 {{count}}개는 목표에도 반영돼요: {{label}}. 진행 상황 보기 →"
     }
   },
   "checkInFlow": {
@@ -947,7 +949,8 @@
       "steadierDays": "더 안정적인 날",
       "harderDays": "더 힘든 날",
       "searchCta": "theralinkapp.me 검색",
-      "seeSection": "이번 달 요약 보기"
+      "seeSection": "이번 달 요약 보기",
+      "notEnoughData": "지난달 체크인이 아직 부족해 리뷰를 만들 수 없어요 — 몇 번 더 기록한 후 다시 확인해 주세요."
     },
     "weeklyFeedback": {
       "thanks": "감사해요 — Theralink를 개선하는 데 도움이 돼요.",
@@ -1635,7 +1638,10 @@
         "thisAfternoon": "오늘 오후",
         "tonight": "오늘 밤",
         "alsoToday": "오늘 중에"
-      }
+      },
+      "fallbackStepsNote": "계획을 불러오는 동안 표시되는 제안입니다 — 여기서는 완료 체크가 되지 않습니다.",
+      "markDone": "완료로 표시",
+      "stepsAlsoOnDashboard": "오늘의 포커스에서 오늘의 모든 단계 보기 →"
     }
   },
   "journalNewEntryPage": {
@@ -1978,6 +1984,12 @@
         "label": "라이브러리",
         "description": "필요할 때 읽는 글과 더 긴 프로그램들."
       }
+    },
+    "focusTile": {
+      "dayProgress": "{{total}}일 중 {{day}}일째 · 오늘의 단계",
+      "myFocus": "내 포커스: {{area}}",
+      "pickArea": "영역을 하나 선택하면 일정이 포함된 계획을 받을 수 있어요.",
+      "setFocus": "포커스 설정하기"
     }
   },
   "carryingManagerDialog": {
@@ -2133,7 +2145,8 @@
     "done": "완료",
     "removeAriaLabel": "저장된 작업에서 {{label}} 제거",
     "removeTitle": "저장된 작업에서 제거",
-    "seeAll": "전체 보기"
+    "seeAll": "전체 보기",
+    "mostRecent": "최근: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "대시보드로 돌아가기",
@@ -2147,6 +2160,11 @@
     "meta": {
       "title": "저장된 작업",
       "description": "시작하고 저장한 모든 것 — 멈췄던 곳부터 다시 시작하세요."
+    },
+    "groups": {
+      "exercises": "연습",
+      "guidedTracks": "가이드 트랙",
+      "writing": "글쓰기"
     }
   },
   "sectionHeader": {
@@ -2345,7 +2363,8 @@
     "open": "열기",
     "completed": "완료됨",
     "steadySteps": "꾸준한 단계",
-    "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}"
+    "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}",
+    "seeGoalProgress": "목표 진행 상황 보기 →"
   },
   "activityPage": {
     "title": "활동 & 연속 기록",
@@ -2434,7 +2453,9 @@
       "changes": "기분, 수면, 스트레스, 에너지에 대한 체크인이 몇 번 더 쌓이면 변화가 여기 나타날 거예요.",
       "patterns": "같은 일이 두 번 이상 나타나면 반복되는 주제가 표시돼요.",
       "goingWell": "같은 차분한 순간이 두 번 이상 나타나면 여기에 표시돼요.",
-      "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요."
+      "helps": "행동을 완료하고 어땠는지 말씀해 주세요. 피드백이 뒷받침할 때만 Theralink가 그것을 \"도움이 되었다\"고 표시할 거예요.",
+      "carrying": "같은 고민에 대해 체크인을 몇 번 기록하면, 여기서 그 변화를 볼 수 있어요.",
+      "changingEmpty": "아직 표시할 내용이 없어요 — 두 기간에 걸쳐 몇 번 체크인하거나 습관을 몇 주간 유지하면, 변화하는 내용이 여기에 표시됩니다."
     },
     "doItNow": "지금 하기",
     "tryIt": "시도하기",
@@ -2482,7 +2503,13 @@
     },
     "showMoreExploring_one": "{{count}}개 더 보기",
     "showMoreExploring_other": "{{count}}개 더 보기",
-    "oftenComesUpWith": "자주 함께 나타남: {{labels}}"
+    "oftenComesUpWith": "자주 함께 나타남: {{labels}}",
+    "carrying": {
+      "title": "마음에 담아둔 것에 생긴 변화"
+    },
+    "habitImpact": {
+      "title": "기록을 시작한 이후"
+    }
   },
   "historyPage": {
     "eyebrow": "기록",
@@ -2604,7 +2631,9 @@
     "closeTheDay": "하루 마무리하기",
     "next": "다음",
     "doneTitle": "오늘 밤은 이걸로 충분해요.",
-    "doneBody": "하루를 마무리했어요. 가능할 때 편히 쉬세요."
+    "doneBody": "하루를 마무리했어요. 가능할 때 편히 쉬세요.",
+    "backToDashboard": "대시보드로 돌아가기",
+    "seeInHistory": "기록에서 보기"
   },
   "focusAreasPage": {
     "back": "뒤로",
@@ -2768,7 +2797,11 @@
       "momentAngerVent": "분노 — 적어둠",
       "momentAnxiousWrite": "불안 — 적어둠",
       "momentCantSleepWrite": "잠이 안 옴 — 적어둠",
-      "momentNumbWrite": "무감각 — 적어둠"
+      "momentNumbWrite": "무감각 — 적어둠",
+      "joyMenu": "기쁨 메뉴",
+      "leavesOnStream": "시냇물에 떠내려가는 나뭇잎",
+      "oppositeAction": "반대 행동",
+      "valuesCompass": "가치관 나침반"
     },
     "preview": {
       "moodBetter": "이후 조금 나아진 느낌이었어요",
@@ -2899,7 +2932,10 @@
       "whySteady": "이 기간에 {{count}}번 언급되었어요.",
       "whySteadyPlural": "이 기간에 {{count}}번 언급되었어요.",
       "whySteadyWhen": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요.",
-      "whySteadyWhenPlural": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요."
+      "whySteadyWhenPlural": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요.",
+      "whyMemory": "체크인, 저널, Thera와의 대화에서 계속 나타나고 있어요 — 지금까지 {{count}}번이에요.",
+      "contextNote": "지난번에 이렇게 말씀하셨어요: \"{{note}}\".",
+      "contextRelated": "{{related}}와 함께 나타나는 경우가 많아요."
     },
     "help": {
       "defaultActionLabel": "어떤 행동",
@@ -2907,7 +2943,11 @@
       "worthTrying": "{{label}}은(는) 적어도 한 번은 도움이 되었어요.",
       "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요.",
       "momentWorthTrying": "\"{{label}}\"을(를) 다루는 것이 적어도 한 번은 도움이 되었어요.",
-      "momentNotEnoughEvidence": "\"{{label}}\"을(를) 다뤘어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
+      "momentNotEnoughEvidence": "\"{{label}}\"을(를) 다뤘어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요.",
+      "triedMultipleHelped": "{{total}}번 중 {{helpful}}번 도움이 되었어요.",
+      "triedMultipleNotEnough": "지금까지 {{total}}번 시도했어요 — Theralink가 아직 당신에게 맞는지 파악하는 중이에요.",
+      "triedOnceHelped": "시도했던 그 한 번, 도움이 되었어요.",
+      "triedOnceNotEnough": "지금까지 한 번 시도했어요 — Theralink가 아직 당신에게 맞는지 파악하는 중이에요."
     },
     "action": {
       "markedHelpful": "도움이 됨으로 표시됨",
@@ -2931,6 +2971,16 @@
       "mentioned": "{{label}}이(가) {{count}}번의 체크인에서 언급되었습니다.",
       "better": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋았습니다.",
       "harder": "{{label}}이(가) 언급된 {{count}}번의 체크인에서, 당신의 기분은 평소보다 좋지 않았습니다."
+    },
+    "carrying": {
+      "sentenceCount": "이번 기간 동안 \"{{label}}\"에 대해 체크인 {{count}}건을 기록했어요.",
+      "sentenceEasing": "이번 기간 동안 \"{{label}}\"에 대해 체크인 {{count}}건을 기록했어요 — 기분이 전보다 나아지고 있어요.",
+      "sentenceFlat": "이번 기간 동안 \"{{label}}\"에 대해 체크인 {{count}}건을 기록했어요 — 전반적으로 전과 비슷해요.",
+      "sentenceHarder": "이번 기간 동안 \"{{label}}\"에 대해 체크인 {{count}}건을 기록했어요 — 전보다 힘들게 느껴졌어요."
+    },
+    "habit": {
+      "sentenceBanded": "\"{{habit}}\"을(를) 기록하기 시작한 이후로 {{when}}이(가) 더 좋아졌어요.",
+      "sentenceOverall": "\"{{habit}}\"을(를) 기록하기 시작한 이후로 기분이 더 좋아졌어요."
     }
   },
   "notices": {
@@ -3437,6 +3487,46 @@
         "title": "성찰 글 쓰기",
         "description": "두 가지 질문으로 구성된 더 긴 일기 — 빠른 체크인과는 다르게, 더 많은 여유가 필요한 순간을 위한 것입니다.",
         "cta": "성찰 글 쓰기"
+      }
+    }
+  },
+  "allToolsHub": {
+    "sections": {
+      "thinking": {
+        "tools": {
+          "leaves-stream": {
+            "title": "시냇물에 떠내려가는 나뭇잎",
+            "description": "생각과 맞서 싸우는 대신 흘러가는 모습을 지켜보세요",
+            "time": "3분"
+          }
+        }
+      },
+      "emotions": {
+        "tools": {
+          "opposite-action": {
+            "title": "반대 행동",
+            "description": "도움이 되지 않는 충동에 맞서는 작은 한 걸음을 계획해 보세요",
+            "time": "4분"
+          }
+        }
+      },
+      "patterns": {
+        "tools": {
+          "joy-menu": {
+            "title": "기쁨 메뉴",
+            "description": "힘든 날을 위해 기분을 북돋아 주는 것들을 짧게 목록으로 만들어 보세요",
+            "time": "6분"
+          }
+        }
+      },
+      "behaviour-change": {
+        "tools": {
+          "values-compass": {
+            "title": "가치관 나침반",
+            "description": "오늘을 중요한 가치와 견주어 보고 한 걸음을 선택해 보세요",
+            "time": "5분"
+          }
+        }
       }
     }
   }

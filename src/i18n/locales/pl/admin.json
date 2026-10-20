@@ -208,7 +208,13 @@
     "submitted": "Złożono",
     "insurance": "Ubezpieczenie",
     "certifications": "Certyfikaty",
-    "noDocuments": "Nie przesłano dokumentów."
+    "noDocuments": "Nie przesłano dokumentów.",
+    "attachmentsLabel": "Załączniki pomocnicze",
+    "governmentIdLabel": "Dokument tożsamości wydany przez rząd",
+    "headshotLabel": "Zdjęcie profilowe",
+    "identitySection": "Weryfikacja tożsamości",
+    "noAttachments": "Nie przesłano żadnych załączników.",
+    "noGovernmentId": "Nie przesłano dokumentu tożsamości."
   },
   "circleWaitlistTab": {
     "title": "Listy oczekujących kręgów",
@@ -745,7 +751,9 @@
     "rejectDialogDescription": "Możesz opcjonalnie podać powód odrzucenia. Będzie on widoczny dla wnioskodawcy.",
     "rejectReasonPlaceholder": "Powód odrzucenia (opcjonalnie)",
     "cancel": "Anuluj",
-    "rejectApplicationBtn": "Odrzuć zgłoszenie"
+    "rejectApplicationBtn": "Odrzuć zgłoszenie",
+    "rejectionReasonInlineLabel": "Powód",
+    "reviewedOnLabel": "Sprawdzono"
   },
   "credentialReview": {
     "dialogTitle": "Przegląd zgłoszenia kwalifikacji",
