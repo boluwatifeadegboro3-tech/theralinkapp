@@ -64,14 +64,6 @@ export function SupportChatContainer() {
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
 
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
-  // An opening that is taking too long never leaves a blank screen: after a
-  // few seconds the normal welcome shows and Thera's reply lands when ready.
-  const [openingStalled, setOpeningStalled] = useState(false);
-  useEffect(() => {
-    if (!(isLoading && messages.length === 0)) { setOpeningStalled(false); return; }
-    const id = window.setTimeout(() => setOpeningStalled(true), 4000);
-    return () => window.clearTimeout(id);
-  }, [isLoading, messages.length]);
 
   const displayGreeting = greetingLoading ? t('support:chat.defaultGreeting', "Hey. What's on your mind?") : greeting;
 
@@ -301,26 +293,11 @@ export function SupportChatContainer() {
           {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>
             {messages.length === 0 ? (
-              isLoading && !openingStalled ? (
-                // A moment/check-in opening is being composed — this replaces
-                // the generic empty state (not shown alongside it) so it
-                // reads as "Thera is getting ready," not "empty, and also
-                // loading."
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col items-center justify-center text-center px-6 min-h-full py-12"
-                >
-                  <img
-                    src={theralinkLogo}
-                    alt={t('support:chatContainer.emptyState.logoAlt', 'Theralink')}
-                    width={48}
-                    height={48}
-                    className="w-11 h-11 object-contain mb-6 opacity-90"
-                  />
-                  <TypingIndicator />
-                </motion.div>
-              ) : (
+              // Whether or not a moment/check-in opening is still being
+              // composed, the title and greeting show immediately — a
+              // moment/check-in opener used to hide them behind a bare
+              // logo-and-dots screen for up to 4 seconds (longer on a weak
+              // connection), which read as broken rather than loading.
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -339,14 +316,18 @@ export function SupportChatContainer() {
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
-                <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
-                  <Link to="/settings#tone" className="text-primary underline underline-offset-4">
-                    {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
-                  </Link>
-                </p>
-
+                {isLoading ? (
+                  <div className="mt-5">
+                    <TypingIndicator />
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
+                    <Link to="/settings#tone" className="text-primary underline underline-offset-4">
+                      {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
+                    </Link>
+                  </p>
+                )}
               </motion.div>
-              )
 
             ) : (
               <div className="flex flex-col min-h-full justify-end">
