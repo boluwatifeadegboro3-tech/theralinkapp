@@ -98,7 +98,8 @@ export default function Auth() {
         return;
       }
       if (event === 'SIGNED_IN') {
-        recordAttributionForCurrentUser();
+        // Deferred so database work never runs inside the sign-in callback.
+        setTimeout(() => { void recordAttributionForCurrentUser(); }, 0);
       }
     });
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
@@ -133,6 +134,19 @@ export default function Auth() {
     }, 1500);
     return () => clearTimeout(t);
   }, [mode, email]);
+
+  // If account details are still not back well after signing in, move on to
+  // the dashboard: its own guard keeps waiting, then offers Try again, rather
+  // than leaving the sign-in form sitting there looking frozen.
+  useEffect(() => {
+    if (authLoading || !user || profile || checkingMfa || mfaFactorId || mode === 'update-password') return;
+    const t = window.setTimeout(() => {
+      const redirectParam = searchParams.get('redirect');
+      const safe = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : '/dashboard';
+      navigate(safe, { replace: true });
+    }, 12000);
+    return () => window.clearTimeout(t);
+  }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
 
   useEffect(() => {
     if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
