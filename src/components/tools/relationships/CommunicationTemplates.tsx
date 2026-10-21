@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 interface Template {
@@ -24,62 +25,29 @@ interface Template {
   isFavorite?: boolean;
 }
 
-const BUILT_IN_TEMPLATES: Omit<Template, 'id' | 'isFavorite'>[] = [
-  {
-    category: 'boundaries',
-    title: 'Setting a Boundary',
-    script: 'I care about our relationship, and I need to be honest with you. When [situation], I feel [emotion]. Going forward, I need [specific boundary]. I hope you can understand this is about taking care of myself, not rejecting you.',
-    placeholders: ['situation', 'emotion', 'specific boundary'],
-  },
-  {
-    category: 'boundaries',
-    title: 'Saying No',
-    script: "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding.",
-    placeholders: ['request'],
-  },
-  {
-    category: 'help',
-    title: 'Asking for Help',
-    script: "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me.",
-    placeholders: ['situation', 'specific ask'],
-  },
-  {
-    category: 'feelings',
-    title: 'Expressing Disappointment',
-    script: 'I want to share something that\'s been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I\'m not blaming you.I just wanted you to know how it affected me.',
-    placeholders: ['event happened', 'expectation'],
-  },
-  {
-    category: 'feedback',
-    title: 'Giving Constructive Feedback',
-    script: "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side.",
-    placeholders: ['specific behavior', 'observation/impact'],
-  },
-  {
-    category: 'repair',
-    title: 'Apologizing Sincerely',
-    script: "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?",
-    placeholders: ['specific action', 'specific change'],
-  },
-  {
-    category: 'needs',
-    title: 'Expressing a Need',
-    script: "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?",
-    placeholders: ['emotion', 'need', 'specific request'],
-  },
-];
+function getBuiltInTemplates(t: TFunction): Omit<Template, 'id' | 'isFavorite'>[] {
+  return t('communicationTemplates.templates', { returnObjects: true }) as Omit<Template, 'id' | 'isFavorite'>[];
+}
 
-const CATEGORIES = [
-  { id: 'boundaries', label: 'Boundaries', color: 'bg-blue-500/10 text-blue-700 dark:text-blue-400' },
-  { id: 'help', label: 'Asking for Help', color: 'bg-green-500/10 text-green-700 dark:text-green-400' },
-  { id: 'feelings', label: 'Expressing Feelings', color: 'bg-purple-500/10 text-purple-700 dark:text-purple-400' },
-  { id: 'feedback', label: 'Giving Feedback', color: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' },
-  { id: 'repair', label: 'Repair & Apology', color: 'bg-rose-500/10 text-rose-700 dark:text-rose-400' },
-  { id: 'needs', label: 'Expressing Needs', color: 'bg-teal-500/10 text-teal-700 dark:text-teal-400' },
-];
+// Colors are presentation, not content — kept here rather than in i18n, keyed
+// to the same category ids communicationTemplates.categories translates.
+const CATEGORY_COLORS: Record<string, string> = {
+  boundaries: 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
+  help: 'bg-green-500/10 text-green-700 dark:text-green-400',
+  feelings: 'bg-purple-500/10 text-purple-700 dark:text-purple-400',
+  feedback: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  repair: 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
+  needs: 'bg-teal-500/10 text-teal-700 dark:text-teal-400',
+};
+function getCategories(t: TFunction): { id: string; label: string; color: string }[] {
+  const labels = t('communicationTemplates.categories', { returnObjects: true }) as Record<string, string>;
+  return Object.keys(CATEGORY_COLORS).map((id) => ({ id, label: labels[id], color: CATEGORY_COLORS[id] }));
+}
 
 export function CommunicationTemplates() {
   const { t } = useTranslation('tools');
+  const BUILT_IN_TEMPLATES = getBuiltInTemplates(t);
+  const CATEGORIES = getCategories(t);
   const { user } = useAuth();
   const queryClient = useQueryClient();
   
@@ -172,15 +140,19 @@ export function CommunicationTemplates() {
     return CATEGORIES.find(c => c.id === categoryId)?.color || 'bg-muted';
   };
 
+  const getCategoryLabel = (categoryId: string) => {
+    return CATEGORIES.find(c => c.id === categoryId)?.label || categoryId;
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-primary" />
-          Communication Templates
+          {t('communicationTemplates.title')}
         </CardTitle>
         <CardDescription>
-          Pre-written scripts for difficult conversations
+          {t('communicationTemplates.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -239,12 +211,12 @@ export function CommunicationTemplates() {
                   {selectedTemplate.isFavorite ? (
                     <>
                       <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                      Saved
+                      {t('communicationTemplates.savedButtonLabel')}
                     </>
                   ) : (
                     <>
                       <StarOff className="w-4 h-4" />
-                      Save
+                      {t('communicationTemplates.saveButtonLabel')}
                     </>
                   )}
                 </Button>
@@ -255,12 +227,12 @@ export function CommunicationTemplates() {
                   {copiedId === selectedTemplate.id ? (
                     <>
                       <Check className="w-4 h-4" />
-                      Copied!
+                      {t('communicationTemplates.copiedButtonLabel')}
                     </>
                   ) : (
                     <>
                       <Copy className="w-4 h-4" />
-                      Copy to Clipboard
+                      {t('communicationTemplates.copyToClipboardButtonLabel')}
                     </>
                   )}
                 </Button>
@@ -291,7 +263,7 @@ export function CommunicationTemplates() {
                   onClick={() => setFilterCategory(null)}
                   className="h-7 text-xs"
                 >
-                  All
+                  {t('communicationTemplates.allCategoriesFilter')}
                 </Button>
                 {CATEGORIES.map((cat) => (
                   <Button
@@ -313,7 +285,7 @@ export function CommunicationTemplates() {
                     <Button variant="ghost" className="w-full justify-between h-8 px-2">
                       <span className="text-sm font-medium flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                        Your Favorites ({favoriteTemplates.length})
+                        {t('communicationTemplates.yourFavorites', { count: favoriteTemplates.length })}
                       </span>
                       <ChevronDown className="w-4 h-4" />
                     </Button>
@@ -328,6 +300,7 @@ export function CommunicationTemplates() {
                           onCopy={handleCopy}
                           copiedId={copiedId}
                           getCategoryStyle={getCategoryStyle}
+                          getCategoryLabel={getCategoryLabel}
                         />
                       ))}
                     </div>
@@ -346,6 +319,7 @@ export function CommunicationTemplates() {
                       onCopy={handleCopy}
                       copiedId={copiedId}
                       getCategoryStyle={getCategoryStyle}
+                      getCategoryLabel={getCategoryLabel}
                     />
                   ))}
                 </div>
@@ -364,12 +338,14 @@ function TemplateCard({
   onCopy,
   copiedId,
   getCategoryStyle,
+  getCategoryLabel,
 }: {
   template: Template;
   onSelect: (t: Template) => void;
   onCopy: (text: string, id: string) => void;
   copiedId: string | null;
   getCategoryStyle: (id: string) => string;
+  getCategoryLabel: (id: string) => string;
 }) {
   return (
     <div
@@ -380,7 +356,7 @@ function TemplateCard({
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <Badge className={`${getCategoryStyle(template.category)} text-xs`}>
-              {template.category}
+              {getCategoryLabel(template.category)}
             </Badge>
             {template.isFavorite && (
               <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />

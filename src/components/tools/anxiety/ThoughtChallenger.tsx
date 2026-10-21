@@ -17,6 +17,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 
 interface ThoughtChallenge {
@@ -32,22 +33,20 @@ interface ThoughtChallenge {
   created_at: string;
 }
 
-const STEPS = [
-  { id: 'situation', title: 'The Situation', prompt: 'What happened? Describe the situation briefly.' },
-  { id: 'thought', title: 'Automatic Thought', prompt: 'What thought popped into your head?' },
-  { id: 'emotion', title: 'The Emotion', prompt: 'What emotion did you feel? How intense was it?' },
-  { id: 'evidence_for', title: 'Evidence For', prompt: 'What evidence supports this thought?' },
-  { id: 'evidence_against', title: 'Evidence Against', prompt: 'What evidence contradicts this thought?' },
-  { id: 'balanced', title: 'Balanced Thought', prompt: 'What\'s a more balanced way to see this?' },
-];
+const STEP_IDS = ['situation', 'thought', 'emotion', 'evidence_for', 'evidence_against', 'balanced'] as const;
+function getSteps(t: TFunction): { id: (typeof STEP_IDS)[number]; title: string; prompt: string }[] {
+  const translated = t('thoughtChallenger.steps', { returnObjects: true }) as { title: string; prompt: string }[];
+  return STEP_IDS.map((id, i) => ({ id, ...translated[i] }));
+}
 
-const COMMON_EMOTIONS = [
-  'Anxious', 'Sad', 'Angry', 'Frustrated', 'Overwhelmed', 
-  'Hopeless', 'Guilty', 'Ashamed', 'Lonely', 'Scared'
-];
+function getCommonEmotions(t: TFunction): string[] {
+  return t('thoughtChallenger.commonEmotions', { returnObjects: true }) as string[];
+}
 
 export function ThoughtChallenger() {
   const { t } = useTranslation('tools');
+  const STEPS = getSteps(t);
+  const COMMON_EMOTIONS = getCommonEmotions(t);
   const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [isActive, setIsActive] = useState(false);

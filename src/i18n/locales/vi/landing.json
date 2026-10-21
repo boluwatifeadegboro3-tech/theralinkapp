@@ -148,6 +148,33 @@
     "q6": {
       "question": "Theralink có phải là dịch vụ khủng hoảng không?",
       "answer": "Không. Theralink hỗ trợ khách hàng giữa các buổi trị liệu nhưng không thay thế cho trị liệu hoặc chăm sóc khẩn cấp. Nếu bạn hoặc khách hàng đang gặp khủng hoảng, vui lòng sử dụng <help>các nguồn hỗ trợ khẩn cấp tại địa phương</help>."
+    },
+    "client": {
+      "subheading": "Mọi điều bạn có thể thắc mắc trước khi bắt đầu.",
+      "q1": {
+        "question": "Tôi có cần đang trị liệu rồi mới dùng được Theralink không?",
+        "answer": "Không. Theralink hoạt động dù bạn có đang gặp nhà trị liệu hay không. Đây là không gian riêng tư để bạn kiểm tra cảm xúc của mình và nhận hỗ trợ giữ những khoảnh khắc khó khăn trong cuộc sống."
+      },
+      "q2": {
+        "question": "Có thực sự miễn phí không?",
+        "answer": "Có. Theralink miễn phí cho bạn sử dụng — nhà trị liệu trả phí cho nền tảng, không phải khách hàng."
+      },
+      "q3": {
+        "question": "Thông tin của tôi có được bảo mật không?",
+        "answer": "Các lần check-in và nhật ký của bạn được mã hóa và bảo mật theo mặc định. Bạn chọn những gì, nếu có, muốn chia sẻ với nhà trị liệu được kết nối. Đọc <privacy>chính sách bảo mật</privacy> đầy đủ của chúng tôi để biết chi tiết."
+      },
+      "q4": {
+        "question": "Tôi có thể kết nối với nhà trị liệu của riêng mình không?",
+        "answer": "Nếu nhà trị liệu của bạn dùng Theralink, bạn có thể kết nối tài khoản của hai người để họ thấy những gì bạn chọn chia sẻ. Nếu không, bạn vẫn có thể dùng Theralink hoàn toàn độc lập."
+      },
+      "q5": {
+        "question": "Nếu tôi cần nói chuyện với ai đó ngay bây giờ thì sao?",
+        "answer": "Theralink không phải là dịch vụ khủng hoảng. Nếu bạn hoặc ai đó đang gặp nguy hiểm tức thời, vui lòng sử dụng <help>nguồn hỗ trợ khẩn cấp tại địa phương</help> — Theralink có thể giúp bạn tìm nguồn hỗ trợ cho quốc gia của mình."
+      },
+      "q6": {
+        "question": "Tôi có thể xóa dữ liệu của mình không?",
+        "answer": "Có, bất cứ lúc nào từ phần Cài đặt. Đọc <privacy>chính sách bảo mật</privacy> đầy đủ của chúng tôi để biết chi tiết về cách dữ liệu của bạn được lưu trữ và giữ lại."
+      }
     }
   },
   "footer": {
