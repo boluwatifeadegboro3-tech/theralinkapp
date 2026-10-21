@@ -156,6 +156,33 @@
     "q6": {
       "question": "Ist Theralink ein Krisendienst?",
       "answer": "Nein. Theralink unterstützt Klienten zwischen den Sitzungen, ersetzt jedoch keine Therapie oder Notfallversorgung. Wenn Sie oder ein Klient sich in einer Krise befinden, nutzen Sie bitte <help>örtliche Notfallressourcen</help>."
+    },
+    "client": {
+      "subheading": "Alles, was du dich vielleicht fragst, bevor du anfängst.",
+      "q1": {
+        "question": "Muss ich bereits in Therapie sein, um Theralink zu nutzen?",
+        "answer": "Nein. Theralink funktioniert unabhängig davon, ob du gerade einen Therapeuten siehst. Es ist ein privater Raum, um bei dir selbst nachzuspüren und Unterstützung zwischen schwierigeren Momenten des Lebens zu bekommen."
+      },
+      "q2": {
+        "question": "Ist es wirklich kostenlos?",
+        "answer": "Ja. Theralink ist für dich kostenlos nutzbar — Therapeuten bezahlen für die Plattform, nicht Klienten."
+      },
+      "q3": {
+        "question": "Sind meine Informationen privat?",
+        "answer": "Deine Check-ins und Tagebucheinträge sind standardmäßig verschlüsselt und privat. Du entscheidest, was du – wenn überhaupt – mit einem verbundenen Therapeuten teilst. Lies unsere vollständige <privacy>Datenschutzerklärung</privacy> für Details."
+      },
+      "q4": {
+        "question": "Kann ich mich mit meinem eigenen Therapeuten verbinden?",
+        "answer": "Wenn dein Therapeut Theralink nutzt, kannst du eure Konten verbinden, damit er sehen kann, was du teilen möchtest. Falls nicht, kannst du Theralink trotzdem ganz für dich allein nutzen."
+      },
+      "q5": {
+        "question": "Was, wenn ich gerade jetzt mit jemandem sprechen muss?",
+        "answer": "Theralink ist kein Krisendienst. Wenn du oder jemand anderes in unmittelbarer Gefahr ist, nutze bitte <help>lokale Notfallressourcen</help> — Theralink kann dir helfen, diese für dein Land zu finden."
+      },
+      "q6": {
+        "question": "Kann ich meine Daten löschen?",
+        "answer": "Ja, jederzeit über die Einstellungen. Lies unsere vollständige <privacy>Datenschutzerklärung</privacy>, um zu erfahren, wie deine Daten gespeichert und aufbewahrt werden."
+      }
     }
   },
   "footer": {
