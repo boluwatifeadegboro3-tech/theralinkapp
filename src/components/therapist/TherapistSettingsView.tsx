@@ -57,21 +57,13 @@ export function TherapistSettingsView({
 
 
   const [allowMessaging, setAllowMessaging] = useState(false);
-  const [bio, setBio] = useState('');
-  const [specialties, setSpecialties] = useState('');
-  const [loaded, setLoaded] = useState(false);
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
-    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
+    supabase.from('profiles').select('allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
-
         setAllowMessaging((data as any).allow_client_messaging ?? false);
-        setBio((data as any).therapist_bio ?? '');
-        setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
       }
-      setLoaded(true);
     });
   }, [user]);
 
@@ -92,22 +84,6 @@ export function TherapistSettingsView({
     }
   };
 
-
-  const handleSaveProfile = async () => {
-    if (!user) return;
-    setSaving(true);
-    const { error } = await supabase.from('profiles').update({
-      therapist_bio: bio.trim() || null,
-      therapist_specialties: specialties.split(',').map(s => s.trim()).filter(Boolean),
-    }).eq('id', user.id);
-    if (error) {
-      toast({ title: t('therapistSettingsView.saveFailedTitle'), description: t('therapistSettingsView.saveFailedDesc'), variant: 'destructive' });
-    } else {
-      toast({ title: t('therapistSettingsView.savedTitle'), description: t('therapistSettingsView.savedDesc') });
-    }
-    setSaving(false);
-  };
-  void handleSaveProfile;
 
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
