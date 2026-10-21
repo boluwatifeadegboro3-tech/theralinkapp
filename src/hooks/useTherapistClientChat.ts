@@ -17,6 +17,13 @@ export interface ChatMessage {
   risk_terms?: string[] | null;
 }
 
+export interface QuietHours {
+  enabled: boolean;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+}
+
 export interface MessagingStatus {
   allowed: boolean;
   reason:
@@ -27,7 +34,12 @@ export interface MessagingStatus {
     | 'not_connected'
     | 'unauthenticated'
     | 'billing_locked'
+    | 'quiet_hours'
     | 'unknown';
+  /** Present whenever the therapist has quiet hours enabled, regardless of
+   * whether they're the (or a) reason messaging is currently blocked — lets
+   * the UI show the schedule proactively, not just while it's active. */
+  quietHours?: QuietHours | null;
 }
 
 export interface SendResult {
@@ -84,9 +96,13 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
         p_therapist_client_id: therapistClientId,
       });
       if (cancelled) return;
-      const result = messagingStatus as { allowed?: boolean; reason?: string } | null;
+      const result = messagingStatus as { allowed?: boolean; reason?: string; quiet_hours?: QuietHours | null } | null;
       if (result && typeof result.allowed === 'boolean') {
-        setStatus({ allowed: result.allowed, reason: (result.reason ?? 'ok') as MessagingStatus['reason'] });
+        setStatus({
+          allowed: result.allowed,
+          reason: (result.reason ?? 'ok') as MessagingStatus['reason'],
+          quietHours: result.quiet_hours ?? null,
+        });
       } else {
         // RPC returned nothing usable (network hiccup, etc.) — fail open.
         // The INSERT RLS policy is the real enforcement; this status is

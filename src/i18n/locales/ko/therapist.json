@@ -892,6 +892,13 @@
         "label": "전혀 확인하지 않음(내담자가 독립적으로 사용)",
         "clientCopy": "치료사는 당신의 Theralink 기록을 확인하지 않아요. 이 공간은 당신 자신의 성찰을 위한 곳이에요."
       }
+    },
+    "quietHours": {
+      "heading": "조용한 시간",
+      "description": "클라이언트가 메시지를 보낼 수 없는 일일 시간대를 선택하세요.",
+      "from": "시작",
+      "to": "종료",
+      "timezoneNote": "귀하의 시간대({{timezone}})를 기준으로 합니다."
     }
   },
   "caseloadHealth": {

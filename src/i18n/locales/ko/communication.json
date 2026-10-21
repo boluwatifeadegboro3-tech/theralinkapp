@@ -31,7 +31,10 @@
     "hours24_7": "매일 24시간",
     "emergencyLabel": "응급 서비스",
     "messagingDisabledBody": "담당 치료사가 세션 사이의 채팅 메시지 기능을 꺼두었습니다. 기존 채팅 기록은 계속 볼 수 있습니다 — 사용하고 싶다면 다음 세션에서 이야기해 보세요.",
-    "messagingDisabledTitle": "현재 메시지 기능을 사용할 수 없습니다"
+    "messagingDisabledTitle": "현재 메시지 기능을 사용할 수 없습니다",
+    "quietHoursTitle": "치료사가 현재 응답할 수 없습니다",
+    "quietHoursBody": "치료사는 {{start}}부터 {{end}} 사이에는 메시지를 받지 않습니다. 기존 채팅 기록은 계속 표시됩니다 — 이용하고 싶으시면 다음 세션에서 말씀해 주세요.",
+    "quietHoursNotice": "치료사는 {{start}}부터 {{end}} 사이에는 메시지를 받지 않습니다."
   },
   "videoSessionCard": {
     "cancelled": "취소됨",

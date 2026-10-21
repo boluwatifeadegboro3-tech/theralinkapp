@@ -31,7 +31,10 @@
     "hours24_7": "24 jam, setiap hari",
     "emergencyLabel": "Layanan darurat",
     "messagingDisabledBody": "Terapismu mematikan fitur chat di antara sesi. Riwayat chat yang sudah ada tetap terlihat — sampaikan ini di sesi berikutnya kalau kamu ingin menggunakannya.",
-    "messagingDisabledTitle": "Pesan belum tersedia saat ini"
+    "messagingDisabledTitle": "Pesan belum tersedia saat ini",
+    "quietHoursTitle": "Terapis Anda sedang tidak tersedia",
+    "quietHoursBody": "Terapis Anda tidak menerima pesan antara {{start}} dan {{end}}. Riwayat obrolan yang ada masih terlihat — bahas ini di sesi berikutnya jika Anda ingin menggunakannya.",
+    "quietHoursNotice": "Terapis Anda tidak menerima pesan antara {{start}} dan {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Dibatalkan",

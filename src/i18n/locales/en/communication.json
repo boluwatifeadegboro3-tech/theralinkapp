@@ -31,7 +31,10 @@
     "sendErrorTitle": "Error",
     "sendErrorDescription": "Failed to send message",
     "hours24_7": "24 hours, every day",
-    "emergencyLabel": "Emergency services"
+    "emergencyLabel": "Emergency services",
+    "quietHoursTitle": "Your therapist is unavailable right now",
+    "quietHoursBody": "Your therapist doesn't receive messages between {{start}} and {{end}}. Existing chat history is still visible — bring this up at your next session if you'd like to use it.",
+    "quietHoursNotice": "Your therapist doesn't receive messages between {{start}} and {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Cancelled",

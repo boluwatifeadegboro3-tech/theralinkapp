@@ -892,6 +892,13 @@
         "label": "Tidak pernah (klien menggunakannya secara mandiri)",
         "clientCopy": "Terapis Anda tidak meninjau catatan Theralink Anda. Ruang ini untuk refleksi pribadi Anda."
       }
+    },
+    "quietHours": {
+      "heading": "Jam tenang",
+      "description": "Pilih jendela waktu harian saat klien tidak dapat mengirim pesan kepada Anda.",
+      "from": "Dari",
+      "to": "Sampai",
+      "timezoneNote": "Berdasarkan zona waktu Anda ({{timezone}})."
     }
   },
   "caseloadHealth": {

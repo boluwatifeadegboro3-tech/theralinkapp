@@ -892,6 +892,13 @@
         "label": "確認しない（クライアントが独自に使用）",
         "clientCopy": "あなたのセラピストはあなたのTheralinkの記録を確認しません。ここはあなた自身の振り返りのための場所です。"
       }
+    },
+    "quietHours": {
+      "heading": "通知オフの時間帯",
+      "description": "クライアントがメッセージを送信できない毎日の時間帯を設定します。",
+      "from": "開始",
+      "to": "終了",
+      "timezoneNote": "あなたのタイムゾーン（{{timezone}}）に基づきます。"
     }
   },
   "caseloadHealth": {

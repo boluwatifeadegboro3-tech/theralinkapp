@@ -13,7 +13,24 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
+import { format } from '@/lib/dateFormat';
 
+// "HH:MM" (24h, as stored) -> locale-formatted clock time for display.
+function formatClockTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  return format(d, 'h:mm a');
+}
+
+
+interface QuietHours {
+  enabled: boolean;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+}
 
 interface TherapistInfo {
   connectionId: string;
@@ -23,6 +40,7 @@ interface TherapistInfo {
   therapistBio: string | null;
   status: 'pending' | 'active';
   boundaries: TherapistBoundaries | null;
+  quietHours: QuietHours | null;
 }
 
 export function MyTherapistCard({
@@ -71,9 +89,20 @@ export function MyTherapistCard({
 
         const { data: boundariesRow } = await supabase
           .from('profiles')
-          .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+          .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at, messaging_quiet_hours')
           .eq('id', data.therapist_user_id)
           .maybeSingle();
+
+        const quietHoursRaw = (boundariesRow as any)?.messaging_quiet_hours;
+        const quietHours: QuietHours | null =
+          quietHoursRaw && typeof quietHoursRaw === 'object' && quietHoursRaw.enabled
+            ? {
+                enabled: true,
+                start_time: quietHoursRaw.start_time,
+                end_time: quietHoursRaw.end_time,
+                timezone: quietHoursRaw.timezone,
+              }
+            : null;
 
         setTherapist({
           connectionId: data.id,
@@ -83,6 +112,7 @@ export function MyTherapistCard({
           therapistBio: display?.bio || display?.modality || null,
           status: data.status as 'pending' | 'active',
           boundaries: (boundariesRow as any) ?? null,
+          quietHours,
         });
       }
     } catch (e) {
@@ -223,6 +253,16 @@ export function MyTherapistCard({
           <CardContent className="space-y-4">
             {therapist.therapistBio && (
               <p className="text-sm text-muted-foreground line-clamp-3">{therapist.therapistBio}</p>
+            )}
+
+            {therapist.status === 'active' && therapist.quietHours && (
+              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <Clock className="h-3 w-3 shrink-0" />
+                {t('communication:chatWindow.quietHoursNotice', {
+                  start: formatClockTime(therapist.quietHours.start_time),
+                  end: formatClockTime(therapist.quietHours.end_time),
+                })}
+              </p>
             )}
 
             {therapist.status === 'pending' && (

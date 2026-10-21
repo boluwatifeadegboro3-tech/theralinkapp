@@ -892,6 +892,13 @@
         "label": "Nunca (los clientes lo usan de forma independiente)",
         "clientCopy": "Tu terapeuta no revisa tus entradas de Theralink. Este espacio es para tu propia reflexión."
       }
+    },
+    "quietHours": {
+      "heading": "Horas de silencio",
+      "description": "Elige una franja horaria diaria en la que los clientes no puedan enviarte mensajes.",
+      "from": "Desde",
+      "to": "Hasta",
+      "timezoneNote": "Según tu zona horaria ({{timezone}})."
     }
   },
   "caseloadHealth": {

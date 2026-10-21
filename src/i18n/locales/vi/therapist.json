@@ -892,6 +892,13 @@
         "label": "Không bao giờ (khách hàng tự sử dụng độc lập)",
         "clientCopy": "Nhà trị liệu của bạn không xem các mục Theralink của bạn. Đây là không gian dành cho sự suy ngẫm của riêng bạn."
       }
+    },
+    "quietHours": {
+      "heading": "Giờ yên tĩnh",
+      "description": "Chọn khung giờ hằng ngày mà khách hàng không thể nhắn tin cho bạn.",
+      "from": "Từ",
+      "to": "Đến",
+      "timezoneNote": "Dựa trên múi giờ của bạn ({{timezone}})."
     }
   },
   "caseloadHealth": {
