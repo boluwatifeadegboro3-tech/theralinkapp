@@ -54,28 +54,9 @@ export function useAIChatUsage() {
     return true;
 
     async function recordUsage() {
-      const today = new Date().toISOString().split('T')[0];
-      
-      // Try to update existing record
-      const { data: existing } = await supabase
-        .from('ai_chat_usage')
-        .select('id, message_count')
-        .eq('user_id', user!.id)
-        .eq('date', today)
-        .maybeSingle();
-
-      if (existing) {
-        await supabase
-          .from('ai_chat_usage')
-          .update({ message_count: existing.message_count + 1 })
-          .eq('id', existing.id);
-        setUsage(existing.message_count + 1);
-      } else {
-        await supabase
-          .from('ai_chat_usage')
-          .insert({ user_id: user!.id, date: today, message_count: 1 });
-        setUsage(1);
-      }
+      // The count is increased server-side; it can't be edited from the app.
+      const { data, error } = await supabase.rpc('increment_ai_chat_usage');
+      if (!error && typeof data === 'number') setUsage(data);
     }
   }, [user, tier, usage, isPremium]);
 

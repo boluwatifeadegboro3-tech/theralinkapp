@@ -3,6 +3,7 @@
 // (profiles.reminder_time), plus reminders about their active focus.
 // Delivery goes through the shared adapter in _shared/push.ts.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import {
   createWebPushSender,
@@ -23,27 +24,7 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  const cronSecret = Deno.env.get("CRON_SECRET");
-  const provided = req.headers.get("x-cron-secret");
-  const authHeader = req.headers.get("Authorization") || "";
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const bearer = authHeader.replace(/^Bearer\s+/i, "");
-  // Only a verified secret is accepted. Unsigned JWT payloads are never
-  // trusted: anyone can craft a token whose role claim says service_role.
-  const isCron = Boolean(cronSecret && provided === cronSecret);
-  const isService = Boolean(serviceKey && bearer === serviceKey);
-  // The scheduler calls with the project's public key. This runner takes no
-  // input and only sends reminders that are due (deduplicated per day), so
-  // an extra call can never send anything early or twice.
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
-  let _role: unknown = null;
-  try {
-    const p = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").split(".")[1] || "";
-    _role = JSON.parse(atob(p.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(p.length / 4) * 4, "="))).role;
-  } catch { /* invalid */ }
-  // Signature checked by the gateway (verify_jwt = true).
-  const isScheduler = _role === "anon" || _role === "service_role" || Boolean(anonKey && req.headers.get("apikey") === anonKey);
-  if (!isCron && !isService && !isScheduler) {
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

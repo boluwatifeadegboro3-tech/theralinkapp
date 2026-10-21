@@ -50,6 +50,13 @@
       "when": 1792417497219,
       "tag": "0006_checkin_reminders_off_by_default",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792581847947,
+      "tag": "0007_migration",
+      "breakpoints": true
     }
   ]
 }

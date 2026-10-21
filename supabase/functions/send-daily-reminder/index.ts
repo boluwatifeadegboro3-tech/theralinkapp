@@ -307,14 +307,14 @@ serve(async (req) => {
         });
         if (!res.ok) {
           failed++;
-          console.error(`Resend failed for ${user.email}: ${res.status} ${await res.text()}`);
+          console.error(`Resend failed for user ${user.id}: status ${res.status}`);
           continue;
         }
         sent++;
         await supabase.from("profiles").update({ last_reengagement_email: now.toISOString() }).eq("id", user.id);
       } catch (err) {
         failed++;
-        console.error(`Error sending to ${user.email}:`, err);
+        console.error(`Error sending to user ${user.id}:`, (err as Error)?.message);
       }
     }
 

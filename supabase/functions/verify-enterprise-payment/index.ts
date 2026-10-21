@@ -68,8 +68,24 @@ serve(async (req) => {
       expand: ["subscription"],
     });
 
-    if (session.payment_status !== "paid") {
+    if (session.payment_status !== "paid" || session.status !== "complete" || session.mode !== "subscription") {
       throw new Error("Payment not completed");
+    }
+    const sub = session.subscription as Stripe.Subscription | null;
+    if (!sub || !["active", "trialing"].includes(sub.status)) {
+      throw new Error("Subscription not active");
+    }
+    // A paid session can only ever be fulfilled once.
+    const { data: alreadyUsed } = await supabaseAdmin
+      .from("organization_licenses")
+      .select("id")
+      .eq("stripe_subscription_id", sub.id)
+      .maybeSingle();
+    if (alreadyUsed) {
+      return new Response(JSON.stringify({ error: "This payment has already been used" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 409,
+      });
     }
     logStep("Payment verified", { paymentStatus: session.payment_status });
 
@@ -80,10 +96,13 @@ serve(async (req) => {
     const orgName = metadata.org_name;
     const orgType = metadata.org_type;
     const seatCount = parseInt(metadata.seat_count, 10);
+    if (!orgName || !Number.isFinite(seatCount) || seatCount < 1 || seatCount > 100000) {
+      throw new Error("Invalid checkout metadata");
+    }
     const userId = metadata.user_id;
 
     // Verify the user making the request matches the payment
-    if (userId !== user.id) {
+    if (!userId || userId !== user.id || sub.metadata?.user_id && sub.metadata.user_id !== user.id) {
       throw new Error("User mismatch: this payment was made by a different user");
     }
 

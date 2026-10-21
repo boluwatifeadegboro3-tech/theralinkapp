@@ -1,5 +1,6 @@
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
 import { inReminderWindow, localDateKey } from "../_shared/push.ts";
@@ -182,23 +183,7 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Authorization: require CRON_SECRET header or service-role bearer
-  const _cronSecret = Deno.env.get("CRON_SECRET");
-  const _provided = req.headers.get("x-cron-secret");
-  const _authHeader = req.headers.get("Authorization") || "";
-  const _serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const _isCron = _cronSecret && _provided === _cronSecret;
-  const _isService = _serviceKey && _authHeader === `Bearer ${_serviceKey}`;
-  // Scheduler uses the public key; the runner takes no input and dedupes per day.
-  const _anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
-  let _role: unknown = null;
-  try {
-    const p = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").split(".")[1] || "";
-    _role = JSON.parse(atob(p.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(p.length / 4) * 4, "="))).role;
-  } catch { /* invalid */ }
-  // Signature checked by the gateway (verify_jwt = true).
-  const _isScheduler = _role === "anon" || _role === "service_role" || (_anonKey && req.headers.get("apikey") === _anonKey);
-  if (!_isCron && !_isService && !_isScheduler) {
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
