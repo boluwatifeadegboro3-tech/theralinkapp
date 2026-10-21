@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
@@ -98,7 +99,8 @@ export default function Auth() {
         return;
       }
       if (event === 'SIGNED_IN') {
-        recordAttributionForCurrentUser();
+        // Deferred so database work never runs inside the sign-in callback.
+        setTimeout(() => { void recordAttributionForCurrentUser(); }, 0);
       }
     });
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
@@ -134,6 +136,19 @@ export default function Auth() {
     return () => clearTimeout(t);
   }, [mode, email]);
 
+  // If account details are still not back well after signing in, move on to
+  // the dashboard: its own guard keeps waiting, then offers Try again, rather
+  // than leaving the sign-in form sitting there looking frozen.
+  useEffect(() => {
+    if (authLoading || !user || profile || checkingMfa || mfaFactorId || mode === 'update-password') return;
+    const t = window.setTimeout(() => {
+      const redirectParam = searchParams.get('redirect');
+      const safe = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : '/dashboard';
+      navigate(safe, { replace: true });
+    }, 12000);
+    return () => window.clearTimeout(t);
+  }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
+
   useEffect(() => {
     if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
       if (profile !== null) {
@@ -145,13 +160,23 @@ export default function Auth() {
 
         // Check therapist application status — applicants bypass client onboarding
         (async () => {
-          const { data: app } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
+          // Time-boxed: a stalled lookup used to leave the screen frozen
+          // after signing in. On failure, carry on with normal routing; the
+          // therapist screens re-check the application themselves.
+          let app: { status: string } | null = null;
+          try {
+            const res = await Promise.race([
+              supabase
+                .from('therapist_applications')
+                .select('status')
+                .eq('user_id', user.id)
+                .order('submitted_at', { ascending: false })
+                .limit(1)
+                .maybeSingle(),
+              new Promise<null>((r) => setTimeout(() => r(null), 6000)),
+            ]);
+            app = (res as { data: { status: string } | null } | null)?.data ?? null;
+          } catch { /* fall through to role-based routing */ }
 
           if (app) {
             if (app.status === 'approved') {
@@ -361,6 +386,12 @@ export default function Auth() {
     setResetSent(false);
     setPasswordUpdated(false);
   };
+
+  // Signed in and on the way to the right screen: show the calm branded
+  // loader instead of the idle form, which made sign-in look frozen.
+  if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
+    return <SplashScreen />;
+  }
 
   if (authLoading && !user) {
     return (

@@ -164,26 +164,51 @@ const DelayedPageLoader = () => {
   return show ? <PageLoader /> : <div className="min-h-[60vh]" aria-hidden="true" />;
 };
 
-// Warm up the most likely next routes during browser idle time.
+// Warm up the most likely next routes during browser idle time, without
+// competing with the current screen. Signed-out visitors only need the
+// sign-in page; signed-in people get the dashboard first, then the main
+// tabs one at a time (downloading all of them at once on a phone slowed the
+// first screen and the sign-in down noticeably).
+const hasStoredSession = () => {
+  try {
+    return Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.endsWith("-auth-token"));
+  } catch {
+    return false;
+  }
+};
+
 const useIdlePrefetch = () => {
   useEffect(() => {
-    const prefetch = () => {
-      void import("./pages/Dashboard").catch(() => undefined);
-      void import("./pages/Auth").catch(() => undefined);
-      // Prefetch the heavy shell so navigation off "/" feels instant.
-      // AppShell is bundled with the app entry; nothing to prefetch.
-      // Warm the main tabs so tapping them doesn't wait on the network.
-      void import("./pages/Progress").catch(() => undefined);
-      void import("./pages/History").catch(() => undefined);
-      void import("./pages/Toolkit").catch(() => undefined);
+    let cancelled = false;
+    const timers: number[] = [];
+    const connection = (navigator as any).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
+
+    const queue: Array<() => Promise<unknown>> = hasStoredSession()
+      ? [
+          () => import("./pages/Dashboard"),
+          () => import("./pages/Toolkit"),
+          () => import("./pages/Progress"),
+          () => import("./pages/History"),
+        ]
+      : [() => import("./pages/Auth")];
+
+    const runNext = () => {
+      if (cancelled) return;
+      const next = queue.shift();
+      if (!next) return;
+      next()
+        .catch(() => undefined)
+        .finally(() => { timers.push(window.setTimeout(runNext, 1500)); });
     };
+
     const w = window as any;
     if (typeof w.requestIdleCallback === "function") {
-      const handle = w.requestIdleCallback(prefetch, { timeout: 3000 });
-      return () => w.cancelIdleCallback?.(handle);
+      const handle = w.requestIdleCallback(runNext, { timeout: 5000 });
+      return () => { cancelled = true; w.cancelIdleCallback?.(handle); timers.forEach(clearTimeout); };
     }
-    const t = setTimeout(prefetch, 2000);
-    return () => clearTimeout(t);
+    timers.push(window.setTimeout(runNext, 3000));
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
 };
 
