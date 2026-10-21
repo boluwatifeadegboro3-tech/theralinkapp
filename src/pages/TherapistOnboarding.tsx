@@ -1292,6 +1292,14 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
+          {missingNow.length > 0 && (
+            <div className="mt-6 rounded-lg border border-card-border bg-muted/40 p-3" role="status">
+              <p className="text-xs font-medium text-foreground mb-1">Still needed before you can continue:</p>
+              <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-0.5">
+                {missingNow.map((m) => <li key={m}>{m}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
               <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1 min-w-[100px]">
