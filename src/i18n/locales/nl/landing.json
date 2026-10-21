@@ -156,6 +156,33 @@
     "q6": {
       "question": "Is Theralink een crisisdienst?",
       "answer": "Nee. Theralink ondersteunt cliënten tussen sessies door, maar is geen vervanging voor therapie of spoedeisende zorg. Als u of een cliënt in een crisis verkeert, gebruik dan <help>lokale hulpdiensten</help>."
+    },
+    "client": {
+      "subheading": "Alles wat je je misschien afvraagt voordat je begint.",
+      "q1": {
+        "question": "Moet ik al in therapie zijn om Theralink te gebruiken?",
+        "answer": "Nee. Theralink werkt of je nu wel of niet momenteel een therapeut ziet. Het is een privéruimte om bij jezelf te checken en steun te krijgen tussen de moeilijkere momenten van het leven door."
+      },
+      "q2": {
+        "question": "Is het echt gratis?",
+        "answer": "Ja. Theralink is gratis voor jou om te gebruiken — therapeuten betalen voor het platform, niet cliënten."
+      },
+      "q3": {
+        "question": "Is mijn informatie privé?",
+        "answer": "Je check-ins en dagboekitems zijn standaard versleuteld en privé. Jij kiest wat je, als je dat al wilt, deelt met een verbonden therapeut. Lees ons volledige <privacy>privacybeleid</privacy> voor details."
+      },
+      "q4": {
+        "question": "Kan ik verbinding maken met mijn eigen therapeut?",
+        "answer": "Als jouw therapeut Theralink gebruikt, kun je jullie accounts koppelen zodat hij of zij kan zien wat jij kiest te delen. Zo niet, dan kun je Theralink nog steeds helemaal zelfstandig gebruiken."
+      },
+      "q5": {
+        "question": "Wat als ik nu meteen met iemand moet praten?",
+        "answer": "Theralink is geen crisisdienst. Als jij of iemand anders in direct gevaar is, gebruik dan <help>lokale noodhulpbronnen</help> — Theralink kan je helpen deze voor jouw land te vinden."
+      },
+      "q6": {
+        "question": "Kan ik mijn gegevens verwijderen?",
+        "answer": "Ja, op elk moment vanuit Instellingen. Lees ons volledige <privacy>privacybeleid</privacy> voor details over hoe je gegevens worden opgeslagen en bewaard."
+      }
     }
   },
   "footer": {
