@@ -161,7 +161,7 @@ export function useProgressStory(range: StoryRange) {
       // the latest.
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
-      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes] = await Promise.all([
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
@@ -183,12 +183,21 @@ export function useProgressStory(range: StoryRange) {
         // rows into those current-period-only computations.
         supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user!.id).gte('completed_at', previousStart.toISOString()).lt('completed_at', start.toISOString()).limit(600),
         supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', previousStart.toISOString()).lt('last_seen_at', start.toISOString()).limit(100),
+        // A recurring real-life fact (a relationship, a worry, a coping
+        // strategy) shouldn't drop out of Patterns/Going-well just because
+        // it wasn't re-mentioned inside a short display window (7d especially)
+        // — it's still the realest content available. Separate, longer-
+        // lookback read used only for pattern-building below; memoryFacts
+        // above stays window-scoped for the wellbeing-score signal, which
+        // needs a genuine current-vs-previous comparison.
+        supabase.from('user_memory_facts' as any).select('kind, subject, detail, meta, mention_count, last_seen_at').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', habitLookbackStart.toISOString()).order('mention_count', { ascending: false }).limit(150),
       ]);
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
       const previous = all.filter((row) => row.created_at < start.toISOString());
       const dimensions = (dimensionsRes.data ?? []) as any[];
       const memoryFacts = (memoryFactsRes.data ?? []) as any[];
+      const patternMemoryFacts = (patternMemoryFactsRes.data ?? []) as any[];
       const tools = (toolsRes.data ?? []) as any[];
       const actions = (actionsRes.data ?? []) as any[];
       const habitRows = (habitEntriesRes.data ?? []) as any[];
@@ -232,7 +241,7 @@ export function useProgressStory(range: StoryRange) {
 
       const measureLabel = (key: (typeof MEASURES)[number]['key']) => t(`progressStory.measures.${key}`);
       const periodWord = t(`progressStory.period.${range}`);
-      const changes: ChangeItem[] = MEASURES.flatMap((measure) => {
+      const measureChanges: ChangeItem[] = MEASURES.flatMap((measure) => {
         const aValues = current.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
         const bValues = previous.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
         if (aValues.length < 3 || bValues.length < 3) return [];
@@ -303,7 +312,12 @@ export function useProgressStory(range: StoryRange) {
         const bSpecific = specificTopics.has(b.label);
         return aSpecific === bSpecific ? 0 : aSpecific ? -1 : 1;
       });
-      changes.push(...topicChanges.slice(0, 3));
+      // Real things a person named lead "What's changing"; the four generic
+      // 1-10 measures follow rather than always coming first — otherwise
+      // "mood is easing" crowds out "you haven't mentioned money worries as
+      // much" even though the latter is the actual real-life content this
+      // section exists to surface.
+      const changes: ChangeItem[] = [...topicChanges.slice(0, 4), ...measureChanges];
 
       const counts = new Map<string, number>();
       // Positive/neutral feeling tags are reinforcement ("what's going
@@ -478,7 +492,7 @@ export function useProgressStory(range: StoryRange) {
       const memoryOnlyLabels = new Set<string>();
       const MEMORY_POSITIVE_KINDS = new Set(['win', 'coping']);
       const MEMORY_NEGATIVE_KINDS = new Set(['worry', 'trigger']);
-      for (const fact of memoryFacts) {
+      for (const fact of patternMemoryFacts) {
         const kind = String(fact.kind ?? '');
         const label = readable(fact.subject);
         if (!isValidMemoryLabel(label)) continue;
