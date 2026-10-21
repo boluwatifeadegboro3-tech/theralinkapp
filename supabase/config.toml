@@ -107,3 +107,6 @@ verify_jwt = false
 
   [functions.send-wellbeing-reminders]
     verify_jwt = true
+
+  [functions.unsubscribe-reengagement]
+    verify_jwt = false
