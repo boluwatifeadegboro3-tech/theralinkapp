@@ -1,7 +1,15 @@
 // Small delivery adapter so the reminder logic never talks to a push
 // provider directly. Today this is web push (VAPID); swapping in FCM later
 // only means adding another `deliver` implementation here.
-import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
+import { encode as stdBase64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
+
+function base64UrlEncode(data: Uint8Array | ArrayBuffer | string): string {
+  if (typeof data === "string") return stdBase64UrlEncode(data);
+  const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return stdBase64UrlEncode(copy.buffer as ArrayBuffer);
+}
 
 export interface PushSubscriptionRow {
   id: string;
