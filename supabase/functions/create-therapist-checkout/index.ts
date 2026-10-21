@@ -147,9 +147,16 @@ serve(async (req) => {
     const ALLOWED_ORIGINS = new Set(["https://theralinkapp.me", "https://www.theralinkapp.me", "https://theralinkapp.lovable.app"]);
     const reqOrigin = req.headers.get("origin") ?? "";
     const origin = ALLOWED_ORIGINS.has(reqOrigin) ? reqOrigin : "https://theralinkapp.me";
+    if (!customerId) {
+      const created = await stripe.customers.create({
+        email: user.email,
+        metadata: { supabase_user_id: user.id },
+      });
+      customerId = created.id;
+    }
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
-      customer_email: customerId ? undefined : user.email,
+      subscription_data: { metadata: { user_id: user.id, tier, subscription_type: 'therapist' } },
       line_items: [
         {
           price: priceId,
