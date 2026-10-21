@@ -315,9 +315,12 @@ export default function TherapistOnboarding() {
     (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
     !!referral;
 
+  // Mirrors the admin approval checklist (src/lib/applicationReview.ts):
+  // every item admins need to approve must be filled before Continue.
   const step2Valid =
     accreditationBody.trim().length > 0 &&
     accreditationNumber.trim().length > 0 &&
+    yearsExperience.trim() !== '' &&
     !!govIdPath &&
     agreementAccepted;
 
@@ -326,7 +329,7 @@ export default function TherapistOnboarding() {
     !!photoUrl &&
     publicModality.trim().length > 0 &&
     publicRegion.trim().length > 0 &&
-    publicBio.trim().length >= 10 && publicBio.length <= 280 &&
+    publicBio.trim().length >= 50 && publicBio.length <= 280 &&
     languages.length > 0 &&
     focusAreas.length > 0;
 
@@ -349,6 +352,39 @@ export default function TherapistOnboarding() {
     if (step === 7) return step7Valid;
     return true;
   }, [step, step1Valid, step2Valid, step3Valid, step7Valid, educationDetails, additionalCertifications]);
+
+  const missingNow: string[] = (() => {
+    const m: string[] = [];
+    const need = (ok: boolean, label: string) => { if (!ok) m.push(label); };
+    if (step === 1) {
+      need(!!title, 'Title'); need(name.trim().length > 0, 'Name');
+      need(!!modality && (modality !== 'Other' || modalityOther.trim().length > 0), 'How you practise');
+      need(clientCount !== '', 'Current number of clients');
+      need(!challenges.includes('Other') || challengeOther.trim().length > 0, 'Describe "Other" challenge');
+      need(!!referral, 'How you heard about Theralink');
+    } else if (step === 2) {
+      need(accreditationBody.trim().length > 0, 'Registering body');
+      need(accreditationNumber.trim().length > 0, 'Registration number');
+      need(yearsExperience.trim() !== '', 'Years of experience');
+      need(!!govIdPath, 'Government ID');
+      need(agreementAccepted, 'Accept the therapist agreement');
+    } else if (step === 3) {
+      need(!!photoUrl, 'Profile photo'); need(displayName.trim().length > 0, 'Display name');
+      need(publicModality.trim().length > 0, 'Title or approach');
+      need(publicBio.trim().length >= 50, 'Bio (at least 50 characters)');
+      need(publicRegion.trim().length > 0, 'Location'); need(languages.length > 0, 'Languages');
+      need(focusAreas.length > 0, 'At least one area you help with');
+    } else if (step === 4) {
+      need(educationDetails.trim().length >= 10, 'Education (degree, institution, year)');
+      need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
+    } else if (step === 7) {
+      need(!!betweenSessionModel, 'Between-session approach'); need(!!reviewCadence, 'Review cadence');
+      need(welcomeMessage.trim().length > 0, 'Welcome message');
+      need(firstSessionExpectations.trim().length > 0, 'First session expectations');
+      need(treatmentPhilosophy.trim().length > 0, 'Treatment philosophy');
+    }
+    return m;
+  })();
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -1256,6 +1292,14 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
+          {missingNow.length > 0 && (
+            <div className="mt-6 rounded-lg border border-card-border bg-muted/40 p-3" role="status">
+              <p className="text-xs font-medium text-foreground mb-1">Still needed before you can continue:</p>
+              <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-0.5">
+                {missingNow.map((m) => <li key={m}>{m}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
               <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1 min-w-[100px]">
