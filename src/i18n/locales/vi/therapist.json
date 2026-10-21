@@ -2036,7 +2036,8 @@
       "notAccepting": "Hiện không nhận khách hàng mới.",
       "joinWaitlist": "Báo cho tôi khi họ nhận lại",
       "onWaitlist": "Bạn đang trong danh sách chờ — chúng tôi sẽ báo cho bạn",
-      "leaveWaitlist": "Rời danh sách chờ"
+      "leaveWaitlist": "Rời danh sách chờ",
+      "gateNotice": "Trước khi bạn có thể gửi yêu cầu kết nối, chúng tôi yêu cầu mỗi khách hàng điền một biểu mẫu tiếp nhận ngắn gọn để {{name}} hiểu được tình huống của bạn ngay từ tin nhắn đầu tiên."
     },
     "toasts": {
       "requestSentTitle": "Đã gửi yêu cầu",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "Không thể hủy yêu cầu.",
       "waitlistJoinedTitle": "Bạn đang trong danh sách chờ",
       "waitlistJoinedDesc": "Chúng tôi sẽ gửi email ngay khi họ bắt đầu nhận khách hàng mới trở lại.",
-      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ"
+      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ",
+      "alreadyConnected": "Bạn đã kết nối với nhà trị liệu này rồi.",
+      "alreadyPending": "Bạn đã có một yêu cầu đang chờ xử lý với nhà trị liệu này."
     },
     "verifiedBadge": "Đã xác minh",
     "yearsExperience": "{{years}}+ năm kinh nghiệm",

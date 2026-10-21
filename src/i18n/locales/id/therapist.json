@@ -2036,7 +2036,8 @@
       "notAccepting": "Belum menerima klien baru saat ini.",
       "joinWaitlist": "Beri tahu saya saat mereka menerima lagi",
       "onWaitlist": "Anda ada di daftar tunggu — kami akan memberi tahu Anda",
-      "leaveWaitlist": "Keluar dari daftar tunggu"
+      "leaveWaitlist": "Keluar dari daftar tunggu",
+      "gateNotice": "Sebelum Anda dapat mengirim permintaan koneksi, kami meminta setiap klien untuk mengisi formulir intake singkat agar {{name}} memahami situasi Anda sejak pesan pertama."
     },
     "toasts": {
       "requestSentTitle": "Permintaan terkirim",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "Gagal membatalkan permintaan.",
       "waitlistJoinedTitle": "Anda ada di daftar tunggu",
       "waitlistJoinedDesc": "Kami akan mengirim email begitu mereka mulai menerima klien baru lagi.",
-      "waitlistLeftTitle": "Dihapus dari daftar tunggu"
+      "waitlistLeftTitle": "Dihapus dari daftar tunggu",
+      "alreadyConnected": "Anda sudah terhubung dengan terapis ini.",
+      "alreadyPending": "Anda sudah memiliki permintaan yang tertunda dengan terapis ini."
     },
     "verifiedBadge": "Terverifikasi",
     "yearsExperience": "{{years}}+ thn pengalaman",

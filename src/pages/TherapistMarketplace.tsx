@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -254,26 +253,6 @@ export default function TherapistMarketplace() {
     return () => { cancelled = true; };
   }, [user]);
 
-  const handleRequest = async (id: string) => {
-    if (!user) return;
-    setRequestedIds((prev) => [...prev, id]);
-    setPendingIds((prev) => [...prev, id]);
-    // Insert into client_requests. Trigger will notify the therapist in-app + audit history.
-    const { data: inserted, error } = await supabase.from('client_requests').insert({
-      therapist_user_id: id,
-      client_user_id: user.id,
-      status: 'pending',
-    }).select('id').single();
-    if (error) {
-      setRequestedIds((prev) => prev.filter((x) => x !== id));
-      setPendingIds((prev) => prev.filter((x) => x !== id));
-      toast({ title: t('marketplace.requestErrorTitle'), description: error.message || t('marketplace.requestErrorDesc'), variant: 'destructive' });
-      return;
-    }
-    // Best-effort email notification to the therapist (server-composed, no sensitive data).
-    void notifyTherapistOfConnectionRequest((inserted as any)?.id);
-  };
-
   const handleCancel = async (id: string) => {
     if (!user) return;
     const prevPending = pendingIds;
@@ -355,7 +334,7 @@ export default function TherapistMarketplace() {
               t={t}
               requested={requestedIds.includes(t.id)}
               pending={pendingIds.includes(t.id)}
-              onRequest={handleRequest}
+              onRequest={(id) => navigate(`/therapists/${id}?request=1`)}
               onCancel={handleCancel}
               onOpen={(id) => navigate(`/therapists/${id}`)}
             />

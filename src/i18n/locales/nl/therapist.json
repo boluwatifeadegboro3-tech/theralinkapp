@@ -1403,7 +1403,8 @@
       "notAccepting": "Accepteert op dit moment geen nieuwe cliënten.",
       "joinWaitlist": "Laat het me weten als ze weer open zijn",
       "onWaitlist": "Je staat op de wachtlijst — we laten het je weten",
-      "leaveWaitlist": "Wachtlijst verlaten"
+      "leaveWaitlist": "Wachtlijst verlaten",
+      "gateNotice": "Voordat je een verbindingsverzoek kunt sturen, vragen we elke cliënt om een kort intakeformulier in te vullen, zodat {{name}} je situatie al vanaf het eerste bericht begrijpt."
     },
     "toasts": {
       "requestSentTitle": "Verzoek verstuurd",
@@ -1415,7 +1416,9 @@
       "cancelFailed": "Annuleren van verzoek is mislukt.",
       "waitlistJoinedTitle": "Je staat op de wachtlijst",
       "waitlistJoinedDesc": "We mailen je zodra ze weer nieuwe cliënten aannemen.",
-      "waitlistLeftTitle": "Van wachtlijst verwijderd"
+      "waitlistLeftTitle": "Van wachtlijst verwijderd",
+      "alreadyConnected": "Je bent al verbonden met deze therapeut.",
+      "alreadyPending": "Je hebt al een openstaand verzoek bij deze therapeut."
     },
     "verifiedBadge": "Geverifieerd",
     "yearsExperience": "{{years}}+ jaar ervaring",

@@ -23,18 +23,27 @@ interface CheckInRow {
 
 // Mirrors wellbeingScoreFor() in src/hooks/useProgressStory.ts — same
 // per-entry average of mood/inverted-stress/sleep/energy (whichever of the
-// four were answered), same 3-entry floor, same 1-10 -> 0-100 scaling.
-// Edge functions can't import client-side hooks, so this is a deliberate
-// duplicate kept formula-identical rather than factored into a shared
-// module across the client/Deno boundary.
+// four were answered), same 1-10 -> 0-100 scaling. Edge functions can't
+// import client-side hooks, so this is a deliberate duplicate kept
+// formula-identical rather than factored into a shared module across the
+// client/Deno boundary. Deliberately NOT extended with the client's
+// activity/content nudges (applyActivityAndContentSignal) or its relaxed
+// 1-check-in floor — this is a weekly cron email, not the in-app number, so
+// the two are allowed to differ in richness; this copy stays a pure,
+// noise-floored check-in baseline (kept at the original 3-entry minimum,
+// since it has no other signal diluting a single noisy check-in).
 function wellbeingScoreFor(rows: CheckInRow[]): number | null {
   const perEntry: number[] = []
   for (const row of rows) {
     const parts: number[] = []
     if (typeof row.mood_int === 'number') parts.push(row.mood_int)
     if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int)
-    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int)
-    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int)
+    // sleep_quality_int/energy_level_int are saved as a raw 1-5 pick, not
+    // already doubled like mood/stress — ×2 here matches the client's
+    // correction (useProgressStory.ts). Without it this score understated
+    // by ~20 points on any check-in that answered sleep/energy.
+    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int * 2)
+    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int * 2)
     if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length)
   }
   if (perEntry.length < 3) return null

@@ -2036,7 +2036,8 @@
       "notAccepting": "現在、新規クライアントを受け付けていません。",
       "joinWaitlist": "再度受付開始時に通知する",
       "onWaitlist": "キャンセル待ちリストに登録済みです — ご連絡します",
-      "leaveWaitlist": "キャンセル待ちをやめる"
+      "leaveWaitlist": "キャンセル待ちをやめる",
+      "gateNotice": "接続をリクエストする前に、{{name}}が最初のメッセージからあなたの状況を理解できるよう、すべてのクライアントに簡単な問診票の記入をお願いしています。"
     },
     "toasts": {
       "requestSentTitle": "リクエストを送信しました",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "リクエストをキャンセルできませんでした。",
       "waitlistJoinedTitle": "キャンセル待ちリストに登録されました",
       "waitlistJoinedDesc": "新規受付を再開した時点でメールでお知らせします。",
-      "waitlistLeftTitle": "キャンセル待ちリストから削除しました"
+      "waitlistLeftTitle": "キャンセル待ちリストから削除しました",
+      "alreadyConnected": "このセラピストとはすでに接続されています。",
+      "alreadyPending": "このセラピストへの保留中のリクエストが既にあります。"
     },
     "verifiedBadge": "認証済み",
     "yearsExperience": "経験{{years}}年以上",

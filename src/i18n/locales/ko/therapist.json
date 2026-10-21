@@ -2036,7 +2036,8 @@
       "notAccepting": "현재 신규 내담자를 받지 않고 있습니다.",
       "joinWaitlist": "다시 받기 시작하면 알려주세요",
       "onWaitlist": "대기자 명단에 등록되었습니다 — 알려드릴게요",
-      "leaveWaitlist": "대기자 명단에서 나가기"
+      "leaveWaitlist": "대기자 명단에서 나가기",
+      "gateNotice": "연결을 요청하기 전에, {{name}}님이 첫 메시지부터 당신의 상황을 이해할 수 있도록 모든 클라이언트에게 간단한 인테이크 양식 작성을 요청하고 있습니다."
     },
     "toasts": {
       "requestSentTitle": "요청을 보냈습니다",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "요청을 취소하지 못했습니다.",
       "waitlistJoinedTitle": "대기자 명단에 등록되었습니다",
       "waitlistJoinedDesc": "다시 신규 상담을 받기 시작하는 즉시 이메일로 알려드릴게요.",
-      "waitlistLeftTitle": "대기자 명단에서 제거되었습니다"
+      "waitlistLeftTitle": "대기자 명단에서 제거되었습니다",
+      "alreadyConnected": "이미 이 치료사와 연결되어 있습니다.",
+      "alreadyPending": "이미 이 치료사에게 보낸 대기 중인 요청이 있습니다."
     },
     "verifiedBadge": "인증됨",
     "yearsExperience": "{{years}}년 이상 경력",

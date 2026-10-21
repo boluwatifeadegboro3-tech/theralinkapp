@@ -2036,7 +2036,8 @@
       "notAccepting": "لا يقبل عملاء جدد الآن.",
       "joinWaitlist": "أعلمني عندما يعاودون القبول",
       "onWaitlist": "أنت في قائمة الانتظار — سنعلمك",
-      "leaveWaitlist": "مغادرة قائمة الانتظار"
+      "leaveWaitlist": "مغادرة قائمة الانتظار",
+      "gateNotice": "قبل أن تتمكن من طلب التواصل، نطلب من كل عميل تعبئة نموذج استقبال قصير حتى يفهم {{name}} وضعك منذ أول رسالة."
     },
     "toasts": {
       "requestSentTitle": "تم إرسال الطلب",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "فشل إلغاء الطلب.",
       "waitlistJoinedTitle": "أنت في قائمة الانتظار",
       "waitlistJoinedDesc": "سنرسل لك بريدًا إلكترونيًا بمجرد أن يبدؤوا بقبول عملاء جدد مرة أخرى.",
-      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار"
+      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار",
+      "alreadyConnected": "أنت متصل بالفعل بهذا المعالج.",
+      "alreadyPending": "لديك بالفعل طلب معلق مع هذا المعالج."
     },
     "verifiedBadge": "موثّق",
     "yearsExperience": "أكثر من {{years}} سنوات خبرة",

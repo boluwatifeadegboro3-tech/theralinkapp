@@ -2036,7 +2036,8 @@
       "notAccepting": "Not accepting new clients right now.",
       "joinWaitlist": "Notify me when they reopen",
       "onWaitlist": "You're on the waitlist — we'll let you know",
-      "leaveWaitlist": "Leave waitlist"
+      "leaveWaitlist": "Leave waitlist",
+      "gateNotice": "Before you can request to connect, we ask every client to complete a short intake form so {{name}} understands your situation from the first message."
     },
     "toasts": {
       "requestSentTitle": "Request sent",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "Failed to cancel request.",
       "waitlistJoinedTitle": "You're on the waitlist",
       "waitlistJoinedDesc": "We'll email you the moment they're accepting new clients again.",
-      "waitlistLeftTitle": "Removed from waitlist"
+      "waitlistLeftTitle": "Removed from waitlist",
+      "alreadyConnected": "You're already connected with this therapist.",
+      "alreadyPending": "You already have a pending request with this therapist."
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "{{years}}+ yrs experience",

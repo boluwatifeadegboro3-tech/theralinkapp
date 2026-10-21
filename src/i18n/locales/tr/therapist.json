@@ -2036,7 +2036,8 @@
       "notAccepting": "Şu anda yeni danışan kabul etmiyor.",
       "joinWaitlist": "Yeniden kabul ettiklerinde bana haber ver",
       "onWaitlist": "Bekleme listesindesiniz — size haber vereceğiz",
-      "leaveWaitlist": "Bekleme listesinden ayrıl"
+      "leaveWaitlist": "Bekleme listesinden ayrıl",
+      "gateNotice": "Bağlantı talebinde bulunabilmeniz için, {{name}} durumunuzu ilk mesajdan itibaren anlayabilsin diye her danışandan kısa bir kayıt formu doldurmasını istiyoruz."
     },
     "toasts": {
       "requestSentTitle": "İstek gönderildi",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "İstek iptal edilemedi.",
       "waitlistJoinedTitle": "Bekleme listesindesiniz",
       "waitlistJoinedDesc": "Yeni danışan kabul etmeye başladıkları anda size e-posta göndereceğiz.",
-      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı"
+      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı",
+      "alreadyConnected": "Bu terapistle zaten bağlantınız var.",
+      "alreadyPending": "Bu terapiste zaten bekleyen bir talebiniz var."
     },
     "verifiedBadge": "Doğrulandı",
     "yearsExperience": "{{years}}+ yıl deneyim",

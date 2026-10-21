@@ -4,6 +4,7 @@ import { Check, X, Loader2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
+import { format } from '@/lib/dateFormat';
 
 interface Preview {
   request_id: string;
@@ -21,6 +22,12 @@ interface Preview {
   support_preference: string | null;
   age_range?: string | null;
   country?: string | null;
+  intake_presenting_concerns?: string | null;
+  intake_relevant_history?: string | null;
+  intake_current_medications?: string | null;
+  intake_safety_considerations?: string | null;
+  intake_goals_for_therapy?: string | null;
+  intake_submitted_at?: string | null;
 }
 
 interface Props {
@@ -118,6 +125,33 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 <p className="text-sm italic text-foreground/80">"{data.message}"</p>
               </div>
             )}
+
+            <div className="border-t border-border pt-3 space-y-2">
+              <p className="text-sm font-medium text-foreground">{t('clientDetail.intakeForm.heading')}</p>
+              {!data.intake_submitted_at ? (
+                <p className="text-sm text-muted-foreground">{t('clientDetail.intakeForm.notSubmitted')}</p>
+              ) : (
+                <>
+                  <p className="text-[11px] text-muted-foreground">
+                    {t('clientDetail.intakeForm.submittedOn', { date: format(new Date(data.intake_submitted_at), 'MMM d, yyyy') })}
+                  </p>
+                  {([
+                    ['presentingConcerns', data.intake_presenting_concerns],
+                    ['relevantHistory', data.intake_relevant_history],
+                    ['medications', data.intake_current_medications],
+                    ['safety', data.intake_safety_considerations],
+                    ['goals', data.intake_goals_for_therapy],
+                  ] as const).map(([key, value]) =>
+                    value ? (
+                      <div key={key}>
+                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t(`clientDetail.intakeForm.fields.${key}`)}</p>
+                        <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                      </div>
+                    ) : null,
+                  )}
+                </>
+              )}
+            </div>
 
             {data.status === 'pending' ? (
               <div className="flex gap-2 justify-end pt-2">

@@ -2036,7 +2036,8 @@
       "notAccepting": "Nimmt gerade keine neuen Klienten an.",
       "joinWaitlist": "Benachrichtigen, wenn wieder offen",
       "onWaitlist": "Du stehst auf der Warteliste — wir benachrichtigen dich",
-      "leaveWaitlist": "Warteliste verlassen"
+      "leaveWaitlist": "Warteliste verlassen",
+      "gateNotice": "Bevor du eine Verbindungsanfrage stellen kannst, bitten wir jeden Klienten, ein kurzes Aufnahmeformular auszufüllen, damit {{name}} deine Situation schon ab der ersten Nachricht versteht."
     },
     "toasts": {
       "requestSentTitle": "Anfrage gesendet",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "Anfrage konnte nicht storniert werden.",
       "waitlistJoinedTitle": "Du stehst auf der Warteliste",
       "waitlistJoinedDesc": "Wir senden dir eine E-Mail, sobald wieder neue Klienten angenommen werden.",
-      "waitlistLeftTitle": "Von der Warteliste entfernt"
+      "waitlistLeftTitle": "Von der Warteliste entfernt",
+      "alreadyConnected": "Du bist bereits mit diesem Therapeuten/dieser Therapeutin verbunden.",
+      "alreadyPending": "Du hast bereits eine ausstehende Anfrage bei diesem Therapeuten/dieser Therapeutin."
     },
     "verifiedBadge": "Verifiziert",
     "yearsExperience": "{{years}}+ Jahre Erfahrung",

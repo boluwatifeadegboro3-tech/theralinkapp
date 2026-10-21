@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen, BellRing, BellOff } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
@@ -7,13 +7,12 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Textarea } from '@/components/ui/textarea';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { useToast } from '@/hooks/use-toast';
+import { RequestConnectionDialog } from '@/components/client/RequestConnectionDialog';
 import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
 import { formatRate } from '@/lib/currencyUtils';
@@ -108,6 +107,7 @@ export default function TherapistProfilePage() {
   const { id } = useParams<{ id: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
 
   const DAY_LABELS: Array<[string, string]> = [
@@ -124,9 +124,8 @@ export default function TherapistProfilePage() {
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
-  const [connecting, setConnecting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
-  const [message, setMessage] = useState('');
+  const [requestDialogOpen, setRequestDialogOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [onWaitlist, setOnWaitlist] = useState(false);
   const [waitlistBusy, setWaitlistBusy] = useState(false);
@@ -174,6 +173,16 @@ export default function TherapistProfilePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
 
+  // Marketplace cards redirect here with ?request=1 instead of opening the
+  // gated dialog inline themselves — single source of truth for the
+  // atomic request-with-intake flow rather than duplicating it.
+  useEffect(() => {
+    if (!loading && searchParams.get('request') === '1' && connectionStatus === null) {
+      setRequestDialogOpen(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, connectionStatus]);
+
   const handleJoinWaitlist = async () => {
     if (!user || !id) return;
     setWaitlistBusy(true);
@@ -211,28 +220,6 @@ export default function TherapistProfilePage() {
     }
   };
 
-  const handleRequestConnection = async () => {
-    if (!user || !id) return;
-    setConnecting(true);
-    try {
-      const { data, error } = await supabase
-        .from('client_requests')
-        .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending', message: message.trim() || null })
-        .select('id')
-        .single();
-      if (error) throw error;
-      setConnectionStatus('pending');
-      setPendingRequestId((data as any)?.id ?? null);
-      void notifyTherapistOfConnectionRequest((data as any)?.id);
-      toast({ title: tr('profilePage.toasts.requestSentTitle'), description: tr('profilePage.toasts.requestSentDesc') });
-
-    } catch (error: any) {
-      toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.sendFailed'), variant: 'destructive' });
-    } finally {
-      setConnecting(false);
-    }
-  };
-
   const handleCancelRequest = async () => {
     if (!user || !pendingRequestId) return;
     setCancelling(true);
@@ -245,7 +232,6 @@ export default function TherapistProfilePage() {
       if (error) throw error;
       setConnectionStatus(null);
       setPendingRequestId(null);
-      setMessage('');
       toast({ title: tr('profilePage.toasts.cancelledTitle'), description: tr('profilePage.toasts.cancelledDesc') });
     } catch (error: any) {
       toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.cancelFailed'), variant: 'destructive' });
@@ -339,19 +325,13 @@ export default function TherapistProfilePage() {
                 {tr('profilePage.request.description')}
               </p>
             </div>
-            <Textarea
-              placeholder={tr('profilePage.request.placeholder')}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              rows={3}
-            />
             <Button
               variant="hero"
               className="w-full"
-              onClick={handleRequestConnection}
-              disabled={connecting || !accepting}
+              onClick={() => setRequestDialogOpen(true)}
+              disabled={!accepting}
             >
-              {connecting ? tr('profilePage.request.sending') : tr('profilePage.request.requestConnection')}
+              {tr('profilePage.request.requestConnection')}
               <Send className="w-4 h-4 ml-2" />
             </Button>
             {!accepting && (
@@ -906,6 +886,16 @@ export default function TherapistProfilePage() {
       </DesktopShell>
 
       <MobileBottomNav />
+
+      {id && (
+        <RequestConnectionDialog
+          open={requestDialogOpen}
+          onOpenChange={setRequestDialogOpen}
+          therapistUserId={id}
+          therapistName={displayName}
+          onSubmitted={() => void refreshConnection()}
+        />
+      )}
     </div>
   );
 }
