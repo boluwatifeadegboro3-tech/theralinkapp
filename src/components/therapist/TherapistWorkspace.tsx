@@ -121,18 +121,23 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     load();
   }, [selectedTCId, user]);
 
-  const saveWorkspace = async (updated: WorkspaceData) => {
-    if (!selectedTCId || !user) return;
+  const saveWorkspace = async (updated: WorkspaceData): Promise<boolean> => {
+    if (!selectedTCId || !user) {
+      toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
+      return false;
+    }
     setSaving(true);
     const { error } = await supabase
       .from('therapist_clients')
       .update({ settings: updated as unknown as import('@/integrations/supabase/types').Json })
       .eq('id', selectedTCId)
       .eq('therapist_user_id', user.id);
+    setSaving(false);
     if (error) {
       toast({ title: t('common.error'), description: t('common.couldNotSaveWorkspace'), variant: 'destructive' });
+      return false;
     }
-    setSaving(false);
+    return true;
   };
 
   const debouncedSaveWorkspace = (updated: WorkspaceData) => {
@@ -190,8 +195,10 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   };
 
   const saveObservations = async () => {
-    await saveWorkspace(workspace);
-    toast({ title: t('workspace.observations.saved') });
+    const ok = await saveWorkspace(workspace);
+    if (ok) {
+      toast({ title: t('workspace.observations.saved') });
+    }
   };
 
   const handleExportPDF = async () => {
