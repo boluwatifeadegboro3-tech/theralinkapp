@@ -353,6 +353,39 @@ export default function TherapistOnboarding() {
     return true;
   }, [step, step1Valid, step2Valid, step3Valid, step7Valid, educationDetails, additionalCertifications]);
 
+  const missingNow: string[] = (() => {
+    const m: string[] = [];
+    const need = (ok: boolean, label: string) => { if (!ok) m.push(label); };
+    if (step === 1) {
+      need(!!title, 'Title'); need(name.trim().length > 0, 'Name');
+      need(!!modality && (modality !== 'Other' || modalityOther.trim().length > 0), 'How you practise');
+      need(clientCount !== '', 'Current number of clients');
+      need(!challenges.includes('Other') || challengeOther.trim().length > 0, 'Describe "Other" challenge');
+      need(!!referral, 'How you heard about Theralink');
+    } else if (step === 2) {
+      need(accreditationBody.trim().length > 0, 'Registering body');
+      need(accreditationNumber.trim().length > 0, 'Registration number');
+      need(yearsExperience.trim() !== '', 'Years of experience');
+      need(!!govIdPath, 'Government ID');
+      need(agreementAccepted, 'Accept the therapist agreement');
+    } else if (step === 3) {
+      need(!!photoUrl, 'Profile photo'); need(displayName.trim().length > 0, 'Display name');
+      need(publicModality.trim().length > 0, 'Title or approach');
+      need(publicBio.trim().length >= 50, 'Bio (at least 50 characters)');
+      need(publicRegion.trim().length > 0, 'Location'); need(languages.length > 0, 'Languages');
+      need(focusAreas.length > 0, 'At least one area you help with');
+    } else if (step === 4) {
+      need(educationDetails.trim().length >= 10, 'Education (degree, institution, year)');
+      need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
+    } else if (step === 7) {
+      need(!!betweenSessionModel, 'Between-session approach'); need(!!reviewCadence, 'Review cadence');
+      need(welcomeMessage.trim().length > 0, 'Welcome message');
+      need(firstSessionExpectations.trim().length > 0, 'First session expectations');
+      need(treatmentPhilosophy.trim().length > 0, 'Treatment philosophy');
+    }
+    return m;
+  })();
+
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
   const s = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
