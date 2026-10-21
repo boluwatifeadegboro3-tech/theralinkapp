@@ -307,7 +307,7 @@ serve(async (req) => {
         });
         if (!res.ok) {
           failed++;
-          console.error(`Resend failed for ${user.email}: ${res.status} ${await res.text()}`);
+          console.error(`Resend failed for user ${user.id}: status ${res.status}`);
           continue;
         }
         sent++;
