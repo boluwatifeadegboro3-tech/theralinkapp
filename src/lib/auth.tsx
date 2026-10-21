@@ -64,26 +64,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // same tab) can't repopulate state with the wrong person's data.
   const currentUserIdRef = useRef<string | null>(null);
 
-  const fetchProfile = async (userId: string) => {
+  // One account-details load at a time per person: sign-in, the session
+  // restore and the auth event used to start two or three identical loads at
+  // once, which all competed on a slow phone connection.
+  const inFlightRef = useRef<{ userId: string; promise: Promise<void> } | null>(null);
+  const profileLoadedForRef = useRef<string | null>(null);
+
+  const fetchProfile = (userId: string): Promise<void> => {
+    if (inFlightRef.current?.userId === userId) return inFlightRef.current.promise;
+    const promise = loadProfile(userId).finally(() => {
+      if (inFlightRef.current?.promise === promise) inFlightRef.current = null;
+    });
+    inFlightRef.current = { userId, promise };
+    return promise;
+  };
+
+  const loadProfile = async (userId: string) => {
     try {
       // Run the three startup reads at the same time instead of one after
-      // another — this was the main wait on the loading screen.
-      const [profileRes, roleRes, prefsRes] = await Promise.all([
-        withTimeout(supabase.from('profiles').select('*').eq('id', userId).maybeSingle(), 5000),
-        withTimeout(supabase.from('user_roles').select('role').eq('user_id', userId), 5000),
-        withTimeout(supabase.from('user_preferences').select('language').eq('user_id', userId).maybeSingle(), 5000),
+      // another — this was the main wait on the loading screen. A stalled
+      // profile read is retried once with a longer window before giving up.
+      const read = (ms: number) => Promise.all([
+        withTimeout(supabase.from('profiles').select('*').eq('id', userId).maybeSingle(), ms),
+        withTimeout(supabase.from('user_roles').select('role').eq('user_id', userId), ms),
+        withTimeout(supabase.from('user_preferences').select('language').eq('user_id', userId).maybeSingle(), ms),
       ]);
+      let [profileRes, roleRes, prefsRes] = await read(6000);
+      if ((!profileRes || profileRes.error) && currentUserIdRef.current === userId) {
+        [profileRes, roleRes, prefsRes] = await read(10000);
+      }
       const profileData = profileRes?.data ?? null;
 
       if (currentUserIdRef.current !== userId) return;
-      if (profileData) setProfile(profileData as Profile);
+      if (profileData) {
+        setProfile(profileData as Profile);
+        profileLoadedForRef.current = userId;
+      }
 
-      // Pick the highest-priority role across all role rows.
-      const roleRows = roleRes?.data ?? null;
-      const roles = (roleRows ?? []).map((r) => r.role);
-      const rolePriority = ['admin', 'moderator', 'enterprise_admin', 'therapist', 'partner', 'user'] as const;
-      const resolvedRole = rolePriority.find((role) => roles.includes(role));
-      setUserRole(resolvedRole ?? 'client');
+      // Pick the highest-priority role across all role rows. A failed role
+      // read keeps the role already known instead of downgrading it.
+      if (roleRes && !roleRes.error) {
+        const roles = (roleRes.data ?? []).map((r) => r.role);
+        const rolePriority = ['admin', 'moderator', 'enterprise_admin', 'therapist', 'partner', 'user'] as const;
+        const resolvedRole = rolePriority.find((role) => roles.includes(role));
+        setUserRole(resolvedRole ?? 'client');
+      } else {
+        setUserRole((prev) => prev ?? 'client');
+      }
 
       // A language chosen on this device wins over the saved account value.
       const prefsData = prefsRes?.data ?? null;
@@ -91,12 +118,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (currentUserIdRef.current !== userId) return;
       const localLanguage = localStorage.getItem('theralink_language');
       if (localLanguage && localLanguage !== prefsData?.language) {
-        await supabase
+        // Fire and forget: saving the language must never hold up the screen.
+        void supabase
           .from('user_preferences')
-          .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' });
+          .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' })
+          .then(() => undefined, () => undefined);
       } else if (prefsData?.language && prefsData.language !== i18n.language) {
-        await ensureLocaleLoaded(prefsData.language);
-        i18n.changeLanguage(prefsData.language);
+        void ensureLocaleLoaded(prefsData.language)
+          .then(() => i18n.changeLanguage(prefsData.language))
+          .catch(() => undefined);
       }
     } catch (e) {
       // Account details failing to load must never trap startup on the loader.
