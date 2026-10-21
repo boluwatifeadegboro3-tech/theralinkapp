@@ -437,7 +437,45 @@
     "cancelConfirmDescription": "Was du bisher geschrieben hast — die Situation, der Gedanke, alle Belege — geht verloren. Das lässt sich nicht rückgängig machen.",
     "cancelConfirmDiscard": "Verwerfen",
     "cancelConfirmKeepGoing": "Weitermachen",
-    "cancelConfirmTitle": "Diese Gedankenprüfung verwerfen?"
+    "cancelConfirmTitle": "Diese Gedankenprüfung verwerfen?",
+    "steps": [
+      {
+        "title": "Die Situation",
+        "prompt": "Was ist passiert? Beschreibe die Situation kurz."
+      },
+      {
+        "title": "Automatischer Gedanke",
+        "prompt": "Welcher Gedanke kam dir in den Sinn?"
+      },
+      {
+        "title": "Das Gefühl",
+        "prompt": "Welches Gefühl hattest du? Wie intensiv war es?"
+      },
+      {
+        "title": "Beweise dafür",
+        "prompt": "Welche Beweise sprechen für diesen Gedanken?"
+      },
+      {
+        "title": "Beweise dagegen",
+        "prompt": "Welche Beweise widersprechen diesem Gedanken?"
+      },
+      {
+        "title": "Ausgewogener Gedanke",
+        "prompt": "Wie könntest du das ausgewogener betrachten?"
+      }
+    ],
+    "commonEmotions": [
+      "Ängstlich",
+      "Traurig",
+      "Wütend",
+      "Frustriert",
+      "Überfordert",
+      "Hoffnungslos",
+      "Schuldig",
+      "Beschämt",
+      "Einsam",
+      "Verängstigt"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Sorgenzeit-Planer",
@@ -810,28 +848,79 @@
     "customizePlaceholder": "Passe dein Skript an...",
     "copied": "In die Zwischenablage kopiert!",
     "customize": "Customize",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Eine Grenze setzen",
+        "script": "Mir liegt unsere Beziehung am Herzen, und ich muss ehrlich zu dir sein. Wenn [Situation], fühle ich mich [Gefühl]. Künftig brauche ich [konkrete Grenze]. Ich hoffe, du verstehst, dass es darum geht, auf mich selbst zu achten, nicht darum, dich abzulehnen.",
+        "placeholders": [
+          "Situation",
+          "Gefühl",
+          "konkrete Grenze"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Höflich Nein sagen",
-        "script": "Danke, dass du an mich gedacht hast. Ich kann [Anfrage] gerade nicht übernehmen. Ich weiß dein Verständnis zu schätzen."
+        "script": "Danke, dass du an mich gedacht hast. Ich kann [Anfrage] gerade nicht übernehmen. Ich weiß dein Verständnis zu schätzen.",
+        "placeholders": [
+          "Anfrage"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Um Hilfe bitten",
-        "script": "Ich kämpfe gerade mit [Situation] und könnte wirklich Unterstützung gebrauchen. Könntest du mir bei [konkrete Bitte] helfen? Es würde mir sehr viel bedeuten."
+        "script": "Ich kämpfe gerade mit [Situation] und könnte wirklich Unterstützung gebrauchen. Könntest du mir bei [konkrete Bitte] helfen? Es würde mir sehr viel bedeuten.",
+        "placeholders": [
+          "Situation",
+          "konkrete Bitte"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Enttäuschung ausdrücken",
+        "script": "Ich möchte etwas teilen, das mir im Kopf herumgeht. Als [Ereignis passierte], war ich enttäuscht, weil ich mir [Erwartung] erhofft hatte. Ich mache dir keinen Vorwurf. Ich wollte dir nur sagen, wie es mich beeinflusst hat.",
+        "placeholders": [
+          "Ereignis passierte",
+          "Erwartung"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Konstruktives Feedback geben",
-        "script": "Mir ist [konkretes Verhalten] aufgefallen, und ich wollte meine Sicht teilen. Ich denke [Beobachtung/Auswirkung]. Wie siehst du das? Ich bin offen für deine Sichtweise."
+        "script": "Mir ist [konkretes Verhalten] aufgefallen, und ich wollte meine Sicht teilen. Ich denke [Beobachtung/Auswirkung]. Wie siehst du das? Ich bin offen für deine Sichtweise.",
+        "placeholders": [
+          "konkretes Verhalten",
+          "Beobachtung/Auswirkung"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Sich aufrichtig entschuldigen",
-        "script": "Ich möchte mich für [konkrete Handlung] entschuldigen. Ich sehe, wie dich das betroffen hat, und übernehme meinen Anteil an Verantwortung. Ich verpflichte mich zu [konkrete Veränderung]. Können wir darüber sprechen, wie es weitergeht?"
+        "script": "Ich möchte mich für [konkrete Handlung] entschuldigen. Ich sehe, wie dich das betroffen hat, und übernehme meinen Anteil an Verantwortung. Ich verpflichte mich zu [konkrete Veränderung]. Können wir darüber sprechen, wie es weitergeht?",
+        "placeholders": [
+          "konkrete Handlung",
+          "konkrete Veränderung"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Ein schwieriges Gespräch beginnen",
-        "script": "Es gibt etwas, das ich ansprechen wollte. Ich fühle mich [Emotion], weil ich mehr [Bedürfnis] brauche. Wärst du offen für [konkrete Bitte]?"
+        "script": "Es gibt etwas, das ich ansprechen wollte. Ich fühle mich [Emotion], weil ich mehr [Bedürfnis] brauche. Wärst du offen für [konkrete Bitte]?",
+        "placeholders": [
+          "Emotion",
+          "Bedürfnis",
+          "konkrete Bitte"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Kopiert!",
     "toastCopiedDescription": "Skript in die Zwischenablage kopiert.",
     "howToSummary": "Vorformulierte Texte für schwierige Gespräche — wähle einen aus, fülle die Lücken für deine Situation und verwende ihn wörtlich oder als Ausgangspunkt.",
@@ -841,7 +930,21 @@
       "Bearbeite den Wortlaut frei, bis er sich anhört, wie du es tatsächlich sagen würdest.",
       "Kopiere ihn, um ihn sofort zu verwenden, oder speichere ihn als Favorit für später."
     ],
-    "fillInParts": "Fülle diese Teile aus:"
+    "fillInParts": "Fülle diese Teile aus:",
+    "categories": {
+      "boundaries": "Grenzen",
+      "help": "Um Hilfe bitten",
+      "feelings": "Gefühle ausdrücken",
+      "feedback": "Feedback geben",
+      "repair": "Wiedergutmachung & Entschuldigung",
+      "needs": "Bedürfnisse ausdrücken"
+    },
+    "allCategoriesFilter": "Alle",
+    "yourFavorites": "Deine Favoriten ({{count}})",
+    "saveButtonLabel": "Speichern",
+    "savedButtonLabel": "Gespeichert",
+    "copiedButtonLabel": "Kopiert!",
+    "copyToClipboardButtonLabel": "In Zwischenablage kopieren"
   },
   "crisisCopingPlan": {
     "title": "Krisen-Bewältigungsplan",
