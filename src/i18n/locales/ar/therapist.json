@@ -209,7 +209,9 @@
     "aiSharingDeclinedFallback": "قام هذا العميل بإيقاف مشاركة الذكاء الاصطناعي مع معالجه.",
     "soapDraftReady": "مسودة SOAP جاهزة. عدّل حسب الحاجة.",
     "aiDraftReady": "مسودة الذكاء الاصطناعي جاهزة. عدّل حسب الحاجة.",
-    "draftFailedFallback": "تعذر إنشاء المسودة"
+    "draftFailedFallback": "تعذر إنشاء المسودة",
+    "customThemePlaceholder": "أضف موضوعك الخاص…",
+    "noDetailsRecorded": "لم يتم تسجيل أي تفاصيل."
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -292,7 +294,9 @@
       "goals": "أهداف العلاج",
       "observations": "الملاحظات",
       "sessions": "جلسات الفيديو",
-      "availability": "التوفر"
+      "availability": "التوفر",
+      "prep": "تحضير الجلسة",
+      "activity": "النشاط"
     },
     "goals": {
       "title": "أهداف العلاج",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "وضع علامة كغير مدفوع",
     "fetchError": "تعذّر تحميل الرسوم. يرجى المحاولة مرة أخرى.",
     "updateError": "تعذّر تحديث الرسوم. يرجى المحاولة مرة أخرى."
+  },
+  "clientDetailPanel": {
+    "overview": "نظرة عامة",
+    "chat": "الدردشة",
+    "chatUnavailableExternal": "الدردشة غير متاحة للعملاء الخارجيين (غير المسجلين في Theralink)."
   }
 }

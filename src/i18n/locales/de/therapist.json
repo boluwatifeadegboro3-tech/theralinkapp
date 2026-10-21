@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Dieser Klient hat die KI-Freigabe für seinen Therapeuten deaktiviert.",
     "soapDraftReady": "SOAP-Entwurf bereit. Bei Bedarf bearbeiten.",
     "aiDraftReady": "KI-Entwurf bereit. Bei Bedarf bearbeiten.",
-    "draftFailedFallback": "Entwurf konnte nicht erstellt werden"
+    "draftFailedFallback": "Entwurf konnte nicht erstellt werden",
+    "customThemePlaceholder": "Eigenes Thema hinzufügen…",
+    "noDetailsRecorded": "Keine Details erfasst."
   },
   "sessionPrep": {
     "title": "KI-Sitzungsvorbereitung",
@@ -401,7 +403,9 @@
       "goals": "Behandlungsziele",
       "observations": "Beobachtungen",
       "sessions": "Videositzungen",
-      "availability": "Verfügbarkeit"
+      "availability": "Verfügbarkeit",
+      "prep": "Sitzungsvorbereitung",
+      "activity": "Aktivität"
     },
     "goals": {
       "title": "Behandlungsziele",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Als unbezahlt markieren",
     "fetchError": "Die Gebühren konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
     "updateError": "Die Gebühr konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+  },
+  "clientDetailPanel": {
+    "overview": "Übersicht",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat ist für externe (Nicht-Theralink-)Klienten nicht verfügbar."
   }
 }

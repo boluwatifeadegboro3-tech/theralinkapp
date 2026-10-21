@@ -117,6 +117,7 @@ export default function Therapist() {
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
@@ -157,8 +158,12 @@ export default function Therapist() {
     const clientParam = searchParams.get('client');
     const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
-      setActiveView('clients');
-      if (clientParam) handleSessionPrepClientSelect(clientParam);
+      setActiveView('workspace');
+      setWorkspaceInitialTab('prep');
+      if (clientParam) {
+        setWorkspaceClientId(clientParam);
+        handleSessionPrepClientSelect(clientParam);
+      }
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
@@ -852,7 +857,6 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onChat={(info) => handleOpenChat(info)}
               onVideo={(info) => { setVideoClient(info); setVideoModalOpen(true); }}
-              onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
               onRemoveClient={handleRemoveClient}
               onNameChange={undefined}
               onAssignExercise={(clientUserId) => {
@@ -861,13 +865,12 @@ export default function Therapist() {
               }}
               onRefresh={fetchData}
 
-              allAssignments={assignments}
-              prepClientId={prepClientId}
-              sessionPrep={sessionPrep}
-              prepLoading={prepLoading}
-              prepGeneratedAt={prepGeneratedAt}
-              onPrepClientSelect={handleSessionPrepClientSelect}
-              onGenerateSessionPrep={handleGenerateSessionPrep}
+              onOpenPrepInWorkspace={(clientId) => {
+                setWorkspaceClientId(clientId);
+                setWorkspaceInitialTab('prep');
+                handleSessionPrepClientSelect(clientId);
+                setActiveView('workspace');
+              }}
             />
           </div>
         );
@@ -896,7 +899,15 @@ export default function Therapist() {
               activeClients={activeClients}
               onNavigate={setActiveView}
               initialClientId={workspaceClientId}
-              onOpenSessionPrep={(clientId) => { setActiveView('clients'); handleSessionPrepClientSelect(clientId); }}
+              initialTab={workspaceInitialTab}
+              onInitialTabConsumed={() => setWorkspaceInitialTab(null)}
+              allAssignments={assignments}
+              prepClientId={prepClientId}
+              sessionPrep={sessionPrep}
+              prepLoading={prepLoading}
+              prepGeneratedAt={prepGeneratedAt}
+              onPrepClientSelect={handleSessionPrepClientSelect}
+              onGenerateSessionPrep={handleGenerateSessionPrep}
             />
           </div>
         );

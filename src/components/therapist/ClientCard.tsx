@@ -44,9 +44,10 @@ interface ClientCardProps {
 }
 
 // The client list is for viewing, adding and removing clients only.
-// Clinical actions (chat, video, notes, prep) live in the Workspace view.
+// Clinical actions (chat, video, notes, prep) live in the Workspace view —
+// onGeneratePrep is a shortcut that jumps straight there.
 export const ClientCard = memo(function ClientCard({
-  client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise
+  client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise, onGeneratePrep
 }: ClientCardProps) {
 
   const { t } = useTranslation('therapist');
@@ -241,6 +242,12 @@ export const ClientCard = memo(function ClientCard({
                     <DropdownMenuItem onClick={() => onAssignExercise(client.client_user_id)}>
                       <ClipboardList className="h-4 w-4 mr-2" />
                       {t('clients.assignExercise')}
+                    </DropdownMenuItem>
+                  )}
+                  {onGeneratePrep && !isExternal && (
+                    <DropdownMenuItem onClick={() => onGeneratePrep(client.client_user_id)}>
+                      <Brain className="h-4 w-4 mr-2" />
+                      {t('workspace.tabs.prep')}
                     </DropdownMenuItem>
                   )}
                   {onRemoveClient && (

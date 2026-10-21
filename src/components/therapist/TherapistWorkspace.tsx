@@ -10,18 +10,18 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
+import { SessionPrepTab } from './SessionPrepTab';
+import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
-import { TherapistFeatureGate } from './TherapistFeatureGate';
 import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2,
-   MessageCircle, ChevronRight
+  Target, BookOpen, Notebook, Video, CalendarPlus,
+   MessageCircle, ChevronRight, Brain
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { exportWorkspacePDF } from '@/lib/exportPDF';
-import type { Client } from './types';
+import type { Client, Assignment } from './types';
 
 interface Goal {
   id: string;
@@ -36,24 +36,29 @@ interface WorkspaceData {
   observations: string;
 }
 
-interface SessionNote {
-  id: string;
-  session_date?: string;
-  created_at?: string;
-  note_type?: string;
-  content: string;
-}
-
 interface TherapistWorkspaceProps {
   activeClients: Client[];
   onNavigate?: (view: TherapistView) => void;
   /** Pre-select this client (e.g. arriving via a "?tab=workspace&client=" deep link) instead of defaulting to the first active client. */
   initialClientId?: string | null;
-  /** Jump to the real AI session-prep view (Clients tab → this client → Prep) for the given client. */
-  onOpenSessionPrep?: (clientId: string) => void;
+  /** Open directly on a given tab (e.g. 'prep' when arriving to generate session prep for a specific client). */
+  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null;
+  allAssignments: Assignment[];
+  prepClientId: string | null;
+  sessionPrep: string | null;
+  prepLoading: boolean;
+  prepGeneratedAt: Date | null;
+  onPrepClientSelect: (clientId: string) => void;
+  onGenerateSessionPrep: (clientId: string) => void;
+  /** Called once right after an initialTab is applied, so the caller can clear it and stop forcing this tab on future visits. */
+  onInitialTabConsumed?: () => void;
 }
 
-export function TherapistWorkspace({ activeClients, onNavigate, initialClientId, onOpenSessionPrep }: TherapistWorkspaceProps) {
+export function TherapistWorkspace({
+  activeClients, onNavigate, initialClientId, initialTab,
+  allAssignments, prepClientId, sessionPrep, prepLoading, prepGeneratedAt,
+  onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed,
+}: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
@@ -73,8 +78,16 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   const [newGoal, setNewGoal] = useState('');
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages'>('clinical');
+  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity'>(initialTab || 'clinical');
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+      onInitialTabConsumed?.();
+    }
+    // Only react to a new initialTab value; onInitialTabConsumed is expected
+    // to be a stable setter and must not re-trigger this on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialTab]);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
@@ -201,43 +214,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     }
   };
 
-  const handleExportPDF = async () => {
-    if (!selectedClientId || !user) return;
-    setExporting(true);
-    try {
-      const { data: notesData } = await supabase
-        .from('therapist_session_notes')
-        .select('id, session_date, created_at, note_type, content')
-        .eq('therapist_id', user.id)
-        .eq('client_id', selectedClientId)
-        .order('session_date', { ascending: false });
-
-      const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
-      const clientName = selectedClient?.profile.nickname || 'Client';
-
-      const { data: connData } = await supabase
-        .from('therapist_clients')
-        .select('connected_at')
-        .eq('id', selectedTCId)
-        .single();
-
-      await exportWorkspacePDF({
-        clientName,
-        connectionDate: connData?.connected_at || null,
-        goals: workspace.goals,
-        milestones: workspace.milestones,
-        observations: workspace.observations,
-        sessionNotes: ((notesData as unknown) as SessionNote[]) || [],
-      });
-
-      toast({ title: t('workspace.pdfExported'), description: t('workspace.pdfExportedDesc', { name: clientName }) });
-    } catch {
-      toast({ title: t('workspace.exportFailed'), description: t('workspace.exportFailedDesc'), variant: 'destructive' });
-    } finally {
-      setExporting(false);
-    }
-  };
-
   const updateRailOverflow = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
@@ -281,7 +257,9 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
 
 
   const tabs = [
+    { id: 'prep', label: t('workspace.tabs.prep'), icon: Brain },
     { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
+    { id: 'activity', label: t('workspace.tabs.activity'), icon: ClipboardList },
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'messages', label: 'Messages', icon: MessageCircle },
   ];
@@ -289,7 +267,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
 
   return (
     <div className="space-y-6">
-      {/* Header + Client Select + Export */}
+      {/* Header + Client Select */}
       <div className="flex items-center gap-3 flex-wrap justify-between">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
@@ -310,16 +288,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
           </Select>
           {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleExportPDF}
-          disabled={exporting}
-          className="gap-2 shrink-0"
-        >
-          {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-          {exporting ? t('workspace.exporting') : t('workspace.exportPDF')}
-        </Button>
       </div>
 
       {/* One stable navigation and action rail for the selected client. */}
@@ -344,9 +312,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
           <Button type="button" variant="ghost" className="h-10 min-w-[148px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
             <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
           </Button>
-          <Button type="button" variant="ghost" className="h-10 min-w-[132px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => onOpenSessionPrep?.(selectedClientId)} disabled={!selectedClientId || !onOpenSessionPrep}>
-            <Notebook className="h-3.5 w-3.5" /> {t('workspace.sessionPrep')}
-          </Button>
           <Button type="button" variant="ghost" className="h-10 min-w-[120px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => {
             if (!joinableSession) return;
             const url = getJoinUrl(joinableSession);
@@ -363,6 +328,19 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
       </div>
 
 
+      {/* Session Prep */}
+      {activeTab === 'prep' && selectedClientId && (
+        <SessionPrepTab
+          activeClients={selectedClient ? [selectedClient] : []}
+          selectedClientId={selectedClientId}
+          onClientSelect={onPrepClientSelect}
+          onGenerate={() => onGenerateSessionPrep(selectedClientId)}
+          sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
+          isLoading={prepClientId === selectedClientId ? prepLoading : false}
+          generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+        />
+      )}
+
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-4">
@@ -378,6 +356,11 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
             refreshTrigger={notesRefreshTrigger}
           />
         </div>
+      )}
+
+      {/* Between-Session Activity */}
+      {activeTab === 'activity' && (
+        <BetweenSessionActivity assignments={allAssignments.filter((a) => a.client_id === selectedClientId)} />
       )}
 
       {/* Treatment Goals */}

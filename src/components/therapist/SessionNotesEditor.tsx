@@ -60,6 +60,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [soapA, setSoapA] = useState('');
   const [soapP, setSoapP] = useState('');
   const [themes, setThemes] = useState<string[]>([]);
+  const [newTheme, setNewTheme] = useState('');
   const [actionItems, setActionItems] = useState<string[]>([]);
   const [newActionItem, setNewActionItem] = useState('');
   const [nextFocus, setNextFocus] = useState('');
@@ -92,6 +93,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         ? prev.filter(t => t !== theme)
         : [...prev, theme]
     );
+  };
+
+  const addCustomTheme = () => {
+    const trimmed = newTheme.trim();
+    if (trimmed && !themes.includes(trimmed)) {
+      setThemes(prev => [...prev, trimmed]);
+    }
+    setNewTheme('');
   };
 
   const addActionItem = () => {
@@ -355,6 +364,29 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
                 {theme}
               </Badge>
             ))}
+            {themes.filter(theme => !QUICK_THEMES.includes(theme)).map(theme => (
+              <Badge
+                key={theme}
+                variant="default"
+                className="cursor-pointer transition-colors gap-1"
+                onClick={() => toggleTheme(theme)}
+              >
+                {theme}
+                <span className="opacity-70">&times;</span>
+              </Badge>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <Input
+              placeholder={t('sessionNotes.customThemePlaceholder')}
+              value={newTheme}
+              onChange={(e) => setNewTheme(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTheme())}
+              className="text-sm"
+            />
+            <Button type="button" size="icon" variant="outline" onClick={addCustomTheme}>
+              <Plus className="h-4 w-4" />
+            </Button>
           </div>
         </div>
 

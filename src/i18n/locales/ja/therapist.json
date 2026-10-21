@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "このクライアントはセラピストとのAI共有をオフにしています。",
     "soapDraftReady": "SOAP下書きの準備ができました。必要に応じて編集してください。",
     "aiDraftReady": "AI下書きの準備ができました。必要に応じて編集してください。",
-    "draftFailedFallback": "下書きを生成できませんでした"
+    "draftFailedFallback": "下書きを生成できませんでした",
+    "customThemePlaceholder": "独自のテーマを追加…",
+    "noDetailsRecorded": "詳細は記録されていません。"
   },
   "sessionPrep": {
     "title": "AIセッション準備",
@@ -401,7 +403,9 @@
       "goals": "治療目標",
       "observations": "観察事項",
       "sessions": "ビデオセッション",
-      "availability": "利用可能時間"
+      "availability": "利用可能時間",
+      "prep": "セッション準備",
+      "activity": "アクティビティ"
     },
     "goals": {
       "title": "治療目標",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "未払いにする",
     "fetchError": "料金を読み込めませんでした。もう一度お試しください。",
     "updateError": "料金を更新できませんでした。もう一度お試しください。"
+  },
+  "clientDetailPanel": {
+    "overview": "概要",
+    "chat": "チャット",
+    "chatUnavailableExternal": "外部（Theralink以外の）クライアントはチャットをご利用いただけません。"
   }
 }

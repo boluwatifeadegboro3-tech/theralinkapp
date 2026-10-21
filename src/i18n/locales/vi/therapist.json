@@ -345,7 +345,9 @@
     "aiSharingDeclinedFallback": "Khách hàng này đã tắt chia sẻ AI với nhà trị liệu của họ.",
     "soapDraftReady": "Bản nháp SOAP đã sẵn sàng. Chỉnh sửa nếu cần.",
     "aiDraftReady": "Bản nháp AI đã sẵn sàng. Chỉnh sửa nếu cần.",
-    "draftFailedFallback": "Không thể tạo bản nháp"
+    "draftFailedFallback": "Không thể tạo bản nháp",
+    "customThemePlaceholder": "Thêm chủ đề của riêng bạn…",
+    "noDetailsRecorded": "Không có chi tiết nào được ghi lại."
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -432,7 +434,9 @@
       "goals": "Mục tiêu điều trị",
       "observations": "Quan sát",
       "sessions": "Buổi video",
-      "availability": "Lịch rảnh"
+      "availability": "Lịch rảnh",
+      "prep": "Chuẩn bị buổi làm việc",
+      "activity": "Hoạt động"
     },
     "goals": {
       "title": "Mục tiêu điều trị",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Đánh dấu chưa thanh toán",
     "fetchError": "Không thể tải các khoản phí. Vui lòng thử lại.",
     "updateError": "Không thể cập nhật khoản phí. Vui lòng thử lại."
+  },
+  "clientDetailPanel": {
+    "overview": "Tổng quan",
+    "chat": "Trò chuyện",
+    "chatUnavailableExternal": "Trò chuyện không khả dụng cho khách hàng bên ngoài (không dùng Theralink)."
   }
 }

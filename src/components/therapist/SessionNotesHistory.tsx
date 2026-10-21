@@ -171,7 +171,6 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
             return (
               <Collapsible key={note.id} open={isExpanded} onOpenChange={() => toggleExpanded(note.id)}>
                 <CollapsibleTrigger asChild>
-                  {/* Fix: added "group" class so delete button hover works */}
                   <div className="group flex items-center gap-2 p-3 rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors cursor-pointer">
                     {isExpanded ? (
                       <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -244,7 +243,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                       note.action_items.length === 0 &&
                       !note.next_session_focus && (
                         <p className="text-sm text-muted-foreground italic">
-                          No details recorded.
+                          {t('sessionNotes.noDetailsRecorded')}
                         </p>
                       )
                     )}

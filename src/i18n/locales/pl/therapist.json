@@ -345,7 +345,9 @@
     "aiSharingDeclinedFallback": "Ten klient wyłączył udostępnianie AI swojemu terapeucie.",
     "soapDraftReady": "Szkic SOAP gotowy. Edytuj w razie potrzeby.",
     "aiDraftReady": "Szkic AI gotowy. Edytuj w razie potrzeby.",
-    "draftFailedFallback": "Nie udało się wygenerować szkicu"
+    "draftFailedFallback": "Nie udało się wygenerować szkicu",
+    "customThemePlaceholder": "Dodaj własny temat…",
+    "noDetailsRecorded": "Nie zapisano żadnych szczegółów."
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji AI",
@@ -432,7 +434,9 @@
       "goals": "Cele terapeutyczne",
       "observations": "Obserwacje",
       "sessions": "Sesje wideo",
-      "availability": "Dostępność"
+      "availability": "Dostępność",
+      "prep": "Przygotowanie do sesji",
+      "activity": "Aktywność"
     },
     "goals": {
       "title": "Cele terapeutyczne",
@@ -2810,5 +2814,10 @@
     "markUnpaid": "Oznacz jako nieopłacone",
     "fetchError": "Nie udało się wczytać opłat. Spróbuj ponownie.",
     "updateError": "Nie udało się zaktualizować opłaty. Spróbuj ponownie."
+  },
+  "clientDetailPanel": {
+    "overview": "Przegląd",
+    "chat": "Czat",
+    "chatUnavailableExternal": "Czat nie jest dostępny dla klientów zewnętrznych (spoza Theralink)."
   }
 }
