@@ -315,9 +315,12 @@ export default function TherapistOnboarding() {
     (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
     !!referral;
 
+  // Mirrors the admin approval checklist (src/lib/applicationReview.ts):
+  // every item admins need to approve must be filled before Continue.
   const step2Valid =
     accreditationBody.trim().length > 0 &&
     accreditationNumber.trim().length > 0 &&
+    yearsExperience.trim() !== '' &&
     !!govIdPath &&
     agreementAccepted;
 
@@ -326,7 +329,7 @@ export default function TherapistOnboarding() {
     !!photoUrl &&
     publicModality.trim().length > 0 &&
     publicRegion.trim().length > 0 &&
-    publicBio.trim().length >= 10 && publicBio.length <= 280 &&
+    publicBio.trim().length >= 50 && publicBio.length <= 280 &&
     languages.length > 0 &&
     focusAreas.length > 0;
 

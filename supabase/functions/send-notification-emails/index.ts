@@ -12,6 +12,10 @@ const DEDICATED = new Set([
   'client_message',
   'therapist_message',
   'therapist_invitation',
+  // These already get their own detailed email, so the generic copy is skipped.
+  'therapist_application',          // notify-admins-therapist-application (admins only)
+  'self_reminder',                  // send-daily-reminder sends the detailed check-in email
+  'discoverability_decision',       // send-credential-notification emails the decision
 ])
 
 // Safety-critical kinds that must still email even when the recipient has
@@ -94,10 +98,13 @@ Deno.serve(async (req) => {
     sent++
     // Admin events (applications, bug reports, errors, verifications,
     // feedback) also go to the shared admin inbox, once per event.
-    if (adminInbox && adminInbox !== prof.email && (n.kind.startsWith('admin_') || n.kind === 'therapist_application')) {
-      // Header-safe key: line breaks or symbols in the body made the email
-      // provider reject every admin copy.
-      const key = `admin-cc-${n.id}`.replace(/[^A-Za-z0-9_-]/g, '')
+    if (adminInbox && adminInbox !== prof.email && n.kind.startsWith('admin_')) {
+      // One notification row exists per admin, so key the inbox copy on the
+      // event content (not the row id) to send it to the shared inbox once.
+      const raw = `${n.kind}|${n.title ?? ''}|${n.body ?? ''}`
+      const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))))
+        .map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
+      const key = `admin-cc-${digest}`
       await invokeAppEmail({
         headers: { 'x-cron-secret': cronSecret ?? '' },
         body: {
