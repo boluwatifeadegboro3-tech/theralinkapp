@@ -141,7 +141,7 @@ export default function JoinTherapistInvite() {
                   {accepting ? <Loader2 className="h-4 w-4 animate-spin" /> : t('joinTherapistInvitePage.acceptAndConnect')}
                 </Button>
                 {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
-                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist-signup')}>
+                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist/onboarding')}>
                     {t('joinTherapistInvitePage.applyAsTherapist')}
                   </Button>
                 )}

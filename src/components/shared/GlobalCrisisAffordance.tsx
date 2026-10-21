@@ -52,7 +52,7 @@ function hasRedundantCoverage(pathname: string): boolean {
  */
 // Sign-up, setup and public pages are outside the app itself — the floating
 // button only belongs once the person is actually inside Theralink.
-const PRE_APP_PREFIXES = ['/auth', '/role-select', '/onboarding', '/therapist/onboarding', '/therapist-signup', '/therapist-pending', '/reset-password', '/welcome', '/for-'];
+const PRE_APP_PREFIXES = ['/auth', '/role-select', '/onboarding', '/therapist/onboarding', '/therapist-pending', '/reset-password', '/welcome', '/for-'];
 
 export function GlobalCrisisAffordance() {
   const { user, userRole, profile, loading } = useAuth();

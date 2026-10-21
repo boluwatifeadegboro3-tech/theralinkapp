@@ -32,9 +32,6 @@ import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
-// Same clinical vocabulary as TherapistSignup.tsx's MODALITIES — this form
-// asks for a single "primary" modality rather than a multi-select, but the
-// options offered should be the same recognized terms either way.
 const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed', 'Other'];
 function getChallenges(tr: TFunction): string[] {
   return tr('onboarding.arrays.challenges', { returnObjects: true }) as string[];
@@ -126,8 +123,6 @@ export default function TherapistOnboarding() {
   const [yearsExperience, setYearsExperience] = useState('');
   const [qualifications, setQualifications] = useState<string[]>([]);
   const [qualificationInput, setQualificationInput] = useState('');
-  // Identity verification + agreement — same compliance bar as TherapistSignup.tsx
-  // (the invite-only flow), which this self-serve flow was missing entirely.
   const [govIdPath, setGovIdPath] = useState<string | null>(null);
   const [isUploadingGovId, setIsUploadingGovId] = useState(false);
   const [agreementAccepted, setAgreementAccepted] = useState(false);
@@ -289,7 +284,6 @@ export default function TherapistOnboarding() {
     }
   };
 
-  // Government ID upload — private bucket, same as TherapistSignup.tsx's uploadGovId.
   const uploadGovId = async (file: File) => {
     if (!user) return;
     if (file.size > 10 * 1024 * 1024) {
