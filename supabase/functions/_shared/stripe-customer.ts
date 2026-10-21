@@ -27,8 +27,7 @@ export async function resolveStripeCustomerId(
     return cached.stripe_customer_id as string;
   }
 
-  const customers = await stripe.customers.list({ email, limit: 1 });
-  const customerId = customers.data[0]?.id;
+  const customerId = await findOwnedCustomerByEmail(stripe, email, userId);
   if (customerId) {
     await rememberStripeCustomerId(supabaseAdmin, userId, customerId);
   }
@@ -44,4 +43,30 @@ export async function rememberStripeCustomerId(
   await supabaseAdmin
     .from("user_stripe_customers")
     .upsert({ user_id: userId, stripe_customer_id: customerId }, { onConflict: "user_id" });
+}
+
+/**
+ * Email-based fallback that only returns a Stripe customer proven to belong
+ * to this account. The account email alone is not proof of ownership (anyone
+ * can sign up with someone else's address), so a match must also carry this
+ * user's id in the customer or subscription metadata.
+ */
+export async function findOwnedCustomerByEmail(
+  stripe: Stripe,
+  email: string,
+  userId: string,
+): Promise<string | undefined> {
+  if (!email) return undefined;
+  const customers = await stripe.customers.list({ email, limit: 10 });
+  for (const c of customers.data) {
+    if (c.metadata?.supabase_user_id === userId || c.metadata?.user_id === userId) return c.id;
+  }
+  for (const c of customers.data) {
+    const subs = await stripe.subscriptions.list({ customer: c.id, status: "all", limit: 10 });
+    if (subs.data.some((s) => s.metadata?.user_id === userId)) {
+      try { await stripe.customers.update(c.id, { metadata: { supabase_user_id: userId } }); } catch { /* best effort */ }
+      return c.id;
+    }
+  }
+  return undefined;
 }

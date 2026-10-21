@@ -1,5 +1,6 @@
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { findOwnedCustomerByEmail } from "../_shared/stripe-customer.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
@@ -95,8 +96,7 @@ serve(async (req) => {
       }
     }
     if (!customerId) {
-      const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-      customerId = customers.data[0]?.id;
+      customerId = await findOwnedCustomerByEmail(stripe, user.email, user.id);
     }
     if (customerId) {
       logStep("Found existing Stripe customer", { customerId });
