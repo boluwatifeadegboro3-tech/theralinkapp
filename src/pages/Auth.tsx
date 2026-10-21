@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
@@ -385,6 +386,12 @@ export default function Auth() {
     setResetSent(false);
     setPasswordUpdated(false);
   };
+
+  // Signed in and on the way to the right screen: show the calm branded
+  // loader instead of the idle form, which made sign-in look frozen.
+  if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
+    return <SplashScreen />;
+  }
 
   if (authLoading && !user) {
     return (
