@@ -67,10 +67,10 @@ export function MonthInReview() {
       ]);
       return {
         data, prevData,
-        actions: (actionData ?? []) as { found_helpful: boolean | null }[],
-        prevActions: (prevActionData ?? []) as { found_helpful: boolean | null }[],
-        memoryFacts: (memoryData ?? []) as { kind: string }[],
-        prevMemoryFacts: (prevMemoryData ?? []) as { kind: string }[],
+        actions: (actionData?? []) as unknown as { found_helpful: boolean | null }[],
+        prevActions: (prevActionData?? []) as unknown as { found_helpful: boolean | null }[],
+        memoryFacts: (memoryData?? []) as unknown as { kind: string }[],
+        prevMemoryFacts: (prevMemoryData?? []) as unknown as { kind: string }[],
       };
     };
     const load = async () => {
