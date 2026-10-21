@@ -83,10 +83,10 @@ Deno.serve(async (req) => {
     // profile, never from the request, so nobody can impersonate someone else.
     const { data: senderProfile } = await admin
       .from('profiles')
-      .select('nickname, full_name')
+      .select('nickname')
       .eq('id', user.id)
       .maybeSingle()
-    const clientName = stripLinks(String((senderProfile as any)?.full_name || (senderProfile as any)?.nickname || '')).slice(0, 80) || 'A Theralink client'
+    const clientName = stripLinks(String((senderProfile as any)?.nickname || '')).slice(0, 80) || 'A Theralink client'
 
     // Outbound abuse guard: one client may only invite a few therapists per
     // rolling 24 hours, and the note cannot carry links.
