@@ -155,33 +155,6 @@
     "q6": {
       "question": "Apakah Theralink adalah layanan krisis?",
       "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat. Jika Anda atau klien Anda dalam keadaan krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
-    },
-    "client": {
-      "subheading": "Semua yang mungkin ingin kamu tanyakan sebelum memulai.",
-      "q1": {
-        "question": "Apakah saya harus sudah menjalani terapi untuk menggunakan Theralink?",
-        "answer": "Tidak. Theralink bekerja baik kamu sedang menemui terapis atau tidak. Ini adalah ruang pribadi untuk memeriksa diri sendiri dan mendapatkan dukungan di antara momen-momen sulit dalam hidup."
-      },
-      "q2": {
-        "question": "Apakah benar-benar gratis?",
-        "answer": "Ya. Theralink gratis untuk kamu gunakan — terapis yang membayar untuk platform ini, bukan klien."
-      },
-      "q3": {
-        "question": "Apakah informasi saya privat?",
-        "answer": "Check-in dan entri jurnal kamu dienkripsi dan bersifat privat secara default. Kamu memilih apa, jika ada, yang ingin dibagikan dengan terapis yang terhubung. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detailnya."
-      },
-      "q4": {
-        "question": "Bisakah saya terhubung dengan terapis saya sendiri?",
-        "answer": "Jika terapismu menggunakan Theralink, kamu bisa menghubungkan akun kalian agar mereka bisa melihat apa yang kamu pilih untuk dibagikan. Jika tidak, kamu tetap bisa menggunakan Theralink sepenuhnya sendiri."
-      },
-      "q5": {
-        "question": "Bagaimana jika saya perlu berbicara dengan seseorang sekarang juga?",
-        "answer": "Theralink bukan layanan krisis. Jika kamu atau orang lain dalam bahaya langsung, silakan gunakan <help>sumber daya darurat lokal</help> — Theralink dapat membantumu menemukannya untuk negaramu."
-      },
-      "q6": {
-        "question": "Bisakah saya menghapus data saya?",
-        "answer": "Ya, kapan saja dari Pengaturan. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detail tentang bagaimana data kamu disimpan dan dipertahankan."
-      }
     }
   },
   "footer": {

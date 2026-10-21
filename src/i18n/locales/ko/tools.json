@@ -437,45 +437,7 @@
     "cancelConfirmDescription": "지금까지 작성한 내용(상황, 생각, 근거)이 사라집니다. 이 작업은 되돌릴 수 없습니다.",
     "cancelConfirmDiscard": "삭제",
     "cancelConfirmKeepGoing": "계속하기",
-    "cancelConfirmTitle": "이 생각 다루기를 삭제하시겠습니까?",
-    "steps": [
-      {
-        "title": "상황",
-        "prompt": "무슨 일이 있었나요? 상황을 간략히 설명해 주세요."
-      },
-      {
-        "title": "자동적 사고",
-        "prompt": "어떤 생각이 떠올랐나요?"
-      },
-      {
-        "title": "감정",
-        "prompt": "어떤 감정을 느꼈나요? 얼마나 강했나요?"
-      },
-      {
-        "title": "지지하는 증거",
-        "prompt": "이 생각을 뒷받침하는 증거는 무엇인가요?"
-      },
-      {
-        "title": "반박하는 증거",
-        "prompt": "이 생각과 모순되는 증거는 무엇인가요?"
-      },
-      {
-        "title": "균형 잡힌 생각",
-        "prompt": "이것을 보는 더 균형 잡힌 방법은 무엇인가요?"
-      }
-    ],
-    "commonEmotions": [
-      "불안함",
-      "슬픔",
-      "화남",
-      "좌절감",
-      "압도됨",
-      "절망적",
-      "죄책감",
-      "수치심",
-      "외로움",
-      "두려움"
-    ]
+    "cancelConfirmTitle": "이 생각 다루기를 삭제하시겠습니까?"
   },
   "worryTimeScheduler": {
     "title": "걱정 시간 스케줄러",
@@ -848,79 +810,28 @@
     "customizePlaceholder": "스크립트를 수정하세요...",
     "copied": "클립보드에 복사되었어요!",
     "customize": "Customize",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "경계 설정하기",
-        "script": "우리 관계가 소중해서 솔직하게 말하고 싶어요. [상황]일 때, 저는 [감정]을 느껴요. 앞으로는 [구체적인 경계]가 필요해요. 이것이 당신을 거부하는 것이 아니라 제 자신을 돌보기 위한 것임을 이해해 주셨으면 해요.",
-        "placeholders": [
-          "상황",
-          "감정",
-          "구체적인 경계"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "부드럽게 거절하기",
-        "script": "저를 생각해주셔서 감사해요. 지금은 [요청]을 해드리기 어려워요. 이해해주셔서 감사해요.",
-        "placeholders": [
-          "요청"
-        ]
+        "script": "저를 생각해주셔서 감사해요. 지금은 [요청]을 해드리기 어려워요. 이해해주셔서 감사해요."
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "도움 요청하기",
-        "script": "[상황]으로 힘들어하고 있어서 도움이 정말 필요해요. [구체적인 요청]을 도와주실 수 있나요? 저에게 큰 의미가 될 거예요.",
-        "placeholders": [
-          "상황",
-          "구체적인 요청"
-        ]
+        "script": "[상황]으로 힘들어하고 있어서 도움이 정말 필요해요. [구체적인 요청]을 도와주실 수 있나요? 저에게 큰 의미가 될 거예요."
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "실망감 표현하기",
-        "script": "계속 마음에 걸렸던 것을 말하고 싶어요. [사건이 일어났을] 때, [기대]를 바랐기 때문에 실망했어요. 당신을 탓하는 게 아니에요. 그저 이것이 저에게 어떤 영향을 미쳤는지 알아줬으면 했어요.",
-        "placeholders": [
-          "사건이 일어났을",
-          "기대"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "건설적인 피드백 주기",
-        "script": "[구체적인 행동]을 알아차렸고 제 생각을 나누고 싶었어요. 제 생각에는 [관찰/영향]인 것 같아요. 이에 대해 어떻게 생각하세요? 당신의 입장도 듣고 싶어요.",
-        "placeholders": [
-          "구체적인 행동",
-          "관찰/영향"
-        ]
+        "script": "[구체적인 행동]을 알아차렸고 제 생각을 나누고 싶었어요. 제 생각에는 [관찰/영향]인 것 같아요. 이에 대해 어떻게 생각하세요? 당신의 입장도 듣고 싶어요."
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "진심으로 사과하기",
-        "script": "[구체적인 행동]에 대해 사과하고 싶어요. 그것이 당신에게 어떤 영향을 미쳤는지 알겠고, 제 몫의 책임을 지겠어요. [구체적인 변화]를 약속할게요. 어떻게 나아갈지 이야기해볼 수 있을까요?",
-        "placeholders": [
-          "구체적인 행동",
-          "구체적인 변화"
-        ]
+        "script": "[구체적인 행동]에 대해 사과하고 싶어요. 그것이 당신에게 어떤 영향을 미쳤는지 알겠고, 제 몫의 책임을 지겠어요. [구체적인 변화]를 약속할게요. 어떻게 나아갈지 이야기해볼 수 있을까요?"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "어려운 대화 시작하기",
-        "script": "말씀드리고 싶었던 게 있어요. [필요]가 더 필요해서 [감정]을 느끼고 있었어요. [구체적인 요청]에 열려 있으신가요?",
-        "placeholders": [
-          "필요",
-          "감정",
-          "구체적인 요청"
-        ]
+        "script": "말씀드리고 싶었던 게 있어요. [필요]가 더 필요해서 [감정]을 느끼고 있었어요. [구체적인 요청]에 열려 있으신가요?"
       }
-    ],
+    },
     "toastCopiedTitle": "복사되었습니다!",
     "toastCopiedDescription": "스크립트가 클립보드에 복사되었습니다.",
     "howToSummary": "어려운 대화를 위한 미리 작성된 스크립트입니다 — 하나를 선택하고, 상황에 맞게 빈칸을 채우고, 그대로 사용하거나 출발점으로 사용하세요.",
@@ -930,21 +841,7 @@
       "실제로 할 말처럼 들릴 때까지 문구를 자유롭게 편집하세요.",
       "바로 사용하기 위해 복사하거나, 다음을 위해 즐겨찾기로 저장하세요."
     ],
-    "fillInParts": "이 부분을 채워주세요:",
-    "categories": {
-      "boundaries": "경계",
-      "help": "도움 요청하기",
-      "feelings": "감정 표현하기",
-      "feedback": "피드백 주기",
-      "repair": "회복과 사과",
-      "needs": "욕구 표현하기"
-    },
-    "allCategoriesFilter": "전체",
-    "yourFavorites": "즐겨찾기 ({{count}})",
-    "saveButtonLabel": "저장",
-    "savedButtonLabel": "저장됨",
-    "copiedButtonLabel": "복사됨!",
-    "copyToClipboardButtonLabel": "클립보드에 복사"
+    "fillInParts": "이 부분을 채워주세요:"
   },
   "crisisCopingPlan": {
     "title": "위기 대처 계획",

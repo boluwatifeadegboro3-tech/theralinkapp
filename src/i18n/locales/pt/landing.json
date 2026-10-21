@@ -149,33 +149,6 @@
     "q6": {
       "question": "O Theralink é um serviço de crise?",
       "answer": "Não. O Theralink apoia os clientes entre as sessões, mas não substitui a terapia ou o atendimento de emergência. Se você ou um cliente estiver em crise, use os <help>recursos de emergência locais</help>."
-    },
-    "client": {
-      "subheading": "Tudo o que você possa estar se perguntando antes de começar.",
-      "q1": {
-        "question": "Preciso já estar em terapia para usar o Theralink?",
-        "answer": "Não. O Theralink funciona esteja você atualmente em acompanhamento com um terapeuta ou não. É um espaço privado para você se avaliar e receber apoio entre os momentos mais difíceis da vida."
-      },
-      "q2": {
-        "question": "É realmente gratuito?",
-        "answer": "Sim. O Theralink é gratuito para você usar — os terapeutas pagam pela plataforma, não os clientes."
-      },
-      "q3": {
-        "question": "Minhas informações são privadas?",
-        "answer": "Seus check-ins e entradas de diário são criptografados e privados por padrão. Você escolhe o que, se houver, compartilhar com um terapeuta conectado. Leia nossa <privacy>política de privacidade</privacy> completa para mais detalhes."
-      },
-      "q4": {
-        "question": "Posso me conectar com meu próprio terapeuta?",
-        "answer": "Se seu terapeuta usa o Theralink, vocês podem conectar as contas para que ele veja o que você escolher compartilhar. Caso contrário, você ainda pode usar o Theralink de forma totalmente independente."
-      },
-      "q5": {
-        "question": "E se eu precisar falar com alguém agora mesmo?",
-        "answer": "O Theralink não é um serviço de crise. Se você ou outra pessoa estiver em perigo imediato, use os <help>recursos de emergência locais</help> — o Theralink pode ajudar você a encontrá-los para o seu país."
-      },
-      "q6": {
-        "question": "Posso excluir meus dados?",
-        "answer": "Sim, a qualquer momento nas Configurações. Leia nossa <privacy>política de privacidade</privacy> completa para saber como seus dados são armazenados e retidos."
-      }
     }
   },
   "footer": {

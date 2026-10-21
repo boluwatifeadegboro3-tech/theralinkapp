@@ -437,45 +437,7 @@
     "cancelConfirmDescription": "Apa yang sudah kamu tulis sejauh ini — situasi, pikiran, bukti apa pun — akan hilang. Ini tidak dapat dibatalkan.",
     "cancelConfirmDiscard": "Buang",
     "cancelConfirmKeepGoing": "Lanjutkan",
-    "cancelConfirmTitle": "Buang tantangan pikiran ini?",
-    "steps": [
-      {
-        "title": "Situasi",
-        "prompt": "Apa yang terjadi? Jelaskan situasinya secara singkat."
-      },
-      {
-        "title": "Pikiran Otomatis",
-        "prompt": "Pikiran apa yang muncul di benakmu?"
-      },
-      {
-        "title": "Emosi",
-        "prompt": "Emosi apa yang kamu rasakan? Seberapa intens?"
-      },
-      {
-        "title": "Bukti Pendukung",
-        "prompt": "Bukti apa yang mendukung pikiran ini?"
-      },
-      {
-        "title": "Bukti Penentang",
-        "prompt": "Bukti apa yang bertentangan dengan pikiran ini?"
-      },
-      {
-        "title": "Pikiran Seimbang",
-        "prompt": "Apa cara yang lebih seimbang untuk melihat ini?"
-      }
-    ],
-    "commonEmotions": [
-      "Cemas",
-      "Sedih",
-      "Marah",
-      "Frustrasi",
-      "Kewalahan",
-      "Putus asa",
-      "Bersalah",
-      "Malu",
-      "Kesepian",
-      "Takut"
-    ]
+    "cancelConfirmTitle": "Buang tantangan pikiran ini?"
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",
@@ -848,79 +810,28 @@
     "customizePlaceholder": "Sesuaikan skrip Anda...",
     "copied": "Disalin ke clipboard!",
     "customize": "Customize",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "Menetapkan Batasan",
-        "script": "Aku peduli dengan hubungan kita, dan aku perlu jujur padamu. Saat [situasi], aku merasa [emosi]. Ke depannya, aku butuh [batasan spesifik]. Aku harap kamu bisa memahami bahwa ini tentang menjaga diriku sendiri, bukan menolakmu.",
-        "placeholders": [
-          "situasi",
-          "emosi",
-          "batasan spesifik"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "Menolak dengan Anggun",
-        "script": "Terima kasih sudah memikirkan aku. Aku tidak bisa [permintaan] saat ini. Aku menghargai pengertianmu.",
-        "placeholders": [
-          "permintaan"
-        ]
+        "script": "Terima kasih sudah memikirkan aku. Aku tidak bisa [permintaan] saat ini. Aku menghargai pengertianmu."
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "Meminta Bantuan",
-        "script": "Aku sedang berjuang dengan [situasi] dan sangat membutuhkan dukungan. Bisakah kamu membantuku dengan [permintaan spesifik]? Itu akan sangat berarti bagiku.",
-        "placeholders": [
-          "situasi",
-          "permintaan spesifik"
-        ]
+        "script": "Aku sedang berjuang dengan [situasi] dan sangat membutuhkan dukungan. Bisakah kamu membantuku dengan [permintaan spesifik]? Itu akan sangat berarti bagiku."
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "Mengungkapkan Kekecewaan",
-        "script": "Aku ingin membagikan sesuatu yang ada di pikiranku. Saat [kejadian terjadi], aku merasa kecewa karena aku berharap [ekspektasi]. Aku tidak menyalahkanmu. Aku hanya ingin kamu tahu bagaimana itu memengaruhiku.",
-        "placeholders": [
-          "kejadian terjadi",
-          "ekspektasi"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "Memberikan Masukan Konstruktif",
-        "script": "Aku memperhatikan [perilaku spesifik] dan ingin membagikan pandanganku. Menurutku [pengamatan/dampak]. Bagaimana pendapatmu tentang ini? Aku terbuka untuk mendengar sudut pandangmu.",
-        "placeholders": [
-          "perilaku spesifik",
-          "pengamatan/dampak"
-        ]
+        "script": "Aku memperhatikan [perilaku spesifik] dan ingin membagikan pandanganku. Menurutku [pengamatan/dampak]. Bagaimana pendapatmu tentang ini? Aku terbuka untuk mendengar sudut pandangmu."
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "Meminta Maaf dengan Tulus",
-        "script": "Aku ingin meminta maaf atas [tindakan spesifik]. Aku bisa melihat bagaimana hal itu memengaruhimu, dan aku bertanggung jawab atas bagianku. Aku berkomitmen untuk [perubahan spesifik]. Bisakah kita bicarakan cara untuk melangkah maju?",
-        "placeholders": [
-          "tindakan spesifik",
-          "perubahan spesifik"
-        ]
+        "script": "Aku ingin meminta maaf atas [tindakan spesifik]. Aku bisa melihat bagaimana hal itu memengaruhimu, dan aku bertanggung jawab atas bagianku. Aku berkomitmen untuk [perubahan spesifik]. Bisakah kita bicarakan cara untuk melangkah maju?"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "Memulai Percakapan yang Sulit",
-        "script": "Ada sesuatu yang ingin aku sampaikan. Aku merasa [emosi] karena aku butuh lebih banyak [kebutuhan]. Apakah kamu terbuka untuk [permintaan spesifik]?",
-        "placeholders": [
-          "emosi",
-          "kebutuhan",
-          "permintaan spesifik"
-        ]
+        "script": "Ada sesuatu yang ingin aku sampaikan. Aku merasa [emosi] karena aku butuh lebih banyak [kebutuhan]. Apakah kamu terbuka untuk [permintaan spesifik]?"
       }
-    ],
+    },
     "toastCopiedTitle": "Disalin!",
     "toastCopiedDescription": "Skrip disalin ke clipboard.",
     "howToSummary": "Skrip yang sudah ditulis untuk percakapan sulit — pilih satu, isi bagian kosong untuk situasimu, dan gunakan apa adanya atau sebagai titik awal.",
@@ -930,21 +841,7 @@
       "Edit kata-katanya dengan bebas sampai terdengar seperti sesuatu yang benar-benar akan kamu katakan.",
       "Salin untuk digunakan segera, atau simpan sebagai favorit untuk lain kali."
     ],
-    "fillInParts": "Isi bagian ini:",
-    "categories": {
-      "boundaries": "Batasan",
-      "help": "Meminta Bantuan",
-      "feelings": "Mengungkapkan Perasaan",
-      "feedback": "Memberi Masukan",
-      "repair": "Perbaikan & Permintaan Maaf",
-      "needs": "Mengungkapkan Kebutuhan"
-    },
-    "allCategoriesFilter": "Semua",
-    "yourFavorites": "Favorit Kamu ({{count}})",
-    "saveButtonLabel": "Simpan",
-    "savedButtonLabel": "Tersimpan",
-    "copiedButtonLabel": "Disalin!",
-    "copyToClipboardButtonLabel": "Salin ke Papan Klip"
+    "fillInParts": "Isi bagian ini:"
   },
   "crisisCopingPlan": {
     "title": "Rencana Koping Krisis",

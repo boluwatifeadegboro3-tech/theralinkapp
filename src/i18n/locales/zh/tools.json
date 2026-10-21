@@ -437,45 +437,7 @@
     "cancelConfirmDescription": "你目前写下的内容——情境、想法以及任何证据——都将丢失，且无法撤销。",
     "cancelConfirmDiscard": "放弃",
     "cancelConfirmKeepGoing": "继续",
-    "cancelConfirmTitle": "要放弃这次思维挑战吗？",
-    "steps": [
-      {
-        "title": "情境",
-        "prompt": "发生了什么?简要描述这个情境。"
-      },
-      {
-        "title": "自动化思维",
-        "prompt": "你脑海中浮现了什么想法?"
-      },
-      {
-        "title": "情绪",
-        "prompt": "你感受到什么情绪?强度如何?"
-      },
-      {
-        "title": "支持的证据",
-        "prompt": "有什么证据支持这个想法?"
-      },
-      {
-        "title": "反对的证据",
-        "prompt": "有什么证据与这个想法相矛盾?"
-      },
-      {
-        "title": "平衡的想法",
-        "prompt": "看待这件事更平衡的方式是什么?"
-      }
-    ],
-    "commonEmotions": [
-      "焦虑",
-      "悲伤",
-      "愤怒",
-      "沮丧",
-      "不知所措",
-      "绝望",
-      "内疚",
-      "羞愧",
-      "孤独",
-      "害怕"
-    ]
+    "cancelConfirmTitle": "要放弃这次思维挑战吗？"
   },
   "worryTimeScheduler": {
     "title": "忧虑时间安排器",
@@ -848,79 +810,28 @@
     "customizePlaceholder": "自定义你的话术...",
     "copied": "已复制到剪贴板！",
     "customize": "Customize",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "设定界限",
-        "script": "我很在乎我们的关系,我需要对你坦诚。当[情况]发生时,我感到[情绪]。从现在起,我需要[具体的界限]。我希望你能理解,这是为了照顾好自己,而不是拒绝你。",
-        "placeholders": [
-          "情况",
-          "情绪",
-          "具体的界限"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "优雅地说不",
-        "script": "谢谢你想到我。我现在没办法[请求内容]，感谢你的理解。",
-        "placeholders": [
-          "请求内容"
-        ]
+        "script": "谢谢你想到我。我现在没办法[请求内容]，感谢你的理解。"
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "寻求帮助",
-        "script": "我在[情境]上遇到了困难，真的需要一些支持。你能帮我[具体请求]吗？这对我意义重大。",
-        "placeholders": [
-          "情境",
-          "具体请求"
-        ]
+        "script": "我在[情境]上遇到了困难，真的需要一些支持。你能帮我[具体请求]吗？这对我意义重大。"
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "表达失望",
-        "script": "我想分享一直萦绕在我心里的事。当[事件发生]时,我感到失望,因为我原本期待[期望]。我不是在责怪你。我只是想让你知道这对我的影响。",
-        "placeholders": [
-          "事件发生",
-          "期望"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "给出建设性反馈",
-        "script": "我注意到了[具体行为]，想分享一下我的看法。我认为[观察/影响]。你怎么看？我也愿意听听你的想法。",
-        "placeholders": [
-          "具体行为",
-          "观察/影响"
-        ]
+        "script": "我注意到了[具体行为]，想分享一下我的看法。我认为[观察/影响]。你怎么看？我也愿意听听你的想法。"
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "真诚地道歉",
-        "script": "我想为[具体行为]道歉。我明白这给你带来了影响，我愿意为我的部分承担责任。我会努力[具体改变]。我们可以聊聊接下来怎么做吗？",
-        "placeholders": [
-          "具体行为",
-          "具体改变"
-        ]
+        "script": "我想为[具体行为]道歉。我明白这给你带来了影响，我愿意为我的部分承担责任。我会努力[具体改变]。我们可以聊聊接下来怎么做吗？"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "开启一段艰难的对话",
-        "script": "有件事我一直想跟你说。我感到[情绪]，因为我需要更多的[需求]。你愿意考虑[具体请求]吗？",
-        "placeholders": [
-          "情绪",
-          "需求",
-          "具体请求"
-        ]
+        "script": "有件事我一直想跟你说。我感到[情绪]，因为我需要更多的[需求]。你愿意考虑[具体请求]吗？"
       }
-    ],
+    },
     "toastCopiedTitle": "已复制！",
     "toastCopiedDescription": "脚本已复制到剪贴板。",
     "howToSummary": "为困难对话预先写好的话术——选一个,根据你的情况填空,然后原样使用或作为起点。",
@@ -930,21 +841,7 @@
       "自由编辑措辞,直到它听起来像你真的会说的话。",
       "复制它立即使用,或将其收藏以备下次使用。"
     ],
-    "fillInParts": "填写这些部分：",
-    "categories": {
-      "boundaries": "界限",
-      "help": "寻求帮助",
-      "feelings": "表达感受",
-      "feedback": "给予反馈",
-      "repair": "修复与道歉",
-      "needs": "表达需求"
-    },
-    "allCategoriesFilter": "全部",
-    "yourFavorites": "你的收藏 ({{count}})",
-    "saveButtonLabel": "保存",
-    "savedButtonLabel": "已保存",
-    "copiedButtonLabel": "已复制!",
-    "copyToClipboardButtonLabel": "复制到剪贴板"
+    "fillInParts": "填写这些部分："
   },
   "crisisCopingPlan": {
     "title": "危机应对计划",

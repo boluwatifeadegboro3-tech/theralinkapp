@@ -437,45 +437,7 @@
     "cancelConfirmDescription": "Lo que has escrito hasta ahora — la situación, el pensamiento, cualquier evidencia — se perderá. Esto no se puede deshacer.",
     "cancelConfirmDiscard": "Descartar",
     "cancelConfirmKeepGoing": "Seguir adelante",
-    "cancelConfirmTitle": "¿Descartar este reto de pensamiento?",
-    "steps": [
-      {
-        "title": "La situación",
-        "prompt": "¿Qué pasó? Describe la situación brevemente."
-      },
-      {
-        "title": "Pensamiento automático",
-        "prompt": "¿Qué pensamiento te vino a la mente?"
-      },
-      {
-        "title": "La emoción",
-        "prompt": "¿Qué emoción sentiste? ¿Qué tan intensa fue?"
-      },
-      {
-        "title": "Evidencia a favor",
-        "prompt": "¿Qué evidencia apoya este pensamiento?"
-      },
-      {
-        "title": "Evidencia en contra",
-        "prompt": "¿Qué evidencia contradice este pensamiento?"
-      },
-      {
-        "title": "Pensamiento equilibrado",
-        "prompt": "¿Cuál sería una forma más equilibrada de ver esto?"
-      }
-    ],
-    "commonEmotions": [
-      "Ansioso",
-      "Triste",
-      "Enojado",
-      "Frustrado",
-      "Abrumado",
-      "Desesperanzado",
-      "Culpable",
-      "Avergonzado",
-      "Solo",
-      "Asustado"
-    ]
+    "cancelConfirmTitle": "¿Descartar este reto de pensamiento?"
   },
   "worryTimeScheduler": {
     "title": "Programador de Tiempo de Preocupación",
@@ -848,79 +810,28 @@
     "customizePlaceholder": "Personaliza tu guion...",
     "copied": "¡Copiado al portapapeles!",
     "customize": "Customize",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "Establecer un límite",
-        "script": "Me importa nuestra relación y necesito ser honesto/a contigo. Cuando [situación], me siento [emoción]. De ahora en adelante, necesito [límite específico]. Espero que entiendas que esto es para cuidarme a mí mismo/a, no para rechazarte.",
-        "placeholders": [
-          "situación",
-          "emoción",
-          "límite específico"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "Decir No con Gracia",
-        "script": "Gracias por pensar en mí. No puedo [solicitud] en este momento. Agradezco tu comprensión.",
-        "placeholders": [
-          "solicitud"
-        ]
+        "script": "Gracias por pensar en mí. No puedo [solicitud] en este momento. Agradezco tu comprensión."
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "Pedir Ayuda",
-        "script": "Estoy teniendo dificultades con [situación] y realmente necesitaría algo de apoyo. ¿Podrías ayudarme con [pedido específico]? Significaría mucho para mí.",
-        "placeholders": [
-          "situación",
-          "pedido específico"
-        ]
+        "script": "Estoy teniendo dificultades con [situación] y realmente necesitaría algo de apoyo. ¿Podrías ayudarme con [pedido específico]? Significaría mucho para mí."
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "Expresar decepción",
-        "script": "Quiero compartir algo que he estado pensando. Cuando [ocurrió el evento], me sentí decepcionado/a porque esperaba [expectativa]. No te estoy culpando. Solo quería que supieras cómo me afectó.",
-        "placeholders": [
-          "ocurrió el evento",
-          "expectativa"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "Dar Retroalimentación Constructiva",
-        "script": "He notado [comportamiento específico] y quería compartir mi perspectiva. Creo que [observación/impacto]. ¿Qué opinas sobre esto? Estoy abierto/a a escuchar tu punto de vista.",
-        "placeholders": [
-          "comportamiento específico",
-          "observación/impacto"
-        ]
+        "script": "He notado [comportamiento específico] y quería compartir mi perspectiva. Creo que [observación/impacto]. ¿Qué opinas sobre esto? Estoy abierto/a a escuchar tu punto de vista."
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "Disculparse Sinceramente",
-        "script": "Quiero disculparme por [acción específica]. Puedo ver cómo eso te afectó, y asumo mi responsabilidad en ello. Me comprometo a [cambio específico]. ¿Podemos hablar sobre cómo seguir adelante?",
-        "placeholders": [
-          "acción específica",
-          "cambio específico"
-        ]
+        "script": "Quiero disculparme por [acción específica]. Puedo ver cómo eso te afectó, y asumo mi responsabilidad en ello. Me comprometo a [cambio específico]. ¿Podemos hablar sobre cómo seguir adelante?"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "Iniciar una Conversación Difícil",
-        "script": "Hay algo que he estado queriendo mencionar. Me he estado sintiendo [emoción] porque necesito más [necesidad]. ¿Estarías abierto/a a [pedido específico]?",
-        "placeholders": [
-          "emoción",
-          "necesidad",
-          "pedido específico"
-        ]
+        "script": "Hay algo que he estado queriendo mencionar. Me he estado sintiendo [emoción] porque necesito más [necesidad]. ¿Estarías abierto/a a [pedido específico]?"
       }
-    ],
+    },
     "toastCopiedTitle": "¡Copiado!",
     "toastCopiedDescription": "Guion copiado al portapapeles.",
     "howToSummary": "Guiones preescritos para conversaciones difíciles — elige uno, completa los espacios para tu situación, y úsalo tal cual o como punto de partida.",
@@ -930,21 +841,7 @@
       "Edita el texto libremente hasta que suene como algo que realmente dirías.",
       "Cópialo para usarlo de inmediato, o guárdalo como favorito para la próxima vez."
     ],
-    "fillInParts": "Completa estas partes:",
-    "categories": {
-      "boundaries": "Límites",
-      "help": "Pedir ayuda",
-      "feelings": "Expresar sentimientos",
-      "feedback": "Dar retroalimentación",
-      "repair": "Reparación y disculpa",
-      "needs": "Expresar necesidades"
-    },
-    "allCategoriesFilter": "Todos",
-    "yourFavorites": "Tus favoritos ({{count}})",
-    "saveButtonLabel": "Guardar",
-    "savedButtonLabel": "Guardado",
-    "copiedButtonLabel": "¡Copiado!",
-    "copyToClipboardButtonLabel": "Copiar al portapapeles"
+    "fillInParts": "Completa estas partes:"
   },
   "crisisCopingPlan": {
     "title": "Plan de Afrontamiento de Crisis",

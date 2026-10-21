@@ -45,9 +45,6 @@ export interface FAQItem {
 }
 
 // Keys map to src/i18n/locales/en/landing.json -> faq.q1..q6
-// This set is entirely therapist-oriented (inviting clients, billing,
-// cancellation) — see clientFaqItems below for the client-facing landing
-// page, which used to incorrectly render these same questions.
 export const faqItems: FAQItem[] = [
   { questionKey: "faq.q1.question", answerKey: "faq.q1.answer" },
   { questionKey: "faq.q2.question", answerKey: "faq.q2.answer" },
@@ -55,14 +52,4 @@ export const faqItems: FAQItem[] = [
   { questionKey: "faq.q4.question", answerKey: "faq.q4.answer" },
   { questionKey: "faq.q5.question", answerKey: "faq.q5.answer" },
   { questionKey: "faq.q6.question", answerKey: "faq.q6.answer" },
-];
-
-// Keys map to src/i18n/locales/en/landing.json -> faq.client.q1..q6
-export const clientFaqItems: FAQItem[] = [
-  { questionKey: "faq.client.q1.question", answerKey: "faq.client.q1.answer" },
-  { questionKey: "faq.client.q2.question", answerKey: "faq.client.q2.answer" },
-  { questionKey: "faq.client.q3.question", answerKey: "faq.client.q3.answer" },
-  { questionKey: "faq.client.q4.question", answerKey: "faq.client.q4.answer" },
-  { questionKey: "faq.client.q5.question", answerKey: "faq.client.q5.answer" },
-  { questionKey: "faq.client.q6.question", answerKey: "faq.client.q6.answer" },
 ];

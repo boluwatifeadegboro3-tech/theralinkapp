@@ -242,33 +242,6 @@
     "q6": {
       "question": "Theralink est-il un service de crise ?",
       "answer": "Non. Theralink soutient les clients entre les séances mais ne remplace ni la thérapie ni les soins d'urgence. Si vous ou un client êtes en crise, veuillez utiliser les <help>ressources d'urgence locales</help>."
-    },
-    "client": {
-      "subheading": "Tout ce que vous pourriez vous demander avant de commencer.",
-      "q1": {
-        "question": "Dois-je déjà être en thérapie pour utiliser Theralink ?",
-        "answer": "Non. Theralink fonctionne que vous consultiez actuellement un thérapeute ou non. C'est un espace privé pour faire le point avec vous-même et obtenir du soutien entre les moments difficiles de la vie."
-      },
-      "q2": {
-        "question": "Est-ce vraiment gratuit ?",
-        "answer": "Oui. Theralink est gratuit pour vous — ce sont les thérapeutes qui paient pour la plateforme, pas les clients."
-      },
-      "q3": {
-        "question": "Mes informations sont-elles privées ?",
-        "answer": "Vos suivis quotidiens et entrées de journal sont chiffrés et privés par défaut. Vous choisissez ce que vous partagez, le cas échéant, avec un thérapeute connecté. Consultez notre <privacy>politique de confidentialité</privacy> complète pour plus de détails."
-      },
-      "q4": {
-        "question": "Puis-je me connecter avec mon propre thérapeute ?",
-        "answer": "Si votre thérapeute utilise Theralink, vous pouvez connecter vos comptes afin qu'il puisse voir ce que vous choisissez de partager. Sinon, vous pouvez toujours utiliser Theralink de façon totalement autonome."
-      },
-      "q5": {
-        "question": "Que faire si j'ai besoin de parler à quelqu'un maintenant ?",
-        "answer": "Theralink n'est pas un service de crise. Si vous ou quelqu'un d'autre êtes en danger immédiat, veuillez utiliser les <help>ressources d'urgence locales</help> — Theralink peut vous aider à les trouver pour votre pays."
-      },
-      "q6": {
-        "question": "Puis-je supprimer mes données ?",
-        "answer": "Oui, à tout moment depuis les Paramètres. Consultez notre <privacy>politique de confidentialité</privacy> complète pour savoir comment vos données sont stockées et conservées."
-      }
     }
   },
   "footer": {

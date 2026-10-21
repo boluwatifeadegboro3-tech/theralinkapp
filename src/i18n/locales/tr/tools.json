@@ -437,45 +437,7 @@
     "cancelConfirmDescription": "Şimdiye kadar yazdıkların — durum, düşünce, kanıtlar — kaybolacak. Bu geri alınamaz.",
     "cancelConfirmDiscard": "Sil",
     "cancelConfirmKeepGoing": "Devam et",
-    "cancelConfirmTitle": "Bu düşünce sorgulamasını silmek istiyor musun?",
-    "steps": [
-      {
-        "title": "Durum",
-        "prompt": "Ne oldu? Durumu kısaca anlat."
-      },
-      {
-        "title": "Otomatik Düşünce",
-        "prompt": "Aklına hangi düşünce geldi?"
-      },
-      {
-        "title": "Duygu",
-        "prompt": "Hangi duyguyu hissettin? Ne kadar yoğundu?"
-      },
-      {
-        "title": "Destekleyen Kanıtlar",
-        "prompt": "Bu düşünceyi destekleyen kanıtlar neler?"
-      },
-      {
-        "title": "Karşı Kanıtlar",
-        "prompt": "Bu düşünceyle çelişen kanıtlar neler?"
-      },
-      {
-        "title": "Dengeli Düşünce",
-        "prompt": "Buna bakmanın daha dengeli bir yolu ne olabilir?"
-      }
-    ],
-    "commonEmotions": [
-      "Endişeli",
-      "Üzgün",
-      "Kızgın",
-      "Hayal kırıklığına uğramış",
-      "Bunalmış",
-      "Umutsuz",
-      "Suçlu",
-      "Utanmış",
-      "Yalnız",
-      "Korkmuş"
-    ]
+    "cancelConfirmTitle": "Bu düşünce sorgulamasını silmek istiyor musun?"
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",
@@ -848,79 +810,28 @@
     "customizePlaceholder": "Metninizi özelleştirin...",
     "copied": "Panoya kopyalandı!",
     "customize": "Customize",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "Sınır Koymak",
-        "script": "İlişkimize değer veriyorum ve sana karşı dürüst olmam gerekiyor. [Durum] olduğunda, [duygu] hissediyorum. Bundan sonra, [belirli sınır] ihtiyacım var. Bunun seni reddetmekle değil, kendime bakmakla ilgili olduğunu anlayabileceğini umuyorum.",
-        "placeholders": [
-          "Durum",
-          "duygu",
-          "belirli sınır"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "Nazikçe Hayır Demek",
-        "script": "Beni düşündüğünüz için teşekkür ederim. Şu anda [talep] yapamıyorum. Anlayışınız için minnettarım.",
-        "placeholders": [
-          "talep"
-        ]
+        "script": "Beni düşündüğünüz için teşekkür ederim. Şu anda [talep] yapamıyorum. Anlayışınız için minnettarım."
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "Yardım İstemek",
-        "script": "[Durum] konusunda zorlanıyorum ve gerçekten desteğe ihtiyacım var. [Belirli talep] konusunda bana yardımcı olabilir misiniz? Benim için çok şey ifade eder.",
-        "placeholders": [
-          "Durum",
-          "Belirli talep"
-        ]
+        "script": "[Durum] konusunda zorlanıyorum ve gerçekten desteğe ihtiyacım var. [Belirli talep] konusunda bana yardımcı olabilir misiniz? Benim için çok şey ifade eder."
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "Hayal Kırıklığını İfade Etmek",
-        "script": "Aklımda olan bir şeyi paylaşmak istiyorum. [Olay gerçekleştiğinde], [beklenti] umduğum için hayal kırıklığına uğradım. Seni suçlamıyorum. Sadece bunun beni nasıl etkilediğini bilmeni istedim.",
-        "placeholders": [
-          "Olay gerçekleştiğinde",
-          "beklenti"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "Yapıcı Geri Bildirim Vermek",
-        "script": "[Belirli davranışı] fark ettim ve bakış açımı paylaşmak istedim. Sanırım [gözlem/etki]. Bu konuda ne düşünüyorsunuz? Sizin bakış açınızı duymaya açığım.",
-        "placeholders": [
-          "Belirli davranışı",
-          "gözlem/etki"
-        ]
+        "script": "[Belirli davranışı] fark ettim ve bakış açımı paylaşmak istedim. Sanırım [gözlem/etki]. Bu konuda ne düşünüyorsunuz? Sizin bakış açınızı duymaya açığım."
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "İçtenlikle Özür Dilemek",
-        "script": "[Belirli eylem] için özür dilemek istiyorum. Bunun sizi nasıl etkilediğini görebiliyorum ve kendi payıma düşen sorumluluğu alıyorum. [Belirli değişikliğe] kendimi adamış durumdayım. İlerlemek için nasıl konuşabiliriz?",
-        "placeholders": [
-          "Belirli eylem",
-          "Belirli değişikliğe"
-        ]
+        "script": "[Belirli eylem] için özür dilemek istiyorum. Bunun sizi nasıl etkilediğini görebiliyorum ve kendi payıma düşen sorumluluğu alıyorum. [Belirli değişikliğe] kendimi adamış durumdayım. İlerlemek için nasıl konuşabiliriz?"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "Zor Bir Konuşma Başlatmak",
-        "script": "Gündeme getirmek istediğim bir şey var. Daha fazla [ihtiyaca] ihtiyacım olduğu için [duygu] hissediyorum. [Belirli talebe] açık olur musunuz?",
-        "placeholders": [
-          "ihtiyaca",
-          "duygu",
-          "Belirli talebe"
-        ]
+        "script": "Gündeme getirmek istediğim bir şey var. Daha fazla [ihtiyaca] ihtiyacım olduğu için [duygu] hissediyorum. [Belirli talebe] açık olur musunuz?"
       }
-    ],
+    },
     "toastCopiedTitle": "Kopyalandı!",
     "toastCopiedDescription": "Senaryo panoya kopyalandı.",
     "howToSummary": "Zor konuşmalar için önceden yazılmış senaryolar — birini seçin, durumunuz için boşlukları doldurun ve olduğu gibi veya başlangıç noktası olarak kullanın.",
@@ -930,21 +841,7 @@
       "Gerçekten söyleyeceğiniz bir şey gibi görünene kadar ifadeyi serbestçe düzenleyin.",
       "Hemen kullanmak için kopyalayın veya bir dahaki sefere favori olarak kaydedin."
     ],
-    "fillInParts": "Bu kısımları doldurun:",
-    "categories": {
-      "boundaries": "Sınırlar",
-      "help": "Yardım İstemek",
-      "feelings": "Duyguları İfade Etmek",
-      "feedback": "Geri Bildirim Vermek",
-      "repair": "Onarım ve Özür",
-      "needs": "İhtiyaçları İfade Etmek"
-    },
-    "allCategoriesFilter": "Tümü",
-    "yourFavorites": "Favorilerin ({{count}})",
-    "saveButtonLabel": "Kaydet",
-    "savedButtonLabel": "Kaydedildi",
-    "copiedButtonLabel": "Kopyalandı!",
-    "copyToClipboardButtonLabel": "Panoya Kopyala"
+    "fillInParts": "Bu kısımları doldurun:"
   },
   "crisisCopingPlan": {
     "title": "Kriz Başa Çıkma Planı",

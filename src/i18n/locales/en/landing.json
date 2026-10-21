@@ -172,33 +172,6 @@
     "q6": {
       "question": "Is Theralink a crisis service?",
       "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care. If you or a client is in crisis, please use <help>local emergency resources</help>."
-    },
-    "client": {
-      "subheading": "Everything you might be wondering before you start.",
-      "q1": {
-        "question": "Do I need to already be in therapy to use Theralink?",
-        "answer": "No. Theralink works whether or not you're currently seeing a therapist. It's a private space to check in with yourself and get support between life's harder moments."
-      },
-      "q2": {
-        "question": "Is it really free?",
-        "answer": "Yes. Theralink is free for you to use — therapists pay for the platform, not clients."
-      },
-      "q3": {
-        "question": "Is my information private?",
-        "answer": "Your check-ins and journal entries are encrypted and private by default. You choose what, if anything, to share with a connected therapist. Read our full <privacy>privacy policy</privacy> for details."
-      },
-      "q4": {
-        "question": "Can I connect with my own therapist?",
-        "answer": "If your therapist uses Theralink, you can connect your accounts so they can see what you choose to share. If not, you can still use Theralink entirely on your own."
-      },
-      "q5": {
-        "question": "What if I need to talk to someone right now?",
-        "answer": "Theralink isn't a crisis service. If you or someone else is in immediate danger, please use <help>local emergency resources</help> — Theralink can help you find them for your country."
-      },
-      "q6": {
-        "question": "Can I delete my data?",
-        "answer": "Yes, at any time from Settings. Read our full <privacy>privacy policy</privacy> for details on how your data is stored and retained."
-      }
     }
   },
   "footer": {

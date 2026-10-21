@@ -437,45 +437,7 @@
     "feelNowLabel": "How do you feel now?",
     "reducedIntensity": "You've reduced your emotional intensity by {{points}} points!",
     "thoughtLabel": "Thought:",
-    "balancedLabel": "Balanced:",
-    "steps": [
-      {
-        "title": "The Situation",
-        "prompt": "What happened? Describe the situation briefly."
-      },
-      {
-        "title": "Automatic Thought",
-        "prompt": "What thought popped into your head?"
-      },
-      {
-        "title": "The Emotion",
-        "prompt": "What emotion did you feel? How intense was it?"
-      },
-      {
-        "title": "Evidence For",
-        "prompt": "What evidence supports this thought?"
-      },
-      {
-        "title": "Evidence Against",
-        "prompt": "What evidence contradicts this thought?"
-      },
-      {
-        "title": "Balanced Thought",
-        "prompt": "What's a more balanced way to see this?"
-      }
-    ],
-    "commonEmotions": [
-      "Anxious",
-      "Sad",
-      "Angry",
-      "Frustrated",
-      "Overwhelmed",
-      "Hopeless",
-      "Guilty",
-      "Ashamed",
-      "Lonely",
-      "Scared"
-    ]
+    "balancedLabel": "Balanced:"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -850,79 +812,28 @@
     "customize": "Customize",
     "toastCopiedTitle": "Copied!",
     "toastCopiedDescription": "Script copied to clipboard.",
-    "templates": [
-      {
-        "id": "boundary",
-        "category": "boundaries",
-        "title": "Setting a Boundary",
-        "script": "I care about our relationship, and I need to be honest with you. When [situation], I feel [emotion]. Going forward, I need [specific boundary]. I hope you can understand this is about taking care of myself, not rejecting you.",
-        "placeholders": [
-          "situation",
-          "emotion",
-          "specific boundary"
-        ]
-      },
-      {
-        "id": "sayingNo",
-        "category": "boundaries",
+    "templates": {
+      "sayingNo": {
         "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding.",
-        "placeholders": [
-          "request"
-        ]
+        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
       },
-      {
-        "id": "askingForHelp",
-        "category": "help",
+      "askingForHelp": {
         "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me.",
-        "placeholders": [
-          "situation",
-          "specific ask"
-        ]
+        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
       },
-      {
-        "id": "disappointment",
-        "category": "feelings",
-        "title": "Expressing Disappointment",
-        "script": "I want to share something that's been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I'm not blaming you. I just wanted you to know how it affected me.",
-        "placeholders": [
-          "event happened",
-          "expectation"
-        ]
-      },
-      {
-        "id": "feedback",
-        "category": "feedback",
+      "feedback": {
         "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side.",
-        "placeholders": [
-          "specific behavior",
-          "observation/impact"
-        ]
+        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
       },
-      {
-        "id": "apology",
-        "category": "repair",
+      "apology": {
         "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?",
-        "placeholders": [
-          "specific action",
-          "specific change"
-        ]
+        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
       },
-      {
-        "id": "need",
-        "category": "needs",
+      "difficultConversation": {
         "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?",
-        "placeholders": [
-          "emotion",
-          "need",
-          "specific request"
-        ]
+        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
       }
-    ],
+    },
     "howToSummary": "Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
     "howToSteps": [
       "Browse by category or look through all templates for the conversation you need.",
@@ -930,21 +841,7 @@
       "Edit the wording freely until it sounds like something you would actually say.",
       "Copy it to use right away, or save it as a favorite for next time."
     ],
-    "fillInParts": "Fill in these parts:",
-    "categories": {
-      "boundaries": "Boundaries",
-      "help": "Asking for Help",
-      "feelings": "Expressing Feelings",
-      "feedback": "Giving Feedback",
-      "repair": "Repair & Apology",
-      "needs": "Expressing Needs"
-    },
-    "allCategoriesFilter": "All",
-    "yourFavorites": "Your Favorites ({{count}})",
-    "saveButtonLabel": "Save",
-    "savedButtonLabel": "Saved",
-    "copiedButtonLabel": "Copied!",
-    "copyToClipboardButtonLabel": "Copy to Clipboard"
+    "fillInParts": "Fill in these parts:"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
