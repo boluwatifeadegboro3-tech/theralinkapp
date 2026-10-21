@@ -154,8 +154,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         currentUserIdRef.current = session?.user?.id ?? null;
 
         if (session?.user) {
-          // Background refresh — loading is already false at this point
-          fetchProfile(session.user.id);
+          const userId = session.user.id;
+          // A routine token refresh (about hourly) doesn't change who the
+          // person is, so it never needs to re-run the sign-in checks.
+          if (event === 'TOKEN_REFRESHED' && profileLoadedForRef.current === userId) return;
+
+          // Deferred out of the auth callback: running database reads inside
+          // it can stall behind the sign-in lock, which froze the screen
+          // straight after logging in.
+          setTimeout(() => { void fetchProfile(userId); }, 0);
 
           // Attach any pending therapist invite exactly once per session.
           // Works for email/password, Google, Apple, magic link, and PWA cold starts.
@@ -167,7 +174,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 if (r?.status === 'accepted') {
                   sonnerToast.success('Connected with your therapist');
                 }
-              });
+              }).catch(() => undefined);
             }, 0);
           }
 
