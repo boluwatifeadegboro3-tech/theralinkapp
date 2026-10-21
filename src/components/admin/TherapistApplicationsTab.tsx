@@ -180,7 +180,7 @@ function AllSubmittedAnswers({ application, t }: { application: Application; t: 
 }
 
 function ApplicationDetails({ application, t }: { application: Application; t: (key: string) => string }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(application.status === 'pending');
 
   const hasDetails =
     application.full_name ||
@@ -376,7 +376,6 @@ function ApplicationDetails({ application, t }: { application: Application; t: (
         />
 
         <AllSubmittedAnswers application={application} t={t} />
-        {application.extras && <AllSubmittedAnswers application={application.extras as unknown as Application} t={t} />}
 
       </CollapsibleContent>
     </Collapsible>
