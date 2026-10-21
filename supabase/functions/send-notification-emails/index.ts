@@ -27,6 +27,7 @@ const SITE = 'https://theralinkapp.me'
 
 Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  const cronSecret = Deno.env.get('CRON_SECRET')
   const ok = await isTrustedScheduler(req)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
   const { data: adminCfg } = await createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
