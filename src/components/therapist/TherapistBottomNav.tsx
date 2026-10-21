@@ -1,14 +1,16 @@
 import { createPortal } from 'react-dom';
-import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle } from 'lucide-react';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle, LogOut } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { TherapistView } from './TherapistSidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
 import { useTherapistUnreadMessageCount } from '@/hooks/useTherapistUnreadMessageCount';
 import { useNotifications } from '@/hooks/useNotifications';
+import { useAuth } from '@/lib/auth';
 
 interface NavItem {
   key: TherapistView;
@@ -60,6 +62,14 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   const requestCount = useTherapistRequestCount();
   const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    setMoreOpen(false);
+    await signOut();
+    navigate('/');
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -194,6 +204,16 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                         </button>
                       );
                     })}
+                    {group.items === MORE_MANAGE_ITEMS && (
+                      <button
+                        type="button"
+                        onClick={handleSignOut}
+                        className="flex items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors text-muted-foreground hover:bg-muted hover:text-destructive"
+                      >
+                        <LogOut className="h-4 w-4 shrink-0" />
+                        <span className="text-sm font-medium flex-1">{t('therapistHelpSupportCard.signOut')}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

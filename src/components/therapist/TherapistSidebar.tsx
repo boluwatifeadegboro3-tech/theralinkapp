@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, MessageCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, MessageCircle, LogOut } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
+import { useAuth } from '@/lib/auth';
 
 import {
   Sidebar,
@@ -64,6 +66,13 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   const requestCount = useTherapistRequestCount();
   const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
 
   const renderItem = (item: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }) => {
     const isActive = activeView === item.key;
@@ -124,6 +133,17 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
             <SidebarGroupContent>
               <SidebarMenu>
                 {manageItems.map(renderItem)}
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    aria-label={t('therapistHelpSupportCard.signOut')}
+                    onClick={handleSignOut}
+                    className="gap-3 rounded-xl text-muted-foreground hover:bg-accent hover:text-destructive"
+                    tooltip={collapsed ? t('therapistHelpSupportCard.signOut') : undefined}
+                  >
+                    <LogOut className="h-5 w-5 shrink-0" strokeWidth={1.6} />
+                    {!collapsed && <span className="flex-1">{t('therapistHelpSupportCard.signOut')}</span>}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
