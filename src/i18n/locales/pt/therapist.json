@@ -2265,7 +2265,7 @@
       "optionalHint": "Opcional.",
       "feePlaceholder": "ex.: 60",
       "slidingScaleLabel": "Escala de valores flexível disponível",
-      "availabilityLabel": "Disponibilidade típica",
+      "availabilityLabel": "Disponibilidade típica *",
       "acceptingClientsLabel": "Aceitando novos clientes no momento"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "O valor por hora é obrigatório",
       "firstSessionExpectationsRequired": "Diga aos clientes o que esperar na primeira sessão (pelo menos 10 caracteres)",
       "treatmentPhilosophyRequired": "Compartilhe um pouco sobre sua filosofia de tratamento (pelo menos 10 caracteres)",
-      "welcomeMessageRequired": "Adicione uma breve mensagem de boas-vindas ao seu perfil (pelo menos 10 caracteres)"
+      "welcomeMessageRequired": "Adicione uma breve mensagem de boas-vindas ao seu perfil (pelo menos 10 caracteres)",
+      "availabilityWindowsRequired": "Selecione pelo menos um horário em que você geralmente está disponível"
     },
     "wizardSteps": {
       "account": "Conta",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "ex.: noites de dias úteis online, terças e quintas à tarde presencial.",
         "currencyRateLabel": "Moeda e Valor por Hora *",
         "currencyPlaceholder": "Moeda",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Toque nos horários em que você geralmente está disponível para atender clientes. Exibido no seu perfil público — você pode atualizar a qualquer momento."
       },
       "sub6": {
         "intro": "Tudo aqui é opcional. Os campos que você preencher vão aparecer no seu perfil público e ajudar os clientes a decidir se você é a combinação certa.",

@@ -2265,7 +2265,7 @@
       "optionalHint": "Optional.",
       "feePlaceholder": "e.g. 60",
       "slidingScaleLabel": "Sliding scale available",
-      "availabilityLabel": "Typical availability",
+      "availabilityLabel": "Typical availability *",
       "acceptingClientsLabel": "Currently accepting new clients"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Hourly rate is required",
       "welcomeMessageRequired": "Add a short welcome message for your profile (at least 10 characters)",
       "firstSessionExpectationsRequired": "Let clients know what to expect in the first session (at least 10 characters)",
-      "treatmentPhilosophyRequired": "Share a bit about your treatment philosophy (at least 10 characters)"
+      "treatmentPhilosophyRequired": "Share a bit about your treatment philosophy (at least 10 characters)",
+      "availabilityWindowsRequired": "Please select at least one time you're generally available"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "e.g. Weekday evenings online, Tuesday and Thursday afternoons in person.",
         "currencyRateLabel": "Currency & Hourly Rate *",
         "currencyPlaceholder": "Currency",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tap the times you're generally free to see clients. Shown on your public profile — you can refine it anytime."
       },
       "sub6": {
         "intro": "Everything below is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",

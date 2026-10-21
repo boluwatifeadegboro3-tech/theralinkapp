@@ -1278,7 +1278,7 @@
     "step3": {
       "acceptingClientsLabel": "वर्तमान में नए क्लाइंट स्वीकार कर रहे हैं",
       "addLanguagePlaceholder": "एक और भाषा जोड़ें",
-      "availabilityLabel": "सामान्य उपलब्धता",
+      "availabilityLabel": "सामान्य उपलब्धता *",
       "bioHint": "{{count}}/280 · एक गर्मजोशी भरा 1-2 वाक्य का परिचय।",
       "bioLabel": "छोटा बायो *",
       "bioPlaceholder": "एक गर्मजोशी भरा 1-2 वाक्य का परिचय ताकि क्लाइंट जान सकें कि आपके साथ काम करना कैसा है।",
@@ -1836,7 +1836,8 @@
       "whoIWorkWithRequired": "कृपया बताएं कि आप किनके साथ सबसे अच्छा काम करते हैं",
       "firstSessionExpectationsRequired": "क्लाइंट्स को बताएं कि पहले सत्र में क्या उम्मीद करें (कम से कम 10 अक्षर)",
       "treatmentPhilosophyRequired": "अपनी उपचार दर्शन के बारे में थोड़ा साझा करें (कम से कम 10 अक्षर)",
-      "welcomeMessageRequired": "अपनी प्रोफ़ाइल के लिए एक छोटा स्वागत संदेश जोड़ें (कम से कम 10 अक्षर)"
+      "welcomeMessageRequired": "अपनी प्रोफ़ाइल के लिए एक छोटा स्वागत संदेश जोड़ें (कम से कम 10 अक्षर)",
+      "availabilityWindowsRequired": "कृपया कम से कम एक समय चुनें जब आप आमतौर पर उपलब्ध हों"
     },
     "step1": {
       "alreadyHaveAccount": "पहले से खाता है?",
@@ -1946,7 +1947,8 @@
         "timezoneLabel": "समय क्षेत्र *",
         "timezonePlaceholder": "Europe/London",
         "whoIWorkWithLabel": "आप किनके साथ सबसे अच्छा काम करते हैं? *",
-        "whoIWorkWithPlaceholder": "उन क्लाइंट, चिंताओं, या संदर्भों का वर्णन करें जहां आपका काम सबसे मज़बूत है।"
+        "whoIWorkWithPlaceholder": "उन क्लाइंट, चिंताओं, या संदर्भों का वर्णन करें जहां आपका काम सबसे मज़बूत है।",
+        "availabilityWindowsHelper": "उन समयों पर टैप करें जब आप आमतौर पर क्लाइंट्स से मिलने के लिए उपलब्ध होते हैं। यह आपकी सार्वजनिक प्रोफ़ाइल पर दिखाया जाता है — आप इसे कभी भी बदल सकते हैं।"
       },
       "sub6": {
         "accessibilityNotesLabel": "सुगम्यता नोट्स",

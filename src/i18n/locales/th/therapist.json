@@ -2265,7 +2265,7 @@
       "optionalHint": "Optional.",
       "feePlaceholder": "เช่น 60",
       "slidingScaleLabel": "มีค่าบริการแบบปรับตามความสามารถในการจ่าย",
-      "availabilityLabel": "เวลาว่างโดยทั่วไป",
+      "availabilityLabel": "เวลาว่างโดยทั่วไป *",
       "acceptingClientsLabel": "กำลังรับผู้รับบริการใหม่ในขณะนี้"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "กรุณากรอกอัตราค่าบริการต่อชั่วโมง",
       "firstSessionExpectationsRequired": "บอกลูกค้าว่าควรคาดหวังอะไรในเซสชันแรก (อย่างน้อย 10 ตัวอักษร)",
       "treatmentPhilosophyRequired": "แบ่งปันแนวคิดในการบำบัดของคุณสักเล็กน้อย (อย่างน้อย 10 ตัวอักษร)",
-      "welcomeMessageRequired": "เพิ่มข้อความต้อนรับสั้น ๆ สำหรับโปรไฟล์ของคุณ (อย่างน้อย 10 ตัวอักษร)"
+      "welcomeMessageRequired": "เพิ่มข้อความต้อนรับสั้น ๆ สำหรับโปรไฟล์ของคุณ (อย่างน้อย 10 ตัวอักษร)",
+      "availabilityWindowsRequired": "กรุณาเลือกอย่างน้อยหนึ่งช่วงเวลาที่คุณว่างโดยทั่วไป"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "เช่น ช่วงเย็นวันธรรมดาออนไลน์ และบ่ายวันอังคาร-พฤหัสบดีแบบพบหน้า",
         "currencyRateLabel": "สกุลเงินและอัตราค่าบริการต่อชั่วโมง *",
         "currencyPlaceholder": "Currency",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "แตะช่วงเวลาที่คุณว่างโดยทั่วไปสำหรับพบลูกค้า แสดงบนโปรไฟล์สาธารณะของคุณ — คุณสามารถปรับเปลี่ยนได้ทุกเมื่อ"
       },
       "sub6": {
         "intro": "ทุกส่วนนี้ไม่บังคับ ข้อมูลที่คุณกรอกจะปรากฏบนโปรไฟล์สาธารณะของคุณ และช่วยให้ผู้รับบริการตัดสินใจว่าคุณเหมาะกับพวกเขาหรือไม่",

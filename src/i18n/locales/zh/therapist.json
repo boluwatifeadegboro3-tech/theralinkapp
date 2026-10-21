@@ -2265,7 +2265,7 @@
       "optionalHint": "可选。",
       "feePlaceholder": "例如：60",
       "slidingScaleLabel": "提供浮动收费",
-      "availabilityLabel": "常规可预约时段",
+      "availabilityLabel": "常规可预约时段 *",
       "acceptingClientsLabel": "目前正在接受新客户"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "请填写每小时收费",
       "firstSessionExpectationsRequired": "让客户了解首次会话可以期待什么（至少 10 个字符）",
       "treatmentPhilosophyRequired": "分享一些您的治疗理念（至少 10 个字符）",
-      "welcomeMessageRequired": "为您的个人资料添加一条简短的欢迎语（至少 10 个字符）"
+      "welcomeMessageRequired": "为您的个人资料添加一条简短的欢迎语（至少 10 个字符）",
+      "availabilityWindowsRequired": "请至少选择一个您通常有空的时间"
     },
     "wizardSteps": {
       "account": "账户",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "例如：工作日晚上线上服务，周二和周四下午线下面谈。",
         "currencyRateLabel": "货币与每小时收费 *",
         "currencyPlaceholder": "货币",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "点击您通常有空接待来访者的时间。将显示在您的公开资料中——您可以随时更新。"
       },
       "sub6": {
         "intro": "以下所有内容均为可选。您填写的字段将显示在您的公开档案上，帮助客户判断您是否合适。",

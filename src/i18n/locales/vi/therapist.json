@@ -2265,7 +2265,7 @@
       "optionalHint": "Không bắt buộc.",
       "feePlaceholder": "ví dụ: 60",
       "slidingScaleLabel": "Có mức phí linh hoạt",
-      "availabilityLabel": "Lịch trống thông thường",
+      "availabilityLabel": "Lịch trống thông thường *",
       "acceptingClientsLabel": "Hiện đang nhận khách hàng mới"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Vui lòng nhập mức phí theo giờ",
       "firstSessionExpectationsRequired": "Cho khách hàng biết họ nên kỳ vọng gì ở buổi trị liệu đầu tiên (ít nhất 10 ký tự)",
       "treatmentPhilosophyRequired": "Chia sẻ đôi chút về triết lý điều trị của bạn (ít nhất 10 ký tự)",
-      "welcomeMessageRequired": "Thêm một lời chào ngắn gọn cho hồ sơ của bạn (ít nhất 10 ký tự)"
+      "welcomeMessageRequired": "Thêm một lời chào ngắn gọn cho hồ sơ của bạn (ít nhất 10 ký tự)",
+      "availabilityWindowsRequired": "Vui lòng chọn ít nhất một khung giờ bạn thường rảnh"
     },
     "wizardSteps": {
       "account": "Tài khoản",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "ví dụ: Buổi tối các ngày trong tuần trực tuyến, chiều thứ Ba và thứ Năm trực tiếp.",
         "currencyRateLabel": "Đơn vị tiền tệ & Mức phí theo giờ *",
         "currencyPlaceholder": "Đơn vị tiền tệ",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Nhấn vào các khung giờ bạn thường rảnh để gặp khách hàng. Hiển thị trên hồ sơ công khai của bạn — bạn có thể cập nhật bất cứ lúc nào."
       },
       "sub6": {
         "intro": "Mọi mục ở đây đều không bắt buộc. Các trường bạn điền sẽ xuất hiện trên hồ sơ công khai và giúp khách hàng quyết định liệu bạn có phù hợp hay không.",

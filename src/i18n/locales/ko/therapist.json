@@ -2265,7 +2265,7 @@
       "optionalHint": "선택 사항입니다.",
       "feePlaceholder": "예: 60",
       "slidingScaleLabel": "슬라이딩 스케일 이용 가능",
-      "availabilityLabel": "일반적인 가능 시간",
+      "availabilityLabel": "일반적인 가능 시간 *",
       "acceptingClientsLabel": "현재 신규 내담자 받는 중"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "시간당 요금을 입력해 주세요",
       "firstSessionExpectationsRequired": "첫 세션에서 기대할 수 있는 점을 클라이언트에게 알려주세요 (10자 이상)",
       "treatmentPhilosophyRequired": "치료 철학에 대해 간단히 공유해 주세요 (10자 이상)",
-      "welcomeMessageRequired": "프로필에 들어갈 짧은 환영 메시지를 작성해 주세요 (10자 이상)"
+      "welcomeMessageRequired": "프로필에 들어갈 짧은 환영 메시지를 작성해 주세요 (10자 이상)",
+      "availabilityWindowsRequired": "일반적으로 가능한 시간을 하나 이상 선택해주세요"
     },
     "wizardSteps": {
       "account": "계정",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "예: 평일 저녁 온라인, 화요일과 목요일 오후 대면.",
         "currencyRateLabel": "통화 및 시간당 요금 *",
         "currencyPlaceholder": "통화",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "내담자를 만날 수 있는 시간을 선택하세요. 공개 프로필에 표시되며 언제든지 수정할 수 있습니다."
       },
       "sub6": {
         "intro": "여기 있는 모든 항목은 선택 사항입니다. 입력한 내용은 공개 프로필에 표시되어 내담자가 자신에게 맞는 치료사인지 판단하는 데 도움이 됩니다.",

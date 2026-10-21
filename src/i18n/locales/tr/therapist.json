@@ -2265,7 +2265,7 @@
       "optionalHint": "İsteğe bağlı.",
       "feePlaceholder": "örn. 60",
       "slidingScaleLabel": "Kademeli ücretlendirme mevcut",
-      "availabilityLabel": "Tipik uygunluk",
+      "availabilityLabel": "Tipik uygunluk *",
       "acceptingClientsLabel": "Şu anda yeni danışan kabul ediyorum"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Saatlik ücret gereklidir",
       "firstSessionExpectationsRequired": "Danışanlarınıza ilk seansta ne bekleyebileceklerini anlatın (en az 10 karakter)",
       "treatmentPhilosophyRequired": "Tedavi felsefeniz hakkında biraz bilgi paylaşın (en az 10 karakter)",
-      "welcomeMessageRequired": "Profiliniz için kısa bir karşılama mesajı ekleyin (en az 10 karakter)"
+      "welcomeMessageRequired": "Profiliniz için kısa bir karşılama mesajı ekleyin (en az 10 karakter)",
+      "availabilityWindowsRequired": "Lütfen genellikle müsait olduğunuz en az bir zaman seçin"
     },
     "wizardSteps": {
       "account": "Hesap",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "örn. Hafta içi akşamları çevrimiçi, Salı ve Perşembe öğleden sonraları yüz yüze.",
         "currencyRateLabel": "Para Birimi ve Saatlik Ücret *",
         "currencyPlaceholder": "Para birimi",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Danışanlarla genellikle müsait olduğunuz saatlere dokunun. Herkese açık profilinizde gösterilir — istediğiniz zaman güncelleyebilirsiniz."
       },
       "sub6": {
         "intro": "Buradaki her şey isteğe bağlıdır. Doldurduğunuz alanlar herkese açık profilinizde görünecek ve danışanların sizin doğru uyum olup olmadığınıza karar vermesine yardımcı olacaktır.",

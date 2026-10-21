@@ -2265,7 +2265,7 @@
       "optionalHint": "Opsional.",
       "feePlaceholder": "mis. 60",
       "slidingScaleLabel": "Skala fleksibel tersedia",
-      "availabilityLabel": "Ketersediaan umum",
+      "availabilityLabel": "Ketersediaan umum *",
       "acceptingClientsLabel": "Saat ini menerima klien baru"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Tarif per jam wajib diisi",
       "firstSessionExpectationsRequired": "Beri tahu klien apa yang bisa diharapkan pada sesi pertama (minimal 10 karakter)",
       "treatmentPhilosophyRequired": "Ceritakan sedikit tentang filosofi perawatanmu (minimal 10 karakter)",
-      "welcomeMessageRequired": "Tambahkan pesan selamat datang singkat untuk profilmu (minimal 10 karakter)"
+      "welcomeMessageRequired": "Tambahkan pesan selamat datang singkat untuk profilmu (minimal 10 karakter)",
+      "availabilityWindowsRequired": "Pilih setidaknya satu waktu saat Anda umumnya tersedia"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "mis. Malam hari kerja secara daring, Selasa dan Kamis sore secara tatap muka.",
         "currencyRateLabel": "Mata Uang & Tarif per Jam *",
         "currencyPlaceholder": "Currency",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Ketuk waktu saat Anda umumnya tersedia untuk menemui klien. Ditampilkan di profil publik Anda — dapat diperbarui kapan saja."
       },
       "sub6": {
         "intro": "Semua bagian ini bersifat opsional. Kolom yang Anda isi akan muncul di profil publik Anda dan membantu klien menentukan apakah Anda cocok untuk mereka.",

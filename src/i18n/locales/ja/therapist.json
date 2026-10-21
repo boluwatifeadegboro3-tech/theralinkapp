@@ -2265,7 +2265,7 @@
       "optionalHint": "任意です。",
       "feePlaceholder": "例：60",
       "slidingScaleLabel": "応相談可能",
-      "availabilityLabel": "通常の空き状況",
+      "availabilityLabel": "通常の空き状況 *",
       "acceptingClientsLabel": "現在、新規クライアントを受け入れています"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "時間あたりの料金を入力してください",
       "firstSessionExpectationsRequired": "初回セッションで期待できることをクライアントに伝えてください（10文字以上）",
       "treatmentPhilosophyRequired": "あなたの治療方針について少し教えてください（10文字以上）",
-      "welcomeMessageRequired": "プロフィール用に短いウェルカムメッセージを追加してください（10文字以上）"
+      "welcomeMessageRequired": "プロフィール用に短いウェルカムメッセージを追加してください（10文字以上）",
+      "availabilityWindowsRequired": "一般的に対応可能な時間を少なくとも1つ選択してください"
     },
     "wizardSteps": {
       "account": "アカウント",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "例：平日夜はオンライン、火曜と木曜の午後は対面。",
         "currencyRateLabel": "通貨と時間あたりの料金 *",
         "currencyPlaceholder": "通貨",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "クライアントに対応できる時間帯をタップしてください。公開プロフィールに表示され、いつでも変更できます。"
       },
       "sub6": {
         "intro": "ここにある項目はすべて任意です。入力した内容は公開プロフィールに表示され、クライアントが自分に合うか判断する助けになります。",

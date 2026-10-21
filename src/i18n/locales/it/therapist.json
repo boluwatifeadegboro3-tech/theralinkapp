@@ -2265,7 +2265,7 @@
       "optionalHint": "Facoltativo.",
       "feePlaceholder": "es. 60",
       "slidingScaleLabel": "Scala mobile disponibile",
-      "availabilityLabel": "Disponibilità tipica",
+      "availabilityLabel": "Disponibilità tipica *",
       "acceptingClientsLabel": "Attualmente accetto nuovi clienti"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "La tariffa oraria è obbligatoria",
       "firstSessionExpectationsRequired": "Fai sapere ai clienti cosa aspettarsi dalla prima sessione (almeno 10 caratteri)",
       "treatmentPhilosophyRequired": "Condividi qualcosa sulla tua filosofia di trattamento (almeno 10 caratteri)",
-      "welcomeMessageRequired": "Aggiungi un breve messaggio di benvenuto per il tuo profilo (almeno 10 caratteri)"
+      "welcomeMessageRequired": "Aggiungi un breve messaggio di benvenuto per il tuo profilo (almeno 10 caratteri)",
+      "availabilityWindowsRequired": "Seleziona almeno un orario in cui sei generalmente disponibile"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "es. Sere infrasettimanali online, martedì e giovedì pomeriggio di persona.",
         "currencyRateLabel": "Valuta e Tariffa Oraria *",
         "currencyPlaceholder": "Valuta",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tocca gli orari in cui sei generalmente disponibile per vedere i clienti. Mostrato sul tuo profilo pubblico — puoi aggiornarlo in qualsiasi momento."
       },
       "sub6": {
         "intro": "Tutto qui è facoltativo. I campi che compili appariranno sul tuo profilo pubblico e aiuteranno i clienti a decidere se sei la persona giusta.",

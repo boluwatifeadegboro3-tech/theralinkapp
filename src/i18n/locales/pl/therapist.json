@@ -1293,7 +1293,7 @@
       "optionalHint": "Opcjonalnie.",
       "feePlaceholder": "np. 200",
       "slidingScaleLabel": "Dostępna ruchoma skala opłat",
-      "availabilityLabel": "Typowa dostępność",
+      "availabilityLabel": "Typowa dostępność *",
       "acceptingClientsLabel": "Obecnie przyjmuje nowych klientów"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Stawka godzinowa jest wymagana",
       "firstSessionExpectationsRequired": "Daj klientom znać, czego mogą się spodziewać na pierwszej sesji (co najmniej 10 znaków)",
       "treatmentPhilosophyRequired": "Podziel się czymś o swojej filozofii leczenia (co najmniej 10 znaków)",
-      "welcomeMessageRequired": "Dodaj krótką wiadomość powitalną do swojego profilu (co najmniej 10 znaków)"
+      "welcomeMessageRequired": "Dodaj krótką wiadomość powitalną do swojego profilu (co najmniej 10 znaków)",
+      "availabilityWindowsRequired": "Wybierz co najmniej jeden termin, w którym jesteś zazwyczaj dostępny/a"
     },
     "wizardSteps": {
       "account": "Konto",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "np. Wieczory w dni robocze online, wtorki i czwartki po południu stacjonarnie.",
         "currencyRateLabel": "Waluta i stawka godzinowa *",
         "currencyPlaceholder": "Waluta",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Zaznacz godziny, w których jesteś zwykle dostępny/a dla klientów. Widoczne w Twoim publicznym profilu — możesz to zmienić w dowolnym momencie."
       },
       "sub6": {
         "intro": "Wszystko tutaj jest opcjonalne. Wypełnione pola pojawią się na Twoim profilu publicznym i pomogą klientom zdecydować, czy jesteś odpowiednim dopasowaniem.",
