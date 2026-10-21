@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "该来访者已关闭与治疗师的AI共享。",
     "soapDraftReady": "SOAP草稿已就绪，请按需编辑。",
     "aiDraftReady": "AI草稿已就绪，请按需编辑。",
-    "draftFailedFallback": "无法生成草稿"
+    "draftFailedFallback": "无法生成草稿",
+    "customThemePlaceholder": "添加自定义主题…",
+    "noDetailsRecorded": "未记录任何详情。"
   },
   "sessionPrep": {
     "title": "AI 会话准备",
@@ -401,7 +403,9 @@
       "goals": "治疗目标",
       "observations": "观察",
       "sessions": "视频会话",
-      "availability": "可用性"
+      "availability": "可用性",
+      "prep": "会谈准备",
+      "activity": "活动"
     },
     "goals": {
       "title": "治疗目标",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "标记为未付款",
     "fetchError": "无法加载费用记录，请重试。",
     "updateError": "无法更新该费用记录，请重试。"
+  },
+  "clientDetailPanel": {
+    "overview": "概览",
+    "chat": "聊天",
+    "chatUnavailableExternal": "外部（非 Theralink）客户无法使用聊天功能。"
   }
 }

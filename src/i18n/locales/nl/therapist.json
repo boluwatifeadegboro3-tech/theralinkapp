@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Deze cliënt heeft AI-delen met de therapeut uitgeschakeld.",
     "soapDraftReady": "SOAP-concept klaar. Bewerk indien nodig.",
     "aiDraftReady": "AI-concept klaar. Bewerk indien nodig.",
-    "draftFailedFallback": "Kan concept niet genereren"
+    "draftFailedFallback": "Kan concept niet genereren",
+    "customThemePlaceholder": "Voeg je eigen thema toe…",
+    "noDetailsRecorded": "Geen details vastgelegd."
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -401,7 +403,9 @@
       "goals": "Behandelings Doelen",
       "observations": "Observaties",
       "sessions": "Videosessies",
-      "availability": "Beschikbaarheid"
+      "availability": "Beschikbaarheid",
+      "prep": "Sessievoorbereiding",
+      "activity": "Activiteit"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Markeren als onbetaald",
     "fetchError": "Kosten konden niet worden geladen. Probeer het opnieuw.",
     "updateError": "Kosten konden niet worden bijgewerkt. Probeer het opnieuw."
+  },
+  "clientDetailPanel": {
+    "overview": "Overzicht",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat is niet beschikbaar voor externe (niet-Theralink) cliënten."
   }
 }

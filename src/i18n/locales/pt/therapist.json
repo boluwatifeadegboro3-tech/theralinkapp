@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Este cliente desativou o compartilhamento de IA com o terapeuta.",
     "soapDraftReady": "Rascunho SOAP pronto. Edite conforme necessário.",
     "aiDraftReady": "Rascunho de IA pronto. Edite conforme necessário.",
-    "draftFailedFallback": "Não foi possível gerar o rascunho"
+    "draftFailedFallback": "Não foi possível gerar o rascunho",
+    "customThemePlaceholder": "Adicione o seu próprio tema…",
+    "noDetailsRecorded": "Nenhum detalhe registrado."
   },
   "sessionPrep": {
     "title": "Preparação da Sessão com IA",
@@ -401,7 +403,9 @@
       "goals": "Objetivos de Tratamento",
       "observations": "Observações",
       "sessions": "Sessões de Vídeo",
-      "availability": "Disponibilidade"
+      "availability": "Disponibilidade",
+      "prep": "Preparação da sessão",
+      "activity": "Atividade"
     },
     "goals": {
       "title": "Objetivos de Tratamento",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Marcar como não pago",
     "fetchError": "Não foi possível carregar as cobranças. Tente novamente.",
     "updateError": "Não foi possível atualizar a cobrança. Tente novamente."
+  },
+  "clientDetailPanel": {
+    "overview": "Visão geral",
+    "chat": "Chat",
+    "chatUnavailableExternal": "O chat não está disponível para clientes externos (fora do Theralink)."
   }
 }

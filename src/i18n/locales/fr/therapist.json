@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Ce client a désactivé le partage IA avec son thérapeute.",
     "soapDraftReady": "Brouillon SOAP prêt. Modifie si nécessaire.",
     "aiDraftReady": "Brouillon IA prêt. Modifie si nécessaire.",
-    "draftFailedFallback": "Impossible de générer le brouillon"
+    "draftFailedFallback": "Impossible de générer le brouillon",
+    "customThemePlaceholder": "Ajoutez votre propre thème…",
+    "noDetailsRecorded": "Aucun détail enregistré."
   },
   "sessionPrep": {
     "title": "Prép. de Séance IA",
@@ -401,7 +403,9 @@
       "goals": "Objectifs Thérapeutiques",
       "observations": "Observations",
       "sessions": "Séances Vidéo",
-      "availability": "Disponibilité"
+      "availability": "Disponibilité",
+      "prep": "Préparation de séance",
+      "activity": "Activité"
     },
     "goals": {
       "title": "Objectifs Thérapeutiques",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Marquer comme non payé",
     "fetchError": "Impossible de charger les frais. Veuillez réessayer.",
     "updateError": "Impossible de mettre à jour les frais. Veuillez réessayer."
+  },
+  "clientDetailPanel": {
+    "overview": "Aperçu",
+    "chat": "Discussion",
+    "chatUnavailableExternal": "La discussion n'est pas disponible pour les clients externes (hors Theralink)."
   }
 }

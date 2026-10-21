@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Этот клиент отключил обмен данными ИИ со своим терапевтом.",
     "soapDraftReady": "Черновик SOAP готов. Отредактируйте при необходимости.",
     "aiDraftReady": "Черновик ИИ готов. Отредактируйте при необходимости.",
-    "draftFailedFallback": "Не удалось создать черновик"
+    "draftFailedFallback": "Не удалось создать черновик",
+    "customThemePlaceholder": "Добавьте свою тему…",
+    "noDetailsRecorded": "Подробности не записаны."
   },
   "sessionPrep": {
     "title": "Подготовка к сессии с помощью ИИ",
@@ -401,7 +403,9 @@
       "goals": "Цели лечения",
       "observations": "Наблюдения",
       "sessions": "Видеосессии",
-      "availability": "Доступность"
+      "availability": "Доступность",
+      "prep": "Подготовка к сессии",
+      "activity": "Активность"
     },
     "goals": {
       "title": "Цели лечения",
@@ -2810,5 +2814,10 @@
     "markUnpaid": "Отметить как неоплаченное",
     "fetchError": "Не удалось загрузить платежи. Попробуйте еще раз.",
     "updateError": "Не удалось обновить платеж. Попробуйте еще раз."
+  },
+  "clientDetailPanel": {
+    "overview": "Обзор",
+    "chat": "Чат",
+    "chatUnavailableExternal": "Чат недоступен для внешних клиентов (не из Theralink)."
   }
 }

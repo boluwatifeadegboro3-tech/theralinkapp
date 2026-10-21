@@ -13,15 +13,8 @@ describe("ClientsTab", () => {
     onInviteClick: vi.fn(),
     onChat: vi.fn(),
     onVideo: vi.fn(),
-    onGeneratePrep: vi.fn(),
     therapistId: "t1",
-    allAssignments: [] as any[],
-    prepClientId: null,
-    sessionPrep: null,
-    prepLoading: false,
-    prepGeneratedAt: null,
-    onPrepClientSelect: vi.fn(),
-    onGenerateSessionPrep: vi.fn(),
+    onOpenPrepInWorkspace: vi.fn(),
   };
 
   const activeClients: Client[] = [

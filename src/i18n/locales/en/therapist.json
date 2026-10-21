@@ -526,7 +526,9 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Sleep issues",
       "workStress": "Work stress"
-    }
+    },
+    "customThemePlaceholder": "Add your own theme…",
+    "noDetailsRecorded": "No details recorded."
   },
   "sessionPrep": {
     "title": "AI Session Prep",
@@ -618,7 +620,9 @@
       "goals": "Treatment Goals",
       "observations": "Observations",
       "sessions": "Video Sessions",
-      "availability": "Availability"
+      "availability": "Availability",
+      "prep": "Session Prep",
+      "activity": "Activity"
     },
     "goals": {
       "title": "Treatment Goals",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Mark unpaid",
     "fetchError": "Could not load charges. Please try again.",
     "updateError": "Could not update the charge. Please try again."
+  },
+  "clientDetailPanel": {
+    "overview": "Overview",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat isn't available for external (non-Theralink) clients."
   }
 }

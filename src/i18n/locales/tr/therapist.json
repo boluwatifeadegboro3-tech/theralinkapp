@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Bu danışan, terapistiyle AI paylaşımını kapattı.",
     "soapDraftReady": "SOAP taslağı hazır. Gerekirse düzenle.",
     "aiDraftReady": "AI taslağı hazır. Gerekirse düzenle.",
-    "draftFailedFallback": "Taslak oluşturulamadı"
+    "draftFailedFallback": "Taslak oluşturulamadı",
+    "customThemePlaceholder": "Kendi temanızı ekleyin…",
+    "noDetailsRecorded": "Kayıtlı ayrıntı yok."
   },
   "sessionPrep": {
     "title": "Yapay Zeka Seans Hazırlığı",
@@ -401,7 +403,9 @@
       "goals": "Tedavi Hedefleri",
       "observations": "Gözlemler",
       "sessions": "Video Seansları",
-      "availability": "Uygunluk"
+      "availability": "Uygunluk",
+      "prep": "Seans Hazırlığı",
+      "activity": "Etkinlik"
     },
     "goals": {
       "title": "Tedavi Hedefleri",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Ödenmedi olarak işaretle",
     "fetchError": "Ücretler yüklenemedi. Lütfen tekrar deneyin.",
     "updateError": "Ücret güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "clientDetailPanel": {
+    "overview": "Genel Bakış",
+    "chat": "Sohbet",
+    "chatUnavailableExternal": "Sohbet, harici (Theralink dışı) danışanlar için kullanılamaz."
   }
 }

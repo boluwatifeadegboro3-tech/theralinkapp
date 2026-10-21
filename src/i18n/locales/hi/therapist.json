@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "इस क्लाइंट ने अपने थेरेपिस्ट के साथ AI शेयरिंग बंद कर दी है।",
     "soapDraftReady": "SOAP ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
     "aiDraftReady": "AI ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
-    "draftFailedFallback": "ड्राफ्ट बनाने में विफल"
+    "draftFailedFallback": "ड्राफ्ट बनाने में विफल",
+    "customThemePlaceholder": "अपना विषय जोड़ें…",
+    "noDetailsRecorded": "कोई विवरण दर्ज नहीं किया गया।"
   },
   "sessionPrep": {
     "title": "AI सेशन की तैयारी",
@@ -401,7 +403,9 @@
       "goals": "उपचार के लक्ष्य",
       "observations": "अवलोकन",
       "sessions": "वीडियो सेशन",
-      "availability": "उपलब्धता"
+      "availability": "उपलब्धता",
+      "prep": "सत्र की तैयारी",
+      "activity": "गतिविधि"
     },
     "goals": {
       "title": "उपचार के लक्ष्य",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "अदत्त के रूप में चिह्नित करें",
     "fetchError": "शुल्क लोड नहीं हो सके। कृपया फिर से प्रयास करें।",
     "updateError": "शुल्क अपडेट नहीं हो सका। कृपया फिर से प्रयास करें।"
+  },
+  "clientDetailPanel": {
+    "overview": "अवलोकन",
+    "chat": "चैट",
+    "chatUnavailableExternal": "बाहरी (गैर-Theralink) क्लाइंट्स के लिए चैट उपलब्ध नहीं है।"
   }
 }

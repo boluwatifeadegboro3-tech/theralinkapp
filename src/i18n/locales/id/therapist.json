@@ -526,7 +526,9 @@
     "aiSharingDeclinedFallback": "Klien ini telah menonaktifkan berbagi AI dengan terapisnya.",
     "soapDraftReady": "Draf SOAP siap. Edit sesuai kebutuhan.",
     "aiDraftReady": "Draf AI siap. Edit sesuai kebutuhan.",
-    "draftFailedFallback": "Gagal membuat draf"
+    "draftFailedFallback": "Gagal membuat draf",
+    "customThemePlaceholder": "Tambahkan tema Anda sendiri…",
+    "noDetailsRecorded": "Tidak ada detail yang tercatat."
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -613,7 +615,9 @@
       "goals": "Tujuan Pengobatan",
       "observations": "Observasi",
       "sessions": "Sesi Video",
-      "availability": "Ketersediaan"
+      "availability": "Ketersediaan",
+      "prep": "Persiapan Sesi",
+      "activity": "Aktivitas"
     },
     "goals": {
       "title": "Tujuan Pengobatan",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "Tandai belum dibayar",
     "fetchError": "Biaya tidak dapat dimuat. Silakan coba lagi.",
     "updateError": "Biaya tidak dapat diperbarui. Silakan coba lagi."
+  },
+  "clientDetailPanel": {
+    "overview": "Ringkasan",
+    "chat": "Obrolan",
+    "chatUnavailableExternal": "Obrolan tidak tersedia untuk klien eksternal (non-Theralink)."
   }
 }

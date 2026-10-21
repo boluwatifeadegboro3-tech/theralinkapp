@@ -526,7 +526,9 @@
     "aiSharingDeclinedFallback": "ลูกค้ารายนี้ได้ปิดการแชร์ AI กับนักบำบัดแล้ว",
     "soapDraftReady": "ร่าง SOAP พร้อมแล้ว แก้ไขตามต้องการ",
     "aiDraftReady": "ร่าง AI พร้อมแล้ว แก้ไขตามต้องการ",
-    "draftFailedFallback": "ไม่สามารถสร้างร่างได้"
+    "draftFailedFallback": "ไม่สามารถสร้างร่างได้",
+    "customThemePlaceholder": "เพิ่มธีมของคุณเอง…",
+    "noDetailsRecorded": "ไม่มีรายละเอียดที่บันทึกไว้"
   },
   "sessionPrep": {
     "title": "เตรียมเซสชันด้วย AI",
@@ -613,7 +615,9 @@
       "goals": "เป้าหมายการบำบัด",
       "observations": "ข้อสังเกต",
       "sessions": "วิดีโอเซสชัน",
-      "availability": "เวลาว่าง"
+      "availability": "เวลาว่าง",
+      "prep": "เตรียมเซสชัน",
+      "activity": "กิจกรรม"
     },
     "goals": {
       "title": "เป้าหมายการบำบัด",
@@ -2806,5 +2810,10 @@
     "markUnpaid": "ทำเครื่องหมายว่ายังไม่ชำระ",
     "fetchError": "ไม่สามารถโหลดค่าใช้จ่ายได้ โปรดลองอีกครั้ง",
     "updateError": "ไม่สามารถอัปเดตค่าใช้จ่ายได้ โปรดลองอีกครั้ง"
+  },
+  "clientDetailPanel": {
+    "overview": "ภาพรวม",
+    "chat": "แชท",
+    "chatUnavailableExternal": "แชทไม่พร้อมใช้งานสำหรับลูกค้าภายนอก (ที่ไม่ได้ใช้ Theralink)"
   }
 }
