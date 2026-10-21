@@ -277,7 +277,7 @@ export function ClientsTab({
           <div className="divide-y divide-destructive/10">
             {riskFlagClients.map((client) => (
               <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => handleViewDetail(client)}>
-                <RiskFlagClientCard client={client} />
+                <RiskFlagClientCard client={client} onViewDetails={handleViewDetail} />
               </div>
             ))}
           </div>
