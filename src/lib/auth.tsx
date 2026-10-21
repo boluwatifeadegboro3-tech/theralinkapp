@@ -180,10 +180,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           // Two-step verification is enforced for the whole app, not just the
           // sign-in screen: a session that still owes a code is ended unless
-          // the sign-in screen is actively asking for one.
+          // the sign-in screen is actively asking for one. This re-runs on
+          // every auth event with a user, including right after a code is
+          // verified (MFA_CHALLENGE_VERIFIED) — so, like the identical check
+          // in signIn() below, both calls are time-boxed. Without this, a
+          // stalled call here could hold the SDK's internal auth lock open
+          // indefinitely, which then hangs any later call sharing it (e.g.
+          // the Sign Out button right after verifying a code) with no
+          // visible error — the symptom this is guarding against.
           setTimeout(async () => {
             try {
-              const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+              const aalRes = await withTimeout(supabase.auth.mfa.getAuthenticatorAssuranceLevel(), 6000);
+              const aal = aalRes?.data;
               if (aal?.currentLevel === 'aal2') {
                 sessionStorage.removeItem(MFA_PENDING_KEY);
                 setMfaOwedFactor(null);
@@ -192,7 +200,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               // If a verified code method exists and this session has not
               // satisfied it, lock the whole app behind the code screen —
               // for every sign-in method and on every session restore.
-              const { data: factorData } = await supabase.auth.mfa.listFactors();
+              const factorsRes = await withTimeout(supabase.auth.mfa.listFactors(), 6000);
+              const factorData = factorsRes?.data;
               const factor = (factorData?.totp ?? []).find((f) => f.status === 'verified');
               if (factor) {
                 setMfaOwedFactor(factor.id);
@@ -394,8 +403,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
-    
+    // Time-boxed: a stalled network call (e.g. behind the SDK's internal
+    // auth lock, if a prior call like the MFA re-check above is slow to
+    // release it) must never leave the Sign Out button hanging forever
+    // with no way back to a signed-out state except an awkward browser-back.
+    await withTimeout(supabase.auth.signOut(), 6000);
+
     // Clear sensitive data from localStorage to prevent data persistence on shared devices
     // These keys may contain mental health goals, personal preferences, and tracking data
     const sensitiveKeys = [
