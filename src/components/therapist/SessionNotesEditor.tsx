@@ -76,9 +76,15 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
     return parts.join('\n\n');
   };
 
-  const hasContent = noteMode === 'free'
-    ? noteContent.trim().length > 0
-    : [soapS, soapO, soapA, soapP].some(f => f.trim().length > 0);
+  // Matches handleSave's own validation below: a session note is "there"
+  // if it has free-text/SOAP content OR any of themes/action items/next
+  // focus — a therapist who records a session purely via theme tags or
+  // action items (no typed paragraph) must still be able to save.
+  const hasAnyContent =
+    buildNoteContent().trim().length > 0 ||
+    themes.length > 0 ||
+    actionItems.length > 0 ||
+    nextFocus.trim().length > 0;
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>
@@ -151,17 +157,10 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
   const handleSave = async () => {
     const content = buildNoteContent();
-    const hasAnyContent =
-      content.trim().length > 0 ||
-      themes.length > 0 ||
-      actionItems.length > 0 ||
-      nextFocus.trim().length > 0;
     if (!hasAnyContent) {
       toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
-
-
 
     setSaving(true);
     try {
@@ -412,7 +411,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </div>
 
         {/* Save Button */}
-        <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
+        <Button onClick={handleSave} disabled={saving || !hasAnyContent} className="w-full">
           <Save className="h-4 w-4 mr-2" />
           {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>
