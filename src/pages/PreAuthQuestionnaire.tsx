@@ -28,7 +28,11 @@ export default function PreAuthQuestionnaire() {
     if (isTherapistIntent) {
       // Send straight to the therapist application wizard so the flow is
       // one continuous experience (no intermediate "become a therapist" page).
-      navigate('/therapist-signup');
+      // Persist intent first, same as BecomeTherapist.tsx's CTA: an
+      // unauthenticated visitor gets bounced to /auth and Auth.tsx reads this
+      // back to land them on /therapist/onboarding after signup.
+      try { localStorage.setItem('theralink_role_intent', 'therapist'); } catch {}
+      navigate('/therapist/onboarding');
     } else {
       navigate('/auth?mode=signup');
     }

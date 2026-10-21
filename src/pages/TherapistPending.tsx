@@ -171,7 +171,7 @@ export default function TherapistPending() {
                 </div>
               )}
               <div className="flex flex-col sm:flex-row gap-2">
-                <Button className="flex-1" onClick={() => navigate('/therapist-signup')}>
+                <Button className="flex-1" onClick={() => navigate('/therapist/onboarding')}>
                   {t('pending.rejected.reapply')}
                 </Button>
                 <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>

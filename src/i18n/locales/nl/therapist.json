@@ -724,7 +724,8 @@
       "hourlyRateRequired": "Uurtarief is verplicht",
       "firstSessionExpectationsRequired": "Laat cliënten weten wat ze kunnen verwachten tijdens de eerste sessie (minimaal 10 tekens)",
       "treatmentPhilosophyRequired": "Deel iets over uw behandelfilosofie (minimaal 10 tekens)",
-      "welcomeMessageRequired": "Voeg een kort welkomstbericht toe voor uw profiel (minimaal 10 tekens)"
+      "welcomeMessageRequired": "Voeg een kort welkomstbericht toe voor uw profiel (minimaal 10 tekens)",
+      "availabilityWindowsRequired": "Selecteer minstens één tijdstip waarop u over het algemeen beschikbaar bent"
     },
     "wizardSteps": {
       "account": "Account",
@@ -864,7 +865,8 @@
         "availabilitySummaryPlaceholder": "bijv. Doordeweekse avonden online, dinsdag- en donderdagmiddag in persoon.",
         "currencyRateLabel": "Valuta & uurtarief *",
         "currencyPlaceholder": "Valuta",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tik op de tijden waarop u over het algemeen beschikbaar bent voor cliënten. Wordt getoond op uw openbare profiel — u kunt dit altijd aanpassen."
       },
       "sub6": {
         "intro": "Alles hier is optioneel. Velden die u invult, verschijnen op uw openbare profiel en helpen cliënten beslissen of u bij hen past.",
@@ -1098,7 +1100,7 @@
       "optionalHint": "Optioneel.",
       "feePlaceholder": "bijv. 60",
       "slidingScaleLabel": "Variabel tarief beschikbaar",
-      "availabilityLabel": "Gebruikelijke beschikbaarheid",
+      "availabilityLabel": "Gebruikelijke beschikbaarheid *",
       "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren"
     },
     "step4": {

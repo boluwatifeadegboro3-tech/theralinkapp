@@ -32,9 +32,6 @@ import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
-// Same clinical vocabulary as TherapistSignup.tsx's MODALITIES — this form
-// asks for a single "primary" modality rather than a multi-select, but the
-// options offered should be the same recognized terms either way.
 const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed', 'Other'];
 function getChallenges(tr: TFunction): string[] {
   return tr('onboarding.arrays.challenges', { returnObjects: true }) as string[];
@@ -126,8 +123,6 @@ export default function TherapistOnboarding() {
   const [yearsExperience, setYearsExperience] = useState('');
   const [qualifications, setQualifications] = useState<string[]>([]);
   const [qualificationInput, setQualificationInput] = useState('');
-  // Identity verification + agreement — same compliance bar as TherapistSignup.tsx
-  // (the invite-only flow), which this self-serve flow was missing entirely.
   const [govIdPath, setGovIdPath] = useState<string | null>(null);
   const [isUploadingGovId, setIsUploadingGovId] = useState(false);
   const [agreementAccepted, setAgreementAccepted] = useState(false);
@@ -289,7 +284,6 @@ export default function TherapistOnboarding() {
     }
   };
 
-  // Government ID upload — private bucket, same as TherapistSignup.tsx's uploadGovId.
   const uploadGovId = async (file: File) => {
     if (!user) return;
     if (file.size > 10 * 1024 * 1024) {
@@ -331,7 +325,8 @@ export default function TherapistOnboarding() {
     publicRegion.trim().length > 0 &&
     publicBio.trim().length >= 50 && publicBio.length <= 280 &&
     languages.length > 0 &&
-    focusAreas.length > 0;
+    focusAreas.length > 0 &&
+    availability.length > 0;
 
   // Clients see "your therapist has not set how they use Theralink" until
   // these are answered, and the welcome message / first-session / philosophy
@@ -374,6 +369,7 @@ export default function TherapistOnboarding() {
       need(publicBio.trim().length >= 50, 'Bio (at least 50 characters)');
       need(publicRegion.trim().length > 0, 'Location'); need(languages.length > 0, 'Languages');
       need(focusAreas.length > 0, 'At least one area you help with');
+      need(availability.length > 0, 'Typical availability');
     } else if (step === 4) {
       need(educationDetails.trim().length >= 10, 'Education (degree, institution, year)');
       need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
@@ -403,6 +399,29 @@ export default function TherapistOnboarding() {
       return arr.length ? arr : null;
     }
     return null;
+  };
+
+  // `availability` holds the person's picks from AVAILABILITY_SLOTS, stored
+  // as the translated label text — so matching has to go by position in that
+  // same (locale-specific) array, never the English string, or a pick made
+  // in any language but English would never match here. Expands the 4 broad
+  // categories (weekday mornings/afternoons/evenings, weekends) into the
+  // day→slot grid profiles.availability_windows and the public profile page
+  // actually render, which nothing wrote into before this — "Weekends" has
+  // no time-of-day of its own, so it fills in all three slots for Sat/Sun
+  // rather than guessing one.
+  const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
+  const WEEKEND_KEYS = ['sat', 'sun'];
+  const expandAvailabilityWindows = (selected: string[], slotLabels: string[]): Record<string, string[]> => {
+    const windows: Record<string, string[]> = {};
+    const add = (days: string[], slot: string) => {
+      for (const day of days) windows[day] = [...(windows[day] ?? []), slot];
+    };
+    if (selected.includes(slotLabels[0])) add(WEEKDAY_KEYS, 'morning');
+    if (selected.includes(slotLabels[1])) add(WEEKDAY_KEYS, 'afternoon');
+    if (selected.includes(slotLabels[2])) add(WEEKDAY_KEYS, 'evening');
+    if (selected.includes(slotLabels[3])) { add(WEEKEND_KEYS, 'morning'); add(WEEKEND_KEYS, 'afternoon'); add(WEEKEND_KEYS, 'evening'); }
+    return windows;
   };
 
   // Autosave when leaving a step (best-effort, silent).
@@ -443,6 +462,7 @@ export default function TherapistOnboarding() {
       public_fee_currency: feeAmount ? feeCurrency : undefined,
       public_sliding_scale: slidingScale,
       public_availability: availability.length ? availability : undefined,
+      availability_windows: availability.length ? expandAvailabilityWindows(availability, AVAILABILITY_SLOTS) : undefined,
       public_accepting_clients: acceptingClients,
     });
     if (step >= 4) Object.assign(payload, {
@@ -545,6 +565,7 @@ export default function TherapistOnboarding() {
         public_fee_currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
         public_sliding_scale: slidingScale,
         public_availability: toTextArray(availability) ?? [],
+        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
         public_accepting_clients: acceptingClients,
         // Optional milestones
         education_details: t(educationDetails) || null,
@@ -626,6 +647,7 @@ export default function TherapistOnboarding() {
         social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
         sliding_scale: slidingScale,
         headshot_url: photoUrl || null,
+        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
       };
       const { data: insertedApp, error: appError } = await supabase
         .from('therapist_applications')
@@ -1011,7 +1033,7 @@ export default function TherapistOnboarding() {
                       <Switch checked={slidingScale} onCheckedChange={setSlidingScale} />
                     </div>
                   </Field>
-                  <Field label={tr('onboarding.step3.availabilityLabel')} hint={tr('onboarding.step3.optionalHint')}>
+                  <Field label={tr('onboarding.step3.availabilityLabel')}>
                     <div className="flex flex-wrap gap-1.5">
                       {AVAILABILITY_SLOTS.map((slot) => {
                         const on = availability.includes(slot);

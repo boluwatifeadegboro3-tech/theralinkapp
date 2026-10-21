@@ -2265,7 +2265,7 @@
       "optionalHint": "Optional.",
       "feePlaceholder": "z. B. 60",
       "slidingScaleLabel": "Gestaffelte Preise verfügbar",
-      "availabilityLabel": "Übliche Verfügbarkeit",
+      "availabilityLabel": "Übliche Verfügbarkeit *",
       "acceptingClientsLabel": "Nimmt derzeit neue Klienten an"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "Der Stundensatz ist erforderlich",
       "firstSessionExpectationsRequired": "Lass Klienten wissen, was sie in der ersten Sitzung erwartet (mindestens 10 Zeichen)",
       "treatmentPhilosophyRequired": "Teile etwas über deine Behandlungsphilosophie mit (mindestens 10 Zeichen)",
-      "welcomeMessageRequired": "Füge eine kurze Willkommensnachricht für dein Profil hinzu (mindestens 10 Zeichen)"
+      "welcomeMessageRequired": "Füge eine kurze Willkommensnachricht für dein Profil hinzu (mindestens 10 Zeichen)",
+      "availabilityWindowsRequired": "Bitte wählen Sie mindestens eine Zeit aus, zu der Sie grundsätzlich verfügbar sind"
     },
     "wizardSteps": {
       "account": "Konto",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "z. B. Werktags abends online, dienstags und donnerstags nachmittags persönlich.",
         "currencyRateLabel": "Währung & Stundensatz *",
         "currencyPlaceholder": "Währung",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tippen Sie auf die Zeiten, zu denen Sie generell für Klient:innen verfügbar sind. Wird in Ihrem öffentlichen Profil angezeigt – Sie können es jederzeit anpassen."
       },
       "sub6": {
         "intro": "Alles hier ist optional. Ausgefüllte Felder erscheinen auf Ihrem öffentlichen Profil und helfen Klienten zu entscheiden, ob Sie die richtige Wahl sind.",

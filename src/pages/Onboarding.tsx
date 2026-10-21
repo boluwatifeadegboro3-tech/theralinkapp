@@ -19,6 +19,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
+import { countries } from '@/components/settings/LocationSection';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
@@ -238,8 +239,8 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
-    (step === 5 && lifeExperiences.length > 0) || // what's on your mind is required
-    (step === 6 && !!demoAge && !!demoRegion) || // age range and region are required
+    (step === 5 && !!demoAge && !!demoRegion) || // age range and region are required
+    (step === 6 && lifeExperiences.length > 0) || // what's on your mind is required
     (step === 7 && eligibility);
 
   const fireConfetti = () => {
@@ -653,12 +654,6 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
-              </motion.div>
-            )}
-
-            {step === 6 && (
               <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -708,16 +703,17 @@ export default function Onboarding() {
                     className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
                   >
                     <option value="" disabled>{t('onboarding.step6.regionPlaceholder')}</option>
-                    <option value="UK_IE">{t('onboarding.step6.regionUkIe')}</option>
-                    <option value="US_CA">{t('onboarding.step6.regionUsCa')}</option>
-                    <option value="EU">{t('onboarding.step6.regionEu')}</option>
-                    <option value="AF">{t('onboarding.step6.regionAf')}</option>
-                    <option value="ME">{t('onboarding.step6.regionMe')}</option>
-                    <option value="AS">{t('onboarding.step6.regionAs')}</option>
-                    <option value="OC">{t('onboarding.step6.regionOc')}</option>
-                    <option value="LATAM">{t('onboarding.step6.regionLatam')}</option>
+                    {countries.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
                   </select>
                 </div>
+              </motion.div>
+            )}
+
+            {step === 6 && (
+              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 

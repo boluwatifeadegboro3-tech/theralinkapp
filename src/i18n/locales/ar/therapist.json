@@ -2265,7 +2265,7 @@
       "optionalHint": "اختياري.",
       "feePlaceholder": "مثال: 60",
       "slidingScaleLabel": "تسعير متدرج متاح",
-      "availabilityLabel": "الأوقات المعتادة",
+      "availabilityLabel": "الأوقات المعتادة *",
       "acceptingClientsLabel": "يقبل عملاء جدد حالياً"
     },
     "step4": {
@@ -2485,7 +2485,8 @@
       "hourlyRateRequired": "السعر بالساعة مطلوب",
       "firstSessionExpectationsRequired": "أخبر العملاء بما يمكن توقعه في الجلسة الأولى (10 أحرف على الأقل)",
       "treatmentPhilosophyRequired": "شارك شيئًا عن فلسفتك العلاجية (10 أحرف على الأقل)",
-      "welcomeMessageRequired": "أضف رسالة ترحيب قصيرة لملفك الشخصي (10 أحرف على الأقل)"
+      "welcomeMessageRequired": "أضف رسالة ترحيب قصيرة لملفك الشخصي (10 أحرف على الأقل)",
+      "availabilityWindowsRequired": "يرجى تحديد وقت واحد على الأقل تكون فيه متاحًا بشكل عام"
     },
     "wizardSteps": {
       "account": "الحساب",
@@ -2625,7 +2626,8 @@
         "availabilitySummaryPlaceholder": "مثال: أمسيات أيام الأسبوع عبر الإنترنت، بعد ظهر الثلاثاء والخميس حضورياً.",
         "currencyRateLabel": "العملة والسعر بالساعة *",
         "currencyPlaceholder": "العملة",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "اضغط على الأوقات التي تكون فيها متاحًا بشكل عام لرؤية العملاء. يظهر هذا في ملفك الشخصي العام، ويمكنك تعديله في أي وقت."
       },
       "sub6": {
         "intro": "كل ما هنا اختياري. الحقول التي تملأها ستظهر في ملفك العام وتساعد العملاء على تحديد ما إذا كنت الخيار المناسب.",
