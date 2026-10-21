@@ -206,6 +206,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // New-device sign-in email disabled per product decision.
         } else {
           inviteAttachedRef.current = false;
+          profileLoadedForRef.current = null;
           setProfile(null);
           setUserRole(null);
         }
@@ -368,10 +369,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Ask for a code whenever a verified code method is enrolled and this
     // session has not satisfied it yet. Enrolled factors are the source of
     // truth — the assurance hint alone has proved unreliable.
-    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    // Each check is time-boxed so a stalled request can't leave the
+    // sign-in button spinning forever; the app-wide guard re-checks later.
+    const assuranceRes = await withTimeout(supabase.auth.mfa.getAuthenticatorAssuranceLevel(), 6000);
+    const assurance = assuranceRes?.data;
     if (assurance?.currentLevel === 'aal2') { clearPending(); return { error: null }; }
 
-    const { data: factors } = await supabase.auth.mfa.listFactors();
+    const factorsRes = await withTimeout(supabase.auth.mfa.listFactors(), 6000);
+    const factors = factorsRes?.data;
     const factor = (factors?.totp ?? []).find((item) => item.status === 'verified');
     if (factor) {
       return { error: null, mfaRequired: true, factorId: factor.id };
@@ -440,6 +445,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     setUser(null);
     setSession(null);
+    profileLoadedForRef.current = null;
     setProfile(null);
     setUserRole(null);
   };
