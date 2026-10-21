@@ -78,7 +78,15 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
             <Link
               key={t2.id}
               to={t2.to}
-              data-tour={t2.id === 'toolkit' ? 'toolkit' : undefined}
+              data-tour={
+                t2.id === 'toolkit'
+                  ? 'toolkit'
+                  : t2.id === 'journal'
+                  ? 'nav-journal'
+                  : t2.id === 'thera'
+                  ? 'nav-thera'
+                  : undefined
+              }
               className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
             >
               {/* Top edge accent on hover */}
