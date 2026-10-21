@@ -2478,6 +2478,13 @@
         "label": "Nooit (cliënten gebruiken het zelfstandig)",
         "clientCopy": "Jouw therapeut bekijkt je Theralink-items niet. Deze ruimte is voor je eigen reflectie."
       }
+    },
+    "quietHours": {
+      "heading": "Rusttijden",
+      "description": "Kies een dagelijks tijdvenster waarin cliënten je geen berichten kunnen sturen.",
+      "from": "Van",
+      "to": "Tot",
+      "timezoneNote": "Gebaseerd op uw tijdzone ({{timezone}})."
     }
   },
   "clientNudgeCard": {

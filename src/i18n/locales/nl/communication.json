@@ -31,7 +31,10 @@
     "hours24_7": "24 uur per dag, elke dag",
     "emergencyLabel": "Alarmdiensten",
     "messagingDisabledTitle": "Berichten zijn nu niet beschikbaar",
-    "messagingDisabledBody": "Je therapeut heeft chatberichten tussen sessies uitgeschakeld. Eerdere gesprekken blijven zichtbaar — bespreek dit tijdens je volgende sessie als je dit wilt gebruiken."
+    "messagingDisabledBody": "Je therapeut heeft chatberichten tussen sessies uitgeschakeld. Eerdere gesprekken blijven zichtbaar — bespreek dit tijdens je volgende sessie als je dit wilt gebruiken.",
+    "quietHoursTitle": "Je therapeut is nu niet beschikbaar",
+    "quietHoursBody": "Je therapeut ontvangt geen berichten tussen {{start}} en {{end}}. De bestaande chatgeschiedenis blijft zichtbaar — breng dit ter sprake tijdens je volgende sessie als je dit wilt gebruiken.",
+    "quietHoursNotice": "Je therapeut ontvangt geen berichten tussen {{start}} en {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Geannuleerd",

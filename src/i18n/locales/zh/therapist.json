@@ -888,6 +888,13 @@
         "label": "从不（来访者自行使用）",
         "clientCopy": "你的治疗师不会查看你的 Theralink 记录。这是属于你自己反思的空间。"
       }
+    },
+    "quietHours": {
+      "heading": "免打扰时段",
+      "description": "选择客户无法向您发送消息的每日时间段。",
+      "from": "从",
+      "to": "到",
+      "timezoneNote": "基于您的时区（{{timezone}}）。"
     }
   },
   "caseloadHealth": {

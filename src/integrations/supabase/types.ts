@@ -2919,6 +2919,7 @@ export type Database = {
           location: string | null
           max_client_age: number | null
           memberships: string | null
+          messaging_quiet_hours: Json | null
           min_client_age: number | null
           moderation_reason: string | null
           moderation_updated_at: string | null
@@ -3123,6 +3124,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
@@ -3327,6 +3329,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null

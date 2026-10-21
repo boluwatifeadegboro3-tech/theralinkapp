@@ -28,6 +28,15 @@ function formatDateSeparator(date: Date, t: (key: string) => string): string {
   return format(date, 'd MMM yyyy');
 }
 
+// "HH:MM" (24h, as stored) -> locale-formatted clock time for display.
+function formatClockTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  return format(d, 'h:mm a');
+}
+
 interface ChatWindowProps {
   therapistClientId: string;
   otherPartyName?: string;
@@ -54,6 +63,12 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const isClient = viewerRole === 'client';
   const messagingBlocked = isClient && !status.allowed;
   const billingBlocked = status.reason === 'billing_locked';
+  const quietHoursBlocked = status.reason === 'quiet_hours';
+  // Shown proactively even outside the window, so a client knows the
+  // schedule in advance rather than only discovering it when blocked.
+  const quietHoursNotice = isClient && status.quietHours?.enabled && !messagingBlocked
+    ? status.quietHours
+    : null;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -216,6 +231,18 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                   )}
                 </p>
               </>
+            ) : quietHoursBlocked && status.quietHours ? (
+              <>
+                <p className="font-medium text-foreground mb-1">
+                  {t('chatWindow.quietHoursTitle')}
+                </p>
+                <p>
+                  {t('chatWindow.quietHoursBody', {
+                    start: formatClockTime(status.quietHours.start_time),
+                    end: formatClockTime(status.quietHours.end_time),
+                  })}
+                </p>
+              </>
             ) : (
               <>
                 <p className="font-medium text-foreground mb-1">
@@ -227,6 +254,14 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
           </div>
         ) : (
           <>
+            {quietHoursNotice && (
+              <p className="text-xs text-muted-foreground mb-2">
+                {t('chatWindow.quietHoursNotice', {
+                  start: formatClockTime(quietHoursNotice.start_time),
+                  end: formatClockTime(quietHoursNotice.end_time),
+                })}
+              </p>
+            )}
             <div className="flex gap-2 items-end">
               <Textarea
                 ref={inputRef}

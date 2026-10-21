@@ -31,7 +31,10 @@
     "hours24_7": "24 godziny na dobę, każdego dnia",
     "emergencyLabel": "Służby ratunkowe",
     "messagingDisabledBody": "Twój terapeuta wyłączył czat między sesjami. Historia czatu jest nadal widoczna — poruszcie to na następnej sesji, jeśli chcesz z niego skorzystać.",
-    "messagingDisabledTitle": "Czat jest obecnie niedostępny"
+    "messagingDisabledTitle": "Czat jest obecnie niedostępny",
+    "quietHoursTitle": "Twój terapeuta jest teraz niedostępny",
+    "quietHoursBody": "Twój terapeuta nie odbiera wiadomości między {{start}} a {{end}}. Dotychczasowa historia czatu jest nadal widoczna — poruszcie to podczas kolejnej sesji, jeśli chcesz z tego korzystać.",
+    "quietHoursNotice": "Twój terapeuta nie odbiera wiadomości między {{start}} a {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Anulowana",

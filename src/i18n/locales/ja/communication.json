@@ -31,7 +31,10 @@
     "hours24_7": "24時間、毎日",
     "emergencyLabel": "緊急サービス",
     "messagingDisabledBody": "担当セラピストがセッション間のチャットメッセージ機能をオフにしています。過去のチャット履歴は引き続き表示されます — 利用したい場合は次回のセッションで相談してください。",
-    "messagingDisabledTitle": "現在、メッセージ機能は利用できません"
+    "messagingDisabledTitle": "現在、メッセージ機能は利用できません",
+    "quietHoursTitle": "セラピストは現在対応できません",
+    "quietHoursBody": "セラピストは{{start}}から{{end}}の間はメッセージを受信しません。既存のチャット履歴は引き続き表示されます。利用したい場合は次のセッションで相談してください。",
+    "quietHoursNotice": "セラピストは{{start}}から{{end}}の間はメッセージを受信しません。"
   },
   "videoSessionCard": {
     "cancelled": "キャンセル済み",

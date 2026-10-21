@@ -888,6 +888,13 @@
         "label": "Never (clients use it independently)",
         "clientCopy": "Your therapist does not review your Theralink entries. This space is for your own reflection."
       }
+    },
+    "quietHours": {
+      "heading": "Quiet hours",
+      "description": "Choose a daily window when clients can't send you messages.",
+      "from": "From",
+      "to": "To",
+      "timezoneNote": "Based on your timezone ({{timezone}})."
     }
   },
   "caseloadHealth": {

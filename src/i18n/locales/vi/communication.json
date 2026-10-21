@@ -31,7 +31,10 @@
     "hours24_7": "24 giờ, mỗi ngày",
     "emergencyLabel": "Dịch vụ cấp cứu",
     "messagingDisabledBody": "Nhà trị liệu của bạn đã tắt tính năng nhắn tin giữa các buổi trị liệu. Lịch sử trò chuyện hiện có vẫn hiển thị — hãy nhắc đến điều này trong buổi trị liệu tiếp theo nếu bạn muốn sử dụng tính năng này.",
-    "messagingDisabledTitle": "Nhắn tin hiện không khả dụng"
+    "messagingDisabledTitle": "Nhắn tin hiện không khả dụng",
+    "quietHoursTitle": "Nhà trị liệu của bạn hiện không có mặt",
+    "quietHoursBody": "Nhà trị liệu của bạn không nhận tin nhắn trong khoảng từ {{start}} đến {{end}}. Lịch sử trò chuyện hiện có vẫn hiển thị — hãy đề cập vấn đề này trong buổi tiếp theo nếu bạn muốn sử dụng.",
+    "quietHoursNotice": "Nhà trị liệu của bạn không nhận tin nhắn trong khoảng từ {{start}} đến {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Đã hủy",

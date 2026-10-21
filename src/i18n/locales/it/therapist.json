@@ -888,6 +888,13 @@
         "label": "Mai (i clienti lo usano in autonomia)",
         "clientCopy": "Il tuo terapeuta non esamina le tue voci di Theralink. Questo spazio è per la tua riflessione personale."
       }
+    },
+    "quietHours": {
+      "heading": "Ore di silenzio",
+      "description": "Scegli una fascia oraria giornaliera in cui i clienti non possono inviarti messaggi.",
+      "from": "Da",
+      "to": "A",
+      "timezoneNote": "In base al tuo fuso orario ({{timezone}})."
     }
   },
   "caseloadHealth": {

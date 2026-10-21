@@ -888,6 +888,13 @@
         "label": "Asla (danışanlar bağımsız olarak kullanır)",
         "clientCopy": "Terapistiniz Theralink girişlerinizi incelemez. Bu alan kendi yansımanız içindir."
       }
+    },
+    "quietHours": {
+      "heading": "Sessiz saatler",
+      "description": "Danışanların size mesaj gönderemeyeceği günlük bir zaman aralığı seçin.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "timezoneNote": "Saat diliminize göre ({{timezone}})."
     }
   },
   "caseloadHealth": {

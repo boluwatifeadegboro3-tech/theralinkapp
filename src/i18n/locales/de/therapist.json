@@ -888,6 +888,13 @@
         "label": "Nie (Klient*innen nutzen es eigenständig)",
         "clientCopy": "Dein/e Therapeut*in sieht sich deine Theralink-Einträge nicht an. Dieser Bereich ist für deine eigene Reflexion."
       }
+    },
+    "quietHours": {
+      "heading": "Ruhezeiten",
+      "description": "Legen Sie ein tägliches Zeitfenster fest, in dem Klienten Ihnen keine Nachrichten senden können.",
+      "from": "Von",
+      "to": "Bis",
+      "timezoneNote": "Basierend auf Ihrer Zeitzone ({{timezone}})."
     }
   },
   "caseloadHealth": {

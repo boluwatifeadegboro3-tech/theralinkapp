@@ -888,6 +888,13 @@
         "label": "Jamais (les clients l'utilisent de manière autonome)",
         "clientCopy": "Votre thérapeute ne consulte pas vos entrées Theralink. Cet espace est pour votre propre réflexion."
       }
+    },
+    "quietHours": {
+      "heading": "Heures de silence",
+      "description": "Choisissez une plage horaire quotidienne pendant laquelle les clients ne peuvent pas vous envoyer de messages.",
+      "from": "De",
+      "to": "À",
+      "timezoneNote": "Selon votre fuseau horaire ({{timezone}})."
     }
   },
   "caseloadHealth": {
