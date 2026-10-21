@@ -795,8 +795,8 @@ export function useProgressStory(range: StoryRange) {
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      const previousActions = (previousActionsRes.data ?? []) as { found_helpful: boolean | null }[];
-      const previousMemoryFacts = (previousMemoryFactsRes.data ?? []) as { kind: string }[];
+      const previousActions = (previousActionsRes.data ?? []) as unknown as { found_helpful: boolean | null }[];
+      const previousMemoryFacts = (previousMemoryFactsRes.data ?? []) as unknown as { kind: string }[];
       const wellbeingScore = applyActivityAndContentSignal(wellbeingScoreFor(current), {
         foundHelpful: actions.map((a) => a.found_helpful ?? null),
         memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),

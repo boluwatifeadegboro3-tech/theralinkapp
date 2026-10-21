@@ -63,7 +63,7 @@ export async function findOwnedCustomerByEmail(
   }
   for (const c of customers.data) {
     const subs = await stripe.subscriptions.list({ customer: c.id, status: "all", limit: 10 });
-    if (subs.data.some((s) => s.metadata?.user_id === userId)) {
+    if (subs.data.some((s: { metadata?: Record<string, string> | null }) => s.metadata?.user_id === userId)) {
       try { await stripe.customers.update(c.id, { metadata: { supabase_user_id: userId } }); } catch { /* best effort */ }
       return c.id;
     }
