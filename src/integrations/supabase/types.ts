@@ -7420,6 +7420,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_ai_chat_usage: { Args: never; Returns: number }
       increment_rate_limit: {
         Args: { p_key: string; p_window_start: string }
         Returns: number
@@ -7566,6 +7567,7 @@ export type Database = {
           therapist_user_id: string
         }[]
       }
+      verify_scheduler_token: { Args: { _token: string }; Returns: boolean }
     }
     Enums: {
       app_role:
