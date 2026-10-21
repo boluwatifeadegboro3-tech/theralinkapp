@@ -1,4 +1,5 @@
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 // Emails every in-app notification to its recipient, once.
@@ -26,19 +27,7 @@ const SITE = 'https://theralinkapp.me'
 
 Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
-  const cronSecret = Deno.env.get('CRON_SECRET')
-  const auth = req.headers.get('Authorization') || ''
-  // verify_jwt=true guarantees the signature; here we require the service role.
-  let role: unknown = null
-  try {
-    const p = auth.replace(/^Bearer\s+/i, '').split('.')[1] || ''
-    role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
-  } catch { /* invalid */ }
-  // The anon key is accepted too: this function takes no input and only
-  // drains already-queued notifications to their own recipients, so the
-  // database trigger and sweep can call it without a privileged secret.
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY') || ''
-  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret) || role === 'anon' || (anonKey && req.headers.get('apikey') === anonKey)
+  const ok = await isTrustedScheduler(req)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
   const { data: adminCfg } = await createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
     .from('admin_settings').select('admin_email').eq('id', true).maybeSingle()
