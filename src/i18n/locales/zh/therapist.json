@@ -2036,7 +2036,8 @@
       "notAccepting": "目前暂不接受新客户。",
       "joinWaitlist": "重新接受时通知我",
       "onWaitlist": "您已加入候补名单——我们会通知您",
-      "leaveWaitlist": "退出候补名单"
+      "leaveWaitlist": "退出候补名单",
+      "gateNotice": "在您发送连接请求之前，我们要求每位客户填写一份简短的接案表，以便{{name}}从第一条消息开始就了解您的情况。"
     },
     "toasts": {
       "requestSentTitle": "请求已发送",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "取消请求失败。",
       "waitlistJoinedTitle": "您已加入候补名单",
       "waitlistJoinedDesc": "一旦他们重新开始接受新客户，我们会立即发邮件通知您。",
-      "waitlistLeftTitle": "已从候补名单中移除"
+      "waitlistLeftTitle": "已从候补名单中移除",
+      "alreadyConnected": "您已经与这位治疗师建立了连接。",
+      "alreadyPending": "您已经有一个发给这位治疗师的待处理请求。"
     },
     "verifiedBadge": "已验证",
     "yearsExperience": "{{years}}+ 年经验",

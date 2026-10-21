@@ -2036,7 +2036,8 @@
       "notAccepting": "Não está aceitando novos clientes no momento.",
       "joinWaitlist": "Avisar-me quando reabrirem",
       "onWaitlist": "Você está na lista de espera — vamos avisá-lo",
-      "leaveWaitlist": "Sair da lista de espera"
+      "leaveWaitlist": "Sair da lista de espera",
+      "gateNotice": "Antes de poder enviar um pedido de conexão, pedimos a cada cliente que preencha um breve formulário de admissão para que {{name}} entenda a sua situação desde a primeira mensagem."
     },
     "toasts": {
       "requestSentTitle": "Solicitação enviada",
@@ -2048,7 +2049,9 @@
       "cancelFailed": "Falha ao cancelar a solicitação.",
       "waitlistJoinedTitle": "Você está na lista de espera",
       "waitlistJoinedDesc": "Vamos enviar um e-mail no momento em que voltarem a aceitar novos clientes.",
-      "waitlistLeftTitle": "Removido da lista de espera"
+      "waitlistLeftTitle": "Removido da lista de espera",
+      "alreadyConnected": "Você já está conectado(a) com este terapeuta.",
+      "alreadyPending": "Você já tem um pedido pendente com este terapeuta."
     },
     "verifiedBadge": "Verificado",
     "yearsExperience": "{{years}}+ anos de experiência",

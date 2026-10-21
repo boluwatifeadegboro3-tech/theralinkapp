@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { wellbeingScoreFor } from '@/hooks/useProgressStory';
+import { applyActivityAndContentSignal, wellbeingScoreFor } from '@/hooks/useProgressStory';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
 
 interface MonthStats {
@@ -47,23 +47,40 @@ export function MonthInReview() {
       const start = startOfMonth(month);
       const end = endOfMonth(month);
       const prevStart = startOfMonth(subMonths(month, 1));
-      const [{ data }, { data: prevData }] = await Promise.all([
+      // Same two activity/content signals useProgressStory.ts folds into its
+      // score, fetched for the same windows, so this shareable card's number
+      // matches Growth.tsx's hero card for the same period.
+      const [{ data }, { data: prevData }, { data: actionData }, { data: prevActionData }, { data: memoryData }, { data: prevMemoryData }] = await Promise.all([
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
           .order('created_at', { ascending: true }),
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
+        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
+          .gte('completed_at', start.toISOString()).lte('completed_at', end.toISOString()),
+        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
+          .gte('completed_at', prevStart.toISOString()).lt('completed_at', start.toISOString()),
+        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
+          .gte('last_seen_at', start.toISOString()).lte('last_seen_at', end.toISOString()),
+        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
+          .gte('last_seen_at', prevStart.toISOString()).lt('last_seen_at', start.toISOString()),
       ]);
-      return { data, prevData };
+      return {
+        data, prevData,
+        actions: (actionData ?? []) as { found_helpful: boolean | null }[],
+        prevActions: (prevActionData ?? []) as { found_helpful: boolean | null }[],
+        memoryFacts: (memoryData ?? []) as { kind: string }[],
+        prevMemoryFacts: (prevMemoryData ?? []) as { kind: string }[],
+      };
     };
     const load = async () => {
       // Last full month first; if it's too sparse, show this month so far
       // instead of an empty panel.
       let lastMonth = subMonths(new Date(), 1);
-      let { data, prevData } = await fetchMonth(lastMonth);
+      let { data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth);
       if (!data || data.length < 3) {
         lastMonth = new Date();
-        ({ data, prevData } = await fetchMonth(lastMonth));
+        ({ data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth));
       }
 
       if (!data || data.length < 1) { setLoaded(true); return; }
@@ -89,8 +106,14 @@ export function MonthInReview() {
       setStats({
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        wellbeingScore: wellbeingScoreFor(data),
-        previousWellbeingScore: prevData ? wellbeingScoreFor(prevData) : null,
+        wellbeingScore: applyActivityAndContentSignal(wellbeingScoreFor(data), {
+          foundHelpful: actions.map((a) => a.found_helpful ?? null),
+          memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),
+        }),
+        previousWellbeingScore: prevData ? applyActivityAndContentSignal(wellbeingScoreFor(prevData), {
+          foundHelpful: prevActions.map((a) => a.found_helpful ?? null),
+          memoryFactKinds: prevMemoryFacts.map((f) => String(f.kind ?? '')),
+        }) : null,
         bestStreak,
         topTags,
         steadierDays: moods.filter((m) => m >= 7).length,

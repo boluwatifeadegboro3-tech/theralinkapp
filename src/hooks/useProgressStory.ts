@@ -66,9 +66,55 @@ export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
     if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int * 2);
     if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length);
   }
-  if (perEntry.length < 3) return null;
+  // Was gated at 3+ check-ins when this was the only signal feeding the
+  // score; now that applyActivityAndContentSignal() adds two independent
+  // data sources on top, a single check-in is enough to show a number.
+  if (perEntry.length < 1) return null;
   const avg = perEntry.reduce((sum, value) => sum + value, 0) / perEntry.length;
   return Math.round(((avg - 1) / 9) * 100);
+}
+
+export interface ActivitySignalInput {
+  foundHelpful: (boolean | null)[];
+  memoryFactKinds: string[];
+}
+
+const SIGNAL_MEMORY_POSITIVE_KINDS = new Set(['win', 'coping']);
+const SIGNAL_MEMORY_NEGATIVE_KINDS = new Set(['worry', 'trigger']);
+const SIGNAL_MIN_SAMPLES = 2;
+const SIGNAL_MAX_NUDGE = 8;
+
+/**
+ * Nudges the check-in-only baseline by up to ±8 points each from two signals
+ * already fetched elsewhere in this hook for Patterns/"What helps": whether
+ * completed activities were self-reported as helpful (not raw completion
+ * volume — a client in crisis may use grounding tools heavily, which isn't
+ * itself a positive sign), and the win/coping vs. worry/trigger mix of
+ * recent AI-extracted memory facts (same kind classification the
+ * Patterns/Going-well section below applies). Both need at least 2 samples
+ * before contributing, so a quiet period isn't swung by one data point.
+ */
+export function applyActivityAndContentSignal(baseScore: number | null, signal: ActivitySignalInput): number | null {
+  if (baseScore === null) return null;
+  let nudge = 0;
+
+  const helpful = signal.foundHelpful.filter((v) => v === true).length;
+  const notHelpful = signal.foundHelpful.filter((v) => v === false).length;
+  if (helpful + notHelpful >= SIGNAL_MIN_SAMPLES) {
+    nudge += (helpful / (helpful + notHelpful) - 0.5) * SIGNAL_MAX_NUDGE * 2;
+  }
+
+  let positive = 0;
+  let negative = 0;
+  for (const kind of signal.memoryFactKinds) {
+    if (SIGNAL_MEMORY_POSITIVE_KINDS.has(kind)) positive++;
+    else if (SIGNAL_MEMORY_NEGATIVE_KINDS.has(kind)) negative++;
+  }
+  if (positive + negative >= SIGNAL_MIN_SAMPLES) {
+    nudge += (positive / (positive + negative) - 0.5) * SIGNAL_MAX_NUDGE * 2;
+  }
+
+  return Math.max(0, Math.min(100, Math.round(baseScore + nudge)));
 }
 
 const MEASURES = [
@@ -115,7 +161,7 @@ export function useProgressStory(range: StoryRange) {
       // the latest.
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
-      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes] = await Promise.all([
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
@@ -129,6 +175,14 @@ export function useProgressStory(range: StoryRange) {
         // captured, independent of check-in tags. Folding it in here is what
         // lets "what keeps showing up" reflect more than just check-ins.
         supabase.from('user_memory_facts' as any).select('kind, subject, detail, meta, mention_count, last_seen_at').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', start.toISOString()).order('mention_count', { ascending: false }).limit(100),
+        // Prior-period equivalents of the two rows above, scoped only to
+        // what applyActivityAndContentSignal() needs — kept separate from
+        // actionsRes/memoryFactsRes (current-period, used by "What helps"
+        // and the journey/pattern tallies below) so widening the window
+        // for the previous-period score can't silently leak prior-period
+        // rows into those current-period-only computations.
+        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user!.id).gte('completed_at', previousStart.toISOString()).lt('completed_at', start.toISOString()).limit(600),
+        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', previousStart.toISOString()).lt('last_seen_at', start.toISOString()).limit(100),
       ]);
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
@@ -727,8 +781,16 @@ export function useProgressStory(range: StoryRange) {
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      const wellbeingScore = wellbeingScoreFor(current);
-      const previousWellbeingScore = wellbeingScoreFor(previous);
+      const previousActions = (previousActionsRes.data ?? []) as { found_helpful: boolean | null }[];
+      const previousMemoryFacts = (previousMemoryFactsRes.data ?? []) as { kind: string }[];
+      const wellbeingScore = applyActivityAndContentSignal(wellbeingScoreFor(current), {
+        foundHelpful: actions.map((a) => a.found_helpful ?? null),
+        memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),
+      });
+      const previousWellbeingScore = applyActivityAndContentSignal(wellbeingScoreFor(previous), {
+        foundHelpful: previousActions.map((a) => a.found_helpful ?? null),
+        memoryFactKinds: previousMemoryFacts.map((f) => String(f.kind ?? '')),
+      });
 
       return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore };
     },

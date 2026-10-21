@@ -121,7 +121,8 @@ export default function ClientIntakeForm() {
       if (error) throw error;
       toast.success(t('intakeForm.submittedTitle'), { description: t('intakeForm.submittedDesc') });
       navigate('/my-therapist', { replace: true });
-    } catch {
+    } catch (error) {
+      console.error('Intake form submit failed', error);
       toast.error(t('intakeForm.saveError'));
     } finally {
       setSaving(false);
