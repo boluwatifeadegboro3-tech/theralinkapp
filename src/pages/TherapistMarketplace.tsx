@@ -100,13 +100,13 @@ function Card({
     t.public_accepting_clients === false ? translate('marketplace.currentlyFull') : translate('marketplace.acceptingClients');
   return (
     <div
-      className="rounded-[20px] p-5"
+      className="rounded-[20px] p-5 flex flex-col h-full"
       style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}
     >
       <button
         type="button"
         onClick={() => onOpen(t.id)}
-        className="group relative text-left w-full rounded-xl -m-1 p-1 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        className="group relative text-left w-full flex-1 rounded-xl -m-1 p-1 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
       >
         <ChevronRight
           className="absolute right-1 top-1 h-4 w-4 opacity-40 transition-all group-hover:opacity-80 group-hover:translate-x-0.5"

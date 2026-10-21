@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, DollarSign, X, BookOpen, BellRing, BellOff } from 'lucide-react';
+import { ArrowLeft, Check, Clock, Send, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, X, BookOpen, BellRing, BellOff } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -627,107 +627,20 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
-            {/* 5. EXPERIENCE */}
-            {t.public_years_experience ? (
-              <SectionCard title={tr('profilePage.experience')} icon={Award}>
-                <div className="flex items-center gap-2 text-sm">
-                  <Award className="h-4 w-4 text-primary" />
-                  <span>{tr('profilePage.yearsOfPractice', { years: t.public_years_experience })}</span>
-                </div>
-                {t.therapist_verified && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Check className="h-4 w-4 text-success" />
-                    <span>{tr('profilePage.verifiedByTheralink')}</span>
-                  </div>
-                )}
-              </SectionCard>
-            ) : null}
-
-            {/* 5b. CREDENTIALS & BACKGROUND */}
-            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || qualifications.length > 0 || therapyTypes.length > 0 || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
-              <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
-                {(t.accreditation_body || t.accreditation_number || t.years_licensed) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                    {t.accreditation_body && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationBody')}</span>{' '}
-                        <span className="font-medium">{t.accreditation_body}</span>
-                      </div>
-                    )}
-                    {t.accreditation_number && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationNumber')}</span>{' '}
-                        <span className="font-medium">{t.accreditation_number}</span>
-                      </div>
-                    )}
-                    {t.years_licensed && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.yearsLicensedLabel')}</span>{' '}
-                        <span className="font-medium">{t.years_licensed}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-                {t.education_details && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
-                )}
-                {qualifications.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.qualifications')}</span>
-                    <TagRow items={qualifications} variant="outline" />
-                  </div>
-                )}
-                {therapyTypes.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.therapyTypes')}</span>
-                    <TagRow items={therapyTypes} variant="outline" />
-                  </div>
-                )}
-                {t.professional_memberships && t.professional_memberships.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.professionalMemberships')}</span>
-                    <TagRow items={t.professional_memberships} variant="outline" />
-                  </div>
-                )}
-                {t.additional_certifications && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.additionalCertifications')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.additional_certifications}</p>
-                  </div>
-                )}
-                {t.awards && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.awardsLabel')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.awards}</p>
-                  </div>
-                )}
-                {t.publications && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.publicationsLabel')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.publications}</p>
-                  </div>
-                )}
-                {(t.practice_website || socialLinkEntries.length > 0) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
-                    {t.practice_website && (
-                      <a href={t.practice_website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
-                        {tr('profilePage.visitPracticeWebsite')}
-                      </a>
-                    )}
-                    {socialLinkEntries.map(([platform, url]) => (
-                      <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline capitalize">
-                        {platform}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </SectionCard>
-            )}
-
-            {/* 6. PRACTICAL INFORMATION */}
+            {/* 5. PRACTICAL INFORMATION (moved up: fee/format/availability matter more for a client deciding than credentials/awards, below) */}
             <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
               <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                {t.therapist_hourly_rate ? (
+                {t.session_fee_min || t.session_fee_max ? (
+                  <div>
+                    <span className="text-muted-foreground">{tr('profilePage.feeRangeLabel')}</span>
+                    <div className="font-medium text-primary">
+                      {t.session_fee_min && t.session_fee_max
+                        ? `${formatRate(t.session_fee_min, t.therapist_currency ?? undefined)} – ${formatRate(t.session_fee_max, t.therapist_currency ?? undefined)}`
+                        : formatRate((t.session_fee_min || t.session_fee_max) ?? 0, t.therapist_currency ?? undefined)}
+                      {' '}<span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
+                    </div>
+                  </div>
+                ) : t.therapist_hourly_rate ? (
                   <div>
                     <span className="text-muted-foreground">{tr('profilePage.fee')}</span>
                     <div className="font-medium text-primary">
@@ -751,20 +664,6 @@ export default function TherapistProfilePage() {
                 ) : null}
                 {t.sliding_scale ? (
                   <div><span className="text-muted-foreground">{tr('profilePage.slidingScale')}</span><div className="font-medium">{tr('profilePage.availableOnRequest')}</div></div>
-                ) : null}
-                {(t.session_fee_min || t.session_fee_max) ? (
-                  <div>
-                    <span className="text-muted-foreground">{tr('profilePage.feeRangeLabel')}</span>
-                    <div className="font-medium text-primary">
-                      {t.session_fee_min && t.session_fee_max
-                        ? `${formatRate(t.session_fee_min, t.therapist_currency ?? undefined)} – ${formatRate(t.session_fee_max, t.therapist_currency ?? undefined)}`
-                        : formatRate((t.session_fee_min || t.session_fee_max) ?? 0, t.therapist_currency ?? undefined)}
-                      {' '}<span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
-                    </div>
-                  </div>
-                ) : null}
-                {languages.length > 0 ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.languages')}</span><div className="font-medium">{languages.join(', ')}</div></div>
                 ) : null}
                 {insuranceAccepted.length > 0 ? (
                   <div><span className="text-muted-foreground">{tr('profilePage.insuranceAccepted')}</span><div className="font-medium">{insuranceAccepted.join(', ')}</div></div>
@@ -847,24 +746,88 @@ export default function TherapistProfilePage() {
               )}
             </SectionCard>
 
-            {/* 7. INCLUSIVITY & SPECIALIST BADGES */}
-            {(t.lgbtq_affirming || clientTypes.length > 0 || languages.length > 1) && (
-              <SectionCard title={tr('profilePage.inclusivitySpecialisms')} icon={Shield}>
-                <div className="flex flex-wrap items-center gap-2">
-                  {t.lgbtq_affirming && <LgbtqAffirmingBadge />}
-                  {languages.length > 1 && (
-                    <Badge variant="outline" className="rounded-full font-normal gap-1">
-                      <LanguagesIcon className="h-3 w-3" /> {languages.join(', ')}
-                    </Badge>
-                  )}
-                  {clientTypes.map((c) => (
-                    <Badge key={c} variant="secondary" className="rounded-full font-normal">{c}</Badge>
-                  ))}
-                </div>
+            {/* 6. CREDENTIALS & BACKGROUND (years of experience + verified badge already shown in the hero, above) */}
+            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || qualifications.length > 0 || therapyTypes.length > 0 || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
+              <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
+                {(t.accreditation_body || t.accreditation_number || t.years_licensed) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    {t.accreditation_body && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationBody')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_body}</span>
+                      </div>
+                    )}
+                    {t.accreditation_number && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationNumber')}</span>{' '}
+                        <span className="font-medium">{t.accreditation_number}</span>
+                      </div>
+                    )}
+                    {t.years_licensed && (
+                      <div>
+                        <span className="text-xs text-muted-foreground">{tr('profilePage.yearsLicensedLabel')}</span>{' '}
+                        <span className="font-medium">{t.years_licensed}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+                {t.education_details && (
+                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
+                )}
+                {qualifications.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.qualifications')}</span>
+                    <TagRow items={qualifications} variant="outline" />
+                  </div>
+                )}
+                {therapyTypes.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.therapyTypes')}</span>
+                    <TagRow items={therapyTypes} variant="outline" />
+                  </div>
+                )}
+                {t.professional_memberships && t.professional_memberships.length > 0 && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.professionalMemberships')}</span>
+                    <TagRow items={t.professional_memberships} variant="outline" />
+                  </div>
+                )}
+                {t.additional_certifications && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.additionalCertifications')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.additional_certifications}</p>
+                  </div>
+                )}
+                {t.awards && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.awardsLabel')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.awards}</p>
+                  </div>
+                )}
+                {t.publications && (
+                  <div>
+                    <span className="text-xs text-muted-foreground">{tr('profilePage.publicationsLabel')}</span>
+                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.publications}</p>
+                  </div>
+                )}
+                {(t.practice_website || socialLinkEntries.length > 0) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
+                    {t.practice_website && (
+                      <a href={t.practice_website} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
+                        {tr('profilePage.visitPracticeWebsite')}
+                      </a>
+                    )}
+                    {socialLinkEntries.map(([platform, url]) => (
+                      <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline capitalize">
+                        {platform}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </SectionCard>
             )}
 
-            {/* CLIENT REVIEWS */}
+            {/* CLIENT REVIEWS (LGBTQ+ badge already in the hero; client types already under "Areas I Can Help With" above) */}
             <SectionCard title={tr('profilePage.clientReviews')} icon={MessageSquare}>
               <TherapistReviews therapistId={t.id} />
             </SectionCard>
