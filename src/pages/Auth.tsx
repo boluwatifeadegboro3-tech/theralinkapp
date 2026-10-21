@@ -145,13 +145,23 @@ export default function Auth() {
 
         // Check therapist application status — applicants bypass client onboarding
         (async () => {
-          const { data: app } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
+          // Time-boxed: a stalled lookup used to leave the screen frozen
+          // after signing in. On failure, carry on with normal routing; the
+          // therapist screens re-check the application themselves.
+          let app: { status: string } | null = null;
+          try {
+            const res = await Promise.race([
+              supabase
+                .from('therapist_applications')
+                .select('status')
+                .eq('user_id', user.id)
+                .order('submitted_at', { ascending: false })
+                .limit(1)
+                .maybeSingle(),
+              new Promise<null>((r) => setTimeout(() => r(null), 6000)),
+            ]);
+            app = (res as { data: { status: string } | null } | null)?.data ?? null;
+          } catch { /* fall through to role-based routing */ }
 
           if (app) {
             if (app.status === 'approved') {
