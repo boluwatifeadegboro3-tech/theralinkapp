@@ -158,7 +158,12 @@ export default function FocusSteps() {
                             >
                               <Check className="h-3 w-3" /> {t('focusStepsPage.done')}
                             </button>
-                            {rec.route && (
+                            {/* A real-life step with no matching feature falls back
+                                to its own generic instruction workspace
+                                (/focus/action/:id), which just repeats this same
+                                text with a Done button - "Open" only makes sense
+                                when there's an actual feature behind it. */}
+                            {rec.route && !rec.route.startsWith('/focus/action/') && (
                               <button
                                 type="button"
                                 onClick={() => {

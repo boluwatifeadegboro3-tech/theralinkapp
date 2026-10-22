@@ -785,7 +785,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       >
                         <Check className="h-3 w-3" /> {t('todaysFocus.path.done')}
                       </button>
-                      {r.route && (
+                      {/* resolveFocusActionRoute() always returns *some* route - a
+                          real-life step with no matching feature falls back to
+                          its own generic instruction workspace (/focus/action/:id),
+                          which just repeats the text already shown above with a
+                          Done button. "Open" only makes sense when there's an
+                          actual Theralink feature behind it to open. */}
+                      {r.route && !r.route.startsWith('/focus/action/') && (
                         <button
                           type="button"
                           onClick={() => {
