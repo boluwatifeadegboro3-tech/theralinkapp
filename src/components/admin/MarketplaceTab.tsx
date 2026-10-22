@@ -36,7 +36,7 @@ export function MarketplaceTab() {
     const { data, error } = await supabase
       .from('profiles')
       .select('id, nickname, public_display_name, email, discoverable, discoverable_status, therapist_specialties')
-      .in('discoverable_status', ['approved', 'rejected'])
+      .or('discoverable.eq.true,discoverable_status.in.(approved,rejected)')
       .order('discoverable', { ascending: false });
     if (error) toast({ title: 'Could not load therapists', description: error.message, variant: 'destructive' });
     setRows((data as Row[]) || []);
