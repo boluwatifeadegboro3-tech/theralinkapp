@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ExternalLink, Phone, MessageSquare, AlertTriangle, X } from 'lucide-react';
@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
-import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
+import { TherapistCardShell } from '@/components/findSupport/TherapistCard';
 
 
 const DIRECTORIES = [
@@ -61,23 +61,6 @@ const SAGE_PALE = 'hsl(var(--sage-pale))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 
-function Initials({ name }: { name: string }) {
-  const initial = (name || '?').trim().charAt(0).toUpperCase();
-  return (
-    <div
-      className="w-16 h-16 rounded-full flex items-center justify-center shrink-0"
-      style={{
-        background: `linear-gradient(135deg, ${SAGE} 0%, ${FOREST} 100%)`,
-        color: CREAM,
-        fontFamily: "'Cormorant Garamond', serif",
-        fontSize: 28,
-      }}
-    >
-      {initial}
-    </div>
-  );
-}
-
 function TherapistCard({
   t: therapist,
   onRequest,
@@ -86,84 +69,22 @@ function TherapistCard({
   onRequest: (t: DiscoverableTherapist) => void;
 }) {
   const { t } = useTranslation('therapist');
-  const name = therapist.nickname || t('findSupportPage.therapistFallback');
-  const langs = (therapist.public_languages || []).filter((l) => l && l.toLowerCase() !== 'english');
+  const navigate = useNavigate();
   return (
-    <article
-      className="rounded-2xl p-5"
-      style={{
-        background: CREAM,
-        border: `1px solid ${SAGE}55`,
-        fontFamily: "'Outfit', sans-serif",
-        color: INK,
-      }}
-    >
-      <div className="flex gap-4 mb-3">
-        {therapist.therapist_avatar_url ? (
-          <img
-            src={therapist.therapist_avatar_url}
-            alt={name}
-            className="w-16 h-16 rounded-full object-cover shrink-0"
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-        ) : (
-          <Initials name={name} />
-        )}
-        <div className="min-w-0 flex-1">
-          <h3
-            className="text-[22px] leading-tight truncate"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP }}
-          >
-            {name}
-          </h3>
-          <p className="text-[13px] mt-0.5" style={{ color: INK_SOFT }}>
-            {[therapist.public_modality, therapist.public_region].filter(Boolean).join(' · ') || t('findSupportPage.therapistFallback')}
-          </p>
-          {therapist.public_years_experience ? (
-            <p className="text-[13px] mt-1 font-medium" style={{ color: FOREST_DEEP }}>
-              {t('findSupportPage.yearsOfPractice', { count: therapist.public_years_experience })}
-            </p>
-          ) : null}
-          {therapist.lgbtq_affirming && (
-            <div className="mt-1.5">
-              <LgbtqAffirmingBadge compact />
-            </div>
-          )}
-        </div>
-      </div>
-
-      {therapist.public_bio && (
-        <p className="text-[14px] leading-relaxed mb-3" style={{ color: INK }}>
-          {therapist.public_bio}
-        </p>
-      )}
-
-      {langs.length > 0 && (
-        <p className="text-[12px] mb-4" style={{ color: INK_SOFT }}>
-          {t('findSupportPage.alsoSpeaks', { languages: langs.join(', ') })}
-        </p>
-      )}
-
-      <div className="flex items-center gap-3">
+    <TherapistCardShell
+      t={therapist}
+      onOpen={(id) => navigate(`/therapists/${id}`)}
+      footer={
         <button
           type="button"
           onClick={() => onRequest(therapist)}
-          className="px-4 py-2 rounded-full text-[13px] font-medium transition-opacity hover:opacity-90"
-          style={{ background: FOREST, color: CREAM }}
+          className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
+          style={{ background: FOREST_DEEP, color: CREAM, border: '1px solid transparent' }}
         >
           {t('findSupportPage.requestASession')}
         </button>
-        <Link
-          to={`/therapists/${therapist.id}`}
-          className="text-[13px] underline-offset-4 hover:underline"
-          style={{ color: FOREST }}
-        >
-          {t('findSupportPage.viewProfile')}
-        </Link>
-      </div>
-    </article>
+      }
+    />
   );
 }
 
