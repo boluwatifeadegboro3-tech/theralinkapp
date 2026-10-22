@@ -43,6 +43,7 @@ export function SupportChatContainer() {
   const {
     messages,
     isLoading,
+    isPriming,
     sendMessage,
     startNewChat,
     conversations,
@@ -316,7 +317,7 @@ export function SupportChatContainer() {
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
-                {isLoading ? (
+                {isPriming ? (
                   <div className="mt-5">
                     <TypingIndicator />
                   </div>

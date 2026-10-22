@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, type MutableRefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
@@ -83,12 +83,23 @@ export function useSupportChat() {
   const primeRef = useRef<((...args: any[]) => Promise<unknown>) | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  // Separate from isLoading: true only while a moment/check-in-originated
+  // AI greeting is still streaming in. isLoading stays reserved for "a
+  // user-sent message is in flight" so the input never has to wait on a
+  // purely cosmetic opening line.
+  const [isPriming, setIsPriming] = useState(false);
   const [lastAnalysis, setLastAnalysis] = useState<ConversationAnalysis | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
   const [checkInContext, setCheckInContext] = useState<CheckInContext | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  // Kept separate from abortControllerRef (sendMessage's) so a priming
+  // greeting's own watchdog can never abort a real, concurrently-sent
+  // message's stream (or have its own controller nulled out from under it
+  // by sendMessage's cleanup) now that sending is no longer blocked while
+  // a greeting is still priming.
+  const primeAbortControllerRef = useRef<AbortController | null>(null);
   const pendingConversationRef = useRef<Promise<string | null> | null>(null);
   const resolvedConversationIdRef = useRef<string | null>(null);
   const primedCheckInRef = useRef<string | null>(null);
@@ -395,12 +406,13 @@ export function useSupportChat() {
     chatMessages: { role: string; content: string }[],
     convId: string | null,
     checkInContextId: string | null,
-    retryCount = 0
+    retryCount = 0,
+    controllerRef: MutableRefObject<AbortController | null> = abortControllerRef,
   ): Promise<Response> => {
     const { data: { session } } = await supabase.auth.getSession();
-    
-    abortControllerRef.current = new AbortController();
-    
+
+    controllerRef.current = new AbortController();
+
     const resp = await fetch(CHAT_URL, {
       method: "POST",
       headers: {
@@ -415,13 +427,13 @@ export function useSupportChat() {
         language: i18n.language,
         country: crisisCountry
       }),
-      signal: abortControllerRef.current.signal,
+      signal: controllerRef.current.signal,
     });
 
     // Handle rate limiting with retry
     if (resp.status === 429 && retryCount < MAX_RETRIES) {
       await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (retryCount + 1)));
-      return streamChatWithRetry(chatMessages, convId, checkInContextId, retryCount + 1);
+      return streamChatWithRetry(chatMessages, convId, checkInContextId, retryCount + 1, controllerRef);
     }
 
     return resp;
@@ -452,16 +464,16 @@ export function useSupportChat() {
     let watchdog: ReturnType<typeof setTimeout> | null = null;
     const armWatchdog = (ms: number) => {
       if (watchdog) clearTimeout(watchdog);
-      watchdog = setTimeout(() => { try { abortControllerRef.current?.abort(); } catch { /* noop */ } }, ms);
+      watchdog = setTimeout(() => { try { primeAbortControllerRef.current?.abort(); } catch { /* noop */ } }, ms);
     };
     const insertFallback = () => {
       setMessages((prev) => {
-        if (prev.some((m) => m.id === messageId)) return prev;
+        if (prev.some((m) => m.role === 'user' || m.id === messageId)) return prev;
         return [...prev, { id: messageId, role: 'assistant', content: fallback.content, chips: fallback.chips, timestamp: new Date() }];
       });
     };
     try {
-      setIsLoading(true);
+      setIsPriming(true);
       // Short budget — this is a UI nicety, not the main send path. Any
       // stall at all means the static fallback is already the better UX.
       armWatchdog(12000);
@@ -469,6 +481,8 @@ export function useSupportChat() {
         [{ role: 'user', content: hiddenContext }],
         null,
         checkInContextIdOverride !== undefined ? checkInContextIdOverride : (checkInContext?.id ?? null),
+        0,
+        primeAbortControllerRef,
       );
       if (!resp.ok || !resp.body) { insertFallback(); return; }
 
@@ -507,13 +521,13 @@ export function useSupportChat() {
       const { content, chips } = parseChips(assistantContent);
       if (!content.trim()) { insertFallback(); return; }
       setMessages((prev) => {
-        if (prev.some((m) => m.id === messageId)) return prev;
+        if (prev.some((m) => m.role === 'user' || m.id === messageId)) return prev;
         return [...prev, { id: messageId, role: 'assistant', content, chips: chips.length ? chips : fallback.chips, timestamp: new Date() }];
       });
     } catch {
       insertFallback();
     } finally {
-      setIsLoading(false);
+      setIsPriming(false);
     }
   }, [user, checkInContext]);
   primeRef.current = primeWithAiOpening;
@@ -798,6 +812,11 @@ export function useSupportChat() {
       abortControllerRef.current = null;
       setIsLoading(false);
     }
+    if (primeAbortControllerRef.current) {
+      primeAbortControllerRef.current.abort();
+      primeAbortControllerRef.current = null;
+      setIsPriming(false);
+    }
   }, []);
 
   const startNewChat = useCallback(() => {
@@ -850,6 +869,7 @@ export function useSupportChat() {
   return {
     messages,
     isLoading,
+    isPriming,
     lastAnalysis,
     sendMessage,
     startNewChat,
