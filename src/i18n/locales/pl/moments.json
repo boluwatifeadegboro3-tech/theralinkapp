@@ -675,7 +675,9 @@
     "underneathWord6": "niezaspokojona potrzeba",
     "namingEnough": "samo nazwanie wystarczy. odpowiedź nie jest wymagana.",
     "howItWorks": "Gniew potrzebuje miejsca, dokąd może pójść, zanim zacznie mówić. Poruszaj ciałem przez 90 sekund, pisz bez filtrowania, albo nazwij, co jest pod spodem — co teraz wydaje się najprawdziwsze.",
-    "imDone": "Skończyłem/am"
+    "imDone": "Skończyłem/am",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok"
   },
   "lonely": {
     "headingPlain": "Samotność to prawdziwy ból.",

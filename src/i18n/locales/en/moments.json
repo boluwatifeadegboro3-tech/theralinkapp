@@ -666,6 +666,8 @@
     "writePlaceholder": "say it all. nobody is here.",
     "clearAndClose": "clear and close",
     "whatsUnderneathArrow": "what's underneath? →",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step",
     "underneathHeading": "Under the heat. what else is there?",
     "underneathWord1": "hurt",
     "underneathWord2": "fear",

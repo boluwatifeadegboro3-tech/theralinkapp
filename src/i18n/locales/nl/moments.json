@@ -675,7 +675,9 @@
     "underneathWord6": "onvervulde behoefte",
     "namingEnough": "benoemen is genoeg. geen antwoord vereist.",
     "howItWorks": "Woede heeft een plek nodig om naartoe te gaan voordat ze kan spreken. Beweeg je lichaam 90 seconden, schrijf ongefilterd, of benoem wat erónder ligt — wat nu het meest waar aanvoelt.",
-    "imDone": "Ik ben klaar"
+    "imDone": "Ik ben klaar",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan"
   },
   "lonely": {
     "headingPlain": "Eenzaamheid is een echte pijn.",

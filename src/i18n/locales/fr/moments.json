@@ -675,7 +675,9 @@
     "underneathWord6": "besoin insatisfait",
     "namingEnough": "nommer suffit. aucune réponse n'est requise.",
     "howItWorks": "La colère a besoin d'un endroit où aller avant de pouvoir se dire. Bouge ton corps pendant 90 secondes, écris sans filtrer, ou nomme ce qu'il y a dessous — ce qui semble le plus vrai en ce moment.",
-    "imDone": "J'ai terminé"
+    "imDone": "J'ai terminé",
+    "stepProgress": "Étape {{current}} sur {{total}}",
+    "skipStep": "Passer cette étape"
   },
   "lonely": {
     "headingPlain": "La solitude est une vraie douleur.",

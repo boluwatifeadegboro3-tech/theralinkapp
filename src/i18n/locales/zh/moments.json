@@ -675,7 +675,9 @@
     "underneathWord6": "未被满足的需要",
     "namingEnough": "说出它的名字就够了，不需要给出答案。",
     "howItWorks": "愤怒在能说出来之前需要一个去处。动一动身体90秒，不加筛选地写下来，或说出它底下藏着什么——此刻最真实的那个。",
-    "imDone": "我完成了"
+    "imDone": "我完成了",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳过此步骤"
   },
   "lonely": {
     "headingPlain": "孤独是一种真实的痛。",

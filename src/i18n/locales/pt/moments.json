@@ -675,7 +675,9 @@
     "underneathWord6": "necessidade não atendida",
     "namingEnough": "nomear já é suficiente. nenhuma resposta é necessária.",
     "howItWorks": "A raiva precisa de um lugar para ir antes de poder falar. Mova seu corpo por 90 segundos, escreva sem filtrar, ou nomeie o que há por baixo — o que parecer mais verdadeiro agora.",
-    "imDone": "Terminei"
+    "imDone": "Terminei",
+    "stepProgress": "Passo {{current}} de {{total}}",
+    "skipStep": "Pular esta etapa"
   },
   "lonely": {
     "headingPlain": "A solidão é uma dor real.",
