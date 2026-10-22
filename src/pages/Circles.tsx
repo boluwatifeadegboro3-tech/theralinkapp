@@ -47,6 +47,7 @@ export default function Circles() {
   const [reportType, setReportType] = useState('');
   const [reportingCircle, setReportingCircle] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
@@ -76,6 +77,7 @@ export default function Circles() {
   }, [profile]);
 
   const fetchData = async () => {
+    setLoadError(false);
     try {
       // Six independent queries — run them together instead of one after
       // another. The per-membership meeting-link lookup still has to wait
@@ -88,11 +90,13 @@ export default function Circles() {
         { data: inviteData },
         { data: flagData },
       ] = await Promise.all([
-        supabase
-          .from('circles_public')
-          .select('id, title, topic, description, timezone, schedule_text, max_size, agenda_template_id, circle_label, day_of_week, start_time')
-          .order('topic')
-          .order('circle_label'),
+        // circles_public inherits the base circles table's own RLS, which
+        // has no policy letting a non-member see a circle at all — this
+        // RPC is a SECURITY DEFINER function exposing the same safe
+        // columns regardless of membership, so browsing actually works.
+        // The query builder's .order() doesn't apply to RPC results, so
+        // sorting happens client-side below instead.
+        (supabase.rpc as any)('get_discoverable_circles'),
         supabase.from('agenda_templates').select('*').order('phase', { ascending: true }),
         supabase.from('circle_members').select('*').eq('user_id', user!.id),
         supabase.rpc('get_circle_member_counts'),
@@ -106,7 +110,12 @@ export default function Circles() {
         supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
       ]);
 
-      if (circleData) setCircles(circleData as Circle[]);
+      if (circleData) {
+        const sorted = [...(circleData as Circle[])].sort((a, b) =>
+          a.topic === b.topic ? a.circle_label.localeCompare(b.circle_label) : a.topic.localeCompare(b.topic),
+        );
+        setCircles(sorted);
+      }
       if (agendaData) setAgendaTemplates(agendaData as AgendaTemplate[]);
 
       if (memberData) {
@@ -147,6 +156,7 @@ export default function Circles() {
       setHasRiskFlag(flagData && flagData.length > 0);
     } catch (error) {
       console.error('Failed to load circles data:', error);
+      setLoadError(true);
       toast({
         title: t('circlesPage.toasts.couldNotLoadTitle'),
         description: t('circlesPage.toasts.couldNotLoadDesc'),
@@ -523,15 +533,17 @@ export default function Circles() {
               <Card className="border-muted bg-muted/30">
                 <CardContent className="py-6 text-center space-y-3">
                   <p className="text-sm text-muted-foreground">
-                    {t('circlesPage.couldNotLoadCircles')}
+                    {loadError ? t('circlesPage.couldNotLoadCircles') : t('circlesPage.noCirclesAvailable')}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => fetchData()}
-                    className="text-sm font-medium text-primary hover:underline"
-                  >
-                    {t('circlesPage.tryAgain')}
-                  </button>
+                  {loadError && (
+                    <button
+                      type="button"
+                      onClick={() => fetchData()}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      {t('circlesPage.tryAgain')}
+                    </button>
+                  )}
                 </CardContent>
               </Card>
             )}

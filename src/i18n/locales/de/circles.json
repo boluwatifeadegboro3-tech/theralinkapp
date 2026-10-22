@@ -73,6 +73,7 @@
     "explainer": "Kreise sind live, moderatorengeführte Gruppensitzungen. Ein geschulter Moderator startet und leitet jedes Treffen. Sobald Sie Mitglied sind, sehen Sie den Beitrittslink.",
     "riskFlagNotice": "Der Zugang zu Kreisen ist vorübergehend eingeschränkt. Bitte besuchen Sie die <link>Hilfe-Seite</link>.",
     "couldNotLoadCircles": "Wir konnten die Kreise gerade nicht laden. Möglicherweise gab es ein Problem mit Ihrer Verbindung oder bei uns.",
+    "noCirclesAvailable": "Momentan sind keine Kreise zum Beitreten offen. Schau bald wieder vorbei.",
     "tryAgain": "Erneut versuchen",
     "allSessionsFull": "Alle Sitzungen voll",
     "allCirclesFullNotice": "Alle Kreise zu diesem Thema sind derzeit voll. Tragen Sie sich in die Warteliste ein, um benachrichtigt zu werden, sobald ein Platz frei wird oder ein neuer Kreis entsteht.",
