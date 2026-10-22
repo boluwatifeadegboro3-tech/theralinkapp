@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Tôi đang ở đây. Đây là hiện tại.",
     "slowBodyScan": "Quét cơ thể chậm rãi",
     "talkToThera": "Trò chuyện với Thera",
-    "howItWorks": "Ba điểm neo nhỏ để trở lại căn phòng: gọi tên nơi bạn đang ở, nhận ra một điều vẫn còn đúng, và viết nó ra. Sự phân ly giảm đi khi các giác quan của bạn có thứ gì đó thực để bám vào."
+    "howItWorks": "Ba điểm neo nhỏ để trở lại căn phòng: gọi tên nơi bạn đang ở, nhận ra một điều vẫn còn đúng, và viết nó ra. Sự phân ly giảm đi khi các giác quan của bạn có thứ gì đó thực để bám vào.",
+    "anchor02Placeholder": "Bạn đã nhận thấy điều gì?",
+    "stepProgress": "Bước {{current}} / {{total}}",
+    "skipStep": "Bỏ qua bước này",
+    "continueStep": "Tiếp tục"
   },
   "anger": {
     "menuHeadingPlain": "Tức giận là",

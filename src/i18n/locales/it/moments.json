@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Sono qui. Questo è adesso.",
     "slowBodyScan": "Scansione corporea lenta",
     "talkToThera": "Parla con Thera",
-    "howItWorks": "Tre piccoli ancoraggi per tornare nella stanza: nomina dove sei, nota una cosa che è ancora vera, e scrivila. La dissociazione si attenua quando i tuoi sensi hanno qualcosa di reale a cui aggrapparsi."
+    "howItWorks": "Tre piccoli ancoraggi per tornare nella stanza: nomina dove sei, nota una cosa che è ancora vera, e scrivila. La dissociazione si attenua quando i tuoi sensi hanno qualcosa di reale a cui aggrapparsi.",
+    "anchor02Placeholder": "Cosa hai notato?",
+    "stepProgress": "Passo {{current}} di {{total}}",
+    "skipStep": "Salta questo passo",
+    "continueStep": "Continua"
   },
   "anger": {
     "menuHeadingPlain": "La rabbia è",

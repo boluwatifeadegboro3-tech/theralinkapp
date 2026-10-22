@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Ik ben hier. Dit is nu.",
     "slowBodyScan": "Langzame bodyscan",
     "talkToThera": "Praat met Thera",
-    "howItWorks": "Drie kleine ankers terug naar de kamer: benoem waar je bent, merk één ding op dat nog waar is, en schrijf het op. Dissociatie neemt af wanneer je zintuigen iets echts hebben om vast te houden."
+    "howItWorks": "Drie kleine ankers terug naar de kamer: benoem waar je bent, merk één ding op dat nog waar is, en schrijf het op. Dissociatie neemt af wanneer je zintuigen iets echts hebben om vast te houden.",
+    "anchor02Placeholder": "Wat merkte je op?",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan",
+    "continueStep": "Doorgaan"
   },
   "anger": {
     "menuHeadingPlain": "Woede is",

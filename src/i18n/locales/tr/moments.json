@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Buradayım. Bu şu an.",
     "slowBodyScan": "Yavaş vücut taraması",
     "talkToThera": "Thera ile konuş",
-    "howItWorks": "Odaya geri dönmek için üç küçük çapa: nerede olduğunu söyle, hâlâ doğru olan bir şeyi fark et ve yaz. Duyularının tutunacak gerçek bir şeyi olduğunda ayrışma hafifler."
+    "howItWorks": "Odaya geri dönmek için üç küçük çapa: nerede olduğunu söyle, hâlâ doğru olan bir şeyi fark et ve yaz. Duyularının tutunacak gerçek bir şeyi olduğunda ayrışma hafifler.",
+    "anchor02Placeholder": "Ne fark ettin?",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla",
+    "continueStep": "Devam Et"
   },
   "anger": {
     "menuHeadingPlain": "Öfke bir",
