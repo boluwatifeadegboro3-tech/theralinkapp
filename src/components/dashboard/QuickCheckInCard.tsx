@@ -123,11 +123,14 @@ export function QuickCheckInCard() {
   // the quick check-in back to its compact state. Answers are kept.
   useEffect(() => {
     if (!expanded) return;
-    const onDown = (e: PointerEvent) => {
+    // A click only fires after a completed, non-dragged tap — unlike
+    // pointerdown, it doesn't also fire on a scroll gesture's touch-start,
+    // which previously collapsed the card while someone was just reading it.
+    const onClick = (e: MouseEvent) => {
       if (cardRef.current && !cardRef.current.contains(e.target as Node)) setExpanded(false);
     };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
   }, [expanded]);
 
 
@@ -226,7 +229,7 @@ export function QuickCheckInCard() {
   const topics = useMemo(() => [...custom, ...DEFAULT_TOPICS.filter((topic) => !custom.includes(topic))], [custom]);
   const topicLabel = (topic: string) =>
     TOPIC_LABEL_KEYS[topic] ? t(`quickCheckInCard.topics.${TOPIC_LABEL_KEYS[topic]}`) : topic;
-  const canSave = mood !== null && tags.length > 0 && !saving;
+  const canSave = mood !== null && !saving;
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
