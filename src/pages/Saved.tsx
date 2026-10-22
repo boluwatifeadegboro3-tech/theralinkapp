@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import { ArrowLeft, ArrowRight, BookOpen, Check, Footprints, History, MoreHorizontal, PenLine, Sparkles, X, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Footprints, History, MoreHorizontal, PenLine, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 type GroupKey = 'all' | 'writing' | 'exercises' | 'guidedTracks';
@@ -74,9 +75,11 @@ export default function Saved() {
   return (
     <div className="min-h-screen bg-background pb-28">
       <div className="mx-auto max-w-2xl px-5 pt-6">
-        <Button variant="ghost" onClick={() => navigate('/dashboard')} className="mb-6 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" /> {t('savedWorkPage.backToDashboard')}
-        </Button>
+        <SmartBackButton
+          label={t('savedWorkPage.backToDashboard')}
+          className="mb-6 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
+          iconClassName="mr-0"
+        />
 
         <div className="flex items-end justify-between gap-4">
           <div>
