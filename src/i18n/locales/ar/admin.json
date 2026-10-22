@@ -753,7 +753,8 @@
     "cancel": "إلغاء",
     "rejectApplicationBtn": "رفض الطلب",
     "rejectionReasonInlineLabel": "السبب",
-    "reviewedOnLabel": "تمت المراجعة"
+    "reviewedOnLabel": "تمت المراجعة",
+    "toastApproveMissingFields": "لا يمكن الموافقة بعد - حقول مطلوبة ناقصة: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "مراجعة طلب الاعتماد",

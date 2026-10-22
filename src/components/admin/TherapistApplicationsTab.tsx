@@ -479,60 +479,17 @@ export function TherapistApplicationsTab() {
   const handleApprove = async (application: Application) => {
     setProcessingId(application.id);
     try {
-      // Add therapist role and make the profile discoverable BEFORE marking
-      // the application itself 'approved' — the Approve button only renders
-      // for status === 'pending' (see render below), so if either of these
-      // two writes fails, leaving the application 'pending' is what keeps
-      // the admin able to just click Approve again rather than being left
-      // with an "approved" application and no way to retry the part that
-      // actually failed. Both writes are safe to repeat: admin_set_user_role
-      // deletes-then-inserts, and the profile update is a plain overwrite.
-
-      // Uses the admin_set_user_role RPC (delete then insert) rather than an
-      // upsert, since the default conflict target is the row's own id
-      // (always unique) and would never match the existing 'user' role row
-      // from signup - every approval would add a second user_roles row
-      // instead of replacing it, which then makes fetchProfile's own role
-      // lookup ambiguous and unreliable.
-      const { error: roleError } = await supabase.rpc('admin_set_user_role', {
-        p_user_id: application.user_id,
-        p_role: 'therapist',
+      // Grants the therapist role, makes the profile discoverable, and
+      // marks the application approved — all three atomically, with the
+      // same required-field floor missingRequired()/checksFor() already
+      // enforces client-side (disabling the button below) re-checked
+      // server-side, so approving an incomplete profile isn't possible
+      // just by skipping the UI and calling the old three writes directly.
+      const { error } = await supabase.rpc('admin_approve_therapist_application' as any, {
+        _application_id: application.id,
       });
 
-      if (roleError) throw roleError;
-
-      // Update profile with application data + turn on discoverability by default
-      // so approved therapists appear in Find a Therapist immediately. This
-      // write is what actually makes the therapist visible — if it fails,
-      // it must not be swallowed like a fire-and-forget call.
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .update({
-          therapist_bio: application.bio,
-          therapist_specialties: application.specialties,
-          therapist_hourly_rate: application.hourly_rate,
-          therapist_currency: application.currency ?? 'GBP',
-          discoverable: true,
-          discoverable_status: 'approved',
-          discoverable_rejection_reason: null,
-        } as any)
-        .eq('id', application.user_id);
-
-      if (profileError) throw profileError;
-
-      // Only now mark the application itself approved — both writes above
-      // that actually matter for the therapist's visibility have already
-      // succeeded.
-      const { error: updateError } = await supabase
-        .from('therapist_applications')
-        .update({
-          status: 'approved',
-          reviewed_at: new Date().toISOString(),
-          reviewed_by: user?.id,
-        })
-        .eq('id', application.id);
-
-      if (updateError) throw updateError;
+      if (error) throw error;
 
       // Send congratulations email (fire-and-forget — don't block on email errors)
       try {
@@ -552,9 +509,17 @@ export function TherapistApplicationsTab() {
 
       await fetchApplications();
     } catch (error: any) {
+      // Shouldn't normally be reachable — the Approve button below is
+      // already disabled while required fields are missing — but the RPC
+      // re-checks server-side regardless of how it's called, so surface a
+      // readable message rather than the raw "missing_required_fields:..."
+      // exception text if it ever is.
+      const missingMatch = typeof error?.message === 'string' && error.message.match(/^missing_required_fields:(.*)$/);
       toast({
         title: t('therapistApplications.error'),
-        description: error.message || t('therapistApplications.toastApproveFailedDescription'),
+        description: missingMatch
+          ? t('therapistApplications.toastApproveMissingFields', { fields: missingMatch[1].split(',').join(', ') })
+          : error.message || t('therapistApplications.toastApproveFailedDescription'),
         variant: 'destructive',
       });
     } finally {

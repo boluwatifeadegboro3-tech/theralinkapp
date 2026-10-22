@@ -753,7 +753,8 @@
     "cancel": "ยกเลิก",
     "rejectApplicationBtn": "ปฏิเสธใบสมัคร",
     "rejectionReasonInlineLabel": "เหตุผล",
-    "reviewedOnLabel": "ตรวจสอบแล้วเมื่อ"
+    "reviewedOnLabel": "ตรวจสอบแล้วเมื่อ",
+    "toastApproveMissingFields": "ยังอนุมัติไม่ได้ - ข้อมูลที่จำเป็นยังไม่ครบ: {{fields}}"
   },
   "credentialReview": {
     "dialogTitle": "ตรวจสอบใบสมัครหลักฐานคุณสมบัติ",

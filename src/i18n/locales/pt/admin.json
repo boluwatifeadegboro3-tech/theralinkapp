@@ -753,7 +753,8 @@
     "cancel": "Cancelar",
     "rejectApplicationBtn": "Rejeitar Candidatura",
     "rejectionReasonInlineLabel": "Motivo",
-    "reviewedOnLabel": "Revisado"
+    "reviewedOnLabel": "Revisado",
+    "toastApproveMissingFields": "Ainda não é possível aprovar - campos obrigatórios em falta: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Revisar Candidatura de Credenciais",

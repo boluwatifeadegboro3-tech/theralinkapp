@@ -753,7 +753,8 @@
     "cancel": "取消",
     "rejectApplicationBtn": "拒绝申请",
     "rejectionReasonInlineLabel": "原因",
-    "reviewedOnLabel": "审核时间"
+    "reviewedOnLabel": "审核时间",
+    "toastApproveMissingFields": "暂时无法批准——缺少必填字段：{{fields}}。"
   },
   "credentialReview": {
     "dialogTitle": "审核资质申请",

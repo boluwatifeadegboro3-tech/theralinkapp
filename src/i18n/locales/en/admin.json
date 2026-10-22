@@ -180,7 +180,8 @@
     "rejectDialogDescription": "Optionally provide a reason for rejection. This will be visible to the applicant.",
     "rejectReasonPlaceholder": "Reason for rejection (optional)",
     "cancel": "Cancel",
-    "rejectApplicationBtn": "Reject Application"
+    "rejectApplicationBtn": "Reject Application",
+    "toastApproveMissingFields": "Can't approve yet - missing required fields: {{fields}}."
   },
   "tabs": {
     "users": "Users",

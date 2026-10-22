@@ -753,7 +753,8 @@
     "cancel": "취소",
     "rejectApplicationBtn": "신청 거부하기",
     "rejectionReasonInlineLabel": "사유",
-    "reviewedOnLabel": "검토 완료"
+    "reviewedOnLabel": "검토 완료",
+    "toastApproveMissingFields": "아직 승인할 수 없습니다 - 필수 항목 누락: {{fields}}"
   },
   "credentialReview": {
     "dialogTitle": "자격 신청 검토",

@@ -753,7 +753,8 @@
     "cancel": "Anuluj",
     "rejectApplicationBtn": "Odrzuć zgłoszenie",
     "rejectionReasonInlineLabel": "Powód",
-    "reviewedOnLabel": "Sprawdzono"
+    "reviewedOnLabel": "Sprawdzono",
+    "toastApproveMissingFields": "Nie można jeszcze zatwierdzić - brakujące wymagane pola: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Przegląd zgłoszenia kwalifikacji",

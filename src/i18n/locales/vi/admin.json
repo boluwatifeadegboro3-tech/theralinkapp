@@ -753,7 +753,8 @@
     "cancel": "Hủy",
     "rejectApplicationBtn": "Từ Chối Đơn Đăng Ký",
     "rejectionReasonInlineLabel": "Lý do",
-    "reviewedOnLabel": "Đã xem xét"
+    "reviewedOnLabel": "Đã xem xét",
+    "toastApproveMissingFields": "Chưa thể phê duyệt - thiếu các trường bắt buộc: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Xem Xét Đơn Đăng Ký Chứng Chỉ",
