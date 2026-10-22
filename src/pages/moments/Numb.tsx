@@ -145,6 +145,7 @@ export default function Numb() {
           </p>
           <MomentReflection
             momentId="numb"
+            theraRef={note}
             pillBg="rgba(255,255,255,0.5)"
             pillBorder="rgba(47,43,38,0.14)"
             pillText={INK}

@@ -229,6 +229,7 @@ export default function Overthinking() {
           )}
           <MomentReflection
             momentId="overthinking"
+            theraRef={written}
             pillBg="rgba(247,239,228,0.08)"
             pillBorder="rgba(247,239,228,0.22)"
             pillText={CREAM}
