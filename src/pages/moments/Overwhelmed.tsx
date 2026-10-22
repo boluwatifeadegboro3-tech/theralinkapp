@@ -91,11 +91,21 @@ export default function Overwhelmed() {
       why: t('overwhelmed.fallback.why'),
     };
     try {
-      const { data } = await supabase.functions.invoke('overwhelm-next-step', {
-        body: { items: filtered, language: i18n.language },
-      });
-      if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
-        result = data as any;
+      const controller = new AbortController();
+      // Margin above the edge function's own 9s watchdog — this is strictly
+      // a backstop for a hang before the request even reaches the function
+      // (network/proxy-level), which the server watchdog can't cover.
+      const watchdog = setTimeout(() => controller.abort(), 11000);
+      try {
+        const { data } = await supabase.functions.invoke('overwhelm-next-step', {
+          body: { items: filtered, language: i18n.language },
+          signal: controller.signal,
+        });
+        if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
+          result = data as any;
+        }
+      } finally {
+        clearTimeout(watchdog);
       }
     } catch {
       // deterministic fallback above already stands
@@ -104,6 +114,16 @@ export default function Overwhelmed() {
     void persist('overwhelm_next_step', result.step);
     setStep('plan');
   };
+
+  // A reload/revisit while a request was stuck in flight would otherwise
+  // leave this restored straight into a frozen 'thinking' spinner with no
+  // way out (step is persisted before the call starts). Retry instead —
+  // items is restored from the same persisted state, and the watchdogs
+  // above now guarantee this resolves within ~11s even in the worst case.
+  useEffect(() => {
+    if (step === 'thinking') void decideForMe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <MomentChrome background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)">

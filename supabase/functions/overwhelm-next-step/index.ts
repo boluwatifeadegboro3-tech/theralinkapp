@@ -14,6 +14,12 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+// Someone overwhelmed is deliberately waiting on this. Same budget as the
+// sibling personalize-checkin-next-steps function — if the AI gateway
+// stalls, the deterministic fallback below is already the better UX than
+// an indefinite spinner.
+const WATCHDOG_MS = 9000;
+
 // Static fallback plan, used only when the AI gateway is unavailable or
 // errors — translated up front since there's no AI call to carry the
 // language instruction in that path.
@@ -173,23 +179,36 @@ Deno.serve(async (req) => {
       });
     }
 
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          {
-            role: "system",
-            content:
-              "You help someone who feels overwhelmed. You DECIDE for them. Choose the single item that most deserves attention first and give one concrete step that takes under ten minutes. Warm, plain language, no questions, no lists, no emoji. Return JSON only: {\"pick\":string,\"step\":string,\"why\":string}. 'why' is one short reassuring sentence." +
-              buildLanguageInstruction(language),
-          },
-          { role: "user", content: `Carrying right now:\n- ${items.join("\n- ")}` },
-        ],
-        response_format: { type: "json_object" },
-      }),
-    });
+    const controller = new AbortController();
+    const watchdog = setTimeout(() => controller.abort(), WATCHDOG_MS);
+    let res: Response;
+    try {
+      res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        method: "POST",
+        signal: controller.signal,
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "google/gemini-2.5-flash",
+          messages: [
+            {
+              role: "system",
+              content:
+                "You help someone who feels overwhelmed. You DECIDE for them. Choose the single item that most deserves attention first and give one concrete step that takes under ten minutes. Warm, plain language, no questions, no lists, no emoji. Return JSON only: {\"pick\":string,\"step\":string,\"why\":string}. 'why' is one short reassuring sentence." +
+                buildLanguageInstruction(language),
+            },
+            { role: "user", content: `Carrying right now:\n- ${items.join("\n- ")}` },
+          ],
+          response_format: { type: "json_object" },
+        }),
+      });
+    } catch (e) {
+      console.warn("overwhelm-next-step watchdog/error", e);
+      return new Response(JSON.stringify(fallback(items, language)), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    } finally {
+      clearTimeout(watchdog);
+    }
 
     if (!res.ok) {
       return new Response(JSON.stringify(fallback(items, language)), {
