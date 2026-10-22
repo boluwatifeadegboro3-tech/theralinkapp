@@ -2001,6 +2001,10 @@
       "description": "Wir konnten Ihre Bewerbung derzeit nicht genehmigen.",
       "reasonLabel": "Grund",
       "reapply": "Erneut bewerben"
+    },
+    "publicListing": {
+      "title": "Noch nicht öffentlich gelistet",
+      "body": "Dein Profil — einschließlich ob du neue Klienten annimmst — ist gespeichert, erscheint aber erst in „Therapeut finden“, wenn deine Bewerbung genehmigt wurde."
     }
   },
   "profilePage": {

@@ -2001,6 +2001,10 @@
       "description": "Şu anda başvurunuzu onaylayamadık.",
       "reasonLabel": "Sebep",
       "reapply": "Yeniden başvur"
+    },
+    "publicListing": {
+      "title": "Henüz herkese açık olarak listelenmediniz",
+      "body": "Yeni danışan kabul edip etmediğiniz de dahil olmak üzere profiliniz kaydedildi, ancak başvurunuz onaylanana kadar Terapist Bul bölümünde görünmeyecek."
     }
   },
   "profilePage": {

@@ -2001,6 +2001,10 @@
       "description": "Chúng tôi chưa thể duyệt hồ sơ của bạn vào lúc này.",
       "reasonLabel": "Lý do",
       "reapply": "Nộp lại hồ sơ"
+    },
+    "publicListing": {
+      "title": "Chưa được hiển thị công khai",
+      "body": "Hồ sơ của bạn — bao gồm việc bạn có đang nhận khách hàng mới hay không — đã được lưu, nhưng sẽ không xuất hiện trong mục Tìm nhà trị liệu cho đến khi đơn đăng ký của bạn được phê duyệt."
     }
   },
   "profilePage": {

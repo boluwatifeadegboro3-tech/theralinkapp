@@ -2250,6 +2250,10 @@
       "description": "Nie mogliśmy zatwierdzić Twojego zgłoszenia w tej chwili.",
       "reasonLabel": "Powód",
       "reapply": "Złóż ponownie"
+    },
+    "publicListing": {
+      "title": "Jeszcze nie widoczny publicznie",
+      "body": "Twój profil — w tym informacja, czy przyjmujesz nowych klientów — został zapisany, ale nie pojawi się w sekcji Znajdź terapeutę, dopóki Twój wniosek nie zostanie zatwierdzony."
     }
   },
   "profilePage": {

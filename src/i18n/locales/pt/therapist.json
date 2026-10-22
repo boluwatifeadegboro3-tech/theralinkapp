@@ -2001,6 +2001,10 @@
       "description": "Não conseguimos aprovar sua candidatura neste momento.",
       "reasonLabel": "Motivo",
       "reapply": "Candidatar-se novamente"
+    },
+    "publicListing": {
+      "title": "Ainda não listado publicamente",
+      "body": "Seu perfil — incluindo se você está aceitando novos clientes — foi salvo, mas não aparecerá em Encontrar terapeuta até que sua candidatura seja aprovada."
     }
   },
   "profilePage": {
