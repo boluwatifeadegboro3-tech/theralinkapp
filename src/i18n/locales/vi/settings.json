@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Đã lưu, nhưng chưa được niêm yết",
       "liveClientsDescription": "Giờ đây khách hàng có thể khám phá và nhắn tin cho bạn.",
       "profileDeletedTitle": "Đã xóa hồ sơ công khai",
-      "profileDeletedDescription": "Bạn không còn được niêm yết trên trang Tìm chuyên gia trị liệu."
-    }
+      "profileDeletedDescription": "Bạn không còn được niêm yết trên trang Tìm chuyên gia trị liệu.",
+      "savedTitle": "Đã lưu thay đổi",
+      "savedDescription": "Hồ sơ công khai của bạn đã được cập nhật."
+    },
+    "saved": "Đã lưu"
   },
   "notificationSettingsCard": {
     "title": "Thông báo",

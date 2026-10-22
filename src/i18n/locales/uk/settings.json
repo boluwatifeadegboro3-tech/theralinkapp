@@ -301,7 +301,9 @@
       "savedNotListedTitle": "Збережено, але не опубліковано",
       "liveClientsDescription": "Тепер клієнти можуть знайти вас і написати вам.",
       "profileDeletedTitle": "Публічний профіль видалено",
-      "profileDeletedDescription": "Вас більше немає в списку «Знайти терапевта»."
+      "profileDeletedDescription": "Вас більше немає в списку «Знайти терапевта».",
+      "savedTitle": "Зміни збережено",
+      "savedDescription": "Ваш публічний профіль оновлено."
     },
     "bioCounter": "{{count}}/280",
     "modalitySuggestions": [
@@ -326,7 +328,8 @@
       "Гінді",
       "Китайська (мандаринська)",
       "Кантонська"
-    ]
+    ],
+    "saved": "Збережено"
   },
   "notificationSettingsCard": {
     "title": "Сповіщення",

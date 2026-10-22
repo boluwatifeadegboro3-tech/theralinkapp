@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Enregistré, mais non répertorié",
       "liveClientsDescription": "Les clients peuvent désormais vous découvrir et vous envoyer des messages.",
       "profileDeletedTitle": "Profil public supprimé",
-      "profileDeletedDescription": "Vous n'êtes plus répertorié sur Trouver un Thérapeute."
-    }
+      "profileDeletedDescription": "Vous n'êtes plus répertorié sur Trouver un Thérapeute.",
+      "savedTitle": "Modifications enregistrées",
+      "savedDescription": "Votre profil public a été mis à jour."
+    },
+    "saved": "Enregistré"
   },
   "notificationSettingsCard": {
     "title": "Notifications",

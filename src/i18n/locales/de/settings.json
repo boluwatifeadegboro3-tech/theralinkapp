@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Gespeichert, aber nicht gelistet",
       "liveClientsDescription": "Klienten können Sie jetzt finden und Ihnen schreiben.",
       "profileDeletedTitle": "Öffentliches Profil gelöscht",
-      "profileDeletedDescription": "Sie sind nicht mehr auf „Therapeut finden“ gelistet."
-    }
+      "profileDeletedDescription": "Sie sind nicht mehr auf „Therapeut finden“ gelistet.",
+      "savedTitle": "Änderungen gespeichert",
+      "savedDescription": "Dein öffentliches Profil wurde aktualisiert."
+    },
+    "saved": "Gespeichert"
   },
   "notificationSettingsCard": {
     "title": "Benachrichtigungen",

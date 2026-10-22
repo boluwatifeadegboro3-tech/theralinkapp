@@ -297,8 +297,11 @@
       "removedTitle": "सार्वजनिक पेज से हटाया गया",
       "savedNotListedTitle": "सहेजा गया, लेकिन सूचीबद्ध नहीं",
       "updateFailedTitle": "आपकी लिस्टिंग अपडेट नहीं हो सकी",
-      "uploadFailedTitle": "अपलोड विफल"
-    }
+      "uploadFailedTitle": "अपलोड विफल",
+      "savedTitle": "बदलाव सहेजे गए",
+      "savedDescription": "आपकी सार्वजनिक प्रोफ़ाइल अपडेट कर दी गई है।"
+    },
+    "saved": "सहेजा गया"
   },
   "notificationSettingsCard": {
     "checkinReminder": {

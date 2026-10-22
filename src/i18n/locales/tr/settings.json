@@ -299,7 +299,9 @@
       "profileDeletedTitle": "Herkese açık profil silindi",
       "profileDeletedDescription": "Artık Terapist Bul'da listelenmiyorsunuz.",
       "errorTitle": "Hata",
-      "savedNotListedTitle": "Kaydedildi, ancak listelenmedi"
+      "savedNotListedTitle": "Kaydedildi, ancak listelenmedi",
+      "savedTitle": "Değişiklikler kaydedildi",
+      "savedDescription": "Herkese açık profiliniz güncellendi."
     },
     "bioCounter": "{{count}}/280",
     "accreditationBodyLabel": "Akreditasyon kurumu",
@@ -326,7 +328,8 @@
       "Hintçe",
       "Mandarin Çincesi",
       "Kantonca"
-    ]
+    ],
+    "saved": "Kaydedildi"
   },
   "notificationSettingsCard": {
     "description": "Hangi güncellemeleri almak istediğinizi seçin.",
