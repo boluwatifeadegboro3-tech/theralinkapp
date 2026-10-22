@@ -753,7 +753,8 @@
     "cancel": "Скасувати",
     "rejectApplicationBtn": "Відхилити заявку",
     "rejectionReasonInlineLabel": "Причина",
-    "reviewedOnLabel": "Розглянуто"
+    "reviewedOnLabel": "Розглянуто",
+    "toastApproveMissingFields": "Поки що не можна схвалити - відсутні обов'язкові поля: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Розгляд заявки на підтвердження кваліфікації",

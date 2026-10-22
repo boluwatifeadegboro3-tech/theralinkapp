@@ -753,7 +753,8 @@
     "cancel": "Annuler",
     "rejectApplicationBtn": "Rejeter la Candidature",
     "rejectionReasonInlineLabel": "Motif",
-    "reviewedOnLabel": "Examinée"
+    "reviewedOnLabel": "Examinée",
+    "toastApproveMissingFields": "Impossible d'approuver pour le moment - champs obligatoires manquants : {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Examiner la Candidature de Qualification",

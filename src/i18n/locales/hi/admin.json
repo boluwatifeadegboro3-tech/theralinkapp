@@ -753,7 +753,8 @@
     "cancel": "रद्द करें",
     "rejectApplicationBtn": "आवेदन अस्वीकृत करें",
     "rejectionReasonInlineLabel": "कारण",
-    "reviewedOnLabel": "समीक्षा की गई"
+    "reviewedOnLabel": "समीक्षा की गई",
+    "toastApproveMissingFields": "अभी स्वीकृत नहीं किया जा सकता - आवश्यक फ़ील्ड गायब हैं: {{fields}}।"
   },
   "credentialReview": {
     "dialogTitle": "प्रमाण-पत्र आवेदन की समीक्षा करें",

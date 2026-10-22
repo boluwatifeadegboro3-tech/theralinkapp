@@ -753,7 +753,8 @@
     "cancel": "Annuleren",
     "rejectApplicationBtn": "Aanvraag afwijzen",
     "rejectionReasonInlineLabel": "Reden",
-    "reviewedOnLabel": "Beoordeeld"
+    "reviewedOnLabel": "Beoordeeld",
+    "toastApproveMissingFields": "Kan nog niet worden goedgekeurd - ontbrekende verplichte velden: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Aanvraag voor kwalificaties beoordelen",

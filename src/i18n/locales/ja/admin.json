@@ -753,7 +753,8 @@
     "cancel": "キャンセル",
     "rejectApplicationBtn": "申請を却下する",
     "rejectionReasonInlineLabel": "理由",
-    "reviewedOnLabel": "審査済み"
+    "reviewedOnLabel": "審査済み",
+    "toastApproveMissingFields": "まだ承認できません - 必須項目が未入力です: {{fields}}"
   },
   "credentialReview": {
     "dialogTitle": "資格申請の確認",

@@ -753,7 +753,8 @@
     "cancel": "Отмена",
     "rejectApplicationBtn": "Отклонить заявку",
     "rejectionReasonInlineLabel": "Причина",
-    "reviewedOnLabel": "Рассмотрено"
+    "reviewedOnLabel": "Рассмотрено",
+    "toastApproveMissingFields": "Пока нельзя одобрить - отсутствуют обязательные поля: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Рассмотрение заявки на подтверждение квалификации",
