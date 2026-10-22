@@ -218,10 +218,22 @@ export default function Admin() {
 
   const handleRoleChange = async (userId: string, newRole: string) => {
     try {
-      const { error } = await supabase.rpc('admin_set_user_role', {
-        p_user_id: userId,
-        p_role: newRole as any,
-      });
+      // Moving someone OFF the therapist role needs more than swapping
+      // user_roles: they must also lose Find a Therapist visibility and
+      // every client connection, or they stay reachable as a therapist
+      // despite the role change. admin_demote_therapist() does the role
+      // change plus that cleanup atomically; every other transition keeps
+      // using the plain role-setter.
+      const wasTherapist = getUserRole(userId) === 'therapist';
+      const { error } = wasTherapist && newRole !== 'therapist'
+        ? await supabase.rpc('admin_demote_therapist' as any, {
+            _user_id: userId,
+            _new_role: newRole,
+          })
+        : await supabase.rpc('admin_set_user_role', {
+            p_user_id: userId,
+            p_role: newRole as any,
+          });
       if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.roleUpdatedTitle'), description: t('adminPage.toasts.roleUpdatedDesc', { role: newRole }) });
