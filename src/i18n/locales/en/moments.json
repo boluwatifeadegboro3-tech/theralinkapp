@@ -694,7 +694,9 @@
     "talkToTheraBody": "Not a replacement for real connection. Just a presence right now.",
     "enoughForNow": "that's enough for now",
     "done": "You said it somewhere. That's not nothing.",
-    "howItWorks": "Three ways to feel less alone: write what you'd say to someone, even if you never send it; find people in a Circle; or talk it through with Thera. Do any of them, in any order."
+    "howItWorks": "Three steps, taken one at a time: write what you'd say to someone, even if you never send it; then reach for one small connection in real life; then talk it through with Thera, always here after. Skip ahead whenever you need to.",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step"
   },
   "panicky": {
     "headingPlain": "Your body is alarming.",

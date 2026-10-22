@@ -694,7 +694,9 @@
     "talkToTheraBody": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này.",
     "enoughForNow": "vậy là đủ cho bây giờ",
     "done": "Bạn đã nói điều đó ở đâu đó. Đó không phải là không có gì.",
-    "howItWorks": "Ba cách để cảm thấy ít cô đơn hơn: viết những gì bạn muốn nói với ai đó, dù không bao giờ gửi; tìm người trong một Circle; hoặc nói chuyện với Thera. Làm một trong số đó, theo bất kỳ thứ tự nào."
+    "howItWorks": "Ba bước, từng bước một: viết điều bạn muốn nói với ai đó, dù bạn không bao giờ gửi nó; sau đó tìm một kết nối nhỏ trong đời thực; rồi trò chuyện về điều đó với Thera, luôn ở đây sau cùng. Bỏ qua một bước bất cứ khi nào bạn cần.",
+    "stepProgress": "Bước {{current}} / {{total}}",
+    "skipStep": "Bỏ qua bước này"
   },
   "panicky": {
     "headingPlain": "Cơ thể bạn đang báo động.",

@@ -694,7 +694,9 @@
     "talkToTheraBody": "Geen vervanging voor echte verbinding. Gewoon nu even aanwezig zijn.",
     "enoughForNow": "dat is voorlopig genoeg",
     "done": "Je hebt het ergens gezegd. Dat is niet niks.",
-    "howItWorks": "Drie manieren om je minder alleen te voelen: schrijf wat je tegen iemand zou zeggen, ook als je het nooit verstuurt; vind mensen in een Circle; of praat erover met Thera. Doe er een, in welke volgorde dan ook."
+    "howItWorks": "Drie stappen, één voor één: schrijf wat je tegen iemand zou zeggen, ook al verstuur je het nooit; zoek daarna één kleine verbinding in het echte leven; praat er daarna over met Thera, altijd aanwezig. Sla een stap over wanneer je dat nodig hebt.",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan"
   },
   "panicky": {
     "headingPlain": "Je lichaam slaat alarm.",

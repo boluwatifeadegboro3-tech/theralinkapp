@@ -694,7 +694,9 @@
     "talkToTheraBody": "No sustituye una conexión real. Solo una presencia por ahora.",
     "enoughForNow": "es suficiente por ahora",
     "done": "Lo dijiste en algún lugar. Eso no es poca cosa.",
-    "howItWorks": "Tres formas de sentirte menos solo: escribe lo que le dirías a alguien, aunque nunca lo envíes; encuentra personas en un Círculo; o háblalo con Thera. Haz cualquiera de ellas, en cualquier orden."
+    "howItWorks": "Tres pasos, uno a la vez: escribe lo que le dirías a alguien, aunque nunca lo envíes; luego busca una pequeña conexión en la vida real; después háblalo con Thera, siempre disponible. Salta un paso cuando lo necesites.",
+    "stepProgress": "Paso {{current}} de {{total}}",
+    "skipStep": "Saltar este paso"
   },
   "panicky": {
     "headingPlain": "Tu cuerpo está dando la alarma.",
