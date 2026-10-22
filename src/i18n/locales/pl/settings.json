@@ -324,9 +324,12 @@
       "savedNotListedTitle": "Zapisano, ale nie opublikowano",
       "liveClientsDescription": "Klienci mogą Cię teraz znaleźć i wysłać wiadomość.",
       "profileDeletedTitle": "Publiczny profil usunięty",
-      "profileDeletedDescription": "Nie jesteś już widoczny/a na stronie Znajdź terapeutę."
+      "profileDeletedDescription": "Nie jesteś już widoczny/a na stronie Znajdź terapeutę.",
+      "savedTitle": "Zmiany zapisane",
+      "savedDescription": "Twój publiczny profil został zaktualizowany."
     },
-    "bioCounter": "{{count}}/280"
+    "bioCounter": "{{count}}/280",
+    "saved": "Zapisano"
   },
   "notificationSettingsCard": {
     "title": "Powiadomienia",

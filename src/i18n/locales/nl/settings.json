@@ -302,7 +302,9 @@
       "savedNotListedTitle": "Opgeslagen, maar niet vermeld",
       "liveClientsDescription": "Cliënten kunnen u nu vinden en berichten sturen.",
       "profileDeletedTitle": "Openbaar profiel verwijderd",
-      "profileDeletedDescription": "U staat niet meer vermeld op Vind een therapeut."
+      "profileDeletedDescription": "U staat niet meer vermeld op Vind een therapeut.",
+      "savedTitle": "Wijzigingen opgeslagen",
+      "savedDescription": "Je openbare profiel is bijgewerkt."
     },
     "modalitySuggestions": [
       "Integratief",
@@ -326,7 +328,8 @@
       "Hindi",
       "Mandarijn",
       "Kantonees"
-    ]
+    ],
+    "saved": "Opgeslagen"
   },
   "notificationSettingsCard": {
     "title": "Meldingen",

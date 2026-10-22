@@ -325,8 +325,11 @@
       "savedNotListedTitle": "保存しましたが、未公開です",
       "liveClientsDescription": "クライアントがあなたを見つけ、メッセージを送れるようになりました。",
       "profileDeletedTitle": "公開プロフィールを削除しました",
-      "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。"
-    }
+      "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。",
+      "savedTitle": "変更を保存しました",
+      "savedDescription": "公開プロフィールを更新しました。"
+    },
+    "saved": "保存しました"
   },
   "notificationSettingsCard": {
     "title": "通知",

@@ -404,8 +404,11 @@
       "savedNotListedTitle": "Saved, but not listed",
       "liveClientsDescription": "Clients can now discover and message you.",
       "profileDeletedTitle": "Public profile deleted",
-      "profileDeletedDescription": "You are no longer listed on Find a Therapist."
-    }
+      "profileDeletedDescription": "You are no longer listed on Find a Therapist.",
+      "savedTitle": "Changes saved",
+      "savedDescription": "Your public profile has been updated."
+    },
+    "saved": "Saved"
   },
   "notificationSettingsCard": {
     "title": "Notifications",

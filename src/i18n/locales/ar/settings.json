@@ -325,8 +325,11 @@
       "savedNotListedTitle": "تم الحفظ، لكن لم يتم الإدراج",
       "liveClientsDescription": "يمكن للعملاء الآن اكتشافك ومراسلتك.",
       "profileDeletedTitle": "تم حذف الملف العام",
-      "profileDeletedDescription": "لم تعد مدرجاً في صفحة ابحث عن معالج."
-    }
+      "profileDeletedDescription": "لم تعد مدرجاً في صفحة ابحث عن معالج.",
+      "savedTitle": "تم حفظ التغييرات",
+      "savedDescription": "تم تحديث ملفك الشخصي العام."
+    },
+    "saved": "تم الحفظ"
   },
   "notificationSettingsCard": {
     "title": "الإشعارات",

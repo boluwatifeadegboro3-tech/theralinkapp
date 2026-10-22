@@ -325,8 +325,11 @@
       "savedNotListedTitle": "บันทึกแล้ว แต่ยังไม่แสดงรายชื่อ",
       "liveClientsDescription": "ตอนนี้ผู้รับบริการสามารถค้นพบและส่งข้อความถึงคุณได้แล้ว",
       "profileDeletedTitle": "ลบโปรไฟล์สาธารณะแล้ว",
-      "profileDeletedDescription": "คุณไม่แสดงอยู่ในหน้าค้นหานักบำบัดอีกต่อไป"
-    }
+      "profileDeletedDescription": "คุณไม่แสดงอยู่ในหน้าค้นหานักบำบัดอีกต่อไป",
+      "savedTitle": "บันทึกการเปลี่ยนแปลงแล้ว",
+      "savedDescription": "อัปเดตโปรไฟล์สาธารณะของคุณแล้ว"
+    },
+    "saved": "บันทึกแล้ว"
   },
   "notificationSettingsCard": {
     "title": "การแจ้งเตือน",

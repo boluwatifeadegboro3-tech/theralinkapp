@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Tersimpan, tetapi belum dicantumkan",
       "liveClientsDescription": "Klien kini dapat menemukan dan mengirim pesan kepada Anda.",
       "profileDeletedTitle": "Profil publik dihapus",
-      "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis."
-    }
+      "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis.",
+      "savedTitle": "Perubahan disimpan",
+      "savedDescription": "Profil publik Anda telah diperbarui."
+    },
+    "saved": "Tersimpan"
   },
   "notificationSettingsCard": {
     "title": "Notifikasi",

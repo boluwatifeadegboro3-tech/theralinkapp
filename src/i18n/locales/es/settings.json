@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Guardado, pero no listado",
       "liveClientsDescription": "Los clientes ahora pueden descubrirte y enviarte mensajes.",
       "profileDeletedTitle": "Perfil público eliminado",
-      "profileDeletedDescription": "Ya no apareces en Encontrar un Terapeuta."
-    }
+      "profileDeletedDescription": "Ya no apareces en Encontrar un Terapeuta.",
+      "savedTitle": "Cambios guardados",
+      "savedDescription": "Tu perfil público se ha actualizado."
+    },
+    "saved": "Guardado"
   },
   "notificationSettingsCard": {
     "title": "Notificaciones",

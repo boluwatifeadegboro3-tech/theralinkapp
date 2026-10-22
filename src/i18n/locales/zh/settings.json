@@ -325,8 +325,11 @@
       "savedNotListedTitle": "已保存，但尚未上线列示",
       "liveClientsDescription": "客户现在可以发现并联系您了。",
       "profileDeletedTitle": "公开档案已删除",
-      "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。"
-    }
+      "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。",
+      "savedTitle": "更改已保存",
+      "savedDescription": "您的公开资料已更新。"
+    },
+    "saved": "已保存"
   },
   "notificationSettingsCard": {
     "title": "通知",
