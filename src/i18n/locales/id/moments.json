@@ -694,7 +694,9 @@
     "talkToTheraBody": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang.",
     "enoughForNow": "itu sudah cukup untuk sekarang",
     "done": "Anda sudah mengatakannya di suatu tempat. Itu bukan hal yang kecil.",
-    "howItWorks": "Tiga cara merasa kurang sendirian: tulis apa yang ingin kamu katakan pada seseorang, meski tak pernah dikirim; temukan orang di Circle; atau bicarakan dengan Thera. Lakukan salah satu, dengan urutan apa pun."
+    "howItWorks": "Tiga langkah, satu per satu: tulis apa yang akan kamu katakan pada seseorang, meski tak pernah dikirim; lalu coba satu koneksi kecil di dunia nyata; kemudian bicarakan dengan Thera, yang selalu ada setelahnya. Lewati langkah kapan pun kamu perlu.",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini"
   },
   "panicky": {
     "headingPlain": "Tubuh Anda sedang berbunyi alarm.",

@@ -694,7 +694,9 @@
     "talkToTheraBody": "Nie zastępuje prawdziwej więzi. Tylko obecność w tej chwili.",
     "enoughForNow": "na razie wystarczy",
     "done": "Powiedziałeś/aś to gdzieś. To niemało.",
-    "howItWorks": "Trzy sposoby, by czuć się mniej samotnym: napisz, co powiedziałbyś komuś, nawet jeśli nigdy tego nie wyślesz; znajdź ludzi w Kręgu; albo porozmawiaj o tym z Therą. Zrób jedno z nich, w dowolnej kolejności."
+    "howItWorks": "Trzy kroki, jeden po drugim: napisz, co powiedziałbyś komuś, nawet jeśli nigdy tego nie wyślesz; potem poszukaj jednej małej więzi w prawdziwym życiu; następnie porozmawiaj o tym z Therą, zawsze dostępną potem. Pomiń krok, kiedy tylko potrzebujesz.",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok"
   },
   "panicky": {
     "headingPlain": "Twoje ciało bije na alarm.",

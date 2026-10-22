@@ -694,7 +694,9 @@
     "talkToTheraBody": "Gerçek bağlantının yerini tutmaz. Şu an sadece bir varlık.",
     "enoughForNow": "şimdilik bu kadar yeter",
     "done": "Bunu bir yerde söyledin. Bu az bir şey değil.",
-    "howItWorks": "Daha az yalnız hissetmenin üç yolu: birine söyleyeceğin şeyi yaz, asla göndermesen de; bir Circle'da insanlar bul; ya da Thera ile konuş. Hangisini istersen yap, hangi sırayla istersen."
+    "howItWorks": "Üç adım, birer birer: birine söyleyeceğin şeyi yaz, hiç göndermesen bile; sonra gerçek hayatta küçük bir bağlantı kur; ardından bunu Thera ile konuş, her zaman orada. İhtiyaç duyduğunda bir adımı atla.",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla"
   },
   "panicky": {
     "headingPlain": "Vücudun alarm veriyor.",
