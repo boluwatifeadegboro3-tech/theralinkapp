@@ -11,6 +11,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { currencyOptions } from '@/lib/currencyUtils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
@@ -390,7 +392,16 @@ export function TherapistProfileView({
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">{t('therapistProfileView.fields.currency')}</Label>
-              <Input value={profile.therapist_currency || ''} onChange={(e) => set('therapist_currency', e.target.value.toUpperCase())} placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
+              <Select value={profile.therapist_currency || ''} onValueChange={(v) => set('therapist_currency', v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {currencyOptions(t).map(({ code, label }) => (
+                    <SelectItem key={code} value={code}>{label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>

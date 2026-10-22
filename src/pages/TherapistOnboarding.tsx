@@ -21,6 +21,7 @@ import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge'
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
+import { CURRENCY_CODES, detectDefaultCurrency } from '@/lib/currencyUtils';
 import {
   resolveBetweenSessionOptions,
   resolveReviewCadenceOptions,
@@ -62,8 +63,6 @@ const ACCREDITATION_BODIES = [
   'Consejo / Colegio de Psicólogos (Latin America)',
   'Other',
 ];
-const FEE_CURRENCIES = ['GBP', 'EUR', 'USD', 'CAD', 'AUD', 'NGN', 'ZAR', 'AED'];
-
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONE_ICONS = [Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, Check];
@@ -146,7 +145,7 @@ export default function TherapistOnboarding() {
   };
   const [sessionFormat, setSessionFormat] = useState<'in_person' | 'online' | 'both'>('both');
   const [feeAmount, setFeeAmount] = useState('');
-  const [feeCurrency, setFeeCurrency] = useState('GBP');
+  const [feeCurrency, setFeeCurrency] = useState(() => detectDefaultCurrency());
   const [slidingScale, setSlidingScale] = useState(false);
   const [availability, setAvailability] = useState<string[]>([]);
   const [acceptingClients, setAcceptingClients] = useState(true);
@@ -1022,7 +1021,7 @@ export default function TherapistOnboarding() {
                       <Select value={feeCurrency} onValueChange={setFeeCurrency}>
                         <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          {FEE_CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                          {CURRENCY_CODES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <Input type="number" inputMode="decimal" min={0}
