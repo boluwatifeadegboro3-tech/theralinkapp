@@ -64,6 +64,10 @@ export function AppTour() {
   // screen: the tour is hidden (not ended) until that event fires, then it
   // resumes at the next step on its own.
   const [awaitingResume, setAwaitingResume] = useState<string | null>(null);
+  // When awaitingResume was set, so a long-abandoned wait doesn't get
+  // resumed by some unrelated later save of the same kind (see the listener
+  // effect below for why that matters).
+  const awaitingResumeAtRef = useRef<number | null>(null);
 
   const pathRef = useRef(location.pathname);
   pathRef.current = location.pathname;
@@ -317,11 +321,20 @@ export function AppTour() {
     try {
       const raw = sessionStorage.getItem(TOUR_RESUME_KEY);
       if (!raw) return;
-      const saved = JSON.parse(raw) as { profileId?: string; step?: number; role?: string; origin?: string };
+      const saved = JSON.parse(raw) as { profileId?: string; step?: number; role?: string; origin?: string; savedAt?: number };
       if (saved.profileId !== profile.id || saved.role !== storageKey || saved.origin !== location.pathname) return;
+      // A marker left over from an action step whose destination the person
+      // never came back from (closed the tab's work, got distracted, etc.)
+      // used to sit in sessionStorage indefinitely — any later, unrelated
+      // visit to the dashboard/console home within the same tab session
+      // would pop the tour back up out of nowhere. Treat it as stale past a
+      // short window instead of resuming.
+      const RESUME_WINDOW_MS = 15 * 60 * 1000;
+      const isStale = !saved.savedAt || Date.now() - saved.savedAt > RESUME_WINDOW_MS;
+      sessionStorage.removeItem(TOUR_RESUME_KEY);
+      if (isStale) return;
       if (typeof saved.step === 'number') setStep(Math.max(0, Math.min(saved.step, steps.length - 1)));
       setVisible(true);
-      sessionStorage.removeItem(TOUR_RESUME_KEY);
     } catch { /* storage unavailable */ }
   }, [location.pathname, profile?.id, steps.length, storageKey]);
 
@@ -414,10 +427,22 @@ export function AppTour() {
   }, []);
 
   // Resume a paused necessary-setup step once its screen reports a save.
+  // The save events this listens for (e.g. THERAPIST_SETUP_SAVED_EVENT) are
+  // fired by general-purpose save actions the person can trigger at any
+  // later, unrelated time — not just the one the tour sent them to do. If
+  // they abandoned the tour on that step and never came back, awaitingResume
+  // would otherwise sit set indefinitely (this component never remounts),
+  // so the very next ordinary save of that kind - possibly days later -
+  // would pop the tour back up out of nowhere. Only resume within a short
+  // window of the action actually being taken.
   useEffect(() => {
     if (!awaitingResume) return;
+    const RESUME_WINDOW_MS = 15 * 60 * 1000;
     const onSaved = () => {
+      const startedAt = awaitingResumeAtRef.current;
       setAwaitingResume(null);
+      awaitingResumeAtRef.current = null;
+      if (startedAt && Date.now() - startedAt > RESUME_WINDOW_MS) return;
       setStep((s) => Math.min(s + 1, steps.length - 1));
       setVisible(true);
     };
@@ -475,12 +500,14 @@ export function AppTour() {
         role: storageKey,
         step,
         origin: isTherapist ? '/therapist' : '/dashboard',
+        savedAt: Date.now(),
       }));
     } catch { /* storage unavailable */ }
     current.action?.onClick();
     if (current.pausesTourFor) {
       // Hide (not end) — the effect above resumes at the next step once
       // the destination screen reports the person actually saved.
+      awaitingResumeAtRef.current = Date.now();
       setAwaitingResume(current.pausesTourFor);
       setVisible(false);
     } else {
