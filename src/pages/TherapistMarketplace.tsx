@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,7 @@ import {
   type DiscoverableTherapist,
 } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
-import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
+import { TherapistCardShell } from '@/components/findSupport/TherapistCard';
 
 // Match Find Support palette so both surfaces feel like one product.
 const FOREST = 'hsl(var(--forest-soft))';
@@ -26,57 +26,6 @@ const CREAM = 'hsl(var(--cream))';
 const SAGE_PALE = 'hsl(var(--sage-pale))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
-
-const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
-function avatarColorFor(id: string) {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-  return AVATAR_COLORS[h % AVATAR_COLORS.length];
-}
-function initialsOf(name: string) {
-  return name.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0]?.toUpperCase()).join('') || '?';
-}
-
-function Avatar({ name, src, id, size = 52 }: { name: string; src?: string | null; id: string; size?: number }) {
-  if (src) {
-    return (
-      <img
-        src={src}
-        alt={name}
-        className="rounded-full object-cover shrink-0"
-        style={{ width: size, height: size }}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-      />
-    );
-  }
-  return (
-    <div
-      className="rounded-full flex items-center justify-center shrink-0 text-cream font-semibold"
-      style={{
-        width: size,
-        height: size,
-        background: avatarColorFor(id),
-        fontSize: size * 0.36,
-        fontFamily: "'Cormorant Garamond', serif",
-      }}
-    >
-      {initialsOf(name)}
-    </div>
-  );
-}
-
-function Tag({ label }: { label: string }) {
-  return (
-    <span
-      className="text-[11px] font-medium rounded-full px-2.5 py-1 text-[#5a564e] dark:text-[#c7c2b6]"
-      style={{ background: 'var(--neutral-skeleton)', border: '1px solid var(--neutral-divider)' }}
-    >
-      {label}
-    </span>
-  );
-}
 
 function Card({
   t,
@@ -94,103 +43,45 @@ function Card({
   onOpen: (id: string) => void;
 }) {
   const { t: translate } = useTranslation('therapist');
-  const name = t.public_display_name || t.nickname || translate('marketplace.therapistFallback');
-  const tags = (t.public_focus_areas || []).slice(0, 3);
-  const availability =
-    t.public_accepting_clients === false ? translate('marketplace.currentlyFull') : translate('marketplace.acceptingClients');
   return (
-    <div
-      className="rounded-[20px] p-5 flex flex-col h-full"
-      style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}
-    >
-      <button
-        type="button"
-        onClick={() => onOpen(t.id)}
-        className="group relative text-left w-full flex-1 rounded-xl -m-1 p-1 transition-colors hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-      >
-        <ChevronRight
-          className="absolute right-1 top-1 h-4 w-4 opacity-40 transition-all group-hover:opacity-80 group-hover:translate-x-0.5"
-          style={{ color: FOREST_DEEP }}
-          aria-hidden="true"
-        />
-        <div className="flex gap-3 mb-3 pr-5">
-          <Avatar name={name} src={t.therapist_avatar_url || t.public_photo_url} id={t.id} />
-          <div className="min-w-0 flex-1">
-            <h3
-              className="text-[17px] leading-tight font-semibold truncate group-hover:underline"
-              style={{ color: 'hsl(var(--foreground))' }}
+    <TherapistCardShell
+      t={t}
+      onOpen={onOpen}
+      footer={
+        pending ? (
+          <div className="grid grid-cols-2 gap-2">
+            <div
+              className="text-[13px] font-semibold rounded-full py-2.5 text-center"
+              style={{ background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }}
             >
-              {name}
-            </h3>
-            <p className="text-[12px] mt-0.5" style={{ color: INK_SOFT }}>
-              {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || translate('marketplace.therapistFallbackLabel')}
-            </p>
-            {t.lgbtq_affirming && (
-              <div className="mt-1.5">
-                <LgbtqAffirmingBadge compact />
-              </div>
-            )}
-            {tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {tags.map((tg) => <Tag key={tg} label={tg} />)}
-              </div>
-            )}
+              {translate('marketplace.requested')}
+            </div>
+            <button
+              type="button"
+              onClick={() => onCancel(t.id)}
+              className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
+              style={{ background: 'hsl(var(--card))', color: 'var(--negative-fg)', border: '1px solid var(--negative-border)' }}
+            >
+              {translate('marketplace.cancelRequest')}
+            </button>
           </div>
-        </div>
-
-        {t.public_bio && (
-          <p className="text-[13.5px] leading-relaxed line-clamp-2 mb-3" style={{ color: INK }}>
-            {t.public_bio}
-          </p>
-        )}
-
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <p className="text-[12px]" style={{ color: FOREST_DEEP }}>
-            {availability}
-          </p>
-          <span
-            className="text-[11.5px] font-medium inline-flex items-center gap-0.5 opacity-70 group-hover:opacity-100"
-            style={{ color: FOREST_DEEP }}
-          >
-            {translate('marketplace.viewProfile')}
-            <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          </span>
-        </div>
-      </button>
-
-      {pending ? (
-        <div className="grid grid-cols-2 gap-2">
-          <div
-            className="text-[13px] font-semibold rounded-full py-2.5 text-center"
-            style={{ background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }}
-          >
-            {translate('marketplace.requested')}
-          </div>
+        ) : (
           <button
             type="button"
-            onClick={() => onCancel(t.id)}
+            onClick={() => !requested && onRequest(t.id)}
+            disabled={requested}
             className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
-            style={{ background: 'hsl(var(--card))', color: 'var(--negative-fg)', border: '1px solid var(--negative-border)' }}
+            style={
+              requested
+                ? { background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }
+                : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
+            }
           >
-            {translate('marketplace.cancelRequest')}
+            {requested ? translate('marketplace.connected') : translate('marketplace.requestSession')}
           </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => !requested && onRequest(t.id)}
-          disabled={requested}
-          className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
-          style={
-            requested
-              ? { background: 'var(--positive-bg)', color: 'var(--positive-fg)', border: '1px solid var(--positive-border)' }
-              : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
-          }
-        >
-          {requested ? translate('marketplace.connected') : translate('marketplace.requestSession')}
-        </button>
-      )}
-    </div>
+        )
+      }
+    />
   );
 }
 
