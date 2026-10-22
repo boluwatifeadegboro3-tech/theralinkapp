@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Đã ghi lại",
-    "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó"
+    "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó",
+    "howToSummary": "Cái lạnh làm chậm nhịp tim của bạn trong vài giây bằng cách kích hoạt phản xạ lặn của cơ thể. Thực hiện cả ba bước theo thứ tự, hoặc bỏ qua bằng \"Next step\" khi bạn đã sẵn sàng.",
+    "howToSteps": [
+      "Vẩy hoặc áp vật lạnh lên mặt hoặc cổ tay trong suốt thời gian của bước đó.",
+      "Dùng \"Next step\" để chuyển bước sớm, hoặc để bộ đếm giờ chạy hết — cả hai cách đều giúp bạn tiến tới.",
+      "Sau bước cuối, hãy để ý hơi thở của mình trước khi chạm \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Không thể lưu điều này — vẫn được tính, nhưng chúng tôi không thể ghi lại nó",
-    "oneWordPlaceholder": "Một từ"
+    "oneWordPlaceholder": "Một từ",
+    "howToSummary": "Gọi tên một cảm xúc bằng một từ duy nhất giúp làm dịu phần não đang tạo ra nó. Chọn một từ, ở lại với nó trong một khoảng dừng ngắn, rồi nói cảm giác như thế nào.",
+    "howToSteps": [
+      "Chạm vào một trong các từ được gợi ý, hoặc tự nhập từ của bạn.",
+      "Nói câu đó với chính mình và để từ đó ở đó mà không cố sửa nó.",
+      "Chờ hết khoảng dừng ngắn, hoặc chạm \"Skip the pause\" nếu bạn sẵn sàng sớm hơn.",
+      "Chạm \"I'm done\" để hoàn tất, hoặc \"Name something else\" để thử một từ khác."
+    ]
   }
 }

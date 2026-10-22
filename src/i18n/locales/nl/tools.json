@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Geregistreerd",
-    "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan"
+    "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan",
+    "howToSummary": "Kou vertraagt je hartslag binnen seconden door de duikreflex van je lichaam te activeren. Doorloop alle drie de stappen in volgorde, of sla over met \"Next step\" als je verder wilt.",
+    "howToSteps": [
+      "Spetter of houd iets kouds tegen je gezicht of pols gedurende de hele stap.",
+      "Gebruik \"Next step\" om eerder verder te gaan, of laat de timer aflopen — allebei brengt je verder.",
+      "Let na de laatste stap op je ademhaling voordat je op \"I'm done\" tikt."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kon dit niet opslaan — het telt nog steeds, maar we konden het niet registreren",
-    "oneWordPlaceholder": "Eén woord"
+    "oneWordPlaceholder": "Eén woord",
+    "howToSummary": "Eén woord geven aan een gevoel kalmeert het deel van het brein dat het aandrijft. Kies een woord, zit er even mee, en zeg dan hoe het voelt.",
+    "howToSteps": [
+      "Tik op een van de voorgestelde woorden, of typ je eigen woord.",
+      "Zeg de zin tegen jezelf en laat het woord er zijn zonder het te willen oplossen.",
+      "Wacht de korte pauze af, of tik op \"Skip the pause\" als je eerder klaar bent.",
+      "Tik op \"I'm done\" om te stoppen, of op \"Name something else\" om een ander woord te proberen."
+    ]
   }
 }

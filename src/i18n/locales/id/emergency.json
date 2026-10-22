@@ -219,7 +219,25 @@
     "takeAMoment": "Ambil waktu sejenak. Anda ada di sini. Anda baik-baik saja.",
     "tryAnotherExercise": "Coba Latihan Lain",
     "feelingBetter": "Saya Merasa Lebih Baik",
-    "stillStrugglingTalk": "Masih kesulitan? Bicarakan bersama"
+    "stillStrugglingTalk": "Masih kesulitan? Bicarakan bersama",
+    "breathingHowToSummary": "Pola napas berirama yang memperlambat detak jantungmu: tarik napas, tahan, hembuskan, diulang selama tiga putaran.",
+    "breathingHowToSteps": [
+      "Ikuti lingkaran dan instruksi di layar: tarik napas, tahan, lalu hembuskan.",
+      "Diulang selama tiga putaran — berlanjut sendiri, tidak perlu menyentuh apa pun.",
+      "Latihan berakhir sendiri setelah putaran terakhir."
+    ],
+    "groundingHowToSummary": "Teknik 5-4-3-2-1: perhatikan sesuatu melalui masing-masing panca indramu secara bergantian untuk membawa perhatianmu kembali ke ruangan.",
+    "groundingHowToSteps": [
+      "Ikuti setiap petunjuk saat muncul — lihat, sentuh, dengar, cium, lalu rasakan.",
+      "Cukup perhatikan apa yang benar-benar ada di sana; tidak ada yang perlu diketik atau disentuh.",
+      "Berpindah ke indra berikutnya sendiri setelah penghitung waktu singkat di setiap petunjuk."
+    ],
+    "bodyScanHowToSummary": "Pemindaian tubuh singkat: pindahkan perhatianmu melalui setiap bagian tubuh secara bergantian, melepaskan tegangan sambil berjalan.",
+    "bodyScanHowToSteps": [
+      "Ikuti setiap petunjuk saat muncul, dari kaki hingga dahi.",
+      "Cukup perhatikan dan lepaskan tegangan di tempat yang diarahkan — tidak ada yang perlu diketik atau disentuh.",
+      "Berlanjut sendiri setelah setiap penghitung waktu singkat."
+    ]
   },
   "analysis.fallbackOpening": "Aku mendengarmu. Butuh keberanian untuk membagikan apa yang sedang terjadi di dalam dirimu. Mari kita hadapi ini bersama. apa yang terasa paling berat sekarang?",
   "analysis.fallbackReply1": "Itu terdengar sangat berat. Kalau kamu sudah siap, aku ingin mendengar lebih banyak tentang itu.",

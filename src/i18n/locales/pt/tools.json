@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Registrado",
-    "toastLogFailedTitle": "Não foi possível registrar isso — seu reset ainda conta, mas não conseguimos salvá-lo"
+    "toastLogFailedTitle": "Não foi possível registrar isso — seu reset ainda conta, mas não conseguimos salvá-lo",
+    "howToSummary": "O frio reduz sua frequência cardíaca em segundos ao ativar o reflexo de imersão do seu corpo. Faça os três passos em ordem, ou avance com \"Next step\" quando estiver pronto.",
+    "howToSteps": [
+      "Jogue ou mantenha algo frio no rosto ou pulso durante todo o tempo do passo.",
+      "Use \"Next step\" para avançar antes, ou deixe o cronômetro acabar — os dois te fazem avançar.",
+      "Depois do último passo, note sua respiração antes de tocar em \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Não foi possível salvar isso — ainda conta, mas não conseguimos registrá-lo",
-    "oneWordPlaceholder": "Uma palavra"
+    "oneWordPlaceholder": "Uma palavra",
+    "howToSummary": "Dar uma única palavra a um sentimento acalma a parte do cérebro que o está impulsionando. Escolha uma palavra, fique com ela por uma pausa breve e depois diga como ela se sente.",
+    "howToSteps": [
+      "Toque em uma das palavras sugeridas, ou digite a sua própria.",
+      "Diga a frase para si mesmo e deixe a palavra estar ali sem tentar corrigi-la.",
+      "Espere a pausa breve terminar, ou toque em \"Skip the pause\" se estiver pronto antes.",
+      "Toque em \"I'm done\" para terminar, ou em \"Name something else\" para tentar outra palavra."
+    ]
   }
 }

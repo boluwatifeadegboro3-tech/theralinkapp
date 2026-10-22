@@ -219,7 +219,25 @@
     "takeAMoment": "Nehmen Sie sich einen Moment. Sie sind hier. Es ist alles gut.",
     "tryAnotherExercise": "Eine andere Übung ausprobieren",
     "feelingBetter": "Mir geht es besser",
-    "stillStrugglingTalk": "Fällt es Ihnen noch schwer? Sprechen Sie darüber"
+    "stillStrugglingTalk": "Fällt es Ihnen noch schwer? Sprechen Sie darüber",
+    "breathingHowToSummary": "Ein geführtes Atemmuster, das deinen Herzschlag verlangsamt: einatmen, halten, ausatmen, dreimal wiederholt.",
+    "breathingHowToSteps": [
+      "Folge dem Kreis und der Anweisung auf dem Bildschirm: einatmen, halten, dann ausatmen.",
+      "Wird dreimal wiederholt — läuft von selbst weiter, nichts zu tippen.",
+      "Die Übung endet nach der letzten Runde von selbst."
+    ],
+    "groundingHowToSummary": "Die 5-4-3-2-1-Technik: Nimm nacheinander etwas durch jeden deiner Sinne wahr, um deine Aufmerksamkeit zurück in den Raum zu bringen.",
+    "groundingHowToSteps": [
+      "Folge jeder Anweisung, wenn sie erscheint — sehen, fühlen, hören, riechen, dann schmecken.",
+      "Nimm einfach wahr, was tatsächlich da ist; nichts zu tippen oder zu schreiben.",
+      "Es geht nach dem kurzen Timer jeder Anweisung von selbst zum nächsten Sinn weiter."
+    ],
+    "bodyScanHowToSummary": "Ein kurzer Körper-Scan: Lenke deine Aufmerksamkeit nacheinander durch jeden Teil deines Körpers und lass dabei Spannung los.",
+    "bodyScanHowToSteps": [
+      "Folge jeder Anweisung, wenn sie erscheint, von den Füßen bis zur Stirn.",
+      "Nimm einfach wahr und lass Spannung los, wo es dir gesagt wird — nichts zu tippen oder zu schreiben.",
+      "Es geht nach jedem kurzen Timer von selbst weiter."
+    ]
   },
   "analysis.fallbackOpening": "Ich höre dich. Es braucht Mut, das zu teilen, was in dir vorgeht. Lass uns das gemeinsam angehen. was fühlt sich gerade am überwältigendsten an?",
   "analysis.fallbackReply1": "Das klingt wirklich schwer. Wenn du bereit bist, würde ich gerne mehr darüber hören.",

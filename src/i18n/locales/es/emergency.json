@@ -219,7 +219,25 @@
     "takeAMoment": "Tómate un momento. Estás aquí. Estás bien.",
     "tryAnotherExercise": "Probar Otro Ejercicio",
     "feelingBetter": "Me Siento Mejor",
-    "stillStrugglingTalk": "¿Sigues teniendo dificultades? Hablémoslo"
+    "stillStrugglingTalk": "¿Sigues teniendo dificultades? Hablémoslo",
+    "breathingHowToSummary": "Un patrón de respiración pautada que ralentiza tu ritmo cardíaco: inhala, mantén, exhala, repetido durante tres rondas.",
+    "breathingHowToSteps": [
+      "Sigue el círculo y la instrucción en pantalla: inhala, mantén y luego exhala.",
+      "Se repite durante tres rondas — continúa solo, no hace falta tocar nada.",
+      "El ejercicio termina solo después de la última ronda."
+    ],
+    "groundingHowToSummary": "La técnica 5-4-3-2-1: nota algo a través de cada uno de tus sentidos, uno por uno, para traer tu atención de vuelta a la habitación.",
+    "groundingHowToSteps": [
+      "Sigue cada indicación a medida que aparece: ver, tocar, escuchar, oler y luego saborear.",
+      "Solo nota lo que realmente hay ahí; no hay nada que escribir o tocar.",
+      "Pasa al siguiente sentido por sí solo después del breve temporizador de cada indicación."
+    ],
+    "bodyScanHowToSummary": "Un escaneo corporal rápido: mueve tu atención por cada parte de tu cuerpo, una por una, liberando tensión a medida que avanzas.",
+    "bodyScanHowToSteps": [
+      "Sigue cada indicación a medida que aparece, desde tus pies hasta tu frente.",
+      "Solo nota y libera la tensión donde se te indica — no hay nada que escribir o tocar.",
+      "Avanza por sí solo después de cada breve temporizador."
+    ]
   },
   "analysis.fallbackOpening": "Te escucho. Hace falta valor para compartir lo que sientes por dentro. Vamos a trabajar en esto juntos. ¿qué es lo que se siente más abrumador ahora mismo?",
   "analysis.fallbackReply1": "Eso suena muy pesado. Cuando estés listo/a, me gustaría escuchar más sobre eso.",

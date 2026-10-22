@@ -1207,11 +1207,24 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",
-    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it"
+    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it",
+    "howToSummary": "Cold slows your heart rate within seconds by triggering your body's dive reflex. Work through all three steps in order, or skip ahead with \"Next step\" when you're ready to move on.",
+    "howToSteps": [
+      "Splash or hold something cold against your face or wrist for the step's full time.",
+      "Use \"Next step\" to move on early, or let the timer run out — either way advances you.",
+      "After the last step, notice your breath before tapping \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Could not save this — it still counts, but we could not record it",
-    "oneWordPlaceholder": "One word"
+    "oneWordPlaceholder": "One word",
+    "howToSummary": "Putting a single word to a feeling settles the part of the brain that's driving it. Pick a word, sit with it for a short pause, then say how it feels.",
+    "howToSteps": [
+      "Tap one of the suggested words, or type your own.",
+      "Say the sentence to yourself and let the word be there without trying to fix it.",
+      "Wait out the short pause, or tap \"Skip the pause\" if you're ready sooner.",
+      "Tap \"I'm done\" to finish, or \"Name something else\" to try another word."
+    ]
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",

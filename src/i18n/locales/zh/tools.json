@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "已记录",
-    "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它"
+    "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它",
+    "howToSummary": "寒冷会在几秒内通过触发身体的潜水反射来减慢你的心率。按顺序完成这三个步骤，或准备好后点击\"Next step\"直接跳到下一步。",
+    "howToSteps": [
+      "在整个步骤时间内，把冷水或冷的东西敷在脸上或手腕上。",
+      "点击\"Next step\"提前进入下一步，或等计时器结束——两种方式都会让你继续。",
+      "完成最后一步后，先留意一下呼吸，再点击\"I'm done\"。"
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "无法保存此内容——仍然计数，但我们无法记录它",
-    "oneWordPlaceholder": "一个词"
+    "oneWordPlaceholder": "一个词",
+    "howToSummary": "给一种感觉起一个名字，能安抚大脑中驱动这种感觉的部分。选一个词，静静感受片刻，然后说出感觉如何。",
+    "howToSteps": [
+      "点按一个建议的词，或输入你自己的词。",
+      "对自己说出那句话，让这个词就在那里，不必去改变它。",
+      "等待短暂的停顿结束，或如果准备好了就点击\"Skip the pause\"。",
+      "点击\"I'm done\"完成，或点击\"Name something else\"再试一个词。"
+    ]
   }
 }

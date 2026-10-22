@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Dicatat",
-    "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya"
+    "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya",
+    "howToSummary": "Dingin memperlambat detak jantungmu dalam hitungan detik dengan memicu refleks menyelam tubuhmu. Lakukan ketiga langkah secara berurutan, atau lanjutkan dengan \"Next step\" saat kamu siap.",
+    "howToSteps": [
+      "Siramkan atau tempelkan sesuatu yang dingin ke wajah atau pergelangan tanganmu selama waktu langkah tersebut.",
+      "Gunakan \"Next step\" untuk lanjut lebih awal, atau biarkan penghitung waktu selesai — keduanya akan membawamu ke langkah berikutnya.",
+      "Setelah langkah terakhir, perhatikan napasmu sebelum menyentuh \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tidak dapat menyimpan ini — tetap dihitung, tetapi kami tidak dapat mencatatnya",
-    "oneWordPlaceholder": "Satu kata"
+    "oneWordPlaceholder": "Satu kata",
+    "howToSummary": "Memberi satu kata pada sebuah perasaan menenangkan bagian otak yang memicunya. Pilih satu kata, diamlah bersamanya sebentar, lalu katakan bagaimana rasanya.",
+    "howToSteps": [
+      "Sentuh salah satu kata yang disarankan, atau ketik kata kamu sendiri.",
+      "Ucapkan kalimat itu pada dirimu sendiri dan biarkan kata itu ada tanpa mencoba memperbaikinya.",
+      "Tunggu hingga jeda singkat berakhir, atau sentuh \"Skip the pause\" jika kamu siap lebih awal.",
+      "Sentuh \"I'm done\" untuk selesai, atau \"Name something else\" untuk mencoba kata lain."
+    ]
   }
 }
