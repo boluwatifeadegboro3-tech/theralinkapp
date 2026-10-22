@@ -17,7 +17,6 @@ interface CircleCardProps {
   memberCount: number;
   meetingLink: string | null;
   hasRiskFlag: boolean;
-  hasActiveCircle: boolean;
   isTopicFull: boolean;
   loading: boolean;
   reportDialogOpen: boolean;
@@ -46,7 +45,6 @@ export const CircleCard = memo(function CircleCard({
   memberCount,
   meetingLink,
   hasRiskFlag,
-  hasActiveCircle,
   isTopicFull,
   loading,
   reportDialogOpen,
@@ -181,7 +179,7 @@ export const CircleCard = memo(function CircleCard({
               <Button
                 size="sm"
                 onClick={onJoin}
-                disabled={loading || hasRiskFlag || (hasActiveCircle && !isFull)}
+                disabled={loading || hasRiskFlag}
                 variant={isFull ? 'outline' : 'default'}
                 aria-label={isFull && isTopicFull ? `Join waitlist for ${circle.title}` : `Join ${circle.title} circle`}
               >

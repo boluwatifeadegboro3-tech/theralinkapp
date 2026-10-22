@@ -571,7 +571,6 @@ export default function Circles() {
                         memberCount={memberCounts[circle.id] || 0}
                         meetingLink={meetingLinks[circle.id] || null}
                         hasRiskFlag={hasRiskFlag}
-                        hasActiveCircle={hasActiveCircle()}
                         isTopicFull={allFull}
                         loading={loading}
                         reportDialogOpen={reportDialogOpen}
