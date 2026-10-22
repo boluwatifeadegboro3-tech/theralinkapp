@@ -2001,6 +2001,10 @@
       "description": "Non siamo stati in grado di approvare la tua candidatura in questo momento.",
       "reasonLabel": "Motivo",
       "reapply": "Ricandidati"
+    },
+    "publicListing": {
+      "title": "Non ancora elencato pubblicamente",
+      "body": "Il tuo profilo — incluso se accetti nuovi clienti — è stato salvato, ma non apparirà in Trova un terapeuta finché la tua candidatura non sarà approvata."
     }
   },
   "profilePage": {

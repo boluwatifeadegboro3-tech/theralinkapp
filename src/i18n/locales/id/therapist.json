@@ -2001,6 +2001,10 @@
       "description": "Kami belum dapat menyetujui aplikasi Anda saat ini.",
       "reasonLabel": "Alasan",
       "reapply": "Daftar ulang"
+    },
+    "publicListing": {
+      "title": "Belum tercantum secara publik",
+      "body": "Profil Anda — termasuk apakah Anda menerima klien baru — sudah tersimpan, tetapi tidak akan muncul di Temukan Terapis sampai aplikasi Anda disetujui."
     }
   },
   "profilePage": {

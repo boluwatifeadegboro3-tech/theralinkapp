@@ -2001,6 +2001,10 @@
       "description": "我们目前暂时无法批准您的申请。",
       "reasonLabel": "原因",
       "reapply": "重新申请"
+    },
+    "publicListing": {
+      "title": "尚未公开展示",
+      "body": "您的资料（包括是否接受新客户）已保存，但在您的申请获批之前不会出现在“寻找治疗师”页面中。"
     }
   },
   "profilePage": {

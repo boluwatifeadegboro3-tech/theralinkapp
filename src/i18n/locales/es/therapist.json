@@ -2001,6 +2001,10 @@
       "description": "No pudimos aprobar tu solicitud en este momento.",
       "reasonLabel": "Razón",
       "reapply": "Volver a postularse"
+    },
+    "publicListing": {
+      "title": "Aún no estás listado públicamente",
+      "body": "Tu perfil —incluido si aceptas nuevos clientes— está guardado, pero no aparecerá en Buscar terapeuta hasta que se apruebe tu solicitud."
     }
   },
   "profilePage": {

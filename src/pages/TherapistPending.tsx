@@ -3,7 +3,7 @@ import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck } from 'lucide-react';
+import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -112,6 +112,15 @@ export default function TherapistPending() {
                     <p className="font-medium text-foreground">{t('pending.consoleUnlock.title')}</p>
                     <p className="text-muted-foreground text-xs mt-0.5">
                       {t('pending.consoleUnlock.body')}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <EyeOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground">{t('pending.publicListing.title')}</p>
+                    <p className="text-muted-foreground text-xs mt-0.5">
+                      {t('pending.publicListing.body')}
                     </p>
                   </div>
                 </div>

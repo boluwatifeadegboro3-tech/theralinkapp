@@ -2180,6 +2180,10 @@
       "description": "We konden uw aanvraag op dit moment niet goedkeuren.",
       "reasonLabel": "Reden",
       "reapply": "Opnieuw aanvragen"
+    },
+    "publicListing": {
+      "title": "Nog niet openbaar vermeld",
+      "body": "Je profiel — inclusief of je nieuwe cliënten aanneemt — is opgeslagen, maar verschijnt pas in Therapeut zoeken zodra je aanvraag is goedgekeurd."
     }
   },
   "joinTherapistInvitePage": {

@@ -2001,6 +2001,10 @@
       "description": "We were unable to approve your application at this time.",
       "reasonLabel": "Reason",
       "reapply": "Re-apply"
+    },
+    "publicListing": {
+      "title": "Not listed publicly yet",
+      "body": "Your profile — including whether you're accepting new clients — is saved, but won't appear in Find a Therapist until your application is approved."
     }
   },
   "profilePage": {

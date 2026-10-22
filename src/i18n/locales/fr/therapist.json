@@ -2001,6 +2001,10 @@
       "description": "Nous n'avons pas pu approuver votre candidature pour le moment.",
       "reasonLabel": "Raison",
       "reapply": "Repostuler"
+    },
+    "publicListing": {
+      "title": "Pas encore répertorié publiquement",
+      "body": "Votre profil — y compris le fait que vous acceptiez de nouveaux clients — est enregistré, mais n'apparaîtra pas dans « Trouver un thérapeute » tant que votre candidature n'est pas approuvée."
     }
   },
   "profilePage": {
