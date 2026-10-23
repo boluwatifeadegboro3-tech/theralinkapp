@@ -75,4 +75,27 @@ describe('resolvePostAuthRoute', () => {
       })
     ).toBe('/therapist');
   });
+
+  it('sends a revoked (demoted) therapist to /therapist-pending, never the console', () => {
+    expect(
+      resolvePostAuthRoute({
+        profile: { onboarding_completed: true, intent_role: 'therapist' },
+        therapistApplicationStatus: 'revoked',
+      })
+    ).toBe('/therapist-pending');
+  });
+
+  // Regression: an applicant whose onboarding_completed flipped true (e.g.
+  // on submit) but whose userRole hasn't become 'therapist' yet (still
+  // pending/rejected/revoked) must never land on the ordinary client
+  // dashboard just because onboarding_completed and base role line up.
+  it('never sends a pending applicant to /dashboard even once onboarding_completed is true', () => {
+    expect(
+      resolvePostAuthRoute({
+        profile: { onboarding_completed: true, intent_role: 'therapist' },
+        userRole: 'client',
+        therapistApplicationStatus: 'pending',
+      })
+    ).toBe('/therapist-pending');
+  });
 });

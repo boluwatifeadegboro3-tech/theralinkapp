@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Henüz herkese açık olarak listelenmediniz",
       "body": "Yeni danışan kabul edip etmediğiniz de dahil olmak üzere profiliniz kaydedildi, ancak başvurunuz onaylanana kadar Terapist Bul bölümünde görünmeyecek."
+    },
+    "revoked": {
+      "title": "Terapist erişimi kaldırıldı",
+      "description": "Terapist konsolu erişimin kaldırıldı. Theralink'i hâlâ bir danışan olarak kullanabilir veya aşağıdan tekrar başvurabilirsin.",
+      "reapply": "Tekrar başvur"
+    },
+    "error": {
+      "title": "Başvuru durumun yüklenemedi",
+      "description": "Başvurunu kontrol ederken bir şeyler ters gitti. Bağlantından veya bizim tarafımızdan kaynaklanıyor olabilir.",
+      "retry": "Tekrar dene"
     }
   },
   "profilePage": {

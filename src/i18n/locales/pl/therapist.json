@@ -2254,6 +2254,16 @@
     "publicListing": {
       "title": "Jeszcze nie widoczny publicznie",
       "body": "Twój profil — w tym informacja, czy przyjmujesz nowych klientów — został zapisany, ale nie pojawi się w sekcji Znajdź terapeutę, dopóki Twój wniosek nie zostanie zatwierdzony."
+    },
+    "revoked": {
+      "title": "Dostęp terapeuty usunięty",
+      "description": "Twój dostęp do konsoli terapeuty został usunięty. Nadal możesz korzystać z Theralink jako klient albo złożyć wniosek ponownie poniżej.",
+      "reapply": "Złóż wniosek ponownie"
+    },
+    "error": {
+      "title": "Nie udało się wczytać statusu wniosku",
+      "description": "Coś poszło nie tak podczas sprawdzania Twojego wniosku. To może być Twoje połączenie albo problem po naszej stronie.",
+      "retry": "Spróbuj ponownie"
     }
   },
   "profilePage": {

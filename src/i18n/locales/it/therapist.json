@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Non ancora elencato pubblicamente",
       "body": "Il tuo profilo — incluso se accetti nuovi clienti — è stato salvato, ma non apparirà in Trova un terapeuta finché la tua candidatura non sarà approvata."
+    },
+    "revoked": {
+      "title": "Accesso da terapeuta rimosso",
+      "description": "Il tuo accesso alla console terapeuta è stato rimosso. Puoi comunque usare Theralink come cliente, oppure fare di nuovo domanda qui sotto.",
+      "reapply": "Fai di nuovo domanda"
+    },
+    "error": {
+      "title": "Impossibile caricare lo stato della domanda",
+      "description": "Qualcosa è andato storto nel controllo della tua domanda. Potrebbe essere la tua connessione o un problema nostro.",
+      "retry": "Riprova"
     }
   },
   "profilePage": {

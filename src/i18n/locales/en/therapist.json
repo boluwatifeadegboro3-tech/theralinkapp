@@ -2002,6 +2002,16 @@
       "reasonLabel": "Reason",
       "reapply": "Re-apply"
     },
+    "revoked": {
+      "title": "Therapist access removed",
+      "description": "Your therapist console access was removed. You can still use Theralink as a client, or re-apply below.",
+      "reapply": "Re-apply"
+    },
+    "error": {
+      "title": "Couldn't load your application status",
+      "description": "Something went wrong checking on your application. Your connection or our end may have hiccupped.",
+      "retry": "Try again"
+    },
     "publicListing": {
       "title": "Not listed publicly yet",
       "body": "Your profile — including whether you're accepting new clients — is saved, but won't appear in Find a Therapist until your application is approved."
