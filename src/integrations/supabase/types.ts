@@ -6994,6 +6994,13 @@ export type Database = {
         Returns: string
       }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
+      admin_demote_therapist: {
+        Args: {
+          _new_role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       admin_set_user_moderation: {
         Args: {
           p_action: string
