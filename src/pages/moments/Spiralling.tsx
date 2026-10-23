@@ -172,16 +172,6 @@ export default function Spiralling() {
             {t('spiralling.roundLabel', { round, target })}
           </p>
 
-          <div className="flex items-center justify-center pb-2">
-            <button
-              type="button"
-              onClick={() => navigate('/thera?from=moment_spiralling')}
-              className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: 'rgba(247,244,239,0.75)' }}
-            >
-              {t('spiralling.talkToThera')}
-            </button>
-          </div>
         </>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center">

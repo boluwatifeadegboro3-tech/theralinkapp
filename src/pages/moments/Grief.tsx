@@ -174,16 +174,6 @@ export default function Grief() {
           >
             {t('grief.checkInCta')}
           </button>
-          <div className="flex items-center justify-center mt-3">
-            <button
-              type="button"
-              onClick={() => navigate('/thera?from=moment_grief')}
-              className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: 'hsl(var(--ink-muted))' }}
-            >
-              {t('grief.talkToThera')}
-            </button>
-          </div>
           <p
             className="text-center text-[12px] italic mt-4"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
