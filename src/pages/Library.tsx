@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, BookOpen, Clock, Layers } from 'lucide-react';
 import { LIBRARY_GUIDES } from '@/config/libraryGuides';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
