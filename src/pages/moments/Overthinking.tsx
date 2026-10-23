@@ -185,12 +185,12 @@ export default function Overthinking() {
               <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
             </div>
           )}
-          <p className="text-[11px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.circuitBreakLabel')}</p>
+          <p className="text-[11px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
           <p className="text-[26px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>
           <p className="text-[30px] mt-6" style={{ fontFamily: "'DM Mono', monospace", color: CREAM }}>{secs}</p>
-          <button type="button" onClick={() => setPhase('done')} className="mt-6 text-[12.5px] underline" style={{ color: SOFT }}>
+          <button type="button" onClick={() => setPhase('underneath')} className="mt-6 text-[12.5px] underline" style={{ color: SOFT }}>
             {t('overthinking.thatsEnough')}
           </button>
         </div>
