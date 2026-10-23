@@ -202,6 +202,16 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
         )}
+        <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
+          <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>
+          <p className="text-muted-foreground">{activeTool.description}</p>
+          <p className="mt-3 font-medium text-foreground">{t('guide.how', { defaultValue: 'How to use it' })}</p>
+          <ol className="list-decimal pl-5 text-muted-foreground">
+            <li>{t('guide.step1', { defaultValue: 'Find somewhere you can pause for about {{time}}.', time: activeTool.time })}</li>
+            <li>{t('guide.step2', { defaultValue: 'Follow the prompts below one at a time — there are no wrong answers.' })}</li>
+            <li>{t('guide.step3', { defaultValue: 'When you finish, notice how you feel compared with before. Your entry is saved to Saved Work.' })}</li>
+          </ol>
+        </section>
         {activeTool.component}
       </div>
     );

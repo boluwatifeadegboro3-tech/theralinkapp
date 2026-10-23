@@ -48,9 +48,11 @@ function waitForDashboardPaint(path: string, fallbackMs: number, onReady: () => 
     cleanup();
     onReady();
   }
+  // If the screen never reported real content, do NOT show the tour over a
+  // blank/loading page — it stays unseen and is offered on the next visit.
   const fallback = window.setTimeout(() => {
     cleanup();
-    onReady();
+    if (isDashboardPainted(path)) onReady();
   }, fallbackMs);
   window.addEventListener(DASHBOARD_PAINTED_EVENT, onPaint);
   return cleanup;
