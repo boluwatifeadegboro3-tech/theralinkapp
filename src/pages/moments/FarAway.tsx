@@ -224,14 +224,20 @@ export default function FarAway() {
           </div>
         </>
       ) : (
+        <div className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">
+        <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}>
+          {t('faraway.doneHeading', "You're here. That's enough for now.")}
+        </p>
         <MomentReflection
           momentId="faraway"
+          theraRef={[where, sound, truth].map((s) => s.trim()).filter(Boolean).join(' · ')}
           textColor="rgba(247,244,239,0.85)"
           pillBg="rgba(255,255,255,0.15)"
           pillBorder="rgba(255,255,255,0.35)"
           pillText="hsl(var(--cream))"
           accentColor="#6b5f7a"
         />
+        </div>
       )}
     </MomentChrome>
   );
