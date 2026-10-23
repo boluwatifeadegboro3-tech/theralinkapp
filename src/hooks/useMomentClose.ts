@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
 import { useAuth } from '@/lib/auth';
 import { clearMomentState, momentReturnRoute } from '@/lib/momentContinuity';
+import { markScrollRestoreFor } from '@/hooks/useScrollRestoration';
 
 /**
  * "Close" for a Moment screen's × button and its reflection footer's
@@ -23,7 +24,13 @@ export function useMomentClose() {
     clearMomentState(user?.id, window.location.pathname);
     const returnTo = momentReturnRoute(new URLSearchParams(window.location.search).get('returnTo'));
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
-    navigate(returnTo ?? checkInRoute ?? '/dashboard', { replace: true });
+    const destination = returnTo ?? checkInRoute ?? '/dashboard';
+    // A replace navigation reads as a "fresh visit" to useScrollRestoration
+    // (which only restores on a POP), so closing a Moment otherwise always
+    // scrolled the destination back to the top instead of where the person
+    // actually was before opening it.
+    markScrollRestoreFor(destination.split('?')[0]);
+    navigate(destination, { replace: true });
   }, [navigate, user?.id]);
 
   return { close };

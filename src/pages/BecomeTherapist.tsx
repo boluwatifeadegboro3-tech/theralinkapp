@@ -12,12 +12,14 @@ import { useToast } from '@/hooks/use-toast';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
   const { t: tt } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { toast } = useToast();
   usePageMeta({
     title: t('becomeTherapistPage.meta.title'),
@@ -96,7 +98,7 @@ export default function BecomeTherapist() {
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>{t('becomeTherapistPage.signIn')}</Button>
             )}
             {user && existingApplication?.status !== 'approved' && (
-              <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>{t('becomeTherapistPage.dashboard')}</Button>
+              <Button variant="ghost" size="sm" onClick={() => goBack()}>{t('becomeTherapistPage.dashboard')}</Button>
             )}
           </div>
         </div>
@@ -137,7 +139,7 @@ export default function BecomeTherapist() {
                           </p>
                         </div>
                         {user && (
-                          <Button variant="outline" className="w-full" onClick={() => navigate('/dashboard')}>
+                          <Button variant="outline" className="w-full" onClick={() => goBack()}>
                             {t('becomeTherapistPage.continueAsUser')}
                           </Button>
                         )}
