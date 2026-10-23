@@ -184,6 +184,8 @@ export default function ColdReset() {
 
 // Breathe in for 4, out for 6: the circle grows on the in-breath and shrinks on the out-breath.
 function BreathCircle({ elapsed }: { elapsed: number }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { const id = requestAnimationFrame(() => setMounted(true)); return () => cancelAnimationFrame(id); }, []);
   const inhaling = elapsed % 10 < 4;
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   return (
@@ -192,7 +194,7 @@ function BreathCircle({ elapsed }: { elapsed: number }) {
         <div
           className="absolute inset-0 rounded-full bg-primary/15 border-2 border-primary/40"
           style={{
-            transform: `scale(${inhaling ? 1 : 0.55})`,
+            transform: `scale(${mounted && inhaling ? 1 : 0.55})`,
             transition: reduce ? 'none' : `transform ${inhaling ? 4 : 6}s ease-in-out`,
           }}
         />
