@@ -145,7 +145,11 @@ export default function ColdReset() {
           <div className="w-full text-center space-y-5">
             <p className="text-xs uppercase tracking-wider text-muted-foreground">Step {stepIdx! + 1} of {OPTIONS.length}</p>
             <p className="font-display text-xl text-foreground">{selected.label}</p>
-            <div className="text-7xl font-display tabular-nums text-primary">{remaining}</div>
+            {selected.id === 'exhale' ? (
+              <BreathCircle elapsed={selected.seconds - remaining} />
+            ) : (
+              <div className="text-7xl font-display tabular-nums text-primary">{remaining}</div>
+            )}
             <p className="text-sm text-muted-foreground">{selected.detail}</p>
             <button
               type="button"
@@ -173,6 +177,27 @@ export default function ColdReset() {
           </div>
         )}
       </main>
+    </div>
+  );
+}
+
+
+// Breathe in for 4, out for 6: the circle grows on the in-breath and shrinks on the out-breath.
+function BreathCircle({ elapsed }: { elapsed: number }) {
+  const inhaling = elapsed % 10 < 4;
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return (
+    <div className="flex flex-col items-center gap-4 py-2" aria-live="polite">
+      <div className="relative h-44 w-44 flex items-center justify-center">
+        <div
+          className="absolute inset-0 rounded-full bg-primary/15 border-2 border-primary/40"
+          style={{
+            transform: `scale(${inhaling ? 1 : 0.55})`,
+            transition: reduce ? 'none' : `transform ${inhaling ? 4 : 6}s ease-in-out`,
+          }}
+        />
+        <span className="relative font-display text-lg text-primary">{inhaling ? 'Breathe in' : 'Breathe out'}</span>
+      </div>
     </div>
   );
 }

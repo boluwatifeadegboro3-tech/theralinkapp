@@ -41,7 +41,7 @@ export default function Library() {
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           {guide ? (
-            <SmartBackButton label="Cancel" ariaLabel="Cancel" className="h-9 px-2 text-muted-foreground" />
+            <SmartBackButton label="Cancel" ariaLabel="Cancel" iconClassName="hidden" className="h-9 px-2 text-muted-foreground" />
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
           )}
