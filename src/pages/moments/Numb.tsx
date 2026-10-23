@@ -17,7 +17,7 @@ const SOFT = 'rgba(47,43,38,0.6)';
 export default function Numb() {
   usePageMeta({ title: 'Feeling numb. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useMomentNavigate();
+  useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [seen, setSeen] = useMomentState<number[]>('seen', []);
@@ -77,34 +77,34 @@ export default function Numb() {
           </p>
           <MomentHowTo>{t('numb.howItWorks')}</MomentHowTo>
 
-          <div className="flex flex-col gap-2.5">
-            {PROMPTS.map((p, i) => {
-              const Icon = p.icon;
-              const active = seen.includes(i);
-              return (
-                <button
-                  key={p.label}
-                  type="button"
-                  onClick={() => toggle(i)}
-                  aria-pressed={active}
-                  className="flex items-start gap-3 text-left rounded-2xl px-4 py-3.5 transition-colors"
-                  style={{
-                    background: active ? 'rgba(47,43,38,0.07)' : 'rgba(255,255,255,0.35)',
-                    border: `1px solid ${active ? 'rgba(47,43,38,0.22)' : 'rgba(47,43,38,0.10)'}`,
-                    color: INK,
-                  }}
-                >
+          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+            {t('numb.stepOf', { n: Math.min(seen.length, PROMPTS.length) + 1, total: PROMPTS.length + 1, defaultValue: 'Step {{n}} of {{total}}' })}
+          </p>
+          {seen.length < PROMPTS.length && (() => {
+            const p = PROMPTS[seen.length];
+            const Icon = p.icon;
+            return (
+              <div>
+                <div className="flex items-start gap-3 rounded-2xl px-4 py-3.5" style={{ background: 'rgba(255,255,255,0.35)', border: '1px solid rgba(47,43,38,0.12)', color: INK }}>
                   <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span>
                     <span className="block text-[14px]">{p.label}</span>
                     <span className="block text-[12.5px]" style={{ color: SOFT }}>{p.body}</span>
                   </span>
-                </button>
-              );
-            })}
-          </div>
-          <p className="text-[11.5px] mt-2" style={{ color: SOFT }}>{t('numb.skippable')}</p>
+                </div>
+                <div className="flex flex-col items-center gap-3 mt-5">
+                  <button type="button" onClick={() => toggle(seen.length)} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}>
+                    {t('numb.doneNext', 'Done, next')}
+                  </button>
+                  <button type="button" onClick={() => toggle(seen.length)} className="text-[12.5px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
+                    {t('numb.skipStep', 'Skip this step')}
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
 
+          {seen.length >= PROMPTS.length && (<>
           <div className="mt-7">
             <label className="text-[13px]" style={{ color: INK }}>
               {t('numb.noteLabel')}
@@ -128,15 +128,8 @@ export default function Numb() {
             >
               {t('numb.thatsEnough')}
             </button>
-            <button
-              type="button"
-              onClick={() => { void persistNote(note); navigate(note.trim() ? `/thera?from=moment_numb&ref=${encodeURIComponent(note.trim())}` : '/thera?from=moment_numb'); }}
-              className="text-[12.5px] underline-offset-4 hover:underline"
-              style={{ color: SOFT }}
-            >
-              {t('numb.talkToThera')}
-            </button>
           </div>
+          </>)}
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">

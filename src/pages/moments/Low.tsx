@@ -18,7 +18,7 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useMomentNavigate();
+  useMomentNavigate();
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const [weight, setWeight] = useMomentState('weight', '');
@@ -26,6 +26,7 @@ export default function Low() {
   const [helps, setHelps] = useMomentState('helps', '');
   const [done, setDone] = useMomentState('done', false);
   const [saving, setSaving] = useState(false);
+  const [lowStep, setLowStep] = useMomentState('lowStep', 0);
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
@@ -95,7 +96,10 @@ export default function Low() {
           </p>
           <MomentHowTo>{t('low.howItWorks')}</MomentHowTo>
 
-          <div className="rounded-2xl p-4" style={pill}>
+          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+            {t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
+          </p>
+          {lowStep === 0 && <div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Flame className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -111,9 +115,9 @@ export default function Low() {
               className="w-full rounded-xl px-3.5 py-2.5 text-[14px] bg-transparent outline-none"
               style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
             />
-          </div>
+          </div>}
 
-          <div className="rounded-2xl p-4 mt-2.5" style={pill}>
+          {lowStep === 1 && <div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Sprout className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -139,9 +143,9 @@ export default function Low() {
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
 
-          <div className="rounded-2xl p-4 mt-2.5" style={pill}>
+          {lowStep === 2 && <div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Pencil className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -156,8 +160,18 @@ export default function Low() {
               className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
               style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
             />
-          </div>
+          </div>}
 
+          {lowStep < 2 ? (
+            <div className="flex flex-col items-center gap-3 mt-5">
+              <button type="button" onClick={() => setLowStep(lowStep + 1)} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={pill}>
+                {t('low.next', 'Next')}
+              </button>
+              <button type="button" onClick={() => setLowStep(lowStep + 1)} className="text-[12.5px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
+                {t('low.skipStep', 'Skip this step')}
+              </button>
+            </div>
+          ) : (<>
           <p
             className="text-[15px] italic text-center mt-7"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.88)' }}
@@ -175,15 +189,9 @@ export default function Low() {
             >
               {saving ? t('low.saving') : t('low.saveAndSit')}
             </button>
-            <button
-              type="button"
-              onClick={() => navigate([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ') ? `/thera?from=moment_low&ref=${encodeURIComponent([weight, helps].map((s) => s.trim()).filter(Boolean).join(' · '))}` : '/thera?from=moment_low')}
-              className="text-[12.5px] underline-offset-4 hover:underline"
-              style={{ color: SOFT }}
-            >
-              {t('low.talkToThera')}
-            </button>
+
           </div>
+          </>)}
         </div>
       ) : (
         <div className="flex-1 flex flex-col pt-8">
