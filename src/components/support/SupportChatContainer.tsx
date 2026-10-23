@@ -302,7 +302,7 @@ export function SupportChatContainer() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center text-center px-6 min-h-full py-12"
+                className="flex flex-col items-center justify-start text-center px-6 pt-6 pb-12"
               >
                 <img
                   src={theralinkLogo}
@@ -331,7 +331,7 @@ export function SupportChatContainer() {
               </motion.div>
 
             ) : (
-              <div className="flex flex-col min-h-full justify-end">
+              <div className="flex flex-col min-h-full justify-start">
                 <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-1">
                   {messages.map((message, index) => (
                     <ChatMessage

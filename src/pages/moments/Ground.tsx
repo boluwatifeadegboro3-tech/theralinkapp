@@ -162,18 +162,6 @@ export default function Ground() {
         </div>
       )}
 
-      {!done && (
-        <div className="mt-6 flex items-center justify-center">
-          <button
-            type="button"
-            onClick={() => navigate('/thera?from=moment_ground')}
-            className="text-[12px] underline-offset-4 hover:underline"
-            style={{ color: 'rgba(107,58,42,0.75)' }}
-          >
-            {t('ground.talkToThera')}
-          </button>
-        </div>
-      )}
     </MomentChrome>
   );
 }

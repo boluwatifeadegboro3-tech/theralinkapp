@@ -183,14 +183,6 @@ export default function Anger() {
           <div className="flex items-center justify-between mt-3">
             <button
               type="button"
-              onClick={() => { void persistVent(vent); navigate(vent.trim() ? `/thera?from=moment_anger&ref=${encodeURIComponent(vent.trim())}` : '/thera?from=moment_anger'); }}
-              className="text-[12px] underline-offset-4 hover:underline"
-              style={{ color: 'rgba(247,244,239,0.7)' }}
-            >
-              {t('anger.talkToThera')}
-            </button>
-            <button
-              type="button"
               onClick={() => skipStep('write')}
               className="text-[12px] underline-offset-4 hover:underline"
               style={skipLinkStyle}

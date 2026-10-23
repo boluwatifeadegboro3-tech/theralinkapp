@@ -129,11 +129,6 @@ export default function Panicky() {
             “{t('panicky.closingQuote')}”
           </p>
 
-          <div className="flex items-center justify-center mt-5">
-            <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="text-[13px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
-              {t('panicky.talkToThera')}
-            </button>
-          </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">

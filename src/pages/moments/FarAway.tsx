@@ -209,19 +209,6 @@ export default function FarAway() {
             )}
           </div>
 
-          <div className="mt-6 flex items-center justify-center relative z-10">
-            <button
-              type="button"
-              onClick={() => {
-                const shared = [where, sound, truth].map((s) => s.trim()).filter(Boolean).join(' · ');
-                navigate(shared ? `/thera?from=moment_faraway&ref=${encodeURIComponent(shared)}` : '/thera?from=moment_faraway');
-              }}
-              className="text-[12px] underline-offset-4 hover:underline"
-              style={{ color: 'rgba(247,244,239,0.75)' }}
-            >
-              {t('faraway.talkToThera')}
-            </button>
-          </div>
         </>
       ) : (
         <div className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">

@@ -172,18 +172,6 @@ export default function CantSleep() {
         </div>
       )}
 
-      {tool === 'breath' && completed.length === 0 && !done && (
-        <div className="flex items-center justify-center mt-3">
-          <button
-            type="button"
-            onClick={() => navigate('/thera?from=moment_cant_sleep')}
-            className="text-[13px] underline-offset-4 hover:underline"
-            style={{ color: SOFT }}
-          >
-            {t('cant_sleep.talkToThera')}
-          </button>
-        </div>
-      )}
 
       {done && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8">
