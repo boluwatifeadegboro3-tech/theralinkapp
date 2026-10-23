@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Fix therapist Submit for review schema mismatch and verify submission
+
 - [x] Add direct execution destinations for focus actions, saved recommendations and prescribed therapist activities; 132 regression tests pass
 - [ ] Verify direct action links in a signed-in session (blocked: account requires authenticator verification)
 
