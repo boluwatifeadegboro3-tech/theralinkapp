@@ -30,6 +30,12 @@ export default function Grief() {
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setCheckingIn(true);
   }, [searchParams, setCheckingIn]);
+  const [griefStep, setGriefStep] = useMomentState('griefStep', 0);
+  const griefSteps = [
+    { title: t('grief.breatheTitle'), body: t('grief.breatheBody'), to: `/moments/spiralling?${back.slice(1)}` },
+    { title: t('grief.memoryTitle'), body: '', to: `/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}` },
+    { title: t('grief.letterTitle'), body: '', to: `/journal/new?prompt=Unsent%20letter${back}` },
+  ];
 
   return (
     <MomentChrome
@@ -114,42 +120,43 @@ export default function Grief() {
           not gone, and (like the primary action) never disappear if the
           person comes back here afterwards — see the note below on
           `checkingIn` for why that used to happen. */}
-      <div className="mt-4">
-        <button
-          type="button"
-          onClick={() => navigate(`/moments/spiralling?${back.slice(1)}`)}
-          className="w-full text-left rounded-2xl p-4 bg-card"
-          style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
-        >
-          <p
-            className="text-[16px] font-medium mb-1"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
-          >
-            {t('grief.breatheTitle')}
+      {/* One step at a time: breathe → memory → letter. Opening a step
+          advances the marker first, so coming back lands on the next one. */}
+      {griefStep < griefSteps.length && (
+        <div className="mt-4">
+          <p className="text-[11px] uppercase tracking-wider mb-2" style={{ color: 'hsl(var(--sage))' }}>
+            {t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
-          <p className="text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-            {t('grief.breatheBody')}
-          </p>
-        </button>
-        <div className="flex items-center justify-center gap-5 mt-3">
           <button
             type="button"
-            onClick={() => navigate(`/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}`)}
-            className="text-[12.5px] underline-offset-4 hover:underline"
-            style={{ color: 'hsl(var(--ink-muted))' }}
+            onClick={() => { const s = griefSteps[griefStep]; setGriefStep(griefStep + 1); navigate(s.to); }}
+            className="w-full text-left rounded-2xl p-4 bg-card"
+            style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
           >
-            {t('grief.memoryTitle')}
+            <p
+              className="text-[16px] font-medium mb-1"
+              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
+            >
+              {griefSteps[griefStep].title}
+            </p>
+            {griefSteps[griefStep].body && (
+              <p className="text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
+                {griefSteps[griefStep].body}
+              </p>
+            )}
           </button>
-          <button
-            type="button"
-            onClick={() => navigate(`/journal/new?prompt=Unsent%20letter${back}`)}
-            className="text-[12.5px] underline-offset-4 hover:underline"
-            style={{ color: 'hsl(var(--ink-muted))' }}
-          >
-            {t('grief.letterTitle')}
-          </button>
+          <div className="flex justify-center mt-3">
+            <button
+              type="button"
+              onClick={() => setGriefStep(griefStep + 1)}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: 'hsl(var(--ink-muted))' }}
+            >
+              {t('grief.skipStep', 'Skip this step')}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* checkingIn: coming back here from the primary action or either
           secondary link used to force straight into the closing check-in,
