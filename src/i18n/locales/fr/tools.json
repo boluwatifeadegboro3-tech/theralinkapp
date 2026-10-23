@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Enregistré",
-    "toastLogFailedTitle": "Impossible d'enregistrer cela — ta réinitialisation compte toujours, mais nous n'avons pas pu la sauvegarder"
+    "toastLogFailedTitle": "Impossible d'enregistrer cela — ta réinitialisation compte toujours, mais nous n'avons pas pu la sauvegarder",
+    "howToSummary": "Le froid ralentit ton rythme cardiaque en quelques secondes en déclenchant le réflexe de plongée de ton corps. Fais les trois étapes dans l'ordre, ou avance avec « Next step » quand tu es prêt.",
+    "howToSteps": [
+      "Asperge ou tiens quelque chose de froid contre ton visage ou ton poignet pendant toute la durée de l'étape.",
+      "Utilise « Next step » pour avancer plus tôt, ou laisse le minuteur se terminer — les deux font avancer.",
+      "Après la dernière étape, prends conscience de ta respiration avant d'appuyer sur « I'm done »."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Impossible d'enregistrer cela — cela compte toujours, mais nous n'avons pas pu l'enregistrer",
-    "oneWordPlaceholder": "Un mot"
+    "oneWordPlaceholder": "Un mot",
+    "howToSummary": "Mettre un seul mot sur un sentiment calme la partie du cerveau qui le déclenche. Choisis un mot, reste avec lui pendant une courte pause, puis dis comment tu te sens.",
+    "howToSteps": [
+      "Appuie sur un des mots suggérés, ou tape le tien.",
+      "Dis-toi la phrase et laisse le mot être là sans essayer de le corriger.",
+      "Attends la fin de la courte pause, ou appuie sur « Skip the pause » si tu es prêt plus tôt.",
+      "Appuie sur « I'm done » pour terminer, ou « Name something else » pour essayer un autre mot."
+    ]
   }
 }

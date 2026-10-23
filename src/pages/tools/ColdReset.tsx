@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useTranslation } from 'react-i18next';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
@@ -121,7 +122,11 @@ export default function ColdReset() {
             <p className="text-sm text-muted-foreground mb-4">
               Cold slows your heart rate within seconds. Three short steps, about two minutes.
             </p>
-            <ol className="space-y-2.5 text-left">
+            <ToolHowToCard howTo={{
+              summary: t('coldReset.howToSummary'),
+              steps: t('coldReset.howToSteps', { returnObjects: true }) as string[],
+            }} />
+            <ol className="space-y-2.5 text-left mt-3">
               {OPTIONS.map((o, i) => (
                 <li key={o.id} className="flex gap-3 rounded-2xl bg-card border border-border px-4 py-3.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{i + 1}</span>

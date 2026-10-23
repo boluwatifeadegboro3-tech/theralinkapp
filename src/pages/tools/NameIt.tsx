@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useTranslation } from 'react-i18next';
 
 const FEELINGS = [
@@ -134,6 +135,10 @@ export default function NameIt() {
               Putting one word to a feeling settles the part of the brain that is driving it.
               What is actually here right now?
             </p>
+            <ToolHowToCard howTo={{
+              summary: t('nameIt.howToSummary'),
+              steps: t('nameIt.howToSteps', { returnObjects: true }) as string[],
+            }} />
             <div className="flex flex-wrap justify-center gap-2">
               {FEELINGS.map((f) => (
                 <button

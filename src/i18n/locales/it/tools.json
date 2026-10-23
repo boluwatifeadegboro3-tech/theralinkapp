@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Registrato",
-    "toastLogFailedTitle": "Impossibile registrarlo — il tuo reset conta comunque, ma non siamo riusciti a salvarlo"
+    "toastLogFailedTitle": "Impossibile registrarlo — il tuo reset conta comunque, ma non siamo riusciti a salvarlo",
+    "howToSummary": "Il freddo rallenta il battito cardiaco in pochi secondi attivando il riflesso di immersione del corpo. Fai i tre passaggi in ordine, oppure avanza con \"Next step\" quando sei pronto.",
+    "howToSteps": [
+      "Spruzza o tieni qualcosa di freddo su viso o polso per tutta la durata del passaggio.",
+      "Usa \"Next step\" per andare avanti prima, oppure lascia che il timer finisca — entrambi ti fanno avanzare.",
+      "Dopo l'ultimo passaggio, nota il tuo respiro prima di toccare \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Impossibile salvarlo — conta comunque, ma non siamo riusciti a registrarlo",
-    "oneWordPlaceholder": "Una parola"
+    "oneWordPlaceholder": "Una parola",
+    "howToSummary": "Dare una sola parola a un sentimento calma la parte del cervello che lo guida. Scegli una parola, resta con essa per una breve pausa, poi dì come ti senti.",
+    "howToSteps": [
+      "Tocca una delle parole suggerite, oppure scrivi la tua.",
+      "Dì a te stesso la frase e lascia che la parola sia lì senza cercare di aggiustarla.",
+      "Aspetta la breve pausa, oppure tocca \"Skip the pause\" se sei pronto prima.",
+      "Tocca \"I'm done\" per finire, oppure \"Name something else\" per provare un'altra parola."
+    ]
   }
 }

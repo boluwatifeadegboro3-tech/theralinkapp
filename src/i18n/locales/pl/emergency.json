@@ -219,7 +219,25 @@
     "takeAMoment": "Zatrzymaj się na chwilę. Jesteś tutaj. Nic Ci nie jest.",
     "tryAnotherExercise": "Wypróbuj inne ćwiczenie",
     "feelingBetter": "Czuję się lepiej",
-    "stillStrugglingTalk": "Nadal Ci trudno? Porozmawiaj o tym"
+    "stillStrugglingTalk": "Nadal Ci trudno? Porozmawiaj o tym",
+    "breathingHowToSummary": "Rytmiczny wzorzec oddychania, który zwalnia tętno: wdech, wstrzymanie, wydech, powtórzone w trzech rundach.",
+    "breathingHowToSteps": [
+      "Śledź okrąg i instrukcję na ekranie: wdech, wstrzymanie, potem wydech.",
+      "Powtarza się przez trzy rundy — toczy się samo, nie trzeba niczego dotykać.",
+      "Ćwiczenie kończy się samo po ostatniej rundzie."
+    ],
+    "groundingHowToSummary": "Technika 5-4-3-2-1: po kolei zauważ coś każdym ze swoich zmysłów, aby wrócić uwagą do pomieszczenia.",
+    "groundingHowToSteps": [
+      "Śledź każdą podpowiedź, gdy się pojawia — wzrok, dotyk, słuch, węch, a potem smak.",
+      "Po prostu zauważ to, co naprawdę tam jest; nic do wpisania czy dotknięcia.",
+      "Przechodzi samo do następnego zmysłu po krótkim minutniku każdej podpowiedzi."
+    ],
+    "bodyScanHowToSummary": "Szybki skan ciała: przenoś uwagę po kolei przez każdą część ciała, uwalniając napięcie w miarę postępu.",
+    "bodyScanHowToSteps": [
+      "Śledź każdą podpowiedź, gdy się pojawia, od stóp do czoła.",
+      "Po prostu zauważ i uwolnij napięcie tam, gdzie jest to wskazane — nic do wpisania czy dotknięcia.",
+      "Przechodzi dalej samo po każdym krótkim minutniku."
+    ]
   },
   "analysis.fallbackOpening": "Słyszę cię. Podzielenie się tym, co dzieje się w środku, wymaga odwagi. Zajmijmy się tym razem. co teraz wydaje się najbardziej przytłaczające?",
   "analysis.fallbackReply1": "To brzmi naprawdę ciężko. Kiedy będziesz gotowy/a, chętnie usłyszę o tym więcej.",

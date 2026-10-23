@@ -1781,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Protokolliert",
-    "toastLogFailedTitle": "Konnte dies nicht protokollieren — dein Reset zählt trotzdem, aber wir konnten es nicht speichern"
+    "toastLogFailedTitle": "Konnte dies nicht protokollieren — dein Reset zählt trotzdem, aber wir konnten es nicht speichern",
+    "howToSummary": "Kälte verlangsamt deinen Herzschlag innerhalb von Sekunden, indem sie den Tauchreflex deines Körpers auslöst. Gehe alle drei Schritte in Reihenfolge durch, oder springe mit „Next step“ weiter, wenn du bereit bist.",
+    "howToSteps": [
+      "Spritze oder halte etwas Kaltes an dein Gesicht oder Handgelenk, solange der Schritt dauert.",
+      "Nutze „Next step“, um vorzeitig weiterzugehen, oder lass den Timer ablaufen — beides bringt dich weiter.",
+      "Nimm nach dem letzten Schritt deinen Atem wahr, bevor du auf „I'm done“ tippst."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Konnte dies nicht speichern — es zählt trotzdem, aber wir konnten es nicht erfassen",
-    "oneWordPlaceholder": "Ein Wort"
+    "oneWordPlaceholder": "Ein Wort",
+    "howToSummary": "Ein einziges Wort für ein Gefühl zu finden beruhigt den Teil des Gehirns, der es antreibt. Wähle ein Wort, bleib kurz dabei, und sag dann, wie es sich anfühlt.",
+    "howToSteps": [
+      "Tippe auf eines der vorgeschlagenen Wörter oder schreibe dein eigenes.",
+      "Sag dir den Satz und lass das Wort da sein, ohne es zu reparieren.",
+      "Warte die kurze Pause ab, oder tippe auf „Skip the pause“, wenn du früher bereit bist.",
+      "Tippe auf „I'm done“, um fertig zu sein, oder auf „Name something else“, um ein anderes Wort zu versuchen."
+    ]
   }
 }

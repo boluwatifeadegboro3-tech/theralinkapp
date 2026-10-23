@@ -211,7 +211,25 @@
     "feelingBetter": "Daha İyi Hissediyorum",
     "stillStrugglingTalk": "Hâlâ zorlanıyor musun? Konuşarak çöz",
     "breathingResetDesc": "60 saniyelik ritmik nefes",
-    "groundingTitle": "5-4-3-2-1 Topraklama"
+    "groundingTitle": "5-4-3-2-1 Topraklama",
+    "breathingHowToSummary": "Kalp atışını yavaşlatan ölçülü bir nefes alma düzeni: nefes al, tut, ver — üç tur boyunca tekrarlanır.",
+    "breathingHowToSteps": [
+      "Ekrandaki daireyi ve talimatı takip et: nefes al, tut, sonra ver.",
+      "Üç tur boyunca tekrarlanır — kendi kendine devam eder, dokunacak bir şey yok.",
+      "Son turdan sonra egzersiz kendiliğinden sona erer."
+    ],
+    "groundingHowToSummary": "5-4-3-2-1 tekniği: dikkatini odaya geri getirmek için her bir duyunla sırayla bir şey fark et.",
+    "groundingHowToSteps": [
+      "Her talimatı göründüğünde takip et — görme, dokunma, dinleme, koklama, sonra tatma.",
+      "Sadece orada gerçekten ne varsa onu fark et; yazacak ya da dokunacak bir şey yok.",
+      "Her talimatın kısa zamanlayıcısından sonra kendiliğinden bir sonraki duyuya geçer."
+    ],
+    "bodyScanHowToSummary": "Hızlı bir beden taraması: dikkatini sırayla vücudunun her bölgesine taşı, ilerledikçe gerginliği bırak.",
+    "bodyScanHowToSteps": [
+      "Her talimatı göründüğünde takip et, ayaklarından alnına kadar.",
+      "Söylenen yerde sadece fark et ve gerginliği bırak — yazacak ya da dokunacak bir şey yok.",
+      "Her kısa zamanlayıcıdan sonra kendiliğinden ilerler."
+    ]
   },
   "regulatePhase": {
     "breatheIn": "Nefes al",

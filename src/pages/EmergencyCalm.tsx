@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -149,32 +150,50 @@ export default function EmergencyCalm() {
           </div>
 
           <div className="space-y-4">
-            <button
-              onClick={() => startSequence('breathing')}
-              aria-label={t('sequencePage.startBreathingAria')}
-              className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('breathing')}
+                aria-label={t('sequencePage.startBreathingAria')}
+                className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.breathingHowToSummary'),
+                steps: t('sequencePage.breathingHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
 
-            <button
-              onClick={() => startSequence('grounding')}
-              aria-label={t('sequencePage.startGroundingAria')}
-              className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('grounding')}
+                aria-label={t('sequencePage.startGroundingAria')}
+                className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.groundingHowToSummary'),
+                steps: t('sequencePage.groundingHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
 
-            <button
-              onClick={() => startSequence('body-scan')}
-              aria-label={t('sequencePage.startBodyScanAria')}
-              className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('body-scan')}
+                aria-label={t('sequencePage.startBodyScanAria')}
+                className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.bodyScanHowToSummary'),
+                steps: t('sequencePage.bodyScanHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
           </div>
 
           <button

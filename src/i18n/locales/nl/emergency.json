@@ -219,7 +219,25 @@
     "takeAMoment": "Neem een moment. Je bent hier. Je bent oké.",
     "tryAnotherExercise": "Probeer een andere oefening",
     "feelingBetter": "Ik voel me beter",
-    "stillStrugglingTalk": "Nog steeds moeite? Praat het door"
+    "stillStrugglingTalk": "Nog steeds moeite? Praat het door",
+    "breathingHowToSummary": "Een rustig ademhalingspatroon dat je hartslag vertraagt: inademen, vasthouden, uitademen, drie keer herhaald.",
+    "breathingHowToSteps": [
+      "Volg de cirkel en de instructie op het scherm: inademen, vasthouden, dan uitademen.",
+      "Wordt drie keer herhaald — gaat vanzelf door, niets om aan te tikken.",
+      "De oefening eindigt vanzelf na de laatste ronde."
+    ],
+    "groundingHowToSummary": "De 5-4-3-2-1-techniek: merk om de beurt iets op via elk van je zintuigen om je aandacht terug naar de ruimte te brengen.",
+    "groundingHowToSteps": [
+      "Volg elke aanwijzing zodra die verschijnt — zien, voelen, horen, ruiken, dan proeven.",
+      "Merk gewoon op wat er echt is; niets om te typen of aan te tikken.",
+      "Gaat vanzelf naar het volgende zintuig na de korte timer van elke aanwijzing."
+    ],
+    "bodyScanHowToSummary": "Een snelle bodyscan: beweeg je aandacht om de beurt door elk deel van je lichaam en laat onderweg spanning los.",
+    "bodyScanHowToSteps": [
+      "Volg elke aanwijzing zodra die verschijnt, van je voeten tot je voorhoofd.",
+      "Merk gewoon op en laat spanning los waar je dat wordt gezegd — niets om te typen of aan te tikken.",
+      "Gaat vanzelf verder na elke korte timer."
+    ]
   },
   "analysis.fallbackOpening": "Ik hoor je. Het vraagt moed om te delen wat er vanbinnen speelt. Laten we hier samen aan werken. wat voelt nu het meest overweldigend?",
   "analysis.fallbackReply1": "Dat klinkt echt zwaar. Als je er klaar voor bent, hoor ik er graag meer over.",
