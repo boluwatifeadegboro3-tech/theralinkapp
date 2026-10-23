@@ -6997,6 +6997,10 @@ export type Database = {
         Returns: string
       }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
+      admin_approve_therapist_application: {
+        Args: { _application_id: string }
+        Returns: undefined
+      }
       admin_demote_therapist: {
         Args: {
           _new_role: Database["public"]["Enums"]["app_role"]
@@ -7270,6 +7274,23 @@ export type Database = {
       get_demographic_aggregates: {
         Args: { p_end?: string; p_start?: string }
         Returns: Json
+      }
+      get_discoverable_circles: {
+        Args: never
+        Returns: {
+          agenda_template_id: string
+          circle_label: string
+          created_at: string
+          day_of_week: number
+          description: string
+          id: string
+          max_size: number
+          schedule_text: string
+          start_time: string
+          timezone: string
+          title: string
+          topic: string
+        }[]
       }
       get_discoverable_therapists: {
         Args: never
