@@ -1767,24 +1767,6 @@
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",
     "hero": "Terapis menghemat <1>~10–15 menit</1> per sesi dengan membaca intisari sebelum sesi dari Theralink, alih-alih meminta klien merangkum ulang."
   },
-  "submittedScreen": {
-    "cardTitle": "Aplikasi Anda sedang ditinjau oleh tim peninjau klinis kami",
-    "cardDescription": "Terima kasih telah meluangkan waktu untuk mendaftar. Setiap aplikasi dibaca dengan saksama oleh anggota tim kami.",
-    "applicationReceived": "Aplikasi diterima",
-    "signedInAs": "Masuk sebagai <mono>{{email}}</mono>",
-    "submissionOnFile": "Pengajuan Anda telah tersimpan dengan aman.",
-    "reviewTimeTitle": "Waktu peninjauan biasanya",
-    "reviewTimeBody": "biasanya dalam hitungan menit, hingga 24 jam. Kami mengutamakan ketelitian dibanding kecepatan. beberapa aplikasi membutuhkan waktu sedikit lebih lama.",
-    "whatsNextTitle": "Apa yang terjadi selanjutnya",
-    "whatsNextBody": "Peninjau klinis akan memverifikasi kredensial Anda, lalu Konsol Terapis Anda akan terbuka otomatis pada saat Anda masuk berikutnya.",
-    "howWeReachYouTitle": "Bagaimana kami akan menghubungi Anda",
-    "howWeReachYouBody": "Anda akan menerima keputusan melalui email. Jika kami membutuhkan hal lain, kami akan menghubungi Anda secara langsung. mohon jangan menghubungi dukungan hanya untuk memeriksa status.",
-    "whileYouWaitTitle": "Sambil menunggu",
-    "whileYouWaitBody": "Anda dipersilakan merasakan Theralink seperti yang dialami klien. Ini adalah cara tercepat untuk memahami apa yang akan dirasakan calon klien Anda.",
-    "exploreWhileYouWait": "Jelajahi Theralink sambil menunggu",
-    "contactSupport": "Hubungi dukungan",
-    "orEmail": "Atau email <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Unduh data saya",
     "description": "Ekspor PDF yang mudah dibaca dari profil, kredensial, klien, undangan, catatan sesi, sesi video, ketersediaan, dan langganan Anda.",

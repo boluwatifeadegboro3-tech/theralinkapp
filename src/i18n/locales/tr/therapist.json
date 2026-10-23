@@ -1767,24 +1767,6 @@
     "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",
     "hero": "Terapistler, danışanlardan özetlemelerini istemek yerine Theralink'in seans öncesi özetini okuyarak seans başına <1>~10-15 dakika</1> tasarruf ediyor."
   },
-  "submittedScreen": {
-    "cardTitle": "Başvurunuz klinik inceleme ekibimizde",
-    "cardDescription": "Başvurmak için zaman ayırdığınız için teşekkür ederiz. Her başvuru ekibimizden biri tarafından dikkatlice okunur.",
-    "applicationReceived": "Başvuru alındı",
-    "signedInAs": "<mono>{{email}}</mono> olarak oturum açıldı",
-    "submissionOnFile": "Başvurunuz güvenle kayıt altında.",
-    "reviewTimeTitle": "Tipik inceleme süresi",
-    "reviewTimeBody": "genellikle birkaç dakika içinde, en fazla 24 saat. Hızdan önce özeni önceliklendiriyoruz. bazı başvurular biraz daha uzun sürebilir.",
-    "whatsNextTitle": "Sırada ne var",
-    "whatsNextBody": "Bir klinik incelemeci belgelerinizi doğrular, ardından Terapist Konsolunuz bir sonraki oturum açışınızda otomatik olarak açılır.",
-    "howWeReachYouTitle": "Size nasıl ulaşacağız",
-    "howWeReachYouBody": "Bir e-posta kararı alacaksınız. Başka bir şeye ihtiyacımız olursa doğrudan size yazacağız. lütfen durumu kontrol etmek için desteğe mesaj göndermeyin.",
-    "whileYouWaitTitle": "Beklerken",
-    "whileYouWaitBody": "Theralink'i danışanların deneyimlediği gibi deneyimlemeye davetlisiniz. Gelecekteki danışanlarınızın ne hissedeceğini anlamanın en hızlı yolu budur.",
-    "exploreWhileYouWait": "Beklerken Theralink'i keşfedin",
-    "contactSupport": "Destek ile iletişime geçin",
-    "orEmail": "Ya da <mail>info@theralinkapp.me</mail> adresine e-posta gönderin"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Verilerimi indir",
     "description": "Profilinizin, belgelerinizin, danışanlarınızın, davetlerinizin, seans notlarınızın, video seanslarınızın, uygunluğunuzun ve aboneliğinizin okunabilir bir PDF dışa aktarımı.",

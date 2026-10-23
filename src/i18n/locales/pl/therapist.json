@@ -2096,24 +2096,6 @@
     "footer": "Przeczytanie tego podsumowania = <1>oszczędność ok. {{minutes}} minut</1> na początku Twojej sesji.",
     "hero": "Terapeuci oszczędzają <1>ok. 10–15 minut</1> na sesję, czytając podsumowanie Theralink przed sesją zamiast prosić klientów o streszczenie."
   },
-  "submittedScreen": {
-    "cardTitle": "Twoje zgłoszenie trafiło do naszego zespołu weryfikacji klinicznej",
-    "cardDescription": "Dziękujemy, że poświęciłeś/aś czas na aplikację. Każde zgłoszenie jest dokładnie czytane przez członka naszego zespołu.",
-    "applicationReceived": "Zgłoszenie otrzymane",
-    "signedInAs": "Zalogowano jako <mono>{{email}}</mono>",
-    "submissionOnFile": "Twoje zgłoszenie jest bezpiecznie zapisane.",
-    "reviewTimeTitle": "Typowy czas weryfikacji",
-    "reviewTimeBody": "zwykle w ciągu kilku minut, maksymalnie do 24 godzin. Stawiamy jakość ponad szybkość. niektóre zgłoszenia mogą potrwać nieco dłużej.",
-    "whatsNextTitle": "Co dalej",
-    "whatsNextBody": "Recenzent kliniczny weryfikuje Twoje kwalifikacje, a Twoja Konsola Terapeuty odblokuje się automatycznie przy następnym logowaniu.",
-    "howWeReachYouTitle": "Jak się z Tobą skontaktujemy",
-    "howWeReachYouBody": "Otrzymasz decyzję e-mailem. Jeśli będziemy potrzebować czegoś więcej, napiszemy do Ciebie bezpośrednio. prosimy nie pisać do wsparcia, aby sprawdzić status.",
-    "whileYouWaitTitle": "W trakcie oczekiwania",
-    "whileYouWaitBody": "Zapraszamy do poznania Theralink tak, jak robią to klienci. To najszybszy sposób, by zrozumieć, co poczują Twoi przyszli klienci.",
-    "exploreWhileYouWait": "Poznaj Theralink, czekając na odpowiedź",
-    "contactSupport": "Skontaktuj się ze wsparciem",
-    "orEmail": "Lub napisz na <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Pobierz moje dane",
     "description": "Eksport PDF w formie czytelnej dla człowieka: profil, kwalifikacje, klienci, zaproszenia, notatki z sesji, sesje wideo, dostępność i subskrypcja.",

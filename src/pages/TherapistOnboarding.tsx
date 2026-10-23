@@ -28,7 +28,6 @@ import {
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
-import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
 import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
@@ -82,7 +81,8 @@ const TOTAL_STEPS = 9;
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
  * transitions. Autosaves per-step to `profiles`. Never celebrates until the
- * therapist is fully approved (SubmittedScreen is calm, not confetti).
+ * therapist is fully approved — on submit, this hands off to the
+ * realtime-subscribed TherapistPending screen rather than celebrating here.
  */
 export default function TherapistOnboarding() {
   const { t: tr } = useTranslation('therapist');
@@ -101,7 +101,6 @@ export default function TherapistOnboarding() {
 
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
 
   // Step 1. Professional profile
@@ -684,7 +683,6 @@ export default function TherapistOnboarding() {
   };
 
 
-  if (done) return <TherapistSubmittedScreen email={user?.email} />;
   if (authLoading || !user) return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];

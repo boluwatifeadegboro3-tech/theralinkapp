@@ -1767,24 +1767,6 @@
     "footer": "Ler este resumo = <1>~{{minutes}} minutos economizados</1> no início da sua sessão.",
     "hero": "Terapeutas economizam <1>~10–15 minutos</1> por sessão lendo o resumo do Theralink antes da sessão, em vez de pedir que os clientes recapitulem."
   },
-  "submittedScreen": {
-    "cardTitle": "Sua candidatura está com nossa equipe de revisão clínica",
-    "cardDescription": "Obrigado por dedicar tempo para se candidatar. Toda candidatura é lida com atenção por um membro da nossa equipe.",
-    "applicationReceived": "Candidatura recebida",
-    "signedInAs": "Conectado(a) como <mono>{{email}}</mono>",
-    "submissionOnFile": "Seu envio está registrado com segurança.",
-    "reviewTimeTitle": "Tempo típico de revisão",
-    "reviewTimeBody": "geralmente em minutos, em até 24 horas. Priorizamos cuidado em vez de velocidade. algumas candidaturas demoram um pouco mais.",
-    "whatsNextTitle": "O que acontece a seguir",
-    "whatsNextBody": "Um revisor clínico verifica suas credenciais, e então seu Console de Terapeuta é desbloqueado automaticamente no próximo login.",
-    "howWeReachYouTitle": "Como vamos entrar em contato",
-    "howWeReachYouBody": "Você vai receber uma decisão por e-mail. Se precisarmos de mais alguma coisa, vamos escrever diretamente para você. por favor, não envie mensagem ao suporte para verificar o status.",
-    "whileYouWaitTitle": "Enquanto você espera",
-    "whileYouWaitBody": "Você é bem-vindo(a) para experimentar o Theralink do jeito que os clientes fazem. É a forma mais rápida de entender o que seus futuros clientes vão sentir.",
-    "exploreWhileYouWait": "Explorar o Theralink enquanto você espera",
-    "contactSupport": "Entre em contato com o suporte",
-    "orEmail": "Ou envie um e-mail para <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Baixar meus dados",
     "description": "Uma exportação em PDF de fácil leitura do seu perfil, credenciais, clientes, convites, notas de sessão, sessões de vídeo, disponibilidade e assinatura.",

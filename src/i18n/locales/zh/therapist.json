@@ -1767,24 +1767,6 @@
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",
     "hero": "治疗师通过阅读 Theralink 的疗程前摘要，而不是要求客户重新讲述，每次疗程可节省<1>约 10-15 分钟</1>。"
   },
-  "submittedScreen": {
-    "cardTitle": "您的申请正在我们的临床审核团队手中",
-    "cardDescription": "感谢您花时间提交申请。每一份申请都会由我们团队成员仔细审阅。",
-    "applicationReceived": "申请已收到",
-    "signedInAs": "以 <mono>{{email}}</mono> 身份登录",
-    "submissionOnFile": "您的申请已安全存档。",
-    "reviewTimeTitle": "常规审核时间",
-    "reviewTimeBody": "通常在几分钟内完成，最长不超过 24 小时。我们优先保证审核质量而非速度——部分申请可能需要更长时间。",
-    "whatsNextTitle": "接下来会发生什么",
-    "whatsNextBody": "临床审核员会验证您的资质，随后您的治疗师控制台会在您下次登录时自动解锁。",
-    "howWeReachYouTitle": "我们将如何联系您",
-    "howWeReachYouBody": "您将通过邮件收到审核结果。如需其他信息，我们会直接联系您——请不要主动联系支持团队询问进度。",
-    "whileYouWaitTitle": "在等待期间",
-    "whileYouWaitBody": "欢迎您以客户的视角体验 Theralink，这是了解未来客户感受的最快方式。",
-    "exploreWhileYouWait": "在等待期间探索 Theralink",
-    "contactSupport": "联系支持团队",
-    "orEmail": "或发邮件至 <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "下载我的数据",
     "description": "一份易于阅读的 PDF 导出文件，包含您的档案、资质、客户、邀请、疗程笔记、视频疗程、可预约时间和订阅信息。",

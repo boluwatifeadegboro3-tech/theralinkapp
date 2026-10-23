@@ -1767,24 +1767,6 @@
     "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",
     "hero": "Therapists save <1>~10–15 minutes</1> per session by reading Theralink's before your session digest instead of asking clients to recap."
   },
-  "submittedScreen": {
-    "cardTitle": "Your application is with our clinical review team",
-    "cardDescription": "Thank you for taking the time to apply. Every application is read carefully by a member of our team.",
-    "applicationReceived": "Application received",
-    "signedInAs": "Signed in as <mono>{{email}}</mono>",
-    "submissionOnFile": "Your submission is safely on file.",
-    "reviewTimeTitle": "Typical review time",
-    "reviewTimeBody": "usually within minutes, up to 24 hours. We prioritise care over speed. some applications take a little longer.",
-    "whatsNextTitle": "What happens next",
-    "whatsNextBody": "A clinical reviewer verifies your credentials, then your Therapist Console unlocks automatically at next sign-in.",
-    "howWeReachYouTitle": "How we'll reach you",
-    "howWeReachYouBody": "You'll receive an email decision. If we need anything else, we'll write to you directly. please don't message support to check status.",
-    "whileYouWaitTitle": "While you wait",
-    "whileYouWaitBody": "You're welcome to experience Theralink the way clients do. It's the fastest way to understand what your future clients will feel.",
-    "exploreWhileYouWait": "Explore Theralink while you wait",
-    "contactSupport": "Contact support",
-    "orEmail": "Or email <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Download my data",
     "description": "A human-readable PDF export of your profile, credentials, clients, invitations, session notes, video sessions, availability, and subscription.",

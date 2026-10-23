@@ -2276,24 +2276,6 @@
     },
     "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht"
   },
-  "submittedScreen": {
-    "cardTitle": "Uw aanvraag is bij ons klinisch beoordelingsteam",
-    "cardDescription": "Bedankt dat u de tijd heeft genomen om een aanvraag in te dienen. Elke aanvraag wordt zorgvuldig gelezen door een lid van ons team.",
-    "applicationReceived": "Aanvraag ontvangen",
-    "signedInAs": "Ingelogd als <mono>{{email}}</mono>",
-    "submissionOnFile": "Uw aanvraag is veilig geregistreerd.",
-    "reviewTimeTitle": "Gebruikelijke beoordelingstijd",
-    "reviewTimeBody": "meestal binnen enkele minuten, uiterlijk binnen 24 uur. We geven prioriteit aan zorgvuldigheid boven snelheid. sommige aanvragen duren iets langer.",
-    "whatsNextTitle": "Wat er nu gebeurt",
-    "whatsNextBody": "Een klinisch beoordelaar verifieert uw kwalificaties, waarna uw Therapeutconsole automatisch wordt ontgrendeld bij de volgende keer inloggen.",
-    "howWeReachYouTitle": "Hoe we contact met u opnemen",
-    "howWeReachYouBody": "U ontvangt een beslissing per e-mail. Als we nog iets anders nodig hebben, nemen we rechtstreeks contact met u op. neem alstublieft geen contact op met support om de status te checken.",
-    "whileYouWaitTitle": "Terwijl u wacht",
-    "whileYouWaitBody": "U bent van harte welkom om Theralink te ervaren zoals cliënten dat doen. Zo begrijpt u het snelst wat uw toekomstige cliënten zullen voelen.",
-    "exploreWhileYouWait": "Verken Theralink terwijl u wacht",
-    "contactSupport": "Contact opnemen met support",
-    "orEmail": "Of e-mail <mail>info@theralinkapp.me</mail>"
-  },
   "invitationsPage": {
     "pageTitle": "Mijn uitnodigingen · Theralink",
     "pageDescription": "Therapeutuitnodigingen die naar u zijn verstuurd.",

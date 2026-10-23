@@ -1767,24 +1767,6 @@
     "footer": "Leer este resumen = <1>~{{minutes}} minutos ahorrados</1> al inicio de tu sesión.",
     "hero": "Los terapeutas ahorran <1>~10–15 minutos</1> por sesión al leer el resumen previo a la sesión de Theralink en lugar de pedirle al cliente que resuma."
   },
-  "submittedScreen": {
-    "cardTitle": "Tu solicitud está con nuestro equipo de revisión clínica",
-    "cardDescription": "Gracias por tomarte el tiempo de postularte. Cada solicitud es leída cuidadosamente por un miembro de nuestro equipo.",
-    "applicationReceived": "Solicitud recibida",
-    "signedInAs": "Sesión iniciada como <mono>{{email}}</mono>",
-    "submissionOnFile": "Tu envío está guardado de forma segura.",
-    "reviewTimeTitle": "Tiempo de revisión típico",
-    "reviewTimeBody": "normalmente en minutos, hasta 24 horas. Priorizamos el cuidado sobre la velocidad. algunas solicitudes tardan un poco más.",
-    "whatsNextTitle": "Qué pasa después",
-    "whatsNextBody": "Un revisor clínico verifica tus credenciales, y luego tu Consola de Terapeuta se desbloquea automáticamente en el próximo inicio de sesión.",
-    "howWeReachYouTitle": "Cómo te contactaremos",
-    "howWeReachYouBody": "Recibirás una decisión por correo. Si necesitamos algo más, te escribiremos directamente. por favor no escribas a soporte para consultar el estado.",
-    "whileYouWaitTitle": "Mientras esperas",
-    "whileYouWaitBody": "Eres bienvenido/a a vivir Theralink como lo hacen los clientes. Es la forma más rápida de entender lo que sentirán tus futuros clientes.",
-    "exploreWhileYouWait": "Explora Theralink mientras esperas",
-    "contactSupport": "Contactar a soporte",
-    "orEmail": "O escribe a <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Descargar mis datos",
     "description": "Una exportación en PDF legible de tu perfil, credenciales, clientes, invitaciones, notas de sesión, sesiones de video, disponibilidad y suscripción.",
