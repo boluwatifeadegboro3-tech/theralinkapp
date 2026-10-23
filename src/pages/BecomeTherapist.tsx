@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -19,7 +18,6 @@ export default function BecomeTherapist() {
   const { t: tt } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { toast } = useToast();
   usePageMeta({
     title: t('becomeTherapistPage.meta.title'),
     description: t('becomeTherapistPage.meta.description'),
@@ -193,26 +191,7 @@ export default function BecomeTherapist() {
                         <div className="flex flex-col gap-2">
                           <Button
                             className="w-full"
-                            onClick={async () => {
-                              try {
-                                const { error } = await supabase
-                                  .from('therapist_applications')
-                                  .delete()
-                                  .eq('user_id', user!.id);
-                                if (error) throw error;
-                                navigate('/therapist/onboarding');
-                                toast({
-                                  title: t('becomeTherapistPage.reapplyFromStart'),
-                                  description: t('becomeTherapistPage.reapplyDesc'),
-                                });
-                              } catch (err: any) {
-                                toast({
-                                  title: t('becomeTherapistPage.errorTitle'),
-                                  description: err.message || t('becomeTherapistPage.couldNotStartNewApplication'),
-                                  variant: 'destructive',
-                                });
-                              }
-                            }}
+                            onClick={() => navigate('/therapist/onboarding')}
                           >
                             {t('becomeTherapistPage.updateAndReapply')}
                             <ArrowRight className="ml-2 h-4 w-4" />
