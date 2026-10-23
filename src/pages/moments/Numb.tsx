@@ -128,8 +128,8 @@ export default function Numb() {
             >
               {t('numb.thatsEnough')}
             </button>
-
           </div>
+          </>)}
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
