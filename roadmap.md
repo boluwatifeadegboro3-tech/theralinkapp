@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Fix therapist Submit for review schema mismatch and verify submission
+- [x] Fix therapist Submit for review schema mismatch; all submitted fields checked against live schema
+- [ ] Verify applicant submission end to end (blocked: available preview session belongs to an already-approved therapist)
 
 - [x] Add direct execution destinations for focus actions, saved recommendations and prescribed therapist activities; 132 regression tests pass
 - [ ] Verify direct action links in a signed-in session (blocked: account requires authenticator verification)

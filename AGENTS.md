@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Type therapist application submission payloads against the generated database insert type so missing application fields are caught before submission.
+
 - Tour step navigation is one-shot per active step through `useTourStepNavigation`; destinations may consume query parameters without the tour restoring them and creating a navigation loop.
 - Keep AppShell statically imported by App so root providers do not depend on a separate lazy-loaded shell file.
 - Failed page-file loads may request cache-busted HTML once per session while preserving the destination; offline and ordinary render errors never trigger automatic navigation, preventing stale-release reload loops.

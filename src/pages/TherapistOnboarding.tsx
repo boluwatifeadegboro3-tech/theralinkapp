@@ -14,6 +14,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert } from '@/integrations/supabase/types';
 import { useToast } from '@/hooks/use-toast';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -544,7 +545,7 @@ export default function TherapistOnboarding() {
       // this actually succeeded: that flag alone is what lets
       // RequireOnboarding wave someone through to the ordinary client
       // dashboard, which is exactly the bug this ordering closes.
-      const appPayload = {
+      const appPayload: TablesInsert<'therapist_applications'> = {
         user_id: user.id,
         status: 'pending' as const,
         submitted_at: new Date().toISOString(),
@@ -591,7 +592,7 @@ export default function TherapistOnboarding() {
       };
       const { data: insertedApp, error: appError } = await supabase
         .from('therapist_applications')
-        .upsert(appPayload as any, { onConflict: 'user_id' })
+        .upsert(appPayload, { onConflict: 'user_id' })
         .select('id')
         .maybeSingle();
       if (appError) throw appError;
