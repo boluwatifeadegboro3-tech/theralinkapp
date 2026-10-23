@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, BookOpen, Clock, Layers } from 'lucide-react';
 import { LIBRARY_GUIDES } from '@/config/libraryGuides';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -39,16 +40,17 @@ export default function Library() {
       <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
+          {guide ? (
+            <SmartBackButton label="Cancel" ariaLabel="Cancel" iconClassName="hidden" className="h-9 px-2 text-muted-foreground" />
+          ) : (
+            <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
+          )}
           <h1 className="font-display text-lg">{t('libraryPage.heading')}</h1>
         </div>
       </header>
 
       {guide ? (
       <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-8">
-        <button type="button" onClick={() => setParams({}, { replace: false })} className="text-sm text-muted-foreground hover:text-foreground mb-6">
-          ← Back to Programs
-        </button>
         <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
         </p>
@@ -67,6 +69,9 @@ export default function Library() {
             {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
           </Link>
         )}
+        <Button variant="outline" className="mt-8 w-full" onClick={() => setParams({}, { replace: false })}>
+          Go back
+        </Button>
         <section className="mt-10 pt-6 border-t border-border">
           <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">References</h3>
           <ol className="space-y-2 list-decimal pl-5">

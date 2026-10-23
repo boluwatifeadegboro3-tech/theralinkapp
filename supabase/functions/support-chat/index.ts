@@ -3,6 +3,7 @@ import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-con
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 // Deterministic crisis scan now lives in ../_shared/risk-keywords.ts — the
 // same historical-context-aware, self-harm + harm-to-others source of truth
@@ -756,6 +757,10 @@ Threads running through their recent check-ins: ${distinct.join(", ")}. Referenc
     }
 
     let systemPrompt = SYSTEM_PROMPT + ADAPTIVE_PROMPT + userContext;
+    try {
+      const mw = formatMomentWriting(await recentMomentWriting(supabase, authenticatedUserId, 14, 8));
+      if (mw) systemPrompt += `\n\n## Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length)\n${mw}`;
+    } catch (_) { /* optional context */ }
 
     if (checkInContextId) {
       try {

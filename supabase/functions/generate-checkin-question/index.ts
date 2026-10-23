@@ -9,6 +9,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
+import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
@@ -130,6 +131,10 @@ Deno.serve(async (req) => {
     if (moods.length) parts.push(`Most recent mood (1-10): ${moods[0]}.`);
     if (tags.length) parts.push(`Recent feelings recorded: ${tags.join(", ")}.`);
     if (lastWords) parts.push(`Last thing they wrote: "${String(lastWords).slice(0, 220)}".`);
+    {
+      const mw = formatMomentWriting(await recentMomentWriting(admin, user.id, 7, 5).catch(() => []));
+      if (mw) parts.push(`Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${mw}`);
+    }
     if (asked.length) parts.push(`Questions already asked recently (do not repeat these): ${asked.map((q) => `"${q}"`).join("; ")}.`);
 
     const system = `You write ONE opening question for a daily mental health check-in.

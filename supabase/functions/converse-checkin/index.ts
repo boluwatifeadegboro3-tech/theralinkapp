@@ -11,6 +11,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
+import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
@@ -191,6 +192,10 @@ Deno.serve(async (req) => {
         ? `Conversation so far:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
         : "The conversation has not started yet.",
     );
+    {
+      const mw = formatMomentWriting(await recentMomentWriting(admin, user.id, 14, 8).catch(() => []));
+      if (mw) context.push(`Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${mw}`);
+    }
     if (forceFinish) context.push("You have enough now. Finish this check-in.");
 
     const system = `You are Thera, running a short daily mental-health check-in as a conversation.

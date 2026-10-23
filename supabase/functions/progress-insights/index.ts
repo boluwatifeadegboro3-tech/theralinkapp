@@ -1,0 +1,175 @@
+// Progress insights built from what the person actually wrote: check-ins,
+// moments, reflections and how actions felt afterward. Every item must be
+// backed by at least two dated mentions; nothing is invented.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { verifyJwt } from "../_shared/auth.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
+import { recentMomentWriting } from "../_shared/moment-writing.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const item = {
+  type: "object",
+  additionalProperties: false,
+  required: ["label", "sentence", "mentions", "dates", "kind"],
+  properties: {
+    label: { type: "string" },
+    sentence: { type: "string" },
+    mentions: { type: "integer" },
+    dates: { type: "array", items: { type: "string" } },
+    kind: { type: "string", enum: ["life", "theralink"] },
+  },
+};
+const schema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["patterns", "goingWell", "changing", "helps"],
+  properties: {
+    patterns: { type: "array", items: item },
+    goingWell: { type: "array", items: item },
+    changing: { type: "array", items: item },
+    helps: { type: "array", items: item },
+  },
+};
+
+const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
+
+async function hash(text: string) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader) return json({ error: "Unauthorized" }, 401);
+  const { data: userData, error: userError } = await verifyJwt(authHeader);
+  if (userError || !userData.user) return json({ error: "Unauthorized" }, 401);
+  const userId = userData.user.id;
+
+  const db = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
+    global: { headers: { Authorization: authHeader } },
+  });
+
+  const consent = await getAiConsent(db, userId);
+  if (!consentAllows(consent, "personalization")) return json({ insights: null, reason: "consent" });
+
+  const since = new Date(Date.now() - 60 * 86400000).toISOString();
+  const [checkIns, reflections, actions, moments] = await Promise.all([
+    db.from("check_ins").select("created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags")
+      .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
+    db.from("reflections").select("created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
+    db.from("action_completions").select("completed_at, action_title, focus_area, response_text, found_helpful")
+      .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
+    recentMomentWriting(db, userId, 60, 30),
+  ]);
+
+  const lines: string[] = [];
+  for (const c of checkIns.data ?? []) {
+    const words = [c.opening_answer, c.reflection_text, c.free_text, c.prompt_response, c.one_sentence, c.reflection].map((x) => clip(x)).filter(Boolean).join(" | ");
+    const helped = clip(c.helped_response);
+    if (!words && !helped) continue;
+    lines.push(`- ${String(c.created_at).slice(0, 10)} check-in (mood ${c.mood_int ?? "?"}/10${c.carrying_tag ? `, carrying: ${c.carrying_tag}` : ""}): "${words}"${helped ? ` | what helped: "${helped}"` : ""}`);
+  }
+  for (const r of reflections.data ?? []) {
+    const w = [clip(r.a1), clip(r.a2)].filter(Boolean).join(" | ");
+    if (w) lines.push(`- ${String(r.created_at).slice(0, 10)} reflection: "${w}"`);
+  }
+  for (const a of actions.data ?? []) {
+    lines.push(`- ${String(a.completed_at).slice(0, 10)} Theralink action "${a.action_title}"${a.found_helpful === true ? " (marked helpful)" : a.found_helpful === false ? " (not helpful)" : ""}${a.response_text ? `: "${clip(a.response_text)}"` : ""}`);
+  }
+  for (const m of moments) lines.push(`- ${m.at.slice(0, 10)} ${m.source}: "${m.text}"`);
+
+  if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
+
+  const evidence = lines.join("\n").slice(0, 14000);
+  const sourceHash = await hash(evidence);
+  const today = new Date().toISOString().slice(0, 10);
+  const { data: cached } = await db.from("progress_insight_cache").select("payload, source_hash").eq("user_id", userId).eq("day", today).maybeSingle();
+  if (cached && cached.source_hash === sourceHash) return json({ insights: cached.payload, cached: true });
+
+  const rl = await checkRateLimit(`progress-insights:user:${userId}`, 6, 3600);
+  if (!rl.allowed) return json({ insights: cached?.payload ?? null, reason: "rate_limited" });
+
+  const key = Deno.env.get("LOVABLE_API_KEY");
+  if (!key) return json({ error: "AI is not configured" }, 500);
+
+  const instructions = `You read a person's own notes from a mental-health companion app (last 60 days, today is ${today}) and return evidence-only observations in plain, warm British English addressed to them as "you".
+Rules:
+- Use ONLY what is in the notes. Name the real people, places, situations, times and activities they mentioned, using their words. Never invent causes, scores, diagnoses or streaks. Never say something "causes" something; say it "came up together" or "showed up on".
+- Every item needs at least 2 separate dated mentions in the notes. Put the count in "mentions" and the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
+- patterns: recurring real-life things and links they may not have noticed (e.g. two things that keep appearing on the same days, or a time of day). Max 4.
+- goingWell: real-life things present on steadier days, or things they said went well or eased. Max 4.
+- changing: things appearing more or less in the last 30 days than the 30 before, in their words. Max 3.
+- helps: things they said helped. Mix real life (kind "life") and Theralink actions marked helpful or described as helping (kind "theralink"). Max 5.
+- label: 2-6 words. sentence: one sentence under 30 words that quotes or names what they wrote.
+- If the notes are gibberish or too thin for a section, return an empty array for it.
+- kind is "theralink" only for Theralink actions/tools; everything else is "life".`;
+
+  const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "fetch", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "openai/gpt-6-astra",
+      stream: true,
+      store: false,
+      reasoning: { effort: "low" },
+      instructions,
+      input: [{ role: "user", content: `Notes:\n${evidence}` }],
+      text: { format: { type: "json_schema", name: "progress_insights", strict: true, schema } },
+    }),
+  });
+  if (!res.ok || !res.body) {
+    const status = res.status;
+    console.error("[progress-insights] gateway", status, await res.text().catch(() => ""));
+    return json({ insights: cached?.payload ?? null, reason: status === 402 ? "credits" : status === 429 ? "rate_limited" : "ai_error" }, status === 402 || status === 403 ? status : 200);
+  }
+
+  let text = "";
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, idx).trim();
+      buf = buf.slice(idx + 1);
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      try {
+        const ev = JSON.parse(data);
+        if (ev.type === "response.output_text.delta" && typeof ev.delta === "string") text += ev.delta;
+      } catch { /* ignore */ }
+    }
+  }
+
+  let parsed: Record<string, Array<{ label: string; sentence: string; mentions: number; dates: string[]; kind: string }>>;
+  try { parsed = JSON.parse(text); } catch { return json({ insights: cached?.payload ?? null, reason: "ai_error" }); }
+
+  // Enforce the evidence rule in code, not just the prompt.
+  const clean = (arr: unknown, max: number) =>
+    (Array.isArray(arr) ? arr : [])
+      .filter((i) => i && typeof i.label === "string" && typeof i.sentence === "string" && Array.isArray(i.dates))
+      .map((i) => ({ ...i, dates: [...new Set((i.dates as string[]).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().reverse() }))
+      .filter((i) => i.dates.length >= 2)
+      .map((i) => ({ label: clip(i.label, 60), sentence: clip(i.sentence, 220), mentions: i.dates.length, dates: i.dates.slice(0, 8), kind: i.kind === "theralink" ? "theralink" : "life" }))
+      .slice(0, max);
+  const insights = {
+    patterns: clean(parsed.patterns, 4),
+    goingWell: clean(parsed.goingWell, 4),
+    changing: clean(parsed.changing, 3),
+    helps: clean(parsed.helps, 5),
+  };
+  await db.from("progress_insight_cache").upsert({ user_id: userId, day: today, source_hash: sourceHash, payload: insights });
+  return json({ insights });
+});
