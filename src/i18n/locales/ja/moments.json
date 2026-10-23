@@ -639,7 +639,11 @@
     "anchor03Placeholder": "私はここにいます。これは今です。",
     "slowBodyScan": "ゆっくりとしたボディスキャン",
     "talkToThera": "Theraと話す",
-    "howItWorks": "この場に戻るための3つの小さな錨:今いる場所を言葉にする、まだ本当だと思えることに気づく、それを書き留める。感覚が現実的な何かを掴めると、解離は和らぎます。"
+    "howItWorks": "この場に戻るための3つの小さな錨:今いる場所を言葉にする、まだ本当だと思えることに気づく、それを書き留める。感覚が現実的な何かを掴めると、解離は和らぎます。",
+    "anchor02Placeholder": "何に気づきましたか？",
+    "stepProgress": "ステップ {{current}} / {{total}}",
+    "skipStep": "このステップをスキップ",
+    "continueStep": "続行"
   },
   "anger": {
     "menuHeadingPlain": "怒りは",

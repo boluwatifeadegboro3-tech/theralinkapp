@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Estou aqui. Isso é agora.",
     "slowBodyScan": "Escaneamento corporal lento",
     "talkToThera": "Falar com a Thera",
-    "howItWorks": "Três pequenas âncoras de volta ao ambiente: diga onde você está, note uma coisa que ainda é verdadeira, e anote. A dissociação diminui quando seus sentidos têm algo real para se agarrar."
+    "howItWorks": "Três pequenas âncoras de volta ao ambiente: diga onde você está, note uma coisa que ainda é verdadeira, e anote. A dissociação diminui quando seus sentidos têm algo real para se agarrar.",
+    "anchor02Placeholder": "O que você percebeu?",
+    "stepProgress": "Passo {{current}} de {{total}}",
+    "skipStep": "Pular esta etapa",
+    "continueStep": "Continuar"
   },
   "anger": {
     "menuHeadingPlain": "A raiva é",

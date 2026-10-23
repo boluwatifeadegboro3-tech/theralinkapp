@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Je suis ici. C'est maintenant.",
     "slowBodyScan": "Scan corporel lent",
     "talkToThera": "Parle à Thera",
-    "howItWorks": "Trois petits points d'ancrage pour revenir dans la pièce : nomme où tu es, remarque une chose qui reste vraie, et écris-la. La dissociation s'atténue quand tes sens ont quelque chose de réel à quoi s'accrocher."
+    "howItWorks": "Trois petits points d'ancrage pour revenir dans la pièce : nomme où tu es, remarque une chose qui reste vraie, et écris-la. La dissociation s'atténue quand tes sens ont quelque chose de réel à quoi s'accrocher.",
+    "anchor02Placeholder": "Qu'as-tu remarqué ?",
+    "stepProgress": "Étape {{current}} sur {{total}}",
+    "skipStep": "Passer cette étape",
+    "continueStep": "Continuer"
   },
   "anger": {
     "menuHeadingPlain": "La colère est",

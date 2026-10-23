@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Jestem tutaj. To jest teraz.",
     "slowBodyScan": "Powolne skanowanie ciała",
     "talkToThera": "Porozmawiaj z Therą",
-    "howItWorks": "Trzy małe kotwice z powrotem do pokoju: nazwij, gdzie jesteś, zauważ jedną rzecz, która wciąż jest prawdziwa, i zapisz ją. Dysocjacja słabnie, gdy twoje zmysły mają coś realnego, czego mogą się uchwycić."
+    "howItWorks": "Trzy małe kotwice z powrotem do pokoju: nazwij, gdzie jesteś, zauważ jedną rzecz, która wciąż jest prawdziwa, i zapisz ją. Dysocjacja słabnie, gdy twoje zmysły mają coś realnego, czego mogą się uchwycić.",
+    "anchor02Placeholder": "Co zauważyłeś?",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok",
+    "continueStep": "Kontynuuj"
   },
   "anger": {
     "menuHeadingPlain": "Złość to",

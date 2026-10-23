@@ -639,7 +639,11 @@
     "anchor03Placeholder": "我在这里，此刻就是现在。",
     "slowBodyScan": "缓慢的身体扫描",
     "talkToThera": "和Thera聊聊",
-    "howItWorks": "三个回到房间的小锚点：说出你在哪里，注意一件仍然真实的事情，并把它写下来。当感官找到真实的东西可以依附时，解离感会减轻。"
+    "howItWorks": "三个回到房间的小锚点：说出你在哪里，注意一件仍然真实的事情，并把它写下来。当感官找到真实的东西可以依附时，解离感会减轻。",
+    "anchor02Placeholder": "你注意到了什么？",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳过此步骤",
+    "continueStep": "继续"
   },
   "anger": {
     "menuHeadingPlain": "愤怒是",

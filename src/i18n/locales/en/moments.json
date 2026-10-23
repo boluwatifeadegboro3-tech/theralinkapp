@@ -634,11 +634,15 @@
     "anchor02Label": "Anchor 02",
     "anchor02Prompt": "Find a strong sensation.",
     "anchor02Body": "Cold water. Strong taste. Press your feet into the floor.",
+    "anchor02Placeholder": "What did you notice?",
     "anchor03Label": "Anchor 03",
     "anchor03Prompt": "One sentence that's true right now.",
     "anchor03Placeholder": "I am here. This is now.",
     "slowBodyScan": "Slow body scan",
     "talkToThera": "Talk to Thera",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step",
+    "continueStep": "Continue",
     "howItWorks": "Three small anchors back into the room: name where you are, notice one thing that's still true, and write it down. Dissociation eases when your senses have something real to hold."
   },
   "anger": {

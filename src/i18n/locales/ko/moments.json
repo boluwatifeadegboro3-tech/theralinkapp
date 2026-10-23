@@ -639,7 +639,11 @@
     "anchor03Placeholder": "저는 여기 있어요. 지금이에요.",
     "slowBodyScan": "천천히 몸 스캔하기",
     "talkToThera": "Thera와 대화하기",
-    "howItWorks": "방으로 돌아오는 세 가지 작은 닻: 지금 있는 곳을 말해보고, 여전히 사실인 것 하나를 알아차리고, 그것을 적어보세요. 감각이 붙잡을 수 있는 실제적인 것이 있으면 분리감이 줄어듭니다."
+    "howItWorks": "방으로 돌아오는 세 가지 작은 닻: 지금 있는 곳을 말해보고, 여전히 사실인 것 하나를 알아차리고, 그것을 적어보세요. 감각이 붙잡을 수 있는 실제적인 것이 있으면 분리감이 줄어듭니다.",
+    "anchor02Placeholder": "무엇을 느꼈나요?",
+    "stepProgress": "{{current}} / {{total}} 단계",
+    "skipStep": "이 단계 건너뛰기",
+    "continueStep": "계속"
   },
   "anger": {
     "menuHeadingPlain": "분노는",

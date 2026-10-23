@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Saya di sini. Ini adalah sekarang.",
     "slowBodyScan": "Pemindaian tubuh perlahan",
     "talkToThera": "Bicara dengan Thera",
-    "howItWorks": "Tiga jangkar kecil untuk kembali ke ruangan: sebutkan di mana kamu, perhatikan satu hal yang masih benar, dan tuliskan. Disosiasi berkurang saat inderamu punya sesuatu yang nyata untuk dipegang."
+    "howItWorks": "Tiga jangkar kecil untuk kembali ke ruangan: sebutkan di mana kamu, perhatikan satu hal yang masih benar, dan tuliskan. Disosiasi berkurang saat inderamu punya sesuatu yang nyata untuk dipegang.",
+    "anchor02Placeholder": "Apa yang kamu rasakan?",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini",
+    "continueStep": "Lanjutkan"
   },
   "anger": {
     "menuHeadingPlain": "Amarah adalah",

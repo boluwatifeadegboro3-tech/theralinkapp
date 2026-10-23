@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Ich bin hier. Das ist jetzt.",
     "slowBodyScan": "Langsamer Körper-Scan",
     "talkToThera": "Sprich mit Thera",
-    "howItWorks": "Drei kleine Ankerpunkte zurück in den Raum: benenne, wo du bist, bemerke eine Sache, die noch wahr ist, und schreib sie auf. Dissoziation lässt nach, wenn deine Sinne etwas Echtes zum Festhalten haben."
+    "howItWorks": "Drei kleine Ankerpunkte zurück in den Raum: benenne, wo du bist, bemerke eine Sache, die noch wahr ist, und schreib sie auf. Dissoziation lässt nach, wenn deine Sinne etwas Echtes zum Festhalten haben.",
+    "anchor02Placeholder": "Was hast du bemerkt?",
+    "stepProgress": "Schritt {{current}} von {{total}}",
+    "skipStep": "Diesen Schritt überspringen",
+    "continueStep": "Fortfahren"
   },
   "anger": {
     "menuHeadingPlain": "Wut ist",

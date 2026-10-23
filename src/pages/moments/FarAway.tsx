@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useTranslation } from 'react-i18next';
@@ -5,19 +6,40 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
+const STEPS = ['anchor0', 'anchor1', 'anchor2'];
+
 export default function FarAway() {
   usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [where, setWhere] = useMomentState('where', '');
+  const [sound, setSound] = useMomentState('sound', '');
   const [truth, setTruth] = useMomentState('truth', '');
-  const [touched, setTouched] = useMomentState<number[]>('touched', []);
+  const [completed, setCompleted] = useMomentState<string[]>('completed', []);
+  const [done, setDone] = useMomentState('done', false);
 
-  const tap = (i: number) => {
-    setTouched((previous) => previous.includes(i) ? previous : [...previous, i]);
-  };
+  const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const skipStep = (id: string) => markDone(id);
 
-  const allDone = touched.length >= 3;
+  useEffect(() => {
+    if (STEPS.every((s) => completed.includes(s))) setDone(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [completed]);
+
+  const nextStep = STEPS.find((s) => !completed.includes(s));
+
+  const card = {
+    background: 'rgba(255,255,255,0.18)',
+    backdropFilter: 'blur(14px)',
+    WebkitBackdropFilter: 'blur(14px)',
+    border: '1px solid rgba(255,255,255,0.25)',
+  } as const;
+
+  const anchorLabelStyle = {
+    fontFamily: "'DM Mono', monospace",
+    color: 'rgba(247,244,239,0.65)',
+    letterSpacing: '1.5px',
+  } as const;
 
   return (
     <MomentChrome
@@ -33,142 +55,175 @@ export default function FarAway() {
             'radial-gradient(ellipse at top, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%)',
         }}
       />
-      <div className="pt-4 pb-4 relative z-10">
-        <h1
-          className="text-[28px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
-        >
-          {t('faraway.heading')}
-        </h1>
-        <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
-          {t('faraway.subtitle')}
-        </p>
-        <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
-      </div>
+      {!done ? (
+        <>
+          <div className="pt-4 pb-4 relative z-10">
+            <h1
+              className="text-[28px] italic font-medium leading-tight"
+              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+            >
+              {t('faraway.heading')}
+            </h1>
+            <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
+              {t('faraway.subtitle')}
+            </p>
+            <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
+            {nextStep && (
+              <p className="text-[12.5px] mt-3" style={{ color: 'rgba(247,244,239,0.65)' }}>
+                {t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
+                  current: STEPS.indexOf(nextStep) + 1,
+                  total: STEPS.length,
+                })}
+              </p>
+            )}
+          </div>
 
-      <div className="space-y-3 mt-2">
-        {/* Anchor 01 */}
-        <div
-          onClick={() => tap(0)}
-          className="rounded-2xl p-4"
-          style={{
-            background: 'rgba(255,255,255,0.18)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
-            border: '1px solid rgba(255,255,255,0.25)',
-          }}
-        >
-          <p
-            className="text-[10px] font-medium mb-2"
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              color: 'rgba(247,244,239,0.65)',
-              letterSpacing: '1.5px',
-            }}
-          >
-            {t('faraway.anchor01Label')}
-          </p>
-          <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
-            {t('faraway.anchor01Prompt')}
-          </p>
-          <input
-            value={where}
-            onChange={(e) => setWhere(e.target.value)}
-            onFocus={() => tap(0)}
-            placeholder={t('faraway.anchor01Placeholder')}
-            className="w-full bg-transparent outline-none text-[15px] italic pb-1"
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              color: 'hsl(var(--cream))',
-              borderBottom: '1px solid rgba(247,244,239,0.4)',
-            }}
-          />
-        </div>
+          <div className="space-y-3 mt-2 relative z-10">
+            {nextStep === 'anchor0' && (
+              <>
+                <div className="rounded-2xl p-4" style={card}>
+                  <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
+                    {t('faraway.anchor01Label')}
+                  </p>
+                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
+                    {t('faraway.anchor01Prompt')}
+                  </p>
+                  <input
+                    autoFocus
+                    value={where}
+                    onChange={(e) => setWhere(e.target.value)}
+                    placeholder={t('faraway.anchor01Placeholder')}
+                    className="w-full bg-transparent outline-none text-[15px] italic pb-1"
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      color: 'hsl(var(--cream))',
+                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                    }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => markDone('anchor0')}
+                  disabled={!where.trim()}
+                  className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
+                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                >
+                  {t('faraway.continueStep', 'Continue')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => skipStep('anchor0')}
+                  className="w-full text-[12.5px] underline-offset-4 hover:underline"
+                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                >
+                  {t('faraway.skipStep', 'Skip this step')}
+                </button>
+              </>
+            )}
 
-        {/* Anchor 02 */}
-        <button
-          type="button"
-          onClick={() => tap(1)}
-          className="w-full text-left rounded-2xl p-4"
-          style={{
-            background: touched.includes(1) ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.18)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
-            border: '1px solid rgba(255,255,255,0.25)',
-          }}
-        >
-          <p
-            className="text-[10px] font-medium mb-2"
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              color: 'rgba(247,244,239,0.65)',
-              letterSpacing: '1.5px',
-            }}
-          >
-            {t('faraway.anchor02Label')}
-          </p>
-          <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--cream))' }}>
-            {t('faraway.anchor02Prompt')}
-          </p>
-          <p className="text-[13px]" style={{ color: 'rgba(247,244,239,0.75)' }}>
-            {t('faraway.anchor02Body')}
-          </p>
-        </button>
+            {nextStep === 'anchor1' && (
+              <>
+                <div className="rounded-2xl p-4" style={card}>
+                  <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
+                    {t('faraway.anchor02Label')}
+                  </p>
+                  <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--cream))' }}>
+                    {t('faraway.anchor02Prompt')}
+                  </p>
+                  <p className="text-[13px] mb-3" style={{ color: 'rgba(247,244,239,0.75)' }}>
+                    {t('faraway.anchor02Body')}
+                  </p>
+                  <input
+                    autoFocus
+                    value={sound}
+                    onChange={(e) => setSound(e.target.value)}
+                    placeholder={t('faraway.anchor02Placeholder', 'What did you notice?')}
+                    className="w-full bg-transparent outline-none text-[15px] italic pb-1"
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      color: 'hsl(var(--cream))',
+                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                    }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => markDone('anchor1')}
+                  disabled={!sound.trim()}
+                  className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
+                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                >
+                  {t('faraway.continueStep', 'Continue')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => skipStep('anchor1')}
+                  className="w-full text-[12.5px] underline-offset-4 hover:underline"
+                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                >
+                  {t('faraway.skipStep', 'Skip this step')}
+                </button>
+              </>
+            )}
 
-        {/* Anchor 03 */}
-        <div
-          onClick={() => tap(2)}
-          className="rounded-2xl p-4"
-          style={{
-            background: 'rgba(255,255,255,0.18)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
-            border: '1px solid rgba(255,255,255,0.25)',
-          }}
-        >
-          <p
-            className="text-[10px] font-medium mb-2"
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              color: 'rgba(247,244,239,0.65)',
-              letterSpacing: '1.5px',
-            }}
-          >
-            {t('faraway.anchor03Label')}
-          </p>
-          <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
-            {t('faraway.anchor03Prompt')}
-          </p>
-          <input
-            value={truth}
-            onChange={(e) => setTruth(e.target.value)}
-            onFocus={() => tap(2)}
-            placeholder={t('faraway.anchor03Placeholder')}
-            className="w-full bg-transparent outline-none text-[15px] italic pb-1"
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              color: 'hsl(var(--cream))',
-              borderBottom: '1px solid rgba(247,244,239,0.4)',
-            }}
-          />
-        </div>
-      </div>
+            {nextStep === 'anchor2' && (
+              <>
+                <div className="rounded-2xl p-4" style={card}>
+                  <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
+                    {t('faraway.anchor03Label')}
+                  </p>
+                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
+                    {t('faraway.anchor03Prompt')}
+                  </p>
+                  <input
+                    autoFocus
+                    value={truth}
+                    onChange={(e) => setTruth(e.target.value)}
+                    placeholder={t('faraway.anchor03Placeholder')}
+                    className="w-full bg-transparent outline-none text-[15px] italic pb-1"
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      color: 'hsl(var(--cream))',
+                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                    }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => markDone('anchor2')}
+                  disabled={!truth.trim()}
+                  className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
+                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                >
+                  {t('faraway.continueStep', 'Continue')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => skipStep('anchor2')}
+                  className="w-full text-[12.5px] underline-offset-4 hover:underline"
+                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                >
+                  {t('faraway.skipStep', 'Skip this step')}
+                </button>
+              </>
+            )}
+          </div>
 
-      <div className="mt-6 flex items-center justify-center">
-        <button
-          type="button"
-          onClick={() => {
-            const shared = [where, truth].map((s) => s.trim()).filter(Boolean).join(' · ');
-            navigate(shared ? `/thera?from=moment_faraway&ref=${encodeURIComponent(shared)}` : '/thera?from=moment_faraway');
-          }}
-          className="text-[12px] underline-offset-4 hover:underline"
-          style={{ color: 'rgba(247,244,239,0.75)' }}
-        >
-          {t('faraway.talkToThera')}
-        </button>
-      </div>
-
-      {allDone && (
+          <div className="mt-6 flex items-center justify-center relative z-10">
+            <button
+              type="button"
+              onClick={() => {
+                const shared = [where, sound, truth].map((s) => s.trim()).filter(Boolean).join(' · ');
+                navigate(shared ? `/thera?from=moment_faraway&ref=${encodeURIComponent(shared)}` : '/thera?from=moment_faraway');
+              }}
+              className="text-[12px] underline-offset-4 hover:underline"
+              style={{ color: 'rgba(247,244,239,0.75)' }}
+            >
+              {t('faraway.talkToThera')}
+            </button>
+          </div>
+        </>
+      ) : (
         <MomentReflection
           momentId="faraway"
           textColor="rgba(247,244,239,0.85)"
