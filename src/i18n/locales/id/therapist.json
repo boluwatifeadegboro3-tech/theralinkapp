@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Belum tercantum secara publik",
       "body": "Profil Anda — termasuk apakah Anda menerima klien baru — sudah tersimpan, tetapi tidak akan muncul di Temukan Terapis sampai aplikasi Anda disetujui."
+    },
+    "revoked": {
+      "title": "Akses terapis dicabut",
+      "description": "Akses konsol terapis kamu telah dicabut. Kamu tetap bisa menggunakan Theralink sebagai klien, atau mengajukan lagi di bawah ini.",
+      "reapply": "Ajukan lagi"
+    },
+    "error": {
+      "title": "Tidak dapat memuat status pengajuan kamu",
+      "description": "Terjadi kesalahan saat memeriksa pengajuan kamu. Ini bisa karena koneksi kamu atau masalah di pihak kami.",
+      "retry": "Coba lagi"
     }
   },
   "profilePage": {

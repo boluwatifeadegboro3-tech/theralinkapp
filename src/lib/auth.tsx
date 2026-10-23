@@ -533,7 +533,7 @@ export interface PostAuthInputs {
     intent_role?: string | null;
   } | null;
   userRole?: string | null;
-  therapistApplicationStatus?: 'approved' | 'pending' | 'rejected' | null;
+  therapistApplicationStatus?: 'approved' | 'pending' | 'rejected' | 'revoked' | null;
 }
 
 export function resolvePostAuthRoute({
@@ -553,6 +553,9 @@ export function resolvePostAuthRoute({
   }
   if (therapistApplicationStatus === 'pending') return '/therapist-pending';
   if (therapistApplicationStatus === 'rejected') return '/become-therapist';
+  // Revoked (demoted) therapists land on the same page as pending/rejected —
+  // it's the one screen that already knows how to disambiguate by status.
+  if (therapistApplicationStatus === 'revoked') return '/therapist-pending';
 
   // No application row: therapists route to the join page, never the console.
   if (isTherapistIntent) return '/become-therapist';

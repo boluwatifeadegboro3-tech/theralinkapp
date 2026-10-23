@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Chưa được hiển thị công khai",
       "body": "Hồ sơ của bạn — bao gồm việc bạn có đang nhận khách hàng mới hay không — đã được lưu, nhưng sẽ không xuất hiện trong mục Tìm nhà trị liệu cho đến khi đơn đăng ký của bạn được phê duyệt."
+    },
+    "revoked": {
+      "title": "Quyền truy cập nhà trị liệu đã bị gỡ",
+      "description": "Quyền truy cập bảng điều khiển nhà trị liệu của bạn đã bị gỡ bỏ. Bạn vẫn có thể dùng Theralink với tư cách khách hàng, hoặc nộp đơn lại bên dưới.",
+      "reapply": "Nộp đơn lại"
+    },
+    "error": {
+      "title": "Không thể tải trạng thái đơn của bạn",
+      "description": "Đã có lỗi khi kiểm tra đơn của bạn. Có thể do kết nối của bạn hoặc do phía chúng tôi.",
+      "retry": "Thử lại"
     }
   },
   "profilePage": {

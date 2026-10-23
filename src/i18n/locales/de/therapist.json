@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Noch nicht öffentlich gelistet",
       "body": "Dein Profil — einschließlich ob du neue Klienten annimmst — ist gespeichert, erscheint aber erst in „Therapeut finden“, wenn deine Bewerbung genehmigt wurde."
+    },
+    "revoked": {
+      "title": "Therapeutenzugang entfernt",
+      "description": "Dein Zugang zur Therapeuten-Konsole wurde entfernt. Du kannst Theralink weiterhin als Klient nutzen oder dich unten erneut bewerben.",
+      "reapply": "Erneut bewerben"
+    },
+    "error": {
+      "title": "Bewerbungsstatus konnte nicht geladen werden",
+      "description": "Beim Überprüfen deiner Bewerbung ist etwas schiefgelaufen. Das kann an deiner Verbindung oder an uns liegen.",
+      "retry": "Erneut versuchen"
     }
   },
   "profilePage": {

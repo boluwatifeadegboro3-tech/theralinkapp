@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Aún no estás listado públicamente",
       "body": "Tu perfil —incluido si aceptas nuevos clientes— está guardado, pero no aparecerá en Buscar terapeuta hasta que se apruebe tu solicitud."
+    },
+    "revoked": {
+      "title": "Acceso de terapeuta eliminado",
+      "description": "Se eliminó tu acceso a la consola de terapeuta. Aún puedes usar Theralink como cliente, o volver a presentar tu solicitud abajo.",
+      "reapply": "Volver a solicitar"
+    },
+    "error": {
+      "title": "No se pudo cargar el estado de tu solicitud",
+      "description": "Algo salió mal al revisar tu solicitud. Puede ser tu conexión o algo de nuestro lado.",
+      "retry": "Intentar de nuevo"
     }
   },
   "profilePage": {

@@ -2184,6 +2184,16 @@
     "publicListing": {
       "title": "Nog niet openbaar vermeld",
       "body": "Je profiel — inclusief of je nieuwe cliënten aanneemt — is opgeslagen, maar verschijnt pas in Therapeut zoeken zodra je aanvraag is goedgekeurd."
+    },
+    "revoked": {
+      "title": "Therapeuttoegang verwijderd",
+      "description": "Je toegang tot de therapeutconsole is verwijderd. Je kunt Theralink nog steeds als client gebruiken, of hieronder opnieuw solliciteren.",
+      "reapply": "Opnieuw solliciteren"
+    },
+    "error": {
+      "title": "Aanvraagstatus kon niet worden geladen",
+      "description": "Er ging iets mis bij het controleren van je aanvraag. Dit kan aan je verbinding of aan onze kant liggen.",
+      "retry": "Opnieuw proberen"
     }
   },
   "joinTherapistInvitePage": {

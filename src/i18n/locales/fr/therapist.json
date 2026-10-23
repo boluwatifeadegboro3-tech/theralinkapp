@@ -2005,6 +2005,16 @@
     "publicListing": {
       "title": "Pas encore répertorié publiquement",
       "body": "Votre profil — y compris le fait que vous acceptiez de nouveaux clients — est enregistré, mais n'apparaîtra pas dans « Trouver un thérapeute » tant que votre candidature n'est pas approuvée."
+    },
+    "revoked": {
+      "title": "Accès thérapeute retiré",
+      "description": "Ton accès à la console thérapeute a été retiré. Tu peux toujours utiliser Theralink en tant que client, ou refaire une demande ci-dessous.",
+      "reapply": "Refaire une demande"
+    },
+    "error": {
+      "title": "Impossible de charger le statut de ta candidature",
+      "description": "Une erreur s'est produite lors de la vérification de ta candidature. Cela peut venir de ta connexion ou de notre côté.",
+      "retry": "Réessayer"
     }
   },
   "profilePage": {
