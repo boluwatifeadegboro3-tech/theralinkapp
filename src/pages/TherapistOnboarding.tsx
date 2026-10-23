@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
@@ -92,6 +93,7 @@ export default function TherapistOnboarding() {
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { status: therapistAppStatus, loading: therapistAppStatusLoading } = useTherapistApplicationStatus(user?.id);
 
   const MILESTONES = useMemo(() => getMilestones(tr), [tr]);
   const CHALLENGES = useMemo(() => getChallenges(tr), [tr]);
@@ -190,6 +192,18 @@ export default function TherapistOnboarding() {
     if (authLoading) return;
     if (!user) { navigate('/auth'); return; }
   }, [user, authLoading, navigate]);
+
+  // An approved or already-pending applicant has no business re-submitting
+  // this wizard: an approved therapist's upsert would be silently dropped by
+  // RLS (their row's status can't move backward from 'approved'), and a
+  // pending one's resubmission is pointless noise for reviewers. Route both
+  // to the screen that already represents their real state instead. Only a
+  // rejected or first-time (no row yet) applicant may render the wizard.
+  useEffect(() => {
+    if (authLoading || !user || therapistAppStatusLoading) return;
+    if (therapistAppStatus === 'approved') { navigate('/therapist', { replace: true }); return; }
+    if (therapistAppStatus === 'pending') { navigate('/therapist-pending', { replace: true }); return; }
+  }, [user, authLoading, therapistAppStatus, therapistAppStatusLoading, navigate]);
 
   // Hydrate from any previously saved profile so therapists never re-type.
   const [hydrated, setHydrated] = useState(false);
@@ -686,7 +700,10 @@ export default function TherapistOnboarding() {
 
 
   if (done) return <TherapistSubmittedScreen email={user?.email} />;
-  if (authLoading || !user) return <SplashScreen />;
+  if (authLoading || !user || therapistAppStatusLoading) return <SplashScreen />;
+  // The effect above is already navigating away — never flash the wizard
+  // underneath it.
+  if (therapistAppStatus === 'approved' || therapistAppStatus === 'pending') return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
   const MilestoneIcon = activeMilestone.icon;

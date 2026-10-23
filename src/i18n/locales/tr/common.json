@@ -467,9 +467,6 @@
     "thankYouForApplying": "Theralink'e başvurduğunuz için teşekkür ederiz.",
     "notApprovedExplanation": "Başvurunuzu inceledikten sonra şu anda onaylayamıyoruz. Bu, eksik bilgilerden, doğrulama gereksinimlerinden veya mevcut uygunluk kriterlerimizden kaynaklanıyor olabilir.",
     "updateAndReapply": "Başvuruyu güncelle ve tekrar başvur",
-    "reapplyFromStart": "Baştan tekrar başvur",
-    "reapplyDesc": "Yeni başvurunuz sıfırdan başlayacak.",
-    "couldNotStartNewApplication": "Yeni bir başvuru başlatılamadı.",
     "believeErrorContact": "Bu kararın hatalı verildiğini düşünüyorsanız <link>Theralink ekibiyle iletişime geçin</link>.",
     "contactTheralinkTeam": "Theralink ekibiyle iletişime geçin",
     "startApplication": "Başvurunuzu Başlatın",
@@ -517,7 +514,6 @@
     "applyNow": "Şimdi Başvurun",
     "dashboard": "Kontrol Paneli",
     "feedback": "Geri Bildirim",
-    "errorTitle": "Hata",
     "requirementsTitle": "Gereksinimler",
     "requirements": [
       "Lisanslı ruh sağlığı uzmanı (Terapist, Danışman, Psikolog)",
