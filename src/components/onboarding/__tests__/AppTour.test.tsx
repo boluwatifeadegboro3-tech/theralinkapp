@@ -53,7 +53,7 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: mockSupabase }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => mockUseAuth() }));
 
 import { AppTour } from "@/components/onboarding/AppTour";
-import { announceTherapistSetupSaved } from "@/lib/tourEvents";
+import { announceTherapistSetupSaved, markDashboardPainted, __resetDashboardPaintedForTests } from "@/lib/tourEvents";
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
@@ -67,11 +67,15 @@ describe("AppTour", () => {
     vi.clearAllMocks();
     localStorage.clear();
     sessionStorage.clear();
+    __resetDashboardPaintedForTests();
   });
 
   it("shows the client walkthrough for a client, not the therapist one", async () => {
     authAs("client");
     render(<AppTour />, { initialEntries: ["/dashboard"] });
+    // Stands in for Dashboard.tsx reporting its own splash-to-content load
+    // finished — nothing else here renders that page.
+    markDashboardPainted("/dashboard");
 
     // The 900ms reveal delay (see AppTour's useEffect) runs on real timers.
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
@@ -84,9 +88,27 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
   });
 
+  it("waits for Dashboard's real paint signal before showing, even once the settle delay has passed", async () => {
+    authAs("client");
+    render(<AppTour />, { initialEntries: ["/dashboard"] });
+    // Deliberately not calling markDashboardPainted yet — the dashboard is
+    // still on its own splash, same as a slow chunk load in production.
+
+    // Give the 900ms settle delay plenty of time to pass; without a paint
+    // signal the tour must still not have shown itself over the blank page.
+    await new Promise((resolve) => setTimeout(resolve, 1300));
+    expect(screen.queryByText("Welcome to Theralink")).not.toBeInTheDocument();
+
+    // Only once the dashboard reports its own content has actually painted
+    // does the tour reveal itself.
+    markDashboardPainted("/dashboard");
+    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument());
+  });
+
   it("shows the therapist walkthrough for a therapist, not the client one", async () => {
     authAs("therapist");
     render(<AppTour />, { initialEntries: ["/therapist"] });
+    markDashboardPainted("/therapist");
 
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.getByText(/quick tour around your console/i)).toBeInTheDocument();
@@ -147,6 +169,7 @@ describe("AppTour", () => {
       </>,
       { initialEntries: ["/dashboard"] },
     );
+    markDashboardPainted("/dashboard");
 
     // Step 0 ("welcome") has no spotlight target at all — always the
     // plain centered card, regardless of what's on screen.
@@ -184,6 +207,7 @@ describe("AppTour", () => {
       </>,
       { initialEntries: ["/therapist"] },
     );
+    markDashboardPainted("/therapist");
 
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
@@ -210,6 +234,7 @@ describe("AppTour", () => {
   it("hides (not ends) the tour on the profile/availability setup step, then resumes at the next step once saved", async () => {
     authAs("therapist");
     render(<AppTour />, { initialEntries: ["/therapist"] });
+    markDashboardPainted("/therapist");
 
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
