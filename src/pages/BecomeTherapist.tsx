@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail } from 'lucide-react';
@@ -12,41 +12,34 @@ import { useToast } from '@/hooks/use-toast';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useSmartBack } from '@/hooks/useSmartBack';
+import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
   const { t: tt } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { goBack } = useSmartBack('/dashboard');
   const { toast } = useToast();
   usePageMeta({
     title: t('becomeTherapistPage.meta.title'),
     description: t('becomeTherapistPage.meta.description'),
   });
-  const [existingApplication, setExistingApplication] = useState<any>(null);
-  const [checkingApplication, setCheckingApplication] = useState(true);
+  const { status, rejectionReason, loading: checkingApplication, refetch } = useTherapistApplicationStatus(user?.id);
 
+  // Approved therapists shouldn't keep seeing the "Welcome to the network"
+  // page — send them straight into the console.
   useEffect(() => {
-    const checkExistingApplication = async () => {
-      if (!user) { setCheckingApplication(false); return; }
-      const { data } = await supabase
-        .from('therapist_applications')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      // Approved therapists shouldn't keep seeing the "Welcome to the network"
-      // page — send them straight into the console.
-      if (data?.status === 'approved') {
-        navigate('/therapist', { replace: true });
-        return;
-      }
-      setExistingApplication(data);
-      setCheckingApplication(false);
-    };
-    if (!authLoading) checkExistingApplication();
-  }, [user, authLoading, navigate]);
+    if (status === 'approved') navigate('/therapist', { replace: true });
+  }, [status, navigate]);
+
+  // "View the client dashboard while you wait" — an explicit preview, not a
+  // plain back-navigation: it must land on /dashboard flagged as a preview
+  // so Dashboard's own status-aware redirect doesn't immediately bounce a
+  // pending/rejected/revoked applicant straight back here.
+  const previewClientDashboard = () => {
+    try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {}
+    navigate('/dashboard?as=client');
+  };
 
   const handleStartApplication = () => {
     // Explicit therapist intent — persist locally and best-effort on the profile
@@ -97,8 +90,8 @@ export default function BecomeTherapist() {
             {!user && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>{t('becomeTherapistPage.signIn')}</Button>
             )}
-            {user && existingApplication?.status !== 'approved' && (
-              <Button variant="ghost" size="sm" onClick={() => goBack()}>{t('becomeTherapistPage.dashboard')}</Button>
+            {user && status !== 'approved' && (
+              <Button variant="ghost" size="sm" onClick={() => previewClientDashboard()}>{t('becomeTherapistPage.dashboard')}</Button>
             )}
           </div>
         </div>
@@ -120,9 +113,18 @@ export default function BecomeTherapist() {
               </p>
 
               {/* Application Status or CTA */}
-              {existingApplication ? (
+              {status === 'error' ? (
                 <div className="max-w-md mx-auto">
-                  {existingApplication.status === 'pending' && (
+                  <Card className="border-destructive/30 bg-destructive/5">
+                    <CardContent className="pt-6 text-center space-y-4">
+                      <p className="text-sm text-muted-foreground">{t('becomeTherapistPage.statusCheckFailed')}</p>
+                      <Button variant="outline" onClick={() => refetch()}>{t('becomeTherapistPage.tryAgain')}</Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              ) : status !== 'none' ? (
+                <div className="max-w-md mx-auto">
+                  {status === 'pending' && (
                     <Card className="border-border bg-muted/30">
                       <CardContent className="pt-6 text-center space-y-3">
                         <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto">
@@ -139,7 +141,7 @@ export default function BecomeTherapist() {
                           </p>
                         </div>
                         {user && (
-                          <Button variant="outline" className="w-full" onClick={() => goBack()}>
+                          <Button variant="outline" className="w-full" onClick={() => previewClientDashboard()}>
                             {t('becomeTherapistPage.continueAsUser')}
                           </Button>
                         )}
@@ -147,7 +149,7 @@ export default function BecomeTherapist() {
                     </Card>
                   )}
 
-                  {existingApplication.status === 'approved' && (
+                  {status === 'approved' && (
                     <Card className="border-primary/30 bg-primary/5">
                       <CardContent className="pt-6 text-center space-y-4">
                         <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
@@ -169,7 +171,7 @@ export default function BecomeTherapist() {
                     </Card>
                   )}
 
-                  {existingApplication.status === 'rejected' && (
+                  {status === 'rejected' && (
                     <Card className="border-destructive/30 bg-destructive/5">
                       <CardContent className="pt-6 text-center space-y-4">
                         <div className="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto">
@@ -182,10 +184,10 @@ export default function BecomeTherapist() {
                         <p className="text-muted-foreground text-sm">
                           {t('becomeTherapistPage.notApprovedExplanation')}
                         </p>
-                        {existingApplication.rejection_reason && (
+                        {rejectionReason && (
                           <div className="text-left rounded-lg border border-border bg-card p-3 space-y-1">
                             <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">{t('becomeTherapistPage.feedback')}</p>
-                            <p className="text-sm text-foreground">{existingApplication.rejection_reason}</p>
+                            <p className="text-sm text-foreground">{rejectionReason}</p>
                           </div>
                         )}
                         <div className="flex flex-col gap-2">
@@ -198,7 +200,6 @@ export default function BecomeTherapist() {
                                   .delete()
                                   .eq('user_id', user!.id);
                                 if (error) throw error;
-                                setExistingApplication(null);
                                 navigate('/therapist/onboarding');
                                 toast({
                                   title: t('becomeTherapistPage.reapplyFromStart'),
@@ -222,6 +223,30 @@ export default function BecomeTherapist() {
                             t={t}
                             i18nKey="becomeTherapistPage.believeErrorContact"
                             components={{ link: <SupportLink subject="Therapist application decision">{t('becomeTherapistPage.contactTheralinkTeam')}</SupportLink> }}
+                          />
+                        </p>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {status === 'revoked' && (
+                    <Card className="border-destructive/30 bg-destructive/5">
+                      <CardContent className="pt-6 text-center space-y-4">
+                        <div className="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto">
+                          <Heart className="h-7 w-7 text-destructive" />
+                        </div>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-destructive bg-destructive/10 px-3 py-1 rounded-full">
+                          {t('becomeTherapistPage.applicationRevoked')}
+                        </div>
+                        <h3 className="text-xl font-semibold text-foreground">{t('becomeTherapistPage.accessRemovedTitle')}</h3>
+                        <p className="text-muted-foreground text-sm">
+                          {t('becomeTherapistPage.accessRemovedExplanation')}
+                        </p>
+                        <p className="text-xs text-muted-foreground pt-2">
+                          <Trans
+                            t={t}
+                            i18nKey="becomeTherapistPage.believeErrorContact"
+                            components={{ link: <SupportLink subject="Therapist access removed">{t('becomeTherapistPage.contactTheralinkTeam')}</SupportLink> }}
                           />
                         </p>
                       </CardContent>
@@ -361,7 +386,7 @@ export default function BecomeTherapist() {
             </section>
 
             {/* ─── Bottom CTA ─── */}
-            {!existingApplication && (
+            {status === 'none' && (
               <section className="text-center max-w-xl mx-auto">
                 <Card className="border-primary/20 bg-primary/5">
                   <CardContent className="pt-8 pb-8 space-y-4">

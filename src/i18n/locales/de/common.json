@@ -533,7 +533,12 @@
     "meta": {
       "title": "Für Therapeuten",
       "description": "Trete dem Therapeutennetzwerk von Theralink bei — unterstütze Klienten zwischen den Sitzungen mit KI-gestützter Sitzungsvorbereitung, zuweisbaren Tools und Echtzeit-Einblicken. Kostenlose Bewerbung."
-    }
+    },
+    "applicationRevoked": "Therapeutenzugang entfernt",
+    "accessRemovedTitle": "Dein Therapeutenzugang wurde entfernt",
+    "accessRemovedExplanation": "Dein Zugang zur Therapeuten-Konsole wurde entfernt. Du kannst Theralink weiterhin als Klient nutzen oder dich bei Fragen an uns wenden.",
+    "statusCheckFailed": "Beim Überprüfen deiner Bewerbung ist etwas schiefgelaufen. Das kann an deiner Verbindung oder an uns liegen.",
+    "tryAgain": "Erneut versuchen"
   },
   "lensToggle": {
     "ariaLabel": "Nach Fokus filtern",

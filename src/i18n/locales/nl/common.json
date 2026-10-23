@@ -533,7 +533,12 @@
     "meta": {
       "title": "Voor therapeuten",
       "description": "Sluit je aan bij het therapeutennetwerk van Theralink — ondersteun cliënten tussen sessies met AI-gestuurde sessievoorbereiding, toewijsbare tools en realtime inzichten. Gratis aanmelden."
-    }
+    },
+    "applicationRevoked": "Therapeuttoegang verwijderd",
+    "accessRemovedTitle": "Je therapeuttoegang is verwijderd",
+    "accessRemovedExplanation": "Je toegang tot de therapeutconsole is verwijderd. Je kunt Theralink nog steeds als client gebruiken, of contact met ons opnemen bij vragen.",
+    "statusCheckFailed": "Er ging iets mis bij het controleren van je aanvraag. Dit kan aan je verbinding of aan onze kant liggen.",
+    "tryAgain": "Opnieuw proberen"
   },
   "lensToggle": {
     "ariaLabel": "Filteren op waar je je op richt",

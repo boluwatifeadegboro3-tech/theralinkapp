@@ -41,6 +41,9 @@ export function RequireTherapist({ children }: { children: ReactNode }) {
   if (result?.userId !== user.id) return <SplashScreen />;
   if (result.failed) return <ErrorFallback onRetry={() => setAttempt((value) => value + 1)} />;
   if (result.approved === null) return <SplashScreen />;
-  if (!result.approved) return <Navigate to="/dashboard" replace />;
+  // Not approved (pending/rejected/revoked/none) — /therapist-pending already
+  // knows how to disambiguate by status and will bounce a genuinely-'none'
+  // user onward to /dashboard itself, so this isn't a loop.
+  if (!result.approved) return <Navigate to="/therapist-pending" replace />;
   return <>{children}</>;
 }

@@ -533,7 +533,12 @@
     "meta": {
       "title": "治疗师专区",
       "description": "加入 Theralink 治疗师网络——通过 AI 驱动的疗程准备、可分配的工具和实时洞察，在疗程之间持续支持您的客户。申请完全免费。"
-    }
+    },
+    "applicationRevoked": "治疗师权限已被移除",
+    "accessRemovedTitle": "你的治疗师权限已被移除",
+    "accessRemovedExplanation": "你的治疗师控制台权限已被移除。你仍可以作为客户使用 Theralink，如有疑问请联系我们。",
+    "statusCheckFailed": "检查你的申请时出了点问题。可能是你的网络连接，也可能是我们这边的问题。",
+    "tryAgain": "重试"
   },
   "lensToggle": {
     "ariaLabel": "按您当前关注的内容筛选",
