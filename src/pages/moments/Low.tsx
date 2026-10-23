@@ -18,7 +18,7 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useMomentNavigate();
+  useMomentNavigate();
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const [weight, setWeight] = useMomentState('weight', '');
