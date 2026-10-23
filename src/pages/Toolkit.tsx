@@ -184,6 +184,14 @@ export default function Toolkit() {
             <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
               {t('toolkitPage.skillsIntro')}
             </p>
+            <div className="mb-4 max-w-xl rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
+              <p className="font-medium text-foreground">{t('toolkitPage.skillsGuideTitle', { defaultValue: 'How skills work' })}</p>
+              <ol className="list-decimal pl-5 text-muted-foreground">
+                <li>{t('toolkitPage.skillsGuide1', { defaultValue: 'Skills are techniques you practise on calm days so they work when things get hard.' })}</li>
+                <li>{t('toolkitPage.skillsGuide2', { defaultValue: 'Open one, read what it is for, then follow the guided steps and timer.' })}</li>
+                <li>{t('toolkitPage.skillsGuide3', { defaultValue: 'Afterwards rate how confident you felt. Practising a few times a week builds the habit.' })}</li>
+              </ol>
+            </div>
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>
         )}
