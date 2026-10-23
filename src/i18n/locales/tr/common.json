@@ -529,7 +529,12 @@
     "meta": {
       "title": "Terapistler İçin",
       "description": "Theralink terapist ağına katılın — seanslar arasında danışanlarınızı yapay zeka destekli seans hazırlığı, atanabilir araçlar ve gerçek zamanlı bilgilerle destekleyin. Başvuru ücretsizdir."
-    }
+    },
+    "applicationRevoked": "Terapist erişimi kaldırıldı",
+    "accessRemovedTitle": "Terapist erişimin kaldırıldı",
+    "accessRemovedExplanation": "Terapist konsolu erişimin kaldırıldı. Theralink'i hâlâ bir danışan olarak kullanabilirsin, sorularınla bize ulaşabilirsin.",
+    "statusCheckFailed": "Başvurunu kontrol ederken bir şeyler ters gitti. Bağlantından veya bizim tarafımızdan kaynaklanıyor olabilir.",
+    "tryAgain": "Tekrar dene"
   },
   "lensToggle": {
     "ariaLabel": "Odaklandığınız şeye göre filtrele",

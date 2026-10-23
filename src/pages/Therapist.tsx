@@ -8,6 +8,7 @@ import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { markDashboardPainted } from '@/lib/tourEvents';
 
 import {
   TherapistLayout,
@@ -795,6 +796,17 @@ export default function Therapist() {
   // Email deep-links (e.g. the "Review request" button) can land here while the
   // visitor is signed out. Redirect them to sign in preserving the full return
   // path so they land on the requests view — never stick on the loading gate.
+  // Tells AppTour the splash has actually given way to real content, so its
+  // first-run timer can wait for this instead of showing itself over
+  // whatever's still on screen. Fires once per mount, the first time the
+  // gate below clears. Computed and run before any early return so this
+  // hook call stays unconditional across renders.
+  const therapistSplashGateStuck = authLoading || (loading && !hasLoadedRef.current);
+  useEffect(() => {
+    if (therapistSplashGateStuck) return;
+    markDashboardPainted('/therapist');
+  }, [therapistSplashGateStuck]);
+
   if (!authLoading && !user) {
     const returnPath = `/therapist${searchParams.toString() ? `?${searchParams.toString()}` : ''}`;
     return <Navigate to={`/auth?redirect=${encodeURIComponent(returnPath)}`} replace />;

@@ -529,7 +529,12 @@
     "meta": {
       "title": "Pour les thérapeutes",
       "description": "Rejoignez le réseau de thérapeutes de Theralink — accompagnez vos clients entre les séances grâce à la préparation de séance par IA, des outils assignables et des informations en temps réel. Candidature gratuite."
-    }
+    },
+    "applicationRevoked": "Accès thérapeute retiré",
+    "accessRemovedTitle": "Ton accès thérapeute a été retiré",
+    "accessRemovedExplanation": "Ton accès à la console thérapeute a été retiré. Tu peux toujours utiliser Theralink en tant que client, ou nous contacter si tu as des questions.",
+    "statusCheckFailed": "Une erreur s'est produite lors de la vérification de ta candidature. Cela peut venir de ta connexion ou de notre côté.",
+    "tryAgain": "Réessayer"
   },
   "lensToggle": {
     "ariaLabel": "Filtrer selon votre priorité",

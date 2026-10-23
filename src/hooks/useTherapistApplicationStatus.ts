@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
-export type TherapistAppStatus = 'pending' | 'approved' | 'rejected' | 'none';
+export type TherapistAppStatus = 'pending' | 'approved' | 'rejected' | 'revoked' | 'none' | 'error';
 
 interface Result {
   status: TherapistAppStatus;
@@ -45,8 +45,13 @@ export function useTherapistApplicationStatus(userId: string | null | undefined)
       // Never leave `loading` stuck true on a transient failure — the
       // caller (AuthenticatedRedirect) shows the splash screen while this
       // is loading, and an unhandled rejection here used to strand it there.
+      // 'error' is distinct from 'none' (no application row found) so a
+      // transient fetch failure is never mistaken for "never applied" —
+      // callers that can afford to wait (e.g. TherapistPending) retry via
+      // `refetch`; callers that can't (AuthenticatedRedirect's app-wide
+      // splash) fall back to treating it the same as "status unknown yet".
       console.error('fetchStatus failed:', error);
-      setStatus('none');
+      setStatus('error');
       setRejectionReason(null);
     } finally {
       setLoading(false);

@@ -529,7 +529,12 @@
     "meta": {
       "title": "Per i terapeuti",
       "description": "Unisciti alla rete di terapeuti di Theralink — supporta i clienti tra una sessione e l'altra con preparazione delle sessioni basata su IA, strumenti assegnabili e informazioni in tempo reale. Candidatura gratuita."
-    }
+    },
+    "applicationRevoked": "Accesso da terapeuta rimosso",
+    "accessRemovedTitle": "Il tuo accesso da terapeuta è stato rimosso",
+    "accessRemovedExplanation": "Il tuo accesso alla console terapeuta è stato rimosso. Puoi comunque usare Theralink come cliente, oppure contattaci se hai domande.",
+    "statusCheckFailed": "Qualcosa è andato storto nel controllo della tua domanda. Potrebbe essere la tua connessione o un problema nostro.",
+    "tryAgain": "Riprova"
   },
   "lensToggle": {
     "ariaLabel": "Filtra in base a ciò su cui sei concentrato",

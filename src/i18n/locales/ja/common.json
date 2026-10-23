@@ -529,7 +529,12 @@
     "meta": {
       "title": "セラピストの方へ",
       "description": "Theralinkのセラピストネットワークに参加しましょう — AIによるセッション準備、割り当て可能なツール、リアルタイムの分析でセッションの合間もクライアントをサポートできます。登録は無料です。"
-    }
+    },
+    "applicationRevoked": "セラピスト権限が削除されました",
+    "accessRemovedTitle": "セラピストアクセスが削除されました",
+    "accessRemovedExplanation": "セラピストコンソールへのアクセスが削除されました。クライアントとしてTheralinkを引き続き利用できます。ご質問があればお問い合わせください。",
+    "statusCheckFailed": "申請の確認中に問題が発生しました。接続の問題か、こちら側の問題の可能性があります。",
+    "tryAgain": "再試行"
   },
   "lensToggle": {
     "ariaLabel": "注目しているテーマで絞り込む",

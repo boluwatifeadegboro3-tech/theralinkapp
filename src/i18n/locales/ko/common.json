@@ -529,7 +529,12 @@
     "meta": {
       "title": "치료사를 위한 안내",
       "description": "Theralink 치료사 네트워크에 참여하세요 — AI 기반 세션 준비, 할당 가능한 도구, 실시간 인사이트로 세션 사이에도 클라이언트를 지원할 수 있습니다. 신청은 무료입니다."
-    }
+    },
+    "applicationRevoked": "치료사 접근 권한이 제거됨",
+    "accessRemovedTitle": "치료사 접근 권한이 제거되었습니다",
+    "accessRemovedExplanation": "치료사 콘솔 접근 권한이 제거되었습니다. 클라이언트로 계속 Theralink를 사용하거나 문의 사항이 있으면 연락해 주세요.",
+    "statusCheckFailed": "신청을 확인하는 중 문제가 발생했습니다. 연결 문제이거나 저희 쪽 문제일 수 있습니다.",
+    "tryAgain": "다시 시도"
   },
   "lensToggle": {
     "ariaLabel": "집중하고 있는 항목으로 필터링",

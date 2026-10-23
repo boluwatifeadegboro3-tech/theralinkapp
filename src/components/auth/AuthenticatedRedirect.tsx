@@ -61,11 +61,16 @@ export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
   if (isTherapistIntent && appLoading && !waitedTooLong) return <RouteTransitionFallback />;
 
 
+  // A transient status-fetch failure ('error') is treated the same as
+  // "status unknown yet" here, never as a reason to hold this app-wide
+  // splash indefinitely — matching the hook's own "never strand the splash"
+  // guarantee. The default routing this falls back to is the same
+  // graceful degradation this already did for 'none'.
   const destination = resolvePostAuthRoute({
     profile,
     userRole,
     therapistApplicationStatus:
-      isTherapistIntent && appStatus !== 'none' ? appStatus : null,
+      isTherapistIntent && appStatus !== 'none' && appStatus !== 'error' ? appStatus : null,
   });
 
   return <Navigate to={destination} replace />;

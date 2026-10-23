@@ -1767,24 +1767,6 @@
     "footer": "Lire ce résumé = <1>~{{minutes}} minutes économisées</1> au début de votre séance.",
     "hero": "Les thérapeutes économisent <1>~10 à 15 minutes</1> par séance en lisant le résumé avant séance de Theralink au lieu de demander aux clients de résumer."
   },
-  "submittedScreen": {
-    "cardTitle": "Votre candidature est entre les mains de notre équipe d'examen clinique",
-    "cardDescription": "Merci d'avoir pris le temps de postuler. Chaque candidature est lue attentivement par un membre de notre équipe.",
-    "applicationReceived": "Candidature reçue",
-    "signedInAs": "Connecté en tant que <mono>{{email}}</mono>",
-    "submissionOnFile": "Votre soumission est bien enregistrée.",
-    "reviewTimeTitle": "Délai d'examen habituel",
-    "reviewTimeBody": "généralement en quelques minutes, au plus tard sous 24 heures. Nous privilégions la qualité à la rapidité. certaines candidatures prennent un peu plus de temps.",
-    "whatsNextTitle": "Et maintenant",
-    "whatsNextBody": "Un examinateur clinique vérifie vos qualifications, puis votre Console Thérapeute se débloque automatiquement à la prochaine connexion.",
-    "howWeReachYouTitle": "Comment nous vous contacterons",
-    "howWeReachYouBody": "Vous recevrez une décision par email. Si nous avons besoin d'autre chose, nous vous écrirons directement. merci de ne pas contacter le support pour vérifier le statut.",
-    "whileYouWaitTitle": "En attendant",
-    "whileYouWaitBody": "N'hésitez pas à découvrir Theralink comme le font les clients. C'est le moyen le plus rapide de comprendre ce que vos futurs clients ressentiront.",
-    "exploreWhileYouWait": "Explorer Theralink en attendant",
-    "contactSupport": "Contacter le support",
-    "orEmail": "Ou envoyez un email à <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Télécharger mes données",
     "description": "Un export PDF lisible de votre profil, qualifications, clients, invitations, notes de séance, séances vidéo, disponibilités et abonnement.",
@@ -2005,6 +1987,16 @@
     "publicListing": {
       "title": "Pas encore répertorié publiquement",
       "body": "Votre profil — y compris le fait que vous acceptiez de nouveaux clients — est enregistré, mais n'apparaîtra pas dans « Trouver un thérapeute » tant que votre candidature n'est pas approuvée."
+    },
+    "revoked": {
+      "title": "Accès thérapeute retiré",
+      "description": "Ton accès à la console thérapeute a été retiré. Tu peux toujours utiliser Theralink en tant que client, ou refaire une demande ci-dessous.",
+      "reapply": "Refaire une demande"
+    },
+    "error": {
+      "title": "Impossible de charger le statut de ta candidature",
+      "description": "Une erreur s'est produite lors de la vérification de ta candidature. Cela peut venir de ta connexion ou de notre côté.",
+      "retry": "Réessayer"
     }
   },
   "profilePage": {

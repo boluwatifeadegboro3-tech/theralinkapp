@@ -10,7 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
-import { THERAPIST_SETUP_SAVED_EVENT } from '@/lib/tourEvents';
+import { THERAPIST_SETUP_SAVED_EVENT, DASHBOARD_PAINTED_EVENT, isDashboardPainted } from '@/lib/tourEvents';
 import { useTourStepNavigation } from '@/hooks/useTourStepNavigation';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
@@ -21,6 +21,39 @@ export const TOUR_EVENT = 'theralink:start-tour';
 /** Replay the walkthrough from anywhere (e.g. a Settings link). */
 export function startAppTour() {
   window.dispatchEvent(new CustomEvent(TOUR_EVENT));
+}
+
+/**
+ * Calls `onReady` once `path`'s home screen has actually painted real
+ * content, instead of a flat timer that can't tell the splash from the
+ * dashboard. Resolves immediately if that screen already reported painting
+ * before this ran (the common case for a "retake tour" replay, where the
+ * page is already up and the paint event already fired once and won't fire
+ * again without a remount). Otherwise listens for the event, bounded by
+ * `fallbackMs` in case the paint signal is never observed. Returns a cleanup
+ * function.
+ */
+function waitForDashboardPaint(path: string, fallbackMs: number, onReady: () => void): () => void {
+  if (isDashboardPainted(path)) {
+    onReady();
+    return () => {};
+  }
+  function cleanup() {
+    window.removeEventListener(DASHBOARD_PAINTED_EVENT, onPaint);
+    window.clearTimeout(fallback);
+  }
+  function onPaint(e: Event) {
+    const detail = (e as CustomEvent<{ path?: string }>).detail;
+    if (detail?.path !== path) return;
+    cleanup();
+    onReady();
+  }
+  const fallback = window.setTimeout(() => {
+    cleanup();
+    onReady();
+  }, fallbackMs);
+  window.addEventListener(DASHBOARD_PAINTED_EVENT, onPaint);
+  return cleanup;
 }
 
 
@@ -361,7 +394,12 @@ export function AppTour() {
 
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopPaintWait: (() => void) | undefined;
     const column = isTherapist ? 'therapist_tour_completed' : 'client_tour_completed';
+    // Bounds how long the tour waits for the home screen's real paint signal
+    // once its settle delay has passed, in case that screen never fires it
+    // (an unexpected code path) — never hang the first-run tour forever.
+    const PAINT_FALLBACK_MS = 7000;
 
     (async () => {
       // Server-side flag: shown once per person, on any device.
@@ -404,18 +442,29 @@ export function AppTour() {
         // The person may have moved on while we waited — never pop the
         // welcome card over another screen.
         if (!home.includes(pathRef.current)) return;
-        setVisible(true);
-        localStorage.setItem(key, '1');
-        void supabase
-          .from('profiles')
-          .update({ [column]: true } as any)
-          .eq('id', profile.id);
+        // The settle delay above is a minimum, not a guarantee the home
+        // screen has actually finished its own splash-to-content load (that
+        // can legitimately take much longer, e.g. a slow chunk fetch) — wait
+        // for its real paint signal too, so the tour never shows itself over
+        // a still-loading screen.
+        const path = pathRef.current;
+        stopPaintWait = waitForDashboardPaint(path, PAINT_FALLBACK_MS, () => {
+          if (cancelled) return;
+          if (!home.includes(pathRef.current)) return;
+          setVisible(true);
+          localStorage.setItem(key, '1');
+          void supabase
+            .from('profiles')
+            .update({ [column]: true } as any)
+            .eq('id', profile.id);
+        });
       }, delay);
     })();
 
     return () => {
       cancelled = true;
       if (timer) clearTimeout(timer);
+      if (stopPaintWait) stopPaintWait();
     };
   }, [profile?.id, profile?.onboarding_completed, location.pathname, storageKey, isTherapist, userRole]);
 

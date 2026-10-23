@@ -529,7 +529,12 @@
     "meta": {
       "title": "Dla terapeutów",
       "description": "Przyłącz się do sieci terapeutów Theralink — wspieraj klientów między sesjami dzięki przygotowaniu sesji wspomaganemu AI, przypisywalnym narzędziom i informacjom w czasie rzeczywistym. Zgłoszenie jest bezpłatne."
-    }
+    },
+    "applicationRevoked": "Dostęp terapeuty usunięty",
+    "accessRemovedTitle": "Twój dostęp terapeuty został usunięty",
+    "accessRemovedExplanation": "Twój dostęp do konsoli terapeuty został usunięty. Nadal możesz korzystać z Theralink jako klient, albo skontaktować się z nami w razie pytań.",
+    "statusCheckFailed": "Coś poszło nie tak podczas sprawdzania Twojego wniosku. To może być Twoje połączenie albo problem po naszej stronie.",
+    "tryAgain": "Spróbuj ponownie"
   },
   "lensToggle": {
     "ariaLabel": "Filtruj według tego, na czym się skupiasz",

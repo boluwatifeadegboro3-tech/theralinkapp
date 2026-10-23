@@ -478,7 +478,12 @@
     "meta": {
       "title": "Untuk Terapis",
       "description": "Bergabunglah dengan jaringan terapis Theralink — dukung klien Anda di antara sesi dengan persiapan sesi bertenaga AI, alat yang dapat ditugaskan, dan wawasan real-time. Gratis untuk mendaftar."
-    }
+    },
+    "applicationRevoked": "Akses terapis dicabut",
+    "accessRemovedTitle": "Akses terapis kamu telah dicabut",
+    "accessRemovedExplanation": "Akses konsol terapis kamu telah dicabut. Kamu tetap bisa menggunakan Theralink sebagai klien, atau hubungi kami jika ada pertanyaan.",
+    "statusCheckFailed": "Terjadi kesalahan saat memeriksa pengajuan kamu. Ini bisa karena koneksi kamu atau masalah di pihak kami.",
+    "tryAgain": "Coba lagi"
   },
   "questionnaireQuestions": {
     "intent": {

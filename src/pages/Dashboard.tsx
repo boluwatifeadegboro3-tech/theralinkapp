@@ -5,13 +5,15 @@ import { useTranslation } from 'react-i18next';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
-import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
+import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
+import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { markDashboardPainted } from '@/lib/tourEvents';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -78,6 +80,7 @@ export default function Dashboard() {
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
+  const { status: therapistStatus, loading: therapistStatusLoading } = useTherapistApplicationStatus(user?.id);
 
   const { data: dashboardData, isLoading: dashboardLoading } = useDashboardData();
   // Only reserve DesktopShell's right-rail column when there's actually
@@ -94,84 +97,42 @@ export default function Dashboard() {
     [checkIns, todayCheckedIn]
   );
 
-  // Auth gating + onboarding redirect
+  // Auth gating + status-aware redirect. /dashboard is the one major
+  // destination not wrapped by the canonical resolvePostAuthRoute-based
+  // guard (AuthenticatedRedirect only covers '/', '/auth', '/questionnaire')
+  // — so this effect is the single place responsible for making sure a
+  // pending/rejected/revoked therapist applicant, or an approved therapist
+  // who hasn't opened their console yet, never gets a full ordinary client
+  // dashboard render by mistake. Reuses the same shared status hook and
+  // routing function everything else funnels through, rather than
+  // reimplementing a weaker version of the same check here.
   useEffect(() => {
     if (!authLoading && !user) { navigate('/auth'); return; }
-    const url = typeof window !== 'undefined' ? new URL(window.location.href) : null;
-    const asClient = url?.searchParams.get('as') === 'client';
-    let previewFlag = false;
-    try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
-    const previewing = asClient || previewFlag;
-    if (!authLoading && profile && !profile.onboarding_completed && !previewing) {
-      let cancelled = false;
-      (async () => {
-        try {
-          const { data } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user!.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-          if (cancelled) return;
-          if (data) {
-            if (data.status === 'approved') navigate('/therapist');
-            else navigate('/therapist-pending');
-          } else {
-            navigate('/onboarding');
-          }
-        } catch (e) {
-          // A stalled/failed lookup must never leave the render gate open
-          // forever — fall back to the same "no application" path.
-          console.warn('therapist_applications lookup failed', e);
-          if (!cancelled) navigate('/onboarding');
-        }
-      })();
-      return () => { cancelled = true; };
-    }
+    if (!user || authLoading || !profile || therapistStatusLoading) return;
 
-    // Therapist role landing on /dashboard: redirect atomically based on
-    // application status. Prevents any client-dashboard flash.
-    // UNLESS the therapist has explicitly chosen to preview the client
-    // dashboard (via the "Client dashboard" link in TherapistLayout, which
-    // sets ?as=client and a sessionStorage flag).
-    if (!authLoading && profile && userRole && (userRole === 'therapist' || userRole === 'admin')) {
-      const url = new URL(window.location.href);
-      const asClient = url.searchParams.get('as') === 'client';
-      let previewFlag = false;
-      try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
-      if (asClient || previewFlag) return; // allow render; do not redirect
-      // Only open the console automatically on the first landing of this
-      // session. After that, coming back to the dashboard (e.g. via back from
-      // a feature) stays on the client screens; the console opens only from
-      // its button.
+    if (isPreviewingAsClient(userRole)) return; // explicit "view as client" — never redirect away
+
+    // A transient status-fetch error is treated as "not known yet" here,
+    // not as a reason to bounce someone out of their own dashboard.
+    const effectiveStatus =
+      therapistStatus !== 'none' && therapistStatus !== 'error' ? therapistStatus : null;
+    const dest = resolvePostAuthRoute({ profile, userRole, therapistApplicationStatus: effectiveStatus });
+    if (dest === '/dashboard') return; // belongs here — render normally
+
+    // Only the "already-approved therapist" destination auto-opens once per
+    // session — returning to /dashboard afterward (e.g. via back) stays on
+    // the client screens instead of repeatedly bouncing into the console.
+    // Every other destination (pending/rejected/revoked/become-therapist/
+    // onboarding) means this person has no business seeing the client
+    // dashboard right now, and must redirect every time.
+    if (dest === '/therapist') {
       try {
         if (sessionStorage.getItem('theralink:console-auto-opened') === '1') return;
         sessionStorage.setItem('theralink:console-auto-opened', '1');
       } catch {}
-
-      let cancelled = false;
-      (async () => {
-        try {
-          const { data } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user!.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-          if (cancelled) return;
-          if (data?.status === 'approved') navigate('/therapist', { replace: true });
-          else if (data) navigate('/therapist-pending', { replace: true });
-          else navigate('/become-therapist', { replace: true });
-        } catch (e) {
-          console.warn('therapist_applications lookup failed', e);
-          if (!cancelled) navigate('/become-therapist', { replace: true });
-        }
-      })();
-      return () => { cancelled = true; };
     }
-  }, [user, profile, userRole, authLoading, navigate]);
+    navigate(dest, { replace: true });
+  }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
   // Welcome celebration: confetti plays first when arriving straight from
   // sign-up. The app tour waits for it to settle (see AppTour).
@@ -220,17 +181,11 @@ export default function Dashboard() {
   const onboardingIncomplete = profile && !profile.onboarding_completed;
 
   // Therapist preview mode: allow therapists to view the client dashboard when
-  // they explicitly opened it via the "Client dashboard" link in TherapistLayout.
-  const therapistPreviewingClient = (() => {
-    if (typeof window === 'undefined') return false;
-    if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
-    try {
-      if (sessionStorage.getItem('therapist_preview_client') === '1') return true;
-      // Console already auto-opened this session: the redirect effect won't
-      // fire again, so render the client screens instead of a stuck splash.
-      return isTherapistRole && sessionStorage.getItem('theralink:console-auto-opened') === '1';
-    } catch { return false; }
-  })();
+  // they explicitly opened it via the "Client dashboard" link in TherapistLayout
+  // (or because the console already auto-opened once this session, so the
+  // redirect effect won't fire again and the client screens should render
+  // instead of a stuck splash).
+  const therapistPreviewingClient = isPreviewingAsClient(userRole);
 
   const splashGateStuck =
     authLoading ||
@@ -257,6 +212,15 @@ export default function Dashboard() {
     }, 10000);
     return () => clearTimeout(id);
   }, [splashGateStuck, profile, navigate]);
+
+  // Tells AppTour the splash has actually given way to real content, so its
+  // first-run timer can wait for this instead of showing itself over
+  // whatever's still on screen. Fires once per mount, the first time the
+  // gate clears.
+  useEffect(() => {
+    if (splashGateStuck) return;
+    markDashboardPainted('/dashboard');
+  }, [splashGateStuck]);
 
   if (splashGateStuck) {
     return <SplashScreen />;

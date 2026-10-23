@@ -29,7 +29,6 @@ import {
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
-import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
 import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
@@ -83,7 +82,8 @@ const TOTAL_STEPS = 9;
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
  * transitions. Autosaves per-step to `profiles`. Never celebrates until the
- * therapist is fully approved (SubmittedScreen is calm, not confetti).
+ * therapist is fully approved — on submit, this hands off to the
+ * realtime-subscribed TherapistPending screen rather than celebrating here.
  */
 export default function TherapistOnboarding() {
   const { t: tr } = useTranslation('therapist');
@@ -103,7 +103,6 @@ export default function TherapistOnboarding() {
 
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
 
   // Step 1. Professional profile
@@ -537,6 +536,66 @@ export default function TherapistOnboarding() {
       const finalModality = modality === 'Other' ? t(modalityOther) : modality;
       const yrs = parseInt(yearsExperience, 10);
       const fee = parseFloat(feeAmount);
+
+      // Create/refresh the therapist_applications row FIRST — this is the
+      // operation that can legitimately fail (a DB trigger rejecting a
+      // missing required field, an RLS gap, etc.), and profiles.onboarding_
+      // completed must never flip to true for a therapist applicant unless
+      // this actually succeeded: that flag alone is what lets
+      // RequireOnboarding wave someone through to the ordinary client
+      // dashboard, which is exactly the bug this ordering closes.
+      const appPayload = {
+        user_id: user.id,
+        status: 'pending' as const,
+        submitted_at: new Date().toISOString(),
+        reviewed_at: null,
+        reviewed_by: null,
+        rejection_reason: null,
+        full_name: t(name) || t(displayName) || null,
+        professional_title: title || null,
+        license_type: t(accreditationBody) || null,
+        license_number: t(accreditationNumber) || null,
+        government_id_url: govIdPath,
+        years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+        specialties: focusAreas ?? [],
+        bio: t(publicBio) || null,
+        hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
+        currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
+        pronouns: t(pronouns) || null,
+        languages: toTextArray(languages) ?? [],
+        session_formats: sessionFormat ? [sessionFormat] : [],
+        office_address: t(officeAddress) || null,
+        insurance_accepted: toTextArray(insuranceAccepted),
+        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
+        cancellation_policy: t(cancellationPolicy) || null,
+        evening_availability: eveningWeekendAvailability,
+        weekend_availability: eveningWeekendAvailability,
+        response_time_hours: null,
+        free_consultation: freeConsultation,
+        welcome_message: t(welcomeMessage) || null,
+        first_session_expectations: t(firstSessionExpectations) || null,
+        treatment_philosophy: t(treatmentPhilosophy) || null,
+        lgbtq_affirming: lgbtqAffirming,
+        faith_based: faithBased,
+        cultural_expertise: toTextArray(culturalExpertise),
+        education: t(educationDetails) || null,
+        additional_certifications: t(additionalCertifications) || null,
+        memberships: t(professionalMemberships) || null,
+        intro_video_url: t(introVideoUrl) || null,
+        banner_url: t(profileBannerUrl) || null,
+        website: t(practiceWebsite) || null,
+        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
+        sliding_scale: slidingScale,
+        headshot_url: photoUrl || null,
+        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
+      };
+      const { data: insertedApp, error: appError } = await supabase
+        .from('therapist_applications')
+        .upsert(appPayload as any, { onConflict: 'user_id' })
+        .select('id')
+        .maybeSingle();
+      if (appError) throw appError;
+
       const update: Record<string, any> = {
         intent_role: 'therapist',
         nickname: t(name),
@@ -616,73 +675,12 @@ export default function TherapistOnboarding() {
         // Best-effort compliance record — never block a successful application submit on this.
       }
 
-      // Create/refresh the therapist_applications row so admins can review + approve.
-      const appPayload = {
-        user_id: user.id,
-        status: 'pending' as const,
-        submitted_at: new Date().toISOString(),
-        reviewed_at: null,
-        reviewed_by: null,
-        rejection_reason: null,
-        full_name: t(name) || t(displayName) || null,
-        professional_title: title || null,
-        license_type: t(accreditationBody) || null,
-        license_number: t(accreditationNumber) || null,
-        government_id_url: govIdPath,
-        years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
-        specialties: focusAreas ?? [],
-        bio: t(publicBio) || null,
-        hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
-        currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
-        pronouns: t(pronouns) || null,
-        languages: toTextArray(languages) ?? [],
-        session_formats: sessionFormat ? [sessionFormat] : [],
-        office_address: t(officeAddress) || null,
-        insurance_accepted: toTextArray(insuranceAccepted),
-        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
-        cancellation_policy: t(cancellationPolicy) || null,
-        evening_availability: eveningWeekendAvailability,
-        weekend_availability: eveningWeekendAvailability,
-        response_time_hours: null,
-        free_consultation: freeConsultation,
-        welcome_message: t(welcomeMessage) || null,
-        first_session_expectations: t(firstSessionExpectations) || null,
-        treatment_philosophy: t(treatmentPhilosophy) || null,
-        lgbtq_affirming: lgbtqAffirming,
-        faith_based: faithBased,
-        cultural_expertise: toTextArray(culturalExpertise),
-        education: t(educationDetails) || null,
-        additional_certifications: t(additionalCertifications) || null,
-        memberships: t(professionalMemberships) || null,
-        intro_video_url: t(introVideoUrl) || null,
-        banner_url: t(profileBannerUrl) || null,
-        website: t(practiceWebsite) || null,
-        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
-        sliding_scale: slidingScale,
-        headshot_url: photoUrl || null,
-        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
-      };
-      const { data: insertedApp, error: appError } = await supabase
-        .from('therapist_applications')
-        .upsert(appPayload as any, { onConflict: 'user_id' })
-        .select('id')
-        .maybeSingle();
-      if (appError) {
-        console.error('therapist_applications upsert failed', appError);
-        toast({
-          title: tr('onboarding.applicationSavedWarningTitle'),
-          description: appError.message ?? tr('onboarding.applicationSavedWarningDescFallback'),
-          variant: 'destructive',
-        });
-      } else {
-        // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
-        const body: Record<string, string> = { userId: user.id };
-        if (insertedApp?.id) body.applicationId = insertedApp.id;
-        supabase.functions
-          .invoke('notify-admins-therapist-application', { body })
-          .catch((e) => console.error('notify-admins-therapist-application failed', e));
-      }
-
+      // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
+      const notifyBody: Record<string, string> = { userId: user.id };
+      if (insertedApp?.id) notifyBody.applicationId = insertedApp.id;
+      supabase.functions
+        .invoke('notify-admins-therapist-application', { body: notifyBody })
+        .catch((e) => console.error('notify-admins-therapist-application failed', e));
 
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
@@ -699,7 +697,6 @@ export default function TherapistOnboarding() {
   };
 
 
-  if (done) return <TherapistSubmittedScreen email={user?.email} />;
   if (authLoading || !user || therapistAppStatusLoading) return <SplashScreen />;
   // The effect above is already navigating away — never flash the wizard
   // underneath it.
