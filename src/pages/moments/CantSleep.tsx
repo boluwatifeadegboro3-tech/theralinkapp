@@ -150,19 +150,25 @@ export default function CantSleep() {
           between. The other two stay one tap away the whole time, not just
           before anything's started, so changing your mind mid-way (e.g.
           breath isn't working tonight) doesn't mean finishing it first. */}
-      {!done && TOOLS.some((tl) => tl.id !== tool && !completed.includes(tl.id)) && (
-        <div className="flex items-center justify-center gap-5 mt-3">
-          {TOOLS.filter((tl) => tl.id !== tool && !completed.includes(tl.id)).map((tl) => (
-            <button
-              key={tl.id}
-              type="button"
-              onClick={() => setTool(tl.id)}
-              className="text-[12.5px] underline-offset-4 hover:underline"
-              style={{ color: SOFT }}
-            >
-              {tl.label}
-            </button>
-          ))}
+      {!done && tool && (
+        <div className="flex items-center justify-center gap-2 mt-3" aria-label="Steps">
+          {TOOLS.map((tl, i) => {
+            const isNow = tl.id === tool;
+            const isDone = completed.includes(tl.id);
+            return (
+              <span
+                key={tl.id}
+                className="text-[11.5px] px-2.5 py-1 rounded-full"
+                style={{
+                  color: isNow ? CREAM : SOFT,
+                  border: `1px solid ${isNow ? 'rgba(238,242,248,0.5)' : 'rgba(238,242,248,0.15)'}`,
+                  textDecoration: isDone ? 'line-through' : 'none',
+                }}
+              >
+                {t('cant_sleep.stepN', { n: i + 1, defaultValue: 'Step {{n}}' })} · {tl.label}
+              </span>
+            );
+          })}
         </div>
       )}
 
