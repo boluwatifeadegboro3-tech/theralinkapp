@@ -119,19 +119,8 @@ export function QuickCheckInCard() {
   const [checking, setChecking] = useState(!cached);
   const [expanded, setExpanded] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
-  // Tapping anywhere else on the dashboard (another card or feature) folds
-  // the quick check-in back to its compact state. Answers are kept.
-  useEffect(() => {
-    if (!expanded) return;
-    // A click only fires after a completed, non-dragged tap — unlike
-    // pointerdown, it doesn't also fire on a scroll gesture's touch-start,
-    // which previously collapsed the card while someone was just reading it.
-    const onClick = (e: MouseEvent) => {
-      if (cardRef.current && !cardRef.current.contains(e.target as Node)) setExpanded(false);
-    };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
-  }, [expanded]);
+  // The card stays open while someone reads or scrolls; it only folds when
+  // they tap its own collapse button or the selected mood again.
 
 
   // The user's own topics are remembered and shown first next time.

@@ -126,6 +126,17 @@ export default function Anxious() {
             </div>
           )}
 
+          {step >= 1 && what.trim() && (
+            <div className="mb-4 rounded-2xl px-4 py-3" style={{ border: '1px solid rgba(223,235,245,0.18)' }}>
+              <p className="text-[11px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>
+                {t('anxious.youWrote', 'What you wrote')}
+              </p>
+              <p className="text-[14px] italic" style={{ color: CREAM, fontFamily: "'Cormorant Garamond', serif" }}>
+                “{what.trim()}”
+              </p>
+            </div>
+          )}
+
           {step === 1 && (
             <div>
               <p className="text-[15px]" style={{ color: CREAM }}>

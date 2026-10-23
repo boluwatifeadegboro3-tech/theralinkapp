@@ -64,6 +64,20 @@
       "when": 1792751012472,
       "tag": "0008_therapist_application_availability_windows",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792753019186,
+      "tag": "0009_fix_circles_discovery_rls_gap",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792753031001,
+      "tag": "0010_admin_approve_therapist_application_gate",
+      "breakpoints": true
     }
   ]
 }

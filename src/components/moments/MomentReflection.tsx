@@ -289,7 +289,11 @@ export function MomentReflection({
   };
 
   if (sequenceAdvancing) {
-    return null;
+    return (
+      <p className="mt-10 text-center text-[13px] italic" style={{ color: textColor }}>
+        {t('reflection.movingOn', 'Saved. Opening your next step…')}
+      </p>
+    );
   }
 
   if (answered === 'better') {
