@@ -73,6 +73,7 @@
     "explainer": "Os círculos são sessões de grupo ao vivo, conduzidas por um moderador. Um moderador treinado inicia e conduz cada encontro. Você verá o link de acesso assim que se tornar membro.",
     "riskFlagNotice": "O acesso aos círculos está temporariamente limitado. Visite a <link>página Obter Ajuda</link>.",
     "couldNotLoadCircles": "Não conseguimos carregar os círculos agora. Pode ter havido um problema na sua conexão ou do nosso lado.",
+    "noCirclesAvailable": "Não há círculos abertos para participar agora. Volte a verificar em breve.",
     "tryAgain": "Tentar novamente",
     "allSessionsFull": "Todas as sessões cheias",
     "allCirclesFullNotice": "Todos os círculos deste tópico estão cheios no momento. Entre na lista de espera para ser avisado quando uma vaga abrir ou um novo círculo for criado.",

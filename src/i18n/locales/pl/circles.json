@@ -73,6 +73,7 @@
     "explainer": "Kręgi to sesje grupowe na żywo, prowadzone przez moderatora. Przeszkolony moderator rozpoczyna i prowadzi każde spotkanie. Link do dołączenia zobaczysz po zostaniu członkiem.",
     "riskFlagNotice": "Dostęp do kręgów jest tymczasowo ograniczony. Odwiedź <link>stronę Uzyskaj pomoc</link>.",
     "couldNotLoadCircles": "Nie udało się teraz wczytać kręgów. Mogło wystąpić chwilowe zakłócenie połączenia po Twojej lub naszej stronie.",
+    "noCirclesAvailable": "Obecnie nie ma żadnych kręgów, do których można się przyłączyć. Sprawdź wkrótce ponownie.",
     "tryAgain": "Spróbuj ponownie",
     "allSessionsFull": "Wszystkie sesje pełne",
     "allCirclesFullNotice": "Wszystkie kręgi na ten temat są obecnie pełne. Dołącz do listy oczekujących, aby otrzymać powiadomienie, gdy zwolni się miejsce lub powstanie nowy krąg.",

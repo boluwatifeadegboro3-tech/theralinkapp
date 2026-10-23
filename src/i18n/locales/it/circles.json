@@ -73,6 +73,7 @@
     "explainer": "I cerchi sono sessioni di gruppo dal vivo, guidate da un moderatore. Un moderatore formato avvia e guida ogni incontro. Vedrai il link per partecipare una volta che sarai membro.",
     "riskFlagNotice": "L'accesso ai cerchi è temporaneamente limitato. Visita la <link>pagina Ottieni Aiuto</link>.",
     "couldNotLoadCircles": "Non siamo riusciti a caricare i cerchi in questo momento. Potrebbe essersi verificato un problema con la tua connessione o dal nostro lato.",
+    "noCirclesAvailable": "Al momento non ci sono cerchi aperti a cui unirsi. Controlla di nuovo presto.",
     "tryAgain": "Riprova",
     "allSessionsFull": "Tutte le sessioni sono al completo",
     "allCirclesFullNotice": "Tutti i cerchi per questo argomento sono attualmente al completo. Iscriviti alla lista d'attesa per essere avvisato quando si libera un posto o viene creato un nuovo cerchio.",

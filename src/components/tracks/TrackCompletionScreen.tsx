@@ -53,12 +53,15 @@ export function TrackCompletionScreen({
       const relatedTopics = getRelatedCircleTopics(completedTrack.name);
       
       if (relatedTopics.length > 0) {
-        // Find circles matching any of the related topics from public view
-        const { data: circles } = await supabase
-          .from('circles_public')
-          .select('id, title, topic, day_of_week, start_time, circle_label, max_size')
-          .in('topic', relatedTopics)
-          .limit(1);
+        // circles_public inherits the base circles table's RLS, which has
+        // no policy letting a non-member see a circle at all — this RPC
+        // is a SECURITY DEFINER function exposing the same safe columns
+        // regardless of membership. RPC results don't support the query
+        // builder's .in()/.limit(), so that filtering happens client-side.
+        const { data: allCircles } = await (supabase.rpc as any)('get_discoverable_circles');
+        const circles = ((allCircles ?? []) as Omit<Circle, 'current_members'>[])
+          .filter((c) => relatedTopics.includes(c.topic))
+          .slice(0, 1);
 
         if (circles && circles.length > 0) {
           // Get member count
