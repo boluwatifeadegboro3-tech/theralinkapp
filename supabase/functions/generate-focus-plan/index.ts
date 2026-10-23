@@ -1,4 +1,5 @@
 
+import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
 import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 // Reads recent client signals, scores actions in focus_action_library,
@@ -1159,6 +1160,7 @@ async function composePlanActions(args: {
   energy: number | null;
   hour: number;
   myDay?: string;
+  momentWriting?: string;
   feelingSameOrWorse: boolean;
   tonePrompt: string;
   traumaHonestyNote?: string;
@@ -1221,7 +1223,7 @@ Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
   })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
 ${args.myDay ? `Their usual day, in their own words (wake, work/study, commitments, people, evenings, sleep): "${args.myDay}". Today's steps must fit around this: place each step at a real moment from THEIR day that is still ahead of the local hour (never suggest something for a time already passed), name that moment in the title or body, and never schedule a step during a commitment they named.` : "They have not described their usual day yet, so anchor steps to natural moments still ahead of the local hour."}
-Theralink candidates: ${JSON.stringify(args.candidates)}
+${args.momentWriting ? `Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${args.momentWriting}\n` : ""}Theralink candidates: ${JSON.stringify(args.candidates)}
 ${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}`;
 
   try {
@@ -1985,6 +1987,7 @@ Deno.serve(async (req) => {
           sleep,
           energy,
           hour: signals.hour,
+          momentWriting: formatMomentWriting(await recentMomentWriting(admin, userData.user.id, 7, 6).catch(() => [])),
           myDay: typeof focusAreaContext["__my_day"] === "string" ? focusAreaContext["__my_day"].trim().slice(0, 500) : "",
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
