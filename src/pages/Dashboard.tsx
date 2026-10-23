@@ -12,6 +12,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { markDashboardPainted } from '@/lib/tourEvents';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -257,6 +258,15 @@ export default function Dashboard() {
     }, 10000);
     return () => clearTimeout(id);
   }, [splashGateStuck, profile, navigate]);
+
+  // Tells AppTour the splash has actually given way to real content, so its
+  // first-run timer can wait for this instead of showing itself over
+  // whatever's still on screen. Fires once per mount, the first time the
+  // gate clears.
+  useEffect(() => {
+    if (splashGateStuck) return;
+    markDashboardPainted('/dashboard');
+  }, [splashGateStuck]);
 
   if (splashGateStuck) {
     return <SplashScreen />;
