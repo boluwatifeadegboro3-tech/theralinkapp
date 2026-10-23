@@ -4715,6 +4715,7 @@ export type Database = {
           additional_certifications: string | null
           attachment_urls: string[] | null
           availability_summary: string | null
+          availability_windows: Json
           awards: string | null
           banner_url: string | null
           bio: string | null
@@ -4782,6 +4783,7 @@ export type Database = {
           additional_certifications?: string | null
           attachment_urls?: string[] | null
           availability_summary?: string | null
+          availability_windows?: Json
           awards?: string | null
           banner_url?: string | null
           bio?: string | null
@@ -4849,6 +4851,7 @@ export type Database = {
           additional_certifications?: string | null
           attachment_urls?: string[] | null
           availability_summary?: string | null
+          availability_windows?: Json
           awards?: string | null
           banner_url?: string | null
           bio?: string | null
