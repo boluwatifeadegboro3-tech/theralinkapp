@@ -5,6 +5,8 @@ const RESTORE_FLAG = 'theralink:restore-scroll';
 
 /** In-memory mirror of the saved offsets, in case session storage is blocked. */
 const memoryOffsets = new Map<string, number>();
+/** Last few visited pathnames, used to detect "went straight back". */
+const recentPaths: string[] = [];
 
 
 /** Mark the next navigation as a "return" so scroll position is restored. */
@@ -46,6 +48,16 @@ export function useScrollRestoration() {
         sessionStorage.removeItem(RESTORE_FLAG);
       }
     } catch { /* ignore */ }
+    // Going straight back to the screen you just came from (A → B → A via a
+    // cancel/close/back button that pushes or replaces) is a return too, so
+    // the person lands where they were instead of at the top.
+    const prevPath = recentPaths[recentPaths.length - 2];
+    if (!isFirstRun && navType !== 'POP' && prevPath === location.pathname) flagged = true;
+    if (recentPaths[recentPaths.length - 1] !== location.pathname) {
+      recentPaths.push(location.pathname);
+      if (recentPaths.length > 5) recentPaths.shift();
+    }
+
 
     let cancelled = false;
     // While a restore is in flight the page is still short and the browser
