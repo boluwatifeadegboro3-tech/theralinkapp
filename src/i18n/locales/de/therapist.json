@@ -1767,24 +1767,6 @@
     "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",
     "hero": "Therapeuten sparen <1>~10–15 Minuten</1> pro Sitzung, indem sie Theralinks Zusammenfassung vor der Sitzung lesen, statt Klienten um eine Zusammenfassung zu bitten."
   },
-  "submittedScreen": {
-    "cardTitle": "Ihre Bewerbung liegt bei unserem klinischen Prüfteam",
-    "cardDescription": "Danke, dass Sie sich die Zeit für die Bewerbung genommen haben. Jede Bewerbung wird sorgfältig von einem Mitglied unseres Teams gelesen.",
-    "applicationReceived": "Bewerbung eingegangen",
-    "signedInAs": "Angemeldet als <mono>{{email}}</mono>",
-    "submissionOnFile": "Ihre Einreichung ist sicher erfasst.",
-    "reviewTimeTitle": "Übliche Prüfungsdauer",
-    "reviewTimeBody": "meist innerhalb von Minuten, spätestens nach 24 Stunden. Wir stellen Sorgfalt über Geschwindigkeit. manche Bewerbungen dauern etwas länger.",
-    "whatsNextTitle": "Wie es weitergeht",
-    "whatsNextBody": "Eine klinische Prüferin verifiziert Ihre Qualifikationen, dann schaltet sich Ihre Therapeuten-Konsole bei der nächsten Anmeldung automatisch frei.",
-    "howWeReachYouTitle": "Wie wir Sie erreichen",
-    "howWeReachYouBody": "Sie erhalten eine E-Mail mit der Entscheidung. Falls wir noch etwas brauchen, schreiben wir Ihnen direkt. bitte kontaktieren Sie den Support nicht, um den Status zu prüfen.",
-    "whileYouWaitTitle": "Während Sie warten",
-    "whileYouWaitBody": "Sie sind herzlich eingeladen, Theralink so zu erleben, wie es Klienten tun. Das ist der schnellste Weg zu verstehen, was Ihre zukünftigen Klienten fühlen werden.",
-    "exploreWhileYouWait": "Theralink erkunden, während Sie warten",
-    "contactSupport": "Support kontaktieren",
-    "orEmail": "Oder schreiben Sie an <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Meine Daten herunterladen",
     "description": "Ein menschenlesbarer PDF-Export Ihres Profils, Ihrer Qualifikationen, Klienten, Einladungen, Sitzungsnotizen, Videositzungen, Verfügbarkeit und Ihres Abonnements.",

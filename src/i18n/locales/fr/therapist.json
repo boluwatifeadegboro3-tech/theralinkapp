@@ -1767,24 +1767,6 @@
     "footer": "Lire ce résumé = <1>~{{minutes}} minutes économisées</1> au début de votre séance.",
     "hero": "Les thérapeutes économisent <1>~10 à 15 minutes</1> par séance en lisant le résumé avant séance de Theralink au lieu de demander aux clients de résumer."
   },
-  "submittedScreen": {
-    "cardTitle": "Votre candidature est entre les mains de notre équipe d'examen clinique",
-    "cardDescription": "Merci d'avoir pris le temps de postuler. Chaque candidature est lue attentivement par un membre de notre équipe.",
-    "applicationReceived": "Candidature reçue",
-    "signedInAs": "Connecté en tant que <mono>{{email}}</mono>",
-    "submissionOnFile": "Votre soumission est bien enregistrée.",
-    "reviewTimeTitle": "Délai d'examen habituel",
-    "reviewTimeBody": "généralement en quelques minutes, au plus tard sous 24 heures. Nous privilégions la qualité à la rapidité. certaines candidatures prennent un peu plus de temps.",
-    "whatsNextTitle": "Et maintenant",
-    "whatsNextBody": "Un examinateur clinique vérifie vos qualifications, puis votre Console Thérapeute se débloque automatiquement à la prochaine connexion.",
-    "howWeReachYouTitle": "Comment nous vous contacterons",
-    "howWeReachYouBody": "Vous recevrez une décision par email. Si nous avons besoin d'autre chose, nous vous écrirons directement. merci de ne pas contacter le support pour vérifier le statut.",
-    "whileYouWaitTitle": "En attendant",
-    "whileYouWaitBody": "N'hésitez pas à découvrir Theralink comme le font les clients. C'est le moyen le plus rapide de comprendre ce que vos futurs clients ressentiront.",
-    "exploreWhileYouWait": "Explorer Theralink en attendant",
-    "contactSupport": "Contacter le support",
-    "orEmail": "Ou envoyez un email à <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Télécharger mes données",
     "description": "Un export PDF lisible de votre profil, qualifications, clients, invitations, notes de séance, séances vidéo, disponibilités et abonnement.",

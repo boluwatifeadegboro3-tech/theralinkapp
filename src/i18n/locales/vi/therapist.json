@@ -1767,24 +1767,6 @@
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",
     "hero": "Các chuyên gia trị liệu tiết kiệm <1>khoảng 10–15 phút</1> mỗi buổi bằng cách đọc bản tóm tắt trước buổi trị liệu của Theralink thay vì yêu cầu khách hàng tóm tắt lại."
   },
-  "submittedScreen": {
-    "cardTitle": "Đơn đăng ký của bạn đang được đội ngũ xét duyệt lâm sàng của chúng tôi xem xét",
-    "cardDescription": "Cảm ơn bạn đã dành thời gian đăng ký. Mọi đơn đăng ký đều được một thành viên trong đội ngũ của chúng tôi đọc kỹ lưỡng.",
-    "applicationReceived": "Đã nhận đơn đăng ký",
-    "signedInAs": "Đăng nhập với <mono>{{email}}</mono>",
-    "submissionOnFile": "Đơn đăng ký của bạn đã được lưu trữ an toàn.",
-    "reviewTimeTitle": "Thời gian xét duyệt thông thường",
-    "reviewTimeBody": "thường trong vài phút, tối đa 24 giờ. Chúng tôi ưu tiên sự cẩn trọng hơn tốc độ. một số đơn đăng ký có thể mất thời gian lâu hơn một chút.",
-    "whatsNextTitle": "Điều gì xảy ra tiếp theo",
-    "whatsNextBody": "Một người xét duyệt lâm sàng sẽ xác minh chứng chỉ của bạn, sau đó Bảng điều khiển Chuyên gia Trị liệu của bạn sẽ tự động mở khóa vào lần đăng nhập tiếp theo.",
-    "howWeReachYouTitle": "Cách chúng tôi liên hệ với bạn",
-    "howWeReachYouBody": "Bạn sẽ nhận được quyết định qua email. Nếu chúng tôi cần thêm bất cứ điều gì, chúng tôi sẽ viết thư trực tiếp cho bạn. vui lòng không nhắn tin hỗ trợ để kiểm tra trạng thái.",
-    "whileYouWaitTitle": "Trong khi bạn chờ đợi",
-    "whileYouWaitBody": "Bạn được chào đón trải nghiệm Theralink theo cách khách hàng trải nghiệm. Đó là cách nhanh nhất để hiểu những khách hàng tương lai của bạn sẽ cảm thấy như thế nào.",
-    "exploreWhileYouWait": "Khám phá Theralink trong khi bạn chờ đợi",
-    "contactSupport": "Liên hệ hỗ trợ",
-    "orEmail": "Hoặc gửi email <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Tải xuống dữ liệu của tôi",
     "description": "Bản xuất PDF dễ đọc gồm hồ sơ, chứng chỉ, khách hàng, lời mời, ghi chú buổi trị liệu, buổi trị liệu video, thời gian rảnh và gói đăng ký của bạn.",
