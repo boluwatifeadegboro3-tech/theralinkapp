@@ -533,7 +533,12 @@
     "meta": {
       "title": "Dành cho chuyên gia trị liệu",
       "description": "Tham gia mạng lưới chuyên gia trị liệu của Theralink — hỗ trợ khách hàng giữa các buổi trị liệu với công cụ chuẩn bị buổi trị liệu bằng AI, các công cụ có thể giao việc và thông tin theo thời gian thực. Đăng ký miễn phí."
-    }
+    },
+    "applicationRevoked": "Quyền truy cập nhà trị liệu đã bị gỡ",
+    "accessRemovedTitle": "Quyền truy cập nhà trị liệu của bạn đã bị gỡ",
+    "accessRemovedExplanation": "Quyền truy cập bảng điều khiển nhà trị liệu của bạn đã bị gỡ bỏ. Bạn vẫn có thể dùng Theralink với tư cách khách hàng, hoặc liên hệ với chúng tôi nếu có thắc mắc.",
+    "statusCheckFailed": "Đã có lỗi khi kiểm tra đơn của bạn. Có thể do kết nối của bạn hoặc do phía chúng tôi.",
+    "tryAgain": "Thử lại"
   },
   "lensToggle": {
     "ariaLabel": "Lọc theo điều bạn đang tập trung",

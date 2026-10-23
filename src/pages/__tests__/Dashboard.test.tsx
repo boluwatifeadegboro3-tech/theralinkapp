@@ -7,10 +7,22 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: mockSupabaseClient,
 }));
 
-// Mock useAuth
+// Mock useAuth — keep the real resolvePostAuthRoute so the redirect effect's
+// destination logic in these tests matches production behavior exactly.
 const mockUseAuth = vi.fn();
-vi.mock("@/lib/auth", () => ({
-  useAuth: () => mockUseAuth(),
+vi.mock("@/lib/auth", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/auth")>("@/lib/auth");
+  return {
+    ...actual,
+    useAuth: () => mockUseAuth(),
+  };
+});
+
+// Mock useTherapistApplicationStatus — defaults to "none" so the ordinary
+// client dashboard renders without the redirect effect firing.
+const mockUseTherapistApplicationStatus = vi.fn();
+vi.mock("@/hooks/useTherapistApplicationStatus", () => ({
+  useTherapistApplicationStatus: () => mockUseTherapistApplicationStatus(),
 }));
 
 // Mock useSubscription
@@ -101,6 +113,13 @@ describe("Dashboard Page", () => {
       },
       isLoading: false,
     });
+
+    mockUseTherapistApplicationStatus.mockReturnValue({
+      status: "none",
+      rejectionReason: null,
+      loading: false,
+      refetch: vi.fn(),
+    });
   });
 
   it("renders dashboard with user greeting", async () => {
@@ -183,6 +202,15 @@ describe("Dashboard Page", () => {
       loading: false,
       signOut: vi.fn(),
     });
+    // An admin landing on /dashboard is an approved therapist previewing the
+    // client side — resolvePostAuthRoute only renders it (vs. redirecting to
+    // /become-therapist) once the console has auto-opened for 'approved'.
+    mockUseTherapistApplicationStatus.mockReturnValue({
+      status: "approved",
+      rejectionReason: null,
+      loading: false,
+      refetch: vi.fn(),
+    });
 
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
@@ -200,6 +228,13 @@ describe("Dashboard Page", () => {
       userRole: "therapist",
       loading: false,
       signOut: vi.fn(),
+    });
+    // Same as the admin case: an approved therapist previewing the client side.
+    mockUseTherapistApplicationStatus.mockReturnValue({
+      status: "approved",
+      rejectionReason: null,
+      loading: false,
+      refetch: vi.fn(),
     });
 
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
