@@ -43,7 +43,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Testing a thought', body: 'Write the thought down. Ask what supports it and what does not. Ask what you would say to a friend thinking the same thing. Then write a more balanced version that is still honest.' },
       { heading: 'Why it helps', body: 'Large reviews find cognitive behavioural therapy effective for anxiety and depression. The skill improves with practice, so short, regular attempts matter more than getting it perfect.' },
     ],
-    tryIt: { label: 'Open Thought Challenger', to: '/toolkit' },
+    tryIt: { label: 'Open Thought Challenger', to: '/tools?tool=thought-challenge' },
     references: [
       'Beck, A. T. (1979). Cognitive Therapy and the Emotional Disorders. Penguin.',
       'Burns, D. D. (1980). Feeling Good: The New Mood Therapy. William Morrow.',
@@ -61,7 +61,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Values as a compass', body: 'Values are the qualities you want to live by, such as kindness, curiosity or courage. They are never finished, so they can guide small actions on any day, including bad ones.' },
       { heading: 'Small committed steps', body: 'Pick one small action that fits a value and do it with the feelings present. Over time this builds a life that feels more like yours.' },
     ],
-    tryIt: { label: 'Try Leaves on a Stream', to: '/toolkit' },
+    tryIt: { label: 'Try Leaves on a Stream', to: '/tools?tool=leaves-stream' },
     references: [
       'Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.',
       'Wegner, D. M. et al. (1987). Paradoxical effects of thought suppression. Journal of Personality and Social Psychology, 53(1), 5 to 13.',
@@ -79,7 +79,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Naming the feeling', body: 'Putting a feeling into words, sometimes called affect labelling, has been shown to reduce activity in brain areas linked to alarm. "I am feeling ashamed" is a small but real step.' },
       { heading: 'Opposite action', body: 'When an emotion does not fit the facts, acting opposite to its urge can shift it. Fear says avoid; opposite action is approaching gently.' },
     ],
-    tryIt: { label: 'Open the TIPP skill', to: '/toolkit' },
+    tryIt: { label: 'Open the TIPP skill', to: '/tools/tipp' },
     references: [
       'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
       'Lieberman, M. D. et al. (2007). Putting feelings into words: affect labeling disrupts amygdala activity. Psychological Science, 18(5), 421 to 428.',
@@ -97,7 +97,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Choosing activities', body: 'Mix things that give a sense of pleasure with things that give a sense of achievement. Make them small and specific, such as a ten minute walk after lunch.' },
       { heading: 'Track what happens', body: 'Rating your mood before and after shows you, with your own data, which activities help. That is the basis of the What helps section in Progress.' },
     ],
-    tryIt: { label: 'Open the activity log', to: '/toolkit' },
+    tryIt: { label: 'Open the activity log', to: '/tools?tool=behaviour-log' },
     references: [
       'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
       'Cuijpers, P., van Straten, A. & Warmerdam, L. (2007). Behavioral activation treatments of depression: a meta-analysis. Clinical Psychology Review, 27(3), 318 to 326.',
@@ -114,7 +114,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Different kinds of rest', body: 'Sleep is only one. Others include sensory rest (less noise and screens), social rest (time with people who ask nothing of you), and creative rest (time in nature or with art).' },
       { heading: 'Start with one boundary', body: 'A fixed finishing time, a phone free first hour, or a protected lunch break are small, testable changes.' },
     ],
-    tryIt: { label: 'Try the energy audit', to: '/toolkit' },
+    tryIt: { label: 'Try the energy audit', to: '/tools?tool=energy-audit' },
     references: [
       'Maslach, C. & Leiter, M. P. (2016). Understanding the burnout experience. World Psychiatry, 15(2), 103 to 111.',
       'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
@@ -132,7 +132,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'A steady wake time', body: 'Getting up at the same time every day, even after a bad night, is one of the strongest levers on your body clock.' },
       { heading: 'Wind down', body: 'An hour of lower light, fewer screens and something repetitive helps the body shift towards sleep. Writing tomorrow\'s worries down earlier in the evening can quiet the mind at night.' },
     ],
-    tryIt: { label: 'Open worry time', to: '/toolkit' },
+    tryIt: { label: 'Open worry time', to: '/tools?tool=worry-time' },
     references: [
       'Bootzin, R. R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7, 395 to 396.',
       'Trauer, J. M. et al. (2015). Cognitive behavioral therapy for chronic insomnia: a systematic review and meta-analysis. Annals of Internal Medicine, 163(3), 191 to 204.',
@@ -149,7 +149,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'What the research shows', body: 'Higher self-compassion is linked with lower anxiety and depression, and with people being more willing to own mistakes and try again.' },
       { heading: 'A short practice', body: 'Place a hand on your chest and say: "This is hard right now. Others feel this too. May I be kind to myself."' },
     ],
-    tryIt: { label: 'Try the inner critic exercise', to: '/toolkit' },
+    tryIt: { label: 'Try the inner critic exercise', to: '/tools?tool=belief-examination' },
     references: [
       'Neff, K. D. (2003). Self-compassion: an alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85 to 101.',
       'MacBeth, A. & Gumley, A. (2012). Exploring compassion: a meta-analysis of the association between self-compassion and psychopathology. Clinical Psychology Review, 32(6), 545 to 552.',
