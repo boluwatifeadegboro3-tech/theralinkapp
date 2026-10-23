@@ -21,7 +21,7 @@ export default function Overthinking() {
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [thought, setThought] = useMomentState('thought', '');
-  const [phase, setPhase] = useMomentState<'capture' | 'break' | 'done'>('phase', 'capture');
+  const [phase, setPhase] = useMomentState<'capture' | 'break' | 'underneath' | 'done'>('phase', 'capture');
   const [secs, setSecs] = useMomentState('secs', 60);
   // What they'd written stays visible through the break phase even though
   // the textarea itself (and `thought`) is only shown in `capture`.
@@ -63,7 +63,7 @@ export default function Overthinking() {
     if (phase !== 'break') return;
     const id = setInterval(() => {
       setSecs((s) => {
-        if (s <= 1) { clearInterval(id); setPhase('done'); return 0; }
+        if (s <= 1) { clearInterval(id); setPhase('underneath'); return 0; }
         return s - 1;
       });
     }, 1000);
@@ -92,6 +92,9 @@ export default function Overthinking() {
     >
       {phase === 'capture' && (
         <div className="pt-4 pb-10">
+          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+            {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
+          </p>
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
           </h1>
@@ -116,59 +119,59 @@ export default function Overthinking() {
           />
           <button
             type="button"
-            onClick={async () => { await persistThought(); setSecs(60); setPhase('break'); }}
-            className="relative z-10 mt-4 w-full rounded-2xl px-4 py-4 text-left active:scale-[0.99] transition-transform"
+            disabled={!thought.trim()}
+            onClick={async () => { await persistThought(); setSecs(60); setDoneReason('break'); setPhase('break'); }}
+            className="relative z-10 mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
             style={pill}
           >
-            <span className="block text-[14px]">{t('overthinking.circuitBreak')}</span>
+            {t('overthinking.nextStep', 'Next: circuit break (60 seconds)')}
+          </button>
+          <div className="flex justify-center mt-3">
+            <button
+              type="button"
+              onClick={() => { setSecs(60); setDoneReason('break'); setPhase('break'); }}
+              className="text-[12.5px] underline-offset-4 hover:underline"
+              style={{ color: SOFT }}
+            >
+              {t('overthinking.skipStep', 'Skip this step')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {phase === 'underneath' && (
+        <div className="pt-6 pb-10">
+          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+            {t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
+          </p>
+          {written && (
+            <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+              <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              const returnTo = encodeURIComponent('/moments/overthinking?reflect=1');
+              navigate(written ? `/journal/new?returnTo=${returnTo}&prompt=${encodeURIComponent(written)}` : `/journal/new?returnTo=${returnTo}`);
+            }}
+            className="w-full rounded-2xl px-4 py-4 text-left"
+            style={pill}
+          >
+            <span className="block text-[14px]">{t('overthinking.whatsUnderneath')}</span>
             <span className="block text-[12.5px]" style={{ color: SOFT }}>
-              {t('overthinking.circuitBreakBody')}
+              {t('overthinking.underneathStepBody', 'Write a little about what this thought might be protecting you from. Opens a journal page with your thought already in it.')}
             </span>
           </button>
-
-          {/* "Circuit break" above is the one guided action — these stay as
-              small secondary links (not equal-weight pills) so the screen
-              reads as one clear default with lightweight alternatives, not a
-              menu of four options to pick between. */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-5">
+          <div className="flex justify-center mt-3">
             <button
               type="button"
-              onClick={async () => {
-                await persistThought();
-                const text = thought.trim();
-                navigate(text ? `/thera?from=moment_overthinking&ref=${encodeURIComponent(text)}` : '/thera?from=moment_overthinking');
-              }}
+              onClick={() => setPhase('done')}
               className="text-[12.5px] underline-offset-4 hover:underline"
               style={{ color: SOFT }}
             >
-              {t('overthinking.talkToThera')}
-            </button>
-            <button
-              type="button"
-              onClick={async () => {
-                await persistThought();
-                const text = thought.trim();
-                const returnTo = encodeURIComponent('/moments/overthinking?reflect=1');
-                navigate(text ? `/journal/new?returnTo=${returnTo}&prompt=${encodeURIComponent(text)}` : `/journal/new?returnTo=${returnTo}`);
-              }}
-              className="text-[12.5px] underline-offset-4 hover:underline"
-              style={{ color: SOFT }}
-            >
-              {t('overthinking.whatsUnderneath')}
-            </button>
-            <button
-              type="button"
-              disabled={!thought.trim()}
-              onClick={async () => {
-                await persistThought();
-                toast.success(t('overthinking.savedToast'));
-                setDoneReason('save');
-                setPhase('done');
-              }}
-              className="text-[12.5px] underline-offset-4 hover:underline disabled:opacity-40"
-              style={{ color: SOFT }}
-            >
-              {t('overthinking.saveForLater')}
+              {t('overthinking.skipStep', 'Skip this step')}
             </button>
           </div>
         </div>
