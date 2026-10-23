@@ -78,6 +78,13 @@
       "when": 1792753031001,
       "tag": "0010_admin_approve_therapist_application_gate",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792772966163,
+      "tag": "0011_progress_insight_cache",
+      "breakpoints": true
     }
   ]
 }

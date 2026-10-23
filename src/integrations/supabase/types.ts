@@ -3506,6 +3506,30 @@ export type Database = {
           },
         ]
       }
+      progress_insight_cache: {
+        Row: {
+          created_at: string
+          day: string
+          payload: Json
+          source_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          day?: string
+          payload?: Json
+          source_hash?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          payload?: Json
+          source_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       public_session_requests: {
         Row: {
           context: string | null
