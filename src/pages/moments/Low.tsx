@@ -213,6 +213,7 @@ export default function Low() {
 
           <MomentReflection
             momentId="low"
+            theraRef={[weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ')}
             pillBg="rgba(236,234,246,0.08)"
             pillBorder="rgba(236,234,246,0.22)"
             pillText={CREAM}
