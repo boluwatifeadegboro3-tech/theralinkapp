@@ -679,7 +679,9 @@
     "underneathWord6": "karşılanmamış ihtiyaç",
     "namingEnough": "adlandırmak yeterli. cevap gerekmiyor.",
     "howItWorks": "Öfkenin konuşabilmeden önce gidecek bir yere ihtiyacı var. 90 saniye bedenini hareket ettir, filtresiz yaz, ya da altında ne olduğunu adlandır — şu an en doğru hissettireni.",
-    "imDone": "Bitirdim"
+    "imDone": "Bitirdim",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla"
   },
   "lonely": {
     "headingPlain": "Yalnızlık gerçek bir acıdır.",

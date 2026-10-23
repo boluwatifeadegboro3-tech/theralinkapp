@@ -679,7 +679,9 @@
     "underneathWord6": "necesidad insatisfecha",
     "namingEnough": "con nombrarlo basta. no hace falta responder.",
     "howItWorks": "La ira necesita un lugar adónde ir antes de poder hablar. Mueve tu cuerpo durante 90 segundos, escribe sin filtrar, o nombra lo que hay debajo — lo que se sienta más verdadero ahora.",
-    "imDone": "He terminado"
+    "imDone": "He terminado",
+    "stepProgress": "Paso {{current}} de {{total}}",
+    "skipStep": "Saltar este paso"
   },
   "lonely": {
     "headingPlain": "La soledad es un dolor real.",

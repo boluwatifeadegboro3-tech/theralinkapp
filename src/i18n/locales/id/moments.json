@@ -679,7 +679,9 @@
     "underneathWord6": "kebutuhan yang tidak terpenuhi",
     "namingEnough": "menamainya sudah cukup. tidak perlu jawaban.",
     "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang.",
-    "imDone": "Saya sudah selesai"
+    "imDone": "Saya sudah selesai",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini"
   },
   "lonely": {
     "headingPlain": "Kesepian adalah rasa sakit yang nyata.",

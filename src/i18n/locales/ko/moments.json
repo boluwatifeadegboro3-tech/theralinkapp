@@ -679,7 +679,9 @@
     "underneathWord6": "충족되지 않은 욕구",
     "namingEnough": "이름을 붙이는 것으로 충분해요. 답이 필요하지 않아요.",
     "howItWorks": "분노는 말하기 전에 갈 곳이 필요합니다. 90초간 몸을 움직이거나, 걸러내지 않고 써보거나, 그 아래 있는 것에 이름을 붙여보세요—지금 가장 진실하게 느껴지는 것으로.",
-    "imDone": "다 했어요"
+    "imDone": "다 했어요",
+    "stepProgress": "{{current}} / {{total}} 단계",
+    "skipStep": "이 단계 건너뛰기"
   },
   "lonely": {
     "headingPlain": "외로움은 진짜 아픔이에요.",

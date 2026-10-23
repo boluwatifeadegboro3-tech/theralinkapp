@@ -679,7 +679,9 @@
     "underneathWord6": "nhu cầu chưa được đáp ứng",
     "namingEnough": "gọi tên nó là đủ. không cần câu trả lời.",
     "howItWorks": "Giận dữ cần một nơi để đi trước khi nó có thể nói ra. Di chuyển cơ thể trong 90 giây, viết không lọc, hoặc gọi tên điều ẩn dưới nó — điều gì cảm thấy chân thật nhất lúc này.",
-    "imDone": "Tôi đã xong"
+    "imDone": "Tôi đã xong",
+    "stepProgress": "Bước {{current}} / {{total}}",
+    "skipStep": "Bỏ qua bước này"
   },
   "lonely": {
     "headingPlain": "Cô đơn là một nỗi đau thật sự.",

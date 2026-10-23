@@ -679,7 +679,9 @@
     "underneathWord6": "unerfülltes Bedürfnis",
     "namingEnough": "es benennen reicht. keine Antwort nötig.",
     "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt.",
-    "imDone": "Ich bin fertig"
+    "imDone": "Ich bin fertig",
+    "stepProgress": "Schritt {{current}} von {{total}}",
+    "skipStep": "Diesen Schritt überspringen"
   },
   "lonely": {
     "headingPlain": "Einsamkeit ist ein echter Schmerz.",
