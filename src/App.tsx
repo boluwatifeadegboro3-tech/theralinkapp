@@ -160,7 +160,7 @@ const DelayedPageLoader = () => {
     const t = setTimeout(() => setShow(true), 260);
     return () => clearTimeout(t);
   }, []);
-  return show ? <PageLoader /> : <div className="min-h-[60vh]" aria-hidden="true" />;
+  return show ? <PageLoader /> : <div style={{ minHeight: "100dvh", backgroundColor: "hsl(var(--cream))" }} aria-hidden="true" />;
 };
 
 // Warm up the most likely next routes during browser idle time, without
