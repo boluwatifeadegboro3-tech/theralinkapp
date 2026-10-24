@@ -394,11 +394,7 @@ export default function Auth() {
   }
 
   if (authLoading && !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">{t('loading', { ns: 'common' })}</div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   if (passwordUpdated) {

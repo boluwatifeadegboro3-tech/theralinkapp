@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -345,16 +346,7 @@ export default function Onboarding() {
   };
 
   if (authLoading) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
-        className="min-h-screen flex items-center justify-center bg-background"
-      >
-        <div className="animate-pulse text-muted-foreground">{t('onboarding.loading')}</div>
-      </motion.div>
-    );
+    return <SplashScreen />;
   }
 
   if (done) {
