@@ -21,6 +21,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
 import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
+import { safeAuthDestination } from '@/lib/authDestination';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -83,7 +84,7 @@ export default function Auth() {
   const [mfaCode, setMfaCode] = useState('');
   const [checkingMfa, setCheckingMfa] = useState(false);
 
-  const { signIn, signUp, verifyMfa, user, profile, loading: authLoading } = useAuth();
+  const { signIn, signUp, verifyMfa, user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { track } = useAnalytics();
@@ -143,7 +144,7 @@ export default function Auth() {
     if (authLoading || !user || profile || checkingMfa || mfaFactorId || mode === 'update-password') return;
     const t = window.setTimeout(() => {
       const redirectParam = searchParams.get('redirect');
-      const safe = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : '/dashboard';
+      const safe = safeAuthDestination(redirectParam) || '/dashboard';
       navigate(safe, { replace: true });
     }, 12000);
     return () => window.clearTimeout(t);
@@ -156,7 +157,8 @@ export default function Auth() {
         if (storedRef && !profile.onboarding_completed) processReferralCode(user.id);
 
         const redirectParam = searchParams.get('redirect');
-        const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
+        const safeRedirect = safeAuthDestination(redirectParam);
+        if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
 
         // Check therapist application status — applicants bypass client onboarding
         (async () => {
@@ -198,7 +200,7 @@ export default function Auth() {
 
           // No therapist application — branch on role intent
           if (profile.onboarding_completed) {
-            navigate(safeRedirect || '/dashboard', { replace: true });
+            navigate(safeRedirect || (userRole === 'therapist' || userRole === 'admin' ? '/therapist' : '/dashboard'), { replace: true });
           } else {
             if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
             const intent = (profile as any).intent_role || localStorage.getItem('theralink_role_intent');
@@ -209,7 +211,7 @@ export default function Auth() {
         })();
       }
     }
-  }, [user, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
+  }, [user, userRole, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
 
   const validateForm = () => {
     try {

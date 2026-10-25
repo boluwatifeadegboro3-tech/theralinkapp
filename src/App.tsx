@@ -15,6 +15,7 @@ import { AppTour } from "@/components/onboarding/AppTour";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
 import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
+import { RequireAuth } from "@/components/auth/RequireAuth";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
@@ -160,7 +161,7 @@ const DelayedPageLoader = () => {
     const t = setTimeout(() => setShow(true), 260);
     return () => clearTimeout(t);
   }, []);
-  return show ? <PageLoader /> : <div style={{ minHeight: "100dvh", backgroundColor: "hsl(var(--cream))" }} aria-hidden="true" />;
+  return <PageLoader />;
 };
 
 // Warm up the most likely next routes during browser idle time, without
@@ -229,7 +230,7 @@ const RouteTransition = () => {
             again, which read as a jump. */}
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: reduceMotion ? 0 : 0.32,
@@ -295,7 +296,7 @@ const router = createBrowserRouter(
       errorElement: <RouteErrorBoundary />,
       children: [
         { path: "/", element: <AuthenticatedRedirect><Landing /></AuthenticatedRedirect> },
-        { path: "/auth", element: <AuthenticatedRedirect><Auth /></AuthenticatedRedirect> },
+        { path: "/auth", element: <Auth /> },
         // NOTE: /reset-password must NOT be wrapped in AuthenticatedRedirect —
         // the recovery link auto-signs the user in and the guard would send
         // them into the dashboard before they can set a new password.
@@ -307,7 +308,7 @@ const router = createBrowserRouter(
         { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
-        { path: "/tracks", element: <Tracks /> },
+        { path: "/tracks", element: <RequireAuth><Tracks /></RequireAuth> },
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },
         { path: "/profile", element: <RequireOnboarding><Profile /></RequireOnboarding> },
@@ -361,7 +362,7 @@ const router = createBrowserRouter(
         { path: "/growth", element: <Navigate to="/progress" replace /> },
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Navigate to="/history" replace /> },
-        { path: "/progress", element: <Progress /> },
+        { path: "/progress", element: <RequireAuth><Progress /></RequireAuth> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
         { path: "/insights", element: <Navigate to="/progress" replace /> },
         { path: "/timeline", element: <Navigate to="/history" replace /> },
@@ -409,8 +410,8 @@ const router = createBrowserRouter(
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/tools/name-it", element: <NameIt /> },
-        { path: "/notifications", element: <Notifications /> },
-        { path: "/settings/notifications", element: <NotificationSettingsPage /> },
+        { path: "/notifications", element: <RequireAuth><Notifications /></RequireAuth> },
+        { path: "/settings/notifications", element: <RequireAuth><NotificationSettingsPage /></RequireAuth> },
 
         { path: "/reflect", element: <Reflect /> },
         { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },
