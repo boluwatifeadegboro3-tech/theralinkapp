@@ -34,7 +34,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
           fontSize: 32,
           fontWeight: 400,
           color: "hsl(var(--forest))",
-          letterSpacing: "1px",
+          letterSpacing: "0",
           lineHeight: 1,
         }}
       >
@@ -43,14 +43,12 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
       <div className="tl-splash-underline" />
       <style>{`
         .tl-splash-mark {
-          opacity: 0;
-          transform: scale(0.85) translateY(6px);
-          animation: tl-splash-mark-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+          opacity: 1;
+          transform: none;
         }
         .tl-splash-wordmark {
-          opacity: 0;
-          transform: translateY(12px);
-          animation: tl-splash-rise 800ms ease-out 150ms forwards;
+          opacity: 1;
+          transform: none;
         }
         .tl-splash-underline {
           position: relative;

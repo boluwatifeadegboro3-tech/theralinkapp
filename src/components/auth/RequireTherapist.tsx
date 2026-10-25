@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
+import { signInDestination } from '@/lib/authDestination';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -9,6 +10,7 @@ import { ErrorFallback } from '@/components/ErrorFallback';
  * Falls back to the user's own approved application if the role hasn't loaded yet. */
 export function RequireTherapist({ children }: { children: ReactNode }) {
   const { user, userRole, loading } = useAuth();
+  const location = useLocation();
   const hasRole = userRole === 'therapist' || userRole === 'admin';
   const [result, setResult] = useState<{ userId: string; approved: boolean | null; failed: boolean } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -36,7 +38,7 @@ export function RequireTherapist({ children }: { children: ReactNode }) {
   }, [loading, user?.id, hasRole, attempt]);
 
   if (loading) return <SplashScreen />;
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to={signInDestination(location)} replace />;
   if (hasRole) return <>{children}</>;
   if (result?.userId !== user.id) return <SplashScreen />;
   if (result.failed) return <ErrorFallback onRetry={() => setAttempt((value) => value + 1)} />;

@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { SplashScreen } from '@/components/SplashScreen';
 import { ErrorFallback } from '@/components/ErrorFallback';
+import { signInDestination } from '@/lib/authDestination';
 
 /**
  * Keeps dashboard/settings unreachable until onboarding is actually done.
@@ -25,7 +26,7 @@ export function RequireOnboarding({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [loading, user?.id, profile, attempt]);
   if (loading) return <SplashScreen />;
-  if (!user) return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+  if (!user) return <Navigate to={signInDestination(location)} replace />;
   if (!profile) return timedOut ? <ErrorFallback onRetry={() => {
     setTimedOut(false);
     setAttempt((value) => value + 1);

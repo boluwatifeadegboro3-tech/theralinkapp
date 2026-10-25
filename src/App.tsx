@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { SAVED_NAV_EVENT } from "@/lib/notifySaved";
@@ -15,6 +15,7 @@ import { AppTour } from "@/components/onboarding/AppTour";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
 import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
+import { RequireAuth } from "@/components/auth/RequireAuth";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
@@ -140,28 +141,9 @@ const queryClient = new QueryClient({
   },
 });
 
-// Neutral cream surface for in-app route transitions — prevents the
-// full Theralink splash from flashing on every lazy navigation. The
-// initial-load splash (inline HTML in index.html, mirrored by SplashScreen
-// below) is the only place the branded wordmark+sweep loader appears.
-// Fades in on a short delay rather than popping in instantly, so a route
-// whose chunk is already warm never shows it at all, and one that genuinely
-// has to wait doesn't look like a broken blank frame appearing out of nowhere.
+// Every route/auth wait uses the same immediately visible brand mark.
 const PageLoader = () => <RouteTransitionFallback />;
 const InitialLoader = () => <SplashScreen />;
-
-// Most route chunks resolve in a few frames. Showing a loader for those reads
-// as a flash, so hold an empty frame briefly and only reveal the loader when
-// the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
-// Matches PageLoader's min-h-[60vh] exactly so revealing it causes no jump.
-const DelayedPageLoader = () => {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setShow(true), 260);
-    return () => clearTimeout(t);
-  }, []);
-  return show ? <PageLoader /> : <div style={{ minHeight: "100dvh", backgroundColor: "hsl(var(--cream))" }} aria-hidden="true" />;
-};
 
 // Warm up the most likely next routes during browser idle time, without
 // competing with the current screen. Signed-out visitors only need the
@@ -229,14 +211,14 @@ const RouteTransition = () => {
             again, which read as a jump. */}
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: reduceMotion ? 0 : 0.32,
             ease: [0.22, 0.61, 0.36, 1],
           }}
         >
-          <Suspense fallback={<DelayedPageLoader />}>
+          <Suspense fallback={<PageLoader />}>
             <Outlet />
           </Suspense>
         </motion.div>
@@ -295,7 +277,7 @@ const router = createBrowserRouter(
       errorElement: <RouteErrorBoundary />,
       children: [
         { path: "/", element: <AuthenticatedRedirect><Landing /></AuthenticatedRedirect> },
-        { path: "/auth", element: <AuthenticatedRedirect><Auth /></AuthenticatedRedirect> },
+        { path: "/auth", element: <Auth /> },
         // NOTE: /reset-password must NOT be wrapped in AuthenticatedRedirect —
         // the recovery link auto-signs the user in and the guard would send
         // them into the dashboard before they can set a new password.
@@ -307,13 +289,13 @@ const router = createBrowserRouter(
         { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
-        { path: "/tracks", element: <Tracks /> },
+        { path: "/tracks", element: <RequireAuth><Tracks /></RequireAuth> },
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },
         { path: "/profile", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/settings", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/moderator", element: <Moderator /> },
-        { path: "/admin", element: <Admin /> },
+        { path: "/admin", element: <RequireAuth><Admin /></RequireAuth> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
         { path: "/moments/spiralling", element: <MomentSpiralling /> },
         { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
@@ -345,33 +327,33 @@ const router = createBrowserRouter(
         { path: "/therapist-pending", element: <TherapistPending /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },
-        { path: "/assessment/:type", element: <Assessment /> },
-        { path: "/assessment", element: <Assessment /> },
+        { path: "/assessment/:type", element: <RequireAuth><Assessment /></RequireAuth> },
+        { path: "/assessment", element: <RequireAuth><Assessment /></RequireAuth> },
         { path: "/guide", element: <AppGuide /> },
         { path: "/tools", element: <Toolkit /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
         // Common short addresses people type or share in marketing.
         { path: "/privacy", element: <Navigate to="/privacy-policy" replace /> },
         { path: "/focus/areas", element: <Navigate to="/profile/focus-areas" replace /> },
-        { path: "/history", element: <History /> },
-        { path: "/focus/steps", element: <FocusSteps /> },
-        { path: "/focus/action/:id", element: <FocusAction /> },
+        { path: "/history", element: <RequireAuth><History /></RequireAuth> },
+        { path: "/focus/steps", element: <RequireAuth><FocusSteps /></RequireAuth> },
+        { path: "/focus/action/:id", element: <RequireAuth><FocusAction /></RequireAuth> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
         { path: "/sprint", element: <StabilitySprint /> },
         { path: "/growth", element: <Navigate to="/progress" replace /> },
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Navigate to="/history" replace /> },
-        { path: "/progress", element: <Progress /> },
+        { path: "/progress", element: <RequireAuth><Progress /></RequireAuth> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
         { path: "/insights", element: <Navigate to="/progress" replace /> },
         { path: "/timeline", element: <Navigate to="/history" replace /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
-        { path: "/my-therapist", element: <MyTherapist /> },
-        { path: "/intake/:connectionId", element: <ClientIntakeForm /> },
-        { path: "/journal/new", element: <JournalNewEntry /> },
-        { path: "/journal/entry/:id", element: <JournalEntryPage /> },
+        { path: "/my-therapist", element: <RequireAuth><MyTherapist /></RequireAuth> },
+        { path: "/intake/:connectionId", element: <RequireAuth><ClientIntakeForm /></RequireAuth> },
+        { path: "/journal/new", element: <RequireAuth><JournalNewEntry /></RequireAuth> },
+        { path: "/journal/entry/:id", element: <RequireAuth><JournalEntryPage /></RequireAuth> },
         { path: "/contact", element: <Contact /> },
         { path: "/support/tickets", element: <SupportTickets /> },
         { path: "/join/:token", element: <JoinTherapist /> },
@@ -382,7 +364,7 @@ const router = createBrowserRouter(
         { path: "/safeguarding", element: <SafeguardingPolicy /> },
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
-        { path: "/founder", element: <Founder /> },
+        { path: "/founder", element: <RequireAuth><Founder /></RequireAuth> },
         { path: "/trust", element: <Trust /> },
         { path: "/official-theralink", element: <OfficialTheralink /> },
         { path: "/security-privacy", element: <SecurityPrivacy /> },
@@ -399,18 +381,18 @@ const router = createBrowserRouter(
         { path: "/support", element: <SupportPage /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
-        { path: "/memory", element: <Memory /> },
-        { path: "/ritual/evening", element: <EveningRitual /> },
+        { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
+        { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
         { path: "/library", element: <Library /> },
-        { path: "/saved", element: <Saved /> },
+        { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/tools/name-it", element: <NameIt /> },
-        { path: "/notifications", element: <Notifications /> },
-        { path: "/settings/notifications", element: <NotificationSettingsPage /> },
+        { path: "/notifications", element: <RequireAuth><Notifications /></RequireAuth> },
+        { path: "/settings/notifications", element: <RequireAuth><NotificationSettingsPage /></RequireAuth> },
 
         { path: "/reflect", element: <Reflect /> },
         { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },

@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Keep sign-in loading continuously branded without blank frames or repeated entrance animations
+- [x] Preserve email destinations through sign-in, including query parameters and anchors
+- [ ] Verify email sign-in return and loading in the browser (signed-out redirect verified; signed-in check stops at the account's required authenticator verification)
+
 - [x] Fix therapist Submit for review schema mismatch; all submitted fields checked against live schema
 - [ ] Verify applicant submission end to end (blocked: available preview session belongs to an already-approved therapist)
 
