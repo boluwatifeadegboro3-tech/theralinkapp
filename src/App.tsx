@@ -141,23 +141,9 @@ const queryClient = new QueryClient({
   },
 });
 
-// Neutral cream surface for in-app route transitions — prevents the
-// full Theralink splash from flashing on every lazy navigation. The
-// initial-load splash (inline HTML in index.html, mirrored by SplashScreen
-// below) is the only place the branded wordmark+sweep loader appears.
-// Fades in on a short delay rather than popping in instantly, so a route
-// whose chunk is already warm never shows it at all, and one that genuinely
-// has to wait doesn't look like a broken blank frame appearing out of nowhere.
+// Every route/auth wait uses the same immediately visible brand mark.
 const PageLoader = () => <RouteTransitionFallback />;
 const InitialLoader = () => <SplashScreen />;
-
-// Most route chunks resolve in a few frames. Showing a loader for those reads
-// as a flash, so hold an empty frame briefly and only reveal the loader when
-// the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
-// Matches PageLoader's min-h-[60vh] exactly so revealing it causes no jump.
-const DelayedPageLoader = () => {
-  return <PageLoader />;
-};
 
 // Warm up the most likely next routes during browser idle time, without
 // competing with the current screen. Signed-out visitors only need the
@@ -232,7 +218,7 @@ const RouteTransition = () => {
             ease: [0.22, 0.61, 0.36, 1],
           }}
         >
-          <Suspense fallback={<DelayedPageLoader />}>
+          <Suspense fallback={<PageLoader />}>
             <Outlet />
           </Suspense>
         </motion.div>
