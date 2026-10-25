@@ -151,6 +151,7 @@ export default function Auth() {
   }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
 
   useEffect(() => {
+    let cancelled = false;
     if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
       if (profile !== null) {
         const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
@@ -158,7 +159,7 @@ export default function Auth() {
 
         const redirectParam = searchParams.get('redirect');
         const safeRedirect = safeAuthDestination(redirectParam);
-        if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
+        if (safeRedirect && !profile.onboarding_completed) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
 
         // Check therapist application status — applicants bypass client onboarding
         (async () => {
@@ -179,6 +180,7 @@ export default function Auth() {
             ]);
             app = (res as { data: { status: string } | null } | null)?.data ?? null;
           } catch { /* fall through to role-based routing */ }
+          if (cancelled) return;
 
           if (app) {
             if (app.status === 'approved') {
@@ -211,6 +213,7 @@ export default function Auth() {
         })();
       }
     }
+    return () => { cancelled = true; };
   }, [user, userRole, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
 
   const validateForm = () => {

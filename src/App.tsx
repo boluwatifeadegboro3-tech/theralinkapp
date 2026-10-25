@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { SAVED_NAV_EVENT } from "@/lib/notifySaved";
@@ -156,11 +156,6 @@ const InitialLoader = () => <SplashScreen />;
 // the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
 // Matches PageLoader's min-h-[60vh] exactly so revealing it causes no jump.
 const DelayedPageLoader = () => {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setShow(true), 260);
-    return () => clearTimeout(t);
-  }, []);
   return <PageLoader />;
 };
 
@@ -314,7 +309,7 @@ const router = createBrowserRouter(
         { path: "/profile", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/settings", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/moderator", element: <Moderator /> },
-        { path: "/admin", element: <Admin /> },
+        { path: "/admin", element: <RequireAuth><Admin /></RequireAuth> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
         { path: "/moments/spiralling", element: <MomentSpiralling /> },
         { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
@@ -346,17 +341,17 @@ const router = createBrowserRouter(
         { path: "/therapist-pending", element: <TherapistPending /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },
-        { path: "/assessment/:type", element: <Assessment /> },
-        { path: "/assessment", element: <Assessment /> },
+        { path: "/assessment/:type", element: <RequireAuth><Assessment /></RequireAuth> },
+        { path: "/assessment", element: <RequireAuth><Assessment /></RequireAuth> },
         { path: "/guide", element: <AppGuide /> },
         { path: "/tools", element: <Toolkit /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
         // Common short addresses people type or share in marketing.
         { path: "/privacy", element: <Navigate to="/privacy-policy" replace /> },
         { path: "/focus/areas", element: <Navigate to="/profile/focus-areas" replace /> },
-        { path: "/history", element: <History /> },
-        { path: "/focus/steps", element: <FocusSteps /> },
-        { path: "/focus/action/:id", element: <FocusAction /> },
+        { path: "/history", element: <RequireAuth><History /></RequireAuth> },
+        { path: "/focus/steps", element: <RequireAuth><FocusSteps /></RequireAuth> },
+        { path: "/focus/action/:id", element: <RequireAuth><FocusAction /></RequireAuth> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
         { path: "/sprint", element: <StabilitySprint /> },
         { path: "/growth", element: <Navigate to="/progress" replace /> },
@@ -369,10 +364,10 @@ const router = createBrowserRouter(
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
-        { path: "/my-therapist", element: <MyTherapist /> },
-        { path: "/intake/:connectionId", element: <ClientIntakeForm /> },
-        { path: "/journal/new", element: <JournalNewEntry /> },
-        { path: "/journal/entry/:id", element: <JournalEntryPage /> },
+        { path: "/my-therapist", element: <RequireAuth><MyTherapist /></RequireAuth> },
+        { path: "/intake/:connectionId", element: <RequireAuth><ClientIntakeForm /></RequireAuth> },
+        { path: "/journal/new", element: <RequireAuth><JournalNewEntry /></RequireAuth> },
+        { path: "/journal/entry/:id", element: <RequireAuth><JournalEntryPage /></RequireAuth> },
         { path: "/contact", element: <Contact /> },
         { path: "/support/tickets", element: <SupportTickets /> },
         { path: "/join/:token", element: <JoinTherapist /> },
@@ -383,7 +378,7 @@ const router = createBrowserRouter(
         { path: "/safeguarding", element: <SafeguardingPolicy /> },
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
-        { path: "/founder", element: <Founder /> },
+        { path: "/founder", element: <RequireAuth><Founder /></RequireAuth> },
         { path: "/trust", element: <Trust /> },
         { path: "/official-theralink", element: <OfficialTheralink /> },
         { path: "/security-privacy", element: <SecurityPrivacy /> },
@@ -400,10 +395,10 @@ const router = createBrowserRouter(
         { path: "/support", element: <SupportPage /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
-        { path: "/memory", element: <Memory /> },
-        { path: "/ritual/evening", element: <EveningRitual /> },
+        { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
+        { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
         { path: "/library", element: <Library /> },
-        { path: "/saved", element: <Saved /> },
+        { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
