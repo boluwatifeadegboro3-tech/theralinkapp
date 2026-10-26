@@ -1,8 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -480,7 +481,7 @@ export default function MyTherapist() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <BrandLoader className="h-8 w-8" />
       </div>
     );
   }
@@ -795,7 +796,7 @@ export default function MyTherapist() {
           <TabsContent value="sessions" className="mt-4 space-y-3">
             {sessionsLoading ? (
               <div className="flex items-center justify-center py-8">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+                <BrandLoader className="h-6 w-6" />
               </div>
             ) : sessions.length === 0 ? (
               <Card className="border-dashed">
@@ -881,7 +882,7 @@ export default function MyTherapist() {
               <CardContent>
                 {loadingAvailability ? (
                   <div className="flex items-center justify-center py-6">
-                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                    <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
                   </div>
                 ) : nextOccurrences.length === 0 ? (
                   <div className="text-center py-6 text-sm text-muted-foreground">
@@ -941,7 +942,7 @@ export default function MyTherapist() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
-              {submittingRequest && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {submittingRequest && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
               {t('myTherapist.sendRequest')}
             </Button>
           </DialogFooter>
@@ -970,7 +971,7 @@ export default function MyTherapist() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitCompletion} disabled={submittingCompletion} className="gap-2">
-              {submittingCompletion && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {submittingCompletion && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
               <CheckCircle2 className="h-3.5 w-3.5" />
               {t('myTherapist.markComplete')}
             </Button>

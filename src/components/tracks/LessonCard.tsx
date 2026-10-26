@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect } from 'react';
-import { Volume2, Pause, Loader2 } from 'lucide-react';
+import { Volume2, Pause } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
@@ -92,7 +93,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           aria-pressed={isPlaying}
         >
           {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <BrandLoader className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : isPlaying ? (
             <Pause className="h-4 w-4" aria-hidden="true" />
           ) : (

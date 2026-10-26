@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Loader2, Mail, KeyRound, RefreshCw } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Mail, KeyRound, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -168,7 +169,7 @@ export function SecurityHealthCard() {
       <CardContent className="space-y-2">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> {t('securityHealthCard.checking')}
+            <BrandLoader className="h-4 w-4 animate-spin" /> {t('securityHealthCard.checking')}
           </div>
         ) : (
           <>
@@ -208,7 +209,7 @@ export function SecurityHealthCard() {
                     className="shrink-0"
                   >
                     {c.id === 'email' && resending ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <BrandLoader className="h-3.5 w-3.5 animate-spin" />
                     ) : (
                       c.fixLabel
                     )}

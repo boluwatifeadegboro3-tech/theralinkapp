@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plug, Calendar, Video, CreditCard, Loader2 } from 'lucide-react'
+import { Plug, Calendar, Video, CreditCard } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth'
@@ -89,7 +90,7 @@ export function TherapistIntegrationsCard() {
             </Button>
           ) : (
             <Button size="sm" onClick={() => handleConnect('google')} disabled={connecting === 'google'}>
-              {connecting === 'google' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
+              {connecting === 'google' ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
             </Button>
           )}
         </div>
@@ -111,7 +112,7 @@ export function TherapistIntegrationsCard() {
             </Button>
           ) : (
             <Button size="sm" onClick={() => handleConnect('zoom')} disabled={connecting === 'zoom'}>
-              {connecting === 'zoom' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
+              {connecting === 'zoom' ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
             </Button>
           )}
         </div>

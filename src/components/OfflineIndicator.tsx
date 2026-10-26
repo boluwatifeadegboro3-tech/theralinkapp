@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useOfflineSync } from '@/hooks/useOfflineSync';
@@ -45,7 +46,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
               disabled={isSyncing}
             >
               {isSyncing ? (
-                <RefreshCw className="h-3 w-3 animate-spin" />
+                <BrandLoader className="h-3 w-3" />
               ) : (
                 t('errorUi.offlineIndicator.syncNow')
               )}

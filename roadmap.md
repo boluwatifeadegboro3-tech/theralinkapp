@@ -56,3 +56,5 @@
 - [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
 - [x] Remove My Focus from the dashboard (and its tour step) for now
 - [x] Smoother, cleaner loading across Theralink
+- [ ] App-wide tidy pass of every page (Progress, therapist Home/nav done; remaining pages in batches)
+- [ ] Private Workspace page regrouping and More menu regrouping (nav swap done)

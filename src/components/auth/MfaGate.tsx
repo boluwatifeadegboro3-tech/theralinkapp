@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
-import { ShieldCheck, Loader2 } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -51,7 +52,7 @@ export function MfaGate({
           {error && <p className="text-sm text-destructive">{error}</p>}
         </div>
         <Button type="submit" className="w-full" disabled={busy}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Verify and continue'}
+          {busy ? <BrandLoader className="h-4 w-4 animate-spin" /> : 'Verify and continue'}
         </Button>
         <Button type="button" variant="ghost" className="w-full" onClick={onSignOut}>
           Sign out

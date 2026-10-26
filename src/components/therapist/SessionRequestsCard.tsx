@@ -699,17 +699,11 @@ function RequestRow(p: RowProps) {
       {isPending && row.direction === 'received' && (
         <div className="flex gap-2 pt-1 flex-wrap">
           {row.source === 'client_requests' && (
-            <>
-              <Button size="sm" variant="secondary" onClick={p.onPreview} disabled={p.busy}>
-                <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.viewRequest')}
-              </Button>
-              <Button size="sm" onClick={p.onAcceptConnection} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={p.onDeclineConnection} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
-              </Button>
-            </>
+            // Accept / decline live inside the review dialog so the
+            // therapist always reads the intake form before deciding.
+            <Button size="sm" onClick={p.onPreview} disabled={p.busy}>
+              <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.reviewIntake', 'Review intake to respond')}
+            </Button>
           )}
           {row.source === 'session_requests' && (
             <>

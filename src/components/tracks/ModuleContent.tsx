@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -306,7 +307,7 @@ export function ModuleContent({
         >
           {isLoading ? (
             <>
-              <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+              <BrandLoader className="h-4 w-4 mr-1 animate-spin" />
               {t('common:actions.loading')}
             </>
           ) : isPlaying ? (

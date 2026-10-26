@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Shield, Loader2, MoonStar } from 'lucide-react';
+import { Shield, MoonStar } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
@@ -103,7 +104,7 @@ export function BoundariesCard() {
   if (loading) {
     return (
       <div className="rounded-2xl border border-border bg-card p-5 flex items-center justify-center">
-        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+        <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -220,7 +221,7 @@ export function BoundariesCard() {
       <Button size="sm" onClick={handleSave} disabled={saving}>
         {saving ? (
           <>
-            <Loader2 className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
+            <BrandLoader className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
           </>
         ) : (
           t('boundariesCard.saveBoundaries')

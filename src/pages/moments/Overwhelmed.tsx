@@ -1,9 +1,10 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
+import { Plus, ArrowLeft } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
@@ -257,7 +258,7 @@ export default function Overwhelmed() {
 
       {step === 'thinking' && (
         <div className="flex-1 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
+          <BrandLoader className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.thinkingLabel')}
           </p>

@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useRef, useState } from 'react';
 import { endOfMonth, startOfMonth, subMonths } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Download, Loader2, Share2 } from 'lucide-react';
+import { Download, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -201,7 +202,7 @@ export function MonthInReview() {
         disabled={sharing}
         className="inline-flex items-center gap-2 text-[13px] text-primary underline-offset-4 hover:underline disabled:opacity-50"
       >
-        {sharing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
+        {sharing ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
         {sharing ? t('progress.monthInReview.preparing') : navigator.share ? t('progress.monthInReview.shareMonth') : t('progress.monthInReview.downloadImage')}
       </button>
     </div>

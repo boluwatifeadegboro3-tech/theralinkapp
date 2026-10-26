@@ -1,8 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Loader2, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, TrendingUp } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
@@ -469,7 +470,7 @@ export default function InsightReflection() {
               gap: 8,
             }}
           >
-            {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+            {saving && <BrandLoader className="h-4 w-4 animate-spin" />}
             {saving ? t('insightReflectionPage.saving') : t('insightReflectionPage.saveReflection')}
           </button>
         </div>

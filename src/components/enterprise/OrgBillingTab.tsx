@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Loader2, Mail } from 'lucide-react';
+import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -209,7 +210,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               >
                 {loadingPortal ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
                     {t('orgBilling.loading')}
                   </>
                 ) : (
@@ -228,7 +229,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               >
                 {loadingPortal ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
                     {t('orgBilling.loading')}
                   </>
                 ) : (
@@ -247,7 +248,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               >
                 {loadingPortal ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
                     {t('orgBilling.loading')}
                   </>
                 ) : (
@@ -266,7 +267,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               >
                 {loadingPortal ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
                     {t('orgBilling.loading')}
                   </>
                 ) : (
@@ -298,7 +299,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               </div>
               <Button onClick={openBillingPortal} disabled={loadingPortal}>
                 {loadingPortal ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <BrandLoader className="w-4 h-4 animate-spin" />
                 ) : (
                   t('orgBilling.upgradeNow')
                 )}

@@ -165,19 +165,19 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
           })}
         </div>
       )}
-      <div className="flex items-center gap-2 pt-1">
+      <div className="flex items-center gap-2 pt-1 min-w-0">
         <input
           value={custom}
           onChange={(e) => setCustom(e.target.value.slice(0, 200))}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
           placeholder={t('onboarding.lifeExperience.customPlaceholder')}
-          className="flex-1 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+          className="flex-1 min-w-0 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
         />
         <button
           type="button"
           onClick={addCustom}
           disabled={!custom.trim()}
-          className="h-9 px-3 rounded-full border-[1.5px] border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
+          className="shrink-0 whitespace-nowrap h-9 px-3 rounded-full border-[1.5px] border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
         >
           <Plus className="h-3 w-3" /> {t('onboarding.lifeExperience.addButton')}
         </button>

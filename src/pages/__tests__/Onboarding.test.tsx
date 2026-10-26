@@ -104,7 +104,7 @@ describe("Onboarding Page", () => {
     expect(await screen.findByText("Step 2 of 7")).toBeInTheDocument();
   });
 
-  it("shows a loading message while sign-in is resolving", () => {
+  it("shows the Theralink loading screen while sign-in is resolving", () => {
     mockUseAuth.mockReturnValue({
       user: null,
       profile: null,
@@ -112,7 +112,7 @@ describe("Onboarding Page", () => {
       refreshProfile: vi.fn(),
     });
 
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    expect(container.querySelector('[data-tl-splash="true"]')).not.toBeNull();
   });
 });

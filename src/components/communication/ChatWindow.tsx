@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useRef, useEffect } from 'react';
-import { Send, Loader2, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
+import { Send, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -281,7 +282,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 className="shrink-0"
               >
                 {sending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <BrandLoader className="h-4 w-4 animate-spin" />
                 ) : (
                   <Send className="h-4 w-4" />
                 )}

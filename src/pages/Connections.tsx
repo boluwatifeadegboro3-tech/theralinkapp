@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Clock, Check, X, UserRound, History as HistoryIcon, Loader2, MessageCircle, Search } from 'lucide-react';
+import { Clock, Check, X, UserRound, History as HistoryIcon, MessageCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Badge } from '@/components/ui/badge';
@@ -240,7 +241,7 @@ export default function Connections() {
 
           <TabsContent value="pending" className="space-y-6 mt-6">
             {loading ? (
-              <div className="flex justify-center py-12"><Loader2 className="animate-spin text-muted-foreground" /></div>
+              <div className="flex justify-center py-12"><BrandLoader className="animate-spin text-muted-foreground" /></div>
             ) : pendingCount === 0 ? (
               <EmptyState
                 title={t('connectionsPage.noPendingRequests')}

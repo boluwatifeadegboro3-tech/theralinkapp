@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Send, Loader2 } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -56,6 +57,10 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
     setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleSubmit = async () => {
+    if (!form.presenting_concerns.trim()) {
+      toast({ title: t('dashboard:intakeForm.presentingRequired', 'Please describe what brings you to therapy first.'), variant: 'destructive' });
+      return;
+    }
     if (!form.consent_to_treat) {
       toast({ title: t('dashboard:intakeForm.consentRequired'), variant: 'destructive' });
       return;
@@ -184,9 +189,9 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
             </Label>
           </div>
 
-          <Button variant="hero" className="w-full" onClick={handleSubmit} disabled={submitting}>
+          <Button variant="hero" className="w-full" onClick={handleSubmit} disabled={submitting || !form.presenting_concerns.trim() || !form.consent_to_treat}>
             {submitting ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
             ) : (
               <Send className="w-4 h-4 mr-2" />
             )}

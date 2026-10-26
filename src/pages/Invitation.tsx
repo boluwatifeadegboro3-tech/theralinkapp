@@ -6,9 +6,8 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import {
-  UserPlus, Loader2, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail,
-} from 'lucide-react';
+import { UserPlus, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
+import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
@@ -32,7 +31,7 @@ type UI =
   | { kind: 'expired'; invite: VerifyRow }
   | { kind: 'already-accepted'; invite: VerifyRow }
   | { kind: 'already-declined'; invite: VerifyRow }
-  | { kind: 'cancelled'; invite: VerifyRow }
+  | { kind: 'cancelled'; invite: VerifyRow; hasAccount: boolean }
   | { kind: 'login-required'; invite: VerifyRow }
   | { kind: 'email-mismatch'; invite: VerifyRow }
   | { kind: 'sender-view'; invite: VerifyRow }
@@ -117,7 +116,15 @@ export default function Invitation() {
 
       if (invite.status === 'accepted') { setUi({ kind: 'already-accepted', invite }); return; }
       if (invite.status === 'declined') { setUi({ kind: 'already-declined', invite }); return; }
-      if (invite.status === 'cancelled') { setUi({ kind: 'cancelled', invite }); return; }
+      if (invite.status === 'cancelled') {
+        let hasAccount = !!user;
+        if (!user && invite.invited_email) {
+          const { data: exists } = await supabase.rpc('account_exists_for_email', { _email: invite.invited_email });
+          hasAccount = exists === true;
+        }
+        setUi({ kind: 'cancelled', invite, hasAccount });
+        return;
+      }
       if (invite.status === 'expired') { setUi({ kind: 'expired', invite }); return; }
 
       if (!user) { setUi({ kind: 'login-required', invite }); return; }
@@ -230,7 +237,7 @@ export default function Invitation() {
         <CardContent className="p-8 space-y-5">
           {ui.kind === 'loading' && (
             <div className="text-center space-y-3">
-              <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
+              <BrandLoader size="lg" className="mx-auto" />
               <p className="text-muted-foreground text-sm">{t('invitationPage.verifying')}</p>
             </div>
           )}
@@ -287,7 +294,13 @@ export default function Invitation() {
               icon={<Ban className="h-10 w-10 text-muted-foreground mx-auto" />}
               title={t('invitationPage.cancelledTitle')}
               body={<>{t('invitationPage.cancelledBody')}</>}
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
+              cta={user ? (
+                <Button onClick={() => navigate('/dashboard')} className="w-full">{t('invitationPage.openDashboard', 'Open Theralink')}</Button>
+              ) : ui.hasAccount ? (
+                <Button onClick={() => navigate('/auth')} className="w-full">{t('invitationPage.signIn', 'Sign in')}</Button>
+              ) : (
+                <Button onClick={() => navigate('/auth?mode=signup')} className="w-full">{t('invitationPage.signUp', 'Sign up')}</Button>
+              )}
             />
           )}
 
@@ -384,7 +397,7 @@ export default function Invitation() {
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
-                  {ui.kind === 'busy' ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
+                  {ui.kind === 'busy' ? <><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
                 </Button>
                 <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="outline" className="flex-1">
                   {t('invitationPage.decline')}

@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Crown, Loader2 } from 'lucide-react';
+import { Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -70,7 +71,7 @@ export function SubscriptionCard() {
             disabled={managing}
           >
             {managing ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
             ) : null}
             {t('subscriptionCard.manageSubscription')}
           </Button>

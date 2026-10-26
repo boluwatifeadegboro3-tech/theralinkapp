@@ -1,12 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
-  CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
-  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart, Loader2
-} from 'lucide-react';
+import { ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -192,7 +189,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
+          <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
         </CardContent>
       </Card>
     );

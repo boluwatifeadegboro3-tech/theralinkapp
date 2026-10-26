@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2, XCircle, Loader2, RefreshCw } from 'lucide-react';
+import { CheckCircle2, XCircle, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -103,7 +104,7 @@ export function ProfileChangesTab() {
           </Button>
         </CardHeader>
         <CardContent className="space-y-4">
-          {loading && <div className="py-6 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>}
+          {loading && <div className="py-6 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>}
           {!loading && rows.length === 0 && (
             <div className="text-center py-8 text-muted-foreground text-sm">{t('profileChangesTab.noPendingChanges')}</div>
           )}

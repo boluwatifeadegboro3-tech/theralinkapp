@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -8,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { Calendar, Plus, Trash2, Clock, Loader2, Inbox } from 'lucide-react';
+import { Calendar, Plus, Trash2, Clock, Inbox } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
@@ -198,7 +199,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
               </Select>
             </div>
             <Button size="sm" onClick={addSlot} disabled={savingSlot} className="gap-1.5 h-8">
-              {savingSlot ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
+              {savingSlot ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
               {t('availability.addSlot')}
             </Button>
           </div>
@@ -206,7 +207,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
           {/* Slot list */}
           {loadingSlots ? (
             <div className="flex items-center justify-center py-4">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
             </div>
           ) : slots.length === 0 ? (
             <div className="text-center py-6 text-sm text-muted-foreground">
@@ -270,7 +271,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
         <CardContent className="space-y-3">
           {loadingRequests ? (
             <div className="flex items-center justify-center py-4">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
             </div>
           ) : (
             <>

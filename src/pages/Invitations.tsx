@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { UserPlus, Loader2, Clock, Inbox, CheckCircle2, XCircle, Ban } from 'lucide-react';
+import { UserPlus, Clock, Inbox, CheckCircle2, XCircle, Ban } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -77,7 +78,7 @@ export default function Invitations() {
 
       {loading && (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          <BrandLoader className="h-6 w-6 animate-spin text-muted-foreground" />
         </div>
       )}
 
