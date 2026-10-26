@@ -332,17 +332,16 @@ export function HomeView({
         </p>
       </section>
 
-      {/* Stats grid. number-first */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* Stats: one compact row, number over a short label */}
+      <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border-[1.5px] border-card-border">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
-            <p className="font-display text-[30px] font-light leading-none text-foreground tabular-nums">
+          <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
+            <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
               {s.value}
             </p>
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-3 font-medium">
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-2 font-medium leading-tight">
               {s.label}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1">{s.sub}</p>
           </div>
         ))}
       </div>
