@@ -78,21 +78,26 @@ Deno.serve(async (req) => {
   if (!consentAllows(consent, "personalization")) return json({ insights: null, reason: "consent" });
 
   const since = new Date(Date.now() - 60 * 86400000).toISOString();
-  const [checkIns, reflections, actions, moments] = await Promise.all([
-    db.from("check_ins").select("created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags")
+  const [checkIns, reflections, actions, moments, facts] = await Promise.all([
+    db.from("check_ins").select("created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
       .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
     db.from("reflections").select("created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
     db.from("action_completions").select("completed_at, action_title, focus_area, response_text, found_helpful")
       .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
     recentMomentWriting(db, userId, 60, 30),
+    db.from("user_memory_facts").select("kind, subject, detail, last_seen_at, first_seen_at")
+      .eq("user_id", userId).eq("user_forgotten", false).gte("last_seen_at", since).order("last_seen_at", { ascending: false }).limit(40),
   ]);
 
   const lines: string[] = [];
   for (const c of checkIns.data ?? []) {
     const words = [c.opening_answer, c.reflection_text, c.free_text, c.prompt_response, c.one_sentence, c.reflection].map((x) => clip(x)).filter(Boolean).join(" | ");
     const helped = clip(c.helped_response);
-    if (!words && !helped) continue;
-    lines.push(`- ${String(c.created_at).slice(0, 10)} check-in (mood ${c.mood_int ?? "?"}/10${c.carrying_tag ? `, carrying: ${c.carrying_tag}` : ""}): "${words}"${helped ? ` | what helped: "${helped}"` : ""}`);
+    // deno-lint-ignore no-explicit-any
+    const concerns = ((c.additional_notes as any)?.concerns ?? []).map((x: any) => clip(x?.evidence || x?.label, 120)).filter(Boolean).join("; ");
+    if (!words && !helped && !concerns) continue;
+    const day = new Date(String(c.created_at));
+    lines.push(`- ${String(c.created_at).slice(0, 10)} (${day.toLocaleDateString("en-GB", { weekday: "short" })} ${String(c.created_at).slice(11, 13)}h) check-in (mood ${c.mood_int ?? "?"}/10${c.carrying_tag ? `, carrying: ${c.carrying_tag}` : ""}): "${words}"${concerns ? ` | on their mind: ${concerns}` : ""}${helped ? ` | what helped: "${helped}"` : ""}`);
   }
   for (const r of reflections.data ?? []) {
     const w = [clip(r.a1), clip(r.a2)].filter(Boolean).join(" | ");
@@ -102,11 +107,17 @@ Deno.serve(async (req) => {
     lines.push(`- ${String(a.completed_at).slice(0, 10)} Theralink action "${a.action_title}"${a.found_helpful === true ? " (marked helpful)" : a.found_helpful === false ? " (not helpful)" : ""}${a.response_text ? `: "${clip(a.response_text)}"` : ""}`);
   }
   for (const m of moments) lines.push(`- ${m.at.slice(0, 10)} ${m.source}: "${m.text}"`);
+  for (const f of facts.data ?? []) {
+    if (!f.detail) continue;
+    const first = String(f.first_seen_at ?? "").slice(0, 10);
+    const last = String(f.last_seen_at).slice(0, 10);
+    lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}`);
+  }
 
   if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
 
-  const evidence = lines.join("\n").slice(0, 14000);
-  const sourceHash = await hash(evidence);
+  const evidence = lines.join("\n").slice(0, 16000);
+  const sourceHash = await hash(PROMPT_VERSION + evidence);
   const today = new Date().toISOString().slice(0, 10);
   const { data: cached } = await db.from("progress_insight_cache").select("payload, source_hash").eq("user_id", userId).eq("day", today).maybeSingle();
   if (cached && cached.source_hash === sourceHash) return json({ insights: cached.payload, cached: true });
