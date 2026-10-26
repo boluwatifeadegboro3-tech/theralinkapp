@@ -581,10 +581,19 @@
     "linkGdpr": "GDPR वक्तव्य",
     "linkGetStarted": "शुरू करें",
     "linkHowItWorks": "यह कैसे काम करता है",
-    "linkPrivacy": "गोपनीयता",
     "linkPrivacyPolicy": "गोपनीयता नीति",
     "linkTerms": "उपयोग की शर्तें",
-    "linkTherapistPage": "थेरेपिस्ट पेज"
+    "linkTherapistPage": "थेरेपिस्ट बनें",
+    "linkFaq": "सामान्य प्रश्न",
+    "linkTherapistHowItWorks": "यह कैसे काम करता है",
+    "linkTherapistPricing": "मूल्य निर्धारण",
+    "linkTrustCentre": "ट्रस्ट सेंटर",
+    "linkOfficialTheralink": "आधिकारिक Theralink",
+    "linkSecurityPrivacy": "सुरक्षा और गोपनीयता",
+    "linkClinicalEvidence": "क्लिनिकल प्रमाण",
+    "linkAiTransparency": "AI पारदर्शिता",
+    "linkDpia": "डेटा सुरक्षा प्रभाव आकलन",
+    "linkIncidentResponse": "घटना प्रतिक्रिया"
   },
   "inviteCodeRedeemer": {
     "connect": "जुड़ें",

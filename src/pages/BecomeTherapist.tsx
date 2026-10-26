@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase, Clock, DollarSign, Award, Loader2, Mail } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
@@ -18,6 +18,7 @@ export default function BecomeTherapist() {
   const { t: tt } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   usePageMeta({
     title: t('becomeTherapistPage.meta.title'),
     description: t('becomeTherapistPage.meta.description'),
@@ -29,6 +30,22 @@ export default function BecomeTherapist() {
   useEffect(() => {
     if (status === 'approved') navigate('/therapist', { replace: true });
   }, [status, navigate]);
+
+  // A link into this page with a #hash (e.g. the footer's "How it works" /
+  // "Pricing" links) needs to scroll to that section itself — the app's
+  // global NavigationTracker resets every fresh PUSH navigation to the top
+  // synchronously, which would otherwise stomp the hash target. Waiting for
+  // both loading flags to clear means the target section actually exists in
+  // the DOM (this page shows a plain spinner until then); the extra
+  // animation-frame hop guarantees it also runs after that top-reset.
+  useEffect(() => {
+    if (!location.hash || authLoading || checkingApplication) return;
+    const id = location.hash.slice(1);
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [location.hash, authLoading, checkingApplication]);
 
   // "View the client dashboard while you wait" — an explicit preview, not a
   // plain back-navigation: it must land on /dashboard flagged as a preview
@@ -262,7 +279,7 @@ export default function BecomeTherapist() {
             </section>
 
             {/* ─── How It Works ─── */}
-            <section className="mb-16">
+            <section id="how-it-works" className="mb-16" style={{ scrollMarginTop: '5rem' }}>
               <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.howItWorksTitle')}</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
                 {steps.map((s, i) => (
@@ -306,7 +323,7 @@ export default function BecomeTherapist() {
             </section>
 
             {/* ─── Pricing ─── */}
-            <section className="mb-16 max-w-4xl mx-auto">
+            <section id="pricing" className="mb-16 max-w-4xl mx-auto" style={{ scrollMarginTop: '5rem' }}>
               <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.pricingTitle')}</h2>
               <p className="text-center text-muted-foreground text-sm mb-8">{t('becomeTherapistPage.pricingSubtitle')}</p>
               <div className="grid sm:grid-cols-3 gap-4">

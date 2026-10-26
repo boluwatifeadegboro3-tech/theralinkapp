@@ -34,9 +34,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <Link to="/privacy-policy" className={linkClass}>
-                  {t('footer.linkPrivacy', 'Privacy')}
-                </Link>
+                <a href="#faq" className={linkClass}>
+                  {t('footer.linkFaq', 'FAQ')}
+                </a>
               </li>
               <li>
                 <Link to="/questionnaire" className={linkClass}>
@@ -52,7 +52,17 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link to="/become-therapist" className={linkClass}>
-                  {t('footer.linkTherapistPage', 'Therapist page')}
+                  {t('footer.linkTherapistPage', 'Become a therapist')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/become-therapist#how-it-works" className={linkClass}>
+                  {t('footer.linkTherapistHowItWorks', 'How it works')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/become-therapist#pricing" className={linkClass}>
+                  {t('footer.linkTherapistPricing', 'Pricing')}
                 </Link>
               </li>
             </ul>
@@ -64,27 +74,27 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link to="/trust" className={linkClass}>
-                  Trust Centre
+                  {t('footer.linkTrustCentre', 'Trust Centre')}
                 </Link>
               </li>
               <li>
                 <Link to="/official-theralink" className={linkClass}>
-                  Official Theralink
+                  {t('footer.linkOfficialTheralink', 'Official Theralink')}
                 </Link>
               </li>
               <li>
                 <Link to="/security-privacy" className={linkClass}>
-                  Security &amp; Privacy
+                  {t('footer.linkSecurityPrivacy', 'Security & Privacy')}
                 </Link>
               </li>
               <li>
                 <Link to="/clinical-evidence" className={linkClass}>
-                  Clinical Evidence
+                  {t('footer.linkClinicalEvidence', 'Clinical Evidence')}
                 </Link>
               </li>
               <li>
                 <Link to="/ai-transparency" className={linkClass}>
-                  AI Transparency
+                  {t('footer.linkAiTransparency', 'AI Transparency')}
                 </Link>
               </li>
               <li>
@@ -104,12 +114,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/dpia" className={linkClass}>
-                  DPIA
+                  {t('footer.linkDpia', 'DPIA')}
                 </Link>
               </li>
               <li>
                 <Link to="/security/incident-response" className={linkClass}>
-                  Incident Response
+                  {t('footer.linkIncidentResponse', 'Incident Response')}
                 </Link>
               </li>
             </ul>
