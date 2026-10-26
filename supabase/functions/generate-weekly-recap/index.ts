@@ -5,51 +5,16 @@ import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts'
+// Kept in its own dependency-free module, not inline, so a Vitest contract
+// test (src/hooks/__tests__/wellbeingScoreContract.test.ts) can import this
+// exact function directly and assert it stays numerically identical to the
+// client's copy in src/hooks/useProgressStory.ts — see that module's own
+// comment for the full rationale.
+import { wellbeingScoreFor, type CheckInRow } from './wellbeingScore.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY') ?? ''
-
-interface CheckInRow {
-  user_id: string
-  mood: number | null
-  reflection: string | null
-  created_at: string
-  mood_int: number | null
-  stress_int: number | null
-  sleep_quality_int: number | null
-  energy_level_int: number | null
-}
-
-// Mirrors wellbeingScoreFor() in src/hooks/useProgressStory.ts — same
-// per-entry average of mood/inverted-stress/sleep/energy (whichever of the
-// four were answered), same 1-10 -> 0-100 scaling. Edge functions can't
-// import client-side hooks, so this is a deliberate duplicate kept
-// formula-identical rather than factored into a shared module across the
-// client/Deno boundary. Deliberately NOT extended with the client's
-// activity/content nudges (applyActivityAndContentSignal) or its relaxed
-// 1-check-in floor — this is a weekly cron email, not the in-app number, so
-// the two are allowed to differ in richness; this copy stays a pure,
-// noise-floored check-in baseline (kept at the original 3-entry minimum,
-// since it has no other signal diluting a single noisy check-in).
-function wellbeingScoreFor(rows: CheckInRow[]): number | null {
-  const perEntry: number[] = []
-  for (const row of rows) {
-    const parts: number[] = []
-    if (typeof row.mood_int === 'number') parts.push(row.mood_int)
-    if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int)
-    // sleep_quality_int/energy_level_int are saved as a raw 1-5 pick, not
-    // already doubled like mood/stress — ×2 here matches the client's
-    // correction (useProgressStory.ts). Without it this score understated
-    // by ~20 points on any check-in that answered sleep/energy.
-    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int * 2)
-    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int * 2)
-    if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length)
-  }
-  if (perEntry.length < 3) return null
-  const avg = perEntry.reduce((sum, value) => sum + value, 0) / perEntry.length
-  return Math.round(((avg - 1) / 9) * 100)
-}
 
 function weekStartUTC(d = new Date()): string {
   const day = d.getUTCDay() // 0 = Sun

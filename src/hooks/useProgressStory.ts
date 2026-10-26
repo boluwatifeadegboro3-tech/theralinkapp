@@ -56,6 +56,17 @@ interface WellbeingRow {
   energy_level_int?: number | null;
 }
 
+// The core per-entry averaging formula here (mood/inverted-stress/sleep×2/
+// energy×2, 1-10 -> 0-100 scaling) is deliberately duplicated in
+// supabase/functions/generate-weekly-recap/wellbeingScore.ts — edge
+// functions can't import this client hook, so that copy is kept
+// formula-identical by hand rather than factored into a shared module
+// across the client/Deno boundary. src/hooks/__tests__/
+// wellbeingScoreContract.test.ts asserts the two stay numerically
+// identical on that shared core; it's also where the two copies'
+// intentional differences (this function's relaxed 1-check-in floor vs.
+// the server's 3+, and the activity/content nudge applied only here via
+// applyActivityAndContentSignal()) are pinned.
 export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
   const perEntry: number[] = [];
   for (const row of rows) {
