@@ -129,7 +129,14 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   const nav = (
     <nav
       className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      // Promotes this fixed+backdrop-blur bar to its own GPU compositing
+      // layer. Without it, iPad/iOS Safari can visibly detach a `position:
+      // fixed` element during momentum scroll, making it appear to scroll
+      // along with the content instead of staying pinned to the screen
+      // edge. MobileBottomNav.tsx never showed this because its show/hide
+      // animation already keeps a `transform` (and willChange) applied at
+      // all times, which has the same effect as a side effect.
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)', transform: 'translateZ(0)', willChange: 'transform' }}
       aria-label={t('therapistBottomNav.navAriaLabel')}
       role="navigation"
     >
