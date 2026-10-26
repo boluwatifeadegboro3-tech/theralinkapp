@@ -12,3 +12,5 @@
 - Account-dependent route guards fail closed with bounded, retryable recovery, so failed profile or approval reads never expose protected content or leave an endless splash.
 - Resolve recommended destinations through appRoutes and prescribed homework through assignmentRoutes; real-life focus steps open their account-owned action workspace, keeping instructions and explicit completion separate from directory navigation.
 - Progress "real-life" insights come from the progress-insights function, which enforces at least two dated mentions per item in code and caches per user per day; moment/tool writing reaches AI prompts only through _shared/moment-writing.ts so every feature reads it the same way.
+- Loading indicators are only SplashScreen (full page) or BrandLoader (inline); a test fails if Loader2 or border spinners return, keeping loading on-brand.
+- Client connection requests are created only via submit_client_request_with_intake and cannot be accepted without an attached intake (DB trigger), so therapists always review intake first.
