@@ -481,7 +481,7 @@ export default function MyTherapist() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <BrandLoader className="h-8 w-8" />
       </div>
     );
   }
@@ -796,7 +796,7 @@ export default function MyTherapist() {
           <TabsContent value="sessions" className="mt-4 space-y-3">
             {sessionsLoading ? (
               <div className="flex items-center justify-center py-8">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+                <BrandLoader className="h-6 w-6" />
               </div>
             ) : sessions.length === 0 ? (
               <Card className="border-dashed">

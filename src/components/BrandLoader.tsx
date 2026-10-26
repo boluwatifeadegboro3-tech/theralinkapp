@@ -1,3 +1,4 @@
+import type React from 'react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { cn } from '@/lib/utils';
 
@@ -9,8 +10,10 @@ import { cn } from '@/lib/utils';
 export function BrandLoader({
   className,
   size,
+  style,
 }: {
   className?: string;
+  style?: React.CSSProperties;
   size?: 'sm' | 'md' | 'lg';
 }) {
   const sizeClass = size === 'lg' ? 'h-10 w-10' : size === 'md' ? 'h-6 w-6' : size === 'sm' ? 'h-4 w-4' : '';
@@ -22,6 +25,7 @@ export function BrandLoader({
       alt=""
       aria-hidden="true"
       role="presentation"
+      style={style}
       data-brand-loader="true"
       className={cn('inline-block object-contain animate-pulse', !hasSize && !sizeClass && 'h-4 w-4', sizeClass, cleaned)}
     />

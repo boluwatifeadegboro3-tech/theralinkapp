@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -132,7 +133,7 @@ export function HabitTracker() {
   }
 
   if (loading) {
-    return <div className="flex justify-center p-8"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" /></div>;
+    return <div className="flex justify-center p-8"><BrandLoader className="h-6 w-6" /></div>;
   }
 
   return (

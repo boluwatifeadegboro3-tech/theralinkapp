@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -248,7 +249,7 @@ export function SessionPrepTab({
               className="sm:w-auto gap-2"
             >
               {isLoading ? (
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground" />
+                <BrandLoader className="h-4 w-4" />
               ) : sessionPrep ? (
                 <RefreshCw className="h-4 w-4" />
               ) : (
@@ -264,7 +265,7 @@ export function SessionPrepTab({
 
           {isLoading && (
             <div className="p-8 text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
+              <BrandLoader className="h-8 w-8   mx-auto mb-4" />
               <p className="text-muted-foreground text-sm">{t('sessionPrep.analysingData')}</p>
             </div>
           )}

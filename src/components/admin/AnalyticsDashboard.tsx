@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -55,7 +56,7 @@ export function AnalyticsDashboard() {
   if (loading && !data) {
     return (
       <div className="flex items-center justify-center py-12">
-        <RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" />
+        <BrandLoader className="h-6 w-6" />
       </div>
     );
   }
