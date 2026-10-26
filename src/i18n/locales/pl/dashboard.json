@@ -2447,7 +2447,8 @@
       "helpsTitle": "Co pomaga",
       "helpsSubtitle": "Tylko to, co potwierdza Twoja własna opinia — nigdy ogólna sugestia.",
       "combinedPatternsTitle": "Co wciąż się powtarza",
-      "comparedTitle": "W porównaniu z poprzednim okresem"
+      "comparedTitle": "W porównaniu z poprzednim okresem",
+      "focusTitle": "Twój cel"
     },
     "tabs": {
       "patterns": "Wzorce",
@@ -2494,7 +2495,8 @@
     "moodTrend": {
       "title": "Nastrój w czasie",
       "notEnoughData": "Za mało zapisów nastroju, by pokazać trend.",
-      "tooltip": "Nastrój: {{score}}/10"
+      "tooltip": "Nastrój: {{score}}/10",
+      "sessionDay": "Zaznaczone dni miały sesję terapeutyczną"
     },
     "streak": {
       "none": "Zarejestruj się dziś, aby zacząć serię.",

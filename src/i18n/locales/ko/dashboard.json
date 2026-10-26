@@ -2437,7 +2437,8 @@
       "helpsTitle": "도움이 되는 것",
       "helpsSubtitle": "당신 자신의 피드백이 뒷받침하는 것만 표시해요 — 일반적인 제안은 없어요.",
       "combinedPatternsTitle": "계속 나타나는 것",
-      "comparedTitle": "이전 기간과 비교"
+      "comparedTitle": "이전 기간과 비교",
+      "focusTitle": "나의 집중 목표"
     },
     "tabs": {
       "patterns": "패턴",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "시간에 따른 기분",
       "notEnoughData": "추세를 표시하기에 기분 체크인이 아직 충분하지 않아요.",
-      "tooltip": "기분: {{score}}/10"
+      "tooltip": "기분: {{score}}/10",
+      "sessionDay": "표시된 날에는 치료 세션이 있었습니다"
     },
     "streak": {
       "none": "오늘 체크인해서 연속 기록을 시작하세요.",

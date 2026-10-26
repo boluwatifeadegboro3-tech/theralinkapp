@@ -314,12 +314,7 @@ function PatternsTabsCard({ patterns: rawPatterns, goingWell: rawGoingWell, chan
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-          <Repeat className="h-4 w-4 text-primary" aria-hidden="true" />
-        </span>
-        <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
-      </div>
+      <CardHeader title={t('growthPage.sections.combinedPatternsTitle')} icon={Repeat} />
       <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'patterns'} onClick={() => setTab('patterns')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'patterns' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
         <button type="button" role="tab" aria-selected={tab === 'goingWell'} onClick={() => setTab('goingWell')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'goingWell' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
@@ -478,17 +473,11 @@ function GoalProgressSection() {
 
   if (!goal) {
     return (
-      <section className="rounded-2xl border border-dashed border-border p-5">
-        <div className="flex items-start gap-3">
-          <Target className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-foreground">{t('growthPage.focus.noneTitle')}</p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{t('growthPage.focus.noneBody')}</p>
-            <Link to="/focus/new" className="mt-3 inline-block text-xs font-semibold text-primary hover:underline">
-              {t('growthPage.focus.noneTitle')}
-            </Link>
-          </div>
-        </div>
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+        <CardHeader title={t('growthPage.focus.noneTitle')} subtitle={t('growthPage.focus.noneBody')} icon={Target} />
+        <Link to="/focus/new" className="mt-3 inline-block text-xs font-semibold text-primary hover:underline">
+          {t('growthPage.focus.noneTitle')}
+        </Link>
       </section>
     );
   }
@@ -501,16 +490,12 @@ function GoalProgressSection() {
   const checkpointDays = checkpoint ? daysBetween(today, checkpoint.date) : null;
 
   return (
-    <section
-      className="rounded-2xl p-5 space-y-2"
-      style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}
-    >
-      <div className="flex items-center gap-2">
-        <Target className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
-        </p>
-      </div>
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-2">
+      <CardHeader
+        title={t('growthPage.sections.focusTitle')}
+        subtitle={t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+        icon={Target}
+      />
       <p className="text-sm font-semibold text-foreground">{goal.statement}</p>
       {movement != null && (
         <p className="text-xs text-muted-foreground">
@@ -543,7 +528,7 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, checkInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string; checkInCount: number }) {
+function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null ? score - previousScore : null;
@@ -583,7 +568,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, c
 
       <div className="mt-6 border-t border-border pt-5">
         <h2 className="mb-3 font-display text-lg text-foreground">{t("growthPage.moodTrend.title")}</h2>
-        <MoodTrendChart daily={daily} />
+        <MoodTrendChart daily={daily} sessionDates={sessionDates} />
       </div>
 
       {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
@@ -612,7 +597,7 @@ export default function Growth() {
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} checkInCount={data.checkInCount} />
+        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} />
 
         <GoalProgressSection />
 
@@ -620,20 +605,26 @@ export default function Growth() {
 
         <HelpsCard helps={data.helps} />
 
-        {/* Collapsed by default — its full shareable-image card and download/
-            share mechanics are unchanged underneath, just not competing with
-            the rest of the page on first load. */}
-        <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
-            {t('progress.monthInReview.seeSection')}
-            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="mt-4">
-            <MonthInReview />
-          </div>
-        </details>
-        <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-        <PrivacyNote />
+        {/* A tighter, lower-priority cluster for occasional/reference
+            content — recap, sharing, privacy — set apart from the insight
+            cards above by spacing alone, so the page reads "main content,
+            then extras" rather than seven equally-weighted sections in a row. */}
+        <div className="space-y-4 pt-2">
+          {/* Collapsed by default — its full shareable-image card and download/
+              share mechanics are unchanged underneath, just not competing with
+              the rest of the page on first load. */}
+          <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
+              {t('progress.monthInReview.seeSection')}
+              <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="mt-4">
+              <MonthInReview />
+            </div>
+          </details>
+          <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
+          <PrivacyNote />
+        </div>
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;

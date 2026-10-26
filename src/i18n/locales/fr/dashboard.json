@@ -2437,7 +2437,8 @@
       "helpsTitle": "Ce qui aide",
       "helpsSubtitle": "Uniquement ce que vos propres retours confirment — jamais une suggestion générique.",
       "combinedPatternsTitle": "Ce qui revient souvent",
-      "comparedTitle": "Comparé à la période précédente"
+      "comparedTitle": "Comparé à la période précédente",
+      "focusTitle": "Votre objectif"
     },
     "tabs": {
       "patterns": "Tendances",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "Humeur au fil du temps",
       "notEnoughData": "Pas encore assez de suivis d'humeur pour tracer une tendance.",
-      "tooltip": "Humeur : {{score}}/10"
+      "tooltip": "Humeur : {{score}}/10",
+      "sessionDay": "Les jours marqués correspondent à une séance de thérapie"
     },
     "streak": {
       "none": "Faites un check-in aujourd'hui pour démarrer une série.",

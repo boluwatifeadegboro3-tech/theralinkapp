@@ -2438,7 +2438,8 @@
       "helpsTitle": "有帮助的方法",
       "helpsSubtitle": "只呈现有你自己反馈支持的内容——绝不是泛泛的建议。",
       "combinedPatternsTitle": "一直出现的事",
-      "comparedTitle": "与上一时段相比"
+      "comparedTitle": "与上一时段相比",
+      "focusTitle": "你的焦点"
     },
     "tabs": {
       "patterns": "模式",
@@ -2485,7 +2486,8 @@
     "moodTrend": {
       "title": "情绪变化趋势",
       "notEnoughData": "情绪记录还不够多，暂时无法显示趋势。",
-      "tooltip": "情绪：{{score}}/10"
+      "tooltip": "情绪：{{score}}/10",
+      "sessionDay": "标记的日子有过一次治疗会话"
     },
     "streak": {
       "none": "今天打卡，开始你的连续记录。",

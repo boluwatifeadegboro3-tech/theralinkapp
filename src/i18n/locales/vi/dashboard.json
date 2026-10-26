@@ -2435,7 +2435,8 @@
       "helpsTitle": "Điều giúp ích",
       "helpsSubtitle": "Chỉ những gì phản hồi của chính bạn xác nhận — không bao giờ là một gợi ý chung chung.",
       "combinedPatternsTitle": "Những điều liên tục xuất hiện",
-      "comparedTitle": "So với kỳ trước"
+      "comparedTitle": "So với kỳ trước",
+      "focusTitle": "Trọng tâm của bạn"
     },
     "tabs": {
       "patterns": "Khuôn mẫu",
@@ -2482,7 +2483,8 @@
     "moodTrend": {
       "title": "Tâm trạng theo thời gian",
       "notEnoughData": "Chưa đủ lượt ghi tâm trạng để hiển thị xu hướng.",
-      "tooltip": "Tâm trạng: {{score}}/10"
+      "tooltip": "Tâm trạng: {{score}}/10",
+      "sessionDay": "Những ngày được đánh dấu có buổi trị liệu"
     },
     "streak": {
       "none": "Hãy check-in hôm nay để bắt đầu chuỗi ngày.",

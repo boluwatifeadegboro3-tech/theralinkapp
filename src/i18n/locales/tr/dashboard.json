@@ -2433,7 +2433,8 @@
       "helpsTitle": "Ne yardımcı oluyor",
       "helpsSubtitle": "Yalnızca kendi geri bildiriminin desteklediği şeyler — asla genel bir öneri değil.",
       "combinedPatternsTitle": "Sürekli ortaya çıkan şeyler",
-      "comparedTitle": "Önceki döneme kıyasla"
+      "comparedTitle": "Önceki döneme kıyasla",
+      "focusTitle": "Odağın"
     },
     "tabs": {
       "patterns": "Kalıplar",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "Zaman içinde ruh hali",
       "notEnoughData": "Bir eğilim göstermek için henüz yeterli ruh hali kaydı yok.",
-      "tooltip": "Ruh hali: {{score}}/10"
+      "tooltip": "Ruh hali: {{score}}/10",
+      "sessionDay": "İşaretli günlerde terapi seansı vardı"
     },
     "streak": {
       "none": "Seriyi başlatmak için bugün check-in yap.",

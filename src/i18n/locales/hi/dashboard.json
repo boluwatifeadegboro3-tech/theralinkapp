@@ -1971,7 +1971,8 @@
       "goingWellSubtitle": "वे शांत, स्थिर बातें जो भी बार-बार सामने आती रहती हैं।",
       "patternsTitle": "पैटर्न",
       "combinedPatternsTitle": "जो बार-बार सामने आता है",
-      "comparedTitle": "पिछली अवधि की तुलना में"
+      "comparedTitle": "पिछली अवधि की तुलना में",
+      "focusTitle": "आपका फोकस"
     },
     "tabs": {
       "patterns": "पैटर्न",
@@ -2003,7 +2004,8 @@
     "moodTrend": {
       "title": "समय के साथ मूड",
       "notEnoughData": "रुझान दिखाने के लिए अभी पर्याप्त मूड चेक-इन नहीं हैं।",
-      "tooltip": "मूड: {{score}}/10"
+      "tooltip": "मूड: {{score}}/10",
+      "sessionDay": "चिह्नित दिनों में थेरेपी सत्र हुआ था"
     },
     "streak": {
       "none": "लकीर शुरू करने के लिए आज चेक-इन करें।",

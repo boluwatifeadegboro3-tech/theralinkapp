@@ -2438,7 +2438,8 @@
       "helpsTitle": "O que ajuda",
       "helpsSubtitle": "Só o que seu próprio feedback confirma — nunca uma sugestão genérica.",
       "combinedPatternsTitle": "O que continua aparecendo",
-      "comparedTitle": "Comparado ao período anterior"
+      "comparedTitle": "Comparado ao período anterior",
+      "focusTitle": "Seu foco"
     },
     "tabs": {
       "patterns": "Padrões",
@@ -2485,7 +2486,8 @@
     "moodTrend": {
       "title": "Humor ao longo do tempo",
       "notEnoughData": "Ainda não há check-ins de humor suficientes para mostrar uma tendência.",
-      "tooltip": "Humor: {{score}}/10"
+      "tooltip": "Humor: {{score}}/10",
+      "sessionDay": "Os dias marcados tiveram uma sessão de terapia"
     },
     "streak": {
       "none": "Faça check-in hoje para começar uma sequência.",
