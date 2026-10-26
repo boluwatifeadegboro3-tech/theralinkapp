@@ -17,26 +17,43 @@ const json = (body: unknown, status = 200) =>
 const item = {
   type: "object",
   additionalProperties: false,
-  required: ["label", "sentence", "mentions", "dates", "kind"],
+  required: ["label", "sentence", "quote", "noticed", "mentions", "dates", "kind"],
   properties: {
     label: { type: "string" },
     sentence: { type: "string" },
+    quote: { type: "string" },
+    noticed: { type: "string" },
     mentions: { type: "integer" },
     dates: { type: "array", items: { type: "string" } },
     kind: { type: "string", enum: ["life", "theralink"] },
   },
 };
+const month = {
+  type: "object",
+  additionalProperties: false,
+  required: ["story", "themes", "steadierDays", "harderDays", "helpedMost", "toCarryForward"],
+  properties: {
+    story: { type: "string" },
+    themes: { type: "array", items: { type: "string" } },
+    steadierDays: { type: "string" },
+    harderDays: { type: "string" },
+    helpedMost: { type: "array", items: { type: "string" } },
+    toCarryForward: { type: "string" },
+  },
+};
 const schema = {
   type: "object",
   additionalProperties: false,
-  required: ["patterns", "goingWell", "changing", "helps"],
+  required: ["patterns", "goingWell", "changing", "helps", "month"],
   properties: {
     patterns: { type: "array", items: item },
     goingWell: { type: "array", items: item },
     changing: { type: "array", items: item },
     helps: { type: "array", items: item },
+    month,
   },
 };
+const PROMPT_VERSION = "v2";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -102,13 +119,15 @@ Deno.serve(async (req) => {
 
   const instructions = `You read a person's own notes from a mental-health companion app (last 60 days, today is ${today}) and return evidence-only observations in plain, warm British English addressed to them as "you".
 Rules:
-- Use ONLY what is in the notes. Name the real people, places, situations, times and activities they mentioned, using their words. Never invent causes, scores, diagnoses or streaks. Never say something "causes" something; say it "came up together" or "showed up on".
-- Every item needs at least 2 separate dated mentions in the notes. Put the count in "mentions" and the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
-- patterns: recurring real-life things and links they may not have noticed (e.g. two things that keep appearing on the same days, or a time of day). Max 4.
-- goingWell: real-life things present on steadier days, or things they said went well or eased. Max 4.
-- changing: things appearing more or less in the last 30 days than the 30 before, in their words. Max 3.
-- helps: things they said helped. Mix real life (kind "life") and Theralink actions marked helpful or described as helping (kind "theralink"). Max 5.
-- label: 2-6 words. sentence: one sentence under 30 words that quotes or names what they wrote.
+- Use ONLY what is in the notes. Name the real people, places, situations, times and activities they mentioned, using their words (e.g. "Late nights before exams", "Calls with your sister", "Walking to work"). Never invent causes, scores, diagnoses or streaks. Never say something "causes" something; say it "came up together" or "showed up on".
+- NEVER use abstract category labels such as "Current Emotional State", "Current Mood", "Emotional Support", "Physical Exhaustion", "Energy Levels", "Gratitude", "Stress". If the only evidence is a bare feeling with no real-life context, leave it out.
+- Every item needs at least 2 separate dated mentions in the notes. Put the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
+- patterns: recurring real-life situations, and links they may not have noticed (two things on the same days, a time of day or day of week, what came before harder days). Max 5.
+- goingWell: real-life things present on steadier days, or things they said went well, eased or they were proud of. Max 5.
+- changing: real-life things appearing more or less in the last 30 days than the 30 before, or described differently now, in their words. Max 4.
+- helps: things they said helped. Mix real life (kind "life": a walk, a person, music, rest) and Theralink actions marked helpful or described as helping (kind "theralink"). Max 6.
+- label: 2-6 words naming the real thing. sentence: one sentence under 35 words describing it from their notes. quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
+- month: a review of the last 30 days. story: 2-4 sentences on how the month went in their real life. themes: up to 5 real-life things that defined it. steadierDays: what was present on lighter days. harderDays: what was present on heavier days. helpedMost: up to 4 things that helped most (life or Theralink). toCarryForward: one gentle, evidence-based thing worth keeping. Use "" or [] when the notes don't support it.
 - If the notes are gibberish or too thin for a section, return an empty array for it.
 - kind is "theralink" only for Theralink actions/tools; everything else is "life".`;
 
@@ -153,22 +172,40 @@ Rules:
     }
   }
 
-  let parsed: Record<string, Array<{ label: string; sentence: string; mentions: number; dates: string[]; kind: string }>>;
+  // deno-lint-ignore no-explicit-any
+  let parsed: Record<string, any>;
   try { parsed = JSON.parse(text); } catch { return json({ insights: cached?.payload ?? null, reason: "ai_error" }); }
+
+  // Abstract category names say nothing about someone's real life — drop them.
+  const GENERIC = /^(current )?(emotional state|mood|feelings?|energy( levels?)?|emotional support|physical exhaustion|gratitude|stress( levels?)?|wellbeing|mental health|self[- ]care|sleep quality|anxiety|emotions?)$/i;
 
   // Enforce the evidence rule in code, not just the prompt.
   const clean = (arr: unknown, max: number) =>
     (Array.isArray(arr) ? arr : [])
       .filter((i) => i && typeof i.label === "string" && typeof i.sentence === "string" && Array.isArray(i.dates))
+      .filter((i) => !GENERIC.test(String(i.label).trim()))
       .map((i) => ({ ...i, dates: [...new Set((i.dates as string[]).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().reverse() }))
       .filter((i) => i.dates.length >= 2)
-      .map((i) => ({ label: clip(i.label, 60), sentence: clip(i.sentence, 220), mentions: i.dates.length, dates: i.dates.slice(0, 8), kind: i.kind === "theralink" ? "theralink" : "life" }))
+      .map((i) => ({
+        label: clip(i.label, 60), sentence: clip(i.sentence, 260), quote: clip(i.quote, 180), noticed: clip(i.noticed, 220),
+        mentions: i.dates.length, dates: i.dates.slice(0, 8), kind: i.kind === "theralink" ? "theralink" : "life",
+      }))
       .slice(0, max);
+  const m = parsed.month ?? {};
+  const strList = (a: unknown, n: number) => (Array.isArray(a) ? a : []).map((x) => clip(x, 200)).filter(Boolean).slice(0, n);
   const insights = {
-    patterns: clean(parsed.patterns, 4),
-    goingWell: clean(parsed.goingWell, 4),
-    changing: clean(parsed.changing, 3),
-    helps: clean(parsed.helps, 5),
+    patterns: clean(parsed.patterns, 5),
+    goingWell: clean(parsed.goingWell, 5),
+    changing: clean(parsed.changing, 4),
+    helps: clean(parsed.helps, 6),
+    month: {
+      story: clip(m.story, 600),
+      themes: strList(m.themes, 5),
+      steadierDays: clip(m.steadierDays, 300),
+      harderDays: clip(m.harderDays, 300),
+      helpedMost: strList(m.helpedMost, 4),
+      toCarryForward: clip(m.toCarryForward, 300),
+    },
   };
   await db.from("progress_insight_cache").upsert({ user_id: userId, day: today, source_hash: sourceHash, payload: insights });
   return json({ insights });
