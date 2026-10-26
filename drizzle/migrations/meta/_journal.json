@@ -85,6 +85,13 @@
       "when": 1792772966163,
       "tag": "0011_progress_insight_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793043064350,
+      "tag": "0012_intake_gated_connection_requests",
+      "breakpoints": true
     }
   ]
 }
