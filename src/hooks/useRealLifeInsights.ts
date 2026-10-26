@@ -2,10 +2,15 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
-export interface RealLifeItem { label: string; sentence: string; mentions: number; dates: string[]; kind: 'life' | 'theralink' }
-export interface RealLifeInsights { patterns: RealLifeItem[]; goingWell: RealLifeItem[]; changing: RealLifeItem[]; helps: RealLifeItem[] }
+export interface RealLifeItem { label: string; sentence: string; quote?: string; noticed?: string; mentions: number; dates: string[]; kind: 'life' | 'theralink' }
+export interface RealLifeMonth { story: string; themes: string[]; steadierDays: string; harderDays: string; helpedMost: string[]; toCarryForward: string }
+export interface RealLifeInsights { patterns: RealLifeItem[]; goingWell: RealLifeItem[]; changing: RealLifeItem[]; helps: RealLifeItem[]; month?: RealLifeMonth }
 
-/** Observations built server-side from the person's own words (check-ins, moments, reflections). */
+/** Abstract category names that say nothing about someone's real life. */
+const GENERIC_LABEL = /^(current )?(emotional state|mood|feelings?|energy( levels?)?|emotional support|physical exhaustion|gratitude|stress( levels?)?|wellbeing|mental health|self[- ]care|sleep quality|anxiety|emotions?)$/i;
+export const isGenericLabel = (label: string) => GENERIC_LABEL.test(label.trim());
+
+/** Observations built server-side from the person's own words (check-ins, moments, reflections, Thera). */
 export function useRealLifeInsights() {
   const { user } = useAuth();
   return useQuery({
