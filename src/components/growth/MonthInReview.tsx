@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { applyActivityAndContentSignal, wellbeingScoreFor } from '@/hooks/useProgressStory';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
+import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
 
 interface MonthStats {
   label: string;
@@ -185,6 +186,8 @@ export function MonthInReview() {
 
       {/* In-app view: full detail for the person's own reflection, never captured for sharing. */}
       <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} />
+      <MonthDetail />
+
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
           tags, with a search prompt in place of the "most present" line. */}
@@ -283,6 +286,38 @@ function StatRow({ label, value }: { label: string; value: string }) {
     <div className="flex items-baseline justify-between border-b py-2.5" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
       <span className="text-[12.5px]" style={{ color: '#cfe0d6' }}>{label}</span>
       <span className="font-display text-[17px]">{value}</span>
+    </div>
+  );
+}
+
+/** Real-life detail for the month, built only from what the person wrote. Private: never part of the shared image. */
+function MonthDetail() {
+  const { data } = useRealLifeInsights();
+  const m = data?.month;
+  if (!m || (!m.story && !m.themes.length && !m.helpedMost.length)) return null;
+  const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <div className="border-t border-border pt-3 first:border-0 first:pt-0">
+      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</p>
+      <div className="mt-1.5 text-sm leading-6 text-foreground/85">{children}</div>
+    </div>
+  );
+  return (
+    <div className="space-y-3 rounded-2xl border border-border bg-background p-5">
+      {m.story && <Block title="How your month went">{m.story}</Block>}
+      {m.themes.length > 0 && (
+        <Block title="What your month was about">
+          <ul className="flex flex-wrap gap-2">{m.themes.map((x) => <li key={x} className="rounded-full bg-muted px-3 py-1 text-xs">{x}</li>)}</ul>
+        </Block>
+      )}
+      {m.steadierDays && <Block title="On your steadier days">{m.steadierDays}</Block>}
+      {m.harderDays && <Block title="On your heavier days">{m.harderDays}</Block>}
+      {m.helpedMost.length > 0 && (
+        <Block title="What helped most">
+          <ul className="list-disc space-y-1 pl-5">{m.helpedMost.map((x) => <li key={x}>{x}</li>)}</ul>
+        </Block>
+      )}
+      {m.toCarryForward && <Block title="Worth carrying into next month">{m.toCarryForward}</Block>}
+      <p className="text-[11px] text-muted-foreground">Built only from what you wrote in Theralink. Private to you.</p>
     </div>
   );
 }

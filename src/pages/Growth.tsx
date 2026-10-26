@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target, Repeat, TrendingUp, TrendingDown, Minus, type LucideIcon } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
-import { useRealLifeInsights, type RealLifeItem } from '@/hooks/useRealLifeInsights';
+import { useRealLifeInsights, isGenericLabel, type RealLifeItem } from '@/hooks/useRealLifeInsights';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -226,26 +226,36 @@ function CardHeader({ title, subtitle, icon: Icon }: { title: string; subtitle?:
 const EXPLORING_VISIBLE = 3;
 
 
-function RealLifeList({ items, title = 'From what you wrote' }: { items: RealLifeItem[] | undefined; title?: string }) {
-  if (!items?.length) return null;
+function RealLifeList({ items, title = 'From your real life' }: { items: RealLifeItem[] | undefined; title?: string }) {
+  const list = (items ?? []).filter((item) => !isGenericLabel(item.label));
+  if (!list.length) return null;
   return (
-    <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4">
+    <div className="mt-4">
       <p className="text-[10.5px] font-semibold uppercase tracking-wider text-primary">{title}</p>
-      <ul className="mt-3 space-y-3">
-        {items.map((item) => (
-          <li key={item.label} className="text-sm">
-            <div className="flex items-center gap-2">
+      <ul className="mt-2.5 space-y-3">
+        {list.map((item) => (
+          <li key={item.label} className="rounded-xl border border-primary/20 bg-primary/[0.04] p-4 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-medium text-foreground">{item.label}</span>
               <span className="rounded-full bg-card px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{item.kind === 'theralink' ? 'In Theralink' : 'In your life'}</span>
             </div>
-            <p className="mt-1 leading-6 text-foreground/85">{item.sentence}</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">Mentioned {item.mentions} times · {item.dates.slice(0, 3).map((d) => format(new Date(d), 'd MMM')).join(', ')}</p>
+            <p className="mt-1.5 leading-6 text-foreground/85">{item.sentence}</p>
+            {item.quote && <p className="mt-2 border-l-2 border-primary/30 pl-3 text-xs italic leading-5 text-muted-foreground">&ldquo;{item.quote}&rdquo;</p>}
+            {item.noticed && (
+              <p className="mt-2 rounded-lg bg-card px-3 py-2 text-xs leading-5 text-foreground/80">
+                <span className="font-semibold text-primary">You may not have noticed: </span>{item.noticed}
+              </p>
+            )}
+            <p className="mt-2 text-[11px] text-muted-foreground">Came up {item.mentions} times · {item.dates.slice(0, 4).map((d) => format(new Date(d), 'd MMM')).join(', ')}</p>
           </li>
         ))}
       </ul>
     </div>
   );
 }
+
+/** Generic category cards only show when nothing real-life is available yet. */
+const withoutGeneric = (items: PatternItem[]) => items.filter((item) => !isGenericLabel(item.label));
 
 function HelpsCard({ helps }: { helps: HelpItem[] }) {
   const real = useRealLifeInsights();
@@ -258,7 +268,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={TheralinkMark} />
-      <RealLifeList items={real.data?.helps} title="What you said helped" />
+      <RealLifeList items={real.data?.helps} title="What helped in your life and in Theralink" />
       {helps.length ? (
         <div className="mt-4 space-y-5">
           {proven.length > 0 && (
@@ -295,10 +305,12 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
  * and legend. What's changing's "Carrying" sub-section lives inside its
  * tab rather than as a nested card-within-a-card.
  */
-function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitImpacts }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[] }) {
+function PatternsTabsCard({ patterns: rawPatterns, goingWell: rawGoingWell, changes, carryingTrends, habitImpacts }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[] }) {
   const { t } = useTranslation('dashboard');
   const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
   const real = useRealLifeInsights();
+  const patterns = withoutGeneric(rawPatterns);
+  const goingWell = withoutGeneric(rawGoingWell);
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
@@ -347,7 +359,7 @@ function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitI
         <>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.changesSubtitle')}</p>
           <RealLifeList items={real.data?.changing} />
-          {changes.length === 0 && carryingTrends.length === 0 && habitImpacts.length === 0 ? (
+          {changes.length === 0 && carryingTrends.length === 0 && habitImpacts.length === 0 ? (real.data?.changing?.length ? null :
             <Learning text={t('growthPage.learning.changingEmpty')} />
           ) : (
             <>
