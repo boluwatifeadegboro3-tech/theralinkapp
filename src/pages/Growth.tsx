@@ -15,6 +15,7 @@ import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange,
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { KeepsShowingUp, WhatHelps } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
@@ -601,9 +602,7 @@ export default function Growth() {
 
         <GoalProgressSection />
 
-        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carryingTrends={data.carryingTrends} habitImpacts={data.habitImpacts} />
-
-        <HelpsCard helps={data.helps} />
+        <ProgressInsights data={data} />
 
         {/* A tighter, lower-priority cluster for occasional/reference
             content — recap, sharing, privacy — set apart from the insight
@@ -613,8 +612,8 @@ export default function Growth() {
           {/* Collapsed by default — its full shareable-image card and download/
               share mechanics are unchanged underneath, just not competing with
               the rest of the page on first load. */}
-          <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
+          <details className="group border-t border-border pt-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-2xl text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
@@ -629,5 +628,18 @@ export default function Growth() {
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }
+
+function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; helps: HelpItem[] } }) {
+  const real = useRealLifeInsights();
+  return (
+    <div className="space-y-12 pt-4">
+      <KeepsShowingUp real={real.data} patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carrying={data.carryingTrends} />
+      <WhatHelps real={real.data?.helps} helps={data.helps} />
+    </div>
+  );
+}
+
+// Legacy cards kept for reference by older tests; not rendered.
+void PatternsTabsCard; void HelpsCard;
 
 function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }
