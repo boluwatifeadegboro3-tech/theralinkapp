@@ -107,18 +107,31 @@ export default function ClientIntakeForm() {
         .maybeSingle();
       if (!tc) throw new Error('not found');
 
-      const { error } = await (supabase as any)
+      const payload = {
+        presenting_concerns: form.presenting_concerns,
+        relevant_history: form.relevant_history,
+        current_medications: form.current_medications,
+        safety_considerations: form.safety_considerations,
+        goals_for_therapy: form.goals_for_therapy,
+        consent_to_treat: form.consent_to_treat,
+        updated_at: new Date().toISOString(),
+      };
+      // The unique index on therapist_client_id is partial, so PostgREST's
+      // upsert can't target it — update the existing row or insert a new one.
+      const { data: existingRow } = await supabase
         .from('client_intake_forms')
-        .upsert(
-          {
+        .select('id')
+        .eq('therapist_client_id', connectionId)
+        .eq('client_user_id', user.id)
+        .maybeSingle();
+      const { error } = existingRow
+        ? await supabase.from('client_intake_forms').update(payload).eq('id', existingRow.id)
+        : await supabase.from('client_intake_forms').insert({
+            ...payload,
             therapist_client_id: connectionId,
             client_user_id: user.id,
             therapist_user_id: tc.therapist_user_id,
-            ...form,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'therapist_client_id' },
-        );
+          });
       if (error) throw error;
       toast.success(t('intakeForm.submittedTitle'), { description: t('intakeForm.submittedDesc') });
       navigate('/my-therapist', { replace: true });
