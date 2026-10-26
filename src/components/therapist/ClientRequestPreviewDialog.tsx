@@ -159,7 +159,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 <Button variant="outline" size="sm" onClick={onDecline} disabled={busy}>
                   <X className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.decline')}
                 </Button>
-                <Button size="sm" onClick={onAccept} disabled={busy}>
+                <Button size="sm" onClick={onAccept} disabled={busy || !data.intake_submitted_at}>
                   <Check className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.accept')}
                 </Button>
               </div>
