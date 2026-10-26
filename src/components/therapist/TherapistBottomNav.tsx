@@ -21,7 +21,7 @@ interface NavItem {
 // Primary tabs kept visible in the bottom bar (must stay ≤ 5 including More).
 const PRIMARY_ITEMS: NavItem[] = [
   { key: 'dashboard', labelKey: 'therapistBottomNav.items.home', icon: Home },
-  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
+  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
   { key: 'requests', labelKey: 'therapistBottomNav.items.requests', icon: Inbox },
   { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
 ];
@@ -32,10 +32,10 @@ const PRIMARY_ITEMS: NavItem[] = [
 // same Main/Manage groups the desktop sidebar already uses, instead of one
 // ungrouped grid of 9 destinations.
 const MORE_MAIN_ITEMS: NavItem[] = [
+  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
   { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
-  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
   { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
   { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
 ];
