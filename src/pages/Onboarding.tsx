@@ -177,6 +177,14 @@ export default function Onboarding() {
       const token = getPendingInvite();
       if (token) {
         try {
+          // Email invitations (client_invitations) first, then legacy tokens.
+          const { data: inv } = await supabase.rpc('verify_client_invitation', { _token: token });
+          const invRow = Array.isArray(inv) && inv.length > 0 ? (inv[0] as any) : null;
+          if (!cancelled && invRow && (invRow.status === 'pending' || invRow.status === 'accepted')) {
+            setInvitedTherapistName(invRow.therapist_display_name || t('onboarding.defaultTherapistName'));
+            setHasTherapist('yes');
+            return;
+          }
           const { data } = await supabase.rpc('lookup_invite_token', { p_token: token });
           const row = Array.isArray(data) && data.length > 0 ? (data[0] as any) : null;
           if (!cancelled && row) {
