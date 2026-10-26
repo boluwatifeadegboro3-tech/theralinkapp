@@ -589,25 +589,6 @@ export function HomeView({
         )}
       </section>
 
-      {/* Workspace entry (replaces the old requests inbox; requests now live in the footer tab) */}
-      {onOpenWorkspace && (
-        <button
-          type="button"
-          onClick={onOpenWorkspace}
-          className="w-full text-left rounded-[20px] p-5 border-[1.5px] border-card-border bg-card hover:border-primary/40 transition-colors flex items-center gap-4 group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <ClipboardEdit className="h-5 w-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-foreground">{t('homeView.openWorkspace')}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
-              {t('homeView.openWorkspaceDesc')}
-            </p>
-          </div>
-          <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
-        </button>
-      )}
     </div>
   );
 }
