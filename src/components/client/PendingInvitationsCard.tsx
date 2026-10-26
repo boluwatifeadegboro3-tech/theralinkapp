@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
@@ -7,7 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UserPlus, Loader2, Clock, Inbox } from 'lucide-react';
+import { UserPlus, Clock, Inbox } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 interface InvitationRow {
   id: string;

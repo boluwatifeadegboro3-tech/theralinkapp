@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserCircle, Stethoscope, CalendarClock, Loader2, Trash2, Globe, GraduationCap } from 'lucide-react';
+import { UserCircle, Stethoscope, CalendarClock, Trash2, Globe, GraduationCap } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -227,7 +228,7 @@ export function TherapistProfileView({
     });
 
 
-  if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+  if (loading) return <div className="p-8 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
   const saveLabel = (sectionKey: string) => (saving === sectionKey ? t('therapistProfileView.saving') : t('therapistProfileView.save'));
 

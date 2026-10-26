@@ -1,10 +1,11 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { fitsNow } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp, Target } from 'lucide-react';
+import { ArrowRight, Check, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp, Target } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -275,7 +276,7 @@ function CarryingStage({
         className="w-full inline-flex items-center justify-between gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <span>{saving ? t('todaysFocus.carrying.saving') : t('todaysFocus.carrying.continue')}</span>
-        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+        {saving ? <BrandLoader className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
       </button>
     </div>
   );
@@ -628,7 +629,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <p className="text-xs font-medium text-foreground/80">
             {t('todaysFocus.path.progressLabel')} · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> {t('todaysFocus.path.actionsLabel')}
           </p>
-          {generating && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
+          {generating && <BrandLoader className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
         </div>
       )}
 

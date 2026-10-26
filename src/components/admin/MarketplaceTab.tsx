@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
-import { Loader2, EyeOff, Eye } from 'lucide-react';
+import { EyeOff, Eye } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -80,7 +81,7 @@ export function MarketplaceTab() {
       <CardContent className="space-y-3">
         <Input placeholder="Search by name or email" value={search} onChange={(e) => setSearch(e.target.value)} />
         {loading ? (
-          <div className="flex justify-center py-8"><Loader2 className="h-5 w-5 animate-spin" /></div>
+          <div className="flex justify-center py-8"><BrandLoader className="h-5 w-5 animate-spin" /></div>
         ) : shown.length === 0 ? (
           <p className="text-sm text-muted-foreground py-6 text-center">No listed therapists.</p>
         ) : (

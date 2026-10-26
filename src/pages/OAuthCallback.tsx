@@ -1,8 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react'
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '@/integrations/supabase/client'
-import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
+import { CheckCircle2, AlertCircle } from 'lucide-react'
 
 export default function OAuthCallback() {
   const { t } = useTranslation('common')
@@ -60,7 +61,7 @@ export default function OAuthCallback() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-6">
       <div className="max-w-sm w-full rounded-2xl border border-border bg-card p-8 text-center space-y-4">
-        {status === 'working' && <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />}
+        {status === 'working' && <BrandLoader className="mx-auto h-8 w-8 animate-spin text-primary" />}
         {status === 'success' && <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />}
         {status === 'error' && <AlertCircle className="mx-auto h-8 w-8 text-destructive" />}
         <h1 className="text-lg font-semibold text-foreground">

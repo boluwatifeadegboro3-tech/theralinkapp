@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { format } from '@/lib/dateFormat';
-import { CalendarIcon, Video, Loader2 } from 'lucide-react';
+import { CalendarIcon, Video } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -222,7 +223,7 @@ export function ScheduleVideoModal({
             {t('scheduleVideoModal.cancel')}
           </Button>
           <Button onClick={handleSchedule} disabled={loading || !date}>
-            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {loading && <BrandLoader className="mr-2 h-4 w-4 animate-spin" />}
             {t('scheduleVideoModal.scheduleSessionBtn')}
           </Button>
         </DialogFooter>

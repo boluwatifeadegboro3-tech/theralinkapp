@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, X, Loader2 } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -93,7 +94,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
 
         {loading ? (
           <div className="py-10 flex justify-center">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : !data ? (
           <p className="text-sm text-muted-foreground py-4">{t('clientRequestPreviewDialog.unavailable')}</p>

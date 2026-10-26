@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
-import { Bookmark, BookmarkCheck, Loader2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -82,7 +83,7 @@ export function BookmarkButton({
         className={cn('gap-2', className)}
       >
         {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <BrandLoader className="h-4 w-4 animate-spin" />
         ) : isBookmarked ? (
           <BookmarkCheck className="h-4 w-4 text-primary" />
         ) : (
@@ -106,7 +107,7 @@ export function BookmarkButton({
       aria-label={isBookmarked ? t('bookmarkButton.ariaRemove') : t('bookmarkButton.ariaAdd')}
     >
       {isLoading ? (
-        <Loader2 className="h-5 w-5 animate-spin" />
+        <BrandLoader className="h-5 w-5 animate-spin" />
       ) : isBookmarked ? (
         <BookmarkCheck className="h-5 w-5 fill-current" />
       ) : (

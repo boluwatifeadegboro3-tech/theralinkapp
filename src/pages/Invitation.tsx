@@ -6,9 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import {
-  UserPlus, Loader2, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail,
-} from 'lucide-react';
+import { UserPlus, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -399,7 +397,7 @@ export default function Invitation() {
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
-                  {ui.kind === 'busy' ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
+                  {ui.kind === 'busy' ? <><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
                 </Button>
                 <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="outline" className="flex-1">
                   {t('invitationPage.decline')}

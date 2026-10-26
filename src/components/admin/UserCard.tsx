@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { memo, useState } from 'react';
-import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban, Loader2 } from 'lucide-react';
+import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -186,7 +187,7 @@ export const UserCard = memo(function UserCard({
           disabled={savingRole}
         >
           <SelectTrigger className="w-32">
-            {savingRole ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <SelectValue />}
+            {savingRole ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : <SelectValue />}
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="user">{t('userCard.selectRoleUser')}</SelectItem>
@@ -203,7 +204,7 @@ export const UserCard = memo(function UserCard({
           onClick={handleAddStrike}
           disabled={addingStrike}
         >
-          {addingStrike && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+          {addingStrike && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
           {t('userCard.addStrike')}
         </Button>
 

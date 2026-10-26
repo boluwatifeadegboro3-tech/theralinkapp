@@ -1,22 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { format } from '@/lib/dateFormat';
 import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
-import { 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
-  User,
-  Mail,
-  Loader2,
-  RefreshCw,
-  ChevronDown,
-  ChevronUp,
-  Phone,
-  Globe,
-  Award,
-  GraduationCap,
-  FileText
-} from 'lucide-react';
+import { CheckCircle2, XCircle, Clock, User, Mail, RefreshCw, ChevronDown, ChevronUp, Phone, Globe, Award, GraduationCap, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -630,7 +616,7 @@ export function TherapistApplicationsTab() {
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <BrandLoader className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : applications.length === 0 ? (
             <EmptyState title={t('therapistApplications.noApplicationsYet')} compact />
@@ -690,7 +676,7 @@ export function TherapistApplicationsTab() {
                             title={missingRequired(checksFor(application)).length > 0 ? 'Required items are missing' : undefined}
                           >
                             {processingId === application.id ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
+                              <BrandLoader className="h-4 w-4 animate-spin" />
                             ) : (
                               <>
                                 <CheckCircle2 className="h-4 w-4 mr-1" />
@@ -747,7 +733,7 @@ export function TherapistApplicationsTab() {
             </Button>
             <Button variant="destructive" onClick={handleReject} disabled={processingId !== null}>
               {processingId !== null ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <BrandLoader className="h-4 w-4 animate-spin" />
               ) : (
                 t('therapistApplications.rejectApplicationBtn')
               )}

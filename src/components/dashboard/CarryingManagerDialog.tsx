@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Plus, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -152,7 +153,7 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
             {t('common:actions.cancel')}
           </Button>
           <Button type="button" onClick={save} disabled={saving}>
-            {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {saving && <BrandLoader className="mr-2 h-4 w-4 animate-spin" />}
             {t('carryingManagerDialog.update')}
           </Button>
         </div>

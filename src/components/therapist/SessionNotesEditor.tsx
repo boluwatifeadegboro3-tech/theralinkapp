@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, Loader2, RefreshCw } from 'lucide-react';
+import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -222,7 +223,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
             className="gap-2 text-primary border-primary/30 hover:bg-primary/5 hover:border-primary/50"
           >
             {drafting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <BrandLoader className="h-3.5 w-3.5 animate-spin" />
             ) : (
               <TheralinkMark className="h-3.5 w-3.5" />
             )}

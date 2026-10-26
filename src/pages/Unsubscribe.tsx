@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Unsubscribe() {
@@ -26,7 +27,7 @@ export default function Unsubscribe() {
       <div className="max-w-md w-full text-center space-y-6 p-8 rounded-2xl border border-border bg-card shadow-sm">
         {status === 'loading' && (
           <>
-            <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto" />
+            <BrandLoader className="w-12 h-12 animate-spin text-primary mx-auto" />
             <h1 className="text-xl font-semibold text-foreground">{t('unsubscribe.processingTitle')}</h1>
             <p className="text-muted-foreground">{t('unsubscribe.processingBody')}</p>
           </>

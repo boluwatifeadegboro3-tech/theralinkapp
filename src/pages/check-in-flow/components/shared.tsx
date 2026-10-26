@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useRef, useState } from 'react';
-import { X, Mic, Square, ArrowRight, ArrowLeft, Loader2 } from 'lucide-react';
+import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
@@ -264,7 +265,7 @@ export function ContinueButton({ onClick, disabled, label, loading }: { onClick:
       }}
     >
       <span>{label ?? t('checkInFlow.continueButton')}</span>
-      {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+      {loading ? <BrandLoader className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
     </button>
   );
 }

@@ -1,9 +1,10 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useMemo, ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward, IdCard } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward, IdCard } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -933,7 +934,7 @@ export default function TherapistOnboarding() {
                     <div className="flex items-center gap-2">
                       <Input type="file" accept="image/*" disabled={photoUploading}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
-                      {photoUploading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+                      {photoUploading && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
                     </div>
                   </Field>
                   <Field label={tr('onboarding.step3.displayNameLabel')}>
@@ -1353,7 +1354,7 @@ export default function TherapistOnboarding() {
               </Button>
             ) : (
               <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1 min-w-[160px]">
-                {submitting ? (<><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {tr('onboarding.nav.submitting')}</>) : (<>{tr('onboarding.nav.submitForReview')} <ArrowRight className="h-4 w-4" /></>)}
+                {submitting ? (<><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {tr('onboarding.nav.submitting')}</>) : (<>{tr('onboarding.nav.submitForReview')} <ArrowRight className="h-4 w-4" /></>)}
               </Button>
             )}
           </div>

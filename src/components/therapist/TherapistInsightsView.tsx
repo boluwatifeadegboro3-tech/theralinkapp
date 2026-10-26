@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, CheckCircle2, X, StickyNote } from 'lucide-react';
+import { CheckCircle2, X, StickyNote } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -128,7 +129,7 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
 
       {loading ? (
         <div className="rounded-2xl border bg-card p-8 flex items-center justify-center text-muted-foreground text-sm">
-          <Loader2 className="h-4 w-4 animate-spin mr-2" /> {t('therapistInsightsView.loadingInsights')}
+          <BrandLoader className="h-4 w-4 animate-spin mr-2" /> {t('therapistInsightsView.loadingInsights')}
         </div>
       ) : grouped.length === 0 ? (
         <div className="rounded-2xl border bg-card p-8 text-center text-sm text-muted-foreground">

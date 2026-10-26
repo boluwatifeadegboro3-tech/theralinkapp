@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -157,7 +158,7 @@ export default function Reflect() {
             >
               {loadingQ1 ? (
                 <div style={{ textAlign: 'center', color: INK_MUTED }}>
-                  <Loader2 className="h-5 w-5 animate-spin inline" />
+                  <BrandLoader className="h-5 w-5 animate-spin inline" />
                 </div>
               ) : (
                 <>
@@ -207,7 +208,7 @@ export default function Reflect() {
                           cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                         }}
                       >
-                        {loadingQ2 ? <Loader2 className="h-4 w-4 animate-spin" /> : t('reflectPage.done')}
+                        {loadingQ2 ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('reflectPage.done')}
                       </button>
                     </div>
                   )}
@@ -267,7 +268,7 @@ export default function Reflect() {
                       cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                     }}
                   >
-                    {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : t('reflectPage.saveReflection')}
+                    {saving ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('reflectPage.saveReflection')}
                   </button>
                 </div>
               )}

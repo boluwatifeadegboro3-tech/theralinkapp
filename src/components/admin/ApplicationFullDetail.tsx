@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { format } from '@/lib/dateFormat';
-import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling, IdCard } from 'lucide-react';
+import { BadgeCheck, CalendarClock, FileDown, PoundSterling, IdCard } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
@@ -87,7 +88,7 @@ function DocumentLinks({ paths, bucket = 'therapist-credentials' }: { paths: str
   if (loading) {
     return (
       <p className="text-xs text-muted-foreground flex items-center gap-2">
-        <Loader2 className="h-3 w-3 animate-spin" /> {t('applicationFullDetail.preparingLinks')}
+        <BrandLoader className="h-3 w-3 animate-spin" /> {t('applicationFullDetail.preparingLinks')}
       </p>
     );
   }

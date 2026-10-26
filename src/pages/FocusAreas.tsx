@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, X, ArrowLeft, Plus, Loader2 } from 'lucide-react';
+import { Check, X, ArrowLeft, Plus } from 'lucide-react';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { supabase } from '@/integrations/supabase/client';
@@ -262,7 +263,7 @@ export default function FocusAreas() {
 
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
-            <Loader2 className="h-4 w-4 animate-spin" /> {t('focusAreasPage.loading')}
+            <BrandLoader className="h-4 w-4 animate-spin" /> {t('focusAreasPage.loading')}
           </div>
         ) : (
           <>

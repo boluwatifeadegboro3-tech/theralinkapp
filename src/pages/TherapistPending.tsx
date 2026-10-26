@@ -1,10 +1,11 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck, EyeOff, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck, EyeOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';

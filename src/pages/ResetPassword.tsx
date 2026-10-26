@@ -1,8 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
-import { Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, AlertTriangle, Loader2 } from 'lucide-react';
+import { Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -146,7 +147,7 @@ export default function ResetPassword() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="flex items-center gap-3 text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <BrandLoader className="h-4 w-4 animate-spin" />
           <span className="text-sm">{t('resetLink.verifying')}</span>
         </div>
       </div>
@@ -290,7 +291,7 @@ export default function ResetPassword() {
                 <Button type="submit" variant="hero" className="w-full" disabled={submitting}>
                   {submitting ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <BrandLoader className="h-4 w-4 animate-spin" />
                       {t('updatePassword.updating')}
                     </>
                   ) : (

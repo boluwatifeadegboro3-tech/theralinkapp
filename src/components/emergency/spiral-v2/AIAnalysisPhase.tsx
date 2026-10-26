@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Loader2, AlertCircle, Heart } from 'lucide-react';
+import { Send, AlertCircle, Heart } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -193,7 +194,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
                 rows={1}
               />
               <Button onClick={sendMessage} disabled={!input.trim() || sending} size="icon" className="shrink-0">
-                {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {sending ? <BrandLoader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
             </div>
           </div>

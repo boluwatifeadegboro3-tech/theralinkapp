@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Send, Loader2 } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -186,7 +187,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
 
           <Button variant="hero" className="w-full" onClick={handleSubmit} disabled={submitting}>
             {submitting ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <BrandLoader className="w-4 h-4 mr-2 animate-spin" />
             ) : (
               <Send className="w-4 h-4 mr-2" />
             )}
