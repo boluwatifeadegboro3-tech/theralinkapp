@@ -185,6 +185,8 @@ export function MonthInReview() {
 
       {/* In-app view: full detail for the person's own reflection, never captured for sharing. */}
       <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} />
+      <MonthDetail />
+
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
           tags, with a search prompt in place of the "most present" line. */}
