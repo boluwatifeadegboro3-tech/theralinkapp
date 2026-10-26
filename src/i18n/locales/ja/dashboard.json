@@ -2438,7 +2438,8 @@
       "helpsTitle": "役に立っていること",
       "helpsSubtitle": "あなた自身のフィードバックに裏付けられたものだけです — 一般的な提案は表示されません。",
       "combinedPatternsTitle": "繰り返し現れるもの",
-      "comparedTitle": "前の期間との比較"
+      "comparedTitle": "前の期間との比較",
+      "focusTitle": "あなたのフォーカス"
     },
     "tabs": {
       "patterns": "パターン",
@@ -2485,7 +2486,8 @@
     "moodTrend": {
       "title": "気分の推移",
       "notEnoughData": "傾向を表示するには気分のチェックインがまだ足りません。",
-      "tooltip": "気分: {{score}}/10"
+      "tooltip": "気分: {{score}}/10",
+      "sessionDay": "マークされた日はセラピーセッションがありました"
     },
     "streak": {
       "none": "今日チェックインして連続記録を始めましょう。",

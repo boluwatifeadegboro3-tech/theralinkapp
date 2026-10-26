@@ -2437,7 +2437,8 @@
       "helpsTitle": "Cosa aiuta",
       "helpsSubtitle": "Solo ciò che il tuo stesso feedback conferma — mai un suggerimento generico.",
       "combinedPatternsTitle": "Cosa continua a emergere",
-      "comparedTitle": "Rispetto al periodo precedente"
+      "comparedTitle": "Rispetto al periodo precedente",
+      "focusTitle": "Il tuo obiettivo"
     },
     "tabs": {
       "patterns": "Schemi",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "Umore nel tempo",
       "notEnoughData": "Non ci sono ancora abbastanza check-in sull'umore per mostrare una tendenza.",
-      "tooltip": "Umore: {{score}}/10"
+      "tooltip": "Umore: {{score}}/10",
+      "sessionDay": "I giorni contrassegnati avevano una sessione di terapia"
     },
     "streak": {
       "none": "Fai un check-in oggi per iniziare una serie.",

@@ -2437,7 +2437,8 @@
       "helpsTitle": "Wat helpt",
       "helpsSubtitle": "Alleen wat je eigen feedback bevestigt — nooit een algemene suggestie.",
       "combinedPatternsTitle": "Wat steeds terugkomt",
-      "comparedTitle": "Vergeleken met de vorige periode"
+      "comparedTitle": "Vergeleken met de vorige periode",
+      "focusTitle": "Jouw focus"
     },
     "tabs": {
       "patterns": "Patronen",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "Stemming in de tijd",
       "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
-      "tooltip": "Stemming: {{score}}/10"
+      "tooltip": "Stemming: {{score}}/10",
+      "sessionDay": "Gemarkeerde dagen hadden een therapiesessie"
     },
     "streak": {
       "none": "Check vandaag in om een reeks te starten.",

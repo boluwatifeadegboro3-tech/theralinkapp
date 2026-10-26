@@ -2435,7 +2435,8 @@
       "helpsTitle": "Apa yang membantu",
       "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum.",
       "combinedPatternsTitle": "Yang terus muncul",
-      "comparedTitle": "Dibandingkan dengan periode sebelumnya"
+      "comparedTitle": "Dibandingkan dengan periode sebelumnya",
+      "focusTitle": "Fokus Anda"
     },
     "tabs": {
       "patterns": "Pola",
@@ -2482,7 +2483,8 @@
     "moodTrend": {
       "title": "Suasana hati dari waktu ke waktu",
       "notEnoughData": "Belum cukup catatan suasana hati untuk menunjukkan tren.",
-      "tooltip": "Suasana hati: {{score}}/10"
+      "tooltip": "Suasana hati: {{score}}/10",
+      "sessionDay": "Hari yang ditandai memiliki sesi terapi"
     },
     "streak": {
       "none": "Check-in hari ini untuk memulai rangkaian.",

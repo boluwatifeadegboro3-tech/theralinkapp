@@ -2437,7 +2437,8 @@
       "helpsTitle": "Qué ayuda",
       "helpsSubtitle": "Solo lo que tu propio comentario respalda — nunca una sugerencia genérica.",
       "combinedPatternsTitle": "Lo que sigue apareciendo",
-      "comparedTitle": "Comparado con el período anterior"
+      "comparedTitle": "Comparado con el período anterior",
+      "focusTitle": "Tu enfoque"
     },
     "tabs": {
       "patterns": "Patrones",
@@ -2484,7 +2485,8 @@
     "moodTrend": {
       "title": "Estado de ánimo a lo largo del tiempo",
       "notEnoughData": "Aún no hay suficientes registros de ánimo para mostrar una tendencia.",
-      "tooltip": "Ánimo: {{score}}/10"
+      "tooltip": "Ánimo: {{score}}/10",
+      "sessionDay": "Los días marcados tuvieron una sesión de terapia"
     },
     "streak": {
       "none": "Haz un check-in hoy para empezar una racha.",

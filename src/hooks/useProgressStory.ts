@@ -32,6 +32,8 @@ export interface ProgressStory {
   daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; goingWell: PatternItem[]; helps: HelpItem[];
   focusAreas: string[]; journey: JourneyItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[];
   wellbeingScore: number | null; previousWellbeingScore: number | null;
+  /** Dates (YYYY-MM-DD) within the selected range with a completed therapy session, for the trend chart's session markers. */
+  sessionDates: string[];
 }
 
 /**
@@ -172,7 +174,7 @@ export function useProgressStory(range: StoryRange) {
       // the latest.
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
-      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes] = await Promise.all([
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes, therapistClientsRes] = await Promise.all([
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
@@ -202,7 +204,23 @@ export function useProgressStory(range: StoryRange) {
         // above stays window-scoped for the wellbeing-score signal, which
         // needs a genuine current-vs-previous comparison.
         supabase.from('user_memory_facts' as any).select('kind, subject, detail, meta, mention_count, last_seen_at').eq('user_id', user!.id).eq('user_forgotten', false).gte('last_seen_at', habitLookbackStart.toISOString()).order('mention_count', { ascending: false }).limit(150),
+        // A client can have more than one active therapist connection, and
+        // completed-session rows key off therapist_clients.id rather than
+        // this user's own id directly — fetch every active connection's id
+        // first so the session-dates lookup right below can cover all of
+        // them, not just the first one useLinkedTherapist() would return.
+        supabase.from('therapist_clients').select('id').eq('client_user_id', user!.id).eq('status', 'active'),
       ]);
+      const therapistClientIds = ((therapistClientsRes.data ?? []) as { id: string }[]).map((row) => row.id);
+      // Session-day markers on the trend chart — "my mood dipped right
+      // before/after a session" is exactly the kind of correlation this page
+      // exists to surface, and until now nothing on it showed which days had
+      // a session at all. A separate query rather than folding into the
+      // batch above since it depends on therapistClientIds resolving first.
+      const sessionsRes = therapistClientIds.length
+        ? await supabase.from('therapist_client_video_sessions').select('scheduled_for').in('therapist_client_id', therapistClientIds).eq('status', 'completed').gte('scheduled_for', start.toISOString())
+        : { data: [] as { scheduled_for: string }[] };
+      const sessionDates = [...new Set((sessionsRes.data ?? []).map((row) => dayKey(new Date(row.scheduled_for))))];
       const all = (entriesRes.data ?? []) as any[];
       const current = all.filter((row) => row.created_at >= start.toISOString());
       const previous = all.filter((row) => row.created_at < start.toISOString());
@@ -817,7 +835,7 @@ export function useProgressStory(range: StoryRange) {
         memoryFactKinds: previousMemoryFacts.map((f) => String(f.kind ?? '')),
       });
 
-      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore };
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore, sessionDates };
     },
   });
 }

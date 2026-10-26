@@ -1,19 +1,27 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceDot } from 'recharts';
 import { format } from '@/lib/dateFormat';
 import type { DayPoint } from '@/hooks/useProgressStory';
 
 /**
  * Mood across the selected range as a soft area chart, with three plain
  * summary figures (average, highest, lowest) computed only from real logs.
+ * `sessionDates` (completed therapy sessions, from useProgressStory) are
+ * marked above their day's point so a mood dip/lift around a session is
+ * visible at a glance, not just inferable from memory.
  */
-export function MoodTrendChart({ daily }: { daily: DayPoint[] }) {
+export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]; sessionDates?: string[] }) {
   const { t } = useTranslation('dashboard');
 
   const points = useMemo(
     () => daily.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value })),
     [daily],
+  );
+  const sessionDateSet = useMemo(() => new Set(sessionDates), [sessionDates]);
+  const sessionMarkers = useMemo(
+    () => points.filter((p) => sessionDateSet.has(p.date) && p.mood != null),
+    [points, sessionDateSet],
   );
   const logged = points.map((p) => p.mood).filter((m): m is number => m != null);
   const tickInterval = Math.max(0, Math.ceil(points.length / 6) - 1);
@@ -70,9 +78,27 @@ export function MoodTrendChart({ daily }: { daily: DayPoint[] }) {
               }}
             />
             <Area type="monotone" dataKey="mood" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#moodFill)" connectNulls dot={{ r: 3, fill: 'hsl(var(--primary))', stroke: 'hsl(var(--card))', strokeWidth: 1.5 }} activeDot={{ r: 5 }} />
+            {sessionMarkers.map((marker) => (
+              <ReferenceDot
+                key={marker.date}
+                x={marker.label}
+                y={marker.mood as number}
+                r={5}
+                fill="none"
+                stroke="hsl(var(--primary))"
+                strokeWidth={2}
+                isFront
+              />
+            ))}
           </AreaChart>
         </ResponsiveContainer>
       </div>
+      {sessionMarkers.length > 0 && (
+        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-primary" aria-hidden="true" />
+          {t('growthPage.moodTrend.sessionDay')}
+        </p>
+      )}
     </div>
   );
 }

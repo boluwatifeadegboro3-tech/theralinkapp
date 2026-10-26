@@ -2438,7 +2438,8 @@
       "helpsTitle": "Was hilft",
       "helpsSubtitle": "Nur das, was Ihr eigenes Feedback bestätigt — nie ein allgemeiner Vorschlag.",
       "combinedPatternsTitle": "Was immer wieder auftaucht",
-      "comparedTitle": "Vergleich zum letzten Zeitraum"
+      "comparedTitle": "Vergleich zum letzten Zeitraum",
+      "focusTitle": "Dein Fokus"
     },
     "tabs": {
       "patterns": "Muster",
@@ -2485,7 +2486,8 @@
     "moodTrend": {
       "title": "Stimmung im Zeitverlauf",
       "notEnoughData": "Noch nicht genug Stimmungs-Check-ins für einen Trend.",
-      "tooltip": "Stimmung: {{score}}/10"
+      "tooltip": "Stimmung: {{score}}/10",
+      "sessionDay": "Markierte Tage hatten eine Therapiesitzung"
     },
     "streak": {
       "none": "Mach heute einen Check-in, um eine Serie zu starten.",
