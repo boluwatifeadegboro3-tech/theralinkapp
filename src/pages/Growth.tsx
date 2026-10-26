@@ -268,7 +268,7 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
       <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={TheralinkMark} />
-      <RealLifeList items={real.data?.helps} title="What you said helped" />
+      <RealLifeList items={real.data?.helps} title="What helped in your life and in Theralink" />
       {helps.length ? (
         <div className="mt-4 space-y-5">
           {proven.length > 0 && (
@@ -305,10 +305,12 @@ function HelpsCard({ helps }: { helps: HelpItem[] }) {
  * and legend. What's changing's "Carrying" sub-section lives inside its
  * tab rather than as a nested card-within-a-card.
  */
-function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitImpacts }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[] }) {
+function PatternsTabsCard({ patterns: rawPatterns, goingWell: rawGoingWell, changes, carryingTrends, habitImpacts }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[] }) {
   const { t } = useTranslation('dashboard');
   const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
   const real = useRealLifeInsights();
+  const patterns = withoutGeneric(rawPatterns);
+  const goingWell = withoutGeneric(rawGoingWell);
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
@@ -357,7 +359,7 @@ function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends, habitI
         <>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.changesSubtitle')}</p>
           <RealLifeList items={real.data?.changing} />
-          {changes.length === 0 && carryingTrends.length === 0 && habitImpacts.length === 0 ? (
+          {changes.length === 0 && carryingTrends.length === 0 && habitImpacts.length === 0 ? (real.data?.changing?.length ? null :
             <Learning text={t('growthPage.learning.changingEmpty')} />
           ) : (
             <>
