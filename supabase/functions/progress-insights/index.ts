@@ -70,6 +70,20 @@ Deno.serve(async (req) => {
   if (userError || !userData.user) return json({ error: "Unauthorized" }, 401);
   const userId = userData.user.id;
 
+  // A transient failure anywhere below (a dropped connection to a query, the
+  // AI gateway, etc.) must never crash the isolate with no response at all —
+  // every other failure path here already degrades to a clean JSON reply;
+  // this catches the rest and does the same, instead of leaving the caller
+  // with nothing (seen in production as a blank Progress page).
+  try {
+    return await handle(authHeader, userId);
+  } catch (e) {
+    console.error("[progress-insights] unhandled", e);
+    return json({ insights: null, reason: "error" });
+  }
+});
+
+async function handle(authHeader: string, userId: string): Promise<Response> {
   const db = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
     global: { headers: { Authorization: authHeader } },
   });
@@ -220,4 +234,4 @@ Rules:
   };
   await db.from("progress_insight_cache").upsert({ user_id: userId, day: today, source_hash: sourceHash, payload: insights });
   return json({ insights });
-});
+}
