@@ -182,17 +182,17 @@ export default function InsightReflection() {
       try {
         window.dispatchEvent(new CustomEvent('theralink:reflection-saved'));
       } catch {/* ignore */}
-      void import('@/lib/interventionOutcomes').then(({ logInterventionOutcome }) =>
-        logInterventionOutcome('reflection', user.id).catch(() => {}),
-      );
-      void import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({
+      void import('@/lib/interventionOutcomes')
+        .then(({ logInterventionOutcome }) => logInterventionOutcome('reflection', user.id))
+        .catch(() => {});
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({
           text: [notice?.body, ...questions.map((q, i) => `${q}\n${answers[i]?.trim() ?? ''}`)]
             .filter(Boolean)
             .join('\n\n'),
           source_type: 'reflection',
-        }),
-      );
+        }))
+        .catch(() => {});
 
       setSaved({
         savedAt: new Date().toISOString(),

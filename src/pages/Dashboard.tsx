@@ -142,11 +142,13 @@ export default function Dashboard() {
     if (!pending) return;
     try { sessionStorage.removeItem('theralink_welcome_confetti'); } catch {}
     const t = setTimeout(() => {
-      void import('canvas-confetti').then(({ default: confetti }) => {
-        const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
-        confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
-        setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
-      });
+      void import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
+          confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
+          setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
+        })
+        .catch(() => {/* purely decorative: never surfaces to the person */});
     }, 250);
     return () => clearTimeout(t);
   }, []);

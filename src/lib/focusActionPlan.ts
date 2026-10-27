@@ -18,9 +18,9 @@ export async function completeFocusRecommendation(id: string, userId?: string | 
     if (error) { console.warn('completeFocusRecommendation failed', error); return; }
     supabase.functions.invoke('update-intelligence-profile', { body: {} }).catch(() => {});
     if (userId) {
-      void import('@/lib/interventionOutcomes').then(({ logInterventionOutcome }) =>
-        logInterventionOutcome('focus_slot', userId).catch(() => {}),
-      );
+      void import('@/lib/interventionOutcomes')
+        .then(({ logInterventionOutcome }) => logInterventionOutcome('focus_slot', userId))
+        .catch(() => {});
     }
     // Lets a still-mounted dashboard (e.g. open in another tab) pick up
     // the change — useFocusActionPlan listens for this same event after

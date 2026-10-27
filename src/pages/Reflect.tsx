@@ -83,9 +83,9 @@ export default function Reflect() {
 
       void fireMilestone('first_reflection');
       try { window.dispatchEvent(new CustomEvent('theralink:reflection-saved')); } catch {}
-      import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({ text: `${q1}\n${a1}\n\n${q2}\n${a2}`, source_type: 'reflection' })
-      );
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({ text: `${q1}\n${a1}\n\n${q2}\n${a2}`, source_type: 'reflection' }))
+        .catch(() => {/* non-critical: never surfaces to the person reflecting */});
       toast({ title: t('reflectPage.savedTitle'), description: t('reflectPage.savedDescription') });
       navigate('/history', { replace: true });
     } catch (e: any) {

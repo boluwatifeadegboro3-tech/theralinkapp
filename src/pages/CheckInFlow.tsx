@@ -507,13 +507,13 @@ export default function CheckInFlow() {
       }
     }
 
-    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-      fireActivation('first_check_in', user?.id, { source: 'conversational' }),
-    );
+    void import('@/lib/activationAnalytics')
+      .then(({ fireActivation }) => fireActivation('first_check_in', user?.id, { source: 'conversational' }))
+      .catch(() => {/* non-critical: never surfaces to the person checking in */});
     if (transcriptText.trim().length >= 12) {
-      import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({ text: transcriptText, source_type: 'check_in', source_id: data?.id ?? undefined })
-      );
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({ text: transcriptText, source_type: 'check_in', source_id: data?.id ?? undefined }))
+        .catch(() => {/* non-critical: never surfaces to the person checking in */});
     }
     return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
   };
