@@ -239,6 +239,7 @@ export default function Anger() {
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
           <MomentReflection
             momentId="anger"
+            engaged={seconds < 90 || !!vent.trim()}
             textColor="rgba(247,244,239,0.9)"
             pillBg="rgba(247,244,239,0.15)"
             pillBorder="rgba(247,244,239,0.35)"
