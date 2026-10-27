@@ -244,7 +244,7 @@ export default function AppGuide() {
               >
                 <CardContent className="py-4 px-4">
                   <div className="flex items-start gap-3">
-                    <div className={`flex-shrink-0 w-9 h-9 rounded-xl ${feature.bg} flex items-center justify-center`}>
+                    <div className={`shrink-0 w-9 h-9 rounded-xl ${feature.bg} flex items-center justify-center`}>
                       <feature.icon className={`h-4.5 w-4.5 ${feature.color}`} />
                     </div>
                     <div className="flex-1 min-w-0">

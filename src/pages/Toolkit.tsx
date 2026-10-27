@@ -93,7 +93,7 @@ export default function Toolkit() {
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-14 items-center gap-3 px-4">
           {hubNav && view === 'exercises' ? (
             <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>

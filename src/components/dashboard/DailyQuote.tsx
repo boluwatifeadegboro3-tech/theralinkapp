@@ -59,7 +59,7 @@ export function DailyQuote() {
       <Card className={`relative overflow-hidden border-none shadow-sm bg-gradient-to-br ${gradientClass}`}>
         <CardContent className="p-5">
           <div className="flex items-start gap-3">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-background/60 flex items-center justify-center text-xl">
+            <div className="shrink-0 w-10 h-10 rounded-full bg-background/60 flex items-center justify-center text-xl">
               {emoji}
             </div>
             <div className="flex-1 min-w-0">

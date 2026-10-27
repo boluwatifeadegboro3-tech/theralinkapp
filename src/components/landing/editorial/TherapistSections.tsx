@@ -9,7 +9,7 @@ const STEP_KEYS = ['createProfile', 'inviteClients', 'receiveUpdates', 'beDiscov
 function Tick() {
   return (
     <span
-      className="flex-shrink-0 w-[18px] h-[18px] rounded-full flex items-center justify-center mt-[3px]"
+      className="shrink-0 w-[18px] h-[18px] rounded-full flex items-center justify-center mt-[3px]"
       style={{ background: 'var(--ll-sage-light)' }}
       aria-hidden="true"
     >
@@ -135,7 +135,7 @@ export function TherapistHowItWorks() {
               style={{ borderTop: i === 0 ? 'none' : '1px solid var(--ll-border)' }}
             >
               <span
-                className="font-display text-[20px] leading-none pt-0.5 w-6 flex-shrink-0"
+                className="font-display text-[20px] leading-none pt-0.5 w-6 shrink-0"
                 style={{ color: 'var(--ll-sage)' }}
               >
                 {i + 1}

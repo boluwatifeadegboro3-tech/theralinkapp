@@ -32,7 +32,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
         className="mx-4 mb-4 p-4 rounded-lg bg-destructive/10 border border-destructive/30"
       >
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5 text-destructive" />
           </div>
           <div className="flex-1">

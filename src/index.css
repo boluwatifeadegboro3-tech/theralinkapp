@@ -1,8 +1,11 @@
 /* Fonts loaded asynchronously via index.html (Cormorant Garamond + Outfit) */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+/* Keep the existing JS config (theme tokens, tailwindcss-animate plugin)
+   instead of rewriting everything into a CSS-first @theme block — this is
+   Tailwind v4's own supported migration path for projects with a config
+   this shaped by CSS variables already. */
+@config "../tailwind.config.ts";
 
 /* ------------------------------------------------------------------
  * Mobile input zoom fix (iOS Safari)

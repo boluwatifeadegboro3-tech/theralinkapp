@@ -16,7 +16,7 @@ const MUTED = 'hsl(var(--ink-muted))';
 export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' }: Props) {
   const wrapperClass =
     variant === 'floating'
-      ? 'hidden lg:block lg:flex-shrink-0 lg:w-[300px] xl:w-[380px] ll-fade-in'
+      ? 'hidden lg:block lg:shrink-0 lg:w-[300px] xl:w-[380px] ll-fade-in'
       : 'lg:hidden mx-auto max-w-[360px] w-full';
 
   if (audience === 'client') return <ClientMock wrapperClass={wrapperClass} variant={variant} />;

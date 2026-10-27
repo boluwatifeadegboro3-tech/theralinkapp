@@ -272,7 +272,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
       <div className="p-6 border-t border-border bg-card/50 backdrop-blur-sm space-y-4">
         <div className="max-w-md mx-auto flex gap-6">
           {currentStep > 0 && (
-            <Button variant="outline" onClick={handleBack} className="flex-shrink-0 px-5">
+            <Button variant="outline" onClick={handleBack} className="shrink-0 px-5">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           )}
