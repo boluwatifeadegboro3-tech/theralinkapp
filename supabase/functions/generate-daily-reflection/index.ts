@@ -30,8 +30,9 @@ const CARRY_LABELS: Record<string, string> = {
   work_stress: "pressure at work",
 };
 
-function labelFor(tag: string): string {
-  return CARRY_LABELS[tag] ?? tag.replace(/[_-]+/g, " ");
+function labelFor(tag: unknown): string {
+  const key = typeof tag === "string" ? tag : String((tag as any)?.label ?? (tag as any)?.id ?? tag ?? "");
+  return CARRY_LABELS[key] ?? key.replace(/[_-]+/g, " ");
 }
 
 function fallbackReflection(ctx: {
