@@ -344,7 +344,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (userRole === 'therapist' && days >= 7) {
         void fireActivation('therapist_d7_return', user.id, { days });
       }
-    });
+    }).catch(() => {/* non-critical: never blocks auth */});
   }, [user, profile?.created_at, profile?.onboarding_completed, userRole]);
 
   const signUp = async (email: string, password: string) => {

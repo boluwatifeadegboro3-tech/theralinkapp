@@ -151,9 +151,9 @@ export default function Invitation() {
         const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
         if (!acceptErr && result.ok) {
           clearPendingInvite();
-          void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-            fireActivation('therapist_invite_accepted', user?.id, { auto: true }),
-          );
+          void import('@/lib/activationAnalytics')
+            .then(({ fireActivation }) => fireActivation('therapist_invite_accepted', user?.id, { auto: true }))
+            .catch(() => {/* non-critical: never surfaces to the person accepting */});
           toast({ title: t('invitationPage.connectedToastTitle'), description: t('invitationPage.connectedToastDescription') });
           navigate('/my-therapist', { replace: true });
           return;
@@ -203,9 +203,9 @@ export default function Invitation() {
     }
 
     clearPendingInvite();
-    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-      fireActivation('therapist_invite_accepted', user?.id, { manual: true }),
-    );
+    void import('@/lib/activationAnalytics')
+      .then(({ fireActivation }) => fireActivation('therapist_invite_accepted', user?.id, { manual: true }))
+      .catch(() => {/* non-critical: never surfaces to the person accepting */});
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
   };

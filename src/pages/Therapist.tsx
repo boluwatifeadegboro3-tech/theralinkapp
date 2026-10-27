@@ -597,9 +597,9 @@ export default function Therapist() {
         );
       }
       // Activation funnel: therapist sent an invitation.
-      void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-        fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }),
-      );
+      void import('@/lib/activationAnalytics')
+        .then(({ fireActivation }) => fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }))
+        .catch(() => {/* non-critical: never surfaces to the therapist */});
 
       if ((data as any)?.mode === 'existing_user') {
         if ((data as any).alreadyConnected) {

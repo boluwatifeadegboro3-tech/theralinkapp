@@ -235,9 +235,9 @@ export function useFocusActionPlan() {
       if (status === "completed") {
         supabase.functions.invoke("update-intelligence-profile", { body: {} }).catch(() => {});
         if (user?.id) {
-          void import("@/lib/interventionOutcomes").then(({ logInterventionOutcome }) =>
-            logInterventionOutcome("focus_slot", user.id).catch(() => {}),
-          );
+          void import("@/lib/interventionOutcomes")
+            .then(({ logInterventionOutcome }) => logInterventionOutcome("focus_slot", user.id))
+            .catch(() => {});
         }
       }
     },

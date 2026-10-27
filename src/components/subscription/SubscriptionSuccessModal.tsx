@@ -36,15 +36,17 @@ export function SubscriptionSuccessModal() {
 
   const triggerConfetti = useCallback(() => {
     // Dynamic import to avoid SSR issues
-    import('canvas-confetti').then((confettiModule) => {
-      const confetti = confettiModule.default;
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#5B9F8D', '#7AB8A8', '#4A8A7A'],
-      });
-    });
+    import('canvas-confetti')
+      .then((confettiModule) => {
+        const confetti = confettiModule.default;
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#5B9F8D', '#7AB8A8', '#4A8A7A'],
+        });
+      })
+      .catch(() => {/* purely decorative: never surfaces to the person */});
   }, []);
 
   useEffect(() => {

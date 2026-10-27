@@ -124,7 +124,7 @@ export function SupportChatContainer() {
     ]).then(async ([{ fireActivation }, { supabase }]) => {
       const { data } = await supabase.auth.getUser();
       if (data.user?.id) void fireActivation('first_thera_chat', data.user.id, {});
-    });
+    }).catch(() => {/* non-critical: never blocks sending the message */});
     sendMessage(message);
   };
 
