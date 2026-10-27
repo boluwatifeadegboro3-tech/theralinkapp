@@ -152,7 +152,7 @@ export function ScheduleVideoModal({
                   disabled={(date) =>
                     date < new Date(new Date().setHours(0, 0, 0, 0))
                   }
-                  initialFocus
+                  autoFocus
                   className="p-3 pointer-events-auto"
                 />
               </PopoverContent>
