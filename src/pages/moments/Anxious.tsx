@@ -9,6 +9,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 
 const CREAM = '#eef3f8';
 const SOFT = 'rgba(238,243,248,0.62)';
@@ -20,7 +21,7 @@ export default function Anxious() {
   const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useMomentState('step', 0);
+  const [step, setStep] = useMomentState('step', () => resumeStepFor('anxious'));
   const [what, setWhat] = useMomentState('what', '');
 
   // Previously discarded the instant the person left this screen — never
@@ -48,6 +49,13 @@ export default function Anxious() {
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
   }, [searchParams]);
+
+  // Surfaces this moment on the dashboard's "Resume" card if the person
+  // leaves part-way through, same as Right Now's other resumable exercises.
+  useEffect(() => {
+    if (done) clearActiveActivity('anxious');
+    else if (step > 0) saveActiveActivity({ id: 'anxious', title: 'Feeling anxious', route: '/moments/anxious', step, total: 3 });
+  }, [step, done]);
 
   useEffect(() => {
     if (step !== 2 || done) return;
@@ -205,6 +213,7 @@ export default function Anxious() {
           </p>
           <MomentReflection
             momentId="anxious"
+            engaged={completedBreaths > 0}
             theraRef={what}
             pillBg="rgba(223,235,245,0.08)"
             pillBorder="rgba(223,235,245,0.22)"

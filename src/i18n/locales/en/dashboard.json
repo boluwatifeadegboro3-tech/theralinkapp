@@ -1,56 +1,56 @@
 {
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": [
-        "That took courage to log. Be gentle with yourself today.",
-        "Naming how you feel is the first step. I'm here.",
-        "Hard days are part of the journey. You showed up. that matters."
-      ],
-      "high_stress_checkin": [
-        "You're carrying a lot right now. Try the breathing reset. it helps.",
-        "Stress noted. Even one slow breath can shift things. You've got this.",
-        "Thank you for checking in honestly. Rest when you can."
-      ],
-      "good_checkin": [
-        "Love to see it. Moments like this are worth savouring.",
-        "You're doing the work. and it shows.",
-        "A good day logged. Keep building on it."
-      ],
-      "module_completed": [
-        "You keep showing up. That matters more than you know.",
-        "One more module down. The progress is real, even when it's subtle.",
-        "Nice work today. Learning this stuff is genuinely hard. well done."
-      ],
-      "streak_3": [
-        "3 days in a row. That's a pattern forming.",
-        "Consistency is the quietest superpower."
-      ],
-      "streak_7": [
-        "A full week. Not because you had to. because you chose to.",
-        "Seven days. That's real commitment. Be proud of that."
-      ],
-      "streak_14": [
-        "Two weeks of showing up for yourself. That's something.",
-        "14 days. The habit is yours now."
-      ],
-      "streak_30": [
-        "30 days. Whatever brought you here. you stayed. That's everything.",
-        "A month of choosing yourself. That's not a streak, that's a life change."
-      ],
-      "challenge_completed": [
-        "Challenge complete. Small wins add up to big shifts.",
-        "Done. You showed up every step of the way."
-      ],
-      "first_checkin": [
-        "Your first check in. Welcome. I'm glad you're here.",
-        "That first step is often the hardest. You did it."
-      ],
-      "trauma_checkin": [
-        "You're safe right now. One breath at a time.",
-        "That was brave to name. You don't have to carry it all today.",
-        "Naming hard things takes real courage. I'm here with you.",
-        "You showed up even with this weight on you. That matters."
-      ]
+      "low_mood_checkin": {
+        "0": "That took courage to log. Be gentle with yourself today.",
+        "1": "Naming how you feel is the first step. I'm here.",
+        "2": "Hard days are part of the journey. You showed up. that matters."
+      },
+      "high_stress_checkin": {
+        "0": "You're carrying a lot right now. Try the breathing reset. it helps.",
+        "1": "Stress noted. Even one slow breath can shift things. You've got this.",
+        "2": "Thank you for checking in honestly. Rest when you can."
+      },
+      "good_checkin": {
+        "0": "Love to see it. Moments like this are worth savouring.",
+        "1": "You're doing the work. and it shows.",
+        "2": "A good day logged. Keep building on it."
+      },
+      "module_completed": {
+        "0": "You keep showing up. That matters more than you know.",
+        "1": "One more module down. The progress is real, even when it's subtle.",
+        "2": "Nice work today. Learning this stuff is genuinely hard. well done."
+      },
+      "streak_3": {
+        "0": "3 days in a row. That's a pattern forming.",
+        "1": "Consistency is the quietest superpower."
+      },
+      "streak_7": {
+        "0": "A full week. Not because you had to. because you chose to.",
+        "1": "Seven days. That's real commitment. Be proud of that."
+      },
+      "streak_14": {
+        "0": "Two weeks of showing up for yourself. That's something.",
+        "1": "14 days. The habit is yours now."
+      },
+      "streak_30": {
+        "0": "30 days. Whatever brought you here. you stayed. That's everything.",
+        "1": "A month of choosing yourself. That's not a streak, that's a life change."
+      },
+      "challenge_completed": {
+        "0": "Challenge complete. Small wins add up to big shifts.",
+        "1": "Done. You showed up every step of the way."
+      },
+      "first_checkin": {
+        "0": "Your first check in. Welcome. I'm glad you're here.",
+        "1": "That first step is often the hardest. You did it."
+      },
+      "trauma_checkin": {
+        "0": "You're safe right now. One breath at a time.",
+        "1": "That was brave to name. You don't have to carry it all today.",
+        "2": "Naming hard things takes real courage. I'm here with you.",
+        "3": "You showed up even with this weight on you. That matters."
+      }
     }
   },
   "journalNewEntryPage": {
@@ -630,11 +630,11 @@
       "smellDefault1": "Light a scented candle",
       "smellDefault2": "Essential oils (lavender)",
       "smellDefault3": "Fresh coffee",
-      "howToSteps": [
-        "Add things that soothe each of your five senses.",
-        "Use the suggested defaults if you're stuck for ideas.",
-        "Save your kit so it's ready whenever you need grounding."
-      ]
+      "howToSteps": {
+        "0": "Add things that soothe each of your five senses.",
+        "1": "Use the suggested defaults if you're stuck for ideas.",
+        "2": "Save your kit so it's ready whenever you need grounding."
+      }
     },
     "safePlace": {
       "title": "Safe Place Visualization",
@@ -661,11 +661,11 @@
       "smell": "Smell",
       "smellQ": "What do you smell?",
       "smellPlaceholder": "e.g., Fresh rain, flowers, the ocean...",
-      "howToSteps": [
-        "Picture a place that feels calm and safe — real or imagined.",
-        "Walk through what you'd see, hear, feel, and smell there.",
-        "Save it so you can return to it any time you feel overwhelmed."
-      ]
+      "howToSteps": {
+        "0": "Picture a place that feels calm and safe — real or imagined.",
+        "1": "Walk through what you'd see, hear, feel, and smell there.",
+        "2": "Save it so you can return to it any time you feel overwhelmed."
+      }
     }
   },
   "moodGoal.hitTitle": "You hit your mood goal! 🎉",
@@ -922,37 +922,37 @@
     "vitals": {
       "heading": "A couple of quick ones",
       "overallLabel": "Overall, how are you doing today?",
-      "overallOptions": [
-        "Really struggling",
-        "Struggling",
-        "Okay",
-        "Pretty good",
-        "Good"
-      ],
+      "overallOptions": {
+        "0": "Really struggling",
+        "1": "Struggling",
+        "2": "Okay",
+        "3": "Pretty good",
+        "4": "Good"
+      },
       "energyLabel": "Energy right now",
-      "energyOptions": [
-        "Very low",
-        "Low",
-        "Medium",
-        "High",
-        "Very high"
-      ],
+      "energyOptions": {
+        "0": "Very low",
+        "1": "Low",
+        "2": "Medium",
+        "3": "High",
+        "4": "Very high"
+      },
       "stressLabel": "How stressed do you feel?",
-      "stressOptions": [
-        "Not at all",
-        "A little",
-        "Moderate",
-        "High",
-        "Very high"
-      ],
+      "stressOptions": {
+        "0": "Not at all",
+        "1": "A little",
+        "2": "Moderate",
+        "3": "High",
+        "4": "Very high"
+      },
       "sleepLabel": "How did you sleep?",
-      "sleepOptions": [
-        "Very poorly",
-        "Poorly",
-        "Okay",
-        "Well",
-        "Very well"
-      ],
+      "sleepOptions": {
+        "0": "Very poorly",
+        "1": "Poorly",
+        "2": "Okay",
+        "3": "Well",
+        "4": "Very well"
+      },
       "needOverall": "Pick how you are doing to carry on."
     },
     "skipLink": "Skip this one",
@@ -1021,20 +1021,20 @@
       "sleepOkay": "Okay",
       "sleepWell": "Well"
     },
-    "wellbeingScale": [
-      "Really struggling",
-      "Struggling",
-      "Okay",
-      "Pretty good",
-      "Good"
-    ],
-    "stressScale": [
-      "Not at all",
-      "A little",
-      "Moderate",
-      "High",
-      "Very high"
-    ],
+    "wellbeingScale": {
+      "0": "Really struggling",
+      "1": "Struggling",
+      "2": "Okay",
+      "3": "Pretty good",
+      "4": "Good"
+    },
+    "stressScale": {
+      "0": "Not at all",
+      "1": "A little",
+      "2": "Moderate",
+      "3": "High",
+      "4": "Very high"
+    },
     "header": {
       "closeCheckIn": "Close check in",
       "previousStep": "Previous step"
@@ -2120,15 +2120,15 @@
     "timeUnit_one": "time",
     "timeUnit_other": "times",
     "thisWeek": "this week",
-    "dayLabels": [
-      "M",
-      "T",
-      "W",
-      "T",
-      "F",
-      "S",
-      "S"
-    ]
+    "dayLabels": {
+      "0": "M",
+      "1": "T",
+      "2": "W",
+      "3": "T",
+      "4": "F",
+      "5": "S",
+      "6": "S"
+    }
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Dismiss reminder prompt",
@@ -2164,22 +2164,22 @@
     "addYourOwnTopicAriaLabel": "Add your own topic",
     "sleepQuestion": "How did you sleep?",
     "sleepHint": "Higher = better sleep",
-    "sleepOptions": [
-      "Very poor",
-      "Poor",
-      "Okay",
-      "Good",
-      "Great"
-    ],
+    "sleepOptions": {
+      "0": "Very poor",
+      "1": "Poor",
+      "2": "Okay",
+      "3": "Good",
+      "4": "Great"
+    },
     "energyQuestion": "Energy right now",
     "energyHint": "Higher = more energy",
-    "energyOptions": [
-      "Empty",
-      "Low",
-      "Steady",
-      "High",
-      "Full"
-    ],
+    "energyOptions": {
+      "0": "Empty",
+      "1": "Low",
+      "2": "Steady",
+      "3": "High",
+      "4": "Full"
+    },
     "saving": "Saving…",
     "logIt": "Log it",
     "exploreFurther": "Want to explore this further?",
@@ -2591,11 +2591,11 @@
   "insightReflectionPage": {
     "defaultTitle": "A reflection",
     "defaultWhy": "This reflection was opened from a Theralink observation.",
-    "defaultQuestions": [
-      "What is coming up for you as you read this?",
-      "When did you first notice this pattern in yourself?",
-      "What would feel supportive to try next?"
-    ],
+    "defaultQuestions": {
+      "0": "What is coming up for you as you read this?",
+      "1": "When did you first notice this pattern in yourself?",
+      "2": "What would feel supportive to try next?"
+    },
     "emotional": {
       "title": "What this is weighing",
       "why": "Theralink noticed this theme returning across recent check-ins. Sitting with it for a moment can help name what is underneath.",
@@ -2748,7 +2748,8 @@
     "saveSuccessDesc": "Theralink will use this to shape what you see.",
     "myDayTitle": "Your usual day",
     "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
-    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11"
+    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11",
+    "notRightNow": "I'd rather not say right now"
   },
   "dashboardPage": {
     "spiraling": "Spiraling?",
@@ -3037,7 +3038,11 @@
       "triedOnceHelped": "Helped the one time you tried it.",
       "triedMultipleHelped": "Helped {{helpful}} of the {{total}} times you tried it.",
       "triedOnceNotEnough": "Tried once so far — Theralink is still learning how this fits for you.",
-      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you."
+      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you.",
+      "worthTrying": "{{label}} helped at least once.",
+      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits.",
+      "momentWorthTrying": "Working through \"{{label}}\" helped at least once.",
+      "momentNotEnoughEvidence": "You worked through \"{{label}}\"; Theralink is still learning how it fits."
     },
     "action": {
       "markedHelpful": "Marked helpful",
@@ -3118,76 +3123,76 @@
   "dailyQuote": {
     "dailyInspiration": "Daily Inspiration",
     "quotes": {
-      "anxiety": [
-        "Anxiety is the dizziness of freedom.",
-        "You don't have to control your thoughts. You just have to stop letting them control you.",
-        "Nothing diminishes anxiety faster than action.",
-        "Worry is like a rocking chair: it gives you something to do but never gets you anywhere.",
-        "The greatest weapon against stress is our ability to choose one thought over another.",
-        "You are not your anxiety. You are the awareness noticing the anxiety.",
-        "Breathe. It's just a bad day, not a bad life.",
-        "This feeling will pass. The fear is real but the danger is not."
-      ],
-      "low_mood": [
-        "Even the darkest night will end and the sun will rise.",
-        "Stars can't shine without darkness.",
-        "The only way out is through.",
-        "You are allowed to be both a masterpiece and a work in progress.",
-        "There is hope, even when your brain tells you there isn't.",
-        "Sometimes the bravest thing you can do is just keep going.",
-        "Healing is not linear. Every small step matters.",
-        "You've survived 100% of your worst days. You're doing better than you think."
-      ],
-      "burnout": [
-        "Rest is not idleness... it is sometimes necessary to keep going.",
-        "You can't pour from an empty cup. Take care of yourself first.",
-        "Almost everything will work again if you unplug it for a few minutes, including you.",
-        "It's okay to take a break. You are not a machine.",
-        "Self-care is not selfish. You cannot serve from an empty vessel.",
-        "Burnout is nature's way of telling you that you've been going through the motions.",
-        "The time to relax is when you don't have time for it.",
-        "Your worth is not measured by your productivity."
-      ],
-      "relationships": [
-        "The greatest thing you'll ever learn is just to love and be loved in return.",
-        "We are most alive when we're in love.",
-        "The quality of your life is the quality of your relationships.",
-        "Connection is why we're here; it gives purpose and meaning to our lives.",
-        "People don't always need advice. Sometimes they just need a hand to hold.",
-        "Healthy boundaries are not walls. They are gates.",
-        "The best relationships are the ones where you can be yourself.",
-        "Not all storms come to disrupt your life, some come to clear your path."
-      ],
-      "self_worth": [
-        "You are enough just as you are.",
-        "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
-        "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
-        "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
-        "You are not a drop in the ocean. You are the entire ocean in a drop.",
-        "Owning our story and loving ourselves through that process is the bravest thing we'll ever do.",
-        "Your value doesn't decrease based on someone's inability to see your worth.",
-        "You don't have to be perfect to be worthy of love and belonging."
-      ],
-      "clarity": [
-        "The mind is everything. What you think you become.",
-        "Clarity comes from engagement, not thought.",
-        "In the middle of difficulty lies opportunity.",
-        "The clearer you are, the faster you'll get there.",
-        "Sometimes you have to let go to see clearly.",
-        "Understanding is the first step to acceptance.",
-        "When you can't control what's happening, control how you respond.",
-        "The answers you seek never come when the mind is busy."
-      ],
-      "general": [
-        "Every day is a new beginning. Take a deep breath and start again.",
-        "Be gentle with yourself. You're doing the best you can.",
-        "Progress, not perfection.",
-        "Small steps every day lead to big changes.",
-        "You are braver than you believe, stronger than you seem, and smarter than you think.",
-        "The journey of a thousand miles begins with a single step.",
-        "It does not matter how slowly you go as long as you do not stop.",
-        "Your present circumstances don't determine where you can go; they merely determine where you start."
-      ]
+      "anxiety": {
+        "0": "Anxiety is the dizziness of freedom.",
+        "1": "You don't have to control your thoughts. You just have to stop letting them control you.",
+        "2": "Nothing diminishes anxiety faster than action.",
+        "3": "Worry is like a rocking chair: it gives you something to do but never gets you anywhere.",
+        "4": "The greatest weapon against stress is our ability to choose one thought over another.",
+        "5": "You are not your anxiety. You are the awareness noticing the anxiety.",
+        "6": "Breathe. It's just a bad day, not a bad life.",
+        "7": "This feeling will pass. The fear is real but the danger is not."
+      },
+      "low_mood": {
+        "0": "Even the darkest night will end and the sun will rise.",
+        "1": "Stars can't shine without darkness.",
+        "2": "The only way out is through.",
+        "3": "You are allowed to be both a masterpiece and a work in progress.",
+        "4": "There is hope, even when your brain tells you there isn't.",
+        "5": "Sometimes the bravest thing you can do is just keep going.",
+        "6": "Healing is not linear. Every small step matters.",
+        "7": "You've survived 100% of your worst days. You're doing better than you think."
+      },
+      "burnout": {
+        "0": "Rest is not idleness... it is sometimes necessary to keep going.",
+        "1": "You can't pour from an empty cup. Take care of yourself first.",
+        "2": "Almost everything will work again if you unplug it for a few minutes, including you.",
+        "3": "It's okay to take a break. You are not a machine.",
+        "4": "Self-care is not selfish. You cannot serve from an empty vessel.",
+        "5": "Burnout is nature's way of telling you that you've been going through the motions.",
+        "6": "The time to relax is when you don't have time for it.",
+        "7": "Your worth is not measured by your productivity."
+      },
+      "relationships": {
+        "0": "The greatest thing you'll ever learn is just to love and be loved in return.",
+        "1": "We are most alive when we're in love.",
+        "2": "The quality of your life is the quality of your relationships.",
+        "3": "Connection is why we're here; it gives purpose and meaning to our lives.",
+        "4": "People don't always need advice. Sometimes they just need a hand to hold.",
+        "5": "Healthy boundaries are not walls. They are gates.",
+        "6": "The best relationships are the ones where you can be yourself.",
+        "7": "Not all storms come to disrupt your life, some come to clear your path."
+      },
+      "self_worth": {
+        "0": "You are enough just as you are.",
+        "1": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+        "2": "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
+        "3": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+        "4": "You are not a drop in the ocean. You are the entire ocean in a drop.",
+        "5": "Owning our story and loving ourselves through that process is the bravest thing we'll ever do.",
+        "6": "Your value doesn't decrease based on someone's inability to see your worth.",
+        "7": "You don't have to be perfect to be worthy of love and belonging."
+      },
+      "clarity": {
+        "0": "The mind is everything. What you think you become.",
+        "1": "Clarity comes from engagement, not thought.",
+        "2": "In the middle of difficulty lies opportunity.",
+        "3": "The clearer you are, the faster you'll get there.",
+        "4": "Sometimes you have to let go to see clearly.",
+        "5": "Understanding is the first step to acceptance.",
+        "6": "When you can't control what's happening, control how you respond.",
+        "7": "The answers you seek never come when the mind is busy."
+      },
+      "general": {
+        "0": "Every day is a new beginning. Take a deep breath and start again.",
+        "1": "Be gentle with yourself. You're doing the best you can.",
+        "2": "Progress, not perfection.",
+        "3": "Small steps every day lead to big changes.",
+        "4": "You are braver than you believe, stronger than you seem, and smarter than you think.",
+        "5": "The journey of a thousand miles begins with a single step.",
+        "6": "It does not matter how slowly you go as long as you do not stop.",
+        "7": "Your present circumstances don't determine where you can go; they merely determine where you start."
+      }
     }
   },
   "supportPath": {
@@ -3217,11 +3222,11 @@
     },
     "theraSeedMessage": "I just named \"{{label}}\" as what's loudest. I'd like to talk through it.",
     "acknowledge": {
-      "messages": [
-        "Thank you for naming this.",
-        "That took something to name.",
-        "Naming it is the first move."
-      ],
+      "messages": {
+        "0": "Thank you for naming this.",
+        "1": "That took something to name.",
+        "2": "Naming it is the first move."
+      },
       "oneMoment": "One moment…"
     },
     "stepLoudest": {
@@ -3336,11 +3341,11 @@
     },
     "day7": {
       "instructions": "You've made it through the week! Let's reflect on what changed.",
-      "questions": [
-        "What surprised you this week?",
-        "Which exercise helped the most?",
-        "What will you keep doing?"
-      ]
+      "questions": {
+        "0": "What surprised you this week?",
+        "1": "Which exercise helped the most?",
+        "2": "What will you keep doing?"
+      }
     },
     "finalReflectionLabel": "Final reflection",
     "optionalThoughtsLabel": "Any thoughts? (optional)",
@@ -3487,5 +3492,16 @@
         "cta": "Write a reflection"
       }
     }
+  },
+  "launch": {
+    "paused": "Paused",
+    "pausedBody": "You are on a break. Days are not counting, and nothing has ended.",
+    "resume": "Resume focus",
+    "writing": "Writing",
+    "exercises": "Exercises",
+    "skills": "Skills",
+    "tracks": "Guided tracks",
+    "pickUp": "Pick up where you left off",
+    "resumeBtn": "Resume"
   }
 }

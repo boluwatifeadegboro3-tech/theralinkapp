@@ -204,11 +204,11 @@
       "smellDefault1": "Allumez une bougie parfumée",
       "smellDefault2": "Huiles essentielles (lavande)",
       "smellDefault3": "Café frais",
-      "howToSteps": [
-        "Ajoutez des choses qui apaisent chacun de vos cinq sens.",
-        "Utilisez les suggestions par défaut si vous manquez d'idées.",
-        "Enregistrez votre kit pour qu'il soit prêt chaque fois que vous avez besoin de vous ancrer."
-      ]
+      "howToSteps": {
+        "0": "Ajoutez des choses qui apaisent chacun de vos cinq sens.",
+        "1": "Utilisez les suggestions par défaut si vous manquez d'idées.",
+        "2": "Enregistrez votre kit pour qu'il soit prêt chaque fois que vous avez besoin de vous ancrer."
+      }
     },
     "safePlace": {
       "title": "Visualisation du lieu sûr",
@@ -235,11 +235,11 @@
       "smell": "Sentir",
       "smellQ": "Que sentez-vous ?",
       "smellPlaceholder": "ex., Pluie fraîche, fleurs, l'océan...",
-      "howToSteps": [
-        "Imaginez un lieu qui vous semble calme et sûr — réel ou imaginaire.",
-        "Parcourez ce que vous y verriez, entendriez, ressentiriez et sentiriez.",
-        "Enregistrez-le pour pouvoir y revenir chaque fois que vous vous sentez dépassé."
-      ]
+      "howToSteps": {
+        "0": "Imaginez un lieu qui vous semble calme et sûr — réel ou imaginaire.",
+        "1": "Parcourez ce que vous y verriez, entendriez, ressentiriez et sentiriez.",
+        "2": "Enregistrez-le pour pouvoir y revenir chaque fois que vous vous sentez dépassé."
+      }
     }
   },
   "moodGoal.hitTitle": "Vous avez atteint votre objectif ! 🎉",
@@ -611,37 +611,37 @@
     "vitals": {
       "heading": "Quelques questions rapides",
       "overallLabel": "Globalement, comment allez-vous aujourd'hui ?",
-      "overallOptions": [
-        "Ça va vraiment mal",
-        "Difficile",
-        "Ça va",
-        "Plutôt bien",
-        "Bien"
-      ],
+      "overallOptions": {
+        "0": "Ça va vraiment mal",
+        "1": "Difficile",
+        "2": "Ça va",
+        "3": "Plutôt bien",
+        "4": "Bien"
+      },
       "energyLabel": "Énergie en ce moment",
-      "energyOptions": [
-        "Très basse",
-        "Basse",
-        "Moyenne",
-        "Haute",
-        "Très haute"
-      ],
+      "energyOptions": {
+        "0": "Très basse",
+        "1": "Basse",
+        "2": "Moyenne",
+        "3": "Haute",
+        "4": "Très haute"
+      },
       "stressLabel": "À quel point vous sentez-vous stressé ?",
-      "stressOptions": [
-        "Pas du tout",
-        "Un peu",
-        "Modéré",
-        "Élevé",
-        "Très élevé"
-      ],
+      "stressOptions": {
+        "0": "Pas du tout",
+        "1": "Un peu",
+        "2": "Modéré",
+        "3": "Élevé",
+        "4": "Très élevé"
+      },
       "sleepLabel": "Comment avez-vous dormi ?",
-      "sleepOptions": [
-        "Très mal",
-        "Mal",
-        "Ça va",
-        "Bien",
-        "Très bien"
-      ],
+      "sleepOptions": {
+        "0": "Très mal",
+        "1": "Mal",
+        "2": "Ça va",
+        "3": "Bien",
+        "4": "Très bien"
+      },
       "needOverall": "Choisis comment tu te sens pour continuer."
     },
     "skipLink": "Passer celui-ci",
@@ -709,20 +709,20 @@
       "sleepOkay": "Bien",
       "sleepWell": "Très bien"
     },
-    "wellbeingScale": [
-      "Ça va vraiment mal",
-      "Difficile",
-      "Ça va",
-      "Plutôt bien",
-      "Bien"
-    ],
-    "stressScale": [
-      "Pas du tout",
-      "Un peu",
-      "Modéré",
-      "Élevé",
-      "Très élevé"
-    ],
+    "wellbeingScale": {
+      "0": "Ça va vraiment mal",
+      "1": "Difficile",
+      "2": "Ça va",
+      "3": "Plutôt bien",
+      "4": "Bien"
+    },
+    "stressScale": {
+      "0": "Pas du tout",
+      "1": "Un peu",
+      "2": "Modéré",
+      "3": "Élevé",
+      "4": "Très élevé"
+    },
     "header": {
       "closeCheckIn": "Fermer le bilan",
       "previousStep": "Étape précédente"
@@ -2068,15 +2068,15 @@
     "timeUnit_one": "fois",
     "timeUnit_other": "fois",
     "thisWeek": "cette semaine",
-    "dayLabels": [
-      "L",
-      "M",
-      "M",
-      "J",
-      "V",
-      "S",
-      "D"
-    ]
+    "dayLabels": {
+      "0": "L",
+      "1": "M",
+      "2": "M",
+      "3": "J",
+      "4": "V",
+      "5": "S",
+      "6": "D"
+    }
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Ignorer l'invite de rappel",
@@ -2112,22 +2112,22 @@
     "addYourOwnTopicAriaLabel": "Ajouter votre propre sujet",
     "sleepQuestion": "Comment avez-vous dormi ?",
     "sleepHint": "Plus élevé = meilleur sommeil",
-    "sleepOptions": [
-      "Très mauvais",
-      "Mauvais",
-      "Correct",
-      "Bon",
-      "Excellent"
-    ],
+    "sleepOptions": {
+      "0": "Très mauvais",
+      "1": "Mauvais",
+      "2": "Correct",
+      "3": "Bon",
+      "4": "Excellent"
+    },
     "energyQuestion": "Énergie en ce moment",
     "energyHint": "Plus élevé = plus d'énergie",
-    "energyOptions": [
-      "Vide",
-      "Basse",
-      "Stable",
-      "Élevée",
-      "Pleine"
-    ],
+    "energyOptions": {
+      "0": "Vide",
+      "1": "Basse",
+      "2": "Stable",
+      "3": "Élevée",
+      "4": "Pleine"
+    },
     "saving": "Enregistrement…",
     "logIt": "Enregistrer",
     "exploreFurther": "Envie d'explorer cela plus en détail ?",
@@ -2539,11 +2539,11 @@
   "insightReflectionPage": {
     "defaultTitle": "Une réflexion",
     "defaultWhy": "Cette réflexion a été ouverte à partir d'une observation Theralink.",
-    "defaultQuestions": [
-      "Qu'est-ce qui émerge en vous à la lecture de ceci ?",
-      "Quand avez-vous remarqué ce schéma en vous pour la première fois ?",
-      "Qu'aimeriez-vous essayer ensuite, qui vous semblerait porteur de soutien ?"
-    ],
+    "defaultQuestions": {
+      "0": "Qu'est-ce qui émerge en vous à la lecture de ceci ?",
+      "1": "Quand avez-vous remarqué ce schéma en vous pour la première fois ?",
+      "2": "Qu'aimeriez-vous essayer ensuite, qui vous semblerait porteur de soutien ?"
+    },
     "emotional": {
       "title": "Ce que cela pèse",
       "why": "Theralink a remarqué ce thème revenir dans vos bilans récents. S'y arrêter un instant peut aider à nommer ce qu'il y a en dessous.",
@@ -2656,7 +2656,8 @@
     "saveSuccessDesc": "Theralink utilisera ceci pour façonner ce que vous voyez.",
     "myDayTitle": "Votre journée habituelle",
     "myDayHint": "Lorsque vous vous réveillez, travaillez ou étudiez, avec qui vous êtes, vos soirées et quand vous dormez. Les étapes d'aujourd'hui sont adaptées à cela.",
-    "myDayPlaceholder": "par exemple, Debout à 7h, trajet de 8h à 9h, travail jusqu'à 17h, salle de sport le mardi, enfants au lit à 20h, sommeil vers 23h"
+    "myDayPlaceholder": "par exemple, Debout à 7h, trajet de 8h à 9h, travail jusqu'à 17h, salle de sport le mardi, enfants au lit à 20h, sommeil vers 23h",
+    "notRightNow": "Je préfère ne pas répondre pour l'instant"
   },
   "dashboardPage": {
     "spiraling": "En spirale ?",
@@ -3030,76 +3031,76 @@
   "dailyQuote": {
     "dailyInspiration": "Inspiration du jour",
     "quotes": {
-      "anxiety": [
-        "L'anxiété est le vertige de la liberté.",
-        "Vous n'avez pas à contrôler vos pensées. Vous devez juste arrêter de les laisser vous contrôler.",
-        "Rien ne diminue l'anxiété plus vite que l'action.",
-        "L'inquiétude est comme un rocking-chair : elle vous occupe mais ne vous mène jamais nulle part.",
-        "La plus grande arme contre le stress est notre capacité à choisir une pensée plutôt qu'une autre.",
-        "Vous n'êtes pas votre anxiété. Vous êtes la conscience qui la remarque.",
-        "Respirez. C'est juste une mauvaise journée, pas une mauvaise vie.",
-        "Ce sentiment passera. La peur est réelle, mais pas le danger."
-      ],
-      "low_mood": [
-        "Même la nuit la plus sombre finira et le soleil se lèvera.",
-        "Les étoiles ne peuvent pas briller sans obscurité.",
-        "La seule issue, c'est de traverser.",
-        "Vous avez le droit d'être à la fois un chef-d'œuvre et un travail en cours.",
-        "Il y a de l'espoir, même quand votre esprit vous dit le contraire.",
-        "Parfois, la chose la plus courageuse à faire est simplement de continuer.",
-        "La guérison n'est pas linéaire. Chaque petit pas compte.",
-        "Vous avez survécu à 100 % de vos pires jours. Vous vous en sortez mieux que vous ne le pensez."
-      ],
-      "burnout": [
-        "Le repos n'est pas de la paresse... il est parfois nécessaire pour continuer.",
-        "On ne peut pas servir depuis une tasse vide. Prenez d'abord soin de vous.",
-        "Presque tout refonctionne si on le débranche quelques minutes, vous y compris.",
-        "Ce n'est pas grave de faire une pause. Vous n'êtes pas une machine.",
-        "Prendre soin de soi n'est pas égoïste. On ne peut pas donner depuis un récipient vide.",
-        "L'épuisement est la façon de la nature de vous dire que vous avancez en mode automatique.",
-        "Le moment de se détendre, c'est quand on n'a pas le temps de le faire.",
-        "Votre valeur ne se mesure pas à votre productivité."
-      ],
-      "relationships": [
-        "La plus belle chose que vous apprendrez est simplement d'aimer et d'être aimé en retour.",
-        "Nous sommes le plus vivants quand nous sommes amoureux.",
-        "La qualité de votre vie, c'est la qualité de vos relations.",
-        "La connexion est la raison de notre présence ici ; elle donne un but et un sens à nos vies.",
-        "Les gens n'ont pas toujours besoin de conseils. Parfois, ils ont juste besoin d'une main à tenir.",
-        "Des limites saines ne sont pas des murs. Ce sont des portes.",
-        "Les meilleures relations sont celles où vous pouvez être vous-même.",
-        "Toutes les tempêtes ne viennent pas perturber votre vie, certaines viennent dégager votre chemin."
-      ],
-      "self_worth": [
-        "Vous êtes suffisant tel que vous êtes.",
-        "Ce qui est derrière nous et ce qui est devant nous ne pèse pas lourd comparé à ce qui est en nous.",
-        "Vous méritez, autant que quiconque dans l'univers entier, votre propre amour et votre propre affection.",
-        "Être soi-même dans un monde qui essaie constamment de vous transformer est le plus grand des accomplissements.",
-        "Vous n'êtes pas une goutte dans l'océan. Vous êtes l'océan tout entier dans une goutte.",
-        "Assumer notre histoire et nous aimer à travers ce processus est la chose la plus courageuse que nous ferons jamais.",
-        "Votre valeur ne diminue pas parce que quelqu'un est incapable de la voir.",
-        "Vous n'avez pas besoin d'être parfait pour mériter l'amour et l'appartenance."
-      ],
-      "clarity": [
-        "L'esprit est tout. Ce que vous pensez, vous le devenez.",
-        "La clarté vient de l'engagement, pas de la réflexion.",
-        "Au cœur de la difficulté se trouve l'opportunité.",
-        "Plus vous êtes clair, plus vite vous y arriverez.",
-        "Parfois, il faut lâcher prise pour voir clairement.",
-        "Comprendre est la première étape vers l'acceptation.",
-        "Quand vous ne pouvez pas contrôler ce qui arrive, contrôlez votre façon d'y répondre.",
-        "Les réponses que vous cherchez ne viennent jamais quand l'esprit est occupé."
-      ],
-      "general": [
-        "Chaque jour est un nouveau départ. Respirez profondément et recommencez.",
-        "Soyez doux avec vous-même. Vous faites de votre mieux.",
-        "Progrès, pas perfection.",
-        "De petits pas chaque jour mènent à de grands changements.",
-        "Vous êtes plus courageux que vous ne le croyez, plus fort que vous ne le paraissez, et plus intelligent que vous ne le pensez.",
-        "Le voyage de mille lieues commence par un seul pas.",
-        "Peu importe la lenteur, tant que vous ne vous arrêtez pas.",
-        "Vos circonstances actuelles ne déterminent pas où vous pouvez aller ; elles déterminent seulement d'où vous partez."
-      ]
+      "anxiety": {
+        "0": "L'anxiété est le vertige de la liberté.",
+        "1": "Vous n'avez pas à contrôler vos pensées. Vous devez juste arrêter de les laisser vous contrôler.",
+        "2": "Rien ne diminue l'anxiété plus vite que l'action.",
+        "3": "L'inquiétude est comme un rocking-chair : elle vous occupe mais ne vous mène jamais nulle part.",
+        "4": "La plus grande arme contre le stress est notre capacité à choisir une pensée plutôt qu'une autre.",
+        "5": "Vous n'êtes pas votre anxiété. Vous êtes la conscience qui la remarque.",
+        "6": "Respirez. C'est juste une mauvaise journée, pas une mauvaise vie.",
+        "7": "Ce sentiment passera. La peur est réelle, mais pas le danger."
+      },
+      "low_mood": {
+        "0": "Même la nuit la plus sombre finira et le soleil se lèvera.",
+        "1": "Les étoiles ne peuvent pas briller sans obscurité.",
+        "2": "La seule issue, c'est de traverser.",
+        "3": "Vous avez le droit d'être à la fois un chef-d'œuvre et un travail en cours.",
+        "4": "Il y a de l'espoir, même quand votre esprit vous dit le contraire.",
+        "5": "Parfois, la chose la plus courageuse à faire est simplement de continuer.",
+        "6": "La guérison n'est pas linéaire. Chaque petit pas compte.",
+        "7": "Vous avez survécu à 100 % de vos pires jours. Vous vous en sortez mieux que vous ne le pensez."
+      },
+      "burnout": {
+        "0": "Le repos n'est pas de la paresse... il est parfois nécessaire pour continuer.",
+        "1": "On ne peut pas servir depuis une tasse vide. Prenez d'abord soin de vous.",
+        "2": "Presque tout refonctionne si on le débranche quelques minutes, vous y compris.",
+        "3": "Ce n'est pas grave de faire une pause. Vous n'êtes pas une machine.",
+        "4": "Prendre soin de soi n'est pas égoïste. On ne peut pas donner depuis un récipient vide.",
+        "5": "L'épuisement est la façon de la nature de vous dire que vous avancez en mode automatique.",
+        "6": "Le moment de se détendre, c'est quand on n'a pas le temps de le faire.",
+        "7": "Votre valeur ne se mesure pas à votre productivité."
+      },
+      "relationships": {
+        "0": "La plus belle chose que vous apprendrez est simplement d'aimer et d'être aimé en retour.",
+        "1": "Nous sommes le plus vivants quand nous sommes amoureux.",
+        "2": "La qualité de votre vie, c'est la qualité de vos relations.",
+        "3": "La connexion est la raison de notre présence ici ; elle donne un but et un sens à nos vies.",
+        "4": "Les gens n'ont pas toujours besoin de conseils. Parfois, ils ont juste besoin d'une main à tenir.",
+        "5": "Des limites saines ne sont pas des murs. Ce sont des portes.",
+        "6": "Les meilleures relations sont celles où vous pouvez être vous-même.",
+        "7": "Toutes les tempêtes ne viennent pas perturber votre vie, certaines viennent dégager votre chemin."
+      },
+      "self_worth": {
+        "0": "Vous êtes suffisant tel que vous êtes.",
+        "1": "Ce qui est derrière nous et ce qui est devant nous ne pèse pas lourd comparé à ce qui est en nous.",
+        "2": "Vous méritez, autant que quiconque dans l'univers entier, votre propre amour et votre propre affection.",
+        "3": "Être soi-même dans un monde qui essaie constamment de vous transformer est le plus grand des accomplissements.",
+        "4": "Vous n'êtes pas une goutte dans l'océan. Vous êtes l'océan tout entier dans une goutte.",
+        "5": "Assumer notre histoire et nous aimer à travers ce processus est la chose la plus courageuse que nous ferons jamais.",
+        "6": "Votre valeur ne diminue pas parce que quelqu'un est incapable de la voir.",
+        "7": "Vous n'avez pas besoin d'être parfait pour mériter l'amour et l'appartenance."
+      },
+      "clarity": {
+        "0": "L'esprit est tout. Ce que vous pensez, vous le devenez.",
+        "1": "La clarté vient de l'engagement, pas de la réflexion.",
+        "2": "Au cœur de la difficulté se trouve l'opportunité.",
+        "3": "Plus vous êtes clair, plus vite vous y arriverez.",
+        "4": "Parfois, il faut lâcher prise pour voir clairement.",
+        "5": "Comprendre est la première étape vers l'acceptation.",
+        "6": "Quand vous ne pouvez pas contrôler ce qui arrive, contrôlez votre façon d'y répondre.",
+        "7": "Les réponses que vous cherchez ne viennent jamais quand l'esprit est occupé."
+      },
+      "general": {
+        "0": "Chaque jour est un nouveau départ. Respirez profondément et recommencez.",
+        "1": "Soyez doux avec vous-même. Vous faites de votre mieux.",
+        "2": "Progrès, pas perfection.",
+        "3": "De petits pas chaque jour mènent à de grands changements.",
+        "4": "Vous êtes plus courageux que vous ne le croyez, plus fort que vous ne le paraissez, et plus intelligent que vous ne le pensez.",
+        "5": "Le voyage de mille lieues commence par un seul pas.",
+        "6": "Peu importe la lenteur, tant que vous ne vous arrêtez pas.",
+        "7": "Vos circonstances actuelles ne déterminent pas où vous pouvez aller ; elles déterminent seulement d'où vous partez."
+      }
     }
   },
   "supportPath": {
@@ -3129,11 +3130,11 @@
     },
     "theraSeedMessage": "Je viens de nommer « {{label}} » comme ce qui est le plus présent. J'aimerais en parler.",
     "acknowledge": {
-      "messages": [
-        "Merci de l'avoir nommé.",
-        "Cela a demandé quelque chose pour le nommer.",
-        "Le nommer est le premier pas."
-      ],
+      "messages": {
+        "0": "Merci de l'avoir nommé.",
+        "1": "Cela a demandé quelque chose pour le nommer.",
+        "2": "Le nommer est le premier pas."
+      },
       "oneMoment": "Un instant…"
     },
     "stepLoudest": {
@@ -3288,11 +3289,11 @@
     },
     "day7": {
       "instructions": "Tu as tenu toute la semaine ! Prenons un moment pour réfléchir à ce qui a changé.",
-      "questions": [
-        "Qu'est-ce qui t'a surpris cette semaine ?",
-        "Quel exercice t'a le plus aidé ?",
-        "Que vas-tu continuer à faire ?"
-      ]
+      "questions": {
+        "0": "Qu'est-ce qui t'a surpris cette semaine ?",
+        "1": "Quel exercice t'a le plus aidé ?",
+        "2": "Que vas-tu continuer à faire ?"
+      }
     },
     "finalReflectionLabel": "Réflexion finale",
     "optionalThoughtsLabel": "Des réflexions ? (facultatif)",
@@ -3307,56 +3308,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": [
-        "Il en a fallu du courage pour noter ça. Sois indulgent·e avec toi-même aujourd'hui.",
-        "Nommer ce que tu ressens, c'est déjà le premier pas. Je suis là.",
-        "Les jours difficiles font partie du chemin. Tu t'es montré·e présent·e. et ça compte."
-      ],
-      "high_stress_checkin": [
-        "Tu portes beaucoup de choses en ce moment. Essaie l'exercice de respiration. ça aide.",
-        "Stress noté. Même une respiration lente peut changer les choses. Tu peux y arriver.",
-        "Merci d'avoir été honnête en te connectant. Repose-toi quand tu le peux."
-      ],
-      "good_checkin": [
-        "J'adore voir ça. Des moments comme celui-ci méritent d'être savourés.",
-        "Tu fais le travail. et ça se voit.",
-        "Une bonne journée enregistrée. Continue à construire là-dessus."
-      ],
-      "module_completed": [
-        "Tu continues à te montrer présent·e. Ça compte plus que tu ne le penses.",
-        "Un module de plus terminé. Les progrès sont réels, même quand ils sont discrets.",
-        "Beau travail aujourd'hui. Apprendre tout ça est vraiment difficile. bravo."
-      ],
-      "streak_3": [
-        "3 jours d'affilée. C'est le début d'une habitude.",
-        "La régularité est le super-pouvoir le plus discret."
-      ],
-      "streak_7": [
-        "Une semaine complète. Pas parce qu'il le fallait. parce que tu l'as choisi.",
-        "Sept jours. C'est un vrai engagement. Sois fier·ère de ça."
-      ],
-      "streak_14": [
-        "Deux semaines à prendre soin de toi. C'est quelque chose.",
-        "14 jours. L'habitude est désormais la tienne."
-      ],
-      "streak_30": [
-        "30 jours. Quoi qui t'ait amené·e ici. tu es resté·e. C'est tout ce qui compte.",
-        "Un mois à te choisir toi-même. Ce n'est pas juste une série, c'est un changement de vie."
-      ],
-      "challenge_completed": [
-        "Défi terminé. Les petites victoires s'additionnent en grands changements.",
-        "Terminé. Tu as été présent·e à chaque étape."
-      ],
-      "first_checkin": [
-        "Ton premier check-in. Bienvenue. Je suis content·e que tu sois là.",
-        "Ce premier pas est souvent le plus difficile. Tu l'as fait."
-      ],
-      "trauma_checkin": [
-        "Tu es en sécurité en ce moment. Une respiration à la fois.",
-        "C'était courageux de nommer ça. Tu n'as pas à tout porter aujourd'hui.",
-        "Nommer les choses difficiles demande un vrai courage. Je suis là avec toi.",
-        "Tu t'es montré·e présent·e même avec ce poids sur les épaules. Ça compte."
-      ]
+      "low_mood_checkin": {
+        "0": "Il en a fallu du courage pour noter ça. Sois indulgent·e avec toi-même aujourd'hui.",
+        "1": "Nommer ce que tu ressens, c'est déjà le premier pas. Je suis là.",
+        "2": "Les jours difficiles font partie du chemin. Tu t'es montré·e présent·e. et ça compte."
+      },
+      "high_stress_checkin": {
+        "0": "Tu portes beaucoup de choses en ce moment. Essaie l'exercice de respiration. ça aide.",
+        "1": "Stress noté. Même une respiration lente peut changer les choses. Tu peux y arriver.",
+        "2": "Merci d'avoir été honnête en te connectant. Repose-toi quand tu le peux."
+      },
+      "good_checkin": {
+        "0": "J'adore voir ça. Des moments comme celui-ci méritent d'être savourés.",
+        "1": "Tu fais le travail. et ça se voit.",
+        "2": "Une bonne journée enregistrée. Continue à construire là-dessus."
+      },
+      "module_completed": {
+        "0": "Tu continues à te montrer présent·e. Ça compte plus que tu ne le penses.",
+        "1": "Un module de plus terminé. Les progrès sont réels, même quand ils sont discrets.",
+        "2": "Beau travail aujourd'hui. Apprendre tout ça est vraiment difficile. bravo."
+      },
+      "streak_3": {
+        "0": "3 jours d'affilée. C'est le début d'une habitude.",
+        "1": "La régularité est le super-pouvoir le plus discret."
+      },
+      "streak_7": {
+        "0": "Une semaine complète. Pas parce qu'il le fallait. parce que tu l'as choisi.",
+        "1": "Sept jours. C'est un vrai engagement. Sois fier·ère de ça."
+      },
+      "streak_14": {
+        "0": "Deux semaines à prendre soin de toi. C'est quelque chose.",
+        "1": "14 jours. L'habitude est désormais la tienne."
+      },
+      "streak_30": {
+        "0": "30 jours. Quoi qui t'ait amené·e ici. tu es resté·e. C'est tout ce qui compte.",
+        "1": "Un mois à te choisir toi-même. Ce n'est pas juste une série, c'est un changement de vie."
+      },
+      "challenge_completed": {
+        "0": "Défi terminé. Les petites victoires s'additionnent en grands changements.",
+        "1": "Terminé. Tu as été présent·e à chaque étape."
+      },
+      "first_checkin": {
+        "0": "Ton premier check-in. Bienvenue. Je suis content·e que tu sois là.",
+        "1": "Ce premier pas est souvent le plus difficile. Tu l'as fait."
+      },
+      "trauma_checkin": {
+        "0": "Tu es en sécurité en ce moment. Une respiration à la fois.",
+        "1": "C'était courageux de nommer ça. Tu n'as pas à tout porter aujourd'hui.",
+        "2": "Nommer les choses difficiles demande un vrai courage. Je suis là avec toi.",
+        "3": "Tu t'es montré·e présent·e même avec ce poids sur les épaules. Ça compte."
+      }
     }
   },
   "focusContext": {
@@ -3493,5 +3494,16 @@
         "cta": "Écrire une réflexion"
       }
     }
+  },
+  "launch": {
+    "paused": "En pause",
+    "pausedBody": "Tu fais une pause. Les jours ne comptent pas et rien n'est terminé.",
+    "resume": "Reprendre l'objectif",
+    "writing": "Écriture",
+    "exercises": "Exercices",
+    "skills": "Compétences",
+    "tracks": "Parcours guidés",
+    "pickUp": "Reprends là où tu t'es arrêté",
+    "resumeBtn": "Reprendre"
   }
 }

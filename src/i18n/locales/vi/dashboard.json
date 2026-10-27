@@ -319,11 +319,11 @@
       "smellDefault1": "Thắp một cây nến thơm",
       "smellDefault2": "Tinh dầu (oải hương)",
       "smellDefault3": "Cà phê mới pha",
-      "howToSteps": [
-        "Thêm những thứ làm dịu từng giác quan trong năm giác quan của bạn.",
-        "Sử dụng các gợi ý mặc định nếu bạn không có ý tưởng.",
-        "Lưu bộ công cụ của bạn để nó sẵn sàng bất cứ khi nào bạn cần sự neo giữ."
-      ]
+      "howToSteps": {
+        "0": "Thêm những thứ làm dịu từng giác quan trong năm giác quan của bạn.",
+        "1": "Sử dụng các gợi ý mặc định nếu bạn không có ý tưởng.",
+        "2": "Lưu bộ công cụ của bạn để nó sẵn sàng bất cứ khi nào bạn cần sự neo giữ."
+      }
     },
     "safePlace": {
       "title": "Hình dung nơi an toàn",
@@ -350,11 +350,11 @@
       "smell": "Ngửi thấy",
       "smellQ": "Bạn ngửi thấy gì?",
       "smellPlaceholder": "ví dụ: Mưa mới, hoa, biển cả...",
-      "howToSteps": [
-        "Hình dung một nơi cảm thấy yên bình và an toàn — có thật hoặc tưởng tượng.",
-        "Đi qua những gì bạn sẽ thấy, nghe, cảm nhận và ngửi thấy ở đó.",
-        "Lưu lại để bạn có thể quay lại bất cứ khi nào cảm thấy quá tải."
-      ]
+      "howToSteps": {
+        "0": "Hình dung một nơi cảm thấy yên bình và an toàn — có thật hoặc tưởng tượng.",
+        "1": "Đi qua những gì bạn sẽ thấy, nghe, cảm nhận và ngửi thấy ở đó.",
+        "2": "Lưu lại để bạn có thể quay lại bất cứ khi nào cảm thấy quá tải."
+      }
     }
   },
   "moodGoal.hitTitle": "Bạn đã đạt được mục tiêu tâm trạng của mình! 🎉",
@@ -611,37 +611,37 @@
     "vitals": {
       "heading": "Một vài câu hỏi nhanh",
       "overallLabel": "Nhìn chung, hôm nay bạn thế nào?",
-      "overallOptions": [
-        "Thực sự đang chật vật",
-        "Đang chật vật",
-        "Ổn",
-        "Khá tốt",
-        "Tốt"
-      ],
+      "overallOptions": {
+        "0": "Thực sự đang chật vật",
+        "1": "Đang chật vật",
+        "2": "Ổn",
+        "3": "Khá tốt",
+        "4": "Tốt"
+      },
       "energyLabel": "Năng lượng ngay bây giờ",
-      "energyOptions": [
-        "Rất thấp",
-        "Thấp",
-        "Trung bình",
-        "Cao",
-        "Rất cao"
-      ],
+      "energyOptions": {
+        "0": "Rất thấp",
+        "1": "Thấp",
+        "2": "Trung bình",
+        "3": "Cao",
+        "4": "Rất cao"
+      },
       "stressLabel": "Bạn cảm thấy căng thẳng đến mức nào?",
-      "stressOptions": [
-        "Hoàn toàn không",
-        "Một chút",
-        "Trung bình",
-        "Cao",
-        "Rất cao"
-      ],
+      "stressOptions": {
+        "0": "Hoàn toàn không",
+        "1": "Một chút",
+        "2": "Trung bình",
+        "3": "Cao",
+        "4": "Rất cao"
+      },
       "sleepLabel": "Bạn đã ngủ như thế nào?",
-      "sleepOptions": [
-        "Rất kém",
-        "Kém",
-        "Ổn",
-        "Tốt",
-        "Rất tốt"
-      ],
+      "sleepOptions": {
+        "0": "Rất kém",
+        "1": "Kém",
+        "2": "Ổn",
+        "3": "Tốt",
+        "4": "Rất tốt"
+      },
       "needOverall": "Chọn tình trạng của bạn để tiếp tục."
     },
     "skipLink": "Bỏ qua điều này",
@@ -710,20 +710,20 @@
       "sleepOkay": "Ổn",
       "sleepWell": "Tốt"
     },
-    "wellbeingScale": [
-      "Thực sự đang chật vật",
-      "Đang chật vật",
-      "Ổn",
-      "Khá tốt",
-      "Tốt"
-    ],
-    "stressScale": [
-      "Hoàn toàn không",
-      "Một chút",
-      "Trung bình",
-      "Cao",
-      "Rất cao"
-    ],
+    "wellbeingScale": {
+      "0": "Thực sự đang chật vật",
+      "1": "Đang chật vật",
+      "2": "Ổn",
+      "3": "Khá tốt",
+      "4": "Tốt"
+    },
+    "stressScale": {
+      "0": "Hoàn toàn không",
+      "1": "Một chút",
+      "2": "Trung bình",
+      "3": "Cao",
+      "4": "Rất cao"
+    },
     "header": {
       "closeCheckIn": "Đóng lần điểm danh",
       "previousStep": "Bước trước"
@@ -2066,15 +2066,15 @@
     "timeUnit_one": "lần",
     "timeUnit_other": "lần",
     "thisWeek": "tuần này",
-    "dayLabels": [
-      "T2",
-      "T3",
-      "T4",
-      "T5",
-      "T6",
-      "T7",
-      "CN"
-    ]
+    "dayLabels": {
+      "0": "T2",
+      "1": "T3",
+      "2": "T4",
+      "3": "T5",
+      "4": "T6",
+      "5": "T7",
+      "6": "CN"
+    }
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Bỏ qua lời nhắc",
@@ -2110,22 +2110,22 @@
     "addYourOwnTopicAriaLabel": "Thêm chủ đề của riêng bạn",
     "sleepQuestion": "Bạn đã ngủ như thế nào?",
     "sleepHint": "Cao hơn = giấc ngủ tốt hơn",
-    "sleepOptions": [
-      "Rất kém",
-      "Kém",
-      "Ổn",
-      "Tốt",
-      "Rất tốt"
-    ],
+    "sleepOptions": {
+      "0": "Rất kém",
+      "1": "Kém",
+      "2": "Ổn",
+      "3": "Tốt",
+      "4": "Rất tốt"
+    },
     "energyQuestion": "Năng lượng ngay bây giờ",
     "energyHint": "Cao hơn = nhiều năng lượng hơn",
-    "energyOptions": [
-      "Cạn kiệt",
-      "Thấp",
-      "Ổn định",
-      "Cao",
-      "Đầy tràn"
-    ],
+    "energyOptions": {
+      "0": "Cạn kiệt",
+      "1": "Thấp",
+      "2": "Ổn định",
+      "3": "Cao",
+      "4": "Đầy tràn"
+    },
     "saving": "Đang lưu…",
     "logIt": "Ghi lại",
     "exploreFurther": "Bạn muốn tìm hiểu thêm về điều này?",
@@ -2537,11 +2537,11 @@
   "insightReflectionPage": {
     "defaultTitle": "Một suy ngẫm",
     "defaultWhy": "Suy ngẫm này được mở từ một quan sát của Theralink.",
-    "defaultQuestions": [
-      "Điều gì đang xuất hiện trong bạn khi đọc điều này?",
-      "Khi nào bạn lần đầu nhận thấy khuôn mẫu này trong chính mình?",
-      "Điều gì sẽ cảm thấy hỗ trợ để thử tiếp theo?"
-    ],
+    "defaultQuestions": {
+      "0": "Điều gì đang xuất hiện trong bạn khi đọc điều này?",
+      "1": "Khi nào bạn lần đầu nhận thấy khuôn mẫu này trong chính mình?",
+      "2": "Điều gì sẽ cảm thấy hỗ trợ để thử tiếp theo?"
+    },
     "emotional": {
       "title": "Điều này đang đè nặng điều gì",
       "why": "Theralink nhận thấy chủ đề này quay trở lại trong các lượt điểm danh gần đây. Dành một chút thời gian ngồi lại với nó có thể giúp gọi tên điều đang ẩn bên dưới.",
@@ -2654,7 +2654,8 @@
     "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy.",
     "myDayTitle": "Ngày thường của bạn",
     "myDayHint": "Khi bạn thức dậy, làm việc hoặc học tập, bạn ở cùng ai, các buổi tối của bạn và khi bạn ngủ. Các bước hôm nay được điều chỉnh theo lịch trình này.",
-    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ"
+    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ",
+    "notRightNow": "Tôi thà không nói lúc này"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -3028,76 +3029,76 @@
   "dailyQuote": {
     "dailyInspiration": "Cảm Hứng Hằng Ngày",
     "quotes": {
-      "anxiety": [
-        "Lo âu là cơn chóng mặt của tự do.",
-        "Bạn không cần kiểm soát suy nghĩ của mình. Bạn chỉ cần ngừng để chúng kiểm soát bạn.",
-        "Không gì làm giảm lo âu nhanh hơn hành động.",
-        "Lo lắng giống như một chiếc ghế bập bênh: nó cho bạn việc để làm nhưng chẳng bao giờ đưa bạn đến đâu.",
-        "Vũ khí lớn nhất chống lại căng thẳng là khả năng chọn một suy nghĩ này thay vì suy nghĩ khác.",
-        "Bạn không phải là sự lo âu của mình. Bạn là nhận thức đang nhận ra sự lo âu đó.",
-        "Hãy hít thở. Đây chỉ là một ngày tồi tệ, không phải một cuộc đời tồi tệ.",
-        "Cảm giác này rồi sẽ qua. Nỗi sợ là có thật nhưng nguy hiểm thì không."
-      ],
-      "low_mood": [
-        "Ngay cả đêm tối nhất rồi cũng sẽ kết thúc và mặt trời sẽ mọc.",
-        "Những vì sao không thể tỏa sáng nếu thiếu bóng tối.",
-        "Cách duy nhất để thoát ra là đi xuyên qua nó.",
-        "Bạn được phép vừa là một kiệt tác vừa là một công trình đang dang dở.",
-        "Vẫn còn hy vọng, ngay cả khi tâm trí bạn nói rằng không có.",
-        "Đôi khi điều dũng cảm nhất bạn có thể làm chỉ là tiếp tục bước đi.",
-        "Việc chữa lành không diễn ra theo đường thẳng. Mỗi bước nhỏ đều quan trọng.",
-        "Bạn đã sống sót qua 100% những ngày tồi tệ nhất của mình. Bạn đang làm tốt hơn bạn nghĩ."
-      ],
-      "burnout": [
-        "Nghỉ ngơi không phải là lười biếng... đôi khi nó cần thiết để tiếp tục tiến bước.",
-        "Bạn không thể rót từ một chiếc cốc rỗng. Hãy chăm sóc bản thân trước.",
-        "Hầu như mọi thứ sẽ hoạt động lại nếu bạn rút phích cắm vài phút, kể cả bạn.",
-        "Nghỉ ngơi một chút cũng không sao. Bạn không phải là một cái máy.",
-        "Chăm sóc bản thân không phải là ích kỷ. Bạn không thể cho đi từ một chiếc bình rỗng.",
-        "Kiệt sức là cách tự nhiên báo cho bạn biết rằng bạn đang chỉ làm theo quán tính.",
-        "Thời điểm để thư giãn là khi bạn không có thời gian cho nó.",
-        "Giá trị của bạn không được đo bằng năng suất của bạn."
-      ],
-      "relationships": [
-        "Điều lớn lao nhất bạn sẽ học được là yêu và được yêu lại.",
-        "Chúng ta sống động nhất khi đang yêu.",
-        "Chất lượng cuộc sống của bạn chính là chất lượng các mối quan hệ của bạn.",
-        "Sự kết nối là lý do chúng ta ở đây; nó mang lại mục đích và ý nghĩa cho cuộc sống của chúng ta.",
-        "Mọi người không phải lúc nào cũng cần lời khuyên. Đôi khi họ chỉ cần một bàn tay để nắm lấy.",
-        "Ranh giới lành mạnh không phải là bức tường. Chúng là những cánh cổng.",
-        "Những mối quan hệ tốt nhất là những mối quan hệ mà bạn có thể là chính mình.",
-        "Không phải cơn bão nào cũng đến để phá vỡ cuộc sống của bạn, có những cơn bão đến để dọn đường cho bạn."
-      ],
-      "self_worth": [
-        "Bạn đã đủ tốt, đúng như con người bạn hiện tại.",
-        "Những gì ở phía sau và phía trước chúng ta chỉ là chuyện nhỏ so với những gì bên trong chúng ta.",
-        "Chính bạn, cũng như bất kỳ ai khác trong toàn vũ trụ, xứng đáng nhận được tình yêu và sự trân trọng từ chính mình.",
-        "Là chính mình trong một thế giới luôn cố biến bạn thành người khác chính là thành tựu vĩ đại nhất.",
-        "Bạn không phải là một giọt nước trong đại dương. Bạn là cả đại dương trong một giọt nước.",
-        "Chấp nhận câu chuyện của mình và yêu thương bản thân trong quá trình đó là điều dũng cảm nhất chúng ta từng làm.",
-        "Giá trị của bạn không giảm đi chỉ vì ai đó không thể nhận ra giá trị ấy.",
-        "Bạn không cần phải hoàn hảo để xứng đáng được yêu thương và thuộc về."
-      ],
-      "clarity": [
-        "Tâm trí là tất cả. Bạn nghĩ gì, bạn sẽ trở thành điều đó.",
-        "Sự rõ ràng đến từ việc dấn thân, không phải từ suy nghĩ.",
-        "Giữa khó khăn luôn ẩn chứa cơ hội.",
-        "Bạn càng rõ ràng, bạn càng đến đích nhanh hơn.",
-        "Đôi khi bạn phải buông bỏ để nhìn nhận rõ ràng hơn.",
-        "Thấu hiểu là bước đầu tiên để chấp nhận.",
-        "Khi không thể kiểm soát điều đang xảy ra, hãy kiểm soát cách bạn phản ứng.",
-        "Những câu trả lời bạn tìm kiếm không bao giờ đến khi tâm trí đang bận rộn."
-      ],
-      "general": [
-        "Mỗi ngày là một khởi đầu mới. Hãy hít thở sâu và bắt đầu lại.",
-        "Hãy dịu dàng với chính mình. Bạn đang cố gắng hết sức.",
-        "Tiến bộ, không phải hoàn hảo.",
-        "Những bước nhỏ mỗi ngày sẽ dẫn đến những thay đổi lớn.",
-        "Bạn dũng cảm hơn bạn nghĩ, mạnh mẽ hơn vẻ ngoài, và thông minh hơn bạn tưởng.",
-        "Hành trình ngàn dặm bắt đầu bằng một bước chân.",
-        "Không quan trọng bạn đi chậm thế nào, miễn là bạn không dừng lại.",
-        "Hoàn cảnh hiện tại của bạn không quyết định bạn có thể đi được bao xa; nó chỉ quyết định bạn bắt đầu từ đâu."
-      ]
+      "anxiety": {
+        "0": "Lo âu là cơn chóng mặt của tự do.",
+        "1": "Bạn không cần kiểm soát suy nghĩ của mình. Bạn chỉ cần ngừng để chúng kiểm soát bạn.",
+        "2": "Không gì làm giảm lo âu nhanh hơn hành động.",
+        "3": "Lo lắng giống như một chiếc ghế bập bênh: nó cho bạn việc để làm nhưng chẳng bao giờ đưa bạn đến đâu.",
+        "4": "Vũ khí lớn nhất chống lại căng thẳng là khả năng chọn một suy nghĩ này thay vì suy nghĩ khác.",
+        "5": "Bạn không phải là sự lo âu của mình. Bạn là nhận thức đang nhận ra sự lo âu đó.",
+        "6": "Hãy hít thở. Đây chỉ là một ngày tồi tệ, không phải một cuộc đời tồi tệ.",
+        "7": "Cảm giác này rồi sẽ qua. Nỗi sợ là có thật nhưng nguy hiểm thì không."
+      },
+      "low_mood": {
+        "0": "Ngay cả đêm tối nhất rồi cũng sẽ kết thúc và mặt trời sẽ mọc.",
+        "1": "Những vì sao không thể tỏa sáng nếu thiếu bóng tối.",
+        "2": "Cách duy nhất để thoát ra là đi xuyên qua nó.",
+        "3": "Bạn được phép vừa là một kiệt tác vừa là một công trình đang dang dở.",
+        "4": "Vẫn còn hy vọng, ngay cả khi tâm trí bạn nói rằng không có.",
+        "5": "Đôi khi điều dũng cảm nhất bạn có thể làm chỉ là tiếp tục bước đi.",
+        "6": "Việc chữa lành không diễn ra theo đường thẳng. Mỗi bước nhỏ đều quan trọng.",
+        "7": "Bạn đã sống sót qua 100% những ngày tồi tệ nhất của mình. Bạn đang làm tốt hơn bạn nghĩ."
+      },
+      "burnout": {
+        "0": "Nghỉ ngơi không phải là lười biếng... đôi khi nó cần thiết để tiếp tục tiến bước.",
+        "1": "Bạn không thể rót từ một chiếc cốc rỗng. Hãy chăm sóc bản thân trước.",
+        "2": "Hầu như mọi thứ sẽ hoạt động lại nếu bạn rút phích cắm vài phút, kể cả bạn.",
+        "3": "Nghỉ ngơi một chút cũng không sao. Bạn không phải là một cái máy.",
+        "4": "Chăm sóc bản thân không phải là ích kỷ. Bạn không thể cho đi từ một chiếc bình rỗng.",
+        "5": "Kiệt sức là cách tự nhiên báo cho bạn biết rằng bạn đang chỉ làm theo quán tính.",
+        "6": "Thời điểm để thư giãn là khi bạn không có thời gian cho nó.",
+        "7": "Giá trị của bạn không được đo bằng năng suất của bạn."
+      },
+      "relationships": {
+        "0": "Điều lớn lao nhất bạn sẽ học được là yêu và được yêu lại.",
+        "1": "Chúng ta sống động nhất khi đang yêu.",
+        "2": "Chất lượng cuộc sống của bạn chính là chất lượng các mối quan hệ của bạn.",
+        "3": "Sự kết nối là lý do chúng ta ở đây; nó mang lại mục đích và ý nghĩa cho cuộc sống của chúng ta.",
+        "4": "Mọi người không phải lúc nào cũng cần lời khuyên. Đôi khi họ chỉ cần một bàn tay để nắm lấy.",
+        "5": "Ranh giới lành mạnh không phải là bức tường. Chúng là những cánh cổng.",
+        "6": "Những mối quan hệ tốt nhất là những mối quan hệ mà bạn có thể là chính mình.",
+        "7": "Không phải cơn bão nào cũng đến để phá vỡ cuộc sống của bạn, có những cơn bão đến để dọn đường cho bạn."
+      },
+      "self_worth": {
+        "0": "Bạn đã đủ tốt, đúng như con người bạn hiện tại.",
+        "1": "Những gì ở phía sau và phía trước chúng ta chỉ là chuyện nhỏ so với những gì bên trong chúng ta.",
+        "2": "Chính bạn, cũng như bất kỳ ai khác trong toàn vũ trụ, xứng đáng nhận được tình yêu và sự trân trọng từ chính mình.",
+        "3": "Là chính mình trong một thế giới luôn cố biến bạn thành người khác chính là thành tựu vĩ đại nhất.",
+        "4": "Bạn không phải là một giọt nước trong đại dương. Bạn là cả đại dương trong một giọt nước.",
+        "5": "Chấp nhận câu chuyện của mình và yêu thương bản thân trong quá trình đó là điều dũng cảm nhất chúng ta từng làm.",
+        "6": "Giá trị của bạn không giảm đi chỉ vì ai đó không thể nhận ra giá trị ấy.",
+        "7": "Bạn không cần phải hoàn hảo để xứng đáng được yêu thương và thuộc về."
+      },
+      "clarity": {
+        "0": "Tâm trí là tất cả. Bạn nghĩ gì, bạn sẽ trở thành điều đó.",
+        "1": "Sự rõ ràng đến từ việc dấn thân, không phải từ suy nghĩ.",
+        "2": "Giữa khó khăn luôn ẩn chứa cơ hội.",
+        "3": "Bạn càng rõ ràng, bạn càng đến đích nhanh hơn.",
+        "4": "Đôi khi bạn phải buông bỏ để nhìn nhận rõ ràng hơn.",
+        "5": "Thấu hiểu là bước đầu tiên để chấp nhận.",
+        "6": "Khi không thể kiểm soát điều đang xảy ra, hãy kiểm soát cách bạn phản ứng.",
+        "7": "Những câu trả lời bạn tìm kiếm không bao giờ đến khi tâm trí đang bận rộn."
+      },
+      "general": {
+        "0": "Mỗi ngày là một khởi đầu mới. Hãy hít thở sâu và bắt đầu lại.",
+        "1": "Hãy dịu dàng với chính mình. Bạn đang cố gắng hết sức.",
+        "2": "Tiến bộ, không phải hoàn hảo.",
+        "3": "Những bước nhỏ mỗi ngày sẽ dẫn đến những thay đổi lớn.",
+        "4": "Bạn dũng cảm hơn bạn nghĩ, mạnh mẽ hơn vẻ ngoài, và thông minh hơn bạn tưởng.",
+        "5": "Hành trình ngàn dặm bắt đầu bằng một bước chân.",
+        "6": "Không quan trọng bạn đi chậm thế nào, miễn là bạn không dừng lại.",
+        "7": "Hoàn cảnh hiện tại của bạn không quyết định bạn có thể đi được bao xa; nó chỉ quyết định bạn bắt đầu từ đâu."
+      }
     }
   },
   "supportPath": {
@@ -3127,11 +3128,11 @@
     },
     "theraSeedMessage": "Tôi vừa gọi tên \"{{label}}\" là điều mạnh nhất. Tôi muốn nói về điều đó.",
     "acknowledge": {
-      "messages": [
-        "Cảm ơn bạn đã gọi tên điều này.",
-        "Việc gọi tên điều đó cần một chút can đảm.",
-        "Gọi tên nó là bước đầu tiên."
-      ],
+      "messages": {
+        "0": "Cảm ơn bạn đã gọi tên điều này.",
+        "1": "Việc gọi tên điều đó cần một chút can đảm.",
+        "2": "Gọi tên nó là bước đầu tiên."
+      },
       "oneMoment": "Chờ một chút…"
     },
     "stepLoudest": {
@@ -3284,11 +3285,11 @@
     },
     "day7": {
       "instructions": "Bạn đã vượt qua cả tuần! Hãy cùng nhìn lại những gì đã thay đổi.",
-      "questions": [
-        "Điều gì khiến bạn bất ngờ trong tuần này?",
-        "Bài tập nào giúp ích nhiều nhất?",
-        "Bạn sẽ tiếp tục làm gì?"
-      ]
+      "questions": {
+        "0": "Điều gì khiến bạn bất ngờ trong tuần này?",
+        "1": "Bài tập nào giúp ích nhiều nhất?",
+        "2": "Bạn sẽ tiếp tục làm gì?"
+      }
     },
     "finalReflectionLabel": "Suy ngẫm cuối cùng",
     "optionalThoughtsLabel": "Bạn có suy nghĩ gì không? (không bắt buộc)",
@@ -3303,56 +3304,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": [
-        "Ghi lại điều này cần rất nhiều can đảm. Hôm nay hãy nhẹ nhàng với bản thân nhé.",
-        "Gọi tên điều bạn đang cảm thấy là bước đầu tiên. Tôi ở đây.",
-        "Những ngày khó khăn cũng là một phần của hành trình. Bạn đã có mặt — điều đó thực sự quan trọng."
-      ],
-      "high_stress_checkin": [
-        "Bạn đang gánh rất nhiều thứ lúc này. Hãy thử bài tập hít thở để reset — nó thực sự hữu ích.",
-        "Đã ghi nhận mức độ căng thẳng. Chỉ một hơi thở chậm cũng có thể thay đổi mọi thứ. Bạn làm được mà.",
-        "Cảm ơn bạn đã check-in thật lòng. Hãy nghỉ ngơi khi có thể."
-      ],
-      "good_checkin": [
-        "Thích thú khi thấy điều này. Những khoảnh khắc như vậy đáng để trân trọng.",
-        "Bạn đang thực sự cố gắng — và điều đó thể hiện rõ.",
-        "Một ngày tốt đã được ghi lại. Hãy tiếp tục phát huy nhé."
-      ],
-      "module_completed": [
-        "Bạn vẫn tiếp tục có mặt. Điều đó có ý nghĩa hơn bạn nghĩ.",
-        "Thêm một mô-đun nữa hoàn thành. Sự tiến bộ này là thật, dù đôi khi khó nhận ra.",
-        "Làm tốt lắm hôm nay. Học những thứ này thực sự không dễ — làm tốt lắm."
-      ],
-      "streak_3": [
-        "3 ngày liên tiếp. Một thói quen đang dần hình thành.",
-        "Sự kiên trì là siêu năng lực thầm lặng nhất."
-      ],
-      "streak_7": [
-        "Trọn một tuần. Không phải vì bắt buộc — mà vì bạn đã chọn như vậy.",
-        "Bảy ngày. Đó là sự cam kết thực sự. Hãy tự hào về điều đó."
-      ],
-      "streak_14": [
-        "Hai tuần liền có mặt vì chính mình. Đó là điều đáng kể.",
-        "14 ngày. Giờ đây thói quen này đã thuộc về bạn."
-      ],
-      "streak_30": [
-        "30 ngày. Dù điều gì đưa bạn đến đây — bạn đã ở lại. Đó là tất cả.",
-        "Một tháng chọn lựa bản thân. Đây không chỉ là chuỗi ngày, đó là sự thay đổi cả cuộc đời."
-      ],
-      "challenge_completed": [
-        "Hoàn thành thử thách. Những chiến thắng nhỏ cộng lại thành thay đổi lớn.",
-        "Xong rồi. Bạn đã có mặt ở từng bước đi."
-      ],
-      "first_checkin": [
-        "Lần check-in đầu tiên của bạn. Chào mừng. Tôi rất vui vì bạn đã ở đây.",
-        "Bước đầu tiên thường là bước khó nhất. Và bạn đã làm được."
-      ],
-      "trauma_checkin": [
-        "Bạn đang an toàn ngay bây giờ. Từng hơi thở một.",
-        "Gọi tên điều đó ra thật dũng cảm. Bạn không cần phải gánh hết mọi thứ hôm nay.",
-        "Gọi tên những điều khó khăn cần sự can đảm thực sự. Tôi ở đây cùng bạn.",
-        "Bạn vẫn có mặt dù đang mang gánh nặng này. Điều đó thực sự có ý nghĩa."
-      ]
+      "low_mood_checkin": {
+        "0": "Ghi lại điều này cần rất nhiều can đảm. Hôm nay hãy nhẹ nhàng với bản thân nhé.",
+        "1": "Gọi tên điều bạn đang cảm thấy là bước đầu tiên. Tôi ở đây.",
+        "2": "Những ngày khó khăn cũng là một phần của hành trình. Bạn đã có mặt — điều đó thực sự quan trọng."
+      },
+      "high_stress_checkin": {
+        "0": "Bạn đang gánh rất nhiều thứ lúc này. Hãy thử bài tập hít thở để reset — nó thực sự hữu ích.",
+        "1": "Đã ghi nhận mức độ căng thẳng. Chỉ một hơi thở chậm cũng có thể thay đổi mọi thứ. Bạn làm được mà.",
+        "2": "Cảm ơn bạn đã check-in thật lòng. Hãy nghỉ ngơi khi có thể."
+      },
+      "good_checkin": {
+        "0": "Thích thú khi thấy điều này. Những khoảnh khắc như vậy đáng để trân trọng.",
+        "1": "Bạn đang thực sự cố gắng — và điều đó thể hiện rõ.",
+        "2": "Một ngày tốt đã được ghi lại. Hãy tiếp tục phát huy nhé."
+      },
+      "module_completed": {
+        "0": "Bạn vẫn tiếp tục có mặt. Điều đó có ý nghĩa hơn bạn nghĩ.",
+        "1": "Thêm một mô-đun nữa hoàn thành. Sự tiến bộ này là thật, dù đôi khi khó nhận ra.",
+        "2": "Làm tốt lắm hôm nay. Học những thứ này thực sự không dễ — làm tốt lắm."
+      },
+      "streak_3": {
+        "0": "3 ngày liên tiếp. Một thói quen đang dần hình thành.",
+        "1": "Sự kiên trì là siêu năng lực thầm lặng nhất."
+      },
+      "streak_7": {
+        "0": "Trọn một tuần. Không phải vì bắt buộc — mà vì bạn đã chọn như vậy.",
+        "1": "Bảy ngày. Đó là sự cam kết thực sự. Hãy tự hào về điều đó."
+      },
+      "streak_14": {
+        "0": "Hai tuần liền có mặt vì chính mình. Đó là điều đáng kể.",
+        "1": "14 ngày. Giờ đây thói quen này đã thuộc về bạn."
+      },
+      "streak_30": {
+        "0": "30 ngày. Dù điều gì đưa bạn đến đây — bạn đã ở lại. Đó là tất cả.",
+        "1": "Một tháng chọn lựa bản thân. Đây không chỉ là chuỗi ngày, đó là sự thay đổi cả cuộc đời."
+      },
+      "challenge_completed": {
+        "0": "Hoàn thành thử thách. Những chiến thắng nhỏ cộng lại thành thay đổi lớn.",
+        "1": "Xong rồi. Bạn đã có mặt ở từng bước đi."
+      },
+      "first_checkin": {
+        "0": "Lần check-in đầu tiên của bạn. Chào mừng. Tôi rất vui vì bạn đã ở đây.",
+        "1": "Bước đầu tiên thường là bước khó nhất. Và bạn đã làm được."
+      },
+      "trauma_checkin": {
+        "0": "Bạn đang an toàn ngay bây giờ. Từng hơi thở một.",
+        "1": "Gọi tên điều đó ra thật dũng cảm. Bạn không cần phải gánh hết mọi thứ hôm nay.",
+        "2": "Gọi tên những điều khó khăn cần sự can đảm thực sự. Tôi ở đây cùng bạn.",
+        "3": "Bạn vẫn có mặt dù đang mang gánh nặng này. Điều đó thực sự có ý nghĩa."
+      }
     }
   },
   "focusContext": {
@@ -3489,5 +3490,16 @@
         "cta": "Viết suy ngẫm"
       }
     }
+  },
+  "launch": {
+    "paused": "Đã tạm dừng",
+    "pausedBody": "Bạn đang nghỉ. Ngày không được tính và chưa có gì kết thúc.",
+    "resume": "Tiếp tục mục tiêu",
+    "writing": "Bài viết",
+    "exercises": "Bài tập",
+    "skills": "Kỹ năng",
+    "tracks": "Lộ trình hướng dẫn",
+    "pickUp": "Tiếp tục từ chỗ bạn dừng lại",
+    "resumeBtn": "Tiếp tục"
   }
 }
