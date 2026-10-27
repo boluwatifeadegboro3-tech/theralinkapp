@@ -6,6 +6,7 @@ import { Droplets, Footprints, Wind } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 
 const CREAM = '#e8f4f1';
 const SOFT = 'rgba(232,244,241,0.62)';
@@ -15,9 +16,16 @@ export default function Panicky() {
   usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
-  const [stage, setStage] = useMomentState('stage', 0);
+  const [stage, setStage] = useMomentState('stage', () => resumeStepFor('panicky'));
   const [done, setDone] = useMomentState('done', false);
   const [breathIn, setBreathIn] = useState(true);
+
+  // Surfaces this moment on the dashboard's "Resume" card if the person
+  // leaves part-way through, same as Right Now's other resumable exercises.
+  useEffect(() => {
+    if (done) clearActiveActivity('panicky');
+    else if (stage > 0) saveActiveActivity({ id: 'panicky', title: 'Body feels panicky', route: '/moments/panicky', step: stage, total: 3 });
+  }, [stage, done]);
 
   const ANCHORS = [
     { icon: Droplets, label: t('panicky.anchor1Label'), body: t('panicky.anchor1Body') },

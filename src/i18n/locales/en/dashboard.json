@@ -2748,7 +2748,8 @@
     "saveSuccessDesc": "Theralink will use this to shape what you see.",
     "myDayTitle": "Your usual day",
     "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
-    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11"
+    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11",
+    "notRightNow": "I'd rather not say right now"
   },
   "dashboardPage": {
     "spiraling": "Spiraling?",
@@ -3037,7 +3038,11 @@
       "triedOnceHelped": "Helped the one time you tried it.",
       "triedMultipleHelped": "Helped {{helpful}} of the {{total}} times you tried it.",
       "triedOnceNotEnough": "Tried once so far — Theralink is still learning how this fits for you.",
-      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you."
+      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you.",
+      "worthTrying": "{{label}} helped at least once.",
+      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits.",
+      "momentWorthTrying": "Working through \"{{label}}\" helped at least once.",
+      "momentNotEnoughEvidence": "You worked through \"{{label}}\"; Theralink is still learning how it fits."
     },
     "action": {
       "markedHelpful": "Marked helpful",
@@ -3487,5 +3492,16 @@
         "cta": "Write a reflection"
       }
     }
+  },
+  "launch": {
+    "paused": "Paused",
+    "pausedBody": "You are on a break. Days are not counting, and nothing has ended.",
+    "resume": "Resume focus",
+    "writing": "Writing",
+    "exercises": "Exercises",
+    "skills": "Skills",
+    "tracks": "Guided tracks",
+    "pickUp": "Pick up where you left off",
+    "resumeBtn": "Resume"
   }
 }

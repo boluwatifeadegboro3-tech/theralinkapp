@@ -2668,7 +2668,8 @@
     "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz.",
     "myDayTitle": "Twój typowy dzień",
     "myDayHint": "Kiedy się budzisz, pracujesz lub uczysz, z kim przebywasz, Twoje wieczory i kiedy śpisz. Dzisiejsze kroki są dopasowane do tego planu.",
-    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23"
+    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23",
+    "notRightNow": "Wolę teraz nie mówić"
   },
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
@@ -3505,5 +3506,16 @@
         "cta": "Napisz refleksję"
       }
     }
+  },
+  "launch": {
+    "paused": "Wstrzymano",
+    "pausedBody": "Masz przerwę. Dni się nie liczą i nic się nie skończyło.",
+    "resume": "Wznów cel",
+    "writing": "Pisanie",
+    "exercises": "Ćwiczenia",
+    "skills": "Umiejętności",
+    "tracks": "Ścieżki z przewodnikiem",
+    "pickUp": "Wróć tam, gdzie skończyłeś",
+    "resumeBtn": "Wznów"
   }
 }

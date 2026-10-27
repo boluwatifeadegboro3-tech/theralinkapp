@@ -2656,7 +2656,8 @@
     "saveSuccessDesc": "Theralink gebruikt dit om te bepalen wat je te zien krijgt.",
     "myDayTitle": "Jouw gebruikelijke dag",
     "myDayHint": "Wanneer je wakker wordt, werkt of studeert, met wie je bent, je avonden en wanneer je slaapt. De stappen van vandaag worden hieromheen gevormd.",
-    "myDayPlaceholder": "bijv. Om 7 uur op, van 8 tot 9 reizen, werken tot 5 uur, dinsdag naar de sportschool, kinderen om 8 uur in bed, rond 11 uur slapen"
+    "myDayPlaceholder": "bijv. Om 7 uur op, van 8 tot 9 reizen, werken tot 5 uur, dinsdag naar de sportschool, kinderen om 8 uur in bed, rond 11 uur slapen",
+    "notRightNow": "Dat zeg ik liever nu niet"
   },
   "dashboardPage": {
     "spiraling": "Aan het spiralen?",
@@ -3493,5 +3494,16 @@
         "cta": "Schrijf een reflectie"
       }
     }
+  },
+  "launch": {
+    "paused": "Gepauzeerd",
+    "pausedBody": "Je neemt een pauze. Dagen tellen niet mee en er is niets geëindigd.",
+    "resume": "Focus hervatten",
+    "writing": "Schrijven",
+    "exercises": "Oefeningen",
+    "skills": "Vaardigheden",
+    "tracks": "Begeleide trajecten",
+    "pickUp": "Ga verder waar je gebleven was",
+    "resumeBtn": "Hervatten"
   }
 }

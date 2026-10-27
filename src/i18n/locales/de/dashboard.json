@@ -2657,7 +2657,8 @@
     "saveSuccessDesc": "Theralink nutzt dies, um zu gestalten, was Sie sehen.",
     "myDayTitle": "Dein gewöhnlicher Tag",
     "myDayHint": "Wann du aufwachst, arbeitest oder lernst, mit wem du zusammen bist, deine Abende und wann du schläfst. Die heutigen Schritte werden darauf abgestimmt.",
-    "myDayPlaceholder": "z.B. Um 7 Uhr aufstehen, 8 bis 9 Uhr pendeln, bis 17 Uhr arbeiten, dienstags Sport, Kinder um 20 Uhr im Bett, gegen 23 Uhr schlafen"
+    "myDayPlaceholder": "z.B. Um 7 Uhr aufstehen, 8 bis 9 Uhr pendeln, bis 17 Uhr arbeiten, dienstags Sport, Kinder um 20 Uhr im Bett, gegen 23 Uhr schlafen",
+    "notRightNow": "Möchte ich gerade nicht sagen"
   },
   "dashboardPage": {
     "spiraling": "In einer Abwärtsspirale?",
@@ -3494,5 +3495,16 @@
         "cta": "Reflexion schreiben"
       }
     }
+  },
+  "launch": {
+    "paused": "Pausiert",
+    "pausedBody": "Du machst eine Pause. Die Tage zählen nicht, und nichts ist beendet.",
+    "resume": "Fokus fortsetzen",
+    "writing": "Schreiben",
+    "exercises": "Übungen",
+    "skills": "Fähigkeiten",
+    "tracks": "Geführte Pfade",
+    "pickUp": "Dort weitermachen, wo du aufgehört hast",
+    "resumeBtn": "Fortsetzen"
   }
 }

@@ -2654,7 +2654,8 @@
     "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy.",
     "myDayTitle": "Ngày thường của bạn",
     "myDayHint": "Khi bạn thức dậy, làm việc hoặc học tập, bạn ở cùng ai, các buổi tối của bạn và khi bạn ngủ. Các bước hôm nay được điều chỉnh theo lịch trình này.",
-    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ"
+    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ",
+    "notRightNow": "Tôi thà không nói lúc này"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -3489,5 +3490,16 @@
         "cta": "Viết suy ngẫm"
       }
     }
+  },
+  "launch": {
+    "paused": "Đã tạm dừng",
+    "pausedBody": "Bạn đang nghỉ. Ngày không được tính và chưa có gì kết thúc.",
+    "resume": "Tiếp tục mục tiêu",
+    "writing": "Bài viết",
+    "exercises": "Bài tập",
+    "skills": "Kỹ năng",
+    "tracks": "Lộ trình hướng dẫn",
+    "pickUp": "Tiếp tục từ chỗ bạn dừng lại",
+    "resumeBtn": "Tiếp tục"
   }
 }

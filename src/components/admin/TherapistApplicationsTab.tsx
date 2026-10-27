@@ -700,7 +700,7 @@ export function TherapistApplicationsTab() {
                   </div>
 
                   {application.status === 'pending' && (
-                    <div className="mt-3"><ApplicationReviewPanel checks={checksFor(application)} /></div>
+                    <div className="mt-3"><ApplicationReviewPanel applicationId={application.id} checks={checksFor(application)} /></div>
                   )}
                   {/* Application Details */}
                   <ApplicationDetails application={application} t={t} />

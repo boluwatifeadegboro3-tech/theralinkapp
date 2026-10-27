@@ -196,14 +196,14 @@ export default function WellbeingGoal() {
             <>
               <section className="rounded-2xl p-6" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                  {paused ? 'Paused' : t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+                  {paused ? t('launch.paused') : t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
                 </p>
                 <p className="text-[20px] font-semibold leading-tight mt-1" style={{ color: INK }}>
                   {goal.statement}
                 </p>
                 <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
                   {paused
-                    ? 'You are on a break. Days are not counting, and nothing has ended.'
+                    ? t('launch.pausedBody')
                     : due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
                 {paused ? (
@@ -213,7 +213,7 @@ export default function WellbeingGoal() {
                     className="mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                     style={{ background: FOREST, color: 'hsl(var(--card))' }}
                   >
-                    Resume focus
+                    {t('launch.resume')}
                   </button>
                 ) : (
                   <Link

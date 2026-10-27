@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { getActiveActivity, clearActiveActivity, type ActiveActivity } from '@/lib/activeActivity';
 
 /** One calm line offering to pick up an exercise left part-way through. */
 export function ResumeActivityCard() {
+  const { t } = useTranslation('dashboard');
   const [a, setA] = useState<ActiveActivity | null>(() => getActiveActivity());
 
   useEffect(() => {
@@ -22,16 +24,16 @@ export function ResumeActivityCard() {
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-foreground truncate">Pick up where you left off</p>
+        <p className="text-sm font-medium text-foreground truncate">{t('launch.pickUp')}</p>
         <p className="text-xs text-muted-foreground truncate">
-          {a.title} · step {Math.min(a.step + 1, a.total)} of {a.total}
+          {a.title} · {Math.min(a.step + 1, a.total)}/{a.total}
         </p>
       </div>
       <Link
         to={a.route}
         className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
       >
-        Resume
+        {t('launch.resumeBtn')}
       </Link>
       <button
         type="button"

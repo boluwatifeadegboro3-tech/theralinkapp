@@ -2654,7 +2654,8 @@
     "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat.",
     "myDayTitle": "Hari-hari biasa Anda",
     "myDayHint": "Kapan Anda bangun, bekerja atau belajar, dengan siapa Anda, malam Anda dan kapan Anda tidur. Langkah-langkah hari ini disesuaikan dengan ini.",
-    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11"
+    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11",
+    "notRightNow": "Saya lebih memilih untuk tidak menjawab saat ini"
   },
   "dashboardPage": {
     "spiraling": "Sedang kalut?",
@@ -3489,5 +3490,16 @@
         "cta": "Tulis refleksi"
       }
     }
+  },
+  "launch": {
+    "paused": "Dijeda",
+    "pausedBody": "Kamu sedang istirahat. Hari tidak dihitung, dan tidak ada yang berakhir.",
+    "resume": "Lanjutkan fokus",
+    "writing": "Tulisan",
+    "exercises": "Latihan",
+    "skills": "Keterampilan",
+    "tracks": "Jalur terpandu",
+    "pickUp": "Lanjutkan dari terakhir kali",
+    "resumeBtn": "Lanjutkan"
   }
 }

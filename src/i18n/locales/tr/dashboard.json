@@ -2656,7 +2656,8 @@
     "saveSuccessTitle": "Kaydedildi",
     "myDayTitle": "Olağan gününüz",
     "myDayHint": "Ne zaman uyandığınız, çalıştığınız veya ders çalıştığınız, kiminle olduğunuz, akşamlarınız ve ne zaman uyuduğunuz. Bugünkü adımlarınız buna göre düzenlenir.",
-    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma"
+    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma",
+    "notRightNow": "Şu an söylemek istemiyorum"
   },
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
@@ -3493,5 +3494,16 @@
         "cta": "Yansıma yaz"
       }
     }
+  },
+  "launch": {
+    "paused": "Duraklatıldı",
+    "pausedBody": "Mola veriyorsun. Günler sayılmıyor ve hiçbir şey bitmedi.",
+    "resume": "Odağa devam et",
+    "writing": "Yazılar",
+    "exercises": "Egzersizler",
+    "skills": "Beceriler",
+    "tracks": "Rehberli yollar",
+    "pickUp": "Kaldığın yerden devam et",
+    "resumeBtn": "Devam et"
   }
 }
