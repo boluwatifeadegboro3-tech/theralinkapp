@@ -576,11 +576,11 @@
       "smellDefault1": "Nyalakan lilin aromaterapi",
       "smellDefault2": "Minyak esensial (lavender)",
       "smellDefault3": "Kopi segar",
-      "howToSteps": {
-        "0": "Tambahkan hal-hal yang menenangkan masing-masing dari lima indra Anda.",
-        "1": "Gunakan default yang disarankan jika Anda kehabisan ide.",
-        "2": "Simpan kit Anda agar siap kapan pun Anda membutuhkan grounding."
-      }
+      "howToSteps": [
+        "Tambahkan hal-hal yang menenangkan masing-masing dari lima indra Anda.",
+        "Gunakan default yang disarankan jika Anda kehabisan ide.",
+        "Simpan kit Anda agar siap kapan pun Anda membutuhkan grounding."
+      ]
     },
     "safePlace": {
       "title": "Visualisasi Tempat Aman",
@@ -607,11 +607,11 @@
       "smell": "Mencium",
       "smellQ": "Apa yang kamu cium?",
       "smellPlaceholder": "cth., Hujan segar, bunga...",
-      "howToSteps": {
-        "0": "Bayangkan tempat yang terasa tenang dan aman — nyata atau imajinasi.",
-        "1": "Pikirkan apa yang akan Anda lihat, dengar, rasakan, dan cium di sana.",
-        "2": "Simpan agar Anda bisa kembali ke sana kapan pun Anda merasa kewalahan."
-      }
+      "howToSteps": [
+        "Bayangkan tempat yang terasa tenang dan aman — nyata atau imajinasi.",
+        "Pikirkan apa yang akan Anda lihat, dengar, rasakan, dan cium di sana.",
+        "Simpan agar Anda bisa kembali ke sana kapan pun Anda merasa kewalahan."
+      ]
     }
   },
   "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
@@ -868,37 +868,37 @@
     "vitals": {
       "heading": "Beberapa pertanyaan singkat",
       "overallLabel": "Secara keseluruhan, bagaimana keadaanmu hari ini?",
-      "overallOptions": {
-        "0": "Sangat berjuang",
-        "1": "Berjuang",
-        "2": "Baik-baik saja",
-        "3": "Cukup baik",
-        "4": "Baik"
-      },
+      "overallOptions": [
+        "Sangat berjuang",
+        "Berjuang",
+        "Baik-baik saja",
+        "Cukup baik",
+        "Baik"
+      ],
       "energyLabel": "Energi saat ini",
-      "energyOptions": {
-        "0": "Sangat rendah",
-        "1": "Rendah",
-        "2": "Sedang",
-        "3": "Tinggi",
-        "4": "Sangat tinggi"
-      },
+      "energyOptions": [
+        "Sangat rendah",
+        "Rendah",
+        "Sedang",
+        "Tinggi",
+        "Sangat tinggi"
+      ],
       "stressLabel": "Seberapa stres kamu merasa?",
-      "stressOptions": {
-        "0": "Sama sekali tidak",
-        "1": "Sedikit",
-        "2": "Sedang",
-        "3": "Tinggi",
-        "4": "Sangat tinggi"
-      },
+      "stressOptions": [
+        "Sama sekali tidak",
+        "Sedikit",
+        "Sedang",
+        "Tinggi",
+        "Sangat tinggi"
+      ],
       "sleepLabel": "Bagaimana tidurmu?",
-      "sleepOptions": {
-        "0": "Sangat buruk",
-        "1": "Buruk",
-        "2": "Baik-baik saja",
-        "3": "Baik",
-        "4": "Sangat baik"
-      },
+      "sleepOptions": [
+        "Sangat buruk",
+        "Buruk",
+        "Baik-baik saja",
+        "Baik",
+        "Sangat baik"
+      ],
       "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan."
     },
     "skipLink": "Lewati ini",
@@ -967,20 +967,20 @@
       "sleepOkay": "Baik-baik saja",
       "sleepWell": "Baik"
     },
-    "wellbeingScale": {
-      "0": "Sangat berjuang",
-      "1": "Berjuang",
-      "2": "Baik-baik saja",
-      "3": "Cukup baik",
-      "4": "Baik"
-    },
-    "stressScale": {
-      "0": "Sama sekali tidak",
-      "1": "Sedikit",
-      "2": "Sedang",
-      "3": "Tinggi",
-      "4": "Sangat tinggi"
-    },
+    "wellbeingScale": [
+      "Sangat berjuang",
+      "Berjuang",
+      "Baik-baik saja",
+      "Cukup baik",
+      "Baik"
+    ],
+    "stressScale": [
+      "Sama sekali tidak",
+      "Sedikit",
+      "Sedang",
+      "Tinggi",
+      "Sangat tinggi"
+    ],
     "header": {
       "closeCheckIn": "Tutup check-in",
       "previousStep": "Langkah sebelumnya"
@@ -2066,15 +2066,15 @@
     "timeUnit_one": "kali",
     "timeUnit_other": "kali",
     "thisWeek": "minggu ini",
-    "dayLabels": {
-      "0": "S",
-      "1": "S",
-      "2": "R",
-      "3": "K",
-      "4": "J",
-      "5": "S",
-      "6": "M"
-    }
+    "dayLabels": [
+      "S",
+      "S",
+      "R",
+      "K",
+      "J",
+      "S",
+      "M"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Tutup prompt pengingat",
@@ -2110,22 +2110,22 @@
     "addYourOwnTopicAriaLabel": "Tambahkan topik Anda sendiri",
     "sleepQuestion": "Bagaimana tidur Anda?",
     "sleepHint": "Lebih tinggi = tidur lebih baik",
-    "sleepOptions": {
-      "0": "Sangat buruk",
-      "1": "Buruk",
-      "2": "Cukup",
-      "3": "Baik",
-      "4": "Luar biasa"
-    },
+    "sleepOptions": [
+      "Sangat buruk",
+      "Buruk",
+      "Cukup",
+      "Baik",
+      "Luar biasa"
+    ],
     "energyQuestion": "Energi saat ini",
     "energyHint": "Lebih tinggi = lebih berenergi",
-    "energyOptions": {
-      "0": "Kosong",
-      "1": "Rendah",
-      "2": "Stabil",
-      "3": "Tinggi",
-      "4": "Penuh"
-    },
+    "energyOptions": [
+      "Kosong",
+      "Rendah",
+      "Stabil",
+      "Tinggi",
+      "Penuh"
+    ],
     "saving": "Menyimpan…",
     "logIt": "Catat",
     "exploreFurther": "Ingin menjelajahi ini lebih lanjut?",
@@ -2537,11 +2537,11 @@
   "insightReflectionPage": {
     "defaultTitle": "Sebuah refleksi",
     "defaultWhy": "Refleksi ini dibuka dari sebuah pengamatan Theralink.",
-    "defaultQuestions": {
-      "0": "Apa yang muncul bagi Anda saat membaca ini?",
-      "1": "Kapan pertama kali Anda menyadari pola ini pada diri Anda?",
-      "2": "Apa yang akan terasa mendukung untuk dicoba selanjutnya?"
-    },
+    "defaultQuestions": [
+      "Apa yang muncul bagi Anda saat membaca ini?",
+      "Kapan pertama kali Anda menyadari pola ini pada diri Anda?",
+      "Apa yang akan terasa mendukung untuk dicoba selanjutnya?"
+    ],
     "emotional": {
       "title": "Apa yang sedang membebani ini",
       "why": "Theralink menyadari tema ini kembali muncul di check-in terbaru Anda. Merenunginya sejenak dapat membantu menamai apa yang ada di baliknya.",
@@ -3029,76 +3029,76 @@
   "dailyQuote": {
     "dailyInspiration": "Inspirasi Harian",
     "quotes": {
-      "anxiety": {
-        "0": "Kecemasan adalah pusingnya kebebasan.",
-        "1": "Kamu tidak perlu mengendalikan pikiranmu. Kamu hanya perlu berhenti membiarkannya mengendalikanmu.",
-        "2": "Tidak ada yang mengurangi kecemasan lebih cepat daripada tindakan.",
-        "3": "Kekhawatiran itu seperti kursi goyang: memberimu sesuatu untuk dilakukan tapi tidak pernah membawamu ke mana pun.",
-        "4": "Senjata terbesar melawan stres adalah kemampuan kita memilih satu pikiran daripada yang lain.",
-        "5": "Kamu bukan kecemasanmu. Kamu adalah kesadaran yang menyadari kecemasan itu.",
-        "6": "Bernapaslah. Ini hanya hari yang buruk, bukan hidup yang buruk.",
-        "7": "Perasaan ini akan berlalu. Rasa takut itu nyata, tapi bahayanya tidak."
-      },
-      "low_mood": {
-        "0": "Bahkan malam tergelap pun akan berakhir dan matahari akan terbit.",
-        "1": "Bintang tidak bisa bersinar tanpa kegelapan.",
-        "2": "Satu-satunya jalan keluar adalah melalui.",
-        "3": "Kamu boleh menjadi mahakarya sekaligus karya yang masih dalam proses.",
-        "4": "Ada harapan, bahkan ketika pikiranmu mengatakan tidak ada.",
-        "5": "Kadang hal paling berani yang bisa kamu lakukan hanyalah terus melangkah.",
-        "6": "Penyembuhan tidak berjalan lurus. Setiap langkah kecil berarti.",
-        "7": "Kamu sudah bertahan dari 100% hari-hari terburukmu. Kamu melakukannya lebih baik dari yang kamu kira."
-      },
-      "burnout": {
-        "0": "Istirahat bukan kemalasan... kadang itu perlu untuk terus melangkah.",
-        "1": "Kamu tidak bisa menuang dari cangkir yang kosong. Rawat dirimu dulu.",
-        "2": "Hampir semua hal bisa berfungsi lagi jika dicabut sejenak, termasuk kamu.",
-        "3": "Tidak apa-apa untuk beristirahat. Kamu bukan mesin.",
-        "4": "Merawat diri bukan egois. Kamu tidak bisa memberi dari wadah yang kosong.",
-        "5": "Kelelahan adalah cara alam memberi tahu bahwa kamu sudah menjalani hari secara otomatis.",
-        "6": "Waktu untuk bersantai adalah saat kamu merasa tidak punya waktu untuk itu.",
-        "7": "Nilaimu tidak diukur dari produktivitasmu."
-      },
-      "relationships": {
-        "0": "Hal terbesar yang akan kamu pelajari adalah mencintai dan dicintai kembali.",
-        "1": "Kita paling hidup ketika sedang jatuh cinta.",
-        "2": "Kualitas hidupmu adalah kualitas hubunganmu.",
-        "3": "Koneksi adalah alasan kita ada di sini; ia memberi tujuan dan makna bagi hidup kita.",
-        "4": "Orang tidak selalu butuh nasihat. Kadang mereka hanya butuh tangan untuk dipegang.",
-        "5": "Batasan yang sehat bukan tembok. Itu adalah pintu gerbang.",
-        "6": "Hubungan terbaik adalah yang membuatmu bisa menjadi diri sendiri.",
-        "7": "Tidak semua badai datang untuk mengacaukan hidupmu, sebagian datang untuk membuka jalanmu."
-      },
-      "self_worth": {
-        "0": "Kamu sudah cukup apa adanya.",
-        "1": "Apa yang ada di belakang dan di depan kita adalah hal kecil dibandingkan apa yang ada di dalam diri kita.",
-        "2": "Kamu, sebanyak siapa pun di seluruh alam semesta, layak mendapatkan cinta dan kasih sayangmu sendiri.",
-        "3": "Menjadi dirimu sendiri di dunia yang terus mencoba mengubahmu menjadi sesuatu yang lain adalah pencapaian terbesar.",
-        "4": "Kamu bukan setetes air di lautan. Kamu adalah seluruh lautan dalam setetes air.",
-        "5": "Memiliki kisah kita sendiri dan mencintai diri sendiri dalam prosesnya adalah hal paling berani yang akan pernah kita lakukan.",
-        "6": "Nilaimu tidak berkurang hanya karena seseorang tidak mampu melihat harga dirimu.",
-        "7": "Kamu tidak perlu sempurna untuk layak dicintai dan diterima."
-      },
-      "clarity": {
-        "0": "Pikiran adalah segalanya. Apa yang kamu pikirkan, itulah yang kamu jadi.",
-        "1": "Kejernihan datang dari keterlibatan, bukan dari berpikir.",
-        "2": "Di tengah kesulitan terletak peluang.",
-        "3": "Semakin jernih pikiranmu, semakin cepat kamu sampai ke tujuan.",
-        "4": "Kadang kamu harus melepaskan untuk bisa melihat dengan jelas.",
-        "5": "Memahami adalah langkah pertama menuju penerimaan.",
-        "6": "Ketika kamu tidak bisa mengendalikan apa yang terjadi, kendalikan bagaimana kamu bereaksi.",
-        "7": "Jawaban yang kamu cari tidak akan pernah datang saat pikiran sedang sibuk."
-      },
-      "general": {
-        "0": "Setiap hari adalah awal yang baru. Tarik napas dalam-dalam dan mulai lagi.",
-        "1": "Bersikaplah lembut pada dirimu sendiri. Kamu sudah melakukan yang terbaik.",
-        "2": "Kemajuan, bukan kesempurnaan.",
-        "3": "Langkah-langkah kecil setiap hari membawa perubahan besar.",
-        "4": "Kamu lebih berani dari yang kamu kira, lebih kuat dari yang terlihat, dan lebih cerdas dari yang kamu pikirkan.",
-        "5": "Perjalanan seribu mil dimulai dengan satu langkah.",
-        "6": "Tidak masalah seberapa lambat kamu berjalan, asalkan kamu tidak berhenti.",
-        "7": "Keadaanmu saat ini tidak menentukan sejauh mana kamu bisa pergi; itu hanya menentukan dari mana kamu memulai."
-      }
+      "anxiety": [
+        "Kecemasan adalah pusingnya kebebasan.",
+        "Kamu tidak perlu mengendalikan pikiranmu. Kamu hanya perlu berhenti membiarkannya mengendalikanmu.",
+        "Tidak ada yang mengurangi kecemasan lebih cepat daripada tindakan.",
+        "Kekhawatiran itu seperti kursi goyang: memberimu sesuatu untuk dilakukan tapi tidak pernah membawamu ke mana pun.",
+        "Senjata terbesar melawan stres adalah kemampuan kita memilih satu pikiran daripada yang lain.",
+        "Kamu bukan kecemasanmu. Kamu adalah kesadaran yang menyadari kecemasan itu.",
+        "Bernapaslah. Ini hanya hari yang buruk, bukan hidup yang buruk.",
+        "Perasaan ini akan berlalu. Rasa takut itu nyata, tapi bahayanya tidak."
+      ],
+      "low_mood": [
+        "Bahkan malam tergelap pun akan berakhir dan matahari akan terbit.",
+        "Bintang tidak bisa bersinar tanpa kegelapan.",
+        "Satu-satunya jalan keluar adalah melalui.",
+        "Kamu boleh menjadi mahakarya sekaligus karya yang masih dalam proses.",
+        "Ada harapan, bahkan ketika pikiranmu mengatakan tidak ada.",
+        "Kadang hal paling berani yang bisa kamu lakukan hanyalah terus melangkah.",
+        "Penyembuhan tidak berjalan lurus. Setiap langkah kecil berarti.",
+        "Kamu sudah bertahan dari 100% hari-hari terburukmu. Kamu melakukannya lebih baik dari yang kamu kira."
+      ],
+      "burnout": [
+        "Istirahat bukan kemalasan... kadang itu perlu untuk terus melangkah.",
+        "Kamu tidak bisa menuang dari cangkir yang kosong. Rawat dirimu dulu.",
+        "Hampir semua hal bisa berfungsi lagi jika dicabut sejenak, termasuk kamu.",
+        "Tidak apa-apa untuk beristirahat. Kamu bukan mesin.",
+        "Merawat diri bukan egois. Kamu tidak bisa memberi dari wadah yang kosong.",
+        "Kelelahan adalah cara alam memberi tahu bahwa kamu sudah menjalani hari secara otomatis.",
+        "Waktu untuk bersantai adalah saat kamu merasa tidak punya waktu untuk itu.",
+        "Nilaimu tidak diukur dari produktivitasmu."
+      ],
+      "relationships": [
+        "Hal terbesar yang akan kamu pelajari adalah mencintai dan dicintai kembali.",
+        "Kita paling hidup ketika sedang jatuh cinta.",
+        "Kualitas hidupmu adalah kualitas hubunganmu.",
+        "Koneksi adalah alasan kita ada di sini; ia memberi tujuan dan makna bagi hidup kita.",
+        "Orang tidak selalu butuh nasihat. Kadang mereka hanya butuh tangan untuk dipegang.",
+        "Batasan yang sehat bukan tembok. Itu adalah pintu gerbang.",
+        "Hubungan terbaik adalah yang membuatmu bisa menjadi diri sendiri.",
+        "Tidak semua badai datang untuk mengacaukan hidupmu, sebagian datang untuk membuka jalanmu."
+      ],
+      "self_worth": [
+        "Kamu sudah cukup apa adanya.",
+        "Apa yang ada di belakang dan di depan kita adalah hal kecil dibandingkan apa yang ada di dalam diri kita.",
+        "Kamu, sebanyak siapa pun di seluruh alam semesta, layak mendapatkan cinta dan kasih sayangmu sendiri.",
+        "Menjadi dirimu sendiri di dunia yang terus mencoba mengubahmu menjadi sesuatu yang lain adalah pencapaian terbesar.",
+        "Kamu bukan setetes air di lautan. Kamu adalah seluruh lautan dalam setetes air.",
+        "Memiliki kisah kita sendiri dan mencintai diri sendiri dalam prosesnya adalah hal paling berani yang akan pernah kita lakukan.",
+        "Nilaimu tidak berkurang hanya karena seseorang tidak mampu melihat harga dirimu.",
+        "Kamu tidak perlu sempurna untuk layak dicintai dan diterima."
+      ],
+      "clarity": [
+        "Pikiran adalah segalanya. Apa yang kamu pikirkan, itulah yang kamu jadi.",
+        "Kejernihan datang dari keterlibatan, bukan dari berpikir.",
+        "Di tengah kesulitan terletak peluang.",
+        "Semakin jernih pikiranmu, semakin cepat kamu sampai ke tujuan.",
+        "Kadang kamu harus melepaskan untuk bisa melihat dengan jelas.",
+        "Memahami adalah langkah pertama menuju penerimaan.",
+        "Ketika kamu tidak bisa mengendalikan apa yang terjadi, kendalikan bagaimana kamu bereaksi.",
+        "Jawaban yang kamu cari tidak akan pernah datang saat pikiran sedang sibuk."
+      ],
+      "general": [
+        "Setiap hari adalah awal yang baru. Tarik napas dalam-dalam dan mulai lagi.",
+        "Bersikaplah lembut pada dirimu sendiri. Kamu sudah melakukan yang terbaik.",
+        "Kemajuan, bukan kesempurnaan.",
+        "Langkah-langkah kecil setiap hari membawa perubahan besar.",
+        "Kamu lebih berani dari yang kamu kira, lebih kuat dari yang terlihat, dan lebih cerdas dari yang kamu pikirkan.",
+        "Perjalanan seribu mil dimulai dengan satu langkah.",
+        "Tidak masalah seberapa lambat kamu berjalan, asalkan kamu tidak berhenti.",
+        "Keadaanmu saat ini tidak menentukan sejauh mana kamu bisa pergi; itu hanya menentukan dari mana kamu memulai."
+      ]
     }
   },
   "supportPath": {
@@ -3128,11 +3128,11 @@
     },
     "theraSeedMessage": "Aku baru saja menyebut \"{{label}}\" sebagai yang paling keras. Aku ingin membicarakannya.",
     "acknowledge": {
-      "messages": {
-        "0": "Terima kasih sudah menyebutkan ini.",
-        "1": "Butuh sesuatu untuk menyebutkan itu.",
-        "2": "Menyebutkannya adalah langkah pertama."
-      },
+      "messages": [
+        "Terima kasih sudah menyebutkan ini.",
+        "Butuh sesuatu untuk menyebutkan itu.",
+        "Menyebutkannya adalah langkah pertama."
+      ],
       "oneMoment": "Sebentar…"
     },
     "stepLoudest": {
@@ -3285,11 +3285,11 @@
     },
     "day7": {
       "instructions": "Anda telah melewati satu minggu penuh! Mari renungkan apa yang berubah.",
-      "questions": {
-        "0": "Apa yang mengejutkan Anda minggu ini?",
-        "1": "Latihan mana yang paling membantu?",
-        "2": "Apa yang akan Anda terus lakukan?"
-      }
+      "questions": [
+        "Apa yang mengejutkan Anda minggu ini?",
+        "Latihan mana yang paling membantu?",
+        "Apa yang akan Anda terus lakukan?"
+      ]
     },
     "finalReflectionLabel": "Refleksi akhir",
     "optionalThoughtsLabel": "Ada pemikiran lain? (opsional)",
@@ -3304,56 +3304,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": {
-        "0": "Butuh keberanian untuk mencatat ini. Bersikaplah lembut pada diri Anda hari ini.",
-        "1": "Menyebutkan apa yang Anda rasakan adalah langkah pertama. Saya di sini.",
-        "2": "Hari-hari berat adalah bagian dari perjalanan. Anda tetap hadir — itu berarti."
-      },
-      "high_stress_checkin": {
-        "0": "Anda sedang menanggung banyak hal sekarang. Coba reset pernapasan — itu membantu.",
-        "1": "Stres tercatat. Satu tarikan napas perlahan saja bisa mengubah banyak hal. Anda pasti bisa.",
-        "2": "Terima kasih sudah check-in dengan jujur. Istirahatlah saat Anda bisa."
-      },
-      "good_checkin": {
-        "0": "Senang melihatnya. Momen seperti ini layak dinikmati.",
-        "1": "Anda sedang berusaha — dan itu terlihat.",
-        "2": "Hari yang baik tercatat. Terus bangun dari sini."
-      },
-      "module_completed": {
-        "0": "Anda terus hadir. Itu berarti lebih dari yang Anda kira.",
-        "1": "Satu modul lagi selesai. Kemajuan ini nyata, meski kadang tak terlihat.",
-        "2": "Kerja bagus hari ini. Mempelajari hal ini memang sungguh sulit — kerja bagus."
-      },
-      "streak_3": {
-        "0": "3 hari berturut-turut. Sebuah pola sedang terbentuk.",
-        "1": "Konsistensi adalah kekuatan super yang paling senyap."
-      },
-      "streak_7": {
-        "0": "Satu minggu penuh. Bukan karena harus — tapi karena Anda memilihnya.",
-        "1": "Tujuh hari. Itu komitmen yang sungguh nyata. Banggalah pada diri Anda."
-      },
-      "streak_14": {
-        "0": "Dua minggu hadir untuk diri Anda sendiri. Itu sesuatu yang berarti.",
-        "1": "14 hari. Kebiasaan ini sudah menjadi milik Anda."
-      },
-      "streak_30": {
-        "0": "30 hari. Apa pun yang membawa Anda ke sini — Anda tetap bertahan. Itu segalanya.",
-        "1": "Sebulan memilih diri sendiri. Ini bukan sekadar rentetan, ini perubahan hidup."
-      },
-      "challenge_completed": {
-        "0": "Tantangan selesai. Kemenangan kecil menumpuk menjadi perubahan besar.",
-        "1": "Selesai. Anda hadir di setiap langkahnya."
-      },
-      "first_checkin": {
-        "0": "Check-in pertama Anda. Selamat datang. Saya senang Anda ada di sini.",
-        "1": "Langkah pertama itu sering kali yang paling sulit. Dan Anda berhasil melakukannya."
-      },
-      "trauma_checkin": {
-        "0": "Anda aman sekarang. Satu napas dalam satu waktu.",
-        "1": "Butuh keberanian untuk mengungkapkannya. Anda tidak perlu memikul semuanya hari ini.",
-        "2": "Menyebutkan hal-hal berat membutuhkan keberanian sejati. Saya di sini bersama Anda.",
-        "3": "Anda tetap hadir meski membawa beban ini. Itu berarti."
-      }
+      "low_mood_checkin": [
+        "Butuh keberanian untuk mencatat ini. Bersikaplah lembut pada diri Anda hari ini.",
+        "Menyebutkan apa yang Anda rasakan adalah langkah pertama. Saya di sini.",
+        "Hari-hari berat adalah bagian dari perjalanan. Anda tetap hadir — itu berarti."
+      ],
+      "high_stress_checkin": [
+        "Anda sedang menanggung banyak hal sekarang. Coba reset pernapasan — itu membantu.",
+        "Stres tercatat. Satu tarikan napas perlahan saja bisa mengubah banyak hal. Anda pasti bisa.",
+        "Terima kasih sudah check-in dengan jujur. Istirahatlah saat Anda bisa."
+      ],
+      "good_checkin": [
+        "Senang melihatnya. Momen seperti ini layak dinikmati.",
+        "Anda sedang berusaha — dan itu terlihat.",
+        "Hari yang baik tercatat. Terus bangun dari sini."
+      ],
+      "module_completed": [
+        "Anda terus hadir. Itu berarti lebih dari yang Anda kira.",
+        "Satu modul lagi selesai. Kemajuan ini nyata, meski kadang tak terlihat.",
+        "Kerja bagus hari ini. Mempelajari hal ini memang sungguh sulit — kerja bagus."
+      ],
+      "streak_3": [
+        "3 hari berturut-turut. Sebuah pola sedang terbentuk.",
+        "Konsistensi adalah kekuatan super yang paling senyap."
+      ],
+      "streak_7": [
+        "Satu minggu penuh. Bukan karena harus — tapi karena Anda memilihnya.",
+        "Tujuh hari. Itu komitmen yang sungguh nyata. Banggalah pada diri Anda."
+      ],
+      "streak_14": [
+        "Dua minggu hadir untuk diri Anda sendiri. Itu sesuatu yang berarti.",
+        "14 hari. Kebiasaan ini sudah menjadi milik Anda."
+      ],
+      "streak_30": [
+        "30 hari. Apa pun yang membawa Anda ke sini — Anda tetap bertahan. Itu segalanya.",
+        "Sebulan memilih diri sendiri. Ini bukan sekadar rentetan, ini perubahan hidup."
+      ],
+      "challenge_completed": [
+        "Tantangan selesai. Kemenangan kecil menumpuk menjadi perubahan besar.",
+        "Selesai. Anda hadir di setiap langkahnya."
+      ],
+      "first_checkin": [
+        "Check-in pertama Anda. Selamat datang. Saya senang Anda ada di sini.",
+        "Langkah pertama itu sering kali yang paling sulit. Dan Anda berhasil melakukannya."
+      ],
+      "trauma_checkin": [
+        "Anda aman sekarang. Satu napas dalam satu waktu.",
+        "Butuh keberanian untuk mengungkapkannya. Anda tidak perlu memikul semuanya hari ini.",
+        "Menyebutkan hal-hal berat membutuhkan keberanian sejati. Saya di sini bersama Anda.",
+        "Anda tetap hadir meski membawa beban ini. Itu berarti."
+      ]
     }
   },
   "focusContext": {

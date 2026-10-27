@@ -319,11 +319,11 @@
       "smellDefault1": "Steek een geurkaars aan",
       "smellDefault2": "Etherische oliën (lavendel)",
       "smellDefault3": "Verse koffie",
-      "howToSteps": {
-        "0": "Voeg dingen toe die elk van je vijf zintuigen kalmeren.",
-        "1": "Gebruik de voorgestelde standaardwaarden als je geen ideeën hebt.",
-        "2": "Sla je set op zodat die klaar is wanneer je grounding nodig hebt."
-      }
+      "howToSteps": [
+        "Voeg dingen toe die elk van je vijf zintuigen kalmeren.",
+        "Gebruik de voorgestelde standaardwaarden als je geen ideeën hebt.",
+        "Sla je set op zodat die klaar is wanneer je grounding nodig hebt."
+      ]
     },
     "safePlace": {
       "title": "Veilige Plek Visualisatie",
@@ -350,11 +350,11 @@
       "smell": "Ruiken",
       "smellQ": "Wat ruik je?",
       "smellPlaceholder": "bijv., Frisse regen, bloemen...",
-      "howToSteps": {
-        "0": "Stel je een plek voor die rustig en veilig aanvoelt — echt of verbeeld.",
-        "1": "Loop door wat je daar zou zien, horen, voelen en ruiken.",
-        "2": "Sla het op zodat je er altijd naar kunt terugkeren als je je overweldigd voelt."
-      }
+      "howToSteps": [
+        "Stel je een plek voor die rustig en veilig aanvoelt — echt of verbeeld.",
+        "Loop door wat je daar zou zien, horen, voelen en ruiken.",
+        "Sla het op zodat je er altijd naar kunt terugkeren als je je overweldigd voelt."
+      ]
     }
   },
   "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt! 🎉",
@@ -611,37 +611,37 @@
     "vitals": {
       "heading": "Een paar korte vragen",
       "overallLabel": "Hoe gaat het vandaag over het geheel genomen?",
-      "overallOptions": {
-        "0": "Ik worstel echt",
-        "1": "Worstelend",
-        "2": "Oké",
-        "3": "Best goed",
-        "4": "Goed"
-      },
+      "overallOptions": [
+        "Ik worstel echt",
+        "Worstelend",
+        "Oké",
+        "Best goed",
+        "Goed"
+      ],
       "energyLabel": "Energie nu",
-      "energyOptions": {
-        "0": "Heel laag",
-        "1": "Laag",
-        "2": "Gemiddeld",
-        "3": "Hoog",
-        "4": "Heel hoog"
-      },
+      "energyOptions": [
+        "Heel laag",
+        "Laag",
+        "Gemiddeld",
+        "Hoog",
+        "Heel hoog"
+      ],
       "stressLabel": "Hoe gestrest voel je je?",
-      "stressOptions": {
-        "0": "Helemaal niet",
-        "1": "Een beetje",
-        "2": "Matig",
-        "3": "Hoog",
-        "4": "Heel hoog"
-      },
+      "stressOptions": [
+        "Helemaal niet",
+        "Een beetje",
+        "Matig",
+        "Hoog",
+        "Heel hoog"
+      ],
       "sleepLabel": "Hoe heb je geslapen?",
-      "sleepOptions": {
-        "0": "Heel slecht",
-        "1": "Slecht",
-        "2": "Oké",
-        "3": "Goed",
-        "4": "Heel goed"
-      },
+      "sleepOptions": [
+        "Heel slecht",
+        "Slecht",
+        "Oké",
+        "Goed",
+        "Heel goed"
+      ],
       "needOverall": "Kies hoe het met je gaat om verder te gaan."
     },
     "skipLink": "Deze overslaan",
@@ -709,20 +709,20 @@
       "sleepOkay": "Oké",
       "sleepWell": "Goed"
     },
-    "wellbeingScale": {
-      "0": "Ik worstel echt",
-      "1": "Worstelend",
-      "2": "Oké",
-      "3": "Best goed",
-      "4": "Goed"
-    },
-    "stressScale": {
-      "0": "Helemaal niet",
-      "1": "Een beetje",
-      "2": "Matig",
-      "3": "Hoog",
-      "4": "Heel hoog"
-    },
+    "wellbeingScale": [
+      "Ik worstel echt",
+      "Worstelend",
+      "Oké",
+      "Best goed",
+      "Goed"
+    ],
+    "stressScale": [
+      "Helemaal niet",
+      "Een beetje",
+      "Matig",
+      "Hoog",
+      "Heel hoog"
+    ],
     "header": {
       "closeCheckIn": "Check-in sluiten",
       "previousStep": "Vorige stap"
@@ -2068,15 +2068,15 @@
     "timeUnit_one": "keer",
     "timeUnit_other": "keer",
     "thisWeek": "deze week",
-    "dayLabels": {
-      "0": "M",
-      "1": "D",
-      "2": "W",
-      "3": "D",
-      "4": "V",
-      "5": "Z",
-      "6": "Z"
-    }
+    "dayLabels": [
+      "M",
+      "D",
+      "W",
+      "D",
+      "V",
+      "Z",
+      "Z"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Herinneringsmelding sluiten",
@@ -2122,20 +2122,20 @@
     "loggedToast": "Vastgelegd. Bedankt dat je incheckt.",
     "sessionExpiredToast": "Je sessie moet worden vernieuwd. Log opnieuw in.",
     "saveFailedToast": "Dat is niet opgeslagen. Je antwoorden staan er nog — probeer het opnieuw.",
-    "sleepOptions": {
-      "0": "Erg slecht",
-      "1": "Slecht",
-      "2": "Oké",
-      "3": "Goed",
-      "4": "Geweldig"
-    },
-    "energyOptions": {
-      "0": "Leeg",
-      "1": "Laag",
-      "2": "Stabiel",
-      "3": "Hoog",
-      "4": "Vol"
-    },
+    "sleepOptions": [
+      "Erg slecht",
+      "Slecht",
+      "Oké",
+      "Goed",
+      "Geweldig"
+    ],
+    "energyOptions": [
+      "Leeg",
+      "Laag",
+      "Stabiel",
+      "Hoog",
+      "Vol"
+    ],
     "collapse": "Inklappen"
   },
   "savedWorkCard": {
@@ -2593,11 +2593,11 @@
       "viewTimeline": "Bekijk je Geschiedenis",
       "continueHome": "Verder naar home"
     },
-    "defaultQuestions": {
-      "0": "Wat komt er in je op terwijl je dit leest?",
-      "1": "Wanneer merkte je dit patroon voor het eerst bij jezelf op?",
-      "2": "Wat zou ondersteunend voelen om hierna te proberen?"
-    }
+    "defaultQuestions": [
+      "Wat komt er in je op terwijl je dit leest?",
+      "Wanneer merkte je dit patroon voor het eerst bij jezelf op?",
+      "Wat zou ondersteunend voelen om hierna te proberen?"
+    ]
   },
   "eveningRitualPage": {
     "steps": {
@@ -3031,76 +3031,76 @@
   "dailyQuote": {
     "dailyInspiration": "Dagelijkse inspiratie",
     "quotes": {
-      "anxiety": {
-        "0": "Angst is de duizeligheid van vrijheid.",
-        "1": "Je hoeft je gedachten niet te beheersen. Je hoeft ze alleen niet meer jou te laten beheersen.",
-        "2": "Niets vermindert angst sneller dan actie.",
-        "3": "Zorgen zijn als een schommelstoel: het geeft je iets te doen, maar brengt je nergens.",
-        "4": "Het krachtigste wapen tegen stress is ons vermogen om de ene gedachte boven de andere te kiezen.",
-        "5": "Jij bent niet je angst. Jij bent het bewustzijn dat de angst opmerkt.",
-        "6": "Adem. Het is gewoon een slechte dag, geen slecht leven.",
-        "7": "Dit gevoel gaat voorbij. De angst is echt, maar het gevaar niet."
-      },
-      "low_mood": {
-        "0": "Zelfs de donkerste nacht eindigt en de zon komt weer op.",
-        "1": "Sterren kunnen niet schijnen zonder duisternis.",
-        "2": "De enige weg eruit is erdoorheen.",
-        "3": "Je mag tegelijk een meesterwerk en een werk in uitvoering zijn.",
-        "4": "Er is hoop, zelfs als je hoofd je iets anders vertelt.",
-        "5": "Soms is het dapperste wat je kunt doen gewoon doorgaan.",
-        "6": "Herstel verloopt niet lineair. Elke kleine stap telt.",
-        "7": "Je hebt 100% van je slechtste dagen overleefd. Je doet het beter dan je denkt."
-      },
-      "burnout": {
-        "0": "Rust is geen luiheid... soms is het nodig om verder te kunnen.",
-        "1": "Je kunt niet schenken uit een lege kop. Zorg eerst voor jezelf.",
-        "2": "Bijna alles werkt weer als je het een paar minuten loskoppelt, jij ook.",
-        "3": "Het is oké om een pauze te nemen. Je bent geen machine.",
-        "4": "Zelfzorg is niet egoïstisch. Je kunt niet geven vanuit een leeg vat.",
-        "5": "Burn-out is de manier van de natuur om je te vertellen dat je alleen nog op de automatische piloot draait.",
-        "6": "Het moment om te ontspannen is wanneer je er geen tijd voor hebt.",
-        "7": "Jouw waarde wordt niet gemeten aan je productiviteit."
-      },
-      "relationships": {
-        "0": "Het grootste dat je ooit zult leren, is gewoon liefhebben en teruggeliefd worden.",
-        "1": "We zijn het meest levend wanneer we verliefd zijn.",
-        "2": "De kwaliteit van je leven is de kwaliteit van je relaties.",
-        "3": "Verbinding is de reden dat we hier zijn; het geeft ons leven doel en betekenis.",
-        "4": "Mensen hebben niet altijd advies nodig. Soms hebben ze gewoon een hand nodig om vast te houden.",
-        "5": "Gezonde grenzen zijn geen muren. Het zijn poorten.",
-        "6": "De beste relaties zijn die waarin je jezelf kunt zijn.",
-        "7": "Niet elke storm komt om je leven te verstoren, sommige komen om je pad vrij te maken."
-      },
-      "self_worth": {
-        "0": "Je bent goed genoeg zoals je bent.",
-        "1": "Wat achter ons ligt en wat voor ons ligt, is klein vergeleken met wat in ons ligt.",
-        "2": "Jijzelf verdient, net als ieder ander in het hele universum, je eigen liefde en genegenheid.",
-        "3": "Jezelf zijn in een wereld die voortdurend probeert je iets anders te maken, is de grootste prestatie.",
-        "4": "Je bent geen druppel in de oceaan. Je bent de hele oceaan in een druppel.",
-        "5": "Ons verhaal omarmen en onszelf liefhebben tijdens dat proces is het dapperste wat we ooit zullen doen.",
-        "6": "Jouw waarde neemt niet af doordat iemand jouw waarde niet kan zien.",
-        "7": "Je hoeft niet perfect te zijn om liefde en verbondenheid te verdienen."
-      },
-      "clarity": {
-        "0": "De geest is alles. Wat je denkt, word je.",
-        "1": "Helderheid komt voort uit betrokkenheid, niet uit denken.",
-        "2": "Midden in de moeilijkheid ligt de kans.",
-        "3": "Hoe helderder je bent, hoe sneller je er zult komen.",
-        "4": "Soms moet je loslaten om helder te zien.",
-        "5": "Begrijpen is de eerste stap naar acceptatie.",
-        "6": "Als je niet kunt beheersen wat er gebeurt, beheers dan hoe je reageert.",
-        "7": "De antwoorden die je zoekt, komen nooit als de geest druk is."
-      },
-      "general": {
-        "0": "Elke dag is een nieuw begin. Haal diep adem en begin opnieuw.",
-        "1": "Wees zacht voor jezelf. Je doet je best.",
-        "2": "Vooruitgang, geen perfectie.",
-        "3": "Elke dag kleine stappen leiden tot grote veranderingen.",
-        "4": "Je bent moediger dan je gelooft, sterker dan je lijkt en slimmer dan je denkt.",
-        "5": "De reis van duizend mijl begint met één stap.",
-        "6": "Het maakt niet uit hoe langzaam je gaat, zolang je maar niet stopt.",
-        "7": "Je huidige omstandigheden bepalen niet waar je kunt komen; ze bepalen alleen waar je begint."
-      }
+      "anxiety": [
+        "Angst is de duizeligheid van vrijheid.",
+        "Je hoeft je gedachten niet te beheersen. Je hoeft ze alleen niet meer jou te laten beheersen.",
+        "Niets vermindert angst sneller dan actie.",
+        "Zorgen zijn als een schommelstoel: het geeft je iets te doen, maar brengt je nergens.",
+        "Het krachtigste wapen tegen stress is ons vermogen om de ene gedachte boven de andere te kiezen.",
+        "Jij bent niet je angst. Jij bent het bewustzijn dat de angst opmerkt.",
+        "Adem. Het is gewoon een slechte dag, geen slecht leven.",
+        "Dit gevoel gaat voorbij. De angst is echt, maar het gevaar niet."
+      ],
+      "low_mood": [
+        "Zelfs de donkerste nacht eindigt en de zon komt weer op.",
+        "Sterren kunnen niet schijnen zonder duisternis.",
+        "De enige weg eruit is erdoorheen.",
+        "Je mag tegelijk een meesterwerk en een werk in uitvoering zijn.",
+        "Er is hoop, zelfs als je hoofd je iets anders vertelt.",
+        "Soms is het dapperste wat je kunt doen gewoon doorgaan.",
+        "Herstel verloopt niet lineair. Elke kleine stap telt.",
+        "Je hebt 100% van je slechtste dagen overleefd. Je doet het beter dan je denkt."
+      ],
+      "burnout": [
+        "Rust is geen luiheid... soms is het nodig om verder te kunnen.",
+        "Je kunt niet schenken uit een lege kop. Zorg eerst voor jezelf.",
+        "Bijna alles werkt weer als je het een paar minuten loskoppelt, jij ook.",
+        "Het is oké om een pauze te nemen. Je bent geen machine.",
+        "Zelfzorg is niet egoïstisch. Je kunt niet geven vanuit een leeg vat.",
+        "Burn-out is de manier van de natuur om je te vertellen dat je alleen nog op de automatische piloot draait.",
+        "Het moment om te ontspannen is wanneer je er geen tijd voor hebt.",
+        "Jouw waarde wordt niet gemeten aan je productiviteit."
+      ],
+      "relationships": [
+        "Het grootste dat je ooit zult leren, is gewoon liefhebben en teruggeliefd worden.",
+        "We zijn het meest levend wanneer we verliefd zijn.",
+        "De kwaliteit van je leven is de kwaliteit van je relaties.",
+        "Verbinding is de reden dat we hier zijn; het geeft ons leven doel en betekenis.",
+        "Mensen hebben niet altijd advies nodig. Soms hebben ze gewoon een hand nodig om vast te houden.",
+        "Gezonde grenzen zijn geen muren. Het zijn poorten.",
+        "De beste relaties zijn die waarin je jezelf kunt zijn.",
+        "Niet elke storm komt om je leven te verstoren, sommige komen om je pad vrij te maken."
+      ],
+      "self_worth": [
+        "Je bent goed genoeg zoals je bent.",
+        "Wat achter ons ligt en wat voor ons ligt, is klein vergeleken met wat in ons ligt.",
+        "Jijzelf verdient, net als ieder ander in het hele universum, je eigen liefde en genegenheid.",
+        "Jezelf zijn in een wereld die voortdurend probeert je iets anders te maken, is de grootste prestatie.",
+        "Je bent geen druppel in de oceaan. Je bent de hele oceaan in een druppel.",
+        "Ons verhaal omarmen en onszelf liefhebben tijdens dat proces is het dapperste wat we ooit zullen doen.",
+        "Jouw waarde neemt niet af doordat iemand jouw waarde niet kan zien.",
+        "Je hoeft niet perfect te zijn om liefde en verbondenheid te verdienen."
+      ],
+      "clarity": [
+        "De geest is alles. Wat je denkt, word je.",
+        "Helderheid komt voort uit betrokkenheid, niet uit denken.",
+        "Midden in de moeilijkheid ligt de kans.",
+        "Hoe helderder je bent, hoe sneller je er zult komen.",
+        "Soms moet je loslaten om helder te zien.",
+        "Begrijpen is de eerste stap naar acceptatie.",
+        "Als je niet kunt beheersen wat er gebeurt, beheers dan hoe je reageert.",
+        "De antwoorden die je zoekt, komen nooit als de geest druk is."
+      ],
+      "general": [
+        "Elke dag is een nieuw begin. Haal diep adem en begin opnieuw.",
+        "Wees zacht voor jezelf. Je doet je best.",
+        "Vooruitgang, geen perfectie.",
+        "Elke dag kleine stappen leiden tot grote veranderingen.",
+        "Je bent moediger dan je gelooft, sterker dan je lijkt en slimmer dan je denkt.",
+        "De reis van duizend mijl begint met één stap.",
+        "Het maakt niet uit hoe langzaam je gaat, zolang je maar niet stopt.",
+        "Je huidige omstandigheden bepalen niet waar je kunt komen; ze bepalen alleen waar je begint."
+      ]
     }
   },
   "supportPath": {
@@ -3130,11 +3130,11 @@
     },
     "theraSeedMessage": "Ik heb net \"{{label}}\" benoemd als het luidste. Ik zou hier graag over praten.",
     "acknowledge": {
-      "messages": {
-        "0": "Bedankt dat je dit benoemt.",
-        "1": "Er was iets voor nodig om dit te benoemen.",
-        "2": "Het benoemen is de eerste stap."
-      },
+      "messages": [
+        "Bedankt dat je dit benoemt.",
+        "Er was iets voor nodig om dit te benoemen.",
+        "Het benoemen is de eerste stap."
+      ],
       "oneMoment": "Een moment…"
     },
     "stepLoudest": {
@@ -3289,11 +3289,11 @@
     },
     "day7": {
       "instructions": "Je hebt de week gehaald! Laten we terugblikken op wat er is veranderd.",
-      "questions": {
-        "0": "Wat verraste je deze week?",
-        "1": "Welke oefening hielp het meest?",
-        "2": "Wat blijf je doen?"
-      }
+      "questions": [
+        "Wat verraste je deze week?",
+        "Welke oefening hielp het meest?",
+        "Wat blijf je doen?"
+      ]
     },
     "finalReflectionLabel": "Laatste reflectie",
     "optionalThoughtsLabel": "Nog gedachten? (optioneel)",
@@ -3308,56 +3308,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": {
-        "0": "Dat kostte moed om vast te leggen. Wees vandaag lief voor jezelf.",
-        "1": "Benoemen hoe je je voelt is de eerste stap. Ik ben er.",
-        "2": "Zware dagen horen bij de weg. Je liet je zien. dat telt."
-      },
-      "high_stress_checkin": {
-        "0": "Je draagt nu veel. Probeer de ademhalingsreset. het helpt.",
-        "1": "Stress genoteerd. Zelfs één rustige ademhaling kan iets veranderen. Je kunt dit.",
-        "2": "Bedankt dat je eerlijk hebt ingecheckt. Rust uit wanneer je kunt."
-      },
-      "good_checkin": {
-        "0": "Fijn om te zien. Momenten zoals dit zijn het waard om van te genieten.",
-        "1": "Je doet het werk. en dat is te zien.",
-        "2": "Een goede dag vastgelegd. Bouw hier verder op voort."
-      },
-      "module_completed": {
-        "0": "Je blijft jezelf laten zien. Dat betekent meer dan je denkt.",
-        "1": "Weer een module afgerond. De vooruitgang is echt, ook al is die subtiel.",
-        "2": "Goed gedaan vandaag. Dit leren is echt moeilijk. goed zo."
-      },
-      "streak_3": {
-        "0": "3 dagen op rij. Dat wordt een patroon.",
-        "1": "Consistentie is de stilste superkracht."
-      },
-      "streak_7": {
-        "0": "Een hele week. Niet omdat het moest. maar omdat je het koos.",
-        "1": "Zeven dagen. Dat is echte toewijding. Wees daar trots op."
-      },
-      "streak_14": {
-        "0": "Twee weken waarin je er voor jezelf was. Dat is iets.",
-        "1": "14 dagen. De gewoonte is nu van jou."
-      },
-      "streak_30": {
-        "0": "30 dagen. Wat je hier ook bracht. je bleef. Dat is alles.",
-        "1": "Een maand waarin je voor jezelf koos. Dat is geen reeks, dat is een levensverandering."
-      },
-      "challenge_completed": {
-        "0": "Challenge voltooid. Kleine overwinningen tellen op tot grote veranderingen.",
-        "1": "Klaar. Je was er bij elke stap."
-      },
-      "first_checkin": {
-        "0": "Je eerste check-in. Welkom. Fijn dat je er bent.",
-        "1": "Die eerste stap is vaak het moeilijkst. Je hebt het gedaan."
-      },
-      "trauma_checkin": {
-        "0": "Je bent nu veilig. Adem voor adem.",
-        "1": "Dat was moedig om te benoemen. Je hoeft vandaag niet alles te dragen.",
-        "2": "Moeilijke dingen benoemen vraagt echte moed. Ik ben hier bij je.",
-        "3": "Je liet je zien, zelfs met dit gewicht op je schouders. Dat telt."
-      }
+      "low_mood_checkin": [
+        "Dat kostte moed om vast te leggen. Wees vandaag lief voor jezelf.",
+        "Benoemen hoe je je voelt is de eerste stap. Ik ben er.",
+        "Zware dagen horen bij de weg. Je liet je zien. dat telt."
+      ],
+      "high_stress_checkin": [
+        "Je draagt nu veel. Probeer de ademhalingsreset. het helpt.",
+        "Stress genoteerd. Zelfs één rustige ademhaling kan iets veranderen. Je kunt dit.",
+        "Bedankt dat je eerlijk hebt ingecheckt. Rust uit wanneer je kunt."
+      ],
+      "good_checkin": [
+        "Fijn om te zien. Momenten zoals dit zijn het waard om van te genieten.",
+        "Je doet het werk. en dat is te zien.",
+        "Een goede dag vastgelegd. Bouw hier verder op voort."
+      ],
+      "module_completed": [
+        "Je blijft jezelf laten zien. Dat betekent meer dan je denkt.",
+        "Weer een module afgerond. De vooruitgang is echt, ook al is die subtiel.",
+        "Goed gedaan vandaag. Dit leren is echt moeilijk. goed zo."
+      ],
+      "streak_3": [
+        "3 dagen op rij. Dat wordt een patroon.",
+        "Consistentie is de stilste superkracht."
+      ],
+      "streak_7": [
+        "Een hele week. Niet omdat het moest. maar omdat je het koos.",
+        "Zeven dagen. Dat is echte toewijding. Wees daar trots op."
+      ],
+      "streak_14": [
+        "Twee weken waarin je er voor jezelf was. Dat is iets.",
+        "14 dagen. De gewoonte is nu van jou."
+      ],
+      "streak_30": [
+        "30 dagen. Wat je hier ook bracht. je bleef. Dat is alles.",
+        "Een maand waarin je voor jezelf koos. Dat is geen reeks, dat is een levensverandering."
+      ],
+      "challenge_completed": [
+        "Challenge voltooid. Kleine overwinningen tellen op tot grote veranderingen.",
+        "Klaar. Je was er bij elke stap."
+      ],
+      "first_checkin": [
+        "Je eerste check-in. Welkom. Fijn dat je er bent.",
+        "Die eerste stap is vaak het moeilijkst. Je hebt het gedaan."
+      ],
+      "trauma_checkin": [
+        "Je bent nu veilig. Adem voor adem.",
+        "Dat was moedig om te benoemen. Je hoeft vandaag niet alles te dragen.",
+        "Moeilijke dingen benoemen vraagt echte moed. Ik ben hier bij je.",
+        "Je liet je zien, zelfs met dit gewicht op je schouders. Dat telt."
+      ]
     }
   },
   "focusContext": {

@@ -319,11 +319,11 @@
       "smellDefault1": "Kokulu mum yak",
       "smellDefault2": "Uçucu yağlar (lavanta)",
       "smellDefault3": "Taze kahve",
-      "howToSteps": {
-        "0": "Beş duyunuzun her birini yatıştıran şeyler ekleyin.",
-        "1": "Fikir bulamıyorsanız önerilen varsayılanları kullanın.",
-        "2": "Topraklanmaya ihtiyaç duyduğunuzda hazır olması için kitinizi kaydedin."
-      }
+      "howToSteps": [
+        "Beş duyunuzun her birini yatıştıran şeyler ekleyin.",
+        "Fikir bulamıyorsanız önerilen varsayılanları kullanın.",
+        "Topraklanmaya ihtiyaç duyduğunuzda hazır olması için kitinizi kaydedin."
+      ]
     },
     "safePlace": {
       "title": "Güvenli Yer Görselleştirmesi",
@@ -350,11 +350,11 @@
       "smell": "Koklamak",
       "smellQ": "Ne kokusu alıyorsun?",
       "smellPlaceholder": "örn., Taze yağmur, çiçekler...",
-      "howToSteps": {
-        "0": "Sakin ve güvenli hissettiren bir yer hayal edin — gerçek veya hayali.",
-        "1": "Orada ne göreceğinizi, işiteceğinizi, hissedeceğinizi ve koklayacağınızı düşünün.",
-        "2": "Bunaltıldığınızda her zaman geri dönebilmek için kaydedin."
-      }
+      "howToSteps": [
+        "Sakin ve güvenli hissettiren bir yer hayal edin — gerçek veya hayali.",
+        "Orada ne göreceğinizi, işiteceğinizi, hissedeceğinizi ve koklayacağınızı düşünün.",
+        "Bunaltıldığınızda her zaman geri dönebilmek için kaydedin."
+      ]
     }
   },
   "moodGoal.hitTitle": "Ruh hali hedefinize ulaştınız! 🎉",
@@ -611,37 +611,37 @@
     "vitals": {
       "heading": "Birkaç hızlı soru",
       "overallLabel": "Genel olarak bugün nasılsın?",
-      "overallOptions": {
-        "0": "Gerçekten zorlanıyorum",
-        "1": "Zorlanıyorum",
-        "2": "İyiyim",
-        "3": "Oldukça iyi",
-        "4": "İyi"
-      },
+      "overallOptions": [
+        "Gerçekten zorlanıyorum",
+        "Zorlanıyorum",
+        "İyiyim",
+        "Oldukça iyi",
+        "İyi"
+      ],
       "energyLabel": "Şu anki enerjin",
-      "energyOptions": {
-        "0": "Çok düşük",
-        "1": "Düşük",
-        "2": "Orta",
-        "3": "Yüksek",
-        "4": "Çok yüksek"
-      },
+      "energyOptions": [
+        "Çok düşük",
+        "Düşük",
+        "Orta",
+        "Yüksek",
+        "Çok yüksek"
+      ],
       "stressLabel": "Ne kadar stresli hissediyorsun?",
-      "stressOptions": {
-        "0": "Hiç değil",
-        "1": "Biraz",
-        "2": "Orta düzey",
-        "3": "Yüksek",
-        "4": "Çok yüksek"
-      },
+      "stressOptions": [
+        "Hiç değil",
+        "Biraz",
+        "Orta düzey",
+        "Yüksek",
+        "Çok yüksek"
+      ],
       "sleepLabel": "Nasıl uyudun?",
-      "sleepOptions": {
-        "0": "Çok kötü",
-        "1": "Kötü",
-        "2": "İyi",
-        "3": "İyi",
-        "4": "Çok iyi"
-      },
+      "sleepOptions": [
+        "Çok kötü",
+        "Kötü",
+        "İyi",
+        "İyi",
+        "Çok iyi"
+      ],
       "needOverall": "Devam etmek için nasıl olduğunu seç."
     },
     "skipLink": "Bunu atla",
@@ -709,20 +709,20 @@
       "sleepOkay": "İyi",
       "sleepWell": "Çok iyi"
     },
-    "wellbeingScale": {
-      "0": "Gerçekten zorlanıyorum",
-      "1": "Zorlanıyorum",
-      "2": "İyiyim",
-      "3": "Oldukça iyi",
-      "4": "İyi"
-    },
-    "stressScale": {
-      "0": "Hiç değil",
-      "1": "Biraz",
-      "2": "Orta düzey",
-      "3": "Yüksek",
-      "4": "Çok yüksek"
-    },
+    "wellbeingScale": [
+      "Gerçekten zorlanıyorum",
+      "Zorlanıyorum",
+      "İyiyim",
+      "Oldukça iyi",
+      "İyi"
+    ],
+    "stressScale": [
+      "Hiç değil",
+      "Biraz",
+      "Orta düzey",
+      "Yüksek",
+      "Çok yüksek"
+    ],
     "header": {
       "closeCheckIn": "Check-in'i kapat",
       "previousStep": "Önceki adım"
@@ -2068,15 +2068,15 @@
     "thisWeek": "bu hafta",
     "timeUnit_one": "kez",
     "timeUnit_other": "kez",
-    "dayLabels": {
-      "0": "P",
-      "1": "S",
-      "2": "Ç",
-      "3": "P",
-      "4": "C",
-      "5": "C",
-      "6": "P"
-    }
+    "dayLabels": [
+      "P",
+      "S",
+      "Ç",
+      "P",
+      "C",
+      "C",
+      "P"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Hatırlatma istemini kapat",
@@ -2121,20 +2121,20 @@
     "loggedToast": "Kaydedildi. Check-in yaptığın için teşekkürler.",
     "sessionExpiredToast": "Oturumunun yenilenmesi gerekiyor. Lütfen tekrar giriş yap.",
     "saveFailedToast": "Bu kaydedilemedi. Cevapların hâlâ burada — lütfen tekrar dene.",
-    "sleepOptions": {
-      "0": "Çok kötü",
-      "1": "Kötü",
-      "2": "İdare eder",
-      "3": "İyi",
-      "4": "Harika"
-    },
-    "energyOptions": {
-      "0": "Tükenmiş",
-      "1": "Düşük",
-      "2": "Sabit",
-      "3": "Yüksek",
-      "4": "Dolu"
-    },
+    "sleepOptions": [
+      "Çok kötü",
+      "Kötü",
+      "İdare eder",
+      "İyi",
+      "Harika"
+    ],
+    "energyOptions": [
+      "Tükenmiş",
+      "Düşük",
+      "Sabit",
+      "Yüksek",
+      "Dolu"
+    ],
     "saving": "Kaydediliyor…",
     "collapse": "Daralt"
   },
@@ -2590,11 +2590,11 @@
       "viewTimeline": "Geçmişinizi görüntüleyin",
       "continueHome": "Ana sayfaya devam et"
     },
-    "defaultQuestions": {
-      "0": "Bunu okurken içinde ne uyanıyor?",
-      "1": "Bu örüntüyü kendinde ilk ne zaman fark ettin?",
-      "2": "Sırada denemek destekleyici hissettirecek ne olurdu?"
-    },
+    "defaultQuestions": [
+      "Bunu okurken içinde ne uyanıyor?",
+      "Bu örüntüyü kendinde ilk ne zaman fark ettin?",
+      "Sırada denemek destekleyici hissettirecek ne olurdu?"
+    ],
     "back": "Geri",
     "saving": "Kaydediliyor",
     "couldNotSave": "Kaydedilemedi"
@@ -3031,76 +3031,76 @@
   "dailyQuote": {
     "dailyInspiration": "Günün İlhamı",
     "quotes": {
-      "anxiety": {
-        "0": "Kaygı, özgürlüğün baş dönmesidir.",
-        "1": "Düşüncelerini kontrol etmene gerek yok. Sadece onların seni kontrol etmesine izin vermeyi bırakman gerekiyor.",
-        "2": "Hiçbir şey kaygıyı eylemden daha hızlı azaltmaz.",
-        "3": "Endişe bir sallanan sandalye gibidir: sana yapacak bir şey verir ama seni hiçbir yere götürmez.",
-        "4": "Strese karşı en büyük silahımız, bir düşünceyi diğerine tercih etme yeteneğimizdir.",
-        "5": "Sen kaygın değilsin. Sen kaygıyı fark eden farkındalıksın.",
-        "6": "Nefes al. Bu sadece kötü bir gün, kötü bir hayat değil.",
-        "7": "Bu duygu geçecek. Korku gerçek ama tehlike değil."
-      },
-      "low_mood": {
-        "0": "En karanlık gece bile sona erecek ve güneş doğacak.",
-        "1": "Yıldızlar karanlık olmadan parlayamaz.",
-        "2": "Çıkış yolu, içinden geçmektir.",
-        "3": "Aynı anda hem bir başyapıt hem de devam eden bir çalışma olmana izin var.",
-        "4": "Zihnin sana olmadığını söylese bile umut var.",
-        "5": "Bazen en cesur şey sadece devam etmektir.",
-        "6": "İyileşme doğrusal değildir. Her küçük adım önemlidir.",
-        "7": "En kötü günlerinin %100'ünden sağ çıktın. Düşündüğünden daha iyi gidiyorsun."
-      },
-      "burnout": {
-        "0": "Dinlenmek tembellik değildir... bazen devam edebilmek için gereklidir.",
-        "1": "Boş bir bardaktan dökemezsin. Önce kendine bak.",
-        "2": "Sen dahil, neredeyse her şey birkaç dakika fişten çekilince yeniden çalışır.",
-        "3": "Ara vermek sorun değil. Sen bir makine değilsin.",
-        "4": "Kendine bakmak bencillik değildir. Boş bir kaptan veremezsin.",
-        "5": "Tükenmişlik, doğanın sana sadece rutin hareketlerle devam ettiğini söylemesinin yoludur.",
-        "6": "Rahatlama zamanı, buna vaktin olmadığı zamandır.",
-        "7": "Değerin, üretkenliğinle ölçülmez."
-      },
-      "relationships": {
-        "0": "Öğreneceğin en büyük şey, sevmek ve karşılığında sevilmektir.",
-        "1": "En canlı olduğumuz anlar, aşık olduğumuz anlardır.",
-        "2": "Hayatının kalitesi, ilişkilerinin kalitesidir.",
-        "3": "Bağlantı, burada olmamızın nedenidir; hayatlarımıza amaç ve anlam katar.",
-        "4": "İnsanların her zaman tavsiyeye ihtiyacı olmaz. Bazen sadece tutunacak bir ele ihtiyaçları vardır.",
-        "5": "Sağlıklı sınırlar duvar değildir. Onlar kapılardır.",
-        "6": "En iyi ilişkiler, kendin olabildiğin ilişkilerdir.",
-        "7": "Her fırtına hayatını bozmaya gelmez, bazıları yolunu açmaya gelir."
-      },
-      "self_worth": {
-        "0": "Olduğun gibi yeterlisin.",
-        "1": "İçimizde olanla karşılaştırıldığında, arkamızda ve önümüzde olanlar önemsiz kalır.",
-        "2": "Sen de, evrendeki herkes kadar, kendi sevgini ve şefkatini hak ediyorsun.",
-        "3": "Seni sürekli başka bir şeye dönüştürmeye çalışan bir dünyada kendin olmak, en büyük başarıdır.",
-        "4": "Sen okyanusta bir damla değilsin. Sen bir damladaki tüm okyanussun.",
-        "5": "Kendi hikayemize sahip çıkmak ve bu süreçte kendimizi sevmek, yapacağımız en cesur şeydir.",
-        "6": "Değerin, birinin değerini görememesiyle azalmaz.",
-        "7": "Sevilmek ve ait olmak için mükemmel olmana gerek yok."
-      },
-      "clarity": {
-        "0": "Zihin her şeydir. Ne düşünürsen o olursun.",
-        "1": "Netlik, düşünmekten değil, katılımdan gelir.",
-        "2": "Zorluğun tam ortasında fırsat yatar.",
-        "3": "Ne kadar net olursan, oraya o kadar hızlı varırsın.",
-        "4": "Bazen açıkça görmek için bırakman gerekir.",
-        "5": "Anlamak, kabullenmeye giden ilk adımdır.",
-        "6": "Olanları kontrol edemediğinde, nasıl tepki verdiğini kontrol et.",
-        "7": "Aradığın cevaplar, zihin meşgulken asla gelmez."
-      },
-      "general": {
-        "0": "Her gün yeni bir başlangıçtır. Derin bir nefes al ve yeniden başla.",
-        "1": "Kendine karşı nazik ol. Elinden geleni yapıyorsun.",
-        "2": "Mükemmellik değil, ilerleme.",
-        "3": "Her gün atılan küçük adımlar büyük değişimlere yol açar.",
-        "4": "İnandığından daha cesur, göründüğünden daha güçlü ve sandığından daha akıllısın.",
-        "5": "Bin millik yolculuk tek bir adımla başlar.",
-        "6": "Durmadığın sürece ne kadar yavaş gittiğin önemli değil.",
-        "7": "Şu anki koşulların nereye gidebileceğini değil, sadece nereden başladığını belirler."
-      }
+      "anxiety": [
+        "Kaygı, özgürlüğün baş dönmesidir.",
+        "Düşüncelerini kontrol etmene gerek yok. Sadece onların seni kontrol etmesine izin vermeyi bırakman gerekiyor.",
+        "Hiçbir şey kaygıyı eylemden daha hızlı azaltmaz.",
+        "Endişe bir sallanan sandalye gibidir: sana yapacak bir şey verir ama seni hiçbir yere götürmez.",
+        "Strese karşı en büyük silahımız, bir düşünceyi diğerine tercih etme yeteneğimizdir.",
+        "Sen kaygın değilsin. Sen kaygıyı fark eden farkındalıksın.",
+        "Nefes al. Bu sadece kötü bir gün, kötü bir hayat değil.",
+        "Bu duygu geçecek. Korku gerçek ama tehlike değil."
+      ],
+      "low_mood": [
+        "En karanlık gece bile sona erecek ve güneş doğacak.",
+        "Yıldızlar karanlık olmadan parlayamaz.",
+        "Çıkış yolu, içinden geçmektir.",
+        "Aynı anda hem bir başyapıt hem de devam eden bir çalışma olmana izin var.",
+        "Zihnin sana olmadığını söylese bile umut var.",
+        "Bazen en cesur şey sadece devam etmektir.",
+        "İyileşme doğrusal değildir. Her küçük adım önemlidir.",
+        "En kötü günlerinin %100'ünden sağ çıktın. Düşündüğünden daha iyi gidiyorsun."
+      ],
+      "burnout": [
+        "Dinlenmek tembellik değildir... bazen devam edebilmek için gereklidir.",
+        "Boş bir bardaktan dökemezsin. Önce kendine bak.",
+        "Sen dahil, neredeyse her şey birkaç dakika fişten çekilince yeniden çalışır.",
+        "Ara vermek sorun değil. Sen bir makine değilsin.",
+        "Kendine bakmak bencillik değildir. Boş bir kaptan veremezsin.",
+        "Tükenmişlik, doğanın sana sadece rutin hareketlerle devam ettiğini söylemesinin yoludur.",
+        "Rahatlama zamanı, buna vaktin olmadığı zamandır.",
+        "Değerin, üretkenliğinle ölçülmez."
+      ],
+      "relationships": [
+        "Öğreneceğin en büyük şey, sevmek ve karşılığında sevilmektir.",
+        "En canlı olduğumuz anlar, aşık olduğumuz anlardır.",
+        "Hayatının kalitesi, ilişkilerinin kalitesidir.",
+        "Bağlantı, burada olmamızın nedenidir; hayatlarımıza amaç ve anlam katar.",
+        "İnsanların her zaman tavsiyeye ihtiyacı olmaz. Bazen sadece tutunacak bir ele ihtiyaçları vardır.",
+        "Sağlıklı sınırlar duvar değildir. Onlar kapılardır.",
+        "En iyi ilişkiler, kendin olabildiğin ilişkilerdir.",
+        "Her fırtına hayatını bozmaya gelmez, bazıları yolunu açmaya gelir."
+      ],
+      "self_worth": [
+        "Olduğun gibi yeterlisin.",
+        "İçimizde olanla karşılaştırıldığında, arkamızda ve önümüzde olanlar önemsiz kalır.",
+        "Sen de, evrendeki herkes kadar, kendi sevgini ve şefkatini hak ediyorsun.",
+        "Seni sürekli başka bir şeye dönüştürmeye çalışan bir dünyada kendin olmak, en büyük başarıdır.",
+        "Sen okyanusta bir damla değilsin. Sen bir damladaki tüm okyanussun.",
+        "Kendi hikayemize sahip çıkmak ve bu süreçte kendimizi sevmek, yapacağımız en cesur şeydir.",
+        "Değerin, birinin değerini görememesiyle azalmaz.",
+        "Sevilmek ve ait olmak için mükemmel olmana gerek yok."
+      ],
+      "clarity": [
+        "Zihin her şeydir. Ne düşünürsen o olursun.",
+        "Netlik, düşünmekten değil, katılımdan gelir.",
+        "Zorluğun tam ortasında fırsat yatar.",
+        "Ne kadar net olursan, oraya o kadar hızlı varırsın.",
+        "Bazen açıkça görmek için bırakman gerekir.",
+        "Anlamak, kabullenmeye giden ilk adımdır.",
+        "Olanları kontrol edemediğinde, nasıl tepki verdiğini kontrol et.",
+        "Aradığın cevaplar, zihin meşgulken asla gelmez."
+      ],
+      "general": [
+        "Her gün yeni bir başlangıçtır. Derin bir nefes al ve yeniden başla.",
+        "Kendine karşı nazik ol. Elinden geleni yapıyorsun.",
+        "Mükemmellik değil, ilerleme.",
+        "Her gün atılan küçük adımlar büyük değişimlere yol açar.",
+        "İnandığından daha cesur, göründüğünden daha güçlü ve sandığından daha akıllısın.",
+        "Bin millik yolculuk tek bir adımla başlar.",
+        "Durmadığın sürece ne kadar yavaş gittiğin önemli değil.",
+        "Şu anki koşulların nereye gidebileceğini değil, sadece nereden başladığını belirler."
+      ]
     }
   },
   "supportPath": {
@@ -3130,11 +3130,11 @@
     },
     "theraSeedMessage": "\"{{label}}\"i en yüksek sesli olan şey olarak belirttim. Bunu konuşmak istiyorum.",
     "acknowledge": {
-      "messages": {
-        "0": "Bunu dile getirdiğin için teşekkürler.",
-        "1": "Bunu adlandırmak bir şeyler gerektirdi.",
-        "2": "Adlandırmak ilk adımdır."
-      },
+      "messages": [
+        "Bunu dile getirdiğin için teşekkürler.",
+        "Bunu adlandırmak bir şeyler gerektirdi.",
+        "Adlandırmak ilk adımdır."
+      ],
       "oneMoment": "Bir dakika…"
     },
     "stepLoudest": {
@@ -3289,11 +3289,11 @@
     },
     "day7": {
       "instructions": "Haftayı başardın! Neyin değiştiğini birlikte değerlendirelim.",
-      "questions": {
-        "0": "Bu hafta seni ne şaşırttı?",
-        "1": "Hangi egzersiz en çok yardımcı oldu?",
-        "2": "Neye devam edeceksin?"
-      }
+      "questions": [
+        "Bu hafta seni ne şaşırttı?",
+        "Hangi egzersiz en çok yardımcı oldu?",
+        "Neye devam edeceksin?"
+      ]
     },
     "finalReflectionLabel": "Son değerlendirme",
     "optionalThoughtsLabel": "Aklında bir şey var mı? (isteğe bağlı)",
@@ -3308,56 +3308,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": {
-        "0": "Bunu kaydetmek cesaret istedi. Bugün kendine nazik davran.",
-        "1": "Hissettiğine bir isim vermek ilk adım. Buradayım.",
-        "2": "Zor günler de bu yolculuğun bir parçası. Yine de burada oldun, bu önemli."
-      },
-      "high_stress_checkin": {
-        "0": "Şu anda çok şey taşıyorsun. Nefes sıfırlama egzersizini dene, yardımcı olur.",
-        "1": "Stres kaydedildi. Tek bir yavaş nefes bile bir şeyleri değiştirebilir. Başarabilirsin.",
-        "2": "Dürüstçe check-in yaptığın için teşekkürler. Fırsat bulduğunda dinlen."
-      },
-      "good_checkin": {
-        "0": "Bunu görmek çok güzel. Böyle anların tadını çıkarmaya değer.",
-        "1": "Emek veriyorsun ve bu belli oluyor.",
-        "2": "Güzel bir gün kaydedildi. Bunun üzerine inşa etmeye devam et."
-      },
-      "module_completed": {
-        "0": "Gelmeye devam ediyorsun. Bu bildiğinden çok daha önemli.",
-        "1": "Bir modül daha tamamlandı. Fark edilmese de bu ilerleme gerçek.",
-        "2": "Bugün güzel iş çıkardın. Bunları öğrenmek gerçekten zor. Tebrikler."
-      },
-      "streak_3": {
-        "0": "Arka arkaya 3 gün. Bir düzen oluşuyor.",
-        "1": "İstikrar, en sessiz süper güçtür."
-      },
-      "streak_7": {
-        "0": "Tam bir hafta. Zorunda olduğun için değil, seçtiğin için.",
-        "1": "Yedi gün. Bu gerçek bir bağlılık. Bununla gurur duy."
-      },
-      "streak_14": {
-        "0": "Kendin için iki hafta boyunca burada oldun. Bu bir şey ifade ediyor.",
-        "1": "14 gün. Bu alışkanlık artık senin."
-      },
-      "streak_30": {
-        "0": "30 gün. Seni buraya ne getirmiş olursa olsun, kaldın. Asıl önemli olan bu.",
-        "1": "Kendini seçtiğin bir ay. Bu sadece bir seri değil, bir yaşam değişikliği."
-      },
-      "challenge_completed": {
-        "0": "Meydan okuma tamamlandı. Küçük zaferler büyük değişimlere dönüşür.",
-        "1": "Tamamlandı. Her adımda burada oldun."
-      },
-      "first_checkin": {
-        "0": "İlk check-in'in. Hoş geldin. Burada olmana sevindim.",
-        "1": "İlk adım genellikle en zorudur. Sen bunu başardın."
-      },
-      "trauma_checkin": {
-        "0": "Şu anda güvendesin. Nefes nefes, adım adım.",
-        "1": "Bunu dile getirmek cesaret istedi. Bugün her şeyi tek başına taşımak zorunda değilsin.",
-        "2": "Zor şeyleri dile getirmek gerçek cesaret ister. Yanındayım.",
-        "3": "Bu ağırlıkla bile burada oldun. Bu önemli."
-      }
+      "low_mood_checkin": [
+        "Bunu kaydetmek cesaret istedi. Bugün kendine nazik davran.",
+        "Hissettiğine bir isim vermek ilk adım. Buradayım.",
+        "Zor günler de bu yolculuğun bir parçası. Yine de burada oldun, bu önemli."
+      ],
+      "high_stress_checkin": [
+        "Şu anda çok şey taşıyorsun. Nefes sıfırlama egzersizini dene, yardımcı olur.",
+        "Stres kaydedildi. Tek bir yavaş nefes bile bir şeyleri değiştirebilir. Başarabilirsin.",
+        "Dürüstçe check-in yaptığın için teşekkürler. Fırsat bulduğunda dinlen."
+      ],
+      "good_checkin": [
+        "Bunu görmek çok güzel. Böyle anların tadını çıkarmaya değer.",
+        "Emek veriyorsun ve bu belli oluyor.",
+        "Güzel bir gün kaydedildi. Bunun üzerine inşa etmeye devam et."
+      ],
+      "module_completed": [
+        "Gelmeye devam ediyorsun. Bu bildiğinden çok daha önemli.",
+        "Bir modül daha tamamlandı. Fark edilmese de bu ilerleme gerçek.",
+        "Bugün güzel iş çıkardın. Bunları öğrenmek gerçekten zor. Tebrikler."
+      ],
+      "streak_3": [
+        "Arka arkaya 3 gün. Bir düzen oluşuyor.",
+        "İstikrar, en sessiz süper güçtür."
+      ],
+      "streak_7": [
+        "Tam bir hafta. Zorunda olduğun için değil, seçtiğin için.",
+        "Yedi gün. Bu gerçek bir bağlılık. Bununla gurur duy."
+      ],
+      "streak_14": [
+        "Kendin için iki hafta boyunca burada oldun. Bu bir şey ifade ediyor.",
+        "14 gün. Bu alışkanlık artık senin."
+      ],
+      "streak_30": [
+        "30 gün. Seni buraya ne getirmiş olursa olsun, kaldın. Asıl önemli olan bu.",
+        "Kendini seçtiğin bir ay. Bu sadece bir seri değil, bir yaşam değişikliği."
+      ],
+      "challenge_completed": [
+        "Meydan okuma tamamlandı. Küçük zaferler büyük değişimlere dönüşür.",
+        "Tamamlandı. Her adımda burada oldun."
+      ],
+      "first_checkin": [
+        "İlk check-in'in. Hoş geldin. Burada olmana sevindim.",
+        "İlk adım genellikle en zorudur. Sen bunu başardın."
+      ],
+      "trauma_checkin": [
+        "Şu anda güvendesin. Nefes nefes, adım adım.",
+        "Bunu dile getirmek cesaret istedi. Bugün her şeyi tek başına taşımak zorunda değilsin.",
+        "Zor şeyleri dile getirmek gerçek cesaret ister. Yanındayım.",
+        "Bu ağırlıkla bile burada oldun. Bu önemli."
+      ]
     }
   },
   "focusContext": {

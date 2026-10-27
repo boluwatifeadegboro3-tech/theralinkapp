@@ -182,11 +182,11 @@
       "smellDefault1": "Duftkerze anzünden",
       "smellDefault2": "Ätherische Öle (Lavendel)",
       "smellDefault3": "Frischer Kaffee",
-      "howToSteps": {
-        "0": "Füge Dinge hinzu, die jeden deiner fünf Sinne beruhigen.",
-        "1": "Nutze die vorgeschlagenen Standardwerte, wenn dir keine Ideen einfallen.",
-        "2": "Speichere dein Set, damit es bereit ist, wann immer du Erdung brauchst."
-      }
+      "howToSteps": [
+        "Füge Dinge hinzu, die jeden deiner fünf Sinne beruhigen.",
+        "Nutze die vorgeschlagenen Standardwerte, wenn dir keine Ideen einfallen.",
+        "Speichere dein Set, damit es bereit ist, wann immer du Erdung brauchst."
+      ]
     },
     "safePlace": {
       "title": "Sichere-Ort-Visualisierung",
@@ -213,11 +213,11 @@
       "smell": "Riechen",
       "smellQ": "Was riechst du?",
       "smellPlaceholder": "z.B. Frischer Regen, Blumen...",
-      "howToSteps": {
-        "0": "Stelle dir einen Ort vor, der sich ruhig und sicher anfühlt – echt oder vorgestellt.",
-        "1": "Geh durch, was du dort sehen, hören, fühlen und riechen würdest.",
-        "2": "Speichere ihn, damit du jederzeit zurückkehren kannst, wenn du überwältigt bist."
-      }
+      "howToSteps": [
+        "Stelle dir einen Ort vor, der sich ruhig und sicher anfühlt – echt oder vorgestellt.",
+        "Geh durch, was du dort sehen, hören, fühlen und riechen würdest.",
+        "Speichere ihn, damit du jederzeit zurückkehren kannst, wenn du überwältigt bist."
+      ]
     }
   },
   "moodGoal.hitTitle": "Du hast dein Stimmungsziel erreicht! 🎉",
@@ -612,37 +612,37 @@
     "vitals": {
       "heading": "Ein paar kurze Fragen",
       "overallLabel": "Wie geht es Ihnen heute insgesamt?",
-      "overallOptions": {
-        "0": "Sehr schwer",
-        "1": "Schwierig",
-        "2": "Okay",
-        "3": "Recht gut",
-        "4": "Gut"
-      },
+      "overallOptions": [
+        "Sehr schwer",
+        "Schwierig",
+        "Okay",
+        "Recht gut",
+        "Gut"
+      ],
       "energyLabel": "Energie gerade",
-      "energyOptions": {
-        "0": "Sehr niedrig",
-        "1": "Niedrig",
-        "2": "Mittel",
-        "3": "Hoch",
-        "4": "Sehr hoch"
-      },
+      "energyOptions": [
+        "Sehr niedrig",
+        "Niedrig",
+        "Mittel",
+        "Hoch",
+        "Sehr hoch"
+      ],
       "stressLabel": "Wie gestresst fühlen Sie sich?",
-      "stressOptions": {
-        "0": "Gar nicht",
-        "1": "Ein wenig",
-        "2": "Mäßig",
-        "3": "Hoch",
-        "4": "Sehr hoch"
-      },
+      "stressOptions": [
+        "Gar nicht",
+        "Ein wenig",
+        "Mäßig",
+        "Hoch",
+        "Sehr hoch"
+      ],
       "sleepLabel": "Wie haben Sie geschlafen?",
-      "sleepOptions": {
-        "0": "Sehr schlecht",
-        "1": "Schlecht",
-        "2": "Okay",
-        "3": "Gut",
-        "4": "Sehr gut"
-      },
+      "sleepOptions": [
+        "Sehr schlecht",
+        "Schlecht",
+        "Okay",
+        "Gut",
+        "Sehr gut"
+      ],
       "needOverall": "Wähle aus, wie es dir geht, um fortzufahren."
     },
     "skipLink": "Diesen überspringen",
@@ -710,20 +710,20 @@
       "sleepOkay": "Okay",
       "sleepWell": "Gut"
     },
-    "wellbeingScale": {
-      "0": "Sehr schwer",
-      "1": "Schwierig",
-      "2": "Okay",
-      "3": "Recht gut",
-      "4": "Gut"
-    },
-    "stressScale": {
-      "0": "Gar nicht",
-      "1": "Ein wenig",
-      "2": "Mäßig",
-      "3": "Hoch",
-      "4": "Sehr hoch"
-    },
+    "wellbeingScale": [
+      "Sehr schwer",
+      "Schwierig",
+      "Okay",
+      "Recht gut",
+      "Gut"
+    ],
+    "stressScale": [
+      "Gar nicht",
+      "Ein wenig",
+      "Mäßig",
+      "Hoch",
+      "Sehr hoch"
+    ],
     "header": {
       "closeCheckIn": "Check-in schließen",
       "previousStep": "Vorheriger Schritt"
@@ -2069,15 +2069,15 @@
     "timeUnit_one": "Mal",
     "timeUnit_other": "Mal",
     "thisWeek": "diese Woche eingecheckt",
-    "dayLabels": {
-      "0": "M",
-      "1": "D",
-      "2": "M",
-      "3": "D",
-      "4": "F",
-      "5": "S",
-      "6": "S"
-    }
+    "dayLabels": [
+      "M",
+      "D",
+      "M",
+      "D",
+      "F",
+      "S",
+      "S"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Erinnerungsaufforderung schließen",
@@ -2113,22 +2113,22 @@
     "addYourOwnTopicAriaLabel": "Eigenes Thema hinzufügen",
     "sleepQuestion": "Wie haben Sie geschlafen?",
     "sleepHint": "Höher = besserer Schlaf",
-    "sleepOptions": {
-      "0": "Sehr schlecht",
-      "1": "Schlecht",
-      "2": "Okay",
-      "3": "Gut",
-      "4": "Großartig"
-    },
+    "sleepOptions": [
+      "Sehr schlecht",
+      "Schlecht",
+      "Okay",
+      "Gut",
+      "Großartig"
+    ],
     "energyQuestion": "Energie gerade",
     "energyHint": "Höher = mehr Energie",
-    "energyOptions": {
-      "0": "Leer",
-      "1": "Niedrig",
-      "2": "Stabil",
-      "3": "Hoch",
-      "4": "Voll"
-    },
+    "energyOptions": [
+      "Leer",
+      "Niedrig",
+      "Stabil",
+      "Hoch",
+      "Voll"
+    ],
     "saving": "Wird gespeichert…",
     "logIt": "Erfassen",
     "exploreFurther": "Möchten Sie das genauer erkunden?",
@@ -2540,11 +2540,11 @@
   "insightReflectionPage": {
     "defaultTitle": "Eine Reflexion",
     "defaultWhy": "Diese Reflexion wurde aus einer Theralink-Beobachtung heraus geöffnet.",
-    "defaultQuestions": {
-      "0": "Was kommt in Ihnen hoch, während Sie das lesen?",
-      "1": "Wann haben Sie dieses Muster an sich selbst zum ersten Mal bemerkt?",
-      "2": "Was würde sich unterstützend anfühlen, als Nächstes zu versuchen?"
-    },
+    "defaultQuestions": [
+      "Was kommt in Ihnen hoch, während Sie das lesen?",
+      "Wann haben Sie dieses Muster an sich selbst zum ersten Mal bemerkt?",
+      "Was würde sich unterstützend anfühlen, als Nächstes zu versuchen?"
+    ],
     "emotional": {
       "title": "Was hier schwer wiegt",
       "why": "Theralink hat bemerkt, dass dieses Thema in den letzten Check-ins wiederkehrt. Einen Moment dabei zu verweilen kann helfen, zu benennen, was darunterliegt.",
@@ -3032,76 +3032,76 @@
   "dailyQuote": {
     "dailyInspiration": "Tägliche Inspiration",
     "quotes": {
-      "anxiety": {
-        "0": "Angst ist der Schwindel der Freiheit.",
-        "1": "Du musst deine Gedanken nicht kontrollieren. Du musst nur aufhören, sie dich kontrollieren zu lassen.",
-        "2": "Nichts verringert Angst schneller als Handeln.",
-        "3": "Sorgen sind wie ein Schaukelstuhl: Sie geben dir etwas zu tun, bringen dich aber nie irgendwohin.",
-        "4": "Die größte Waffe gegen Stress ist unsere Fähigkeit, einen Gedanken einem anderen vorzuziehen.",
-        "5": "Du bist nicht deine Angst. Du bist das Bewusstsein, das die Angst bemerkt.",
-        "6": "Atme. Es ist nur ein schlechter Tag, kein schlechtes Leben.",
-        "7": "Dieses Gefühl wird vergehen. Die Angst ist real, aber die Gefahr nicht."
-      },
-      "low_mood": {
-        "0": "Selbst die dunkelste Nacht endet, und die Sonne wird aufgehen.",
-        "1": "Sterne können ohne Dunkelheit nicht leuchten.",
-        "2": "Der einzige Weg hinaus führt hindurch.",
-        "3": "Du darfst gleichzeitig ein Meisterwerk und ein Werk in Arbeit sein.",
-        "4": "Es gibt Hoffnung, auch wenn dein Kopf dir etwas anderes sagt.",
-        "5": "Manchmal ist das Mutigste, was du tun kannst, einfach weiterzumachen.",
-        "6": "Heilung verläuft nicht linear. Jeder kleine Schritt zählt.",
-        "7": "Du hast 100 % deiner schlimmsten Tage überstanden. Es geht dir besser, als du denkst."
-      },
-      "burnout": {
-        "0": "Ruhe ist kein Müßiggang... manchmal ist sie nötig, um weiterzumachen.",
-        "1": "Man kann aus einer leeren Tasse nicht eingießen. Kümmere dich zuerst um dich selbst.",
-        "2": "Fast alles funktioniert wieder, wenn man es ein paar Minuten ausschaltet – auch du.",
-        "3": "Es ist in Ordnung, eine Pause zu machen. Du bist keine Maschine.",
-        "4": "Selbstfürsorge ist nicht egoistisch. Man kann nicht aus einem leeren Gefäß schöpfen.",
-        "5": "Burnout ist die Art der Natur, dir zu sagen, dass du nur noch auf Autopilot funktionierst.",
-        "6": "Der richtige Moment sich zu entspannen ist dann, wenn man keine Zeit dafür hat.",
-        "7": "Dein Wert bemisst sich nicht an deiner Produktivität."
-      },
-      "relationships": {
-        "0": "Das Größte, was du je lernen wirst, ist zu lieben und geliebt zu werden.",
-        "1": "Wir sind am lebendigsten, wenn wir verliebt sind.",
-        "2": "Die Qualität deines Lebens ist die Qualität deiner Beziehungen.",
-        "3": "Verbindung ist der Grund, warum wir hier sind; sie gibt unserem Leben Sinn und Zweck.",
-        "4": "Menschen brauchen nicht immer Ratschläge. Manchmal brauchen sie einfach nur eine Hand zum Halten.",
-        "5": "Gesunde Grenzen sind keine Mauern. Sie sind Tore.",
-        "6": "Die besten Beziehungen sind die, in denen du du selbst sein kannst.",
-        "7": "Nicht jeder Sturm kommt, um dein Leben zu stören, manche kommen, um deinen Weg freizumachen."
-      },
-      "self_worth": {
-        "0": "Du bist genug, so wie du bist.",
-        "1": "Was hinter uns liegt und was vor uns liegt, ist gering im Vergleich zu dem, was in uns liegt.",
-        "2": "Du selbst verdienst, genau wie jeder andere im ganzen Universum, deine eigene Liebe und Zuneigung.",
-        "3": "Du selbst zu sein in einer Welt, die ständig versucht, dich zu etwas anderem zu machen, ist die größte Leistung.",
-        "4": "Du bist kein Tropfen im Ozean. Du bist der ganze Ozean in einem Tropfen.",
-        "5": "Unsere Geschichte anzunehmen und uns selbst durch diesen Prozess zu lieben, ist das Mutigste, was wir je tun werden.",
-        "6": "Dein Wert sinkt nicht, nur weil jemand deinen Wert nicht erkennen kann.",
-        "7": "Du musst nicht perfekt sein, um Liebe und Zugehörigkeit zu verdienen."
-      },
-      "clarity": {
-        "0": "Der Geist ist alles. Was du denkst, wirst du.",
-        "1": "Klarheit entsteht durch Engagement, nicht durch Nachdenken.",
-        "2": "Inmitten der Schwierigkeit liegt die Chance.",
-        "3": "Je klarer du bist, desto schneller kommst du ans Ziel.",
-        "4": "Manchmal muss man loslassen, um klar zu sehen.",
-        "5": "Verstehen ist der erste Schritt zur Akzeptanz.",
-        "6": "Wenn du nicht kontrollieren kannst, was passiert, kontrolliere, wie du reagierst.",
-        "7": "Die Antworten, die du suchst, kommen nie, wenn der Geist beschäftigt ist."
-      },
-      "general": {
-        "0": "Jeder Tag ist ein neuer Anfang. Atme tief durch und beginne noch einmal.",
-        "1": "Sei sanft mit dir selbst. Du gibst dein Bestes.",
-        "2": "Fortschritt, nicht Perfektion.",
-        "3": "Kleine Schritte jeden Tag führen zu großen Veränderungen.",
-        "4": "Du bist mutiger, als du glaubst, stärker, als du scheinst, und klüger, als du denkst.",
-        "5": "Die Reise von tausend Meilen beginnt mit einem einzigen Schritt.",
-        "6": "Es spielt keine Rolle, wie langsam du gehst, solange du nicht stehen bleibst.",
-        "7": "Deine jetzigen Umstände bestimmen nicht, wohin du gehen kannst; sie bestimmen nur, wo du startest."
-      }
+      "anxiety": [
+        "Angst ist der Schwindel der Freiheit.",
+        "Du musst deine Gedanken nicht kontrollieren. Du musst nur aufhören, sie dich kontrollieren zu lassen.",
+        "Nichts verringert Angst schneller als Handeln.",
+        "Sorgen sind wie ein Schaukelstuhl: Sie geben dir etwas zu tun, bringen dich aber nie irgendwohin.",
+        "Die größte Waffe gegen Stress ist unsere Fähigkeit, einen Gedanken einem anderen vorzuziehen.",
+        "Du bist nicht deine Angst. Du bist das Bewusstsein, das die Angst bemerkt.",
+        "Atme. Es ist nur ein schlechter Tag, kein schlechtes Leben.",
+        "Dieses Gefühl wird vergehen. Die Angst ist real, aber die Gefahr nicht."
+      ],
+      "low_mood": [
+        "Selbst die dunkelste Nacht endet, und die Sonne wird aufgehen.",
+        "Sterne können ohne Dunkelheit nicht leuchten.",
+        "Der einzige Weg hinaus führt hindurch.",
+        "Du darfst gleichzeitig ein Meisterwerk und ein Werk in Arbeit sein.",
+        "Es gibt Hoffnung, auch wenn dein Kopf dir etwas anderes sagt.",
+        "Manchmal ist das Mutigste, was du tun kannst, einfach weiterzumachen.",
+        "Heilung verläuft nicht linear. Jeder kleine Schritt zählt.",
+        "Du hast 100 % deiner schlimmsten Tage überstanden. Es geht dir besser, als du denkst."
+      ],
+      "burnout": [
+        "Ruhe ist kein Müßiggang... manchmal ist sie nötig, um weiterzumachen.",
+        "Man kann aus einer leeren Tasse nicht eingießen. Kümmere dich zuerst um dich selbst.",
+        "Fast alles funktioniert wieder, wenn man es ein paar Minuten ausschaltet – auch du.",
+        "Es ist in Ordnung, eine Pause zu machen. Du bist keine Maschine.",
+        "Selbstfürsorge ist nicht egoistisch. Man kann nicht aus einem leeren Gefäß schöpfen.",
+        "Burnout ist die Art der Natur, dir zu sagen, dass du nur noch auf Autopilot funktionierst.",
+        "Der richtige Moment sich zu entspannen ist dann, wenn man keine Zeit dafür hat.",
+        "Dein Wert bemisst sich nicht an deiner Produktivität."
+      ],
+      "relationships": [
+        "Das Größte, was du je lernen wirst, ist zu lieben und geliebt zu werden.",
+        "Wir sind am lebendigsten, wenn wir verliebt sind.",
+        "Die Qualität deines Lebens ist die Qualität deiner Beziehungen.",
+        "Verbindung ist der Grund, warum wir hier sind; sie gibt unserem Leben Sinn und Zweck.",
+        "Menschen brauchen nicht immer Ratschläge. Manchmal brauchen sie einfach nur eine Hand zum Halten.",
+        "Gesunde Grenzen sind keine Mauern. Sie sind Tore.",
+        "Die besten Beziehungen sind die, in denen du du selbst sein kannst.",
+        "Nicht jeder Sturm kommt, um dein Leben zu stören, manche kommen, um deinen Weg freizumachen."
+      ],
+      "self_worth": [
+        "Du bist genug, so wie du bist.",
+        "Was hinter uns liegt und was vor uns liegt, ist gering im Vergleich zu dem, was in uns liegt.",
+        "Du selbst verdienst, genau wie jeder andere im ganzen Universum, deine eigene Liebe und Zuneigung.",
+        "Du selbst zu sein in einer Welt, die ständig versucht, dich zu etwas anderem zu machen, ist die größte Leistung.",
+        "Du bist kein Tropfen im Ozean. Du bist der ganze Ozean in einem Tropfen.",
+        "Unsere Geschichte anzunehmen und uns selbst durch diesen Prozess zu lieben, ist das Mutigste, was wir je tun werden.",
+        "Dein Wert sinkt nicht, nur weil jemand deinen Wert nicht erkennen kann.",
+        "Du musst nicht perfekt sein, um Liebe und Zugehörigkeit zu verdienen."
+      ],
+      "clarity": [
+        "Der Geist ist alles. Was du denkst, wirst du.",
+        "Klarheit entsteht durch Engagement, nicht durch Nachdenken.",
+        "Inmitten der Schwierigkeit liegt die Chance.",
+        "Je klarer du bist, desto schneller kommst du ans Ziel.",
+        "Manchmal muss man loslassen, um klar zu sehen.",
+        "Verstehen ist der erste Schritt zur Akzeptanz.",
+        "Wenn du nicht kontrollieren kannst, was passiert, kontrolliere, wie du reagierst.",
+        "Die Antworten, die du suchst, kommen nie, wenn der Geist beschäftigt ist."
+      ],
+      "general": [
+        "Jeder Tag ist ein neuer Anfang. Atme tief durch und beginne noch einmal.",
+        "Sei sanft mit dir selbst. Du gibst dein Bestes.",
+        "Fortschritt, nicht Perfektion.",
+        "Kleine Schritte jeden Tag führen zu großen Veränderungen.",
+        "Du bist mutiger, als du glaubst, stärker, als du scheinst, und klüger, als du denkst.",
+        "Die Reise von tausend Meilen beginnt mit einem einzigen Schritt.",
+        "Es spielt keine Rolle, wie langsam du gehst, solange du nicht stehen bleibst.",
+        "Deine jetzigen Umstände bestimmen nicht, wohin du gehen kannst; sie bestimmen nur, wo du startest."
+      ]
     }
   },
   "supportPath": {
@@ -3131,11 +3131,11 @@
     },
     "theraSeedMessage": "Ich habe gerade \"{{label}}\" als das Lauteste benannt. Ich würde gerne darüber sprechen.",
     "acknowledge": {
-      "messages": {
-        "0": "Danke, dass du das benannt hast.",
-        "1": "Das hat etwas gebraucht, um es zu benennen.",
-        "2": "Es zu benennen ist der erste Schritt."
-      },
+      "messages": [
+        "Danke, dass du das benannt hast.",
+        "Das hat etwas gebraucht, um es zu benennen.",
+        "Es zu benennen ist der erste Schritt."
+      ],
       "oneMoment": "Einen Moment…"
     },
     "stepLoudest": {
@@ -3290,11 +3290,11 @@
     },
     "day7": {
       "instructions": "Sie haben die Woche geschafft! Lassen Sie uns reflektieren, was sich verändert hat.",
-      "questions": {
-        "0": "Was hat Sie diese Woche überrascht?",
-        "1": "Welche Übung hat am meisten geholfen?",
-        "2": "Was werden Sie weiterhin tun?"
-      }
+      "questions": [
+        "Was hat Sie diese Woche überrascht?",
+        "Welche Übung hat am meisten geholfen?",
+        "Was werden Sie weiterhin tun?"
+      ]
     },
     "finalReflectionLabel": "Abschließende Reflexion",
     "optionalThoughtsLabel": "Irgendwelche Gedanken? (optional)",
@@ -3309,56 +3309,56 @@
   },
   "theraMoment": {
     "messages": {
-      "low_mood_checkin": {
-        "0": "Das hat Mut gekostet, das festzuhalten. Sei heute sanft zu dir selbst.",
-        "1": "Zu benennen, wie du dich fühlst, ist der erste Schritt. Ich bin da.",
-        "2": "Schwere Tage gehören zum Weg dazu. Du bist dran geblieben. das zählt."
-      },
-      "high_stress_checkin": {
-        "0": "Du trägst gerade viel. Probier das Atem-Reset aus. es hilft.",
-        "1": "Stress notiert. Schon ein langsamer Atemzug kann etwas verändern. Du schaffst das.",
-        "2": "Danke, dass du ehrlich eingecheckt hast. Ruh dich aus, wenn du kannst."
-      },
-      "good_checkin": {
-        "0": "Schön, das zu sehen. Solche Momente sind es wert, ausgekostet zu werden.",
-        "1": "Du machst die Arbeit. und man sieht es.",
-        "2": "Ein guter Tag festgehalten. Bau weiter darauf auf."
-      },
-      "module_completed": {
-        "0": "Du bleibst dran. Das zählt mehr, als du denkst.",
-        "1": "Noch ein Modul geschafft. Der Fortschritt ist echt, auch wenn er subtil ist.",
-        "2": "Gute Arbeit heute. Das zu lernen ist wirklich schwer. gut gemacht."
-      },
-      "streak_3": {
-        "0": "3 Tage in Folge. Da bildet sich ein Muster.",
-        "1": "Beständigkeit ist die leiseste Superkraft."
-      },
-      "streak_7": {
-        "0": "Eine ganze Woche. Nicht weil du musstest. sondern weil du es gewählt hast.",
-        "1": "Sieben Tage. Das ist echtes Engagement. Sei stolz darauf."
-      },
-      "streak_14": {
-        "0": "Zwei Wochen, in denen du für dich selbst da warst. Das ist etwas.",
-        "1": "14 Tage. Die Gewohnheit gehört jetzt dir."
-      },
-      "streak_30": {
-        "0": "30 Tage. Was auch immer dich hierher gebracht hat. du bist geblieben. Das ist alles.",
-        "1": "Ein Monat, in dem du dich selbst gewählt hast. Das ist keine Serie, das ist eine Lebensveränderung."
-      },
-      "challenge_completed": {
-        "0": "Challenge abgeschlossen. Kleine Erfolge summieren sich zu großen Veränderungen.",
-        "1": "Geschafft. Du warst bei jedem Schritt dabei."
-      },
-      "first_checkin": {
-        "0": "Dein erster Check-in. Willkommen. Schön, dass du hier bist.",
-        "1": "Dieser erste Schritt ist oft der schwerste. Du hast es geschafft."
-      },
-      "trauma_checkin": {
-        "0": "Du bist gerade sicher. Ein Atemzug nach dem anderen.",
-        "1": "Es war mutig, das zu benennen. Du musst heute nicht alles allein tragen.",
-        "2": "Schwierige Dinge zu benennen braucht echten Mut. Ich bin bei dir.",
-        "3": "Du bist trotz dieser Last dran geblieben. Das zählt."
-      }
+      "low_mood_checkin": [
+        "Das hat Mut gekostet, das festzuhalten. Sei heute sanft zu dir selbst.",
+        "Zu benennen, wie du dich fühlst, ist der erste Schritt. Ich bin da.",
+        "Schwere Tage gehören zum Weg dazu. Du bist dran geblieben. das zählt."
+      ],
+      "high_stress_checkin": [
+        "Du trägst gerade viel. Probier das Atem-Reset aus. es hilft.",
+        "Stress notiert. Schon ein langsamer Atemzug kann etwas verändern. Du schaffst das.",
+        "Danke, dass du ehrlich eingecheckt hast. Ruh dich aus, wenn du kannst."
+      ],
+      "good_checkin": [
+        "Schön, das zu sehen. Solche Momente sind es wert, ausgekostet zu werden.",
+        "Du machst die Arbeit. und man sieht es.",
+        "Ein guter Tag festgehalten. Bau weiter darauf auf."
+      ],
+      "module_completed": [
+        "Du bleibst dran. Das zählt mehr, als du denkst.",
+        "Noch ein Modul geschafft. Der Fortschritt ist echt, auch wenn er subtil ist.",
+        "Gute Arbeit heute. Das zu lernen ist wirklich schwer. gut gemacht."
+      ],
+      "streak_3": [
+        "3 Tage in Folge. Da bildet sich ein Muster.",
+        "Beständigkeit ist die leiseste Superkraft."
+      ],
+      "streak_7": [
+        "Eine ganze Woche. Nicht weil du musstest. sondern weil du es gewählt hast.",
+        "Sieben Tage. Das ist echtes Engagement. Sei stolz darauf."
+      ],
+      "streak_14": [
+        "Zwei Wochen, in denen du für dich selbst da warst. Das ist etwas.",
+        "14 Tage. Die Gewohnheit gehört jetzt dir."
+      ],
+      "streak_30": [
+        "30 Tage. Was auch immer dich hierher gebracht hat. du bist geblieben. Das ist alles.",
+        "Ein Monat, in dem du dich selbst gewählt hast. Das ist keine Serie, das ist eine Lebensveränderung."
+      ],
+      "challenge_completed": [
+        "Challenge abgeschlossen. Kleine Erfolge summieren sich zu großen Veränderungen.",
+        "Geschafft. Du warst bei jedem Schritt dabei."
+      ],
+      "first_checkin": [
+        "Dein erster Check-in. Willkommen. Schön, dass du hier bist.",
+        "Dieser erste Schritt ist oft der schwerste. Du hast es geschafft."
+      ],
+      "trauma_checkin": [
+        "Du bist gerade sicher. Ein Atemzug nach dem anderen.",
+        "Es war mutig, das zu benennen. Du musst heute nicht alles allein tragen.",
+        "Schwierige Dinge zu benennen braucht echten Mut. Ich bin bei dir.",
+        "Du bist trotz dieser Last dran geblieben. Das zählt."
+      ]
     }
   },
   "focusContext": {
