@@ -159,7 +159,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
         >
           {/* Voice button with enhanced states */}
           {supportsVoice && (
-            <div className="relative flex-shrink-0">
+            <div className="relative shrink-0">
               <Button
                 type="button"
                 variant="ghost"
@@ -207,7 +207,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
             onClick={handleSubmit}
             disabled={!input.trim() || isLoading}
             className={cn(
-              "flex-shrink-0 rounded-full h-8 w-8 transition-all",
+              "shrink-0 rounded-full h-8 w-8 transition-all",
               input.trim() 
                 ? "bg-primary text-primary-foreground" 
                 : "bg-muted-foreground/20 text-muted-foreground"

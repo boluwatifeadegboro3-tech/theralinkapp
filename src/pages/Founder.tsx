@@ -714,7 +714,7 @@ export default function Founder() {
                   <ul className="space-y-3">
                     {data.action_prompts.map((p, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm" style={{ color: forest }}>
-                        <span className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0" style={{ background: forest }} />
+                        <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ background: forest }} />
                         <span>{p}</span>
                       </li>
                     ))}

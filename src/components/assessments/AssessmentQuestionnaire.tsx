@@ -156,7 +156,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
 
                 {isCriticalQuestion && (
                   <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-800">
-                    <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-amber-800 dark:text-amber-200">
                         {t('questionnaire.importantQuestion')}

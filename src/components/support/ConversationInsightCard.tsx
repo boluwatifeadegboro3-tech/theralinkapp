@@ -116,7 +116,7 @@ export function ConversationInsightCard({ analysis }: Props) {
         {/* Crisis-level escalation banner */}
         {crisisLevel && (
           <div className="flex items-start gap-2 bg-destructive/10 border border-destructive/40 rounded-lg p-3">
-            <AlertTriangle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-destructive">
                 You may need immediate support
@@ -142,7 +142,7 @@ export function ConversationInsightCard({ analysis }: Props) {
         {/* Standard escalation banner */}
         {analysis.shouldEscalate && !crisisLevel && (
           <div className="flex items-start gap-2 bg-secondary/30 border border-border/60 rounded-lg p-3">
-            <AlertTriangle className="w-4 h-4 text-secondary-foreground flex-shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-secondary-foreground shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-foreground">
                 Speaking with a therapist might help

@@ -82,7 +82,7 @@ function ConversationGroup({
           )}
           onClick={() => onSelectConversation(conversation.id)}
         >
-          <MessageSquare className="w-4 h-4 flex-shrink-0" />
+          <MessageSquare className="w-4 h-4 shrink-0" />
           <span className="flex-1 text-sm truncate">
             {conversation.title || 'New conversation'}
           </span>

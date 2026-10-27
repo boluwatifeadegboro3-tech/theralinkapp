@@ -107,7 +107,7 @@ export default function JournalEntryPage() {
   return (
     <div className="min-h-screen bg-background pb-28 text-foreground">
       <DesktopShell>
-      <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur-sm">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
           <button type="button" onClick={() => goBack()} aria-label={t('journalEntryPage.backToHistory')} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <ArrowLeft className="h-4 w-4" /> {t('journalEntryPage.backToHistory')}

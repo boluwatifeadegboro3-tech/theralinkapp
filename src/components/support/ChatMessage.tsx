@@ -40,7 +40,7 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
         {/* Avatar */}
         <div 
           className={cn(
-            "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5",
+            "shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5",
             isUser 
               ? "bg-primary text-primary-foreground" 
               : "bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20"
