@@ -76,7 +76,15 @@ Deno.serve(async (req) => {
     if (!res.ok) {
       const details = await res.text();
       console.error(`AI gateway failed [${res.status}]: ${details}`);
-      return new Response(JSON.stringify({ error: 'AI request failed', status: res.status, details }), {
+      if (res.status === 402 || res.status === 403) {
+        // Not retryable: tell the page calmly instead of throwing.
+        let message = 'AI credits have run out. Top up credits to see the briefing again.';
+        try { const p = JSON.parse(details); if (res.status === 403 && p?.message) message = p.message; } catch { /* keep default */ }
+        return new Response(JSON.stringify({ paused: true, reason: res.status === 402 ? 'credits' : 'blocked', message }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(JSON.stringify({ error: 'AI request failed', status: res.status }), {
         status: res.status,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

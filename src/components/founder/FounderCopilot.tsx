@@ -43,6 +43,10 @@ export function FounderCopilot() {
       setError(fnError.message);
       return;
     }
+    if ((data as any)?.paused) {
+      setError((data as any).message);
+      return;
+    }
     const text = (data as any)?.briefing || '';
     setBriefing(text);
     sessionStorage.setItem(cacheKey, text);
@@ -64,6 +68,10 @@ export function FounderCopilot() {
     setAsking(false);
     if (fnError) {
       setAnswer(t('founderCopilot.couldNotAnswer', { error: fnError.message }));
+      return;
+    }
+    if ((data as any)?.paused) {
+      setAnswer((data as any).message);
       return;
     }
     setAnswer((data as any)?.briefing || t('founderCopilot.noAnswerReturned'));
