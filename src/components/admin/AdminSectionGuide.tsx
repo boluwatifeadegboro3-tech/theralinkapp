@@ -35,15 +35,15 @@ export const FOUNDER_GUIDES: Record<string, SectionGuide> = {
 export function AdminSectionGuide({ guide }: { guide?: SectionGuide }) {
   if (!guide) return null;
   return (
-    <div className="rounded-xl border border-border bg-muted/40 p-4 mb-4 text-sm">
-      <div className="flex gap-3">
-        <Info className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden />
-        <dl className="space-y-1.5">
-          <div><dt className="inline font-medium text-foreground">What this shows: </dt><dd className="inline text-muted-foreground">{guide.what}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Why it matters: </dt><dd className="inline text-muted-foreground">{guide.why}</dd></div>
-          <div><dt className="inline font-medium text-foreground">What to do: </dt><dd className="inline text-muted-foreground">{guide.todo}</dd></div>
-        </dl>
-      </div>
-    </div>
+    <details className="border-b border-border py-3 mb-6 text-sm">
+      <summary className="cursor-pointer text-muted-foreground flex items-center gap-2">
+        <Info className="h-4 w-4 text-primary" aria-hidden /> About this section
+      </summary>
+      <dl className="space-y-3 pt-4 max-w-3xl">
+        <div><dt className="font-medium text-foreground">What this shows</dt><dd className="text-muted-foreground">{guide.what}</dd></div>
+        <div><dt className="font-medium text-foreground">Why it matters</dt><dd className="text-muted-foreground">{guide.why}</dd></div>
+        <div><dt className="font-medium text-foreground">What to do</dt><dd className="text-muted-foreground">{guide.todo}</dd></div>
+      </dl>
+    </details>
   );
 }
