@@ -670,8 +670,8 @@ export default function TherapistClient() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
             <Link to="/therapist" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
               <ArrowLeft className="h-4 w-4" />
               {t('clientDetail.back')}
@@ -679,7 +679,7 @@ export default function TherapistClient() {
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2">
               <TheralinkLogo size="sm" />
-              <span className="font-display font-light text-lg tracking-tight text-foreground">
+              <span className="font-display font-light text-lg text-foreground break-words">
                 {client.nickname || t('clientDetail.clientFallback')}
               </span>
               {client.is_external && (
@@ -694,7 +694,7 @@ export default function TherapistClient() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
         {/* Risk Flag Warning */}
         {hasRiskFlag && (
           <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg flex items-start gap-3">
@@ -800,7 +800,7 @@ export default function TherapistClient() {
 
         {/* Main Content Tabs */}
         <Tabs defaultValue={client.is_external ? 'notes' : 'overview'} className="space-y-6">
-          <TabsList className="flex-wrap">
+          <div className="overflow-x-auto pb-2"><TabsList className="w-max min-w-full justify-start">
             {!client.is_external && <TabsTrigger value="overview">{t('clientDetail.tabs.overview')}</TabsTrigger>}
             {!client.is_external && (
               <TabsTrigger value="assessments" className="flex items-center gap-1">
@@ -818,7 +818,7 @@ export default function TherapistClient() {
             <TabsTrigger value="assignments">{t('clientDetail.tabs.assignments')}</TabsTrigger>
             <TabsTrigger value="notes">{t('clientDetail.tabs.notes')}</TabsTrigger>
             {!client.is_external && <TabsTrigger value="progress">{t('clientDetail.tabs.progress')}</TabsTrigger>}
-          </TabsList>
+          </TabsList></div>
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
