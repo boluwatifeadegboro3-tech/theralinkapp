@@ -15,7 +15,12 @@
 10. Confirm subprocessor list and contracts, and consent/provenance for any testimonial.
 
 ## Still blocked on founder (as of final remediation pass)
-1. Approve the clinical safeguarding protocol, then set `SAFEGUARDING_APPROVED=true` to enable therapist alerting.
+1. Approve the clinical safeguarding protocol. Note (corrected 2026-10-27): the `SAFEGUARDING_APPROVED`
+   flag this item used to describe flipping was never implemented in code, and therapist/admin alerting
+   on risk flags (`notify_therapist_of_risk_flag()`) has been live and unconditional since it shipped —
+   already disclosed in the Safeguarding Policy and the AI Transparency page. There is nothing left to
+   "enable" in code. What remains open is the clinical sign-off itself, which was never recorded as
+   completed before this went live.
 2. Provide/approve crisis directory data beyond US and UK.
 3. Supply written AI provider terms (training + retention) and hosting-region confirmation to support Trust Centre claims.
 4. Confirm official contact addresses and social accounts listed on /official-theralink.
