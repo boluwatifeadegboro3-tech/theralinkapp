@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom';
+import { Button } from '@/components/ui/button';
 import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle, LogOut } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import type { LucideIcon } from 'lucide-react';
@@ -36,6 +37,9 @@ const MORE_MAIN_ITEMS: NavItem[] = [
   { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
+];
+
+const MORE_PRACTICE_ITEMS: NavItem[] = [
   { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
   { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
 ];
@@ -46,7 +50,7 @@ const MORE_MANAGE_ITEMS: NavItem[] = [
   { key: 'settings', labelKey: 'therapistBottomNav.items.settings', icon: Settings },
 ];
 
-const MORE_ITEMS: NavItem[] = [...MORE_MAIN_ITEMS, ...MORE_MANAGE_ITEMS];
+const MORE_ITEMS: NavItem[] = [...MORE_MAIN_ITEMS, ...MORE_PRACTICE_ITEMS, ...MORE_MANAGE_ITEMS];
 
 interface TherapistBottomNavProps {
   activeView: TherapistView;
@@ -92,7 +96,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
       item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     const label = t(item.labelKey);
     return (
-      <button
+      <Button variant="ghost"
         key={item.key}
         type="button"
         onClick={() => onViewChange(item.key)}
@@ -122,7 +126,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
             aria-hidden="true"
           />
         )}
-      </button>
+      </Button>
     );
   };
 
@@ -145,7 +149,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
 
         <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
           <SheetTrigger asChild>
-            <button
+            <Button variant="ghost"
               type="button"
               role="menuitem"
               aria-label={t('therapistBottomNav.more')}
@@ -166,60 +170,61 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                   aria-hidden="true"
                 />
               )}
-            </button>
+            </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="rounded-t-2xl max-h-[80vh]">
+          <SheetContent side="bottom" className="rounded-t-xl max-h-[85dvh] overflow-y-auto px-6">
             <SheetHeader>
               <SheetTitle>{t('therapistBottomNav.more')}</SheetTitle>
             </SheetHeader>
-            <div className="mt-4 pb-4 space-y-4">
+            <div className="mt-6 pb-6 space-y-6">
               {[
                 { labelKey: 'therapistSidebar.groups.main', items: MORE_MAIN_ITEMS },
+                { labelKey: 'therapistBottomNav.practice', items: MORE_PRACTICE_ITEMS },
                 { labelKey: 'therapistSidebar.groups.manage', items: MORE_MANAGE_ITEMS },
               ].map((group) => (
                 <div key={group.labelKey}>
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-1 mb-1.5">
-                    {t(group.labelKey)}
+                    {t(group.labelKey, { defaultValue: 'Practice' })}
                   </p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
                     {group.items.map((item) => {
                       const Icon = item.icon;
                       const isActive = activeView === item.key;
                       const badge = moreItemBadge(item.key);
                       const label = t(item.labelKey);
                       return (
-                        <button
+                        <Button variant="ghost"
                           key={item.key}
                           type="button"
                           onClick={() => {
                             onViewChange(item.key);
                             setMoreOpen(false);
                           }}
-                          className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+                          className={`flex h-11 w-full items-center justify-start gap-3 rounded-md px-3 text-left transition-colors ${
                             isActive
-                              ? 'border-primary/40 bg-primary/5 text-primary'
-                              : 'border-border text-foreground hover:bg-muted'
+                              ? 'bg-primary/5 text-primary'
+                              : 'text-foreground hover:bg-muted'
                           }`}
                         >
                           <Icon className="h-4 w-4 shrink-0" />
-                          <span className="text-sm font-medium flex-1">{label}</span>
+                          <span className="text-sm font-medium flex-1 min-w-0 whitespace-normal">{label}</span>
                           {badge > 0 && (
                             <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
                               {badge > 9 ? '9+' : badge}
                             </span>
                           )}
-                        </button>
+                        </Button>
                       );
                     })}
                     {group.items === MORE_MANAGE_ITEMS && (
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={handleSignOut}
-                        className="flex items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors text-muted-foreground hover:bg-muted hover:text-destructive"
+                        className="flex h-11 w-full items-center justify-start gap-3 rounded-md px-3 text-left transition-colors text-muted-foreground hover:bg-muted hover:text-destructive"
                       >
                         <LogOut className="h-4 w-4 shrink-0" />
-                        <span className="text-sm font-medium flex-1">{t('therapistHelpSupportCard.signOut')}</span>
-                      </button>
+                        <span className="text-sm font-medium flex-1 min-w-0 whitespace-normal">{t('therapistHelpSupportCard.signOut')}</span>
+                      </Button>
                     )}
                   </div>
                 </div>

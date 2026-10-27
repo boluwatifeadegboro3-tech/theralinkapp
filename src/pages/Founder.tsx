@@ -1,3 +1,6 @@
+import { Button } from "@/components/ui/button";
+import { BrandLoader } from "@/components/BrandLoader";
+import { SplashScreen } from "@/components/SplashScreen";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { ArrowUpDown, ArrowLeft, RefreshCw, Download, X, ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -309,7 +312,7 @@ export default function Founder() {
     return arr;
   }, [data, clSort.current, clSort.dir]);
 
-  if (authLoading) return null;
+  if (authLoading) return <SplashScreen />;
   if (!user || user.email?.toLowerCase() !== FOUNDER_EMAIL) {
     return <Navigate to="/" replace />;
   }
@@ -328,11 +331,11 @@ export default function Founder() {
       <div className="max-w-[1400px] mx-auto px-6 py-8">
 
         {/* ============ Top bar ============ */}
-        <div className="flex items-baseline justify-between gap-6 mb-6">
-          <div className="flex items-baseline gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1 text-sm hover:opacity-70 transition-opacity"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm hover:opacity-70 transition-opacity"
               style={{ color: taupe }}
             >
               <ArrowLeft className="w-4 h-4" /> Back
@@ -350,14 +353,14 @@ export default function Founder() {
 
 
 
-            <button
+            <Button variant="outline" size="sm"
               onClick={fetchData}
               disabled={loading}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
               style={{ border: `1px solid ${taupeBorder}`, color: forest }}
             >
-              <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} /> Refresh
-            </button>
+              {loading ? <BrandLoader size="sm" /> : <RefreshCw className="w-3 h-3" />} Refresh
+            </Button>
           </div>
         </div>
         <nav className="flex gap-1 mb-8 p-1 rounded-lg overflow-x-auto" style={{ background: "#F2EBE0" }} aria-label="Founder sections">
@@ -412,7 +415,7 @@ export default function Founder() {
           <>
             {tab === "overview" && (<>
             {/* ============ Quick stats ============ */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
               <StatCard label="Therapist signups" current={qs.therapist_signups.current} prev={qs.therapist_signups.prev} />
               <StatCard label="Client signups" current={qs.client_signups.current} prev={qs.client_signups.prev} />
               <StatCard label="Activated therapists" current={qs.activated_therapists} />
@@ -480,7 +483,16 @@ export default function Founder() {
                   <Download className="w-3 h-3" /> CSV
                 </button>
               </div>
-              <Card className="!p-0 overflow-x-auto">
+              <div className="md:hidden divide-y divide-border border-y border-border">
+                {sortedTherapists.map((person) => (
+                  <Button key={person.user_id} variant="ghost" onClick={() => setSelectedTherapist(person)} className="h-auto w-full justify-between rounded-none px-0 py-4 text-left whitespace-normal">
+                    <span className="min-w-0 space-y-1"><span className="block text-sm text-foreground break-words">{person.name}</span><span className="block text-xs text-muted-foreground break-all">{person.email}</span><span className="block text-xs text-muted-foreground">Last active: {fmtRelativeExact(person.last_active_at)}</span></span>
+                    <span className="ml-3 shrink-0 text-xs text-muted-foreground">{person.activated ? "Activated" : "Not yet"} <ArrowUpRight className="inline h-3 w-3" /></span>
+                  </Button>
+                ))}
+                {sortedTherapists.length === 0 && <p className="py-6 text-sm text-muted-foreground">No accounts yet.</p>}
+              </div>
+              <Card className="!p-0 overflow-x-auto hidden md:block">
                 <table className="w-full text-sm">
                   <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
                     <tr>
@@ -498,7 +510,7 @@ export default function Founder() {
                   <tbody>
                     {sortedTherapists.map(t => (
                       <tr key={t.user_id} onClick={() => setSelectedTherapist(t)}
-                        className="cursor-pointer hover:bg-[#FAF6EF]/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
+                        className="cursor-pointer hover:bg-muted/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
                         <td className="px-3 py-2.5">{t.name}</td>
                         <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{t.email}</td>
                         <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{fmtDate(t.signed_up)}</td>
@@ -532,7 +544,16 @@ export default function Founder() {
                   <Download className="w-3 h-3" /> CSV
                 </button>
               </div>
-              <Card className="!p-0 overflow-x-auto">
+              <div className="md:hidden divide-y divide-border border-y border-border">
+                {sortedClients.map((person) => (
+                  <Button key={person.user_id} variant="ghost" onClick={() => setSelectedClient(person)} className="h-auto w-full justify-between rounded-none px-0 py-4 text-left whitespace-normal">
+                    <span className="min-w-0 space-y-1"><span className="block text-sm text-foreground break-words">{person.name}</span><span className="block text-xs text-muted-foreground break-all">{person.email}</span><span className="block text-xs text-muted-foreground">Last active: {fmtRelativeExact(person.last_active_at)}</span></span>
+                    <span className="ml-3 shrink-0 text-xs text-muted-foreground">{person.activated ? "Activated" : "Not yet"} <ArrowUpRight className="inline h-3 w-3" /></span>
+                  </Button>
+                ))}
+                {sortedClients.length === 0 && <p className="py-6 text-sm text-muted-foreground">No accounts yet.</p>}
+              </div>
+              <Card className="!p-0 overflow-x-auto hidden md:block">
                 <table className="w-full text-sm">
                   <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
                     <tr>
@@ -552,7 +573,7 @@ export default function Founder() {
                   <tbody>
                     {sortedClients.map(c => (
                       <tr key={c.user_id} onClick={() => setSelectedClient(c)}
-                        className="cursor-pointer hover:bg-[#FAF6EF]/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
+                        className="cursor-pointer hover:bg-muted/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
                         <td className="px-3 py-2.5">{c.name}</td>
                         <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{c.email}</td>
                         <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{fmtDate(c.signed_up)}</td>

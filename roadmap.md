@@ -57,4 +57,8 @@
 - [x] Remove My Focus from the dashboard (and its tour step) for now
 - [x] Smoother, cleaner loading across Theralink
 - [ ] App-wide tidy pass of every page (Progress, therapist Home/nav done; remaining pages in batches)
-- [ ] Private Workspace page regrouping and More menu regrouping (nav swap done)
+- [x] Private Workspace page regrouping and More menu regrouping (separated client tabs, session actions and practice/account groups)
+
+## Current continuation
+- [ ] Review remaining crowded page layouts and apply focused cleanup
+- [ ] Verify Workspace/More, invitations and intake journeys where account access allows
