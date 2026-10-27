@@ -17,22 +17,29 @@ function pickText(data: unknown): string {
 }
 
 export async function recentMomentWriting(client: SupabaseLike, userId: string, days = 30, limit = 25): Promise<WrittenItem[]> {
-  const since = new Date(Date.now() - days * 86400000).toISOString();
-  const { data } = await client
-    .from('user_tool_entries')
-    .select('tool_type, entry_data, created_at')
-    .eq('user_id', userId)
-    .gte('created_at', since)
-    .order('created_at', { ascending: false })
-    .limit(120);
-  const out: WrittenItem[] = [];
-  for (const row of (data ?? []) as { tool_type: string; entry_data: unknown; created_at: string }[]) {
-    const text = pickText(row.entry_data);
-    if (!text) continue;
-    out.push({ at: row.created_at, source: String(row.tool_type).replace(/_/g, ' '), text });
-    if (out.length >= limit) break;
+  try {
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const { data } = await client
+      .from('user_tool_entries')
+      .select('tool_type, entry_data, created_at')
+      .eq('user_id', userId)
+      .gte('created_at', since)
+      .order('created_at', { ascending: false })
+      .limit(120);
+    const out: WrittenItem[] = [];
+    for (const row of (data ?? []) as { tool_type: string; entry_data: unknown; created_at: string }[]) {
+      const text = pickText(row.entry_data);
+      if (!text) continue;
+      out.push({ at: row.created_at, source: String(row.tool_type).replace(/_/g, ' '), text });
+      if (out.length >= limit) break;
+    }
+    return out;
+  } catch {
+    // A transient network failure here must never take down the caller's
+    // whole request (e.g. Promise.all in progress-insights) — degrade to
+    // "nothing written" rather than propagate an uncaught rejection.
+    return [];
   }
-  return out;
 }
 
 export function formatMomentWriting(items: WrittenItem[]): string {
