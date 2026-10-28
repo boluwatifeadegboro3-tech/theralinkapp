@@ -266,13 +266,13 @@ export function TherapistWorkspace({
 
 
   return (
-    <div className="space-y-8 min-w-0">
+    <div className="space-y-6 min-w-0">
       {/* Header + Client Select */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-center gap-2">
             <ClipboardList className="h-5 w-5 text-primary" />
-            <h3 className="text-xl font-semibold text-foreground">{t('workspace.title')}</h3>
+            <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
             <SelectTrigger className="w-full sm:w-64">
