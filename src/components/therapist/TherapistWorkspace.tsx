@@ -290,19 +290,23 @@ export function TherapistWorkspace({
         </div>
       </div>
 
-      {/* One stable navigation and action rail for the selected client. */}
+      {/* One stable navigation and action rail for the selected client.
+          A segmented pill group reads at a glance which tab is active —
+          the previous 2px underline was easy to miss, which was most of
+          why this screen read as unstructured even though it was already
+          tabbed. */}
       <div className="relative -mx-1">
-        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 border-b border-border overflow-x-auto scrollbar-hide px-1 pr-9 scroll-smooth">
+        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 bg-muted/60 border border-border rounded-xl p-1 overflow-x-auto scrollbar-hide pr-9 scroll-smooth">
           {tabs.map((tab) => (
             <Button
               key={tab.id}
               type="button"
               variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-10 min-w-[108px] rounded-none flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${
+              className={`h-9 min-w-[100px] rounded-lg flex items-center gap-1.5 px-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'bg-card text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <tab.icon className="h-3.5 w-3.5 shrink-0" />
@@ -318,11 +322,13 @@ export function TherapistWorkspace({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" variant="ghost" className="h-9 rounded-md shrink-0 gap-1.5 text-muted-foreground" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+      {/* Bordered pills, visually distinct from the tab rail above so they
+          don't read as more tabs. */}
+      <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
             <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
           </Button>
-          <Button type="button" variant="ghost" className="h-9 rounded-md shrink-0 gap-1.5 text-muted-foreground" onClick={() => {
+          <Button type="button" variant="outline" className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium" onClick={() => {
             if (!joinableSession) return;
             const url = getJoinUrl(joinableSession);
             if (url) window.open(url, '_blank', 'noopener,noreferrer');
@@ -369,16 +375,18 @@ export function TherapistWorkspace({
 
       {/* Treatment Goals */}
       {activeTab === 'plan' && (
-        <div className="grid gap-8 xl:grid-cols-2">
-          <section className="min-w-0 border-t border-border pt-6">
-            <div className="mb-4 space-y-1">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <Target className="h-4 w-4 text-primary" />
-                {t('workspace.goals.title')}
-              </CardTitle>
-              <CardDescription className="text-xs">
-                {t('workspace.goals.description', { name: selectedClient?.profile.nickname || 'this client' })}
-              </CardDescription>
+        <div className="grid gap-5 xl:grid-cols-2">
+          <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+            <div className="mb-4 flex items-start gap-3">
+              <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <Target className="h-4 w-4 text-primary" strokeWidth={1.6} />
+              </span>
+              <div className="space-y-0.5 pt-0.5">
+                <CardTitle className="text-sm">{t('workspace.goals.title')}</CardTitle>
+                <CardDescription className="text-xs">
+                  {t('workspace.goals.description', { name: selectedClient?.profile.nickname || 'this client' })}
+                </CardDescription>
+              </div>
             </div>
             <div className="space-y-4">
               <div className="flex gap-2">
@@ -394,7 +402,7 @@ export function TherapistWorkspace({
                 </Button>
               </div>
               {workspace.goals.length === 0 ? (
-                <p className="text-sm text-muted-foreground py-4 text-center">{t('workspace.goals.noGoals')}</p>
+                <p className="text-sm text-muted-foreground py-4 text-center border border-dashed border-border rounded-xl">{t('workspace.goals.noGoals')}</p>
               ) : (
                 <div className="space-y-2">
                   {workspace.goals.map((goal) => (
@@ -422,12 +430,14 @@ export function TherapistWorkspace({
             </div>
           </section>
 
-          <section className="min-w-0 border-t border-border pt-6">
-            <div className="mb-4 space-y-1">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-primary" />
-                {t('workspace.milestones.title')}
-              </CardTitle>
+          <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+            <div className="mb-4 flex items-start gap-3">
+              <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <CheckCircle2 className="h-4 w-4 text-primary" strokeWidth={1.6} />
+              </span>
+              <div className="pt-0.5">
+                <CardTitle className="text-sm">{t('workspace.milestones.title')}</CardTitle>
+              </div>
             </div>
             <div className="space-y-4">
               <div className="flex gap-2">
@@ -443,7 +453,7 @@ export function TherapistWorkspace({
                 </Button>
               </div>
               {workspace.milestones.length === 0 ? (
-                <p className="text-sm text-muted-foreground py-2 text-center">{t('workspace.milestones.noMilestones')}</p>
+                <p className="text-sm text-muted-foreground py-4 text-center border border-dashed border-border rounded-xl">{t('workspace.milestones.noMilestones')}</p>
               ) : (
                 <div className="space-y-1.5">
                   {workspace.milestones.map((m, i) => (
@@ -468,15 +478,17 @@ export function TherapistWorkspace({
 
       {/* Observations */}
       {activeTab === 'plan' && (
-        <section className="min-w-0 border-t border-border pt-6">
-          <div className="mb-4 space-y-1">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              {t('workspace.observations.title')}
-            </CardTitle>
-            <CardDescription className="text-xs">
-              {t('workspace.observations.description')}
-            </CardDescription>
+        <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+          <div className="mb-4 flex items-start gap-3">
+            <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <BookOpen className="h-4 w-4 text-primary" strokeWidth={1.6} />
+            </span>
+            <div className="space-y-0.5 pt-0.5">
+              <CardTitle className="text-sm">{t('workspace.observations.title')}</CardTitle>
+              <CardDescription className="text-xs">
+                {t('workspace.observations.description')}
+              </CardDescription>
+            </div>
           </div>
           <div className="space-y-4">
             <Textarea
