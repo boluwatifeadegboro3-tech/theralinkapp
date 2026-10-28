@@ -332,7 +332,7 @@ export function SupportChatContainer() {
 
             ) : (
               <div className="flex flex-col min-h-full justify-start">
-                <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-1">
+                <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-3">
                   {messages.map((message, index) => (
                     <ChatMessage
                       key={message.id || index}
