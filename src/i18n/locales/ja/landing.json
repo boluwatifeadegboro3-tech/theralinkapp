@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "クイックチェックイン",
       "quickCheckInQuestion": "今、どんな気持ちですか？",
       "privacyNote": "非公開で保存されます。あなただけのもの、あなたが選んだときだけ共有するものです。",
-      "faceRough": "つらい",
-      "faceLow": "低調",
+      "faceRough": "本当に苦しい",
+      "faceLow": "苦しい",
       "faceOkay": "まあまあ",
-      "faceGood": "良い",
-      "faceGreat": "とても良い"
+      "faceGood": "かなり良い",
+      "faceGreat": "良い"
     }
   },
   "existingClientsSection": {

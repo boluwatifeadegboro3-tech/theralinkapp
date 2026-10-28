@@ -306,11 +306,11 @@
       "quickCheckInEyebrow": "เช็กอินด่วน",
       "quickCheckInQuestion": "ตอนนี้คุณรู้สึกอย่างไรบ้าง?",
       "privacyNote": "บันทึกไว้เป็นความลับ เป็นของคุณ และคุณจะแบ่งปันก็ต่อเมื่อคุณเลือกเท่านั้น",
-      "faceRough": "แย่มาก",
-      "faceLow": "แย่",
-      "faceOkay": "พอใช้",
-      "faceGood": "ดี",
-      "faceGreat": "ดีมาก"
+      "faceRough": "แย่มากจริงๆ",
+      "faceLow": "กำลังดิ้นรน",
+      "faceOkay": "โอเค",
+      "faceGood": "ค่อนข้างดี",
+      "faceGreat": "ดี"
     }
   },
   "existingClientsSection": {

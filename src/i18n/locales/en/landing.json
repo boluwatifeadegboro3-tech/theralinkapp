@@ -323,11 +323,11 @@
       "quickCheckInEyebrow": "QUICK CHECK-IN",
       "quickCheckInQuestion": "How are you right now?",
       "privacyNote": "Saved privately. Yours to keep, yours to share only if you choose.",
-      "faceRough": "Rough",
-      "faceLow": "Low",
+      "faceRough": "Really struggling",
+      "faceLow": "Struggling",
       "faceOkay": "Okay",
-      "faceGood": "Good",
-      "faceGreat": "Great"
+      "faceGood": "Pretty good",
+      "faceGreat": "Good"
     }
   },
   "existingClientsSection": {

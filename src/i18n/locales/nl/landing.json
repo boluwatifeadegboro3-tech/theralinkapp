@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "SNELLE CHECK-IN",
       "quickCheckInQuestion": "Hoe voel je je nu?",
       "privacyNote": "Privé opgeslagen. Van jou om te bewaren, van jou om te delen, alleen als je dat kiest.",
-      "faceRough": "Zwaar",
-      "faceLow": "Laag",
+      "faceRough": "Ik worstel echt",
+      "faceLow": "Worstelend",
       "faceOkay": "Oké",
-      "faceGood": "Goed",
-      "faceGreat": "Geweldig"
+      "faceGood": "Best goed",
+      "faceGreat": "Goed"
     }
   },
   "existingClientsSection": {

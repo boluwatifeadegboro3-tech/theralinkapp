@@ -306,11 +306,11 @@
       "quickCheckInEyebrow": "ĐIỂM DANH NHANH",
       "quickCheckInQuestion": "Bạn cảm thấy thế nào ngay lúc này?",
       "privacyNote": "Được lưu riêng tư. Là của bạn để giữ, chỉ chia sẻ khi bạn muốn.",
-      "faceRough": "Tệ",
-      "faceLow": "Thấp",
+      "faceRough": "Thực sự đang chật vật",
+      "faceLow": "Đang chật vật",
       "faceOkay": "Ổn",
-      "faceGood": "Tốt",
-      "faceGreat": "Rất tốt"
+      "faceGood": "Khá tốt",
+      "faceGreat": "Tốt"
     }
   },
   "existingClientsSection": {

@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "빠른 체크인",
       "quickCheckInQuestion": "지금 기분이 어떠세요?",
       "privacyNote": "비공개로 저장됩니다. 오직 당신의 것이며, 원할 때만 나눌 수 있어요.",
-      "faceRough": "힘들어요",
-      "faceLow": "저조해요",
-      "faceOkay": "그저 그래요",
-      "faceGood": "좋아요",
-      "faceGreat": "아주 좋아요"
+      "faceRough": "정말 힘들어요",
+      "faceLow": "힘들어요",
+      "faceOkay": "괜찮아요",
+      "faceGood": "꽤 좋아요",
+      "faceGreat": "좋아요"
     }
   },
   "existingClientsSection": {

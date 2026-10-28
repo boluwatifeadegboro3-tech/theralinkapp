@@ -233,7 +233,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
                   }}
                 >
                   <div style={{ fontSize: 18, lineHeight: 1.2 }}>{f.e}</div>
-                  <div style={{ fontSize: 9.5, color: MUTED, marginTop: 3 }}>{f.l}</div>
+                  <div style={{ fontSize: 9, color: MUTED, marginTop: 3, lineHeight: 1.2 }}>{f.l}</div>
                 </div>
               ))}
             </div>
