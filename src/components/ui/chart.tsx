@@ -266,7 +266,7 @@ type ChartLegendContentProps = React.ComponentProps<"div"> & {
 };
 
 const ChartLegendContent = React.forwardRef<HTMLDivElement, ChartLegendContentProps>(
->(({ className, hideIcon = false, payload, verticalAlign = "bottom", nameKey }, ref) => {
+  ({ className, hideIcon = false, payload, verticalAlign = "bottom", nameKey }, ref) => {
   const { config } = useChart();
 
   if (!payload?.length) {
