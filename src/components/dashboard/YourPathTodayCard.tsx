@@ -55,6 +55,20 @@ const CHIPS: Chip[] = [
 
 const SAGE = 'hsl(var(--sage))';
 const FOREST = 'hsl(var(--forest))';
+/**
+ * Carrying chips and step "concern" eyebrows are meant to read as short
+ * tags, but their text can be a custom carrying entry — free text up to 80
+ * characters a person typed themselves — or an AI-generated concern label
+ * that didn't come out as the intended 1-4 words. Truncating at render time
+ * (rather than trusting the source to stay short) is what actually keeps
+ * every chip/eyebrow in this card uniform no matter how long that text is;
+ * the full text is still what's saved, edited, and shown in longer-form
+ * copy (plan summary, reason) elsewhere in the card.
+ */
+function truncateLabel(text: string, max: number): string {
+  const trimmed = text.trim();
+  return trimmed.length > max ? `${trimmed.slice(0, max).trimEnd()}…` : trimmed;
+}
 // Mirrors generate-focus-plan's MAX_CONCERNS — a technical ceiling, not a
 // product-facing limit, so the warning only ever appears in the rare case
 // someone selects an extreme number of focus areas.
@@ -575,7 +589,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               className="inline-flex items-center gap-1 rounded-full pl-2.5 pr-1 py-0.5 text-caption"
               style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)', color: 'hsl(var(--forest))' }}
             >
-              <button type="button" onClick={onEditLifeContext}>{item.label}</button>
+              <button type="button" onClick={onEditLifeContext} title={item.label.length > 28 ? item.label : undefined}>
+                {truncateLabel(item.label, 28)}
+              </button>
               <button
                 type="button"
                 onClick={() => void removeCarrying(item)}
@@ -702,13 +718,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       onClick={() => navigate('/focus/goal')}
                       className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                       style={{ color: FOREST }}
+                      title={groupLabel.length > 40 ? groupLabel : undefined}
                     >
                       <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      {groupLabel}
+                      {truncateLabel(groupLabel, 40)}
                     </button>
                   ) : (
-                    <p className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                      {groupLabel}
+                    <p
+                      className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
+                      style={{ color: SAGE }}
+                      title={groupLabel.length > 40 ? groupLabel : undefined}
+                    >
+                      {truncateLabel(groupLabel, 40)}
                     </p>
                   )}
                 </li>
@@ -738,23 +759,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {done ? <Check className="h-4 w-4" /> : <span className="text-label font-semibold">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
-                    {(r.concern || r.duration_min) && (
-                      r.is_goal ? (
+                    {(r.concern || r.duration_min) && (() => {
+                      const full = [r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
+                      const short = [r.concern ? truncateLabel(r.concern, 40) : null, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
+                      return r.is_goal ? (
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); navigate('/focus/goal'); }}
                           className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                           style={{ color: FOREST }}
+                          title={short !== full ? full : undefined}
                         >
                           <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                          {short}
                         </button>
                       ) : (
-                        <p className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                        <p
+                          className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
+                          style={{ color: SAGE }}
+                          title={short !== full ? full : undefined}
+                        >
+                          {short}
                         </p>
-                      )
-                    )}
+                      );
+                    })()}
                     <p
                       className={`text-sm font-medium leading-snug text-foreground ${
                         done ? 'opacity-60 line-through' : ''
