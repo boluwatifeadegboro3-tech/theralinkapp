@@ -124,7 +124,6 @@ type ChartTooltipContentProps = React.ComponentProps<"div"> & {
 };
 
 const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContentProps>(
->(
   (
     {
       active,
