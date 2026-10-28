@@ -161,6 +161,16 @@ idle(() => {
     }
   };
 
+  // A new published version takes over this tab: apply it at a safe moment
+  // and return the person to the same screen and scroll position.
+  import("./lib/safeUpdateReload").then(({ restoreAfterUpdate, scheduleSafeUpdateReload }) => {
+    restoreAfterUpdate();
+    const hadController = !!navigator.serviceWorker?.controller;
+    navigator.serviceWorker?.addEventListener("controllerchange", () => {
+      if (hadController) scheduleSafeUpdateReload();
+    });
+  }).catch(() => {});
+
   idle(async () => {
     try {
       const { registerSW } = await import("virtual:pwa-register");
