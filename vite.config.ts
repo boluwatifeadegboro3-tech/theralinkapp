@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}"],
         // og-image.png is only ever fetched by external link-preview
         // crawlers (og:image/twitter:image), never by the running app —
         // and theralink-logo-plain.png is only fetched by email clients
@@ -75,9 +75,10 @@ export default defineConfig(({ mode }) => ({
         // The waiting update becomes active after the last old tab closes.
         skipWaiting: true,
         clientsClaim: true,
-        navigateFallback: "/index.html",
-        navigateFallbackAllowlist: [/^\/(?!api\/).*/],
-        navigateFallbackDenylist: [/^\/~oauth/, /^\/\.well-known\//, /\.txt$/, /\.xml$/],
+        // The page itself is never served from the install-time copy: every
+        // visit asks the server first (NetworkFirst below), so a publish is
+        // picked up on the next visit instead of days later.
+        navigateFallback: null,
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === 'navigate',
