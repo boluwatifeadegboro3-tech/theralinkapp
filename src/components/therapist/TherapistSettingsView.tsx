@@ -46,9 +46,12 @@ function SettingsSection({ value, icon: Icon, title, children }: { value: string
 export function TherapistSettingsView({
   activeClients = [],
   onNavigate,
+  onManageAvailability,
 }: {
   activeClients?: Client[];
   onNavigate?: (view: TherapistView) => void;
+  /** Jumps straight to the Availability section of Profile, open and scrolled into view. */
+  onManageAvailability?: () => void;
 }) {
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
@@ -104,7 +107,12 @@ export function TherapistSettingsView({
           <p className="text-sm text-muted-foreground mb-3">
             {t('therapistSettingsView.availabilityDesc')}
           </p>
-          <Button size="sm" variant="outline" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))}
+            disabled={!onManageAvailability && !onNavigate}
+          >
             {t('therapistSettingsView.manageAvailabilityInProfile')}
           </Button>
         </SettingsSection>

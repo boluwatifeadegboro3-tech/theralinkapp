@@ -210,6 +210,17 @@ export default function Therapist() {
     });
   }, [navigate]);
 
+  // Jumps straight to a named section inside the Profile view (e.g.
+  // "Manage availability" from Sessions or Settings) instead of landing at
+  // the top of Profile and leaving the therapist to hunt for it. Always
+  // navigates, even when already on 'profile', so the URL's `section` param
+  // changes and TherapistProfileView's effect re-fires to open and scroll
+  // to it again.
+  const goToProfileSection = useCallback((section: string) => {
+    setActiveView('profile');
+    navigate(`/therapist?view=profile&section=${section}`);
+  }, [navigate]);
+
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);
     setChatOpen(true);
@@ -929,6 +940,7 @@ export default function Therapist() {
           <TherapistSessionsView
             activeClients={activeClients}
             onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
             onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
           />
         );
@@ -975,7 +987,13 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView activeClients={activeClients} onNavigate={goToView} />;
+        return (
+          <TherapistSettingsView
+            activeClients={activeClients}
+            onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
+          />
+        );
 
       case 'profile':
         return (
@@ -995,7 +1013,7 @@ export default function Therapist() {
                 <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
               </button>
             </div>
-            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} />
+            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );
 
