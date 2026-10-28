@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
 import { AdminSectionGuide, ADMIN_GUIDES } from '@/components/admin/AdminSectionGuide';
+import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
@@ -353,6 +354,7 @@ export default function Admin() {
           </div>
 
           <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
+          <IntakePipelineCard />
 
           <Tabs
             value={activeTab}
