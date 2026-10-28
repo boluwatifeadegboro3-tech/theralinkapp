@@ -12,9 +12,14 @@ import { calculateStreakWithShield } from '@/lib/streakShield';
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
-export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
+/** True when the item traces back to something the person actually named —
+ * a concern, their own carrying tag, an AI-extracted memory fact from a Thera
+ * chat/journal entry — as opposed to a generic single-tap mood/feeling tag or
+ * a bare numeric measure. Used to keep Patterns/Going well/What's changing
+ * focused on real, named content instead of generic tag noise. */
+export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean; specific: boolean }
 export interface PatternOccurrence { date: string; href: string | null; note?: string }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[]; relatedTo: string[] }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[]; relatedTo: string[]; specific: boolean }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface CarryingTrendItem {
@@ -280,7 +285,9 @@ export function useProgressStory(range: StoryRange) {
         const phrase = direction === 'flat' ? t('progressStory.change.phraseFlat') : good ? t('progressStory.change.phraseEasing') : t('progressStory.change.phraseHarder');
         const label = measureLabel(measure.key);
         const sentence = t('progressStory.change.sentence', { measure: label, phrase, period: periodWord });
-        return [{ key: measure.key, label, direction, good, sentence }];
+        // A 1-10 measure trend (mood/stress/sleep/energy) is a number, not a
+        // named thing the person said — kept out of specific-only displays.
+        return [{ key: measure.key, label, direction, good, sentence, specific: false }];
       });
 
       // What's changing shouldn't stop at the four numeric measures — the
@@ -319,15 +326,15 @@ export function useProgressStory(range: StoryRange) {
           if (prevCount < 2) continue; // must have been a real theme before, not a one-off
           const curCount = currentTopics.get(topic) ?? 0;
           if (curCount === 0) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicGone', { topic, count: prevCount }) });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicGone', { topic, count: prevCount }), specific: specificTopics.has(topic) });
           } else if (prevCount - curCount >= 2 && curCount / prevCount <= 0.5) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicLess', { topic, prevCount, curCount }) });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicLess', { topic, prevCount, curCount }), specific: specificTopics.has(topic) });
           }
         }
         for (const [topic, curCount] of currentTopics.entries()) {
           const prevCount = previousTopics.get(topic) ?? 0;
           if (curCount >= 3 && curCount - prevCount >= 2) {
-            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: t('progressStory.change.topicMore', { topic, count: curCount }) });
+            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: t('progressStory.change.topicMore', { topic, count: curCount }), specific: specificTopics.has(topic) });
           }
         }
       }
@@ -626,7 +633,7 @@ export function useProgressStory(range: StoryRange) {
         }
         const whyWithContext = contextBits.length ? `${why} ${contextBits.join(' ')}` : why;
 
-        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo };
+        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo, specific: specificLabels.has(label) };
       };
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));
@@ -732,6 +739,7 @@ export function useProgressStory(range: StoryRange) {
             why: t(trend === 'harder' ? 'progressStory.dayPart.patternWhy' : 'progressStory.dayPart.goingWellWhy', { label, count: rows.length, defaultValue: trend === 'harder' ? 'Part of your usual day. Check-ins that mention it tend to be heavier.' : 'Part of your usual day. Check-ins that mention it tend to be steadier.' }),
             occurredOn: rows.slice(-5).reverse().map((row) => ({ date: format(new Date(row.created_at), 'd MMM'), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
             relatedTo: [],
+            specific: true,
           };
           const target = trend === 'harder' ? patterns : goingWell;
           if (!target.some((p) => p.label.toLowerCase() === label.toLowerCase())) target.unshift(item);

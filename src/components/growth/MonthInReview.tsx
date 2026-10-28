@@ -9,7 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { applyActivityAndContentSignal, wellbeingScoreFor } from '@/hooks/useProgressStory';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
-import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
+import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
 
 interface MonthStats {
   label: string;
@@ -42,6 +42,9 @@ export function MonthInReview() {
   const [stats, setStats] = useState<MonthStats | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const real = useRealLifeInsights();
+  const month = real.data?.month;
+  const hasNarrative = !!month && (!!month.story || month.themes.length > 0 || month.helpedMost.length > 0);
 
   useEffect(() => {
     if (!user) return;
@@ -185,10 +188,15 @@ export function MonthInReview() {
       </p>
       <p className="text-xs text-muted-foreground">{t('progress.monthInReview.subtitle')}</p>
 
-      {/* In-app view: full detail for the person's own reflection, never captured for sharing. */}
-      <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} />
-      <MonthDetail />
-
+      {/* In-app view: one continuous visual — the stats card flows straight
+          into the narrative panel below it (same background, no gap) so the
+          whole thing reads as one detailed graphic rather than a branded
+          card followed by a separate plain-text block. Never captured for
+          sharing: the off-screen twin further down stays stats-only. */}
+      <div>
+        <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} rounded={hasNarrative ? 'top' : 'all'} />
+        {hasNarrative && <MonthNarrative month={month!} />}
+      </div>
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
           tags, with a search prompt in place of the "most present" line. */}
@@ -215,12 +223,16 @@ interface MonthCardProps {
   t: (key: string, options?: Record<string, unknown>) => string;
   showTags: boolean;
   showCta: boolean;
+  /** 'top' leaves the bottom square so MonthNarrative can sit flush beneath
+   * it as one continuous card; 'all' (the off-screen share twin) stays a
+   * standalone rounded card since nothing follows it. */
+  rounded?: 'all' | 'top';
 }
 
-function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
+function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: MonthCardProps) {
   return (
     <div
-      className="rounded-2xl px-6 py-6 text-[#f4efe4]"
+      className={`px-6 py-6 text-[#f4efe4] ${rounded === 'top' ? 'rounded-t-2xl' : 'rounded-2xl'}`}
       style={{ background: 'linear-gradient(172deg, #234534 0%, #16281f 100%)', boxShadow: '0 18px 34px -18px rgba(20,30,24,0.5)' }}
     >
       <div className="flex items-center justify-between">
@@ -291,23 +303,30 @@ function StatRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Real-life detail for the month, built only from what the person wrote. Private: never part of the shared image. */
-function MonthDetail() {
-  const { data } = useRealLifeInsights();
-  const m = data?.month;
-  if (!m || (!m.story && !m.themes.length && !m.helpedMost.length)) return null;
+/**
+ * The narrative half of the month-in-review graphic — same dark card, no
+ * gap, no border of its own — built from the evidence-based real-life
+ * insights (progress-insights), so "well detailed" means actual quotes and
+ * named things, not a generic recap. Private: never part of the shared
+ * image (the off-screen twin captured for sharing uses MonthCard alone).
+ */
+function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
   const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="border-t border-border pt-3 first:border-0 first:pt-0">
-      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</p>
-      <div className="mt-1.5 text-sm leading-6 text-foreground/85">{children}</div>
+    <div className="border-t pt-3 first:border-0 first:pt-0" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
+      <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{title}</p>
+      <div className="mt-1.5 text-[13px] leading-6" style={{ color: '#dfe9e2' }}>{children}</div>
     </div>
   );
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-background p-5">
+    <div className="space-y-3 rounded-b-2xl px-6 pb-6 pt-1" style={{ background: '#16281f' }}>
       {m.story && <Block title="How your month went">{m.story}</Block>}
       {m.themes.length > 0 && (
         <Block title="What your month was about">
-          <ul className="flex flex-wrap gap-2">{m.themes.map((x) => <li key={x} className="rounded-full bg-muted px-3 py-1 text-xs">{x}</li>)}</ul>
+          <ul className="flex flex-wrap gap-2">
+            {m.themes.map((x) => (
+              <li key={x} className="rounded-full px-3 py-1 text-xs" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>{x}</li>
+            ))}
+          </ul>
         </Block>
       )}
       {m.steadierDays && <Block title="On your steadier days">{m.steadierDays}</Block>}
@@ -318,7 +337,7 @@ function MonthDetail() {
         </Block>
       )}
       {m.toCarryForward && <Block title="Worth carrying into next month">{m.toCarryForward}</Block>}
-      <p className="text-[11px] text-muted-foreground">Built only from what you wrote in Theralink. Private to you.</p>
+      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink. Private to you — never part of the shared image above.</p>
     </div>
   );
 }

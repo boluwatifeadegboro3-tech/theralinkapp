@@ -4,12 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
-
-const INK = 'hsl(var(--ink))';
-const INK_SOFT = 'hsl(var(--ink-soft))';
-const MUTED = 'hsl(var(--ink-muted))';
-const FOREST = 'hsl(var(--forest))';
-const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
+import { CardHeader } from '@/components/growth/CardHeader';
 
 interface Props {
   therapistLinkId: string | null;
@@ -48,26 +43,20 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
   };
 
   return (
-    <div className="rounded-2xl p-5" style={CARD}>
-      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        {t('progress.share.title')}
-      </p>
-      <p className="text-[13.5px] mt-1.5 leading-snug" style={{ color: INK }}>
-        {t('progress.share.body')}
-      </p>
-      <p className="text-[12.5px] mt-2 leading-snug rounded-xl p-3" style={{ background: 'hsl(var(--cream))', color: INK_SOFT }}>
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+      <CardHeader title={t('progress.share.title')} subtitle={t('progress.share.body')} icon={Send} />
+      <p className="mt-3 rounded-xl bg-muted/50 p-3 text-[13px] leading-6 text-foreground/85">
         {summary}
       </p>
       <button
         type="button"
         onClick={share}
         disabled={sending || sent}
-        className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium disabled:opacity-60"
-        style={{ background: FOREST, color: '#fff' }}
+        className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
       >
-        <Send className="h-3.5 w-3.5" />
+        <Send className="h-3.5 w-3.5" aria-hidden="true" />
         {sent ? t('progress.share.shared') : sending ? t('progress.share.sending') : t('progress.share.shareButton')}
       </button>
-    </div>
+    </section>
   );
 }
