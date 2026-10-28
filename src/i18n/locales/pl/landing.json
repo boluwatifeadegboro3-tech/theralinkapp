@@ -306,11 +306,11 @@
       "quickCheckInEyebrow": "SZYBKI CHECK-IN",
       "quickCheckInQuestion": "Jak się teraz czujesz?",
       "privacyNote": "Zapisane prywatnie. Należy do Ciebie, udostępnisz tylko wtedy, gdy zechcesz.",
-      "faceRough": "Ciężko",
-      "faceLow": "Słabo",
+      "faceRough": "Naprawdę się zmagam",
+      "faceLow": "Zmagam się",
       "faceOkay": "W porządku",
-      "faceGood": "Dobrze",
-      "faceGreat": "Świetnie"
+      "faceGood": "Całkiem dobrze",
+      "faceGreat": "Dobrze"
     }
   },
   "existingClientsSection": {

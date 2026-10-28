@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "CHECK-IN RAPIDO",
       "quickCheckInQuestion": "Come stai in questo momento?",
       "privacyNote": "Salvato in privato. Tuo da conservare, tuo da condividere solo se lo scegli.",
-      "faceRough": "Difficile",
-      "faceLow": "Basso",
+      "faceRough": "Sto davvero lottando",
+      "faceLow": "In difficoltà",
       "faceOkay": "Ok",
-      "faceGood": "Buono",
-      "faceGreat": "Ottimo"
+      "faceGood": "Abbastanza bene",
+      "faceGreat": "Bene"
     }
   },
   "existingClientsSection": {

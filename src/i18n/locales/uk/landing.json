@@ -306,11 +306,11 @@
       "quickCheckInEyebrow": "ШВИДКИЙ ЧЕК-ІН",
       "quickCheckInQuestion": "Як ви почуваєтесь прямо зараз?",
       "privacyNote": "Збережено приватно. Це належить вам, і ви ділитеся цим лише за бажанням.",
-      "faceRough": "Важко",
-      "faceLow": "Погано",
+      "faceRough": "Дуже важко",
+      "faceLow": "Важко",
       "faceOkay": "Нормально",
-      "faceGood": "Добре",
-      "faceGreat": "Чудово"
+      "faceGood": "Досить добре",
+      "faceGreat": "Добре"
     }
   },
   "existingClientsSection": {

@@ -393,11 +393,11 @@
       "quickCheckInEyebrow": "REGISTRO RÁPIDO",
       "quickCheckInQuestion": "¿Cómo estás ahora mismo?",
       "privacyNote": "Guardado en privado. Tuyo para conservar, tuyo para compartir solo si eliges hacerlo.",
-      "faceRough": "Mal",
-      "faceLow": "Bajo",
+      "faceRough": "Realmente luchando",
+      "faceLow": "Luchando",
       "faceOkay": "Bien",
-      "faceGood": "Bueno",
-      "faceGreat": "Muy bien"
+      "faceGood": "Bastante bien",
+      "faceGreat": "Bien"
     }
   },
   "existingClientsSection": {

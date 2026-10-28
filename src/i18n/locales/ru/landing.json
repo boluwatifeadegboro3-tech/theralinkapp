@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "БЫСТРАЯ ОТМЕТКА",
       "quickCheckInQuestion": "Как вы себя чувствуете прямо сейчас?",
       "privacyNote": "Сохранено приватно. Ваше, чтобы хранить, ваше, чтобы делиться только если вы захотите.",
-      "faceRough": "Тяжело",
-      "faceLow": "Плохо",
+      "faceRough": "Очень тяжело",
+      "faceLow": "Тяжело",
       "faceOkay": "Нормально",
-      "faceGood": "Хорошо",
-      "faceGreat": "Отлично"
+      "faceGood": "Довольно хорошо",
+      "faceGreat": "Хорошо"
     }
   },
   "existingClientsSection": {

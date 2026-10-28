@@ -307,10 +307,10 @@
       "quickCheckInEyebrow": "快速签到",
       "quickCheckInQuestion": "你现在感觉怎么样？",
       "privacyNote": "已私密保存。它属于你，是否分享，由你决定。",
-      "faceRough": "很糟",
-      "faceLow": "低落",
+      "faceRough": "真的很挣扎",
+      "faceLow": "有些挣扎",
       "faceOkay": "还好",
-      "faceGood": "不错",
+      "faceGood": "相当不错",
       "faceGreat": "很好"
     }
   },
