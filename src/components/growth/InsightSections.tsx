@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Repeat, CheckCircle2, TrendingUp } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
+import { CardHeader } from '@/components/growth/CardHeader';
 import { format } from '@/lib/dateFormat';
 import { isGenericLabel, type RealLifeItem } from '@/hooks/useRealLifeInsights';
-import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem } from '@/hooks/useProgressStory';
+import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactItem } from '@/hooks/useProgressStory';
 
 /**
- * Minimal Progress insight sections. Each row is one title and one plain
- * sentence; quotes, "you may not have noticed" and dates sit behind a tap.
- * Everything shown comes from the person's own entries — nothing is invented.
+ * Patterns / Going well / What's changing / What helps — each its own
+ * card, matching the chrome every other section on the Progress page
+ * already uses, instead of three categories packed into one tabbed box.
+ * Content is filtered to what the person actually named: a concern, their
+ * own carrying tag, a Thera-chat/journal memory fact, or the richer
+ * evidence-based real-life insights — generic single-tap mood/feeling tags
+ * and bare numeric score trends are left out, since those aren't something
+ * anyone "said."
  */
 
 interface Row {
@@ -33,7 +40,7 @@ const fromReal = (items: RealLifeItem[] | undefined): Row[] =>
 
 const fromPatterns = (items: PatternItem[]): Row[] =>
   items
-    .filter((i) => !isGenericLabel(i.label))
+    .filter((i) => i.specific && !isGenericLabel(i.label))
     .map((i) => ({ key: `p-${i.label}`, label: i.label, sentence: i.why, count: i.count, dates: i.occurredOn.map((o) => o.date) }));
 
 function dedupe(rows: Row[]): Row[] {
@@ -48,27 +55,27 @@ function dedupe(rows: Row[]): Row[] {
 
 function InsightRow({ row }: { row: Row }) {
   const [open, setOpen] = useState(false);
-  const hasDetail = Boolean(row.quote || row.noticed || (row.dates && row.dates.length));
+  const hasDetail = Boolean(row.noticed || (row.dates && row.dates.length));
   return (
     <li className="py-4">
-      <button
-        type="button"
-        onClick={() => hasDetail && setOpen((v) => !v)}
-        className="flex w-full items-start gap-3 text-left"
-        aria-expanded={hasDetail ? open : undefined}
-      >
+      <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-medium text-foreground first-letter:uppercase">{row.label}</p>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{row.sentence}</p>
+          {/* The person's own words, when we have them — shown up front
+              rather than hidden behind a tap, since this is the clearest
+              evidence this item actually came from what they said. */}
+          {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">&ldquo;{row.quote}&rdquo;</p>}
         </div>
         {hasDetail && (
-          <ChevronDown className={`mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <button type="button" onClick={() => setOpen((v) => !v)} className="mt-0.5 shrink-0 p-0.5" aria-expanded={open} aria-label="Show more">
+            <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          </button>
         )}
-      </button>
-      {open && (
+      </div>
+      {open && hasDetail && (
         <div className="mt-3 space-y-2 border-l-2 border-primary/25 pl-3 text-sm leading-6">
           {row.noticed && <p className="text-foreground/85">{row.noticed}</p>}
-          {row.quote && <p className="italic text-muted-foreground">&ldquo;{row.quote}&rdquo;</p>}
           {row.dates && row.dates.length > 0 && (
             <p className="text-xs text-muted-foreground">
               {row.count ? `${row.count}× · ` : ''}
@@ -89,7 +96,7 @@ function InsightRow({ row }: { row: Row }) {
 function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
   const { t } = useTranslation('dashboard');
   const [all, setAll] = useState(false);
-  if (!rows.length) return <p className="py-4 text-sm leading-6 text-muted-foreground">{empty}</p>;
+  if (!rows.length) return <p className="text-sm leading-6 text-muted-foreground">{empty}</p>;
   const shown = all ? rows : rows.slice(0, VISIBLE);
   return (
     <>
@@ -103,63 +110,50 @@ function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
   );
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl text-foreground">{children}</h2>;
-}
-
-type Tab = 'patterns' | 'goingWell' | 'changing';
-
 export function KeepsShowingUp({
-  real, patterns, goingWell, changes, carrying,
+  real, patterns, goingWell, changes, carrying, habitImpacts,
 }: {
   real?: { patterns?: RealLifeItem[]; goingWell?: RealLifeItem[]; changing?: RealLifeItem[] };
   patterns: PatternItem[];
   goingWell: PatternItem[];
   changes: ChangeItem[];
   carrying: CarryingTrendItem[];
+  habitImpacts?: HabitImpactItem[];
 }) {
   const { t } = useTranslation('dashboard');
-  const [tab, setTab] = useState<Tab>('patterns');
 
-  const rows: Record<Tab, Row[]> = {
-    patterns: dedupe([...fromReal(real?.patterns), ...fromPatterns(patterns)]),
-    goingWell: dedupe([...fromReal(real?.goingWell), ...fromPatterns(goingWell)]),
-    changing: dedupe([
-      ...fromReal(real?.changing),
-      ...carrying.filter((c) => c.trend && c.trend !== 'flat').map((c) => ({ key: `c-${c.id}`, label: c.label, sentence: c.sentence })),
-      ...changes.filter((c) => c.direction !== 'flat').map((c) => ({ key: `x-${c.key}`, label: c.label, sentence: c.sentence })),
-    ]),
-  };
-  const empty: Record<Tab, string> = {
-    patterns: t('growthPage.learning.patterns'),
-    goingWell: t('growthPage.learning.goingWell'),
-    changing: t('growthPage.learning.changingEmpty'),
-  };
-  const tabs: Array<[Tab, string]> = [
-    ['patterns', t('growthPage.tabs.patterns')],
-    ['goingWell', t('growthPage.tabs.goingWell')],
-    ['changing', t('growthPage.tabs.changing')],
-  ];
+  const patternRows = dedupe([...fromReal(real?.patterns), ...fromPatterns(patterns)]);
+  const goingWellRows = dedupe([...fromReal(real?.goingWell), ...fromPatterns(goingWell)]);
+  const changingRows = dedupe([
+    ...fromReal(real?.changing),
+    ...carrying.filter((c) => c.trend && c.trend !== 'flat').map((c) => ({ key: `c-${c.id}`, label: c.label, sentence: c.sentence })),
+    ...(habitImpacts ?? []).map((h) => ({ key: `h-${h.id}`, label: h.label, sentence: h.sentence })),
+    // Numeric mood/stress/sleep/energy trend deltas are already covered by
+    // the score card above; only the named-topic shifts belong here.
+    ...changes.filter((c) => c.direction !== 'flat' && c.specific).map((c) => ({ key: `x-${c.key}`, label: c.label, sentence: c.sentence })),
+  ]);
 
   return (
-    <section>
-      <SectionTitle>{t('growthPage.sections.combinedPatternsTitle')}</SectionTitle>
-      <div className="mt-3 flex gap-5 border-b border-border" role="tablist">
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={`-mb-px border-b-2 pb-2 text-sm ${tab === key ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground'}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <RowList key={tab} rows={rows[tab]} empty={empty[tab]} />
-    </section>
+    <div className="space-y-6">
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+        <CardHeader title={t('growthPage.sections.patternsTitle')} subtitle={t('growthPage.sections.patternsSubtitle')} icon={Repeat} />
+        <div className="mt-4">
+          <RowList rows={patternRows} empty={t('growthPage.learning.patterns')} />
+        </div>
+      </section>
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+        <CardHeader title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} icon={CheckCircle2} />
+        <div className="mt-4">
+          <RowList rows={goingWellRows} empty={t('growthPage.learning.goingWell')} />
+        </div>
+      </section>
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+        <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} icon={TrendingUp} />
+        <div className="mt-4">
+          <RowList rows={changingRows} empty={t('growthPage.learning.changingEmpty')} />
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -174,13 +168,13 @@ export function WhatHelps({ real, helps }: { real?: RealLifeItem[]; helps: HelpI
   const [showExploring, setShowExploring] = useState(false);
 
   return (
-    <section>
-      <SectionTitle>{t('growthPage.sections.helpsTitle')}</SectionTitle>
-      <div className="mt-3 border-t border-border">
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={TheralinkMark} />
+      <div className="mt-4">
         <RowList rows={rows} empty={t('growthPage.learning.helps')} />
       </div>
       {exploring.length > 0 && (
-        <div className="mt-3">
+        <div className="mt-3 border-t border-border pt-3">
           <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">
             {t('growthPage.helpsGroups.exploring')} ({exploring.length})
           </button>
