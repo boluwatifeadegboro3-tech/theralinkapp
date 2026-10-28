@@ -87,7 +87,6 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
                 fill="none"
                 stroke="hsl(var(--primary))"
                 strokeWidth={2}
-                isFront
               />
             ))}
           </AreaChart>

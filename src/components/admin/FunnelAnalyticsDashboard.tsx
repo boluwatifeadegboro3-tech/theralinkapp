@@ -227,7 +227,10 @@ export function FunnelAnalyticsDashboard() {
                     border: '1px solid hsl(var(--border))',
                     borderRadius: '8px',
                   }}
-                  labelFormatter={(value) => new Date(value).toLocaleDateString()}
+                  labelFormatter={(value) => {
+                    const date = new Date(value as string | number);
+                    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString();
+                  }}
                 />
                 <Line
                   type="monotone"
