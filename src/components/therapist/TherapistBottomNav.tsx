@@ -183,10 +183,10 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                 { labelKey: 'therapistSidebar.groups.manage', items: MORE_MANAGE_ITEMS },
               ].map((group) => (
                 <div key={group.labelKey}>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-1 mb-1.5">
+                  <p className="text-xs font-medium text-muted-foreground px-1 mb-2">
                     {t(group.labelKey, { defaultValue: 'Practice' })}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5">
                     {group.items.map((item) => {
                       const Icon = item.icon;
                       const isActive = activeView === item.key;
