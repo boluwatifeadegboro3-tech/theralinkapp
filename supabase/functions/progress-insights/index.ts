@@ -53,7 +53,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v4";
+const PROMPT_VERSION = "v5";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -99,7 +99,7 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     db.from("action_completions").select("id, completed_at, action_title, focus_area, response_text, found_helpful")
       .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
     recentMomentWriting(db, userId, 60, 30),
-    db.from("user_memory_facts").select("id, kind, subject, detail, last_seen_at, first_seen_at")
+    db.from("user_memory_facts").select("id, kind, subject, detail, last_seen_at, first_seen_at, related_fact_id")
       .eq("user_id", userId).eq("user_forgotten", false).gte("last_seen_at", since).order("last_seen_at", { ascending: false }).limit(40),
     db.from("user_memory_fact_history").select("fact_id, detail, recorded_at")
       .eq("user_id", userId).gte("recorded_at", since).order("recorded_at", { ascending: true }).limit(120),
@@ -116,6 +116,19 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     arr.push({ detail: h.detail, recorded_at: h.recorded_at });
     historyByFact.set(h.fact_id, arr);
   }
+
+  // A fact's own history only ever covers the SAME row being overwritten —
+  // it can't show a worry resolving into a differently-kinded, differently-
+  // worded win. related_fact_id (set by extract-memory-facts when the model
+  // recognises a genuinely new fact as continuing an earlier one) is how
+  // that cross-fact situation is tracked; fetch the linked facts' own
+  // current state so the evidence below can cite a real cross-fact
+  // before/after, not just infer one.
+  const relatedIds = [...new Set((facts.data ?? []).map((f) => f.related_fact_id).filter((id): id is string => Boolean(id)))];
+  const relatedFacts = relatedIds.length
+    ? await db.from("user_memory_facts").select("id, kind, detail, last_seen_at").in("id", relatedIds).eq("user_forgotten", false)
+    : { data: [] as { id: string; kind: string; detail: string | null; last_seen_at: string }[] };
+  const relatedById = new Map((relatedFacts.data ?? []).map((r) => [r.id, r]));
 
   // The AI only ever reports back the dates it thinks it saw. Tracking which
   // real row each evidence line came from, per date, lets us later drop any
@@ -162,10 +175,15 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     const history = historyByFact.get(f.id) ?? [];
     const trail = history.map((h) => `${String(h.recorded_at).slice(0, 10)}: "${clip(h.detail, 160)}"`);
     const trailStr = trail.length ? ` | how this changed over time: ${trail.join(" -> ")} -> ${last} (now): "${clip(f.detail, 160)}"` : "";
-    lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}${trailStr}`);
+    const related = f.related_fact_id ? relatedById.get(f.related_fact_id) : undefined;
+    const linkStr = related?.detail
+      ? ` | continues an earlier ${related.kind}: "${clip(related.detail, 160)}" (${String(related.last_seen_at).slice(0, 10)})`
+      : "";
+    lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}${trailStr}${linkStr}`);
     addSource(f.last_seen_at, { type: "memory_fact", id: f.id });
     if (first && first !== last) addSource(f.first_seen_at, { type: "memory_fact", id: f.id });
     for (const h of history) addSource(h.recorded_at, { type: "memory_fact", id: f.id });
+    if (related) addSource(related.last_seen_at, { type: "memory_fact", id: related.id });
   }
 
   if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
@@ -189,7 +207,7 @@ Rules:
 - Every item needs at least 2 separate dated mentions in the notes. Put the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
 - patterns: recurring real-life situations, and links they may not have noticed (two things on the same days, a time of day or day of week, what came before harder days). Max 5.
 - goingWell: real-life things present on steadier days, or things they said went well, eased or they were proud of. Max 5.
-- changing: real-life things appearing more or less in the last 30 days than the 30 before, or described differently now, in their words. A line with "how this changed over time" gives you their own earlier and current words for the same situation — prefer these for a genuine before/after ("scared to tell Dad" -> "finally told Dad"), never invent a change that line doesn't show. Max 4.
+- changing: real-life things appearing more or less in the last 30 days than the 30 before, or described differently now, in their words. A line with "how this changed over time" or "continues an earlier worry/win/event/..." gives you their own earlier and current words for the same situation, even across two different mentions — prefer these for a genuine before/after ("scared to tell Dad" -> "finally told Dad"), never invent a change neither of those lines shows. Max 4.
 - helps: things they said helped. Mix real life (kind "life": a walk, a person, music, rest) and Theralink actions marked helpful or described as helping (kind "theralink"). Max 6.
 - label: 2-6 words naming the real thing. sentence: one sentence under 35 words describing it from their notes. quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
 - month: a review of the last 30 days. story: 2-4 sentences on how the month went in their real life. themes: up to 5 real-life things that defined it. steadierDays: what was present on lighter days. harderDays: what was present on heavier days. helpedMost: up to 4 things that helped most (life or Theralink). toCarryForward: one gentle, evidence-based thing worth keeping. Use "" or [] when the notes don't support it.
