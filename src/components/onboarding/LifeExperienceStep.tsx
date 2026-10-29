@@ -111,7 +111,7 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
       {open && <div className="space-y-2 pb-3">
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-1 gap-1.5">
         {group.items.map((item) => {
           const active = byGroup.get(group.id)?.has(item.id) ?? false;
           return (
@@ -120,13 +120,13 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
               type="button"
               onClick={() => toggle(group.id, item.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border-[1.5px] text-xs font-medium font-sans transition-colors',
+                'w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] text-xs font-medium font-sans transition-colors',
                 active
                   ? 'border-primary bg-primary/10 text-foreground'
                   : 'border-card-border bg-card text-foreground hover:border-primary/40',
               )}
             >
-              {active && <Check className="h-3 w-3 text-primary" />}
+              {active && <Check className="h-3 w-3 shrink-0 text-primary" />}
               {getItemLabel(t, group.id, item.id)}
             </button>
           );
@@ -136,9 +136,9 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
             key={id}
             type="button"
             onClick={() => toggle(group.id, id)}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border-[1.5px] border-primary bg-primary/10 text-xs font-medium text-foreground"
+            className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] border-primary bg-primary/10 text-xs font-medium text-foreground"
           >
-            <Check className="h-3 w-3 text-primary" />
+            <Check className="h-3 w-3 shrink-0 text-primary" />
             {id.replace(/^custom:/, '')}
           </button>
         ))}
