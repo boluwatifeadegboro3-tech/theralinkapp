@@ -665,32 +665,6 @@ export default function Profile() {
             </CollapsibleSection>
           )}
 
-          {/* Account Actions - Sign Out */}
-          {isSettingsPage && <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <LogOut className="h-5 w-5 text-destructive" />
-                {t('settings:account.title', 'Account')}
-              </CardTitle>
-              <CardDescription>
-                {t('settings:account.description', 'Sign out of your account')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-                onClick={async () => {
-                  await signOut();
-                  navigate('/auth');
-                }}
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                {t('common:nav.logout')}
-              </Button>
-            </CardContent>
-          </Card>}
-
           {/* Save button removed — client settings autosave on change. */}
 
           {/* Achievements Section — Profile only (progress belongs with identity). */}

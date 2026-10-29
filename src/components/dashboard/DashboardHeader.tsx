@@ -23,8 +23,6 @@ export function DashboardHeader({
   onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
-  const hasConsoleAccess =
-    userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin';
 
   return (
     <header
@@ -90,20 +88,26 @@ export function DashboardHeader({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuItem asChild>
-                <Link to="/become-therapist" className="cursor-pointer">
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  {t('nav.applyTherapist')}
-                </Link>
-              </DropdownMenuItem>
+              {userRole !== 'therapist' && (
+                <DropdownMenuItem asChild>
+                  <Link to="/become-therapist" className="cursor-pointer">
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    {t('nav.applyTherapist')}
+                  </Link>
+                </DropdownMenuItem>
+              )}
 
-              {hasConsoleAccess && (
+              {/* Therapist/Admin consoles already have their own pill button
+                  in the header above, so this section only adds entries
+                  that pill doesn't already cover — never a second link to
+                  the same console. */}
+              {(userRole === 'admin' || userRole === 'moderator') && (
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
                     {t('nav.console')}
                   </DropdownMenuLabel>
-                  {(userRole === 'therapist' || userRole === 'admin') && (
+                  {userRole === 'admin' && (
                     <DropdownMenuItem asChild>
                       <Link to="/therapist" className="cursor-pointer">
                         <Stethoscope className="mr-2 h-4 w-4" />
@@ -116,14 +120,6 @@ export function DashboardHeader({
                       <Link to="/moderator" className="cursor-pointer">
                         <Shield className="mr-2 h-4 w-4" />
                         {t('nav.moderation')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  {userRole === 'admin' && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/admin" className="cursor-pointer">
-                        <Shield className="mr-2 h-4 w-4" />
-                        {t('nav.admin')}
                       </Link>
                     </DropdownMenuItem>
                   )}

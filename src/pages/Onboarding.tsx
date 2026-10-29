@@ -598,7 +598,7 @@ export default function Onboarding() {
                   <Trans i18nKey="onboarding.step4.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <p className="text-xs text-muted-foreground">{t('onboarding.step4.helper')}</p>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {GOAL_OPTIONS.map((g) => {
                     const active = goals.includes(g.id);
                     return (
@@ -607,33 +607,37 @@ export default function Onboarding() {
                         type="button"
                         onClick={() => toggleGoal(g.id)}
                         className={cn(
-                          'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] text-sm font-medium font-sans transition-colors',
+                          'w-full flex items-center gap-2 text-left px-4 py-3 rounded-2xl border-[1.5px] text-sm font-medium font-sans transition-colors',
                           active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                         )}
                       >
-                        {active && <Check className="h-3.5 w-3.5 text-primary" />}
+                        {active && <Check className="h-3.5 w-3.5 shrink-0 text-primary" />}
                         {t(g.labelKey)}
                       </button>
                     );
                   })}
-                  {customGoals.map((v) => (
-                    <span
-                      key={v}
-                      className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
-                    >
-                      <Check className="h-3.5 w-3.5 text-primary" />
-                      {v}
-                      <button
-                        type="button"
-                        onClick={() => removeCustomGoal(v)}
-                        aria-label={t('onboarding.step4.removeAria', { value: v })}
-                        className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  ))}
                 </div>
+                {customGoals.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {customGoals.map((v) => (
+                      <span
+                        key={v}
+                        className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
+                      >
+                        <Check className="h-3.5 w-3.5 text-primary" />
+                        {v}
+                        <button
+                          type="button"
+                          onClick={() => removeCustomGoal(v)}
+                          aria-label={t('onboarding.step4.removeAria', { value: v })}
+                          className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="pt-2">
                   <Label className="text-xs text-muted-foreground">{t('onboarding.step4.somethingElse')}</Label>
                   <div className="flex gap-2 mt-1.5">
