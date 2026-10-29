@@ -1,22 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Repeat, CheckCircle2, TrendingUp } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
-import { CardHeader } from '@/components/growth/CardHeader';
+import { ChevronDown } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { isGenericLabel, type RealLifeItem } from '@/hooks/useRealLifeInsights';
 import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactItem } from '@/hooks/useProgressStory';
 
 /**
- * Patterns / Going well / What's changing / What helps — each its own
- * card, matching the chrome every other section on the Progress page
- * already uses, instead of three categories packed into one tabbed box.
- * Content is filtered to what the person actually named: a concern, their
- * own carrying tag, a Thera-chat/journal memory fact, or the richer
- * evidence-based real-life insights — generic single-tap mood/feeling tags
- * and bare numeric score trends are left out, since those aren't something
- * anyone "said."
+ * Patterns / Going well / What's changing / What helps — one card with a
+ * four-way segmented tab row, matching the exact pill style the date-range
+ * selector above it already uses (same rounded-lg bg-muted track, same
+ * active-pill treatment), so picking a category reads the same way picking
+ * a time range does. Content is filtered to what the person actually
+ * named: a concern, their own carrying tag, a Thera-chat/journal memory
+ * fact, or the richer evidence-based real-life insights — generic
+ * single-tap mood/feeling tags and bare numeric score trends are left out,
+ * since those aren't something anyone "said."
  */
 
 interface Row {
@@ -110,8 +109,10 @@ function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
   );
 }
 
-export function KeepsShowingUp({
-  real, patterns, goingWell, changes, carrying, habitImpacts,
+type Tab = 'patterns' | 'goingWell' | 'changing' | 'helps';
+
+export function InsightTabs({
+  real, patterns, goingWell, changes, carrying, habitImpacts, helps, realHelps,
 }: {
   real?: { patterns?: RealLifeItem[]; goingWell?: RealLifeItem[]; changing?: RealLifeItem[] };
   patterns: PatternItem[];
@@ -119,8 +120,12 @@ export function KeepsShowingUp({
   changes: ChangeItem[];
   carrying: CarryingTrendItem[];
   habitImpacts?: HabitImpactItem[];
+  helps: HelpItem[];
+  realHelps?: RealLifeItem[];
 }) {
   const { t } = useTranslation('dashboard');
+  const [tab, setTab] = useState<Tab>('patterns');
+  const [showExploring, setShowExploring] = useState(false);
 
   const patternRows = dedupe([...fromReal(real?.patterns), ...fromPatterns(patterns)]);
   const goingWellRows = dedupe([...fromReal(real?.goingWell), ...fromPatterns(goingWell)]);
@@ -132,67 +137,73 @@ export function KeepsShowingUp({
     // the score card above; only the named-topic shifts belong here.
     ...changes.filter((c) => c.direction !== 'flat' && c.specific).map((c) => ({ key: `x-${c.key}`, label: c.label, sentence: c.sentence })),
   ]);
-
-  return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-        <CardHeader title={t('growthPage.sections.patternsTitle')} subtitle={t('growthPage.sections.patternsSubtitle')} icon={Repeat} />
-        <div className="mt-4">
-          <RowList rows={patternRows} empty={t('growthPage.learning.patterns')} />
-        </div>
-      </section>
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-        <CardHeader title={t('growthPage.sections.goingWellTitle')} subtitle={t('growthPage.sections.goingWellSubtitle')} icon={CheckCircle2} />
-        <div className="mt-4">
-          <RowList rows={goingWellRows} empty={t('growthPage.learning.goingWell')} />
-        </div>
-      </section>
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-        <CardHeader title={t('growthPage.sections.changesTitle')} subtitle={t('growthPage.sections.changesSubtitle')} icon={TrendingUp} />
-        <div className="mt-4">
-          <RowList rows={changingRows} empty={t('growthPage.learning.changingEmpty')} />
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function WhatHelps({ real, helps }: { real?: RealLifeItem[]; helps: HelpItem[] }) {
-  const { t } = useTranslation('dashboard');
   const proven = helps.filter((h) => h.status === 'helped before');
-  const rows = dedupe([
-    ...fromReal(real),
+  const exploring = helps.filter((h) => h.status !== 'helped before');
+  const helpsRows = dedupe([
+    ...fromReal(realHelps),
     ...proven.map((h) => ({ key: `h-${h.label}`, label: h.label, sentence: h.sentence, href: h.href, actionLabel: t('growthPage.doItNow') })),
   ]);
-  const exploring = helps.filter((h) => h.status !== 'helped before');
-  const [showExploring, setShowExploring] = useState(false);
+
+  const rowsByTab: Record<Tab, Row[]> = { patterns: patternRows, goingWell: goingWellRows, changing: changingRows, helps: helpsRows };
+  const emptyByTab: Record<Tab, string> = {
+    patterns: t('growthPage.learning.patterns'),
+    goingWell: t('growthPage.learning.goingWell'),
+    changing: t('growthPage.learning.changingEmpty'),
+    helps: t('growthPage.learning.helps'),
+  };
+  const subtitleByTab: Record<Tab, string> = {
+    patterns: t('growthPage.sections.patternsSubtitle'),
+    goingWell: t('growthPage.sections.goingWellSubtitle'),
+    changing: t('growthPage.sections.changesSubtitle'),
+    helps: t('growthPage.sections.helpsSubtitle'),
+  };
+  const tabs: Array<[Tab, string]> = [
+    ['patterns', t('growthPage.tabs.patterns')],
+    ['goingWell', t('growthPage.tabs.goingWell')],
+    ['changing', t('growthPage.tabs.changing')],
+    ['helps', t('growthPage.sections.helpsTitle')],
+  ];
 
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={TheralinkMark} />
-      <div className="mt-4">
-        <RowList rows={rows} empty={t('growthPage.learning.helps')} />
-      </div>
-      {exploring.length > 0 && (
-        <div className="mt-3 border-t border-border pt-3">
-          <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">
-            {t('growthPage.helpsGroups.exploring')} ({exploring.length})
+      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.sections.combinedPatternsTitle', { defaultValue: 'Insight category' })}>
+        {tabs.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={`rounded-md px-2 py-2 text-xs font-medium ${tab === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
+          >
+            {label}
           </button>
-          {showExploring && (
-            <ul className="mt-2 divide-y divide-border">
-              {exploring.map((h) => (
-                <li key={h.label} className="flex items-center gap-3 py-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-foreground">{h.label}</p>
-                    <p className="text-xs text-muted-foreground">{h.sentence}</p>
-                  </div>
-                  {h.href && <Link to={h.href} className="shrink-0 text-xs font-semibold text-primary">{t('growthPage.tryIt')}</Link>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+        ))}
+      </div>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">{subtitleByTab[tab]}</p>
+      <div className="mt-4">
+        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} />
+        {tab === 'helps' && exploring.length > 0 && (
+          <div className="mt-3 border-t border-border pt-3">
+            <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">
+              {t('growthPage.helpsGroups.exploring')} ({exploring.length})
+            </button>
+            {showExploring && (
+              <ul className="mt-2 divide-y divide-border">
+                {exploring.map((h) => (
+                  <li key={h.label} className="flex items-center gap-3 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm text-foreground">{h.label}</p>
+                      <p className="text-xs text-muted-foreground">{h.sentence}</p>
+                    </div>
+                    {h.href && <Link to={h.href} className="shrink-0 text-xs font-semibold text-primary">{t('growthPage.tryIt')}</Link>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
