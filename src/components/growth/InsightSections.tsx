@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
-import { isGenericLabel, type RealLifeItem } from '@/hooks/useRealLifeInsights';
+import { isGenericLabel, type RealLifeItem, type RealLifeSource } from '@/hooks/useRealLifeInsights';
 import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactItem } from '@/hooks/useProgressStory';
 
 /**
@@ -18,6 +18,8 @@ import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactI
  * since those aren't something anyone "said."
  */
 
+interface Occurrence { date: string; href?: string | null; note?: string }
+
 interface Row {
   key: string;
   label: string;
@@ -25,22 +27,37 @@ interface Row {
   count?: number;
   quote?: string;
   noticed?: string;
-  dates?: string[];
+  occurrences?: Occurrence[];
   href?: string | null;
   actionLabel?: string;
 }
 
 const VISIBLE = 3;
 
+// The only two source types with an existing "view the real entry" page
+// today (History.tsx's /journal/entry/:id) — action/moment/memory_fact get
+// an unlinked date rather than a dead link.
+const hrefForSource = (s?: RealLifeSource): string | null =>
+  s && (s.type === 'check_in' || s.type === 'reflection') ? `/journal/entry/${s.id}` : null;
+
 const fromReal = (items: RealLifeItem[] | undefined): Row[] =>
   (items ?? [])
     .filter((i) => !isGenericLabel(i.label))
-    .map((i) => ({ key: `r-${i.label}`, label: i.label, sentence: i.sentence, count: i.mentions, quote: i.quote, noticed: i.noticed, dates: i.dates }));
+    .map((i) => {
+      const byDate = new Map((i.sources ?? []).map((s) => [s.date, s]));
+      return {
+        key: `r-${i.label}`, label: i.label, sentence: i.sentence, count: i.mentions, quote: i.quote, noticed: i.noticed,
+        occurrences: i.dates.map((d) => ({ date: d, href: hrefForSource(byDate.get(d)) })),
+      };
+    });
 
 const fromPatterns = (items: PatternItem[]): Row[] =>
   items
     .filter((i) => i.specific && !isGenericLabel(i.label))
-    .map((i) => ({ key: `p-${i.label}`, label: i.label, sentence: i.why, count: i.count, dates: i.occurredOn.map((o) => o.date) }));
+    .map((i) => ({
+      key: `p-${i.label}`, label: i.label, sentence: i.why, count: i.count,
+      occurrences: i.occurredOn.map((o) => ({ date: o.date, href: o.href, note: o.note })),
+    }));
 
 function dedupe(rows: Row[]): Row[] {
   const seen = new Set<string>();
@@ -52,9 +69,39 @@ function dedupe(rows: Row[]): Row[] {
   });
 }
 
+// A row of dated occurrence dots, newest first — one segment per mention,
+// clickable into the real entry when we have one. Modeled on
+// WellbeingGoal.tsx's checkpoint bar (equal-width segments, a date label
+// underneath each).
+function OccurrenceTimeline({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
+  const shown = occurrences.slice(0, 4);
+  return (
+    <div className="space-y-1">
+      {count ? <p className="text-xs text-muted-foreground">{count}×</p> : null}
+      <div className="flex items-stretch gap-1.5">
+        {shown.map((o, i) => {
+          const dot = (
+            <div className="flex flex-1 flex-col items-center gap-1" title={o.note}>
+              <div className={`h-1.5 w-full rounded-full ${o.href ? 'bg-primary/60' : 'bg-muted-foreground/30'}`} />
+              <span className="text-[10px] leading-tight text-muted-foreground">{format(new Date(`${o.date}T00:00:00`), 'd MMM')}</span>
+            </div>
+          );
+          return o.href ? (
+            <Link key={`${o.date}-${i}`} to={o.href} className="flex flex-1 flex-col items-center gap-1 hover:opacity-80">
+              {dot}
+            </Link>
+          ) : (
+            <div key={`${o.date}-${i}`} className="flex flex-1">{dot}</div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function InsightRow({ row }: { row: Row }) {
   const [open, setOpen] = useState(false);
-  const hasDetail = Boolean(row.noticed || (row.dates && row.dates.length));
+  const hasDetail = Boolean(row.noticed || (row.occurrences && row.occurrences.length));
   return (
     <li className="py-4">
       <div className="flex items-start gap-3">
@@ -75,12 +122,7 @@ function InsightRow({ row }: { row: Row }) {
       {open && hasDetail && (
         <div className="mt-3 space-y-2 border-l-2 border-primary/25 pl-3 text-sm leading-6">
           {row.noticed && <p className="text-foreground/85">{row.noticed}</p>}
-          {row.dates && row.dates.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              {row.count ? `${row.count}× · ` : ''}
-              {row.dates.slice(0, 4).map((d) => format(new Date(d), 'd MMM')).join(', ')}
-            </p>
-          )}
+          {row.occurrences && row.occurrences.length > 0 && <OccurrenceTimeline occurrences={row.occurrences} count={row.count} />}
         </div>
       )}
       {row.href && (
