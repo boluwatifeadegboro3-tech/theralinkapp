@@ -96,4 +96,19 @@ export function scheduleSafeUpdateReload() {
     if (document.visibilityState === "hidden" && !hasUnsavedTyping()) reloadTo(currentUrl());
   };
   document.addEventListener("visibilitychange", onHidden);
+
+  // 3. Tab left open and untouched for 2 minutes with nothing unsaved:
+  //    update in place, same screen and scroll position.
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const armIdle = () => {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (!hasUnsavedTyping()) reloadTo(currentUrl());
+      else armIdle();
+    }, 2 * 60 * 1000);
+  };
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach((e) =>
+    window.addEventListener(e, armIdle, { passive: true }),
+  );
+  armIdle();
 }
