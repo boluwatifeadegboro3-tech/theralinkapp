@@ -53,7 +53,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v2";
+const PROMPT_VERSION = "v3";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -92,16 +92,30 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
   if (!consentAllows(consent, "personalization")) return json({ insights: null, reason: "consent" });
 
   const since = new Date(Date.now() - 60 * 86400000).toISOString();
-  const [checkIns, reflections, actions, moments, facts] = await Promise.all([
+  const [checkIns, reflections, actions, moments, facts, factHistory] = await Promise.all([
     db.from("check_ins").select("created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
       .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
     db.from("reflections").select("created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
     db.from("action_completions").select("completed_at, action_title, focus_area, response_text, found_helpful")
       .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
     recentMomentWriting(db, userId, 60, 30),
-    db.from("user_memory_facts").select("kind, subject, detail, last_seen_at, first_seen_at")
+    db.from("user_memory_facts").select("id, kind, subject, detail, last_seen_at, first_seen_at")
       .eq("user_id", userId).eq("user_forgotten", false).gte("last_seen_at", since).order("last_seen_at", { ascending: false }).limit(40),
+    db.from("user_memory_fact_history").select("fact_id, detail, recorded_at")
+      .eq("user_id", userId).gte("recorded_at", since).order("recorded_at", { ascending: true }).limit(120),
   ]);
+
+  // A fact's detail is overwritten on every re-mention, so the row alone
+  // only ever shows where a situation ended up. Group its earlier snapshots
+  // by fact so "changing" can cite an honest before -> after instead of
+  // inferring a trend from a single current sentence.
+  const historyByFact = new Map<string, { detail: string; recorded_at: string }[]>();
+  for (const h of factHistory.data ?? []) {
+    if (!h.detail) continue;
+    const arr = historyByFact.get(h.fact_id) ?? [];
+    arr.push({ detail: h.detail, recorded_at: h.recorded_at });
+    historyByFact.set(h.fact_id, arr);
+  }
 
   const lines: string[] = [];
   for (const c of checkIns.data ?? []) {
@@ -125,7 +139,10 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     if (!f.detail) continue;
     const first = String(f.first_seen_at ?? "").slice(0, 10);
     const last = String(f.last_seen_at).slice(0, 10);
-    lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}`);
+    const trail = (historyByFact.get(f.id) ?? [])
+      .map((h) => `${String(h.recorded_at).slice(0, 10)}: "${clip(h.detail, 160)}"`);
+    const trailStr = trail.length ? ` | how this changed over time: ${trail.join(" -> ")} -> ${last} (now): "${clip(f.detail, 160)}"` : "";
+    lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}${trailStr}`);
   }
 
   if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
@@ -149,7 +166,7 @@ Rules:
 - Every item needs at least 2 separate dated mentions in the notes. Put the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
 - patterns: recurring real-life situations, and links they may not have noticed (two things on the same days, a time of day or day of week, what came before harder days). Max 5.
 - goingWell: real-life things present on steadier days, or things they said went well, eased or they were proud of. Max 5.
-- changing: real-life things appearing more or less in the last 30 days than the 30 before, or described differently now, in their words. Max 4.
+- changing: real-life things appearing more or less in the last 30 days than the 30 before, or described differently now, in their words. A line with "how this changed over time" gives you their own earlier and current words for the same situation — prefer these for a genuine before/after ("scared to tell Dad" -> "finally told Dad"), never invent a change that line doesn't show. Max 4.
 - helps: things they said helped. Mix real life (kind "life": a walk, a person, music, rest) and Theralink actions marked helpful or described as helping (kind "theralink"). Max 6.
 - label: 2-6 words naming the real thing. sentence: one sentence under 35 words describing it from their notes. quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
 - month: a review of the last 30 days. story: 2-4 sentences on how the month went in their real life. themes: up to 5 real-life things that defined it. steadierDays: what was present on lighter days. harderDays: what was present on heavier days. helpedMost: up to 4 things that helped most (life or Theralink). toCarryForward: one gentle, evidence-based thing worth keeping. Use "" or [] when the notes don't support it.
