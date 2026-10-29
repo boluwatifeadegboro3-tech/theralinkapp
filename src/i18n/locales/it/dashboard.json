@@ -1785,7 +1785,12 @@
       "empty": "Ancora nulla ricordato — si accumula mentre scrivi e parli.",
       "pinAriaLabel": "Fissa come importante",
       "unpinAriaLabel": "Rimuovi fissaggio",
-      "forgetAriaLabel": "Dimentica questo"
+      "forgetAriaLabel": "Dimentica questo",
+      "editAriaLabel": "Modifica il testo",
+      "saveEdit": "Salva",
+      "cancelEdit": "Annulla",
+      "forgetConfirmTitle": "Dimenticare questo?",
+      "forgetConfirmBody": "Theralink non ne parlerà più a meno che tu non lo menzioni di nuovo."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "Da quando hai iniziato a monitorarlo"
     },
-    "dismissAriaLabel": "Non rilevante — smetti di mostrarlo"
+    "dismissAriaLabel": "Non rilevante — smetti di mostrarlo",
+    "dismissConfirmTitle": "Non rilevante?",
+    "dismissConfirmBody": "Theralink non ne parlerà più a meno che tu non lo menzioni di nuovo.",
+    "dismissCancel": "Annulla",
+    "dismissConfirmAction": "Non rilevante"
   },
   "historyPage": {
     "eyebrow": "Cronologia",

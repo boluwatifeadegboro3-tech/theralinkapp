@@ -47,6 +47,13 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
     await supabase.from('user_tool_entries').insert([
       { user_id: user.id, tool_type: config.toolType, entry_data: { title: config.title, answers } as any },
     ]);
+    const text = config.fields
+      .map((f) => answers[f.id]?.trim())
+      .filter((v): v is string => !!v)
+      .join(' ');
+    if (text) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `${config.title}: ${text}`, source_type: 'tool_entry' }));
+    }
     setSaving(false);
     notifySaved(`${config.title} saved`);
     setAnswers({});

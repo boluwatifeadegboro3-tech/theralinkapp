@@ -104,6 +104,9 @@ export function LeavesOnAStream() {
     await supabase.from('user_tool_entries').insert([
       { user_id: user.id, tool_type: 'leaves_on_stream', entry_data: { title: 'Leaves on a stream', thoughts: released } as any },
     ]);
+    import('@/lib/memory').then(({ rememberFromText }) =>
+      rememberFromText({ text: `Noticed and let pass: ${released.join('; ')}`, source_type: 'tool_entry' })
+    );
     notifySaved('Leaves on a stream saved');
     setReleased([]);
   };

@@ -2033,7 +2033,11 @@
     "habitImpact": {
       "title": "जब से आपने इसे ट्रैक करना शुरू किया"
     },
-    "dismissAriaLabel": "संबंधित नहीं — इसे दिखाना बंद करें"
+    "dismissAriaLabel": "संबंधित नहीं — इसे दिखाना बंद करें",
+    "dismissConfirmTitle": "संबंधित नहीं?",
+    "dismissConfirmBody": "जब तक आप इसे फिर से स्वयं न बताएं, तब तक थेरालिंक इसे दोबारा नहीं लाएगा।",
+    "dismissCancel": "रद्द करें",
+    "dismissConfirmAction": "संबंधित नहीं"
   },
   "heroGreeting": {
     "checkedInPrefix": "आपने चेक-इन किया है",
@@ -2423,7 +2427,12 @@
       "empty": "अभी तक कुछ भी याद नहीं रखा गया है — जैसे-जैसे आप लिखते और बात करते हैं, यह जुड़ता जाता है।",
       "pinAriaLabel": "महत्वपूर्ण के रूप में पिन करें",
       "unpinAriaLabel": "अनपिन करें",
-      "forgetAriaLabel": "इसे भूल जाएं"
+      "forgetAriaLabel": "इसे भूल जाएं",
+      "editAriaLabel": "शब्द संपादित करें",
+      "saveEdit": "सहेजें",
+      "cancelEdit": "रद्द करें",
+      "forgetConfirmTitle": "इसे भूल जाएं?",
+      "forgetConfirmBody": "जब तक आप इसे फिर से स्वयं न बताएं, तब तक थेरालिंक इसे दोबारा नहीं लाएगा।"
     }
   },
   "pendingInvitationsCard": {

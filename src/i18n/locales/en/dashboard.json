@@ -194,7 +194,12 @@
       "empty": "Nothing remembered yet — it gathers as you write and talk.",
       "pinAriaLabel": "Pin as important",
       "unpinAriaLabel": "Unpin",
-      "forgetAriaLabel": "Forget this"
+      "forgetAriaLabel": "Forget this",
+      "editAriaLabel": "Edit wording",
+      "saveEdit": "Save",
+      "cancelEdit": "Cancel",
+      "forgetConfirmTitle": "Forget this?",
+      "forgetConfirmBody": "Theralink won't bring this up again unless you mention it yourself."
     }
   },
   "insightsPage": {
@@ -2576,7 +2581,11 @@
     "showMoreExploring_one": "Show {{count}} more",
     "showMoreExploring_other": "Show {{count}} more",
     "oftenComesUpWith": "Often comes up with: {{labels}}",
-    "dismissAriaLabel": "Not relevant — stop showing this"
+    "dismissAriaLabel": "Not relevant — stop showing this",
+    "dismissConfirmTitle": "Not relevant?",
+    "dismissConfirmBody": "Theralink won't bring this up again unless you mention it yourself.",
+    "dismissCancel": "Cancel",
+    "dismissConfirmAction": "Not relevant"
   },
   "historyPage": {
     "eyebrow": "History",

@@ -62,6 +62,14 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     await supabase.from('user_memory_facts' as any).update({ user_pinned: pinned }).eq('id', id);
   }, []);
 
+  // Lets a person fix a fact's wording in place rather than forgetting it
+  // outright — for when what's remembered is basically right but phrased
+  // wrong, not something to stop tracking.
+  const updateDetail = useCallback(async (id: string, detail: string) => {
+    setFacts(prev => prev.map(f => f.id === id ? { ...f, detail } : f));
+    await supabase.from('user_memory_facts' as any).update({ detail }).eq('id', id);
+  }, []);
+
   // Detaches just this one fact from whatever situation it was linked
   // into — a correction for when the AI wrongly judged two separate things
   // to be the same ongoing situation. Doesn't touch anything else in the
@@ -71,5 +79,5 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     await supabase.from('user_memory_facts' as any).update({ related_fact_id: null, situation_id: null }).eq('id', id);
   }, []);
 
-  return { facts, loading, refresh: load, forget, pin, unlink };
+  return { facts, loading, refresh: load, forget, pin, unlink, updateDetail };
 }

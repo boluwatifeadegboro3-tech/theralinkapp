@@ -140,7 +140,12 @@
       "empty": "Belum ada yang diingat — ini akan terkumpul saat kamu menulis dan bercerita.",
       "pinAriaLabel": "Sematkan sebagai penting",
       "unpinAriaLabel": "Lepas sematan",
-      "forgetAriaLabel": "Lupakan ini"
+      "forgetAriaLabel": "Lupakan ini",
+      "editAriaLabel": "Ubah kata-kata",
+      "saveEdit": "Simpan",
+      "cancelEdit": "Batal",
+      "forgetConfirmTitle": "Lupakan ini?",
+      "forgetConfirmBody": "Theralink tidak akan membahas ini lagi kecuali kamu menyebutkannya sendiri."
     }
   },
   "insightsPage": {
@@ -2522,7 +2527,11 @@
     "habitImpact": {
       "title": "Sejak kamu mulai melacak ini"
     },
-    "dismissAriaLabel": "Tidak relevan — berhenti menampilkan ini"
+    "dismissAriaLabel": "Tidak relevan — berhenti menampilkan ini",
+    "dismissConfirmTitle": "Tidak relevan?",
+    "dismissConfirmBody": "Theralink tidak akan membahas ini lagi kecuali kamu menyebutkannya sendiri.",
+    "dismissCancel": "Batal",
+    "dismissConfirmAction": "Tidak relevan"
   },
   "historyPage": {
     "eyebrow": "Riwayat",

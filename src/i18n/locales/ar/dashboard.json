@@ -1785,7 +1785,12 @@
       "empty": "لا يوجد شيء متذكر بعد — يتراكم أثناء كتابتك وحديثك.",
       "pinAriaLabel": "تثبيت كمهم",
       "unpinAriaLabel": "إلغاء التثبيت",
-      "forgetAriaLabel": "نسيان هذا"
+      "forgetAriaLabel": "نسيان هذا",
+      "editAriaLabel": "تعديل الصياغة",
+      "saveEdit": "حفظ",
+      "cancelEdit": "إلغاء",
+      "forgetConfirmTitle": "هل تريد نسيان هذا؟",
+      "forgetConfirmBody": "لن يذكر Theralink هذا مرة أخرى ما لم تذكره أنت بنفسك."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "منذ أن بدأت بمتابعة هذا"
     },
-    "dismissAriaLabel": "غير ذي صلة — إيقاف إظهار هذا"
+    "dismissAriaLabel": "غير ذي صلة — إيقاف إظهار هذا",
+    "dismissConfirmTitle": "غير ذي صلة؟",
+    "dismissConfirmBody": "لن يذكر Theralink هذا مرة أخرى ما لم تذكره أنت بنفسك.",
+    "dismissCancel": "إلغاء",
+    "dismissConfirmAction": "غير ذي صلة"
   },
   "historyPage": {
     "eyebrow": "السجل",

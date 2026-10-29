@@ -1786,7 +1786,12 @@
       "empty": "目前还没有记住任何内容——随着你写下和分享的内容增多，这里会逐渐积累。",
       "pinAriaLabel": "标记为重要",
       "unpinAriaLabel": "取消标记",
-      "forgetAriaLabel": "忘记这条"
+      "forgetAriaLabel": "忘记这条",
+      "editAriaLabel": "编辑文字",
+      "saveEdit": "保存",
+      "cancelEdit": "取消",
+      "forgetConfirmTitle": "要忘记这条吗？",
+      "forgetConfirmBody": "除非你自己再次提起，否则 Theralink 不会再提到这件事。"
     }
   },
   "insightsPage": {
@@ -2525,7 +2530,11 @@
     "habitImpact": {
       "title": "自从你开始追踪这件事以来"
     },
-    "dismissAriaLabel": "不相关——不再显示此项"
+    "dismissAriaLabel": "不相关——不再显示此项",
+    "dismissConfirmTitle": "不相关吗？",
+    "dismissConfirmBody": "除非你自己再次提起，否则 Theralink 不会再提到这件事。",
+    "dismissCancel": "取消",
+    "dismissConfirmAction": "不相关"
   },
   "historyPage": {
     "eyebrow": "历史记录",

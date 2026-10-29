@@ -1785,7 +1785,12 @@
       "empty": "Пока ничего не запомнено — это накапливается по мере того, как вы пишете и говорите.",
       "pinAriaLabel": "Закрепить как важное",
       "unpinAriaLabel": "Открепить",
-      "forgetAriaLabel": "Забыть это"
+      "forgetAriaLabel": "Забыть это",
+      "editAriaLabel": "Изменить текст",
+      "saveEdit": "Сохранить",
+      "cancelEdit": "Отмена",
+      "forgetConfirmTitle": "Забыть это?",
+      "forgetConfirmBody": "Theralink больше не вспомнит об этом, если вы сами не упомянете это снова."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "С тех пор, как вы начали это отслеживать"
     },
-    "dismissAriaLabel": "Не относится — больше не показывать"
+    "dismissAriaLabel": "Не относится — больше не показывать",
+    "dismissConfirmTitle": "Не относится?",
+    "dismissConfirmBody": "Theralink больше не вспомнит об этом, если вы сами не упомянете это снова.",
+    "dismissCancel": "Отмена",
+    "dismissConfirmAction": "Не относится"
   },
   "historyPage": {
     "eyebrow": "История",
