@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Trash2, Bookmark } from 'lucide-react';
+import { Trash2, Bookmark, Unlink2 } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { subDays } from 'date-fns';
@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { flattenItemIds, focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
+import { useMemoryFacts, type MemoryFact } from '@/hooks/useMemoryFacts';
 
 interface Reflection {
   id: string;
@@ -42,6 +43,7 @@ export default function Memory() {
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
   const [captured, setCaptured] = useState<CapturedMoment[]>([]);
+  const { facts, unlink } = useMemoryFacts();
 
   useEffect(() => {
     if (!user) return;
@@ -102,6 +104,29 @@ export default function Memory() {
     themes.forEach((t) => { counts[t.theme] = (counts[t.theme] || 0) + 1; });
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
   }, [themes]);
+
+  // Groups a chain of linked facts (situation_id shared by every descendant,
+  // the root carrying it implicitly as its own id) into chronological
+  // threads, so a multi-stage situation ("scared to tell Dad" -> "tried but
+  // chickened out" -> "finally told him") reads as one arc instead of
+  // scattered, unrelated rows.
+  const situations = useMemo(() => {
+    const byId = new Map(facts.map((f) => [f.id, f]));
+    const groups = new Map<string, MemoryFact[]>();
+    for (const f of facts) {
+      if (!f.situation_id) continue;
+      const arr = groups.get(f.situation_id) ?? [];
+      arr.push(f);
+      groups.set(f.situation_id, arr);
+    }
+    return [...groups.entries()]
+      .map(([rootId, members]) => {
+        const root = byId.get(rootId);
+        const all = root ? [root, ...members] : members;
+        return all.sort((a, b) => a.last_seen_at.localeCompare(b.last_seen_at));
+      })
+      .filter((group) => group.length >= 2);
+  }, [facts]);
 
   const longReflections = reflections.filter((r) => (r.reflection_text || '').trim().length >= 60).slice(0, 6);
 
@@ -175,6 +200,38 @@ export default function Memory() {
           )}
         </section>
 
+
+        {situations.length > 0 && (
+          <section>
+            <p className="eyebrow mb-3">{t('memoryPage.situations.heading')}</p>
+            <div className="space-y-3">
+              {situations.map((group) => (
+                <div key={group[0].id} className="rounded-xl border border-card-border bg-card p-4 space-y-2">
+                  {group.map((f, i) => (
+                    <div key={f.id} className="group flex items-start gap-2">
+                      <span className="w-14 shrink-0 pt-0.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                        {format(new Date(f.last_seen_at), 'MMM d')}
+                      </span>
+                      <p className="flex-1 min-w-0 text-sm text-foreground/90 leading-relaxed">
+                        {f.detail}
+                      </p>
+                      {i > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => unlink(f.id)}
+                          aria-label={t('memoryPage.situations.notRelated')}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1 shrink-0"
+                        >
+                          <Unlink2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {experienceLabels.length > 0 && (
           <section>

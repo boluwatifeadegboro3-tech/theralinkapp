@@ -1775,7 +1775,11 @@
     "recurringThemes": "Thèmes récurrents",
     "themesEmpty": "Quelques bilans de plus et des schémas commenceront à apparaître ici.",
     "thingsWritten": "Ce que vous avez écrit",
-    "writtenEmpty": "Rien ici pour l'instant. Vos réflexions écrites s'accumuleront ici au fil de vos bilans."
+    "writtenEmpty": "Rien ici pour l'instant. Vos réflexions écrites s'accumuleront ici au fil de vos bilans.",
+    "situations": {
+      "heading": "Comment les choses se sont déroulées",
+      "notRelated": "Pas la même situation"
+    }
   },
   "insightsPage": {
     "pageTitle": "Vos Analyses | Theralink",

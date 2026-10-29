@@ -1775,7 +1775,11 @@
     "recurringThemes": "Temi ricorrenti",
     "themesEmpty": "Con qualche altro check-in inizieranno a comparire schemi qui.",
     "thingsWritten": "Cose che hai scritto",
-    "writtenEmpty": "Ancora niente qui. Le tue riflessioni scritte si raccoglieranno qui man mano che fai il check-in."
+    "writtenEmpty": "Ancora niente qui. Le tue riflessioni scritte si raccoglieranno qui man mano che fai il check-in.",
+    "situations": {
+      "heading": "Come sono andate le cose",
+      "notRelated": "Non è la stessa situazione"
+    }
   },
   "insightsPage": {
     "pageTitle": "I Tuoi Approfondimenti | Theralink",

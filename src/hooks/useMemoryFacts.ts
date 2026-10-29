@@ -16,6 +16,8 @@ export interface MemoryFact {
   mention_count: number;
   last_seen_at: string;
   expires_at: string | null;
+  related_fact_id: string | null;
+  situation_id: string | null;
 }
 
 /**
@@ -60,5 +62,14 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     await supabase.from('user_memory_facts' as any).update({ user_pinned: pinned }).eq('id', id);
   }, []);
 
-  return { facts, loading, refresh: load, forget, pin };
+  // Detaches just this one fact from whatever situation it was linked
+  // into — a correction for when the AI wrongly judged two separate things
+  // to be the same ongoing situation. Doesn't touch anything else in the
+  // chain.
+  const unlink = useCallback(async (id: string) => {
+    setFacts(prev => prev.map(f => f.id === id ? { ...f, related_fact_id: null, situation_id: null } : f));
+    await supabase.from('user_memory_facts' as any).update({ related_fact_id: null, situation_id: null }).eq('id', id);
+  }, []);
+
+  return { facts, loading, refresh: load, forget, pin, unlink };
 }

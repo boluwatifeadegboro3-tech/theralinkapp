@@ -130,7 +130,11 @@
     "recurringThemes": "Tema berulang",
     "themesEmpty": "Beberapa check-in lagi dan pola akan mulai muncul di sini.",
     "thingsWritten": "Hal-hal yang telah Anda tulis",
-    "writtenEmpty": "Belum ada apa pun di sini. Refleksi tertulis Anda akan terkumpul di sini seiring Anda check-in."
+    "writtenEmpty": "Belum ada apa pun di sini. Refleksi tertulis Anda akan terkumpul di sini seiring Anda check-in.",
+    "situations": {
+      "heading": "Bagaimana hal-hal berkembang",
+      "notRelated": "Bukan situasi yang sama"
+    }
   },
   "insightsPage": {
     "pageTitle": "Wawasan Anda | Theralink",

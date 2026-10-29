@@ -42,7 +42,7 @@ interface FactInput {
   continues_subject?: string | null;
 }
 
-interface ExistingFact { id: string; kind: string; subject: string; detail: string | null }
+interface ExistingFact { id: string; kind: string; subject: string; detail: string | null; situation_id: string | null }
 
 const ALLOWED_KINDS = new Set([
   "person", "event", "trigger", "win", "worry",
@@ -93,7 +93,7 @@ serve(async (req) => {
     // linking to something that was never actually extracted.
     const { data: existingFactsData } = await supa
       .from("user_memory_facts")
-      .select("id, kind, subject, detail")
+      .select("id, kind, subject, detail, situation_id")
       .eq("user_id", user.id).eq("user_forgotten", false)
       .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
       .order("importance", { ascending: false })
@@ -217,6 +217,11 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
         const relatedFact = continuesSubject
           ? existingFacts.find((ef) => ef.subject.toLowerCase() === continuesSubject.toLowerCase())
           : undefined;
+        // A chain's thread id is the root fact's own id — reuse the fact
+        // being continued if it's already partway through a chain, or start
+        // a new chain rooted at it otherwise, so a later addition to THIS
+        // new fact also lands in the right thread.
+        const situationId = relatedFact ? (relatedFact.situation_id ?? relatedFact.id) : null;
         await supa.from("user_memory_facts").insert({
           user_id: user.id,
           kind, scope, subject, detail, meta,
@@ -224,6 +229,7 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
           source_type: sourceType, source_id: sourceId,
           expires_at: expires,
           related_fact_id: relatedFact?.id ?? null,
+          situation_id: situationId,
         });
       }
       upserted++;

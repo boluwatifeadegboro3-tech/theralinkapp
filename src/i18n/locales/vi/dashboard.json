@@ -1773,7 +1773,11 @@
     "recurringThemes": "Chủ đề lặp lại",
     "themesEmpty": "Thêm vài lượt điểm danh nữa và các khuôn mẫu sẽ bắt đầu xuất hiện ở đây.",
     "thingsWritten": "Những điều bạn đã viết",
-    "writtenEmpty": "Chưa có gì ở đây. Những suy ngẫm bạn viết sẽ tập hợp tại đây khi bạn điểm danh."
+    "writtenEmpty": "Chưa có gì ở đây. Những suy ngẫm bạn viết sẽ tập hợp tại đây khi bạn điểm danh.",
+    "situations": {
+      "heading": "Mọi chuyện đã diễn ra như thế nào",
+      "notRelated": "Không phải tình huống giống nhau"
+    }
   },
   "insightsPage": {
     "pageTitle": "Thông tin chi tiết của bạn | Theralink",
