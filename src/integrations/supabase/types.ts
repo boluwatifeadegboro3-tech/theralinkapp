@@ -7095,6 +7095,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_intake_pipeline_stats: { Args: never; Returns: Json }
       admin_set_user_moderation: {
         Args: {
           p_action: string

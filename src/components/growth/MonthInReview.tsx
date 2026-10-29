@@ -142,7 +142,14 @@ export function MonthInReview() {
         if (!blob) { setSharing(false); return; }
         const file = new File([blob], `theralink-${stats.label.replace(' ', '-').toLowerCase()}.png`, { type: 'image/png' });
         if (navigator.share && navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ title: `My ${stats.label} on Theralink`, files: [file] });
+          try {
+            await navigator.share({ title: `My ${stats.label} on Theralink`, files: [file] });
+          } catch (err) {
+            // Closing the share sheet is a normal choice, not a failure.
+            if (!(err instanceof DOMException && err.name === 'AbortError')) {
+              toast({ title: t('progress.monthInReview.couldNotShare'), description: t('progress.monthInReview.tryScreenshot'), variant: 'destructive' });
+            }
+          }
         } else {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
