@@ -53,7 +53,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v3";
+const PROMPT_VERSION = "v4";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -93,10 +93,10 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
 
   const since = new Date(Date.now() - 60 * 86400000).toISOString();
   const [checkIns, reflections, actions, moments, facts, factHistory] = await Promise.all([
-    db.from("check_ins").select("created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
+    db.from("check_ins").select("id, created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
       .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
-    db.from("reflections").select("created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
-    db.from("action_completions").select("completed_at, action_title, focus_area, response_text, found_helpful")
+    db.from("reflections").select("id, created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
+    db.from("action_completions").select("id, completed_at, action_title, focus_area, response_text, found_helpful")
       .eq("user_id", userId).gte("completed_at", since).order("completed_at", { ascending: false }).limit(40),
     recentMomentWriting(db, userId, 60, 30),
     db.from("user_memory_facts").select("id, kind, subject, detail, last_seen_at, first_seen_at")
@@ -117,6 +117,19 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     historyByFact.set(h.fact_id, arr);
   }
 
+  // The AI only ever reports back the dates it thinks it saw. Tracking which
+  // real row each evidence line came from, per date, lets us later drop any
+  // date the model claims that no actual row backs — the same evidence rule
+  // already enforced for mention counts, now enforced for provenance too.
+  type SourceRef = { type: string; id: string };
+  const sourcesByDate = new Map<string, SourceRef[]>();
+  const addSource = (date: string, ref: SourceRef) => {
+    const d = date.slice(0, 10);
+    const arr = sourcesByDate.get(d) ?? [];
+    if (!arr.some((r) => r.type === ref.type && r.id === ref.id)) arr.push(ref);
+    sourcesByDate.set(d, arr);
+  };
+
   const lines: string[] = [];
   for (const c of checkIns.data ?? []) {
     const words = [c.opening_answer, c.reflection_text, c.free_text, c.prompt_response, c.one_sentence, c.reflection].map((x) => clip(x)).filter(Boolean).join(" | ");
@@ -126,23 +139,33 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
     if (!words && !helped && !concerns) continue;
     const day = new Date(String(c.created_at));
     lines.push(`- ${String(c.created_at).slice(0, 10)} (${day.toLocaleDateString("en-GB", { weekday: "short" })} ${String(c.created_at).slice(11, 13)}h) check-in (mood ${c.mood_int ?? "?"}/10${c.carrying_tag ? `, carrying: ${c.carrying_tag}` : ""}): "${words}"${concerns ? ` | on their mind: ${concerns}` : ""}${helped ? ` | what helped: "${helped}"` : ""}`);
+    addSource(c.created_at, { type: "check_in", id: c.id });
   }
   for (const r of reflections.data ?? []) {
     const w = [clip(r.a1), clip(r.a2)].filter(Boolean).join(" | ");
-    if (w) lines.push(`- ${String(r.created_at).slice(0, 10)} reflection: "${w}"`);
+    if (!w) continue;
+    lines.push(`- ${String(r.created_at).slice(0, 10)} reflection: "${w}"`);
+    addSource(r.created_at, { type: "reflection", id: r.id });
   }
   for (const a of actions.data ?? []) {
     lines.push(`- ${String(a.completed_at).slice(0, 10)} Theralink action "${a.action_title}"${a.found_helpful === true ? " (marked helpful)" : a.found_helpful === false ? " (not helpful)" : ""}${a.response_text ? `: "${clip(a.response_text)}"` : ""}`);
+    addSource(a.completed_at, { type: "action", id: a.id });
   }
-  for (const m of moments) lines.push(`- ${m.at.slice(0, 10)} ${m.source}: "${m.text}"`);
+  for (const m of moments) {
+    lines.push(`- ${m.at.slice(0, 10)} ${m.source}: "${m.text}"`);
+    addSource(m.at, { type: "moment", id: m.id });
+  }
   for (const f of facts.data ?? []) {
     if (!f.detail) continue;
     const first = String(f.first_seen_at ?? "").slice(0, 10);
     const last = String(f.last_seen_at).slice(0, 10);
-    const trail = (historyByFact.get(f.id) ?? [])
-      .map((h) => `${String(h.recorded_at).slice(0, 10)}: "${clip(h.detail, 160)}"`);
+    const history = historyByFact.get(f.id) ?? [];
+    const trail = history.map((h) => `${String(h.recorded_at).slice(0, 10)}: "${clip(h.detail, 160)}"`);
     const trailStr = trail.length ? ` | how this changed over time: ${trail.join(" -> ")} -> ${last} (now): "${clip(f.detail, 160)}"` : "";
     lines.push(`- ${last} said to Thera/journal (${f.kind}): "${clip(f.detail, 200)}"${first && first !== last ? ` [also on ${first}]` : ""}${trailStr}`);
+    addSource(f.last_seen_at, { type: "memory_fact", id: f.id });
+    if (first && first !== last) addSource(f.first_seen_at, { type: "memory_fact", id: f.id });
+    for (const h of history) addSource(h.recorded_at, { type: "memory_fact", id: f.id });
   }
 
   if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
@@ -221,17 +244,30 @@ Rules:
   // Abstract category names say nothing about someone's real life — drop them.
   const GENERIC = /^(current )?(emotional state|mood|feelings?|energy( levels?)?|emotional support|physical exhaustion|gratitude|stress( levels?)?|wellbeing|mental health|self[- ]care|sleep quality|anxiety|emotions?)$/i;
 
-  // Enforce the evidence rule in code, not just the prompt.
+  // Enforce the evidence rule in code, not just the prompt. A date the model
+  // reports is only kept if a real row actually exists on that date — this
+  // is the difference between "the AI said two dates" and "two dated rows
+  // actually back this," and lets each item carry real source_type/id
+  // references instead of just self-reported dates nothing points to.
   const clean = (arr: unknown, max: number) =>
     (Array.isArray(arr) ? arr : [])
       .filter((i) => i && typeof i.label === "string" && typeof i.sentence === "string" && Array.isArray(i.dates))
       .filter((i) => !GENERIC.test(String(i.label).trim()))
-      .map((i) => ({ ...i, dates: [...new Set((i.dates as string[]).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().reverse() }))
-      .filter((i) => i.dates.length >= 2)
       .map((i) => ({
-        label: clip(i.label, 60), sentence: clip(i.sentence, 260), quote: clip(i.quote, 180), noticed: clip(i.noticed, 220),
-        mentions: i.dates.length, dates: i.dates.slice(0, 8), kind: i.kind === "theralink" ? "theralink" : "life",
+        ...i,
+        dates: [...new Set((i.dates as string[]).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && sourcesByDate.has(d)))].sort().reverse(),
       }))
+      .filter((i) => i.dates.length >= 2)
+      .map((i) => {
+        const dates = (i.dates as string[]).slice(0, 8);
+        const sources = dates
+          .flatMap((d) => (sourcesByDate.get(d) ?? []).map((r) => ({ date: d, type: r.type, id: r.id })))
+          .slice(0, 12);
+        return {
+          label: clip(i.label, 60), sentence: clip(i.sentence, 260), quote: clip(i.quote, 180), noticed: clip(i.noticed, 220),
+          mentions: dates.length, dates, kind: i.kind === "theralink" ? "theralink" : "life", sources,
+        };
+      })
       .slice(0, max);
   const m = parsed.month ?? {};
   const strList = (a: unknown, n: number) => (Array.isArray(a) ? a : []).map((x) => clip(x, 200)).filter(Boolean).slice(0, n);
