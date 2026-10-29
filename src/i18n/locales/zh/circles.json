@@ -73,6 +73,7 @@
     "explainer": "圈子是实时的、由管理员主持的小组会话。经过培训的管理员会开启并引导每一次会面。成为成员后，您将看到加入链接。",
     "riskFlagNotice": "圈子的访问权限暂时受限，请前往<link>获取帮助页面</link>。",
     "couldNotLoadCircles": "我们暂时无法加载圈子，可能是您的网络连接或我们这边出现了小问题。",
+    "noCirclesAvailable": "目前没有可加入的圈子。请稍后再查看。",
     "tryAgain": "重试",
     "allSessionsFull": "所有场次已满",
     "allCirclesFullNotice": "该主题下的所有圈子目前都已满员。加入等候名单，当有空位或新圈子建立时，我们会通知您。",
@@ -170,6 +171,8 @@
     "onWaitlist": "已加入候补名单",
     "fullTryAnother": "已满，试试其他场次",
     "joinWaitlist": "加入候补名单",
-    "join": "加入"
+    "join": "加入",
+    "issueMedicalAdvice": "不安全或不专业的医疗建议",
+    "issueSpam": "垃圾信息"
   }
 }

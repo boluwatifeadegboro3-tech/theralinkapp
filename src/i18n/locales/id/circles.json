@@ -64,6 +64,7 @@
     "explainer": "Lingkaran adalah sesi kelompok langsung yang dipandu moderator. Moderator terlatih memulai dan memandu setiap pertemuan. Anda akan melihat tautan bergabung setelah menjadi anggota.",
     "riskFlagNotice": "Akses ke lingkaran sementara dibatasi. Silakan kunjungi <link>halaman Dapatkan Bantuan</link>.",
     "couldNotLoadCircles": "Kami tidak dapat memuat lingkaran saat ini. Koneksi Anda atau sistem kami mungkin bermasalah.",
+    "noCirclesAvailable": "Saat ini tidak ada circle yang bisa diikuti. Periksa lagi nanti.",
     "tryAgain": "Coba lagi",
     "allSessionsFull": "Semua sesi penuh",
     "allCirclesFullNotice": "Semua lingkaran untuk topik ini sedang penuh. Bergabunglah dengan daftar tunggu untuk diberi tahu saat ada tempat kosong atau lingkaran baru dibuat.",
@@ -170,6 +171,8 @@
     "onWaitlist": "Di Daftar Tunggu",
     "fullTryAnother": "Penuh. coba sesi lain",
     "joinWaitlist": "Gabung Daftar Tunggu",
-    "join": "Gabung"
+    "join": "Gabung",
+    "issueMedicalAdvice": "Saran medis yang tidak aman atau tidak berkompeten",
+    "issueSpam": "Spam"
   }
 }

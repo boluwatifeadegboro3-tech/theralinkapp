@@ -22,6 +22,7 @@ import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -42,6 +43,7 @@ export function SupportChatContainer() {
   const {
     messages,
     isLoading,
+    isPriming,
     sendMessage,
     startNewChat,
     conversations,
@@ -122,7 +124,7 @@ export function SupportChatContainer() {
     ]).then(async ([{ fireActivation }, { supabase }]) => {
       const { data } = await supabase.auth.getUser();
       if (data.user?.id) void fireActivation('first_thera_chat', data.user.id, {});
-    });
+    }).catch(() => {/* non-critical: never blocks sending the message */});
     sendMessage(message);
   };
 
@@ -169,11 +171,12 @@ export function SupportChatContainer() {
       return;
     }
     if (c.includes('journal')) {
-      navigate('/journal/new');
+      const returnTo = momentReturnRoute(searchParams.get('returnTo'));
+      navigate(returnTo ? withMomentReturn('/journal/new', returnTo) : '/journal/new');
       return;
     }
     if (c.includes('moment') || c.includes('reset')) {
-      navigate('/dashboard');
+      navigate(momentReturnRoute(searchParams.get('returnTo')) ?? '/dashboard');
       return;
     }
     if (c.includes('not now') || c.includes('dismiss')) {
@@ -291,10 +294,15 @@ export function SupportChatContainer() {
           {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>
             {messages.length === 0 ? (
+              // Whether or not a moment/check-in opening is still being
+              // composed, the title and greeting show immediately — a
+              // moment/check-in opener used to hide them behind a bare
+              // logo-and-dots screen for up to 4 seconds (longer on a weak
+              // connection), which read as broken rather than loading.
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center text-center px-6 min-h-full py-12"
+                className="flex flex-col items-center justify-start text-center px-6 pt-6 pb-12"
               >
                 <img
                   src={theralinkLogo}
@@ -309,17 +317,22 @@ export function SupportChatContainer() {
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
-                <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
-                  <Link to="/settings#tone" className="text-primary underline underline-offset-4">
-                    {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
-                  </Link>
-                </p>
-
+                {isPriming ? (
+                  <div className="mt-5">
+                    <TypingIndicator />
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
+                    <Link to="/settings#tone" className="text-primary underline underline-offset-4">
+                      {t('support:chatContainer.emptyState.adjustTone', 'Adjust tone and pronouns')}
+                    </Link>
+                  </p>
+                )}
               </motion.div>
 
             ) : (
-              <div className="flex flex-col min-h-full justify-end">
-                <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-1">
+              <div className="flex flex-col min-h-full justify-start">
+                <div className="w-full max-w-2xl mx-auto px-1 py-6 space-y-3">
                   {messages.map((message, index) => (
                     <ChatMessage
                       key={message.id || index}
@@ -335,7 +348,7 @@ export function SupportChatContainer() {
             )}
           </div>
 
-          <div className="shrink-0 w-full max-w-2xl mx-auto">
+          <div className="shrink-0 w-full border-t border-border bg-background">
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}

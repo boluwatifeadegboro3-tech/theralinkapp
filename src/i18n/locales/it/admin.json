@@ -208,7 +208,13 @@
     "submitted": "Inviato",
     "insurance": "Assicurazione",
     "certifications": "Certificazioni",
-    "noDocuments": "Nessun documento caricato."
+    "noDocuments": "Nessun documento caricato.",
+    "attachmentsLabel": "Allegati di supporto",
+    "governmentIdLabel": "Documento d'identità",
+    "headshotLabel": "Foto del viso",
+    "identitySection": "Verifica dell'identità",
+    "noAttachments": "Nessun allegato caricato.",
+    "noGovernmentId": "Nessun documento d'identità caricato."
   },
   "circleWaitlistTab": {
     "title": "Liste d'Attesa dei Cerchi",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Puoi indicare facoltativamente un motivo per il rifiuto. Sarà visibile al candidato.",
     "rejectReasonPlaceholder": "Motivo del rifiuto (opzionale)",
     "cancel": "Annulla",
-    "rejectApplicationBtn": "Rifiuta Candidatura"
+    "rejectApplicationBtn": "Rifiuta Candidatura",
+    "rejectionReasonInlineLabel": "Motivo",
+    "reviewedOnLabel": "Esaminata",
+    "toastApproveMissingFields": "Non ancora approvabile - campi obbligatori mancanti: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Verifica Candidatura per le Credenziali",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Gestione Circoli",
-    "description": "Assegna modelli di agenda e moderatori ai circoli tra pari.",
+    "description": "Assegna modelli di agenda e moderatori e gestisci chi fa parte di ogni cerchio.",
     "agendaTemplateLabel": "Modello di Agenda",
     "selectAgendaPlaceholder": "Seleziona agenda",
     "noAgenda": "Nessuna agenda",
     "moderatorLabel": "Moderatore",
     "noModerator": "Nessun moderatore",
-    "noCirclesFound": "Nessun circolo trovato."
+    "noCirclesFound": "Nessun circolo trovato.",
+    "membersHeading": "Membri ({{count}})",
+    "noMembers": "Ancora nessun membro.",
+    "statusActive": "Attivo",
+    "statusWaitlist": "Lista d'attesa",
+    "statusObserver": "Osservatore",
+    "removeMemberAria": "Rimuovi {{name}} da questo cerchio",
+    "addMemberPlaceholder": "Aggiungi un membro…",
+    "addMemberButton": "Aggiungi",
+    "toastAdded": "Membro aggiunto",
+    "toastAddedDesc": "È stato aggiunto a questo cerchio.",
+    "toastAddFailed": "Impossibile aggiungere il membro",
+    "toastRemoved": "Membro rimosso",
+    "toastRemovedDesc": "È stato rimosso da questo cerchio.",
+    "toastRemoveFailed": "Impossibile rimuovere il membro",
+    "unknownMember": "Membro sconosciuto"
   },
   "tracksTab": {
     "title": "Assegnazione Percorsi",

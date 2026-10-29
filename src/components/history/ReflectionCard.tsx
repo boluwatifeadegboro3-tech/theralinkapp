@@ -16,7 +16,7 @@ const FOREST = 'hsl(var(--forest))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
 const CARD_BG = 'hsl(var(--card))';
-const SOFT_BORDER = 'rgba(74,124,106,0.18)';
+const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
 
 function eyebrow(e: Entry, t: TFunction): string {
   return e.mode === 'tool_reflection' ? t('journalEntryPage.savedFromTool') : t('journalEntryPage.momentYouChose');

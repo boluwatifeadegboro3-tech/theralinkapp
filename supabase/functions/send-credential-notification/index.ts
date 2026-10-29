@@ -234,7 +234,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const therapistEmail = profileData.email;
     const therapistName = escapeHtml(profileData.nickname || "Therapist");
-    logStep("Found therapist", { email: therapistEmail, name: therapistName });
+    logStep("Found therapist", { therapistId });
 
     // Get email template (rejectionReason is also user/admin-supplied text)
     const template = getEmailTemplate(type, {
@@ -242,12 +242,12 @@ const handler = async (req: Request): Promise<Response> => {
       rejectionReason: rejectionReason ? escapeHtml(rejectionReason) : undefined,
     });
 
-    logStep("Sending email", { to: therapistEmail, subject: template.subject });
+    logStep("Sending email", { therapistId, type });
 
     // Send email
     const emailResponse = await sendEmail(therapistEmail, template.subject, template.html);
 
-    logStep("Email sent successfully", emailResponse);
+    logStep("Email sent successfully", { therapistId });
 
     return new Response(JSON.stringify({ success: true, emailId: emailResponse.id }), {
       status: 200,

@@ -1054,6 +1054,69 @@ export type Database = {
         }
         Relationships: []
       }
+      client_intake_forms: {
+        Row: {
+          client_request_id: string | null
+          client_user_id: string
+          consent_to_treat: boolean
+          current_medications: string | null
+          goals_for_therapy: string | null
+          id: string
+          presenting_concerns: string | null
+          relevant_history: string | null
+          safety_considerations: string | null
+          submitted_at: string
+          therapist_client_id: string | null
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          client_request_id?: string | null
+          client_user_id: string
+          consent_to_treat?: boolean
+          current_medications?: string | null
+          goals_for_therapy?: string | null
+          id?: string
+          presenting_concerns?: string | null
+          relevant_history?: string | null
+          safety_considerations?: string | null
+          submitted_at?: string
+          therapist_client_id?: string | null
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          client_request_id?: string | null
+          client_user_id?: string
+          consent_to_treat?: boolean
+          current_medications?: string | null
+          goals_for_therapy?: string | null
+          id?: string
+          presenting_concerns?: string | null
+          relevant_history?: string | null
+          safety_considerations?: string | null
+          submitted_at?: string
+          therapist_client_id?: string | null
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_intake_forms_client_request_id_fkey"
+            columns: ["client_request_id"]
+            isOneToOne: false
+            referencedRelation: "client_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_intake_forms_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       client_invitations: {
         Row: {
           created_at: string
@@ -2976,6 +3039,7 @@ export type Database = {
           referral_code: string | null
           referral_source: string | null
           registration_number_verified_at: string | null
+          reminder_time: string | null
           response_time_hours: number | null
           review_cadence:
             | Database["public"]["Enums"]["therapist_review_cadence"]
@@ -3179,6 +3243,7 @@ export type Database = {
           referral_code?: string | null
           referral_source?: string | null
           registration_number_verified_at?: string | null
+          reminder_time?: string | null
           response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
@@ -3382,6 +3447,7 @@ export type Database = {
           referral_code?: string | null
           referral_source?: string | null
           registration_number_verified_at?: string | null
+          reminder_time?: string | null
           response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
@@ -3502,6 +3568,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      progress_insight_cache: {
+        Row: {
+          created_at: string
+          day: string
+          payload: Json
+          source_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          day?: string
+          payload?: Json
+          source_hash?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          payload?: Json
+          source_hash?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       public_session_requests: {
         Row: {
@@ -4712,6 +4802,7 @@ export type Database = {
           additional_certifications: string | null
           attachment_urls: string[] | null
           availability_summary: string | null
+          availability_windows: Json
           awards: string | null
           banner_url: string | null
           bio: string | null
@@ -4779,6 +4870,7 @@ export type Database = {
           additional_certifications?: string | null
           attachment_urls?: string[] | null
           availability_summary?: string | null
+          availability_windows?: Json
           awards?: string | null
           banner_url?: string | null
           bio?: string | null
@@ -4846,6 +4938,7 @@ export type Database = {
           additional_certifications?: string | null
           attachment_urls?: string[] | null
           availability_summary?: string | null
+          availability_windows?: Json
           awards?: string | null
           banner_url?: string | null
           bio?: string | null
@@ -6991,6 +7084,18 @@ export type Database = {
         Returns: string
       }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
+      admin_approve_therapist_application: {
+        Args: { _application_id: string }
+        Returns: undefined
+      }
+      admin_demote_therapist: {
+        Args: {
+          _new_role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      admin_intake_pipeline_stats: { Args: never; Returns: Json }
       admin_set_user_moderation: {
         Args: {
           p_action: string
@@ -7216,6 +7321,12 @@ export type Database = {
           custom_goals: string[]
           display_name: string
           expires_at: string
+          intake_current_medications: string
+          intake_goals_for_therapy: string
+          intake_presenting_concerns: string
+          intake_relevant_history: string
+          intake_safety_considerations: string
+          intake_submitted_at: string
           message: string
           onboarding_goals: string[]
           pronouns: string
@@ -7257,6 +7368,23 @@ export type Database = {
       get_demographic_aggregates: {
         Args: { p_end?: string; p_start?: string }
         Returns: Json
+      }
+      get_discoverable_circles: {
+        Args: never
+        Returns: {
+          agenda_template_id: string
+          circle_label: string
+          created_at: string
+          day_of_week: number
+          description: string
+          id: string
+          max_size: number
+          schedule_text: string
+          start_time: string
+          timezone: string
+          title: string
+          topic: string
+        }[]
       }
       get_discoverable_therapists: {
         Args: never
@@ -7417,6 +7545,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_ai_chat_usage: { Args: never; Returns: number }
       increment_rate_limit: {
         Args: { p_key: string; p_window_start: string }
         Returns: number
@@ -7513,6 +7642,19 @@ export type Database = {
         Args: { _discoverable: boolean }
         Returns: boolean
       }
+      submit_client_request_with_intake: {
+        Args: {
+          _consent_to_treat: boolean
+          _current_medications: string
+          _goals_for_therapy: string
+          _message: string
+          _presenting_concerns: string
+          _relevant_history: string
+          _safety_considerations: string
+          _therapist_user_id: string
+        }
+        Returns: string
+      }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
@@ -7563,6 +7705,7 @@ export type Database = {
           therapist_user_id: string
         }[]
       }
+      verify_scheduler_token: { Args: { _token: string }; Returns: boolean }
     }
     Enums: {
       app_role:

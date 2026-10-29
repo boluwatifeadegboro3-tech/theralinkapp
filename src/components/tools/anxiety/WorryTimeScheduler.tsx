@@ -112,6 +112,7 @@ export function WorryTimeScheduler() {
         });
 
       if (error) throw error;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: worry.trim(), source_type: 'tool_entry' }));
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['worry-entries'] });
@@ -145,6 +146,11 @@ export function WorryTimeScheduler() {
         .eq('id', id);
 
       if (error) throw error;
+      if (resolution.trim()) {
+        import('@/lib/memory').then(({ rememberFromText }) =>
+          rememberFromText({ text: `${entry.worry} — decided: ${resolution.trim()}`, source_type: 'tool_entry' })
+        );
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['worry-entries'] });

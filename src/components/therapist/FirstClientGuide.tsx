@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -77,7 +77,7 @@ export function FirstClientGuide({
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="inline-flex items-center gap-2 text-xs font-medium text-primary mb-2">
-            <Sparkles className="h-3.5 w-3.5" />
+            <TheralinkMark className="h-3.5 w-3.5" />
             {t('firstClientGuide.eyebrow')}
           </div>
           <DialogTitle className="text-2xl font-display font-light leading-tight">

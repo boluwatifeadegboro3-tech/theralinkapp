@@ -97,6 +97,8 @@ export function BoundaryBuilder() {
         });
 
       if (error) throw error;
+      const text = `In ${selectedArea}: ${boundary.trim()}${responseScript.trim() ? ` — ${responseScript.trim()}` : ''}`;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boundaries'] });

@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Bu danışan, terapistiyle AI paylaşımını kapattı.",
     "soapDraftReady": "SOAP taslağı hazır. Gerekirse düzenle.",
     "aiDraftReady": "AI taslağı hazır. Gerekirse düzenle.",
-    "draftFailedFallback": "Taslak oluşturulamadı"
+    "draftFailedFallback": "Taslak oluşturulamadı",
+    "customThemePlaceholder": "Kendi temanızı ekleyin…",
+    "noDetailsRecorded": "Kayıtlı ayrıntı yok."
   },
   "sessionPrep": {
     "title": "Yapay Zeka Seans Hazırlığı",
@@ -401,7 +403,9 @@
       "goals": "Tedavi Hedefleri",
       "observations": "Gözlemler",
       "sessions": "Video Seansları",
-      "availability": "Uygunluk"
+      "availability": "Uygunluk",
+      "prep": "Seans Hazırlığı",
+      "activity": "Etkinlik"
     },
     "goals": {
       "title": "Tedavi Hedefleri",
@@ -520,7 +524,29 @@
     "scheduleNotSet": "Program ayarlanmadı",
     "today": "Bugün",
     "tomorrow": "Yarın",
-    "at": "saat"
+    "at": "saat",
+    "addNotePlaceholder": "Bu çember hakkında bir not kaydedin…",
+    "anonymousMember": "Üye",
+    "incidentType": {
+      "boundary_violation": "Sınır ihlali",
+      "harassment": "Taciz",
+      "medical_advice": "Tıbbi tavsiye",
+      "other": "Diğer",
+      "self_harm_language": "Kendine zarar verme ifadeleri",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Sizin tarafınızdan kaydedildi",
+    "memberActive": "Aktif",
+    "noMembers": "Henüz üye yok.",
+    "noReports": "Bu çember için rapor yok.",
+    "noteLogged": "Not kaydedildi",
+    "paidOn": "{{date}} tarihinde ödendi",
+    "payoutHistory": "Ödeme Geçmişi",
+    "payoutHistoryDesc": "Moderatörlük seanslarınız için toplu ödemeler.",
+    "reportedBy": "{{name}} tarafından bildirildi",
+    "sessionsLower": "seans",
+    "viewMembers": "Üyeler",
+    "viewReports": "Raporlar"
   },
   "engagement": {
     "title": "Etkileşim Puanı",
@@ -567,7 +593,11 @@
     "acceptError": "Seans onaylanamadı",
     "proposalDeclined": "Teklif reddedildi",
     "declineError": "Teklif reddedilemedi",
-    "proposedOn": "Teklif edildiği tarih"
+    "proposedOn": "Teklif edildiği tarih",
+    "acceptErrorAlreadyHandled": "Bu teklif zaten yanıtlandı.",
+    "acceptErrorExpired": "Bu teklifin süresi doldu. Terapistinizden yeni bir zaman göndermesini isteyin.",
+    "acceptErrorNotFound": "Bu teklif artık mevcut değil.",
+    "alreadyHandled": "Bu teklif zaten işlendi — yenileniyor."
   },
   "verification": {
     "title": "Doğrulama Durumu",
@@ -577,7 +607,7 @@
     "submitCredentials": "Kimlik Bilgilerini Gönder"
   },
   "connectionsPage": {
-    "metaTitle": "Bağlantılar · TheraLink",
+    "metaTitle": "Bağlantılar · Theralink",
     "metaDescription": "Terapist bağlantılarınızı ve bekleyen isteklerinizi yönetin.",
     "title": "Bağlantılar",
     "connected": "Bağlı",
@@ -862,6 +892,13 @@
         "label": "Asla (danışanlar bağımsız olarak kullanır)",
         "clientCopy": "Terapistiniz Theralink girişlerinizi incelemez. Bu alan kendi yansımanız içindir."
       }
+    },
+    "quietHours": {
+      "heading": "Sessiz saatler",
+      "description": "Danışanların size mesaj gönderemeyeceği günlük bir zaman aralığı seçin.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "timezoneNote": "Saat diliminize göre ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "Lütfen tekrar deneyin.",
     "openWorkspace": "Çalışma alanını aç",
     "openWorkspaceDesc": "Seans notları, gündemler, ödevler ve klinik araçlar tek bir yerde.",
-    "defaultClientName": "Danışan"
+    "defaultClientName": "Danışan",
+    "moodLabel": "Ruh Hali",
+    "stressLabel": "Stres"
   },
   "sessionSavingsCard": {
     "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",
     "hero": "Terapistler, danışanlardan özetlemelerini istemek yerine Theralink'in seans öncesi özetini okuyarak seans başına <1>~10-15 dakika</1> tasarruf ediyor."
-  },
-  "submittedScreen": {
-    "cardTitle": "Başvurunuz klinik inceleme ekibimizde",
-    "cardDescription": "Başvurmak için zaman ayırdığınız için teşekkür ederiz. Her başvuru ekibimizden biri tarafından dikkatlice okunur.",
-    "applicationReceived": "Başvuru alındı",
-    "signedInAs": "<mono>{{email}}</mono> olarak oturum açıldı",
-    "submissionOnFile": "Başvurunuz güvenle kayıt altında.",
-    "reviewTimeTitle": "Tipik inceleme süresi",
-    "reviewTimeBody": "genellikle birkaç dakika içinde, en fazla 24 saat. Hızdan önce özeni önceliklendiriyoruz. bazı başvurular biraz daha uzun sürebilir.",
-    "whatsNextTitle": "Sırada ne var",
-    "whatsNextBody": "Bir klinik incelemeci belgelerinizi doğrular, ardından Terapist Konsolunuz bir sonraki oturum açışınızda otomatik olarak açılır.",
-    "howWeReachYouTitle": "Size nasıl ulaşacağız",
-    "howWeReachYouBody": "Bir e-posta kararı alacaksınız. Başka bir şeye ihtiyacımız olursa doğrudan size yazacağız. lütfen durumu kontrol etmek için desteğe mesaj göndermeyin.",
-    "whileYouWaitTitle": "Beklerken",
-    "whileYouWaitBody": "Theralink'i danışanların deneyimlediği gibi deneyimlemeye davetlisiniz. Gelecekteki danışanlarınızın ne hissedeceğini anlamanın en hızlı yolu budur.",
-    "exploreWhileYouWait": "Beklerken Theralink'i keşfedin",
-    "contactSupport": "Destek ile iletişime geçin",
-    "orEmail": "Ya da <mail>info@theralinkapp.me</mail> adresine e-posta gönderin"
   },
   "therapistDataExportCard": {
     "downloadMyData": "Verilerimi indir",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "Bekleyen istekleri görüntüle",
     "viewProfile": "Profili görüntüle",
     "loadErrorTitle": "Terapistler yüklenemedi",
-    "loadErrorDesc": "Terapist dizini yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "loadErrorDesc": "Terapist dizini yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "cancelErrorDesc": "Talebiniz iptal edilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "cancelErrorTitle": "Talep iptal edilemedi",
+    "requestErrorDesc": "Talebiniz gönderilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "requestErrorTitle": "Talep gönderilemedi"
   },
   "pending": {
     "signOut": "Oturumu kapat",
@@ -1958,6 +1983,20 @@
       "description": "Şu anda başvurunuzu onaylayamadık.",
       "reasonLabel": "Sebep",
       "reapply": "Yeniden başvur"
+    },
+    "publicListing": {
+      "title": "Henüz herkese açık olarak listelenmediniz",
+      "body": "Yeni danışan kabul edip etmediğiniz de dahil olmak üzere profiliniz kaydedildi, ancak başvurunuz onaylanana kadar Terapist Bul bölümünde görünmeyecek."
+    },
+    "revoked": {
+      "title": "Terapist erişimi kaldırıldı",
+      "description": "Terapist konsolu erişimin kaldırıldı. Theralink'i hâlâ bir danışan olarak kullanabilir veya aşağıdan tekrar başvurabilirsin.",
+      "reapply": "Tekrar başvur"
+    },
+    "error": {
+      "title": "Başvuru durumun yüklenemedi",
+      "description": "Başvurunu kontrol ederken bir şeyler ters gitti. Bağlantından veya bizim tarafımızdan kaynaklanıyor olabilir.",
+      "retry": "Tekrar dene"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "Şu anda yeni danışan kabul etmiyor.",
       "joinWaitlist": "Yeniden kabul ettiklerinde bana haber ver",
       "onWaitlist": "Bekleme listesindesiniz — size haber vereceğiz",
-      "leaveWaitlist": "Bekleme listesinden ayrıl"
+      "leaveWaitlist": "Bekleme listesinden ayrıl",
+      "gateNotice": "Bağlantı talebinde bulunabilmeniz için, {{name}} durumunuzu ilk mesajdan itibaren anlayabilsin diye her danışandan kısa bir kayıt formu doldurmasını istiyoruz."
     },
     "toasts": {
       "requestSentTitle": "İstek gönderildi",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "İstek iptal edilemedi.",
       "waitlistJoinedTitle": "Bekleme listesindesiniz",
       "waitlistJoinedDesc": "Yeni danışan kabul etmeye başladıkları anda size e-posta göndereceğiz.",
-      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı"
+      "waitlistLeftTitle": "Bekleme listesinden çıkarıldı",
+      "alreadyConnected": "Bu terapistle zaten bağlantınız var.",
+      "alreadyPending": "Bu terapiste zaten bekleyen bir talebiniz var."
     },
     "verifiedBadge": "Doğrulandı",
     "yearsExperience": "{{years}}+ yıl deneyim",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "İsteğe bağlı ama önerilir. Danışanlar listelenen belgelere güvenir.",
       "qualificationsPlaceholder": "örn. Danışmanlık Psikolojisi Yüksek Lisansı",
       "add": "Ekle",
-      "yearsExperienceLabel": "Deneyim yılı",
-      "yearsExperienceHint": "İsteğe bağlı.",
-      "yearsExperiencePlaceholder": "örn. 8"
+      "yearsExperienceLabel": "Deneyim yılı (zorunlu)",
+      "yearsExperienceHint": "Danışanlar bunu profilinizde görür.",
+      "yearsExperiencePlaceholder": "örn. 8",
+      "agreementCheckboxPrefix": "Okudum ve kabul ediyorum:",
+      "agreementLinkText": "Terapist Sözleşmesi",
+      "govIdHint": "Onaydan önce kimliğinizi doğrulamak için yalnızca bir kez kullanılır. Güvenli şekilde saklanır — danışanlara asla gösterilmez.",
+      "govIdLabel": "Resmi kimlik belgesi *",
+      "govIdReplace": "Kimliği değiştir",
+      "govIdTooLargeDesc": "Lütfen 10MB'tan küçük bir dosya yükleyin.",
+      "govIdTooLargeTitle": "Dosya çok büyük",
+      "govIdUpload": "Kimlik yükle",
+      "govIdUploading": "Yükleniyor…"
     },
     "step3": {
       "photoLabel": "Profil fotoğrafı *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "İsteğe bağlı.",
       "feePlaceholder": "örn. 60",
       "slidingScaleLabel": "Kademeli ücretlendirme mevcut",
-      "availabilityLabel": "Tipik uygunluk",
+      "availabilityLabel": "Tipik uygunluk *",
       "acceptingClientsLabel": "Şu anda yeni danışan kabul ediyorum"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "En fazla 1200 karakter",
       "whoIWorkWithRequired": "Lütfen en iyi çalıştığınız kişileri tanımlayın",
       "availabilitySummaryRequired": "Lütfen kısa bir uygunluk özeti ekleyin",
-      "hourlyRateRequired": "Saatlik ücret gereklidir"
+      "hourlyRateRequired": "Saatlik ücret gereklidir",
+      "firstSessionExpectationsRequired": "Danışanlarınıza ilk seansta ne bekleyebileceklerini anlatın (en az 10 karakter)",
+      "treatmentPhilosophyRequired": "Tedavi felsefeniz hakkında biraz bilgi paylaşın (en az 10 karakter)",
+      "welcomeMessageRequired": "Profiliniz için kısa bir karşılama mesajı ekleyin (en az 10 karakter)",
+      "availabilityWindowsRequired": "Lütfen genellikle müsait olduğunuz en az bir zaman seçin"
     },
     "wizardSteps": {
       "account": "Hesap",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "örn. Hafta içi akşamları çevrimiçi, Salı ve Perşembe öğleden sonraları yüz yüze.",
         "currencyRateLabel": "Para Birimi ve Saatlik Ücret *",
         "currencyPlaceholder": "Para birimi",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Danışanlarla genellikle müsait olduğunuz saatlere dokunun. Herkese açık profilinizde gösterilir — istediğiniz zaman güncelleyebilirsiniz."
       },
       "sub6": {
         "intro": "Buradaki her şey isteğe bağlıdır. Doldurduğunuz alanlar herkese açık profilinizde görünecek ve danışanların sizin doğru uyum olup olmadığınıza karar vermesine yardımcı olacaktır.",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "Ödenmedi olarak işaretle",
     "fetchError": "Ücretler yüklenemedi. Lütfen tekrar deneyin.",
     "updateError": "Ücret güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "clientDetailPanel": {
+    "overview": "Genel Bakış",
+    "chat": "Sohbet",
+    "chatUnavailableExternal": "Sohbet, harici (Theralink dışı) danışanlar için kullanılamaz."
   }
 }

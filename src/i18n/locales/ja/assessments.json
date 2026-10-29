@@ -84,7 +84,11 @@
     "submitting": "送信しています...",
     "completeAssessment": "評価を完了する",
     "saveErrorTitle": "回答を保存できませんでした",
-    "saveErrorDescription": "この評価の保存中に問題が発生しました。もう一度お試しください。"
+    "saveErrorDescription": "この評価の保存中に問題が発生しました。もう一度お試しください。",
+    "cancelConfirmDescription": "これまでの回答は保存されません。",
+    "cancelConfirmDiscard": "中止して破棄",
+    "cancelConfirmKeepGoing": "続ける",
+    "cancelConfirmTitle": "この評価を中止しますか？"
   },
   "trend": {
     "trendTitle": "{{name}}の推移",

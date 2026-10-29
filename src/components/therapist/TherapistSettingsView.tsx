@@ -27,10 +27,13 @@ import type { TherapistView } from './TherapistSidebar';
 
 function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
   return (
-    <AccordionItem value={value} className="rounded-xl border border-border bg-card px-4">
+    <AccordionItem value={value} className="rounded-[18px] border-[1.5px] border-card-border bg-card px-4">
       <AccordionTrigger className="py-4 hover:no-underline">
-        <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Icon className="h-4 w-4 text-primary" /> {title}
+        <span className="text-sm font-medium text-foreground flex items-center gap-3">
+          <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+            <Icon className="h-4 w-4 text-primary" strokeWidth={1.6} />
+          </span>
+          {title}
         </span>
       </AccordionTrigger>
       <AccordionContent className="pb-4">
@@ -43,9 +46,12 @@ function SettingsSection({ value, icon: Icon, title, children }: { value: string
 export function TherapistSettingsView({
   activeClients = [],
   onNavigate,
+  onManageAvailability,
 }: {
   activeClients?: Client[];
   onNavigate?: (view: TherapistView) => void;
+  /** Jumps straight to the Availability section of Profile, open and scrolled into view. */
+  onManageAvailability?: () => void;
 }) {
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
@@ -54,21 +60,13 @@ export function TherapistSettingsView({
 
 
   const [allowMessaging, setAllowMessaging] = useState(false);
-  const [bio, setBio] = useState('');
-  const [specialties, setSpecialties] = useState('');
-  const [loaded, setLoaded] = useState(false);
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
-    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
+    supabase.from('profiles').select('allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
-
         setAllowMessaging((data as any).allow_client_messaging ?? false);
-        setBio((data as any).therapist_bio ?? '');
-        setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
       }
-      setLoaded(true);
     });
   }, [user]);
 
@@ -90,29 +88,16 @@ export function TherapistSettingsView({
   };
 
 
-  const handleSaveProfile = async () => {
-    if (!user) return;
-    setSaving(true);
-    const { error } = await supabase.from('profiles').update({
-      therapist_bio: bio.trim() || null,
-      therapist_specialties: specialties.split(',').map(s => s.trim()).filter(Boolean),
-    }).eq('id', user.id);
-    if (error) {
-      toast({ title: t('therapistSettingsView.saveFailedTitle'), description: t('therapistSettingsView.saveFailedDesc'), variant: 'destructive' });
-    } else {
-      toast({ title: t('therapistSettingsView.savedTitle'), description: t('therapistSettingsView.savedDesc') });
-    }
-    setSaving(false);
-  };
-  void handleSaveProfile;
-
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
-      <div>
-        <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <Settings className="h-5 w-5 text-primary" /> {t('therapistSettingsView.title')}
-        </h2>
-        <p className="text-sm text-muted-foreground mt-1">{t('therapistSettingsView.subtitle')}</p>
+      <div className="flex items-center gap-3">
+        <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <Settings className="h-5 w-5 text-primary" strokeWidth={1.6} />
+        </span>
+        <div>
+          <h2 className="font-display font-light text-xl text-foreground">{t('therapistSettingsView.title')}</h2>
+          <p className="text-sm text-muted-foreground mt-0.5">{t('therapistSettingsView.subtitle')}</p>
+        </div>
       </div>
 
       <Accordion type="multiple" defaultValue={['danger']} className="space-y-3">
@@ -122,7 +107,12 @@ export function TherapistSettingsView({
           <p className="text-sm text-muted-foreground mb-3">
             {t('therapistSettingsView.availabilityDesc')}
           </p>
-          <Button size="sm" variant="outline" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate?.('profile'))}
+            disabled={!onManageAvailability && !onNavigate}
+          >
             {t('therapistSettingsView.manageAvailabilityInProfile')}
           </Button>
         </SettingsSection>
@@ -135,7 +125,7 @@ export function TherapistSettingsView({
 
         <SettingsSection value="messaging" icon={MessageCircle} title={t('therapistSettingsView.sections.messaging')}>
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border-[1.5px] border-card-border p-3">
               <div>
                 <Label className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
                 <p className="text-xs text-muted-foreground">

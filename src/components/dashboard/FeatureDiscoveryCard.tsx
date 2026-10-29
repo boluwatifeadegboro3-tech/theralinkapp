@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { X, Sparkles, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
+import { X, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { useUndiscoveredFeatures, type DiscoverableFeatureKey } from '@/hooks/useUndiscoveredFeatures';
 
@@ -75,9 +76,9 @@ export function FeatureDiscoveryCard() {
       className="rounded-2xl p-5 text-foreground"
       style={{
         borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid rgba(74,124,106,0.14)',
+        border: '1px solid hsl(var(--sage) / 0.14)',
         borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
       }}
     >
       <div className="flex items-start justify-between gap-3">
@@ -87,7 +88,7 @@ export function FeatureDiscoveryCard() {
           </span>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
-              <Sparkles className="h-3 w-3" /> {t('featureDiscoveryCard.eyebrow')}
+              <TheralinkMark className="h-9 w-9 shrink-0" /> {t('featureDiscoveryCard.eyebrow')}
             </p>
             <p className="font-display mt-1 text-lg font-light leading-tight text-foreground">
               {t(`featureDiscoveryCard.features.${pick}.title`)}

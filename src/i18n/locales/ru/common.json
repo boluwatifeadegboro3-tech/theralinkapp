@@ -314,16 +314,25 @@
     "colTherapists": "Терапевтам",
     "colLegal": "Правовая информация",
     "linkHowItWorks": "Как это работает",
-    "linkPrivacy": "Конфиденциальность",
     "linkGetStarted": "Начать",
-    "linkTherapistPage": "Страница для терапевтов",
+    "linkTherapistPage": "Стать терапевтом",
     "linkEarlyAccess": "Ранний доступ",
     "linkPrivacyPolicy": "Политика конфиденциальности",
     "linkTerms": "Условия использования",
     "linkGdpr": "Заявление о GDPR",
     "builtFor": "Создано для терапевтов и их клиентов · Великобритания",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "Частые вопросы",
+    "linkTherapistHowItWorks": "Как это работает",
+    "linkTherapistPricing": "Тарифы",
+    "linkTrustCentre": "Центр доверия",
+    "linkOfficialTheralink": "Официальный Theralink",
+    "linkSecurityPrivacy": "Безопасность и конфиденциальность",
+    "linkClinicalEvidence": "Клинические доказательства",
+    "linkAiTransparency": "Прозрачность ИИ",
+    "linkDpia": "Оценка воздействия на защиту данных",
+    "linkIncidentResponse": "Реагирование на инциденты"
   },
   "contactPage": {
     "title": "Связаться с нами",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "После рассмотрения вашей заявки мы не можем одобрить её на данный момент. Это может быть связано с недостающей информацией, требованиями по верификации или нашими текущими критериями отбора.",
     "feedback": "Обратная связь",
     "updateAndReapply": "Обновить заявку и подать снова",
-    "reapplyFromStart": "Подать заявку заново с начала",
-    "reapplyDesc": "Ваша новая заявка начнётся с чистого листа.",
-    "errorTitle": "Ошибка",
-    "couldNotStartNewApplication": "Не удалось начать новую заявку.",
     "believeErrorContact": "Если вы считаете, что это решение было ошибочным, <link>свяжитесь с командой Theralink</link>.",
     "contactTheralinkTeam": "связаться с командой Theralink",
     "startApplication": "Начать заявку",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "Для терапевтов",
       "description": "Присоединяйтесь к сети терапевтов Theralink — поддерживайте клиентов между сессиями с помощью подготовки сессий на основе ИИ, назначаемых инструментов и данных в реальном времени. Подача заявки бесплатна."
-    }
+    },
+    "applicationRevoked": "Доступ терапевта удалён",
+    "accessRemovedTitle": "Твой доступ терапевта был удалён",
+    "accessRemovedExplanation": "Твой доступ к консоли терапевта был удалён. Ты всё ещё можешь пользоваться Theralink как клиент, или связаться с нами, если есть вопросы.",
+    "statusCheckFailed": "Что-то пошло не так при проверке твоей заявки. Это может быть твоё соединение или проблема на нашей стороне.",
+    "tryAgain": "Повторить попытку"
   },
   "lensToggle": {
     "ariaLabel": "Фильтр по тому, на чём вы сосредоточены",

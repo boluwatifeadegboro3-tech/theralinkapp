@@ -12,7 +12,7 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
-import type { Client, Assignment } from './types';
+import type { Client } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 
@@ -24,20 +24,13 @@ interface ClientsTabProps {
   onInviteClick: () => void;
   onChat: (client: { therapistClientId: string; name: string }) => void;
   onVideo: (client: { therapistClientId: string; name: string }) => void;
-  onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
   onAssignExercise?: (clientUserId: string) => void;
 
   onRefresh?: () => void;
-  // New props for inline detail panel
-  allAssignments: Assignment[];
-  prepClientId: string | null;
-  sessionPrep: string | null;
-  prepLoading: boolean;
-  prepGeneratedAt: Date | null;
-  onPrepClientSelect: (clientId: string) => void;
-  onGenerateSessionPrep: (clientId: string) => void;
+  // Session prep now lives in the Workspace view, not inline here.
+  onOpenPrepInWorkspace: (clientId: string) => void;
 }
 
 export function ClientsTab({
@@ -48,35 +41,24 @@ export function ClientsTab({
   onInviteClick,
   onChat,
   onVideo,
-  onGeneratePrep,
   onRemoveClient,
   onNameChange,
   onAssignExercise,
   onRefresh,
 
-  allAssignments,
-  prepClientId,
-  sessionPrep,
-  prepLoading,
-  prepGeneratedAt,
-  onPrepClientSelect,
-  onGenerateSessionPrep,
+  onOpenPrepInWorkspace,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
   const [search, setSearch] = useState('');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
-  const [initialDetailTab, setInitialDetailTab] = useState('overview');
   const [invitesOpen, setInvitesOpen] = useState(false);
 
   const handlePrepClick = (client: Client) => {
-    setInitialDetailTab('prep');
-    setDetailClient(client);
-    onGenerateSessionPrep(client.client_user_id);
+    onOpenPrepInWorkspace(client.client_user_id);
   };
 
   const handleViewDetail = (client: Client) => {
-    setInitialDetailTab('overview');
     setDetailClient(client);
   };
 
@@ -147,17 +129,7 @@ export function ClientsTab({
     return (
       <ClientDetailPanel
         client={detailClient}
-        allClients={activeClients}
-        assignments={allAssignments}
         onBack={() => setDetailClient(null)}
-        onChat={onChat}
-        prepClientId={prepClientId}
-        sessionPrep={sessionPrep}
-        prepLoading={prepLoading}
-        prepGeneratedAt={prepGeneratedAt}
-        onPrepClientSelect={onPrepClientSelect}
-        onGeneratePrep={onGenerateSessionPrep}
-        initialTab={initialDetailTab}
       />
     );
   }
@@ -277,7 +249,7 @@ export function ClientsTab({
           <div className="divide-y divide-destructive/10">
             {riskFlagClients.map((client) => (
               <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => handleViewDetail(client)}>
-                <RiskFlagClientCard client={client} />
+                <RiskFlagClientCard client={client} onViewDetails={handleViewDetail} />
               </div>
             ))}
           </div>

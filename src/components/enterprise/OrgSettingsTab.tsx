@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
-import { Building2, Upload, Save, Loader2, Trash2 } from 'lucide-react';
+import { Building2, Upload, Save, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -231,7 +232,7 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
               )}
               {uploading && (
                 <div className="absolute inset-0 bg-background/80 rounded-lg flex items-center justify-center">
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <BrandLoader className="w-5 h-5 animate-spin" />
                 </div>
               )}
             </div>
@@ -382,7 +383,7 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
               disabled={deleteConfirmName !== organization.name || deleting}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{t('orgSettingsTab.deleting')}</> : t('orgSettingsTab.deleteOrgBtn')}
+              {deleting ? <><BrandLoader className="w-4 h-4 mr-2 animate-spin" />{t('orgSettingsTab.deleting')}</> : t('orgSettingsTab.deleteOrgBtn')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

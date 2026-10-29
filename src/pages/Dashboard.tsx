@@ -1,17 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { LatestCheckInStepsCard } from '@/components/dashboard/LatestCheckInStepsCard';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
-import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
+import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
+import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { markDashboardPainted } from '@/lib/tourEvents';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -30,7 +32,6 @@ import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
-
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
@@ -53,12 +54,33 @@ import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useDailyReflection } from '@/hooks/useDailyReflection';
 
+/**
+ * Staggered entrance so the dashboard's main sections settle into place on
+ * load instead of appearing all at once — the page previously had no motion
+ * anywhere, which read as static rather than a living product. Respects
+ * prefers-reduced-motion (renders with no animation at all for those users).
+ */
+function FadeInSection({ index, children }: { index: number; children: React.ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <>{children}</>;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
   const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
+  const { status: therapistStatus, loading: therapistStatusLoading } = useTherapistApplicationStatus(user?.id);
 
   const { data: dashboardData, isLoading: dashboardLoading } = useDashboardData();
   // Only reserve DesktopShell's right-rail column when there's actually
@@ -75,84 +97,42 @@ export default function Dashboard() {
     [checkIns, todayCheckedIn]
   );
 
-  // Auth gating + onboarding redirect
+  // Auth gating + status-aware redirect. /dashboard is the one major
+  // destination not wrapped by the canonical resolvePostAuthRoute-based
+  // guard (AuthenticatedRedirect only covers '/', '/auth', '/questionnaire')
+  // — so this effect is the single place responsible for making sure a
+  // pending/rejected/revoked therapist applicant, or an approved therapist
+  // who hasn't opened their console yet, never gets a full ordinary client
+  // dashboard render by mistake. Reuses the same shared status hook and
+  // routing function everything else funnels through, rather than
+  // reimplementing a weaker version of the same check here.
   useEffect(() => {
     if (!authLoading && !user) { navigate('/auth'); return; }
-    const url = typeof window !== 'undefined' ? new URL(window.location.href) : null;
-    const asClient = url?.searchParams.get('as') === 'client';
-    let previewFlag = false;
-    try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
-    const previewing = asClient || previewFlag;
-    if (!authLoading && profile && !profile.onboarding_completed && !previewing) {
-      let cancelled = false;
-      (async () => {
-        try {
-          const { data } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user!.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-          if (cancelled) return;
-          if (data) {
-            if (data.status === 'approved') navigate('/therapist');
-            else navigate('/therapist-pending');
-          } else {
-            navigate('/onboarding');
-          }
-        } catch (e) {
-          // A stalled/failed lookup must never leave the render gate open
-          // forever — fall back to the same "no application" path.
-          console.warn('therapist_applications lookup failed', e);
-          if (!cancelled) navigate('/onboarding');
-        }
-      })();
-      return () => { cancelled = true; };
-    }
+    if (!user || authLoading || !profile || therapistStatusLoading) return;
 
-    // Therapist role landing on /dashboard: redirect atomically based on
-    // application status. Prevents any client-dashboard flash.
-    // UNLESS the therapist has explicitly chosen to preview the client
-    // dashboard (via the "Client dashboard" link in TherapistLayout, which
-    // sets ?as=client and a sessionStorage flag).
-    if (!authLoading && profile && userRole && (userRole === 'therapist' || userRole === 'admin')) {
-      const url = new URL(window.location.href);
-      const asClient = url.searchParams.get('as') === 'client';
-      let previewFlag = false;
-      try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
-      if (asClient || previewFlag) return; // allow render; do not redirect
-      // Only open the console automatically on the first landing of this
-      // session. After that, coming back to the dashboard (e.g. via back from
-      // a feature) stays on the client screens; the console opens only from
-      // its button.
+    if (isPreviewingAsClient(userRole)) return; // explicit "view as client" — never redirect away
+
+    // A transient status-fetch error is treated as "not known yet" here,
+    // not as a reason to bounce someone out of their own dashboard.
+    const effectiveStatus =
+      therapistStatus !== 'none' && therapistStatus !== 'error' ? therapistStatus : null;
+    const dest = resolvePostAuthRoute({ profile, userRole, therapistApplicationStatus: effectiveStatus });
+    if (dest === '/dashboard') return; // belongs here — render normally
+
+    // Only the "already-approved therapist" destination auto-opens once per
+    // session — returning to /dashboard afterward (e.g. via back) stays on
+    // the client screens instead of repeatedly bouncing into the console.
+    // Every other destination (pending/rejected/revoked/become-therapist/
+    // onboarding) means this person has no business seeing the client
+    // dashboard right now, and must redirect every time.
+    if (dest === '/therapist') {
       try {
         if (sessionStorage.getItem('theralink:console-auto-opened') === '1') return;
         sessionStorage.setItem('theralink:console-auto-opened', '1');
       } catch {}
-
-      let cancelled = false;
-      (async () => {
-        try {
-          const { data } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user!.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
-          if (cancelled) return;
-          if (data?.status === 'approved') navigate('/therapist', { replace: true });
-          else if (data) navigate('/therapist-pending', { replace: true });
-          else navigate('/become-therapist', { replace: true });
-        } catch (e) {
-          console.warn('therapist_applications lookup failed', e);
-          if (!cancelled) navigate('/become-therapist', { replace: true });
-        }
-      })();
-      return () => { cancelled = true; };
     }
-  }, [user, profile, userRole, authLoading, navigate]);
+    navigate(dest, { replace: true });
+  }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
   // Welcome celebration: confetti plays first when arriving straight from
   // sign-up. The app tour waits for it to settle (see AppTour).
@@ -162,11 +142,13 @@ export default function Dashboard() {
     if (!pending) return;
     try { sessionStorage.removeItem('theralink_welcome_confetti'); } catch {}
     const t = setTimeout(() => {
-      void import('canvas-confetti').then(({ default: confetti }) => {
-        const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
-        confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
-        setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
-      });
+      void import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
+          confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
+          setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
+        })
+        .catch(() => {/* purely decorative: never surfaces to the person */});
     }, 250);
     return () => clearTimeout(t);
   }, []);
@@ -201,17 +183,11 @@ export default function Dashboard() {
   const onboardingIncomplete = profile && !profile.onboarding_completed;
 
   // Therapist preview mode: allow therapists to view the client dashboard when
-  // they explicitly opened it via the "Client dashboard" link in TherapistLayout.
-  const therapistPreviewingClient = (() => {
-    if (typeof window === 'undefined') return false;
-    if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
-    try {
-      if (sessionStorage.getItem('therapist_preview_client') === '1') return true;
-      // Console already auto-opened this session: the redirect effect won't
-      // fire again, so render the client screens instead of a stuck splash.
-      return isTherapistRole && sessionStorage.getItem('theralink:console-auto-opened') === '1';
-    } catch { return false; }
-  })();
+  // they explicitly opened it via the "Client dashboard" link in TherapistLayout
+  // (or because the console already auto-opened once this session, so the
+  // redirect effect won't fire again and the client screens should render
+  // instead of a stuck splash).
+  const therapistPreviewingClient = isPreviewingAsClient(userRole);
 
   const splashGateStuck =
     authLoading ||
@@ -238,6 +214,15 @@ export default function Dashboard() {
     }, 10000);
     return () => clearTimeout(id);
   }, [splashGateStuck, profile, navigate]);
+
+  // Tells AppTour the splash has actually given way to real content, so its
+  // first-run timer can wait for this instead of showing itself over
+  // whatever's still on screen. Fires once per mount, the first time the
+  // gate clears.
+  useEffect(() => {
+    if (splashGateStuck) return;
+    markDashboardPainted('/dashboard');
+  }, [splashGateStuck]);
 
   if (splashGateStuck) {
     return <SplashScreen />;
@@ -283,86 +268,75 @@ export default function Dashboard() {
                   for attention with a standalone crisis button, a separate
                   quick check-in card, and a resume-activity card all stacked
                   above it with no indication they were related. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <ResumeActivityCard />
-                  </PageErrorBoundary>
-                  <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                  <PageErrorBoundary>
-                    <div data-tour="focus-today">
-                      <YourPathTodayCard />
-                    </div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="checkin-quick">
-                      <QuickCheckInCard />
-                    </div>
-                    <div className="mt-4"><LatestCheckInStepsCard /></div>
-                  </PageErrorBoundary>
+              <FadeInSection index={0}>
+                <div>
+                  <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
+                  <div className="space-y-3">
+                    <PageErrorBoundary>
+                      <ResumeActivityCard />
+                    </PageErrorBoundary>
+                    <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+                    <PageErrorBoundary>
+                      <div data-tour="focus-today">
+                        <YourPathTodayCard />
+                      </div>
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <div data-tour="checkin-quick">
+                        <QuickCheckInCard />
+                      </div>
+                    </PageErrorBoundary>
+                  </div>
                 </div>
-              </div>
+              </FadeInSection>
 
               {/* RIGHT NOW — one unified "what's going on right now" picker.
                   The crisis entry used to be a separate button floating
                   above this whole page; it's now the first, larger tile
                   inside this same grid instead of a fourth competing system. */}
-              <PageErrorBoundary>
-                <RightNowSection />
-              </PageErrorBoundary>
+              <FadeInSection index={1}>
+                <PageErrorBoundary>
+                  <RightNowSection />
+                </PageErrorBoundary>
+              </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
                   (session, connection status, notes, nudges) under one
-                  heading instead of five separate unlabeled cards. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <NextSessionPill className="w-full" />
-                  </PageErrorBoundary>
-                  {user && (
-                    <PageErrorBoundary>
-                      <PendingInvitationsCard />
-                      <ConnectionsCard />
-                    </PageErrorBoundary>
-                  )}
-                  <PageErrorBoundary>
-                    <TherapistNudgeCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="my-therapist">
-                      <MyTherapistCard />
-                    </div>
-                  </PageErrorBoundary>
-                </div>
-              </div>
+                  heading instead of five separate unlabeled cards. The
+                  section itself disappears once every card inside it has
+                  reported nothing to show, rather than leaving a bare
+                  "Your support" label with empty space under it. */}
+              <FadeInSection index={2}>
+                <YourSupportSection user={user} />
+              </FadeInSection>
 
               {/* EXPLORE — self-directed browsing: saved work, the toolkit
                   and other between-session content, plus the lower-priority
                   notice cards that used to sit in the main stack. */}
-              <div>
-                <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
-                <div className="space-y-3">
-                  <PageErrorBoundary>
-                    <div data-tour="saved-work">
-                      <SavedWorkCard />
-                    </div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <TheraProactiveNudge />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <TheralinkNoticeCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <FeatureDiscoveryCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <BetweenSessionGrid />
-                  </PageErrorBoundary>
+              <FadeInSection index={3}>
+                <div>
+                  <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
+                  <div className="space-y-3">
+                    <PageErrorBoundary>
+                      <div data-tour="saved-work">
+                        <SavedWorkCard />
+                      </div>
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <TheraProactiveNudge />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <TheralinkNoticeCard />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <FeatureDiscoveryCard />
+                    </PageErrorBoundary>
+                    <PageErrorBoundary>
+                      <BetweenSessionGrid hideHeader />
+                    </PageErrorBoundary>
+                  </div>
                 </div>
-              </div>
+              </FadeInSection>
 
               {/* Secondary content shown inline on viewports without the right rail (<xl) */}
               <div className="xl:hidden space-y-3">
@@ -371,17 +345,19 @@ export default function Dashboard() {
                 </PageErrorBoundary>
               </div>
 
-              <PageErrorBoundary>
-                <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
-                  <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
-                  <p
-                    className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                    style={{ color: 'hsl(var(--gold))' }}
-                  >
-                    "{dailyReflection}"
-                  </p>
-                </div>
-              </PageErrorBoundary>
+              <FadeInSection index={4}>
+                <PageErrorBoundary>
+                  <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
+                    <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
+                    <p
+                      className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
+                      style={{ color: 'hsl(var(--gold))' }}
+                    >
+                      "{dailyReflection}"
+                    </p>
+                  </div>
+                </PageErrorBoundary>
+              </FadeInSection>
             </div>
           </div>
         </DesktopShell>
@@ -423,6 +399,62 @@ function RightNowSection() {
   );
 }
 
+const SUPPORT_KEYS = ['session', 'invites', 'connections', 'nudge', 'therapist'] as const;
+type SupportKey = (typeof SUPPORT_KEYS)[number];
 
+/**
+ * "Your support" is five independently-fetched cards that each decide for
+ * themselves whether they have anything to show. Previously the section
+ * header rendered unconditionally, so a user with no therapist relationship
+ * at all saw a bare "YOUR SUPPORT" label followed immediately by "EXPLORE"
+ * — a labelled section with nothing in it. This waits to hear from every
+ * card before deciding, then hides the whole section (header included) if
+ * none of them have anything to say.
+ */
+function YourSupportSection({ user }: { user: { id: string } | null | undefined }) {
+  const { t: tCommon } = useTranslation('common');
+  const [visible, setVisible] = useState<Partial<Record<SupportKey, boolean>>>({});
+  const reporters = useRef<Partial<Record<SupportKey, (v: boolean) => void>>>({});
+  const reporterFor = useCallback((key: SupportKey) => {
+    if (!reporters.current[key]) {
+      reporters.current[key] = (v: boolean) =>
+        setVisible((prev) => (prev[key] === v ? prev : { ...prev, [key]: v }));
+    }
+    return reporters.current[key]!;
+  }, []);
 
+  // Without an account there's never anything to show here (every card
+  // needs `user`), so skip waiting on reports that will never arrive.
+  const relevantKeys: SupportKey[] = user
+    ? [...SUPPORT_KEYS]
+    : ['session', 'nudge', 'therapist'];
+  const allReported = relevantKeys.every((k) => k in visible);
+  const anyVisible = relevantKeys.some((k) => visible[k]);
 
+  if (!user || (allReported && !anyVisible)) return null;
+
+  return (
+    <div>
+      <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
+      <div className="space-y-3">
+        <PageErrorBoundary>
+          <NextSessionPill className="w-full" onVisibilityChange={reporterFor('session')} />
+        </PageErrorBoundary>
+        {user && (
+          <PageErrorBoundary>
+            <PendingInvitationsCard onVisibilityChange={reporterFor('invites')} />
+            <ConnectionsCard onVisibilityChange={reporterFor('connections')} />
+          </PageErrorBoundary>
+        )}
+        <PageErrorBoundary>
+          <TherapistNudgeCard onVisibilityChange={reporterFor('nudge')} />
+        </PageErrorBoundary>
+        <PageErrorBoundary>
+          <div data-tour="my-therapist">
+            <MyTherapistCard onVisibilityChange={reporterFor('therapist')} />
+          </div>
+        </PageErrorBoundary>
+      </div>
+    </div>
+  );
+}

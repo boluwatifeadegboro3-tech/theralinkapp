@@ -1,5 +1,6 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -7,19 +8,30 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
-type Mode = 'menu' | 'move' | 'write' | 'underneath';
+const STEPS = ['move', 'write', 'underneath'];
 
 export default function Anger() {
   usePageMeta({ title: 'Anger is information. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
-  const [mode, setMode] = useState<Mode>('menu');
+  const [completed, setCompleted] = useMomentState<string[]>('completed', []);
+  const [done, setDone] = useMomentState('done', false);
   const [seconds, setSeconds] = useState(90);
-  const [vent, setVent] = useState('');
+  const [vent, setVent] = useMomentState('vent', '');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
-  const [writeDone, setWriteDone] = useState(false);
+  const [moveStopped, setMoveStopped] = useState(false);
+
+  const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const skipStep = (id: string) => markDone(id);
+
+  useEffect(() => {
+    if (STEPS.every((s) => completed.includes(s))) setDone(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [completed]);
+
+  const nextStep = STEPS.find((s) => !completed.includes(s));
 
   // Previously this textarea's content was pure local state, discarded the
   // instant the person left this screen — never saved, never visible again,
@@ -35,6 +47,7 @@ export default function Anger() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort — never block the exercise on this */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   const MOVE_PROMPTS = [
@@ -47,17 +60,14 @@ export default function Anger() {
   ];
 
   useEffect(() => {
-    if (mode === 'write') setWriteDone(false);
-  }, [mode]);
-
-  useEffect(() => {
-    if (mode !== 'move') return;
+    if (nextStep !== 'move') return;
     setSeconds(90);
     setMoveDone(false);
+    setMoveStopped(false);
     tickRef.current = window.setInterval(() => {
       setSeconds((s) => {
         if (s <= 1) {
-          window.clearInterval(tickRef.current!);
+          if (tickRef.current !== null) window.clearInterval(tickRef.current);
           setMoveDone(true);
           return 0;
         }
@@ -67,9 +77,16 @@ export default function Anger() {
     return () => {
       if (tickRef.current) window.clearInterval(tickRef.current);
     };
-  }, [mode]);
+  }, [nextStep]);
+
+  useEffect(() => {
+    if (moveDone) markDone('move');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moveDone]);
 
   const noiseSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>`;
+
+  const skipLinkStyle = { color: 'rgba(247,244,239,0.65)' } as const;
 
   return (
     <MomentChrome
@@ -88,161 +105,63 @@ export default function Anger() {
         }}
       />
 
-      {mode === 'menu' && (
-        <div className="relative z-10">
-          <div className="pt-4 pb-3">
-            <h1
-              className="text-[28px] font-medium leading-tight"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
-            >
-              {t('anger.menuHeadingPlain')} <strong className="font-semibold">{t('anger.menuHeadingStrong')}</strong>{t('anger.menuHeadingTail')}
-            </h1>
-            <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.85)' }}>
-              {t('anger.menuSubtitle')}
-            </p>
-            <p
-              className="text-[15px] mt-4 italic"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(247,244,239,0.95)' }}
-            >
-              {t('anger.menuQuote')}
-            </p>
-            <p className="text-[12.5px] mt-3" style={{ color: 'rgba(247,244,239,0.7)' }}>
-              ⓘ {t('anger.howItWorks')}
-            </p>
-          </div>
-
-          <div className="space-y-3 mt-3">
-            {/* Primary */}
-            <button
-              type="button"
-              onClick={() => setMode('move')}
-              className="w-full text-left rounded-2xl p-5"
-              style={{
-                background: 'hsl(var(--cream))',
-                boxShadow: '0 18px 40px -12px rgba(0,0,0,0.35)',
-              }}
-            >
-              <p
-                className="text-[18px] font-medium mb-1"
-                style={{ fontFamily: "'Cormorant Garamond', serif", color: '#a85a3e' }}
-              >
-                {t('anger.moveTitle')}
-              </p>
-              <p className="text-[12px]" style={{ color: '#6b3a2a' }}>
-                {t('anger.moveBody')}
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMode('write')}
-              className="w-full text-left rounded-2xl p-4"
-              style={{
-                background: 'rgba(247,244,239,0.12)',
-                border: '1px solid rgba(247,244,239,0.25)',
-              }}
-            >
-              <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
-                {t('anger.writeTitle')}
-              </p>
-              <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
-                {t('anger.writeBody')}
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMode('underneath')}
-              className="w-full text-left rounded-2xl p-4"
-              style={{
-                background: 'rgba(247,244,239,0.12)',
-                border: '1px solid rgba(247,244,239,0.25)',
-              }}
-            >
-              <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
-                {t('anger.underneathTitle')}
-              </p>
-              <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
-                {t('anger.underneathBody')}
-              </p>
-            </button>
-          </div>
-
-          <div className="mt-8 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => { void persistVent(vent); navigate(vent.trim() ? `/thera?from=moment_anger&ref=${encodeURIComponent(vent.trim())}` : '/thera?from=moment_anger'); }}
-              className="px-4 py-2.5 rounded-full text-[12px]"
-              style={{
-                background: 'rgba(247,244,239,0.15)',
-                border: '1px solid rgba(247,244,239,0.3)',
-                color: 'hsl(var(--cream))',
-              }}
-            >
-              {t('anger.talkToThera')}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/dashboard', { replace: true })}
-              className="px-4 py-2.5 rounded-full text-[12px]"
-              style={{
-                background: 'rgba(247,244,239,0.15)',
-                border: '1px solid rgba(247,244,239,0.3)',
-                color: 'hsl(var(--cream))',
-              }}
-            >
-              {t('anger.needSpace')}
-            </button>
-          </div>
-        </div>
+      {!done && nextStep && (
+        <p className="relative z-10 text-[12.5px] text-center pt-4" style={{ color: 'rgba(247,244,239,0.65)' }}>
+          {t('anger.stepProgress', 'Step {{current}} of {{total}}', {
+            current: STEPS.indexOf(nextStep) + 1,
+            total: STEPS.length,
+          })}
+        </p>
       )}
 
-      {mode === 'move' && (
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-4">
+      {nextStep === 'move' && (
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
+          {!moveDone && !moveStopped && (
+            <MomentHowTo>{t('anger.howItWorks')}</MomentHowTo>
+          )}
           <p
             className="text-[18px] italic mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
             {moveDone ? t('anger.restBreathe') : MOVE_PROMPTS[Math.floor((90 - seconds) / 18) % MOVE_PROMPTS.length]}
           </p>
-          <div
-            className="text-[64px] font-medium mb-6"
-            style={{ fontFamily: "'DM Mono', monospace", color: 'hsl(var(--cream))' }}
-          >
-            {String(seconds).padStart(2, '0')}
-          </div>
-          {!moveDone ? (
-            <button
-              type="button"
-              onClick={() => setMode('menu')}
-              className="px-5 py-2 rounded-full text-[12px]"
-              style={{
-                background: 'rgba(247,244,239,0.15)',
-                border: '1px solid rgba(247,244,239,0.3)',
-                color: 'hsl(var(--cream))',
-              }}
+          {!moveDone && !moveStopped && (
+            <div
+              className="text-[64px] font-medium mb-6"
+              style={{ fontFamily: "'DM Mono', monospace", color: 'hsl(var(--cream))' }}
             >
-              {t('anger.stop')}
-            </button>
-          ) : (
-            <MomentReflection
-              momentId="anger"
-              textColor="rgba(247,244,239,0.9)"
-              pillBg="rgba(247,244,239,0.15)"
-              pillBorder="rgba(247,244,239,0.35)"
-              pillText="hsl(var(--cream))"
-              accentColor="#5c2018"
-            />
+              {String(seconds).padStart(2, '0')}
+            </div>
+          )}
+          {!moveDone && !moveStopped && (
+            <>
+              <button
+                type="button"
+                onClick={() => { setMoveStopped(true); markDone('move'); }}
+                className="px-5 py-2 rounded-full text-[12px] mb-5"
+                style={{
+                  background: 'rgba(247,244,239,0.15)',
+                  border: '1px solid rgba(247,244,239,0.3)',
+                  color: 'hsl(var(--cream))',
+                }}
+              >
+                {t('anger.stop')}
+              </button>
+              <button type="button" onClick={() => skipStep('move')} className="text-[12px] underline-offset-4 hover:underline" style={skipLinkStyle}>
+                {t('anger.skipStep', 'Skip this step')}
+              </button>
+            </>
           )}
         </div>
       )}
 
-      {mode === 'write' && (
+      {nextStep === 'write' && (
         <div className="relative z-10 mt-3">
           <p className="text-[12px] mb-3" style={{ color: 'rgba(247,244,239,0.75)' }}>
             {t('anger.writeDisclaimer')}
           </p>
           <textarea
+            autoFocus
             value={vent}
             onChange={(e) => setVent(e.target.value)}
             placeholder={t('anger.writePlaceholder')}
@@ -254,54 +173,28 @@ export default function Anger() {
               fontFamily: "'Outfit', sans-serif",
             }}
           />
-          {!writeDone ? (
-            <>
-              <button
-                type="button"
-                onClick={() => { void persistVent(vent); setWriteDone(true); }}
-                className="w-full mt-3 py-3 rounded-full text-[13px] font-medium"
-                style={{ background: 'hsl(var(--cream))', color: '#a85a3e' }}
-              >
-                {t('anger.imDone')}
-              </button>
-              <div className="flex items-center justify-between mt-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setVent('');
-                    setMode('menu');
-                  }}
-                  className="text-[12px] underline-offset-4 hover:underline"
-                  style={{ color: 'rgba(247,244,239,0.7)' }}
-                >
-                  {t('anger.clearAndClose')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { void persistVent(vent); setMode('underneath'); }}
-                  className="text-[12px]"
-                  style={{ color: 'rgba(247,244,239,0.85)' }}
-                >
-                  {t('anger.whatsUnderneathArrow')}
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="mt-6">
-              <MomentReflection
-                momentId="anger"
-                textColor="rgba(247,244,239,0.9)"
-                pillBg="rgba(247,244,239,0.15)"
-                pillBorder="rgba(247,244,239,0.35)"
-                pillText="hsl(var(--cream))"
-                accentColor="#5c2018"
-              />
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={() => { void persistVent(vent); markDone('write'); }}
+            className="w-full mt-3 py-3 rounded-full text-[13px] font-medium"
+            style={{ background: 'hsl(var(--cream))', color: '#a85a3e' }}
+          >
+            {t('anger.imDone')}
+          </button>
+          <div className="flex items-center justify-between mt-3">
+            <button
+              type="button"
+              onClick={() => skipStep('write')}
+              className="text-[12px] underline-offset-4 hover:underline"
+              style={skipLinkStyle}
+            >
+              {t('anger.skipStep', 'Skip this step')}
+            </button>
+          </div>
         </div>
       )}
 
-      {mode === 'underneath' && (
+      {nextStep === 'underneath' && (
         <div className="relative z-10 mt-3">
           <p
             className="text-[20px] italic mb-3"
@@ -332,8 +225,22 @@ export default function Anger() {
           >
             {t('anger.namingEnough')}
           </p>
+          <button
+            type="button"
+            onClick={() => markDone('underneath')}
+            className="w-full mt-4 py-3 rounded-full text-[13px] font-medium"
+            style={{ background: 'hsl(var(--cream))', color: '#a85a3e' }}
+          >
+            {t('anger.imDone')}
+          </button>
+        </div>
+      )}
+
+      {done && (
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
           <MomentReflection
             momentId="anger"
+            engaged={seconds < 90 || !!vent.trim()}
             textColor="rgba(247,244,239,0.9)"
             pillBg="rgba(247,244,239,0.15)"
             pillBorder="rgba(247,244,239,0.35)"

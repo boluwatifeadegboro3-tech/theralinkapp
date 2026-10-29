@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,10 @@ export function SelfSoothingKit() {
   async function saveKit() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'self_soothing_kit', entry_data: kit as any }]);
+    const parts = SENSES.map((s) => (kit[s]?.length ? `${t(`tools.selfSoothing.${s}`)}: ${kit[s].join(', ')}` : null)).filter(Boolean);
+    if (parts.length) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Self-soothing kit — ${parts.join('; ')}`, source_type: 'tool_entry' }));
+    }
     notifySaved(t('tools.selfSoothing.kitSaved'));
   }
 
@@ -62,7 +67,7 @@ export function SelfSoothingKit() {
   }
 
   if (loading) {
-    return <div className="flex justify-center p-8"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" /></div>;
+    return <div className="flex justify-center p-8"><BrandLoader className="h-6 w-6" /></div>;
   }
 
   return (

@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessageCircleHeart, Check, Loader2 } from 'lucide-react';
+import { MessageCircleHeart, Check } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -98,7 +99,7 @@ export function ToneSettings() {
             >
               {status === 'saving' ? (
                 <>
-                  <Loader2 className="h-3 w-3 animate-spin" /> {t('tone.saving')}
+                  <BrandLoader className="h-3 w-3 animate-spin" /> {t('tone.saving')}
                 </>
               ) : (
                 <>

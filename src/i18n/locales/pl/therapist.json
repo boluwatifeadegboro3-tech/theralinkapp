@@ -345,7 +345,9 @@
     "aiSharingDeclinedFallback": "Ten klient wyłączył udostępnianie AI swojemu terapeucie.",
     "soapDraftReady": "Szkic SOAP gotowy. Edytuj w razie potrzeby.",
     "aiDraftReady": "Szkic AI gotowy. Edytuj w razie potrzeby.",
-    "draftFailedFallback": "Nie udało się wygenerować szkicu"
+    "draftFailedFallback": "Nie udało się wygenerować szkicu",
+    "customThemePlaceholder": "Dodaj własny temat…",
+    "noDetailsRecorded": "Nie zapisano żadnych szczegółów."
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji AI",
@@ -432,7 +434,9 @@
       "goals": "Cele terapeutyczne",
       "observations": "Obserwacje",
       "sessions": "Sesje wideo",
-      "availability": "Dostępność"
+      "availability": "Dostępność",
+      "prep": "Przygotowanie do sesji",
+      "activity": "Aktywność"
     },
     "goals": {
       "title": "Cele terapeutyczne",
@@ -551,7 +555,29 @@
     "scheduleNotSet": "Harmonogram nie ustawiony",
     "today": "Dzisiaj",
     "tomorrow": "Jutro",
-    "at": "o"
+    "at": "o",
+    "addNotePlaceholder": "Zapisz notatkę o tym kręgu…",
+    "anonymousMember": "Członek",
+    "incidentType": {
+      "boundary_violation": "Naruszenie granic",
+      "harassment": "Nękanie",
+      "medical_advice": "Porada medyczna",
+      "other": "Inne",
+      "self_harm_language": "Język dotyczący samookaleczenia",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Zapisane przez Ciebie",
+    "memberActive": "Aktywny",
+    "noMembers": "Brak jeszcze członków.",
+    "noReports": "Brak zgłoszeń dla tego kręgu.",
+    "noteLogged": "Notatka zapisana",
+    "paidOn": "wypłacono {{date}}",
+    "payoutHistory": "Historia wypłat",
+    "payoutHistoryDesc": "Zbiorcze wypłaty za Twoje sesje moderacji.",
+    "reportedBy": "Zgłoszone przez {{name}}",
+    "sessionsLower": "sesji",
+    "viewMembers": "Członkowie",
+    "viewReports": "Zgłoszenia"
   },
   "engagement": {
     "title": "Wynik zaangażowania",
@@ -598,7 +624,11 @@
     "acceptError": "Nie udało się potwierdzić sesji",
     "proposalDeclined": "Propozycja odrzucona",
     "declineError": "Nie udało się odrzucić propozycji",
-    "proposedOn": "Zaproponowano"
+    "proposedOn": "Zaproponowano",
+    "acceptErrorAlreadyHandled": "Na tę propozycję już udzielono odpowiedzi.",
+    "acceptErrorExpired": "Ta propozycja wygasła. Poproś terapeutę o przesłanie nowego terminu.",
+    "acceptErrorNotFound": "Ta propozycja już nie istnieje.",
+    "alreadyHandled": "Ta propozycja została już obsłużona — odświeżanie."
   },
   "verification": {
     "title": "Status weryfikacji",
@@ -608,7 +638,7 @@
     "submitCredentials": "Prześlij kwalifikacje"
   },
   "connectionsPage": {
-    "metaTitle": "Połączenia · TheraLink",
+    "metaTitle": "Połączenia · Theralink",
     "metaDescription": "Zarządzaj swoimi połączeniami z terapeutami i oczekującymi prośbami.",
     "title": "Połączenia",
     "pending": "Oczekujące",
@@ -862,6 +892,13 @@
         "label": "Nigdy (klienci korzystają samodzielnie)",
         "clientCopy": "Twój terapeuta nie przegląda Twoich wpisów w Theralink. Ta przestrzeń służy Twojej własnej refleksji."
       }
+    },
+    "quietHours": {
+      "heading": "Godziny ciszy",
+      "description": "Wybierz codzienny przedział czasu, w którym klienci nie mogą wysyłać Ci wiadomości.",
+      "from": "Od",
+      "to": "Do",
+      "timezoneNote": "Na podstawie Twojej strefy czasowej ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1032,7 +1069,9 @@
     "pleaseTryAgain": "Spróbuj ponownie.",
     "openWorkspace": "Otwórz przestrzeń roboczą",
     "openWorkspaceDesc": "Notatki z sesji, plany, zadania domowe i narzędzia kliniczne w jednym miejscu.",
-    "defaultClientName": "Klient"
+    "defaultClientName": "Klient",
+    "moodLabel": "Nastrój",
+    "stressLabel": "Stres"
   },
   "console": {
     "welcomeBack": "Witaj ponownie",
@@ -1108,7 +1147,11 @@
     "viewPendingRequests": "Zobacz oczekujące prośby",
     "viewProfile": "Zobacz profil",
     "loadErrorTitle": "Nie udało się wczytać terapeutów",
-    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania katalogu terapeutów. Spróbuj ponownie."
+    "loadErrorDesc": "Coś poszło nie tak podczas wczytywania katalogu terapeutów. Spróbuj ponownie.",
+    "cancelErrorDesc": "Coś poszło nie tak podczas anulowania prośby. Spróbuj ponownie.",
+    "cancelErrorTitle": "Nie udało się anulować prośby",
+    "requestErrorDesc": "Coś poszło nie tak podczas wysyłania prośby. Spróbuj ponownie.",
+    "requestErrorTitle": "Nie udało się wysłać prośby"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "Administratorzy mogą jeszcze tego nie widzieć. Skontaktuj się z pomocą techniczną, jeśli nie otrzymasz odpowiedzi.",
@@ -1225,9 +1268,18 @@
       "qualificationsHint": "Opcjonalne, ale zalecane. Klienci ufają wymienionym kwalifikacjom.",
       "qualificationsPlaceholder": "np. mgr Psychologii Klinicznej",
       "add": "Dodaj",
-      "yearsExperienceLabel": "Lata doświadczenia",
-      "yearsExperienceHint": "Opcjonalnie.",
-      "yearsExperiencePlaceholder": "np. 8"
+      "yearsExperienceLabel": "Lata doświadczenia (wymagane)",
+      "yearsExperienceHint": "Klienci widzą to na Twoim profilu.",
+      "yearsExperiencePlaceholder": "np. 8",
+      "agreementCheckboxPrefix": "Przeczytałem/am i akceptuję",
+      "agreementLinkText": "Umowę terapeuty",
+      "govIdHint": "Używane jednorazowo do weryfikacji Twojej tożsamości przed zatwierdzeniem. Przechowywane bezpiecznie — nigdy nie pokazywane klientom.",
+      "govIdLabel": "Dokument tożsamości wydany przez rząd *",
+      "govIdReplace": "Zamień dokument",
+      "govIdTooLargeDesc": "Prześlij plik mniejszy niż 10 MB.",
+      "govIdTooLargeTitle": "Plik jest za duży",
+      "govIdUpload": "Prześlij dokument",
+      "govIdUploading": "Przesyłanie…"
     },
     "step3": {
       "photoLabel": "Zdjęcie profilowe *",
@@ -1252,7 +1304,7 @@
       "optionalHint": "Opcjonalnie.",
       "feePlaceholder": "np. 200",
       "slidingScaleLabel": "Dostępna ruchoma skala opłat",
-      "availabilityLabel": "Typowa dostępność",
+      "availabilityLabel": "Typowa dostępność *",
       "acceptingClientsLabel": "Obecnie przyjmuje nowych klientów"
     },
     "step4": {
@@ -2044,24 +2096,6 @@
     "footer": "Przeczytanie tego podsumowania = <1>oszczędność ok. {{minutes}} minut</1> na początku Twojej sesji.",
     "hero": "Terapeuci oszczędzają <1>ok. 10–15 minut</1> na sesję, czytając podsumowanie Theralink przed sesją zamiast prosić klientów o streszczenie."
   },
-  "submittedScreen": {
-    "cardTitle": "Twoje zgłoszenie trafiło do naszego zespołu weryfikacji klinicznej",
-    "cardDescription": "Dziękujemy, że poświęciłeś/aś czas na aplikację. Każde zgłoszenie jest dokładnie czytane przez członka naszego zespołu.",
-    "applicationReceived": "Zgłoszenie otrzymane",
-    "signedInAs": "Zalogowano jako <mono>{{email}}</mono>",
-    "submissionOnFile": "Twoje zgłoszenie jest bezpiecznie zapisane.",
-    "reviewTimeTitle": "Typowy czas weryfikacji",
-    "reviewTimeBody": "zwykle w ciągu kilku minut, maksymalnie do 24 godzin. Stawiamy jakość ponad szybkość. niektóre zgłoszenia mogą potrwać nieco dłużej.",
-    "whatsNextTitle": "Co dalej",
-    "whatsNextBody": "Recenzent kliniczny weryfikuje Twoje kwalifikacje, a Twoja Konsola Terapeuty odblokuje się automatycznie przy następnym logowaniu.",
-    "howWeReachYouTitle": "Jak się z Tobą skontaktujemy",
-    "howWeReachYouBody": "Otrzymasz decyzję e-mailem. Jeśli będziemy potrzebować czegoś więcej, napiszemy do Ciebie bezpośrednio. prosimy nie pisać do wsparcia, aby sprawdzić status.",
-    "whileYouWaitTitle": "W trakcie oczekiwania",
-    "whileYouWaitBody": "Zapraszamy do poznania Theralink tak, jak robią to klienci. To najszybszy sposób, by zrozumieć, co poczują Twoi przyszli klienci.",
-    "exploreWhileYouWait": "Poznaj Theralink, czekając na odpowiedź",
-    "contactSupport": "Skontaktuj się ze wsparciem",
-    "orEmail": "Lub napisz na <mail>info@theralinkapp.me</mail>"
-  },
   "therapistDataExportCard": {
     "downloadMyData": "Pobierz moje dane",
     "description": "Eksport PDF w formie czytelnej dla człowieka: profil, kwalifikacje, klienci, zaproszenia, notatki z sesji, sesje wideo, dostępność i subskrypcja.",
@@ -2198,6 +2232,20 @@
       "description": "Nie mogliśmy zatwierdzić Twojego zgłoszenia w tej chwili.",
       "reasonLabel": "Powód",
       "reapply": "Złóż ponownie"
+    },
+    "publicListing": {
+      "title": "Jeszcze nie widoczny publicznie",
+      "body": "Twój profil — w tym informacja, czy przyjmujesz nowych klientów — został zapisany, ale nie pojawi się w sekcji Znajdź terapeutę, dopóki Twój wniosek nie zostanie zatwierdzony."
+    },
+    "revoked": {
+      "title": "Dostęp terapeuty usunięty",
+      "description": "Twój dostęp do konsoli terapeuty został usunięty. Nadal możesz korzystać z Theralink jako klient albo złożyć wniosek ponownie poniżej.",
+      "reapply": "Złóż wniosek ponownie"
+    },
+    "error": {
+      "title": "Nie udało się wczytać statusu wniosku",
+      "description": "Coś poszło nie tak podczas sprawdzania Twojego wniosku. To może być Twoje połączenie albo problem po naszej stronie.",
+      "retry": "Spróbuj ponownie"
     }
   },
   "profilePage": {
@@ -2244,7 +2292,8 @@
       "notAccepting": "Obecnie nie przyjmuje nowych klientów.",
       "joinWaitlist": "Powiadom mnie, gdy znów przyjmą klientów",
       "onWaitlist": "Jesteś na liście czekających — poinformujemy Cię",
-      "leaveWaitlist": "Opuść listę czekających"
+      "leaveWaitlist": "Opuść listę czekających",
+      "gateNotice": "Zanim będziesz mógł/mogła wysłać prośbę o połączenie, prosimy każdego klienta o wypełnienie krótkiego formularza wstępnego, aby {{name}} rozumiał(a) Twoją sytuację już od pierwszej wiadomości."
     },
     "toasts": {
       "requestSentTitle": "Prośba wysłana",
@@ -2256,7 +2305,9 @@
       "cancelFailed": "Nie udało się anulować prośby.",
       "waitlistJoinedTitle": "Jesteś na liście czekających",
       "waitlistJoinedDesc": "Wyślemy e-mail, gdy znów zaczną przyjmować nowych klientów.",
-      "waitlistLeftTitle": "Usunięto z listy czekających"
+      "waitlistLeftTitle": "Usunięto z listy czekających",
+      "alreadyConnected": "Jesteś już połączony/a z tym terapeutą.",
+      "alreadyPending": "Masz już oczekującą prośbę do tego terapeuty."
     },
     "verifiedBadge": "Zweryfikowany",
     "yearsExperience": "{{years}}+ lat doświadczenia",
@@ -2441,7 +2492,11 @@
       "bioMax": "Maksymalnie 1200 znaków",
       "whoIWorkWithRequired": "Opisz, z kim pracujesz najlepiej",
       "availabilitySummaryRequired": "Dodaj krótkie podsumowanie dostępności",
-      "hourlyRateRequired": "Stawka godzinowa jest wymagana"
+      "hourlyRateRequired": "Stawka godzinowa jest wymagana",
+      "firstSessionExpectationsRequired": "Daj klientom znać, czego mogą się spodziewać na pierwszej sesji (co najmniej 10 znaków)",
+      "treatmentPhilosophyRequired": "Podziel się czymś o swojej filozofii leczenia (co najmniej 10 znaków)",
+      "welcomeMessageRequired": "Dodaj krótką wiadomość powitalną do swojego profilu (co najmniej 10 znaków)",
+      "availabilityWindowsRequired": "Wybierz co najmniej jeden termin, w którym jesteś zazwyczaj dostępny/a"
     },
     "wizardSteps": {
       "account": "Konto",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "np. Wieczory w dni robocze online, wtorki i czwartki po południu stacjonarnie.",
         "currencyRateLabel": "Waluta i stawka godzinowa *",
         "currencyPlaceholder": "Waluta",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Zaznacz godziny, w których jesteś zwykle dostępny/a dla klientów. Widoczne w Twoim publicznym profilu — możesz to zmienić w dowolnym momencie."
       },
       "sub6": {
         "intro": "Wszystko tutaj jest opcjonalne. Wypełnione pola pojawią się na Twoim profilu publicznym i pomogą klientom zdecydować, czy jesteś odpowiednim dopasowaniem.",
@@ -2761,5 +2817,10 @@
     "markUnpaid": "Oznacz jako nieopłacone",
     "fetchError": "Nie udało się wczytać opłat. Spróbuj ponownie.",
     "updateError": "Nie udało się zaktualizować opłaty. Spróbuj ponownie."
+  },
+  "clientDetailPanel": {
+    "overview": "Przegląd",
+    "chat": "Czat",
+    "chatUnavailableExternal": "Czat nie jest dostępny dla klientów zewnętrznych (spoza Theralink)."
   }
 }

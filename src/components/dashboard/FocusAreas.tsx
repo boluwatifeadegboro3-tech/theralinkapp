@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
+import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -420,7 +421,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         {topSkill && (
           <div className="p-2.5 bg-success/5 rounded-lg border border-success/20">
             <p className="text-xs text-foreground flex items-center gap-1.5">
-              <TheralinkLogo size="xs" className="!h-3.5" />
+              <TheralinkLogo size="xs" />
               <span>
                 <Trans
                   t={t}
@@ -462,7 +463,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
                 <div className="pt-3 space-y-3">
                   {loadingInsight ? (
                     <div className="flex items-center justify-center py-4">
-                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                      <BrandLoader className="h-5 w-5 animate-spin text-primary" />
                     </div>
                   ) : aiInsight ? (
                     <div className="space-y-3">

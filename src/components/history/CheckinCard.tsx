@@ -25,7 +25,7 @@ const SAGE = 'hsl(var(--sage))';
 const FOREST = 'hsl(var(--forest))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
-const SOFT_BORDER = 'rgba(74,124,106,0.18)';
+const SOFT_BORDER = 'hsl(var(--sage) / 0.18)';
 
 function isEvening(e: Entry): boolean {
   const mode = (e.mode || '').toLowerCase();
@@ -62,6 +62,19 @@ export function buildTurns(entry: Entry, t: TFunction): Turn[] {
   return fallback;
 }
 
+/** What a quick check-in actually saved: mood, stress and feeling words. */
+export function quickSummary(entry: Entry, t: TFunction): string {
+  const parts: string[] = [];
+  if (typeof entry.mood_int === 'number') parts.push(t('checkinCard.moodValue', { value: entry.mood_int, defaultValue: 'Mood {{value}}/10' }));
+  if (typeof entry.stress_int === 'number') parts.push(t('checkinCard.stressValue', { value: entry.stress_int, defaultValue: 'Stress {{value}}/10' }));
+  const words = [...(entry.mood_words ?? []), ...(entry.feeling_tags ?? [])]
+    .filter((w) => w && w !== 'evening_ritual')
+    .map((w) => w.replace(/_/g, ' '));
+  const unique = Array.from(new Set(words)).slice(0, 4);
+  if (unique.length) parts.push(unique.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(', '));
+  return parts.join(' · ');
+}
+
 export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   const { t } = useTranslation('dashboard');
   const turns = buildTurns(entry, t).slice(0, 3);
@@ -76,7 +89,7 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
       </div>
 
       {turns.length === 0 ? (
-        <p style={answerStyle}>{t('checkinCard.nothingWrittenDown')}</p>
+        <p style={answerStyle}>{quickSummary(entry, t) || t('checkinCard.nothingWrittenDown')}</p>
       ) : (
         turns.map((turn, i) => (
           <div key={i} style={{ marginTop: i === 0 ? 4 : 12 }}>

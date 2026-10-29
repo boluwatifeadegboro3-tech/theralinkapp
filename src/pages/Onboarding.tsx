@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,6 +20,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
+import { countries } from '@/components/settings/LocationSection';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
@@ -41,6 +43,7 @@ interface OnboardingDraft {
   goals: string[];
   customGoals: string[];
   lifeExperiences: UserLifeExperience[];
+  focusDetails?: Record<string, string>;
   demoAge: string;
   demoTherapyType: string;
   demoRegion: string;
@@ -111,6 +114,7 @@ export default function Onboarding() {
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
+  const [focusDetails, setFocusDetails] = useState<Record<string, string>>({});
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
@@ -126,7 +130,7 @@ export default function Onboarding() {
   // Auth + role gate
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate('/auth', { replace: true }); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) { navigate('/role-select', { replace: true }); return; }
     if (stored === 'therapist') { navigate('/therapist/onboarding', { replace: true }); return; }
@@ -148,6 +152,7 @@ export default function Onboarding() {
     if (Array.isArray(draft.goals)) setGoals(draft.goals);
     if (Array.isArray(draft.customGoals)) setCustomGoals(draft.customGoals);
     if (Array.isArray(draft.lifeExperiences)) setLifeExperiences(draft.lifeExperiences);
+    if (draft.focusDetails && typeof draft.focusDetails === 'object') setFocusDetails(draft.focusDetails);
     if (typeof draft.demoAge === 'string') setDemoAge(draft.demoAge);
     if (typeof draft.demoTherapyType === 'string') setDemoTherapyType(draft.demoTherapyType);
     if (typeof draft.demoRegion === 'string') setDemoRegion(draft.demoRegion);
@@ -158,10 +163,10 @@ export default function Onboarding() {
   useEffect(() => {
     if (!user || !draftRestoredRef.current) return;
     writeOnboardingDraft(user.id, {
-      step, firstName, hasTherapist, goals, customGoals, lifeExperiences,
+      step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
       demoAge, demoTherapyType, demoRegion, eligibility,
     });
-  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, demoAge, demoTherapyType, demoRegion, eligibility]);
+  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -172,6 +177,14 @@ export default function Onboarding() {
       const token = getPendingInvite();
       if (token) {
         try {
+          // Email invitations (client_invitations) first, then legacy tokens.
+          const { data: inv } = await supabase.rpc('verify_client_invitation', { _token: token });
+          const invRow = Array.isArray(inv) && inv.length > 0 ? (inv[0] as any) : null;
+          if (!cancelled && invRow && (invRow.status === 'pending' || invRow.status === 'accepted')) {
+            setInvitedTherapistName(invRow.therapist_display_name || t('onboarding.defaultTherapistName'));
+            setHasTherapist('yes');
+            return;
+          }
           const { data } = await supabase.rpc('lookup_invite_token', { p_token: token });
           const row = Array.isArray(data) && data.length > 0 ? (data[0] as any) : null;
           if (!cancelled && row) {
@@ -235,8 +248,8 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
-    (step === 5 && lifeExperiences.length > 0) || // what's on your mind is required
-    (step === 6 && !!demoAge && !!demoRegion) || // age range and region are required
+    (step === 5 && !!demoAge && !!demoRegion) || // age range and region are required
+    (step === 6 && lifeExperiences.length > 0) || // what's on your mind is required
     (step === 7 && eligibility);
 
   const fireConfetti = () => {
@@ -258,6 +271,9 @@ export default function Onboarding() {
       };
       if (lifeExperiences.length > 0) {
         profileUpdate.life_experiences = lifeExperiences as unknown as Record<string, unknown>;
+        const selectedKeys = new Set(lifeExperiences.flatMap((g) => g.items.map((id) => id.replace(/^custom:/, ''))));
+        const ctx = Object.fromEntries(Object.entries(focusDetails).filter(([k, v]) => selectedKeys.has(k) && v.trim()));
+        if (Object.keys(ctx).length) profileUpdate.focus_area_context = ctx;
       }
       if (demoAge) profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
@@ -290,14 +306,26 @@ export default function Onboarding() {
       // The code is normally redeemed inline on the invite step. This is the
       // safety net for anyone who typed one and pressed straight through.
       if (hasTherapist === 'yes' && !inviteConnected && inviteCode.trim().length > 0) {
-        const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
-        const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
-        if (res.ok) {
-          toast({
-            title: t('onboarding.connectedToastTitle'),
-            description: t('onboarding.connectedToastDescription', { name: res.therapist_name || t('onboarding.defaultTherapistName') }),
-          });
-        } else {
+        // This is a best-effort safety net, not the main account write
+        // above — a failure here (bad code, network blip) must never skip
+        // scheduling the redirect below and leave the person stuck on the
+        // "taking you to your space" screen with no way forward.
+        try {
+          const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
+          const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
+          if (res.ok) {
+            toast({
+              title: t('onboarding.connectedToastTitle'),
+              description: t('onboarding.connectedToastDescription', { name: res.therapist_name || t('onboarding.defaultTherapistName') }),
+            });
+          } else {
+            toast({
+              title: t('onboarding.codeNotAddedTitle'),
+              description: t('onboarding.codeNotAddedDescription'),
+            });
+          }
+        } catch (e) {
+          console.error('Failed to redeem invite code:', e);
           toast({
             title: t('onboarding.codeNotAddedTitle'),
             description: t('onboarding.codeNotAddedDescription'),
@@ -326,16 +354,7 @@ export default function Onboarding() {
   };
 
   if (authLoading) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
-        className="min-h-screen flex items-center justify-center bg-background"
-      >
-        <div className="animate-pulse text-muted-foreground">{t('onboarding.loading')}</div>
-      </motion.div>
-    );
+    return <SplashScreen />;
   }
 
   if (done) {
@@ -579,7 +598,7 @@ export default function Onboarding() {
                   <Trans i18nKey="onboarding.step4.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <p className="text-xs text-muted-foreground">{t('onboarding.step4.helper')}</p>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {GOAL_OPTIONS.map((g) => {
                     const active = goals.includes(g.id);
                     return (
@@ -588,33 +607,37 @@ export default function Onboarding() {
                         type="button"
                         onClick={() => toggleGoal(g.id)}
                         className={cn(
-                          'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] text-sm font-medium font-sans transition-colors',
+                          'w-full flex items-center gap-2 text-left px-4 py-3 rounded-2xl border-[1.5px] text-sm font-medium font-sans transition-colors',
                           active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                         )}
                       >
-                        {active && <Check className="h-3.5 w-3.5 text-primary" />}
+                        {active && <Check className="h-3.5 w-3.5 shrink-0 text-primary" />}
                         {t(g.labelKey)}
                       </button>
                     );
                   })}
-                  {customGoals.map((v) => (
-                    <span
-                      key={v}
-                      className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
-                    >
-                      <Check className="h-3.5 w-3.5 text-primary" />
-                      {v}
-                      <button
-                        type="button"
-                        onClick={() => removeCustomGoal(v)}
-                        aria-label={t('onboarding.step4.removeAria', { value: v })}
-                        className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  ))}
                 </div>
+                {customGoals.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {customGoals.map((v) => (
+                      <span
+                        key={v}
+                        className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
+                      >
+                        <Check className="h-3.5 w-3.5 text-primary" />
+                        {v}
+                        <button
+                          type="button"
+                          onClick={() => removeCustomGoal(v)}
+                          aria-label={t('onboarding.step4.removeAria', { value: v })}
+                          className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="pt-2">
                   <Label className="text-xs text-muted-foreground">{t('onboarding.step4.somethingElse')}</Label>
                   <div className="flex gap-2 mt-1.5">
@@ -635,12 +658,6 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} />
-              </motion.div>
-            )}
-
-            {step === 6 && (
               <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -690,16 +707,17 @@ export default function Onboarding() {
                     className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
                   >
                     <option value="" disabled>{t('onboarding.step6.regionPlaceholder')}</option>
-                    <option value="UK_IE">{t('onboarding.step6.regionUkIe')}</option>
-                    <option value="US_CA">{t('onboarding.step6.regionUsCa')}</option>
-                    <option value="EU">{t('onboarding.step6.regionEu')}</option>
-                    <option value="AF">{t('onboarding.step6.regionAf')}</option>
-                    <option value="ME">{t('onboarding.step6.regionMe')}</option>
-                    <option value="AS">{t('onboarding.step6.regionAs')}</option>
-                    <option value="OC">{t('onboarding.step6.regionOc')}</option>
-                    <option value="LATAM">{t('onboarding.step6.regionLatam')}</option>
+                    {countries.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
                   </select>
                 </div>
+              </motion.div>
+            )}
+
+            {step === 6 && (
+              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 

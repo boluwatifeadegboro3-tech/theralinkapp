@@ -124,6 +124,11 @@ export function FocusBlockScheduler() {
         entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
       });
       if (error) throw error;
+      if (completed.trim()) {
+        import('@/lib/memory').then(({ rememberFromText }) =>
+          rememberFromText({ text: `Focused on: ${task.trim() || 'a task'} — got done: ${completed.trim()}`, source_type: 'tool_entry' })
+        );
+      }
       notifySaved(t('focusBlock.toastSavedTitle'));
       // Reset
       setPhase('setup');

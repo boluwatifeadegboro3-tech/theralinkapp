@@ -156,6 +156,33 @@
     "q6": {
       "question": "Theralink è un servizio per le crisi?",
       "answer": "No. Theralink supporta i clienti tra una sessione e l'altra, ma non sostituisce la terapia o le cure di emergenza. Se tu o un cliente siete in crisi, usa le <help>risorse di emergenza locali</help>."
+    },
+    "client": {
+      "subheading": "Tutto ciò che potresti chiederti prima di iniziare.",
+      "q1": {
+        "question": "Devo già essere in terapia per usare Theralink?",
+        "answer": "No. Theralink funziona sia che tu stia attualmente vedendo un terapeuta sia che non lo stia facendo. È uno spazio privato per fare il punto con te stesso/a e ricevere supporto nei momenti più difficili della vita."
+      },
+      "q2": {
+        "question": "È davvero gratuito?",
+        "answer": "Sì. Theralink è gratuito per te — sono i terapeuti a pagare per la piattaforma, non i clienti."
+      },
+      "q3": {
+        "question": "Le mie informazioni sono private?",
+        "answer": "I tuoi check-in e le voci del diario sono crittografati e privati per impostazione predefinita. Scegli tu cosa condividere, se lo desideri, con un terapeuta collegato. Leggi la nostra <privacy>informativa sulla privacy</privacy> completa per i dettagli."
+      },
+      "q4": {
+        "question": "Posso connettermi con il mio terapeuta?",
+        "answer": "Se il tuo terapeuta usa Theralink, puoi collegare i vostri account in modo che possa vedere ciò che scegli di condividere. In caso contrario, puoi comunque usare Theralink in modo completamente autonomo."
+      },
+      "q5": {
+        "question": "Cosa succede se ho bisogno di parlare con qualcuno adesso?",
+        "answer": "Theralink non è un servizio di crisi. Se tu o qualcun altro siete in pericolo immediato, utilizza le <help>risorse di emergenza locali</help> — Theralink può aiutarti a trovarle per il tuo paese."
+      },
+      "q6": {
+        "question": "Posso eliminare i miei dati?",
+        "answer": "Sì, in qualsiasi momento dalle Impostazioni. Leggi la nostra <privacy>informativa sulla privacy</privacy> completa per i dettagli su come vengono archiviati e conservati i tuoi dati."
+      }
     }
   },
   "footer": {
@@ -280,11 +307,11 @@
       "quickCheckInEyebrow": "CHECK-IN RAPIDO",
       "quickCheckInQuestion": "Come stai in questo momento?",
       "privacyNote": "Salvato in privato. Tuo da conservare, tuo da condividere solo se lo scegli.",
-      "faceRough": "Difficile",
-      "faceLow": "Basso",
+      "faceRough": "Sto davvero lottando",
+      "faceLow": "In difficoltà",
       "faceOkay": "Ok",
-      "faceGood": "Buono",
-      "faceGreat": "Ottimo"
+      "faceGood": "Abbastanza bene",
+      "faceGreat": "Bene"
     }
   },
   "existingClientsSection": {

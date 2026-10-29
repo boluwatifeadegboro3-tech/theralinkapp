@@ -148,6 +148,33 @@
     "q6": {
       "question": "Czy Theralink to serwis kryzysowy?",
       "answer": "Nie. Theralink wspiera klientów między sesjami, ale nie zastępuje terapii ani opieki doraźnej. Jeśli Ty lub Twój klient przeżywacie kryzys, skorzystajcie z <help>lokalnych zasobów pomocy doraźnej</help>."
+    },
+    "client": {
+      "subheading": "Wszystko, co możesz chcieć wiedzieć, zanim zaczniesz.",
+      "q1": {
+        "question": "Czy muszę już być w terapii, aby korzystać z Theralink?",
+        "answer": "Nie. Theralink działa niezależnie od tego, czy aktualnie chodzisz do terapeuty. To prywatna przestrzeń, w której możesz sprawdzić, co u ciebie słychać, i uzyskać wsparcie w trudniejszych momentach życia."
+      },
+      "q2": {
+        "question": "Czy to naprawdę jest darmowe?",
+        "answer": "Tak. Theralink jest dla ciebie bezpłatny — za platformę płacą terapeuci, nie klienci."
+      },
+      "q3": {
+        "question": "Czy moje informacje są prywatne?",
+        "answer": "Twoje check-iny i wpisy w dzienniku są domyślnie szyfrowane i prywatne. To ty decydujesz, czym, jeśli w ogóle, dzielisz się z połączonym terapeutą. Przeczytaj naszą pełną <privacy>politykę prywatności</privacy>, aby poznać szczegóły."
+      },
+      "q4": {
+        "question": "Czy mogę połączyć się z własnym terapeutą?",
+        "answer": "Jeśli twój terapeuta korzysta z Theralink, możecie połączyć swoje konta, aby mógł zobaczyć to, czym zdecydujesz się podzielić. Jeśli nie, nadal możesz korzystać z Theralink całkowicie samodzielnie."
+      },
+      "q5": {
+        "question": "Co, jeśli muszę z kimś porozmawiać już teraz?",
+        "answer": "Theralink nie jest usługą kryzysową. Jeśli ty lub ktoś inny jest w bezpośrednim niebezpieczeństwie, skorzystaj z <help>lokalnych zasobów awaryjnych</help> — Theralink może pomóc ci je znaleźć dla twojego kraju."
+      },
+      "q6": {
+        "question": "Czy mogę usunąć swoje dane?",
+        "answer": "Tak, w dowolnym momencie w Ustawieniach. Przeczytaj naszą pełną <privacy>politykę prywatności</privacy>, aby poznać szczegóły dotyczące przechowywania i zatrzymywania twoich danych."
+      }
     }
   },
   "footer": {
@@ -279,11 +306,11 @@
       "quickCheckInEyebrow": "SZYBKI CHECK-IN",
       "quickCheckInQuestion": "Jak się teraz czujesz?",
       "privacyNote": "Zapisane prywatnie. Należy do Ciebie, udostępnisz tylko wtedy, gdy zechcesz.",
-      "faceRough": "Ciężko",
-      "faceLow": "Słabo",
+      "faceRough": "Naprawdę się zmagam",
+      "faceLow": "Zmagam się",
       "faceOkay": "W porządku",
-      "faceGood": "Dobrze",
-      "faceGreat": "Świetnie"
+      "faceGood": "Całkiem dobrze",
+      "faceGreat": "Dobrze"
     }
   },
   "existingClientsSection": {

@@ -1,10 +1,12 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Droplets, Footprints, Wind } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 
 const CREAM = '#e8f4f1';
 const SOFT = 'rgba(232,244,241,0.62)';
@@ -13,10 +15,17 @@ const SOFT = 'rgba(232,244,241,0.62)';
 export default function Panicky() {
   usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [stage, setStage] = useState(0);
-  const [done, setDone] = useState(false);
+  const navigate = useMomentNavigate();
+  const [stage, setStage] = useMomentState('stage', () => resumeStepFor('panicky'));
+  const [done, setDone] = useMomentState('done', false);
   const [breathIn, setBreathIn] = useState(true);
+
+  // Surfaces this moment on the dashboard's "Resume" card if the person
+  // leaves part-way through, same as Right Now's other resumable exercises.
+  useEffect(() => {
+    if (done) clearActiveActivity('panicky');
+    else if (stage > 0) saveActiveActivity({ id: 'panicky', title: 'Body feels panicky', route: '/moments/panicky', step: stage, total: 3 });
+  }, [stage, done]);
 
   const ANCHORS = [
     { icon: Droplets, label: t('panicky.anchor1Label'), body: t('panicky.anchor1Body') },
@@ -76,9 +85,7 @@ export default function Panicky() {
           >
             “{t('panicky.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('panicky.howItWorks')}
-          </p>
+          <MomentHowTo>{t('panicky.howItWorks')}</MomentHowTo>
 
           <div className="flex flex-col gap-2.5">
             {ANCHORS.map((a, i) => {
@@ -130,14 +137,6 @@ export default function Panicky() {
             “{t('panicky.closingQuote')}”
           </p>
 
-          <div className="flex items-center justify-center gap-3 mt-5">
-            <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('panicky.talkToThera')}
-            </button>
-            <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('panicky.needGrounding')}
-            </button>
-          </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">

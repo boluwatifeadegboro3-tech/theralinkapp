@@ -23,7 +23,6 @@ describe("CircleCard", () => {
     memberCount: 5,
     meetingLink: null,
     hasRiskFlag: false,
-    hasActiveCircle: false,
     isTopicFull: false,
     loading: false,
     reportDialogOpen: false,
@@ -83,8 +82,8 @@ describe("CircleCard", () => {
     expect(onJoin).toHaveBeenCalled();
   });
 
-  it("shows Join Waitlist button when circle is full", () => {
-    render(<CircleCard {...defaultProps} memberCount={10} />);
+  it("shows Join Waitlist button when every circle on the topic is full", () => {
+    render(<CircleCard {...defaultProps} memberCount={10} isTopicFull />);
 
     expect(screen.getByRole("button", { name: /join waitlist/i })).toBeInTheDocument();
   });

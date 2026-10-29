@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Ich bin hier. Das ist jetzt.",
     "slowBodyScan": "Langsamer Körper-Scan",
     "talkToThera": "Sprich mit Thera",
-    "howItWorks": "Drei kleine Ankerpunkte zurück in den Raum: benenne, wo du bist, bemerke eine Sache, die noch wahr ist, und schreib sie auf. Dissoziation lässt nach, wenn deine Sinne etwas Echtes zum Festhalten haben."
+    "howItWorks": "Drei kleine Ankerpunkte zurück in den Raum: benenne, wo du bist, bemerke eine Sache, die noch wahr ist, und schreib sie auf. Dissoziation lässt nach, wenn deine Sinne etwas Echtes zum Festhalten haben.",
+    "anchor02Placeholder": "Was hast du bemerkt?",
+    "stepProgress": "Schritt {{current}} von {{total}}",
+    "skipStep": "Diesen Schritt überspringen",
+    "continueStep": "Fortfahren"
   },
   "anger": {
     "menuHeadingPlain": "Wut ist",
@@ -675,7 +679,9 @@
     "underneathWord6": "unerfülltes Bedürfnis",
     "namingEnough": "es benennen reicht. keine Antwort nötig.",
     "howItWorks": "Wut braucht einen Ort, bevor sie sprechen kann. Bewege deinen Körper 90 Sekunden lang, schreib ungefiltert, oder benenne, was darunter liegt — was sich gerade am wahrsten anfühlt.",
-    "imDone": "Ich bin fertig"
+    "imDone": "Ich bin fertig",
+    "stepProgress": "Schritt {{current}} von {{total}}",
+    "skipStep": "Diesen Schritt überspringen"
   },
   "lonely": {
     "headingPlain": "Einsamkeit ist ein echter Schmerz.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Kein Ersatz für echte Verbindung. Nur gerade eine Präsenz.",
     "enoughForNow": "das reicht für jetzt",
     "done": "Du hast es irgendwo gesagt. Das ist nicht nichts.",
-    "howItWorks": "Drei Wege, dich weniger allein zu fühlen: schreib, was du jemandem sagen würdest, auch wenn du es nie schickst; finde Menschen in einem Circle; oder sprich mit Thera darüber. Mach eines davon, in beliebiger Reihenfolge."
+    "howItWorks": "Drei Schritte, einer nach dem anderen: schreib, was du jemandem sagen würdest, auch wenn du es nie schickst; such dann eine kleine Verbindung im echten Leben; sprich danach mit Thera darüber, die immer da ist. Überspringe einen Schritt, wann immer du musst.",
+    "stepProgress": "Schritt {{current}} von {{total}}",
+    "skipStep": "Diesen Schritt überspringen"
   },
   "panicky": {
     "headingPlain": "Dein Körper schlägt Alarm.",

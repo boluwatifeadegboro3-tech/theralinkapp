@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
+import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
 import { useAppScroll } from '@/hooks/useAppScroll';
 import { useStandalone } from '@/hooks/useStandalone';
@@ -111,7 +112,15 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
 
   if (!isMobile || loading) return null;
 
+  // A dual-role (therapist/admin/moderator) user browsing the client-facing
+  // pages — whether via the explicit "Client dashboard" preview link or
+  // just because that's where Dashboard.tsx lands them after their one
+  // console auto-open each session (see its own isPreviewingAsClient
+  // check) — must still see the crisis "Get Help" tab like any other
+  // client. Swapping it for a role-specific shortcut here hid it from them
+  // for the entire time they're using the app as a client.
   const getPortalItem = (): NavItem | null => {
+    if (isPreviewingAsClient(userRole)) return null;
     if (userRole === 'admin') return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
     if (profile?.organization_id) return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
     if (userRole === 'therapist') return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };

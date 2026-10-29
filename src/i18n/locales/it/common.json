@@ -314,16 +314,25 @@
     "colTherapists": "Per i Terapeuti",
     "colLegal": "Legale",
     "linkHowItWorks": "Come funziona",
-    "linkPrivacy": "Privacy",
     "linkGetStarted": "Inizia ora",
-    "linkTherapistPage": "Pagina terapeuti",
+    "linkTherapistPage": "Diventa terapeuta",
     "linkEarlyAccess": "Accesso anticipato",
     "linkPrivacyPolicy": "Informativa sulla Privacy",
     "linkTerms": "Termini di Utilizzo",
     "linkGdpr": "Dichiarazione GDPR",
     "builtFor": "Costruito per terapeuti e i loro clienti · Regno Unito",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "FAQ",
+    "linkTherapistHowItWorks": "Come funziona",
+    "linkTherapistPricing": "Prezzi",
+    "linkTrustCentre": "Centro Fiducia",
+    "linkOfficialTheralink": "Theralink ufficiale",
+    "linkSecurityPrivacy": "Sicurezza e Privacy",
+    "linkClinicalEvidence": "Evidenza Clinica",
+    "linkAiTransparency": "Trasparenza dell'IA",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Risposta agli Incidenti"
   },
   "contactPage": {
     "title": "Contattaci",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "Dopo aver esaminato la tua candidatura, non siamo in grado di approvarla in questo momento. Questo potrebbe essere dovuto a informazioni mancanti, requisiti di verifica o i nostri attuali criteri di idoneità.",
     "feedback": "Feedback",
     "updateAndReapply": "Aggiorna la candidatura e ricandidati",
-    "reapplyFromStart": "Ricandidati dall'inizio",
-    "reapplyDesc": "La tua nuova candidatura inizierà da zero.",
-    "errorTitle": "Errore",
-    "couldNotStartNewApplication": "Impossibile avviare una nuova candidatura.",
     "believeErrorContact": "Se ritieni che questa decisione sia stata presa per errore, <link>contatta il team di Theralink</link>.",
     "contactTheralinkTeam": "contatta il team di Theralink",
     "startApplication": "Inizia la Tua Candidatura",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "Per i terapeuti",
       "description": "Unisciti alla rete di terapeuti di Theralink — supporta i clienti tra una sessione e l'altra con preparazione delle sessioni basata su IA, strumenti assegnabili e informazioni in tempo reale. Candidatura gratuita."
-    }
+    },
+    "applicationRevoked": "Accesso da terapeuta rimosso",
+    "accessRemovedTitle": "Il tuo accesso da terapeuta è stato rimosso",
+    "accessRemovedExplanation": "Il tuo accesso alla console terapeuta è stato rimosso. Puoi comunque usare Theralink come cliente, oppure contattaci se hai domande.",
+    "statusCheckFailed": "Qualcosa è andato storto nel controllo della tua domanda. Potrebbe essere la tua connessione o un problema nostro.",
+    "tryAgain": "Riprova"
   },
   "lensToggle": {
     "ariaLabel": "Filtra in base a ciò su cui sei concentrato",

@@ -84,7 +84,11 @@
     "submitting": "Надсилання...",
     "completeAssessment": "Завершити опитування",
     "saveErrorTitle": "Не вдалося зберегти ваші відповіді",
-    "saveErrorDescription": "Під час збереження цього опитування сталася помилка. Будь ласка, спробуйте ще раз."
+    "saveErrorDescription": "Під час збереження цього опитування сталася помилка. Будь ласка, спробуйте ще раз.",
+    "cancelConfirmDescription": "Твої відповіді дотепер не будуть збережені.",
+    "cancelConfirmDiscard": "Зупинити й відхилити",
+    "cancelConfirmKeepGoing": "Продовжити",
+    "cancelConfirmTitle": "Зупинити цю оцінку?"
   },
   "trend": {
     "trendTitle": "Динаміка {{name}}",

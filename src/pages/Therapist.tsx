@@ -1,13 +1,14 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
-import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
+import { useNavigate, useSearchParams, useNavigationType, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
 import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { markDashboardPainted } from '@/lib/tourEvents';
 
 import {
   TherapistLayout,
@@ -39,6 +40,8 @@ import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
+
+const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
 // Row shapes returned by the batched get_client_*_for_therapist_batch RPCs
 // (not yet in the generated Supabase types — these functions are new).
@@ -117,6 +120,7 @@ export default function Therapist() {
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
@@ -155,15 +159,18 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
-      setActiveView('clients');
-      if (clientParam) handleSessionPrepClientSelect(clientParam);
+      setActiveView('workspace');
+      setWorkspaceInitialTab('prep');
+      if (clientParam) {
+        setWorkspaceClientId(clientParam);
+        handleSessionPrepClientSelect(clientParam);
+      }
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
-    } else if (tabParam && validViews.includes(tabParam as TherapistView)) {
+    } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
@@ -172,6 +179,47 @@ export default function Therapist() {
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);
+
+  // Keeps the console's active section reflected in the URL via `view=`
+  // (distinct from the one-shot `tab` deep-link param above, which is
+  // consumed and stripped) so switching sections through the sidebar/
+  // bottom nav creates real browser history entries. Without this, every
+  // click inside the console was invisible to history — a single "back"
+  // press from anywhere inside it exited straight past all of them to
+  // whatever page preceded the console (almost always the client
+  // dashboard), since no section switch ever actually navigated.
+  const navigationType = useNavigationType();
+  useEffect(() => {
+    const viewParam = searchParams.get('view');
+    if (viewParam && CONSOLE_VIEWS.includes(viewParam as TherapistView)) {
+      setActiveView(viewParam as TherapistView);
+    } else if (navigationType === 'POP') {
+      // Landed back on a bare /therapist entry via back/forward - that's
+      // the console's own home, not an exit, so show its dashboard rather
+      // than whatever section happened to be active before the pop.
+      setActiveView('dashboard');
+    }
+  }, [searchParams, navigationType]);
+
+  const goToView = useCallback((view: TherapistView) => {
+    setActiveView((prev) => {
+      if (prev !== view) {
+        navigate(`/therapist${view === 'dashboard' ? '' : `?view=${view}`}`);
+      }
+      return view;
+    });
+  }, [navigate]);
+
+  // Jumps straight to a named section inside the Profile view (e.g.
+  // "Manage availability" from Sessions or Settings) instead of landing at
+  // the top of Profile and leaving the therapist to hunt for it. Always
+  // navigates, even when already on 'profile', so the URL's `section` param
+  // changes and TherapistProfileView's effect re-fires to open and scroll
+  // to it again.
+  const goToProfileSection = useCallback((section: string) => {
+    setActiveView('profile');
+    navigate(`/therapist?view=profile&section=${section}`);
+  }, [navigate]);
 
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);
@@ -560,9 +608,9 @@ export default function Therapist() {
         );
       }
       // Activation funnel: therapist sent an invitation.
-      void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-        fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }),
-      );
+      void import('@/lib/activationAnalytics')
+        .then(({ fireActivation }) => fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }))
+        .catch(() => {/* non-critical: never surfaces to the therapist */});
 
       if ((data as any)?.mode === 'existing_user') {
         if ((data as any).alreadyConnected) {
@@ -759,6 +807,17 @@ export default function Therapist() {
   // Email deep-links (e.g. the "Review request" button) can land here while the
   // visitor is signed out. Redirect them to sign in preserving the full return
   // path so they land on the requests view — never stick on the loading gate.
+  // Tells AppTour the splash has actually given way to real content, so its
+  // first-run timer can wait for this instead of showing itself over
+  // whatever's still on screen. Fires once per mount, the first time the
+  // gate below clears. Computed and run before any early return so this
+  // hook call stays unconditional across renders.
+  const therapistSplashGateStuck = authLoading || (loading && !hasLoadedRef.current);
+  useEffect(() => {
+    if (therapistSplashGateStuck) return;
+    markDashboardPainted('/therapist');
+  }, [therapistSplashGateStuck]);
+
   if (!authLoading && !user) {
     const returnPath = `/therapist${searchParams.toString() ? `?${searchParams.toString()}` : ''}`;
     return <Navigate to={`/auth?redirect=${encodeURIComponent(returnPath)}`} replace />;
@@ -809,7 +868,7 @@ export default function Therapist() {
               <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
                 <button
                   type="button"
-                  onClick={() => setActiveView('admin')}
+                  onClick={() => goToView('admin')}
                   className="w-full flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors px-4 py-3 text-left"
                 >
                   <div>
@@ -829,8 +888,8 @@ export default function Therapist() {
               sessionsThisWeek={sessionsThisWeek}
               onSelectClient={(client) => setSelectedClient(client)}
               onInviteClick={() => setInviteOpen(true)}
-              onJumpToInsights={() => setActiveView('clients')}
-              onOpenWorkspace={() => setActiveView('workspace')}
+              onJumpToInsights={() => goToView('clients')}
+              onOpenWorkspace={() => goToView('workspace')}
               onRemoveDemoClients={async () => {
                 if (!user) return;
                 await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
@@ -852,7 +911,6 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onChat={(info) => handleOpenChat(info)}
               onVideo={(info) => { setVideoClient(info); setVideoModalOpen(true); }}
-              onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
               onRemoveClient={handleRemoveClient}
               onNameChange={undefined}
               onAssignExercise={(clientUserId) => {
@@ -861,13 +919,12 @@ export default function Therapist() {
               }}
               onRefresh={fetchData}
 
-              allAssignments={assignments}
-              prepClientId={prepClientId}
-              sessionPrep={sessionPrep}
-              prepLoading={prepLoading}
-              prepGeneratedAt={prepGeneratedAt}
-              onPrepClientSelect={handleSessionPrepClientSelect}
-              onGenerateSessionPrep={handleGenerateSessionPrep}
+              onOpenPrepInWorkspace={(clientId) => {
+                setWorkspaceClientId(clientId);
+                setWorkspaceInitialTab('prep');
+                handleSessionPrepClientSelect(clientId);
+                goToView('workspace');
+              }}
             />
           </div>
         );
@@ -882,8 +939,9 @@ export default function Therapist() {
         return (
           <TherapistSessionsView
             activeClients={activeClients}
-            onNavigate={setActiveView}
-            onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); setActiveView('workspace'); }}
+            onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
+            onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
           />
         );
       case 'messages':
@@ -894,9 +952,17 @@ export default function Therapist() {
           <div className="p-4 sm:p-6">
             <TherapistWorkspace
               activeClients={activeClients}
-              onNavigate={setActiveView}
+              onNavigate={goToView}
               initialClientId={workspaceClientId}
-              onOpenSessionPrep={(clientId) => { setActiveView('clients'); handleSessionPrepClientSelect(clientId); }}
+              initialTab={workspaceInitialTab}
+              onInitialTabConsumed={() => setWorkspaceInitialTab(null)}
+              allAssignments={assignments}
+              prepClientId={prepClientId}
+              sessionPrep={sessionPrep}
+              prepLoading={prepLoading}
+              prepGeneratedAt={prepGeneratedAt}
+              onPrepClientSelect={handleSessionPrepClientSelect}
+              onGenerateSessionPrep={handleGenerateSessionPrep}
             />
           </div>
         );
@@ -921,7 +987,13 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView activeClients={activeClients} onNavigate={setActiveView} />;
+        return (
+          <TherapistSettingsView
+            activeClients={activeClients}
+            onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
+          />
+        );
 
       case 'profile':
         return (
@@ -929,7 +1001,7 @@ export default function Therapist() {
             <div className="px-4 sm:px-6 pt-4 w-full max-w-3xl lg:max-w-none">
               <button
                 type="button"
-                onClick={() => setActiveView('admin')}
+                onClick={() => goToView('admin')}
                 className="w-full flex items-center justify-between gap-3 rounded-xl border border-border bg-card hover:bg-accent transition-colors px-4 py-3 text-left"
               >
                 <div>
@@ -941,7 +1013,7 @@ export default function Therapist() {
                 <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
               </button>
             </div>
-            <TherapistProfileView activeClients={activeClients} onNavigate={setActiveView} />
+            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );
 
@@ -952,7 +1024,7 @@ export default function Therapist() {
 
   return (
     <>
-      <TherapistLayout activeView={activeView} onViewChange={setActiveView}>
+      <TherapistLayout activeView={activeView} onViewChange={goToView}>
         {renderView()}
       </TherapistLayout>
 

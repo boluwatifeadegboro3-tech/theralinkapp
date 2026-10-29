@@ -1,6 +1,6 @@
 {
   "connectionsPage": {
-    "metaTitle": "Koneksi · TheraLink",
+    "metaTitle": "Koneksi · Theralink",
     "metaDescription": "Kelola koneksi terapis Anda dan permintaan yang tertunda.",
     "title": "Koneksi",
     "pending": "Tertunda",
@@ -526,7 +526,9 @@
     "aiSharingDeclinedFallback": "Klien ini telah menonaktifkan berbagi AI dengan terapisnya.",
     "soapDraftReady": "Draf SOAP siap. Edit sesuai kebutuhan.",
     "aiDraftReady": "Draf AI siap. Edit sesuai kebutuhan.",
-    "draftFailedFallback": "Gagal membuat draf"
+    "draftFailedFallback": "Gagal membuat draf",
+    "customThemePlaceholder": "Tambahkan tema Anda sendiri…",
+    "noDetailsRecorded": "Tidak ada detail yang tercatat."
   },
   "sessionPrep": {
     "title": "Persiapan Sesi AI",
@@ -613,7 +615,9 @@
       "goals": "Tujuan Pengobatan",
       "observations": "Observasi",
       "sessions": "Sesi Video",
-      "availability": "Ketersediaan"
+      "availability": "Ketersediaan",
+      "prep": "Persiapan Sesi",
+      "activity": "Aktivitas"
     },
     "goals": {
       "title": "Tujuan Pengobatan",
@@ -732,7 +736,29 @@
     "scheduleNotSet": "Jadwal tidak diatur",
     "today": "Hari ini",
     "tomorrow": "Besok",
-    "at": "pada"
+    "at": "pada",
+    "addNotePlaceholder": "Catat sesuatu tentang circle ini…",
+    "anonymousMember": "Anggota",
+    "incidentType": {
+      "boundary_violation": "Pelanggaran batasan",
+      "harassment": "Pelecehan",
+      "medical_advice": "Saran medis",
+      "other": "Lainnya",
+      "self_harm_language": "Bahasa menyakiti diri sendiri",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Dicatat olehmu",
+    "memberActive": "Aktif",
+    "noMembers": "Belum ada anggota.",
+    "noReports": "Belum ada laporan untuk circle ini.",
+    "noteLogged": "Catatan tersimpan",
+    "paidOn": "dibayar {{date}}",
+    "payoutHistory": "Riwayat Pembayaran",
+    "payoutHistoryDesc": "Pembayaran yang digabung untuk sesi moderasimu.",
+    "reportedBy": "Dilaporkan oleh {{name}}",
+    "sessionsLower": "sesi",
+    "viewMembers": "Anggota",
+    "viewReports": "Laporan"
   },
   "engagement": {
     "title": "Skor Keterlibatan",
@@ -779,7 +805,11 @@
     "acceptError": "Gagal mengonfirmasi sesi",
     "proposalDeclined": "Proposal ditolak",
     "declineError": "Gagal menolak proposal",
-    "proposedOn": "Diusulkan pada"
+    "proposedOn": "Diusulkan pada",
+    "acceptErrorAlreadyHandled": "Proposal ini sudah direspons.",
+    "acceptErrorExpired": "Proposal ini sudah kedaluwarsa. Minta terapismu mengirim waktu baru.",
+    "acceptErrorNotFound": "Proposal ini sudah tidak ada lagi.",
+    "alreadyHandled": "Proposal ini sudah ditangani — sedang memuat ulang."
   },
   "verification": {
     "title": "Status Verifikasi",
@@ -862,6 +892,13 @@
         "label": "Tidak pernah (klien menggunakannya secara mandiri)",
         "clientCopy": "Terapis Anda tidak meninjau catatan Theralink Anda. Ruang ini untuk refleksi pribadi Anda."
       }
+    },
+    "quietHours": {
+      "heading": "Jam tenang",
+      "description": "Pilih jendela waktu harian saat klien tidak dapat mengirim pesan kepada Anda.",
+      "from": "Dari",
+      "to": "Sampai",
+      "timezoneNote": "Berdasarkan zona waktu Anda ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "Silakan coba lagi.",
     "openWorkspace": "Buka ruang kerja",
     "openWorkspaceDesc": "Catatan sesi, agenda, tugas, dan alat klinis dalam satu tempat.",
-    "defaultClientName": "Klien"
+    "defaultClientName": "Klien",
+    "moodLabel": "Suasana Hati",
+    "stressLabel": "Stres"
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",
     "hero": "Terapis menghemat <1>~10–15 menit</1> per sesi dengan membaca intisari sebelum sesi dari Theralink, alih-alih meminta klien merangkum ulang."
-  },
-  "submittedScreen": {
-    "cardTitle": "Aplikasi Anda sedang ditinjau oleh tim peninjau klinis kami",
-    "cardDescription": "Terima kasih telah meluangkan waktu untuk mendaftar. Setiap aplikasi dibaca dengan saksama oleh anggota tim kami.",
-    "applicationReceived": "Aplikasi diterima",
-    "signedInAs": "Masuk sebagai <mono>{{email}}</mono>",
-    "submissionOnFile": "Pengajuan Anda telah tersimpan dengan aman.",
-    "reviewTimeTitle": "Waktu peninjauan biasanya",
-    "reviewTimeBody": "biasanya dalam hitungan menit, hingga 24 jam. Kami mengutamakan ketelitian dibanding kecepatan. beberapa aplikasi membutuhkan waktu sedikit lebih lama.",
-    "whatsNextTitle": "Apa yang terjadi selanjutnya",
-    "whatsNextBody": "Peninjau klinis akan memverifikasi kredensial Anda, lalu Konsol Terapis Anda akan terbuka otomatis pada saat Anda masuk berikutnya.",
-    "howWeReachYouTitle": "Bagaimana kami akan menghubungi Anda",
-    "howWeReachYouBody": "Anda akan menerima keputusan melalui email. Jika kami membutuhkan hal lain, kami akan menghubungi Anda secara langsung. mohon jangan menghubungi dukungan hanya untuk memeriksa status.",
-    "whileYouWaitTitle": "Sambil menunggu",
-    "whileYouWaitBody": "Anda dipersilakan merasakan Theralink seperti yang dialami klien. Ini adalah cara tercepat untuk memahami apa yang akan dirasakan calon klien Anda.",
-    "exploreWhileYouWait": "Jelajahi Theralink sambil menunggu",
-    "contactSupport": "Hubungi dukungan",
-    "orEmail": "Atau email <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "Unduh data saya",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "Lihat permintaan tertunda",
     "viewProfile": "Lihat profil",
     "loadErrorTitle": "Terapis tidak dapat dimuat",
-    "loadErrorDesc": "Terjadi kesalahan saat memuat direktori terapis. Silakan coba lagi."
+    "loadErrorDesc": "Terjadi kesalahan saat memuat direktori terapis. Silakan coba lagi.",
+    "cancelErrorDesc": "Terjadi kesalahan saat membatalkan permintaanmu. Silakan coba lagi.",
+    "cancelErrorTitle": "Permintaan tidak dapat dibatalkan",
+    "requestErrorDesc": "Terjadi kesalahan saat mengirim permintaanmu. Silakan coba lagi.",
+    "requestErrorTitle": "Permintaan tidak dapat dikirim"
   },
   "pending": {
     "signOut": "Keluar",
@@ -1958,6 +1983,20 @@
       "description": "Kami belum dapat menyetujui aplikasi Anda saat ini.",
       "reasonLabel": "Alasan",
       "reapply": "Daftar ulang"
+    },
+    "publicListing": {
+      "title": "Belum tercantum secara publik",
+      "body": "Profil Anda — termasuk apakah Anda menerima klien baru — sudah tersimpan, tetapi tidak akan muncul di Temukan Terapis sampai aplikasi Anda disetujui."
+    },
+    "revoked": {
+      "title": "Akses terapis dicabut",
+      "description": "Akses konsol terapis kamu telah dicabut. Kamu tetap bisa menggunakan Theralink sebagai klien, atau mengajukan lagi di bawah ini.",
+      "reapply": "Ajukan lagi"
+    },
+    "error": {
+      "title": "Tidak dapat memuat status pengajuan kamu",
+      "description": "Terjadi kesalahan saat memeriksa pengajuan kamu. Ini bisa karena koneksi kamu atau masalah di pihak kami.",
+      "retry": "Coba lagi"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "Belum menerima klien baru saat ini.",
       "joinWaitlist": "Beri tahu saya saat mereka menerima lagi",
       "onWaitlist": "Anda ada di daftar tunggu — kami akan memberi tahu Anda",
-      "leaveWaitlist": "Keluar dari daftar tunggu"
+      "leaveWaitlist": "Keluar dari daftar tunggu",
+      "gateNotice": "Sebelum Anda dapat mengirim permintaan koneksi, kami meminta setiap klien untuk mengisi formulir intake singkat agar {{name}} memahami situasi Anda sejak pesan pertama."
     },
     "toasts": {
       "requestSentTitle": "Permintaan terkirim",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "Gagal membatalkan permintaan.",
       "waitlistJoinedTitle": "Anda ada di daftar tunggu",
       "waitlistJoinedDesc": "Kami akan mengirim email begitu mereka mulai menerima klien baru lagi.",
-      "waitlistLeftTitle": "Dihapus dari daftar tunggu"
+      "waitlistLeftTitle": "Dihapus dari daftar tunggu",
+      "alreadyConnected": "Anda sudah terhubung dengan terapis ini.",
+      "alreadyPending": "Anda sudah memiliki permintaan yang tertunda dengan terapis ini."
     },
     "verifiedBadge": "Terverifikasi",
     "yearsExperience": "{{years}}+ thn pengalaman",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "Opsional tetapi disarankan. Klien mempercayai kredensial yang tercantum.",
       "qualificationsPlaceholder": "mis. MSc Psikologi Konseling",
       "add": "Tambah",
-      "yearsExperienceLabel": "Tahun pengalaman",
-      "yearsExperienceHint": "Opsional.",
-      "yearsExperiencePlaceholder": "mis. 8"
+      "yearsExperienceLabel": "Tahun pengalaman (wajib)",
+      "yearsExperienceHint": "Klien melihat ini di profil Anda.",
+      "yearsExperiencePlaceholder": "mis. 8",
+      "agreementCheckboxPrefix": "Saya telah membaca dan menyetujui",
+      "agreementLinkText": "Perjanjian Terapis",
+      "govIdHint": "Digunakan sekali untuk memverifikasi identitasmu sebelum disetujui. Disimpan dengan aman — tidak pernah ditampilkan ke klien.",
+      "govIdLabel": "Identitas resmi dari pemerintah *",
+      "govIdReplace": "Ganti identitas",
+      "govIdTooLargeDesc": "Silakan unggah file di bawah 10MB.",
+      "govIdTooLargeTitle": "File terlalu besar",
+      "govIdUpload": "Unggah identitas",
+      "govIdUploading": "Mengunggah…"
     },
     "step3": {
       "photoLabel": "Foto profil *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "Opsional.",
       "feePlaceholder": "mis. 60",
       "slidingScaleLabel": "Skala fleksibel tersedia",
-      "availabilityLabel": "Ketersediaan umum",
+      "availabilityLabel": "Ketersediaan umum *",
       "acceptingClientsLabel": "Saat ini menerima klien baru"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "Maksimal 1200 karakter",
       "whoIWorkWithRequired": "Silakan jelaskan dengan siapa Anda bekerja paling baik",
       "availabilitySummaryRequired": "Silakan tambahkan ringkasan ketersediaan singkat",
-      "hourlyRateRequired": "Tarif per jam wajib diisi"
+      "hourlyRateRequired": "Tarif per jam wajib diisi",
+      "firstSessionExpectationsRequired": "Beri tahu klien apa yang bisa diharapkan pada sesi pertama (minimal 10 karakter)",
+      "treatmentPhilosophyRequired": "Ceritakan sedikit tentang filosofi perawatanmu (minimal 10 karakter)",
+      "welcomeMessageRequired": "Tambahkan pesan selamat datang singkat untuk profilmu (minimal 10 karakter)",
+      "availabilityWindowsRequired": "Pilih setidaknya satu waktu saat Anda umumnya tersedia"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "mis. Malam hari kerja secara daring, Selasa dan Kamis sore secara tatap muka.",
         "currencyRateLabel": "Mata Uang & Tarif per Jam *",
         "currencyPlaceholder": "Currency",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Ketuk waktu saat Anda umumnya tersedia untuk menemui klien. Ditampilkan di profil publik Anda — dapat diperbarui kapan saja."
       },
       "sub6": {
         "intro": "Semua bagian ini bersifat opsional. Kolom yang Anda isi akan muncul di profil publik Anda dan membantu klien menentukan apakah Anda cocok untuk mereka.",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "Tandai belum dibayar",
     "fetchError": "Biaya tidak dapat dimuat. Silakan coba lagi.",
     "updateError": "Biaya tidak dapat diperbarui. Silakan coba lagi."
+  },
+  "clientDetailPanel": {
+    "overview": "Ringkasan",
+    "chat": "Obrolan",
+    "chatUnavailableExternal": "Obrolan tidak tersedia untuk klien eksternal (non-Theralink)."
   }
 }

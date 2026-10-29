@@ -208,7 +208,13 @@
     "submitted": "Soumis",
     "insurance": "Assurance",
     "certifications": "Certifications",
-    "noDocuments": "Aucun document téléversé."
+    "noDocuments": "Aucun document téléversé.",
+    "attachmentsLabel": "Pièces jointes à l'appui",
+    "governmentIdLabel": "Pièce d'identité officielle",
+    "headshotLabel": "Photo de profil",
+    "identitySection": "Vérification d'identité",
+    "noAttachments": "Aucune pièce jointe téléversée.",
+    "noGovernmentId": "Aucune pièce d'identité téléversée."
   },
   "circleWaitlistTab": {
     "title": "Listes d'Attente des Cercles",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Indiquez éventuellement un motif de rejet. Il sera visible par le candidat.",
     "rejectReasonPlaceholder": "Motif du rejet (facultatif)",
     "cancel": "Annuler",
-    "rejectApplicationBtn": "Rejeter la Candidature"
+    "rejectApplicationBtn": "Rejeter la Candidature",
+    "rejectionReasonInlineLabel": "Motif",
+    "reviewedOnLabel": "Examinée",
+    "toastApproveMissingFields": "Impossible d'approuver pour le moment - champs obligatoires manquants : {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Examiner la Candidature de Qualification",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Gestion des cercles",
-    "description": "Attribuez des modèles d'agenda et des modérateurs aux cercles de soutien.",
+    "description": "Attribuez des modèles d'ordre du jour et des modérateurs, et gérez les membres de chaque cercle.",
     "agendaTemplateLabel": "Modèle d'agenda",
     "selectAgendaPlaceholder": "Sélectionner un agenda",
     "noAgenda": "Aucun agenda",
     "moderatorLabel": "Modérateur",
     "noModerator": "Aucun modérateur",
-    "noCirclesFound": "Aucun cercle trouvé."
+    "noCirclesFound": "Aucun cercle trouvé.",
+    "membersHeading": "Membres ({{count}})",
+    "noMembers": "Aucun membre pour le moment.",
+    "statusActive": "Actif",
+    "statusWaitlist": "Liste d'attente",
+    "statusObserver": "Observateur",
+    "removeMemberAria": "Retirer {{name}} de ce cercle",
+    "addMemberPlaceholder": "Ajouter un membre…",
+    "addMemberButton": "Ajouter",
+    "toastAdded": "Membre ajouté",
+    "toastAddedDesc": "Il a été ajouté à ce cercle.",
+    "toastAddFailed": "Impossible d'ajouter le membre",
+    "toastRemoved": "Membre retiré",
+    "toastRemovedDesc": "Il a été retiré de ce cercle.",
+    "toastRemoveFailed": "Impossible de retirer le membre",
+    "unknownMember": "Membre inconnu"
   },
   "tracksTab": {
     "title": "Attributions de parcours",

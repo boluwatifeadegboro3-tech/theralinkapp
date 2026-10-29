@@ -10,7 +10,8 @@ import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
-import { THERAPIST_SETUP_SAVED_EVENT } from '@/lib/tourEvents';
+import { THERAPIST_SETUP_SAVED_EVENT, DASHBOARD_PAINTED_EVENT, isDashboardPainted } from '@/lib/tourEvents';
+import { useTourStepNavigation } from '@/hooks/useTourStepNavigation';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -20,6 +21,41 @@ export const TOUR_EVENT = 'theralink:start-tour';
 /** Replay the walkthrough from anywhere (e.g. a Settings link). */
 export function startAppTour() {
   window.dispatchEvent(new CustomEvent(TOUR_EVENT));
+}
+
+/**
+ * Calls `onReady` once `path`'s home screen has actually painted real
+ * content, instead of a flat timer that can't tell the splash from the
+ * dashboard. Resolves immediately if that screen already reported painting
+ * before this ran (the common case for a "retake tour" replay, where the
+ * page is already up and the paint event already fired once and won't fire
+ * again without a remount). Otherwise listens for the event, bounded by
+ * `fallbackMs` in case the paint signal is never observed. Returns a cleanup
+ * function.
+ */
+function waitForDashboardPaint(path: string, fallbackMs: number, onReady: () => void): () => void {
+  if (isDashboardPainted(path)) {
+    onReady();
+    return () => {};
+  }
+  function cleanup() {
+    window.removeEventListener(DASHBOARD_PAINTED_EVENT, onPaint);
+    window.clearTimeout(fallback);
+  }
+  function onPaint(e: Event) {
+    const detail = (e as CustomEvent<{ path?: string }>).detail;
+    if (detail?.path !== path) return;
+    cleanup();
+    onReady();
+  }
+  // If the screen never reported real content, do NOT show the tour over a
+  // blank/loading page — it stays unseen and is offered on the next visit.
+  const fallback = window.setTimeout(() => {
+    cleanup();
+    if (isDashboardPainted(path)) onReady();
+  }, fallbackMs);
+  window.addEventListener(DASHBOARD_PAINTED_EVENT, onPaint);
+  return cleanup;
 }
 
 
@@ -63,7 +99,13 @@ export function AppTour() {
   // screen: the tour is hidden (not ended) until that event fires, then it
   // resumes at the next step on its own.
   const [awaitingResume, setAwaitingResume] = useState<string | null>(null);
+  // When awaitingResume was set, so a long-abandoned wait doesn't get
+  // resumed by some unrelated later save of the same kind (see the listener
+  // effect below for why that matters).
+  const awaitingResumeAtRef = useRef<number | null>(null);
 
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
@@ -201,8 +243,6 @@ export function AppTour() {
         title: ct('todaysFocus.title'),
         body: ct('todaysFocus.body'),
         cta: ct('next'),
-        // Only the top of the card — highlighting the whole card swallowed
-        // the screen once the day's steps were listed beneath it.
         spotlight: 'focus-today-head',
         route: '/dashboard',
         action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
@@ -286,6 +326,15 @@ export function AppTour() {
         action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
       },
       {
+        title: ct('reminders.title'),
+        body: ct('reminders.body'),
+        cta: ct('next'),
+        spotlight: 'nav-profile',
+        route: '/dashboard',
+        isNew: true,
+        action: { label: ct('reminders.actionLabel'), onClick: () => navigate('/settings/notifications') },
+      },
+      {
         title: ct('profile.title'),
         body: ct('profile.body'),
         cta: ct('next'),
@@ -307,11 +356,20 @@ export function AppTour() {
     try {
       const raw = sessionStorage.getItem(TOUR_RESUME_KEY);
       if (!raw) return;
-      const saved = JSON.parse(raw) as { profileId?: string; step?: number; role?: string; origin?: string };
+      const saved = JSON.parse(raw) as { profileId?: string; step?: number; role?: string; origin?: string; savedAt?: number };
       if (saved.profileId !== profile.id || saved.role !== storageKey || saved.origin !== location.pathname) return;
+      // A marker left over from an action step whose destination the person
+      // never came back from (closed the tab's work, got distracted, etc.)
+      // used to sit in sessionStorage indefinitely — any later, unrelated
+      // visit to the dashboard/console home within the same tab session
+      // would pop the tour back up out of nowhere. Treat it as stale past a
+      // short window instead of resuming.
+      const RESUME_WINDOW_MS = 15 * 60 * 1000;
+      const isStale = !saved.savedAt || Date.now() - saved.savedAt > RESUME_WINDOW_MS;
+      sessionStorage.removeItem(TOUR_RESUME_KEY);
+      if (isStale) return;
       if (typeof saved.step === 'number') setStep(Math.max(0, Math.min(saved.step, steps.length - 1)));
       setVisible(true);
-      sessionStorage.removeItem(TOUR_RESUME_KEY);
     } catch { /* storage unavailable */ }
   }, [location.pathname, profile?.id, steps.length, storageKey]);
 
@@ -328,10 +386,22 @@ export function AppTour() {
     const key = `${storageKey}:${profile.id}`;
     // Fast local guard so the tour never flashes for someone who has seen it.
     if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
+    // Only for new accounts: someone who joined more than 30 days ago never
+    // gets the first-run walkthrough automatically (they can still replay it).
+    const createdAt = (profile as any).created_at ? Date.parse((profile as any).created_at) : NaN;
+    if (Number.isFinite(createdAt) && Date.now() - createdAt > 30 * 24 * 60 * 60 * 1000) {
+      localStorage.setItem(key, '1');
+      return;
+    }
 
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopPaintWait: (() => void) | undefined;
     const column = isTherapist ? 'therapist_tour_completed' : 'client_tour_completed';
+    // Bounds how long the tour waits for the home screen's real paint signal
+    // once its settle delay has passed, in case that screen never fires it
+    // (an unexpected code path) — never hang the first-run tour forever.
+    const PAINT_FALLBACK_MS = 7000;
 
     (async () => {
       // Server-side flag: shown once per person, on any device.
@@ -371,18 +441,32 @@ export function AppTour() {
       }
       timer = setTimeout(() => {
         if (cancelled) return;
-        setVisible(true);
-        localStorage.setItem(key, '1');
-        void supabase
-          .from('profiles')
-          .update({ [column]: true } as any)
-          .eq('id', profile.id);
+        // The person may have moved on while we waited — never pop the
+        // welcome card over another screen.
+        if (!home.includes(pathRef.current)) return;
+        // The settle delay above is a minimum, not a guarantee the home
+        // screen has actually finished its own splash-to-content load (that
+        // can legitimately take much longer, e.g. a slow chunk fetch) — wait
+        // for its real paint signal too, so the tour never shows itself over
+        // a still-loading screen.
+        const path = pathRef.current;
+        stopPaintWait = waitForDashboardPaint(path, PAINT_FALLBACK_MS, () => {
+          if (cancelled) return;
+          if (!home.includes(pathRef.current)) return;
+          setVisible(true);
+          localStorage.setItem(key, '1');
+          void supabase
+            .from('profiles')
+            .update({ [column]: true } as any)
+            .eq('id', profile.id);
+        });
       }, delay);
     })();
 
     return () => {
       cancelled = true;
       if (timer) clearTimeout(timer);
+      if (stopPaintWait) stopPaintWait();
     };
   }, [profile?.id, profile?.onboarding_completed, location.pathname, storageKey, isTherapist, userRole]);
 
@@ -394,10 +478,22 @@ export function AppTour() {
   }, []);
 
   // Resume a paused necessary-setup step once its screen reports a save.
+  // The save events this listens for (e.g. THERAPIST_SETUP_SAVED_EVENT) are
+  // fired by general-purpose save actions the person can trigger at any
+  // later, unrelated time — not just the one the tour sent them to do. If
+  // they abandoned the tour on that step and never came back, awaitingResume
+  // would otherwise sit set indefinitely (this component never remounts),
+  // so the very next ordinary save of that kind - possibly days later -
+  // would pop the tour back up out of nowhere. Only resume within a short
+  // window of the action actually being taken.
   useEffect(() => {
     if (!awaitingResume) return;
+    const RESUME_WINDOW_MS = 15 * 60 * 1000;
     const onSaved = () => {
+      const startedAt = awaitingResumeAtRef.current;
       setAwaitingResume(null);
+      awaitingResumeAtRef.current = null;
+      if (startedAt && Date.now() - startedAt > RESUME_WINDOW_MS) return;
       setStep((s) => Math.min(s + 1, steps.length - 1));
       setVisible(true);
     };
@@ -420,12 +516,8 @@ export function AppTour() {
     setVisible(true);
     params.delete('tour');
     const query = params.toString();
-    window.history.replaceState(
-      {},
-      '',
-      location.pathname + (query ? `?${query}` : '') + window.location.hash,
-    );
-  }, [userRole, location.search, location.pathname]);
+    navigate(location.pathname + (query ? `?${query}` : '') + location.hash, { replace: true });
+  }, [userRole, location.search, location.pathname, location.hash, navigate]);
 
 
   const dismiss = () => {
@@ -440,11 +532,7 @@ export function AppTour() {
   // (stepping forward, back, or resuming), so the spotlight below always has
   // the real element to find instead of depending on them having navigated
   // there themselves first.
-  useEffect(() => {
-    if (!visible || !current?.route) return;
-    const here = `${location.pathname}${location.search}`;
-    if (here !== current.route) navigate(current.route);
-  }, [visible, current?.route, location.pathname, location.search, navigate]);
+  useTourStepNavigation(visible, `${storageKey}:${step}`, current?.route);
 
   const next = () => {
     if (isLast) {
@@ -463,12 +551,14 @@ export function AppTour() {
         role: storageKey,
         step,
         origin: isTherapist ? '/therapist' : '/dashboard',
+        savedAt: Date.now(),
       }));
     } catch { /* storage unavailable */ }
     current.action?.onClick();
     if (current.pausesTourFor) {
       // Hide (not end) — the effect above resumes at the next step once
       // the destination screen reports the person actually saved.
+      awaitingResumeAtRef.current = Date.now();
       setAwaitingResume(current.pausesTourFor);
       setVisible(false);
     } else {
@@ -494,6 +584,9 @@ export function AppTour() {
   const inSetup = SETUP_ROUTES.some((r) => location.pathname === r || location.pathname.startsWith(`${r}/`));
   const setupDone = isTherapist || !!profile?.onboarding_completed;
   if (inSetup || !setupDone) return null;
+  // The tour only ever lives on the home screen it explains.
+  const homeRoutes = isTherapist ? ['/therapist', '/dashboard'] : ['/dashboard'];
+  if (!homeRoutes.includes(location.pathname)) return null;
 
   return (
     <AnimatePresence>
@@ -750,7 +843,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
             {isCentered && current.showLogo && (
               <img
                 src={theralinkLogo}
-                alt="TheraLink"
+                alt="Theralink"
                 width={72}
                 height={72}
                 className="w-9 h-9 object-contain mx-auto mb-1"

@@ -29,7 +29,12 @@
     "sendErrorTitle": "Erreur",
     "sendErrorDescription": "Échec de l'envoi du message",
     "hours24_7": "24h/24, tous les jours",
-    "emergencyLabel": "Services d'urgence"
+    "emergencyLabel": "Services d'urgence",
+    "messagingDisabledBody": "Votre thérapeute a désactivé la messagerie entre les séances. L'historique des échanges reste visible — évoquez-le lors de votre prochaine séance si vous souhaitez l'utiliser.",
+    "messagingDisabledTitle": "La messagerie n'est pas disponible pour le moment",
+    "quietHoursTitle": "Votre thérapeute n'est pas disponible pour le moment",
+    "quietHoursBody": "Votre thérapeute ne reçoit pas de messages entre {{start}} et {{end}}. L'historique de discussion existant reste visible — abordez ce sujet lors de votre prochaine séance si vous souhaitez l'utiliser.",
+    "quietHoursNotice": "Votre thérapeute ne reçoit pas de messages entre {{start}} et {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Annulée",

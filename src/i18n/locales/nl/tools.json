@@ -31,8 +31,8 @@
             "time": "10 min"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
+            "title": "Bladeren op een beek",
+            "description": "Kijk hoe gedachten voorbijdrijven in plaats van ertegen te vechten",
             "time": "3 min"
           }
         }
@@ -73,8 +73,8 @@
             "time": "5 min"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
+            "title": "Tegenovergestelde actie",
+            "description": "Plan één kleine stap tegen een onhandige impuls in",
             "time": "4 min"
           }
         }
@@ -110,8 +110,8 @@
             "time": "8 min"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
+            "title": "Vreugdemenu",
+            "description": "Een kort lijstje met dingen die je opvrolijken, klaar voor mindere dagen",
             "time": "6 min"
           }
         }
@@ -164,8 +164,8 @@
             "time": "5 min"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
+            "title": "Waardenkompas",
+            "description": "Toets vandaag aan wat ertoe doet en kies één stap",
             "time": "5 min"
           }
         }
@@ -431,7 +431,51 @@
     "feelNowLabel": "Hoe voel je je nu?",
     "reducedIntensity": "Je hebt je emotionele intensiteit met {{points}} punten verminderd!",
     "thoughtLabel": "Gedachte:",
-    "balancedLabel": "Evenwichtig:"
+    "balancedLabel": "Evenwichtig:",
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "cancelConfirmDescription": "Wat je tot nu toe hebt geschreven — de situatie, de gedachte, eventueel bewijs — gaat verloren. Dit kan niet ongedaan worden gemaakt.",
+    "cancelConfirmDiscard": "Verwijderen",
+    "cancelConfirmKeepGoing": "Doorgaan",
+    "cancelConfirmTitle": "Deze gedachte-uitdaging verwijderen?",
+    "steps": [
+      {
+        "title": "De situatie",
+        "prompt": "Wat is er gebeurd? Beschrijf de situatie kort."
+      },
+      {
+        "title": "Automatische gedachte",
+        "prompt": "Welke gedachte kwam er in je op?"
+      },
+      {
+        "title": "De emotie",
+        "prompt": "Welke emotie voelde je? Hoe intens was het?"
+      },
+      {
+        "title": "Bewijs vóór",
+        "prompt": "Welk bewijs ondersteunt deze gedachte?"
+      },
+      {
+        "title": "Bewijs tegen",
+        "prompt": "Welk bewijs weerspreekt deze gedachte?"
+      },
+      {
+        "title": "Evenwichtige gedachte",
+        "prompt": "Wat is een meer evenwichtige manier om dit te zien?"
+      }
+    ],
+    "commonEmotions": [
+      "Angstig",
+      "Verdrietig",
+      "Boos",
+      "Gefrustreerd",
+      "Overweldigd",
+      "Hopeloos",
+      "Schuldig",
+      "Beschaamd",
+      "Eenzaam",
+      "Bang"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Zorgentijd Planner",
@@ -804,28 +848,79 @@
     "customizePlaceholder": "Pas je script aan...",
     "copied": "Gekopieerd naar klembord!",
     "customize": "Customize",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Een grens stellen",
+        "script": "Ik geef om onze relatie en moet eerlijk tegen je zijn. Wanneer [situatie], voel ik me [emotie]. Voortaan heb ik [specifieke grens] nodig. Ik hoop dat je begrijpt dat dit gaat over voor mezelf zorgen, niet over jou afwijzen.",
+        "placeholders": [
+          "situatie",
+          "emotie",
+          "specifieke grens"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Gracieus Nee Zeggen",
-        "script": "Bedankt dat je aan me dacht. Ik kan [verzoek] nu niet doen. Ik waardeer je begrip."
+        "script": "Bedankt dat je aan me dacht. Ik kan [verzoek] nu niet doen. Ik waardeer je begrip.",
+        "placeholders": [
+          "verzoek"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Om Hulp Vragen",
-        "script": "Ik worstel met [situatie] en kan echt wat steun gebruiken. Zou je me kunnen helpen met [specifiek verzoek]? Het zou veel voor me betekenen."
+        "script": "Ik worstel met [situatie] en kan echt wat steun gebruiken. Zou je me kunnen helpen met [specifiek verzoek]? Het zou veel voor me betekenen.",
+        "placeholders": [
+          "situatie",
+          "specifiek verzoek"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Teleurstelling uiten",
+        "script": "Ik wil iets delen dat me bezighoudt. Toen [gebeurtenis gebeurde], voelde ik me teleurgesteld omdat ik had gehoopt op [verwachting]. Ik geef je geen schuld. Ik wilde je alleen laten weten hoe het me beïnvloedde.",
+        "placeholders": [
+          "gebeurtenis gebeurde",
+          "verwachting"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Constructieve Feedback Geven",
-        "script": "Ik heb [specifiek gedrag] opgemerkt en wilde mijn perspectief delen. Ik denk [observatie/impact]. Wat vind jij hiervan? Ik sta open om jouw kant te horen."
+        "script": "Ik heb [specifiek gedrag] opgemerkt en wilde mijn perspectief delen. Ik denk [observatie/impact]. Wat vind jij hiervan? Ik sta open om jouw kant te horen.",
+        "placeholders": [
+          "specifiek gedrag",
+          "observatie/impact"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Oprecht Excuses Aanbieden",
-        "script": "Ik wil me verontschuldigen voor [specifieke actie]. Ik zie hoe dat je heeft beïnvloed, en ik neem verantwoordelijkheid voor mijn aandeel. Ik zet me in voor [specifieke verandering]. Kunnen we bespreken hoe we verder gaan?"
+        "script": "Ik wil me verontschuldigen voor [specifieke actie]. Ik zie hoe dat je heeft beïnvloed, en ik neem verantwoordelijkheid voor mijn aandeel. Ik zet me in voor [specifieke verandering]. Kunnen we bespreken hoe we verder gaan?",
+        "placeholders": [
+          "specifieke actie",
+          "specifieke verandering"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Een Moeilijk Gesprek Beginnen",
-        "script": "Er is iets dat ik wilde bespreken. Ik voel me [emotie] omdat ik meer [behoefte] nodig heb. Zou je openstaan voor [specifiek verzoek]?"
+        "script": "Er is iets dat ik wilde bespreken. Ik voel me [emotie] omdat ik meer [behoefte] nodig heb. Zou je openstaan voor [specifiek verzoek]?",
+        "placeholders": [
+          "emotie",
+          "behoefte",
+          "specifiek verzoek"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Gekopieerd!",
     "toastCopiedDescription": "Script gekopieerd naar klembord.",
     "howToSummary": "Voorgeschreven scripts voor moeilijke gesprekken — kies er een, vul de blanco's in voor jouw situatie, en gebruik het zoals het is of als startpunt.",
@@ -835,7 +930,21 @@
       "Bewerk de tekst vrij totdat het klinkt als iets wat je daadwerkelijk zou zeggen.",
       "Kopieer het om direct te gebruiken, of bewaar het als favoriet voor de volgende keer."
     ],
-    "fillInParts": "Vul deze delen in:"
+    "fillInParts": "Vul deze delen in:",
+    "categories": {
+      "boundaries": "Grenzen",
+      "help": "Om hulp vragen",
+      "feelings": "Gevoelens uiten",
+      "feedback": "Feedback geven",
+      "repair": "Herstel & verontschuldiging",
+      "needs": "Behoeften uiten"
+    },
+    "allCategoriesFilter": "Alle",
+    "yourFavorites": "Jouw favorieten ({{count}})",
+    "saveButtonLabel": "Opslaan",
+    "savedButtonLabel": "Opgeslagen",
+    "copiedButtonLabel": "Gekopieerd!",
+    "copyToClipboardButtonLabel": "Kopiëren naar klembord"
   },
   "crisisCopingPlan": {
     "title": "Crisis-copingplan",
@@ -1672,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Geregistreerd",
-    "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan"
+    "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan",
+    "howToSummary": "Kou vertraagt je hartslag binnen seconden door de duikreflex van je lichaam te activeren. Doorloop alle drie de stappen in volgorde, of sla over met \"Next step\" als je verder wilt.",
+    "howToSteps": [
+      "Spetter of houd iets kouds tegen je gezicht of pols gedurende de hele stap.",
+      "Gebruik \"Next step\" om eerder verder te gaan, of laat de timer aflopen — allebei brengt je verder.",
+      "Let na de laatste stap op je ademhaling voordat je op \"I'm done\" tikt."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kon dit niet opslaan — het telt nog steeds, maar we konden het niet registreren",
-    "oneWordPlaceholder": "Eén woord"
+    "oneWordPlaceholder": "Eén woord",
+    "howToSummary": "Eén woord geven aan een gevoel kalmeert het deel van het brein dat het aandrijft. Kies een woord, zit er even mee, en zeg dan hoe het voelt.",
+    "howToSteps": [
+      "Tik op een van de voorgestelde woorden, of typ je eigen woord.",
+      "Zeg de zin tegen jezelf en laat het woord er zijn zonder het te willen oplossen.",
+      "Wacht de korte pauze af, of tik op \"Skip the pause\" als je eerder klaar bent.",
+      "Tik op \"I'm done\" om te stoppen, of op \"Name something else\" om een ander woord te proberen."
+    ]
   }
 }

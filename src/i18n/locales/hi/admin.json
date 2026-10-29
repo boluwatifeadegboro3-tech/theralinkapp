@@ -220,7 +220,13 @@
     "typicalAvailability": "सामान्य उपलब्धता",
     "verificationStatus": "सत्यापन स्थिति",
     "yearsRegistered": "पंजीकृत वर्ष",
-    "yes": "हां"
+    "yes": "हां",
+    "attachmentsLabel": "सहायक अटैचमेंट",
+    "governmentIdLabel": "सरकारी पहचान पत्र",
+    "headshotLabel": "हेडशॉट",
+    "identitySection": "पहचान सत्यापन",
+    "noAttachments": "कोई अटैचमेंट अपलोड नहीं किया गया।",
+    "noGovernmentId": "कोई सरकारी पहचान पत्र अपलोड नहीं किया गया।"
   },
   "circleAnalytics": {
     "insightActivePart_one": "{{total}} में से {{active}} व्यक्ति एक सक्रिय सर्कल में है।",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "वैकल्पिक रूप से अस्वीकृति का कारण बताएं। यह आवेदक को दिखाई देगा।",
     "rejectReasonPlaceholder": "अस्वीकृति का कारण (वैकल्पिक)",
     "cancel": "रद्द करें",
-    "rejectApplicationBtn": "आवेदन अस्वीकृत करें"
+    "rejectApplicationBtn": "आवेदन अस्वीकृत करें",
+    "rejectionReasonInlineLabel": "कारण",
+    "reviewedOnLabel": "समीक्षा की गई",
+    "toastApproveMissingFields": "अभी स्वीकृत नहीं किया जा सकता - आवश्यक फ़ील्ड गायब हैं: {{fields}}।"
   },
   "credentialReview": {
     "dialogTitle": "प्रमाण-पत्र आवेदन की समीक्षा करें",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "सर्कल प्रबंधन",
-    "description": "पीयर सर्कल्स को एजेंडा टेम्पलेट और मॉडरेटर असाइन करें।",
+    "description": "एजेंडा टेम्पलेट और मॉडरेटर असाइन करें, और हर सर्कल के सदस्यों को प्रबंधित करें।",
     "agendaTemplateLabel": "एजेंडा टेम्पलेट",
     "selectAgendaPlaceholder": "एजेंडा चुनें",
     "noAgenda": "कोई एजेंडा नहीं",
     "moderatorLabel": "मॉडरेटर",
     "noModerator": "कोई मॉडरेटर नहीं",
-    "noCirclesFound": "कोई सर्कल नहीं मिला।"
+    "noCirclesFound": "कोई सर्कल नहीं मिला।",
+    "membersHeading": "सदस्य ({{count}})",
+    "noMembers": "अभी तक कोई सदस्य नहीं है।",
+    "statusActive": "सक्रिय",
+    "statusWaitlist": "प्रतीक्षा सूची",
+    "statusObserver": "पर्यवेक्षक",
+    "removeMemberAria": "{{name}} को इस सर्कल से हटाएं",
+    "addMemberPlaceholder": "सदस्य जोड़ें…",
+    "addMemberButton": "जोड़ें",
+    "toastAdded": "सदस्य जोड़ा गया",
+    "toastAddedDesc": "उन्हें इस सर्कल में जोड़ दिया गया है।",
+    "toastAddFailed": "सदस्य नहीं जोड़ा जा सका",
+    "toastRemoved": "सदस्य हटाया गया",
+    "toastRemovedDesc": "उन्हें इस सर्कल से हटा दिया गया है।",
+    "toastRemoveFailed": "सदस्य नहीं हटाया जा सका",
+    "unknownMember": "अज्ञात सदस्य"
   },
   "tracksTab": {
     "title": "ट्रैक असाइनमेंट",

@@ -31,9 +31,9 @@
             "time": "10 menit"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Daun di aliran sungai",
+            "description": "Amati pikiran mengalir lewat, bukan diperdebatkan",
+            "time": "3 menit"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 menit"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Tindakan berlawanan",
+            "description": "Rencanakan satu langkah kecil melawan dorongan yang tidak membantu",
+            "time": "4 menit"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 menit"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Menu kebahagiaan",
+            "description": "Daftar singkat hal-hal yang membuatmu semangat, siap untuk hari-hari yang berat",
+            "time": "6 menit"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 menit"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Kompas nilai",
+            "description": "Bandingkan hari ini dengan apa yang penting, lalu pilih satu langkah",
+            "time": "5 menit"
           }
         }
       },
@@ -431,7 +431,51 @@
     "feelNowLabel": "Bagaimana perasaan Anda sekarang?",
     "reducedIntensity": "Anda telah mengurangi intensitas emosi Anda sebesar {{points}} poin!",
     "thoughtLabel": "Pikiran:",
-    "balancedLabel": "Seimbang:"
+    "balancedLabel": "Seimbang:",
+    "back": "Kembali",
+    "cancel": "Batal",
+    "cancelConfirmDescription": "Apa yang sudah kamu tulis sejauh ini — situasi, pikiran, bukti apa pun — akan hilang. Ini tidak dapat dibatalkan.",
+    "cancelConfirmDiscard": "Buang",
+    "cancelConfirmKeepGoing": "Lanjutkan",
+    "cancelConfirmTitle": "Buang tantangan pikiran ini?",
+    "steps": [
+      {
+        "title": "Situasi",
+        "prompt": "Apa yang terjadi? Jelaskan situasinya secara singkat."
+      },
+      {
+        "title": "Pikiran Otomatis",
+        "prompt": "Pikiran apa yang muncul di benakmu?"
+      },
+      {
+        "title": "Emosi",
+        "prompt": "Emosi apa yang kamu rasakan? Seberapa intens?"
+      },
+      {
+        "title": "Bukti Pendukung",
+        "prompt": "Bukti apa yang mendukung pikiran ini?"
+      },
+      {
+        "title": "Bukti Penentang",
+        "prompt": "Bukti apa yang bertentangan dengan pikiran ini?"
+      },
+      {
+        "title": "Pikiran Seimbang",
+        "prompt": "Apa cara yang lebih seimbang untuk melihat ini?"
+      }
+    ],
+    "commonEmotions": [
+      "Cemas",
+      "Sedih",
+      "Marah",
+      "Frustrasi",
+      "Kewalahan",
+      "Putus asa",
+      "Bersalah",
+      "Malu",
+      "Kesepian",
+      "Takut"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Penjadwal Waktu Khawatir",
@@ -804,28 +848,79 @@
     "customizePlaceholder": "Sesuaikan skrip Anda...",
     "copied": "Disalin ke clipboard!",
     "customize": "Customize",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Menetapkan Batasan",
+        "script": "Aku peduli dengan hubungan kita, dan aku perlu jujur padamu. Saat [situasi], aku merasa [emosi]. Ke depannya, aku butuh [batasan spesifik]. Aku harap kamu bisa memahami bahwa ini tentang menjaga diriku sendiri, bukan menolakmu.",
+        "placeholders": [
+          "situasi",
+          "emosi",
+          "batasan spesifik"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Menolak dengan Anggun",
-        "script": "Terima kasih sudah memikirkan aku. Aku tidak bisa [permintaan] saat ini. Aku menghargai pengertianmu."
+        "script": "Terima kasih sudah memikirkan aku. Aku tidak bisa [permintaan] saat ini. Aku menghargai pengertianmu.",
+        "placeholders": [
+          "permintaan"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Meminta Bantuan",
-        "script": "Aku sedang berjuang dengan [situasi] dan sangat membutuhkan dukungan. Bisakah kamu membantuku dengan [permintaan spesifik]? Itu akan sangat berarti bagiku."
+        "script": "Aku sedang berjuang dengan [situasi] dan sangat membutuhkan dukungan. Bisakah kamu membantuku dengan [permintaan spesifik]? Itu akan sangat berarti bagiku.",
+        "placeholders": [
+          "situasi",
+          "permintaan spesifik"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Mengungkapkan Kekecewaan",
+        "script": "Aku ingin membagikan sesuatu yang ada di pikiranku. Saat [kejadian terjadi], aku merasa kecewa karena aku berharap [ekspektasi]. Aku tidak menyalahkanmu. Aku hanya ingin kamu tahu bagaimana itu memengaruhiku.",
+        "placeholders": [
+          "kejadian terjadi",
+          "ekspektasi"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Memberikan Masukan Konstruktif",
-        "script": "Aku memperhatikan [perilaku spesifik] dan ingin membagikan pandanganku. Menurutku [pengamatan/dampak]. Bagaimana pendapatmu tentang ini? Aku terbuka untuk mendengar sudut pandangmu."
+        "script": "Aku memperhatikan [perilaku spesifik] dan ingin membagikan pandanganku. Menurutku [pengamatan/dampak]. Bagaimana pendapatmu tentang ini? Aku terbuka untuk mendengar sudut pandangmu.",
+        "placeholders": [
+          "perilaku spesifik",
+          "pengamatan/dampak"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Meminta Maaf dengan Tulus",
-        "script": "Aku ingin meminta maaf atas [tindakan spesifik]. Aku bisa melihat bagaimana hal itu memengaruhimu, dan aku bertanggung jawab atas bagianku. Aku berkomitmen untuk [perubahan spesifik]. Bisakah kita bicarakan cara untuk melangkah maju?"
+        "script": "Aku ingin meminta maaf atas [tindakan spesifik]. Aku bisa melihat bagaimana hal itu memengaruhimu, dan aku bertanggung jawab atas bagianku. Aku berkomitmen untuk [perubahan spesifik]. Bisakah kita bicarakan cara untuk melangkah maju?",
+        "placeholders": [
+          "tindakan spesifik",
+          "perubahan spesifik"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Memulai Percakapan yang Sulit",
-        "script": "Ada sesuatu yang ingin aku sampaikan. Aku merasa [emosi] karena aku butuh lebih banyak [kebutuhan]. Apakah kamu terbuka untuk [permintaan spesifik]?"
+        "script": "Ada sesuatu yang ingin aku sampaikan. Aku merasa [emosi] karena aku butuh lebih banyak [kebutuhan]. Apakah kamu terbuka untuk [permintaan spesifik]?",
+        "placeholders": [
+          "emosi",
+          "kebutuhan",
+          "permintaan spesifik"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Disalin!",
     "toastCopiedDescription": "Skrip disalin ke clipboard.",
     "howToSummary": "Skrip yang sudah ditulis untuk percakapan sulit — pilih satu, isi bagian kosong untuk situasimu, dan gunakan apa adanya atau sebagai titik awal.",
@@ -835,7 +930,21 @@
       "Edit kata-katanya dengan bebas sampai terdengar seperti sesuatu yang benar-benar akan kamu katakan.",
       "Salin untuk digunakan segera, atau simpan sebagai favorit untuk lain kali."
     ],
-    "fillInParts": "Isi bagian ini:"
+    "fillInParts": "Isi bagian ini:",
+    "categories": {
+      "boundaries": "Batasan",
+      "help": "Meminta Bantuan",
+      "feelings": "Mengungkapkan Perasaan",
+      "feedback": "Memberi Masukan",
+      "repair": "Perbaikan & Permintaan Maaf",
+      "needs": "Mengungkapkan Kebutuhan"
+    },
+    "allCategoriesFilter": "Semua",
+    "yourFavorites": "Favorit Kamu ({{count}})",
+    "saveButtonLabel": "Simpan",
+    "savedButtonLabel": "Tersimpan",
+    "copiedButtonLabel": "Disalin!",
+    "copyToClipboardButtonLabel": "Salin ke Papan Klip"
   },
   "crisisCopingPlan": {
     "title": "Rencana Koping Krisis",
@@ -1672,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Dicatat",
-    "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya"
+    "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya",
+    "howToSummary": "Dingin memperlambat detak jantungmu dalam hitungan detik dengan memicu refleks menyelam tubuhmu. Lakukan ketiga langkah secara berurutan, atau lanjutkan dengan \"Next step\" saat kamu siap.",
+    "howToSteps": [
+      "Siramkan atau tempelkan sesuatu yang dingin ke wajah atau pergelangan tanganmu selama waktu langkah tersebut.",
+      "Gunakan \"Next step\" untuk lanjut lebih awal, atau biarkan penghitung waktu selesai — keduanya akan membawamu ke langkah berikutnya.",
+      "Setelah langkah terakhir, perhatikan napasmu sebelum menyentuh \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tidak dapat menyimpan ini — tetap dihitung, tetapi kami tidak dapat mencatatnya",
-    "oneWordPlaceholder": "Satu kata"
+    "oneWordPlaceholder": "Satu kata",
+    "howToSummary": "Memberi satu kata pada sebuah perasaan menenangkan bagian otak yang memicunya. Pilih satu kata, diamlah bersamanya sebentar, lalu katakan bagaimana rasanya.",
+    "howToSteps": [
+      "Sentuh salah satu kata yang disarankan, atau ketik kata kamu sendiri.",
+      "Ucapkan kalimat itu pada dirimu sendiri dan biarkan kata itu ada tanpa mencoba memperbaikinya.",
+      "Tunggu hingga jeda singkat berakhir, atau sentuh \"Skip the pause\" jika kamu siap lebih awal.",
+      "Sentuh \"I'm done\" untuk selesai, atau \"Name something else\" untuk mencoba kata lain."
+    ]
   }
 }

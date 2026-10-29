@@ -208,7 +208,13 @@
     "submitted": "تم الإرسال",
     "insurance": "التأمين",
     "certifications": "الشهادات",
-    "noDocuments": "لم يتم رفع أي مستندات."
+    "noDocuments": "لم يتم رفع أي مستندات.",
+    "attachmentsLabel": "المرفقات الداعمة",
+    "governmentIdLabel": "الهوية الحكومية",
+    "headshotLabel": "الصورة الشخصية",
+    "identitySection": "التحقق من الهوية",
+    "noAttachments": "لم يتم رفع أي مرفقات.",
+    "noGovernmentId": "لم يتم رفع هوية حكومية."
   },
   "circleWaitlistTab": {
     "title": "قوائم انتظار الدوائر",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "يمكنك اختياريًا تقديم سبب للرفض. سيكون هذا مرئيًا لمقدّم الطلب.",
     "rejectReasonPlaceholder": "سبب الرفض (اختياري)",
     "cancel": "إلغاء",
-    "rejectApplicationBtn": "رفض الطلب"
+    "rejectApplicationBtn": "رفض الطلب",
+    "rejectionReasonInlineLabel": "السبب",
+    "reviewedOnLabel": "تمت المراجعة",
+    "toastApproveMissingFields": "لا يمكن الموافقة بعد - حقول مطلوبة ناقصة: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "مراجعة طلب الاعتماد",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "إدارة الدوائر",
-    "description": "تعيين قوالب جدول الأعمال والمُيسِّرين لدوائر الدعم.",
+    "description": "عيّن قوالب الأجندة والمشرفين، وتحكم في أعضاء كل مجموعة.",
     "agendaTemplateLabel": "قالب جدول الأعمال",
     "selectAgendaPlaceholder": "اختر جدول الأعمال",
     "noAgenda": "لا يوجد جدول أعمال",
     "moderatorLabel": "المُيسِّر",
     "noModerator": "لا يوجد مُيسِّر",
-    "noCirclesFound": "لم يتم العثور على دوائر."
+    "noCirclesFound": "لم يتم العثور على دوائر.",
+    "membersHeading": "الأعضاء ({{count}})",
+    "noMembers": "لا يوجد أعضاء حتى الآن.",
+    "statusActive": "نشط",
+    "statusWaitlist": "قائمة الانتظار",
+    "statusObserver": "مراقب",
+    "removeMemberAria": "إزالة {{name}} من هذه المجموعة",
+    "addMemberPlaceholder": "إضافة عضو…",
+    "addMemberButton": "إضافة",
+    "toastAdded": "تمت إضافة العضو",
+    "toastAddedDesc": "تمت إضافته إلى هذه المجموعة.",
+    "toastAddFailed": "تعذّرت إضافة العضو",
+    "toastRemoved": "تمت إزالة العضو",
+    "toastRemovedDesc": "تمت إزالته من هذه المجموعة.",
+    "toastRemoveFailed": "تعذّرت إزالة العضو",
+    "unknownMember": "عضو غير معروف"
   },
   "tracksTab": {
     "title": "تعيينات المسارات",

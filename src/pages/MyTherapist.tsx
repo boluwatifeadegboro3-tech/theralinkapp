@@ -1,8 +1,10 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,12 +19,14 @@ import { useAuth } from '@/lib/auth';
 import { zonedWallTimeToUtc } from '@/lib/timezone';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
+import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { assignmentRoute } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -39,6 +43,9 @@ interface TherapistConnection {
 
 interface Assignment {
   id: string;
+  assignment_id?: string | null;
+  suggestion_type?: string | null;
+  suggestion_target?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -71,6 +78,7 @@ export default function MyTherapist() {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
+  const unreadMessageCount = useClientUnreadMessageCount(connection?.connectionId);
   /**
    * Deep links from the therapist's public profile and from message
    * notifications say which therapist to show and whether to open the
@@ -261,7 +269,7 @@ export default function MyTherapist() {
     const [{ data: assignmentsData }, { data: slotsData }, { data: pendingReqs }] = await Promise.all([
       supabase
         .from('therapist_assignments')
-        .select('id, title, instructions, assignment_type, status, due_date, created_at')
+        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status, due_date, created_at')
         .eq('client_id', user.id)
         .order('created_at', { ascending: false }),
       (supabase as any)
@@ -333,7 +341,7 @@ export default function MyTherapist() {
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'track': return <BookOpen className="h-4 w-4" />;
-      case 'skill': return <Sparkles className="h-4 w-4" />;
+      case 'skill': return <TheralinkMark className="h-4 w-4" />;
       case 'module': return <Target className="h-4 w-4" />;
       case 'journal_prompt': return <ClipboardList className="h-4 w-4" />;
       default: return <ClipboardList className="h-4 w-4" />;
@@ -341,16 +349,7 @@ export default function MyTherapist() {
   };
 
   const getStartPath = (assignment: Assignment): string | null => {
-    switch (assignment.assignment_type) {
-      case 'track': return '/tracks';
-      case 'module': return '/tracks';
-      case 'skill': return '/skill-library';
-      case 'journal_prompt':
-        return assignment.instructions
-          ? `/journal/new?prompt=${encodeURIComponent(assignment.instructions)}`
-          : '/journal/new';
-      default: return null;
-    }
+    return assignmentRoute(assignment);
   };
 
   const openCompletionDialog = (assignment: Assignment) => {
@@ -482,7 +481,7 @@ export default function MyTherapist() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <BrandLoader className="h-8 w-8" />
       </div>
     );
   }
@@ -606,10 +605,18 @@ export default function MyTherapist() {
               <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
                 <Button
                   onClick={() => setChatOpen(true)}
-                  className="gap-2 w-full sm:w-auto"
+                  className="gap-2 w-full sm:w-auto relative"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t('myTherapist.messageBtn')}
+                  {unreadMessageCount > 0 && (
+                    <Badge
+                      variant="destructive"
+                      className="absolute -top-2 -right-2 h-5 min-w-5 px-1 rounded-full flex items-center justify-center text-[11px]"
+                    >
+                      {unreadMessageCount > 9 ? '9+' : unreadMessageCount}
+                    </Badge>
+                  )}
                 </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
@@ -789,7 +796,7 @@ export default function MyTherapist() {
           <TabsContent value="sessions" className="mt-4 space-y-3">
             {sessionsLoading ? (
               <div className="flex items-center justify-center py-8">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+                <BrandLoader className="h-6 w-6" />
               </div>
             ) : sessions.length === 0 ? (
               <Card className="border-dashed">
@@ -875,7 +882,7 @@ export default function MyTherapist() {
               <CardContent>
                 {loadingAvailability ? (
                   <div className="flex items-center justify-center py-6">
-                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                    <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
                   </div>
                 ) : nextOccurrences.length === 0 ? (
                   <div className="text-center py-6 text-sm text-muted-foreground">
@@ -935,7 +942,7 @@ export default function MyTherapist() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
-              {submittingRequest && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {submittingRequest && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
               {t('myTherapist.sendRequest')}
             </Button>
           </DialogFooter>
@@ -964,7 +971,7 @@ export default function MyTherapist() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitCompletion} disabled={submittingCompletion} className="gap-2">
-              {submittingCompletion && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {submittingCompletion && <BrandLoader className="h-3.5 w-3.5 animate-spin" />}
               <CheckCircle2 className="h-3.5 w-3.5" />
               {t('myTherapist.markComplete')}
             </Button>

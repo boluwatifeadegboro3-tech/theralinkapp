@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { MessageSquare, Sparkles, Lock } from 'lucide-react';
+import { MessageSquare, Lock } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
@@ -31,7 +32,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
         className="mx-4 mb-4 p-4 rounded-lg bg-destructive/10 border border-destructive/30"
       >
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5 text-destructive" />
           </div>
           <div className="flex-1">
@@ -44,7 +45,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
               className="mt-3"
               onClick={() => onUpgradeClick?.()}
             >
-              <Sparkles className="w-4 h-4 mr-2" />
+              <TheralinkMark className="w-4 h-4 mr-2" />
               {t('usageLimitBanner.upgradeToPremium')}
             </Button>
           </div>
@@ -73,7 +74,7 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             className="h-7 text-xs"
             onClick={() => onUpgradeClick?.()}
           >
-            <Sparkles className="w-3 h-3 mr-1" />
+            <TheralinkMark className="w-3 h-3 mr-1" />
             {t('usageLimitBanner.upgrade')}
           </Button>
         </div>

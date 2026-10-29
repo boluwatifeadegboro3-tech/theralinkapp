@@ -2,20 +2,23 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { CheckCircle2, Circle, Play, ChevronDown, Flame, Target, Sparkles, Repeat, TrendingUp, TrendingDown, Minus, type LucideIcon } from 'lucide-react';
+import { ChevronDown, Flame, Target } from 'lucide-react';
+import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
+import { CardHeader } from '@/components/growth/CardHeader';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem } from '@/hooks/useProgressStory';
+import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem, type HabitImpactItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-import { useActiveGoal, useGoalProgressSince, daysBetween, goalAreaLabel, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
+import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
@@ -73,274 +76,6 @@ function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand 
   );
 }
 
-const CHANGE_ICON: Record<ChangeItem['direction'], LucideIcon> = { up: TrendingUp, down: TrendingDown, flat: Minus };
-
-function ChangeRow({ item }: { item: ChangeItem }) {
-  const { t } = useTranslation('dashboard');
-  const Icon = CHANGE_ICON[item.direction];
-  const badgeClass = item.direction === 'flat' ? 'bg-muted text-muted-foreground' : item.good ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive';
-  return (
-    <div className="flex gap-3 border-t border-border py-3.5 first:border-0">
-      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${badgeClass}`}>
-        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-      </span>
-      <div>
-        <p className="text-sm leading-6">{item.sentence}</p>
-        <p className="text-xs text-muted-foreground">{item.direction === 'flat' ? t('growthPage.changeStatus.flat') : item.good ? t('growthPage.changeStatus.good') : t('growthPage.changeStatus.worth')}</p>
-      </div>
-    </div>
-  );
-}
-
-const PATTERN_DOT: Record<PatternItem['signal'], string> = {
-  notice: 'bg-amber-500',
-  steady: 'bg-primary',
-  early: 'border border-muted-foreground bg-transparent',
-};
-const GOING_WELL_DOT: Record<PatternItem['signal'], string> = {
-  notice: 'bg-emerald-600',
-  steady: 'bg-emerald-600',
-  early: 'border border-emerald-600/60 bg-transparent',
-};
-
-function PatternCard({ item, tone = 'pattern' }: { item: PatternItem; tone?: 'pattern' | 'positive' }) {
-  const { t } = useTranslation('dashboard');
-  const [expanded, setExpanded] = useState(false);
-  const canExpand = item.occurredOn.length > 0;
-  const dot = tone === 'positive' ? GOING_WELL_DOT[item.signal] : PATTERN_DOT[item.signal];
-
-  return (
-    <div className={`rounded-xl border p-4 ${tone === 'positive' ? 'border-emerald-600/20 bg-emerald-600/[0.04]' : 'border-border bg-background'}`}>
-      <button
-        type="button"
-        onClick={() => canExpand && setExpanded((value) => !value)}
-        aria-expanded={canExpand ? expanded : undefined}
-        className={`flex w-full items-center gap-3 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
-      >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted">
-          <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-        </span>
-        <p className="flex-1 font-medium capitalize">{item.label}</p>
-        <span className="shrink-0 text-xs text-muted-foreground">{t('growthPage.timesCount', { count: item.count })}</span>
-        {canExpand && <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />}
-      </button>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.why}</p>
-      {expanded && canExpand && (
-        <div className="mt-3 space-y-3 border-t border-border pt-3">
-          {item.relatedTo.length > 0 && (
-            <p className="text-xs leading-5 text-muted-foreground">
-              {t('growthPage.oftenComesUpWith', { labels: item.relatedTo.join(', ') })}
-            </p>
-          )}
-          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.mentionedOn')}</p>
-          {item.occurredOn.map((occurrence, index) => (
-            <div key={`${occurrence.date}-${index}`}>
-              <p className="text-xs font-semibold text-foreground">
-                {occurrence.href ? (
-                  <Link to={occurrence.href} className="underline decoration-dotted underline-offset-2 hover:text-primary">
-                    {occurrence.date}
-                  </Link>
-                ) : occurrence.date}
-              </p>
-              {occurrence.note && <p className="mt-0.5 text-xs leading-5 italic text-muted-foreground">&ldquo;{occurrence.note}&rdquo;</p>}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function PatternList({ items, maxVisible = 3, tone = 'pattern' }: { items: PatternItem[]; maxVisible?: number; tone?: 'pattern' | 'positive' }) {
-  const { t } = useTranslation('dashboard');
-  const [showAll, setShowAll] = useState(false);
-  const rest = items.slice(maxVisible);
-  const visible = showAll ? items : items.slice(0, maxVisible);
-
-  return (
-    <div className="mt-5 space-y-3">
-      {visible.map((item) => <PatternCard key={item.label} item={item} tone={tone} />)}
-      {!showAll && rest.length > 0 && (
-        <button
-          type="button"
-          onClick={() => setShowAll(true)}
-          className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border px-4 py-3 text-left text-sm text-muted-foreground hover:border-foreground/30"
-        >
-          <span>{t('growthPage.seeMorePatterns', { count: rest.length, labels: rest.map((item) => item.label).join(', ') })}</span>
-          <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        </button>
-      )}
-    </div>
-  );
-}
-
-function CarryingTrendRow({ item }: { item: CarryingTrendItem }) {
-  const badgeClass = item.trend === 'easing' ? 'bg-primary/10 text-primary' : item.trend === 'harder' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground';
-  const Icon = item.trend === 'easing' ? TrendingUp : item.trend === 'harder' ? TrendingDown : item.trend === 'new' ? Sparkles : Minus;
-  return (
-    <div className="rounded-xl border border-border bg-background p-4">
-      <div className="flex items-center gap-3">
-        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${badgeClass}`}>
-          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-        <p className="flex-1 font-medium capitalize">{item.label}</p>
-      </div>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
-    </div>
-  );
-}
-
-function CardHeader({ title, subtitle, icon: Icon }: { title: string; subtitle?: string; icon?: LucideIcon }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      {Icon && (
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-          <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
-        </span>
-      )}
-      <div className="min-w-0">
-        <h2 className="font-display text-xl">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p>}
-      </div>
-    </div>
-  );
-}
-
-const EXPLORING_VISIBLE = 3;
-
-function HelpsCard({ helps }: { helps: HelpItem[] }) {
-  const { t } = useTranslation('dashboard');
-  const [showAllExploring, setShowAllExploring] = useState(false);
-  const proven = helps.filter((item) => item.status === 'helped before');
-  const allExploring = helps.filter((item) => item.status !== 'helped before');
-  const exploring = showAllExploring ? allExploring : allExploring.slice(0, EXPLORING_VISIBLE);
-  const exploringRest = allExploring.length - exploring.length;
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader title={t('growthPage.sections.helpsTitle')} subtitle={t('growthPage.sections.helpsSubtitle')} icon={Sparkles} />
-      {helps.length ? (
-        <div className="mt-4 space-y-5">
-          {proven.length > 0 && (
-            <div>
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-primary">{t('growthPage.helpsGroups.proven')}</p>
-              <div className="mt-2.5 space-y-2.5">{proven.map((item) => <HelpRow key={item.label} item={item} />)}</div>
-            </div>
-          )}
-          {allExploring.length > 0 && (
-            <div>
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">{t('growthPage.helpsGroups.exploring')}</p>
-              <div className="mt-2.5 space-y-2">{exploring.map((item) => <HelpRow key={item.label} item={item} />)}</div>
-              {!showAllExploring && exploringRest > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllExploring(true)}
-                  className="mt-2 text-xs font-medium text-muted-foreground hover:text-foreground"
-                >
-                  {t('growthPage.showMoreExploring', { count: exploringRest })}
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      ) : <Learning text={t('growthPage.learning.helps')} />}
-    </div>
-  );
-}
-
-/**
- * One tabbed card for everything the check-in history itself surfaces —
- * recurring patterns, what's going well, and what's trending differently —
- * instead of three separate cards each repeating their own header chrome
- * and legend. What's changing's "Carrying" sub-section lives inside its
- * tab rather than as a nested card-within-a-card.
- */
-function PatternsTabsCard({ patterns, goingWell, changes, carryingTrends }: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[] }) {
-  const { t } = useTranslation('dashboard');
-  const [tab, setTab] = useState<'patterns' | 'goingWell' | 'changing'>('patterns');
-
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-          <Repeat className="h-4 w-4 text-primary" aria-hidden="true" />
-        </span>
-        <h2 className="font-display text-xl">{t('growthPage.sections.combinedPatternsTitle')}</h2>
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'patterns'} onClick={() => setTab('patterns')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'patterns' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.patterns')}</button>
-        <button type="button" role="tab" aria-selected={tab === 'goingWell'} onClick={() => setTab('goingWell')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'goingWell' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.goingWell')}</button>
-        <button type="button" role="tab" aria-selected={tab === 'changing'} onClick={() => setTab('changing')} className={`rounded-md px-2 py-2 text-xs font-semibold ${tab === 'changing' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{t('growthPage.tabs.changing')}</button>
-      </div>
-
-      {tab === 'patterns' && (
-        <>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.patternsSubtitle')}</p>
-          {patterns.length ? <>
-            <PatternList items={patterns} tone="pattern" />
-            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />{t('growthPage.legend.worthNoticing')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />{t('growthPage.legend.recurring')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-muted-foreground" />{t('growthPage.legend.earlyWatching')}</span>
-            </div>
-          </> : <Learning text={t('growthPage.learning.patterns')} />}
-        </>
-      )}
-
-      {tab === 'goingWell' && (
-        <>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.goingWellSubtitle')}</p>
-          {goingWell.length ? <>
-            <PatternList items={goingWell} tone="positive" />
-            <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-600" />{t('growthPage.legend.goingWellShowingUp')}</span>
-              <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full border border-emerald-600/60" />{t('growthPage.legend.earlyWatching')}</span>
-            </div>
-          </> : <Learning text={t('growthPage.learning.goingWell')} />}
-        </>
-      )}
-
-      {tab === 'changing' && (
-        <>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('growthPage.sections.changesSubtitle')}</p>
-          {changes.length ? <div className="mt-2 border-y border-border">{changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text={t('growthPage.learning.changes')} />}
-          <div className="mt-5 border-t border-border pt-4">
-            <p className="text-xs font-medium text-muted-foreground">{t('growthPage.carrying.title')}</p>
-            {carryingTrends.length > 0
-              ? <div className="mt-3 space-y-3">{carryingTrends.map((item) => <CarryingTrendRow key={item.id} item={item} />)}</div>
-              : <Learning text={t('growthPage.learning.carrying')} />}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-function HelpRow({ item }: { item: HelpItem }) {
-  const { t } = useTranslation('dashboard');
-  const proven = item.status === 'helped before';
-
-  return (
-    <div className={`flex items-center gap-3 rounded-xl border p-4 transition-colors ${proven ? 'border-primary/25 bg-primary/[0.04]' : 'border-border bg-background hover:border-primary/25'}`}>
-      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${proven ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
-        {proven ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-foreground">{item.label}</p>
-        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.sentence}</p>
-      </div>
-      {item.href && (
-        <Link
-          to={item.href}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold ${proven ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border text-foreground hover:border-primary/40 hover:text-primary'}`}
-        >
-          <Play className="h-3 w-3" aria-hidden="true" fill="currentColor" />
-          {proven ? t('growthPage.doItNow') : t('growthPage.tryIt')}
-        </Link>
-      )}
-    </div>
-  );
-}
-
 function StreakChip() {
   const { t } = useTranslation('dashboard');
   const { data: streak } = useCheckInStreak();
@@ -371,13 +106,10 @@ function FocusChip() {
   const { data: goal, isLoading } = useActiveGoal();
   if (isLoading) return null;
 
-  if (!goal) {
-    return (
-      <Link to="/focus/new" className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-3 py-1.5 text-xs text-muted-foreground hover:border-foreground/30">
-        <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('growthPage.focus.noneTitle')}
-      </Link>
-    );
-  }
+  // No pill when there's no active goal — the goal card below already
+  // covers this state on its own, once; a second "set a focus" button up
+  // here just repeats it.
+  if (!goal) return null;
 
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
   return (
@@ -391,15 +123,17 @@ function FocusChip() {
 }
 
 /**
- * The page's one goal-tied block. With an active goal, it shows real
- * progress against it (day count, movement vs. baseline, next checkpoint).
- * With none, it's an actual invite card rather than empty space — the
- * header's FocusChip above is just a status pill, so this is where "set a
- * focus" gets its one real call to action on the page. Calls
- * useActiveGoal()/useGoalProgressSince() directly rather than folding into
- * useProgressStory, since a goal's baseline comparison is intentionally
- * fixed to since-the-goal-started and must not drift when the range tabs
- * above change.
+ * The page's one goal-tied block. With an active goal, it's a condensed
+ * teaser — day count as a real progress bar, movement against baseline
+ * (only once there's enough data behind it), next checkpoint — the full
+ * checkpoint timeline and schedule already live on /focus/goal and aren't
+ * repeated here. With none, it's a single plain info line: no button,
+ * since setting a focus already has its own entry point (the dashboard's
+ * Today's Focus card) and a second "set a focus" link here just duplicated
+ * it. Calls useActiveGoal()/useGoalProgressSince() directly rather than
+ * folding into useProgressStory, since a goal's baseline comparison is
+ * intentionally fixed to since-the-goal-started and must not drift when
+ * the range tabs above change.
  */
 function GoalProgressSection() {
   const { t } = useTranslation('dashboard');
@@ -407,61 +141,56 @@ function GoalProgressSection() {
   const { data: progressSince } = useGoalProgressSince(goal);
   if (isLoading) return null;
 
-  if (!goal) {
-    return (
-      <section className="rounded-2xl border border-dashed border-border p-5">
-        <div className="flex items-start gap-3">
-          <Target className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-foreground">{t('growthPage.focus.noneTitle')}</p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{t('growthPage.focus.noneBody')}</p>
-            <Link to="/focus/new" className="mt-3 inline-block text-xs font-semibold text-primary hover:underline">
-              {t('growthPage.focus.noneTitle')}
-            </Link>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  // No goal, no card: setting a focus already has its own entry point (the
+  // dashboard's Today's Focus card), so a prompt repeating that here just
+  // added a section with nothing of its own to show.
+  if (!goal) return null;
 
   const current = progressSince?.current ?? null;
+  const checkInCount = progressSince?.checkInCount ?? 0;
   const movement = goalMovement(goal, current);
   const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
+  const pctElapsed = Math.max(0, Math.min(1, dayNumber / goal.timeframe_days));
   const today = new Date().toISOString().slice(0, 10);
   const checkpoint = nextCheckpoint(goal, today);
   const checkpointDays = checkpoint ? daysBetween(today, checkpoint.date) : null;
+  // Same 3-check-in floor useProgressStory.ts already applies everywhere
+  // else it compares a before/after — a one- or two-entry comparison can
+  // swing wildly and shouldn't read as a confident "better"/"harder" claim.
+  const showMovement = movement != null && checkInCount >= 3;
 
   return (
-    <section
-      className="rounded-2xl p-5 space-y-2"
-      style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}
-    >
-      <div className="flex items-center gap-2">
-        <Target className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-          {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
-        </p>
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+      <CardHeader title={t('growthPage.sections.focusTitle')} icon={Target} />
+      <p className="mt-3 text-sm font-semibold text-foreground">{goal.statement}</p>
+
+      <div className="mt-3">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <span>{t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}</span>
+          {checkpointDays != null && (
+            <span>{checkpointDays <= 0 ? t('growthPage.goalProgress.checkpointToday') : t('growthPage.goalProgress.checkpointIn', { count: checkpointDays })}</span>
+          )}
+        </div>
+        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full bg-primary" style={{ width: `${pctElapsed * 100}%` }} />
+        </div>
       </div>
-      <p className="text-sm font-semibold text-foreground">{goal.statement}</p>
-      {movement != null && (
-        <p className="text-xs text-muted-foreground">
-          {Math.abs(movement) < 0.5
+
+      {showMovement ? (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {Math.abs(movement!) < 0.5
             ? t('focusGoal.active.aboutTheSame')
-            : movement > 0
+            : movement! > 0
               ? t('focusGoal.active.better', { amount: movement })
-              : t('focusGoal.active.harder', { amount: Math.abs(movement) })}
+              : t('focusGoal.active.harder', { amount: Math.abs(movement!) })}
           {' '}
-          {t('growthPage.goalProgress.sinceArea', { area: goalAreaLabel(t, goal.area_key).toLowerCase() })}
+          {t('focusGoal.active.sinceStartedCount', { count: checkInCount })}
         </p>
+      ) : (
+        <p className="mt-3 text-xs text-muted-foreground">{t('focusGoal.active.notEnoughToCompare')}</p>
       )}
-      {checkpointDays != null && (
-        <p className="text-xs text-muted-foreground">
-          {checkpointDays <= 0
-            ? t('growthPage.goalProgress.checkpointToday')
-            : t('growthPage.goalProgress.checkpointIn', { count: checkpointDays })}
-        </p>
-      )}
-      <Link to="/focus/goal" className="inline-block text-xs font-medium text-primary">
+
+      <Link to="/focus/goal" className="mt-3 inline-block text-xs font-medium text-primary">
         {t('focusGoal.active.seeTheDetail')}
       </Link>
     </section>
@@ -474,10 +203,14 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, checkInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; summary: string; checkInCount: number }) {
+function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount, previousCheckInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number; previousCheckInCount: number }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
-  const delta = score != null && previousScore != null ? score - previousScore : null;
+  // Same 3-check-in floor as everywhere else on this page that compares a
+  // before/after — fewer than that on either side and a "▲48" badge reads
+  // far more confident than the data actually backs up.
+  const hasEnoughForDelta = checkInCount >= 3 && previousCheckInCount >= 3;
+  const delta = score != null && previousScore != null && hasEnoughForDelta ? score - previousScore : null;
   const ringLabel = score != null && band
     ? `${t('growthPage.scoreCard.title')}: ${score}/100 — ${bandLabel(t, band)}`
     : t('growthPage.scoreCard.title');
@@ -514,7 +247,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, summary, c
 
       <div className="mt-6 border-t border-border pt-5">
         <h2 className="mb-3 font-display text-lg text-foreground">{t("growthPage.moodTrend.title")}</h2>
-        <MoodTrendChart daily={daily} />
+        <MoodTrendChart daily={daily} sessionDates={sessionDates} />
       </div>
 
       {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
@@ -543,31 +276,49 @@ export default function Growth() {
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} summary={data.summary} checkInCount={data.checkInCount} />
+        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} />
 
         <GoalProgressSection />
 
-        <PatternsTabsCard patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carryingTrends={data.carryingTrends} />
+        <ProgressInsights data={data} />
 
-        <HelpsCard helps={data.helps} />
-
-        {/* Collapsed by default — its full shareable-image card and download/
-            share mechanics are unchanged underneath, just not competing with
-            the rest of the page on first load. */}
-        <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
-            {t('progress.monthInReview.seeSection')}
-            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="mt-4">
-            <MonthInReview />
-          </div>
-        </details>
-        <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-        <PrivacyNote />
+        {/* A tighter, lower-priority cluster for occasional/reference
+            content — recap, sharing, privacy — set apart from the insight
+            cards above by spacing alone, so the page reads "main content,
+            then extras" rather than seven equally-weighted sections in a row. */}
+        <div className="space-y-4 pt-2">
+          {/* Collapsed by default — its full shareable-image card and download/
+              share mechanics are unchanged underneath, just not competing with
+              the rest of the page on first load. */}
+          <details className="group border-t border-border pt-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-2xl text-foreground">
+              {t('progress.monthInReview.seeSection')}
+              <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="mt-4">
+              <MonthInReview />
+            </div>
+          </details>
+          <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
+          <PrivacyNote />
+        </div>
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }
 
-function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }
+function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[]; helps: HelpItem[] } }) {
+  const real = useRealLifeInsights();
+  return (
+    <InsightTabs
+      real={real.data}
+      patterns={data.patterns}
+      goingWell={data.goingWell}
+      changes={data.changes}
+      carrying={data.carryingTrends}
+      habitImpacts={data.habitImpacts}
+      helps={data.helps}
+      realHelps={real.data?.helps}
+    />
+  );
+}

@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useRef, useEffect } from 'react';
-import { Send, Loader2, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
+import { Send, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,11 +18,24 @@ import { Link } from 'react-router-dom';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { findCrisisCountry } from '@/config/crisisResources';
 
+// Must match the DB trigger's cap (enforce_message_length in
+// 20261016123000_cap_message_length.sql) — this is UX only, not enforcement.
+const MAX_MESSAGE_LENGTH = 2000;
+
 function formatDateSeparator(date: Date, t: (key: string) => string): string {
   if (isToday(date)) return t('chatWindow.dateToday');
   if (isYesterday(date)) return t('chatWindow.dateYesterday');
   if (differenceInDays(new Date(), date) < 7) return format(date, 'EEEE');
   return format(date, 'd MMM yyyy');
+}
+
+// "HH:MM" (24h, as stored) -> locale-formatted clock time for display.
+function formatClockTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  return format(d, 'h:mm a');
 }
 
 interface ChatWindowProps {
@@ -38,7 +52,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const { t } = useTranslation('communication');
   const { user } = useAuth();
   const { messages, loading, sending, sendMessage, markAsRead, status } =
-    useTherapistClientChat({ therapistClientId });
+    useTherapistClientChat({ therapistClientId, viewerRole });
   const [newMessage, setNewMessage] = useState('');
   const [showCrisisModal, setShowCrisisModal] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -48,9 +62,14 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const crisisCountry = findCrisisCountry(country);
 
   const isClient = viewerRole === 'client';
-  // Only block when billing is paused (status.reason === 'billing_locked').
-  // Therapist's per-client messaging toggle no longer blocks the UI.
-  const messagingBlocked = isClient && !status.allowed && status.reason === 'billing_locked';
+  const messagingBlocked = isClient && !status.allowed;
+  const billingBlocked = status.reason === 'billing_locked';
+  const quietHoursBlocked = status.reason === 'quiet_hours';
+  // Shown proactively even outside the window, so a client knows the
+  // schedule in advance rather than only discovering it when blocked.
+  const quietHoursNotice = isClient && status.quietHours?.enabled && !messagingBlocked
+    ? status.quietHours
+    : null;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -67,7 +86,11 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
     const messageToSend = newMessage;
     setNewMessage('');
     const result = await sendMessage(messageToSend);
-    if (result.ok && result.riskFlagged) {
+    if (!result.ok) {
+      // Give the typed text back instead of leaving the sender to retype it
+      // from memory — sendMessage already shows its own error toast.
+      setNewMessage(messageToSend);
+    } else if (result.riskFlagged) {
       setShowCrisisModal(true);
     }
     inputRef.current?.focus();
@@ -182,42 +205,74 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
       <div className="border-t p-4">
         {messagingBlocked ? (
           <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground mb-1">
-              {t('chatWindow.messagingPaused')}
-            </p>
-            <p>
-              {crisisCountry ? (
-                <Trans
-                  i18nKey="chatWindow.messagingPausedBodyWithNumber"
-                  ns="communication"
-                  values={{ emergencyNumber: crisisCountry.emergencyNumber }}
-                  components={{
-                    helpLink: <Link to="/get-help" className="underline text-primary" />,
-                    emergency: <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`} />,
-                  }}
-                />
-              ) : (
-                <Trans
-                  i18nKey="chatWindow.messagingPausedBodyNoNumber"
-                  ns="communication"
-                  components={{
-                    helpLink: <Link to="/get-help" className="underline text-primary" />,
-                  }}
-                />
-              )}
-            </p>
+            {billingBlocked ? (
+              <>
+                <p className="font-medium text-foreground mb-1">
+                  {t('chatWindow.messagingPaused')}
+                </p>
+                <p>
+                  {crisisCountry ? (
+                    <Trans
+                      i18nKey="chatWindow.messagingPausedBodyWithNumber"
+                      ns="communication"
+                      values={{ emergencyNumber: crisisCountry.emergencyNumber }}
+                      components={{
+                        helpLink: <Link to="/get-help" className="underline text-primary" />,
+                        emergency: <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                      }}
+                    />
+                  ) : (
+                    <Trans
+                      i18nKey="chatWindow.messagingPausedBodyNoNumber"
+                      ns="communication"
+                      components={{
+                        helpLink: <Link to="/get-help" className="underline text-primary" />,
+                      }}
+                    />
+                  )}
+                </p>
+              </>
+            ) : quietHoursBlocked && status.quietHours ? (
+              <>
+                <p className="font-medium text-foreground mb-1">
+                  {t('chatWindow.quietHoursTitle')}
+                </p>
+                <p>
+                  {t('chatWindow.quietHoursBody', {
+                    start: formatClockTime(status.quietHours.start_time),
+                    end: formatClockTime(status.quietHours.end_time),
+                  })}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-medium text-foreground mb-1">
+                  {t('chatWindow.messagingDisabledTitle')}
+                </p>
+                <p>{t('chatWindow.messagingDisabledBody')}</p>
+              </>
+            )}
           </div>
         ) : (
           <>
+            {quietHoursNotice && (
+              <p className="text-xs text-muted-foreground mb-2">
+                {t('chatWindow.quietHoursNotice', {
+                  start: formatClockTime(quietHoursNotice.start_time),
+                  end: formatClockTime(quietHoursNotice.end_time),
+                })}
+              </p>
+            )}
             <div className="flex gap-2 items-end">
               <Textarea
                 ref={inputRef}
                 value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
+                onChange={(e) => setNewMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
                 onKeyDown={handleKeyDown}
                 placeholder={t('chatWindow.messagePlaceholder')}
                 className="min-h-[44px] max-h-[120px] resize-none"
                 rows={1}
+                maxLength={MAX_MESSAGE_LENGTH}
               />
               <Button
                 onClick={handleSend}
@@ -227,17 +282,24 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 className="shrink-0"
               >
                 {sending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <BrandLoader className="h-4 w-4 animate-spin" />
                 ) : (
                   <Send className="h-4 w-4" />
                 )}
               </Button>
             </div>
-            {isClient && (
-              <p className="mt-2 text-[11px] text-muted-foreground">
-                {t('chatWindow.willSeeThisNote')}
-              </p>
-            )}
+            <div className="mt-2 flex items-center justify-between gap-2">
+              {isClient ? (
+                <p className="text-[11px] text-muted-foreground">
+                  {t('chatWindow.willSeeThisNote')}
+                </p>
+              ) : <span />}
+              {newMessage.length > MAX_MESSAGE_LENGTH * 0.9 && (
+                <p className="text-[11px] text-muted-foreground shrink-0">
+                  {newMessage.length}/{MAX_MESSAGE_LENGTH}
+                </p>
+              )}
+            </div>
           </>
         )}
       </div>

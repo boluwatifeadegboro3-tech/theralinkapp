@@ -8,6 +8,10 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import {
   AssessmentType,
   getAssessmentInfo,
   useClinicalAssessments
@@ -103,9 +107,29 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               <CardTitle>{info.name}</CardTitle>
               <CardDescription>{info.fullName}</CardDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={onCancel}>
-              {t('common:actions.cancel')}
-            </Button>
+            {responses.some((r) => r !== null) ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="sm">
+                    {t('common:actions.cancel')}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t('questionnaire.cancelConfirmTitle')}</AlertDialogTitle>
+                    <AlertDialogDescription>{t('questionnaire.cancelConfirmDescription')}</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t('questionnaire.cancelConfirmKeepGoing')}</AlertDialogCancel>
+                    <AlertDialogAction onClick={onCancel}>{t('questionnaire.cancelConfirmDiscard')}</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : (
+              <Button variant="ghost" size="sm" onClick={onCancel}>
+                {t('common:actions.cancel')}
+              </Button>
+            )}
           </div>
           <Progress value={progress} className="mt-4" />
           <p className="text-sm text-muted-foreground mt-2">
@@ -132,7 +156,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
 
                 {isCriticalQuestion && (
                   <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-800">
-                    <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-amber-800 dark:text-amber-200">
                         {t('questionnaire.importantQuestion')}

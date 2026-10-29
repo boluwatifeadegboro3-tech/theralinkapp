@@ -219,7 +219,25 @@
     "takeAMoment": "Prenez un moment. Vous êtes ici. Tout va bien.",
     "tryAnotherExercise": "Essayer un Autre Exercice",
     "feelingBetter": "Je Me Sens Mieux",
-    "stillStrugglingTalk": "Toujours difficile ? Parlons-en"
+    "stillStrugglingTalk": "Toujours difficile ? Parlons-en",
+    "breathingHowToSummary": "Un rythme de respiration guidé qui ralentit ton rythme cardiaque : inspire, retiens, expire, répété sur trois cycles.",
+    "breathingHowToSteps": [
+      "Suis le cercle et l'instruction à l'écran : inspire, retiens, puis expire.",
+      "Cela se répète sur trois cycles — ça continue tout seul, rien à toucher.",
+      "L'exercice se termine tout seul après le dernier cycle."
+    ],
+    "groundingHowToSummary": "La technique 5-4-3-2-1 : remarque quelque chose à travers chacun de tes sens, à tour de rôle, pour ramener ton attention dans la pièce.",
+    "groundingHowToSteps": [
+      "Suis chaque consigne à mesure qu'elle apparaît : vue, toucher, ouïe, odorat, puis goût.",
+      "Remarque simplement ce qui est vraiment là ; rien à écrire ni à toucher.",
+      "Ça passe au sens suivant tout seul après le court minuteur de chaque consigne."
+    ],
+    "bodyScanHowToSummary": "Un scan corporel rapide : déplace ton attention à travers chaque partie de ton corps, à tour de rôle, en relâchant la tension au fur et à mesure.",
+    "bodyScanHowToSteps": [
+      "Suis chaque consigne à mesure qu'elle apparaît, des pieds jusqu'au front.",
+      "Remarque et relâche simplement la tension là où on te le dit — rien à écrire ni à toucher.",
+      "Ça avance tout seul après chaque court minuteur."
+    ]
   },
   "analysis.fallbackOpening": "Je t'entends. Il faut du courage pour partager ce qui se passe à l'intérieur. Travaillons cela ensemble. qu'est-ce qui te semble le plus accablant en ce moment ?",
   "analysis.fallbackReply1": "Ça a l'air vraiment lourd. Quand tu seras prêt(e), j'aimerais en savoir plus.",

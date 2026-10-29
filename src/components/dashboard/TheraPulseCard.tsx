@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, X, ArrowRight, Loader2 } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { toast } from '@/hooks/use-toast';
 
 // Thera Pulse — a short adaptive conversation. Answers save to
@@ -160,7 +162,7 @@ export default function TheraPulseCard() {
       <CardContent className="p-4 sm:p-5 space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-medium text-primary">
-            <Sparkles className="h-3.5 w-3.5" />
+            <TheralinkMark className="h-3.5 w-3.5" />
             {t('theraPulseCard.label')}
           </div>
           <button type="button" aria-label={t('theraPulseCard.dismissAriaLabel')} onClick={dismiss} className="text-muted-foreground hover:text-foreground">
@@ -239,7 +241,7 @@ export default function TheraPulseCard() {
 
             {saving && (
               <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                <Loader2 className="h-3 w-3 animate-spin" /> {t('theraPulseCard.thinking')}
+                <BrandLoader className="h-3 w-3 animate-spin" /> {t('theraPulseCard.thinking')}
               </div>
             )}
           </>

@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Copy, Check, RefreshCw, Share2, Link2, Loader2, ChevronDown } from 'lucide-react';
+import { Copy, Check, RefreshCw, Share2, Link2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -145,7 +146,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
           <Share2 className="h-4 w-4 mr-2" /> {t('therapistInviteLinkCard.share')}
         </Button>
         <Button type="button" variant="outline" onClick={rotate} disabled={rotating || loading} size="sm">
-          {rotating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
+          {rotating ? <BrandLoader className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
           {t('therapistInviteLinkCard.generateNewLink')}
         </Button>
       </div>

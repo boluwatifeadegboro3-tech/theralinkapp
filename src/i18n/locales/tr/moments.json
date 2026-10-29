@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Buradayım. Bu şu an.",
     "slowBodyScan": "Yavaş vücut taraması",
     "talkToThera": "Thera ile konuş",
-    "howItWorks": "Odaya geri dönmek için üç küçük çapa: nerede olduğunu söyle, hâlâ doğru olan bir şeyi fark et ve yaz. Duyularının tutunacak gerçek bir şeyi olduğunda ayrışma hafifler."
+    "howItWorks": "Odaya geri dönmek için üç küçük çapa: nerede olduğunu söyle, hâlâ doğru olan bir şeyi fark et ve yaz. Duyularının tutunacak gerçek bir şeyi olduğunda ayrışma hafifler.",
+    "anchor02Placeholder": "Ne fark ettin?",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla",
+    "continueStep": "Devam Et"
   },
   "anger": {
     "menuHeadingPlain": "Öfke bir",
@@ -675,7 +679,9 @@
     "underneathWord6": "karşılanmamış ihtiyaç",
     "namingEnough": "adlandırmak yeterli. cevap gerekmiyor.",
     "howItWorks": "Öfkenin konuşabilmeden önce gidecek bir yere ihtiyacı var. 90 saniye bedenini hareket ettir, filtresiz yaz, ya da altında ne olduğunu adlandır — şu an en doğru hissettireni.",
-    "imDone": "Bitirdim"
+    "imDone": "Bitirdim",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla"
   },
   "lonely": {
     "headingPlain": "Yalnızlık gerçek bir acıdır.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Gerçek bağlantının yerini tutmaz. Şu an sadece bir varlık.",
     "enoughForNow": "şimdilik bu kadar yeter",
     "done": "Bunu bir yerde söyledin. Bu az bir şey değil.",
-    "howItWorks": "Daha az yalnız hissetmenin üç yolu: birine söyleyeceğin şeyi yaz, asla göndermesen de; bir Circle'da insanlar bul; ya da Thera ile konuş. Hangisini istersen yap, hangi sırayla istersen."
+    "howItWorks": "Üç adım, birer birer: birine söyleyeceğin şeyi yaz, hiç göndermesen bile; sonra gerçek hayatta küçük bir bağlantı kur; ardından bunu Thera ile konuş, her zaman orada. İhtiyaç duyduğunda bir adımı atla.",
+    "stepProgress": "Adım {{current}} / {{total}}",
+    "skipStep": "Bu adımı atla"
   },
   "panicky": {
     "headingPlain": "Vücudun alarm veriyor.",

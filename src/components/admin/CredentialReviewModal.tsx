@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, XCircle, FileText, ExternalLink, Lock, ShieldCheck } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -246,7 +247,7 @@ export function CredentialReviewModal({
                 </h4>
                 {loadingUrls ? (
                   <div className="flex items-center gap-2 p-3 text-muted-foreground">
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <BrandLoader className="h-4 w-4 animate-spin" />
                     <span className="text-sm">{t('credentialReview.loadingDocumentLinks')}</span>
                   </div>
                 ) : (
@@ -350,7 +351,7 @@ export function CredentialReviewModal({
                 className="bg-success hover:bg-success/90"
               >
                 {processing ? (
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  <BrandLoader className="h-4 w-4 mr-2 animate-spin" />
                 ) : (
                   <CheckCircle2 className="h-4 w-4 mr-2" />
                 )}
@@ -370,7 +371,7 @@ export function CredentialReviewModal({
                 disabled={processing || !rejectionReason.trim()}
               >
                 {processing ? (
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  <BrandLoader className="h-4 w-4 mr-2 animate-spin" />
                 ) : (
                   <XCircle className="h-4 w-4 mr-2" />
                 )}

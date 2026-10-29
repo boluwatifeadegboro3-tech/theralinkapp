@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "该来访者已关闭与治疗师的AI共享。",
     "soapDraftReady": "SOAP草稿已就绪，请按需编辑。",
     "aiDraftReady": "AI草稿已就绪，请按需编辑。",
-    "draftFailedFallback": "无法生成草稿"
+    "draftFailedFallback": "无法生成草稿",
+    "customThemePlaceholder": "添加自定义主题…",
+    "noDetailsRecorded": "未记录任何详情。"
   },
   "sessionPrep": {
     "title": "AI 会话准备",
@@ -401,7 +403,9 @@
       "goals": "治疗目标",
       "observations": "观察",
       "sessions": "视频会话",
-      "availability": "可用性"
+      "availability": "可用性",
+      "prep": "会谈准备",
+      "activity": "活动"
     },
     "goals": {
       "title": "治疗目标",
@@ -520,7 +524,29 @@
     "scheduleNotSet": "排程未设置",
     "today": "今天",
     "tomorrow": "明天",
-    "at": "于"
+    "at": "于",
+    "addNotePlaceholder": "记录关于这个圈子的备注…",
+    "anonymousMember": "成员",
+    "incidentType": {
+      "boundary_violation": "边界侵犯",
+      "harassment": "骚扰",
+      "medical_advice": "医疗建议",
+      "other": "其他",
+      "self_harm_language": "自残相关言论",
+      "spam": "垃圾信息"
+    },
+    "loggedByYou": "由您记录",
+    "memberActive": "活跃",
+    "noMembers": "暂无成员。",
+    "noReports": "此圈子暂无举报。",
+    "noteLogged": "备注已记录",
+    "paidOn": "已于 {{date}} 支付",
+    "payoutHistory": "付款历史",
+    "payoutHistoryDesc": "您的主持工作的批量付款记录。",
+    "reportedBy": "由 {{name}} 举报",
+    "sessionsLower": "次会话",
+    "viewMembers": "成员",
+    "viewReports": "举报"
   },
   "engagement": {
     "title": "参与度评分",
@@ -567,7 +593,11 @@
     "acceptError": "确认会话失败",
     "proposalDeclined": "提议已拒绝",
     "declineError": "拒绝提议失败",
-    "proposedOn": "提议日期"
+    "proposedOn": "提议日期",
+    "acceptErrorAlreadyHandled": "此提议已被回复。",
+    "acceptErrorExpired": "此提议已过期。请让您的治疗师发送新的时间。",
+    "acceptErrorNotFound": "此提议已不存在。",
+    "alreadyHandled": "此提议已被处理——正在刷新。"
   },
   "verification": {
     "title": "验证状态",
@@ -577,7 +607,7 @@
     "submitCredentials": "提交凭证"
   },
   "connectionsPage": {
-    "metaTitle": "连接 · TheraLink",
+    "metaTitle": "连接 · Theralink",
     "metaDescription": "管理您的治疗师连接和待处理请求。",
     "title": "连接",
     "pending": "待处理",
@@ -862,6 +892,13 @@
         "label": "从不（来访者自行使用）",
         "clientCopy": "你的治疗师不会查看你的 Theralink 记录。这是属于你自己反思的空间。"
       }
+    },
+    "quietHours": {
+      "heading": "免打扰时段",
+      "description": "选择客户无法向您发送消息的每日时间段。",
+      "from": "从",
+      "to": "到",
+      "timezoneNote": "基于您的时区（{{timezone}}）。"
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "请重试。",
     "openWorkspace": "打开工作区",
     "openWorkspaceDesc": "疗程笔记、议程、任务和临床工具，全部集中在一处。",
-    "defaultClientName": "客户"
+    "defaultClientName": "客户",
+    "moodLabel": "心情",
+    "stressLabel": "压力"
   },
   "sessionSavingsCard": {
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",
     "hero": "治疗师通过阅读 Theralink 的疗程前摘要，而不是要求客户重新讲述，每次疗程可节省<1>约 10-15 分钟</1>。"
-  },
-  "submittedScreen": {
-    "cardTitle": "您的申请正在我们的临床审核团队手中",
-    "cardDescription": "感谢您花时间提交申请。每一份申请都会由我们团队成员仔细审阅。",
-    "applicationReceived": "申请已收到",
-    "signedInAs": "以 <mono>{{email}}</mono> 身份登录",
-    "submissionOnFile": "您的申请已安全存档。",
-    "reviewTimeTitle": "常规审核时间",
-    "reviewTimeBody": "通常在几分钟内完成，最长不超过 24 小时。我们优先保证审核质量而非速度——部分申请可能需要更长时间。",
-    "whatsNextTitle": "接下来会发生什么",
-    "whatsNextBody": "临床审核员会验证您的资质，随后您的治疗师控制台会在您下次登录时自动解锁。",
-    "howWeReachYouTitle": "我们将如何联系您",
-    "howWeReachYouBody": "您将通过邮件收到审核结果。如需其他信息，我们会直接联系您——请不要主动联系支持团队询问进度。",
-    "whileYouWaitTitle": "在等待期间",
-    "whileYouWaitBody": "欢迎您以客户的视角体验 Theralink，这是了解未来客户感受的最快方式。",
-    "exploreWhileYouWait": "在等待期间探索 Theralink",
-    "contactSupport": "联系支持团队",
-    "orEmail": "或发邮件至 <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "下载我的数据",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "查看待处理请求",
     "viewProfile": "查看资料",
     "loadErrorTitle": "无法加载治疗师列表",
-    "loadErrorDesc": "加载治疗师目录时出现问题。请重试。"
+    "loadErrorDesc": "加载治疗师目录时出现问题。请重试。",
+    "cancelErrorDesc": "取消请求时出了点问题，请重试。",
+    "cancelErrorTitle": "无法取消请求",
+    "requestErrorDesc": "发送请求时出了点问题，请重试。",
+    "requestErrorTitle": "无法发送请求"
   },
   "pending": {
     "signOut": "退出登录",
@@ -1958,6 +1983,20 @@
       "description": "我们目前暂时无法批准您的申请。",
       "reasonLabel": "原因",
       "reapply": "重新申请"
+    },
+    "publicListing": {
+      "title": "尚未公开展示",
+      "body": "您的资料（包括是否接受新客户）已保存，但在您的申请获批之前不会出现在“寻找治疗师”页面中。"
+    },
+    "revoked": {
+      "title": "治疗师权限已被移除",
+      "description": "你的治疗师控制台权限已被移除。你仍可以作为客户使用 Theralink，或在下方重新申请。",
+      "reapply": "重新申请"
+    },
+    "error": {
+      "title": "无法加载你的申请状态",
+      "description": "检查你的申请时出了点问题。可能是你的网络连接，也可能是我们这边的问题。",
+      "retry": "重试"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "目前暂不接受新客户。",
       "joinWaitlist": "重新接受时通知我",
       "onWaitlist": "您已加入候补名单——我们会通知您",
-      "leaveWaitlist": "退出候补名单"
+      "leaveWaitlist": "退出候补名单",
+      "gateNotice": "在您发送连接请求之前，我们要求每位客户填写一份简短的接案表，以便{{name}}从第一条消息开始就了解您的情况。"
     },
     "toasts": {
       "requestSentTitle": "请求已发送",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "取消请求失败。",
       "waitlistJoinedTitle": "您已加入候补名单",
       "waitlistJoinedDesc": "一旦他们重新开始接受新客户，我们会立即发邮件通知您。",
-      "waitlistLeftTitle": "已从候补名单中移除"
+      "waitlistLeftTitle": "已从候补名单中移除",
+      "alreadyConnected": "您已经与这位治疗师建立了连接。",
+      "alreadyPending": "您已经有一个发给这位治疗师的待处理请求。"
     },
     "verifiedBadge": "已验证",
     "yearsExperience": "{{years}}+ 年经验",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "可选，但建议填写。客户会更信任列明的资质。",
       "qualificationsPlaceholder": "例如：心理咨询学硕士",
       "add": "添加",
-      "yearsExperienceLabel": "从业年限",
-      "yearsExperienceHint": "可选。",
-      "yearsExperiencePlaceholder": "例如：8"
+      "yearsExperienceLabel": "从业年限（必填）",
+      "yearsExperienceHint": "客户会在您的资料中看到这项信息。",
+      "yearsExperiencePlaceholder": "例如：8",
+      "agreementCheckboxPrefix": "我已阅读并同意",
+      "agreementLinkText": "治疗师协议",
+      "govIdHint": "仅用于在批准前验证您的身份一次。安全存储——绝不会向客户展示。",
+      "govIdLabel": "政府颁发的身份证件 *",
+      "govIdReplace": "更换证件",
+      "govIdTooLargeDesc": "请上传小于 10MB 的文件。",
+      "govIdTooLargeTitle": "文件过大",
+      "govIdUpload": "上传证件",
+      "govIdUploading": "上传中…"
     },
     "step3": {
       "photoLabel": "档案照片 *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "可选。",
       "feePlaceholder": "例如：60",
       "slidingScaleLabel": "提供浮动收费",
-      "availabilityLabel": "常规可预约时段",
+      "availabilityLabel": "常规可预约时段 *",
       "acceptingClientsLabel": "目前正在接受新客户"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "最多 1200 个字符",
       "whoIWorkWithRequired": "请描述与您最合适的客户类型",
       "availabilitySummaryRequired": "请添加简短的可预约时间说明",
-      "hourlyRateRequired": "请填写每小时收费"
+      "hourlyRateRequired": "请填写每小时收费",
+      "firstSessionExpectationsRequired": "让客户了解首次会话可以期待什么（至少 10 个字符）",
+      "treatmentPhilosophyRequired": "分享一些您的治疗理念（至少 10 个字符）",
+      "welcomeMessageRequired": "为您的个人资料添加一条简短的欢迎语（至少 10 个字符）",
+      "availabilityWindowsRequired": "请至少选择一个您通常有空的时间"
     },
     "wizardSteps": {
       "account": "账户",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "例如：工作日晚上线上服务，周二和周四下午线下面谈。",
         "currencyRateLabel": "货币与每小时收费 *",
         "currencyPlaceholder": "货币",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "点击您通常有空接待来访者的时间。将显示在您的公开资料中——您可以随时更新。"
       },
       "sub6": {
         "intro": "以下所有内容均为可选。您填写的字段将显示在您的公开档案上，帮助客户判断您是否合适。",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "标记为未付款",
     "fetchError": "无法加载费用记录，请重试。",
     "updateError": "无法更新该费用记录，请重试。"
+  },
+  "clientDetailPanel": {
+    "overview": "概览",
+    "chat": "聊天",
+    "chatUnavailableExternal": "外部（非 Theralink）客户无法使用聊天功能。"
   }
 }

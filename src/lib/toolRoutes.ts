@@ -84,6 +84,10 @@ const MAP: Record<string, ToolRouteEntry> = {
   communication_template_favorite: { toolsKey: 'communicationTemplates', route: '/tools?tool=communication-templates', category: 'relationships', isTool: true },
   crisis_coping_plan: { toolsKey: 'crisisCopingPlan', route: '/tools?tool=crisis-plan', category: 'safetyPlanning', isTool: true },
   inner_critic_translator: { toolsKey: 'innerCriticTranslator', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
+  opposite_action: { itemKey: 'oppositeAction', route: '/tools?tool=opposite-action', category: 'emotions', isTool: true },
+  values_compass: { itemKey: 'valuesCompass', route: '/tools?tool=values-compass', category: 'behaviourChange', isTool: true },
+  joy_menu: { itemKey: 'joyMenu', route: '/tools?tool=joy-menu', category: 'burnout', isTool: true },
+  leaves_on_stream: { itemKey: 'leavesOnStream', route: '/tools?tool=leaves-stream', category: 'thinking', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };

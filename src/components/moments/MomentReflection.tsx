@@ -1,21 +1,36 @@
-import { useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
+import { ArrowRight, LifeBuoy } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
+import { completeFocusRecommendation } from '@/lib/focusActionPlan';
+import { advanceRightNowSequence } from '@/lib/rightNowSequence';
+import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 
 interface MomentReflectionProps {
   momentId: string;
+  /** What the person wrote on this moment's own screen, if any — forwarded
+   * onto the pooled "Talk to Thera" action's URL so Thera has it as context,
+   * the same way each moment's own explicit Talk-to-Thera link already does. */
+  theraRef?: string;
   textColor?: string;
   pillBg?: string;
   pillBorder?: string;
   pillText?: string;
   accentColor?: string;
+  /**
+   * False when the person skipped this step's activity (e.g. pressed
+   * "Stop" before moving, "That's enough" before a single breath). A
+   * skipped step must not be marked done in the person's focus plan and
+   * must not advance the Right Now sequence — that would invent progress.
+   */
+  engaged?: boolean;
 }
 
 type Answer = 'better' | 'same' | 'worse';
@@ -149,16 +164,19 @@ function isSelfLink(to: string, currentPathname: string): boolean {
  */
 export function MomentReflection({
   momentId,
+  theraRef,
   textColor = 'rgba(42,38,32,0.7)',
   pillBg = 'rgba(255,255,255,0.6)',
-  pillBorder = 'rgba(74,124,106,0.25)',
+  pillBorder = 'hsl(var(--sage) / 0.25)',
   pillText = 'hsl(var(--forest))',
   accentColor = 'hsl(var(--sage))',
+  engaged = true,
 }: MomentReflectionProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const [savingReflection, setSavingReflection] = useState(false);
   const { user } = useAuth();
   const { logCompletion, logOutcome } = useActionCompletion();
@@ -167,6 +185,36 @@ export function MomentReflection({
   const [offeredKeys, setOfferedKeys] = useState<string[]>([]);
   const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
   const [rounds, setRounds] = useState(0);
+
+  // This step was opened from a Right Now sequence (see rightNowSequence.ts)
+  // — mark it done and, if other steps are still pending, skip straight to
+  // the next one instead of asking "how are you feeling now?" here.
+  const sequenceStepId = searchParams.get('from') === 'right_now' ? searchParams.get('step') : null;
+  const [sequenceAdvancing, setSequenceAdvancing] = useState(!!sequenceStepId);
+  const sequenceHandled = useRef(false);
+
+  useEffect(() => {
+    if (!sequenceStepId) return;
+    if (!engaged) {
+      // Nothing was done here, so nothing gets marked complete and the
+      // sequence stays put — the step can still be finished later. Just
+      // ask how they feel right here instead of jumping ahead.
+      setSequenceAdvancing(false);
+      return;
+    }
+    if (sequenceHandled.current) return;
+    sequenceHandled.current = true;
+    void (async () => {
+      await completeFocusRecommendation(sequenceStepId, user?.id);
+      const nextRoute = advanceRightNowSequence(sequenceStepId);
+      if (nextRoute) {
+        clearMomentState(user?.id, location.pathname);
+        navigate(nextRoute, { replace: true });
+      } else {
+        setSequenceAdvancing(false);
+      }
+    })();
+  }, [sequenceStepId, user?.id, navigate, engaged]);
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
@@ -256,6 +304,14 @@ export function MomentReflection({
     });
   };
 
+  if (sequenceAdvancing) {
+    return (
+      <p className="mt-10 text-center text-[13px] italic" style={{ color: textColor }}>
+        {t('reflection.movingOn', 'Saved. Opening your next step…')}
+      </p>
+    );
+  }
+
   if (answered === 'better') {
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
@@ -265,7 +321,7 @@ export function MomentReflection({
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
                style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
-            <Sparkles className="h-4 w-4" />
+            <TheralinkMark className="h-4 w-4" />
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {t('reflection.betterTitle')}
@@ -307,7 +363,7 @@ export function MomentReflection({
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
                style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
-            {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+            {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <TheralinkMark className="h-4 w-4" />}
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {title}
@@ -329,7 +385,11 @@ export function MomentReflection({
                 // reload genuinely restarts the moment from its first step.
                 <button
                   type="button"
-                  onClick={() => { window.location.href = currentAction.to!; }}
+                  onClick={() => {
+                    if (!currentAction.to) return;
+                    clearMomentState(user?.id, location.pathname);
+                    window.location.href = currentAction.to;
+                  }}
                   className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
                   style={{ background: accentColor, color: 'hsl(var(--cream))' }}
                 >
@@ -342,8 +402,22 @@ export function MomentReflection({
                     // Journaling and Cold Reset are genuinely separate features
                     // — once they finish there, bring them back here and ask
                     // "how are you now" instead of stranding them there.
-                    currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset')
-                      ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId.replace(/_/g, '-')}?reflect=1`)}`
+                    currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset') || currentAction.to.startsWith('/thera')
+                      ? withMomentReturn(
+                        // The pool's talkToThera entry has no built-in way to
+                        // carry what was written on this moment's own screen
+                        // — forward it the same way each moment's explicit
+                        // Talk-to-Thera link already does, so it isn't
+                        // silently dropped on this path.
+                        currentAction.key === 'talkToThera' && theraRef?.trim() && currentAction.to.startsWith('/thera')
+                          ? `${currentAction.to}&ref=${encodeURIComponent(theraRef.trim())}`
+                          : currentAction.to,
+                        (() => {
+                          const params = new URLSearchParams(location.search);
+                          params.set('reflect', '1');
+                          return `${location.pathname}?${params}`;
+                        })(),
+                      )
                       : currentAction.to
                   }
                   className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"

@@ -1,11 +1,13 @@
-// Hourly reminder runner: daily check-in reminder at each person's chosen
-// local hour, a weekly progress nudge, and reminders about their active focus.
+// Reminder runner, polled every 5 minutes: daily check-in reminder and
+// weekly progress nudge at each person's own chosen local time
+// (profiles.reminder_time), plus reminders about their active focus.
 // Delivery goes through the shared adapter in _shared/push.ts.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import {
   createWebPushSender,
-  localHour,
+  inReminderWindow,
   localWeekday,
   type PushMessage,
   type PushSubscriptionRow,
@@ -17,30 +19,12 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-cron-secret",
 };
 
-const WEEKLY_HOUR_OFFSET = 9; // weekly progress nudge lands Sunday 9am local
-
-// Maps Settings > "preferred nudge time" (profiles.preferred_nudge_time,
-// set via NudgeTimeCard.tsx) to a local hour for the daily check-in
-// reminder specifically — this is the one setting users can actually see
-// and change for "the nudge". push_reminder_hour remains the fallback for
-// anyone who hasn't set a preference, and still drives the focus reminder.
-const NUDGE_HOUR: Record<string, number> = { morning: 9, lunchtime: 13, evening: 19 };
-
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  const cronSecret = Deno.env.get("CRON_SECRET");
-  const provided = req.headers.get("x-cron-secret");
-  const authHeader = req.headers.get("Authorization") || "";
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const bearer = authHeader.replace(/^Bearer\s+/i, "");
-  // Only a verified secret is accepted. Unsigned JWT payloads are never
-  // trusted: anyone can craft a token whose role claim says service_role.
-  const isCron = Boolean(cronSecret && provided === cronSecret);
-  const isService = Boolean(serviceKey && bearer === serviceKey);
-  if (!isCron && !isService) {
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -65,11 +49,18 @@ serve(async (req) => {
     const { data: prefs, error: prefsError } = await supabase
       .from("user_preferences")
       .select(
-        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary",
+        "user_id, push_enabled, push_reminder_hour, push_daily_reminder, push_weekly_progress, push_goal_reminders, checkin_reminder_enabled, email_weekly_summary, email_progress_milestones",
       )
       .or("push_enabled.eq.true,checkin_reminder_enabled.eq.true,email_weekly_summary.eq.true");
     if (prefsError) throw prefsError;
 
+    // Check-in reminders are for clients only — therapists never get them.
+    const { data: therapistRows } = await supabase
+      .from("user_roles")
+      .select("user_id")
+      .eq("role", "therapist")
+      .in("user_id", (prefs || []).map((p: any) => p.user_id));
+    const therapistIds = new Set((therapistRows || []).map((r: any) => r.user_id));
     const userIds = (prefs || []).map((p: any) => p.user_id);
     if (userIds.length === 0) {
       return new Response(JSON.stringify({ success: true, sent: 0, reason: "nobody opted in" }), {
@@ -79,7 +70,7 @@ serve(async (req) => {
 
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, timezone, nickname, preferred_nudge_time")
+      .select("id, timezone, nickname, reminder_time")
       .in("id", userIds);
     const profileById = new Map((profiles || []).map((p: any) => [p.id, p]));
 
@@ -117,19 +108,26 @@ serve(async (req) => {
     // widen to the weekly-progress/focus-reminder messages too.
     const dailyReminderUserIds = new Set<string>();
     const weeklyProgressUserIds = new Set<string>();
+    // Users who already got a milestone notification in the last 7 days —
+    // milestones celebrate crossing a threshold, so one per week at most.
+    const { data: recentMilestones } = await supabase
+      .from("notifications")
+      .select("user_id")
+      .in("user_id", userIds)
+      .eq("kind", "progress_milestone")
+      .gte("created_at", weekAgo);
+    const recentlyMilestoned = new Set((recentMilestones || []).map((r: any) => r.user_id));
+    const milestoneUserIds = new Set<string>();
     for (const pref of prefs || []) {
       const profile: any = profileById.get(pref.user_id);
       const tz = profile?.timezone as string | null;
-      const hour = localHour(tz, now);
       const weekday = localWeekday(tz, now);
       const targetHour = Math.min(23, Math.max(0, pref.push_reminder_hour ?? 9));
-
-      // Daily check-in reminder goes out at the person's own preferred nudge
-      // time when they've set one; "off" mutes just this reminder, not the
-      // weekly/focus ones below. Unset falls back to the existing hour.
-      const nudgePref = profile?.preferred_nudge_time as string | null | undefined;
-      const nudgeOff = nudgePref === "off";
-      const nudgeHour = nudgePref && NUDGE_HOUR[nudgePref] != null ? NUDGE_HOUR[nudgePref] : targetHour;
+      // The one time-of-day preference users can actually see and change
+      // (NudgeTimeCard.tsx, profiles.reminder_time) — drives both the daily
+      // check-in reminder and the weekly progress nudge below, so "a gentle
+      // nudge at a time they choose" applies consistently to both.
+      const dueNow = inReminderWindow(profile?.reminder_time, tz, now);
 
       const goal: any = goalByUser.get(pref.user_id);
       const daysLeft = goal?.ends_on
@@ -138,13 +136,16 @@ serve(async (req) => {
           )
         : null;
 
-      // 1. Focus reminder — only when the focus is finishing.
+      // 1. Focus reminder — only when the focus is finishing. Now that this
+      // function runs every 5 minutes (not hourly) to support exact-time
+      // delivery below, `hour === targetHour` alone would fire 12 times in
+      // the matching hour — narrowed to the same 5-minute window check.
       if (
         pref.push_goal_reminders &&
         goal &&
         daysLeft !== null &&
         daysLeft <= 0 &&
-        hour === targetHour
+        inReminderWindow(`${String(targetHour).padStart(2, "0")}:00`, tz, now)
       ) {
         planned.set(pref.user_id, {
           title: "Your focus is ready to review",
@@ -160,7 +161,7 @@ serve(async (req) => {
       // Settings > Notifications "Weekly Progress Summary" switch) are
       // independent surfaces for the same message, same pattern as the
       // daily reminder above.
-      if ((pref.push_weekly_progress || pref.email_weekly_summary) && weekday === 0 && hour === WEEKLY_HOUR_OFFSET) {
+      if ((pref.push_weekly_progress || pref.email_weekly_summary) && weekday === 0 && dueNow) {
         const count = weekCounts.get(pref.user_id) || 0;
         weeklyProgressUserIds.add(pref.user_id);
         planned.set(pref.user_id, {
@@ -175,16 +176,15 @@ serve(async (req) => {
         continue;
       }
 
-      // 3. Daily check-in reminder — only if they have not checked in, and
-      // "off" mutes it even if push_daily_reminder/checkin_reminder_enabled
-      // is otherwise on. Either toggle is enough to qualify: push_daily_reminder
-      // (the browser-push preferences card) and checkin_reminder_enabled (the
-      // actual Settings > Notifications "Daily Check-in Reminder" switch) are
-      // independent surfaces for the same reminder.
+      // 3. Daily check-in reminder — only if they have not checked in.
+      // Either toggle is enough to qualify: push_daily_reminder (the
+      // browser-push preferences card) and checkin_reminder_enabled (the
+      // actual Settings > Notifications "Daily Check-in Reminder" switch)
+      // are independent surfaces for the same reminder.
       if (
         (pref.push_daily_reminder || pref.checkin_reminder_enabled) &&
-        !nudgeOff &&
-        hour === nudgeHour &&
+        !therapistIds.has(pref.user_id) &&
+        dueNow &&
         !checkedInSinceYesterday.has(pref.user_id)
       ) {
         const name = profile?.nickname ? `${profile.nickname}, ` : "";
@@ -195,6 +195,26 @@ serve(async (req) => {
           url: "/check-in",
           tag: "daily-check-in",
         });
+      }
+
+      // 4. Progress milestone — this is what the Settings > Notifications
+      // "Progress Milestones" switch (email_progress_milestones) actually
+      // drives. Celebrates a real, data-backed threshold: a full week of
+      // daily check-ins. One per week at most, and never invented.
+      if (
+        pref.email_progress_milestones &&
+        (weekCounts.get(pref.user_id) || 0) >= 7 &&
+        !recentlyMilestoned.has(pref.user_id)
+      ) {
+        if (!planned.has(pref.user_id)) {
+          milestoneUserIds.add(pref.user_id);
+          planned.set(pref.user_id, {
+            title: "A full week of check-ins",
+            body: "Seven days in a row — a real milestone. See how the week looked.",
+            url: "/progress",
+            tag: "progress-milestone",
+          });
+        }
       }
     }
 
@@ -261,6 +281,22 @@ serve(async (req) => {
       });
       const { error: notifyError } = await supabase.from("notifications").insert(rows);
       if (notifyError) console.error("weekly progress notification insert failed:", notifyError);
+    }
+
+    // Milestones go through the same in-app + email path.
+    if (milestoneUserIds.size > 0) {
+      const rows = [...milestoneUserIds].map((userId) => {
+        const message = planned.get(userId)!;
+        return {
+          user_id: userId,
+          kind: "progress_milestone",
+          title: message.title,
+          body: message.body,
+          route: message.url,
+        };
+      });
+      const { error: notifyError } = await supabase.from("notifications").insert(rows);
+      if (notifyError) console.error("milestone notification insert failed:", notifyError);
     }
 
     console.log(`wellbeing reminders: planned ${planned.size}, sent ${sent}, stale ${stale}, notified ${dailyReminderUserIds.size + weeklyProgressUserIds.size}`);

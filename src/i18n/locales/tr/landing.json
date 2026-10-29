@@ -156,6 +156,33 @@
     "q6": {
       "question": "Theralink bir kriz hizmeti mi?",
       "answer": "Hayır. Theralink, danışanları seanslar arasında destekler ancak terapi veya acil bakımın yerini tutmaz. Siz veya bir danışanınız kriz yaşıyorsa lütfen <help>yerel acil durum kaynaklarını</help> kullanın."
+    },
+    "client": {
+      "subheading": "Başlamadan önce merak edebileceğin her şey.",
+      "q1": {
+        "question": "Theralink'i kullanmak için zaten terapi görüyor olmam gerekir mi?",
+        "answer": "Hayır. Theralink, şu anda bir terapist görsen de görmesen de çalışır. Kendinle yoklaman ve hayatın zor anları arasında destek alman için özel bir alandır."
+      },
+      "q2": {
+        "question": "Gerçekten ücretsiz mi?",
+        "answer": "Evet. Theralink senin için ücretsizdir — platform için terapistler öder, danışanlar değil."
+      },
+      "q3": {
+        "question": "Bilgilerim gizli mi?",
+        "answer": "Check-in'lerin ve günlük girişlerin varsayılan olarak şifrelenir ve gizli tutulur. Bağlı bir terapistle neyi, eğer varsa, paylaşacağını sen seçersin. Ayrıntılar için tam <privacy>gizlilik politikamızı</privacy> oku."
+      },
+      "q4": {
+        "question": "Kendi terapistimle bağlantı kurabilir miyim?",
+        "answer": "Terapistin Theralink kullanıyorsa, hesaplarınızı bağlayarak paylaşmayı seçtiğin şeyleri görmesini sağlayabilirsin. Kullanmıyorsa bile Theralink'i tamamen kendi başına kullanmaya devam edebilirsin."
+      },
+      "q5": {
+        "question": "Şu anda biriyle konuşmam gerekirse ne olur?",
+        "answer": "Theralink bir kriz hizmeti değildir. Sen veya başka biri acil tehlikedeyse lütfen <help>yerel acil durum kaynaklarını</help> kullan — Theralink, ülken için bunları bulmanı yardımcı olabilir."
+      },
+      "q6": {
+        "question": "Verilerimi silebilir miyim?",
+        "answer": "Evet, istediğin zaman Ayarlar'dan. Verilerinin nasıl saklandığı ve tutulduğu hakkında ayrıntılar için tam <privacy>gizlilik politikamızı</privacy> oku."
+      }
     }
   },
   "footer": {
@@ -280,11 +307,11 @@
       "quickCheckInEyebrow": "HIZLI CHECK-IN",
       "quickCheckInQuestion": "Şu anda nasılsınız?",
       "privacyNote": "Özel olarak kaydedildi. Sizin kalması için, yalnızca isterseniz paylaşmanız için.",
-      "faceLow": "Düşük",
-      "faceOkay": "İdare eder",
-      "faceGood": "İyi",
-      "faceRough": "Zorlu",
-      "faceGreat": "Harika"
+      "faceLow": "Zorlanıyorum",
+      "faceOkay": "İyiyim",
+      "faceGood": "Oldukça iyi",
+      "faceRough": "Gerçekten zorlanıyorum",
+      "faceGreat": "İyi"
     }
   },
   "existingClientsSection": {

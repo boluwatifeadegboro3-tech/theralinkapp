@@ -103,6 +103,7 @@ export function SessionRequestsCard() {
       status: string;
       accepted_slot_index: number | null;
       created_at: string;
+      expires_at: string | null;
       clientName: string;
     }> = [];
     let userNameMap = new Map<string, string>();
@@ -117,7 +118,7 @@ export function SessionRequestsCard() {
           .limit(50),
         supabase.from('profiles').select('id, nickname, public_display_name').in('id', userIds),
         supabase.from('session_slot_proposals')
-          .select('id, therapist_client_id, slot_1, slot_2, slot_3, duration_minutes, message, status, accepted_slot_index, created_at')
+          .select('id, therapist_client_id, slot_1, slot_2, slot_3, duration_minutes, message, status, accepted_slot_index, created_at, expires_at')
           .in('therapist_client_id', tcIds)
           .order('created_at', { ascending: false })
           .limit(50),
@@ -228,11 +229,17 @@ export function SessionRequestsCard() {
       const acceptedTime = r.status === 'accepted' && r.accepted_slot_index
         ? [r.slot_1, r.slot_2, r.slot_3][r.accepted_slot_index - 1]
         : null;
+      // Same pattern as client_invitations above: the client can no longer
+      // accept a proposal past its expires_at (accept_session_slot_proposal
+      // rejects it, and SessionSlotPicker's own fetch filters it out), but
+      // nothing here ever told the therapist their sent proposal had gone
+      // stale — it just stayed "pending" forever.
+      const isExpired = !!r.expires_at && new Date(r.expires_at) < new Date() && r.status === 'pending';
       flat.push({
         id: `sp-${r.id}`,
         kind: 'session',
         direction: 'sent',
-        status: (r.status === 'pending' ? 'pending' : r.status) as Status,
+        status: isExpired ? 'expired' : (r.status === 'pending' ? 'pending' : r.status) as Status,
         displayName: r.clientName,
         meta: acceptedTime
           ? new Date(acceptedTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -305,11 +312,25 @@ export function SessionRequestsCard() {
 
   const respondConnection = async (row: Row, action: 'accepted' | 'declined') => {
     setBusy(row.id);
-    const { error } = await supabase.from('client_requests')
+    // Gate on the request still being pending and read back which rows were
+    // actually changed — same guard as respondClientSession, for the same
+    // reason: a double-click, retry, or a second open tab racing this same
+    // call would otherwise both pass and silently overwrite each other's
+    // outcome (e.g. a decline landing after an accept already connected
+    // the client).
+    const { data: updated, error } = await supabase.from('client_requests')
       .update({ status: action, responded_at: new Date().toISOString() })
-      .eq('id', row.raw.id);
+      .eq('id', row.raw.id)
+      .eq('status', 'pending')
+      .select('id');
     setBusy(null);
     if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' }); return; }
+    if (!updated || updated.length === 0) {
+      toast({ title: t('sessionRequestsCard.alreadyHandledTitle'), description: t('sessionRequestsCard.alreadyHandledDesc') });
+      setPreviewId(null);
+      load();
+      return;
+    }
     setPreviewId(null);
     toast({
       title: action === 'accepted' ? t('sessionRequestsCard.connectionAccepted') : t('sessionRequestsCard.requestDeclined'),
@@ -678,17 +699,11 @@ function RequestRow(p: RowProps) {
       {isPending && row.direction === 'received' && (
         <div className="flex gap-2 pt-1 flex-wrap">
           {row.source === 'client_requests' && (
-            <>
-              <Button size="sm" variant="secondary" onClick={p.onPreview} disabled={p.busy}>
-                <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.viewRequest')}
-              </Button>
-              <Button size="sm" onClick={p.onAcceptConnection} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={p.onDeclineConnection} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
-              </Button>
-            </>
+            // Accept / decline live inside the review dialog so the
+            // therapist always reads the intake form before deciding.
+            <Button size="sm" onClick={p.onPreview} disabled={p.busy}>
+              <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.reviewIntake', 'Review intake to respond')}
+            </Button>
           )}
           {row.source === 'session_requests' && (
             <>

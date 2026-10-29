@@ -101,6 +101,8 @@ export function RuminationTimer() {
         });
 
       if (error) throw error;
+      const text = `Worry time: ${worryTopic.trim()}${reflection.trim() ? ` — ${reflection.trim()}` : ''}`;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
     },
     onSuccess: () => {
       notifySaved(t('ruminationTimer.sessionSaved'));

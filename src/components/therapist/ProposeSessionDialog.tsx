@@ -77,7 +77,7 @@ function SlotPicker({ slot, onChange, label, required }: {
               selected={slot.date}
               onSelect={(d) => onChange({ ...slot, date: d })}
               disabled={(d) => d < startOfDay(new Date())}
-              initialFocus
+              autoFocus
               className={cn('p-3 pointer-events-auto')}
             />
           </PopoverContent>

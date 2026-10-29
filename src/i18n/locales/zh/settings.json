@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "反馈问题",
-    "description": "告诉我们出了什么问题，您的反馈会直接发送给 TheraLink 团队。",
+    "description": "告诉我们出了什么问题，您的反馈会直接发送给 Theralink 团队。",
     "placeholder": "发生了什么？在哪个页面？您原本期望的结果是什么？",
     "emailLink": "或通过邮件发送附件给我们",
     "sending": "正在发送…",
@@ -325,8 +325,11 @@
       "savedNotListedTitle": "已保存，但尚未上线列示",
       "liveClientsDescription": "客户现在可以发现并联系您了。",
       "profileDeletedTitle": "公开档案已删除",
-      "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。"
-    }
+      "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。",
+      "savedTitle": "更改已保存",
+      "savedDescription": "您的公开资料已更新。"
+    },
+    "saved": "已保存"
   },
   "notificationSettingsCard": {
     "title": "通知",
@@ -364,8 +367,10 @@
       "off": "关闭，不要提醒我"
     },
     "toasts": {
-      "saveFailedTitle": "无法保存"
-    }
+      "saveFailedTitle": "无法保存",
+      "saved": "已保存"
+    },
+    "helperText": "按你的当地时间（{{timezone}}）。可在上方开启或关闭各项提醒。"
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "清除签到历史",
@@ -543,5 +548,29 @@
     "textSizeMedium": "中",
     "textSizeLarge": "大",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "获取你在 Theralink 中保存的一切内容的副本——签到、评估、今日焦点历史、已完成的行动和工具记录——以 PDF 形式导出。",
+    "downloadMyData": "下载我的数据",
+    "downloadPdf": "下载为 PDF",
+    "exportFailedDesc": "出了点问题，请重试。",
+    "exportFailedTitle": "无法准备你的数据",
+    "exportReadyDesc": "下载应会自动开始。",
+    "exportReadyTitle": "你的数据已准备好",
+    "pdf": {
+      "account": "账户：{{account}}",
+      "exported": "导出时间：{{date}}",
+      "noRecords": "暂无记录。",
+      "sections": {
+        "actionCompletions": "已完成的行动",
+        "assessments": "临床评估",
+        "checkIns": "签到",
+        "focusRecommendations": "今日焦点历史",
+        "profile": "个人资料",
+        "toolEntries": "工具记录"
+      },
+      "title": "你的 Theralink 数据"
+    },
+    "preparing": "准备中..."
   }
 }

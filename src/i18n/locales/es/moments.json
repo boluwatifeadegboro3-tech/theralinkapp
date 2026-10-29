@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Estoy aquí. Esto es ahora.",
     "slowBodyScan": "Escaneo corporal lento",
     "talkToThera": "Habla con Thera",
-    "howItWorks": "Tres pequeños anclajes de vuelta a la habitación: nombra dónde estás, nota algo que siga siendo cierto, y escríbelo. La disociación disminuye cuando tus sentidos tienen algo real a lo que aferrarse."
+    "howItWorks": "Tres pequeños anclajes de vuelta a la habitación: nombra dónde estás, nota algo que siga siendo cierto, y escríbelo. La disociación disminuye cuando tus sentidos tienen algo real a lo que aferrarse.",
+    "anchor02Placeholder": "¿Qué notaste?",
+    "stepProgress": "Paso {{current}} de {{total}}",
+    "skipStep": "Saltar este paso",
+    "continueStep": "Continuar"
   },
   "anger": {
     "menuHeadingPlain": "La ira es",
@@ -675,7 +679,9 @@
     "underneathWord6": "necesidad insatisfecha",
     "namingEnough": "con nombrarlo basta. no hace falta responder.",
     "howItWorks": "La ira necesita un lugar adónde ir antes de poder hablar. Mueve tu cuerpo durante 90 segundos, escribe sin filtrar, o nombra lo que hay debajo — lo que se sienta más verdadero ahora.",
-    "imDone": "He terminado"
+    "imDone": "He terminado",
+    "stepProgress": "Paso {{current}} de {{total}}",
+    "skipStep": "Saltar este paso"
   },
   "lonely": {
     "headingPlain": "La soledad es un dolor real.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "No sustituye una conexión real. Solo una presencia por ahora.",
     "enoughForNow": "es suficiente por ahora",
     "done": "Lo dijiste en algún lugar. Eso no es poca cosa.",
-    "howItWorks": "Tres formas de sentirte menos solo: escribe lo que le dirías a alguien, aunque nunca lo envíes; encuentra personas en un Círculo; o háblalo con Thera. Haz cualquiera de ellas, en cualquier orden."
+    "howItWorks": "Tres pasos, uno a la vez: escribe lo que le dirías a alguien, aunque nunca lo envíes; luego busca una pequeña conexión en la vida real; después háblalo con Thera, siempre disponible. Salta un paso cuando lo necesites.",
+    "stepProgress": "Paso {{current}} de {{total}}",
+    "skipStep": "Saltar este paso"
   },
   "panicky": {
     "headingPlain": "Tu cuerpo está dando la alarma.",

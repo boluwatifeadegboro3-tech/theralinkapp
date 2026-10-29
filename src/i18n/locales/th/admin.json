@@ -208,7 +208,13 @@
     "submitted": "ส่งแล้ว",
     "insurance": "ประกัน",
     "certifications": "ใบรับรอง",
-    "noDocuments": "ไม่มีเอกสารที่อัปโหลด"
+    "noDocuments": "ไม่มีเอกสารที่อัปโหลด",
+    "attachmentsLabel": "เอกสารแนบประกอบ",
+    "governmentIdLabel": "บัตรประจำตัวที่ออกโดยรัฐ",
+    "headshotLabel": "รูปถ่ายหน้าตรง",
+    "identitySection": "การยืนยันตัวตน",
+    "noAttachments": "ยังไม่มีการอัปโหลดเอกสารแนบ",
+    "noGovernmentId": "ยังไม่มีการอัปโหลดบัตรประจำตัว"
   },
   "circleWaitlistTab": {
     "title": "รายชื่อรอของ Circle",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "คุณสามารถระบุเหตุผลในการปฏิเสธได้ (ไม่บังคับ) ผู้สมัครจะเห็นข้อมูลนี้",
     "rejectReasonPlaceholder": "เหตุผลในการปฏิเสธ (ไม่บังคับ)",
     "cancel": "ยกเลิก",
-    "rejectApplicationBtn": "ปฏิเสธใบสมัคร"
+    "rejectApplicationBtn": "ปฏิเสธใบสมัคร",
+    "rejectionReasonInlineLabel": "เหตุผล",
+    "reviewedOnLabel": "ตรวจสอบแล้วเมื่อ",
+    "toastApproveMissingFields": "ยังอนุมัติไม่ได้ - ข้อมูลที่จำเป็นยังไม่ครบ: {{fields}}"
   },
   "credentialReview": {
     "dialogTitle": "ตรวจสอบใบสมัครหลักฐานคุณสมบัติ",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "การจัดการกลุ่ม",
-    "description": "มอบหมายเทมเพลตวาระการประชุมและผู้ดูแลให้กับกลุ่มเพื่อน",
+    "description": "กำหนดเทมเพลตวาระการประชุมและผู้ดูแล และจัดการสมาชิกในแต่ละเซอร์เคิล",
     "agendaTemplateLabel": "เทมเพลตวาระการประชุม",
     "selectAgendaPlaceholder": "เลือกวาระการประชุม",
     "noAgenda": "ไม่มีวาระการประชุม",
     "moderatorLabel": "ผู้ดูแล",
     "noModerator": "ไม่มีผู้ดูแล",
-    "noCirclesFound": "ไม่พบกลุ่ม"
+    "noCirclesFound": "ไม่พบกลุ่ม",
+    "membersHeading": "สมาชิก ({{count}})",
+    "noMembers": "ยังไม่มีสมาชิก",
+    "statusActive": "ใช้งานอยู่",
+    "statusWaitlist": "รายชื่อรอ",
+    "statusObserver": "ผู้สังเกตการณ์",
+    "removeMemberAria": "นำ {{name}} ออกจากเซอร์เคิลนี้",
+    "addMemberPlaceholder": "เพิ่มสมาชิก…",
+    "addMemberButton": "เพิ่ม",
+    "toastAdded": "เพิ่มสมาชิกแล้ว",
+    "toastAddedDesc": "ถูกเพิ่มเข้าในเซอร์เคิลนี้แล้ว",
+    "toastAddFailed": "ไม่สามารถเพิ่มสมาชิกได้",
+    "toastRemoved": "นำสมาชิกออกแล้ว",
+    "toastRemovedDesc": "ถูกนำออกจากเซอร์เคิลนี้แล้ว",
+    "toastRemoveFailed": "ไม่สามารถนำสมาชิกออกได้",
+    "unknownMember": "สมาชิกที่ไม่รู้จัก"
   },
   "tracksTab": {
     "title": "การมอบหมายคอร์สฝึก",

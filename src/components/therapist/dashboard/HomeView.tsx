@@ -332,17 +332,16 @@ export function HomeView({
         </p>
       </section>
 
-      {/* Stats grid. number-first */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      {/* Stats: one compact row, number over a short label */}
+      <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border-[1.5px] border-card-border">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
-            <p className="font-display text-[30px] font-light leading-none text-foreground tabular-nums">
+          <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
+            <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
               {s.value}
             </p>
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-3 font-medium">
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-2 font-medium leading-tight">
               {s.label}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1">{s.sub}</p>
           </div>
         ))}
       </div>
@@ -426,13 +425,21 @@ export function HomeView({
                     {(mood !== undefined || stress !== undefined) && (
                       <div className="flex items-center gap-1.5 shrink-0">
                         {mood !== undefined && (
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
-                            M {mood}
+                          <span
+                            className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}
+                            title={`${t('homeView.moodLabel')}: ${mood}`}
+                          >
+                            <span aria-hidden="true">{t('homeView.moodLabel').charAt(0)} {mood}</span>
+                            <span className="sr-only">{t('homeView.moodLabel')}: {mood}</span>
                           </span>
                         )}
                         {stress !== undefined && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground">
-                            S {stress}
+                          <span
+                            className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground"
+                            title={`${t('homeView.stressLabel')}: ${stress}`}
+                          >
+                            <span aria-hidden="true">{t('homeView.stressLabel').charAt(0)} {stress}</span>
+                            <span className="sr-only">{t('homeView.stressLabel')}: {stress}</span>
                           </span>
                         )}
                       </div>
@@ -585,25 +592,6 @@ export function HomeView({
         )}
       </section>
 
-      {/* Workspace entry (replaces the old requests inbox; requests now live in the footer tab) */}
-      {onOpenWorkspace && (
-        <button
-          type="button"
-          onClick={onOpenWorkspace}
-          className="w-full text-left rounded-[20px] p-5 border-[1.5px] border-card-border bg-card hover:border-primary/40 transition-colors flex items-center gap-4 group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <ClipboardEdit className="h-5 w-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-foreground">{t('homeView.openWorkspace')}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
-              {t('homeView.openWorkspaceDesc')}
-            </p>
-          </div>
-          <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
-        </button>
-      )}
     </div>
   );
 }

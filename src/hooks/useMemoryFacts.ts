@@ -16,6 +16,8 @@ export interface MemoryFact {
   mention_count: number;
   last_seen_at: string;
   expires_at: string | null;
+  related_fact_id: string | null;
+  situation_id: string | null;
 }
 
 /**
@@ -30,17 +32,22 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
   const load = useCallback(async () => {
     if (!user) { setFacts([]); setLoading(false); return; }
     setLoading(true);
-    let q = supabase
-      .from('user_memory_facts' as any)
-      .select('*')
-      .eq('user_id', user.id);
-    if (!opts.includeForgotten) q = q.eq('user_forgotten', false);
-    const { data } = await q
-      .order('importance', { ascending: false })
-      .order('last_seen_at', { ascending: false })
-      .limit(200);
-    setFacts((data as any) ?? []);
-    setLoading(false);
+    try {
+      let q = supabase
+        .from('user_memory_facts' as any)
+        .select('*')
+        .eq('user_id', user.id);
+      if (!opts.includeForgotten) q = q.eq('user_forgotten', false);
+      const { data } = await q
+        .order('importance', { ascending: false })
+        .order('last_seen_at', { ascending: false })
+        .limit(200);
+      setFacts((data as any) ?? []);
+    } catch (e) {
+      console.error('Failed to load memory facts:', e);
+    } finally {
+      setLoading(false);
+    }
   }, [user, opts.includeForgotten]);
 
   useEffect(() => { void load(); }, [load]);
@@ -55,5 +62,22 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     await supabase.from('user_memory_facts' as any).update({ user_pinned: pinned }).eq('id', id);
   }, []);
 
-  return { facts, loading, refresh: load, forget, pin };
+  // Lets a person fix a fact's wording in place rather than forgetting it
+  // outright — for when what's remembered is basically right but phrased
+  // wrong, not something to stop tracking.
+  const updateDetail = useCallback(async (id: string, detail: string) => {
+    setFacts(prev => prev.map(f => f.id === id ? { ...f, detail } : f));
+    await supabase.from('user_memory_facts' as any).update({ detail }).eq('id', id);
+  }, []);
+
+  // Detaches just this one fact from whatever situation it was linked
+  // into — a correction for when the AI wrongly judged two separate things
+  // to be the same ongoing situation. Doesn't touch anything else in the
+  // chain.
+  const unlink = useCallback(async (id: string) => {
+    setFacts(prev => prev.map(f => f.id === id ? { ...f, related_fact_id: null, situation_id: null } : f));
+    await supabase.from('user_memory_facts' as any).update({ related_fact_id: null, situation_id: null }).eq('id', id);
+  }, []);
+
+  return { facts, loading, refresh: load, forget, pin, unlink, updateDetail };
 }

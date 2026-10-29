@@ -13,7 +13,24 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
+import { format } from '@/lib/dateFormat';
 
+// "HH:MM" (24h, as stored) -> locale-formatted clock time for display.
+function formatClockTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  return format(d, 'h:mm a');
+}
+
+
+interface QuietHours {
+  enabled: boolean;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+}
 
 interface TherapistInfo {
   connectionId: string;
@@ -23,9 +40,16 @@ interface TherapistInfo {
   therapistBio: string | null;
   status: 'pending' | 'active';
   boundaries: TherapistBoundaries | null;
+  quietHours: QuietHours | null;
 }
 
-export function MyTherapistCard() {
+export function MyTherapistCard({
+  onVisibilityChange,
+}: {
+  /** Lets a parent section (e.g. "Your support") hide its own header when
+   * every card inside it has nothing to show. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -34,39 +58,69 @@ export function MyTherapistCard() {
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
 
+  useEffect(() => {
+    if (!loading) onVisibilityChange?.(therapist !== null);
+  }, [loading, therapist, onVisibilityChange]);
+
   const fetchTherapist = async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from('therapist_clients')
-      .select('id, therapist_user_id, status')
-      .eq('client_user_id', user.id)
-      .in('status', ['pending', 'active'])
-      .order('status', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (data) {
-      const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
-        p_therapist_user_id: data.therapist_user_id,
-      }).maybeSingle();
-
-      const { data: boundariesRow } = await supabase
-        .from('profiles')
-        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
-        .eq('id', data.therapist_user_id)
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+    // try/finally so a thrown network error (not just a normal {error}
+    // result) can never strand `loading` true forever — that would
+    // permanently withhold this card's visibility report to the "Your
+    // support" section, leaving its header stuck showing with nothing
+    // underneath.
+    try {
+      const { data } = await supabase
+        .from('therapist_clients')
+        .select('id, therapist_user_id, status')
+        .eq('client_user_id', user.id)
+        .in('status', ['pending', 'active'])
+        .order('status', { ascending: false })
+        .limit(1)
         .maybeSingle();
 
-      setTherapist({
-        connectionId: data.id,
-        therapistUserId: data.therapist_user_id,
-        therapistName: display?.display_name || t('myTherapist.defaultName'),
-        therapistAvatar: display?.avatar_url || null,
-        therapistBio: display?.bio || display?.modality || null,
-        status: data.status as 'pending' | 'active',
-        boundaries: (boundariesRow as any) ?? null,
-      });
+      if (data) {
+        const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
+          p_therapist_user_id: data.therapist_user_id,
+        }).maybeSingle();
+
+        const { data: boundariesRow } = await supabase
+          .from('profiles')
+          .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at, messaging_quiet_hours')
+          .eq('id', data.therapist_user_id)
+          .maybeSingle();
+
+        const quietHoursRaw = (boundariesRow as any)?.messaging_quiet_hours;
+        const quietHours: QuietHours | null =
+          quietHoursRaw && typeof quietHoursRaw === 'object' && quietHoursRaw.enabled
+            ? {
+                enabled: true,
+                start_time: quietHoursRaw.start_time,
+                end_time: quietHoursRaw.end_time,
+                timezone: quietHoursRaw.timezone,
+              }
+            : null;
+
+        setTherapist({
+          connectionId: data.id,
+          therapistUserId: data.therapist_user_id,
+          therapistName: display?.display_name || t('myTherapist.defaultName'),
+          therapistAvatar: display?.avatar_url || null,
+          therapistBio: display?.bio || display?.modality || null,
+          status: data.status as 'pending' | 'active',
+          boundaries: (boundariesRow as any) ?? null,
+          quietHours,
+        });
+      }
+    } catch (e) {
+      console.warn('MyTherapistCard fetch failed', e);
+      setTherapist(null);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -93,42 +147,52 @@ export function MyTherapistCard() {
   const handleAccept = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase.rpc('respond_to_therapist_invite', {
-      _connection_id: therapist.connectionId,
-      _accept: true,
-    });
+    try {
+      const { error } = await supabase.rpc('respond_to_therapist_invite', {
+        _connection_id: therapist.connectionId,
+        _accept: true,
+      });
 
-    if (error) {
+      if (error) {
+        toast({ title: t('errors.generic'), description: t('myTherapist.acceptFailedDescription'), variant: 'destructive' });
+      } else {
+        await supabase.functions.invoke('send-connection-notification', {
+          body: { therapistId: therapist.therapistUserId, type: 'accepted' },
+        }).catch(() => {});
+
+        navigate('/my-therapist');
+      }
+    } catch (e) {
       toast({ title: t('errors.generic'), description: t('myTherapist.acceptFailedDescription'), variant: 'destructive' });
-    } else {
-      await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistId: therapist.therapistUserId, type: 'accepted' },
-      }).catch(() => {});
-
-      navigate('/my-therapist');
+    } finally {
+      setActing(false);
     }
-    setActing(false);
   };
 
   const handleDecline = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase.rpc('respond_to_therapist_invite', {
-      _connection_id: therapist.connectionId,
-      _accept: false,
-    });
+    try {
+      const { error } = await supabase.rpc('respond_to_therapist_invite', {
+        _connection_id: therapist.connectionId,
+        _accept: false,
+      });
 
-    if (error) {
+      if (error) {
+        toast({ title: t('errors.generic'), description: t('myTherapist.declineFailedDescription'), variant: 'destructive' });
+      } else {
+        toast({ title: t('myTherapist.inviteDeclined') });
+        await supabase.functions.invoke('send-connection-notification', {
+          body: { therapistId: therapist.therapistUserId, type: 'declined' },
+        }).catch(() => {});
+
+        setTherapist(null);
+      }
+    } catch (e) {
       toast({ title: t('errors.generic'), description: t('myTherapist.declineFailedDescription'), variant: 'destructive' });
-    } else {
-      toast({ title: t('myTherapist.inviteDeclined') });
-      await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistId: therapist.therapistUserId, type: 'declined' },
-      }).catch(() => {});
-
-      setTherapist(null);
+    } finally {
+      setActing(false);
     }
-    setActing(false);
   };
 
   if (loading) return <DashboardCardSkeleton lines={2} />;
@@ -189,6 +253,16 @@ export function MyTherapistCard() {
           <CardContent className="space-y-4">
             {therapist.therapistBio && (
               <p className="text-sm text-muted-foreground line-clamp-3">{therapist.therapistBio}</p>
+            )}
+
+            {therapist.status === 'active' && therapist.quietHours && (
+              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <Clock className="h-3 w-3 shrink-0" />
+                {t('communication:chatWindow.quietHoursNotice', {
+                  start: formatClockTime(therapist.quietHours.start_time),
+                  end: formatClockTime(therapist.quietHours.end_time),
+                })}
+              </p>
             )}
 
             {therapist.status === 'pending' && (

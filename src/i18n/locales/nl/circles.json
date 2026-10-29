@@ -73,6 +73,7 @@
     "explainer": "Cirkels zijn live, door een moderator geleide groepssessies. Een getrainde moderator start en begeleidt elke bijeenkomst. Je ziet de deelnamelink zodra je lid bent.",
     "riskFlagNotice": "Toegang tot cirkels is tijdelijk beperkt. Bezoek de <link>pagina Hulp krijgen</link>.",
     "couldNotLoadCircles": "We konden de cirkels nu niet laden. Mogelijk haperde je verbinding of de onze.",
+    "noCirclesAvailable": "Er zijn momenteel geen kringen om bij aan te sluiten. Kom snel terug.",
     "tryAgain": "Probeer opnieuw",
     "allSessionsFull": "Alle sessies vol",
     "allCirclesFullNotice": "Alle cirkels voor dit onderwerp zitten momenteel vol. Meld je aan voor de wachtlijst om een melding te krijgen zodra er een plek vrijkomt of een nieuwe cirkel wordt gestart.",
@@ -170,6 +171,8 @@
     "onWaitlist": "Op Wachtlijst",
     "fullTryAnother": "Vol. probeer een andere sessie",
     "joinWaitlist": "Aanmelden voor Wachtlijst",
-    "join": "Deelnemen"
+    "join": "Deelnemen",
+    "issueMedicalAdvice": "Onveilig of ongekwalificeerd medisch advies",
+    "issueSpam": "Spam"
   }
 }

@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -60,7 +61,7 @@ export default function WellbeingGoal() {
   const { data: past } = usePastGoals();
   const { data: progressSince } = useGoalProgressSince(goal);
   const { data: insights } = usePersonalInsights();
-  const { data: planRecs, loading: planLoading } = useFocusActionPlan();
+  const { data: planRecs, loading: planLoading, complete: completeStep } = useFocusActionPlan();
   const update = useUpdateGoal();
   const deleteGoal = useDeleteGoal();
   const [reviewNote, setReviewNote] = useState('');
@@ -90,7 +91,11 @@ export default function WellbeingGoal() {
   // goal's own statement/day-to-day context) — real steps, not a generic
   // 3-item catalog by area. Falls back to that static catalog only in the
   // rare case the plan hasn't produced any goal-tagged steps at all.
-  const goalSteps = planRecs.filter((r) => r.is_goal);
+  // Ordered by time of day, and anything whose moment has passed is dropped.
+  const SLOT_ORDER: Record<string, number> = { right_now: 0, later_today: 1, this_afternoon: 2, tonight: 3 };
+  const goalSteps = fitsNow(planRecs.filter((r) => r.is_goal)).sort(
+    (a, b) => (SLOT_ORDER[a.slot] ?? 1.5) - (SLOT_ORDER[b.slot] ?? 1.5),
+  );
   const usingFallbackSteps = !planLoading && goalSteps.length === 0;
 
   const checkpoints = goal ? computeCheckpoints(goal) : [];
@@ -191,14 +196,14 @@ export default function WellbeingGoal() {
             <>
               <section className="rounded-2xl p-6" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                  {paused ? 'Paused' : t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
+                  {paused ? t('launch.paused') : t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
                 </p>
                 <p className="text-[20px] font-semibold leading-tight mt-1" style={{ color: INK }}>
                   {goal.statement}
                 </p>
                 <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
                   {paused
-                    ? 'You are on a break. Days are not counting, and nothing has ended.'
+                    ? t('launch.pausedBody')
                     : due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
                 {paused ? (
@@ -208,7 +213,7 @@ export default function WellbeingGoal() {
                     className="mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                     style={{ background: FOREST, color: 'hsl(var(--card))' }}
                   >
-                    Resume focus
+                    {t('launch.resume')}
                   </button>
                 ) : (
                   <Link
@@ -234,7 +239,11 @@ export default function WellbeingGoal() {
                       ))}
                     </div>
                   ) : usingFallbackSteps ? (
-                    dailySteps(goal.area_key).map((s) => (
+                    <>
+                    <p className="text-[11.5px] italic" style={{ color: MUTED }}>
+                      {t('focusGoal.active.fallbackStepsNote')}
+                    </p>
+                    {dailySteps(goal.area_key).map((s) => (
                       <div key={s.title} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                         <div className="min-w-0">
                           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
@@ -251,7 +260,8 @@ export default function WellbeingGoal() {
                           {t('focusGoal.active.start')}
                         </Link>
                       </div>
-                    ))
+                    ))}
+                    </>
                   ) : (
                     goalSteps.map((r) => {
                       const done = r.status === 'completed';
@@ -275,10 +285,28 @@ export default function WellbeingGoal() {
                             >
                               {t('focusGoal.active.start')}
                             </Link>
-                          ) : null}
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => completeStep(r.id)}
+                              className="shrink-0 rounded-full px-4 py-2 text-[12.5px] font-semibold border"
+                              style={{ borderColor: FOREST, color: FOREST, background: 'transparent' }}
+                            >
+                              {t('focusGoal.active.markDone')}
+                            </button>
+                          )}
                         </div>
                       );
                     })
+                  )}
+                  {!usingFallbackSteps && goalSteps.length > 0 && (
+                    <Link
+                      to="/focus/steps"
+                      className="block text-[11.5px] underline-offset-2 hover:underline"
+                      style={{ color: FOREST }}
+                    >
+                      {t('focusGoal.active.stepsAlsoOnDashboard')}
+                    </Link>
                   )}
                 </section>
               )}

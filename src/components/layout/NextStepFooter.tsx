@@ -13,7 +13,7 @@ interface StepDef {
 
 const POOL: StepDef[] = [
   { key: 'check-in',  labelKey: 'nextStep.checkIn',   to: '/check-in',  Icon: ClipboardCheck },
-  { key: 'journal',   labelKey: 'nextStep.journal',   to: '/journal',  Icon: PenLine },
+   { key: 'journal',   labelKey: 'nextStep.journal',   to: '/journal/new',  Icon: PenLine },
   { key: 'skill',     labelKey: 'nextStep.skill',     to: '/tools',     Icon: Activity },
   { key: 'circle',    labelKey: 'nextStep.circle',    to: '/circles',   Icon: Users },
   { key: 'dashboard', labelKey: 'nextStep.dashboard', to: '/dashboard', Icon: LayoutDashboard },

@@ -1,6 +1,6 @@
 {
   "connectionsPage": {
-    "metaTitle": "Connections · TheraLink",
+    "metaTitle": "Connections · Theralink",
     "metaDescription": "Manage your therapist connections and pending requests.",
     "title": "Connections",
     "pending": "Pending",
@@ -526,7 +526,9 @@
       "mindfulness": "Mindfulness",
       "sleepIssues": "Sleep issues",
       "workStress": "Work stress"
-    }
+    },
+    "customThemePlaceholder": "Add your own theme…",
+    "noDetailsRecorded": "No details recorded."
   },
   "sessionPrep": {
     "title": "AI Session Prep",
@@ -618,7 +620,9 @@
       "goals": "Treatment Goals",
       "observations": "Observations",
       "sessions": "Video Sessions",
-      "availability": "Availability"
+      "availability": "Availability",
+      "prep": "Session Prep",
+      "activity": "Activity"
     },
     "goals": {
       "title": "Treatment Goals",
@@ -695,7 +699,7 @@
   "moderation": {
     "loading": "Loading moderation assignments…",
     "noAssignmentsTitle": "No Circle Assignments",
-    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact the admin if you're interested in becoming a paid moderator.",
+    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact <1>the admin</1> if you're interested in becoming a paid moderator.",
     "myCircles": "My Circles",
     "myCirclesDesc": "Peer support circles you're assigned to moderate.",
     "unknownCircle": "Unknown Circle",
@@ -732,7 +736,29 @@
     "scheduleNotSet": "Schedule not set",
     "today": "Today",
     "tomorrow": "Tomorrow",
-    "at": "at"
+    "at": "at",
+    "viewMembers": "Members",
+    "viewReports": "Reports",
+    "noMembers": "No members yet.",
+    "anonymousMember": "Member",
+    "memberActive": "Active",
+    "noReports": "No reports for this circle.",
+    "addNotePlaceholder": "Log a note about this circle…",
+    "noteLogged": "Note logged",
+    "loggedByYou": "Logged by you",
+    "reportedBy": "Reported by {{name}}",
+    "incidentType": {
+      "harassment": "Harassment",
+      "self_harm_language": "Self-harm language",
+      "medical_advice": "Medical advice",
+      "boundary_violation": "Boundary violation",
+      "spam": "Spam",
+      "other": "Other"
+    },
+    "payoutHistory": "Payout History",
+    "payoutHistoryDesc": "Batched payouts for your moderation sessions.",
+    "sessionsLower": "sessions",
+    "paidOn": "paid {{date}}"
   },
   "engagement": {
     "title": "Engagement Score",
@@ -779,7 +805,11 @@
     "acceptError": "Failed to confirm session",
     "proposalDeclined": "Proposal declined",
     "declineError": "Failed to decline proposal",
-    "proposedOn": "Proposed on"
+    "alreadyHandled": "This proposal was already handled — refreshing.",
+    "proposedOn": "Proposed on",
+    "acceptErrorNotFound": "This proposal no longer exists.",
+    "acceptErrorAlreadyHandled": "This proposal has already been responded to.",
+    "acceptErrorExpired": "This proposal has expired. Ask your therapist to send a new time."
   },
   "verification": {
     "title": "Verification Status",
@@ -862,6 +892,13 @@
         "label": "Never (clients use it independently)",
         "clientCopy": "Your therapist does not review your Theralink entries. This space is for your own reflection."
       }
+    },
+    "quietHours": {
+      "heading": "Quiet hours",
+      "description": "Choose a daily window when clients can't send you messages.",
+      "from": "From",
+      "to": "To",
+      "timezoneNote": "Based on your timezone ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "Please try again.",
     "openWorkspace": "Open workspace",
     "openWorkspaceDesc": "Session notes, agendas, homework and clinical tools in one place.",
-    "defaultClientName": "Client"
+    "defaultClientName": "Client",
+    "moodLabel": "Mood",
+    "stressLabel": "Stress"
   },
   "sessionSavingsCard": {
     "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",
     "hero": "Therapists save <1>~10–15 minutes</1> per session by reading Theralink's before your session digest instead of asking clients to recap."
-  },
-  "submittedScreen": {
-    "cardTitle": "Your application is with our clinical review team",
-    "cardDescription": "Thank you for taking the time to apply. Every application is read carefully by a member of our team.",
-    "applicationReceived": "Application received",
-    "signedInAs": "Signed in as <mono>{{email}}</mono>",
-    "submissionOnFile": "Your submission is safely on file.",
-    "reviewTimeTitle": "Typical review time",
-    "reviewTimeBody": "usually within minutes, up to 24 hours. We prioritise care over speed. some applications take a little longer.",
-    "whatsNextTitle": "What happens next",
-    "whatsNextBody": "A clinical reviewer verifies your credentials, then your Therapist Console unlocks automatically at next sign-in.",
-    "howWeReachYouTitle": "How we'll reach you",
-    "howWeReachYouBody": "You'll receive an email decision. If we need anything else, we'll write to you directly. please don't message support to check status.",
-    "whileYouWaitTitle": "While you wait",
-    "whileYouWaitBody": "You're welcome to experience Theralink the way clients do. It's the fastest way to understand what your future clients will feel.",
-    "exploreWhileYouWait": "Explore Theralink while you wait",
-    "contactSupport": "Contact support",
-    "orEmail": "Or email <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "Download my data",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "View pending requests",
     "viewProfile": "View profile",
     "loadErrorTitle": "Couldn't load therapists",
-    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again."
+    "loadErrorDesc": "Something went wrong loading the therapist directory. Please try again.",
+    "requestErrorTitle": "Couldn't send request",
+    "requestErrorDesc": "Something went wrong sending your request. Please try again.",
+    "cancelErrorTitle": "Couldn't cancel request",
+    "cancelErrorDesc": "Something went wrong cancelling your request. Please try again."
   },
   "pending": {
     "signOut": "Sign out",
@@ -1958,6 +1983,20 @@
       "description": "We were unable to approve your application at this time.",
       "reasonLabel": "Reason",
       "reapply": "Re-apply"
+    },
+    "revoked": {
+      "title": "Therapist access removed",
+      "description": "Your therapist console access was removed. You can still use Theralink as a client, or re-apply below.",
+      "reapply": "Re-apply"
+    },
+    "error": {
+      "title": "Couldn't load your application status",
+      "description": "Something went wrong checking on your application. Your connection or our end may have hiccupped.",
+      "retry": "Try again"
+    },
+    "publicListing": {
+      "title": "Not listed publicly yet",
+      "body": "Your profile — including whether you're accepting new clients — is saved, but won't appear in Find a Therapist until your application is approved."
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "Not accepting new clients right now.",
       "joinWaitlist": "Notify me when they reopen",
       "onWaitlist": "You're on the waitlist — we'll let you know",
-      "leaveWaitlist": "Leave waitlist"
+      "leaveWaitlist": "Leave waitlist",
+      "gateNotice": "Before you can request to connect, we ask every client to complete a short intake form so {{name}} understands your situation from the first message."
     },
     "toasts": {
       "requestSentTitle": "Request sent",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "Failed to cancel request.",
       "waitlistJoinedTitle": "You're on the waitlist",
       "waitlistJoinedDesc": "We'll email you the moment they're accepting new clients again.",
-      "waitlistLeftTitle": "Removed from waitlist"
+      "waitlistLeftTitle": "Removed from waitlist",
+      "alreadyConnected": "You're already connected with this therapist.",
+      "alreadyPending": "You already have a pending request with this therapist."
     },
     "verifiedBadge": "Verified",
     "yearsExperience": "{{years}}+ yrs experience",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "Optional but recommended. Clients trust listed credentials.",
       "qualificationsPlaceholder": "e.g. MSc Counselling Psychology",
       "add": "Add",
-      "yearsExperienceLabel": "Years of experience",
-      "yearsExperienceHint": "Optional.",
-      "yearsExperiencePlaceholder": "e.g. 8"
+      "yearsExperienceLabel": "Years of experience (required)",
+      "yearsExperienceHint": "Clients see this on your profile.",
+      "yearsExperiencePlaceholder": "e.g. 8",
+      "govIdLabel": "Government-issued ID *",
+      "govIdHint": "Used once to verify your identity before approval. Stored securely — never shown to clients.",
+      "govIdUpload": "Upload ID",
+      "govIdReplace": "Replace ID",
+      "govIdUploading": "Uploading…",
+      "govIdTooLargeTitle": "File too large",
+      "govIdTooLargeDesc": "Please upload a file under 10MB.",
+      "agreementCheckboxPrefix": "I have read and agree to the",
+      "agreementLinkText": "Therapist Agreement"
     },
     "step3": {
       "photoLabel": "Profile photo *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "Optional.",
       "feePlaceholder": "e.g. 60",
       "slidingScaleLabel": "Sliding scale available",
-      "availabilityLabel": "Typical availability",
+      "availabilityLabel": "Typical availability *",
       "acceptingClientsLabel": "Currently accepting new clients"
     },
     "step4": {
@@ -2273,12 +2324,12 @@
       "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
       "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
       "reviewCadenceLabel": "How often will you review what clients share? (required)",
-      "welcomeMessageLabel": "Welcome message",
+      "welcomeMessageLabel": "Welcome message (required)",
       "welcomeMessageHint": "The first thing prospective clients read on your profile.",
       "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
-      "firstSessionLabel": "What to expect in the first session",
+      "firstSessionLabel": "What to expect in the first session (required)",
       "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
-      "philosophyLabel": "Treatment philosophy",
+      "philosophyLabel": "Treatment philosophy (required)",
       "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
     },
     "step8": {
@@ -2441,7 +2492,11 @@
       "bioMax": "Max 1200 characters",
       "whoIWorkWithRequired": "Please describe who you work best with",
       "availabilitySummaryRequired": "Please add a short availability summary",
-      "hourlyRateRequired": "Hourly rate is required"
+      "hourlyRateRequired": "Hourly rate is required",
+      "welcomeMessageRequired": "Add a short welcome message for your profile (at least 10 characters)",
+      "firstSessionExpectationsRequired": "Let clients know what to expect in the first session (at least 10 characters)",
+      "treatmentPhilosophyRequired": "Share a bit about your treatment philosophy (at least 10 characters)",
+      "availabilityWindowsRequired": "Please select at least one time you're generally available"
     },
     "wizardSteps": {
       "account": "Account",
@@ -2495,7 +2550,7 @@
         "3": "Professional licence details",
         "4": "Specialties, modalities & who you work with",
         "5": "Public profile: bio, formats, availability, rate",
-        "6": "Optional details — everything below is skippable",
+        "6": "Client experience (required) + optional details",
         "7": "Supporting documents (optional)"
       },
       "headshotRequiredTitle": "Headshot required",
@@ -2581,10 +2636,11 @@
         "availabilitySummaryPlaceholder": "e.g. Weekday evenings online, Tuesday and Thursday afternoons in person.",
         "currencyRateLabel": "Currency & Hourly Rate *",
         "currencyPlaceholder": "Currency",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tap the times you're generally free to see clients. Shown on your public profile — you can refine it anytime."
       },
       "sub6": {
-        "intro": "Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",
+        "intro": "Everything below is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",
         "professionalExtras": "Professional extras",
         "introVideoLabel": "Intro video URL",
         "introVideoPlaceholder": "https://youtube.com/…",
@@ -2611,10 +2667,10 @@
         "personalInclusive": "Personal & inclusive details",
         "pronounsLabel": "Pronouns",
         "pronounsPlaceholder": "she/her, he/him, they/them",
-        "welcomeMessageLabel": "Welcome message",
+        "welcomeMessageLabel": "Welcome message *",
         "welcomeMessagePlaceholder": "A short greeting shown at the top of your profile",
-        "firstSessionLabel": "What to expect in the first session",
-        "philosophyLabel": "Treatment philosophy",
+        "firstSessionLabel": "What to expect in the first session *",
+        "philosophyLabel": "Treatment philosophy *",
         "calendarPreferencesLabel": "Calendar preferences",
         "calendarPreferencesPlaceholder": "e.g. Booking at least 24h in advance",
         "culturalExpertiseLabel": "Cultural expertise (comma-separated)",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "Mark unpaid",
     "fetchError": "Could not load charges. Please try again.",
     "updateError": "Could not update the charge. Please try again."
+  },
+  "clientDetailPanel": {
+    "overview": "Overview",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat isn't available for external (non-Theralink) clients."
   }
 }

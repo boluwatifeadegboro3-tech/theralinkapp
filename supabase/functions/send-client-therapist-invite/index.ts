@@ -65,9 +65,9 @@ Deno.serve(async (req) => {
 
     const body = (await req.json()) as Payload
     const therapistEmail = String(body.therapistEmail || '').trim().toLowerCase()
-    const therapistName = String(body.therapistName || '').trim().slice(0, 120)
+    const stripLinks = (v: string) => v.replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '').replace(/\S+\.(com|net|org|io|co|me|xyz|ru|info|link|app)\b\S*/gi, '').replace(/\s+/g, ' ').trim()
+    const therapistName = stripLinks(String(body.therapistName || '')).slice(0, 80)
     const note = String(body.note || '').trim().slice(0, 300)
-    const clientName = String(body.clientName || '').trim().slice(0, 120) || 'A client'
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(therapistEmail)
     if (!emailOk) {
@@ -78,6 +78,15 @@ Deno.serve(async (req) => {
     }
 
     const admin = createClient(url, serviceKey)
+
+    // The sender name shown in the email comes from the caller's own
+    // profile, never from the request, so nobody can impersonate someone else.
+    const { data: senderProfile } = await admin
+      .from('profiles')
+      .select('nickname')
+      .eq('id', user.id)
+      .maybeSingle()
+    const clientName = stripLinks(String((senderProfile as any)?.nickname || '')).slice(0, 80) || 'A Theralink client'
 
     // Outbound abuse guard: one client may only invite a few therapists per
     // rolling 24 hours, and the note cannot carry links.
@@ -99,9 +108,10 @@ Deno.serve(async (req) => {
       .replace(/<[^>]*>/g, ' ')
       .replace(/https?:\/\/\S+/gi, '')
       .replace(/\bwww\.\S+/gi, '')
+      .replace(/\S+\.(com|net|org|io|co|me|xyz|ru|info|link|app)\b\S*/gi, '')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 500)
+      .slice(0, 300)
 
     const { data: invite, error: insertErr } = await admin
       .from('client_therapist_invites')

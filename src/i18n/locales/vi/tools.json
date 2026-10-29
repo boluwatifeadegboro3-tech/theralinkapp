@@ -31,9 +31,9 @@
             "time": "10 phút"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Lá trôi trên dòng suối",
+            "description": "Quan sát những suy nghĩ trôi qua thay vì tranh cãi với chúng",
+            "time": "3 phút"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 phút"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Hành động đối lập",
+            "description": "Lên kế hoạch cho một bước nhỏ chống lại một thôi thúc không có ích",
+            "time": "4 phút"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 phút"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Danh sách niềm vui",
+            "description": "Một danh sách ngắn những điều khiến bạn phấn chấn, sẵn sàng cho những ngày khó khăn",
+            "time": "6 phút"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 phút"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "La bàn giá trị",
+            "description": "Đối chiếu hôm nay với những điều quan trọng với bạn và chọn một bước đi",
+            "time": "5 phút"
           }
         }
       },
@@ -431,7 +431,51 @@
     "feelNowLabel": "Bây giờ bạn cảm thấy thế nào?",
     "reducedIntensity": "Bạn đã giảm mức độ cảm xúc của mình xuống {{points}} điểm!",
     "thoughtLabel": "Suy nghĩ:",
-    "balancedLabel": "Suy nghĩ cân bằng:"
+    "balancedLabel": "Suy nghĩ cân bằng:",
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "cancelConfirmDescription": "Những gì bạn đã viết — tình huống, suy nghĩ, mọi bằng chứng — sẽ bị mất. Không thể hoàn tác việc này.",
+    "cancelConfirmDiscard": "Bỏ qua",
+    "cancelConfirmKeepGoing": "Tiếp tục",
+    "cancelConfirmTitle": "Bỏ qua thử thách suy nghĩ này?",
+    "steps": [
+      {
+        "title": "Tình huống",
+        "prompt": "Chuyện gì đã xảy ra? Mô tả ngắn gọn tình huống."
+      },
+      {
+        "title": "Suy nghĩ tự động",
+        "prompt": "Suy nghĩ nào xuất hiện trong đầu bạn?"
+      },
+      {
+        "title": "Cảm xúc",
+        "prompt": "Bạn cảm thấy cảm xúc gì? Mức độ mạnh như thế nào?"
+      },
+      {
+        "title": "Bằng chứng ủng hộ",
+        "prompt": "Bằng chứng nào ủng hộ suy nghĩ này?"
+      },
+      {
+        "title": "Bằng chứng phản bác",
+        "prompt": "Bằng chứng nào mâu thuẫn với suy nghĩ này?"
+      },
+      {
+        "title": "Suy nghĩ cân bằng",
+        "prompt": "Cách nhìn nhận cân bằng hơn về điều này là gì?"
+      }
+    ],
+    "commonEmotions": [
+      "Lo lắng",
+      "Buồn",
+      "Giận dữ",
+      "Thất vọng",
+      "Choáng ngợp",
+      "Tuyệt vọng",
+      "Tội lỗi",
+      "Xấu hổ",
+      "Cô đơn",
+      "Sợ hãi"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Lên lịch thời gian lo lắng",
@@ -804,28 +848,79 @@
     "customizePlaceholder": "Tùy chỉnh kịch bản của bạn...",
     "copied": "Đã sao chép vào bộ nhớ tạm!",
     "customize": "Tùy chỉnh",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Thiết lập ranh giới",
+        "script": "Mình quan tâm đến mối quan hệ của chúng ta, và mình cần thành thật với bạn. Khi [tình huống], mình cảm thấy [cảm xúc]. Từ giờ trở đi, mình cần [ranh giới cụ thể]. Mình hy vọng bạn hiểu rằng đây là việc chăm sóc bản thân mình, không phải từ chối bạn.",
+        "placeholders": [
+          "tình huống",
+          "cảm xúc",
+          "ranh giới cụ thể"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Từ chối một cách khéo léo",
-        "script": "Cảm ơn bạn đã nghĩ đến tôi. Hiện tại tôi không thể [yêu cầu]. Tôi rất trân trọng sự thông cảm của bạn."
+        "script": "Cảm ơn bạn đã nghĩ đến tôi. Hiện tại tôi không thể [yêu cầu]. Tôi rất trân trọng sự thông cảm của bạn.",
+        "placeholders": [
+          "yêu cầu"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Yêu cầu giúp đỡ",
-        "script": "Tôi đang gặp khó khăn với [tình huống] và thực sự cần một chút hỗ trợ. Bạn có thể giúp tôi với [yêu cầu cụ thể] không? Điều đó có ý nghĩa rất lớn với tôi."
+        "script": "Tôi đang gặp khó khăn với [tình huống] và thực sự cần một chút hỗ trợ. Bạn có thể giúp tôi với [yêu cầu cụ thể] không? Điều đó có ý nghĩa rất lớn với tôi.",
+        "placeholders": [
+          "tình huống",
+          "yêu cầu cụ thể"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Bày tỏ sự thất vọng",
+        "script": "Mình muốn chia sẻ điều đã luôn trong tâm trí mình. Khi [sự việc xảy ra], mình cảm thấy thất vọng vì mình đã hy vọng [kỳ vọng]. Mình không đổ lỗi cho bạn. Mình chỉ muốn bạn biết điều đó đã ảnh hưởng đến mình như thế nào.",
+        "placeholders": [
+          "sự việc xảy ra",
+          "kỳ vọng"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Đưa ra phản hồi mang tính xây dựng",
-        "script": "Tôi nhận thấy [hành vi cụ thể] và tôi muốn chia sẻ góc nhìn của mình. Tôi nghĩ [quan sát/tác động]. Bạn nghĩ sao về điều này? Tôi rất sẵn lòng lắng nghe quan điểm của bạn."
+        "script": "Tôi nhận thấy [hành vi cụ thể] và tôi muốn chia sẻ góc nhìn của mình. Tôi nghĩ [quan sát/tác động]. Bạn nghĩ sao về điều này? Tôi rất sẵn lòng lắng nghe quan điểm của bạn.",
+        "placeholders": [
+          "hành vi cụ thể",
+          "quan sát/tác động"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Xin lỗi chân thành",
-        "script": "Tôi muốn xin lỗi vì [hành động cụ thể]. Tôi thấy được điều đó đã ảnh hưởng đến bạn thế nào, và tôi nhận trách nhiệm về phần của mình. Tôi cam kết [thay đổi cụ thể]. Chúng ta có thể nói chuyện về cách tiến về phía trước không?"
+        "script": "Tôi muốn xin lỗi vì [hành động cụ thể]. Tôi thấy được điều đó đã ảnh hưởng đến bạn thế nào, và tôi nhận trách nhiệm về phần của mình. Tôi cam kết [thay đổi cụ thể]. Chúng ta có thể nói chuyện về cách tiến về phía trước không?",
+        "placeholders": [
+          "hành động cụ thể",
+          "thay đổi cụ thể"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Bắt đầu một cuộc trò chuyện khó khăn",
-        "script": "Có một điều tôi đã muốn nói ra. Tôi cảm thấy [cảm xúc] vì tôi cần thêm [nhu cầu]. Bạn có sẵn lòng [yêu cầu cụ thể] không?"
+        "script": "Có một điều tôi đã muốn nói ra. Tôi cảm thấy [cảm xúc] vì tôi cần thêm [nhu cầu]. Bạn có sẵn lòng [yêu cầu cụ thể] không?",
+        "placeholders": [
+          "cảm xúc",
+          "nhu cầu",
+          "yêu cầu cụ thể"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Đã sao chép!",
     "toastCopiedDescription": "Đã sao chép kịch bản vào bộ nhớ tạm.",
     "howToSummary": "Các kịch bản được viết sẵn cho những cuộc trò chuyện khó khăn — chọn một, điền vào các khoảng trống cho tình huống của bạn, và sử dụng nguyên văn hoặc như một điểm khởi đầu.",
@@ -835,7 +930,21 @@
       "Chỉnh sửa từ ngữ một cách tự do cho đến khi nó nghe như điều bạn thực sự sẽ nói.",
       "Sao chép để sử dụng ngay, hoặc lưu lại làm mục yêu thích cho lần sau."
     ],
-    "fillInParts": "Điền vào những phần này:"
+    "fillInParts": "Điền vào những phần này:",
+    "categories": {
+      "boundaries": "Ranh giới",
+      "help": "Yêu cầu giúp đỡ",
+      "feelings": "Bày tỏ cảm xúc",
+      "feedback": "Đưa ra phản hồi",
+      "repair": "Hàn gắn & xin lỗi",
+      "needs": "Bày tỏ nhu cầu"
+    },
+    "allCategoriesFilter": "Tất cả",
+    "yourFavorites": "Mục yêu thích của bạn ({{count}})",
+    "saveButtonLabel": "Lưu",
+    "savedButtonLabel": "Đã lưu",
+    "copiedButtonLabel": "Đã sao chép!",
+    "copyToClipboardButtonLabel": "Sao chép vào khay nhớ tạm"
   },
   "crisisCopingPlan": {
     "title": "Kế hoạch ứng phó khủng hoảng",
@@ -1672,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Đã ghi lại",
-    "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó"
+    "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó",
+    "howToSummary": "Cái lạnh làm chậm nhịp tim của bạn trong vài giây bằng cách kích hoạt phản xạ lặn của cơ thể. Thực hiện cả ba bước theo thứ tự, hoặc bỏ qua bằng \"Next step\" khi bạn đã sẵn sàng.",
+    "howToSteps": [
+      "Vẩy hoặc áp vật lạnh lên mặt hoặc cổ tay trong suốt thời gian của bước đó.",
+      "Dùng \"Next step\" để chuyển bước sớm, hoặc để bộ đếm giờ chạy hết — cả hai cách đều giúp bạn tiến tới.",
+      "Sau bước cuối, hãy để ý hơi thở của mình trước khi chạm \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Không thể lưu điều này — vẫn được tính, nhưng chúng tôi không thể ghi lại nó",
-    "oneWordPlaceholder": "Một từ"
+    "oneWordPlaceholder": "Một từ",
+    "howToSummary": "Gọi tên một cảm xúc bằng một từ duy nhất giúp làm dịu phần não đang tạo ra nó. Chọn một từ, ở lại với nó trong một khoảng dừng ngắn, rồi nói cảm giác như thế nào.",
+    "howToSteps": [
+      "Chạm vào một trong các từ được gợi ý, hoặc tự nhập từ của bạn.",
+      "Nói câu đó với chính mình và để từ đó ở đó mà không cố sửa nó.",
+      "Chờ hết khoảng dừng ngắn, hoặc chạm \"Skip the pause\" nếu bạn sẵn sàng sớm hơn.",
+      "Chạm \"I'm done\" để hoàn tất, hoặc \"Name something else\" để thử một từ khác."
+    ]
   }
 }

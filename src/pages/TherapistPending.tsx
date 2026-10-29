@@ -1,9 +1,11 @@
+import { BrandLoader } from '@/components/BrandLoader';
+import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck, EyeOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -21,7 +23,11 @@ export default function TherapistPending() {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
 
-  // Auto-redirect if approved or no application
+  // Auto-redirect if approved or no application. A transient fetch error
+  // ('error') is deliberately NOT treated like 'none' here — unlike the
+  // app-wide splash in AuthenticatedRedirect, this page already has its own
+  // small spinner, so it's safe to just show a retry state instead of
+  // guessing where to send someone whose real status we don't actually know.
   useEffect(() => {
     if (loading) return;
     if (status === 'approved') navigate('/therapist');
@@ -50,11 +56,7 @@ export default function TherapistPending() {
   }, [user?.id, navigate, refetch]);
 
   if (authLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   const handleSignOut = async () => {
@@ -115,6 +117,15 @@ export default function TherapistPending() {
                     </p>
                   </div>
                 </div>
+                <div className="flex items-start gap-3">
+                  <EyeOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground">{t('pending.publicListing.title')}</p>
+                    <p className="text-muted-foreground text-xs mt-0.5">
+                      {t('pending.publicListing.body')}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="rounded-lg bg-muted/40 border border-border p-4">
@@ -171,7 +182,7 @@ export default function TherapistPending() {
                 </div>
               )}
               <div className="flex flex-col sm:flex-row gap-2">
-                <Button className="flex-1" onClick={() => navigate('/therapist-signup')}>
+                <Button className="flex-1" onClick={() => navigate('/therapist/onboarding')}>
                   {t('pending.rejected.reapply')}
                 </Button>
                 <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
@@ -181,6 +192,58 @@ export default function TherapistPending() {
               <p className="text-xs text-muted-foreground text-center">
                 {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Application%20not%20approved" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
               </p>
+              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {status === 'revoked' && (
+          <Card className="border-destructive/30 bg-destructive/5">
+            <CardHeader className="text-center pb-4">
+              <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <XCircle className="h-8 w-8 text-destructive" />
+              </div>
+              <CardTitle className="text-2xl">{t('pending.revoked.title')}</CardTitle>
+              <CardDescription className="text-base mt-2">
+                {t('pending.revoked.description')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button className="flex-1" onClick={() => navigate('/therapist/onboarding')}>
+                  {t('pending.revoked.reapply')}
+                </Button>
+                <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
+                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground text-center">
+                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Therapist%20access%20removed" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+              </p>
+              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {status === 'error' && (
+          <Card className="border-destructive/30 bg-destructive/5">
+            <CardHeader className="text-center pb-4">
+              <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <AlertTriangle className="h-8 w-8 text-destructive" />
+              </div>
+              <CardTitle className="text-2xl">{t('pending.error.title')}</CardTitle>
+              <CardDescription className="text-base mt-2">
+                {t('pending.error.description')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <Button className="w-full" onClick={() => refetch()}>
+                <RefreshCw className="h-4 w-4 mr-2" /> {t('pending.error.retry')}
+              </Button>
               <Button variant="ghost" className="w-full" onClick={handleSignOut}>
                 <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
               </Button>

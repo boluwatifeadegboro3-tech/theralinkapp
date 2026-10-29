@@ -47,7 +47,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
               <div className="hidden lg:block">
                 <SidebarTrigger className="-ml-1" />
               </div>
-              <span className="text-sm font-semibold text-foreground capitalize">{activeView}</span>
+              <span className="text-sm font-semibold text-foreground">{t(`therapistSidebar.items.${activeView}`)}</span>
             </div>
             <Link
               to="/dashboard?as=client"

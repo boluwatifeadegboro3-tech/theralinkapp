@@ -1,6 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Send, Loader2, AlertCircle, Heart } from 'lucide-react';
+import { Send, AlertCircle, Heart } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
@@ -130,7 +132,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
     <div className="flex flex-col h-full">
       <div className="px-6 pt-6 pb-3">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" />
+          <TheralinkMark className="h-5 w-5 text-primary" />
           <span className="text-lg text-foreground font-light">{t('analysis.talkWithThera')}</span>
         </motion.div>
         {error && (
@@ -192,7 +194,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
                 rows={1}
               />
               <Button onClick={sendMessage} disabled={!input.trim() || sending} size="icon" className="shrink-0">
-                {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {sending ? <BrandLoader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
             </div>
           </div>

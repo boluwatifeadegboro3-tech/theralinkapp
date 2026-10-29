@@ -73,6 +73,7 @@
     "explainer": "Vòng kết nối là các buổi nhóm trực tiếp do người kiểm duyệt dẫn dắt. Một người kiểm duyệt được đào tạo sẽ bắt đầu và hướng dẫn mỗi buổi họp. Bạn sẽ thấy liên kết tham gia ngay khi trở thành thành viên.",
     "riskFlagNotice": "Quyền truy cập vào vòng kết nối tạm thời bị giới hạn. Vui lòng truy cập <link>trang Nhận trợ giúp</link>.",
     "couldNotLoadCircles": "Chúng tôi không thể tải các vòng kết nối vào lúc này. Có thể do kết nối của bạn hoặc hệ thống của chúng tôi đang gặp trục trặc.",
+    "noCirclesAvailable": "Hiện tại không có nhóm nào để tham gia. Hãy kiểm tra lại sau.",
     "tryAgain": "Thử lại",
     "allSessionsFull": "Tất cả buổi đã đầy",
     "allCirclesFullNotice": "Tất cả vòng kết nối cho chủ đề này hiện đã đầy. Tham gia danh sách chờ để được thông báo khi có chỗ trống hoặc khi có vòng kết nối mới được tạo.",
@@ -170,6 +171,8 @@
     "onWaitlist": "Trong danh sách chờ",
     "fullTryAnother": "Đã đầy. hãy thử buổi khác",
     "joinWaitlist": "Tham gia danh sách chờ",
-    "join": "Tham gia"
+    "join": "Tham gia",
+    "issueMedicalAdvice": "Lời khuyên y tế không an toàn hoặc không đủ chuyên môn",
+    "issueSpam": "Thư rác"
   }
 }

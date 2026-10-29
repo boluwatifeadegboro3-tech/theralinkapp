@@ -1,3 +1,4 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -48,11 +49,18 @@ export function SafePlaceVisualization() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'safe_place', entry_data: place as any }]);
     setSavedPlace(place);
+    const parts = SENSE_KEYS.map((k) => (place.senses[k]?.trim() ? `${t(`tools.safePlace.${k}`)}: ${place.senses[k].trim()}` : null)).filter(Boolean);
+    if (parts.length) {
+      const label = place.name.trim() ? `"${place.name.trim()}"` : 'their safe place';
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `Imagined safe place, ${label} — ${parts.join('; ')}`, source_type: 'tool_entry' })
+      );
+    }
     notifySaved(t('tools.safePlace.placeSaved'));
   }
 
   if (loading) {
-    return <div className="flex justify-center p-8"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" /></div>;
+    return <div className="flex justify-center p-8"><BrandLoader className="h-6 w-6" /></div>;
   }
 
   if (savedPlace && step === 0) {

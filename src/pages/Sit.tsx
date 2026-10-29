@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 /**
@@ -15,7 +15,7 @@ export default function Sit() {
     title: t('sit.meta.title'),
     description: t('sit.meta.description'),
   });
-  const navigate = useNavigate();
+  const { goBack } = useSmartBack();
 
   return (
     <div
@@ -32,7 +32,7 @@ export default function Sit() {
             aria-hidden
             className="mx-auto h-16 w-16 rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(74,124,106,0.25) 0%, rgba(74,124,106,0) 70%)',
+              background: 'radial-gradient(circle, hsl(var(--sage) / 0.25) 0%, hsl(var(--sage) / 0) 70%)',
               animation: 'sit-breath 8s ease-in-out infinite',
             }}
           />
@@ -50,7 +50,7 @@ export default function Sit() {
       <footer className="px-5 pb-8 pt-4 text-center">
         <button
           type="button"
-          onClick={() => navigate('/dashboard')}
+          onClick={() => goBack()}
           className="text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
         >
           {t('sit.returnToDashboard')}

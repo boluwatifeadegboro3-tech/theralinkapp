@@ -1,8 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { 
-  FolderKanban, Plus, Pencil, Trash2, Users, Loader2, 
-  ChevronDown, ChevronUp, BarChart3, AlertCircle 
-} from 'lucide-react';
+import { FolderKanban, Plus, Pencil, Trash2, Users, ChevronDown, ChevronUp, BarChart3, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -330,7 +328,7 @@ export function OrgDepartmentsTab({
     return (
       <Card>
         <CardContent className="p-6 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+          <BrandLoader className="w-6 h-6 animate-spin text-muted-foreground" />
         </CardContent>
       </Card>
     );
@@ -553,7 +551,7 @@ export function OrgDepartmentsTab({
               {t('orgDepartmentsTab.cancel')}
             </Button>
             <Button onClick={handleCreateDepartment} disabled={saving || !deptName.trim()}>
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.create')}
+              {saving ? <BrandLoader className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.create')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -589,7 +587,7 @@ export function OrgDepartmentsTab({
               {t('orgDepartmentsTab.cancel')}
             </Button>
             <Button onClick={handleUpdateDepartment} disabled={saving || !deptName.trim()}>
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.saveChanges')}
+              {saving ? <BrandLoader className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.saveChanges')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -610,7 +608,7 @@ export function OrgDepartmentsTab({
               onClick={handleDeleteDepartment}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.delete')}
+              {saving ? <BrandLoader className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

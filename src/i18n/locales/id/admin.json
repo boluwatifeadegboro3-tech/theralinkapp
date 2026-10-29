@@ -208,7 +208,13 @@
     "submitted": "Dikirim",
     "insurance": "Asuransi",
     "certifications": "Sertifikasi",
-    "noDocuments": "Tidak ada dokumen yang diunggah."
+    "noDocuments": "Tidak ada dokumen yang diunggah.",
+    "attachmentsLabel": "Lampiran pendukung",
+    "governmentIdLabel": "KTP/identitas resmi",
+    "headshotLabel": "Foto diri",
+    "identitySection": "Verifikasi identitas",
+    "noAttachments": "Belum ada lampiran yang diunggah.",
+    "noGovernmentId": "Belum ada identitas resmi yang diunggah."
   },
   "circleWaitlistTab": {
     "title": "Daftar Tunggu Lingkaran",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Secara opsional, berikan alasan penolakan. Ini akan terlihat oleh pelamar.",
     "rejectReasonPlaceholder": "Alasan penolakan (opsional)",
     "cancel": "Batal",
-    "rejectApplicationBtn": "Tolak Aplikasi"
+    "rejectApplicationBtn": "Tolak Aplikasi",
+    "rejectionReasonInlineLabel": "Alasan",
+    "reviewedOnLabel": "Ditinjau",
+    "toastApproveMissingFields": "Belum bisa disetujui - kolom wajib yang hilang: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Tinjau Aplikasi Kredensial",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Manajemen Lingkaran",
-    "description": "Tetapkan templat agenda dan moderator untuk lingkaran sebaya.",
+    "description": "Tetapkan templat agenda dan moderator, serta kelola siapa saja yang ada di setiap circle.",
     "agendaTemplateLabel": "Templat Agenda",
     "selectAgendaPlaceholder": "Pilih agenda",
     "noAgenda": "Tidak ada agenda",
     "moderatorLabel": "Moderator",
     "noModerator": "Tidak ada moderator",
-    "noCirclesFound": "Tidak ada lingkaran ditemukan."
+    "noCirclesFound": "Tidak ada lingkaran ditemukan.",
+    "membersHeading": "Anggota ({{count}})",
+    "noMembers": "Belum ada anggota.",
+    "statusActive": "Aktif",
+    "statusWaitlist": "Daftar tunggu",
+    "statusObserver": "Pengamat",
+    "removeMemberAria": "Hapus {{name}} dari circle ini",
+    "addMemberPlaceholder": "Tambahkan anggota…",
+    "addMemberButton": "Tambah",
+    "toastAdded": "Anggota ditambahkan",
+    "toastAddedDesc": "Mereka telah ditambahkan ke circle ini.",
+    "toastAddFailed": "Gagal menambahkan anggota",
+    "toastRemoved": "Anggota dihapus",
+    "toastRemovedDesc": "Mereka telah dihapus dari circle ini.",
+    "toastRemoveFailed": "Gagal menghapus anggota",
+    "unknownMember": "Anggota tidak dikenal"
   },
   "tracksTab": {
     "title": "Penugasan Jalur",

@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { useEffect } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 
 const CREAM = '#eef3f8';
 const SOFT = 'rgba(238,243,248,0.62)';
@@ -15,11 +18,11 @@ const SOFT = 'rgba(238,243,248,0.62)';
 export default function Anxious() {
   usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useState(0);
-  const [what, setWhat] = useState('');
+  const [step, setStep] = useMomentState('step', () => resumeStepFor('anxious'));
+  const [what, setWhat] = useMomentState('what', '');
 
   // Previously discarded the instant the person left this screen — never
   // saved, never visible again, same gap already fixed for Overthinking's
@@ -34,11 +37,12 @@ export default function Anxious() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
-  const [timing, setTiming] = useState<'now' | 'later' | null>(null);
-  const [breathPhase, setBreathPhase] = useState<'inhale' | 'exhale'>('inhale');
-  const [completedBreaths, setCompletedBreaths] = useState(0);
-  const [done, setDone] = useState(false);
+  const [timing, setTiming] = useMomentState<'now' | 'later' | null>('timing', null);
+  const [breathPhase, setBreathPhase] = useMomentState<'inhale' | 'exhale'>('breathPhase', 'inhale');
+  const [completedBreaths, setCompletedBreaths] = useMomentState('completedBreaths', 0);
+  const [done, setDone] = useMomentState('done', false);
   const reduceMotion = useReducedMotion();
 
   // Returning here from a feature this moment sent the user to (e.g. journaling)
@@ -46,6 +50,13 @@ export default function Anxious() {
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
   }, [searchParams]);
+
+  // Surfaces this moment on the dashboard's "Resume" card if the person
+  // leaves part-way through, same as Right Now's other resumable exercises.
+  useEffect(() => {
+    if (done) clearActiveActivity('anxious');
+    else if (step > 0) saveActiveActivity({ id: 'anxious', title: 'Feeling anxious', route: '/moments/anxious', step, total: 3 });
+  }, [step, done]);
 
   useEffect(() => {
     if (step !== 2 || done) return;
@@ -92,9 +103,7 @@ export default function Anxious() {
           >
             “{t('anxious.quote')}”
           </p>
-          <p className="text-[12.5px] mb-5" style={{ color: SOFT }}>
-            ⓘ {t('anxious.howItWorks')}
-          </p>
+          <MomentHowTo>{t('anxious.howItWorks')}</MomentHowTo>
 
           <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('anxious.stepLabel', { step: step + 1 })}
@@ -123,6 +132,17 @@ export default function Anxious() {
               >
                 {t('anxious.next')}
               </button>
+            </div>
+          )}
+
+          {step >= 1 && what.trim() && (
+            <div className="mb-4 rounded-2xl px-4 py-3" style={{ border: '1px solid rgba(223,235,245,0.18)' }}>
+              <p className="text-[11px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>
+                {t('anxious.youWrote', 'What you wrote')}
+              </p>
+              <p className="text-[14px] italic" style={{ color: CREAM, fontFamily: "'Cormorant Garamond', serif" }}>
+                “{what.trim()}”
+              </p>
             </div>
           )}
 
@@ -186,14 +206,6 @@ export default function Anxious() {
             </div>
           )}
 
-          <div className="flex items-center justify-center gap-3 mt-8">
-            <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('anxious.tryGrounding')}
-            </button>
-            <button type="button" onClick={() => { void persistWhat(what); navigate(what.trim() ? `/thera?from=moment_anxious&ref=${encodeURIComponent(what.trim())}` : '/thera?from=moment_anxious'); }} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {t('anxious.talkToThera')}
-            </button>
-          </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
@@ -202,6 +214,8 @@ export default function Anxious() {
           </p>
           <MomentReflection
             momentId="anxious"
+            engaged={completedBreaths > 0}
+            theraRef={what}
             pillBg="rgba(223,235,245,0.08)"
             pillBorder="rgba(223,235,245,0.22)"
             pillText={CREAM}

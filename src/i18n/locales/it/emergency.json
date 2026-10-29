@@ -219,7 +219,25 @@
     "takeAMoment": "Prenditi un momento. Sei qui. Stai bene.",
     "tryAnotherExercise": "Prova un Altro Esercizio",
     "feelingBetter": "Mi Sento Meglio",
-    "stillStrugglingTalk": "Stai ancora lottando? Parlane"
+    "stillStrugglingTalk": "Stai ancora lottando? Parlane",
+    "breathingHowToSummary": "Uno schema di respirazione guidata che rallenta il battito cardiaco: inspira, trattieni, espira, ripetuto per tre round.",
+    "breathingHowToSteps": [
+      "Segui il cerchio e l'istruzione sullo schermo: inspira, trattieni, poi espira.",
+      "Si ripete per tre round — continua da solo, niente da toccare.",
+      "L'esercizio finisce da solo dopo l'ultimo round."
+    ],
+    "groundingHowToSummary": "La tecnica 5-4-3-2-1: nota qualcosa attraverso ciascuno dei tuoi sensi, a turno, per riportare la tua attenzione nella stanza.",
+    "groundingHowToSteps": [
+      "Segui ogni indicazione quando appare — vista, tatto, udito, olfatto, poi gusto.",
+      "Nota semplicemente cosa c'è realmente; niente da scrivere o toccare.",
+      "Passa al senso successivo da solo dopo il breve timer di ogni indicazione."
+    ],
+    "bodyScanHowToSummary": "Una scansione corporea rapida: muovi l'attenzione attraverso ogni parte del corpo, a turno, rilasciando la tensione man mano.",
+    "bodyScanHowToSteps": [
+      "Segui ogni indicazione quando appare, dai piedi alla fronte.",
+      "Nota semplicemente e rilascia la tensione dove indicato — niente da scrivere o toccare.",
+      "Avanza da solo dopo ogni breve timer."
+    ]
   },
   "analysis.fallbackOpening": "Ti ascolto. Ci vuole coraggio per condividere quello che succede dentro di te. Affrontiamolo insieme. cosa ti sembra più opprimente in questo momento?",
   "analysis.fallbackReply1": "Sembra davvero pesante. Quando sarai pronto/a, mi piacerebbe saperne di più.",

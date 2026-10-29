@@ -1,5 +1,17 @@
 # Roadmap
 
+- [x] Keep sign-in loading continuously branded without blank frames or repeated entrance animations
+- [x] Preserve email destinations through sign-in, including query parameters and anchors
+- [ ] Verify email sign-in return and loading in the browser (signed-out redirect verified; signed-in check stops at the account's required authenticator verification)
+
+- [x] Fix therapist Submit for review schema mismatch; all submitted fields checked against live schema
+- [ ] Verify applicant submission end to end (blocked: available preview session belongs to an already-approved therapist)
+
+- [x] Add direct execution destinations for focus actions, saved recommendations and prescribed therapist activities; 132 regression tests pass
+- [ ] Verify direct action links in a signed-in session (blocked: account requires authenticator verification)
+
+- [x] Fix and verify therapist tour address loop and confirm sign-in shell loading protection
+
 - [x] Remove the two circled post-check-in blocks
 - [x] Update the role-choice copy and remove the warning
 - [x] Rebuild dashboard and full-page Saved Work layouts
@@ -24,5 +36,31 @@
 - [x] Security surface review: public lookups and therapist client views confirmed safe
 - [x] Confirm tools, moments and focus actions all feed Progress
 - [x] Live test: evening ritual saves to history; check-in follows up and summarises accurately
-- [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
-- [ ] Publish preview changes (waiting: user presses Publish)
+- [x] Translate new focus/break/saved-work wording into all 19 languages
+- [x] Review all 13 Right Now screens, fold explanations, preserve moment writing/steps on Thera detours, and add continuity regression tests
+- [ ] Verify signed-in moment-to-Thera return end to end (blocked: account requires authenticator verification)
+- [ ] Verify exact-time nudges and notification preferences end to end (blocked: signed-in delivery check requires authenticator verification)
+- [x] Publish preview changes
+- [x] Resume for Anxious and Panicky moments
+
+## 2026-10-17 (cont.)
+- [x] Saved Work redesigned: per-item icons, separate cards, preview + source + time on own lines
+- [x] "Progress Milestones" switch now works: 7-day check-in streak milestone, max 1/week, emailed like other notifications
+- [x] Morning/midday/night nudges now also create in-app notifications so they email too (previously push-only)
+- [x] Deployed send-wellbeing-reminders + send-wellness-nudge
+- [x] Preserve per-area details during rapid focus edits and when leaving; two saving regression tests pass
+- [x] Review loading recording; remove endless page-file recovery wait and add bounded, retryable profile/approval checks; four recovery tests pass
+- [x] Signed-in check: full focus steps load by area and Open reaches the journal with its sequence marker
+- [ ] Complete My Focus layout/progress review and verify newly generated steps against freshly saved context
+- [ ] Finish remaining interface review and real-device loading measurements
+- [ ] Publish + translations still pending
+- [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
+- [x] Remove My Focus from the dashboard (and its tour step) for now
+- [x] Smoother, cleaner loading across Theralink
+- [ ] App-wide tidy pass of every page (Progress, therapist Home/nav done; remaining pages in batches)
+- [x] Private Workspace page regrouping and More menu regrouping (separated client tabs, session actions and practice/account groups)
+
+## Current continuation
+- [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
+- [ ] Review remaining crowded page layouts and apply focused cleanup
+- [ ] Verify Workspace/More, invitations and intake journeys where account access allows

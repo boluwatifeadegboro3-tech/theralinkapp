@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect } from 'react';
-import { Volume2, Pause, Loader2 } from 'lucide-react';
+import { Volume2, Pause } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
@@ -73,7 +74,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <div 
-            className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold"
+            className="shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold"
             aria-hidden="true"
           >
             {number}
@@ -87,12 +88,12 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           size="sm"
           onClick={handleAudioToggle}
           disabled={isLoading}
-          className="text-muted-foreground hover:text-primary flex-shrink-0"
+          className="text-muted-foreground hover:text-primary shrink-0"
           aria-label={isLoading ? t('lessonCard.ariaLoadingAudio') : isPlaying ? t('lessonCard.ariaPauseAudio') : t('lessonCard.ariaPlayAudio')}
           aria-pressed={isPlaying}
         >
           {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <BrandLoader className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : isPlaying ? (
             <Pause className="h-4 w-4" aria-hidden="true" />
           ) : (

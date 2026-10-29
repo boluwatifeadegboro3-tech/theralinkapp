@@ -8,7 +8,14 @@ import { supabase } from '@/integrations/supabase/client';
  */
 export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled', error: unknown) {
   try {
+    // Search-engine crawlers often fetch old cached pages whose files no
+    // longer exist; those aren't real visitors, so don't report them.
+    if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling/i.test(navigator.userAgent)) return;
     const message = error instanceof Error ? error.message : String(error ?? '');
+    // Not real faults: a visitor closing a share sheet, or an old open tab
+    // fetching files from a previous release (auto-recovered by reload).
+    if (error instanceof DOMException && error.name === 'AbortError') return;
+    if (/cancellation of share|Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(message)) return;
     void supabase
       .from('client_errors' as never)
       .insert({

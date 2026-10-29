@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -57,17 +58,22 @@ export default function EmergencyCalm() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
-  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
+  // Starts straight into breathing — the one reset that works for almost
+  // anyone — instead of a "choose what feels right" menu the person has to
+  // decide between before any guidance begins. Grounding/body-scan stay
+  // reachable via "Try another exercise" once this one finishes, or
+  // immediately if the page was opened with an explicit ?start=.
+  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>('breathing');
   const [currentStep, setCurrentStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [completed, setCompleted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
-  // Auto-start sequence if ?start=... is passed (smart-routed from Moments).
-  // Keyed on the param value itself, not just mount: navigating here again
-  // with a different ?start= while the page is already mounted (React
-  // Router doesn't remount for a same-path query change) must still
-  // re-trigger the new sequence.
+  // Re-applies when ?start=... is passed (smart-routed from Moments) and
+  // differs from the default. Keyed on the param value itself, not just
+  // mount: navigating here again with a different ?start= while the page is
+  // already mounted (React Router doesn't remount for a same-path query
+  // change) must still re-trigger the new sequence.
   const startParam = searchParams.get('start');
   useEffect(() => {
     if (startParam === 'breathing' || startParam === 'grounding' || startParam === 'body-scan') {
@@ -78,34 +84,30 @@ export default function EmergencyCalm() {
     }
   }, [startParam]);
 
-  const SEQUENCES = getSequences(t);
+  const SEQUENCES = useMemo(() => getSequences(t), [t]);
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
   const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;
 
-  // Handle step progression
+  // Handle step progression. Keyed only on the step index: depending on the
+  // step/sequence objects re-ran this every tick and reset the countdown,
+  // which froze the timer on its first number.
+  const stepDuration = step?.duration ?? 0;
+  const sequenceLength = sequence?.length ?? 0;
   useEffect(() => {
-    if (!isPlaying || !step) return;
-
-    setTimeRemaining(step.duration);
-
+    if (!isPlaying || !stepDuration) return;
+    setTimeRemaining(stepDuration);
+    let remaining = stepDuration;
     const stepTimer = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          // Move to next step
-          if (sequence && currentStep < sequence.length - 1) {
-            setCurrentStep((prev) => prev + 1);
-          } else {
-            setIsPlaying(false);
-            setCompleted(true);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
+      remaining -= 1;
+      setTimeRemaining(Math.max(remaining, 0));
+      if (remaining <= 0) {
+        clearInterval(stepTimer);
+        if (currentStep < sequenceLength - 1) setCurrentStep((prev) => prev + 1);
+        else { setIsPlaying(false); setCompleted(true); }
+      }
     }, 1000);
-
     return () => clearInterval(stepTimer);
-  }, [isPlaying, currentStep, step, sequence]);
+  }, [isPlaying, currentStep, stepDuration, sequenceLength, selectedSequence]);
 
   const startSequence = (type: SequenceType) => {
     setSelectedSequence(type);
@@ -148,32 +150,50 @@ export default function EmergencyCalm() {
           </div>
 
           <div className="space-y-4">
-            <button
-              onClick={() => startSequence('breathing')}
-              aria-label={t('sequencePage.startBreathingAria')}
-              className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('breathing')}
+                aria-label={t('sequencePage.startBreathingAria')}
+                className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.breathingHowToSummary'),
+                steps: t('sequencePage.breathingHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
 
-            <button
-              onClick={() => startSequence('grounding')}
-              aria-label={t('sequencePage.startGroundingAria')}
-              className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('grounding')}
+                aria-label={t('sequencePage.startGroundingAria')}
+                className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.groundingHowToSummary'),
+                steps: t('sequencePage.groundingHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
 
-            <button
-              onClick={() => startSequence('body-scan')}
-              aria-label={t('sequencePage.startBodyScanAria')}
-              className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
-            >
-              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
-              <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => startSequence('body-scan')}
+                aria-label={t('sequencePage.startBodyScanAria')}
+                className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
+              >
+                <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
+                <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
+              </button>
+              <ToolHowToCard howTo={{
+                summary: t('sequencePage.bodyScanHowToSummary'),
+                steps: t('sequencePage.bodyScanHowToSteps', { returnObjects: true }) as string[],
+              }} />
+            </div>
           </div>
 
           <button

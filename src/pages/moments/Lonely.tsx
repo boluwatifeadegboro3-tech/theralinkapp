@@ -1,7 +1,8 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Mail, Users, MessageCircleHeart, Check } from 'lucide-react';
+import { Mail, Users, MessageCircleHeart } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -15,26 +16,29 @@ const SOFT = 'rgba(58,44,29,0.62)';
 export default function Lonely() {
   usePageMeta({ title: 'Feeling lonely. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
-  const [letter, setLetter] = useState('');
-  const [writing, setWriting] = useState(false);
-  const [done, setDone] = useState(false);
+  const navigate = useMomentNavigate();
+  const [letter, setLetter] = useMomentState('letter', '');
+  const [writing, setWriting] = useMomentState('writing', false);
+  const [done, setDone] = useMomentState('done', false);
   const { user } = useAuth();
   // Every step must be finished before "How are you feeling now?". Progress
   // survives a trip to Thera or Circles and back.
-  const STORE = 'theralink:moment-lonely-steps';
-  const [completed, setCompleted] = useState<string[]>(() => {
-    try { return JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { return []; }
-  });
-  const [askSave, setAskSave] = useState(false);
+  const [completed, setCompleted] = useMomentState<string[]>('completed', []);
+  const [askSave, setAskSave] = useMomentState('askSave', false);
   const [savingLetter, setSavingLetter] = useState(false);
   const STEPS = ['letter', 'connection', 'thera'];
   const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  // Moves past a step without requiring it be done — resets any
+  // in-progress sub-state for that step so returning later (the sequence
+  // can't be reached again once marked done, but state should still be
+  // clean if it somehow were) starts fresh rather than mid-write.
+  const skipStep = (id: string) => {
+    if (id === 'letter') { setWriting(false); setAskSave(false); setLetter(''); }
+    markDone(id);
+  };
   useEffect(() => {
-    try { sessionStorage.setItem(STORE, JSON.stringify(completed)); } catch { /* ignore */ }
     if (STEPS.every((s) => completed.includes(s))) {
       setDone(true);
-      try { sessionStorage.removeItem(STORE); } catch { /* ignore */ }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completed]);
@@ -50,6 +54,7 @@ export default function Lonely() {
         reflection_text: letter.trim().slice(0, 5000),
         feeling_tags: ['unsent_letter'],
       } as any);
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: letter.trim(), source_type: 'journal' }));
       setSavingLetter(false);
     }
     setAskSave(false);
@@ -57,14 +62,6 @@ export default function Lonely() {
     setLetter('');
     markDone('letter');
   };
-  const stepRing = (id: string) =>
-    nextStep === id ? { boxShadow: '0 0 0 2px rgba(168,114,44,0.55)' } : {};
-  const doneBadge = (
-    <span className="ml-auto inline-flex items-center gap-1 text-[11.5px]" style={{ color: '#6b7d4a' }}>
-      <Check className="h-3.5 w-3.5" /> {t('lonely.stepDone', 'Done')}
-    </span>
-  );
-
   const card = {
     background: 'rgba(255,255,255,0.5)',
     border: '1px solid rgba(58,44,29,0.12)',
@@ -90,110 +87,126 @@ export default function Lonely() {
           >
             “{t('lonely.quote')}”
           </p>
-          <p className="text-[12.5px] mb-6" style={{ color: SOFT }}>
-            ⓘ {t('lonely.howItWorks')}
-          </p>
+          <MomentHowTo>{t('lonely.howItWorks')}</MomentHowTo>
 
           {nextStep && (
             <p className="text-[12.5px] mb-3" style={{ color: SOFT }}>
-              {t('lonely.stepsHint', 'Do each of these three, in any order. Next: {{step}}', {
-                step: nextStep === 'letter' ? t('lonely.writeLetterTitle') : nextStep === 'connection' ? t('lonely.connectionTitle') : t('lonely.talkToThera'),
+              {t('lonely.stepProgress', 'Step {{current}} of {{total}}', {
+                current: STEPS.indexOf(nextStep) + 1,
+                total: STEPS.length,
               })}
             </p>
           )}
-          {askSave ? (
-            <div className="rounded-2xl p-4" style={card}>
-              <p className="text-[14px]">{t('lonely.savePrompt', 'Save this letter to your history?')}</p>
-              <p className="text-[12.5px] mt-1" style={{ color: SOFT }}>
-                {t('lonely.saveHint', "It will be marked as an unsent letter. Only you can see it.")}
-              </p>
-              <div className="flex gap-2 mt-3">
-                <button type="button" disabled={savingLetter} onClick={() => finishLetter(true)} className="flex-1 rounded-full py-2.5 text-[13px]" style={{ background: INK, color: '#f6ead6' }}>
-                  {t('lonely.saveYes', 'Save to history')}
+
+          {nextStep === 'letter' && (
+            askSave ? (
+              <div className="rounded-2xl p-4" style={card}>
+                <p className="text-[14px]">{t('lonely.savePrompt', 'Save this letter to your history?')}</p>
+                <p className="text-[12.5px] mt-1" style={{ color: SOFT }}>
+                  {t('lonely.saveHint', "It will be marked as an unsent letter. Only you can see it.")}
+                </p>
+                <div className="flex gap-2 mt-3">
+                  <button type="button" disabled={savingLetter} onClick={() => finishLetter(true)} className="flex-1 rounded-full py-2.5 text-[13px]" style={{ background: INK, color: '#f6ead6' }}>
+                    {t('lonely.saveYes', 'Save to history')}
+                  </button>
+                  <button type="button" disabled={savingLetter} onClick={() => finishLetter(false)} className="flex-1 rounded-full py-2.5 text-[13px]" style={{ border: '1px solid rgba(58,44,29,0.18)', color: INK }}>
+                    {t('lonely.saveNo', "Don't save")}
+                  </button>
+                </div>
+              </div>
+            ) : !writing ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setWriting(true)}
+                  className="w-full rounded-2xl px-4 py-4 text-left flex items-start gap-3"
+                  style={card}
+                >
+                  <Mail className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
+                  <span>
+                    <span className="block text-[14px]">{t('lonely.writeLetterTitle')}</span>
+                    <span className="block text-[12.5px]" style={{ color: SOFT }}>
+                      {t('lonely.writeLetterBody')}
+                    </span>
+                  </span>
                 </button>
-                <button type="button" disabled={savingLetter} onClick={() => finishLetter(false)} className="flex-1 rounded-full py-2.5 text-[13px]" style={{ border: '1px solid rgba(58,44,29,0.18)', color: INK }}>
-                  {t('lonely.saveNo', "Don't save")}
+                <button type="button" onClick={() => skipStep('letter')} className="mt-2 text-[12.5px] underline" style={{ color: SOFT }}>
+                  {t('lonely.skipStep', 'Skip this step')}
+                </button>
+              </>
+            ) : (
+              <div className="rounded-2xl p-4" style={card}>
+                <p className="text-[13px] mb-2" style={{ color: SOFT }}>{t('lonely.dearPrefix')}</p>
+                <textarea
+                  autoFocus
+                  value={letter}
+                  onChange={(e) => setLetter(e.target.value)}
+                  rows={8}
+                  placeholder={t('lonely.letterPlaceholder')}
+                  className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
+                  style={{ border: '1px solid rgba(58,44,29,0.16)', color: INK }}
+                />
+                <button
+                  type="button"
+                  onClick={() => (letter.trim() ? setAskSave(true) : finishLetter(false))}
+                  className="mt-3 w-full rounded-full py-2.5 text-[13px]"
+                  style={{ background: 'rgba(58,44,29,0.1)', border: '1px solid rgba(58,44,29,0.18)', color: INK }}
+                >
+                  {t('lonely.keepItUnsent')}
                 </button>
               </div>
-            </div>
-          ) : !writing ? (
-            <button
-              type="button"
-              onClick={() => { if (!completed.includes('letter')) setWriting(true); }}
-              className="w-full rounded-2xl px-4 py-4 text-left flex items-start gap-3"
-              style={{ ...card, ...stepRing('letter') }}
-            >
-              <Mail className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
-              <span>
-                <span className="block text-[14px]">{t('lonely.writeLetterTitle')}</span>
-                <span className="block text-[12.5px]" style={{ color: SOFT }}>
-                  {t('lonely.writeLetterBody')}
-                </span>
-              </span>
-              {completed.includes('letter') && doneBadge}
-            </button>
-          ) : (
-            <div className="rounded-2xl p-4" style={card}>
-              <p className="text-[13px] mb-2" style={{ color: SOFT }}>{t('lonely.dearPrefix')}</p>
-              <textarea
-                autoFocus
-                value={letter}
-                onChange={(e) => setLetter(e.target.value)}
-                rows={8}
-                placeholder={t('lonely.letterPlaceholder')}
-                className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
-                style={{ border: '1px solid rgba(58,44,29,0.16)', color: INK }}
-              />
-              <button
-                type="button"
-                onClick={() => (letter.trim() ? setAskSave(true) : finishLetter(false))}
-                className="mt-3 w-full rounded-full py-2.5 text-[13px]"
-                style={{ background: 'rgba(58,44,29,0.1)', border: '1px solid rgba(58,44,29,0.18)', color: INK }}
-              >
-                {t('lonely.keepItUnsent')}
-              </button>
-            </div>
+            )
           )}
 
-          <div className="rounded-2xl px-4 py-4 mt-2.5 flex items-start gap-3" style={{ ...card, ...stepRing('connection') }}>
-            <Users className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
-            <div>
-              <p className="text-[14px]">{t('lonely.connectionTitle')}</p>
-              <p className="text-[12.5px]" style={{ color: SOFT }}>
-                {t('lonely.connectionBody')}
-              </p>
+          {nextStep === 'connection' && (
+            <>
+              <div className="rounded-2xl px-4 py-4 flex items-start gap-3" style={card}>
+                <Users className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
+                <div>
+                  <p className="text-[14px]">{t('lonely.connectionTitle')}</p>
+                  <p className="text-[12.5px]" style={{ color: SOFT }}>
+                    {t('lonely.connectionBody')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/circles')}
+                    className="mt-2 text-[12.5px] underline"
+                    style={{ color: '#8a5a20' }}
+                  >
+                    {t('lonely.sitInCircle')}
+                  </button>
+                  <button type="button" onClick={() => markDone('connection')} className="mt-2 ml-4 text-[12.5px] underline" style={{ color: INK }}>
+                    {t('lonely.didThis', 'I did this')}
+                  </button>
+                </div>
+              </div>
+              <button type="button" onClick={() => skipStep('connection')} className="mt-2 text-[12.5px] underline" style={{ color: SOFT }}>
+                {t('lonely.skipStep', 'Skip this step')}
+              </button>
+            </>
+          )}
+
+          {nextStep === 'thera' && (
+            <>
               <button
                 type="button"
-                onClick={() => navigate('/circles')}
-                className="mt-2 text-[12.5px] underline"
-                style={{ color: '#8a5a20' }}
+                onClick={() => { markDone('thera'); navigate(letter.trim() ? `/thera?from=moment_lonely&ref=${encodeURIComponent(letter.trim())}` : '/thera?from=moment_lonely'); }}
+                className="w-full rounded-2xl px-4 py-4 text-left flex items-start gap-3"
+                style={card}
               >
-                {t('lonely.sitInCircle')}
+                <MessageCircleHeart className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
+                <span>
+                  <span className="block text-[14px]">{t('lonely.talkToThera')}</span>
+                  <span className="block text-[12.5px]" style={{ color: SOFT }}>
+                    {t('lonely.talkToTheraBody')}
+                  </span>
+                </span>
               </button>
-              {!completed.includes('connection') && (
-                <button type="button" onClick={() => markDone('connection')} className="mt-2 ml-4 text-[12.5px] underline" style={{ color: INK }}>
-                  {t('lonely.didThis', 'I did this')}
-                </button>
-              )}
-            </div>
-            {completed.includes('connection') && doneBadge}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => { markDone('thera'); navigate(letter.trim() ? `/thera?from=moment_lonely&ref=${encodeURIComponent(letter.trim())}` : '/thera?from=moment_lonely'); }}
-            className="w-full rounded-2xl px-4 py-4 mt-2.5 text-left flex items-start gap-3"
-            style={{ ...card, ...stepRing('thera') }}
-          >
-            <MessageCircleHeart className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
-            <span>
-              <span className="block text-[14px]">{t('lonely.talkToThera')}</span>
-              <span className="block text-[12.5px]" style={{ color: SOFT }}>
-                {t('lonely.talkToTheraBody')}
-              </span>
-            </span>
-            {completed.includes('thera') && doneBadge}
-          </button>
+              <button type="button" onClick={() => skipStep('thera')} className="mt-2 text-[12.5px] underline" style={{ color: SOFT }}>
+                {t('lonely.skipStep', 'Skip this step')}
+              </button>
+            </>
+          )}
 
           <button type="button" onClick={() => setDone(true)} className="w-full mt-5 text-[12.5px] underline" style={{ color: SOFT }}>
             {t('lonely.enoughForNow')}

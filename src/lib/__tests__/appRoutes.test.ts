@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { isValidAppRoute } from '@/lib/appRoutes';
+import { isValidAppRoute, resolveSuggestionRoute } from '@/lib/appRoutes';
 
 /**
  * ROUTE_PATTERNS in appRoutes.ts is hand-maintained and must stay in sync
@@ -25,5 +25,16 @@ describe('appRoutes ROUTE_PATTERNS stays in sync with App.tsx', () => {
 
   it.each(paths)('registers %s', (path) => {
     expect(isValidAppRoute(path)).toBe(true);
+  });
+});
+
+describe('direct exercise destinations', () => {
+  it('preserves return and saved-entry markers when opening a specific tool', () => {
+    const route = resolveSuggestionRoute('/tools/boundary-builder?entryId=entry-1&returnTo=%2Ffocus%2Fsteps');
+    expect(route).toBe('/tools?entryId=entry-1&returnTo=%2Ffocus%2Fsteps&tool=boundary-builder');
+  });
+
+  it('starts breathing rather than opening the tools directory', () => {
+    expect(resolveSuggestionRoute('/tools/breathing')).toBe('/emergency-calm?start=breathing');
   });
 });

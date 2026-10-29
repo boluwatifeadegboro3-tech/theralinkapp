@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import {
   Dialog,
   DialogContent,
@@ -78,17 +79,24 @@ export function SuggestResourceDialog({
     }
 
     setSubmitting(true);
-    const { error } = await supabase.from('therapist_assignments').insert({
-      therapist_id: user.id,
-      client_id: clientId,
-      assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
-      suggestion_type: type,
-      suggestion_target: suggestionTarget,
-      title,
-      personal_note: note.trim() || null,
-      status: 'assigned',
-    });
-    setSubmitting(false);
+    let error: { message: string } | null = null;
+    try {
+      const result = await supabase.from('therapist_assignments').insert({
+        therapist_id: user.id,
+        client_id: clientId,
+        assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
+        suggestion_type: type,
+        suggestion_target: suggestionTarget,
+        title,
+        personal_note: note.trim() || null,
+        status: 'assigned',
+      });
+      error = result.error;
+    } catch (e: any) {
+      error = e;
+    } finally {
+      setSubmitting(false);
+    }
 
     if (error) {
       toast({
@@ -118,7 +126,7 @@ export function SuggestResourceDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <TheralinkMark className="h-4 w-4 text-primary" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
               {t('suggestResourceDialog.eyebrow')}
             </span>

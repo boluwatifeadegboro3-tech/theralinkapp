@@ -31,8 +31,8 @@
             "time": "10 min"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
+            "title": "Liście na strumieniu",
+            "description": "Obserwuj, jak myśli odpływają, zamiast się z nimi spierać",
             "time": "3 min"
           }
         }
@@ -73,8 +73,8 @@
             "time": "5 min"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
+            "title": "Przeciwne działanie",
+            "description": "Zaplanuj mały krok przeciwko nieprzydatnemu impulsowi",
             "time": "4 min"
           }
         }
@@ -110,8 +110,8 @@
             "time": "8 min"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
+            "title": "Menu radości",
+            "description": "Krótka lista rzeczy, które Cię podnoszą na duchu, gotowa na gorsze dni",
             "time": "6 min"
           }
         }
@@ -164,8 +164,8 @@
             "time": "5 min"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
+            "title": "Kompas wartości",
+            "description": "Porównaj dzisiejszy dzień z tym, co ważne, i wybierz jeden krok",
             "time": "5 min"
           }
         }
@@ -431,7 +431,51 @@
     "feelNowLabel": "Jak się teraz czujesz?",
     "reducedIntensity": "Zmniejszyłeś swoją intensywność emocjonalną o {{points}} punktów!",
     "thoughtLabel": "Myśl:",
-    "balancedLabel": "Zrównoważona myśl:"
+    "balancedLabel": "Zrównoważona myśl:",
+    "back": "Wstecz",
+    "cancel": "Anuluj",
+    "cancelConfirmDescription": "To, co dotąd napisałeś/aś — sytuacja, myśl, dowody — zostanie utracone. Tego nie można cofnąć.",
+    "cancelConfirmDiscard": "Odrzuć",
+    "cancelConfirmKeepGoing": "Kontynuuj",
+    "cancelConfirmTitle": "Odrzucić to podważenie myśli?",
+    "steps": [
+      {
+        "title": "Sytuacja",
+        "prompt": "Co się stało? Opisz krótko sytuację."
+      },
+      {
+        "title": "Automatyczna myśl",
+        "prompt": "Jaka myśl pojawiła się w twojej głowie?"
+      },
+      {
+        "title": "Emocja",
+        "prompt": "Jaką emocję odczuwałeś/aś? Jak silna była?"
+      },
+      {
+        "title": "Dowody za",
+        "prompt": "Jakie dowody potwierdzają tę myśl?"
+      },
+      {
+        "title": "Dowody przeciw",
+        "prompt": "Jakie dowody przeczą tej myśli?"
+      },
+      {
+        "title": "Zrównoważona myśl",
+        "prompt": "Jaki byłby bardziej zrównoważony sposób spojrzenia na to?"
+      }
+    ],
+    "commonEmotions": [
+      "Niespokojny",
+      "Smutny",
+      "Zły",
+      "Sfrustrowany",
+      "Przytłoczony",
+      "Zrezygnowany",
+      "Winny",
+      "Zawstydzony",
+      "Samotny",
+      "Przestraszony"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Planer czasu na zmartwienia",
@@ -804,28 +848,79 @@
     "customizePlaceholder": "Dostosuj swój scenariusz...",
     "copied": "Skopiowano do schowka!",
     "customize": "Dostosuj",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Wyznaczanie granicy",
+        "script": "Zależy mi na naszej relacji i muszę być z tobą szczery/a. Kiedy [sytuacja], czuję [emocja]. Od teraz potrzebuję [konkretna granica]. Mam nadzieję, że rozumiesz, że chodzi o dbanie o siebie, a nie o odrzucenie ciebie.",
+        "placeholders": [
+          "sytuacja",
+          "emocja",
+          "konkretna granica"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Odmawianie z gracją",
-        "script": "Dziękuję, że o mnie pomyślałeś/aś. Nie jestem teraz w stanie [prośba]. Doceniam Twoje zrozumienie."
+        "script": "Dziękuję, że o mnie pomyślałeś/aś. Nie jestem teraz w stanie [prośba]. Doceniam Twoje zrozumienie.",
+        "placeholders": [
+          "prośba"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Proszenie o pomoc",
-        "script": "Zmagam się z [sytuacja] i naprawdę przydałoby mi się wsparcie. Czy mógłbyś/mogłabyś pomóc mi z [konkretna prośba]? Wiele by to dla mnie znaczyło."
+        "script": "Zmagam się z [sytuacja] i naprawdę przydałoby mi się wsparcie. Czy mógłbyś/mogłabyś pomóc mi z [konkretna prośba]? Wiele by to dla mnie znaczyło.",
+        "placeholders": [
+          "sytuacja",
+          "konkretna prośba"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Wyrażanie rozczarowania",
+        "script": "Chcę podzielić się czymś, co chodzi mi po głowie. Gdy [wydarzenie się stało], poczułem/am rozczarowanie, ponieważ liczyłem/am na [oczekiwanie]. Nie obwiniam cię. Chciałem/am tylko, żebyś wiedział/a, jak to na mnie wpłynęło.",
+        "placeholders": [
+          "wydarzenie się stało",
+          "oczekiwanie"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Udzielanie konstruktywnej informacji zwrotnej",
-        "script": "Zauważyłem/am [konkretne zachowanie] i chciałem/am podzielić się swoją perspektywą. Myślę, że [obserwacja/wpływ]. Jak Ty to widzisz? Jestem otwarty/a na wysłuchanie Twojego zdania."
+        "script": "Zauważyłem/am [konkretne zachowanie] i chciałem/am podzielić się swoją perspektywą. Myślę, że [obserwacja/wpływ]. Jak Ty to widzisz? Jestem otwarty/a na wysłuchanie Twojego zdania.",
+        "placeholders": [
+          "konkretne zachowanie",
+          "obserwacja/wpływ"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Szczere przeprosiny",
-        "script": "Chcę przeprosić za [konkretne działanie]. Widzę, jak to na Ciebie wpłynęło, i biorę odpowiedzialność za swoją część. Zobowiązuję się do [konkretna zmiana]. Czy możemy porozmawiać o tym, jak iść dalej?"
+        "script": "Chcę przeprosić za [konkretne działanie]. Widzę, jak to na Ciebie wpłynęło, i biorę odpowiedzialność za swoją część. Zobowiązuję się do [konkretna zmiana]. Czy możemy porozmawiać o tym, jak iść dalej?",
+        "placeholders": [
+          "konkretne działanie",
+          "konkretna zmiana"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Rozpoczęcie trudnej rozmowy",
-        "script": "Jest coś, o czym chciałem/am porozmawiać. Czuję [emocja], ponieważ potrzebuję więcej [potrzeba]. Czy byłbyś/byłabyś otwarty/a na [konkretna prośba]?"
+        "script": "Jest coś, o czym chciałem/am porozmawiać. Czuję [emocja], ponieważ potrzebuję więcej [potrzeba]. Czy byłbyś/byłabyś otwarty/a na [konkretna prośba]?",
+        "placeholders": [
+          "emocja",
+          "potrzeba",
+          "konkretna prośba"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Skopiowano!",
     "toastCopiedDescription": "Skrypt skopiowany do schowka.",
     "howToSummary": "Gotowe scenariusze na trudne rozmowy — wybierz jeden, wypełnij puste miejsca dla swojej sytuacji, i użyj go w takiej formie lub jako punktu wyjścia.",
@@ -835,7 +930,21 @@
       "Swobodnie edytuj słownictwo, aż będzie brzmieć jak coś, co faktycznie byś powiedział.",
       "Skopiuj go, by użyć od razu, albo zapisz jako ulubiony na następny raz."
     ],
-    "fillInParts": "Wypełnij te części:"
+    "fillInParts": "Wypełnij te części:",
+    "categories": {
+      "boundaries": "Granice",
+      "help": "Prośba o pomoc",
+      "feelings": "Wyrażanie uczuć",
+      "feedback": "Udzielanie informacji zwrotnej",
+      "repair": "Naprawa i przeprosiny",
+      "needs": "Wyrażanie potrzeb"
+    },
+    "allCategoriesFilter": "Wszystkie",
+    "yourFavorites": "Twoje ulubione ({{count}})",
+    "saveButtonLabel": "Zapisz",
+    "savedButtonLabel": "Zapisano",
+    "copiedButtonLabel": "Skopiowano!",
+    "copyToClipboardButtonLabel": "Kopiuj do schowka"
   },
   "crisisCopingPlan": {
     "title": "Kryzysowy plan radzenia sobie",
@@ -1672,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Zapisano",
-    "toastLogFailedTitle": "Nie udało się tego zapisać — twój reset nadal się liczy, ale nie mogliśmy go zapisać"
+    "toastLogFailedTitle": "Nie udało się tego zapisać — twój reset nadal się liczy, ale nie mogliśmy go zapisać",
+    "howToSummary": "Chłód w ciągu kilku sekund zwalnia tętno, uruchamiając odruch nurkowania twojego ciała. Przejdź przez trzy kroki po kolei albo przejdź dalej za pomocą \"Next step\", gdy będziesz gotowy.",
+    "howToSteps": [
+      "Spryskaj lub przyłóż coś zimnego do twarzy albo nadgarstka na cały czas trwania kroku.",
+      "Użyj \"Next step\", aby przejść dalej wcześniej, albo pozwól, by minutnik dobiegł końca — oba sposoby przechodzą dalej.",
+      "Po ostatnim kroku zwróć uwagę na swój oddech, zanim dotkniesz \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Nie udało się tego zapisać — nadal się liczy, ale nie mogliśmy tego odnotować",
-    "oneWordPlaceholder": "Jedno słowo"
+    "oneWordPlaceholder": "Jedno słowo",
+    "howToSummary": "Nadanie uczuciu jednego słowa uspokaja część mózgu, która je napędza. Wybierz słowo, zostań z nim na krótką pauzę, a potem powiedz, jak się czujesz.",
+    "howToSteps": [
+      "Dotknij jednego z podsuniętych słów albo wpisz swoje własne.",
+      "Powiedz sobie to zdanie i pozwól, by słowo po prostu tam było, bez próby naprawiania go.",
+      "Zaczekaj na koniec krótkiej pauzy albo dotknij \"Skip the pause\", jeśli jesteś gotowy wcześniej.",
+      "Dotknij \"I'm done\", aby zakończyć, albo \"Name something else\", aby spróbować innego słowa."
+    ]
   }
 }

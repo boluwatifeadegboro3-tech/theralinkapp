@@ -1,5 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
@@ -21,9 +23,15 @@ interface Lesson {
   exercise?: Exercise | null;
 }
 
+interface Reference {
+  citation: string;
+  url?: string;
+}
+
 interface LessonsContent {
   format?: 'lessons';
   lessons: Lesson[];
+  references: Reference[];
 }
 
 
@@ -36,7 +44,11 @@ interface ModuleContentProps {
   lowEnergyOption?: string;
   /** Time anchor for the action */
   timeAnchor?: string;
+  /** Reports whether the reader is on the last lesson, and that lesson's exercise. */
+  onLessonState?: (state: { isLast: boolean; exercise: Exercise | null; fallbackText: string }) => void;
 }
+
+export type { Exercise as LessonExercise };
 
 const timeAnchorIcons: Record<string, typeof Sun> = {
   morning: Sun,
@@ -92,7 +104,13 @@ function isLessonsContent(content: string, t: TFunction): LessonsContent | null 
       });
     });
 
-    return lessons.length > 0 ? { format: 'lessons', lessons } : null;
+    const refsRaw = (parsed as { references?: unknown }).references;
+    const references: Reference[] = Array.isArray(refsRaw)
+      ? (refsRaw as any[])
+          .filter((r) => r && typeof r.citation === 'string')
+          .map((r) => ({ citation: r.citation, url: typeof r.url === 'string' && /^https:\/\//.test(r.url) ? r.url : undefined }))
+      : [];
+    return lessons.length > 0 ? { format: 'lessons', lessons, references } : null;
   } catch {
     return null;
   }
@@ -104,9 +122,22 @@ export function ModuleContent({
   todaysAction,
   lowEnergyOption,
   timeAnchor = 'anytime',
+  onLessonState,
 }: ModuleContentProps) {
   const { t } = useTranslation(['tracks', 'common']);
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
+  const parsedForState = whyThisHappens ? isLessonsContent(whyThisHappens, t) : null;
+  const lessonCount = parsedForState?.lessons.length ?? 0;
+  const stateExercise = parsedForState?.lessons[currentLessonIndex]?.exercise ?? null;
+  const stateKey = `${lessonCount}:${currentLessonIndex}:${stateExercise?.name ?? ''}`;
+  useEffect(() => {
+    onLessonState?.({
+      isLast: lessonCount === 0 || currentLessonIndex >= lessonCount - 1,
+      exercise: stateExercise,
+      fallbackText: todaysAction ?? '',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateKey, todaysAction]);
   const { play, pause, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
 
@@ -132,7 +163,7 @@ export function ModuleContent({
 
   // If lessons format, render the multi-lesson UI
   if (lessonsContent) {
-    const { lessons } = lessonsContent;
+    const { lessons, references } = lessonsContent;
     const currentLesson = lessons[currentLessonIndex];
     const totalLessons = lessons.length;
 
@@ -208,6 +239,25 @@ export function ModuleContent({
           </Button>
         </div>
 
+        {references.length > 0 && (
+          <details className="rounded-lg border border-border bg-muted/30 p-4 text-sm">
+            <summary className="cursor-pointer font-medium text-foreground">
+              {t('moduleContent.references', 'References and further reading')}
+            </summary>
+            <ul className="mt-3 space-y-2 text-muted-foreground">
+              {references.map((r, i) => (
+                <li key={i} className="leading-relaxed">
+                  {r.url ? (
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">
+                      {r.citation}
+                    </a>
+                  ) : r.citation}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
         {/* Supportive closing */}
         <p className="text-center text-sm text-muted-foreground">
           {t('moduleContent.takeYourTime')}
@@ -257,7 +307,7 @@ export function ModuleContent({
         >
           {isLoading ? (
             <>
-              <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+              <BrandLoader className="h-4 w-4 mr-1 animate-spin" />
               {t('common:actions.loading')}
             </>
           ) : isPlaying ? (
@@ -300,7 +350,7 @@ export function ModuleContent({
 
             {/* Today's action */}
             <div className="flex items-start gap-3">
-              <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <TheralinkMark className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-foreground text-sm mb-1">{t('moduleContent.todaysAction')}</p>
                 <p className="text-sm text-foreground">{todaysAction}</p>

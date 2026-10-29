@@ -29,6 +29,69 @@
       "when": 1791914052900,
       "tag": "0003_client_errors_admin_delete",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792306073023,
+      "tag": "0004_add_reminder_time_preference",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792306111075,
+      "tag": "0005_reminder_crons_every_5_min",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792417497219,
+      "tag": "0006_checkin_reminders_off_by_default",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792581847947,
+      "tag": "0007_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792751012472,
+      "tag": "0008_therapist_application_availability_windows",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792753019186,
+      "tag": "0009_fix_circles_discovery_rls_gap",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792753031001,
+      "tag": "0010_admin_approve_therapist_application_gate",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792772966163,
+      "tag": "0011_progress_insight_cache",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793043064350,
+      "tag": "0012_intake_gated_connection_requests",
+      "breakpoints": true
     }
   ]
 }

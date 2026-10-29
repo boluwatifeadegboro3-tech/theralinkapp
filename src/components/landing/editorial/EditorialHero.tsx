@@ -17,13 +17,13 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
   return (
     <section
-      className="relative overflow-hidden px-6 md:px-12 pt-10 pb-20 md:pt-16 md:pb-28"
+      className="relative overflow-hidden px-6 md:px-12 pt-10 pb-16 md:pt-16 md:pb-28 min-h-[calc(100dvh-4rem)] lg:min-h-0 flex flex-col justify-center"
       style={{
         background:
           'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
       }}
     >
-      <div className="max-w-[1200px] mx-auto lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-16">
+      <div className="w-full max-w-[1200px] mx-auto lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-16">
         <div className="max-w-[620px] lg:flex-1 lg:min-w-0">
           {/* Section heading */}
           <p
@@ -161,8 +161,6 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             </div>
           </div>
 
-          {/* Mobile preview */}
-          <HeroPreviewCards variant="stacked" audience={audience} />
         </div>
 
         {/* Desktop floating preview */}

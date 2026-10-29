@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { ReactNode, useEffect, useState } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Lock, Loader2, Zap } from 'lucide-react';
+import { Lock, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -74,7 +75,7 @@ export function TherapistFeatureGate({
   if (loading || !grantChecked) {
     return (
       <div className="flex items-center justify-center py-16">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
       </div>
     );
   }

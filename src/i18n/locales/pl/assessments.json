@@ -84,7 +84,11 @@
     "submitting": "Wysyłanie...",
     "completeAssessment": "Zakończ ocenę",
     "saveErrorTitle": "Nie udało się zapisać Twoich odpowiedzi",
-    "saveErrorDescription": "Coś poszło nie tak podczas zapisywania tej oceny. Spróbuj ponownie."
+    "saveErrorDescription": "Coś poszło nie tak podczas zapisywania tej oceny. Spróbuj ponownie.",
+    "cancelConfirmDescription": "Twoje dotychczasowe odpowiedzi nie zostaną zapisane.",
+    "cancelConfirmDiscard": "Przerwij i odrzuć",
+    "cancelConfirmKeepGoing": "Kontynuuj",
+    "cancelConfirmTitle": "Przerwać tę ocenę?"
   },
   "trend": {
     "trendTitle": "Trend: {{name}}",

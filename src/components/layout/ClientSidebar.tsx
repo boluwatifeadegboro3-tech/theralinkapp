@@ -1,15 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import {
-  Home,
-  BookOpen,
-  BarChart2,
-  AlertTriangle,
-  User,
-  Sparkles,
-  Heart,
-  Compass,
-  NotebookPen,
-} from 'lucide-react';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Heart, Compass, NotebookPen } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
@@ -23,10 +14,10 @@ const primary = [
 
 const quickAccess = [
   { to: '/journal/new', icon: NotebookPen, label: 'New journal entry', tourId: 'nav-journal' },
-  { to: '/thera', icon: Sparkles, label: 'Thera AI', tourId: 'nav-thera' },
+  { to: '/thera', icon: TheralinkMark, label: 'Thera AI', tourId: 'nav-thera' },
   { to: '/find-support', icon: Heart, label: 'Find support', tourId: 'nav-find-support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
-  { to: '/toolkit', icon: Sparkles, label: 'Toolkit', tourId: 'toolkit' },
+  { to: '/toolkit', icon: TheralinkMark, label: 'Toolkit', tourId: 'toolkit' },
 ];
 
 /**
@@ -65,7 +56,7 @@ export function ClientSidebar() {
               )
             }
           >
-            <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <Icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
             <span>{t(key, fallback)}</span>
           </NavLink>
         ))}
@@ -90,7 +81,7 @@ export function ClientSidebar() {
                 )
               }
             >
-              <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <Icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
               <span>{label}</span>
             </NavLink>
           ))}
@@ -102,7 +93,7 @@ export function ClientSidebar() {
         data-tour="nav-get-help"
         className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
       >
-        <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+        <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={1.6} />
         <span>Not okay right now?</span>
       </NavLink>
 

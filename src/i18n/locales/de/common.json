@@ -314,16 +314,25 @@
     "colTherapists": "Für Therapeuten",
     "colLegal": "Rechtliches",
     "linkHowItWorks": "So funktioniert's",
-    "linkPrivacy": "Datenschutz",
     "linkGetStarted": "Loslegen",
-    "linkTherapistPage": "Therapeutenseite",
+    "linkTherapistPage": "Therapeut werden",
     "linkEarlyAccess": "Frühzeitiger Zugang",
     "linkPrivacyPolicy": "Datenschutzerklärung",
     "linkTerms": "Nutzungsbedingungen",
     "linkGdpr": "DSGVO-Erklärung",
     "builtFor": "Entwickelt für Therapeuten und ihre Klienten · Vereinigtes Königreich",
     "badgeGdpr": "DSGVO",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "FAQ",
+    "linkTherapistHowItWorks": "So funktioniert's",
+    "linkTherapistPricing": "Preise",
+    "linkTrustCentre": "Trust Center",
+    "linkOfficialTheralink": "Offizielles Theralink",
+    "linkSecurityPrivacy": "Sicherheit & Datenschutz",
+    "linkClinicalEvidence": "Klinische Evidenz",
+    "linkAiTransparency": "KI-Transparenz",
+    "linkDpia": "DSFA",
+    "linkIncidentResponse": "Reaktion auf Vorfälle"
   },
   "contactPage": {
     "title": "Kontaktieren Sie uns",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "Nach Prüfung Ihrer Bewerbung können wir sie derzeit nicht genehmigen. Das kann an fehlenden Angaben, Verifizierungsanforderungen oder unseren aktuellen Zulassungskriterien liegen.",
     "feedback": "Feedback",
     "updateAndReapply": "Bewerbung aktualisieren & erneut einreichen",
-    "reapplyFromStart": "Von vorn erneut bewerben",
-    "reapplyDesc": "Ihre neue Bewerbung beginnt von vorn.",
-    "errorTitle": "Fehler",
-    "couldNotStartNewApplication": "Eine neue Bewerbung konnte nicht gestartet werden.",
     "believeErrorContact": "Wenn Sie glauben, dass diese Entscheidung ein Fehler war, <link>kontaktieren Sie das Theralink-Team</link>.",
     "contactTheralinkTeam": "das Theralink-Team kontaktieren",
     "startApplication": "Bewerbung starten",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "Für Therapeuten",
       "description": "Trete dem Therapeutennetzwerk von Theralink bei — unterstütze Klienten zwischen den Sitzungen mit KI-gestützter Sitzungsvorbereitung, zuweisbaren Tools und Echtzeit-Einblicken. Kostenlose Bewerbung."
-    }
+    },
+    "applicationRevoked": "Therapeutenzugang entfernt",
+    "accessRemovedTitle": "Dein Therapeutenzugang wurde entfernt",
+    "accessRemovedExplanation": "Dein Zugang zur Therapeuten-Konsole wurde entfernt. Du kannst Theralink weiterhin als Klient nutzen oder dich bei Fragen an uns wenden.",
+    "statusCheckFailed": "Beim Überprüfen deiner Bewerbung ist etwas schiefgelaufen. Das kann an deiner Verbindung oder an uns liegen.",
+    "tryAgain": "Erneut versuchen"
   },
   "lensToggle": {
     "ariaLabel": "Nach Fokus filtern",

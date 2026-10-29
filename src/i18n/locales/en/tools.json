@@ -253,42 +253,42 @@
         "tools": {
           "phq9": {
             "title": "PHQ-9. Depression",
-            "description": "Gold-standard 9-item depression severity screening",
+            "description": "Checks low mood, tiredness and loss of interest over the last two weeks. Use it to see if heavy periods are lifting.",
             "time": "2–3 min"
           },
           "gad7": {
             "title": "GAD-7. Anxiety",
-            "description": "Validated 7-item anxiety severity measure",
+            "description": "Checks worry, tension and feeling on edge over the last two weeks. Use it to track anxiety over time.",
             "time": "2 min"
           },
           "who5": {
             "title": "WHO-5. Wellbeing",
-            "description": "Positive wellbeing index. higher scores = better",
+            "description": "Five quick questions on calm, energy and interest in daily life. A good regular check. Higher is better.",
             "time": "2 min"
           },
           "dass21": {
             "title": "DASS-21. Depression, Anxiety & Stress",
-            "description": "Three subscales in one comprehensive assessment",
+            "description": "A deeper look when stress, low mood and tension are all mixed together. Gives a separate result for each.",
             "time": "5 min"
           },
           "core10": {
             "title": "CORE-10. Psychological distress",
-            "description": "BACP-aligned distress measure widely used in UK therapy",
+            "description": "Checks general distress and how you are coping day to day. Widely used in UK therapy.",
             "time": "3 min"
           },
           "ors": {
             "title": "ORS. Outcome Rating Scale",
-            "description": "Quick 4-item session outcome measure (start of session)",
+            "description": "How your personal life, relationships and routine are going. Best taken before a therapy session.",
             "time": "1 min"
           },
           "srs": {
             "title": "SRS. Session Rating Scale",
-            "description": "Quick 4-item therapeutic alliance measure (end of session)",
+            "description": "How your last therapy session felt: being heard, goals and approach. Best taken right after a session.",
             "time": "1 min"
           },
           "assessment-history": {
             "title": "View assessment history",
-            "description": "Review past scores and track your progress over time",
+            "description": "See your past results side by side to notice how things have shifted.",
             "time": ""
           }
         }
@@ -332,8 +332,8 @@
       },
       "check-in-self": {
         "label": "Checking in with yourself",
-        "subtitle": "Short, validated assessments",
-        "info": "Quick clinical assessments like PHQ-9 and GAD-7 to track how you're doing over time."
+        "subtitle": "Short question sets used across mental healthcare. Each one puts a number on one part of how you are doing, so you can compare over time. Results stay private to you, and your therapist if you are connected.",
+        "info": "These are standard questionnaires, not a diagnosis. Pick the one that matches what you want to keep an eye on, and repeat it every couple of weeks to see change."
       }
     }
   },
@@ -407,6 +407,12 @@
     "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
     "prev": "Previous",
     "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "cancelConfirmTitle": "Discard this thought challenge?",
+    "cancelConfirmDescription": "What you've written so far — the situation, the thought, any evidence — will be lost. This can't be undone.",
+    "cancelConfirmKeepGoing": "Keep going",
+    "cancelConfirmDiscard": "Discard",
     "history": "Previous Challenges",
     "guidingQuestions": "Guiding Questions",
     "saved": "Thought challenge saved!",
@@ -431,7 +437,45 @@
     "feelNowLabel": "How do you feel now?",
     "reducedIntensity": "You've reduced your emotional intensity by {{points}} points!",
     "thoughtLabel": "Thought:",
-    "balancedLabel": "Balanced:"
+    "balancedLabel": "Balanced:",
+    "steps": [
+      {
+        "title": "The Situation",
+        "prompt": "What happened? Describe the situation briefly."
+      },
+      {
+        "title": "Automatic Thought",
+        "prompt": "What thought popped into your head?"
+      },
+      {
+        "title": "The Emotion",
+        "prompt": "What emotion did you feel? How intense was it?"
+      },
+      {
+        "title": "Evidence For",
+        "prompt": "What evidence supports this thought?"
+      },
+      {
+        "title": "Evidence Against",
+        "prompt": "What evidence contradicts this thought?"
+      },
+      {
+        "title": "Balanced Thought",
+        "prompt": "What's a more balanced way to see this?"
+      }
+    ],
+    "commonEmotions": [
+      "Anxious",
+      "Sad",
+      "Angry",
+      "Frustrated",
+      "Overwhelmed",
+      "Hopeless",
+      "Guilty",
+      "Ashamed",
+      "Lonely",
+      "Scared"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
@@ -806,28 +850,79 @@
     "customize": "Customize",
     "toastCopiedTitle": "Copied!",
     "toastCopiedDescription": "Script copied to clipboard.",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Setting a Boundary",
+        "script": "I care about our relationship, and I need to be honest with you. When [situation], I feel [emotion]. Going forward, I need [specific boundary]. I hope you can understand this is about taking care of myself, not rejecting you.",
+        "placeholders": [
+          "situation",
+          "emotion",
+          "specific boundary"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding.",
+        "placeholders": [
+          "request"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me.",
+        "placeholders": [
+          "situation",
+          "specific ask"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Expressing Disappointment",
+        "script": "I want to share something that's been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I'm not blaming you. I just wanted you to know how it affected me.",
+        "placeholders": [
+          "event happened",
+          "expectation"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side.",
+        "placeholders": [
+          "specific behavior",
+          "observation/impact"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?",
+        "placeholders": [
+          "specific action",
+          "specific change"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?",
+        "placeholders": [
+          "emotion",
+          "need",
+          "specific request"
+        ]
       }
-    },
+    ],
     "howToSummary": "Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
     "howToSteps": [
       "Browse by category or look through all templates for the conversation you need.",
@@ -835,7 +930,21 @@
       "Edit the wording freely until it sounds like something you would actually say.",
       "Copy it to use right away, or save it as a favorite for next time."
     ],
-    "fillInParts": "Fill in these parts:"
+    "fillInParts": "Fill in these parts:",
+    "categories": {
+      "boundaries": "Boundaries",
+      "help": "Asking for Help",
+      "feelings": "Expressing Feelings",
+      "feedback": "Giving Feedback",
+      "repair": "Repair & Apology",
+      "needs": "Expressing Needs"
+    },
+    "allCategoriesFilter": "All",
+    "yourFavorites": "Your Favorites ({{count}})",
+    "saveButtonLabel": "Save",
+    "savedButtonLabel": "Saved",
+    "copiedButtonLabel": "Copied!",
+    "copyToClipboardButtonLabel": "Copy to Clipboard"
   },
   "crisisCopingPlan": {
     "title": "Crisis Coping Plan",
@@ -1098,11 +1207,24 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",
-    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it"
+    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it",
+    "howToSummary": "Cold slows your heart rate within seconds by triggering your body's dive reflex. Work through all three steps in order, or skip ahead with \"Next step\" when you're ready to move on.",
+    "howToSteps": [
+      "Splash or hold something cold against your face or wrist for the step's full time.",
+      "Use \"Next step\" to move on early, or let the timer run out — either way advances you.",
+      "After the last step, notice your breath before tapping \"I'm done\"."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Could not save this — it still counts, but we could not record it",
-    "oneWordPlaceholder": "One word"
+    "oneWordPlaceholder": "One word",
+    "howToSummary": "Putting a single word to a feeling settles the part of the brain that's driving it. Pick a word, sit with it for a short pause, then say how it feels.",
+    "howToSteps": [
+      "Tap one of the suggested words, or type your own.",
+      "Say the sentence to yourself and let the word be there without trying to fix it.",
+      "Wait out the short pause, or tap \"Skip the pause\" if you're ready sooner.",
+      "Tap \"I'm done\" to finish, or \"Name something else\" to try another word."
+    ]
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",

@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Check, Sparkles, MessageCircle, Infinity as InfinityIcon, Moon, Brain } from 'lucide-react';
+import { Check, MessageCircle, Infinity as InfinityIcon, Moon, Brain } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import type { TFunction } from 'i18next';
@@ -18,7 +19,7 @@ function premiumFeatures(t: TFunction) {
     { icon: InfinityIcon, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },
     { icon: Brain, text: t('subscriptionSuccessModal.features.contextAware') },
     { icon: Moon, text: t('subscriptionSuccessModal.features.nightMode') },
-    { icon: Sparkles, text: t('subscriptionSuccessModal.features.priorityAccess') },
+    { icon: TheralinkMark, text: t('subscriptionSuccessModal.features.priorityAccess') },
   ];
 }
 
@@ -35,15 +36,17 @@ export function SubscriptionSuccessModal() {
 
   const triggerConfetti = useCallback(() => {
     // Dynamic import to avoid SSR issues
-    import('canvas-confetti').then((confettiModule) => {
-      const confetti = confettiModule.default;
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#5B9F8D', '#7AB8A8', '#4A8A7A'],
-      });
-    });
+    import('canvas-confetti')
+      .then((confettiModule) => {
+        const confetti = confettiModule.default;
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#5B9F8D', '#7AB8A8', '#4A8A7A'],
+        });
+      })
+      .catch(() => {/* purely decorative: never surfaces to the person */});
   }, []);
 
   useEffect(() => {

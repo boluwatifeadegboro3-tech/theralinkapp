@@ -219,7 +219,25 @@
     "takeAMoment": "Reserve um momento. Você está aqui. Você está bem.",
     "tryAnotherExercise": "Tentar Outro Exercício",
     "feelingBetter": "Estou Me Sentindo Melhor",
-    "stillStrugglingTalk": "Ainda com dificuldade? Converse sobre isso"
+    "stillStrugglingTalk": "Ainda com dificuldade? Converse sobre isso",
+    "breathingHowToSummary": "Um padrão de respiração guiada que reduz sua frequência cardíaca: inspire, segure, expire, repetido por três rodadas.",
+    "breathingHowToSteps": [
+      "Siga o círculo e a instrução na tela: inspire, segure, depois expire.",
+      "Repete por três rodadas — continua por conta própria, nada para tocar.",
+      "O exercício termina por conta própria após a última rodada."
+    ],
+    "groundingHowToSummary": "A técnica 5-4-3-2-1: perceba algo através de cada um dos seus sentidos, por vez, para trazer sua atenção de volta ao ambiente.",
+    "groundingHowToSteps": [
+      "Siga cada indicação conforme aparece — ver, tocar, ouvir, sentir o cheiro e depois o sabor.",
+      "Apenas perceba o que realmente está ali; nada para digitar ou tocar.",
+      "Passa para o próximo sentido por conta própria após o breve cronômetro de cada indicação."
+    ],
+    "bodyScanHowToSummary": "Um escaneamento corporal rápido: mova sua atenção por cada parte do corpo, por vez, liberando a tensão à medida que avança.",
+    "bodyScanHowToSteps": [
+      "Siga cada indicação conforme aparece, dos pés até a testa.",
+      "Apenas perceba e libere a tensão onde for indicado — nada para digitar ou tocar.",
+      "Avança por conta própria após cada breve cronômetro."
+    ]
   },
   "analysis.fallbackOpening": "Estou ouvindo você. É preciso coragem para compartilhar o que está sentindo por dentro. Vamos trabalhar nisso juntos. o que parece mais avassalador agora?",
   "analysis.fallbackReply1": "Isso parece muito pesado. Quando estiver pronto(a), eu gostaria de ouvir mais sobre isso.",

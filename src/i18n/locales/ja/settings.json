@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "不具合を報告する",
-    "description": "何が起きたか教えてください。ご報告は直接TheraLinkチームに届きます。",
+    "description": "何が起きたか教えてください。ご報告は直接Theralinkチームに届きます。",
     "placeholder": "何が起きましたか？どの画面ですか？本来どうなるはずでしたか？",
     "emailLink": "または添付ファイル付きでメールを送る",
     "sending": "送信しています…",
@@ -325,8 +325,11 @@
       "savedNotListedTitle": "保存しましたが、未公開です",
       "liveClientsDescription": "クライアントがあなたを見つけ、メッセージを送れるようになりました。",
       "profileDeletedTitle": "公開プロフィールを削除しました",
-      "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。"
-    }
+      "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。",
+      "savedTitle": "変更を保存しました",
+      "savedDescription": "公開プロフィールを更新しました。"
+    },
+    "saved": "保存しました"
   },
   "notificationSettingsCard": {
     "title": "通知",
@@ -364,8 +367,10 @@
       "off": "オフ。リマインドは不要です"
     },
     "toasts": {
-      "saveFailedTitle": "保存できませんでした"
-    }
+      "saveFailedTitle": "保存できませんでした",
+      "saved": "保存しました"
+    },
+    "helperText": "あなたのローカル時間（{{timezone}}）です。上で個別のリマインドをオン・オフにできます。"
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "チェックイン履歴を消去する",
@@ -543,5 +548,29 @@
     "textSizeMedium": "中",
     "textSizeLarge": "大",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Theralinkに保存したすべての内容（チェックイン、評価、今日のフォーカスの履歴、完了したアクション、ツールの記録）をPDFとしてコピーできます。",
+    "downloadMyData": "自分のデータをダウンロード",
+    "downloadPdf": "PDFとしてダウンロード",
+    "exportFailedDesc": "問題が発生しました。もう一度お試しください。",
+    "exportFailedTitle": "データを準備できませんでした",
+    "exportReadyDesc": "ダウンロードは自動的に開始されます。",
+    "exportReadyTitle": "データの準備ができました",
+    "pdf": {
+      "account": "アカウント：{{account}}",
+      "exported": "エクスポート日：{{date}}",
+      "noRecords": "記録がありません。",
+      "sections": {
+        "actionCompletions": "完了したアクション",
+        "assessments": "臨床評価",
+        "checkIns": "チェックイン",
+        "focusRecommendations": "今日のフォーカスの履歴",
+        "profile": "プロフィール",
+        "toolEntries": "ツールの記録"
+      },
+      "title": "あなたのTheralinkデータ"
+    },
+    "preparing": "準備中..."
   }
 }

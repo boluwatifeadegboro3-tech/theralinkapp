@@ -1,7 +1,7 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Wind, Pencil, Target } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -23,14 +23,19 @@ const BREATH_PHASES = [
 export default function CantSleep() {
   usePageMeta({ title: "Can't sleep. Theralink", description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
-  const [tool, setTool] = useState<ToolId | null>(null);
-  const [done, setDone] = useState(false);
+  // Breath needs nothing typed and nothing decided, so it's the default
+  // starting tool — not an equal third of a menu the person has to choose
+  // between before anything helps. Brain dump and body scan stay one tap
+  // away as small secondary links, same "one guided default + secondary
+  // links" pattern as Anger/Overthinking/Overwhelmed.
+  const [tool, setTool] = useMomentState<ToolId | null>('tool', 'breath');
+  const [done, setDone] = useMomentState('done', false);
   // "How are you feeling now?" only comes after all three things are done.
   // Finishing one moves straight into the next one — no detour back to the
   // list in between.
-  const [completed, setCompleted] = useState<ToolId[]>([]);
+  const [completed, setCompleted] = useMomentState<ToolId[]>('completed', []);
 
   // The Brain Dump step's writing was previously pure local state inside
   // BrainDump, discarded the instant it unmounted — same gap already fixed
@@ -45,14 +50,14 @@ export default function CantSleep() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
-  const TOOLS: { id: ToolId; icon: typeof Wind; label: string; body: string }[] = [
-    { id: 'breath', icon: Wind, label: t('cant_sleep.toolBreathLabel'), body: t('cant_sleep.toolBreathBody') },
-    { id: 'dump', icon: Pencil, label: t('cant_sleep.toolDumpLabel'), body: t('cant_sleep.toolDumpBody') },
-    { id: 'scan', icon: Target, label: t('cant_sleep.toolScanLabel'), body: t('cant_sleep.toolScanBody') },
+  const TOOLS: { id: ToolId; label: string }[] = [
+    { id: 'breath', label: t('cant_sleep.toolBreathLabel') },
+    { id: 'dump', label: t('cant_sleep.toolDumpLabel') },
+    { id: 'scan', label: t('cant_sleep.toolScanLabel') },
   ];
-  const nextTool = TOOLS.find((tl) => !completed.includes(tl.id)) ?? null;
 
   const finishTool = (id: ToolId, text?: string) => {
     if (id === 'dump' && text) void persistDump(text);
@@ -102,7 +107,7 @@ export default function CantSleep() {
         <style>{`@keyframes theralink-star{0%,100%{opacity:.14}50%{opacity:.55}}`}</style>
       </div>
 
-      {!tool && !done && (
+      {tool === 'breath' && completed.length === 0 && !done && (
         <div className="pt-4">
           {/* Moon */}
           <div className="flex justify-center mb-6">
@@ -133,70 +138,41 @@ export default function CantSleep() {
           >
             “{t('cant_sleep.quote')}”
           </p>
-          <p className="text-[12.5px] text-center mb-6 px-2" style={{ color: SOFT }}>
-            ⓘ {t('cant_sleep.howItWorks')}
-          </p>
-
-          {completed.length > 0 && nextTool && (
-            <p className="text-center text-[13px] mb-3" style={{ color: SOFT }}>
-              {t('cant_sleep.progressNote', { count: completed.length, total: TOOLS.length, next: nextTool.label.toLowerCase() })}
-            </p>
-          )}
-
-          <div className="flex flex-col gap-2.5">
-            {TOOLS.map((tl) => {
-              const Icon = tl.icon;
-              const isDone = completed.includes(tl.id);
-              const isNext = nextTool?.id === tl.id && completed.length > 0;
-              return (
-                <button
-                  key={tl.id}
-                  type="button"
-                  onClick={() => setTool(tl.id)}
-                  className="flex items-start gap-3 text-left rounded-2xl px-4 py-3.5 transition-colors"
-                  style={{
-                    background: isNext ? 'rgba(223,231,245,0.14)' : 'rgba(223,231,245,0.06)',
-                    border: `1px solid rgba(223,231,245,${isNext ? 0.34 : 0.14})`,
-                    color: CREAM,
-                    opacity: isDone ? 0.55 : 1,
-                  }}
-                >
-                  <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
-                  <span>
-                    <span className="block text-[14px]">
-                      {tl.label}{isDone ? t('cant_sleep.doneSuffix') : ''}
-                    </span>
-                    <span className="block text-[12.5px]" style={{ color: SOFT }}>{tl.body}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-center gap-3 mt-7">
-            <button
-              type="button"
-              onClick={() => navigate('/thera?from=moment_cant_sleep')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
-            >
-              {t('cant_sleep.talkToThera')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTool('breath')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
-            >
-              {t('cant_sleep.justBreathe')}
-            </button>
-          </div>
+          <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
         </div>
       )}
 
       {tool === 'breath' && !done && <SleepBreath onDone={() => finishTool('breath')} />}
       {tool === 'dump' && !done && <BrainDump onDone={(text) => finishTool('dump', text)} />}
       {tool === 'scan' && !done && <BodyScan onDone={() => finishTool('scan')} />}
+
+      {/* "That's enough for now" above always finishes the active tool and
+          moves straight into the next uncompleted one — no menu screen in
+          between. The other two stay one tap away the whole time, not just
+          before anything's started, so changing your mind mid-way (e.g.
+          breath isn't working tonight) doesn't mean finishing it first. */}
+      {!done && tool && (
+        <div className="flex items-center justify-center gap-2 mt-3" aria-label="Steps">
+          {TOOLS.map((tl, i) => {
+            const isNow = tl.id === tool;
+            const isDone = completed.includes(tl.id);
+            return (
+              <span
+                key={tl.id}
+                className="text-[11.5px] px-2.5 py-1 rounded-full"
+                style={{
+                  color: isNow ? CREAM : SOFT,
+                  border: `1px solid ${isNow ? 'rgba(238,242,248,0.5)' : 'rgba(238,242,248,0.15)'}`,
+                  textDecoration: isDone ? 'line-through' : 'none',
+                }}
+              >
+                {t('cant_sleep.stepN', { n: i + 1, defaultValue: 'Step {{n}}' })} · {tl.label}
+              </span>
+            );
+          })}
+        </div>
+      )}
+
 
       {done && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8">
@@ -297,7 +273,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
 
 function BrainDump({ onDone }: { onDone: (text: string) => void }) {
   const { t } = useTranslation('moments');
-  const [text, setText] = useState('');
+  const [text, setText] = useMomentState('text', '');
   return (
     <div className="flex-1 flex flex-col pt-6">
       <p className="text-[20px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>

@@ -345,7 +345,9 @@
     "aiSharingDeclinedFallback": "Khách hàng này đã tắt chia sẻ AI với nhà trị liệu của họ.",
     "soapDraftReady": "Bản nháp SOAP đã sẵn sàng. Chỉnh sửa nếu cần.",
     "aiDraftReady": "Bản nháp AI đã sẵn sàng. Chỉnh sửa nếu cần.",
-    "draftFailedFallback": "Không thể tạo bản nháp"
+    "draftFailedFallback": "Không thể tạo bản nháp",
+    "customThemePlaceholder": "Thêm chủ đề của riêng bạn…",
+    "noDetailsRecorded": "Không có chi tiết nào được ghi lại."
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu bằng AI",
@@ -432,7 +434,9 @@
       "goals": "Mục tiêu điều trị",
       "observations": "Quan sát",
       "sessions": "Buổi video",
-      "availability": "Lịch rảnh"
+      "availability": "Lịch rảnh",
+      "prep": "Chuẩn bị buổi làm việc",
+      "activity": "Hoạt động"
     },
     "goals": {
       "title": "Mục tiêu điều trị",
@@ -551,7 +555,29 @@
     "scheduleNotSet": "Chưa thiết lập lịch trình",
     "today": "Hôm nay",
     "tomorrow": "Ngày mai",
-    "at": "lúc"
+    "at": "lúc",
+    "addNotePlaceholder": "Ghi chú về vòng tròn này…",
+    "anonymousMember": "Thành viên",
+    "incidentType": {
+      "boundary_violation": "Vi phạm ranh giới",
+      "harassment": "Quấy rối",
+      "medical_advice": "Lời khuyên y tế",
+      "other": "Khác",
+      "self_harm_language": "Ngôn từ về tự gây hại",
+      "spam": "Thư rác"
+    },
+    "loggedByYou": "Do bạn ghi lại",
+    "memberActive": "Đang hoạt động",
+    "noMembers": "Chưa có thành viên nào.",
+    "noReports": "Không có báo cáo nào cho vòng tròn này.",
+    "noteLogged": "Đã ghi chú",
+    "paidOn": "đã thanh toán {{date}}",
+    "payoutHistory": "Lịch sử thanh toán",
+    "payoutHistoryDesc": "Các khoản thanh toán theo đợt cho các phiên kiểm duyệt của bạn.",
+    "reportedBy": "Được báo cáo bởi {{name}}",
+    "sessionsLower": "phiên",
+    "viewMembers": "Thành viên",
+    "viewReports": "Báo cáo"
   },
   "engagement": {
     "title": "Điểm gắn kết",
@@ -598,7 +624,11 @@
     "acceptError": "Không thể xác nhận buổi trị liệu",
     "proposalDeclined": "Đã từ chối đề xuất",
     "declineError": "Không thể từ chối đề xuất",
-    "proposedOn": "Đề xuất vào"
+    "proposedOn": "Đề xuất vào",
+    "acceptErrorAlreadyHandled": "Đề xuất này đã được phản hồi.",
+    "acceptErrorExpired": "Đề xuất này đã hết hạn. Hãy nhờ nhà trị liệu của bạn gửi thời gian mới.",
+    "acceptErrorNotFound": "Đề xuất này không còn tồn tại.",
+    "alreadyHandled": "Đề xuất này đã được xử lý — đang làm mới."
   },
   "verification": {
     "title": "Trạng thái xác minh",
@@ -608,7 +638,7 @@
     "submitCredentials": "Gửi thông tin xác nhận"
   },
   "connectionsPage": {
-    "metaTitle": "Kết nối · TheraLink",
+    "metaTitle": "Kết nối · Theralink",
     "metaDescription": "Quản lý các kết nối với chuyên gia trị liệu và yêu cầu đang chờ của bạn.",
     "title": "Kết nối",
     "pending": "Đang chờ",
@@ -862,6 +892,13 @@
         "label": "Không bao giờ (khách hàng tự sử dụng độc lập)",
         "clientCopy": "Nhà trị liệu của bạn không xem các mục Theralink của bạn. Đây là không gian dành cho sự suy ngẫm của riêng bạn."
       }
+    },
+    "quietHours": {
+      "heading": "Giờ yên tĩnh",
+      "description": "Chọn khung giờ hằng ngày mà khách hàng không thể nhắn tin cho bạn.",
+      "from": "Từ",
+      "to": "Đến",
+      "timezoneNote": "Dựa trên múi giờ của bạn ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "Vui lòng thử lại.",
     "openWorkspace": "Mở không gian làm việc",
     "openWorkspaceDesc": "Ghi chú buổi trị liệu, chương trình, bài tập về nhà và công cụ lâm sàng ở cùng một nơi.",
-    "defaultClientName": "Khách hàng"
+    "defaultClientName": "Khách hàng",
+    "moodLabel": "Tâm trạng",
+    "stressLabel": "Căng thẳng"
   },
   "sessionSavingsCard": {
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",
     "hero": "Các chuyên gia trị liệu tiết kiệm <1>khoảng 10–15 phút</1> mỗi buổi bằng cách đọc bản tóm tắt trước buổi trị liệu của Theralink thay vì yêu cầu khách hàng tóm tắt lại."
-  },
-  "submittedScreen": {
-    "cardTitle": "Đơn đăng ký của bạn đang được đội ngũ xét duyệt lâm sàng của chúng tôi xem xét",
-    "cardDescription": "Cảm ơn bạn đã dành thời gian đăng ký. Mọi đơn đăng ký đều được một thành viên trong đội ngũ của chúng tôi đọc kỹ lưỡng.",
-    "applicationReceived": "Đã nhận đơn đăng ký",
-    "signedInAs": "Đăng nhập với <mono>{{email}}</mono>",
-    "submissionOnFile": "Đơn đăng ký của bạn đã được lưu trữ an toàn.",
-    "reviewTimeTitle": "Thời gian xét duyệt thông thường",
-    "reviewTimeBody": "thường trong vài phút, tối đa 24 giờ. Chúng tôi ưu tiên sự cẩn trọng hơn tốc độ. một số đơn đăng ký có thể mất thời gian lâu hơn một chút.",
-    "whatsNextTitle": "Điều gì xảy ra tiếp theo",
-    "whatsNextBody": "Một người xét duyệt lâm sàng sẽ xác minh chứng chỉ của bạn, sau đó Bảng điều khiển Chuyên gia Trị liệu của bạn sẽ tự động mở khóa vào lần đăng nhập tiếp theo.",
-    "howWeReachYouTitle": "Cách chúng tôi liên hệ với bạn",
-    "howWeReachYouBody": "Bạn sẽ nhận được quyết định qua email. Nếu chúng tôi cần thêm bất cứ điều gì, chúng tôi sẽ viết thư trực tiếp cho bạn. vui lòng không nhắn tin hỗ trợ để kiểm tra trạng thái.",
-    "whileYouWaitTitle": "Trong khi bạn chờ đợi",
-    "whileYouWaitBody": "Bạn được chào đón trải nghiệm Theralink theo cách khách hàng trải nghiệm. Đó là cách nhanh nhất để hiểu những khách hàng tương lai của bạn sẽ cảm thấy như thế nào.",
-    "exploreWhileYouWait": "Khám phá Theralink trong khi bạn chờ đợi",
-    "contactSupport": "Liên hệ hỗ trợ",
-    "orEmail": "Hoặc gửi email <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "Tải xuống dữ liệu của tôi",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "Xem các yêu cầu đang chờ",
     "viewProfile": "Xem hồ sơ",
     "loadErrorTitle": "Không thể tải danh sách chuyên gia trị liệu",
-    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh bạ chuyên gia trị liệu. Vui lòng thử lại."
+    "loadErrorDesc": "Đã xảy ra lỗi khi tải danh bạ chuyên gia trị liệu. Vui lòng thử lại.",
+    "cancelErrorDesc": "Đã xảy ra lỗi khi hủy yêu cầu của bạn. Vui lòng thử lại.",
+    "cancelErrorTitle": "Không thể hủy yêu cầu",
+    "requestErrorDesc": "Đã xảy ra lỗi khi gửi yêu cầu của bạn. Vui lòng thử lại.",
+    "requestErrorTitle": "Không thể gửi yêu cầu"
   },
   "pending": {
     "signOut": "Đăng xuất",
@@ -1958,6 +1983,20 @@
       "description": "Chúng tôi chưa thể duyệt hồ sơ của bạn vào lúc này.",
       "reasonLabel": "Lý do",
       "reapply": "Nộp lại hồ sơ"
+    },
+    "publicListing": {
+      "title": "Chưa được hiển thị công khai",
+      "body": "Hồ sơ của bạn — bao gồm việc bạn có đang nhận khách hàng mới hay không — đã được lưu, nhưng sẽ không xuất hiện trong mục Tìm nhà trị liệu cho đến khi đơn đăng ký của bạn được phê duyệt."
+    },
+    "revoked": {
+      "title": "Quyền truy cập nhà trị liệu đã bị gỡ",
+      "description": "Quyền truy cập bảng điều khiển nhà trị liệu của bạn đã bị gỡ bỏ. Bạn vẫn có thể dùng Theralink với tư cách khách hàng, hoặc nộp đơn lại bên dưới.",
+      "reapply": "Nộp đơn lại"
+    },
+    "error": {
+      "title": "Không thể tải trạng thái đơn của bạn",
+      "description": "Đã có lỗi khi kiểm tra đơn của bạn. Có thể do kết nối của bạn hoặc do phía chúng tôi.",
+      "retry": "Thử lại"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "Hiện không nhận khách hàng mới.",
       "joinWaitlist": "Báo cho tôi khi họ nhận lại",
       "onWaitlist": "Bạn đang trong danh sách chờ — chúng tôi sẽ báo cho bạn",
-      "leaveWaitlist": "Rời danh sách chờ"
+      "leaveWaitlist": "Rời danh sách chờ",
+      "gateNotice": "Trước khi bạn có thể gửi yêu cầu kết nối, chúng tôi yêu cầu mỗi khách hàng điền một biểu mẫu tiếp nhận ngắn gọn để {{name}} hiểu được tình huống của bạn ngay từ tin nhắn đầu tiên."
     },
     "toasts": {
       "requestSentTitle": "Đã gửi yêu cầu",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "Không thể hủy yêu cầu.",
       "waitlistJoinedTitle": "Bạn đang trong danh sách chờ",
       "waitlistJoinedDesc": "Chúng tôi sẽ gửi email ngay khi họ bắt đầu nhận khách hàng mới trở lại.",
-      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ"
+      "waitlistLeftTitle": "Đã xóa khỏi danh sách chờ",
+      "alreadyConnected": "Bạn đã kết nối với nhà trị liệu này rồi.",
+      "alreadyPending": "Bạn đã có một yêu cầu đang chờ xử lý với nhà trị liệu này."
     },
     "verifiedBadge": "Đã xác minh",
     "yearsExperience": "{{years}}+ năm kinh nghiệm",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "Không bắt buộc nhưng được khuyến khích. Khách hàng tin tưởng các chứng chỉ được liệt kê.",
       "qualificationsPlaceholder": "ví dụ: Thạc sĩ Tâm lý học Tư vấn",
       "add": "Thêm",
-      "yearsExperienceLabel": "Số năm kinh nghiệm",
-      "yearsExperienceHint": "Không bắt buộc.",
-      "yearsExperiencePlaceholder": "ví dụ: 8"
+      "yearsExperienceLabel": "Số năm kinh nghiệm (bắt buộc)",
+      "yearsExperienceHint": "Khách hàng sẽ thấy thông tin này trên hồ sơ của bạn.",
+      "yearsExperiencePlaceholder": "ví dụ: 8",
+      "agreementCheckboxPrefix": "Tôi đã đọc và đồng ý với",
+      "agreementLinkText": "Thỏa thuận Chuyên gia Trị liệu",
+      "govIdHint": "Chỉ dùng một lần để xác minh danh tính của bạn trước khi được chấp thuận. Được lưu trữ an toàn — không bao giờ hiển thị cho khách hàng.",
+      "govIdLabel": "Giấy tờ tùy thân do nhà nước cấp *",
+      "govIdReplace": "Thay thế giấy tờ",
+      "govIdTooLargeDesc": "Vui lòng tải lên tệp nhỏ hơn 10MB.",
+      "govIdTooLargeTitle": "Tệp quá lớn",
+      "govIdUpload": "Tải lên giấy tờ",
+      "govIdUploading": "Đang tải lên…"
     },
     "step3": {
       "photoLabel": "Ảnh hồ sơ *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "Không bắt buộc.",
       "feePlaceholder": "ví dụ: 60",
       "slidingScaleLabel": "Có mức phí linh hoạt",
-      "availabilityLabel": "Lịch trống thông thường",
+      "availabilityLabel": "Lịch trống thông thường *",
       "acceptingClientsLabel": "Hiện đang nhận khách hàng mới"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "Tối đa 1200 ký tự",
       "whoIWorkWithRequired": "Vui lòng mô tả đối tượng khách hàng bạn làm việc hiệu quả nhất",
       "availabilitySummaryRequired": "Vui lòng thêm một tóm tắt ngắn gọn về lịch trống của bạn",
-      "hourlyRateRequired": "Vui lòng nhập mức phí theo giờ"
+      "hourlyRateRequired": "Vui lòng nhập mức phí theo giờ",
+      "firstSessionExpectationsRequired": "Cho khách hàng biết họ nên kỳ vọng gì ở buổi trị liệu đầu tiên (ít nhất 10 ký tự)",
+      "treatmentPhilosophyRequired": "Chia sẻ đôi chút về triết lý điều trị của bạn (ít nhất 10 ký tự)",
+      "welcomeMessageRequired": "Thêm một lời chào ngắn gọn cho hồ sơ của bạn (ít nhất 10 ký tự)",
+      "availabilityWindowsRequired": "Vui lòng chọn ít nhất một khung giờ bạn thường rảnh"
     },
     "wizardSteps": {
       "account": "Tài khoản",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "ví dụ: Buổi tối các ngày trong tuần trực tuyến, chiều thứ Ba và thứ Năm trực tiếp.",
         "currencyRateLabel": "Đơn vị tiền tệ & Mức phí theo giờ *",
         "currencyPlaceholder": "Đơn vị tiền tệ",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Nhấn vào các khung giờ bạn thường rảnh để gặp khách hàng. Hiển thị trên hồ sơ công khai của bạn — bạn có thể cập nhật bất cứ lúc nào."
       },
       "sub6": {
         "intro": "Mọi mục ở đây đều không bắt buộc. Các trường bạn điền sẽ xuất hiện trên hồ sơ công khai và giúp khách hàng quyết định liệu bạn có phù hợp hay không.",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "Đánh dấu chưa thanh toán",
     "fetchError": "Không thể tải các khoản phí. Vui lòng thử lại.",
     "updateError": "Không thể cập nhật khoản phí. Vui lòng thử lại."
+  },
+  "clientDetailPanel": {
+    "overview": "Tổng quan",
+    "chat": "Trò chuyện",
+    "chatUnavailableExternal": "Trò chuyện không khả dụng cho khách hàng bên ngoài (không dùng Theralink)."
   }
 }

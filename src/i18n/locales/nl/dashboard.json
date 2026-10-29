@@ -486,7 +486,12 @@
       "needUrgentHelp": "Dringend hulp nodig?",
       "changeFocusAreas": "Mijn focusgebieden wijzigen",
       "talkThroughSomething": "Praat over iets specifieks",
-      "setLongerGoal": "Stel een langetermijndoel in"
+      "setLongerGoal": "Stel een langetermijndoel in",
+      "forMorning": "Voor deze ochtend",
+      "forAfternoon": "Voor deze middag",
+      "forEvening": "Voor deze avond",
+      "goalStepsNoteOne": "1 van de stappen van vandaag telt ook mee voor je focus: {{label}}. Bekijk je voortgang →",
+      "goalStepsNoteOther": "{{count}} van de stappen van vandaag tellen ook mee voor je focus: {{label}}. Bekijk je voortgang →"
     }
   },
   "checkInFlow": {
@@ -944,7 +949,8 @@
       "steadierDays": "Stabielere dagen",
       "harderDays": "Zwaardere dagen",
       "searchCta": "Zoek theralinkapp.me",
-      "seeSection": "Bekijk je maandoverzicht"
+      "seeSection": "Bekijk je maandoverzicht",
+      "notEnoughData": "Nog niet genoeg check-ins vorige maand voor een overzicht — kom terug zodra je er een paar hebt gelogd."
     },
     "weeklyFeedback": {
       "thanks": "Bedankt — dat helpt ons Theralink te verbeteren.",
@@ -1321,13 +1327,13 @@
     "client": {
       "next": "Volgende",
       "welcome": {
-        "title": "Welkom bij TheraLink",
+        "title": "Welkom bij Theralink",
         "body": "Een korte rondleiding zodat je weet waar alles staat. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
       "quickCheckIn": {
         "title": "Snelle check-in",
-        "body": "Duurt slechts seconden: hoe je je voelt, en optioneel wat er in je omgaat. Je kunt je eigen onderwerpen toevoegen. Al het andere in TheraLink leert hiervan.",
+        "body": "Duurt slechts seconden: hoe je je voelt, en optioneel wat er in je omgaat. Je kunt je eigen onderwerpen toevoegen. Al het andere in Theralink leert hiervan.",
         "actionLabel": "Open de check-in"
       },
       "todaysFocus": {
@@ -1387,18 +1393,23 @@
       },
       "profile": {
         "title": "Profiel & instellingen",
-        "body": "Je account, meldingsvoorkeuren, en alles over hoe TheraLink voor jou werkt.",
+        "body": "Je account, meldingsvoorkeuren, en alles over hoe Theralink voor jou werkt.",
         "actionLabel": "Profiel openen"
       },
       "exploreMore": {
         "title": "Meer manieren om je gesteund te voelen",
         "body": "Circles voor groepssteun, een bibliotheek met begeleide cursussen, tools om te gronden of te resetten, en een manier om een echte therapeut te vinden als je er nog geen hebt — allemaal hier, wanneer je maar wilt."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
       }
     },
     "therapist": {
       "next": "Volgende",
       "welcome": {
-        "title": "Welkom bij TheraLink",
+        "title": "Welkom bij Theralink",
         "body": "Een korte rondleiding door je dashboard. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
@@ -1414,7 +1425,7 @@
       },
       "sessions": {
         "title": "Sessies",
-        "body": "Vandaag, Aankomend en Verleden op één plek. Plan sessies, voer ze uit via beveiligde video vanuit TheraLink zelf, en verzet of annuleer met automatische melding aan de cliënt.",
+        "body": "Vandaag, Aankomend en Verleden op één plek. Plan sessies, voer ze uit via beveiligde video vanuit Theralink zelf, en verzet of annuleer met automatische melding aan de cliënt.",
         "actionLabel": "Open mijn sessies"
       },
       "publicProfile": {
@@ -1627,7 +1638,10 @@
         "thisAfternoon": "Vanmiddag",
         "tonight": "Vanavond",
         "alsoToday": "Ook vandaag"
-      }
+      },
+      "fallbackStepsNote": "Dit zijn suggesties terwijl je gevolgde plan wordt geladen — je kunt ze hier niet afvinken.",
+      "markDone": "Markeer als voltooid",
+      "stepsAlsoOnDashboard": "Bekijk alle stappen van vandaag bij je focus van vandaag →"
     }
   },
   "journalNewEntryPage": {
@@ -1761,7 +1775,23 @@
     "recurringThemes": "Terugkerende thema's",
     "themesEmpty": "Nog een paar check-ins en patronen beginnen hier te verschijnen.",
     "thingsWritten": "Dingen die je hebt geschreven",
-    "writtenEmpty": "Hier staat nog niets. Je geschreven reflecties verzamelen zich hier naarmate je incheckt."
+    "writtenEmpty": "Hier staat nog niets. Je geschreven reflecties verzamelen zich hier naarmate je incheckt.",
+    "situations": {
+      "heading": "Hoe dingen zich hebben ontwikkeld",
+      "notRelated": "Niet dezelfde situatie"
+    },
+    "facts": {
+      "heading": "Wat Theralink onthoudt",
+      "empty": "Nog niets onthouden — dit verzamelt zich terwijl je schrijft en praat.",
+      "pinAriaLabel": "Vastzetten als belangrijk",
+      "unpinAriaLabel": "Losmaken",
+      "forgetAriaLabel": "Dit vergeten",
+      "editAriaLabel": "Bewerk tekst",
+      "saveEdit": "Opslaan",
+      "cancelEdit": "Annuleren",
+      "forgetConfirmTitle": "Dit vergeten?",
+      "forgetConfirmBody": "Theralink brengt dit niet meer ter sprake, tenzij je het zelf opnieuw noemt."
+    }
   },
   "insightsPage": {
     "pageTitle": "Jouw inzichten | Theralink",
@@ -1970,6 +2000,12 @@
         "label": "Bibliotheek",
         "description": "Leesstof & langere programma's, op elk moment."
       }
+    },
+    "focusTile": {
+      "dayProgress": "Dag {{day}} van {{total}} · stappen van vandaag",
+      "myFocus": "Mijn focus: {{area}}",
+      "pickArea": "Kies één gebied en krijg een plan met een schema.",
+      "setFocus": "Focus instellen"
     }
   },
   "carryingManagerDialog": {
@@ -2125,12 +2161,13 @@
     "done": "Klaar",
     "removeAriaLabel": "{{label}} verwijderen uit opgeslagen werk",
     "removeTitle": "Verwijderen uit opgeslagen werk",
-    "seeAll": "Bekijk alles"
+    "seeAll": "Bekijk alles",
+    "mostRecent": "Meest recent: {{label}}"
   },
   "savedWorkPage": {
     "backToDashboard": "Terug naar dashboard",
     "heading": "Je opgeslagen werk",
-    "subtitle": "Alles wat je bent begonnen, precies oppakken waar je gebleven was.",
+    "subtitle": "Alleen dingen die je bent begonnen en nog niet hebt afgerond, zodat je ze kunt oppakken waar je gebleven bent. Afgerond werk verhuist naar Geschiedenis.",
     "loading": "Je opgeslagen werk wordt geladen...",
     "emptyState": "Nog niets opgeslagen. Zodra je een tool, traject of dagboeknotitie start, verschijnt het hier zodat je het kunt oppakken.",
     "done": "Klaar",
@@ -2139,6 +2176,11 @@
     "meta": {
       "title": "Opgeslagen werk",
       "description": "Alles wat je bent begonnen en hebt opgeslagen — ga verder waar je gebleven was."
+    },
+    "groups": {
+      "exercises": "Oefeningen",
+      "guidedTracks": "Begeleide trajecten",
+      "writing": "Schrijven"
     }
   },
   "sectionHeader": {
@@ -2337,7 +2379,8 @@
     "open": "Openen",
     "completed": "Voltooid",
     "steadySteps": "Stabiele stappen",
-    "yourFocus": "Jouw focus: {{label}}"
+    "yourFocus": "Jouw focus (jouw langere plan): {{label}}",
+    "seeGoalProgress": "Bekijk de voortgang van je doel →"
   },
   "activityPage": {
     "title": "Activiteit & reeks",
@@ -2410,12 +2453,14 @@
       "helpsTitle": "Wat helpt",
       "helpsSubtitle": "Alleen wat je eigen feedback bevestigt — nooit een algemene suggestie.",
       "combinedPatternsTitle": "Wat steeds terugkomt",
-      "comparedTitle": "Vergeleken met de vorige periode"
+      "comparedTitle": "Vergeleken met de vorige periode",
+      "focusTitle": "Jouw focus"
     },
     "tabs": {
       "patterns": "Patronen",
       "goingWell": "Wat goed gaat",
-      "changing": "Wat er verandert"
+      "changing": "Veranderingen",
+      "helps": "Helpt"
     },
     "changeStatus": {
       "flat": "Stabiel blijvend",
@@ -2426,7 +2471,9 @@
       "changes": "Nog een paar check-ins met stemming, slaap, stress of energie maken veranderingen hier zichtbaar.",
       "patterns": "Terugkerende thema's verschijnen zodra hetzelfde meer dan één keer voorkomt.",
       "goingWell": "Rustigere, stabielere momenten verschijnen hier zodra hetzelfde meer dan één keer voorkomt.",
-      "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt."
+      "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt.",
+      "carrying": "Zodra je een paar keer hebt ingecheckt over hetzelfde dat je met je meedraagt, laat dit zien hoe het is veranderd.",
+      "changingEmpty": "Nog niets om te laten zien — zodra je een paar keer hebt ingecheckt in twee periodes, of een gewoonte een paar weken hebt volgehouden, verschijnt hier wat er voor jou aan het veranderen is."
     },
     "doItNow": "Doe het nu",
     "tryIt": "Probeer het",
@@ -2455,7 +2502,8 @@
     "moodTrend": {
       "title": "Stemming in de tijd",
       "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
-      "tooltip": "Stemming: {{score}}/10"
+      "tooltip": "Stemming: {{score}}/10",
+      "sessionDay": "Gemarkeerde dagen hadden een therapiesessie"
     },
     "streak": {
       "none": "Check vandaag in om een reeks te starten.",
@@ -2474,7 +2522,18 @@
     },
     "showMoreExploring_one": "{{count}} meer tonen",
     "showMoreExploring_other": "{{count}} meer tonen",
-    "oftenComesUpWith": "Komt vaak samen voor met: {{labels}}"
+    "oftenComesUpWith": "Komt vaak samen voor met: {{labels}}",
+    "carrying": {
+      "title": "Veranderingen in wat je met je meedraagt"
+    },
+    "habitImpact": {
+      "title": "Sinds je dit begon bij te houden"
+    },
+    "dismissAriaLabel": "Niet relevant — dit niet meer tonen",
+    "dismissConfirmTitle": "Niet relevant?",
+    "dismissConfirmBody": "Theralink brengt dit niet meer ter sprake, tenzij je het zelf opnieuw noemt.",
+    "dismissCancel": "Annuleren",
+    "dismissConfirmAction": "Niet relevant"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",
@@ -2596,7 +2655,9 @@
     "closeTheDay": "Sluit de dag af",
     "next": "Volgende",
     "doneTitle": "Dat is genoeg voor vanavond.",
-    "doneBody": "Je hebt de dag afgesloten. Slaap wanneer je kunt."
+    "doneBody": "Je hebt de dag afgesloten. Slaap wanneer je kunt.",
+    "backToDashboard": "Terug naar dashboard",
+    "seeInHistory": "Bekijk het in je geschiedenis"
   },
   "focusAreasPage": {
     "back": "Terug",
@@ -2614,7 +2675,11 @@
     "savedAutomatically": "Automatisch opgeslagen",
     "saveFailed": "Kon niet worden opgeslagen",
     "saveSuccessTitle": "Opgeslagen",
-    "saveSuccessDesc": "Theralink gebruikt dit om te bepalen wat je te zien krijgt."
+    "saveSuccessDesc": "Theralink gebruikt dit om te bepalen wat je te zien krijgt.",
+    "myDayTitle": "Jouw gebruikelijke dag",
+    "myDayHint": "Wanneer je wakker wordt, werkt of studeert, met wie je bent, je avonden en wanneer je slaapt. De stappen van vandaag worden hieromheen gevormd.",
+    "myDayPlaceholder": "bijv. Om 7 uur op, van 8 tot 9 reizen, werken tot 5 uur, dinsdag naar de sportschool, kinderen om 8 uur in bed, rond 11 uur slapen",
+    "notRightNow": "Dat zeg ik liever nu niet"
   },
   "dashboardPage": {
     "spiraling": "Aan het spiralen?",
@@ -2757,7 +2822,11 @@
       "momentAngerVent": "Boosheid — opgeschreven",
       "momentAnxiousWrite": "Angst — opgeschreven",
       "momentCantSleepWrite": "Kan niet slapen — opgeschreven",
-      "momentNumbWrite": "Verdoofd — opgeschreven"
+      "momentNumbWrite": "Verdoofd — opgeschreven",
+      "joyMenu": "Vreugdemenu",
+      "leavesOnStream": "Bladeren op een beek",
+      "oppositeAction": "Tegenovergestelde actie",
+      "valuesCompass": "Waardenkompas"
     },
     "preview": {
       "moodBetter": "Voelde zich daarna iets beter",
@@ -2888,7 +2957,10 @@
       "whySteady": "{{count}} keer genoemd deze periode.",
       "whySteadyPlural": "{{count}} keer genoemd deze periode.",
       "whySteadyWhen": "{{count}} keer genoemd deze periode, meestal {{when}}.",
-      "whySteadyWhenPlural": "{{count}} keer genoemd deze periode, meestal {{when}}."
+      "whySteadyWhenPlural": "{{count}} keer genoemd deze periode, meestal {{when}}.",
+      "whyMemory": "Komt steeds terug in je check-ins, journaling en gesprekken met Thera — tot nu toe {{count}} keer.",
+      "contextNote": "De vorige keer zei je: \"{{note}}\".",
+      "contextRelated": "Komt vaak samen voor met {{related}}."
     },
     "help": {
       "defaultActionLabel": "Een actie",
@@ -2896,7 +2968,11 @@
       "worthTrying": "{{label}} heeft minstens één keer geholpen.",
       "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past.",
       "momentWorthTrying": "Werken aan \"{{label}}\" heeft minstens één keer geholpen.",
-      "momentNotEnoughEvidence": "Je hebt gewerkt aan \"{{label}}\"; Theralink leert nog hoe dit bij je past."
+      "momentNotEnoughEvidence": "Je hebt gewerkt aan \"{{label}}\"; Theralink leert nog hoe dit bij je past.",
+      "triedMultipleHelped": "Hielp {{helpful}} van de {{total}} keer dat je het probeerde.",
+      "triedMultipleNotEnough": "Tot nu toe {{total}} keer geprobeerd — Theralink leert nog hoe dit bij je past.",
+      "triedOnceHelped": "Hielp de ene keer dat je het probeerde.",
+      "triedOnceNotEnough": "Tot nu toe één keer geprobeerd — Theralink leert nog hoe dit bij je past."
     },
     "action": {
       "markedHelpful": "Gemarkeerd als nuttig",
@@ -2908,6 +2984,28 @@
       "journal": "Dagboek",
       "reflection": "Reflectie",
       "eveningRitual": "Avondritueel"
+    },
+    "dayPart": {
+      "work": "werk",
+      "study": "studie",
+      "commute": "je reistijd",
+      "kids": "de kinderen",
+      "gym": "sporten",
+      "sleep": "slapen",
+      "partner": "je partner",
+      "mentioned": "{{label}} kwam voor in {{count}} check-ins.",
+      "better": "Bij de {{count}} check-ins waarin {{label}} werd genoemd, was je humeur beter dan normaal.",
+      "harder": "Bij de {{count}} check-ins waarin {{label}} werd genoemd, was je humeur slechter dan normaal."
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-ins gelogd voor \"{{label}}\" deze periode.",
+      "sentenceEasing": "{{count}} check-ins gelogd voor \"{{label}}\" deze periode — je stemming is aan het verbeteren vergeleken met eerder.",
+      "sentenceFlat": "{{count}} check-ins gelogd voor \"{{label}}\" deze periode — grotendeels vergelijkbaar met eerder.",
+      "sentenceHarder": "{{count}} check-ins gelogd voor \"{{label}}\" deze periode — het voelde zwaarder dan eerder."
+    },
+    "habit": {
+      "sentenceBanded": "Je hebt beter {{when}} sinds je begon met het bijhouden van \"{{habit}}\".",
+      "sentenceOverall": "Je stemming is beter sinds je begon met het bijhouden van \"{{habit}}\"."
     }
   },
   "notices": {
@@ -3418,5 +3516,16 @@
         "cta": "Schrijf een reflectie"
       }
     }
+  },
+  "launch": {
+    "paused": "Gepauzeerd",
+    "pausedBody": "Je neemt een pauze. Dagen tellen niet mee en er is niets geëindigd.",
+    "resume": "Focus hervatten",
+    "writing": "Schrijven",
+    "exercises": "Oefeningen",
+    "skills": "Vaardigheden",
+    "tracks": "Begeleide trajecten",
+    "pickUp": "Ga verder waar je gebleven was",
+    "resumeBtn": "Hervatten"
   }
 }

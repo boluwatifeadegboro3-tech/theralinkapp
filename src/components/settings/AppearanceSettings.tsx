@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
-import { Palette, Sun, Moon, Monitor, Volume2, Loader2, Type } from 'lucide-react';
+import { Palette, Sun, Moon, Monitor, Volume2, Type } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
@@ -173,7 +174,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                   >
                     {audio.isLoading ? (
                       <>
-                        <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                        <BrandLoader className="h-3 w-3 mr-1 animate-spin" />
                         {t('appearanceSettings.loading')}
                       </>
                     ) : audio.isPlaying ? (

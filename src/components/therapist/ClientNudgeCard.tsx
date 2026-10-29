@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Send, Sparkles } from 'lucide-react';
+import { Send } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -69,7 +70,7 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <TheralinkMark className="h-4 w-4 text-primary" />
           {t('clientNudgeCard.title')}
         </CardTitle>
         <p className="text-xs text-muted-foreground">

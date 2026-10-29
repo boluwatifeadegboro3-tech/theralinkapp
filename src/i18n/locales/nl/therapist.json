@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "Deze cliënt heeft AI-delen met de therapeut uitgeschakeld.",
     "soapDraftReady": "SOAP-concept klaar. Bewerk indien nodig.",
     "aiDraftReady": "AI-concept klaar. Bewerk indien nodig.",
-    "draftFailedFallback": "Kan concept niet genereren"
+    "draftFailedFallback": "Kan concept niet genereren",
+    "customThemePlaceholder": "Voeg je eigen thema toe…",
+    "noDetailsRecorded": "Geen details vastgelegd."
   },
   "sessionPrep": {
     "title": "AI Sessie Voorbereiding",
@@ -401,7 +403,9 @@
       "goals": "Behandelings Doelen",
       "observations": "Observaties",
       "sessions": "Videosessies",
-      "availability": "Beschikbaarheid"
+      "availability": "Beschikbaarheid",
+      "prep": "Sessievoorbereiding",
+      "activity": "Activiteit"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -520,7 +524,29 @@
     "scheduleNotSet": "Schema niet ingesteld",
     "today": "Vandaag",
     "tomorrow": "Morgen",
-    "at": "om"
+    "at": "om",
+    "addNotePlaceholder": "Noteer iets over deze kring…",
+    "anonymousMember": "Lid",
+    "incidentType": {
+      "boundary_violation": "Grensoverschrijding",
+      "harassment": "Intimidatie",
+      "medical_advice": "Medisch advies",
+      "other": "Overig",
+      "self_harm_language": "Taal over zelfbeschadiging",
+      "spam": "Spam"
+    },
+    "loggedByYou": "Door jou genoteerd",
+    "memberActive": "Actief",
+    "noMembers": "Nog geen leden.",
+    "noReports": "Geen meldingen voor deze kring.",
+    "noteLogged": "Notitie opgeslagen",
+    "paidOn": "betaald op {{date}}",
+    "payoutHistory": "Uitbetalingsgeschiedenis",
+    "payoutHistoryDesc": "Gebundelde uitbetalingen voor je moderatiesessies.",
+    "reportedBy": "Gemeld door {{name}}",
+    "sessionsLower": "sessies",
+    "viewMembers": "Leden",
+    "viewReports": "Meldingen"
   },
   "engagement": {
     "title": "Betrokkenheid Score",
@@ -567,7 +593,11 @@
     "acceptError": "Sessie Bevestigen Mislukt",
     "proposalDeclined": "Voorstel Afgewezen",
     "declineError": "Voorstel Afwijzen Mislukt",
-    "proposedOn": "Voorgesteld op"
+    "proposedOn": "Voorgesteld op",
+    "acceptErrorAlreadyHandled": "Op dit voorstel is al gereageerd.",
+    "acceptErrorExpired": "Dit voorstel is verlopen. Vraag je therapeut om een nieuwe tijd te sturen.",
+    "acceptErrorNotFound": "Dit voorstel bestaat niet meer.",
+    "alreadyHandled": "Dit voorstel is al afgehandeld — bezig met vernieuwen."
   },
   "verification": {
     "title": "Verificatie Status",
@@ -695,7 +725,11 @@
       "bioMax": "Max. 1200 tekens",
       "whoIWorkWithRequired": "Beschrijf met wie u het beste werkt",
       "availabilitySummaryRequired": "Voeg een korte samenvatting van uw beschikbaarheid toe",
-      "hourlyRateRequired": "Uurtarief is verplicht"
+      "hourlyRateRequired": "Uurtarief is verplicht",
+      "firstSessionExpectationsRequired": "Laat cliënten weten wat ze kunnen verwachten tijdens de eerste sessie (minimaal 10 tekens)",
+      "treatmentPhilosophyRequired": "Deel iets over uw behandelfilosofie (minimaal 10 tekens)",
+      "welcomeMessageRequired": "Voeg een kort welkomstbericht toe voor uw profiel (minimaal 10 tekens)",
+      "availabilityWindowsRequired": "Selecteer minstens één tijdstip waarop u over het algemeen beschikbaar bent"
     },
     "wizardSteps": {
       "account": "Account",
@@ -835,7 +869,8 @@
         "availabilitySummaryPlaceholder": "bijv. Doordeweekse avonden online, dinsdag- en donderdagmiddag in persoon.",
         "currencyRateLabel": "Valuta & uurtarief *",
         "currencyPlaceholder": "Valuta",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Tik op de tijden waarop u over het algemeen beschikbaar bent voor cliënten. Wordt getoond op uw openbare profiel — u kunt dit altijd aanpassen."
       },
       "sub6": {
         "intro": "Alles hier is optioneel. Velden die u invult, verschijnen op uw openbare profiel en helpen cliënten beslissen of u bij hen past.",
@@ -1033,9 +1068,18 @@
       "qualificationsHint": "Optioneel maar aanbevolen. Cliënten vertrouwen op vermelde kwalificaties.",
       "qualificationsPlaceholder": "bijv. MSc Counselling Psychology",
       "add": "Toevoegen",
-      "yearsExperienceLabel": "Jaren ervaring",
-      "yearsExperienceHint": "Optioneel.",
-      "yearsExperiencePlaceholder": "bijv. 8"
+      "yearsExperienceLabel": "Jaren ervaring (verplicht)",
+      "yearsExperienceHint": "Cliënten zien dit op je profiel.",
+      "yearsExperiencePlaceholder": "bijv. 8",
+      "agreementCheckboxPrefix": "Ik heb gelezen en ga akkoord met de",
+      "agreementLinkText": "Therapeutovereenkomst",
+      "govIdHint": "Eenmalig gebruikt om uw identiteit te verifiëren vóór goedkeuring. Veilig opgeslagen — nooit zichtbaar voor cliënten.",
+      "govIdLabel": "Overheidslegitimatie *",
+      "govIdReplace": "ID vervangen",
+      "govIdTooLargeDesc": "Upload een bestand kleiner dan 10 MB.",
+      "govIdTooLargeTitle": "Bestand te groot",
+      "govIdUpload": "ID uploaden",
+      "govIdUploading": "Uploaden…"
     },
     "step3": {
       "photoLabel": "Profielfoto *",
@@ -1060,7 +1104,7 @@
       "optionalHint": "Optioneel.",
       "feePlaceholder": "bijv. 60",
       "slidingScaleLabel": "Variabel tarief beschikbaar",
-      "availabilityLabel": "Gebruikelijke beschikbaarheid",
+      "availabilityLabel": "Gebruikelijke beschikbaarheid *",
       "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren"
     },
     "step4": {
@@ -1363,7 +1407,8 @@
       "notAccepting": "Accepteert op dit moment geen nieuwe cliënten.",
       "joinWaitlist": "Laat het me weten als ze weer open zijn",
       "onWaitlist": "Je staat op de wachtlijst — we laten het je weten",
-      "leaveWaitlist": "Wachtlijst verlaten"
+      "leaveWaitlist": "Wachtlijst verlaten",
+      "gateNotice": "Voordat je een verbindingsverzoek kunt sturen, vragen we elke cliënt om een kort intakeformulier in te vullen, zodat {{name}} je situatie al vanaf het eerste bericht begrijpt."
     },
     "toasts": {
       "requestSentTitle": "Verzoek verstuurd",
@@ -1375,7 +1420,9 @@
       "cancelFailed": "Annuleren van verzoek is mislukt.",
       "waitlistJoinedTitle": "Je staat op de wachtlijst",
       "waitlistJoinedDesc": "We mailen je zodra ze weer nieuwe cliënten aannemen.",
-      "waitlistLeftTitle": "Van wachtlijst verwijderd"
+      "waitlistLeftTitle": "Van wachtlijst verwijderd",
+      "alreadyConnected": "Je bent al verbonden met deze therapeut.",
+      "alreadyPending": "Je hebt al een openstaand verzoek bij deze therapeut."
     },
     "verifiedBadge": "Geverifieerd",
     "yearsExperience": "{{years}}+ jaar ervaring",
@@ -1570,7 +1617,9 @@
     "pleaseTryAgain": "Probeer het opnieuw.",
     "openWorkspace": "Werkruimte openen",
     "openWorkspaceDesc": "Sessienotities, agenda's, huiswerk en klinische tools op één plek.",
-    "defaultClientName": "Cliënt"
+    "defaultClientName": "Cliënt",
+    "moodLabel": "Stemming",
+    "stressLabel": "Stress"
   },
   "invitationPage": {
     "pageTitle": "Therapeutuitnodiging · Theralink",
@@ -1627,7 +1676,7 @@
     "yourTherapistLower": "uw therapeut"
   },
   "connectionsPage": {
-    "metaTitle": "Verbindingen · TheraLink",
+    "metaTitle": "Verbindingen · Theralink",
     "metaDescription": "Beheer uw therapeutverbindingen en openstaande verzoeken.",
     "title": "Verbindingen",
     "pending": "In behandeling",
@@ -2131,6 +2180,20 @@
       "description": "We konden uw aanvraag op dit moment niet goedkeuren.",
       "reasonLabel": "Reden",
       "reapply": "Opnieuw aanvragen"
+    },
+    "publicListing": {
+      "title": "Nog niet openbaar vermeld",
+      "body": "Je profiel — inclusief of je nieuwe cliënten aanneemt — is opgeslagen, maar verschijnt pas in Therapeut zoeken zodra je aanvraag is goedgekeurd."
+    },
+    "revoked": {
+      "title": "Therapeuttoegang verwijderd",
+      "description": "Je toegang tot de therapeutconsole is verwijderd. Je kunt Theralink nog steeds als client gebruiken, of hieronder opnieuw solliciteren.",
+      "reapply": "Opnieuw solliciteren"
+    },
+    "error": {
+      "title": "Aanvraagstatus kon niet worden geladen",
+      "description": "Er ging iets mis bij het controleren van je aanvraag. Dit kan aan je verbinding of aan onze kant liggen.",
+      "retry": "Opnieuw proberen"
     }
   },
   "joinTherapistInvitePage": {
@@ -2212,24 +2275,6 @@
       "settings": "Instellingen"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht"
-  },
-  "submittedScreen": {
-    "cardTitle": "Uw aanvraag is bij ons klinisch beoordelingsteam",
-    "cardDescription": "Bedankt dat u de tijd heeft genomen om een aanvraag in te dienen. Elke aanvraag wordt zorgvuldig gelezen door een lid van ons team.",
-    "applicationReceived": "Aanvraag ontvangen",
-    "signedInAs": "Ingelogd als <mono>{{email}}</mono>",
-    "submissionOnFile": "Uw aanvraag is veilig geregistreerd.",
-    "reviewTimeTitle": "Gebruikelijke beoordelingstijd",
-    "reviewTimeBody": "meestal binnen enkele minuten, uiterlijk binnen 24 uur. We geven prioriteit aan zorgvuldigheid boven snelheid. sommige aanvragen duren iets langer.",
-    "whatsNextTitle": "Wat er nu gebeurt",
-    "whatsNextBody": "Een klinisch beoordelaar verifieert uw kwalificaties, waarna uw Therapeutconsole automatisch wordt ontgrendeld bij de volgende keer inloggen.",
-    "howWeReachYouTitle": "Hoe we contact met u opnemen",
-    "howWeReachYouBody": "U ontvangt een beslissing per e-mail. Als we nog iets anders nodig hebben, nemen we rechtstreeks contact met u op. neem alstublieft geen contact op met support om de status te checken.",
-    "whileYouWaitTitle": "Terwijl u wacht",
-    "whileYouWaitBody": "U bent van harte welkom om Theralink te ervaren zoals cliënten dat doen. Zo begrijpt u het snelst wat uw toekomstige cliënten zullen voelen.",
-    "exploreWhileYouWait": "Verken Theralink terwijl u wacht",
-    "contactSupport": "Contact opnemen met support",
-    "orEmail": "Of e-mail <mail>info@theralinkapp.me</mail>"
   },
   "invitationsPage": {
     "pageTitle": "Mijn uitnodigingen · Theralink",
@@ -2379,7 +2424,11 @@
     "viewPendingRequests": "Openstaande verzoeken bekijken",
     "viewProfile": "Profiel bekijken",
     "loadErrorTitle": "Therapeuten konden niet worden geladen",
-    "loadErrorDesc": "Er is iets misgegaan bij het laden van de therapeutengids. Probeer het opnieuw."
+    "loadErrorDesc": "Er is iets misgegaan bij het laden van de therapeutengids. Probeer het opnieuw.",
+    "cancelErrorDesc": "Er is iets misgegaan bij het annuleren van je aanvraag. Probeer het opnieuw.",
+    "cancelErrorTitle": "Kon aanvraag niet annuleren",
+    "requestErrorDesc": "Er is iets misgegaan bij het verzenden van je aanvraag. Probeer het opnieuw.",
+    "requestErrorTitle": "Kon aanvraag niet verzenden"
   },
   "boundariesCard": {
     "heading": "Grenzen & model tussen sessies",
@@ -2429,6 +2478,13 @@
         "label": "Nooit (cliënten gebruiken het zelfstandig)",
         "clientCopy": "Jouw therapeut bekijkt je Theralink-items niet. Deze ruimte is voor je eigen reflectie."
       }
+    },
+    "quietHours": {
+      "heading": "Rusttijden",
+      "description": "Kies een dagelijks tijdvenster waarin cliënten je geen berichten kunnen sturen.",
+      "from": "Van",
+      "to": "Tot",
+      "timezoneNote": "Gebaseerd op uw tijdzone ({{timezone}})."
     }
   },
   "clientNudgeCard": {
@@ -2757,5 +2813,10 @@
     "markUnpaid": "Markeren als onbetaald",
     "fetchError": "Kosten konden niet worden geladen. Probeer het opnieuw.",
     "updateError": "Kosten konden niet worden bijgewerkt. Probeer het opnieuw."
+  },
+  "clientDetailPanel": {
+    "overview": "Overzicht",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat is niet beschikbaar voor externe (niet-Theralink) cliënten."
   }
 }

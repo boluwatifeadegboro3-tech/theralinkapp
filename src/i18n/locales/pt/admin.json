@@ -208,7 +208,13 @@
     "submitted": "Enviado",
     "insurance": "Seguro",
     "certifications": "Certificações",
-    "noDocuments": "Nenhum documento enviado."
+    "noDocuments": "Nenhum documento enviado.",
+    "attachmentsLabel": "Anexos de apoio",
+    "governmentIdLabel": "Documento de identidade oficial",
+    "headshotLabel": "Foto de perfil",
+    "identitySection": "Verificação de identidade",
+    "noAttachments": "Nenhum anexo enviado.",
+    "noGovernmentId": "Nenhum documento de identidade enviado."
   },
   "circleWaitlistTab": {
     "title": "Listas de Espera dos Círculos",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Opcionalmente, informe um motivo para a rejeição. Isso será visível para o candidato.",
     "rejectReasonPlaceholder": "Motivo da rejeição (opcional)",
     "cancel": "Cancelar",
-    "rejectApplicationBtn": "Rejeitar Candidatura"
+    "rejectApplicationBtn": "Rejeitar Candidatura",
+    "rejectionReasonInlineLabel": "Motivo",
+    "reviewedOnLabel": "Revisado",
+    "toastApproveMissingFields": "Ainda não é possível aprovar - campos obrigatórios em falta: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Revisar Candidatura de Credenciais",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Gerenciamento de Círculos",
-    "description": "Atribua modelos de agenda e moderadores aos círculos de apoio.",
+    "description": "Atribua modelos de agenda e moderadores, e gerencie quem está em cada círculo.",
     "agendaTemplateLabel": "Modelo de Agenda",
     "selectAgendaPlaceholder": "Selecionar agenda",
     "noAgenda": "Sem agenda",
     "moderatorLabel": "Moderador",
     "noModerator": "Sem moderador",
-    "noCirclesFound": "Nenhum círculo encontrado."
+    "noCirclesFound": "Nenhum círculo encontrado.",
+    "membersHeading": "Membros ({{count}})",
+    "noMembers": "Ainda sem membros.",
+    "statusActive": "Ativo",
+    "statusWaitlist": "Lista de espera",
+    "statusObserver": "Observador",
+    "removeMemberAria": "Remover {{name}} deste círculo",
+    "addMemberPlaceholder": "Adicionar um membro…",
+    "addMemberButton": "Adicionar",
+    "toastAdded": "Membro adicionado",
+    "toastAddedDesc": "Foi adicionado a este círculo.",
+    "toastAddFailed": "Não foi possível adicionar o membro",
+    "toastRemoved": "Membro removido",
+    "toastRemovedDesc": "Foi removido deste círculo.",
+    "toastRemoveFailed": "Não foi possível remover o membro",
+    "unknownMember": "Membro desconhecido"
   },
   "tracksTab": {
     "title": "Atribuições de Trilhas",

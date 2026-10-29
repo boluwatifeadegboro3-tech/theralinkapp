@@ -20,7 +20,7 @@ export default function RoleSelect() {
   // Auth gate + skip if already chosen
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate('/auth', { replace: true }); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (stored === 'therapist') navigate('/therapist/onboarding', { replace: true });
     else if (stored === 'client' && !profile?.onboarding_completed) navigate('/onboarding', { replace: true });
@@ -32,7 +32,15 @@ export default function RoleSelect() {
     setSaving(role);
     try {
       localStorage.setItem(ROLE_KEY, role);
-      await supabase.from('profiles').update({ intent_role: role } as any).eq('id', user.id);
+      const { error } = await supabase.from('profiles').update({ intent_role: role } as any).eq('id', user.id);
+      if (error) console.error('Failed to save intent_role:', error);
+      try {
+        const sentKey = `theralink_welcome_sent_${user.id}`;
+        if (!localStorage.getItem(sentKey)) {
+          localStorage.setItem(sentKey, '1');
+          void supabase.functions.invoke('send-welcome-email', { body: { role } }).catch(() => {});
+        }
+      } catch { /* storage unavailable */ }
       await refreshProfile();
       navigate(role === 'therapist' ? '/therapist/onboarding' : '/onboarding', { replace: true });
     } finally {

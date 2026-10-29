@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Ik ben hier. Dit is nu.",
     "slowBodyScan": "Langzame bodyscan",
     "talkToThera": "Praat met Thera",
-    "howItWorks": "Drie kleine ankers terug naar de kamer: benoem waar je bent, merk één ding op dat nog waar is, en schrijf het op. Dissociatie neemt af wanneer je zintuigen iets echts hebben om vast te houden."
+    "howItWorks": "Drie kleine ankers terug naar de kamer: benoem waar je bent, merk één ding op dat nog waar is, en schrijf het op. Dissociatie neemt af wanneer je zintuigen iets echts hebben om vast te houden.",
+    "anchor02Placeholder": "Wat merkte je op?",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan",
+    "continueStep": "Doorgaan"
   },
   "anger": {
     "menuHeadingPlain": "Woede is",
@@ -675,7 +679,9 @@
     "underneathWord6": "onvervulde behoefte",
     "namingEnough": "benoemen is genoeg. geen antwoord vereist.",
     "howItWorks": "Woede heeft een plek nodig om naartoe te gaan voordat ze kan spreken. Beweeg je lichaam 90 seconden, schrijf ongefilterd, of benoem wat erónder ligt — wat nu het meest waar aanvoelt.",
-    "imDone": "Ik ben klaar"
+    "imDone": "Ik ben klaar",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan"
   },
   "lonely": {
     "headingPlain": "Eenzaamheid is een echte pijn.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Geen vervanging voor echte verbinding. Gewoon nu even aanwezig zijn.",
     "enoughForNow": "dat is voorlopig genoeg",
     "done": "Je hebt het ergens gezegd. Dat is niet niks.",
-    "howItWorks": "Drie manieren om je minder alleen te voelen: schrijf wat je tegen iemand zou zeggen, ook als je het nooit verstuurt; vind mensen in een Circle; of praat erover met Thera. Doe er een, in welke volgorde dan ook."
+    "howItWorks": "Drie stappen, één voor één: schrijf wat je tegen iemand zou zeggen, ook al verstuur je het nooit; zoek daarna één kleine verbinding in het echte leven; praat er daarna over met Thera, altijd aanwezig. Sla een stap over wanneer je dat nodig hebt.",
+    "stepProgress": "Stap {{current}} van {{total}}",
+    "skipStep": "Deze stap overslaan"
   },
   "panicky": {
     "headingPlain": "Je lichaam slaat alarm.",

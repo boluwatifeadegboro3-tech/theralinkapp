@@ -1,0 +1,28 @@
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+
+export interface RealLifeSource { date: string; type: string; id: string }
+export interface RealLifeItem { label: string; sentence: string; quote?: string; noticed?: string; mentions: number; dates: string[]; kind: 'life' | 'theralink'; sources?: RealLifeSource[] }
+export interface RealLifeMonth { story: string; themes: string[]; steadierDays: string; harderDays: string; helpedMost: string[]; toCarryForward: string }
+export interface RealLifeInsights { patterns: RealLifeItem[]; goingWell: RealLifeItem[]; changing: RealLifeItem[]; helps: RealLifeItem[]; month?: RealLifeMonth }
+
+/** Abstract category names that say nothing about someone's real life. */
+const GENERIC_LABEL = /^(current )?(emotional state|mood|feelings?|energy( levels?)?|emotional support|physical exhaustion|gratitude|stress( levels?)?|wellbeing|mental health|self[- ]care|sleep quality|anxiety|emotions?)$/i;
+export const isGenericLabel = (label: string) => GENERIC_LABEL.test(label.trim());
+
+/** Observations built server-side from the person's own words (check-ins, moments, reflections, Thera). */
+export function useRealLifeInsights() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['real-life-insights', user?.id],
+    enabled: !!user,
+    staleTime: 10 * 60 * 1000,
+    retry: false,
+    queryFn: async (): Promise<RealLifeInsights | null> => {
+      const { data, error } = await supabase.functions.invoke('progress-insights', { body: {} });
+      if (error) return null;
+      return (data?.insights as RealLifeInsights | null) ?? null;
+    },
+  });
+}

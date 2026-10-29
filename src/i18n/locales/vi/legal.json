@@ -89,7 +89,8 @@
     "section13Title": "13. Liên hệ",
     "section13Intro": "Nếu bạn có câu hỏi về chính sách này hoặc dữ liệu của mình:",
     "section13Email": "Email: <1>info@theralinkapp.me</1>",
-    "section13Location": "Địa điểm: Vương quốc Anh"
+    "section13Location": "Địa điểm: Vương quốc Anh",
+    "section8Ai": "Một nhà cung cấp xử lý AI (hiện là Lovable AI Gateway), được dùng để tạo câu hỏi điểm danh, suy ngẫm và các phản hồi trò chuyện của Thera - nội dung điểm danh và trò chuyện của bạn được gửi đến nhà cung cấp này để tạo ra những phản hồi đó, theo một thỏa thuận xử lý dữ liệu, và không được dùng để huấn luyện các mô hình của họ"
   },
   "terms": {
     "brandName": "Theralink",

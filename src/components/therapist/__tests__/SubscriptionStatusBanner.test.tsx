@@ -16,12 +16,12 @@ describe("SubscriptionStatusBanner", () => {
         onUpgrade={mockOnUpgrade}
       />
     );
-    expect(screen.getByText(/Free Trial/i)).toBeInTheDocument();
-    expect(screen.getByText(/1\/3 clients/i)).toBeInTheDocument();
+    expect(screen.getByText("1/3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Upgrade/i })).toBeInTheDocument();
   });
 
   it("shows warning when near limit", () => {
-    render(
+    const { container } = render(
       <SubscriptionStatusBanner
         tier="free"
         currentClientCount={2}
@@ -31,7 +31,9 @@ describe("SubscriptionStatusBanner", () => {
         onUpgrade={mockOnUpgrade}
       />
     );
-    expect(screen.getByText(/Approaching limit/i)).toBeInTheDocument();
+    // Near the limit, the usage bar turns amber as the warning.
+    expect(screen.getByText("2/3")).toBeInTheDocument();
+    expect(container.firstElementChild?.className).toContain("border-amber-400/40");
   });
 
   it("shows starter tier correctly", () => {

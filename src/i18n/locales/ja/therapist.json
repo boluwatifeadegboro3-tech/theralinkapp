@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "このクライアントはセラピストとのAI共有をオフにしています。",
     "soapDraftReady": "SOAP下書きの準備ができました。必要に応じて編集してください。",
     "aiDraftReady": "AI下書きの準備ができました。必要に応じて編集してください。",
-    "draftFailedFallback": "下書きを生成できませんでした"
+    "draftFailedFallback": "下書きを生成できませんでした",
+    "customThemePlaceholder": "独自のテーマを追加…",
+    "noDetailsRecorded": "詳細は記録されていません。"
   },
   "sessionPrep": {
     "title": "AIセッション準備",
@@ -401,7 +403,9 @@
       "goals": "治療目標",
       "observations": "観察事項",
       "sessions": "ビデオセッション",
-      "availability": "利用可能時間"
+      "availability": "利用可能時間",
+      "prep": "セッション準備",
+      "activity": "アクティビティ"
     },
     "goals": {
       "title": "治療目標",
@@ -520,7 +524,29 @@
     "scheduleNotSet": "スケジュールが設定されていません",
     "today": "今日",
     "tomorrow": "明日",
-    "at": "に"
+    "at": "に",
+    "addNotePlaceholder": "このサークルについてメモを記録…",
+    "anonymousMember": "メンバー",
+    "incidentType": {
+      "boundary_violation": "境界線の侵害",
+      "harassment": "ハラスメント",
+      "medical_advice": "医療アドバイス",
+      "other": "その他",
+      "self_harm_language": "自傷に関する言葉",
+      "spam": "スパム"
+    },
+    "loggedByYou": "あなたが記録しました",
+    "memberActive": "アクティブ",
+    "noMembers": "まだメンバーがいません。",
+    "noReports": "このサークルへの報告はありません。",
+    "noteLogged": "メモを記録しました",
+    "paidOn": "{{date}}に支払い済み",
+    "payoutHistory": "支払い履歴",
+    "payoutHistoryDesc": "モデレーションセッションに対するまとめ払いの履歴です。",
+    "reportedBy": "{{name}}による報告",
+    "sessionsLower": "セッション",
+    "viewMembers": "メンバー",
+    "viewReports": "報告"
   },
   "engagement": {
     "title": "エンゲージメントスコア",
@@ -567,7 +593,11 @@
     "acceptError": "セッションの確認に失敗しました",
     "proposalDeclined": "提案が辞退されました",
     "declineError": "提案の辞退に失敗しました",
-    "proposedOn": "提案日"
+    "proposedOn": "提案日",
+    "acceptErrorAlreadyHandled": "この提案にはすでに返答済みです。",
+    "acceptErrorExpired": "この提案は期限切れです。セラピストに新しい日時の提案を依頼してください。",
+    "acceptErrorNotFound": "この提案はもう存在しません。",
+    "alreadyHandled": "この提案はすでに処理されています — 更新しています。"
   },
   "verification": {
     "title": "認証ステータス",
@@ -577,7 +607,7 @@
     "submitCredentials": "資格情報を提出"
   },
   "connectionsPage": {
-    "metaTitle": "つながり · TheraLink",
+    "metaTitle": "つながり · Theralink",
     "metaDescription": "セラピストとのつながりと承認待ちのリクエストを管理します。",
     "title": "つながり",
     "pending": "承認待ち",
@@ -862,6 +892,13 @@
         "label": "確認しない（クライアントが独自に使用）",
         "clientCopy": "あなたのセラピストはあなたのTheralinkの記録を確認しません。ここはあなた自身の振り返りのための場所です。"
       }
+    },
+    "quietHours": {
+      "heading": "通知オフの時間帯",
+      "description": "クライアントがメッセージを送信できない毎日の時間帯を設定します。",
+      "from": "開始",
+      "to": "終了",
+      "timezoneNote": "あなたのタイムゾーン（{{timezone}}）に基づきます。"
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "もう一度お試しください。",
     "openWorkspace": "ワークスペースを開く",
     "openWorkspaceDesc": "セッションノート、アジェンダ、課題、臨床ツールを1か所にまとめています。",
-    "defaultClientName": "クライアント"
+    "defaultClientName": "クライアント",
+    "moodLabel": "気分",
+    "stressLabel": "ストレス"
   },
   "sessionSavingsCard": {
     "footer": "このダイジェストを読むことは、セッション開始時に<1>約{{minutes}}分の時間短縮</1>になります。",
     "hero": "セラピストは、クライアントに状況の説明を求める代わりにTheralinkの事前ダイジェストを読むことで、セッションごとに<1>約10〜15分</1>を節約しています。"
-  },
-  "submittedScreen": {
-    "cardTitle": "あなたの申請は臨床審査チームに届いています",
-    "cardDescription": "お時間をかけてご応募いただきありがとうございます。すべての申請は、チームメンバーが丁寧に確認します。",
-    "applicationReceived": "申請を受け付けました",
-    "signedInAs": "<mono>{{email}}</mono>としてサインイン中",
-    "submissionOnFile": "あなたの申請は安全に記録されています。",
-    "reviewTimeTitle": "通常の審査時間",
-    "reviewTimeBody": "通常は数分以内、遅くとも24時間以内です。私たちはスピードよりも丁寧さを優先しています — 申請によっては少し時間がかかる場合があります。",
-    "whatsNextTitle": "次に起きること",
-    "whatsNextBody": "臨床レビュー担当者があなたの資格を確認し、次回のサインイン時にセラピストコンソールが自動的に開放されます。",
-    "howWeReachYouTitle": "ご連絡方法",
-    "howWeReachYouBody": "審査結果はメールでお知らせします。他に必要なことがあれば、直接ご連絡します — 状況確認のためにサポートへメッセージを送る必要はありません。",
-    "whileYouWaitTitle": "お待ちいただく間に",
-    "whileYouWaitBody": "クライアントと同じ視点でTheralinkを体験していただくこともできます。将来のクライアントがどう感じるかを理解する、一番早い方法です。",
-    "exploreWhileYouWait": "お待ちいただく間にTheralinkを体験する",
-    "contactSupport": "サポートに連絡する",
-    "orEmail": "または<mail>info@theralinkapp.me</mail>までメールでご連絡ください"
   },
   "therapistDataExportCard": {
     "downloadMyData": "自分のデータをダウンロード",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "承認待ちのリクエストを見る",
     "viewProfile": "プロフィールを見る",
     "loadErrorTitle": "セラピストを読み込めませんでした",
-    "loadErrorDesc": "セラピスト一覧の読み込み中に問題が発生しました。もう一度お試しください。"
+    "loadErrorDesc": "セラピスト一覧の読み込み中に問題が発生しました。もう一度お試しください。",
+    "cancelErrorDesc": "リクエストのキャンセル中に問題が発生しました。もう一度お試しください。",
+    "cancelErrorTitle": "リクエストをキャンセルできませんでした",
+    "requestErrorDesc": "リクエストの送信中に問題が発生しました。もう一度お試しください。",
+    "requestErrorTitle": "リクエストを送信できませんでした"
   },
   "pending": {
     "signOut": "サインアウト",
@@ -1958,6 +1983,20 @@
       "description": "現時点では、あなたの申請を承認することができませんでした。",
       "reasonLabel": "理由",
       "reapply": "再申請する"
+    },
+    "publicListing": {
+      "title": "まだ公開一覧には表示されません",
+      "body": "新規クライアントを受け付けているかどうかを含め、あなたのプロフィールは保存されていますが、申請が承認されるまで「セラピストを探す」には表示されません。"
+    },
+    "revoked": {
+      "title": "セラピスト権限が削除されました",
+      "description": "セラピストコンソールへのアクセスが削除されました。クライアントとしてTheralinkを引き続き利用するか、以下から再申請できます。",
+      "reapply": "再申請する"
+    },
+    "error": {
+      "title": "申請状況を読み込めませんでした",
+      "description": "申請の確認中に問題が発生しました。接続の問題か、こちら側の問題の可能性があります。",
+      "retry": "再試行"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "現在、新規クライアントを受け付けていません。",
       "joinWaitlist": "再度受付開始時に通知する",
       "onWaitlist": "キャンセル待ちリストに登録済みです — ご連絡します",
-      "leaveWaitlist": "キャンセル待ちをやめる"
+      "leaveWaitlist": "キャンセル待ちをやめる",
+      "gateNotice": "接続をリクエストする前に、{{name}}が最初のメッセージからあなたの状況を理解できるよう、すべてのクライアントに簡単な問診票の記入をお願いしています。"
     },
     "toasts": {
       "requestSentTitle": "リクエストを送信しました",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "リクエストをキャンセルできませんでした。",
       "waitlistJoinedTitle": "キャンセル待ちリストに登録されました",
       "waitlistJoinedDesc": "新規受付を再開した時点でメールでお知らせします。",
-      "waitlistLeftTitle": "キャンセル待ちリストから削除しました"
+      "waitlistLeftTitle": "キャンセル待ちリストから削除しました",
+      "alreadyConnected": "このセラピストとはすでに接続されています。",
+      "alreadyPending": "このセラピストへの保留中のリクエストが既にあります。"
     },
     "verifiedBadge": "認証済み",
     "yearsExperience": "経験{{years}}年以上",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "任意ですが推奨します。クライアントは記載された資格を信頼します。",
       "qualificationsPlaceholder": "例：臨床心理学修士",
       "add": "追加",
-      "yearsExperienceLabel": "経験年数",
-      "yearsExperienceHint": "任意です。",
-      "yearsExperiencePlaceholder": "例：8"
+      "yearsExperienceLabel": "経験年数（必須）",
+      "yearsExperienceHint": "クライアントはあなたのプロフィールでこれを確認します。",
+      "yearsExperiencePlaceholder": "例：8",
+      "agreementCheckboxPrefix": "以下を読み、同意します：",
+      "agreementLinkText": "セラピスト契約",
+      "govIdHint": "承認前に本人確認のため一度だけ使用されます。安全に保管され、クライアントに表示されることはありません。",
+      "govIdLabel": "公的身分証明書 *",
+      "govIdReplace": "身分証明書を変更",
+      "govIdTooLargeDesc": "10MB未満のファイルをアップロードしてください。",
+      "govIdTooLargeTitle": "ファイルが大きすぎます",
+      "govIdUpload": "身分証明書をアップロード",
+      "govIdUploading": "アップロード中…"
     },
     "step3": {
       "photoLabel": "プロフィール写真 *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "任意です。",
       "feePlaceholder": "例：60",
       "slidingScaleLabel": "応相談可能",
-      "availabilityLabel": "通常の空き状況",
+      "availabilityLabel": "通常の空き状況 *",
       "acceptingClientsLabel": "現在、新規クライアントを受け入れています"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "最大1200文字までです",
       "whoIWorkWithRequired": "どのようなクライアントと相性が良いか説明してください",
       "availabilitySummaryRequired": "簡単な空き状況の概要を追加してください",
-      "hourlyRateRequired": "時間あたりの料金を入力してください"
+      "hourlyRateRequired": "時間あたりの料金を入力してください",
+      "firstSessionExpectationsRequired": "初回セッションで期待できることをクライアントに伝えてください（10文字以上）",
+      "treatmentPhilosophyRequired": "あなたの治療方針について少し教えてください（10文字以上）",
+      "welcomeMessageRequired": "プロフィール用に短いウェルカムメッセージを追加してください（10文字以上）",
+      "availabilityWindowsRequired": "一般的に対応可能な時間を少なくとも1つ選択してください"
     },
     "wizardSteps": {
       "account": "アカウント",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "例：平日夜はオンライン、火曜と木曜の午後は対面。",
         "currencyRateLabel": "通貨と時間あたりの料金 *",
         "currencyPlaceholder": "通貨",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "クライアントに対応できる時間帯をタップしてください。公開プロフィールに表示され、いつでも変更できます。"
       },
       "sub6": {
         "intro": "ここにある項目はすべて任意です。入力した内容は公開プロフィールに表示され、クライアントが自分に合うか判断する助けになります。",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "未払いにする",
     "fetchError": "料金を読み込めませんでした。もう一度お試しください。",
     "updateError": "料金を更新できませんでした。もう一度お試しください。"
+  },
+  "clientDetailPanel": {
+    "overview": "概要",
+    "chat": "チャット",
+    "chatUnavailableExternal": "外部（Theralink以外の）クライアントはチャットをご利用いただけません。"
   }
 }

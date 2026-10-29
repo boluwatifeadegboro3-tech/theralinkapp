@@ -89,7 +89,8 @@
     "section13Title": "13. 联系我们",
     "section13Intro": "如您对本政策或您的数据有任何疑问:",
     "section13Email": "电子邮箱:<1>info@theralinkapp.me</1>",
-    "section13Location": "所在地:英国"
+    "section13Location": "所在地:英国",
+    "section8Ai": "一家 AI 处理服务提供商（目前为 Lovable AI Gateway），用于生成签到问题、反思内容以及 Thera 的聊天回复——你的签到和聊天内容会根据数据处理协议发送给该提供商以生成这些回复，且不会被用于训练其模型"
   },
   "terms": {
     "brandName": "Theralink",

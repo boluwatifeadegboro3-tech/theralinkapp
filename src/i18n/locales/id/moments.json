@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Saya di sini. Ini adalah sekarang.",
     "slowBodyScan": "Pemindaian tubuh perlahan",
     "talkToThera": "Bicara dengan Thera",
-    "howItWorks": "Tiga jangkar kecil untuk kembali ke ruangan: sebutkan di mana kamu, perhatikan satu hal yang masih benar, dan tuliskan. Disosiasi berkurang saat inderamu punya sesuatu yang nyata untuk dipegang."
+    "howItWorks": "Tiga jangkar kecil untuk kembali ke ruangan: sebutkan di mana kamu, perhatikan satu hal yang masih benar, dan tuliskan. Disosiasi berkurang saat inderamu punya sesuatu yang nyata untuk dipegang.",
+    "anchor02Placeholder": "Apa yang kamu rasakan?",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini",
+    "continueStep": "Lanjutkan"
   },
   "anger": {
     "menuHeadingPlain": "Amarah adalah",
@@ -675,7 +679,9 @@
     "underneathWord6": "kebutuhan yang tidak terpenuhi",
     "namingEnough": "menamainya sudah cukup. tidak perlu jawaban.",
     "howItWorks": "Amarah butuh tempat untuk pergi sebelum bisa bicara. Gerakkan tubuhmu selama 90 detik, tulis tanpa menyaring, atau sebutkan apa yang ada di baliknya — mana yang terasa paling benar sekarang.",
-    "imDone": "Saya sudah selesai"
+    "imDone": "Saya sudah selesai",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini"
   },
   "lonely": {
     "headingPlain": "Kesepian adalah rasa sakit yang nyata.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang.",
     "enoughForNow": "itu sudah cukup untuk sekarang",
     "done": "Anda sudah mengatakannya di suatu tempat. Itu bukan hal yang kecil.",
-    "howItWorks": "Tiga cara merasa kurang sendirian: tulis apa yang ingin kamu katakan pada seseorang, meski tak pernah dikirim; temukan orang di Circle; atau bicarakan dengan Thera. Lakukan salah satu, dengan urutan apa pun."
+    "howItWorks": "Tiga langkah, satu per satu: tulis apa yang akan kamu katakan pada seseorang, meski tak pernah dikirim; lalu coba satu koneksi kecil di dunia nyata; kemudian bicarakan dengan Thera, yang selalu ada setelahnya. Lewati langkah kapan pun kamu perlu.",
+    "stepProgress": "Langkah {{current}} dari {{total}}",
+    "skipStep": "Lewati langkah ini"
   },
   "panicky": {
     "headingPlain": "Tubuh Anda sedang berbunyi alarm.",

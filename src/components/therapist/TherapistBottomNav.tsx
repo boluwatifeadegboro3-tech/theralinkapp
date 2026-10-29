@@ -1,13 +1,17 @@
 import { createPortal } from 'react-dom';
-import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle, LogOut } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { TherapistView } from './TherapistSidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
 import { useTherapistUnreadMessageCount } from '@/hooks/useTherapistUnreadMessageCount';
 import { useNotifications } from '@/hooks/useNotifications';
+import { useAuth } from '@/lib/auth';
 
 interface NavItem {
   key: TherapistView;
@@ -18,25 +22,35 @@ interface NavItem {
 // Primary tabs kept visible in the bottom bar (must stay ≤ 5 including More).
 const PRIMARY_ITEMS: NavItem[] = [
   { key: 'dashboard', labelKey: 'therapistBottomNav.items.home', icon: Home },
-  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
+  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
   { key: 'requests', labelKey: 'therapistBottomNav.items.requests', icon: Inbox },
   { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
 ];
 
 // Everything else the sidebar exposes on desktop — surfaced via a "More" sheet
 // so mobile / tablet users can still reach Insights, Notifications, Analytics
-// and workspace/settings/billing without opening the sidebar.
-const MORE_ITEMS: NavItem[] = [
+// and workspace/settings/billing without opening the sidebar. Split into the
+// same Main/Manage groups the desktop sidebar already uses, instead of one
+// ungrouped grid of 9 destinations.
+const MORE_MAIN_ITEMS: NavItem[] = [
+  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
+  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
-  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: Sparkles },
-  { key: 'profile', labelKey: 'therapistBottomNav.items.profile', icon: UserCircle },
+];
+
+const MORE_PRACTICE_ITEMS: NavItem[] = [
+  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: TheralinkMark },
   { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
-  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
-  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
+];
+
+const MORE_MANAGE_ITEMS: NavItem[] = [
+  { key: 'profile', labelKey: 'therapistBottomNav.items.profile', icon: UserCircle },
   { key: 'admin', labelKey: 'therapistBottomNav.items.admin', icon: CreditCard },
   { key: 'settings', labelKey: 'therapistBottomNav.items.settings', icon: Settings },
 ];
+
+const MORE_ITEMS: NavItem[] = [...MORE_MAIN_ITEMS, ...MORE_PRACTICE_ITEMS, ...MORE_MANAGE_ITEMS];
 
 interface TherapistBottomNavProps {
   activeView: TherapistView;
@@ -52,6 +66,14 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   const requestCount = useTherapistRequestCount();
   const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    setMoreOpen(false);
+    await signOut();
+    navigate('/');
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -74,7 +96,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
       item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     const label = t(item.labelKey);
     return (
-      <button
+      <Button variant="ghost"
         key={item.key}
         type="button"
         onClick={() => onViewChange(item.key)}
@@ -104,14 +126,21 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
             aria-hidden="true"
           />
         )}
-      </button>
+      </Button>
     );
   };
 
   const nav = (
     <nav
       className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      // Promotes this fixed+backdrop-blur bar to its own GPU compositing
+      // layer. Without it, iPad/iOS Safari can visibly detach a `position:
+      // fixed` element during momentum scroll, making it appear to scroll
+      // along with the content instead of staying pinned to the screen
+      // edge. MobileBottomNav.tsx never showed this because its show/hide
+      // animation already keeps a `transform` (and willChange) applied at
+      // all times, which has the same effect as a side effect.
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)', transform: 'translateZ(0)', willChange: 'transform' }}
       aria-label={t('therapistBottomNav.navAriaLabel')}
       role="navigation"
     >
@@ -120,7 +149,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
 
         <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
           <SheetTrigger asChild>
-            <button
+            <Button variant="ghost"
               type="button"
               role="menuitem"
               aria-label={t('therapistBottomNav.more')}
@@ -141,42 +170,65 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                   aria-hidden="true"
                 />
               )}
-            </button>
+            </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="rounded-t-2xl max-h-[80vh]">
+          <SheetContent side="bottom" className="rounded-t-xl max-h-[85dvh] overflow-y-auto px-6">
             <SheetHeader>
               <SheetTitle>{t('therapistBottomNav.more')}</SheetTitle>
             </SheetHeader>
-            <div className="grid grid-cols-2 gap-2 mt-4 pb-4">
-              {MORE_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeView === item.key;
-                const badge = moreItemBadge(item.key);
-                const label = t(item.labelKey);
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => {
-                      onViewChange(item.key);
-                      setMoreOpen(false);
-                    }}
-                    className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
-                      isActive
-                        ? 'border-primary/40 bg-primary/5 text-primary'
-                        : 'border-border text-foreground hover:bg-muted'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-medium flex-1">{label}</span>
-                    {badge > 0 && (
-                      <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
-                        {badge > 9 ? '9+' : badge}
-                      </span>
+            <div className="mt-6 pb-6 space-y-6">
+              {[
+                { labelKey: 'therapistSidebar.groups.main', items: MORE_MAIN_ITEMS },
+                { labelKey: 'therapistBottomNav.practice', items: MORE_PRACTICE_ITEMS },
+                { labelKey: 'therapistSidebar.groups.manage', items: MORE_MANAGE_ITEMS },
+              ].map((group) => (
+                <div key={group.labelKey}>
+                  <p className="text-xs font-medium text-muted-foreground px-1 mb-2">
+                    {t(group.labelKey, { defaultValue: 'Practice' })}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeView === item.key;
+                      const badge = moreItemBadge(item.key);
+                      const label = t(item.labelKey);
+                      return (
+                        <Button variant="ghost"
+                          key={item.key}
+                          type="button"
+                          onClick={() => {
+                            onViewChange(item.key);
+                            setMoreOpen(false);
+                          }}
+                          className={`flex h-11 w-full items-center justify-start gap-3 rounded-md px-3 text-left transition-colors ${
+                            isActive
+                              ? 'bg-primary/5 text-primary'
+                              : 'text-foreground hover:bg-muted'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="text-sm font-medium flex-1 min-w-0 whitespace-normal">{label}</span>
+                          {badge > 0 && (
+                            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
+                              {badge > 9 ? '9+' : badge}
+                            </span>
+                          )}
+                        </Button>
+                      );
+                    })}
+                    {group.items === MORE_MANAGE_ITEMS && (
+                      <Button variant="ghost"
+                        type="button"
+                        onClick={handleSignOut}
+                        className="flex h-11 w-full items-center justify-start gap-3 rounded-md px-3 text-left transition-colors text-muted-foreground hover:bg-muted hover:text-destructive"
+                      >
+                        <LogOut className="h-4 w-4 shrink-0" />
+                        <span className="text-sm font-medium flex-1 min-w-0 whitespace-normal">{t('therapistHelpSupportCard.signOut')}</span>
+                      </Button>
                     )}
-                  </button>
-                );
-              })}
+                  </div>
+                </div>
+              ))}
             </div>
           </SheetContent>
         </Sheet>

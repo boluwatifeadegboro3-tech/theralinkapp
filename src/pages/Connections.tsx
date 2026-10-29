@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Clock, Check, X, UserRound, History as HistoryIcon, Loader2, MessageCircle, Search } from 'lucide-react';
+import { Clock, Check, X, UserRound, History as HistoryIcon, MessageCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
+import { EmptyState } from '@/components/common/EmptyState';
 
 interface Therapist {
   id: string;
@@ -239,7 +241,7 @@ export default function Connections() {
 
           <TabsContent value="pending" className="space-y-6 mt-6">
             {loading ? (
-              <div className="flex justify-center py-12"><Loader2 className="animate-spin text-muted-foreground" /></div>
+              <div className="flex justify-center py-12"><BrandLoader className="animate-spin text-muted-foreground" /></div>
             ) : pendingCount === 0 ? (
               <EmptyState
                 title={t('connectionsPage.noPendingRequests')}
@@ -388,21 +390,12 @@ export default function Connections() {
 
 function Avatar({ t }: { t?: Therapist }) {
   if (t?.therapist_avatar_url) {
-    return <img src={t.therapist_avatar_url} alt="" className="w-11 h-11 rounded-full object-cover" />;
+    return <img src={t.therapist_avatar_url} alt="" className="w-10 h-10 rounded-full object-cover" />;
   }
   return (
-    <div className="w-11 h-11 rounded-full bg-muted flex items-center justify-center">
+    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
       <UserRound className="w-5 h-5 text-muted-foreground" />
     </div>
   );
 }
 
-function EmptyState({ title, body, cta, onCta }: { title: string; body: string; cta?: string; onCta?: () => void }) {
-  return (
-    <div className="text-center py-12 space-y-3">
-      <p className="font-medium text-foreground">{title}</p>
-      <p className="text-sm text-muted-foreground max-w-sm mx-auto">{body}</p>
-      {cta && onCta && <Button onClick={onCta} variant="outline">{cta}</Button>}
-    </div>
-  );
-}

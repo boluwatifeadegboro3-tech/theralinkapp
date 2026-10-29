@@ -214,6 +214,24 @@
     "startBodyScanAria": "Start Quick Body Scan: release tension in 45 seconds",
     "bodyScanTitle": "Quick Body Scan",
     "bodyScanDesc": "Release tension in 45 seconds",
+    "breathingHowToSummary": "A paced breathing pattern that slows your heart rate: breathe in, hold, breathe out, on repeat for three rounds.",
+    "breathingHowToSteps": [
+      "Follow the circle and the instruction on screen: breathe in, hold, then breathe out.",
+      "Repeat for three rounds — it keeps going on its own, no need to tap anything.",
+      "The exercise ends on its own after the last round."
+    ],
+    "groundingHowToSummary": "The 5-4-3-2-1 technique: notice something through each of your senses in turn to bring your attention back to the room.",
+    "groundingHowToSteps": [
+      "Follow each prompt as it appears — see, touch, listen, smell, then taste.",
+      "Just notice what's actually there; there's nothing to type or tap.",
+      "It moves to the next sense on its own after each prompt's short timer."
+    ],
+    "bodyScanHowToSummary": "A quick body scan: move your attention through each part of your body in turn, releasing tension as you go.",
+    "bodyScanHowToSteps": [
+      "Follow each prompt as it appears, moving from your feet up to your forehead.",
+      "Just notice and release tension where you're told to — nothing to type or tap.",
+      "It moves on by itself after each short timer."
+    ],
     "wantToTalkInstead": "Want to talk it through instead?",
     "youDidIt": "You did it",
     "takeAMoment": "Take a moment. You are here. You are okay.",

@@ -8,12 +8,21 @@ interface ErrorFallbackProps {
   homeHref?: string;
   homeLabel?: string;
   onRetry?: () => void;
-  onGoHome: () => void;
+  onGoHome?: () => void;
+  /**
+   * 'full' (default): the whole-page crash screen. 'inline': a compact
+   * banner for a boundary around one section of an otherwise-working page
+   * (e.g. PageErrorBoundary) — no noindex/title hijack, no full-viewport
+   * centering, and no "go to dashboard" button since the rest of the page
+   * is still right there.
+   */
+  variant?: 'full' | 'inline';
 }
 
 /** Keeps error screens out of search results while they are on screen. */
-function useNoIndex(title: string) {
+function useNoIndex(title: string, enabled: boolean) {
   useEffect(() => {
+    if (!enabled) return;
     const previousTitle = document.title;
     document.title = title;
     const meta = document.createElement('meta');
@@ -24,13 +33,29 @@ function useNoIndex(title: string) {
       document.title = previousTitle;
       meta.remove();
     };
-  }, [title]);
+  }, [title, enabled]);
 }
 
-export function ErrorFallback({ error, homeLabel, onRetry, onGoHome }: ErrorFallbackProps) {
+export function ErrorFallback({ error, homeLabel, onRetry, onGoHome, variant = 'full' }: ErrorFallbackProps) {
   const { t } = useTranslation('common');
-  useNoIndex(`${t('errorUi.fallback.title')} | Theralink`);
+  const isInline = variant === 'inline';
+  useNoIndex(`${t('errorUi.fallback.title')} | Theralink`, !isInline);
   const message = typeof error === 'string' ? error : error?.message;
+
+  if (isInline) {
+    return (
+      <div className="flex items-center gap-3 p-4 rounded-lg border border-destructive/20 bg-destructive/5 text-sm">
+        <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
+        <span className="text-muted-foreground">{t('errorUi.pageBoundary.body')}</span>
+        {onRetry && (
+          <Button variant="ghost" size="sm" onClick={onRetry} className="ml-auto gap-1.5 h-7 text-xs">
+            <RotateCcw className="h-3 w-3" />
+            {t('errorUi.pageBoundary.retry')}
+          </Button>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
@@ -54,10 +79,12 @@ export function ErrorFallback({ error, homeLabel, onRetry, onGoHome }: ErrorFall
               {t('errorUi.fallback.tryAgain')}
             </Button>
           )}
-          <Button onClick={onGoHome} className="gap-2">
-            <Home className="h-4 w-4" />
-            {homeLabel ?? t('errorUi.fallback.goToDashboard')}
-          </Button>
+          {onGoHome && (
+            <Button onClick={onGoHome} className="gap-2">
+              <Home className="h-4 w-4" />
+              {homeLabel ?? t('errorUi.fallback.goToDashboard')}
+            </Button>
+          )}
         </div>
       </div>
     </div>

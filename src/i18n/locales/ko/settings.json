@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "버그 신고",
-    "description": "무엇이 잘못되었는지 알려주세요. 신고 내용은 바로 TheraLink 팀에 전달됩니다.",
+    "description": "무엇이 잘못되었는지 알려주세요. 신고 내용은 바로 Theralink 팀에 전달됩니다.",
     "placeholder": "무슨 일이 있었나요? 어떤 화면이었나요? 어떻게 되길 기대하셨나요?",
     "emailLink": "또는 첨부파일과 함께 이메일로 보내기",
     "sending": "보내는 중…",
@@ -301,7 +301,9 @@
       "savedNotListedTitle": "저장되었지만 게시되지 않았습니다",
       "liveClientsDescription": "이제 클라이언트가 당신을 찾고 메시지를 보낼 수 있습니다.",
       "profileDeletedTitle": "공개 프로필이 삭제되었습니다",
-      "profileDeletedDescription": "더 이상 치료사 찾기 페이지에 등록되어 있지 않습니다."
+      "profileDeletedDescription": "더 이상 치료사 찾기 페이지에 등록되어 있지 않습니다.",
+      "savedTitle": "변경 사항이 저장되었습니다",
+      "savedDescription": "공개 프로필이 업데이트되었습니다."
     },
     "bioCounter": "{{count}}/280",
     "modalitySuggestions": [
@@ -326,7 +328,8 @@
       "힌디어",
       "중국어",
       "광둥어"
-    ]
+    ],
+    "saved": "저장됨"
   },
   "notificationSettingsCard": {
     "title": "알림",
@@ -364,8 +367,10 @@
       "off": "끄기. 알림 받지 않기"
     },
     "toasts": {
-      "saveFailedTitle": "저장하지 못했습니다"
-    }
+      "saveFailedTitle": "저장하지 못했습니다",
+      "saved": "저장되었습니다"
+    },
+    "helperText": "현지 시간 기준입니다 ({{timezone}}). 위에서 개별 알림을 켜거나 끌 수 있어요."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "체크인 기록 삭제",
@@ -543,5 +548,29 @@
     "textSizeMedium": "중간",
     "textSizeLarge": "크게",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Theralink에 저장한 모든 것 - 체크인, 평가, 오늘의 포커스 기록, 완료한 활동, 도구 기록 - 을(를) PDF로 받아보세요.",
+    "downloadMyData": "내 데이터 다운로드",
+    "downloadPdf": "PDF로 다운로드",
+    "exportFailedDesc": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "exportFailedTitle": "데이터를 준비하지 못했습니다",
+    "exportReadyDesc": "다운로드가 자동으로 시작됩니다.",
+    "exportReadyTitle": "데이터가 준비되었습니다",
+    "pdf": {
+      "account": "계정: {{account}}",
+      "exported": "내보낸 날짜: {{date}}",
+      "noRecords": "기록이 없습니다.",
+      "sections": {
+        "actionCompletions": "완료한 활동",
+        "assessments": "임상 평가",
+        "checkIns": "체크인",
+        "focusRecommendations": "오늘의 포커스 기록",
+        "profile": "프로필",
+        "toolEntries": "도구 기록"
+      },
+      "title": "회원님의 Theralink 데이터"
+    },
+    "preparing": "준비 중..."
   }
 }

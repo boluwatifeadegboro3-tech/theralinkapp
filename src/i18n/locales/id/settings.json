@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Laporkan bug",
-    "description": "Beri tahu kami apa yang salah. Laporan Anda langsung dikirim ke tim TheraLink.",
+    "description": "Beri tahu kami apa yang salah. Laporan Anda langsung dikirim ke tim Theralink.",
     "placeholder": "Apa yang terjadi? Di layar mana? Apa yang Anda harapkan?",
     "emailLink": "Atau kirimkan email kepada kami dengan lampiran",
     "sending": "Mengirim…",
@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Tersimpan, tetapi belum dicantumkan",
       "liveClientsDescription": "Klien kini dapat menemukan dan mengirim pesan kepada Anda.",
       "profileDeletedTitle": "Profil publik dihapus",
-      "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis."
-    }
+      "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis.",
+      "savedTitle": "Perubahan disimpan",
+      "savedDescription": "Profil publik Anda telah diperbarui."
+    },
+    "saved": "Tersimpan"
   },
   "notificationSettingsCard": {
     "title": "Notifikasi",
@@ -364,8 +367,10 @@
       "off": "Mati. Jangan ingatkan saya"
     },
     "toasts": {
-      "saveFailedTitle": "Tidak dapat menyimpan"
-    }
+      "saveFailedTitle": "Tidak dapat menyimpan",
+      "saved": "Tersimpan"
+    },
+    "helperText": "Dalam waktu lokalmu ({{timezone}}). Aktifkan atau nonaktifkan pengingat satu per satu di atas."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Hapus Riwayat Check-in",
@@ -543,5 +548,29 @@
     "textSizeMedium": "Sedang",
     "textSizeLarge": "Besar",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Dapatkan salinan semua yang sudah kamu simpan di Theralink - check-in, asesmen, riwayat Fokus Hari Ini, tindakan yang diselesaikan, dan entri alat - dalam format PDF.",
+    "downloadMyData": "Unduh data saya",
+    "downloadPdf": "Unduh sebagai PDF",
+    "exportFailedDesc": "Terjadi kesalahan. Silakan coba lagi.",
+    "exportFailedTitle": "Data kamu tidak dapat disiapkan",
+    "exportReadyDesc": "Unduhan akan dimulai secara otomatis.",
+    "exportReadyTitle": "Data kamu sudah siap",
+    "pdf": {
+      "account": "Akun: {{account}}",
+      "exported": "Diekspor: {{date}}",
+      "noRecords": "Tidak ada catatan.",
+      "sections": {
+        "actionCompletions": "Tindakan yang Diselesaikan",
+        "assessments": "Asesmen Klinis",
+        "checkIns": "Check-in",
+        "focusRecommendations": "Riwayat Fokus Hari Ini",
+        "profile": "Profil",
+        "toolEntries": "Entri Alat"
+      },
+      "title": "Data Theralink Kamu"
+    },
+    "preparing": "Sedang menyiapkan..."
   }
 }

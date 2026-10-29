@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Reportar un error",
-    "description": "Cuéntanos qué salió mal. Tu reporte va directo al equipo de TheraLink.",
+    "description": "Cuéntanos qué salió mal. Tu reporte va directo al equipo de Theralink.",
     "placeholder": "¿Qué pasó? ¿En qué pantalla? ¿Qué esperabas?",
     "emailLink": "O escríbenos con un archivo adjunto",
     "sending": "Enviando…",
@@ -325,8 +325,11 @@
       "savedNotListedTitle": "Guardado, pero no listado",
       "liveClientsDescription": "Los clientes ahora pueden descubrirte y enviarte mensajes.",
       "profileDeletedTitle": "Perfil público eliminado",
-      "profileDeletedDescription": "Ya no apareces en Encontrar un Terapeuta."
-    }
+      "profileDeletedDescription": "Ya no apareces en Encontrar un Terapeuta.",
+      "savedTitle": "Cambios guardados",
+      "savedDescription": "Tu perfil público se ha actualizado."
+    },
+    "saved": "Guardado"
   },
   "notificationSettingsCard": {
     "title": "Notificaciones",
@@ -364,8 +367,10 @@
       "off": "Apagado. No me avises"
     },
     "toasts": {
-      "saveFailedTitle": "No se pudo guardar"
-    }
+      "saveFailedTitle": "No se pudo guardar",
+      "saved": "Guardado"
+    },
+    "helperText": "En tu hora local ({{timezone}}). Puedes activar o desactivar recordatorios individuales arriba."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Borrar Historial de Registros",
@@ -543,5 +548,29 @@
     "textSizeMedium": "Mediano",
     "textSizeLarge": "Grande",
     "textSizeSample": "Aa"
+  },
+  "clientDataExportCard": {
+    "description": "Obtén una copia de todo lo que has guardado en Theralink - check-ins, evaluaciones, historial de Enfoque de hoy, acciones completadas y entradas de herramientas - en formato PDF.",
+    "downloadMyData": "Descargar mis datos",
+    "downloadPdf": "Descargar como PDF",
+    "exportFailedDesc": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "exportFailedTitle": "No se pudieron preparar tus datos",
+    "exportReadyDesc": "La descarga debería empezar automáticamente.",
+    "exportReadyTitle": "Tus datos están listos",
+    "pdf": {
+      "account": "Cuenta: {{account}}",
+      "exported": "Exportado: {{date}}",
+      "noRecords": "Sin registros.",
+      "sections": {
+        "actionCompletions": "Acciones completadas",
+        "assessments": "Evaluaciones clínicas",
+        "checkIns": "Check-ins",
+        "focusRecommendations": "Historial de Enfoque de hoy",
+        "profile": "Perfil",
+        "toolEntries": "Entradas de herramientas"
+      },
+      "title": "Tus datos de Theralink"
+    },
+    "preparing": "Preparando..."
   }
 }

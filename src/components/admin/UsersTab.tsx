@@ -5,6 +5,7 @@ import { RoleFilterBar } from './RoleFilterBar';
 import { UserCard } from './UserCard';
 import type { Profile, RoleFilter, RoleCounts } from './types';
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 
 interface UsersTabProps {
   profiles: Profile[];
@@ -103,9 +104,7 @@ export function UsersTab({
                 />
               ))}
               {filteredProfiles.length === 0 && (
-                <p className="text-center text-muted-foreground py-8">
-                  {t('usersTab.noUsersFound')}
-                </p>
+                <EmptyState title={t('usersTab.noUsersFound')} compact />
               )}
             </>
           )}

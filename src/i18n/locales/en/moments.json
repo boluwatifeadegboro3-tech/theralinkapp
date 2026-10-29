@@ -634,11 +634,15 @@
     "anchor02Label": "Anchor 02",
     "anchor02Prompt": "Find a strong sensation.",
     "anchor02Body": "Cold water. Strong taste. Press your feet into the floor.",
+    "anchor02Placeholder": "What did you notice?",
     "anchor03Label": "Anchor 03",
     "anchor03Prompt": "One sentence that's true right now.",
     "anchor03Placeholder": "I am here. This is now.",
     "slowBodyScan": "Slow body scan",
     "talkToThera": "Talk to Thera",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step",
+    "continueStep": "Continue",
     "howItWorks": "Three small anchors back into the room: name where you are, notice one thing that's still true, and write it down. Dissociation eases when your senses have something real to hold."
   },
   "anger": {
@@ -666,6 +670,8 @@
     "writePlaceholder": "say it all. nobody is here.",
     "clearAndClose": "clear and close",
     "whatsUnderneathArrow": "what's underneath? →",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step",
     "underneathHeading": "Under the heat. what else is there?",
     "underneathWord1": "hurt",
     "underneathWord2": "fear",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Not a replacement for real connection. Just a presence right now.",
     "enoughForNow": "that's enough for now",
     "done": "You said it somewhere. That's not nothing.",
-    "howItWorks": "Three ways to feel less alone: write what you'd say to someone, even if you never send it; find people in a Circle; or talk it through with Thera. Do any of them, in any order."
+    "howItWorks": "Three steps, taken one at a time: write what you'd say to someone, even if you never send it; then reach for one small connection in real life; then talk it through with Thera, always here after. Skip ahead whenever you need to.",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "skipStep": "Skip this step"
   },
   "panicky": {
     "headingPlain": "Your body is alarming.",

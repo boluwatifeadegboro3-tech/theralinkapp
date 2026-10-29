@@ -1,13 +1,15 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useRef, useState } from 'react';
 import { endOfMonth, startOfMonth, subMonths } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Download, Loader2, Share2 } from 'lucide-react';
+import { Download, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { wellbeingScoreFor } from '@/hooks/useProgressStory';
+import { applyActivityAndContentSignal, wellbeingScoreFor } from '@/hooks/useProgressStory';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
+import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
 
 interface MonthStats {
   label: string;
@@ -25,11 +27,12 @@ const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_i
 
 /**
  * "Your month in review" — a shareable graphic summarising the last full
- * calendar month. The card visible in the app (with the "most present"
- * feeling tags) is never what gets captured for sharing: a second, visually
- * hidden copy — stripped of those tags and carrying a plain "search
- * theralinkapp.me" prompt instead — is rendered off-screen purely so
- * html2canvas has something private-by-default to capture when the user
+ * calendar month, narrative included. The card visible in the app (with the
+ * "most present" feeling tags) is never exactly what gets captured for
+ * sharing: a second, visually hidden copy — stripped of those tags and
+ * carrying a plain "search theralinkapp.me" prompt instead, but otherwise
+ * carrying the same stats and narrative content shown in-app — is rendered
+ * off-screen purely so html2canvas has something to capture when the user
  * actually chooses to share or download it.
  */
 export function MonthInReview() {
@@ -38,25 +41,55 @@ export function MonthInReview() {
   const { toast } = useToast();
   const shareCardRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<MonthStats | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const real = useRealLifeInsights();
+  const month = real.data?.month;
+  const hasNarrative = !!month && (!!month.story || month.themes.length > 0 || month.helpedMost.length > 0);
 
   useEffect(() => {
     if (!user) return;
-    const load = async () => {
-      const lastMonth = subMonths(new Date(), 1);
-      const start = startOfMonth(lastMonth);
-      const end = endOfMonth(lastMonth);
-      const prevStart = startOfMonth(subMonths(lastMonth, 1));
-
-      const [{ data }, { data: prevData }] = await Promise.all([
+    const fetchMonth = async (month: Date) => {
+      const start = startOfMonth(month);
+      const end = endOfMonth(month);
+      const prevStart = startOfMonth(subMonths(month, 1));
+      // Same two activity/content signals useProgressStory.ts folds into its
+      // score, fetched for the same windows, so this shareable card's number
+      // matches Growth.tsx's hero card for the same period.
+      const [{ data }, { data: prevData }, { data: actionData }, { data: prevActionData }, { data: memoryData }, { data: prevMemoryData }] = await Promise.all([
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
           .order('created_at', { ascending: true }),
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
+        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
+          .gte('completed_at', start.toISOString()).lte('completed_at', end.toISOString()),
+        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
+          .gte('completed_at', prevStart.toISOString()).lt('completed_at', start.toISOString()),
+        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
+          .gte('last_seen_at', start.toISOString()).lte('last_seen_at', end.toISOString()),
+        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
+          .gte('last_seen_at', prevStart.toISOString()).lt('last_seen_at', start.toISOString()),
       ]);
+      return {
+        data, prevData,
+        actions: (actionData?? []) as unknown as { found_helpful: boolean | null }[],
+        prevActions: (prevActionData?? []) as unknown as { found_helpful: boolean | null }[],
+        memoryFacts: (memoryData?? []) as unknown as { kind: string }[],
+        prevMemoryFacts: (prevMemoryData?? []) as unknown as { kind: string }[],
+      };
+    };
+    const load = async () => {
+      // Last full month first; if it's too sparse, show this month so far
+      // instead of an empty panel.
+      let lastMonth = subMonths(new Date(), 1);
+      let { data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth);
+      if (!data || data.length < 3) {
+        lastMonth = new Date();
+        ({ data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth));
+      }
 
-      if (!data || data.length < 3) return; // not enough to summarise
+      if (!data || data.length < 1) { setLoaded(true); return; }
 
       const moods = data.map((c) => c.mood_int).filter((m): m is number => typeof m === 'number');
 
@@ -79,8 +112,14 @@ export function MonthInReview() {
       setStats({
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        wellbeingScore: wellbeingScoreFor(data),
-        previousWellbeingScore: prevData ? wellbeingScoreFor(prevData) : null,
+        wellbeingScore: applyActivityAndContentSignal(wellbeingScoreFor(data), {
+          foundHelpful: actions.map((a) => a.found_helpful ?? null),
+          memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),
+        }),
+        previousWellbeingScore: prevData ? applyActivityAndContentSignal(wellbeingScoreFor(prevData), {
+          foundHelpful: prevActions.map((a) => a.found_helpful ?? null),
+          memoryFactKinds: prevMemoryFacts.map((f) => String(f.kind ?? '')),
+        }) : null,
         bestStreak,
         topTags,
         steadierDays: moods.filter((m) => m >= 7).length,
@@ -89,6 +128,7 @@ export function MonthInReview() {
           ? 'The later part of the month felt a little steadier.'
           : 'The month held a mix of lighter and harder moments.',
       });
+      setLoaded(true);
     };
     load();
   }, [user]);
@@ -103,7 +143,14 @@ export function MonthInReview() {
         if (!blob) { setSharing(false); return; }
         const file = new File([blob], `theralink-${stats.label.replace(' ', '-').toLowerCase()}.png`, { type: 'image/png' });
         if (navigator.share && navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ title: `My ${stats.label} on Theralink`, files: [file] });
+          try {
+            await navigator.share({ title: `My ${stats.label} on Theralink`, files: [file] });
+          } catch (err) {
+            // Closing the share sheet is a normal choice, not a failure.
+            if (!(err instanceof DOMException && err.name === 'AbortError')) {
+              toast({ title: t('progress.monthInReview.couldNotShare'), description: t('progress.monthInReview.tryScreenshot'), variant: 'destructive' });
+            }
+          }
         } else {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
@@ -121,7 +168,22 @@ export function MonthInReview() {
     }
   };
 
-  if (!stats) return null;
+  if (!loaded) {
+    return (
+      <div className="space-y-3">
+        <div className="h-5 w-40 animate-pulse rounded bg-muted" />
+        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
+      </div>
+    );
+  }
+
+  if (!stats) {
+    return (
+      <p className="rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">
+        {t('progress.monthInReview.notEnoughData')}
+      </p>
+    );
+  }
 
   const delta = stats.wellbeingScore !== null && stats.previousWellbeingScore !== null
     ? stats.wellbeingScore - stats.previousWellbeingScore
@@ -134,13 +196,24 @@ export function MonthInReview() {
       </p>
       <p className="text-xs text-muted-foreground">{t('progress.monthInReview.subtitle')}</p>
 
-      {/* In-app view: full detail for the person's own reflection, never captured for sharing. */}
-      <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} />
+      {/* In-app view: one continuous visual — the stats card flows straight
+          into the narrative panel below it (same background, no gap) so the
+          whole thing reads as one detailed graphic rather than a branded
+          card followed by a separate plain-text block. Never captured for
+          sharing: the off-screen twin further down stays stats-only. */}
+      <div>
+        <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} rounded={hasNarrative ? 'top' : 'all'} />
+        {hasNarrative && <MonthNarrative month={month!} />}
+      </div>
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
-          tags, with a search prompt in place of the "most present" line. */}
+          tags, with a search prompt in place of the "most present" line.
+          Carries the same narrative panel shown in-app, so everything
+          written in Month in Review is actually in the shared/downloaded
+          image, not just the stats card. */}
       <div ref={shareCardRef} aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-0 w-[380px]">
-        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta />
+        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta rounded={hasNarrative ? 'top' : 'all'} />
+        {hasNarrative && <MonthNarrative month={month!} />}
       </div>
 
       <button
@@ -149,7 +222,7 @@ export function MonthInReview() {
         disabled={sharing}
         className="inline-flex items-center gap-2 text-[13px] text-primary underline-offset-4 hover:underline disabled:opacity-50"
       >
-        {sharing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
+        {sharing ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
         {sharing ? t('progress.monthInReview.preparing') : navigator.share ? t('progress.monthInReview.shareMonth') : t('progress.monthInReview.downloadImage')}
       </button>
     </div>
@@ -162,12 +235,16 @@ interface MonthCardProps {
   t: (key: string, options?: Record<string, unknown>) => string;
   showTags: boolean;
   showCta: boolean;
+  /** 'top' leaves the bottom square so MonthNarrative can sit flush beneath
+   * it as one continuous card; 'all' (the off-screen share twin) stays a
+   * standalone rounded card since nothing follows it. */
+  rounded?: 'all' | 'top';
 }
 
-function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
+function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: MonthCardProps) {
   return (
     <div
-      className="rounded-2xl px-6 py-6 text-[#f4efe4]"
+      className={`px-6 py-6 text-[#f4efe4] ${rounded === 'top' ? 'rounded-t-2xl' : 'rounded-2xl'}`}
       style={{ background: 'linear-gradient(172deg, #234534 0%, #16281f 100%)', boxShadow: '0 18px 34px -18px rgba(20,30,24,0.5)' }}
     >
       <div className="flex items-center justify-between">
@@ -234,6 +311,45 @@ function StatRow({ label, value }: { label: string; value: string }) {
     <div className="flex items-baseline justify-between border-b py-2.5" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
       <span className="text-[12.5px]" style={{ color: '#cfe0d6' }}>{label}</span>
       <span className="font-display text-[17px]">{value}</span>
+    </div>
+  );
+}
+
+/**
+ * The narrative half of the month-in-review graphic — same dark card, no
+ * gap, no border of its own — built from the evidence-based real-life
+ * insights (progress-insights), so "well detailed" means actual quotes and
+ * named things, not a generic recap. Rendered both in-app and inside the
+ * off-screen share twin, so it's part of the shared/downloaded image too.
+ */
+function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
+  const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <div className="border-t pt-3 first:border-0 first:pt-0" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
+      <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{title}</p>
+      <div className="mt-1.5 text-[13px] leading-6" style={{ color: '#dfe9e2' }}>{children}</div>
+    </div>
+  );
+  return (
+    <div className="space-y-3 rounded-b-2xl px-6 pb-6 pt-1" style={{ background: '#16281f' }}>
+      {m.story && <Block title="How your month went">{m.story}</Block>}
+      {m.themes.length > 0 && (
+        <Block title="What your month was about">
+          <ul className="flex flex-wrap gap-2">
+            {m.themes.map((x) => (
+              <li key={x} className="rounded-full px-3 py-1 text-xs" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>{x}</li>
+            ))}
+          </ul>
+        </Block>
+      )}
+      {m.steadierDays && <Block title="On your steadier days">{m.steadierDays}</Block>}
+      {m.harderDays && <Block title="On your heavier days">{m.harderDays}</Block>}
+      {m.helpedMost.length > 0 && (
+        <Block title="What helped most">
+          <ul className="list-disc space-y-1 pl-5">{m.helpedMost.map((x) => <li key={x}>{x}</li>)}</ul>
+        </Block>
+      )}
+      {m.toCarryForward && <Block title="Worth carrying into next month">{m.toCarryForward}</Block>}
+      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink.</p>
     </div>
   );
 }

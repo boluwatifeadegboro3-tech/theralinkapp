@@ -208,7 +208,13 @@
     "submitted": "Отправлено",
     "insurance": "Страхование",
     "certifications": "Сертификаты",
-    "noDocuments": "Документы не загружены."
+    "noDocuments": "Документы не загружены.",
+    "attachmentsLabel": "Сопроводительные вложения",
+    "governmentIdLabel": "Документ, удостоверяющий личность",
+    "headshotLabel": "Фотография",
+    "identitySection": "Подтверждение личности",
+    "noAttachments": "Вложения не загружены.",
+    "noGovernmentId": "Документ, удостоверяющий личность, не загружен."
   },
   "circleWaitlistTab": {
     "title": "Листы ожидания кругов",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "При желании укажите причину отказа. Она будет видна заявителю.",
     "rejectReasonPlaceholder": "Причина отказа (необязательно)",
     "cancel": "Отмена",
-    "rejectApplicationBtn": "Отклонить заявку"
+    "rejectApplicationBtn": "Отклонить заявку",
+    "rejectionReasonInlineLabel": "Причина",
+    "reviewedOnLabel": "Рассмотрено",
+    "toastApproveMissingFields": "Пока нельзя одобрить - отсутствуют обязательные поля: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Рассмотрение заявки на подтверждение квалификации",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Управление кругами",
-    "description": "Назначайте шаблоны повестки и модераторов для групп поддержки.",
+    "description": "Назначайте шаблоны повестки и модераторов, а также управляйте участниками каждого круга.",
     "agendaTemplateLabel": "Шаблон повестки",
     "selectAgendaPlaceholder": "Выберите повестку",
     "noAgenda": "Нет повестки",
     "moderatorLabel": "Модератор",
     "noModerator": "Нет модератора",
-    "noCirclesFound": "Круги не найдены."
+    "noCirclesFound": "Круги не найдены.",
+    "membersHeading": "Участники ({{count}})",
+    "noMembers": "Пока нет участников.",
+    "statusActive": "Активен",
+    "statusWaitlist": "Список ожидания",
+    "statusObserver": "Наблюдатель",
+    "removeMemberAria": "Удалить {{name}} из этого круга",
+    "addMemberPlaceholder": "Добавить участника…",
+    "addMemberButton": "Добавить",
+    "toastAdded": "Участник добавлен",
+    "toastAddedDesc": "Добавлен в этот круг.",
+    "toastAddFailed": "Не удалось добавить участника",
+    "toastRemoved": "Участник удалён",
+    "toastRemovedDesc": "Удалён из этого круга.",
+    "toastRemoveFailed": "Не удалось удалить участника",
+    "unknownMember": "Неизвестный участник"
   },
   "tracksTab": {
     "title": "Назначения треков",

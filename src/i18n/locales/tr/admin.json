@@ -208,7 +208,13 @@
     "availabilitySection": "Uygunluk",
     "typicalAvailability": "Tipik uygunluk",
     "insurance": "Sigorta",
-    "certifications": "Sertifikalar"
+    "certifications": "Sertifikalar",
+    "attachmentsLabel": "Destekleyici ekler",
+    "governmentIdLabel": "Resmi kimlik belgesi",
+    "headshotLabel": "Vesikalık fotoğraf",
+    "identitySection": "Kimlik doğrulama",
+    "noAttachments": "Yüklenmiş ek yok.",
+    "noGovernmentId": "Yüklenmiş resmi kimlik belgesi yok."
   },
   "circleWaitlistTab": {
     "title": "Çevre Bekleme Listeleri",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "İsteğe bağlı olarak reddetme nedeni belirtebilirsiniz. Bu, başvuru sahibine gösterilecektir.",
     "rejectReasonPlaceholder": "Reddetme nedeni (isteğe bağlı)",
     "cancel": "İptal",
-    "rejectApplicationBtn": "Başvuruyu Reddet"
+    "rejectApplicationBtn": "Başvuruyu Reddet",
+    "rejectionReasonInlineLabel": "Sebep",
+    "reviewedOnLabel": "İncelendi",
+    "toastApproveMissingFields": "Henüz onaylanamaz - eksik zorunlu alanlar: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Belge Başvurusunu İncele",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Çevre Yönetimi",
-    "description": "Akran çevrelerine gündem şablonları ve moderatörler ata.",
+    "description": "Gündem şablonları ve moderatörler atayın ve her çevrenin üyelerini yönetin.",
     "agendaTemplateLabel": "Gündem Şablonu",
     "selectAgendaPlaceholder": "Gündem seç",
     "noAgenda": "Gündem yok",
     "moderatorLabel": "Moderatör",
     "noModerator": "Moderatör yok",
-    "noCirclesFound": "Çevre bulunamadı."
+    "noCirclesFound": "Çevre bulunamadı.",
+    "membersHeading": "Üyeler ({{count}})",
+    "noMembers": "Henüz üye yok.",
+    "statusActive": "Aktif",
+    "statusWaitlist": "Bekleme listesi",
+    "statusObserver": "Gözlemci",
+    "removeMemberAria": "{{name}} adlı üyeyi bu çevreden çıkar",
+    "addMemberPlaceholder": "Üye ekle…",
+    "addMemberButton": "Ekle",
+    "toastAdded": "Üye eklendi",
+    "toastAddedDesc": "Bu çevreye eklendi.",
+    "toastAddFailed": "Üye eklenemedi",
+    "toastRemoved": "Üye çıkarıldı",
+    "toastRemovedDesc": "Bu çevreden çıkarıldı.",
+    "toastRemoveFailed": "Üye çıkarılamadı",
+    "unknownMember": "Bilinmeyen üye"
   },
   "tracksTab": {
     "title": "Rota Atamaları",

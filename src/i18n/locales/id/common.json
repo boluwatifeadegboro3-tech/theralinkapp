@@ -138,16 +138,25 @@
     "colTherapists": "Untuk Terapis",
     "colLegal": "Legal",
     "linkHowItWorks": "Cara kerjanya",
-    "linkPrivacy": "Privasi",
     "linkGetStarted": "Mulai",
-    "linkTherapistPage": "Halaman terapis",
+    "linkTherapistPage": "Jadi terapis",
     "linkEarlyAccess": "Akses awal",
     "linkPrivacyPolicy": "Kebijakan Privasi",
     "linkTerms": "Ketentuan Penggunaan",
     "linkGdpr": "Pernyataan GDPR",
     "builtFor": "Dibuat untuk terapis dan klien mereka · Inggris Raya",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "FAQ",
+    "linkTherapistHowItWorks": "Cara kerjanya",
+    "linkTherapistPricing": "Harga",
+    "linkTrustCentre": "Pusat Kepercayaan",
+    "linkOfficialTheralink": "Theralink resmi",
+    "linkSecurityPrivacy": "Keamanan & Privasi",
+    "linkClinicalEvidence": "Bukti Klinis",
+    "linkAiTransparency": "Transparansi AI",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Respons Insiden"
   },
   "questionnaire": {
     "somethingElse": "Hal lainnya...",
@@ -418,10 +427,6 @@
     "notApprovedExplanation": "Setelah meninjau aplikasi Anda, kami belum dapat menyetujuinya saat ini. Ini mungkin disebabkan oleh informasi yang kurang lengkap, persyaratan verifikasi, atau kriteria kelayakan kami saat ini.",
     "feedback": "Umpan Balik",
     "updateAndReapply": "Perbarui aplikasi & daftar ulang",
-    "reapplyFromStart": "Daftar ulang dari awal",
-    "reapplyDesc": "Aplikasi baru Anda akan dimulai dari awal.",
-    "errorTitle": "Kesalahan",
-    "couldNotStartNewApplication": "Tidak dapat memulai aplikasi baru.",
     "believeErrorContact": "Jika Anda yakin keputusan ini keliru, <link>hubungi tim Theralink</link>.",
     "contactTheralinkTeam": "hubungi tim Theralink",
     "startApplication": "Mulai Aplikasi Anda",
@@ -482,7 +487,12 @@
     "meta": {
       "title": "Untuk Terapis",
       "description": "Bergabunglah dengan jaringan terapis Theralink — dukung klien Anda di antara sesi dengan persiapan sesi bertenaga AI, alat yang dapat ditugaskan, dan wawasan real-time. Gratis untuk mendaftar."
-    }
+    },
+    "applicationRevoked": "Akses terapis dicabut",
+    "accessRemovedTitle": "Akses terapis kamu telah dicabut",
+    "accessRemovedExplanation": "Akses konsol terapis kamu telah dicabut. Kamu tetap bisa menggunakan Theralink sebagai klien, atau hubungi kami jika ada pertanyaan.",
+    "statusCheckFailed": "Terjadi kesalahan saat memeriksa pengajuan kamu. Ini bisa karena koneksi kamu atau masalah di pihak kami.",
+    "tryAgain": "Coba lagi"
   },
   "questionnaireQuestions": {
     "intent": {

@@ -208,7 +208,13 @@
     "submitted": "Złożono",
     "insurance": "Ubezpieczenie",
     "certifications": "Certyfikaty",
-    "noDocuments": "Nie przesłano dokumentów."
+    "noDocuments": "Nie przesłano dokumentów.",
+    "attachmentsLabel": "Załączniki pomocnicze",
+    "governmentIdLabel": "Dokument tożsamości wydany przez rząd",
+    "headshotLabel": "Zdjęcie profilowe",
+    "identitySection": "Weryfikacja tożsamości",
+    "noAttachments": "Nie przesłano żadnych załączników.",
+    "noGovernmentId": "Nie przesłano dokumentu tożsamości."
   },
   "circleWaitlistTab": {
     "title": "Listy oczekujących kręgów",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Możesz opcjonalnie podać powód odrzucenia. Będzie on widoczny dla wnioskodawcy.",
     "rejectReasonPlaceholder": "Powód odrzucenia (opcjonalnie)",
     "cancel": "Anuluj",
-    "rejectApplicationBtn": "Odrzuć zgłoszenie"
+    "rejectApplicationBtn": "Odrzuć zgłoszenie",
+    "rejectionReasonInlineLabel": "Powód",
+    "reviewedOnLabel": "Sprawdzono",
+    "toastApproveMissingFields": "Nie można jeszcze zatwierdzić - brakujące wymagane pola: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Przegląd zgłoszenia kwalifikacji",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Zarządzanie kręgami",
-    "description": "Przypisuj szablony agendy i moderatorów do kręgów rówieśniczych.",
+    "description": "Przypisuj szablony agend i moderatorów oraz zarządzaj członkami każdego kręgu.",
     "agendaTemplateLabel": "Szablon agendy",
     "selectAgendaPlaceholder": "Wybierz agendę",
     "noAgenda": "Brak agendy",
     "moderatorLabel": "Moderator",
     "noModerator": "Brak moderatora",
-    "noCirclesFound": "Nie znaleziono kręgów."
+    "noCirclesFound": "Nie znaleziono kręgów.",
+    "membersHeading": "Członkowie ({{count}})",
+    "noMembers": "Jeszcze brak członków.",
+    "statusActive": "Aktywny",
+    "statusWaitlist": "Lista oczekujących",
+    "statusObserver": "Obserwator",
+    "removeMemberAria": "Usuń {{name}} z tego kręgu",
+    "addMemberPlaceholder": "Dodaj członka…",
+    "addMemberButton": "Dodaj",
+    "toastAdded": "Członek dodany",
+    "toastAddedDesc": "Został dodany do tego kręgu.",
+    "toastAddFailed": "Nie udało się dodać członka",
+    "toastRemoved": "Członek usunięty",
+    "toastRemovedDesc": "Został usunięty z tego kręgu.",
+    "toastRemoveFailed": "Nie udało się usunąć członka",
+    "unknownMember": "Nieznany członek"
   },
   "tracksTab": {
     "title": "Przypisania ścieżek",

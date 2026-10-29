@@ -23,6 +23,7 @@ export function DiscoverabilitySection() {
   const LANGUAGE_OPTIONS = t('discoverabilitySection.languageOptions', { returnObjects: true }) as unknown as string[];
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
   const [discoverable, setDiscoverable] = useState(false);
   const [live, setLive] = useState(false);
   const [form, setForm] = useState({
@@ -182,9 +183,21 @@ export function DiscoverabilitySection() {
     const { error: listErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: true });
     setSaving(false);
     if (listErr) { toast({ title: t('discoverabilitySection.toasts.savedNotListedTitle'), description: listErr.message, variant: 'destructive' }); return; }
+    const wasAlreadyLive = live;
     setDiscoverable(true);
     setLive(true);
-    toast({ title: t('discoverabilitySection.toasts.liveTitle'), description: t('discoverabilitySection.toasts.liveClientsDescription') });
+    // The toast alone was easy to miss while scrolled into a long form, and
+    // the button's own label never changed on success - a therapist editing
+    // an already-live profile had nothing on screen telling them the save
+    // actually went through. Mirrors the transient "Saved" state other save
+    // buttons in the app already use.
+    setJustSaved(true);
+    setTimeout(() => setJustSaved(false), 2500);
+    toast(
+      wasAlreadyLive
+        ? { title: t('discoverabilitySection.toasts.savedTitle'), description: t('discoverabilitySection.toasts.savedDescription') }
+        : { title: t('discoverabilitySection.toasts.liveTitle'), description: t('discoverabilitySection.toasts.liveClientsDescription') }
+    );
   };
 
   if (!loaded) return null;
@@ -344,7 +357,13 @@ export function DiscoverabilitySection() {
 
 
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
-              {saving ? t('discoverabilitySection.saving') : live ? t('discoverabilitySection.saveChanges') : t('discoverabilitySection.saveAndGoLive')}
+              {saving
+                ? t('discoverabilitySection.saving')
+                : justSaved
+                ? t('discoverabilitySection.saved')
+                : live
+                ? t('discoverabilitySection.saveChanges')
+                : t('discoverabilitySection.saveAndGoLive')}
             </Button>
 
             {live && (

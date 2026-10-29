@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users, Sparkles } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -9,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
@@ -19,6 +21,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
 import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
+import { safeAuthDestination } from '@/lib/authDestination';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -81,7 +84,7 @@ export default function Auth() {
   const [mfaCode, setMfaCode] = useState('');
   const [checkingMfa, setCheckingMfa] = useState(false);
 
-  const { signIn, signUp, verifyMfa, user, profile, loading: authLoading } = useAuth();
+  const { signIn, signUp, verifyMfa, user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { track } = useAnalytics();
@@ -97,7 +100,8 @@ export default function Auth() {
         return;
       }
       if (event === 'SIGNED_IN') {
-        recordAttributionForCurrentUser();
+        // Deferred so database work never runs inside the sign-in callback.
+        setTimeout(() => { void recordAttributionForCurrentUser(); }, 0);
       }
     });
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
@@ -133,32 +137,58 @@ export default function Auth() {
     return () => clearTimeout(t);
   }, [mode, email]);
 
+  // If account details are still not back well after signing in, move on to
+  // the dashboard: its own guard keeps waiting, then offers Try again, rather
+  // than leaving the sign-in form sitting there looking frozen.
   useEffect(() => {
+    if (authLoading || !user || profile || checkingMfa || mfaFactorId || mode === 'update-password') return;
+    const t = window.setTimeout(() => {
+      const redirectParam = searchParams.get('redirect');
+      const safe = safeAuthDestination(redirectParam) || '/dashboard';
+      navigate(safe, { replace: true });
+    }, 12000);
+    return () => window.clearTimeout(t);
+  }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
+
+  useEffect(() => {
+    let cancelled = false;
     if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
       if (profile !== null) {
         const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
         if (storedRef && !profile.onboarding_completed) processReferralCode(user.id);
 
         const redirectParam = searchParams.get('redirect');
-        const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
+        const safeRedirect = safeAuthDestination(redirectParam);
+        if (safeRedirect && !profile.onboarding_completed) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
 
         // Check therapist application status — applicants bypass client onboarding
         (async () => {
-          const { data: app } = await supabase
-            .from('therapist_applications')
-            .select('status')
-            .eq('user_id', user.id)
-            .order('submitted_at', { ascending: false })
-            .limit(1)
-            .maybeSingle();
+          // Time-boxed: a stalled lookup used to leave the screen frozen
+          // after signing in. On failure, carry on with normal routing; the
+          // therapist screens re-check the application themselves.
+          let app: { status: string } | null = null;
+          try {
+            const res = await Promise.race([
+              supabase
+                .from('therapist_applications')
+                .select('status')
+                .eq('user_id', user.id)
+                .order('submitted_at', { ascending: false })
+                .limit(1)
+                .maybeSingle(),
+              new Promise<null>((r) => setTimeout(() => r(null), 6000)),
+            ]);
+            app = (res as { data: { status: string } | null } | null)?.data ?? null;
+          } catch { /* fall through to role-based routing */ }
+          if (cancelled) return;
 
           if (app) {
             if (app.status === 'approved') {
-              navigate(safeRedirect || '/therapist');
+              navigate(safeRedirect || '/therapist', { replace: true });
               return;
             }
             // pending or rejected → status screen, skip client onboarding
-            navigate('/therapist-pending');
+            navigate('/therapist-pending', { replace: true });
             return;
           }
 
@@ -166,24 +196,25 @@ export default function Auth() {
           // flow after auth so the token can auto-connect them before any
           // normal onboarding routing runs.
           if (safeRedirect?.startsWith('/invite/')) {
-            navigate(safeRedirect);
+            navigate(safeRedirect, { replace: true });
             return;
           }
 
           // No therapist application — branch on role intent
           if (profile.onboarding_completed) {
-            navigate(safeRedirect || '/dashboard');
+            navigate(safeRedirect || (userRole === 'therapist' || userRole === 'admin' ? '/therapist' : '/dashboard'), { replace: true });
           } else {
             if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
             const intent = (profile as any).intent_role || localStorage.getItem('theralink_role_intent');
-            if (!intent) navigate('/role-select');
-            else if (intent === 'therapist') navigate('/therapist/onboarding');
-            else navigate('/onboarding');
+            if (!intent) navigate('/role-select', { replace: true });
+            else if (intent === 'therapist') navigate('/therapist/onboarding', { replace: true });
+            else navigate('/onboarding', { replace: true });
           }
         })();
       }
     }
-  }, [user, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
+    return () => { cancelled = true; };
+  }, [user, userRole, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
 
   const validateForm = () => {
     try {
@@ -191,7 +222,14 @@ export default function Auth() {
       else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
       else authSchema.parse({ email, password });
       if (mode === 'signup' && !agreedToTerms) {
+        // Every other submission failure in this form (invalid MFA code, a
+        // failed sign-up call) surfaces a toast — this was the one silent
+        // path: the button just does nothing but add a small line of text
+        // under the checkbox, easy to miss, which reads as "signup is
+        // broken" rather than "you forgot to check a box."
         setErrors({ terms: t('authPage.mustAgreeToTerms') });
+        toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
+        document.getElementById('agree-to-terms')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return false;
       }
       setErrors({});
@@ -215,7 +253,7 @@ export default function Auth() {
     if (!stored) return;
     try {
       const responses: QuestionnaireResponses = JSON.parse(stored);
-      await supabase.from('profiles').update({
+      const { error } = await supabase.from('profiles').update({
         intent_reasons: responses.intentReasons,
         coping_patterns: responses.copingPatterns,
         intensity_level: responses.intensityLevel,
@@ -224,7 +262,15 @@ export default function Auth() {
         energy_level: responses.energyLevel,
         additional_context: responses.additionalContext,
       }).eq('id', userId);
-      localStorage.removeItem(QUESTIONNAIRE_KEY);
+      // Only clear the draft once it's actually landed — a failed write
+      // here (RLS denial, the profile row not existing yet) would
+      // otherwise discard the whole pre-signup questionnaire with no way
+      // to retry it.
+      if (error) {
+        console.error('Failed to sync questionnaire responses:', error);
+      } else {
+        localStorage.removeItem(QUESTIONNAIRE_KEY);
+      }
     } catch (error) {
       console.error('Failed to sync questionnaire responses:', error);
     }
@@ -353,12 +399,14 @@ export default function Auth() {
     setPasswordUpdated(false);
   };
 
+  // Signed in and on the way to the right screen: show the calm branded
+  // loader instead of the idle form, which made sign-in look frozen.
+  if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
+    return <SplashScreen />;
+  }
+
   if (authLoading && !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">{t('loading', { ns: 'common' })}</div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   if (passwordUpdated) {
@@ -459,7 +507,7 @@ export default function Auth() {
         <div className="space-y-8 relative">
           <div className="space-y-3">
             <div className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
+              <TheralinkMark className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
               {t('authPage.brandEyebrow')}
             </div>
             <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
@@ -553,6 +601,7 @@ export default function Auth() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? t('login.hidePassword', 'Hide password') : t('login.showPassword', 'Show password')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -635,7 +684,8 @@ export default function Auth() {
                       setAgreedToTerms(checked === true);
                       if (checked === true) setErrors((prev) => ({ ...prev, terms: undefined }));
                     }}
-                    className="mt-0.5"
+                    aria-invalid={!!errors.terms}
+                    className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
                   />
                   <Label htmlFor="agree-to-terms" className="text-xs font-normal leading-5 cursor-pointer text-muted-foreground">
                     <Trans

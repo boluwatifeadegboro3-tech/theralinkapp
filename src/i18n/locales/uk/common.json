@@ -138,16 +138,25 @@
     "colTherapists": "Для терапевтів",
     "colLegal": "Правова інформація",
     "linkHowItWorks": "Як це працює",
-    "linkPrivacy": "Приватність",
     "linkGetStarted": "Почати",
-    "linkTherapistPage": "Сторінка для терапевтів",
+    "linkTherapistPage": "Стати терапевтом",
     "linkEarlyAccess": "Ранній доступ",
     "linkPrivacyPolicy": "Політика конфіденційності",
     "linkTerms": "Умови використання",
     "linkGdpr": "Заява про GDPR",
     "builtFor": "Створено для терапевтів та їхніх клієнтів · Велика Британія",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "Часті запитання",
+    "linkTherapistHowItWorks": "Як це працює",
+    "linkTherapistPricing": "Тарифи",
+    "linkTrustCentre": "Центр довіри",
+    "linkOfficialTheralink": "Офіційний Theralink",
+    "linkSecurityPrivacy": "Безпека та конфіденційність",
+    "linkClinicalEvidence": "Клінічні докази",
+    "linkAiTransparency": "Прозорість ШІ",
+    "linkDpia": "Оцінка впливу на захист даних",
+    "linkIncidentResponse": "Реагування на інциденти"
   },
   "questionnaire": {
     "somethingElse": "Щось інше...",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "Розглянувши вашу заявку, наразі ми не можемо її схвалити. Це може бути пов'язано з відсутньою інформацією, вимогами перевірки або нашими поточними критеріями прийнятності.",
     "feedback": "Відгук",
     "updateAndReapply": "Оновити заявку й подати знову",
-    "reapplyFromStart": "Подати заявку заново",
-    "reapplyDesc": "Ваша нова заявка розпочнеться з нуля.",
-    "errorTitle": "Помилка",
-    "couldNotStartNewApplication": "Не вдалося розпочати нову заявку.",
     "believeErrorContact": "Якщо ви вважаєте, що це рішення було помилковим, <link>зв'яжіться з командою Theralink</link>.",
     "contactTheralinkTeam": "зв'яжіться з командою Theralink",
     "startApplication": "Почати заявку",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "Для терапевтів",
       "description": "Приєднуйтесь до мережі терапевтів Theralink — підтримуйте клієнтів між сесіями за допомогою підготовки сесій на основі ШІ, призначуваних інструментів і даних у реальному часі. Подання заявки безкоштовне."
-    }
+    },
+    "applicationRevoked": "Доступ терапевта видалено",
+    "accessRemovedTitle": "Твій доступ терапевта видалено",
+    "accessRemovedExplanation": "Твій доступ до консолі терапевта видалено. Ти все ще можеш користуватися Theralink як клієнт, або зв'язатися з нами, якщо є питання.",
+    "statusCheckFailed": "Щось пішло не так під час перевірки твоєї заявки. Це може бути твоє з'єднання або проблема на нашому боці.",
+    "tryAgain": "Спробувати ще раз"
   },
   "lensToggle": {
     "ariaLabel": "Фільтрувати за тим, на чому ви зосереджені",

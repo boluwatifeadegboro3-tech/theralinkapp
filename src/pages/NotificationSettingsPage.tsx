@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+;
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -26,7 +27,7 @@ const defaults: Preferences = {
   email_circle_reminders: true,
   email_weekly_summary: true,
   email_progress_milestones: true,
-  checkin_reminder_enabled: true,
+  checkin_reminder_enabled: false,
   daily_quote_enabled: true,
   morning_stabilization_enabled: true,
   midday_reset_enabled: false,
@@ -55,7 +56,7 @@ export default function NotificationSettingsPage() {
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,
-          checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
+          checkin_reminder_enabled: data.checkin_reminder_enabled ?? false,
           daily_quote_enabled: data.daily_quote_enabled ?? true,
           morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? true,
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
@@ -84,7 +85,7 @@ export default function NotificationSettingsPage() {
     <main className="container mx-auto px-4 py-6 max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <SmartBackButton size="sm" />
-        {saving && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+        {saving && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
       </div>
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
@@ -98,7 +99,7 @@ export default function NotificationSettingsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          <BrandLoader className="h-6 w-6 animate-spin text-muted-foreground" />
         </div>
       ) : (
         <div className="space-y-4">

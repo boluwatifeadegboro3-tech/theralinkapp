@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Users, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
+import { SUPPORT_EMAIL } from '@/components/shared/SupportLink';
+import { Users, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle, Flag, Wallet, ChevronDown, ChevronUp, Send } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -52,6 +53,34 @@ interface Earnings {
   paid_amount: number;
 }
 
+interface CircleMember {
+  id: string;
+  user_id: string;
+  status: string | null;
+  joined_at: string | null;
+  nickname: string | null;
+}
+
+interface ModerationReport {
+  id: string;
+  incident_type: string;
+  notes: string | null;
+  created_at: string | null;
+  moderator_user_id: string | null;
+  reporter_nickname: string | null;
+}
+
+interface Payout {
+  id: string;
+  period_start: string;
+  period_end: string;
+  total_amount: number;
+  total_sessions: number;
+  currency: string;
+  status: string;
+  processed_at: string | null;
+}
+
 export function ModerationTab() {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
@@ -67,6 +96,14 @@ export function ModerationTab() {
   const [sessionAttendees, setSessionAttendees] = useState('');
   const [sessionNotes, setSessionNotes] = useState('');
   const [logging, setLogging] = useState(false);
+
+  const [expandedPanel, setExpandedPanel] = useState<{ circleId: string; panel: 'members' | 'reports' } | null>(null);
+  const [members, setMembers] = useState<Record<string, CircleMember[]>>({});
+  const [reports, setReports] = useState<Record<string, ModerationReport[]>>({});
+  const [panelLoading, setPanelLoading] = useState(false);
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [submittingNote, setSubmittingNote] = useState(false);
+  const [payouts, setPayouts] = useState<Payout[]>([]);
 
   useEffect(() => {
     if (user) {
@@ -130,12 +167,97 @@ export function ModerationTab() {
     
     const { data: earningsData } = await supabase
       .rpc('get_therapist_earnings', { p_therapist_id: user.id });
-    
+
     if (earningsData && earningsData.length > 0) {
       setEarnings(earningsData[0]);
     }
-    
+
+    const { data: payoutsData } = await supabase
+      .from('moderator_payouts')
+      .select('id, period_start, period_end, total_amount, total_sessions, currency, status, processed_at')
+      .eq('therapist_user_id', user.id)
+      .order('period_start', { ascending: false });
+    setPayouts(payoutsData ?? []);
+
     setLoading(false);
+  };
+
+  const fetchMembers = async (circleId: string) => {
+    setPanelLoading(true);
+    const { data } = await supabase
+      .from('circle_members')
+      .select('id, user_id, status, joined_at')
+      .eq('circle_id', circleId)
+      .order('joined_at', { ascending: false });
+    const rows = data ?? [];
+    const userIds = rows.map((r) => r.user_id);
+    const { data: profiles } = userIds.length
+      ? await supabase.from('profiles').select('id, nickname').in('id', userIds)
+      : { data: [] as { id: string; nickname: string | null }[] };
+    const nameById = new Map((profiles ?? []).map((p) => [p.id, p.nickname]));
+    setMembers((prev) => ({
+      ...prev,
+      [circleId]: rows.map((r) => ({ ...r, nickname: nameById.get(r.user_id) ?? null })),
+    }));
+    setPanelLoading(false);
+  };
+
+  const fetchReports = async (circleId: string) => {
+    setPanelLoading(true);
+    const { data } = await supabase
+      .from('moderation_logs')
+      .select('id, incident_type, notes, created_at, moderator_user_id, reporter_user_id')
+      .eq('circle_id', circleId)
+      .order('created_at', { ascending: false });
+    const rows = data ?? [];
+    const reporterIds = [...new Set(rows.map((r) => r.reporter_user_id).filter((id): id is string => !!id))];
+    const { data: profiles } = reporterIds.length
+      ? await supabase.from('profiles').select('id, nickname').in('id', reporterIds)
+      : { data: [] as { id: string; nickname: string | null }[] };
+    const nameById = new Map((profiles ?? []).map((p) => [p.id, p.nickname]));
+    setReports((prev) => ({
+      ...prev,
+      [circleId]: rows.map((r) => ({
+        id: r.id,
+        incident_type: r.incident_type,
+        notes: r.notes,
+        created_at: r.created_at,
+        moderator_user_id: r.moderator_user_id,
+        reporter_nickname: r.reporter_user_id ? nameById.get(r.reporter_user_id) ?? null : null,
+      })),
+    }));
+    setPanelLoading(false);
+  };
+
+  const togglePanel = async (circleId: string, panel: 'members' | 'reports') => {
+    if (expandedPanel?.circleId === circleId && expandedPanel.panel === panel) {
+      setExpandedPanel(null);
+      return;
+    }
+    setExpandedPanel({ circleId, panel });
+    if (panel === 'members' && !members[circleId]) await fetchMembers(circleId);
+    if (panel === 'reports' && !reports[circleId]) await fetchReports(circleId);
+  };
+
+  const submitNote = async (circleId: string) => {
+    if (!user) return;
+    const text = (noteDrafts[circleId] ?? '').trim();
+    if (!text) return;
+    setSubmittingNote(true);
+    const { error } = await supabase.from('moderation_logs').insert({
+      circle_id: circleId,
+      moderator_user_id: user.id,
+      incident_type: 'other',
+      notes: text,
+    });
+    setSubmittingNote(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setNoteDrafts((prev) => ({ ...prev, [circleId]: '' }));
+    await fetchReports(circleId);
+    toast.success(t('moderation.noteLogged'));
   };
 
   const handleLogSession = async () => {
@@ -278,7 +400,18 @@ export function ModerationTab() {
           <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">{t('moderation.noAssignmentsTitle')}</h3>
           <p className="text-muted-foreground max-w-md mx-auto">
-            {t('moderation.noAssignmentsDesc')}
+            <Trans
+              t={t}
+              i18nKey="moderation.noAssignmentsDesc"
+              components={{
+                1: (
+                  <a
+                    href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Becoming a paid moderator')}`}
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  />
+                ),
+              }}
+            />
           </p>
         </CardContent>
       </Card>
@@ -373,10 +506,10 @@ export function ModerationTab() {
                 </span>
               </div>
               
-              <div className="flex items-center gap-2 pt-2">
+              <div className="flex items-center gap-2 pt-2 flex-wrap">
                 {assignment.circle?.meeting_link && (
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     size="sm"
                     onClick={() => handleJoinMeeting(assignment.circle?.meeting_link)}
                   >
@@ -384,14 +517,100 @@ export function ModerationTab() {
                     {t('moderation.joinMeeting')}
                   </Button>
                 )}
-                <Button 
+                <Button
                   size="sm"
                   onClick={() => openLogDialog(assignment)}
                 >
                   <FileText className="h-4 w-4 mr-2" />
                   {t('moderation.logSession')}
                 </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => togglePanel(assignment.circle_id, 'members')}
+                >
+                  <Users className="h-4 w-4 mr-2" />
+                  {t('moderation.viewMembers')}
+                  {expandedPanel?.circleId === assignment.circle_id && expandedPanel.panel === 'members'
+                    ? <ChevronUp className="h-3.5 w-3.5 ml-1" />
+                    : <ChevronDown className="h-3.5 w-3.5 ml-1" />}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => togglePanel(assignment.circle_id, 'reports')}
+                >
+                  <Flag className="h-4 w-4 mr-2" />
+                  {t('moderation.viewReports')}
+                  {expandedPanel?.circleId === assignment.circle_id && expandedPanel.panel === 'reports'
+                    ? <ChevronUp className="h-3.5 w-3.5 ml-1" />
+                    : <ChevronDown className="h-3.5 w-3.5 ml-1" />}
+                </Button>
               </div>
+
+              {expandedPanel?.circleId === assignment.circle_id && expandedPanel.panel === 'members' && (
+                <div className="pt-2 border-t border-border mt-2">
+                  {panelLoading && !members[assignment.circle_id] ? (
+                    <p className="text-sm text-muted-foreground py-2">{t('moderation.loading')}</p>
+                  ) : (members[assignment.circle_id]?.length ?? 0) === 0 ? (
+                    <p className="text-sm text-muted-foreground py-2">{t('moderation.noMembers')}</p>
+                  ) : (
+                    <ul className="space-y-1.5 pt-2">
+                      {members[assignment.circle_id]!.map((m) => (
+                        <li key={m.id} className="flex items-center justify-between text-sm">
+                          <span className="text-foreground">{m.nickname || t('moderation.anonymousMember')}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {m.status === 'active' ? t('moderation.memberActive') : m.status || ''}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
+              {expandedPanel?.circleId === assignment.circle_id && expandedPanel.panel === 'reports' && (
+                <div className="pt-2 border-t border-border mt-2 space-y-3">
+                  {panelLoading && !reports[assignment.circle_id] ? (
+                    <p className="text-sm text-muted-foreground py-2">{t('moderation.loading')}</p>
+                  ) : (reports[assignment.circle_id]?.length ?? 0) === 0 ? (
+                    <p className="text-sm text-muted-foreground py-2">{t('moderation.noReports')}</p>
+                  ) : (
+                    <ul className="space-y-2 pt-2">
+                      {reports[assignment.circle_id]!.map((r) => (
+                        <li key={r.id} className="p-2.5 rounded-lg bg-muted/50 text-sm">
+                          <div className="flex items-center justify-between mb-1">
+                            <Badge variant="outline" className="text-xs">{t(`moderation.incidentType.${r.incident_type}`)}</Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {r.created_at ? format(new Date(r.created_at), 'MMM d, yyyy') : ''}
+                            </span>
+                          </div>
+                          {r.notes && <p className="text-foreground/90">{r.notes}</p>}
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {r.moderator_user_id
+                              ? t('moderation.loggedByYou')
+                              : t('moderation.reportedBy', { name: r.reporter_nickname || t('moderation.anonymousMember') })}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <Input
+                      placeholder={t('moderation.addNotePlaceholder')}
+                      value={noteDrafts[assignment.circle_id] ?? ''}
+                      onChange={(e) => setNoteDrafts((prev) => ({ ...prev, [assignment.circle_id]: e.target.value }))}
+                    />
+                    <Button
+                      size="sm"
+                      disabled={submittingNote || !(noteDrafts[assignment.circle_id] ?? '').trim()}
+                      onClick={() => submitNote(assignment.circle_id)}
+                    >
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </CardContent>
@@ -451,6 +670,38 @@ export function ModerationTab() {
           )}
         </CardContent>
       </Card>
+
+      {/* Payout History */}
+      {payouts.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Wallet className="h-5 w-5 text-muted-foreground" />
+              {t('moderation.payoutHistory')}
+            </CardTitle>
+            <CardDescription>{t('moderation.payoutHistoryDesc')}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {payouts.map((p) => (
+              <div key={p.id} className="flex items-center justify-between p-3 border border-border rounded-lg">
+                <div>
+                  <p className="font-medium text-sm">
+                    {format(new Date(p.period_start), 'MMM d')} – {format(new Date(p.period_end), 'MMM d, yyyy')}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {p.total_sessions} {t('moderation.sessionsLower')}
+                    {p.processed_at ? ` • ${t('moderation.paidOn', { date: format(new Date(p.processed_at), 'MMM d, yyyy') })}` : ''}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-semibold">{p.currency === 'GBP' ? '£' : p.currency + ' '}{Number(p.total_amount).toFixed(2)}</span>
+                  {getStatusBadge(p.status)}
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Log Session Dialog */}
       <Dialog open={logDialogOpen} onOpenChange={setLogDialogOpen}>

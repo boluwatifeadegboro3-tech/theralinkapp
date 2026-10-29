@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Estou aqui. Isso é agora.",
     "slowBodyScan": "Escaneamento corporal lento",
     "talkToThera": "Falar com a Thera",
-    "howItWorks": "Três pequenas âncoras de volta ao ambiente: diga onde você está, note uma coisa que ainda é verdadeira, e anote. A dissociação diminui quando seus sentidos têm algo real para se agarrar."
+    "howItWorks": "Três pequenas âncoras de volta ao ambiente: diga onde você está, note uma coisa que ainda é verdadeira, e anote. A dissociação diminui quando seus sentidos têm algo real para se agarrar.",
+    "anchor02Placeholder": "O que você percebeu?",
+    "stepProgress": "Passo {{current}} de {{total}}",
+    "skipStep": "Pular esta etapa",
+    "continueStep": "Continuar"
   },
   "anger": {
     "menuHeadingPlain": "A raiva é",
@@ -675,7 +679,9 @@
     "underneathWord6": "necessidade não atendida",
     "namingEnough": "nomear já é suficiente. nenhuma resposta é necessária.",
     "howItWorks": "A raiva precisa de um lugar para ir antes de poder falar. Mova seu corpo por 90 segundos, escreva sem filtrar, ou nomeie o que há por baixo — o que parecer mais verdadeiro agora.",
-    "imDone": "Terminei"
+    "imDone": "Terminei",
+    "stepProgress": "Passo {{current}} de {{total}}",
+    "skipStep": "Pular esta etapa"
   },
   "lonely": {
     "headingPlain": "A solidão é uma dor real.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Não substitui uma conexão real. Só uma presença agora.",
     "enoughForNow": "isso é suficiente por agora",
     "done": "Você disse isso em algum lugar. Isso não é nada mal.",
-    "howItWorks": "Três formas de se sentir menos sozinho: escreva o que diria a alguém, mesmo que nunca envie; encontre pessoas em um Círculo; ou fale sobre isso com a Thera. Faça qualquer uma delas, em qualquer ordem."
+    "howItWorks": "Três passos, um de cada vez: escreva o que diria a alguém, mesmo que nunca envie; depois procure uma pequena conexão na vida real; em seguida, fale sobre isso com a Thera, sempre presente depois. Pule um passo sempre que precisar.",
+    "stepProgress": "Passo {{current}} de {{total}}",
+    "skipStep": "Pular esta etapa"
   },
   "panicky": {
     "headingPlain": "Seu corpo está em alarme.",

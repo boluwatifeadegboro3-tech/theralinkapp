@@ -31,9 +31,9 @@
             "time": "10 dk"
           },
           "leaves-stream": {
-            "title": "Leaves on a stream",
-            "description": "Watch thoughts float past instead of arguing with them",
-            "time": "3 min"
+            "title": "Dere üzerindeki yapraklar",
+            "description": "Düşüncelerle tartışmak yerine akıp gitmelerini izle",
+            "time": "3 dk"
           }
         }
       },
@@ -73,9 +73,9 @@
             "time": "5 dk"
           },
           "opposite-action": {
-            "title": "Opposite action",
-            "description": "Plan one small step against an unhelpful urge",
-            "time": "4 min"
+            "title": "Ters eylem",
+            "description": "İşe yaramayan bir dürtüye karşı küçük bir adım planla",
+            "time": "4 dk"
           }
         }
       },
@@ -110,9 +110,9 @@
             "time": "8 dk"
           },
           "joy-menu": {
-            "title": "Joy menu",
-            "description": "A short list of things that lift you, ready for low days",
-            "time": "6 min"
+            "title": "Neşe menüsü",
+            "description": "Zor günler için hazır, seni iyi hissettiren şeylerin kısa bir listesi",
+            "time": "6 dk"
           }
         }
       },
@@ -164,9 +164,9 @@
             "time": "5 dk"
           },
           "values-compass": {
-            "title": "Values compass",
-            "description": "Check today against what matters and pick one step",
-            "time": "5 min"
+            "title": "Değerler pusulası",
+            "description": "Bugünü önemli olanla karşılaştır ve bir adım seç",
+            "time": "5 dk"
           }
         }
       },
@@ -431,7 +431,51 @@
     "feelNowLabel": "Şimdi nasıl hissediyorsunuz?",
     "reducedIntensity": "Duygusal yoğunluğunuzu {{points}} puan azalttınız!",
     "thoughtLabel": "Düşünce:",
-    "balancedLabel": "Dengeli düşünce:"
+    "balancedLabel": "Dengeli düşünce:",
+    "back": "Geri",
+    "cancel": "İptal",
+    "cancelConfirmDescription": "Şimdiye kadar yazdıkların — durum, düşünce, kanıtlar — kaybolacak. Bu geri alınamaz.",
+    "cancelConfirmDiscard": "Sil",
+    "cancelConfirmKeepGoing": "Devam et",
+    "cancelConfirmTitle": "Bu düşünce sorgulamasını silmek istiyor musun?",
+    "steps": [
+      {
+        "title": "Durum",
+        "prompt": "Ne oldu? Durumu kısaca anlat."
+      },
+      {
+        "title": "Otomatik Düşünce",
+        "prompt": "Aklına hangi düşünce geldi?"
+      },
+      {
+        "title": "Duygu",
+        "prompt": "Hangi duyguyu hissettin? Ne kadar yoğundu?"
+      },
+      {
+        "title": "Destekleyen Kanıtlar",
+        "prompt": "Bu düşünceyi destekleyen kanıtlar neler?"
+      },
+      {
+        "title": "Karşı Kanıtlar",
+        "prompt": "Bu düşünceyle çelişen kanıtlar neler?"
+      },
+      {
+        "title": "Dengeli Düşünce",
+        "prompt": "Buna bakmanın daha dengeli bir yolu ne olabilir?"
+      }
+    ],
+    "commonEmotions": [
+      "Endişeli",
+      "Üzgün",
+      "Kızgın",
+      "Hayal kırıklığına uğramış",
+      "Bunalmış",
+      "Umutsuz",
+      "Suçlu",
+      "Utanmış",
+      "Yalnız",
+      "Korkmuş"
+    ]
   },
   "worryTimeScheduler": {
     "title": "Endişe Zamanı Planlayıcısı",
@@ -804,28 +848,79 @@
     "customizePlaceholder": "Metninizi özelleştirin...",
     "copied": "Panoya kopyalandı!",
     "customize": "Customize",
-    "templates": {
-      "sayingNo": {
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Sınır Koymak",
+        "script": "İlişkimize değer veriyorum ve sana karşı dürüst olmam gerekiyor. [Durum] olduğunda, [duygu] hissediyorum. Bundan sonra, [belirli sınır] ihtiyacım var. Bunun seni reddetmekle değil, kendime bakmakla ilgili olduğunu anlayabileceğini umuyorum.",
+        "placeholders": [
+          "Durum",
+          "duygu",
+          "belirli sınır"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
         "title": "Nazikçe Hayır Demek",
-        "script": "Beni düşündüğünüz için teşekkür ederim. Şu anda [talep] yapamıyorum. Anlayışınız için minnettarım."
+        "script": "Beni düşündüğünüz için teşekkür ederim. Şu anda [talep] yapamıyorum. Anlayışınız için minnettarım.",
+        "placeholders": [
+          "talep"
+        ]
       },
-      "askingForHelp": {
+      {
+        "id": "askingForHelp",
+        "category": "help",
         "title": "Yardım İstemek",
-        "script": "[Durum] konusunda zorlanıyorum ve gerçekten desteğe ihtiyacım var. [Belirli talep] konusunda bana yardımcı olabilir misiniz? Benim için çok şey ifade eder."
+        "script": "[Durum] konusunda zorlanıyorum ve gerçekten desteğe ihtiyacım var. [Belirli talep] konusunda bana yardımcı olabilir misiniz? Benim için çok şey ifade eder.",
+        "placeholders": [
+          "Durum",
+          "Belirli talep"
+        ]
       },
-      "feedback": {
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Hayal Kırıklığını İfade Etmek",
+        "script": "Aklımda olan bir şeyi paylaşmak istiyorum. [Olay gerçekleştiğinde], [beklenti] umduğum için hayal kırıklığına uğradım. Seni suçlamıyorum. Sadece bunun beni nasıl etkilediğini bilmeni istedim.",
+        "placeholders": [
+          "Olay gerçekleştiğinde",
+          "beklenti"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
         "title": "Yapıcı Geri Bildirim Vermek",
-        "script": "[Belirli davranışı] fark ettim ve bakış açımı paylaşmak istedim. Sanırım [gözlem/etki]. Bu konuda ne düşünüyorsunuz? Sizin bakış açınızı duymaya açığım."
+        "script": "[Belirli davranışı] fark ettim ve bakış açımı paylaşmak istedim. Sanırım [gözlem/etki]. Bu konuda ne düşünüyorsunuz? Sizin bakış açınızı duymaya açığım.",
+        "placeholders": [
+          "Belirli davranışı",
+          "gözlem/etki"
+        ]
       },
-      "apology": {
+      {
+        "id": "apology",
+        "category": "repair",
         "title": "İçtenlikle Özür Dilemek",
-        "script": "[Belirli eylem] için özür dilemek istiyorum. Bunun sizi nasıl etkilediğini görebiliyorum ve kendi payıma düşen sorumluluğu alıyorum. [Belirli değişikliğe] kendimi adamış durumdayım. İlerlemek için nasıl konuşabiliriz?"
+        "script": "[Belirli eylem] için özür dilemek istiyorum. Bunun sizi nasıl etkilediğini görebiliyorum ve kendi payıma düşen sorumluluğu alıyorum. [Belirli değişikliğe] kendimi adamış durumdayım. İlerlemek için nasıl konuşabiliriz?",
+        "placeholders": [
+          "Belirli eylem",
+          "Belirli değişikliğe"
+        ]
       },
-      "difficultConversation": {
+      {
+        "id": "need",
+        "category": "needs",
         "title": "Zor Bir Konuşma Başlatmak",
-        "script": "Gündeme getirmek istediğim bir şey var. Daha fazla [ihtiyaca] ihtiyacım olduğu için [duygu] hissediyorum. [Belirli talebe] açık olur musunuz?"
+        "script": "Gündeme getirmek istediğim bir şey var. Daha fazla [ihtiyaca] ihtiyacım olduğu için [duygu] hissediyorum. [Belirli talebe] açık olur musunuz?",
+        "placeholders": [
+          "ihtiyaca",
+          "duygu",
+          "Belirli talebe"
+        ]
       }
-    },
+    ],
     "toastCopiedTitle": "Kopyalandı!",
     "toastCopiedDescription": "Senaryo panoya kopyalandı.",
     "howToSummary": "Zor konuşmalar için önceden yazılmış senaryolar — birini seçin, durumunuz için boşlukları doldurun ve olduğu gibi veya başlangıç noktası olarak kullanın.",
@@ -835,7 +930,21 @@
       "Gerçekten söyleyeceğiniz bir şey gibi görünene kadar ifadeyi serbestçe düzenleyin.",
       "Hemen kullanmak için kopyalayın veya bir dahaki sefere favori olarak kaydedin."
     ],
-    "fillInParts": "Bu kısımları doldurun:"
+    "fillInParts": "Bu kısımları doldurun:",
+    "categories": {
+      "boundaries": "Sınırlar",
+      "help": "Yardım İstemek",
+      "feelings": "Duyguları İfade Etmek",
+      "feedback": "Geri Bildirim Vermek",
+      "repair": "Onarım ve Özür",
+      "needs": "İhtiyaçları İfade Etmek"
+    },
+    "allCategoriesFilter": "Tümü",
+    "yourFavorites": "Favorilerin ({{count}})",
+    "saveButtonLabel": "Kaydet",
+    "savedButtonLabel": "Kaydedildi",
+    "copiedButtonLabel": "Kopyalandı!",
+    "copyToClipboardButtonLabel": "Panoya Kopyala"
   },
   "crisisCopingPlan": {
     "title": "Kriz Başa Çıkma Planı",
@@ -1672,10 +1781,23 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Kaydedildi",
-    "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik"
+    "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik",
+    "howToSummary": "Soğuk, vücudunun dalış refleksini tetikleyerek saniyeler içinde kalp atışını yavaşlatır. Üç adımı sırayla yap, ya da hazır olduğunda \"Next step\" ile ileri geç.",
+    "howToSteps": [
+      "Adımın süresi boyunca yüzüne veya bileğine soğuk bir şey tut ya da su serp.",
+      "Erken geçmek için \"Next step\"i kullan, ya da zamanlayıcının bitmesini bekle — ikisi de seni ileri taşır.",
+      "Son adımdan sonra, \"I'm done\"a dokunmadan önce nefesine dikkat et."
+    ]
   },
   "nameIt": {
     "toastSaveFailedTitle": "Bu kaydedilemedi — yine de sayılır, ancak kaydedemedik",
-    "oneWordPlaceholder": "Tek kelime"
+    "oneWordPlaceholder": "Tek kelime",
+    "howToSummary": "Bir hisse tek bir kelime vermek, onu tetikleyen beyin bölgesini sakinleştirir. Bir kelime seç, kısa bir süre onunla kal, sonra nasıl hissettiğini söyle.",
+    "howToSteps": [
+      "Önerilen kelimelerden birine dokun, ya da kendi kelimeni yaz.",
+      "Cümleyi kendine söyle ve kelimeyi düzeltmeye çalışmadan orada olmasına izin ver.",
+      "Kısa duraklamanın bitmesini bekle, ya da daha erken hazırsan \"Skip the pause\"a dokun.",
+      "Bitirmek için \"I'm done\"a, başka bir kelime denemek için \"Name something else\"e dokun."
+    ]
   }
 }

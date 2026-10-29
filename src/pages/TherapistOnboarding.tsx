@@ -1,40 +1,40 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useMemo, ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Sparkles,
-  Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward,
-} from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward, IdCard } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert } from '@/integrations/supabase/types';
 import { useToast } from '@/hooks/use-toast';
+import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
+import { CURRENCY_CODES, detectDefaultCurrency } from '@/lib/currencyUtils';
 import {
   resolveBetweenSessionOptions,
   resolveReviewCadenceOptions,
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
-import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
 import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
-// Same clinical vocabulary as TherapistSignup.tsx's MODALITIES — this form
-// asks for a single "primary" modality rather than a multi-select, but the
-// options offered should be the same recognized terms either way.
 const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed', 'Other'];
 function getChallenges(tr: TFunction): string[] {
   return tr('onboarding.arrays.challenges', { returnObjects: true }) as string[];
@@ -65,12 +65,10 @@ const ACCREDITATION_BODIES = [
   'Consejo / Colegio de Psicólogos (Latin America)',
   'Other',
 ];
-const FEE_CURRENCIES = ['GBP', 'EUR', 'USD', 'CAD', 'AUD', 'NGN', 'ZAR', 'AED'];
-
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONE_ICONS = [Stethoscope, ShieldCheck, Globe, BookOpen, Video, Briefcase, Users, Heart, Check];
-const MILESTONE_OPTIONAL = [false, false, false, true, true, true, false, true, false];
+const MILESTONE_OPTIONAL = [false, false, false, false, true, true, false, true, false];
 function getMilestones(tr: TFunction) {
   const translated = tr('onboarding.milestones', { returnObjects: true }) as { label: string; why: string }[];
   return translated.map((m, i) => ({
@@ -86,7 +84,8 @@ const TOTAL_STEPS = 9;
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
  * transitions. Autosaves per-step to `profiles`. Never celebrates until the
- * therapist is fully approved (SubmittedScreen is calm, not confetti).
+ * therapist is fully approved — on submit, this hands off to the
+ * realtime-subscribed TherapistPending screen rather than celebrating here.
  */
 export default function TherapistOnboarding() {
   const { t: tr } = useTranslation('therapist');
@@ -96,6 +95,7 @@ export default function TherapistOnboarding() {
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { status: therapistAppStatus, loading: therapistAppStatusLoading } = useTherapistApplicationStatus(user?.id);
 
   const MILESTONES = useMemo(() => getMilestones(tr), [tr]);
   const CHALLENGES = useMemo(() => getChallenges(tr), [tr]);
@@ -105,7 +105,6 @@ export default function TherapistOnboarding() {
 
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
 
   // Step 1. Professional profile
@@ -126,6 +125,9 @@ export default function TherapistOnboarding() {
   const [yearsExperience, setYearsExperience] = useState('');
   const [qualifications, setQualifications] = useState<string[]>([]);
   const [qualificationInput, setQualificationInput] = useState('');
+  const [govIdPath, setGovIdPath] = useState<string | null>(null);
+  const [isUploadingGovId, setIsUploadingGovId] = useState(false);
+  const [agreementAccepted, setAgreementAccepted] = useState(false);
 
   // Step 3. Practice profile
   const [displayName, setDisplayName] = useState('');
@@ -146,7 +148,7 @@ export default function TherapistOnboarding() {
   };
   const [sessionFormat, setSessionFormat] = useState<'in_person' | 'online' | 'both'>('both');
   const [feeAmount, setFeeAmount] = useState('');
-  const [feeCurrency, setFeeCurrency] = useState('GBP');
+  const [feeCurrency, setFeeCurrency] = useState(() => detectDefaultCurrency());
   const [slidingScale, setSlidingScale] = useState(false);
   const [availability, setAvailability] = useState<string[]>([]);
   const [acceptingClients, setAcceptingClients] = useState(true);
@@ -192,6 +194,18 @@ export default function TherapistOnboarding() {
     if (!user) { navigate('/auth'); return; }
   }, [user, authLoading, navigate]);
 
+  // An approved or already-pending applicant has no business re-submitting
+  // this wizard: an approved therapist's upsert would be silently dropped by
+  // RLS (their row's status can't move backward from 'approved'), and a
+  // pending one's resubmission is pointless noise for reviewers. Route both
+  // to the screen that already represents their real state instead. Only a
+  // rejected or first-time (no row yet) applicant may render the wizard.
+  useEffect(() => {
+    if (authLoading || !user || therapistAppStatusLoading) return;
+    if (therapistAppStatus === 'approved') { navigate('/therapist', { replace: true }); return; }
+    if (therapistAppStatus === 'pending') { navigate('/therapist-pending', { replace: true }); return; }
+  }, [user, authLoading, therapistAppStatus, therapistAppStatusLoading, navigate]);
+
   // Hydrate from any previously saved profile so therapists never re-type.
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
@@ -214,6 +228,7 @@ export default function TherapistOnboarding() {
     if (p.referral_source) setReferral(p.referral_source);
     if (p.accreditation_body) setAccreditationBody(p.accreditation_body);
     if (p.accreditation_number) setAccreditationNumber(p.accreditation_number);
+    if (p.government_id_url) setGovIdPath(p.government_id_url);
     if (p.discoverable_show_accreditation != null) setShowAccreditation(p.discoverable_show_accreditation);
     if (p.public_years_experience != null) setYearsExperience(String(p.public_years_experience));
     if (Array.isArray(p.public_qualifications)) setQualifications(p.public_qualifications);
@@ -283,6 +298,23 @@ export default function TherapistOnboarding() {
     }
   };
 
+  const uploadGovId = async (file: File) => {
+    if (!user) return;
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ title: tr('onboarding.step2.govIdTooLargeTitle'), description: tr('onboarding.step2.govIdTooLargeDesc'), variant: 'destructive' });
+      return;
+    }
+    setIsUploadingGovId(true);
+    try {
+      const path = `${user.id}/gov_id_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-credentials').upload(path, file, { upsert: true });
+      if (error) { toast({ title: tr('onboarding.uploadFailedTitle'), description: error.message, variant: 'destructive' }); return; }
+      setGovIdPath(path);
+    } finally {
+      setIsUploadingGovId(false);
+    }
+  };
+
   // ─── validation ───
   const step1Valid =
     !!title && name.trim().length > 0 &&
@@ -291,30 +323,78 @@ export default function TherapistOnboarding() {
     (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
     !!referral;
 
+  // Mirrors the admin approval checklist (src/lib/applicationReview.ts):
+  // every item admins need to approve must be filled before Continue.
   const step2Valid =
     accreditationBody.trim().length > 0 &&
-    accreditationNumber.trim().length > 0;
+    accreditationNumber.trim().length > 0 &&
+    yearsExperience.trim() !== '' &&
+    !!govIdPath &&
+    agreementAccepted;
 
   const step3Valid =
     displayName.trim().length > 0 &&
     !!photoUrl &&
     publicModality.trim().length > 0 &&
     publicRegion.trim().length > 0 &&
-    publicBio.trim().length >= 10 && publicBio.length <= 280 &&
+    publicBio.trim().length >= 50 && publicBio.length <= 280 &&
     languages.length > 0 &&
-    focusAreas.length > 0;
+    focusAreas.length > 0 &&
+    availability.length > 0;
 
   // Clients see "your therapist has not set how they use Theralink" until
-  // these two are answered, so the application cannot pass this step without them.
-  const step7Valid = !!betweenSessionModel && !!reviewCadence;
+  // these are answered, and the welcome message / first-session / philosophy
+  // fields are what renders in the public profile's "Getting started" section,
+  // so the application cannot pass this step without all five.
+  const step7Valid =
+    !!betweenSessionModel &&
+    !!reviewCadence &&
+    welcomeMessage.trim().length > 0 &&
+    firstSessionExpectations.trim().length > 0 &&
+    treatmentPhilosophy.trim().length > 0;
 
   const canNext = useMemo(() => {
     if (step === 1) return step1Valid;
     if (step === 2) return step2Valid;
     if (step === 3) return step3Valid;
+    if (step === 4) return educationDetails.trim().length >= 10 && additionalCertifications.trim().length >= 3;
     if (step === 7) return step7Valid;
     return true;
-  }, [step, step1Valid, step2Valid, step3Valid, step7Valid]);
+  }, [step, step1Valid, step2Valid, step3Valid, step7Valid, educationDetails, additionalCertifications]);
+
+  const missingNow: string[] = (() => {
+    const m: string[] = [];
+    const need = (ok: boolean, label: string) => { if (!ok) m.push(label); };
+    if (step === 1) {
+      need(!!title, 'Title'); need(name.trim().length > 0, 'Name');
+      need(!!modality && (modality !== 'Other' || modalityOther.trim().length > 0), 'How you practise');
+      need(clientCount !== '', 'Current number of clients');
+      need(!challenges.includes('Other') || challengeOther.trim().length > 0, 'Describe "Other" challenge');
+      need(!!referral, 'How you heard about Theralink');
+    } else if (step === 2) {
+      need(accreditationBody.trim().length > 0, 'Registering body');
+      need(accreditationNumber.trim().length > 0, 'Registration number');
+      need(yearsExperience.trim() !== '', 'Years of experience');
+      need(!!govIdPath, 'Government ID');
+      need(agreementAccepted, 'Accept the therapist agreement');
+    } else if (step === 3) {
+      need(!!photoUrl, 'Profile photo'); need(displayName.trim().length > 0, 'Display name');
+      need(publicModality.trim().length > 0, 'Title or approach');
+      need(publicBio.trim().length >= 50, 'Bio (at least 50 characters)');
+      need(publicRegion.trim().length > 0, 'Location'); need(languages.length > 0, 'Languages');
+      need(focusAreas.length > 0, 'At least one area you help with');
+      need(availability.length > 0, 'Typical availability');
+    } else if (step === 4) {
+      need(educationDetails.trim().length >= 10, 'Education (degree, institution, year)');
+      need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
+    } else if (step === 7) {
+      need(!!betweenSessionModel, 'Between-session approach'); need(!!reviewCadence, 'Review cadence');
+      need(welcomeMessage.trim().length > 0, 'Welcome message');
+      need(firstSessionExpectations.trim().length > 0, 'First session expectations');
+      need(treatmentPhilosophy.trim().length > 0, 'Treatment philosophy');
+    }
+    return m;
+  })();
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -333,6 +413,29 @@ export default function TherapistOnboarding() {
       return arr.length ? arr : null;
     }
     return null;
+  };
+
+  // `availability` holds the person's picks from AVAILABILITY_SLOTS, stored
+  // as the translated label text — so matching has to go by position in that
+  // same (locale-specific) array, never the English string, or a pick made
+  // in any language but English would never match here. Expands the 4 broad
+  // categories (weekday mornings/afternoons/evenings, weekends) into the
+  // day→slot grid profiles.availability_windows and the public profile page
+  // actually render, which nothing wrote into before this — "Weekends" has
+  // no time-of-day of its own, so it fills in all three slots for Sat/Sun
+  // rather than guessing one.
+  const WEEKDAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
+  const WEEKEND_KEYS = ['sat', 'sun'];
+  const expandAvailabilityWindows = (selected: string[], slotLabels: string[]): Record<string, string[]> => {
+    const windows: Record<string, string[]> = {};
+    const add = (days: string[], slot: string) => {
+      for (const day of days) windows[day] = [...(windows[day] ?? []), slot];
+    };
+    if (selected.includes(slotLabels[0])) add(WEEKDAY_KEYS, 'morning');
+    if (selected.includes(slotLabels[1])) add(WEEKDAY_KEYS, 'afternoon');
+    if (selected.includes(slotLabels[2])) add(WEEKDAY_KEYS, 'evening');
+    if (selected.includes(slotLabels[3])) { add(WEEKEND_KEYS, 'morning'); add(WEEKEND_KEYS, 'afternoon'); add(WEEKEND_KEYS, 'evening'); }
+    return windows;
   };
 
   // Autosave when leaving a step (best-effort, silent).
@@ -357,6 +460,7 @@ export default function TherapistOnboarding() {
       discoverable_show_accreditation: showAccreditation,
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
       public_qualifications: toTextArray(qualifications) ?? [],
+      government_id_url: govIdPath || undefined,
     });
     if (step >= 3) Object.assign(payload, {
       public_display_name: t(displayName) || undefined,
@@ -372,6 +476,7 @@ export default function TherapistOnboarding() {
       public_fee_currency: feeAmount ? feeCurrency : undefined,
       public_sliding_scale: slidingScale,
       public_availability: availability.length ? availability : undefined,
+      availability_windows: availability.length ? expandAvailabilityWindows(availability, AVAILABILITY_SLOTS) : undefined,
       public_accepting_clients: acceptingClients,
     });
     if (step >= 4) Object.assign(payload, {
@@ -433,6 +538,66 @@ export default function TherapistOnboarding() {
       const finalModality = modality === 'Other' ? t(modalityOther) : modality;
       const yrs = parseInt(yearsExperience, 10);
       const fee = parseFloat(feeAmount);
+
+      // Create/refresh the therapist_applications row FIRST — this is the
+      // operation that can legitimately fail (a DB trigger rejecting a
+      // missing required field, an RLS gap, etc.), and profiles.onboarding_
+      // completed must never flip to true for a therapist applicant unless
+      // this actually succeeded: that flag alone is what lets
+      // RequireOnboarding wave someone through to the ordinary client
+      // dashboard, which is exactly the bug this ordering closes.
+      const appPayload: TablesInsert<'therapist_applications'> = {
+        user_id: user.id,
+        status: 'pending' as const,
+        submitted_at: new Date().toISOString(),
+        reviewed_at: null,
+        reviewed_by: null,
+        rejection_reason: null,
+        full_name: t(name) || t(displayName) || null,
+        professional_title: title || null,
+        license_type: t(accreditationBody) || null,
+        license_number: t(accreditationNumber) || null,
+        government_id_url: govIdPath,
+        years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+        specialties: focusAreas ?? [],
+        bio: t(publicBio) || null,
+        hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
+        currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
+        pronouns: t(pronouns) || null,
+        languages: toTextArray(languages) ?? [],
+        session_formats: sessionFormat ? [sessionFormat] : [],
+        office_address: t(officeAddress) || null,
+        insurance_accepted: toTextArray(insuranceAccepted),
+        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
+        cancellation_policy: t(cancellationPolicy) || null,
+        evening_availability: eveningWeekendAvailability,
+        weekend_availability: eveningWeekendAvailability,
+        response_time_hours: null,
+        free_consultation: freeConsultation,
+        welcome_message: t(welcomeMessage) || null,
+        first_session_expectations: t(firstSessionExpectations) || null,
+        treatment_philosophy: t(treatmentPhilosophy) || null,
+        lgbtq_affirming: lgbtqAffirming,
+        faith_based: faithBased,
+        cultural_expertise: toTextArray(culturalExpertise),
+        education: t(educationDetails) || null,
+        additional_certifications: t(additionalCertifications) || null,
+        memberships: t(professionalMemberships) || null,
+        intro_video_url: t(introVideoUrl) || null,
+        banner_url: t(profileBannerUrl) || null,
+        website: t(practiceWebsite) || null,
+        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
+        sliding_scale: slidingScale,
+        headshot_url: photoUrl || null,
+        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
+      };
+      const { data: insertedApp, error: appError } = await supabase
+        .from('therapist_applications')
+        .upsert(appPayload, { onConflict: 'user_id' })
+        .select('id')
+        .maybeSingle();
+      if (appError) throw appError;
+
       const update: Record<string, any> = {
         intent_role: 'therapist',
         nickname: t(name),
@@ -455,6 +620,7 @@ export default function TherapistOnboarding() {
         // array literal" on submit.
         public_qualifications: toTextArray(qualifications) ?? [],
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+        government_id_url: govIdPath,
         // Practice profile. pending admin approval before going live in Find a Therapist.
         discoverable: false,
         discoverable_status: 'pending',
@@ -473,6 +639,7 @@ export default function TherapistOnboarding() {
         public_fee_currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
         public_sliding_scale: slidingScale,
         public_availability: toTextArray(availability) ?? [],
+        availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
         public_accepting_clients: acceptingClients,
         // Optional milestones
         education_details: t(educationDetails) || null,
@@ -500,45 +667,22 @@ export default function TherapistOnboarding() {
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
 
-      // Create/refresh the therapist_applications row so admins can review + approve.
-      const appPayload = {
-        user_id: user.id,
-        status: 'pending' as const,
-        submitted_at: new Date().toISOString(),
-        reviewed_at: null,
-        reviewed_by: null,
-        rejection_reason: null,
-        full_name: t(name) || t(displayName) || null,
-        professional_title: title || null,
-        license_type: t(accreditationBody) || null,
-        license_number: t(accreditationNumber) || null,
-        years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
-        specialties: focusAreas ?? [],
-        bio: t(publicBio) || null,
-        hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
-        currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
-      };
-      const { data: insertedApp, error: appError } = await supabase
-        .from('therapist_applications')
-        .upsert(appPayload as any, { onConflict: 'user_id' })
-        .select('id')
-        .maybeSingle();
-      if (appError) {
-        console.error('therapist_applications upsert failed', appError);
-        toast({
-          title: tr('onboarding.applicationSavedWarningTitle'),
-          description: appError.message ?? tr('onboarding.applicationSavedWarningDescFallback'),
-          variant: 'destructive',
+      try {
+        await (supabase as any).from('legal_acceptances').insert({
+          user_id: user.id,
+          kind: 'therapist_agreement',
+          version: THERAPIST_AGREEMENT_VERSION,
         });
-      } else {
-        // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
-        const body: Record<string, string> = { userId: user.id };
-        if (insertedApp?.id) body.applicationId = insertedApp.id;
-        supabase.functions
-          .invoke('notify-admins-therapist-application', { body })
-          .catch((e) => console.error('notify-admins-therapist-application failed', e));
+      } catch {
+        // Best-effort compliance record — never block a successful application submit on this.
       }
 
+      // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
+      const notifyBody: Record<string, string> = { userId: user.id };
+      if (insertedApp?.id) notifyBody.applicationId = insertedApp.id;
+      supabase.functions
+        .invoke('notify-admins-therapist-application', { body: notifyBody })
+        .catch((e) => console.error('notify-admins-therapist-application failed', e));
 
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
@@ -555,8 +699,10 @@ export default function TherapistOnboarding() {
   };
 
 
-  if (done) return <TherapistSubmittedScreen email={user?.email} />;
-  if (authLoading || !user) return <SplashScreen />;
+  if (authLoading || !user || therapistAppStatusLoading) return <SplashScreen />;
+  // The effect above is already navigating away — never flash the wizard
+  // underneath it.
+  if (therapistAppStatus === 'approved' || therapistAppStatus === 'pending') return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
   const MilestoneIcon = activeMilestone.icon;
@@ -567,7 +713,7 @@ export default function TherapistOnboarding() {
         {/* Brand */}
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
-          <span className="font-display font-bold text-2xl tracking-tight text-foreground">
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">
             Thera<span className="text-primary">link</span>
           </span>
         </div>
@@ -747,6 +893,37 @@ export default function TherapistOnboarding() {
                       onChange={(e) => setYearsExperience(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder={tr('onboarding.step2.yearsExperiencePlaceholder')} />
                   </Field>
+                  <Field label={tr('onboarding.step2.govIdLabel')} hint={tr('onboarding.step2.govIdHint')}>
+                    <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-card-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                      <IdCard className="h-4 w-4" />
+                      {isUploadingGovId
+                        ? tr('onboarding.step2.govIdUploading')
+                        : govIdPath
+                        ? tr('onboarding.step2.govIdReplace')
+                        : tr('onboarding.step2.govIdUpload')}
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept=".pdf,image/jpeg,image/png"
+                        disabled={isUploadingGovId}
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
+                      />
+                    </label>
+                  </Field>
+                  <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
+                    <Checkbox
+                      id="agreement-accepted"
+                      checked={agreementAccepted}
+                      onCheckedChange={(v) => setAgreementAccepted(Boolean(v))}
+                      className="mt-0.5 shrink-0"
+                    />
+                    <label htmlFor="agreement-accepted" className="text-sm text-foreground leading-relaxed cursor-pointer">
+                      {tr('onboarding.step2.agreementCheckboxPrefix')}{' '}
+                      <Link to="/therapist-agreement" target="_blank" className="text-primary hover:underline">
+                        {tr('onboarding.step2.agreementLinkText')}
+                      </Link>
+                    </label>
+                  </div>
                 </>
               )}
 
@@ -757,7 +934,7 @@ export default function TherapistOnboarding() {
                     <div className="flex items-center gap-2">
                       <Input type="file" accept="image/*" disabled={photoUploading}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
-                      {photoUploading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+                      {photoUploading && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
                     </div>
                   </Field>
                   <Field label={tr('onboarding.step3.displayNameLabel')}>
@@ -860,7 +1037,7 @@ export default function TherapistOnboarding() {
                       <Select value={feeCurrency} onValueChange={setFeeCurrency}>
                         <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          {FEE_CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                          {CURRENCY_CODES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <Input type="number" inputMode="decimal" min={0}
@@ -871,7 +1048,7 @@ export default function TherapistOnboarding() {
                       <Switch checked={slidingScale} onCheckedChange={setSlidingScale} />
                     </div>
                   </Field>
-                  <Field label={tr('onboarding.step3.availabilityLabel')} hint={tr('onboarding.step3.optionalHint')}>
+                  <Field label={tr('onboarding.step3.availabilityLabel')}>
                     <div className="flex flex-wrap gap-1.5">
                       {AVAILABILITY_SLOTS.map((slot) => {
                         const on = availability.includes(slot);
@@ -1141,7 +1318,7 @@ export default function TherapistOnboarding() {
                     </ReviewRow>
                   </div>
                   <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
-                    <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                    <TheralinkMark className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <p className="text-xs text-foreground">
                       {tr('onboarding.step9.reviewNotice')}
                     </p>
@@ -1152,6 +1329,14 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
+          {missingNow.length > 0 && (
+            <div className="mt-6 rounded-lg border border-card-border bg-muted/40 p-3" role="status">
+              <p className="text-xs font-medium text-foreground mb-1">Still needed before you can continue:</p>
+              <ul className="text-xs text-muted-foreground list-disc pl-4 space-y-0.5">
+                {missingNow.map((m) => <li key={m}>{m}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
               <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1 min-w-[100px]">
@@ -1169,7 +1354,7 @@ export default function TherapistOnboarding() {
               </Button>
             ) : (
               <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1 min-w-[160px]">
-                {submitting ? (<><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {tr('onboarding.nav.submitting')}</>) : (<>{tr('onboarding.nav.submitForReview')} <ArrowRight className="h-4 w-4" /></>)}
+                {submitting ? (<><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {tr('onboarding.nav.submitting')}</>) : (<>{tr('onboarding.nav.submitForReview')} <ArrowRight className="h-4 w-4" /></>)}
               </Button>
             )}
           </div>

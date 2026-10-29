@@ -253,7 +253,7 @@ export default function CheckInFlow() {
       setSuggestions([]);
       setThinking(false);
     };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 1800 : 4000);
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 5000 : 6000);
 
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
@@ -507,13 +507,13 @@ export default function CheckInFlow() {
       }
     }
 
-    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
-      fireActivation('first_check_in', user?.id, { source: 'conversational' }),
-    );
+    void import('@/lib/activationAnalytics')
+      .then(({ fireActivation }) => fireActivation('first_check_in', user?.id, { source: 'conversational' }))
+      .catch(() => {/* non-critical: never surfaces to the person checking in */});
     if (transcriptText.trim().length >= 12) {
-      import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({ text: transcriptText, source_type: 'check_in', source_id: data?.id ?? undefined })
-      );
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({ text: transcriptText, source_type: 'check_in', source_id: data?.id ?? undefined }))
+        .catch(() => {/* non-critical: never surfaces to the person checking in */});
     }
     return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
   };
@@ -670,6 +670,9 @@ export default function CheckInFlow() {
       if (cancelled) return;
       if (error || !data) {
         setResumeNotFound(true);
+        // Stop the "back to your check-in plan" banner from sending anyone
+        // else back to this same dead id for the rest of its 6h window.
+        clearActiveCheckInPlan();
         return;
       }
       setSavedRowId(data.id);
@@ -888,7 +891,16 @@ export default function CheckInFlow() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => navigate('/check-in')}
+                    onClick={() => {
+                      // navigate('/check-in') alone wouldn't remount this
+                      // page (same pathname as the current ?resume=<id>
+                      // URL, and the route is keyed only on pathname), so
+                      // the stuck "not found" state has to be reset here
+                      // directly rather than relying on a fresh mount.
+                      setResumeNotFound(false);
+                      setPhase('chat');
+                      navigate('/check-in', { replace: true });
+                    }}
                     className="rounded-full px-6 py-3 text-[14px] font-medium"
                     style={{ background: FOREST, color: WHITE }}
                   >
@@ -903,7 +915,7 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}
                   personalizing={planPersonalizing}
-                  showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
+                  showFeedback={(() => { const steps = (feelingOkay && !wantsStepsAnyway) ? [] : (nextPlan?.steps ?? []); const done = new Set([...completedStepIds, ...doneRealLifeIds]); return steps.length > 0 && steps.every((s) => done.has(s.id)); })()}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}

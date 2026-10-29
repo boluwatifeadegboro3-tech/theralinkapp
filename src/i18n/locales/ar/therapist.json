@@ -209,7 +209,9 @@
     "aiSharingDeclinedFallback": "قام هذا العميل بإيقاف مشاركة الذكاء الاصطناعي مع معالجه.",
     "soapDraftReady": "مسودة SOAP جاهزة. عدّل حسب الحاجة.",
     "aiDraftReady": "مسودة الذكاء الاصطناعي جاهزة. عدّل حسب الحاجة.",
-    "draftFailedFallback": "تعذر إنشاء المسودة"
+    "draftFailedFallback": "تعذر إنشاء المسودة",
+    "customThemePlaceholder": "أضف موضوعك الخاص…",
+    "noDetailsRecorded": "لم يتم تسجيل أي تفاصيل."
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -292,7 +294,9 @@
       "goals": "أهداف العلاج",
       "observations": "الملاحظات",
       "sessions": "جلسات الفيديو",
-      "availability": "التوفر"
+      "availability": "التوفر",
+      "prep": "تحضير الجلسة",
+      "activity": "النشاط"
     },
     "goals": {
       "title": "أهداف العلاج",
@@ -420,7 +424,11 @@
     "acceptError": "خطأ في تأكيد الجلسة",
     "proposalDeclined": "تم رفض الاقتراح",
     "declineError": "خطأ في رفض الاقتراح",
-    "proposedOn": "اقترح في"
+    "proposedOn": "اقترح في",
+    "acceptErrorAlreadyHandled": "تم الرد على هذا الاقتراح بالفعل.",
+    "acceptErrorExpired": "انتهت صلاحية هذا الاقتراح. اطلب من معالجك إرسال موعد جديد.",
+    "acceptErrorNotFound": "لم يعد هذا الاقتراح موجودًا.",
+    "alreadyHandled": "تمت معالجة هذا الاقتراح بالفعل — جارٍ التحديث."
   },
   "verification": {
     "title": "حالة التحقق",
@@ -574,7 +582,29 @@
     "scheduleNotSet": "لم يتم تحديد الموعد",
     "today": "Today",
     "tomorrow": "Tomorrow",
-    "at": "at"
+    "at": "at",
+    "addNotePlaceholder": "سجّل ملاحظة حول هذه الدائرة…",
+    "anonymousMember": "عضو",
+    "incidentType": {
+      "boundary_violation": "انتهاك للحدود",
+      "harassment": "تحرّش",
+      "medical_advice": "نصيحة طبية",
+      "other": "أخرى",
+      "self_harm_language": "لغة تتعلق بإيذاء النفس",
+      "spam": "رسائل مزعجة"
+    },
+    "loggedByYou": "سجّلتها أنت",
+    "memberActive": "نشط",
+    "noMembers": "لا يوجد أعضاء بعد.",
+    "noReports": "لا توجد بلاغات لهذه الدائرة.",
+    "noteLogged": "تم تسجيل الملاحظة",
+    "paidOn": "دُفع في {{date}}",
+    "payoutHistory": "سجل المدفوعات",
+    "payoutHistoryDesc": "المدفوعات المجمَّعة لجلسات الإشراف التي قمت بها.",
+    "reportedBy": "أبلغ عنه {{name}}",
+    "sessionsLower": "جلسات",
+    "viewMembers": "الأعضاء",
+    "viewReports": "البلاغات"
   },
   "connectionsPage": {
     "metaTitle": "الاتصالات · ثيرالينك",
@@ -862,6 +892,13 @@
         "label": "أبدًا (يستخدمه العملاء بشكل مستقل)",
         "clientCopy": "لا يراجع معالجك إدخالاتك في Theralink. هذه المساحة مخصصة لتأملك الشخصي."
       }
+    },
+    "quietHours": {
+      "heading": "ساعات الهدوء",
+      "description": "اختر نافذة زمنية يومية لا يمكن للعملاء خلالها إرسال رسائل إليك.",
+      "from": "من",
+      "to": "إلى",
+      "timezoneNote": "استنادًا إلى المنطقة الزمنية الخاصة بك ({{timezone}})."
     }
   },
   "caseloadHealth": {
@@ -1722,29 +1759,13 @@
     "pleaseTryAgain": "يرجى المحاولة مرة أخرى.",
     "openWorkspace": "افتح مساحة العمل",
     "openWorkspaceDesc": "ملاحظات الجلسة وأجنداتها والواجبات والأدوات السريرية في مكان واحد.",
-    "defaultClientName": "عميل"
+    "defaultClientName": "عميل",
+    "moodLabel": "المزاج",
+    "stressLabel": "التوتر"
   },
   "sessionSavingsCard": {
     "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",
     "hero": "يوفّر المعالجون <1>حوالي 10–15 دقيقة</1> لكل جلسة بقراءة ملخص ما قبل الجلسة من ثيرالينك بدلاً من طلب استعراض من العملاء."
-  },
-  "submittedScreen": {
-    "cardTitle": "طلبك الآن مع فريق المراجعة السريرية لدينا",
-    "cardDescription": "شكراً لك على وقتك في تقديم الطلب. يقرأ كل طلب بعناية عضو من فريقنا.",
-    "applicationReceived": "تم استلام الطلب",
-    "signedInAs": "مسجَّل الدخول بـ <mono>{{email}}</mono>",
-    "submissionOnFile": "طلبك محفوظ بأمان في سجلاتنا.",
-    "reviewTimeTitle": "وقت المراجعة المعتاد",
-    "reviewTimeBody": "عادة خلال دقائق، وحتى 24 ساعة. نعطي أولوية للعناية على السرعة. قد تستغرق بعض الطلبات وقتاً أطول قليلاً.",
-    "whatsNextTitle": "ماذا يحدث بعد ذلك",
-    "whatsNextBody": "يتحقق مراجع سريري من مؤهلاتك، ثم تُفتح لوحة تحكم المعالج الخاصة بك تلقائياً عند تسجيل الدخول القادم.",
-    "howWeReachYouTitle": "كيف سنتواصل معك",
-    "howWeReachYouBody": "ستتلقى قراراً عبر البريد الإلكتروني. إذا احتجنا أي شيء آخر، سنكتب إليك مباشرة. يرجى عدم مراسلة الدعم للاستفسار عن الحالة.",
-    "whileYouWaitTitle": "أثناء انتظارك",
-    "whileYouWaitBody": "يسعدنا أن تجرّب ثيرالينك كما يجربه العملاء. إنها أسرع طريقة لفهم ما سيشعر به عملاؤك المستقبليون.",
-    "exploreWhileYouWait": "استكشف ثيرالينك أثناء انتظارك",
-    "contactSupport": "تواصل مع الدعم",
-    "orEmail": "أو راسلنا على <mail>info@theralinkapp.me</mail>"
   },
   "therapistDataExportCard": {
     "downloadMyData": "تنزيل بياناتي",
@@ -1928,7 +1949,11 @@
     "viewPendingRequests": "عرض الطلبات المعلقة",
     "viewProfile": "عرض الملف الشخصي",
     "loadErrorTitle": "تعذر تحميل المعالجين",
-    "loadErrorDesc": "حدث خطأ أثناء تحميل دليل المعالجين. يرجى المحاولة مرة أخرى."
+    "loadErrorDesc": "حدث خطأ أثناء تحميل دليل المعالجين. يرجى المحاولة مرة أخرى.",
+    "cancelErrorDesc": "حدث خطأ ما أثناء إلغاء طلبك. يُرجى المحاولة مرة أخرى.",
+    "cancelErrorTitle": "تعذّر إلغاء الطلب",
+    "requestErrorDesc": "حدث خطأ ما أثناء إرسال طلبك. يُرجى المحاولة مرة أخرى.",
+    "requestErrorTitle": "تعذّر إرسال الطلب"
   },
   "pending": {
     "signOut": "تسجيل الخروج",
@@ -1958,6 +1983,20 @@
       "description": "لم نتمكن من الموافقة على طلبك في الوقت الحالي.",
       "reasonLabel": "السبب",
       "reapply": "أعد التقديم"
+    },
+    "publicListing": {
+      "title": "لم يتم إدراجك علنيًا بعد",
+      "body": "تم حفظ ملفك الشخصي — بما في ذلك ما إذا كنت تقبل عملاء جدد — لكنه لن يظهر في صفحة البحث عن معالج حتى تتم الموافقة على طلبك."
+    },
+    "revoked": {
+      "title": "تمت إزالة صلاحية المعالج",
+      "description": "تمت إزالة وصولك إلى لوحة المعالج. لا يزال بإمكانك استخدام Theralink كعميل، أو التقديم مرة أخرى أدناه.",
+      "reapply": "إعادة التقديم"
+    },
+    "error": {
+      "title": "تعذّر تحميل حالة طلبك",
+      "description": "حدث خطأ أثناء التحقق من طلبك. قد يكون بسبب اتصالك أو من جانبنا.",
+      "retry": "حاول مرة أخرى"
     }
   },
   "profilePage": {
@@ -2004,7 +2043,8 @@
       "notAccepting": "لا يقبل عملاء جدد الآن.",
       "joinWaitlist": "أعلمني عندما يعاودون القبول",
       "onWaitlist": "أنت في قائمة الانتظار — سنعلمك",
-      "leaveWaitlist": "مغادرة قائمة الانتظار"
+      "leaveWaitlist": "مغادرة قائمة الانتظار",
+      "gateNotice": "قبل أن تتمكن من طلب التواصل، نطلب من كل عميل تعبئة نموذج استقبال قصير حتى يفهم {{name}} وضعك منذ أول رسالة."
     },
     "toasts": {
       "requestSentTitle": "تم إرسال الطلب",
@@ -2016,7 +2056,9 @@
       "cancelFailed": "فشل إلغاء الطلب.",
       "waitlistJoinedTitle": "أنت في قائمة الانتظار",
       "waitlistJoinedDesc": "سنرسل لك بريدًا إلكترونيًا بمجرد أن يبدؤوا بقبول عملاء جدد مرة أخرى.",
-      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار"
+      "waitlistLeftTitle": "تمت الإزالة من قائمة الانتظار",
+      "alreadyConnected": "أنت متصل بالفعل بهذا المعالج.",
+      "alreadyPending": "لديك بالفعل طلب معلق مع هذا المعالج."
     },
     "verifiedBadge": "موثّق",
     "yearsExperience": "أكثر من {{years}} سنوات خبرة",
@@ -2197,9 +2239,18 @@
       "qualificationsHint": "اختياري لكن موصى به. العملاء يثقون بالمؤهلات المدرجة.",
       "qualificationsPlaceholder": "مثال: ماجستير في علم نفس الإرشاد",
       "add": "إضافة",
-      "yearsExperienceLabel": "سنوات الخبرة",
-      "yearsExperienceHint": "اختياري.",
-      "yearsExperiencePlaceholder": "مثال: 8"
+      "yearsExperienceLabel": "سنوات الخبرة (مطلوب)",
+      "yearsExperienceHint": "يراها العملاء في ملفك الشخصي.",
+      "yearsExperiencePlaceholder": "مثال: 8",
+      "agreementCheckboxPrefix": "لقد قرأت ووافقت على",
+      "agreementLinkText": "اتفاقية المعالِج",
+      "govIdHint": "تُستخدم مرة واحدة للتحقق من هويتك قبل الموافقة. محفوظة بأمان — لا تُعرض للعملاء أبدًا.",
+      "govIdLabel": "هوية حكومية *",
+      "govIdReplace": "استبدال الهوية",
+      "govIdTooLargeDesc": "يُرجى رفع ملف أصغر من 10 ميجابايت.",
+      "govIdTooLargeTitle": "الملف كبير جدًا",
+      "govIdUpload": "رفع الهوية",
+      "govIdUploading": "جارٍ الرفع…"
     },
     "step3": {
       "photoLabel": "صورة الملف الشخصي *",
@@ -2224,7 +2275,7 @@
       "optionalHint": "اختياري.",
       "feePlaceholder": "مثال: 60",
       "slidingScaleLabel": "تسعير متدرج متاح",
-      "availabilityLabel": "الأوقات المعتادة",
+      "availabilityLabel": "الأوقات المعتادة *",
       "acceptingClientsLabel": "يقبل عملاء جدد حالياً"
     },
     "step4": {
@@ -2441,7 +2492,11 @@
       "bioMax": "الحد الأقصى 1200 حرف",
       "whoIWorkWithRequired": "يرجى وصف من تعمل معهم بشكل أفضل",
       "availabilitySummaryRequired": "يرجى إضافة ملخص قصير لأوقات توفرك",
-      "hourlyRateRequired": "السعر بالساعة مطلوب"
+      "hourlyRateRequired": "السعر بالساعة مطلوب",
+      "firstSessionExpectationsRequired": "أخبر العملاء بما يمكن توقعه في الجلسة الأولى (10 أحرف على الأقل)",
+      "treatmentPhilosophyRequired": "شارك شيئًا عن فلسفتك العلاجية (10 أحرف على الأقل)",
+      "welcomeMessageRequired": "أضف رسالة ترحيب قصيرة لملفك الشخصي (10 أحرف على الأقل)",
+      "availabilityWindowsRequired": "يرجى تحديد وقت واحد على الأقل تكون فيه متاحًا بشكل عام"
     },
     "wizardSteps": {
       "account": "الحساب",
@@ -2581,7 +2636,8 @@
         "availabilitySummaryPlaceholder": "مثال: أمسيات أيام الأسبوع عبر الإنترنت، بعد ظهر الثلاثاء والخميس حضورياً.",
         "currencyRateLabel": "العملة والسعر بالساعة *",
         "currencyPlaceholder": "العملة",
-        "ratePlaceholder": "150"
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "اضغط على الأوقات التي تكون فيها متاحًا بشكل عام لرؤية العملاء. يظهر هذا في ملفك الشخصي العام، ويمكنك تعديله في أي وقت."
       },
       "sub6": {
         "intro": "كل ما هنا اختياري. الحقول التي تملأها ستظهر في ملفك العام وتساعد العملاء على تحديد ما إذا كنت الخيار المناسب.",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "وضع علامة كغير مدفوع",
     "fetchError": "تعذّر تحميل الرسوم. يرجى المحاولة مرة أخرى.",
     "updateError": "تعذّر تحديث الرسوم. يرجى المحاولة مرة أخرى."
+  },
+  "clientDetailPanel": {
+    "overview": "نظرة عامة",
+    "chat": "الدردشة",
+    "chatUnavailableExternal": "الدردشة غير متاحة للعملاء الخارجيين (غير المسجلين في Theralink)."
   }
 }

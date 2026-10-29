@@ -89,7 +89,8 @@
     "section13Title": "13. Kontakt",
     "section13Intro": "Bei Fragen zu dieser Richtlinie oder Ihren Daten:",
     "section13Email": "E-Mail: <1>info@theralinkapp.me</1>",
-    "section13Location": "Standort: Vereinigtes Königreich"
+    "section13Location": "Standort: Vereinigtes Königreich",
+    "section8Ai": "Ein Anbieter für KI-Verarbeitung (derzeit das Lovable AI Gateway), der zur Erstellung von Check-in-Fragen, Reflexionen und Theras Chat-Antworten verwendet wird - Ihre Check-in- und Chat-Inhalte werden im Rahmen einer Auftragsverarbeitungsvereinbarung an diesen Anbieter gesendet, um diese Antworten zu erzeugen, und werden nicht zum Training seiner Modelle verwendet"
   },
   "terms": {
     "brandName": "Theralink",
@@ -1007,8 +1008,7 @@
     "pageDescription": "Wie Theralink Informationen zur psychischen Gesundheit speichert, verschlüsselt und schützt, wer darauf zugreifen kann, und wie KI verantwortungsvoll eingesetzt wird.",
     "title": "Sicherheit & Datenschutz",
     "lastReviewed": "Zuletzt überprüft: {{date}}",
-    "intro": "Informationen zur psychischen Gesundheit verdienen den höchsten Schutz. Theralink wurde mit Sicherheit und Datenschutz als Kernprinzipien konzipiert, damit die Informationen, die uns Menschen anvertrauen, privat, kontrolliert und sicher bleiben. Diese Seite wird vom Theralink-Team gepflegt und beschreibt die Kontrollen, die wir derzeit einsetzen."
-    ,
+    "intro": "Informationen zur psychischen Gesundheit verdienen den höchsten Schutz. Theralink wurde mit Sicherheit und Datenschutz als Kernprinzipien konzipiert, damit die Informationen, die uns Menschen anvertrauen, privat, kontrolliert und sicher bleiben. Diese Seite wird vom Theralink-Team gepflegt und beschreibt die Kontrollen, die wir derzeit einsetzen.",
     "section1": {
       "title": "Wie Ihre Daten gespeichert werden",
       "body": "Klienteninformationen werden auf verwalteter Cloud-Infrastruktur gespeichert (Supabase, über Lovable Cloud), geschützt durch Verschlüsselung bei der Übertragung, Verschlüsselung im Ruhezustand, sichere Authentifizierung, Zugriffsregeln auf Datenbankebene und branchenübliche Betriebspraktiken."

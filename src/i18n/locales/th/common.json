@@ -138,16 +138,25 @@
     "colTherapists": "สำหรับนักบำบัด",
     "colLegal": "ข้อกฎหมาย",
     "linkHowItWorks": "วิธีการทำงาน",
-    "linkPrivacy": "ความเป็นส่วนตัว",
     "linkGetStarted": "เริ่มต้นใช้งาน",
-    "linkTherapistPage": "หน้าสำหรับนักบำบัด",
+    "linkTherapistPage": "สมัครเป็นนักบำบัด",
     "linkEarlyAccess": "สิทธิ์เข้าใช้งานก่อนใคร",
     "linkPrivacyPolicy": "นโยบายความเป็นส่วนตัว",
     "linkTerms": "ข้อกำหนดการใช้งาน",
     "linkGdpr": "แถลงการณ์ GDPR",
     "builtFor": "สร้างขึ้นเพื่อนักบำบัดและผู้รับบริการของพวกเขา · สหราชอาณาจักร",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "คำถามที่พบบ่อย",
+    "linkTherapistHowItWorks": "วิธีการทำงาน",
+    "linkTherapistPricing": "ราคา",
+    "linkTrustCentre": "ศูนย์ความน่าเชื่อถือ",
+    "linkOfficialTheralink": "Theralink อย่างเป็นทางการ",
+    "linkSecurityPrivacy": "ความปลอดภัยและความเป็นส่วนตัว",
+    "linkClinicalEvidence": "หลักฐานทางคลินิก",
+    "linkAiTransparency": "ความโปร่งใสของ AI",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "การตอบสนองต่อเหตุการณ์"
   },
   "questionnaire": {
     "somethingElse": "อย่างอื่น...",
@@ -418,10 +427,6 @@
     "notApprovedExplanation": "หลังจากตรวจสอบใบสมัครของคุณแล้ว เราไม่สามารถอนุมัติได้ในขณะนี้ อาจเนื่องมาจากข้อมูลที่ขาดหายไป ข้อกำหนดในการยืนยันตัวตน หรือเกณฑ์คุณสมบัติปัจจุบันของเรา",
     "feedback": "ความคิดเห็น",
     "updateAndReapply": "อัปเดตใบสมัครและสมัครใหม่",
-    "reapplyFromStart": "สมัครใหม่ตั้งแต่ต้น",
-    "reapplyDesc": "ใบสมัครใหม่ของคุณจะเริ่มต้นใหม่ทั้งหมด",
-    "errorTitle": "เกิดข้อผิดพลาด",
-    "couldNotStartNewApplication": "ไม่สามารถเริ่มใบสมัครใหม่ได้",
     "believeErrorContact": "หากคุณเชื่อว่าการตัดสินใจนี้ผิดพลาด <link>ติดต่อทีมงาน Theralink</link>",
     "contactTheralinkTeam": "ติดต่อทีมงาน Theralink",
     "startApplication": "เริ่มใบสมัครของคุณ",
@@ -482,7 +487,12 @@
     "meta": {
       "title": "สำหรับนักบำบัด",
       "description": "เข้าร่วมเครือข่ายนักบำบัดของ Theralink — สนับสนุนผู้รับบริการระหว่างเซสชันด้วยการเตรียมเซสชันที่ขับเคลื่อนด้วย AI เครื่องมือที่มอบหมายได้ และข้อมูลเชิงลึกแบบเรียลไทม์ สมัครได้ฟรี"
-    }
+    },
+    "applicationRevoked": "สิทธิ์นักบำบัดถูกลบออก",
+    "accessRemovedTitle": "สิทธิ์นักบำบัดของคุณถูกลบออกแล้ว",
+    "accessRemovedExplanation": "สิทธิ์เข้าถึงคอนโซลนักบำบัดของคุณถูกลบออกแล้ว คุณยังคงใช้ Theralink ในฐานะลูกค้าได้ หรือติดต่อเราหากมีคำถาม",
+    "statusCheckFailed": "เกิดข้อผิดพลาดขณะตรวจสอบใบสมัครของคุณ อาจเป็นเพราะการเชื่อมต่อของคุณหรือฝั่งเรา",
+    "tryAgain": "ลองอีกครั้ง"
   },
   "questionnaireQuestions": {
     "intent": {

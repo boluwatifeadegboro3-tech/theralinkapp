@@ -639,7 +639,11 @@
     "anchor03Placeholder": "我在这里，此刻就是现在。",
     "slowBodyScan": "缓慢的身体扫描",
     "talkToThera": "和Thera聊聊",
-    "howItWorks": "三个回到房间的小锚点：说出你在哪里，注意一件仍然真实的事情，并把它写下来。当感官找到真实的东西可以依附时，解离感会减轻。"
+    "howItWorks": "三个回到房间的小锚点：说出你在哪里，注意一件仍然真实的事情，并把它写下来。当感官找到真实的东西可以依附时，解离感会减轻。",
+    "anchor02Placeholder": "你注意到了什么？",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳过此步骤",
+    "continueStep": "继续"
   },
   "anger": {
     "menuHeadingPlain": "愤怒是",
@@ -675,7 +679,9 @@
     "underneathWord6": "未被满足的需要",
     "namingEnough": "说出它的名字就够了，不需要给出答案。",
     "howItWorks": "愤怒在能说出来之前需要一个去处。动一动身体90秒，不加筛选地写下来，或说出它底下藏着什么——此刻最真实的那个。",
-    "imDone": "我完成了"
+    "imDone": "我完成了",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳过此步骤"
   },
   "lonely": {
     "headingPlain": "孤独是一种真实的痛。",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "不能替代真实的联结，但此刻可以是一种陪伴。",
     "enoughForNow": "现在这样就够了",
     "done": "你把它说了出来，这不是没有意义的。",
-    "howItWorks": "三种减少孤独感的方式：写下你想对某人说的话，即使从不发出；在圈子里找人；或和Thera聊聊。随便做一种，顺序不限。"
+    "howItWorks": "三个步骤，一次一个：写下你想对某人说的话，哪怕永远不会发出去；接着在现实生活中尝试一次小小的联系；然后和 Thera 聊聊，她一直都在。需要时随时可以跳过某个步骤。",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳过此步骤"
   },
   "panicky": {
     "headingPlain": "你的身体正在拉响警报。",

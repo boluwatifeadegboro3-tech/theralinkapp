@@ -1,7 +1,10 @@
+import { BrandLoader } from '@/components/BrandLoader';
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
+import { Plus, ArrowLeft } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
@@ -17,13 +20,13 @@ const BREATH_SECONDS = 40;
 export default function Overwhelmed() {
   const { t, i18n } = useTranslation('moments');
   usePageMeta({ title: t('overwhelmed.pageMeta.title'), description: '' });
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
 
-  const [step, setStep] = useState<Step>('settle');
-  const [items, setItems] = useState<string[]>(['']);
-  const [plan, setPlan] = useState<{ pick: string; step: string; why: string } | null>(null);
+  const [step, setStep] = useMomentState<Step>('step', 'settle');
+  const [items, setItems] = useMomentState<string[]>('items', ['']);
+  const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
   const [animateIn, setAnimateIn] = useState(false);
@@ -74,6 +77,7 @@ export default function Overwhelmed() {
     } catch {
       // soft fail. setting it down is the medicine
     }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: text.trim(), source_type: 'tool_entry' }));
   };
 
   const decideForMe = async () => {
@@ -89,11 +93,21 @@ export default function Overwhelmed() {
       why: t('overwhelmed.fallback.why'),
     };
     try {
-      const { data } = await supabase.functions.invoke('overwhelm-next-step', {
-        body: { items: filtered, language: i18n.language },
-      });
-      if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
-        result = data as any;
+      const controller = new AbortController();
+      // Margin above the edge function's own 9s watchdog — this is strictly
+      // a backstop for a hang before the request even reaches the function
+      // (network/proxy-level), which the server watchdog can't cover.
+      const watchdog = setTimeout(() => controller.abort(), 11000);
+      try {
+        const { data } = await supabase.functions.invoke('overwhelm-next-step', {
+          body: { items: filtered, language: i18n.language },
+          signal: controller.signal,
+        });
+        if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
+          result = data as any;
+        }
+      } finally {
+        clearTimeout(watchdog);
       }
     } catch {
       // deterministic fallback above already stands
@@ -102,6 +116,16 @@ export default function Overwhelmed() {
     void persist('overwhelm_next_step', result.step);
     setStep('plan');
   };
+
+  // A reload/revisit while a request was stuck in flight would otherwise
+  // leave this restored straight into a frozen 'thinking' spinner with no
+  // way out (step is persisted before the call starts). Retry instead —
+  // items is restored from the same persisted state, and the watchdogs
+  // above now guarantee this resolves within ~11s even in the worst case.
+  useEffect(() => {
+    if (step === 'thinking') void decideForMe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <MomentChrome background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)">
@@ -135,9 +159,7 @@ export default function Overwhelmed() {
             <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
               {t('overwhelmed.settleSubtitle')}
             </p>
-            <p className="text-[12.5px] mt-2" style={{ color: 'hsl(var(--ink-muted))' }}>
-              ⓘ {t('overwhelmed.howItWorks')}
-            </p>
+            <MomentHowTo>{t('overwhelmed.howItWorks')}</MomentHowTo>
           </>
         )}
         {step === 'offload' && (
@@ -155,8 +177,8 @@ export default function Overwhelmed() {
               width: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
               height: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
               transitionDuration: !animateIn ? '0ms' : phase === 'hold' ? '400ms' : '3800ms',
-              background: 'radial-gradient(circle, rgba(74,124,106,0.22) 0%, rgba(74,124,106,0.06) 70%)',
-              border: '1px solid rgba(74,124,106,0.3)',
+              background: 'radial-gradient(circle, hsl(var(--sage) / 0.22) 0%, hsl(var(--sage) / 0.06) 70%)',
+              border: '1px solid hsl(var(--sage) / 0.3)',
             }}
           />
           <p className="mt-8 text-[15px]" style={{ color: INK }}>
@@ -183,7 +205,7 @@ export default function Overwhelmed() {
               <div
                 key={i}
                 className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-card"
-                style={{ border: '1px solid rgba(74,124,106,0.18)' }}
+                style={{ border: '1px solid hsl(var(--sage) / 0.18)' }}
               >
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SAGE }} />
                 <input
@@ -200,7 +222,7 @@ export default function Overwhelmed() {
               onClick={add}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-[13px]"
               style={{
-                border: '1px dashed rgba(74,124,106,0.4)',
+                border: '1px dashed hsl(var(--sage) / 0.4)',
                 color: SAGE,
                 background: 'transparent',
               }}
@@ -237,7 +259,7 @@ export default function Overwhelmed() {
 
       {step === 'thinking' && (
         <div className="flex-1 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
+          <BrandLoader className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.thinkingLabel')}
           </p>
@@ -249,7 +271,7 @@ export default function Overwhelmed() {
           {plan.pick && (
             <div
               className="mt-4 px-4 py-3 rounded-2xl bg-card"
-              style={{ border: '1px solid rgba(74,124,106,0.22)' }}
+              style={{ border: '1px solid hsl(var(--sage) / 0.22)' }}
             >
               <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
                 {t('overwhelmed.theOneToHold')}
@@ -260,7 +282,7 @@ export default function Overwhelmed() {
 
           <div
             className="mt-3 px-4 py-4 rounded-2xl"
-            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)' }}
+            style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)' }}
           >
             <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: SAGE }}>
               {t('overwhelmed.yourNextStep')}

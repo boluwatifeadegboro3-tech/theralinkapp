@@ -314,16 +314,25 @@
     "colTherapists": "للمعالجين",
     "colLegal": "قانوني",
     "linkHowItWorks": "كيف يعمل",
-    "linkPrivacy": "الخصوصية",
     "linkGetStarted": "ابدأ الآن",
-    "linkTherapistPage": "صفحة المعالج",
+    "linkTherapistPage": "كن معالجًا",
     "linkEarlyAccess": "وصول مبكر",
     "linkPrivacyPolicy": "سياسة الخصوصية",
     "linkTerms": "شروط الاستخدام",
     "linkGdpr": "إشعار GDPR",
     "builtFor": "بُني للمعالجين وعملائهم · المملكة المتحدة",
     "badgeGdpr": "GDPR",
-    "badgeUk": "المملكة المتحدة"
+    "badgeUk": "المملكة المتحدة",
+    "linkFaq": "الأسئلة الشائعة",
+    "linkTherapistHowItWorks": "كيف يعمل",
+    "linkTherapistPricing": "الأسعار",
+    "linkTrustCentre": "مركز الثقة",
+    "linkOfficialTheralink": "Theralink الرسمي",
+    "linkSecurityPrivacy": "الأمان والخصوصية",
+    "linkClinicalEvidence": "الأدلة السريرية",
+    "linkAiTransparency": "شفافية الذكاء الاصطناعي",
+    "linkDpia": "تقييم أثر حماية البيانات",
+    "linkIncidentResponse": "الاستجابة للحوادث"
   },
   "contactPage": {
     "title": "تواصل معنا",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "بعد مراجعة طلبك، لا يمكننا الموافقة عليه في الوقت الحالي. قد يعود ذلك لمعلومات ناقصة، أو متطلبات توثيق، أو معايير الأهلية الحالية لدينا.",
     "feedback": "ملاحظات",
     "updateAndReapply": "حدّث الطلب وأعد التقديم",
-    "reapplyFromStart": "أعد التقديم من البداية",
-    "reapplyDesc": "سيبدأ طلبك الجديد من الصفر.",
-    "errorTitle": "خطأ",
-    "couldNotStartNewApplication": "تعذّر بدء طلب جديد.",
     "believeErrorContact": "إذا كنت تعتقد أن هذا القرار خاطئ، <link>تواصل مع فريق ثيرالينك</link>.",
     "contactTheralinkTeam": "تواصل مع فريق ثيرالينك",
     "startApplication": "ابدأ طلبك",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "للمعالجين",
       "description": "انضم إلى شبكة معالجي Theralink — ادعم عملاءك بين الجلسات بأدوات تحضير جلسات مدعومة بالذكاء الاصطناعي ورؤى فورية. التقديم مجاني."
-    }
+    },
+    "applicationRevoked": "تمت إزالة صلاحية المعالج",
+    "accessRemovedTitle": "تمت إزالة صلاحيتك كمعالج",
+    "accessRemovedExplanation": "تمت إزالة وصولك إلى لوحة المعالج. لا يزال بإمكانك استخدام Theralink كعميل، أو التواصل معنا إذا كانت لديك أسئلة.",
+    "statusCheckFailed": "حدث خطأ أثناء التحقق من طلبك. قد يكون بسبب اتصالك أو من جانبنا.",
+    "tryAgain": "حاول مرة أخرى"
   },
   "lensToggle": {
     "ariaLabel": "تصفية حسب ما تركز عليه",

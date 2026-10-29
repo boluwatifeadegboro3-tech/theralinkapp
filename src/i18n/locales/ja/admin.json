@@ -208,7 +208,13 @@
     "submitted": "提出済み",
     "insurance": "保険",
     "certifications": "資格・認定",
-    "noDocuments": "書類がアップロードされていません。"
+    "noDocuments": "書類がアップロードされていません。",
+    "attachmentsLabel": "添付資料",
+    "governmentIdLabel": "公的身分証明書",
+    "headshotLabel": "顔写真",
+    "identitySection": "本人確認",
+    "noAttachments": "添付資料はアップロードされていません。",
+    "noGovernmentId": "公的身分証明書はアップロードされていません。"
   },
   "circleWaitlistTab": {
     "title": "サークルのウェイトリスト",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "却下理由を任意で入力できます。この内容は申請者に表示されます。",
     "rejectReasonPlaceholder": "却下理由(任意)",
     "cancel": "キャンセル",
-    "rejectApplicationBtn": "申請を却下する"
+    "rejectApplicationBtn": "申請を却下する",
+    "rejectionReasonInlineLabel": "理由",
+    "reviewedOnLabel": "審査済み",
+    "toastApproveMissingFields": "まだ承認できません - 必須項目が未入力です: {{fields}}"
   },
   "credentialReview": {
     "dialogTitle": "資格申請の確認",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "サークル管理",
-    "description": "ピアサークルにアジェンダテンプレートとモデレーターを割り当てます。",
+    "description": "アジェンダテンプレートとモデレーターを割り当て、各サークルのメンバーを管理します。",
     "agendaTemplateLabel": "アジェンダテンプレート",
     "selectAgendaPlaceholder": "アジェンダを選択",
     "noAgenda": "アジェンダなし",
     "moderatorLabel": "モデレーター",
     "noModerator": "モデレーターなし",
-    "noCirclesFound": "サークルが見つかりません。"
+    "noCirclesFound": "サークルが見つかりません。",
+    "membersHeading": "メンバー（{{count}}）",
+    "noMembers": "まだメンバーがいません。",
+    "statusActive": "アクティブ",
+    "statusWaitlist": "ウェイトリスト",
+    "statusObserver": "オブザーバー",
+    "removeMemberAria": "{{name}}をこのサークルから削除",
+    "addMemberPlaceholder": "メンバーを追加…",
+    "addMemberButton": "追加",
+    "toastAdded": "メンバーを追加しました",
+    "toastAddedDesc": "このサークルに追加されました。",
+    "toastAddFailed": "メンバーを追加できませんでした",
+    "toastRemoved": "メンバーを削除しました",
+    "toastRemovedDesc": "このサークルから削除されました。",
+    "toastRemoveFailed": "メンバーを削除できませんでした",
+    "unknownMember": "不明なメンバー"
   },
   "tracksTab": {
     "title": "トラック割り当て",

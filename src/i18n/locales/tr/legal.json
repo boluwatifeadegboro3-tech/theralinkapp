@@ -89,7 +89,8 @@
     "section13Title": "13. İletişim",
     "section13Intro": "Bu politika veya verileriniz hakkında sorularınız varsa:",
     "section13Email": "E-posta: <1>info@theralinkapp.me</1>",
-    "section13Location": "Konum: Birleşik Krallık"
+    "section13Location": "Konum: Birleşik Krallık",
+    "section8Ai": "Check-in soruları, yansımalar ve Thera'nın sohbet yanıtlarını oluşturmak için kullanılan bir yapay zekâ işleme sağlayıcısı (şu anda Lovable AI Gateway) — check-in ve sohbet içeriğin, bir veri işleme sözleşmesi kapsamında bu yanıtları üretmek amacıyla bu sağlayıcıya gönderilir ve sağlayıcının modellerini eğitmek için kullanılmaz"
   },
   "terms": {
     "brandName": "Theralink",

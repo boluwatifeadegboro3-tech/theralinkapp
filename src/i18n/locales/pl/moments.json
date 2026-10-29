@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Jestem tutaj. To jest teraz.",
     "slowBodyScan": "Powolne skanowanie ciała",
     "talkToThera": "Porozmawiaj z Therą",
-    "howItWorks": "Trzy małe kotwice z powrotem do pokoju: nazwij, gdzie jesteś, zauważ jedną rzecz, która wciąż jest prawdziwa, i zapisz ją. Dysocjacja słabnie, gdy twoje zmysły mają coś realnego, czego mogą się uchwycić."
+    "howItWorks": "Trzy małe kotwice z powrotem do pokoju: nazwij, gdzie jesteś, zauważ jedną rzecz, która wciąż jest prawdziwa, i zapisz ją. Dysocjacja słabnie, gdy twoje zmysły mają coś realnego, czego mogą się uchwycić.",
+    "anchor02Placeholder": "Co zauważyłeś?",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok",
+    "continueStep": "Kontynuuj"
   },
   "anger": {
     "menuHeadingPlain": "Złość to",
@@ -675,7 +679,9 @@
     "underneathWord6": "niezaspokojona potrzeba",
     "namingEnough": "samo nazwanie wystarczy. odpowiedź nie jest wymagana.",
     "howItWorks": "Gniew potrzebuje miejsca, dokąd może pójść, zanim zacznie mówić. Poruszaj ciałem przez 90 sekund, pisz bez filtrowania, albo nazwij, co jest pod spodem — co teraz wydaje się najprawdziwsze.",
-    "imDone": "Skończyłem/am"
+    "imDone": "Skończyłem/am",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok"
   },
   "lonely": {
     "headingPlain": "Samotność to prawdziwy ból.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Nie zastępuje prawdziwej więzi. Tylko obecność w tej chwili.",
     "enoughForNow": "na razie wystarczy",
     "done": "Powiedziałeś/aś to gdzieś. To niemało.",
-    "howItWorks": "Trzy sposoby, by czuć się mniej samotnym: napisz, co powiedziałbyś komuś, nawet jeśli nigdy tego nie wyślesz; znajdź ludzi w Kręgu; albo porozmawiaj o tym z Therą. Zrób jedno z nich, w dowolnej kolejności."
+    "howItWorks": "Trzy kroki, jeden po drugim: napisz, co powiedziałbyś komuś, nawet jeśli nigdy tego nie wyślesz; potem poszukaj jednej małej więzi w prawdziwym życiu; następnie porozmawiaj o tym z Therą, zawsze dostępną potem. Pomiń krok, kiedy tylko potrzebujesz.",
+    "stepProgress": "Krok {{current}} z {{total}}",
+    "skipStep": "Pomiń ten krok"
   },
   "panicky": {
     "headingPlain": "Twoje ciało bije na alarm.",

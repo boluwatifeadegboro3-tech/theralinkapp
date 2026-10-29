@@ -208,7 +208,13 @@
     "submitted": "Eingereicht",
     "insurance": "Versicherung",
     "certifications": "Zertifizierungen",
-    "noDocuments": "Keine Dokumente hochgeladen."
+    "noDocuments": "Keine Dokumente hochgeladen.",
+    "attachmentsLabel": "Zusätzliche Anhänge",
+    "governmentIdLabel": "Amtlicher Ausweis",
+    "headshotLabel": "Porträtfoto",
+    "identitySection": "Identitätsprüfung",
+    "noAttachments": "Keine Anhänge hochgeladen.",
+    "noGovernmentId": "Kein amtlicher Ausweis hochgeladen."
   },
   "circleWaitlistTab": {
     "title": "Kreis-Wartelisten",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Geben Sie optional einen Grund für die Ablehnung an. Dieser wird für den Bewerber sichtbar sein.",
     "rejectReasonPlaceholder": "Grund für die Ablehnung (optional)",
     "cancel": "Abbrechen",
-    "rejectApplicationBtn": "Bewerbung Ablehnen"
+    "rejectApplicationBtn": "Bewerbung Ablehnen",
+    "rejectionReasonInlineLabel": "Grund",
+    "reviewedOnLabel": "Geprüft",
+    "toastApproveMissingFields": "Noch nicht genehmigungsfähig - fehlende Pflichtfelder: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Qualifikationsnachweis Prüfen",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Kreisverwaltung",
-    "description": "Weisen Sie Agenda-Vorlagen und Moderatoren den Peer-Circles zu.",
+    "description": "Weisen Sie Agenda-Vorlagen und Moderatoren zu und verwalten Sie die Mitglieder jedes Kreises.",
     "agendaTemplateLabel": "Agenda-Vorlage",
     "selectAgendaPlaceholder": "Agenda auswählen",
     "noAgenda": "Keine Agenda",
     "moderatorLabel": "Moderator",
     "noModerator": "Kein Moderator",
-    "noCirclesFound": "Keine Kreise gefunden."
+    "noCirclesFound": "Keine Kreise gefunden.",
+    "membersHeading": "Mitglieder ({{count}})",
+    "noMembers": "Noch keine Mitglieder.",
+    "statusActive": "Aktiv",
+    "statusWaitlist": "Warteliste",
+    "statusObserver": "Beobachter",
+    "removeMemberAria": "{{name}} aus diesem Kreis entfernen",
+    "addMemberPlaceholder": "Mitglied hinzufügen…",
+    "addMemberButton": "Hinzufügen",
+    "toastAdded": "Mitglied hinzugefügt",
+    "toastAddedDesc": "Wurde diesem Kreis hinzugefügt.",
+    "toastAddFailed": "Mitglied konnte nicht hinzugefügt werden",
+    "toastRemoved": "Mitglied entfernt",
+    "toastRemovedDesc": "Wurde aus diesem Kreis entfernt.",
+    "toastRemoveFailed": "Mitglied konnte nicht entfernt werden",
+    "unknownMember": "Unbekanntes Mitglied"
   },
   "tracksTab": {
     "title": "Track-Zuweisungen",

@@ -13,6 +13,8 @@
     "messagingPaused": "Messaging paused",
     "messagingPausedBodyWithNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink> or call <emergency>{{emergencyNumber}}</emergency>.",
     "messagingPausedBodyNoNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink>.",
+    "messagingDisabledTitle": "Messaging isn't available right now",
+    "messagingDisabledBody": "Your therapist has chat messaging turned off between sessions. Existing chat history is still visible — bring this up at your next session if you'd like to use it.",
     "messagePlaceholder": "Type a message...",
     "sendMessageAria": "Send message",
     "willSeeThisNote": "Your therapist will see this when they next open Theralink, typically before your next session.",
@@ -29,7 +31,10 @@
     "sendErrorTitle": "Error",
     "sendErrorDescription": "Failed to send message",
     "hours24_7": "24 hours, every day",
-    "emergencyLabel": "Emergency services"
+    "emergencyLabel": "Emergency services",
+    "quietHoursTitle": "Your therapist is unavailable right now",
+    "quietHoursBody": "Your therapist doesn't receive messages between {{start}} and {{end}}. Existing chat history is still visible — bring this up at your next session if you'd like to use it.",
+    "quietHoursNotice": "Your therapist doesn't receive messages between {{start}} and {{end}}."
   },
   "videoSessionCard": {
     "cancelled": "Cancelled",

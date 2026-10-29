@@ -15,10 +15,15 @@ import {
 interface Props {
   value: UserLifeExperience[];
   onChange: (next: UserLifeExperience[]) => void;
+  /** Optional note per selected item, keyed like Focus Areas' context. */
+  details?: Record<string, string>;
+  onDetailsChange?: (next: Record<string, string>) => void;
 }
 
-export function LifeExperienceStep({ value, onChange }: Props) {
+export function LifeExperienceStep({ value, onChange, details = {}, onDetailsChange }: Props) {
   const { t } = useTranslation('common');
+  // Only one group open at a time — opening another closes the last.
+  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(null);
   const byGroup = useMemo(() => {
     const map = new Map<LifeExperienceGroup, Set<string>>();
     value.forEach((v) => map.set(v.group, new Set(v.items)));
@@ -59,6 +64,10 @@ export function LifeExperienceStep({ value, onChange }: Props) {
             group={group}
             byGroup={byGroup}
             toggle={toggle}
+            open={openGroup === group.id}
+            onToggleOpen={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
+            details={details}
+            onDetailsChange={onDetailsChange}
           />
         ))}
       </div>
@@ -70,11 +79,14 @@ interface GroupBlockProps {
   group: LifeExperienceGroupDef;
   byGroup: Map<LifeExperienceGroup, Set<string>>;
   toggle: (group: LifeExperienceGroup, itemId: string) => void;
+  open: boolean;
+  onToggleOpen: () => void;
+  details: Record<string, string>;
+  onDetailsChange?: (next: Record<string, string>) => void;
 }
 
-function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
+function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDetailsChange }: GroupBlockProps) {
   const { t } = useTranslation('common');
-  const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
   const customItems: string[] = Array.from(items ?? []).filter((id) => id.startsWith('custom:'));
@@ -88,7 +100,7 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
     <div className="rounded-xl border border-card-border bg-card px-3">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={onToggleOpen}
         className="flex w-full items-center justify-between gap-3 py-3 text-left"
         aria-expanded={open}
       >
@@ -99,7 +111,7 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
       {open && <div className="space-y-2 pb-3">
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-1 gap-1.5">
         {group.items.map((item) => {
           const active = byGroup.get(group.id)?.has(item.id) ?? false;
           return (
@@ -108,13 +120,13 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
               type="button"
               onClick={() => toggle(group.id, item.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border-[1.5px] text-xs font-medium font-sans transition-colors',
+                'w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] text-xs font-medium font-sans transition-colors',
                 active
                   ? 'border-primary bg-primary/10 text-foreground'
                   : 'border-card-border bg-card text-foreground hover:border-primary/40',
               )}
             >
-              {active && <Check className="h-3 w-3 text-primary" />}
+              {active && <Check className="h-3 w-3 shrink-0 text-primary" />}
               {getItemLabel(t, group.id, item.id)}
             </button>
           );
@@ -124,26 +136,48 @@ function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
             key={id}
             type="button"
             onClick={() => toggle(group.id, id)}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border-[1.5px] border-primary bg-primary/10 text-xs font-medium text-foreground"
+            className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] border-primary bg-primary/10 text-xs font-medium text-foreground"
           >
-            <Check className="h-3 w-3 text-primary" />
+            <Check className="h-3 w-3 shrink-0 text-primary" />
             {id.replace(/^custom:/, '')}
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-2 pt-1">
+      {onDetailsChange && items && items.size > 0 && (
+        <div className="space-y-2 pt-1">
+          {Array.from(items).map((id) => {
+            const label = id.startsWith('custom:') ? id.replace(/^custom:/, '') : getItemLabel(t, group.id, id);
+            const key = id.startsWith('custom:') ? id.replace(/^custom:/, '') : id;
+            return (
+              <label key={id} className="block">
+                <span className="block text-[11px] text-muted-foreground mb-1">
+                  {t('onboarding.lifeExperience.detailLabel', { label, defaultValue: 'A little more about “{{label}}” (optional)' })}
+                </span>
+                <textarea
+                  value={details[key] ?? ''}
+                  onChange={(e) => onDetailsChange({ ...details, [key]: e.target.value.slice(0, 300) })}
+                  rows={2}
+                  placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
+                  className="w-full rounded-xl border-[1.5px] border-card-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+                />
+              </label>
+            );
+          })}
+        </div>
+      )}
+      <div className="flex items-center gap-2 pt-1 min-w-0">
         <input
           value={custom}
           onChange={(e) => setCustom(e.target.value.slice(0, 200))}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
           placeholder={t('onboarding.lifeExperience.customPlaceholder')}
-          className="flex-1 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+          className="flex-1 min-w-0 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
         />
         <button
           type="button"
           onClick={addCustom}
           disabled={!custom.trim()}
-          className="h-9 px-3 rounded-full border-[1.5px] border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
+          className="shrink-0 whitespace-nowrap h-9 px-3 rounded-full border-[1.5px] border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
         >
           <Plus className="h-3 w-3" /> {t('onboarding.lifeExperience.addButton')}
         </button>

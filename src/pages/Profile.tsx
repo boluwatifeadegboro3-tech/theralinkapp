@@ -9,13 +9,13 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 import {
   ProfileSection,
   LocationSection,
   NotificationSettings,
   AppearanceSettings,
-  CircleMemberships,
   PrivacySettings,
   SecuritySettings,
   DangerZone,
@@ -63,7 +63,7 @@ interface UserPreferences {
 const defaultPreferences: UserPreferences = {
   theme: 'light',
   text_size: 'medium',
-  checkin_reminder_enabled: true,
+  checkin_reminder_enabled: false,
   email_circle_reminders: true,
   email_weekly_summary: true,
   email_progress_milestones: true,
@@ -130,6 +130,7 @@ export default function Profile() {
 
   const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const location = useLocation();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
@@ -245,7 +246,7 @@ export default function Profile() {
         setPreferences({
           theme: nextTheme,
           text_size: nextTextSize,
-          checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
+          checkin_reminder_enabled: data.checkin_reminder_enabled ?? false,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,
@@ -373,12 +374,15 @@ export default function Profile() {
             <span className="text-base font-bold text-foreground hidden sm:inline">Theralink</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link to="/dashboard" className="shrink-0">
-              <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-                <ArrowLeft className="h-4 w-4" />
-                <span className="hidden sm:inline ml-2">{t('common:nav.dashboard')}</span>
-              </Button>
-            </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 px-2 sm:px-3 shrink-0"
+              onClick={() => goBack()}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">{t('common:nav.back')}</span>
+            </Button>
             <Button 
               variant="ghost" 
               size="sm" 
@@ -660,32 +664,6 @@ export default function Profile() {
               <BugReportCard />
             </CollapsibleSection>
           )}
-
-          {/* Account Actions - Sign Out */}
-          {isSettingsPage && <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <LogOut className="h-5 w-5 text-destructive" />
-                {t('settings:account.title', 'Account')}
-              </CardTitle>
-              <CardDescription>
-                {t('settings:account.description', 'Sign out of your account')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-                onClick={async () => {
-                  await signOut();
-                  navigate('/auth');
-                }}
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                {t('common:nav.logout')}
-              </Button>
-            </CardContent>
-          </Card>}
 
           {/* Save button removed — client settings autosave on change. */}
 

@@ -1,5 +1,7 @@
+import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
+import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -16,13 +18,13 @@ const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 export default function Spiralling() {
   usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
   const { t } = useTranslation('moments');
-  const navigate = useNavigate();
+  const navigate = useMomentNavigate();
   const [searchParams] = useSearchParams();
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState<number>(PHASES[0].secs);
   const [round, setRound] = useState(1);
-  const [target, setTarget] = useState(4);
-  const [done, setDone] = useState(false);
+  const [target, setTarget] = useMomentState('target', 4);
+  const [done, setDone] = useMomentState('done', false);
   // The circle must be visibly animating the instant this screen opens — no
   // dead first frame. It mounts at a neutral scale, then on the very next
   // paint we flip to the phase's target scale so the CSS transition kicks
@@ -110,9 +112,7 @@ export default function Spiralling() {
         >
           {t('spiralling.heading')}
         </h1>
-        <p className="text-[12.5px] mt-2" style={{ color: 'rgba(216,226,220,0.65)' }}>
-          ⓘ {t('spiralling.howItWorks')}
-        </p>
+        <MomentHowTo>{t('spiralling.howItWorks')}</MomentHowTo>
       </div>
 
       {!done ? (
@@ -172,32 +172,6 @@ export default function Spiralling() {
             {t('spiralling.roundLabel', { round, target })}
           </p>
 
-          <div className="flex items-center justify-center gap-3 pb-2">
-            <button
-              type="button"
-              onClick={() => navigate('/moments/ground')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{
-                background: 'rgba(216,226,220,0.1)',
-                border: '1px solid rgba(216,226,220,0.25)',
-                color: 'hsl(var(--cream))',
-              }}
-            >
-              {t('spiralling.tryGrounding')}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/thera?from=moment_spiralling')}
-              className="px-5 py-2.5 rounded-full text-[13px]"
-              style={{
-                background: 'rgba(216,226,220,0.1)',
-                border: '1px solid rgba(216,226,220,0.25)',
-                color: 'hsl(var(--cream))',
-              }}
-            >
-              {t('spiralling.talkToThera')}
-            </button>
-          </div>
         </>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center">

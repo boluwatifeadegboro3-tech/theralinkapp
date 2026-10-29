@@ -29,7 +29,12 @@
     "sendErrorTitle": "Fehler",
     "sendErrorDescription": "Nachricht konnte nicht gesendet werden",
     "hours24_7": "24 Stunden, jeden Tag",
-    "emergencyLabel": "Notdienste"
+    "emergencyLabel": "Notdienste",
+    "messagingDisabledBody": "Ihr Therapeut hat den Chat zwischen den Sitzungen deaktiviert. Der bisherige Chatverlauf bleibt weiterhin sichtbar — sprechen Sie dies bei Ihrer nächsten Sitzung an, wenn Sie den Chat nutzen möchten.",
+    "messagingDisabledTitle": "Nachrichten sind gerade nicht verfügbar",
+    "quietHoursTitle": "Ihr Therapeut ist gerade nicht erreichbar",
+    "quietHoursBody": "Ihr Therapeut erhält zwischen {{start}} und {{end}} Uhr keine Nachrichten. Der bisherige Chatverlauf bleibt sichtbar — sprechen Sie das bei Ihrer nächsten Sitzung an, wenn Sie das nutzen möchten.",
+    "quietHoursNotice": "Ihr Therapeut erhält zwischen {{start}} und {{end}} Uhr keine Nachrichten."
   },
   "videoSessionCard": {
     "cancelled": "Abgesagt",

@@ -1,9 +1,11 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, X, Loader2 } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
+import { format } from '@/lib/dateFormat';
 
 interface Preview {
   request_id: string;
@@ -21,6 +23,12 @@ interface Preview {
   support_preference: string | null;
   age_range?: string | null;
   country?: string | null;
+  intake_presenting_concerns?: string | null;
+  intake_relevant_history?: string | null;
+  intake_current_medications?: string | null;
+  intake_safety_considerations?: string | null;
+  intake_goals_for_therapy?: string | null;
+  intake_submitted_at?: string | null;
 }
 
 interface Props {
@@ -58,10 +66,15 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
     let cancelled = false;
     setLoading(true);
     (async () => {
-      const { data: rows } = await supabase.rpc('get_client_request_preview' as never, { _request_id: requestId } as never);
-      if (cancelled) return;
-      setData(((rows as any[]) || [])[0] ?? null);
-      setLoading(false);
+      try {
+        const { data: rows } = await supabase.rpc('get_client_request_preview' as never, { _request_id: requestId } as never);
+        if (cancelled) return;
+        setData(((rows as any[]) || [])[0] ?? null);
+      } catch (e) {
+        if (!cancelled) console.error('Failed to load client request preview:', e);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     })();
     return () => { cancelled = true; };
   }, [requestId]);
@@ -81,7 +94,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
 
         {loading ? (
           <div className="py-10 flex justify-center">
-            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : !data ? (
           <p className="text-sm text-muted-foreground py-4">{t('clientRequestPreviewDialog.unavailable')}</p>
@@ -114,12 +127,39 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
               </div>
             )}
 
+            <div className="border-t border-border pt-3 space-y-2">
+              <p className="text-sm font-medium text-foreground">{t('clientDetail.intakeForm.heading')}</p>
+              {!data.intake_submitted_at ? (
+                <p className="text-sm text-muted-foreground">{t('clientDetail.intakeForm.notSubmitted')}</p>
+              ) : (
+                <>
+                  <p className="text-[11px] text-muted-foreground">
+                    {t('clientDetail.intakeForm.submittedOn', { date: format(new Date(data.intake_submitted_at), 'MMM d, yyyy') })}
+                  </p>
+                  {([
+                    ['presentingConcerns', data.intake_presenting_concerns],
+                    ['relevantHistory', data.intake_relevant_history],
+                    ['medications', data.intake_current_medications],
+                    ['safety', data.intake_safety_considerations],
+                    ['goals', data.intake_goals_for_therapy],
+                  ] as const).map(([key, value]) =>
+                    value ? (
+                      <div key={key}>
+                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t(`clientDetail.intakeForm.fields.${key}`)}</p>
+                        <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                      </div>
+                    ) : null,
+                  )}
+                </>
+              )}
+            </div>
+
             {data.status === 'pending' ? (
               <div className="flex gap-2 justify-end pt-2">
                 <Button variant="outline" size="sm" onClick={onDecline} disabled={busy}>
                   <X className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.decline')}
                 </Button>
-                <Button size="sm" onClick={onAccept} disabled={busy}>
+                <Button size="sm" onClick={onAccept} disabled={busy || !data.intake_submitted_at}>
                   <Check className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.accept')}
                 </Button>
               </div>

@@ -24,6 +24,8 @@ import { PrivacySection } from '@/components/landing/editorial/client/PrivacySec
 import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
+import { ScrollFade } from '@/components/landing/ScrollFade';
+import { HeroPreviewCards } from '@/components/landing/editorial/HeroPreviewCards';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
@@ -37,12 +39,14 @@ function ClientView() {
   const { t } = useTranslation('landing');
   return (
     <>
-      <div id="features" style={{ scrollMarginTop: '4rem' }}>
-        <WhatItIs />
-      </div>
-      <HowItWorksClient />
-      <PrivacySection />
-      
+      <ScrollFade>
+        <div id="features" style={{ scrollMarginTop: '5rem' }}>
+          <WhatItIs />
+        </div>
+      </ScrollFade>
+      <ScrollFade><HowItWorksClient /></ScrollFade>
+      <ScrollFade><PrivacySection /></ScrollFade>
+      <ScrollFade>
       <QuoteBand
         text={t(
           'quoteBandClient.text',
@@ -50,16 +54,19 @@ function ClientView() {
         )}
         attribution={t('quoteBandClient.attr', 'What clients tell us')}
       />
+      </ScrollFade>
 
-      <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '4rem' }}>
-        <LazySection minHeight={400}>
-          <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-            <LandingFAQ />
-          </Suspense>
-        </LazySection>
-      </section>
+      <ScrollFade>
+        <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
+          <LazySection minHeight={400}>
+            <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+              <LandingFAQ audience="client" />
+            </Suspense>
+          </LazySection>
+        </section>
+      </ScrollFade>
 
-      <FinalCtaClient />
+      <ScrollFade><FinalCtaClient /></ScrollFade>
     </>
   );
 }
@@ -104,10 +111,12 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="landing-nav sticky left-0 right-0 z-50 h-16 px-6 md:px-12 flex items-center justify-between"
+        className="landing-nav sticky left-0 right-0 z-50 px-6 md:px-12 flex items-center justify-between backdrop-blur-md"
         style={{
           top: 0,
-          background: 'var(--ll-cream)',
+          height: 'calc(4rem + env(safe-area-inset-top))',
+          paddingTop: 'env(safe-area-inset-top)',
+          background: 'color-mix(in srgb, var(--ll-cream) 88%, transparent)',
           borderBottom: '1px solid var(--ll-border)',
         }}
       >
@@ -164,26 +173,33 @@ export default function Landing() {
       <AddToHomeBanner />
 
       <main className="flex-1">
-        <EditorialHero audience={audience} onAudienceChange={setAudience} />
+        <ScrollFade>
+          <EditorialHero audience={audience} onAudienceChange={setAudience} />
+        </ScrollFade>
+
+        {/* Phone: the product preview gets a screen of its own */}
+        <ScrollFade className="lg:hidden min-h-[80dvh] flex items-center justify-center px-6 py-12">
+          <HeroPreviewCards variant="stacked" audience={audience} />
+        </ScrollFade>
 
         {audience === 'therapist' ? (
           <>
-            <FeaturesGrid />
-            <ExistingClientsSection />
-            <DiscoverabilitySection />
-            <TherapistHowItWorks />
-            <InternationalBand />
-            <TrustGovernanceSection />
+            <ScrollFade><FeaturesGrid /></ScrollFade>
+            <ScrollFade><ExistingClientsSection /></ScrollFade>
+            <ScrollFade><DiscoverabilitySection /></ScrollFade>
+            <ScrollFade><TherapistHowItWorks /></ScrollFade>
+            <ScrollFade><InternationalBand /></ScrollFade>
+            <ScrollFade><TrustGovernanceSection /></ScrollFade>
 
-            <section id="faq" style={{ background: 'var(--ll-cream)' }}>
+            <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
               <LazySection minHeight={400}>
                 <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-                  <LandingFAQ />
+                  <LandingFAQ audience="therapist" />
                 </Suspense>
               </LazySection>
             </section>
 
-            <FinalCtaDark />
+            <ScrollFade><FinalCtaDark /></ScrollFade>
           </>
 
         ) : (

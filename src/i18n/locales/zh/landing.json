@@ -156,6 +156,33 @@
     "q6": {
       "question": "Theralink 是危机服务吗？",
       "answer": "不是。Theralink 在疗程之间为客户提供支持，但不能替代治疗或紧急护理。如果您或您的客户正处于危机中，请使用<help>当地紧急资源</help>。"
+    },
+    "client": {
+      "subheading": "在你开始之前，你可能想知道的一切。",
+      "q1": {
+        "question": "我需要已经在接受治疗才能使用 Theralink 吗?",
+        "answer": "不需要。无论你目前是否正在看治疗师,Theralink 都可以使用。它是一个私密空间,让你与自己对话,并在生活中更艰难的时刻之间获得支持。"
+      },
+      "q2": {
+        "question": "真的是免费的吗?",
+        "answer": "是的。Theralink 对你来说是免费的——为平台付费的是治疗师,而不是客户。"
+      },
+      "q3": {
+        "question": "我的信息是私密的吗?",
+        "answer": "你的签到记录和日记条目默认是加密且私密的。你可以选择与已连接的治疗师分享（或不分享）什么内容。阅读我们完整的<privacy>隐私政策</privacy>了解详情。"
+      },
+      "q4": {
+        "question": "我可以与自己的治疗师建立连接吗?",
+        "answer": "如果你的治疗师使用 Theralink,你们可以连接账户,这样他们就能看到你选择分享的内容。如果没有,你仍然可以完全独立地使用 Theralink。"
+      },
+      "q5": {
+        "question": "如果我现在就需要找人倾诉怎么办?",
+        "answer": "Theralink 不是危机服务。如果你或他人正处于紧急危险中,请使用<help>当地紧急资源</help>——Theralink 可以帮助你找到你所在国家的相应资源。"
+      },
+      "q6": {
+        "question": "我可以删除我的数据吗?",
+        "answer": "可以,随时可以在设置中删除。阅读我们完整的<privacy>隐私政策</privacy>了解你的数据如何被存储和保留。"
+      }
     }
   },
   "footer": {
@@ -280,10 +307,10 @@
       "quickCheckInEyebrow": "快速签到",
       "quickCheckInQuestion": "你现在感觉怎么样？",
       "privacyNote": "已私密保存。它属于你，是否分享，由你决定。",
-      "faceRough": "很糟",
-      "faceLow": "低落",
+      "faceRough": "真的很挣扎",
+      "faceLow": "有些挣扎",
       "faceOkay": "还好",
-      "faceGood": "不错",
+      "faceGood": "相当不错",
       "faceGreat": "很好"
     }
   },

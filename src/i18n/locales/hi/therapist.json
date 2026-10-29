@@ -314,7 +314,9 @@
     "aiSharingDeclinedFallback": "इस क्लाइंट ने अपने थेरेपिस्ट के साथ AI शेयरिंग बंद कर दी है।",
     "soapDraftReady": "SOAP ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
     "aiDraftReady": "AI ड्राफ्ट तैयार है। आवश्यकतानुसार संपादित करें।",
-    "draftFailedFallback": "ड्राफ्ट बनाने में विफल"
+    "draftFailedFallback": "ड्राफ्ट बनाने में विफल",
+    "customThemePlaceholder": "अपना विषय जोड़ें…",
+    "noDetailsRecorded": "कोई विवरण दर्ज नहीं किया गया।"
   },
   "sessionPrep": {
     "title": "AI सेशन की तैयारी",
@@ -401,7 +403,9 @@
       "goals": "उपचार के लक्ष्य",
       "observations": "अवलोकन",
       "sessions": "वीडियो सेशन",
-      "availability": "उपलब्धता"
+      "availability": "उपलब्धता",
+      "prep": "सत्र की तैयारी",
+      "activity": "गतिविधि"
     },
     "goals": {
       "title": "उपचार के लक्ष्य",
@@ -520,7 +524,29 @@
     "scheduleNotSet": "शेड्यूल सेट नहीं किया गया",
     "today": "आज",
     "tomorrow": "कल",
-    "at": "पर"
+    "at": "पर",
+    "addNotePlaceholder": "इस सर्कल के बारे में एक नोट लॉग करें…",
+    "anonymousMember": "सदस्य",
+    "incidentType": {
+      "boundary_violation": "सीमा का उल्लंघन",
+      "harassment": "उत्पीड़न",
+      "medical_advice": "चिकित्सा सलाह",
+      "other": "अन्य",
+      "self_harm_language": "आत्म-हानि से जुड़ी भाषा",
+      "spam": "स्पैम"
+    },
+    "loggedByYou": "आपके द्वारा लॉग किया गया",
+    "memberActive": "सक्रिय",
+    "noMembers": "अभी तक कोई सदस्य नहीं।",
+    "noReports": "इस सर्कल के लिए कोई रिपोर्ट नहीं।",
+    "noteLogged": "नोट लॉग किया गया",
+    "paidOn": "{{date}} को भुगतान किया गया",
+    "payoutHistory": "भुगतान इतिहास",
+    "payoutHistoryDesc": "आपके मॉडरेशन सत्रों के लिए बैच किए गए भुगतान।",
+    "reportedBy": "{{name}} द्वारा रिपोर्ट किया गया",
+    "sessionsLower": "सत्र",
+    "viewMembers": "सदस्य",
+    "viewReports": "रिपोर्ट्स"
   },
   "engagement": {
     "title": "संलग्नता स्कोर",
@@ -567,7 +593,11 @@
     "acceptError": "सेशन की पुष्टि करने में विफल रहा",
     "proposalDeclined": "प्रस्ताव अस्वीकार किया गया",
     "declineError": "प्रस्ताव अस्वीकार करने में विफल रहा",
-    "proposedOn": "पर प्रस्तावित"
+    "proposedOn": "पर प्रस्तावित",
+    "acceptErrorAlreadyHandled": "इस प्रस्ताव का पहले ही जवाब दिया जा चुका है।",
+    "acceptErrorExpired": "यह प्रस्ताव समाप्त हो गया है। अपने थेरेपिस्ट से नया समय भेजने के लिए कहें।",
+    "acceptErrorNotFound": "यह प्रस्ताव अब मौजूद नहीं है।",
+    "alreadyHandled": "इस प्रस्ताव को पहले ही संभाला जा चुका है — रिफ़्रेश किया जा रहा है।"
   },
   "verification": {
     "title": "सत्यापन स्थिति",
@@ -650,6 +680,13 @@
         "label": "कभी नहीं (क्लाइंट इसे स्वतंत्र रूप से उपयोग करते हैं)",
         "clientCopy": "आपका थेरेपिस्ट आपकी Theralink एंट्रीज़ नहीं देखता। यह स्थान आपके अपने चिंतन के लिए है।"
       }
+    },
+    "quietHours": {
+      "heading": "शांत घंटे",
+      "description": "एक दैनिक समय अवधि चुनें जब क्लाइंट आपको संदेश नहीं भेज सकते।",
+      "from": "से",
+      "to": "तक",
+      "timezoneNote": "आपके समय क्षेत्र ({{timezone}}) के आधार पर।"
     }
   },
   "caseloadHealth": {
@@ -753,7 +790,7 @@
     "keepLooking": "खोजना जारी रखें",
     "message": "संदेश",
     "metaDescription": "अपने थेरेपिस्ट कनेक्शन और लंबित अनुरोध प्रबंधित करें।",
-    "metaTitle": "कनेक्शन · TheraLink",
+    "metaTitle": "कनेक्शन · Theralink",
     "noActivityYet": "अभी तक कोई गतिविधि नहीं",
     "noActivityYetBody": "आपकी सभी कनेक्शन गतिविधि का रिकॉर्ड यहां दिखाई देगा।",
     "noConnectedTherapists": "कोई जुड़ा हुआ थेरेपिस्ट नहीं",
@@ -995,7 +1032,9 @@
     "todaysSessions": "आज के सत्र",
     "unreadMessages_one": "{{count}} अपठित संदेश",
     "unreadMessages_other": "{{count}} अपठित संदेश",
-    "viewRequest": "अनुरोध देखें"
+    "viewRequest": "अनुरोध देखें",
+    "moodLabel": "मूड",
+    "stressLabel": "तनाव"
   },
   "invitationPage": {
     "acceptDisclaimer": "स्वीकार करने पर आपका Theralink खाता आपके थेरेपिस्ट से जुड़ जाता है। आप सेटिंग्स से कभी भी कनेक्शन समाप्त कर सकते हैं।",
@@ -1108,7 +1147,11 @@
     "viewPendingRequests": "लंबित अनुरोध देखें",
     "viewProfile": "प्रोफ़ाइल देखें",
     "loadErrorTitle": "थेरेपिस्ट लोड नहीं हो सके",
-    "loadErrorDesc": "थेरेपिस्ट निर्देशिका लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+    "loadErrorDesc": "थेरेपिस्ट निर्देशिका लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+    "cancelErrorDesc": "आपका अनुरोध रद्द करने में कुछ गलत हो गया। कृपया फिर से कोशिश करें।",
+    "cancelErrorTitle": "अनुरोध रद्द नहीं किया जा सका",
+    "requestErrorDesc": "आपका अनुरोध भेजने में कुछ गलत हो गया। कृपया फिर से कोशिश करें।",
+    "requestErrorTitle": "अनुरोध नहीं भेजा जा सका"
   },
   "onboarding": {
     "applicationSavedWarningDescFallback": "हो सकता है एडमिन को अभी यह न दिखे। अगर आपको जवाब न मिले तो कृपया सहायता से संपर्क करें।",
@@ -1230,14 +1273,23 @@
       "registrationNumberLabel": "पंजीकरण संख्या *",
       "registrationNumberPlaceholder": "जैसे: 123456",
       "showAccreditationLabel": "मेरी सार्वजनिक प्रोफ़ाइल पर मान्यता दिखाएं",
-      "yearsExperienceHint": "वैकल्पिक।",
-      "yearsExperienceLabel": "अनुभव के वर्ष",
-      "yearsExperiencePlaceholder": "जैसे: 8"
+      "yearsExperienceHint": "क्लाइंट इसे आपकी प्रोफ़ाइल पर देखते हैं।",
+      "yearsExperienceLabel": "अनुभव के वर्ष (आवश्यक)",
+      "yearsExperiencePlaceholder": "जैसे: 8",
+      "agreementCheckboxPrefix": "मैंने पढ़ लिया है और सहमत हूं",
+      "agreementLinkText": "थेरेपिस्ट समझौता",
+      "govIdHint": "अनुमोदन से पहले आपकी पहचान सत्यापित करने के लिए एक बार इस्तेमाल किया जाता है। सुरक्षित रूप से संग्रहीत — क्लाइंट्स को कभी नहीं दिखाया जाता।",
+      "govIdLabel": "सरकार द्वारा जारी पहचान पत्र *",
+      "govIdReplace": "पहचान पत्र बदलें",
+      "govIdTooLargeDesc": "कृपया 10MB से छोटी फ़ाइल अपलोड करें।",
+      "govIdTooLargeTitle": "फ़ाइल बहुत बड़ी है",
+      "govIdUpload": "पहचान पत्र अपलोड करें",
+      "govIdUploading": "अपलोड हो रहा है…"
     },
     "step3": {
       "acceptingClientsLabel": "वर्तमान में नए क्लाइंट स्वीकार कर रहे हैं",
       "addLanguagePlaceholder": "एक और भाषा जोड़ें",
-      "availabilityLabel": "सामान्य उपलब्धता",
+      "availabilityLabel": "सामान्य उपलब्धता *",
       "bioHint": "{{count}}/280 · एक गर्मजोशी भरा 1-2 वाक्य का परिचय।",
       "bioLabel": "छोटा बायो *",
       "bioPlaceholder": "एक गर्मजोशी भरा 1-2 वाक्य का परिचय ताकि क्लाइंट जान सकें कि आपके साथ काम करना कैसा है।",
@@ -1378,7 +1430,21 @@
       "title": "सामान्य समीक्षा समय"
     },
     "reviewTitle": "आवेदन की समीक्षा हो रही है",
-    "signOut": "साइन आउट करें"
+    "signOut": "साइन आउट करें",
+    "publicListing": {
+      "title": "अभी तक सार्वजनिक रूप से सूचीबद्ध नहीं",
+      "body": "आपकी प्रोफ़ाइल — जिसमें यह भी शामिल है कि आप नए क्लाइंट स्वीकार कर रहे हैं या नहीं — सहेज ली गई है, लेकिन जब तक आपका आवेदन स्वीकृत नहीं हो जाता, यह 'थेरेपिस्ट खोजें' में दिखाई नहीं देगी।"
+    },
+    "revoked": {
+      "title": "थेरेपिस्ट एक्सेस हटा दिया गया",
+      "description": "आपका थेरेपिस्ट कंसोल एक्सेस हटा दिया गया है। आप अभी भी Theralink को एक क्लाइंट के रूप में उपयोग कर सकते हैं, या नीचे फिर से आवेदन कर सकते हैं।",
+      "reapply": "फिर से आवेदन करें"
+    },
+    "error": {
+      "title": "आपकी आवेदन स्थिति लोड नहीं हो सकी",
+      "description": "आपका आवेदन जांचते समय कुछ गलत हो गया। यह आपके कनेक्शन या हमारी तरफ से हो सकता है।",
+      "retry": "फिर से प्रयास करें"
+    }
   },
   "pendingInvitationCard": {
     "cancel": "रद्द करें",
@@ -1482,7 +1548,8 @@
       "title": "एक कनेक्शन का अनुरोध करें",
       "joinWaitlist": "फिर से स्वीकार करने पर मुझे सूचित करें",
       "onWaitlist": "आप प्रतीक्षा सूची में हैं — हम आपको बताएंगे",
-      "leaveWaitlist": "प्रतीक्षा सूची छोड़ें"
+      "leaveWaitlist": "प्रतीक्षा सूची छोड़ें",
+      "gateNotice": "कनेक्शन का अनुरोध करने से पहले, हम हर क्लाइंट से एक छोटा इनटेक फ़ॉर्म भरने के लिए कहते हैं ताकि {{name}} पहले संदेश से ही आपकी स्थिति को समझ सकें।"
     },
     "responseTime": {
       "fewHours": "आमतौर पर कुछ घंटों के भीतर जवाब देते हैं",
@@ -1511,7 +1578,9 @@
       "sendFailed": "अनुरोध भेजने में विफल।",
       "waitlistJoinedTitle": "आप प्रतीक्षा सूची में हैं",
       "waitlistJoinedDesc": "जैसे ही वे फिर से नए क्लाइंट स्वीकार करना शुरू करेंगे, हम आपको ईमेल करेंगे।",
-      "waitlistLeftTitle": "प्रतीक्षा सूची से हटाया गया"
+      "waitlistLeftTitle": "प्रतीक्षा सूची से हटाया गया",
+      "alreadyConnected": "आप पहले से ही इस थेरेपिस्ट से जुड़े हुए हैं।",
+      "alreadyPending": "आपका इस थेरेपिस्ट के साथ पहले से ही एक लंबित अनुरोध है।"
     },
     "verifiedBadge": "सत्यापित",
     "verifiedByTheralink": "Theralink द्वारा सत्यापित",
@@ -1792,7 +1861,11 @@
       "selectSpecialty": "कम से कम एक विशेषज्ञता चुनें",
       "selectTherapyType": "कम से कम एक थेरेपी प्रकार चुनें",
       "timezoneRequired": "समय क्षेत्र आवश्यक है",
-      "whoIWorkWithRequired": "कृपया बताएं कि आप किनके साथ सबसे अच्छा काम करते हैं"
+      "whoIWorkWithRequired": "कृपया बताएं कि आप किनके साथ सबसे अच्छा काम करते हैं",
+      "firstSessionExpectationsRequired": "क्लाइंट्स को बताएं कि पहले सत्र में क्या उम्मीद करें (कम से कम 10 अक्षर)",
+      "treatmentPhilosophyRequired": "अपनी उपचार दर्शन के बारे में थोड़ा साझा करें (कम से कम 10 अक्षर)",
+      "welcomeMessageRequired": "अपनी प्रोफ़ाइल के लिए एक छोटा स्वागत संदेश जोड़ें (कम से कम 10 अक्षर)",
+      "availabilityWindowsRequired": "कृपया कम से कम एक समय चुनें जब आप आमतौर पर उपलब्ध हों"
     },
     "step1": {
       "alreadyHaveAccount": "पहले से खाता है?",
@@ -1902,7 +1975,8 @@
         "timezoneLabel": "समय क्षेत्र *",
         "timezonePlaceholder": "Europe/London",
         "whoIWorkWithLabel": "आप किनके साथ सबसे अच्छा काम करते हैं? *",
-        "whoIWorkWithPlaceholder": "उन क्लाइंट, चिंताओं, या संदर्भों का वर्णन करें जहां आपका काम सबसे मज़बूत है।"
+        "whoIWorkWithPlaceholder": "उन क्लाइंट, चिंताओं, या संदर्भों का वर्णन करें जहां आपका काम सबसे मज़बूत है।",
+        "availabilityWindowsHelper": "उन समयों पर टैप करें जब आप आमतौर पर क्लाइंट्स से मिलने के लिए उपलब्ध होते हैं। यह आपकी सार्वजनिक प्रोफ़ाइल पर दिखाया जाता है — आप इसे कभी भी बदल सकते हैं।"
       },
       "sub6": {
         "accessibilityNotesLabel": "सुगम्यता नोट्स",
@@ -2007,24 +2081,6 @@
       "safety": "सुरक्षा",
       "submit": "जमा करें"
     }
-  },
-  "submittedScreen": {
-    "applicationReceived": "आवेदन प्राप्त हुआ",
-    "cardDescription": "आवेदन करने के लिए समय निकालने के लिए धन्यवाद। हर आवेदन को हमारी टीम का एक सदस्य ध्यान से पढ़ता है।",
-    "cardTitle": "आपका आवेदन हमारी क्लिनिकल समीक्षा टीम के पास है",
-    "contactSupport": "सहायता से संपर्क करें",
-    "exploreWhileYouWait": "इंतज़ार करते हुए Theralink एक्सप्लोर करें",
-    "howWeReachYouBody": "आपको एक ईमेल निर्णय मिलेगा। अगर हमें कुछ और चाहिए होगा, तो हम आपको सीधे लिखेंगे - कृपया स्थिति जांचने के लिए सहायता को संदेश न भेजें।",
-    "howWeReachYouTitle": "हम आपसे कैसे संपर्क करेंगे",
-    "orEmail": "या ईमेल करें <mail>info@theralinkapp.me</mail>",
-    "reviewTimeBody": "आमतौर पर कुछ मिनटों में, अधिकतम 24 घंटों में। हम गति से ज़्यादा देखभाल को प्राथमिकता देते हैं - कुछ आवेदनों में थोड़ा ज़्यादा समय लग सकता है।",
-    "reviewTimeTitle": "सामान्य समीक्षा समय",
-    "signedInAs": "इस रूप में साइन इन <mono>{{email}}</mono>",
-    "submissionOnFile": "आपकी प्रस्तुति सुरक्षित रूप से दर्ज है।",
-    "whatsNextBody": "एक क्लिनिकल समीक्षक आपके क्रेडेंशियल सत्यापित करता है, फिर अगली साइन-इन पर आपका थेरेपिस्ट कंसोल स्वतः अनलॉक हो जाता है।",
-    "whatsNextTitle": "आगे क्या होता है",
-    "whileYouWaitBody": "आप Theralink को वैसे ही अनुभव कर सकते हैं जैसे क्लाइंट करते हैं। यह समझने का सबसे तेज़ तरीका है कि आपके भावी क्लाइंट कैसा महसूस करेंगे।",
-    "whileYouWaitTitle": "इंतज़ार करते हुए"
   },
   "subscriptionStatusBanner": {
     "accessLimited": "पहुंच आपके {{count}} क्लाइंट में से 3 तक सीमित है। सारा क्लाइंट डेटा सुरक्षित है।",
@@ -2757,5 +2813,10 @@
     "markUnpaid": "अदत्त के रूप में चिह्नित करें",
     "fetchError": "शुल्क लोड नहीं हो सके। कृपया फिर से प्रयास करें।",
     "updateError": "शुल्क अपडेट नहीं हो सका। कृपया फिर से प्रयास करें।"
+  },
+  "clientDetailPanel": {
+    "overview": "अवलोकन",
+    "chat": "चैट",
+    "chatUnavailableExternal": "बाहरी (गैर-Theralink) क्लाइंट्स के लिए चैट उपलब्ध नहीं है।"
   }
 }

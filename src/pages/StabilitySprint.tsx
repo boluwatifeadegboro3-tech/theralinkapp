@@ -10,6 +10,7 @@ import { useStabilitySprint, sprintDays } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
@@ -17,6 +18,7 @@ export default function StabilitySprint() {
   const { t } = useTranslation('tools');
   usePageMeta({ title: t('stabilitySprint.meta.title'), description: t('stabilitySprint.meta.description') });
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { toast } = useToast();
   const {
     completedDayNumbers,
@@ -141,7 +143,7 @@ export default function StabilitySprint() {
               <p className="text-sm text-muted-foreground">
                 {t('stabilitySprint.cooldown.comeBackTomorrow', { day: completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay })}
               </p>
-              <Button variant="outline" onClick={() => navigate('/dashboard')}>{t('stabilitySprint.cooldown.backToDashboard')}</Button>
+              <Button variant="outline" onClick={() => goBack()}>{t('stabilitySprint.cooldown.backToDashboard')}</Button>
             </CardContent>
           </Card>
         ) : (

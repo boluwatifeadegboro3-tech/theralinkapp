@@ -1,7 +1,8 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, ArrowRight, Sparkles, Save, Book, Trash2 } from 'lucide-react';
+import { Heart, ArrowRight, Save, Book, Trash2 } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -81,8 +82,11 @@ export function InnerCriticTranslator() {
             compassionate_translation: translation,
           },
         });
-      
+
       if (error) throw error;
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `Inner critic said "${criticStatement.trim()}" — reframed as "${translation.trim()}"`, source_type: 'tool_entry' })
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
@@ -238,7 +242,7 @@ export function InnerCriticTranslator() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-primary">{t('innerCriticTranslator.tryThis')}</span>
                     <Button variant="ghost" size="sm" onClick={cyclePrompt} className="h-6 text-xs">
-                      <Sparkles className="w-3 h-3 mr-1" /> {t('innerCriticTranslator.nextTip')}
+                      <TheralinkMark className="w-3 h-3 mr-1" /> {t('innerCriticTranslator.nextTip')}
                     </Button>
                   </div>
                   <p className="text-sm italic">{translationPrompts[currentPromptIndex]}</p>

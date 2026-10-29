@@ -208,7 +208,13 @@
     "submitted": "已提交",
     "insurance": "保险",
     "certifications": "认证证书",
-    "noDocuments": "未上传任何文件。"
+    "noDocuments": "未上传任何文件。",
+    "attachmentsLabel": "辅助附件",
+    "governmentIdLabel": "政府颁发的身份证件",
+    "headshotLabel": "头像照片",
+    "identitySection": "身份验证",
+    "noAttachments": "尚未上传附件。",
+    "noGovernmentId": "尚未上传身份证件。"
   },
   "circleWaitlistTab": {
     "title": "圈子候补名单",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "可选择填写拒绝理由，申请人将能看到此内容。",
     "rejectReasonPlaceholder": "拒绝理由（可选）",
     "cancel": "取消",
-    "rejectApplicationBtn": "拒绝申请"
+    "rejectApplicationBtn": "拒绝申请",
+    "rejectionReasonInlineLabel": "原因",
+    "reviewedOnLabel": "审核时间",
+    "toastApproveMissingFields": "暂时无法批准——缺少必填字段：{{fields}}。"
   },
   "credentialReview": {
     "dialogTitle": "审核资质申请",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "圈子管理",
-    "description": "为同伴圈子分配议程模板和主持人。",
+    "description": "分配议程模板和版主，并管理每个圈子的成员。",
     "agendaTemplateLabel": "议程模板",
     "selectAgendaPlaceholder": "选择议程",
     "noAgenda": "无议程",
     "moderatorLabel": "主持人",
     "noModerator": "无主持人",
-    "noCirclesFound": "未找到圈子。"
+    "noCirclesFound": "未找到圈子。",
+    "membersHeading": "成员（{{count}}）",
+    "noMembers": "暂无成员。",
+    "statusActive": "活跃",
+    "statusWaitlist": "候补名单",
+    "statusObserver": "观察员",
+    "removeMemberAria": "将{{name}}从此圈子中移除",
+    "addMemberPlaceholder": "添加成员…",
+    "addMemberButton": "添加",
+    "toastAdded": "已添加成员",
+    "toastAddedDesc": "已被添加到此圈子。",
+    "toastAddFailed": "无法添加成员",
+    "toastRemoved": "已移除成员",
+    "toastRemovedDesc": "已从此圈子中移除。",
+    "toastRemoveFailed": "无法移除成员",
+    "unknownMember": "未知成员"
   },
   "tracksTab": {
     "title": "课程分配",

@@ -4,7 +4,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { AchievementBadge } from './AchievementBadge';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 
 interface Achievement {
   id: string;
@@ -42,9 +42,9 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
             >
               {/* Celebration header */}
               <div className="flex items-center justify-center gap-2 mb-4">
-                <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+                <TheralinkMark className="h-6 w-6 text-primary " />
                 <h2 className="text-xl font-bold text-foreground">{t('modal.title')}</h2>
-                <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+                <TheralinkMark className="h-6 w-6 text-primary " />
               </div>
 
               {/* Badge */}

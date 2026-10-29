@@ -208,7 +208,13 @@
     "insurance": "Verzekering",
     "certifications": "Certificeringen",
     "noDocuments": "Geen documenten geüpload.",
-    "documentFallback": "Document {{index}}"
+    "documentFallback": "Document {{index}}",
+    "attachmentsLabel": "Bijlagen",
+    "governmentIdLabel": "Overheidslegitimatie",
+    "headshotLabel": "Pasfoto",
+    "identitySection": "Identiteitsverificatie",
+    "noAttachments": "Geen bijlagen geüpload.",
+    "noGovernmentId": "Geen overheidslegitimatie geüpload."
   },
   "circleWaitlistTab": {
     "title": "Wachtlijsten voor cirkels",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "Geef eventueel een reden voor afwijzing op. Dit is zichtbaar voor de aanvrager.",
     "rejectReasonPlaceholder": "Reden voor afwijzing (optioneel)",
     "cancel": "Annuleren",
-    "rejectApplicationBtn": "Aanvraag afwijzen"
+    "rejectApplicationBtn": "Aanvraag afwijzen",
+    "rejectionReasonInlineLabel": "Reden",
+    "reviewedOnLabel": "Beoordeeld",
+    "toastApproveMissingFields": "Kan nog niet worden goedgekeurd - ontbrekende verplichte velden: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Aanvraag voor kwalificaties beoordelen",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Cirkelbeheer",
-    "description": "Wijs agendasjablonen en moderatoren toe aan peer-cirkels.",
+    "description": "Wijs agendasjablonen en moderators toe en beheer wie er in elke kring zit.",
     "agendaTemplateLabel": "Agendasjabloon",
     "selectAgendaPlaceholder": "Selecteer agenda",
     "noAgenda": "Geen agenda",
     "moderatorLabel": "Moderator",
     "noModerator": "Geen moderator",
-    "noCirclesFound": "Geen cirkels gevonden."
+    "noCirclesFound": "Geen cirkels gevonden.",
+    "membersHeading": "Leden ({{count}})",
+    "noMembers": "Nog geen leden.",
+    "statusActive": "Actief",
+    "statusWaitlist": "Wachtlijst",
+    "statusObserver": "Waarnemer",
+    "removeMemberAria": "{{name}} uit deze kring verwijderen",
+    "addMemberPlaceholder": "Lid toevoegen…",
+    "addMemberButton": "Toevoegen",
+    "toastAdded": "Lid toegevoegd",
+    "toastAddedDesc": "Is toegevoegd aan deze kring.",
+    "toastAddFailed": "Kan lid niet toevoegen",
+    "toastRemoved": "Lid verwijderd",
+    "toastRemovedDesc": "Is uit deze kring verwijderd.",
+    "toastRemoveFailed": "Kan lid niet verwijderen",
+    "unknownMember": "Onbekend lid"
   },
   "tracksTab": {
     "title": "Trackopdrachten",

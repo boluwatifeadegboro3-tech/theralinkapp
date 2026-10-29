@@ -73,6 +73,7 @@
     "explainer": "Çevreler, moderatör yönetimindeki canlı grup oturumlarıdır. Eğitimli bir moderatör her toplantıyı başlatır ve yönlendirir. Üye olduğunuzda katılma bağlantısını göreceksiniz.",
     "riskFlagNotice": "Çevrelere erişim geçici olarak sınırlandırıldı. Lütfen <link>Yardım Al sayfasını</link> ziyaret edin.",
     "couldNotLoadCircles": "Çevreleri şu anda yükleyemedik. Bağlantınızda ya da bizim tarafımızda bir aksaklık olabilir.",
+    "noCirclesAvailable": "Şu anda katılabileceğin bir çevre yok. Yakında tekrar kontrol et.",
     "allSessionsFull": "Tüm oturumlar dolu",
     "allCirclesFullNotice": "Bu konudaki tüm çevreler şu anda dolu. Bir yer açıldığında veya yeni bir çevre oluşturulduğunda haber almak için bekleme listesine katılın.",
     "anotherCircle": "başka bir çevre",
@@ -170,6 +171,8 @@
     "onWaitlist": "Bekleme Listesinde",
     "fullTryAnother": "Dolu. başka bir seans dene",
     "joinWaitlist": "Bekleme Listesine Katıl",
-    "join": "Katıl"
+    "join": "Katıl",
+    "issueMedicalAdvice": "Güvensiz veya yetkisiz tıbbi tavsiye",
+    "issueSpam": "Spam"
   }
 }

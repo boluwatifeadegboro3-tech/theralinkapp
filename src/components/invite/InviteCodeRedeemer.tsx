@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Loader2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -134,7 +135,7 @@ export function InviteCodeRedeemer({
           aria-describedby={error ? 'invite-code-error' : 'invite-code-helper'}
         />
         <Button type="button" onClick={redeem} disabled={busy || code.trim().length === 0}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t('inviteCodeRedeemer.connect')}
+          {busy ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('inviteCodeRedeemer.connect')}
         </Button>
       </div>
 

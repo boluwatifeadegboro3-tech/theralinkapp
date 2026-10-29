@@ -48,7 +48,7 @@ describe("Auth Page", () => {
 
   it("renders login form by default", () => {
     render(<Auth />, { initialEntries: ["/auth"] });
-    expect(screen.getByText("Welcome Back")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toMatch(/welcome back/i);
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
@@ -83,10 +83,12 @@ describe("Auth Page", () => {
     });
   });
 
-  it("shows loading state when auth is loading", () => {
-    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: true, signUp: vi.fn(), signIn: vi.fn(), signOut: vi.fn(), refreshProfile: vi.fn() });
+  it("does not allow sign-in submissions while the session is being checked", () => {
+    const signIn = vi.fn();
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: true, signUp: vi.fn(), signIn, signOut: vi.fn(), refreshProfile: vi.fn() });
     render(<Auth />, { initialEntries: ["/auth"] });
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sign In' })).not.toBeInTheDocument();
+    expect(signIn).not.toHaveBeenCalled();
   });
 
   it("shows remember me checkbox", () => {

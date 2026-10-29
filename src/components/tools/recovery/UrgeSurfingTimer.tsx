@@ -130,6 +130,9 @@ export function UrgeSurfingTimer() {
         },
       });
       if (error) throw error;
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `Urge: ${urgeDescription.trim()} — intensity ${preIntensity}/10 before, ${postIntensity}/10 after surfing it`, source_type: 'tool_entry' })
+      );
       notifySaved(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
       setPhase('saved');
     } catch {

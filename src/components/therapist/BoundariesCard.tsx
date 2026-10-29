@@ -1,9 +1,12 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Shield, Loader2 } from 'lucide-react';
+import { Shield, MoonStar } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -14,6 +17,20 @@ import {
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
+
+interface QuietHours {
+  enabled: boolean;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+}
+
+const DEFAULT_QUIET_HOURS: QuietHours = {
+  enabled: false,
+  start_time: '21:00',
+  end_time: '08:00',
+  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+};
 
 // Reusable card used inside TherapistSettingsView so therapists can update
 // their boundaries after signup.
@@ -28,19 +45,29 @@ export function BoundariesCard() {
   const [model, setModel] = useState<BetweenSessionModel | ''>('');
   const [cadence, setCadence] = useState<ReviewCadence | ''>('');
   const [note, setNote] = useState('');
+  const [quietHours, setQuietHours] = useState<QuietHours>(DEFAULT_QUIET_HOURS);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       const { data } = await supabase
         .from('profiles')
-        .select('between_session_model, review_cadence, boundaries_public_note')
+        .select('between_session_model, review_cadence, boundaries_public_note, messaging_quiet_hours')
         .eq('id', user.id)
         .maybeSingle();
       if (data) {
         setModel(((data as any).between_session_model ?? '') as BetweenSessionModel | '');
         setCadence(((data as any).review_cadence ?? '') as ReviewCadence | '');
         setNote((data as any).boundaries_public_note ?? '');
+        const qh = (data as any).messaging_quiet_hours;
+        if (qh && typeof qh === 'object') {
+          setQuietHours({
+            enabled: !!qh.enabled,
+            start_time: qh.start_time || DEFAULT_QUIET_HOURS.start_time,
+            end_time: qh.end_time || DEFAULT_QUIET_HOURS.end_time,
+            timezone: qh.timezone || DEFAULT_QUIET_HOURS.timezone,
+          });
+        }
       }
       setLoading(false);
     })();
@@ -63,6 +90,7 @@ export function BoundariesCard() {
         review_cadence: cadence,
         boundaries_public_note: note.trim().slice(0, 500) || null,
         boundaries_configured_at: new Date().toISOString(),
+        messaging_quiet_hours: quietHours as any,
       } as any)
       .eq('id', user.id);
     setSaving(false);
@@ -76,7 +104,7 @@ export function BoundariesCard() {
   if (loading) {
     return (
       <div className="rounded-2xl border border-border bg-card p-5 flex items-center justify-center">
-        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+        <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -143,10 +171,57 @@ export function BoundariesCard() {
         <p className="text-[11px] text-muted-foreground">{note.length}/500</p>
       </div>
 
+      <div className="space-y-3 rounded-xl border border-border p-3">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <Label htmlFor="quiet_hours_enabled" className="text-sm flex items-center gap-1.5">
+              <MoonStar className="h-3.5 w-3.5 text-primary" /> {t('boundariesCard.quietHours.heading')}
+            </Label>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {t('boundariesCard.quietHours.description')}
+            </p>
+          </div>
+          <Switch
+            id="quiet_hours_enabled"
+            checked={quietHours.enabled}
+            onCheckedChange={(checked) => setQuietHours((prev) => ({ ...prev, enabled: checked }))}
+          />
+        </div>
+        {quietHours.enabled && (
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <Label htmlFor="quiet_hours_start" className="text-xs text-muted-foreground">
+                {t('boundariesCard.quietHours.from')}
+              </Label>
+              <Input
+                id="quiet_hours_start"
+                type="time"
+                value={quietHours.start_time}
+                onChange={(e) => setQuietHours((prev) => ({ ...prev, start_time: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="quiet_hours_end" className="text-xs text-muted-foreground">
+                {t('boundariesCard.quietHours.to')}
+              </Label>
+              <Input
+                id="quiet_hours_end"
+                type="time"
+                value={quietHours.end_time}
+                onChange={(e) => setQuietHours((prev) => ({ ...prev, end_time: e.target.value }))}
+              />
+            </div>
+            <p className="col-span-2 text-[11px] text-muted-foreground">
+              {t('boundariesCard.quietHours.timezoneNote', { timezone: quietHours.timezone })}
+            </p>
+          </div>
+        )}
+      </div>
+
       <Button size="sm" onClick={handleSave} disabled={saving}>
         {saving ? (
           <>
-            <Loader2 className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
+            <BrandLoader className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
           </>
         ) : (
           t('boundariesCard.saveBoundaries')

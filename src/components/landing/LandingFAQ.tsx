@@ -6,20 +6,29 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { faqItems } from '@/config/landing';
+import { faqItems, clientFaqItems } from '@/config/landing';
 import { Link } from 'react-router-dom';
 import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
 
-export function LandingFAQ() {
+interface Props {
+  // faqItems (billing, inviting clients, cancellation) is entirely
+  // therapist-oriented — a client visitor needs its own set, not a
+  // "therapists ask" subheading over questions about their own data.
+  audience?: 'client' | 'therapist';
+}
+
+export function LandingFAQ({ audience = 'therapist' }: Props) {
   const { t } = useTranslation('landing');
   const fadeRef = useFadeInOnScroll<HTMLElement>();
+  const items = audience === 'client' ? clientFaqItems : faqItems;
+  const subheadingKey = audience === 'client' ? 'faq.client.subheading' : 'faq.subheading';
 
   // Inject FAQPage JSON-LD for rich results
   useEffect(() => {
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faqItems.map((item) => ({
+      mainEntity: items.map((item) => ({
         '@type': 'Question',
         name: t(item.questionKey),
         acceptedAnswer: {
@@ -36,7 +45,7 @@ export function LandingFAQ() {
     return () => {
       script.remove();
     };
-  }, [t]);
+  }, [t, items]);
 
   return (
     <section
@@ -52,11 +61,11 @@ export function LandingFAQ() {
           {t('faq.heading')}
         </h2>
         <p className="text-muted-foreground text-center mb-12 text-base md:text-lg">
-          {t('faq.subheading')}
+          {t(subheadingKey)}
         </p>
 
         <Accordion type="single" collapsible className="w-full space-y-3">
-          {faqItems.map((item, i) => (
+          {items.map((item, i) => (
             <AccordionItem
               key={i}
               value={`faq-${i}`}

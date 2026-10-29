@@ -314,16 +314,25 @@
     "colTherapists": "치료사용",
     "colLegal": "법적 고지",
     "linkHowItWorks": "이용 방법",
-    "linkPrivacy": "개인정보",
     "linkGetStarted": "시작하기",
-    "linkTherapistPage": "치료사 페이지",
+    "linkTherapistPage": "치료사 되기",
     "linkEarlyAccess": "얼리 액세스",
     "linkPrivacyPolicy": "개인정보 처리방침",
     "linkTerms": "이용 약관",
     "linkGdpr": "GDPR 성명",
     "builtFor": "치료사와 클라이언트를 위해 제작 · 영국",
     "badgeUk": "영국",
-    "badgeGdpr": "GDPR"
+    "badgeGdpr": "GDPR",
+    "linkFaq": "자주 묻는 질문",
+    "linkTherapistHowItWorks": "이용 방법",
+    "linkTherapistPricing": "요금제",
+    "linkTrustCentre": "신뢰 센터",
+    "linkOfficialTheralink": "공식 Theralink",
+    "linkSecurityPrivacy": "보안 및 개인정보",
+    "linkClinicalEvidence": "임상적 증거",
+    "linkAiTransparency": "AI 투명성",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "사고 대응"
   },
   "contactPage": {
     "title": "문의하기",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "지원서를 검토한 결과, 현재는 승인해 드리기 어렵습니다. 정보 누락, 인증 요건, 또는 현재 자격 기준 때문일 수 있습니다.",
     "feedback": "피드백",
     "updateAndReapply": "지원서 수정 후 재지원",
-    "reapplyFromStart": "처음부터 다시 지원하기",
-    "reapplyDesc": "새 지원서는 처음부터 다시 시작됩니다.",
-    "errorTitle": "오류",
-    "couldNotStartNewApplication": "새 지원서를 시작하지 못했습니다.",
     "believeErrorContact": "이 결정이 잘못되었다고 생각되시면 <link>Theralink 팀에 문의</link>해 주세요.",
     "contactTheralinkTeam": "Theralink 팀에 문의",
     "startApplication": "지원 시작하기",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "치료사를 위한 안내",
       "description": "Theralink 치료사 네트워크에 참여하세요 — AI 기반 세션 준비, 할당 가능한 도구, 실시간 인사이트로 세션 사이에도 클라이언트를 지원할 수 있습니다. 신청은 무료입니다."
-    }
+    },
+    "applicationRevoked": "치료사 접근 권한이 제거됨",
+    "accessRemovedTitle": "치료사 접근 권한이 제거되었습니다",
+    "accessRemovedExplanation": "치료사 콘솔 접근 권한이 제거되었습니다. 클라이언트로 계속 Theralink를 사용하거나 문의 사항이 있으면 연락해 주세요.",
+    "statusCheckFailed": "신청을 확인하는 중 문제가 발생했습니다. 연결 문제이거나 저희 쪽 문제일 수 있습니다.",
+    "tryAgain": "다시 시도"
   },
   "lensToggle": {
     "ariaLabel": "집중하고 있는 항목으로 필터링",

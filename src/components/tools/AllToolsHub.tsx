@@ -8,10 +8,15 @@ import { useAuth } from '@/lib/auth';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
+import { assignmentRoute } from '@/lib/assignmentRoutes';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
   id: string;
+  assignment_id?: string | null;
+  suggestion_type?: string | null;
+  suggestion_target?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -27,7 +32,7 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
     if (!user) return;
     supabase
       .from('therapist_assignments')
-      .select('id, title, instructions, assignment_type, status')
+      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status')
       .eq('client_id', user.id)
       .neq('status', 'completed')
       .limit(5)
@@ -98,7 +103,9 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 }
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
-export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: boolean) => void } = {}) {
+export interface HubNav { title: string; back: () => void }
+
+export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
   const { t } = useTranslation('tools');
   const SECTIONS = useNeedGroups(t);
   const navigate = useNavigate();
@@ -106,6 +113,9 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
+  // Opened straight into a tool from elsewhere: back leaves to where the person came from.
+  const [openedDirectly, setOpenedDirectly] = useState(false);
+  const { goBack } = useSmartBack('/toolkit');
 
   // Deep link straight into a tool: /tools?tool=behaviour-log
   const requestedTool = searchParams.get('tool');
@@ -115,6 +125,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
     if (section) {
       setActiveSectionId(section.id);
       setActiveToolId(requestedTool);
+      setOpenedDirectly(true);
     }
     const next = new URLSearchParams(searchParams);
     next.delete('tool');
@@ -134,10 +145,22 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
 
+  // The page header shows one back button that steps up a single level:
+  // tool -> its section -> all exercises.
+  useEffect(() => {
+    if (!onNavChange) return;
+    if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => { if (openedDirectly) { setOpenedDirectly(false); goBack(); } else setActiveToolId(null); } });
+    else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
+    else onNavChange(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange, openedDirectly]);
+
   // Therapist assignment detail view
   if (therapistAssignment) {
     return (
       <div className="space-y-4">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -146,6 +169,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {t('allToolsHub.back')}
         </Button>
+        )}
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
           <div className="flex items-center gap-2 mb-1">
             <Star className="h-4 w-4 text-primary" />
@@ -168,6 +192,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
     }
     return (
       <div className="space-y-4">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -176,6 +201,17 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
+        )}
+        <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
+          <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>
+          <p className="text-muted-foreground">{activeTool.description}</p>
+          <p className="mt-3 font-medium text-foreground">{t('guide.how', { defaultValue: 'How to use it' })}</p>
+          <ol className="list-decimal pl-5 text-muted-foreground">
+            <li>{t('guide.step1', { defaultValue: 'Find somewhere you can pause for about {{time}}.', time: activeTool.time })}</li>
+            <li>{t('guide.step2', { defaultValue: 'Follow the prompts below one at a time — there are no wrong answers.' })}</li>
+            <li>{t('guide.step3', { defaultValue: 'When you finish, notice how you feel compared with before. Your entry is saved to Saved Work.' })}</li>
+          </ol>
+        </section>
         {activeTool.component}
       </div>
     );
@@ -185,6 +221,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   if (activeSection) {
     return (
       <div className="space-y-3">
+        {!onNavChange && (
         <Button
           variant="ghost"
           size="sm"
@@ -193,6 +230,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {t('allToolsHub.allExercises')}
         </Button>
+        )}
         <div className="mb-4">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
@@ -223,7 +261,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
       </div>
 
       {/* Therapist-assigned tools */}
-      <TherapistAssignedSection onOpen={setTherapistAssignment} />
+      <TherapistAssignedSection onOpen={(assignment) => navigate(assignmentRoute(assignment))} />
 
       {/* Section pills */}
       <div className="space-y-3">

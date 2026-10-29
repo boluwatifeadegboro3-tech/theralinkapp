@@ -1,0 +1,22 @@
+-- profiles.availability_windows (added 2026-07-22, see
+-- 20260722150901_74a4531b-9ce7-4cf8-9e9b-5c7d9effdba3.sql) is the day→slot
+-- grid get_discoverable_therapists() exposes and TherapistProfilePage.tsx
+-- renders as "Weekly availability" on every public profile — but nothing
+-- in either application wizard ever wrote to it, so it has sat empty for
+-- every therapist. TherapistOnboarding.tsx's existing "Typical availability"
+-- picker (previously optional) is now required and populates it.
+--
+-- Mirrored onto therapist_applications too, same "mirror new fields for
+-- admin review" pattern as every other profile field already follows here
+-- (see 20260712113826_8e1b909b-848e-401c-97f4-d4e0af387e8b.sql) — so admins
+-- reviewing an application see the same weekly availability the applicant
+-- set, not just the live profile once approved.
+--
+-- No NOT NULL / non-empty trigger requirement: TherapistSignup.tsx (the
+-- other live application entry point, reached from the pre-auth
+-- questionnaire and invite flows) collects availability as a required free-
+-- text summary plus two boolean toggles, not this day/slot grid, and does
+-- not populate this column. A hard requirement here would start rejecting
+-- its otherwise-valid submissions.
+ALTER TABLE public.therapist_applications
+  ADD COLUMN IF NOT EXISTS availability_windows jsonb;

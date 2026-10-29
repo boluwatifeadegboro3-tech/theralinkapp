@@ -89,7 +89,8 @@
     "section13Title": "13. お問い合わせ",
     "section13Intro": "本ポリシーまたはお客様のデータについてご不明な点がある場合:",
     "section13Email": "メール:<1>info@theralinkapp.me</1>",
-    "section13Location": "所在地:英国"
+    "section13Location": "所在地:英国",
+    "section8Ai": "AI処理プロバイダー（現在はLovable AI Gateway）。チェックインの質問、振り返り、Theraのチャット返信の生成に使用されます - あなたのチェックインおよびチャットの内容は、データ処理契約のもとでこれらの応答を生成するためにこのプロバイダーに送信されますが、モデルの学習には使用されません"
   },
   "terms": {
     "brandName": "Theralink",

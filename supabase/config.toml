@@ -48,7 +48,7 @@ project_id = "wkhdtaxhbsfuwvyofesz"
   [functions.send-circle-session-reminder]
     verify_jwt = false
   [functions.send-daily-quote]
-    verify_jwt = false
+    verify_jwt = true
   [functions.send-daily-reminder]
     verify_jwt = false
   [functions.send-reengagement-email]
@@ -104,3 +104,9 @@ project_id = "wkhdtaxhbsfuwvyofesz"
 
 [functions.notify-therapist-listing-decision]
 verify_jwt = false
+
+  [functions.send-wellbeing-reminders]
+    verify_jwt = true
+
+  [functions.unsubscribe-reengagement]
+    verify_jwt = false

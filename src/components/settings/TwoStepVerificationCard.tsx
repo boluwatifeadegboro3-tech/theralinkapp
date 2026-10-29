@@ -1,5 +1,6 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
-import { ShieldCheck, ShieldAlert, KeyRound, Loader2, Check } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, KeyRound, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,14 +27,19 @@ export function TwoStepVerificationCard() {
 
   const loadFactors = async () => {
     setLoading(true);
-    const { data, error } = await supabase.auth.mfa.listFactors();
-    if (error) {
-      console.error(error);
-    } else {
-      setFactors((data?.totp ?? []) as FactorRow[]);
+    try {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) {
+        console.error(error);
+      } else {
+        setFactors((data?.totp ?? []) as FactorRow[]);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+      window.dispatchEvent(new CustomEvent('security:rechecked'));
     }
-    setLoading(false);
-    window.dispatchEvent(new CustomEvent('security:rechecked'));
   };
 
   useEffect(() => {
@@ -122,7 +128,7 @@ export function TwoStepVerificationCard() {
 
   return (
     <>
-      <Card>
+      <Card id="two-step-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {verified ? (
@@ -139,7 +145,7 @@ export function TwoStepVerificationCard() {
         <CardContent>
           {loading ? (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> {t('twoStepVerificationCard.checking')}
+              <BrandLoader className="h-4 w-4 animate-spin" /> {t('twoStepVerificationCard.checking')}
             </div>
           ) : verified ? (
             <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
@@ -155,7 +161,7 @@ export function TwoStepVerificationCard() {
             <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
               <div className="text-sm text-muted-foreground">{t('twoStepVerificationCard.notEnabledLabel')}</div>
               <Button size="sm" onClick={startEnroll} disabled={enrolling}>
-                {enrolling ? <Loader2 className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.setUp')}
+                {enrolling ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.setUp')}
               </Button>
             </div>
           )}
@@ -197,7 +203,7 @@ export function TwoStepVerificationCard() {
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setDialogOpen(false)}>{t('common:actions.cancel')}</Button>
               <Button onClick={verifyEnrol} disabled={verifying || code.length !== 6}>
-                {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.verifyAndEnable')}
+                {verifying ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.verifyAndEnable')}
               </Button>
             </div>
           </div>

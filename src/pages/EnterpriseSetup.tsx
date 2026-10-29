@@ -1,8 +1,9 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield, Mail } from 'lucide-react';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +56,7 @@ export default function EnterpriseSetup() {
   const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
+  const [joinError, setJoinError] = useState<string | null>(null);
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
@@ -294,9 +296,11 @@ export default function EnterpriseSetup() {
 
       navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
+      const msg = error.message || t('setupPage.failedToJoinOrg');
+      setJoinError(msg);
       toast({
         title: t('setupPage.errorTitle'),
-        description: error.message || t('setupPage.failedToJoinOrg'),
+        description: msg,
         variant: 'destructive',
       });
     } finally {
@@ -307,7 +311,7 @@ export default function EnterpriseSetup() {
   if (authLoading || verifyingPayment || checkingAdmin || checkingExistingOrg) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <BrandLoader className="h-8 w-8 animate-spin text-primary" />
         <p className="text-muted-foreground">
           {verifyingPayment ? t('setupPage.settingUpOrg') : t('setupPage.loading')}
         </p>
@@ -542,7 +546,7 @@ export default function EnterpriseSetup() {
                   >
                     {loading ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        <BrandLoader className="h-4 w-4 animate-spin mr-2" />
                         {isAdmin ? t('setupPage.creating') : t('setupPage.processing')}
                       </>
                     ) : isAdmin ? (
@@ -584,10 +588,11 @@ export default function EnterpriseSetup() {
                 <Input
                   placeholder={t('setupPage.enterInviteCode')}
                   value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                  onChange={(e) => { setInviteCode(e.target.value.toUpperCase().replace(/\s+/g, '')); setJoinError(null); }}
                   className="text-center text-lg tracking-widest"
-                  maxLength={10}
+                  maxLength={24}
                 />
+                {joinError && <p role="alert" className="text-sm text-destructive">{joinError}</p>}
               </div>
 
               <div className="flex gap-3">

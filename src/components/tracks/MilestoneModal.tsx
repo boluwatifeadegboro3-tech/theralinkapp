@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
-import { Trophy, Star, Sparkles, PartyPopper } from 'lucide-react';
+import { Trophy, Star, PartyPopper } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -25,7 +26,7 @@ const milestoneConfig = {
   50: {
     title: "Halfway there!",
     subtitle: "You're doing the work. Keep going!",
-    icon: Sparkles,
+    icon: TheralinkMark,
     color: 'text-primary',
     bgColor: 'bg-primary/10',
     borderColor: 'border-primary/30',

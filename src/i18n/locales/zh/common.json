@@ -314,16 +314,25 @@
     "colTherapists": "面向治疗师",
     "colLegal": "法律信息",
     "linkHowItWorks": "使用方式",
-    "linkPrivacy": "隐私",
     "linkGetStarted": "开始使用",
-    "linkTherapistPage": "治疗师页面",
+    "linkTherapistPage": "成为治疗师",
     "linkEarlyAccess": "抢先体验",
     "linkPrivacyPolicy": "隐私政策",
     "linkTerms": "使用条款",
     "linkGdpr": "GDPR 声明",
     "builtFor": "为治疗师及其客户打造 · 英国",
     "badgeGdpr": "GDPR",
-    "badgeUk": "英国"
+    "badgeUk": "英国",
+    "linkFaq": "常见问题",
+    "linkTherapistHowItWorks": "使用方式",
+    "linkTherapistPricing": "价格",
+    "linkTrustCentre": "信任中心",
+    "linkOfficialTheralink": "官方 Theralink",
+    "linkSecurityPrivacy": "安全与隐私",
+    "linkClinicalEvidence": "临床证据",
+    "linkAiTransparency": "AI 透明度",
+    "linkDpia": "数据保护影响评估",
+    "linkIncidentResponse": "事件响应"
   },
   "contactPage": {
     "title": "联系我们",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "在审核您的申请后，我们目前暂时无法批准。这可能是由于信息缺失、验证要求未满足，或不符合我们目前的资格标准。",
     "feedback": "反馈意见",
     "updateAndReapply": "更新申请并重新提交",
-    "reapplyFromStart": "从头开始重新申请",
-    "reapplyDesc": "您的新申请将从零开始。",
-    "errorTitle": "出错了",
-    "couldNotStartNewApplication": "无法开始新的申请。",
     "believeErrorContact": "如果您认为此决定有误，请<link>联系 Theralink 团队</link>。",
     "contactTheralinkTeam": "联系 Theralink 团队",
     "startApplication": "开始申请",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "治疗师专区",
       "description": "加入 Theralink 治疗师网络——通过 AI 驱动的疗程准备、可分配的工具和实时洞察，在疗程之间持续支持您的客户。申请完全免费。"
-    }
+    },
+    "applicationRevoked": "治疗师权限已被移除",
+    "accessRemovedTitle": "你的治疗师权限已被移除",
+    "accessRemovedExplanation": "你的治疗师控制台权限已被移除。你仍可以作为客户使用 Theralink，如有疑问请联系我们。",
+    "statusCheckFailed": "检查你的申请时出了点问题。可能是你的网络连接，也可能是我们这边的问题。",
+    "tryAgain": "重试"
   },
   "lensToggle": {
     "ariaLabel": "按您当前关注的内容筛选",

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { getCheckInReturn, consumeCheckInReturn } from '@/lib/checkin/planReturn';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
@@ -46,6 +47,19 @@ export function ResumeCheckInBanner() {
   const location = useLocation();
   const navigate = useNavigate();
   const [plan, setPlan] = useState<ActivePlan | null>(null);
+  const prevPathRef = useRef(location.pathname);
+
+  // Finishing a recommended step on a screen that sends people "home" lands
+  // them back on their check-in steps instead of the dashboard.
+  useEffect(() => {
+    const prev = prevPathRef.current;
+    prevPathRef.current = location.pathname;
+    if (location.pathname !== '/dashboard' || prev === '/dashboard') return;
+    const pending = getCheckInReturn();
+    if (!pending || pending.stepPath !== prev) return;
+    const route = consumeCheckInReturn(prev);
+    if (route) navigate(route, { replace: true });
+  }, [location.pathname, navigate]);
 
   useEffect(() => {
     const refresh = () => setPlan(readActivePlan());

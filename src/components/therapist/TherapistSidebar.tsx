@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles, MessageCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, MessageCircle, LogOut } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
+import { useAuth } from '@/lib/auth';
 
 import {
   Sidebar,
@@ -45,7 +48,7 @@ const mainItems: { key: TherapistView; labelKey: string; icon: typeof LayoutDash
   { key: 'messages', labelKey: 'therapistSidebar.items.messages', icon: MessageCircle, tourId: 'therapist-messages' },
   { key: 'sessions', labelKey: 'therapistSidebar.items.sessions', icon: CalendarDays, tourId: 'therapist-sessions' },
   { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit, tourId: 'therapist-workspace' },
-  { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: Sparkles, tourId: 'therapist-insights' },
+  { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: TheralinkMark, tourId: 'therapist-insights' },
   { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell, tourId: 'therapist-notifications' },
   { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3, tourId: 'therapist-analytics' },
 ];
@@ -63,6 +66,13 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   const requestCount = useTherapistRequestCount();
   const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
 
   const renderItem = (item: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }) => {
     const isActive = activeView === item.key;
@@ -88,7 +98,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
           }`}
           tooltip={collapsed ? label : undefined}
         >
-          <item.icon className="h-4 w-4 shrink-0" />
+          <item.icon className="h-5 w-5 shrink-0" strokeWidth={1.6} />
           {!collapsed && <span className="flex-1">{label}</span>}
           {badge > 0 && (
             collapsed ? (
@@ -123,6 +133,17 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
             <SidebarGroupContent>
               <SidebarMenu>
                 {manageItems.map(renderItem)}
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    aria-label={t('therapistHelpSupportCard.signOut')}
+                    onClick={handleSignOut}
+                    className="gap-3 rounded-xl text-muted-foreground hover:bg-accent hover:text-destructive"
+                    tooltip={collapsed ? t('therapistHelpSupportCard.signOut') : undefined}
+                  >
+                    <LogOut className="h-5 w-5 shrink-0" strokeWidth={1.6} />
+                    {!collapsed && <span className="flex-1">{t('therapistHelpSupportCard.signOut')}</span>}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

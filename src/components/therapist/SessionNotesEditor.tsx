@@ -1,6 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, Sparkles, Loader2, RefreshCw } from 'lucide-react';
+import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw } from 'lucide-react';
+import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -59,6 +61,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [soapA, setSoapA] = useState('');
   const [soapP, setSoapP] = useState('');
   const [themes, setThemes] = useState<string[]>([]);
+  const [newTheme, setNewTheme] = useState('');
   const [actionItems, setActionItems] = useState<string[]>([]);
   const [newActionItem, setNewActionItem] = useState('');
   const [nextFocus, setNextFocus] = useState('');
@@ -75,9 +78,15 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
     return parts.join('\n\n');
   };
 
-  const hasContent = noteMode === 'free'
-    ? noteContent.trim().length > 0
-    : [soapS, soapO, soapA, soapP].some(f => f.trim().length > 0);
+  // Matches handleSave's own validation below: a session note is "there"
+  // if it has free-text/SOAP content OR any of themes/action items/next
+  // focus — a therapist who records a session purely via theme tags or
+  // action items (no typed paragraph) must still be able to save.
+  const hasAnyContent =
+    buildNoteContent().trim().length > 0 ||
+    themes.length > 0 ||
+    actionItems.length > 0 ||
+    nextFocus.trim().length > 0;
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>
@@ -85,6 +94,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         ? prev.filter(t => t !== theme)
         : [...prev, theme]
     );
+  };
+
+  const addCustomTheme = () => {
+    const trimmed = newTheme.trim();
+    if (trimmed && !themes.includes(trimmed)) {
+      setThemes(prev => [...prev, trimmed]);
+    }
+    setNewTheme('');
   };
 
   const addActionItem = () => {
@@ -150,17 +167,10 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
   const handleSave = async () => {
     const content = buildNoteContent();
-    const hasAnyContent =
-      content.trim().length > 0 ||
-      themes.length > 0 ||
-      actionItems.length > 0 ||
-      nextFocus.trim().length > 0;
     if (!hasAnyContent) {
       toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
-
-
 
     setSaving(true);
     try {
@@ -171,6 +181,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           client_id: clientId,
           session_type: sessionType,
           session_date: format(sessionDate, 'yyyy-MM-dd'),
+          content: content || '',
           note_content: content || '',
           key_themes: themes,
           action_items: actionItems,
@@ -212,9 +223,9 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
             className="gap-2 text-primary border-primary/30 hover:bg-primary/5 hover:border-primary/50"
           >
             {drafting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <BrandLoader className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Sparkles className="h-3.5 w-3.5" />
+              <TheralinkMark className="h-3.5 w-3.5" />
             )}
             {drafting ? 'Drafting…' : noteContent ? 'Re-draft with AI' : 'Draft with AI'}
             {noteContent && !drafting && <RefreshCw className="h-3 w-3 opacity-50" />}
@@ -274,7 +285,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
                     }
                   }}
                   disabled={(date) => date > new Date()}
-                  initialFocus
+                  autoFocus
                   className={cn('p-3 pointer-events-auto')}
                 />
               </PopoverContent>
@@ -354,6 +365,29 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
                 {theme}
               </Badge>
             ))}
+            {themes.filter(theme => !QUICK_THEMES.includes(theme)).map(theme => (
+              <Badge
+                key={theme}
+                variant="default"
+                className="cursor-pointer transition-colors gap-1"
+                onClick={() => toggleTheme(theme)}
+              >
+                {theme}
+                <span className="opacity-70">&times;</span>
+              </Badge>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <Input
+              placeholder={t('sessionNotes.customThemePlaceholder')}
+              value={newTheme}
+              onChange={(e) => setNewTheme(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTheme())}
+              className="text-sm"
+            />
+            <Button type="button" size="icon" variant="outline" onClick={addCustomTheme}>
+              <Plus className="h-4 w-4" />
+            </Button>
           </div>
         </div>
 
@@ -410,7 +444,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </div>
 
         {/* Save Button */}
-        <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
+        <Button onClick={handleSave} disabled={saving || !hasAnyContent} className="w-full">
           <Save className="h-4 w-4 mr-2" />
           {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>

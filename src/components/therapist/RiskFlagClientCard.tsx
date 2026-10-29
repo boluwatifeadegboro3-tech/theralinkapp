@@ -7,10 +7,21 @@ import type { Client } from './types';
 
 interface RiskFlagClientCardProps {
   client: Client;
+  // Clinical actions now live inline (Clients tab -> this client -> Workspace),
+  // matching ClientCard.tsx's own onViewDetail pattern. Without this prop,
+  // falls back to the legacy /therapist/client/:id route for callers that
+  // haven't wired the inline panel.
+  onViewDetails?: (client: Client) => void;
 }
 
-export function RiskFlagClientCard({ client }: RiskFlagClientCardProps) {
+export function RiskFlagClientCard({ client, onViewDetails }: RiskFlagClientCardProps) {
   const { t } = useTranslation('therapist');
+  const buttonContent = (
+    <>
+      {t('riskFlagClientCard.viewDetails')}
+      <ChevronRight className="h-4 w-4 ml-1" />
+    </>
+  );
   return (
     <Card className="border-destructive/30 bg-destructive/5">
       <CardContent className="p-4">
@@ -26,12 +37,17 @@ export function RiskFlagClientCard({ client }: RiskFlagClientCardProps) {
               <p className="text-sm text-destructive">{t('riskFlagClientCard.activeRiskFlag')}</p>
             </div>
           </div>
-          <Link to={`/therapist/client/${client.client_user_id}`}>
-            <Button variant="destructive" size="sm">
-              {t('riskFlagClientCard.viewDetails')}
-              <ChevronRight className="h-4 w-4 ml-1" />
+          {onViewDetails ? (
+            <Button variant="destructive" size="sm" onClick={() => onViewDetails(client)}>
+              {buttonContent}
             </Button>
-          </Link>
+          ) : (
+            <Link to={`/therapist/client/${client.client_user_id}`}>
+              <Button variant="destructive" size="sm">
+                {buttonContent}
+              </Button>
+            </Link>
+          )}
         </div>
       </CardContent>
     </Card>

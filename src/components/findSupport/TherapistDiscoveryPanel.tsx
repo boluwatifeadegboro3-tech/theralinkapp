@@ -198,13 +198,18 @@ export function TherapistDiscoveryPanel({
   const chipOn = { background: forestDeep, color: cream, borderColor: forestDeep };
   const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
 
-  const QUICK_PICKS = [
-    t('therapistDiscoveryPanel.quickPickOptions.anxiety'),
-    t('therapistDiscoveryPanel.quickPickOptions.depression'),
-    t('therapistDiscoveryPanel.quickPickOptions.trauma'),
-    t('therapistDiscoveryPanel.quickPickOptions.relationships'),
-    t('therapistDiscoveryPanel.quickPickOptions.grief'),
-    t('therapistDiscoveryPanel.quickPickOptions.stressBurnout'),
+  // Quick-pick labels are translated for display, but therapists' stored
+  // public_focus_areas always use the canonical English FOCUS_AREAS strings
+  // (src/lib/therapistFocusAreas.ts) — filtering on the translated label
+  // itself matched nothing, in every locale including English for the two
+  // picks below whose label text never equalled a real stored tag.
+  const QUICK_PICKS: { label: string; values: string[] }[] = [
+    { label: t('therapistDiscoveryPanel.quickPickOptions.anxiety'), values: ['Anxiety'] },
+    { label: t('therapistDiscoveryPanel.quickPickOptions.depression'), values: ['Depression'] },
+    { label: t('therapistDiscoveryPanel.quickPickOptions.trauma'), values: ['Trauma'] },
+    { label: t('therapistDiscoveryPanel.quickPickOptions.relationships'), values: ['Relationships'] },
+    { label: t('therapistDiscoveryPanel.quickPickOptions.grief'), values: ['Grief & loss'] },
+    { label: t('therapistDiscoveryPanel.quickPickOptions.stressBurnout'), values: ['Stress', 'Burnout'] },
   ];
   const countryOptions = useMemo(() => {
     const countries = new Set<string>();
@@ -251,17 +256,19 @@ export function TherapistDiscoveryPanel({
       <div className="flex flex-wrap items-center gap-1.5 mb-3">
         <span className="text-[12px] mr-1" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.quickPicks')}</span>
         {QUICK_PICKS.map((q) => {
-          const on = focusAreas.includes(q);
+          const on = q.values.some(v => focusAreas.includes(v));
           return (
             <button
-              key={q}
+              key={q.label}
               type="button"
-              onClick={() => toggle(focusAreas, setFocusAreas, q)}
+              onClick={() => setFocusAreas(on
+                ? focusAreas.filter(x => !q.values.includes(x))
+                : [...focusAreas, ...q.values.filter(v => !focusAreas.includes(v))])}
               className="text-xs px-2.5 py-1 rounded-full border transition-colors"
               style={on
                 ? { background: forestDeep, color: cream, borderColor: forestDeep }
                 : { background: cream, color: ink, borderColor: `${sage}88` }}
-            >{q}</button>
+            >{q.label}</button>
           );
         })}
         <button

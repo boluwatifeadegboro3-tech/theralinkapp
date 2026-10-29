@@ -17,6 +17,13 @@ export interface ChatMessage {
   risk_terms?: string[] | null;
 }
 
+export interface QuietHours {
+  enabled: boolean;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+}
+
 export interface MessagingStatus {
   allowed: boolean;
   reason:
@@ -27,7 +34,12 @@ export interface MessagingStatus {
     | 'not_connected'
     | 'unauthenticated'
     | 'billing_locked'
+    | 'quiet_hours'
     | 'unknown';
+  /** Present whenever the therapist has quiet hours enabled, regardless of
+   * whether they're the (or a) reason messaging is currently blocked — lets
+   * the UI show the schedule proactively, not just while it's active. */
+  quietHours?: QuietHours | null;
 }
 
 export interface SendResult {
@@ -38,9 +50,11 @@ export interface SendResult {
 
 interface UseTherapistClientChatProps {
   therapistClientId: string;
+  /** Defaults to 'client' — matches ChatWindow's own default (the safer one). */
+  viewerRole?: 'client' | 'therapist';
 }
 
-export function useTherapistClientChat({ therapistClientId }: UseTherapistClientChatProps) {
+export function useTherapistClientChat({ therapistClientId, viewerRole = 'client' }: UseTherapistClientChatProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('communication');
@@ -65,9 +79,36 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         return;
       }
 
-      // Messaging is always allowed otherwise — the "therapist hasn't enabled
-      // between sessions messages" banner has been removed.
-      setStatus({ allowed: true, reason: 'ok' });
+      if (viewerRole !== 'client') {
+        setStatus({ allowed: true, reason: 'ok' });
+        return;
+      }
+
+      // A therapist can disable messaging globally (profiles.allow_client_
+      // messaging) or for this one client (therapist_clients.messaging_
+      // disabled) — the client INSERT RLS policy enforces both, but until
+      // now nothing here checked client_messaging_status (an RPC that's
+      // existed since the toggle shipped), so a disabled client saw a fully
+      // enabled input that silently failed at the DB layer with no
+      // explanation. client_user_id scopes the RPC's own lookup, so calling
+      // it as the therapist would misreport — hence the viewerRole guard above.
+      const { data: messagingStatus } = await supabase.rpc('client_messaging_status', {
+        p_therapist_client_id: therapistClientId,
+      });
+      if (cancelled) return;
+      const result = messagingStatus as { allowed?: boolean; reason?: string; quiet_hours?: QuietHours | null } | null;
+      if (result && typeof result.allowed === 'boolean') {
+        setStatus({
+          allowed: result.allowed,
+          reason: (result.reason ?? 'ok') as MessagingStatus['reason'],
+          quietHours: result.quiet_hours ?? null,
+        });
+      } else {
+        // RPC returned nothing usable (network hiccup, etc.) — fail open.
+        // The INSERT RLS policy is the real enforcement; this status is
+        // only for explaining a block in the UI, not the security boundary.
+        setStatus({ allowed: true, reason: 'ok' });
+      }
     };
 
     resolveStatus();
@@ -91,7 +132,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [therapistClientId, user]);
+  }, [therapistClientId, user, viewerRole]);
 
   const fetchMessages = useCallback(async () => {
     if (!therapistClientId) return;
@@ -163,12 +204,17 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     };
   }, [therapistClientId, fetchMessages]);
 
-  // Send a message. Runs crisis-language detection before persisting.
-  // - No push notification is fired for regular messages: the therapist sees
-  //   them when they next open Theralink (matches the boundaries model).
-  // - If risk language is detected, the message is inserted, then flagged
-  //   via `flag_client_message_risk` which raises a safeguarding risk_flag
-  //   that breaks through Quiet Mode on the therapist's dashboard.
+  // Send a message. Runs crisis-language detection client-side too, but
+  // only to drive the immediate "show crisis resources to the sender" UI
+  // (see riskFlagged in the return value) — the safeguarding risk_flags
+  // write that actually alerts the therapist (breaking through Quiet Mode)
+  // happens server-side, automatically, via a BEFORE INSERT trigger on
+  // therapist_client_messages (see migration
+  // 20261016120000_server_side_message_risk_scan.sql). That used to be a
+  // separate client-initiated "best-effort" RPC call made *after* the
+  // insert — if it failed or never fired, the message landed completely
+  // unflagged. Doing the real scan server-side on every insert means it
+  // can't be skipped by a flaky connection or a modified client.
   const sendMessage = useCallback(
     async (content: string): Promise<SendResult> => {
       if (!user || !therapistClientId || !content.trim()) {
@@ -227,18 +273,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
           );
         }
 
-        if (risk.flagged && inserted?.id) {
-          // Best-effort safeguarding flag; do not fail the message if this errors.
-          await supabase
-            .rpc('flag_client_message_risk', {
-              p_message_id: inserted.id,
-              p_terms: risk.terms,
-            })
-            .then(({ error: e }) => {
-              if (e) console.warn('flag_client_message_risk failed:', e.message);
-            });
-        }
-
         return { ok: true, riskFlagged: risk.flagged };
       } catch (err: any) {
         setMessages((prev) => prev.filter((m) => m.id !== tempId));
@@ -280,17 +314,12 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     }
   }, [user, therapistClientId, messages]);
 
-  const unreadCount = user
-    ? messages.filter((m) => m.sender_id !== user.id && !m.read_at).length
-    : 0;
-
   return {
     messages,
     loading,
     sending,
     sendMessage,
     markAsRead,
-    unreadCount,
     status,
     refetch: fetchMessages,
   };

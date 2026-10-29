@@ -49,7 +49,7 @@ export function useUndiscoveredFeatures(): DiscoverableFeatureKey[] | null {
       );
       if (cancelled) return;
       const undiscovered = entries
-        .filter((_, i) => (results[i].count ?? 0) === 0)
+        .filter(([key], i) => key !== 'wellbeing_goal' && (results[i].count ?? 0) === 0)
         .map(([key]) => key);
       setKeys(undiscovered);
     })();

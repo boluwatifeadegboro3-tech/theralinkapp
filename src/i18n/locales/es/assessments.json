@@ -84,7 +84,11 @@
     "submitting": "Enviando...",
     "completeAssessment": "Completar Evaluación",
     "saveErrorTitle": "No se pudieron guardar tus respuestas",
-    "saveErrorDescription": "Algo salió mal al guardar esta evaluación. Por favor inténtalo de nuevo."
+    "saveErrorDescription": "Algo salió mal al guardar esta evaluación. Por favor inténtalo de nuevo.",
+    "cancelConfirmDescription": "Tus respuestas hasta ahora no se guardarán.",
+    "cancelConfirmDiscard": "Detener y descartar",
+    "cancelConfirmKeepGoing": "Seguir adelante",
+    "cancelConfirmTitle": "¿Detener esta evaluación?"
   },
   "trend": {
     "trendTitle": "Tendencia de {{name}}",

@@ -21,21 +21,19 @@ export function useDailyReflection() {
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchReflection = useCallback(
-    async (force = false) => {
+    async () => {
       if (!user?.id) return;
       const key = todayKey(user.id, i18n.language);
 
-      if (!force) {
-        try {
-          const cached = localStorage.getItem(key);
-          if (cached) {
-            setReflection(cleanAiText(cached) || FALLBACK);
-            setLoading(false);
-            return;
-          }
-        } catch {
-          /* ignore */
+      try {
+        const cached = localStorage.getItem(key);
+        if (cached) {
+          setReflection(cleanAiText(cached) || FALLBACK);
+          setLoading(false);
+          return;
         }
+      } catch {
+        /* ignore */
       }
 
       setLoading(true);
@@ -65,30 +63,8 @@ export function useDailyReflection() {
   );
 
   useEffect(() => {
-    fetchReflection(false);
+    fetchReflection();
   }, [fetchReflection]);
-
-  useEffect(() => {
-    if (!user?.id) return;
-    const key = todayKey(user.id, i18n.language);
-
-    const refresh = () => {
-      try {
-        localStorage.removeItem(key);
-      } catch {
-        /* ignore */
-      }
-      fetchReflection(true);
-    };
-
-    const events = [
-      "theralink:check-in-saved",
-      "theralink:carrying-updated",
-      "theralink:focus-plan-updated",
-    ];
-    events.forEach((e) => window.addEventListener(e, refresh));
-    return () => events.forEach((e) => window.removeEventListener(e, refresh));
-  }, [user?.id, fetchReflection]);
 
   return { reflection, loading };
 }

@@ -314,16 +314,25 @@
     "colTherapists": "セラピストの方へ",
     "colLegal": "法的情報",
     "linkHowItWorks": "使い方",
-    "linkPrivacy": "プライバシー",
     "linkGetStarted": "はじめる",
-    "linkTherapistPage": "セラピスト向けページ",
+    "linkTherapistPage": "セラピストになる",
     "linkEarlyAccess": "早期アクセス",
     "linkPrivacyPolicy": "プライバシーポリシー",
     "linkTerms": "利用規約",
     "linkGdpr": "GDPR声明",
     "builtFor": "セラピストとクライアントのために · イギリス",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "よくある質問",
+    "linkTherapistHowItWorks": "使い方",
+    "linkTherapistPricing": "料金",
+    "linkTrustCentre": "トラストセンター",
+    "linkOfficialTheralink": "公式Theralink",
+    "linkSecurityPrivacy": "セキュリティとプライバシー",
+    "linkClinicalEvidence": "臨床的根拠",
+    "linkAiTransparency": "AIの透明性",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "インシデント対応"
   },
   "contactPage": {
     "title": "お問い合わせ",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "申請内容を確認しましたが、現時点では承認することができませんでした。情報の不足、確認要件、または現在の資格基準が理由である可能性があります。",
     "feedback": "フィードバック",
     "updateAndReapply": "申請内容を更新して再申請する",
-    "reapplyFromStart": "最初から再申請する",
-    "reapplyDesc": "新しい申請は最初からやり直しになります。",
-    "errorTitle": "エラー",
-    "couldNotStartNewApplication": "新しい申請を開始できませんでした。",
     "believeErrorContact": "この判定が誤りだと思われる場合は、<link>Theralinkチームに連絡</link>してください。",
     "contactTheralinkTeam": "Theralinkチームに連絡する",
     "startApplication": "申請を始める",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "セラピストの方へ",
       "description": "Theralinkのセラピストネットワークに参加しましょう — AIによるセッション準備、割り当て可能なツール、リアルタイムの分析でセッションの合間もクライアントをサポートできます。登録は無料です。"
-    }
+    },
+    "applicationRevoked": "セラピスト権限が削除されました",
+    "accessRemovedTitle": "セラピストアクセスが削除されました",
+    "accessRemovedExplanation": "セラピストコンソールへのアクセスが削除されました。クライアントとしてTheralinkを引き続き利用できます。ご質問があればお問い合わせください。",
+    "statusCheckFailed": "申請の確認中に問題が発生しました。接続の問題か、こちら側の問題の可能性があります。",
+    "tryAgain": "再試行"
   },
   "lensToggle": {
     "ariaLabel": "注目しているテーマで絞り込む",

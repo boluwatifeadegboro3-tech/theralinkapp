@@ -138,16 +138,25 @@
     "colTherapists": "Dành cho nhà trị liệu",
     "colLegal": "Pháp lý",
     "linkHowItWorks": "Cách hoạt động",
-    "linkPrivacy": "Quyền riêng tư",
     "linkGetStarted": "Bắt đầu",
-    "linkTherapistPage": "Trang nhà trị liệu",
+    "linkTherapistPage": "Trở thành nhà trị liệu",
     "linkEarlyAccess": "Truy cập sớm",
     "linkPrivacyPolicy": "Chính sách quyền riêng tư",
     "linkTerms": "Điều khoản sử dụng",
     "linkGdpr": "Tuyên bố GDPR",
     "builtFor": "Được xây dựng cho nhà trị liệu và khách hàng của họ · Vương quốc Anh",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkFaq": "Câu hỏi thường gặp",
+    "linkTherapistHowItWorks": "Cách hoạt động",
+    "linkTherapistPricing": "Giá cả",
+    "linkTrustCentre": "Trung tâm Tin cậy",
+    "linkOfficialTheralink": "Theralink chính thức",
+    "linkSecurityPrivacy": "An ninh & Quyền riêng tư",
+    "linkClinicalEvidence": "Bằng chứng Lâm sàng",
+    "linkAiTransparency": "Minh bạch AI",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Ứng phó Sự cố"
   },
   "questionnaire": {
     "somethingElse": "Điều gì khác...",
@@ -469,10 +478,6 @@
     "notApprovedExplanation": "Sau khi xem xét hồ sơ của bạn, chúng tôi chưa thể duyệt ở thời điểm này. Điều này có thể do thiếu thông tin, yêu cầu xác minh hoặc tiêu chí đủ điều kiện hiện tại của chúng tôi.",
     "feedback": "Phản hồi",
     "updateAndReapply": "Cập nhật hồ sơ & nộp lại",
-    "reapplyFromStart": "Nộp lại từ đầu",
-    "reapplyDesc": "Hồ sơ mới của bạn sẽ bắt đầu lại từ đầu.",
-    "errorTitle": "Lỗi",
-    "couldNotStartNewApplication": "Không thể bắt đầu hồ sơ mới.",
     "believeErrorContact": "Nếu bạn cho rằng quyết định này là sai sót, hãy <link>liên hệ với đội ngũ Theralink</link>.",
     "contactTheralinkTeam": "liên hệ với đội ngũ Theralink",
     "startApplication": "Bắt đầu hồ sơ ứng tuyển",
@@ -533,7 +538,12 @@
     "meta": {
       "title": "Dành cho chuyên gia trị liệu",
       "description": "Tham gia mạng lưới chuyên gia trị liệu của Theralink — hỗ trợ khách hàng giữa các buổi trị liệu với công cụ chuẩn bị buổi trị liệu bằng AI, các công cụ có thể giao việc và thông tin theo thời gian thực. Đăng ký miễn phí."
-    }
+    },
+    "applicationRevoked": "Quyền truy cập nhà trị liệu đã bị gỡ",
+    "accessRemovedTitle": "Quyền truy cập nhà trị liệu của bạn đã bị gỡ",
+    "accessRemovedExplanation": "Quyền truy cập bảng điều khiển nhà trị liệu của bạn đã bị gỡ bỏ. Bạn vẫn có thể dùng Theralink với tư cách khách hàng, hoặc liên hệ với chúng tôi nếu có thắc mắc.",
+    "statusCheckFailed": "Đã có lỗi khi kiểm tra đơn của bạn. Có thể do kết nối của bạn hoặc do phía chúng tôi.",
+    "tryAgain": "Thử lại"
   },
   "lensToggle": {
     "ariaLabel": "Lọc theo điều bạn đang tập trung",

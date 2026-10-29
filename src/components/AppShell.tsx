@@ -3,10 +3,25 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth";
 import { SubscriptionProvider } from "@/lib/subscription-context";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
-import { GlobalCrisisAffordance } from "@/components/shared/GlobalCrisisAffordance";
 import { applyTextSize, getStoredTextSize } from "@/hooks/useTextSize";
+import { useLanguageSync } from "@/hooks/useLanguageSync";
 
 const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
+
+/**
+ * Pulls the account's saved language preference (user_preferences.language)
+ * into i18next as soon as auth resolves, on every page — not only while
+ * Settings' language picker happens to be mounted. Without this, a device
+ * whose localStorage has never been set (a new device, cleared storage, a
+ * reinstalled PWA, first login elsewhere) silently stays on the browser's
+ * language all session, Thera included, until someone happens to open
+ * Settings. Renders nothing; it exists purely for the sync effect, and
+ * needs AuthProvider above it for useAuth().
+ */
+function LanguageSync() {
+  useLanguageSync();
+  return null;
+}
 
 /**
  * App shell. Lightweight providers (Auth, Subscription, Tooltip) are always
@@ -26,8 +41,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <AuthProvider>
       <SubscriptionProvider>
         <TooltipProvider>
+          <LanguageSync />
           {children}
-          <GlobalCrisisAffordance />
           <Suspense fallback={null}>
             <AppShellAdornments />
           </Suspense>

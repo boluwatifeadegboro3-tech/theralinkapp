@@ -444,9 +444,7 @@
     "consoleReady": "आपका थेरेपिस्ट कंसोल तैयार है। ग्राहकों को आमंत्रित करना, सत्र तैयार करना, और प्रगति ट्रैक करना शुरू करें।",
     "contactTheralinkTeam": "Theralink टीम से संपर्क करें",
     "continueAsUser": "एक उपयोगकर्ता के रूप में Theralink का उपयोग जारी रखें",
-    "couldNotStartNewApplication": "एक नया आवेदन शुरू नहीं किया जा सका।",
     "dashboard": "डैशबोर्ड",
-    "errorTitle": "त्रुटि",
     "feedback": "प्रतिक्रिया",
     "freeToApply": "आवेदन करना मुफ़्त · कोई प्रतिबद्धता नहीं",
     "heroBadge": "हमारे सत्यापित थेरेपिस्ट नेटवर्क में शामिल हों",
@@ -459,8 +457,6 @@
     "notApprovedExplanation": "आपके आवेदन की समीक्षा करने के बाद, हम अभी इसे स्वीकृत नहीं कर पा रहे हैं। यह छूटी हुई जानकारी, सत्यापन आवश्यकताओं, या हमारे वर्तमान पात्रता मानदंडों के कारण हो सकता है।",
     "openConsole": "थेरेपिस्ट कंसोल खोलें",
     "readyToMakeDifference": "फ़र्क डालने के लिए तैयार हैं?",
-    "reapplyDesc": "आपका नया आवेदन नए सिरे से शुरू होगा।",
-    "reapplyFromStart": "शुरू से फिर से आवेदन करें",
     "requirements": [
       "लाइसेंस प्राप्त मानसिक स्वास्थ्य पेशेवर (थेरेपिस्ट, काउंसलर, मनोवैज्ञानिक)",
       "किसी मान्यता प्राप्त संस्थान से मान्य क्रेडेंशियल",
@@ -501,7 +497,12 @@
     "meta": {
       "title": "थेरेपिस्ट के लिए",
       "description": "Theralink के थेरेपिस्ट नेटवर्क में शामिल हों — AI-संचालित सेशन तैयारी, असाइन करने योग्य टूल्स, और रीयल-टाइम जानकारी के साथ सत्रों के बीच क्लाइंट्स की सहायता करें। आवेदन मुफ़्त है।"
-    }
+    },
+    "applicationRevoked": "थेरेपिस्ट एक्सेस हटा दिया गया",
+    "accessRemovedTitle": "आपका थेरेपिस्ट एक्सेस हटा दिया गया",
+    "accessRemovedExplanation": "आपका थेरेपिस्ट कंसोल एक्सेस हटा दिया गया है। आप अभी भी Theralink को एक क्लाइंट के रूप में उपयोग कर सकते हैं, या सवाल होने पर हमसे संपर्क करें।",
+    "statusCheckFailed": "आपका आवेदन जांचते समय कुछ गलत हो गया। यह आपके कनेक्शन या हमारी तरफ से हो सकता है।",
+    "tryAgain": "फिर से प्रयास करें"
   },
   "contactPage": {
     "backToHome": "होम पर वापस जाएं",
@@ -580,10 +581,19 @@
     "linkGdpr": "GDPR वक्तव्य",
     "linkGetStarted": "शुरू करें",
     "linkHowItWorks": "यह कैसे काम करता है",
-    "linkPrivacy": "गोपनीयता",
     "linkPrivacyPolicy": "गोपनीयता नीति",
     "linkTerms": "उपयोग की शर्तें",
-    "linkTherapistPage": "थेरेपिस्ट पेज"
+    "linkTherapistPage": "थेरेपिस्ट बनें",
+    "linkFaq": "सामान्य प्रश्न",
+    "linkTherapistHowItWorks": "यह कैसे काम करता है",
+    "linkTherapistPricing": "मूल्य निर्धारण",
+    "linkTrustCentre": "ट्रस्ट सेंटर",
+    "linkOfficialTheralink": "आधिकारिक Theralink",
+    "linkSecurityPrivacy": "सुरक्षा और गोपनीयता",
+    "linkClinicalEvidence": "क्लिनिकल प्रमाण",
+    "linkAiTransparency": "AI पारदर्शिता",
+    "linkDpia": "डेटा सुरक्षा प्रभाव आकलन",
+    "linkIncidentResponse": "घटना प्रतिक्रिया"
   },
   "inviteCodeRedeemer": {
     "connect": "जुड़ें",

@@ -24,7 +24,13 @@ export function therapistFullName(
   const name = therapistDisplayName(profile, '');
   if (!name) return fallback;
   const title = (profile?.professional_title || '').trim();
-  return title ? `${title} ${name}` : name;
+  if (!title) return name;
+  // The onboarding flow seeds public_display_name/nickname with "<title>
+  // <name>" by default (every client-facing surface shows that field as-is,
+  // with no separate title), so prepending the title again here would
+  // double it up for anyone who kept that default — e.g. "Mx Mx Tuddle".
+  const alreadyHasTitle = name.toLowerCase().startsWith(`${title.toLowerCase()} `);
+  return alreadyHasTitle ? name : `${title} ${name}`;
 }
 
 export function therapistInitials(profile: TherapistNameSource | null | undefined): string {

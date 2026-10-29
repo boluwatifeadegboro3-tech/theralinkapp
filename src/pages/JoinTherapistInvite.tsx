@@ -1,7 +1,8 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Loader2, HeartHandshake } from 'lucide-react';
+import { HeartHandshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
@@ -76,7 +77,7 @@ export default function JoinTherapistInvite() {
   if (loading || authLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -138,10 +139,10 @@ export default function JoinTherapistInvite() {
               <div className="space-y-2">
                 {error && <p className="text-xs text-muted-foreground">{error}</p>}
                 <Button className="w-full" onClick={accept} disabled={accepting}>
-                  {accepting ? <Loader2 className="h-4 w-4 animate-spin" /> : t('joinTherapistInvitePage.acceptAndConnect')}
+                  {accepting ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('joinTherapistInvitePage.acceptAndConnect')}
                 </Button>
                 {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
-                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist-signup')}>
+                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist/onboarding')}>
                     {t('joinTherapistInvitePage.applyAsTherapist')}
                   </Button>
                 )}

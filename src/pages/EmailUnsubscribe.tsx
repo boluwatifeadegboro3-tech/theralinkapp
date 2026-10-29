@@ -1,10 +1,11 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle } from 'lucide-react';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_ANON = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
@@ -88,7 +89,7 @@ const EmailUnsubscribe = () => {
         <CardContent className="space-y-4">
           {state.kind === "validating" && (
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> {t('unsubscribePage.validatingLink')}
+              <BrandLoader className="h-4 w-4 animate-spin" /> {t('unsubscribePage.validatingLink')}
             </div>
           )}
           {state.kind === "valid" && (
@@ -103,7 +104,7 @@ const EmailUnsubscribe = () => {
           )}
           {state.kind === "submitting" && (
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> {t('unsubscribePage.processing')}
+              <BrandLoader className="h-4 w-4 animate-spin" /> {t('unsubscribePage.processing')}
             </div>
           )}
           {state.kind === "success" && (

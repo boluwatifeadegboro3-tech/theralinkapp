@@ -3,6 +3,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
 import { consumePendingInvite } from '@/lib/invitation';
+import { channelId } from '@/lib/realtime';
 import { toast as sonnerToast } from 'sonner';
 import { MfaGate } from '@/components/auth/MfaGate';
 
@@ -63,26 +64,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // same tab) can't repopulate state with the wrong person's data.
   const currentUserIdRef = useRef<string | null>(null);
 
-  const fetchProfile = async (userId: string) => {
+  // One account-details load at a time per person: sign-in, the session
+  // restore and the auth event used to start two or three identical loads at
+  // once, which all competed on a slow phone connection.
+  const inFlightRef = useRef<{ userId: string; promise: Promise<void> } | null>(null);
+  const profileLoadedForRef = useRef<string | null>(null);
+
+  const fetchProfile = (userId: string): Promise<void> => {
+    if (inFlightRef.current?.userId === userId) return inFlightRef.current.promise;
+    const promise = loadProfile(userId).finally(() => {
+      if (inFlightRef.current?.promise === promise) inFlightRef.current = null;
+    });
+    inFlightRef.current = { userId, promise };
+    return promise;
+  };
+
+  const loadProfile = async (userId: string) => {
     try {
       // Run the three startup reads at the same time instead of one after
-      // another — this was the main wait on the loading screen.
-      const [profileRes, roleRes, prefsRes] = await Promise.all([
-        withTimeout(supabase.from('profiles').select('*').eq('id', userId).maybeSingle(), 5000),
-        withTimeout(supabase.from('user_roles').select('role').eq('user_id', userId), 5000),
-        withTimeout(supabase.from('user_preferences').select('language').eq('user_id', userId).maybeSingle(), 5000),
+      // another — this was the main wait on the loading screen. A stalled
+      // profile read is retried once with a longer window before giving up.
+      const read = (ms: number) => Promise.all([
+        withTimeout(supabase.from('profiles').select('*').eq('id', userId).maybeSingle(), ms),
+        withTimeout(supabase.from('user_roles').select('role').eq('user_id', userId), ms),
+        withTimeout(supabase.from('user_preferences').select('language').eq('user_id', userId).maybeSingle(), ms),
       ]);
+      let [profileRes, roleRes, prefsRes] = await read(6000);
+      if ((!profileRes || profileRes.error) && currentUserIdRef.current === userId) {
+        [profileRes, roleRes, prefsRes] = await read(10000);
+      }
       const profileData = profileRes?.data ?? null;
 
       if (currentUserIdRef.current !== userId) return;
-      if (profileData) setProfile(profileData as Profile);
+      if (profileData) {
+        setProfile(profileData as Profile);
+        profileLoadedForRef.current = userId;
+      }
 
-      // Pick the highest-priority role across all role rows.
-      const roleRows = roleRes?.data ?? null;
-      const roles = (roleRows ?? []).map((r) => r.role);
-      const rolePriority = ['admin', 'moderator', 'enterprise_admin', 'therapist', 'partner', 'user'] as const;
-      const resolvedRole = rolePriority.find((role) => roles.includes(role));
-      setUserRole(resolvedRole ?? 'client');
+      // Pick the highest-priority role across all role rows. A failed role
+      // read keeps the role already known instead of downgrading it.
+      if (roleRes && !roleRes.error) {
+        const roles = (roleRes.data ?? []).map((r) => r.role);
+        const rolePriority = ['admin', 'moderator', 'enterprise_admin', 'therapist', 'partner', 'user'] as const;
+        const resolvedRole = rolePriority.find((role) => roles.includes(role));
+        setUserRole(resolvedRole ?? 'client');
+      } else {
+        setUserRole((prev) => prev ?? 'client');
+      }
 
       // A language chosen on this device wins over the saved account value.
       const prefsData = prefsRes?.data ?? null;
@@ -90,12 +118,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (currentUserIdRef.current !== userId) return;
       const localLanguage = localStorage.getItem('theralink_language');
       if (localLanguage && localLanguage !== prefsData?.language) {
-        await supabase
+        // Fire and forget: saving the language must never hold up the screen.
+        void supabase
           .from('user_preferences')
-          .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' });
+          .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' })
+          .then(() => undefined, () => undefined);
       } else if (prefsData?.language && prefsData.language !== i18n.language) {
-        await ensureLocaleLoaded(prefsData.language);
-        i18n.changeLanguage(prefsData.language);
+        void ensureLocaleLoaded(prefsData.language)
+          .then(() => i18n.changeLanguage(prefsData.language))
+          .catch(() => undefined);
       }
     } catch (e) {
       // Account details failing to load must never trap startup on the loader.
@@ -123,8 +154,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         currentUserIdRef.current = session?.user?.id ?? null;
 
         if (session?.user) {
-          // Background refresh — loading is already false at this point
-          fetchProfile(session.user.id);
+          const userId = session.user.id;
+          // A routine token refresh (about hourly) doesn't change who the
+          // person is, so it never needs to re-run the sign-in checks.
+          if (event === 'TOKEN_REFRESHED' && profileLoadedForRef.current === userId) return;
+
+          // Deferred out of the auth callback: running database reads inside
+          // it can stall behind the sign-in lock, which froze the screen
+          // straight after logging in.
+          setTimeout(() => { void fetchProfile(userId); }, 0);
 
           // Attach any pending therapist invite exactly once per session.
           // Works for email/password, Google, Apple, magic link, and PWA cold starts.
@@ -136,16 +174,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 if (r?.status === 'accepted') {
                   sonnerToast.success('Connected with your therapist');
                 }
-              });
+              }).catch(() => undefined);
             }, 0);
           }
 
           // Two-step verification is enforced for the whole app, not just the
           // sign-in screen: a session that still owes a code is ended unless
-          // the sign-in screen is actively asking for one.
+          // the sign-in screen is actively asking for one. This re-runs on
+          // every auth event with a user, including right after a code is
+          // verified (MFA_CHALLENGE_VERIFIED) — so, like the identical check
+          // in signIn() below, both calls are time-boxed. Without this, a
+          // stalled call here could hold the SDK's internal auth lock open
+          // indefinitely, which then hangs any later call sharing it (e.g.
+          // the Sign Out button right after verifying a code) with no
+          // visible error — the symptom this is guarding against.
           setTimeout(async () => {
             try {
-              const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+              const aalRes = await withTimeout(supabase.auth.mfa.getAuthenticatorAssuranceLevel(), 6000);
+              const aal = aalRes?.data;
               if (aal?.currentLevel === 'aal2') {
                 sessionStorage.removeItem(MFA_PENDING_KEY);
                 setMfaOwedFactor(null);
@@ -154,7 +200,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               // If a verified code method exists and this session has not
               // satisfied it, lock the whole app behind the code screen —
               // for every sign-in method and on every session restore.
-              const { data: factorData } = await supabase.auth.mfa.listFactors();
+              const factorsRes = await withTimeout(supabase.auth.mfa.listFactors(), 6000);
+              const factorData = factorsRes?.data;
               const factor = (factorData?.totp ?? []).find((f) => f.status === 'verified');
               if (factor) {
                 setMfaOwedFactor(factor.id);
@@ -168,6 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // New-device sign-in email disabled per product decision.
         } else {
           inviteAttachedRef.current = false;
+          profileLoadedForRef.current = null;
           setProfile(null);
           setUserRole(null);
         }
@@ -219,6 +267,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user]);
 
+  // Realtime role refresh: an admin approving a pending therapist application
+  // writes `user_roles` via a delete+insert (see admin_set_user_role), not an
+  // UPDATE — so both events are listened for. Without this, an already
+  // logged-in applicant only picks up their new therapist console access via
+  // the 60s interval above, and only while sitting on a page that reacts to
+  // userRole changing (Dashboard's redirect effect) — everywhere else (nav,
+  // sidebar) just silently stays stale until then.
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`auth-role-${user.id}-${channelId()}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'user_roles', filter: `user_id=eq.${user.id}` },
+        () => fetchProfile(user.id),
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user?.id]);
+
   // Keep profiles.last_active_at genuinely accurate: a 60-second heartbeat
   // while the tab is visible (paused when hidden so nobody looks "online"
   // after they have left), plus a ping on focus and on real interaction.
@@ -266,7 +344,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (userRole === 'therapist' && days >= 7) {
         void fireActivation('therapist_d7_return', user.id, { days });
       }
-    });
+    }).catch(() => {/* non-critical: never blocks auth */});
   }, [user, profile?.created_at, profile?.onboarding_completed, userRole]);
 
   const signUp = async (email: string, password: string) => {
@@ -280,22 +358,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    if (!error && data?.user?.id) {
-      // Role hint so therapists never receive the client welcome email. The
-      // function still resolves the real role server-side when it can.
-      let roleHint: 'client' | 'therapist' = 'client';
-      try {
-        if (localStorage.getItem('theralink_role_intent') === 'therapist') roleHint = 'therapist';
-      } catch { /* storage unavailable */ }
-      supabase.functions.invoke('send-welcome-email', {
-        body: { userId: data.user.id, role: roleHint },
-      }).then(({ error: welcomeError }) => {
-        if (welcomeError) console.warn('Welcome email failed:', welcomeError.message);
-      }).catch((welcomeError) => {
-        console.warn('Welcome email failed:', welcomeError);
-      });
-    }
-    
+    // The welcome email is sent once the person picks what they're joining as
+    // (see RoleSelect), so clients and therapists each get the right one.
     return { error, data };
   };
 
@@ -314,10 +378,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Ask for a code whenever a verified code method is enrolled and this
     // session has not satisfied it yet. Enrolled factors are the source of
     // truth — the assurance hint alone has proved unreliable.
-    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    // Each check is time-boxed so a stalled request can't leave the
+    // sign-in button spinning forever; the app-wide guard re-checks later.
+    const assuranceRes = await withTimeout(supabase.auth.mfa.getAuthenticatorAssuranceLevel(), 6000);
+    const assurance = assuranceRes?.data;
     if (assurance?.currentLevel === 'aal2') { clearPending(); return { error: null }; }
 
-    const { data: factors } = await supabase.auth.mfa.listFactors();
+    const factorsRes = await withTimeout(supabase.auth.mfa.listFactors(), 6000);
+    const factors = factorsRes?.data;
     const factor = (factors?.totp ?? []).find((item) => item.status === 'verified');
     if (factor) {
       return { error: null, mfaRequired: true, factorId: factor.id };
@@ -335,8 +403,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
-    
+    // Time-boxed: a stalled network call (e.g. behind the SDK's internal
+    // auth lock, if a prior call like the MFA re-check above is slow to
+    // release it) must never leave the Sign Out button hanging forever
+    // with no way back to a signed-out state except an awkward browser-back.
+    await withTimeout(supabase.auth.signOut(), 6000);
+
     // Clear sensitive data from localStorage to prevent data persistence on shared devices
     // These keys may contain mental health goals, personal preferences, and tracking data
     const sensitiveKeys = [
@@ -377,12 +449,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       sessionStorage.removeItem('theralink_session_only');
       sessionStorage.removeItem(MFA_PENDING_KEY);
+      Object.keys(sessionStorage)
+        .filter(key => key.startsWith('theralink_moment:') || key === 'theralink:moment-lonely-steps' || key === 'theralink_right_now_sequence')
+        .forEach(key => sessionStorage.removeItem(key));
     } catch (e) {
       console.warn('Failed to clear sessionStorage');
     }
     
     setUser(null);
     setSession(null);
+    profileLoadedForRef.current = null;
     setProfile(null);
     setUserRole(null);
   };
@@ -457,7 +533,7 @@ export interface PostAuthInputs {
     intent_role?: string | null;
   } | null;
   userRole?: string | null;
-  therapistApplicationStatus?: 'approved' | 'pending' | 'rejected' | null;
+  therapistApplicationStatus?: 'approved' | 'pending' | 'rejected' | 'revoked' | null;
 }
 
 export function resolvePostAuthRoute({
@@ -477,6 +553,9 @@ export function resolvePostAuthRoute({
   }
   if (therapistApplicationStatus === 'pending') return '/therapist-pending';
   if (therapistApplicationStatus === 'rejected') return '/become-therapist';
+  // Revoked (demoted) therapists land on the same page as pending/rejected —
+  // it's the one screen that already knows how to disambiguate by status.
+  if (therapistApplicationStatus === 'revoked') return '/therapist-pending';
 
   // No application row: therapists route to the join page, never the console.
   if (isTherapistIntent) return '/become-therapist';

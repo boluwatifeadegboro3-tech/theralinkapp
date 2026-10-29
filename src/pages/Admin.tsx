@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BarChart3, UserCheck, MessageSquare, Shield, AlertTriangle, Flag, LifeBuoy } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -8,6 +8,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
+import { AdminSectionGuide, ADMIN_GUIDES } from '@/components/admin/AdminSectionGuide';
+import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
@@ -66,6 +69,12 @@ export default function Admin() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Support-ticket notifications deep-link to /admin?tab=supportTickets&ticket=<id>;
+  // without reading these, the Tabs component always falls back to its
+  // defaultValue and the notification's link goes nowhere useful.
+  const activeTab = searchParams.get('tab') || 'analytics';
+  const focusTicketId = searchParams.get('ticket');
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -210,10 +219,22 @@ export default function Admin() {
 
   const handleRoleChange = async (userId: string, newRole: string) => {
     try {
-      const { error } = await supabase.rpc('admin_set_user_role', {
-        p_user_id: userId,
-        p_role: newRole as any,
-      });
+      // Moving someone OFF the therapist role needs more than swapping
+      // user_roles: they must also lose Find a Therapist visibility and
+      // every client connection, or they stay reachable as a therapist
+      // despite the role change. admin_demote_therapist() does the role
+      // change plus that cleanup atomically; every other transition keeps
+      // using the plain role-setter.
+      const wasTherapist = getUserRole(userId) === 'therapist';
+      const { error } = wasTherapist && newRole !== 'therapist'
+        ? await supabase.rpc('admin_demote_therapist' as any, {
+            _user_id: userId,
+            _new_role: newRole,
+          })
+        : await supabase.rpc('admin_set_user_role', {
+            p_user_id: userId,
+            p_role: newRole as any,
+          });
       if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.roleUpdatedTitle'), description: t('adminPage.toasts.roleUpdatedDesc', { role: newRole }) });
@@ -327,13 +348,23 @@ export default function Admin() {
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-5xl mx-auto xl:max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground mb-1">{t('header.title')}</h1>
+            <h1 className="font-display font-light text-2xl text-foreground mb-1">{t('header.title')}</h1>
             <p className="text-muted-foreground">{t('adminPage.subtitle')}</p>
           </div>
 
           <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
+          <IntakePipelineCard />
 
-          <Tabs defaultValue="analytics" className="space-y-4">
+          <Tabs
+            value={activeTab}
+            onValueChange={(value) => setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.set('tab', value);
+              if (value !== 'supportTickets') next.delete('ticket');
+              return next;
+            })}
+            className="space-y-4"
+          >
             <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
               <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
                 <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
@@ -362,6 +393,9 @@ export default function Admin() {
                   <UserCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                   <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
                   <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="marketplace" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  Listings
                 </TabsTrigger>
                 <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">{t('tabs.verifications')}</span>
@@ -402,12 +436,13 @@ export default function Admin() {
               </TabsList>
             </div>
 
+            <AdminSectionGuide guide={ADMIN_GUIDES[activeTab]} />
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
             <TabsContent value="errors"><ClientErrorsTab /></TabsContent>
             <TabsContent value="featureFlags"><FeatureFlagsTab /></TabsContent>
-            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} /></TabsContent>
+            <TabsContent value="supportTickets"><SupportTicketsTab profiles={profiles} focusTicketId={focusTicketId} /></TabsContent>
             
             <TabsContent value="users" className="space-y-4">
               <UsersTab
@@ -457,6 +492,9 @@ export default function Admin() {
             </TabsContent>
             <TabsContent value="applications" className="space-y-4">
               <TherapistApplicationsTab />
+            </TabsContent>
+            <TabsContent value="marketplace" className="space-y-4">
+              <MarketplaceTab />
             </TabsContent>
             <TabsContent value="verification" className="space-y-4">
               <VerificationRequestsTab />

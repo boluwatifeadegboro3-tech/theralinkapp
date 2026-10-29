@@ -208,7 +208,13 @@
     "submitted": "Подано",
     "insurance": "Страхування",
     "certifications": "Сертифікати",
-    "noDocuments": "Документів не завантажено."
+    "noDocuments": "Документів не завантажено.",
+    "attachmentsLabel": "Супровідні вкладення",
+    "governmentIdLabel": "Державне посвідчення особи",
+    "headshotLabel": "Фото",
+    "identitySection": "Підтвердження особи",
+    "noAttachments": "Вкладення не завантажено.",
+    "noGovernmentId": "Державне посвідчення особи не завантажено."
   },
   "circleWaitlistTab": {
     "title": "Списки очікування кіл",
@@ -745,7 +751,10 @@
     "rejectDialogDescription": "За бажанням вкажіть причину відхилення. Вона буде видна заявнику.",
     "rejectReasonPlaceholder": "Причина відхилення (необов'язково)",
     "cancel": "Скасувати",
-    "rejectApplicationBtn": "Відхилити заявку"
+    "rejectApplicationBtn": "Відхилити заявку",
+    "rejectionReasonInlineLabel": "Причина",
+    "reviewedOnLabel": "Розглянуто",
+    "toastApproveMissingFields": "Поки що не можна схвалити - відсутні обов'язкові поля: {{fields}}."
   },
   "credentialReview": {
     "dialogTitle": "Розгляд заявки на підтвердження кваліфікації",
@@ -797,13 +806,28 @@
   },
   "circlesTab": {
     "title": "Керування колами",
-    "description": "Призначай шаблони порядку денного та модераторів для кіл підтримки.",
+    "description": "Призначайте шаблони порядку денного та модераторів, а також керуйте учасниками кожного кола.",
     "agendaTemplateLabel": "Шаблон порядку денного",
     "selectAgendaPlaceholder": "Обери порядок денний",
     "noAgenda": "Немає порядку денного",
     "moderatorLabel": "Модератор",
     "noModerator": "Немає модератора",
-    "noCirclesFound": "Кіл не знайдено."
+    "noCirclesFound": "Кіл не знайдено.",
+    "membersHeading": "Учасники ({{count}})",
+    "noMembers": "Поки немає учасників.",
+    "statusActive": "Активний",
+    "statusWaitlist": "Список очікування",
+    "statusObserver": "Спостерігач",
+    "removeMemberAria": "Видалити {{name}} з цього кола",
+    "addMemberPlaceholder": "Додати учасника…",
+    "addMemberButton": "Додати",
+    "toastAdded": "Учасника додано",
+    "toastAddedDesc": "Додано до цього кола.",
+    "toastAddFailed": "Не вдалося додати учасника",
+    "toastRemoved": "Учасника видалено",
+    "toastRemovedDesc": "Видалено з цього кола.",
+    "toastRemoveFailed": "Не вдалося видалити учасника",
+    "unknownMember": "Невідомий учасник"
   },
   "tracksTab": {
     "title": "Призначення треків",

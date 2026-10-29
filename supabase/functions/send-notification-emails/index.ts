@@ -1,4 +1,5 @@
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 // Emails every in-app notification to its recipient, once.
@@ -12,6 +13,10 @@ const DEDICATED = new Set([
   'client_message',
   'therapist_message',
   'therapist_invitation',
+  // These already get their own detailed email, so the generic copy is skipped.
+  'therapist_application',          // notify-admins-therapist-application (admins only)
+  'self_reminder',                  // send-daily-reminder sends the detailed check-in email
+  'discoverability_decision',       // send-credential-notification emails the decision
 ])
 
 // Safety-critical kinds that must still email even when the recipient has
@@ -23,18 +28,7 @@ const SITE = 'https://theralinkapp.me'
 Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
   const cronSecret = Deno.env.get('CRON_SECRET')
-  const auth = req.headers.get('Authorization') || ''
-  // verify_jwt=true guarantees the signature; here we require the service role.
-  let role: unknown = null
-  try {
-    const p = auth.replace(/^Bearer\s+/i, '').split('.')[1] || ''
-    role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
-  } catch { /* invalid */ }
-  // The anon key is accepted too: this function takes no input and only
-  // drains already-queued notifications to their own recipients, so the
-  // database trigger and sweep can call it without a privileged secret.
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY') || ''
-  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret) || role === 'anon' || (anonKey && req.headers.get('apikey') === anonKey)
+  const ok = await isTrustedScheduler(req)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
   const { data: adminCfg } = await createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
     .from('admin_settings').select('admin_email').eq('id', true).maybeSingle()
@@ -67,12 +61,22 @@ Deno.serve(async (req) => {
     const route = typeof n.route === 'string' && n.route.startsWith('/') ? n.route : '/dashboard'
     const { error: sendErr } = await invokeAppEmail({
       headers: { 'x-cron-secret': cronSecret ?? '' },
-      body: {
-        templateName: 'app-notification',
-        recipientEmail: prof.email,
-        idempotencyKey: `app-notification-${n.id}`,
-        templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
-      },
+      body: n.kind === 'daily_quote'
+        ? (() => {
+            const m = String(n.body ?? '').match(/^"([\s\S]*)"\s*[—-]\s*(.*)$/)
+            return {
+              templateName: 'daily-moment',
+              recipientEmail: prof.email,
+              idempotencyKey: `daily-moment-${n.id}`,
+              templateData: { quote: (m ? m[1] : String(n.body ?? '')).slice(0, 300), author: (m ? m[2] : '').slice(0, 80), url: `${SITE}/check-in`, settingsUrl: `${SITE}/settings` },
+            }
+          })()
+        : {
+            templateName: 'app-notification',
+            recipientEmail: prof.email,
+            idempotencyKey: `app-notification-${n.id}`,
+            templateData: { title: String(n.title ?? '').slice(0, 140), body: String(n.body ?? '').slice(0, 500), url: `${SITE}${route}` },
+          },
     })
     if (sendErr) {
       let detail = ''
@@ -84,8 +88,13 @@ Deno.serve(async (req) => {
     sent++
     // Admin events (applications, bug reports, errors, verifications,
     // feedback) also go to the shared admin inbox, once per event.
-    if (adminInbox && adminInbox !== prof.email && (n.kind.startsWith('admin_') || n.kind === 'therapist_application')) {
-      const key = `admin-cc-${n.kind}-${String(n.title ?? '')}-${String(n.body ?? '')}`.slice(0, 200)
+    if (adminInbox && adminInbox !== prof.email && n.kind.startsWith('admin_')) {
+      // One notification row exists per admin, so key the inbox copy on the
+      // event content (not the row id) to send it to the shared inbox once.
+      const raw = `${n.kind}|${n.title ?? ''}|${n.body ?? ''}`
+      const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))))
+        .map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32)
+      const key = `admin-cc-${digest}`
       await invokeAppEmail({
         headers: { 'x-cron-secret': cronSecret ?? '' },
         body: {

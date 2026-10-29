@@ -84,7 +84,11 @@
     "submitting": "Submitting...",
     "completeAssessment": "Complete Assessment",
     "saveErrorTitle": "Couldn't save your answers",
-    "saveErrorDescription": "Something went wrong saving this assessment. Please try again."
+    "saveErrorDescription": "Something went wrong saving this assessment. Please try again.",
+    "cancelConfirmTitle": "Stop this assessment?",
+    "cancelConfirmDescription": "Your answers so far won't be saved.",
+    "cancelConfirmKeepGoing": "Keep going",
+    "cancelConfirmDiscard": "Stop and discard"
   },
   "trend": {
     "trendTitle": "{{name}} Trend",

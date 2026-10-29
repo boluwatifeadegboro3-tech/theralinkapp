@@ -1,6 +1,7 @@
+import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Loader2, Mail, KeyRound, RefreshCw } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Mail, KeyRound, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -59,6 +60,16 @@ export function SecurityHealthCard() {
 
   const runChecks = async () => {
     setLoading(true);
+    try {
+      await runChecksInner();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const runChecksInner = async () => {
     const next: Check[] = [];
 
     const { data: userData } = await supabase.auth.getUser();
@@ -113,7 +124,6 @@ export function SecurityHealthCard() {
     // Skipped intentionally to avoid noise unless explicitly requested.
 
     setChecks(next);
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -137,6 +147,8 @@ export function SecurityHealthCard() {
 
   const allClear = !loading && checks.length === 0;
 
+  if (loading || allClear) return null;
+
   return (
     <Card>
       <CardHeader>
@@ -157,7 +169,7 @@ export function SecurityHealthCard() {
       <CardContent className="space-y-2">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> {t('securityHealthCard.checking')}
+            <BrandLoader className="h-4 w-4 animate-spin" /> {t('securityHealthCard.checking')}
           </div>
         ) : (
           <>
@@ -197,7 +209,7 @@ export function SecurityHealthCard() {
                     className="shrink-0"
                   >
                     {c.id === 'email' && resending ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <BrandLoader className="h-3.5 w-3.5 animate-spin" />
                     ) : (
                       c.fixLabel
                     )}
@@ -205,24 +217,6 @@ export function SecurityHealthCard() {
                 </div>
               );
             })}
-            {/* Always-on row */}
-            {(() => {
-              const Icon = changePasswordRow.icon;
-              return (
-                <div className="flex items-start justify-between gap-3 rounded-lg bg-muted/30 p-3">
-                  <div className="flex items-start gap-3 min-w-0">
-                    <Icon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{changePasswordRow.title}</p>
-                      <p className="text-xs text-muted-foreground">{changePasswordRow.detail}</p>
-                    </div>
-                  </div>
-                  <Button size="sm" variant="outline" onClick={() => changePasswordRow.onFix()} className="shrink-0">
-                    {changePasswordRow.fixLabel}
-                  </Button>
-                </div>
-              );
-            })()}
           </>
         )}
       </CardContent>

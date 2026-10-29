@@ -281,7 +281,8 @@
     "toastCopiedDescription": "คัดลอกรหัสเชิญไปยังคลิปบอร์ดแล้ว",
     "toastDeletedTitle": "ลบรหัสแล้ว",
     "toastDeletedDescription": "รหัสเชิญถูกลบแล้ว",
-    "toastDeleteFailedDescription": "ไม่สามารถลบรหัสได้"
+    "toastDeleteFailedDescription": "ไม่สามารถลบรหัสได้",
+    "seatsAvailable_one": "มีที่ว่าง {{count}} ที่"
   },
   "orgSettingsTab": {
     "adminOnly": "เฉพาะผู้ดูแลองค์กรเท่านั้นที่สามารถจัดการการตั้งค่าได้",

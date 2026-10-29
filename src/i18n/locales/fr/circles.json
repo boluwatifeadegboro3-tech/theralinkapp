@@ -73,6 +73,7 @@
     "explainer": "Les cercles sont des sessions de groupe en direct, animées par un modérateur. Un modérateur formé démarre et guide chaque rencontre. Vous verrez le lien de participation une fois que vous serez membre.",
     "riskFlagNotice": "L'accès aux cercles est temporairement limité. Veuillez consulter la <link>page Obtenir de l'aide</link>.",
     "couldNotLoadCircles": "Nous n'avons pas pu charger les cercles pour le moment. Il pourrait y avoir un problème de connexion, de votre côté ou du nôtre.",
+    "noCirclesAvailable": "Il n'y a aucun cercle ouvert à rejoindre pour le moment. Reviens vérifier bientôt.",
     "tryAgain": "Réessayer",
     "allSessionsFull": "Toutes les sessions sont complètes",
     "allCirclesFullNotice": "Tous les cercles pour ce sujet sont actuellement complets. Rejoignez la liste d'attente pour être averti quand une place se libère ou qu'un nouveau cercle est créé.",
@@ -170,6 +171,8 @@
     "onWaitlist": "Sur liste d'attente",
     "fullTryAnother": "Complet. essaie une autre session",
     "joinWaitlist": "Rejoindre la liste d'attente",
-    "join": "Rejoindre"
+    "join": "Rejoindre",
+    "issueMedicalAdvice": "Conseil médical dangereux ou non qualifié",
+    "issueSpam": "Spam"
   }
 }

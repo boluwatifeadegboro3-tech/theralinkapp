@@ -639,7 +639,11 @@
     "anchor03Placeholder": "Je suis ici. C'est maintenant.",
     "slowBodyScan": "Scan corporel lent",
     "talkToThera": "Parle à Thera",
-    "howItWorks": "Trois petits points d'ancrage pour revenir dans la pièce : nomme où tu es, remarque une chose qui reste vraie, et écris-la. La dissociation s'atténue quand tes sens ont quelque chose de réel à quoi s'accrocher."
+    "howItWorks": "Trois petits points d'ancrage pour revenir dans la pièce : nomme où tu es, remarque une chose qui reste vraie, et écris-la. La dissociation s'atténue quand tes sens ont quelque chose de réel à quoi s'accrocher.",
+    "anchor02Placeholder": "Qu'as-tu remarqué ?",
+    "stepProgress": "Étape {{current}} sur {{total}}",
+    "skipStep": "Passer cette étape",
+    "continueStep": "Continuer"
   },
   "anger": {
     "menuHeadingPlain": "La colère est",
@@ -675,7 +679,9 @@
     "underneathWord6": "besoin insatisfait",
     "namingEnough": "nommer suffit. aucune réponse n'est requise.",
     "howItWorks": "La colère a besoin d'un endroit où aller avant de pouvoir se dire. Bouge ton corps pendant 90 secondes, écris sans filtrer, ou nomme ce qu'il y a dessous — ce qui semble le plus vrai en ce moment.",
-    "imDone": "J'ai terminé"
+    "imDone": "J'ai terminé",
+    "stepProgress": "Étape {{current}} sur {{total}}",
+    "skipStep": "Passer cette étape"
   },
   "lonely": {
     "headingPlain": "La solitude est une vraie douleur.",
@@ -694,7 +700,9 @@
     "talkToTheraBody": "Ça ne remplace pas un vrai lien. Juste une présence pour l'instant.",
     "enoughForNow": "ça suffit pour l'instant",
     "done": "Tu l'as dit quelque part. Ce n'est pas rien.",
-    "howItWorks": "Trois façons de te sentir moins seul : écris ce que tu dirais à quelqu'un, même si tu ne l'envoies jamais ; trouve des gens dans un Cercle ; ou parles-en avec Thera. Fais l'une d'elles, dans n'importe quel ordre."
+    "howItWorks": "Trois étapes, une à la fois : écris ce que tu dirais à quelqu'un, même si tu ne l'envoies jamais ; cherche ensuite une petite connexion dans la vraie vie ; puis parles-en avec Thera, toujours là ensuite. Passe une étape quand tu en as besoin.",
+    "stepProgress": "Étape {{current}} sur {{total}}",
+    "skipStep": "Passer cette étape"
   },
   "panicky": {
     "headingPlain": "Ton corps sonne l'alarme.",

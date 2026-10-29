@@ -84,7 +84,11 @@
     "submitting": "Đang gửi...",
     "completeAssessment": "Hoàn tất đánh giá",
     "saveErrorTitle": "Không thể lưu câu trả lời của bạn",
-    "saveErrorDescription": "Đã xảy ra sự cố khi lưu đánh giá này. Vui lòng thử lại."
+    "saveErrorDescription": "Đã xảy ra sự cố khi lưu đánh giá này. Vui lòng thử lại.",
+    "cancelConfirmDescription": "Các câu trả lời của bạn cho đến giờ sẽ không được lưu.",
+    "cancelConfirmDiscard": "Dừng lại và bỏ qua",
+    "cancelConfirmKeepGoing": "Tiếp tục",
+    "cancelConfirmTitle": "Dừng bài đánh giá này?"
   },
   "trend": {
     "trendTitle": "Xu hướng {{name}}",

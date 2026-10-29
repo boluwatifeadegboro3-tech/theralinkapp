@@ -159,7 +159,7 @@
     }
   },
   "bugReportCard": {
-    "description": "हमें बताएं कि क्या गलत हुआ। आपकी रिपोर्ट सीधे TheraLink टीम के पास जाती है।",
+    "description": "हमें बताएं कि क्या गलत हुआ। आपकी रिपोर्ट सीधे Theralink टीम के पास जाती है।",
     "emailLink": "या हमें अटैचमेंट के साथ ईमेल करें",
     "errors": {
       "notSignedIn": "बग रिपोर्ट करने के लिए आपको साइन इन होना चाहिए।",
@@ -297,8 +297,11 @@
       "removedTitle": "सार्वजनिक पेज से हटाया गया",
       "savedNotListedTitle": "सहेजा गया, लेकिन सूचीबद्ध नहीं",
       "updateFailedTitle": "आपकी लिस्टिंग अपडेट नहीं हो सकी",
-      "uploadFailedTitle": "अपलोड विफल"
-    }
+      "uploadFailedTitle": "अपलोड विफल",
+      "savedTitle": "बदलाव सहेजे गए",
+      "savedDescription": "आपकी सार्वजनिक प्रोफ़ाइल अपडेट कर दी गई है।"
+    },
+    "saved": "सहेजा गया"
   },
   "notificationSettingsCard": {
     "checkinReminder": {
@@ -343,8 +346,10 @@
     "sendLabel": "मेरा दैनिक रिमाइंडर इस समय भेजें…",
     "title": "पसंदीदा रिमाइंडर समय",
     "toasts": {
-      "saveFailedTitle": "सहेजा नहीं जा सका"
-    }
+      "saveFailedTitle": "सहेजा नहीं जा सका",
+      "saved": "सहेजा गया"
+    },
+    "helperText": "आपके स्थानीय समय ({{timezone}}) में। ऊपर अलग-अलग रिमाइंडर चालू या बंद करें।"
   },
   "privacySettingsCard": {
     "clearButton": "साफ़ करें",
@@ -543,5 +548,29 @@
     "textSizeMedium": "मध्यम",
     "textSizeLarge": "बड़ा",
     "textSizeSample": "अब"
+  },
+  "clientDataExportCard": {
+    "description": "Theralink में आपने जो कुछ भी सहेजा है उसकी एक कॉपी पाएं - चेक-इन, मूल्यांकन, आज के फोकस का इतिहास, पूरी की गई कार्रवाइयां और टूल एंट्रीज़ - PDF के रूप में।",
+    "downloadMyData": "मेरा डेटा डाउनलोड करें",
+    "downloadPdf": "PDF के रूप में डाउनलोड करें",
+    "exportFailedDesc": "कुछ गलत हो गया। कृपया फिर से कोशिश करें।",
+    "exportFailedTitle": "आपका डेटा तैयार नहीं किया जा सका",
+    "exportReadyDesc": "डाउनलोड अपने आप शुरू हो जाना चाहिए।",
+    "exportReadyTitle": "आपका डेटा तैयार है",
+    "pdf": {
+      "account": "खाता: {{account}}",
+      "exported": "निर्यात किया गया: {{date}}",
+      "noRecords": "कोई रिकॉर्ड नहीं।",
+      "sections": {
+        "actionCompletions": "पूरी की गई कार्रवाइयां",
+        "assessments": "नैदानिक मूल्यांकन",
+        "checkIns": "चेक-इन",
+        "focusRecommendations": "आज के फोकस का इतिहास",
+        "profile": "प्रोफ़ाइल",
+        "toolEntries": "टूल एंट्रीज़"
+      },
+      "title": "आपका Theralink डेटा"
+    },
+    "preparing": "तैयार किया जा रहा है..."
   }
 }

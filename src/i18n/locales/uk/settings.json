@@ -188,7 +188,7 @@
   },
   "bugReportCard": {
     "title": "Повідомити про помилку",
-    "description": "Розкажіть нам, що пішло не так. Ваш звіт надходить безпосередньо команді TheraLink.",
+    "description": "Розкажіть нам, що пішло не так. Ваш звіт надходить безпосередньо команді Theralink.",
     "placeholder": "Що сталося? На якому екрані? Чого ви очікували?",
     "emailLink": "Або напишіть нам із вкладенням",
     "sending": "Надсилання…",
@@ -301,7 +301,9 @@
       "savedNotListedTitle": "Збережено, але не опубліковано",
       "liveClientsDescription": "Тепер клієнти можуть знайти вас і написати вам.",
       "profileDeletedTitle": "Публічний профіль видалено",
-      "profileDeletedDescription": "Вас більше немає в списку «Знайти терапевта»."
+      "profileDeletedDescription": "Вас більше немає в списку «Знайти терапевта».",
+      "savedTitle": "Зміни збережено",
+      "savedDescription": "Ваш публічний профіль оновлено."
     },
     "bioCounter": "{{count}}/280",
     "modalitySuggestions": [
@@ -326,7 +328,8 @@
       "Гінді",
       "Китайська (мандаринська)",
       "Кантонська"
-    ]
+    ],
+    "saved": "Збережено"
   },
   "notificationSettingsCard": {
     "title": "Сповіщення",
@@ -364,8 +367,10 @@
       "off": "Вимкнено. Не нагадувати мені"
     },
     "toasts": {
-      "saveFailedTitle": "Не вдалося зберегти"
-    }
+      "saveFailedTitle": "Не вдалося зберегти",
+      "saved": "Збережено"
+    },
+    "helperText": "За твоїм місцевим часом ({{timezone}}). Вмикай або вимикай окремі нагадування вище."
   },
   "privacySettingsCard": {
     "clearHistoryTitle": "Очистити історію чек-інів",
@@ -543,5 +548,29 @@
     "textSizeMedium": "Середній",
     "textSizeLarge": "Великий",
     "textSizeSample": "Аа"
+  },
+  "clientDataExportCard": {
+    "description": "Отримай копію всього, що ти зберіг(-ла) в Theralink — чек-іни, оцінки, історію Фокусу на сьогодні, виконані дії та записи інструментів — у форматі PDF.",
+    "downloadMyData": "Завантажити мої дані",
+    "downloadPdf": "Завантажити як PDF",
+    "exportFailedDesc": "Щось пішло не так. Спробуй ще раз.",
+    "exportFailedTitle": "Не вдалося підготувати твої дані",
+    "exportReadyDesc": "Завантаження має розпочатися автоматично.",
+    "exportReadyTitle": "Твої дані готові",
+    "pdf": {
+      "account": "Обліковий запис: {{account}}",
+      "exported": "Експортовано: {{date}}",
+      "noRecords": "Немає записів.",
+      "sections": {
+        "actionCompletions": "Виконані дії",
+        "assessments": "Клінічні оцінки",
+        "checkIns": "Чек-іни",
+        "focusRecommendations": "Історія Фокусу на сьогодні",
+        "profile": "Профіль",
+        "toolEntries": "Записи інструментів"
+      },
+      "title": "Твої дані Theralink"
+    },
+    "preparing": "Підготовка..."
   }
 }
