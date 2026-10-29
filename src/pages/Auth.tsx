@@ -222,7 +222,14 @@ export default function Auth() {
       else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
       else authSchema.parse({ email, password });
       if (mode === 'signup' && !agreedToTerms) {
+        // Every other submission failure in this form (invalid MFA code, a
+        // failed sign-up call) surfaces a toast — this was the one silent
+        // path: the button just does nothing but add a small line of text
+        // under the checkbox, easy to miss, which reads as "signup is
+        // broken" rather than "you forgot to check a box."
         setErrors({ terms: t('authPage.mustAgreeToTerms') });
+        toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
+        document.getElementById('agree-to-terms')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return false;
       }
       setErrors({});
@@ -677,7 +684,8 @@ export default function Auth() {
                       setAgreedToTerms(checked === true);
                       if (checked === true) setErrors((prev) => ({ ...prev, terms: undefined }));
                     }}
-                    className="mt-0.5"
+                    aria-invalid={!!errors.terms}
+                    className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
                   />
                   <Label htmlFor="agree-to-terms" className="text-xs font-normal leading-5 cursor-pointer text-muted-foreground">
                     <Trans
