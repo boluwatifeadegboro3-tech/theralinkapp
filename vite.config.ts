@@ -82,6 +82,12 @@ export default defineConfig(({ mode }) => ({
         navigateFallback: null,
         runtimeCaching: [
           {
+            // A stale-page recovery must never fall back to the same old
+            // HTML after the normal three-second mobile network timeout.
+            urlPattern: ({ request, url }) => request.mode === 'navigate' && url.searchParams.has('__tl_reload'),
+            handler: 'NetworkOnly',
+          },
+          {
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {

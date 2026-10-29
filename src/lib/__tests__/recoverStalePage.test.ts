@@ -32,6 +32,30 @@ describe('stale page recovery', () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
+  it('recovers the reported onboarding asset even after an earlier session recovery', () => {
+    sessionStorage.setItem('theralink:chunk-recovery-at', '1793292344868');
+    vi.stubGlobal('window', { location: { href: 'https://theralinkapp.me/therapist/onboarding?step=4#education', replace } });
+    const message = 'Failed to fetch dynamically imported module: https://theralinkapp.me/assets/TherapistOnboarding-DvadtqUr.js';
+    expect(recoverStalePage(message)).toBe(true);
+    const destination = new URL(replace.mock.calls[0][0]);
+    expect(destination.pathname).toBe('/therapist/onboarding');
+    expect(destination.searchParams.get('step')).toBe('4');
+    expect(destination.hash).toBe('#education');
+    expect(recoverStalePage(message)).toBe(false);
+    expect(replace).toHaveBeenCalledTimes(1);
+  });
+
+  it('allows one recovery for a later deployment without clearing saved answers or auth', () => {
+    sessionStorage.setItem('saved-onboarding', 'education answer');
+    localStorage.setItem('test-auth-session', 'untouched');
+    expect(recoverStalePage('Failed to fetch dynamically imported module: https://theralinkapp.me/assets/TherapistOnboarding-old.js')).toBe(true);
+    expect(recoverStalePage('Failed to fetch dynamically imported module: https://theralinkapp.me/assets/TherapistOnboarding-new.js')).toBe(true);
+    expect(recoverStalePage('Failed to fetch dynamically imported module: https://theralinkapp.me/assets/TherapistOnboarding-new.js')).toBe(false);
+    expect(sessionStorage.getItem('saved-onboarding')).toBe('education answer');
+    expect(localStorage.getItem('test-auth-session')).toBe('untouched');
+    localStorage.removeItem('test-auth-session');
+  });
+
   it('allows normal error recovery if navigation fails', () => {
     replace.mockImplementation(() => { throw new Error('Navigation blocked'); });
     expect(recoverStalePage()).toBe(false);
