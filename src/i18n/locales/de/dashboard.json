@@ -1786,7 +1786,12 @@
       "empty": "Noch nichts gemerkt — das sammelt sich, während du schreibst und sprichst.",
       "pinAriaLabel": "Als wichtig anheften",
       "unpinAriaLabel": "Lösen",
-      "forgetAriaLabel": "Das vergessen"
+      "forgetAriaLabel": "Das vergessen",
+      "editAriaLabel": "Wortlaut bearbeiten",
+      "saveEdit": "Speichern",
+      "cancelEdit": "Abbrechen",
+      "forgetConfirmTitle": "Das vergessen?",
+      "forgetConfirmBody": "Theralink bringt das nicht wieder zur Sprache, es sei denn, du erwähnst es selbst erneut."
     }
   },
   "insightsPage": {
@@ -2525,7 +2530,11 @@
     "habitImpact": {
       "title": "Seit Sie begonnen haben, dies zu verfolgen"
     },
-    "dismissAriaLabel": "Nicht relevant — nicht mehr anzeigen"
+    "dismissAriaLabel": "Nicht relevant — nicht mehr anzeigen",
+    "dismissConfirmTitle": "Nicht relevant?",
+    "dismissConfirmBody": "Theralink bringt das nicht wieder zur Sprache, es sei denn, du erwähnst es selbst erneut.",
+    "dismissCancel": "Abbrechen",
+    "dismissConfirmAction": "Nicht relevant"
   },
   "historyPage": {
     "eyebrow": "Verlauf",

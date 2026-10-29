@@ -1,7 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Trash2, Bookmark, Unlink2, X } from 'lucide-react';
+import { Trash2, Bookmark, Unlink2, X, Pencil, Check } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { Textarea } from '@/components/ui/textarea';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { subDays } from 'date-fns';
@@ -43,7 +54,22 @@ export default function Memory() {
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
   const [captured, setCaptured] = useState<CapturedMoment[]>([]);
-  const { facts, loading: factsLoading, forget, pin, unlink } = useMemoryFacts();
+  const { facts, loading: factsLoading, forget, pin, unlink, updateDetail } = useMemoryFacts();
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editText, setEditText] = useState('');
+  const [forgetTarget, setForgetTarget] = useState<MemoryFact | null>(null);
+
+  const startEdit = (f: MemoryFact) => { setEditingId(f.id); setEditText(f.detail ?? f.subject ?? ''); };
+  const saveEdit = async () => {
+    if (!editingId || !editText.trim()) return;
+    await updateDetail(editingId, editText.trim());
+    setEditingId(null);
+  };
+  const confirmForget = async () => {
+    if (!forgetTarget) return;
+    await forget(forgetTarget.id);
+    setForgetTarget(null);
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -258,28 +284,58 @@ export default function Memory() {
                     <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
                       {f.kind} · {formatDistanceToNow(new Date(f.last_seen_at), { addSuffix: true })}
                     </p>
-                    <p className="mt-1 text-sm text-foreground/90 leading-relaxed">{f.detail || f.subject}</p>
+                    {editingId === f.id ? (
+                      <div className="mt-1.5 space-y-2">
+                        <Textarea
+                          autoFocus
+                          value={editText}
+                          onChange={(e) => setEditText(e.target.value)}
+                          rows={2}
+                          className="text-sm resize-none"
+                        />
+                        <div className="flex gap-2">
+                          <Button size="sm" className="h-7 gap-1 text-xs" disabled={!editText.trim()} onClick={saveEdit}>
+                            <Check className="h-3 w-3" /> {t('memoryPage.facts.saveEdit')}
+                          </Button>
+                          <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setEditingId(null)}>
+                            {t('memoryPage.facts.cancelEdit')}
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-1 text-sm text-foreground/90 leading-relaxed">{f.detail || f.subject}</p>
+                    )}
                   </div>
-                  <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => pin(f.id, !f.user_pinned)}
-                      aria-label={f.user_pinned ? t('memoryPage.facts.unpinAriaLabel') : t('memoryPage.facts.pinAriaLabel')}
-                      className={`p-1 transition-opacity ${
-                        f.user_pinned ? 'text-primary' : 'text-muted-foreground opacity-0 hover:text-primary group-hover:opacity-100'
-                      }`}
-                    >
-                      <Bookmark className={`h-3.5 w-3.5 ${f.user_pinned ? 'fill-current' : ''}`} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => forget(f.id)}
-                      aria-label={t('memoryPage.facts.forgetAriaLabel')}
-                      className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
-                    >
-                      <X className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+                  {editingId !== f.id && (
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => pin(f.id, !f.user_pinned)}
+                        aria-label={f.user_pinned ? t('memoryPage.facts.unpinAriaLabel') : t('memoryPage.facts.pinAriaLabel')}
+                        className={`p-1 transition-opacity ${
+                          f.user_pinned ? 'text-primary' : 'text-muted-foreground opacity-0 hover:text-primary group-hover:opacity-100'
+                        }`}
+                      >
+                        <Bookmark className={`h-3.5 w-3.5 ${f.user_pinned ? 'fill-current' : ''}`} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => startEdit(f)}
+                        aria-label={t('memoryPage.facts.editAriaLabel')}
+                        className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100"
+                      >
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setForgetTarget(f)}
+                        aria-label={t('memoryPage.facts.forgetAriaLabel')}
+                        className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -335,6 +391,19 @@ export default function Memory() {
           )}
         </section>
       </main>
+
+      <AlertDialog open={!!forgetTarget} onOpenChange={(open) => !open && setForgetTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('memoryPage.facts.forgetConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('memoryPage.facts.forgetConfirmBody')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('memoryPage.facts.cancelEdit')}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmForget}>{t('memoryPage.facts.forgetAriaLabel')}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       </DesktopShell>
       <MobileBottomNav />

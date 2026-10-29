@@ -1785,7 +1785,12 @@
       "empty": "Nog niets onthouden — dit verzamelt zich terwijl je schrijft en praat.",
       "pinAriaLabel": "Vastzetten als belangrijk",
       "unpinAriaLabel": "Losmaken",
-      "forgetAriaLabel": "Dit vergeten"
+      "forgetAriaLabel": "Dit vergeten",
+      "editAriaLabel": "Bewerk tekst",
+      "saveEdit": "Opslaan",
+      "cancelEdit": "Annuleren",
+      "forgetConfirmTitle": "Dit vergeten?",
+      "forgetConfirmBody": "Theralink brengt dit niet meer ter sprake, tenzij je het zelf opnieuw noemt."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "Sinds je dit begon bij te houden"
     },
-    "dismissAriaLabel": "Niet relevant — dit niet meer tonen"
+    "dismissAriaLabel": "Niet relevant — dit niet meer tonen",
+    "dismissConfirmTitle": "Niet relevant?",
+    "dismissConfirmBody": "Theralink brengt dit niet meer ter sprake, tenzij je het zelf opnieuw noemt.",
+    "dismissCancel": "Annuleren",
+    "dismissConfirmAction": "Niet relevant"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",

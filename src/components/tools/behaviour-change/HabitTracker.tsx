@@ -83,6 +83,7 @@ export function HabitTracker() {
     setNewHabit('');
     const ok = await saveData(updated, entries);
     if (ok) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Habit goal: ${habit.name}`, source_type: 'tool_entry' }));
       notifySaved(t('habitTracker.habitAdded'));
     } else {
       setHabits(previousHabits);

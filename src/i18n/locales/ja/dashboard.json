@@ -1786,7 +1786,12 @@
       "empty": "まだ何も記憶されていません — 書いたり話したりするうちに増えていきます。",
       "pinAriaLabel": "重要としてピン留め",
       "unpinAriaLabel": "ピン留めを解除",
-      "forgetAriaLabel": "これを忘れる"
+      "forgetAriaLabel": "これを忘れる",
+      "editAriaLabel": "表現を編集",
+      "saveEdit": "保存",
+      "cancelEdit": "キャンセル",
+      "forgetConfirmTitle": "これを忘れますか？",
+      "forgetConfirmBody": "あなた自身が再び口にしない限り、Theralinkはこれを二度と話題にしません。"
     }
   },
   "insightsPage": {
@@ -2525,7 +2530,11 @@
     "habitImpact": {
       "title": "記録を始めてから"
     },
-    "dismissAriaLabel": "関係ない — これを表示しない"
+    "dismissAriaLabel": "関係ない — これを表示しない",
+    "dismissConfirmTitle": "関係ないですか？",
+    "dismissConfirmBody": "あなた自身が再び口にしない限り、Theralinkはこれを二度と話題にしません。",
+    "dismissCancel": "キャンセル",
+    "dismissConfirmAction": "関係ない"
   },
   "historyPage": {
     "eyebrow": "履歴",

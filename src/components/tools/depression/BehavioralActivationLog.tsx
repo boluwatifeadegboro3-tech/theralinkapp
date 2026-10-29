@@ -112,8 +112,13 @@ export function BehavioralActivationLog() {
 
       if (error) throw error;
     },
-    onSuccess: () => {
+    onSuccess: (_data, { pleasure, mastery }) => {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
+      if (ratingActivity) {
+        import('@/lib/memory').then(({ rememberFromText }) =>
+          rememberFromText({ text: `Did: ${ratingActivity.activity} — pleasure ${pleasure}/10, sense of achievement ${mastery}/10`, source_type: 'tool_entry' })
+        );
+      }
       setRatingActivity(null);
       notifySaved(t('behavioralActivation.niceWork'));
     },

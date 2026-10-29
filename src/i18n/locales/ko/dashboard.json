@@ -1785,7 +1785,12 @@
       "empty": "아직 기억된 내용이 없어요 — 글을 쓰고 이야기할수록 쌓여갈 거예요.",
       "pinAriaLabel": "중요한 것으로 고정",
       "unpinAriaLabel": "고정 해제",
-      "forgetAriaLabel": "이것 잊기"
+      "forgetAriaLabel": "이것 잊기",
+      "editAriaLabel": "문구 수정",
+      "saveEdit": "저장",
+      "cancelEdit": "취소",
+      "forgetConfirmTitle": "이것을 잊을까요?",
+      "forgetConfirmBody": "직접 다시 언급하지 않는 한 Theralink는 이 내용을 다시 꺼내지 않아요."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "기록을 시작한 이후"
     },
-    "dismissAriaLabel": "관련 없음 — 이 항목 표시 안 함"
+    "dismissAriaLabel": "관련 없음 — 이 항목 표시 안 함",
+    "dismissConfirmTitle": "관련이 없나요?",
+    "dismissConfirmBody": "직접 다시 언급하지 않는 한 Theralink는 이 내용을 다시 꺼내지 않아요.",
+    "dismissCancel": "취소",
+    "dismissConfirmAction": "관련 없음"
   },
   "historyPage": {
     "eyebrow": "기록",

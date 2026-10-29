@@ -77,6 +77,7 @@ export function MicroTaskGoals() {
     setGoals(updated);
     setNewGoal('');
     saveData(updated).then(() => notifySaved(goal.title));
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Goal: ${goal.title}`, source_type: 'tool_entry' }));
   }
 
   function deleteGoal(goalId: string) {

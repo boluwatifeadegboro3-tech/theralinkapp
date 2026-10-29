@@ -1785,7 +1785,12 @@
       "empty": "Henüz hatırlanan bir şey yok — yazdıkça ve konuştukça birikecek.",
       "pinAriaLabel": "Önemli olarak sabitle",
       "unpinAriaLabel": "Sabitlemeyi kaldır",
-      "forgetAriaLabel": "Bunu unut"
+      "forgetAriaLabel": "Bunu unut",
+      "editAriaLabel": "Metni düzenle",
+      "saveEdit": "Kaydet",
+      "cancelEdit": "İptal",
+      "forgetConfirmTitle": "Bu unutulsun mu?",
+      "forgetConfirmBody": "Sen kendin yeniden bahsetmedikçe Theralink bunu bir daha gündeme getirmeyecek."
     }
   },
   "insightsPage": {
@@ -2524,7 +2529,11 @@
     "habitImpact": {
       "title": "Bunu takip etmeye başladığından beri"
     },
-    "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur"
+    "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur",
+    "dismissConfirmTitle": "İlgili değil mi?",
+    "dismissConfirmBody": "Sen kendin yeniden bahsetmedikçe Theralink bunu bir daha gündeme getirmeyecek.",
+    "dismissCancel": "İptal",
+    "dismissConfirmAction": "İlgili değil"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",

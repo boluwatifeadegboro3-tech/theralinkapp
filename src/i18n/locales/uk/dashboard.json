@@ -1795,7 +1795,12 @@
       "empty": "Поки що нічого не запам'ятано — це накопичується, коли ви пишете й говорите.",
       "pinAriaLabel": "Закріпити як важливе",
       "unpinAriaLabel": "Відкріпити",
-      "forgetAriaLabel": "Забути це"
+      "forgetAriaLabel": "Забути це",
+      "editAriaLabel": "Редагувати текст",
+      "saveEdit": "Зберегти",
+      "cancelEdit": "Скасувати",
+      "forgetConfirmTitle": "Забути це?",
+      "forgetConfirmBody": "Theralink більше не згадає про це, якщо ви самі не згадаєте знову."
     }
   },
   "insightsPage": {
@@ -2536,7 +2541,11 @@
     "habitImpact": {
       "title": "Відтоді, як ти почав(-ла) це відстежувати"
     },
-    "dismissAriaLabel": "Не стосується — більше не показувати"
+    "dismissAriaLabel": "Не стосується — більше не показувати",
+    "dismissConfirmTitle": "Не стосується?",
+    "dismissConfirmBody": "Theralink більше не згадає про це, якщо ви самі не згадаєте знову.",
+    "dismissCancel": "Скасувати",
+    "dismissConfirmAction": "Не стосується"
   },
   "historyPage": {
     "eyebrow": "Історія",

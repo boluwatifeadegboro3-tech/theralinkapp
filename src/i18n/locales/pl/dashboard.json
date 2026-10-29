@@ -1795,7 +1795,12 @@
       "empty": "Nic jeszcze nie zapamiętano — to się gromadzi, gdy piszesz i rozmawiasz.",
       "pinAriaLabel": "Przypnij jako ważne",
       "unpinAriaLabel": "Odepnij",
-      "forgetAriaLabel": "Zapomnij to"
+      "forgetAriaLabel": "Zapomnij to",
+      "editAriaLabel": "Edytuj treść",
+      "saveEdit": "Zapisz",
+      "cancelEdit": "Anuluj",
+      "forgetConfirmTitle": "Zapomnieć to?",
+      "forgetConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz."
     }
   },
   "insightsPage": {
@@ -2536,7 +2541,11 @@
     "habitImpact": {
       "title": "Odkąd zacząłeś/aś to śledzić"
     },
-    "dismissAriaLabel": "Nieistotne — przestań to pokazywać"
+    "dismissAriaLabel": "Nieistotne — przestań to pokazywać",
+    "dismissConfirmTitle": "Nieistotne?",
+    "dismissConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz.",
+    "dismissCancel": "Anuluj",
+    "dismissConfirmAction": "Nieistotne"
   },
   "historyPage": {
     "eyebrow": "Historia",

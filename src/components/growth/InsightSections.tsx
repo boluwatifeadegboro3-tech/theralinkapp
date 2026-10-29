@@ -6,6 +6,16 @@ import { format } from '@/lib/dateFormat';
 import { isGenericLabel, type RealLifeItem, type RealLifeSource } from '@/hooks/useRealLifeInsights';
 import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactItem } from '@/hooks/useProgressStory';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 /**
  * Patterns / Going well / What's changing / What helps — one card with a
@@ -197,10 +207,13 @@ export function InsightTabs({
   const [tab, setTab] = useState<Tab>('patterns');
   const [showExploring, setShowExploring] = useState(false);
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
+  const [dismissTarget, setDismissTarget] = useState<Row | null>(null);
 
-  const handleDismiss = (row: Row) => {
-    setDismissed((prev) => new Set(prev).add(row.key));
-    row.factIds?.forEach((id) => forget(id));
+  const confirmDismiss = () => {
+    if (!dismissTarget) return;
+    setDismissed((prev) => new Set(prev).add(dismissTarget.key));
+    dismissTarget.factIds?.forEach((id) => forget(id));
+    setDismissTarget(null);
   };
 
   const notDismissed = (rows: Row[]) => rows.filter((r) => !dismissed.has(r.key));
@@ -260,7 +273,7 @@ export function InsightTabs({
       </div>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">{subtitleByTab[tab]}</p>
       <div className="mt-4">
-        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} onDismiss={handleDismiss} />
+        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} onDismiss={setDismissTarget} />
         {tab === 'helps' && exploring.length > 0 && (
           <div className="mt-3 border-t border-border pt-3">
             <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">
@@ -282,6 +295,19 @@ export function InsightTabs({
           </div>
         )}
       </div>
+
+      <AlertDialog open={!!dismissTarget} onOpenChange={(open) => !open && setDismissTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('growthPage.dismissConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('growthPage.dismissConfirmBody')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('growthPage.dismissCancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDismiss}>{t('growthPage.dismissConfirmAction')}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   );
 }
