@@ -16,6 +16,7 @@ import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
+import { AssessmentProgressCard, HowYouCopeCard, PrintSummaryButton } from '@/components/growth/ProgressExtras';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
@@ -280,7 +281,11 @@ export default function Growth() {
 
         <GoalProgressSection />
 
+        <AssessmentProgressCard />
+
         <ProgressInsights data={data} />
+
+        <HowYouCopeCard />
 
         {/* A tighter, lower-priority cluster for occasional/reference
             content — recap, sharing, privacy — set apart from the insight
@@ -299,6 +304,7 @@ export default function Growth() {
               <MonthInReview />
             </div>
           </details>
+          <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
           <PrivacyNote />
         </div>
