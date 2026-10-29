@@ -2448,7 +2448,8 @@
     "tabs": {
       "patterns": "パターン",
       "goingWell": "うまくいっていること",
-      "changing": "変化していること"
+      "changing": "変化",
+      "helps": "役立つこと"
     },
     "changeStatus": {
       "flat": "安定しています",

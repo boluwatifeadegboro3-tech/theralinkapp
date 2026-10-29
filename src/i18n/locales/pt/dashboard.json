@@ -2448,7 +2448,8 @@
     "tabs": {
       "patterns": "Padrões",
       "goingWell": "O que está indo bem",
-      "changing": "O que está mudando"
+      "changing": "Mudanças",
+      "helps": "Ajuda"
     },
     "changeStatus": {
       "flat": "Mantendo-se estável",

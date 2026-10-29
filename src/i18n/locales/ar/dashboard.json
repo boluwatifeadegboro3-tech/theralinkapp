@@ -2447,7 +2447,8 @@
     "tabs": {
       "patterns": "الأنماط",
       "goingWell": "ما يسير بشكل جيد",
-      "changing": "ما الذي يتغير"
+      "changing": "التغييرات",
+      "helps": "يساعد"
     },
     "changeStatus": {
       "flat": "ثابت",

@@ -1978,7 +1978,8 @@
     "tabs": {
       "patterns": "पैटर्न",
       "goingWell": "जो अच्छा चल रहा है",
-      "changing": "क्या बदल रहा है"
+      "changing": "बदलाव",
+      "helps": "मददगार"
     },
     "timesCount": "{{count}} बार",
     "seeMorePatterns_one": "{{count}} और चीज़ कम से कम दो बार सामने आई: {{labels}}",

@@ -141,13 +141,10 @@ function GoalProgressSection() {
   const { data: progressSince } = useGoalProgressSince(goal);
   if (isLoading) return null;
 
-  if (!goal) {
-    return (
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-        <CardHeader title={t('growthPage.focus.noneTitle')} subtitle={t('growthPage.focus.noneBody')} icon={Target} />
-      </section>
-    );
-  }
+  // No goal, no card: setting a focus already has its own entry point (the
+  // dashboard's Today's Focus card), so a prompt repeating that here just
+  // added a section with nothing of its own to show.
+  if (!goal) return null;
 
   const current = progressSince?.current ?? null;
   const checkInCount = progressSince?.checkInCount ?? 0;

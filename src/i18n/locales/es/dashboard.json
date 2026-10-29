@@ -2447,7 +2447,8 @@
     "tabs": {
       "patterns": "Patrones",
       "goingWell": "Lo que va bien",
-      "changing": "Qué está cambiando"
+      "changing": "Cambios",
+      "helps": "Ayuda"
     },
     "changeStatus": {
       "flat": "Manteniéndose estable",

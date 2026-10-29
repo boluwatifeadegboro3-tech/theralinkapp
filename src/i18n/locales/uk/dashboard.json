@@ -2457,7 +2457,8 @@
     "tabs": {
       "patterns": "Закономірності",
       "goingWell": "Що йде добре",
-      "changing": "Що змінюється"
+      "changing": "Зміни",
+      "helps": "Допомагає"
     },
     "changeStatus": {
       "flat": "Тримається стабільно",

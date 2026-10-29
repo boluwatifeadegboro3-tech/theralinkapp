@@ -2448,7 +2448,8 @@
     "tabs": {
       "patterns": "模式",
       "goingWell": "进展顺利的事",
-      "changing": "正在发生的变化"
+      "changing": "变化",
+      "helps": "有帮助"
     },
     "changeStatus": {
       "flat": "保持稳定",
