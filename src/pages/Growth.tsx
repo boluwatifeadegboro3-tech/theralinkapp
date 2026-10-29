@@ -14,7 +14,7 @@ import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange,
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
-import { KeepsShowingUp, WhatHelps } from '@/components/growth/InsightSections';
+import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
@@ -313,9 +313,15 @@ export default function Growth() {
 function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[]; helps: HelpItem[] } }) {
   const real = useRealLifeInsights();
   return (
-    <div className="space-y-6">
-      <KeepsShowingUp real={real.data} patterns={data.patterns} goingWell={data.goingWell} changes={data.changes} carrying={data.carryingTrends} habitImpacts={data.habitImpacts} />
-      <WhatHelps real={real.data?.helps} helps={data.helps} />
-    </div>
+    <InsightTabs
+      real={real.data}
+      patterns={data.patterns}
+      goingWell={data.goingWell}
+      changes={data.changes}
+      carrying={data.carryingTrends}
+      habitImpacts={data.habitImpacts}
+      helps={data.helps}
+      realHelps={real.data?.helps}
+    />
   );
 }
