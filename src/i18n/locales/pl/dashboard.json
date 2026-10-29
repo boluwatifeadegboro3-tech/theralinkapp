@@ -2457,7 +2457,8 @@
     "tabs": {
       "patterns": "Wzorce",
       "goingWell": "Co idzie dobrze",
-      "changing": "Co się zmienia"
+      "changing": "Zmiany",
+      "helps": "Pomaga"
     },
     "changeStatus": {
       "flat": "Utrzymuje się stabilnie",

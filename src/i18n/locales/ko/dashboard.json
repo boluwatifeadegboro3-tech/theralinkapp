@@ -2447,7 +2447,8 @@
     "tabs": {
       "patterns": "패턴",
       "goingWell": "잘 되고 있는 것",
-      "changing": "달라지고 있는 것"
+      "changing": "변화",
+      "helps": "도움"
     },
     "changeStatus": {
       "flat": "안정적으로 유지됨",

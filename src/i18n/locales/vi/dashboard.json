@@ -2445,7 +2445,8 @@
     "tabs": {
       "patterns": "Khuôn mẫu",
       "goingWell": "Những điều đang tốt",
-      "changing": "Điều đang thay đổi"
+      "changing": "Thay đổi",
+      "helps": "Giúp ích"
     },
     "changeStatus": {
       "flat": "Đang giữ ổn định",

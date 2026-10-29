@@ -203,7 +203,7 @@ export function InsightTabs({
     ['patterns', t('growthPage.tabs.patterns')],
     ['goingWell', t('growthPage.tabs.goingWell')],
     ['changing', t('growthPage.tabs.changing')],
-    ['helps', t('growthPage.sections.helpsTitle')],
+    ['helps', t('growthPage.tabs.helps')],
   ];
 
   return (

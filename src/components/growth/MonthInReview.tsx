@@ -27,11 +27,12 @@ const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_i
 
 /**
  * "Your month in review" — a shareable graphic summarising the last full
- * calendar month. The card visible in the app (with the "most present"
- * feeling tags) is never what gets captured for sharing: a second, visually
- * hidden copy — stripped of those tags and carrying a plain "search
- * theralinkapp.me" prompt instead — is rendered off-screen purely so
- * html2canvas has something private-by-default to capture when the user
+ * calendar month, narrative included. The card visible in the app (with the
+ * "most present" feeling tags) is never exactly what gets captured for
+ * sharing: a second, visually hidden copy — stripped of those tags and
+ * carrying a plain "search theralinkapp.me" prompt instead, but otherwise
+ * carrying the same stats and narrative content shown in-app — is rendered
+ * off-screen purely so html2canvas has something to capture when the user
  * actually chooses to share or download it.
  */
 export function MonthInReview() {
@@ -206,9 +207,13 @@ export function MonthInReview() {
       </div>
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
-          tags, with a search prompt in place of the "most present" line. */}
+          tags, with a search prompt in place of the "most present" line.
+          Carries the same narrative panel shown in-app, so everything
+          written in Month in Review is actually in the shared/downloaded
+          image, not just the stats card. */}
       <div ref={shareCardRef} aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-0 w-[380px]">
-        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta />
+        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta rounded={hasNarrative ? 'top' : 'all'} />
+        {hasNarrative && <MonthNarrative month={month!} />}
       </div>
 
       <button
@@ -314,8 +319,8 @@ function StatRow({ label, value }: { label: string; value: string }) {
  * The narrative half of the month-in-review graphic — same dark card, no
  * gap, no border of its own — built from the evidence-based real-life
  * insights (progress-insights), so "well detailed" means actual quotes and
- * named things, not a generic recap. Private: never part of the shared
- * image (the off-screen twin captured for sharing uses MonthCard alone).
+ * named things, not a generic recap. Rendered both in-app and inside the
+ * off-screen share twin, so it's part of the shared/downloaded image too.
  */
 function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
   const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -344,7 +349,7 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
         </Block>
       )}
       {m.toCarryForward && <Block title="Worth carrying into next month">{m.toCarryForward}</Block>}
-      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink. Private to you — never part of the shared image above.</p>
+      <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink.</p>
     </div>
   );
 }

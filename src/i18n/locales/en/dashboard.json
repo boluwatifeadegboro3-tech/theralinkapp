@@ -2500,7 +2500,8 @@
     "tabs": {
       "patterns": "Patterns",
       "goingWell": "Going well",
-      "changing": "What's changing"
+      "changing": "Changing",
+      "helps": "Helps"
     },
     "changeStatus": {
       "flat": "Holding steady",

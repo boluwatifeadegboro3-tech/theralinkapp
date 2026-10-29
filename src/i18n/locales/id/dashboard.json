@@ -2445,7 +2445,8 @@
     "tabs": {
       "patterns": "Pola",
       "goingWell": "Yang berjalan baik",
-      "changing": "Apa yang berubah"
+      "changing": "Perubahan",
+      "helps": "Membantu"
     },
     "changeStatus": {
       "flat": "Tetap stabil",

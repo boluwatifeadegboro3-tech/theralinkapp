@@ -2443,7 +2443,8 @@
     "tabs": {
       "patterns": "Kalıplar",
       "goingWell": "İyi gidenler",
-      "changing": "Neler değişiyor"
+      "changing": "Değişenler",
+      "helps": "Yardımcı"
     },
     "changeStatus": {
       "flat": "Sabit kalıyor",
