@@ -5,7 +5,7 @@ type SupabaseLike = any;
 
 const TEXT_KEYS = ['thought', 'text', 'note', 'notes', 'answer', 'reflection', 'written', 'entry', 'letter', 'memory', 'worry', 'activity', 'response', 'what_helped', 'body'];
 
-export interface WrittenItem { at: string; source: string; text: string }
+export interface WrittenItem { at: string; source: string; text: string; id: string }
 
 function pickText(data: unknown): string {
   if (!data || typeof data !== 'object') return '';
@@ -21,16 +21,16 @@ export async function recentMomentWriting(client: SupabaseLike, userId: string, 
     const since = new Date(Date.now() - days * 86400000).toISOString();
     const { data } = await client
       .from('user_tool_entries')
-      .select('tool_type, entry_data, created_at')
+      .select('id, tool_type, entry_data, created_at')
       .eq('user_id', userId)
       .gte('created_at', since)
       .order('created_at', { ascending: false })
       .limit(120);
     const out: WrittenItem[] = [];
-    for (const row of (data ?? []) as { tool_type: string; entry_data: unknown; created_at: string }[]) {
+    for (const row of (data ?? []) as { id: string; tool_type: string; entry_data: unknown; created_at: string }[]) {
       const text = pickText(row.entry_data);
       if (!text) continue;
-      out.push({ at: row.created_at, source: String(row.tool_type).replace(/_/g, ' '), text });
+      out.push({ id: row.id, at: row.created_at, source: String(row.tool_type).replace(/_/g, ' '), text });
       if (out.length >= limit) break;
     }
     return out;
