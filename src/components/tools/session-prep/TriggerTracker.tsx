@@ -65,6 +65,8 @@ export function TriggerTracker() {
         tool_type: 'trigger_tracker',
         entry_data: { situation, emotion, intensity, response },
       });
+      const text = `${situation} (felt ${emotion}, intensity ${intensity}/10)${response.trim() ? ` — ${response.trim()}` : ''}`;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
       notifySaved();
       setSituation('');
       setEmotion('');

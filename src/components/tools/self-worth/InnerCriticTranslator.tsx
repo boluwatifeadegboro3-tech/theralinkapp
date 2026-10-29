@@ -82,8 +82,11 @@ export function InnerCriticTranslator() {
             compassionate_translation: translation,
           },
         });
-      
+
       if (error) throw error;
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `Inner critic said "${criticStatement.trim()}" — reframed as "${translation.trim()}"`, source_type: 'tool_entry' })
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
