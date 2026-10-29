@@ -1775,7 +1775,11 @@
     "recurringThemes": "Temas recurrentes",
     "themesEmpty": "Con algunos registros más, empezarán a aparecer patrones aquí.",
     "thingsWritten": "Cosas que has escrito",
-    "writtenEmpty": "Aún no hay nada aquí. Tus reflexiones escritas se reunirán aquí a medida que te registres."
+    "writtenEmpty": "Aún no hay nada aquí. Tus reflexiones escritas se reunirán aquí a medida que te registres.",
+    "situations": {
+      "heading": "Cómo se desarrollaron las cosas",
+      "notRelated": "No es la misma situación"
+    }
   },
   "insightsPage": {
     "pageTitle": "Tus Perspectivas | Theralink",

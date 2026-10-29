@@ -1775,7 +1775,11 @@
     "recurringThemes": "반복되는 주제",
     "themesEmpty": "체크인을 몇 번 더 하면 패턴이 나타나기 시작할 거예요.",
     "thingsWritten": "작성한 글들",
-    "writtenEmpty": "아직 아무것도 없어요. 체크인을 할수록 작성한 성찰들이 여기에 모일 거예요."
+    "writtenEmpty": "아직 아무것도 없어요. 체크인을 할수록 작성한 성찰들이 여기에 모일 거예요.",
+    "situations": {
+      "heading": "일이 어떻게 흘러갔는지",
+      "notRelated": "같은 상황이 아니에요"
+    }
   },
   "insightsPage": {
     "pageTitle": "나의 인사이트 | Theralink",

@@ -1775,7 +1775,11 @@
     "recurringThemes": "Terugkerende thema's",
     "themesEmpty": "Nog een paar check-ins en patronen beginnen hier te verschijnen.",
     "thingsWritten": "Dingen die je hebt geschreven",
-    "writtenEmpty": "Hier staat nog niets. Je geschreven reflecties verzamelen zich hier naarmate je incheckt."
+    "writtenEmpty": "Hier staat nog niets. Je geschreven reflecties verzamelen zich hier naarmate je incheckt.",
+    "situations": {
+      "heading": "Hoe dingen zich hebben ontwikkeld",
+      "notRelated": "Niet dezelfde situatie"
+    }
   },
   "insightsPage": {
     "pageTitle": "Jouw inzichten | Theralink",

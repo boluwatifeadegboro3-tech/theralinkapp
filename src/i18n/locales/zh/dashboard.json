@@ -1776,7 +1776,11 @@
     "recurringThemes": "反复出现的主题",
     "themesEmpty": "再多几次签到后，规律就会开始在这里显现。",
     "thingsWritten": "你写下的内容",
-    "writtenEmpty": "这里暂时还没有内容。随着你不断签到，你写下的反思会逐渐汇集在这里。"
+    "writtenEmpty": "这里暂时还没有内容。随着你不断签到，你写下的反思会逐渐汇集在这里。",
+    "situations": {
+      "heading": "事情是如何发展的",
+      "notRelated": "不是同一种情况"
+    }
   },
   "insightsPage": {
     "pageTitle": "你的洞察 | Theralink",

@@ -1776,7 +1776,11 @@
     "recurringThemes": "Temas recorrentes",
     "themesEmpty": "Mais alguns check-ins e padrões vão começar a aparecer aqui.",
     "thingsWritten": "Coisas que você escreveu",
-    "writtenEmpty": "Ainda não há nada aqui. Suas reflexões escritas vão se reunir aqui conforme você faz check-in."
+    "writtenEmpty": "Ainda não há nada aqui. Suas reflexões escritas vão se reunir aqui conforme você faz check-in.",
+    "situations": {
+      "heading": "Como as coisas se desenrolaram",
+      "notRelated": "Não é a mesma situação"
+    }
   },
   "insightsPage": {
     "pageTitle": "Seus Insights | Theralink",

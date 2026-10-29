@@ -1775,7 +1775,11 @@
     "backAriaLabel": "Geri",
     "couldNotDelete": "Silinemedi",
     "whatYoureHereFor": "Burada olma nedenin",
-    "recurringThemes": "Tekrarlayan temalar"
+    "recurringThemes": "Tekrarlayan temalar",
+    "situations": {
+      "heading": "İşlerin nasıl geliştiği",
+      "notRelated": "Aynı durum değil"
+    }
   },
   "insightsPage": {
     "pageTitle": "İçgörülerin | Theralink",

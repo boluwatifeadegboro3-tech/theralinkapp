@@ -1785,7 +1785,11 @@
     "recurringThemes": "Powtarzające się motywy",
     "themesEmpty": "Po kilku kolejnych check-inach zaczną się tu pojawiać wzorce.",
     "thingsWritten": "Rzeczy, które napisałeś/aś",
-    "writtenEmpty": "Nic tu jeszcze nie ma. Twoje pisemne refleksje będą się tu gromadzić w miarę robienia check-inów."
+    "writtenEmpty": "Nic tu jeszcze nie ma. Twoje pisemne refleksje będą się tu gromadzić w miarę robienia check-inów.",
+    "situations": {
+      "heading": "Jak potoczyły się sprawy",
+      "notRelated": "To nie ta sama sytuacja"
+    }
   },
   "insightsPage": {
     "pageTitle": "Twoje analizy | Theralink",
