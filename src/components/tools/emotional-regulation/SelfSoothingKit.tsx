@@ -43,6 +43,10 @@ export function SelfSoothingKit() {
   async function saveKit() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'self_soothing_kit', entry_data: kit as any }]);
+    const parts = SENSES.map((s) => (kit[s]?.length ? `${t(`tools.selfSoothing.${s}`)}: ${kit[s].join(', ')}` : null)).filter(Boolean);
+    if (parts.length) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Self-soothing kit — ${parts.join('; ')}`, source_type: 'tool_entry' }));
+    }
     notifySaved(t('tools.selfSoothing.kitSaved'));
   }
 
