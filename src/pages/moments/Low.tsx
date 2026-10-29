@@ -62,6 +62,7 @@ export default function Low() {
           }),
         ]);
         triggerIntelligenceUpdate();
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: composed, source_type: 'check_in' }));
       } catch {/* silent — the moment still completes */}
     }
     setSaving(false);

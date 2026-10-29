@@ -37,6 +37,7 @@ export default function Anxious() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
   const [timing, setTiming] = useMomentState<'now' | 'later' | null>('timing', null);
   const [breathPhase, setBreathPhase] = useMomentState<'inhale' | 'exhale'>('breathPhase', 'inhale');

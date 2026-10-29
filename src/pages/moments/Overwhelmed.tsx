@@ -77,6 +77,7 @@ export default function Overwhelmed() {
     } catch {
       // soft fail. setting it down is the medicine
     }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: text.trim(), source_type: 'tool_entry' }));
   };
 
   const decideForMe = async () => {

@@ -47,6 +47,7 @@ export default function Anger() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort — never block the exercise on this */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   const MOVE_PROMPTS = [

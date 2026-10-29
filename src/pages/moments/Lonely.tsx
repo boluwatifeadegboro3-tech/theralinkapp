@@ -54,6 +54,7 @@ export default function Lonely() {
         reflection_text: letter.trim().slice(0, 5000),
         feeling_tags: ['unsent_letter'],
       } as any);
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: letter.trim(), source_type: 'journal' }));
       setSavingLetter(false);
     }
     setAskSave(false);
