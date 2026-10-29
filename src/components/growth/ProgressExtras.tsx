@@ -76,7 +76,7 @@ export function AssessmentProgressCard() {
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">You haven't taken one yet. Taking one now gives you a starting point to compare against later.</p>
       )}
-      <Link to="/assessments" className="mt-3 inline-block text-xs font-medium text-primary">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
+      <Link to="/assessment" className="mt-3 inline-block text-xs font-medium text-primary">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
     </section>
   );
 }
