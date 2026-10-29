@@ -134,6 +134,13 @@
     "situations": {
       "heading": "เรื่องราวดำเนินไปอย่างไร",
       "notRelated": "ไม่ใช่สถานการณ์เดียวกัน"
+    },
+    "facts": {
+      "heading": "สิ่งที่ Theralink จดจำไว้",
+      "empty": "ยังไม่มีอะไรที่จดจำไว้ — จะค่อย ๆ สะสมขึ้นเมื่อคุณเขียนและพูดคุย",
+      "pinAriaLabel": "ปักหมุดว่าสำคัญ",
+      "unpinAriaLabel": "เลิกปักหมุด",
+      "forgetAriaLabel": "ลืมสิ่งนี้"
     }
   },
   "insightsPage": {
@@ -2514,7 +2521,8 @@
     },
     "habitImpact": {
       "title": "ตั้งแต่คุณเริ่มติดตามสิ่งนี้"
-    }
+    },
+    "dismissAriaLabel": "ไม่เกี่ยวข้อง — หยุดแสดงสิ่งนี้"
   },
   "historyPage": {
     "eyebrow": "ประวัติ",

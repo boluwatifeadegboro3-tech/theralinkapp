@@ -1780,6 +1780,13 @@
     "situations": {
       "heading": "物事がどう進んだか",
       "notRelated": "同じ状況ではありません"
+    },
+    "facts": {
+      "heading": "Theralinkが覚えていること",
+      "empty": "まだ何も記憶されていません — 書いたり話したりするうちに増えていきます。",
+      "pinAriaLabel": "重要としてピン留め",
+      "unpinAriaLabel": "ピン留めを解除",
+      "forgetAriaLabel": "これを忘れる"
     }
   },
   "insightsPage": {
@@ -2517,7 +2524,8 @@
     },
     "habitImpact": {
       "title": "記録を始めてから"
-    }
+    },
+    "dismissAriaLabel": "関係ない — これを表示しない"
   },
   "historyPage": {
     "eyebrow": "履歴",

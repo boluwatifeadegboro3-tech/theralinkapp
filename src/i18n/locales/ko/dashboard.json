@@ -1779,6 +1779,13 @@
     "situations": {
       "heading": "일이 어떻게 흘러갔는지",
       "notRelated": "같은 상황이 아니에요"
+    },
+    "facts": {
+      "heading": "Theralink이 기억하는 것",
+      "empty": "아직 기억된 내용이 없어요 — 글을 쓰고 이야기할수록 쌓여갈 거예요.",
+      "pinAriaLabel": "중요한 것으로 고정",
+      "unpinAriaLabel": "고정 해제",
+      "forgetAriaLabel": "이것 잊기"
     }
   },
   "insightsPage": {
@@ -2516,7 +2523,8 @@
     },
     "habitImpact": {
       "title": "기록을 시작한 이후"
-    }
+    },
+    "dismissAriaLabel": "관련 없음 — 이 항목 표시 안 함"
   },
   "historyPage": {
     "eyebrow": "기록",

@@ -1779,6 +1779,13 @@
     "situations": {
       "heading": "İşlerin nasıl geliştiği",
       "notRelated": "Aynı durum değil"
+    },
+    "facts": {
+      "heading": "Theralink'in hatırladıkları",
+      "empty": "Henüz hatırlanan bir şey yok — yazdıkça ve konuştukça birikecek.",
+      "pinAriaLabel": "Önemli olarak sabitle",
+      "unpinAriaLabel": "Sabitlemeyi kaldır",
+      "forgetAriaLabel": "Bunu unut"
     }
   },
   "insightsPage": {
@@ -2516,7 +2523,8 @@
     },
     "habitImpact": {
       "title": "Bunu takip etmeye başladığından beri"
-    }
+    },
+    "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",

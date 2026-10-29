@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Trash2, Bookmark, Unlink2 } from 'lucide-react';
+import { Trash2, Bookmark, Unlink2, X } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { subDays } from 'date-fns';
@@ -43,7 +43,7 @@ export default function Memory() {
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
   const [captured, setCaptured] = useState<CapturedMoment[]>([]);
-  const { facts, unlink } = useMemoryFacts();
+  const { facts, loading: factsLoading, forget, pin, unlink } = useMemoryFacts();
 
   useEffect(() => {
     if (!user) return;
@@ -129,6 +129,17 @@ export default function Memory() {
   }, [facts]);
 
   const longReflections = reflections.filter((r) => (r.reflection_text || '').trim().length >= 60).slice(0, 6);
+
+  // Everything situations (above) didn't already group — the standalone
+  // facts, shown so pin/forget have somewhere to act on every remembered
+  // thing, not just multi-stage chains. Pinned ones surface first.
+  const standaloneFacts = useMemo(() => {
+    const grouped = new Set(situations.flat().map((f) => f.id));
+    return facts
+      .filter((f) => !grouped.has(f.id))
+      .slice()
+      .sort((a, b) => Number(b.user_pinned) - Number(a.user_pinned));
+  }, [facts, situations]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -232,6 +243,48 @@ export default function Memory() {
             </div>
           </section>
         )}
+
+        <section>
+          <p className="eyebrow mb-3">{t('memoryPage.facts.heading')}</p>
+          {factsLoading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : standaloneFacts.length === 0 ? (
+            <p className="text-sm text-muted-foreground italic">{t('memoryPage.facts.empty')}</p>
+          ) : (
+            <div className="space-y-2">
+              {standaloneFacts.map((f) => (
+                <div key={f.id} className="group rounded-xl border border-card-border bg-card p-3.5 flex items-start gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                      {f.kind} · {formatDistanceToNow(new Date(f.last_seen_at), { addSuffix: true })}
+                    </p>
+                    <p className="mt-1 text-sm text-foreground/90 leading-relaxed">{f.detail || f.subject}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => pin(f.id, !f.user_pinned)}
+                      aria-label={f.user_pinned ? t('memoryPage.facts.unpinAriaLabel') : t('memoryPage.facts.pinAriaLabel')}
+                      className={`p-1 transition-opacity ${
+                        f.user_pinned ? 'text-primary' : 'text-muted-foreground opacity-0 hover:text-primary group-hover:opacity-100'
+                      }`}
+                    >
+                      <Bookmark className={`h-3.5 w-3.5 ${f.user_pinned ? 'fill-current' : ''}`} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => forget(f.id)}
+                      aria-label={t('memoryPage.facts.forgetAriaLabel')}
+                      className="p-1 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
 
         {experienceLabels.length > 0 && (
           <section>

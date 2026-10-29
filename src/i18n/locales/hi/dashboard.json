@@ -2032,7 +2032,8 @@
     },
     "habitImpact": {
       "title": "जब से आपने इसे ट्रैक करना शुरू किया"
-    }
+    },
+    "dismissAriaLabel": "संबंधित नहीं — इसे दिखाना बंद करें"
   },
   "heroGreeting": {
     "checkedInPrefix": "आपने चेक-इन किया है",
@@ -2416,6 +2417,13 @@
     "situations": {
       "heading": "चीज़ें कैसे आगे बढ़ीं",
       "notRelated": "यह वही स्थिति नहीं है"
+    },
+    "facts": {
+      "heading": "थेरालिंक जो याद रखता है",
+      "empty": "अभी तक कुछ भी याद नहीं रखा गया है — जैसे-जैसे आप लिखते और बात करते हैं, यह जुड़ता जाता है।",
+      "pinAriaLabel": "महत्वपूर्ण के रूप में पिन करें",
+      "unpinAriaLabel": "अनपिन करें",
+      "forgetAriaLabel": "इसे भूल जाएं"
     }
   },
   "pendingInvitationsCard": {

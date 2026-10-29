@@ -134,6 +134,13 @@
     "situations": {
       "heading": "Bagaimana hal-hal berkembang",
       "notRelated": "Bukan situasi yang sama"
+    },
+    "facts": {
+      "heading": "Yang Theralink ingat",
+      "empty": "Belum ada yang diingat — ini akan terkumpul saat kamu menulis dan bercerita.",
+      "pinAriaLabel": "Sematkan sebagai penting",
+      "unpinAriaLabel": "Lepas sematan",
+      "forgetAriaLabel": "Lupakan ini"
     }
   },
   "insightsPage": {
@@ -2514,7 +2521,8 @@
     },
     "habitImpact": {
       "title": "Sejak kamu mulai melacak ini"
-    }
+    },
+    "dismissAriaLabel": "Tidak relevan — berhenti menampilkan ini"
   },
   "historyPage": {
     "eyebrow": "Riwayat",

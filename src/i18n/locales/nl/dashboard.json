@@ -1779,6 +1779,13 @@
     "situations": {
       "heading": "Hoe dingen zich hebben ontwikkeld",
       "notRelated": "Niet dezelfde situatie"
+    },
+    "facts": {
+      "heading": "Wat Theralink onthoudt",
+      "empty": "Nog niets onthouden — dit verzamelt zich terwijl je schrijft en praat.",
+      "pinAriaLabel": "Vastzetten als belangrijk",
+      "unpinAriaLabel": "Losmaken",
+      "forgetAriaLabel": "Dit vergeten"
     }
   },
   "insightsPage": {
@@ -2516,7 +2523,8 @@
     },
     "habitImpact": {
       "title": "Sinds je dit begon bij te houden"
-    }
+    },
+    "dismissAriaLabel": "Niet relevant — dit niet meer tonen"
   },
   "historyPage": {
     "eyebrow": "Geschiedenis",

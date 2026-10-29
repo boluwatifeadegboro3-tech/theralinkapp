@@ -1780,6 +1780,13 @@
     "situations": {
       "heading": "事情是如何发展的",
       "notRelated": "不是同一种情况"
+    },
+    "facts": {
+      "heading": "Theralink 记住的内容",
+      "empty": "目前还没有记住任何内容——随着你写下和分享的内容增多，这里会逐渐积累。",
+      "pinAriaLabel": "标记为重要",
+      "unpinAriaLabel": "取消标记",
+      "forgetAriaLabel": "忘记这条"
     }
   },
   "insightsPage": {
@@ -2517,7 +2524,8 @@
     },
     "habitImpact": {
       "title": "自从你开始追踪这件事以来"
-    }
+    },
+    "dismissAriaLabel": "不相关——不再显示此项"
   },
   "historyPage": {
     "eyebrow": "历史记录",
