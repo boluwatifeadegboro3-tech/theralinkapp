@@ -1780,6 +1780,13 @@
     "situations": {
       "heading": "Como as coisas se desenrolaram",
       "notRelated": "Não é a mesma situação"
+    },
+    "facts": {
+      "heading": "O que o Theralink lembra",
+      "empty": "Ainda nada lembrado — isso se acumula à medida que você escreve e conversa.",
+      "pinAriaLabel": "Fixar como importante",
+      "unpinAriaLabel": "Desafixar",
+      "forgetAriaLabel": "Esquecer isso"
     }
   },
   "insightsPage": {
@@ -2517,7 +2524,8 @@
     },
     "habitImpact": {
       "title": "Desde que você começou a acompanhar isso"
-    }
+    },
+    "dismissAriaLabel": "Não relevante — parar de mostrar isso"
   },
   "historyPage": {
     "eyebrow": "Histórico",

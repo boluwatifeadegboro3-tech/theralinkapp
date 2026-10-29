@@ -1777,6 +1777,13 @@
     "situations": {
       "heading": "Mọi chuyện đã diễn ra như thế nào",
       "notRelated": "Không phải tình huống giống nhau"
+    },
+    "facts": {
+      "heading": "Những gì Theralink ghi nhớ",
+      "empty": "Chưa có gì được ghi nhớ — điều này sẽ tích lũy dần khi bạn viết và trò chuyện.",
+      "pinAriaLabel": "Ghim là quan trọng",
+      "unpinAriaLabel": "Bỏ ghim",
+      "forgetAriaLabel": "Quên điều này"
     }
   },
   "insightsPage": {
@@ -2514,7 +2521,8 @@
     },
     "habitImpact": {
       "title": "Kể từ khi bạn bắt đầu theo dõi điều này"
-    }
+    },
+    "dismissAriaLabel": "Không liên quan — ngừng hiển thị điều này"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",

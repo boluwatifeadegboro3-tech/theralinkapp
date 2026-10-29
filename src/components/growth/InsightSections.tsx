@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { isGenericLabel, type RealLifeItem, type RealLifeSource } from '@/hooks/useRealLifeInsights';
 import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactItem } from '@/hooks/useProgressStory';
+import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 
 /**
  * Patterns / Going well / What's changing / What helps — one card with a
@@ -18,7 +19,7 @@ import type { PatternItem, ChangeItem, HelpItem, CarryingTrendItem, HabitImpactI
  * since those aren't something anyone "said."
  */
 
-interface Occurrence { date: string; href?: string | null; note?: string }
+interface Occurrence { date: string; href?: string | null; note?: string; factId?: string }
 
 interface Row {
   key: string;
@@ -30,6 +31,12 @@ interface Row {
   occurrences?: Occurrence[];
   href?: string | null;
   actionLabel?: string;
+  // The memory fact(s) this row's evidence is drawn from, when any — lets
+  // "not relevant" durably stop this exact claim from resurfacing (forgetting
+  // a fact drops its evidence from the next progress-insights generation).
+  // Rows scored from tags/numbers rather than a remembered claim have none,
+  // and get no dismiss control, since there'd be nothing to actually forget.
+  factIds?: string[];
 }
 
 const VISIBLE = 3;
@@ -40,14 +47,22 @@ const VISIBLE = 3;
 const hrefForSource = (s?: RealLifeSource): string | null =>
   s && (s.type === 'check_in' || s.type === 'reflection') ? `/journal/entry/${s.id}` : null;
 
+const factIdForSource = (s?: RealLifeSource): string | undefined =>
+  s && s.type === 'memory_fact' ? s.id : undefined;
+
 const fromReal = (items: RealLifeItem[] | undefined): Row[] =>
   (items ?? [])
     .filter((i) => !isGenericLabel(i.label))
     .map((i) => {
       const byDate = new Map((i.sources ?? []).map((s) => [s.date, s]));
+      const occurrences = i.dates.map((d) => {
+        const source = byDate.get(d);
+        return { date: d, href: hrefForSource(source), factId: factIdForSource(source) };
+      });
+      const factIds = [...new Set(occurrences.map((o) => o.factId).filter((id): id is string => !!id))];
       return {
         key: `r-${i.label}`, label: i.label, sentence: i.sentence, count: i.mentions, quote: i.quote, noticed: i.noticed,
-        occurrences: i.dates.map((d) => ({ date: d, href: hrefForSource(byDate.get(d)) })),
+        occurrences, factIds: factIds.length ? factIds : undefined,
       };
     });
 
@@ -99,11 +114,12 @@ function OccurrenceTimeline({ occurrences, count }: { occurrences: Occurrence[];
   );
 }
 
-function InsightRow({ row }: { row: Row }) {
+function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => void }) {
+  const { t } = useTranslation('dashboard');
   const [open, setOpen] = useState(false);
   const hasDetail = Boolean(row.noticed || (row.occurrences && row.occurrences.length));
   return (
-    <li className="py-4">
+    <li className="group py-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-medium text-foreground first-letter:uppercase">{row.label}</p>
@@ -113,6 +129,17 @@ function InsightRow({ row }: { row: Row }) {
               evidence this item actually came from what they said. */}
           {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">&ldquo;{row.quote}&rdquo;</p>}
         </div>
+        {row.factIds?.length && onDismiss && (
+          <button
+            type="button"
+            onClick={() => onDismiss(row)}
+            aria-label={t('growthPage.dismissAriaLabel')}
+            title={t('growthPage.dismissAriaLabel')}
+            className="mt-0.5 shrink-0 p-0.5 opacity-0 text-muted-foreground transition-opacity hover:text-destructive group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
         {hasDetail && (
           <button type="button" onClick={() => setOpen((v) => !v)} className="mt-0.5 shrink-0 p-0.5" aria-expanded={open} aria-label="Show more">
             <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -134,14 +161,14 @@ function InsightRow({ row }: { row: Row }) {
   );
 }
 
-function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
+function RowList({ rows, empty, onDismiss }: { rows: Row[]; empty: string; onDismiss?: (row: Row) => void }) {
   const { t } = useTranslation('dashboard');
   const [all, setAll] = useState(false);
   if (!rows.length) return <p className="text-sm leading-6 text-muted-foreground">{empty}</p>;
   const shown = all ? rows : rows.slice(0, VISIBLE);
   return (
     <>
-      <ul className="divide-y divide-border">{shown.map((r) => <InsightRow key={r.key} row={r} />)}</ul>
+      <ul className="divide-y divide-border">{shown.map((r) => <InsightRow key={r.key} row={r} onDismiss={onDismiss} />)}</ul>
       {!all && rows.length > VISIBLE && (
         <button type="button" onClick={() => setAll(true)} className="mt-1 text-xs font-medium text-muted-foreground hover:text-foreground">
           {t('growthPage.showMore', { count: rows.length - VISIBLE, defaultValue: 'Show {{count}} more' })}
@@ -166,25 +193,34 @@ export function InsightTabs({
   realHelps?: RealLifeItem[];
 }) {
   const { t } = useTranslation('dashboard');
+  const { forget } = useMemoryFacts();
   const [tab, setTab] = useState<Tab>('patterns');
   const [showExploring, setShowExploring] = useState(false);
+  const [dismissed, setDismissed] = useState<Set<string>>(new Set());
 
-  const patternRows = dedupe([...fromReal(real?.patterns), ...fromPatterns(patterns)]);
-  const goingWellRows = dedupe([...fromReal(real?.goingWell), ...fromPatterns(goingWell)]);
-  const changingRows = dedupe([
+  const handleDismiss = (row: Row) => {
+    setDismissed((prev) => new Set(prev).add(row.key));
+    row.factIds?.forEach((id) => forget(id));
+  };
+
+  const notDismissed = (rows: Row[]) => rows.filter((r) => !dismissed.has(r.key));
+
+  const patternRows = notDismissed(dedupe([...fromReal(real?.patterns), ...fromPatterns(patterns)]));
+  const goingWellRows = notDismissed(dedupe([...fromReal(real?.goingWell), ...fromPatterns(goingWell)]));
+  const changingRows = notDismissed(dedupe([
     ...fromReal(real?.changing),
     ...carrying.filter((c) => c.trend && c.trend !== 'flat').map((c) => ({ key: `c-${c.id}`, label: c.label, sentence: c.sentence })),
     ...(habitImpacts ?? []).map((h) => ({ key: `h-${h.id}`, label: h.label, sentence: h.sentence })),
     // Numeric mood/stress/sleep/energy trend deltas are already covered by
     // the score card above; only the named-topic shifts belong here.
     ...changes.filter((c) => c.direction !== 'flat' && c.specific).map((c) => ({ key: `x-${c.key}`, label: c.label, sentence: c.sentence })),
-  ]);
+  ]));
   const proven = helps.filter((h) => h.status === 'helped before');
   const exploring = helps.filter((h) => h.status !== 'helped before');
-  const helpsRows = dedupe([
+  const helpsRows = notDismissed(dedupe([
     ...fromReal(realHelps),
     ...proven.map((h) => ({ key: `h-${h.label}`, label: h.label, sentence: h.sentence, href: h.href, actionLabel: t('growthPage.doItNow') })),
-  ]);
+  ]));
 
   const rowsByTab: Record<Tab, Row[]> = { patterns: patternRows, goingWell: goingWellRows, changing: changingRows, helps: helpsRows };
   const emptyByTab: Record<Tab, string> = {
@@ -224,7 +260,7 @@ export function InsightTabs({
       </div>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">{subtitleByTab[tab]}</p>
       <div className="mt-4">
-        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} />
+        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} onDismiss={handleDismiss} />
         {tab === 'helps' && exploring.length > 0 && (
           <div className="mt-3 border-t border-border pt-3">
             <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">

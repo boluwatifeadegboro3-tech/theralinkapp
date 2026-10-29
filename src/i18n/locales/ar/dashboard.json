@@ -1779,6 +1779,13 @@
     "situations": {
       "heading": "كيف سارت الأمور",
       "notRelated": "ليست نفس الحالة"
+    },
+    "facts": {
+      "heading": "ما تتذكره Theralink",
+      "empty": "لا يوجد شيء متذكر بعد — يتراكم أثناء كتابتك وحديثك.",
+      "pinAriaLabel": "تثبيت كمهم",
+      "unpinAriaLabel": "إلغاء التثبيت",
+      "forgetAriaLabel": "نسيان هذا"
     }
   },
   "insightsPage": {
@@ -2516,7 +2523,8 @@
     },
     "habitImpact": {
       "title": "منذ أن بدأت بمتابعة هذا"
-    }
+    },
+    "dismissAriaLabel": "غير ذي صلة — إيقاف إظهار هذا"
   },
   "historyPage": {
     "eyebrow": "السجل",

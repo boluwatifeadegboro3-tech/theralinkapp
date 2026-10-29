@@ -1779,6 +1779,13 @@
     "situations": {
       "heading": "Comment les choses se sont déroulées",
       "notRelated": "Pas la même situation"
+    },
+    "facts": {
+      "heading": "Ce que Theralink retient",
+      "empty": "Rien de retenu pour l'instant — cela s'accumule à mesure que vous écrivez et parlez.",
+      "pinAriaLabel": "Épingler comme important",
+      "unpinAriaLabel": "Désépingler",
+      "forgetAriaLabel": "Oublier ceci"
     }
   },
   "insightsPage": {
@@ -2516,7 +2523,8 @@
     },
     "habitImpact": {
       "title": "Depuis que vous avez commencé à suivre cela"
-    }
+    },
+    "dismissAriaLabel": "Pas pertinent — arrêter d'afficher ceci"
   },
   "historyPage": {
     "eyebrow": "Historique",

@@ -188,6 +188,13 @@
     "situations": {
       "heading": "How things played out",
       "notRelated": "Not the same situation"
+    },
+    "facts": {
+      "heading": "What Theralink remembers",
+      "empty": "Nothing remembered yet — it gathers as you write and talk.",
+      "pinAriaLabel": "Pin as important",
+      "unpinAriaLabel": "Unpin",
+      "forgetAriaLabel": "Forget this"
     }
   },
   "insightsPage": {
@@ -2568,7 +2575,8 @@
     },
     "showMoreExploring_one": "Show {{count}} more",
     "showMoreExploring_other": "Show {{count}} more",
-    "oftenComesUpWith": "Often comes up with: {{labels}}"
+    "oftenComesUpWith": "Often comes up with: {{labels}}",
+    "dismissAriaLabel": "Not relevant — stop showing this"
   },
   "historyPage": {
     "eyebrow": "History",
