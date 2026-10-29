@@ -85,6 +85,15 @@ export function SessionPrep() {
         },
       });
       if (error) throw error;
+      const parts = [
+        weekEvents.trim() && `This week: ${weekEvents.trim()}`,
+        howFelt.trim() && `Felt: ${howFelt.trim()}`,
+        bringToSession.trim() && `Wants to bring to session: ${bringToSession.trim()}`,
+        questionsForTherapist.trim() && `Questions for therapist: ${questionsForTherapist.trim()}`,
+      ].filter(Boolean);
+      if (parts.length) {
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: parts.join(' '), source_type: 'tool_entry' }));
+      }
       notifySaved(t('sessionPrep.toastSavedTitle'));
       loadDraft();
     } catch (e) {

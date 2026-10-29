@@ -135,6 +135,10 @@ export function SocialConfidenceTracker() {
       })
       .eq('id', id);
     if (patch.outcome) triggerIntelligenceUpdate();
+    if (patch.reflection?.trim() && updated.outcome) {
+      const text = `${updated.description} — ${outcomeLabels[updated.outcome]}: ${patch.reflection.trim()}`;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
+    }
     setChallenges(prev => prev.map(c => c.id === id ? { ...c, ...patch } : c));
   };
 
