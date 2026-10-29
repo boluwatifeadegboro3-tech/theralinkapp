@@ -141,7 +141,7 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
       // Manual upsert on (user_id, kind, lower(subject)): increment mention count + bump last_seen.
       const { data: existing } = await supa
         .from("user_memory_facts")
-        .select("id, mention_count, importance, user_forgotten")
+        .select("id, mention_count, importance, user_forgotten, detail, meta, certainty, source_type, source_id")
         .eq("user_id", user.id)
         .eq("kind", kind)
         .ilike("subject", subject)
@@ -149,6 +149,25 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
 
       if (existing?.id) {
         if (existing.user_forgotten) continue; // respect user's forget choice
+        // Snapshot the pre-update state before it's overwritten below. A
+        // re-mention otherwise destroys the earlier status ("scared to tell
+        // Dad") the moment the user reports what happened next ("told
+        // Dad"), leaving nothing to compare against for a genuine
+        // before/after. source_type/source_id are carried from the
+        // existing row (whatever last produced its current detail), not
+        // this call's — they describe what's being archived, not what's
+        // replacing it.
+        if (existing.detail && existing.detail !== detail) {
+          await supa.from("user_memory_fact_history").insert({
+            fact_id: existing.id,
+            user_id: user.id,
+            detail: existing.detail,
+            meta: existing.meta ?? {},
+            certainty: existing.certainty,
+            source_type: existing.source_type,
+            source_id: existing.source_id,
+          });
+        }
         await supa.from("user_memory_facts").update({
           mention_count: (existing.mention_count ?? 1) + 1,
           last_seen_at: nowIso,
@@ -156,6 +175,8 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
           detail,
           meta,
           certainty,
+          source_type: sourceType,
+          source_id: sourceId,
           expires_at: expires,
         }).eq("id", existing.id);
       } else {
