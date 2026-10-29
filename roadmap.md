@@ -61,6 +61,6 @@
 - [x] Private Workspace page regrouping and More menu regrouping (separated client tabs, session actions and practice/account groups)
 
 ## Current continuation
-- [ ] Fix and test removed onboarding page-file recovery; clear only the matching resolved error reports
+- [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
 - [ ] Review remaining crowded page layouts and apply focused cleanup
 - [ ] Verify Workspace/More, invitations and intake journeys where account access allows
