@@ -18,7 +18,7 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
   const isClient = audience === 'client';
   const src = isClient ? clientPreview : therapistPreview;
   const width = isClient ? 460 : 820;
-  const height = isClient ? 1069 : 1047;
+  const height = isClient ? 852 : 1047;
   const ariaLabel = t(`heroPreviewCards.${audience}.ariaLabel`);
 
   return (
