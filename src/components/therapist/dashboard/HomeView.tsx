@@ -255,7 +255,7 @@ export function HomeView({
     },
     {
       label: t('homeView.stats.avgClientMood'),
-      value: moodAvg.current != null ? moodAvg.current : '.',
+      value: moodAvg.current != null ? moodAvg.current : '—',
       sub: moodDelta == null
         ? t('homeView.stats.last7Days')
         : moodTrendUp
@@ -403,50 +403,54 @@ export function HomeView({
               return (
                 <div
                   key={s.id}
-                  className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 flex items-center gap-3"
+                  className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 space-y-3"
                 >
-                  <div
-                    className="w-11 h-11 rounded-2xl flex items-center justify-center text-cream text-sm font-medium shrink-0"
-                    style={{ background: 'linear-gradient(135deg, hsl(var(--sage)) 0%, #6a9c8a 100%)' }}
-                  >
-                    {(name[0] || 'C').toUpperCase()}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground truncate">{name}</p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
-                      <Video className="h-3 w-3" />
-                      {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), 'h:mm a'), count: checkInsCount })}
-                    </p>
-                  </div>
-
-                  {(mood !== undefined || stress !== undefined) && (
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {mood !== undefined && (
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
-                          M {mood}
-                        </span>
-                      )}
-                      {stress !== undefined && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground">
-                          S {stress}
-                        </span>
-                      )}
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center text-cream text-sm font-medium shrink-0"
+                      style={{ background: 'linear-gradient(135deg, hsl(var(--sage)) 0%, #6a9c8a 100%)' }}
+                    >
+                      {(name[0] || 'C').toUpperCase()}
                     </div>
-                  )}
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-foreground truncate">{name}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
+                        <Video className="h-3 w-3 shrink-0" />
+                        <span className="truncate">
+                          {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), 'h:mm a'), count: checkInsCount })}
+                        </span>
+                      </p>
+                    </div>
+
+                    {(mood !== undefined || stress !== undefined) && (
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {mood !== undefined && (
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
+                            M {mood}
+                          </span>
+                        )}
+                        {stress !== undefined && (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground">
+                            S {stress}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
                     <button
                       onClick={() => c && onSelectClient(c)}
                       disabled={!c}
-                      className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+                      className="flex-1 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
                     >
                       {t('homeView.open')}
                     </button>
                     <button
                       onClick={() => c && onSelectClient(c)}
                       disabled={!c}
-                      className="px-3 h-8 rounded-full bg-card border-[1.5px] border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center gap-1"
+                      className="flex-1 h-8 rounded-full bg-card border-[1.5px] border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1"
                     >
                       <FileText className="h-3 w-3" />
                       {t('homeView.notes')}
