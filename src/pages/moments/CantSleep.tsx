@@ -50,6 +50,7 @@ export default function CantSleep() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   const TOOLS: { id: ToolId; label: string }[] = [
