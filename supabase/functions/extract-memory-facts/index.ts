@@ -1,9 +1,10 @@
 
 import { verifyJwt } from "../_shared/auth.ts";// Extracts atomic memory facts (people, events, triggers, wins, worries,
 import { requireAiConsent } from "../_shared/ai-consent.ts";
-// coping, routines, identity, values) from a single piece of user text and
-// upserts them into user_memory_facts. Designed to be called fire-and-forget
-// from the client after a journal entry, check-in reflection, or Thera turn.
+// coping, routines, identity, values, responsibilities, goals, decisions,
+// actions, outcomes) from a single piece of user text and upserts them into
+// user_memory_facts. Designed to be called fire-and-forget from the client
+// after a journal entry, check-in reflection, or Thera turn.
 //
 // Transparency rules baked in:
 // - Never invent facts. Only extract what the text actually says.
@@ -47,6 +48,7 @@ interface ExistingFact { id: string; kind: string; subject: string; detail: stri
 const ALLOWED_KINDS = new Set([
   "person", "event", "trigger", "win", "worry",
   "routine", "preference", "coping", "identity", "value",
+  "responsibility", "goal", "decision", "action", "outcome",
 ]);
 
 serve(async (req) => {
@@ -110,8 +112,13 @@ Rules:
 - Only extract what the text genuinely says or strongly implies. Do not invent.
 - Plain English. No clinical labels (no "anxiety disorder", "depression").
 - One fact = one atomic thing. Don't bundle.
-- kind must be one of: person, event, trigger, win, worry, routine, preference, coping, identity, value.
-- scope: "stable" for long-term identity/values/traits/recurring patterns; "active" for current life events (exam next week, breakup, job interview, illness).
+- kind must be one of: person, event, trigger, win, worry, routine, preference, coping, identity, value, responsibility, goal, decision, action, outcome.
+- responsibility: an ongoing obligation or deadline (a university assignment, a work deadline, rent, childcare) — not a one-off event.
+- goal: something they're working towards (getting a job, improving a relationship, becoming more confident).
+- decision: a choice they're making or have made (moving out, ending a relationship, changing jobs) — distinct from the worry/concern around it.
+- action: a concrete thing they did (sending a message, attending a meeting, setting a boundary) — not whether it helped (that's coping) or how it turned out (that's outcome).
+- outcome: what actually happened as a result (getting a reply, submitting the assignment, resolving a disagreement) — a neutral fact, not necessarily positive (that's win).
+- scope: "stable" for long-term identity/values/traits/recurring patterns, including most goals; "active" for current life events, decisions, actions and outcomes that resolve over weeks (exam next week, breakup, job interview, illness, a decision being made).
 - certainty: "observed" if the user explicitly said it; "likely" if strongly implied; "hypothesis" if it's your guess.
 - importance 1–10: mundane daily stuff = 1–3, recurring patterns = 4–6, significant events/relationships = 7–9, life-altering = 10.
 - For kind=person, put { "relationship": "...", "sentiment": "supportive|tense|mixed|unclear" } in meta when known.
