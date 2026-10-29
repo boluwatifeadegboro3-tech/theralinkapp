@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/auth';
 import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
-import { format } from '@/lib/dateFormat';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
@@ -601,16 +600,18 @@ export function useProgressStory(range: StoryRange) {
           : t(when ? (plural ? 'progressStory.pattern.whySteadyWhenPlural' : 'progressStory.pattern.whySteadyWhen') : (plural ? 'progressStory.pattern.whySteadyPlural' : 'progressStory.pattern.whySteady'), { count, when });
 
         // Dedupe by calendar day, not exact timestamp — the display only
-        // shows day granularity ("Sep 23"), so two different-time mentions
-        // on the same day previously rendered as the same date listed
-        // twice. Sorting first means the day's most recent mention (with
-        // its own note/link) is the one kept.
+        // shows day granularity, so two different-time mentions on the same
+        // day previously rendered as the same date listed twice. Sorting
+        // first means the day's most recent mention (with its own
+        // note/link) is the one kept. date is kept as a real ISO string
+        // (not pre-formatted) so a shared timeline component can format it
+        // once at render time, consistently with AI-sourced occurrences.
         const seenDay = new Set<string>();
         const occurredOn: PatternOccurrence[] = (occurrences.get(label) ?? [])
           .sort((a, b) => b.iso.localeCompare(a.iso))
           .filter((o) => (seenDay.has(dayKey(new Date(o.iso))) ? false : (seenDay.add(dayKey(new Date(o.iso))), true)))
           .slice(0, 10)
-          .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
+          .map((o) => ({ date: o.iso.slice(0, 10), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
 
         // Top 1-2 other things that show up alongside this one on the same
         // check-ins, strong enough to not just be one coincidental overlap.
@@ -737,7 +738,7 @@ export function useProgressStory(range: StoryRange) {
             label, count: rows.length, confidence: 'pattern', when: null,
             signal: trend === 'harder' ? 'notice' : 'steady',
             why: t(trend === 'harder' ? 'progressStory.dayPart.patternWhy' : 'progressStory.dayPart.goingWellWhy', { label, count: rows.length, defaultValue: trend === 'harder' ? 'Part of your usual day. Check-ins that mention it tend to be heavier.' : 'Part of your usual day. Check-ins that mention it tend to be steadier.' }),
-            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: format(new Date(row.created_at), 'd MMM'), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
+            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: String(row.created_at).slice(0, 10), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
             relatedTo: [],
             specific: true,
           };
