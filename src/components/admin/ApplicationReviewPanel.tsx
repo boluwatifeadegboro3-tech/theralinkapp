@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Circle, Sparkles, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,20 +15,21 @@ interface AiReview {
   questions_for_applicant: string[];
 }
 
-const REC_LABEL: Record<AiReview['recommendation'], string> = {
-  approve: 'Suggests approving',
-  request_changes: 'Suggests asking for changes',
-  decline: 'Suggests declining',
-};
-
 /** "Before you approve" checklist, milestone 1 to 9, plus an optional AI second opinion. */
 export function ApplicationReviewPanel({ applicationId, checks }: { applicationId: string; checks: ReviewCheck[] }) {
+  const { t } = useTranslation('admin');
   const missing = missingRequired(checks);
   const milestones = Array.from(new Set(checks.map((c) => c.milestone))).sort((a, b) => a - b);
 
   const [loading, setLoading] = useState(false);
   const [review, setReview] = useState<AiReview | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const REC_LABEL: Record<AiReview['recommendation'], string> = {
+    approve: t('applicationReviewPanel.recommendation.approve'),
+    request_changes: t('applicationReviewPanel.recommendation.request_changes'),
+    decline: t('applicationReviewPanel.recommendation.decline'),
+  };
 
   const runAiReview = async () => {
     setLoading(true);
@@ -37,7 +39,7 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
     });
     setLoading(false);
     if (err || !data?.review) {
-      let msg = 'The assistant could not review this application.';
+      let msg = t('applicationReviewPanel.couldNotReview');
       try { msg = (await (err as any)?.context?.json?.())?.error || data?.error || msg; } catch { /* keep default */ }
       setError(msg);
       return;
@@ -48,17 +50,17 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
   return (
     <div className="rounded-lg border border-border p-4 space-y-3">
       <div>
-        <h4 className="text-sm font-semibold text-foreground">Before you approve</h4>
+        <h4 className="text-sm font-semibold text-foreground">{t('applicationReviewPanel.beforeYouApprove')}</h4>
         <p className="text-xs text-muted-foreground mt-0.5">
           {missing.length === 0
-            ? 'Every required item is present. Still check the licence on the official register.'
-            : `${missing.length} required item${missing.length === 1 ? '' : 's'} missing. Approve stays off until they are added.`}
+            ? t('applicationReviewPanel.allRequiredPresent')
+            : t('applicationReviewPanel.missingRequired', { count: missing.length })}
         </p>
       </div>
       {milestones.map((m) => (
         <div key={m}>
           <p className="text-xs font-medium text-foreground mb-1">
-            Milestone {m} · {milestoneTitle(m)}
+            {t('applicationReviewPanel.milestoneLabel', { number: m, title: milestoneTitle(m) })}
           </p>
           <ul className="space-y-1">
             {checks.filter((c) => c.milestone === m).map((c) => (
@@ -71,7 +73,7 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
                   <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
                 )}
                 <span className={c.passed ? 'text-foreground' : 'text-muted-foreground'}>{c.label}</span>
-                <span className="text-xs text-muted-foreground">{c.required ? 'Required' : 'Advised'}</span>
+                <span className="text-xs text-muted-foreground">{c.required ? t('applicationReviewPanel.required') : t('applicationReviewPanel.advised')}</span>
               </li>
             ))}
           </ul>
@@ -81,10 +83,10 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
       <div className="border-t border-border pt-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" /> Review assistant
+            <Sparkles className="h-4 w-4 text-primary" /> {t('applicationReviewPanel.reviewAssistant')}
           </span>
           <Button size="sm" variant="outline" onClick={runAiReview} disabled={loading}>
-            {loading ? <BrandLoader size="sm" /> : review ? 'Check again' : 'Check this application'}
+            {loading ? <BrandLoader size="sm" /> : review ? t('applicationReviewPanel.checkAgain') : t('applicationReviewPanel.checkThisApplication')}
           </Button>
         </div>
         {error && <p className="text-sm text-destructive mt-2">{error}</p>}
@@ -95,9 +97,9 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
             </Badge>
             <p className="text-foreground">{review.summary}</p>
             {([
-              ['Concerns', review.concerns],
-              ['Looks good', review.strengths],
-              ['Ask the applicant', review.questions_for_applicant],
+              [t('applicationReviewPanel.concerns'), review.concerns],
+              [t('applicationReviewPanel.looksGood'), review.strengths],
+              [t('applicationReviewPanel.askTheApplicant'), review.questions_for_applicant],
             ] as const).map(
               ([title, items]) => items.length > 0 && (
                 <div key={title}>
@@ -106,12 +108,12 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
                 </div>
               ),
             )}
-            <p className="text-xs text-muted-foreground">This is a suggestion only. You make the final decision.</p>
+            <p className="text-xs text-muted-foreground">{t('applicationReviewPanel.suggestionOnly')}</p>
           </div>
         )}
         {missing.length > 0 && !review && (
           <p className="text-xs text-muted-foreground mt-2">
-            {missing.length} required item{missing.length === 1 ? ' is' : 's are'} still missing, so the assistant will suggest changes rather than approval.
+            {t('applicationReviewPanel.stillMissing', { count: missing.length })}
           </p>
         )}
       </div>

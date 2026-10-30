@@ -896,5 +896,187 @@
       "in_progress": "Đang xử lý",
       "resolved": "Đã giải quyết"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Về phần này",
+    "whatThisShows": "Phần này hiển thị gì",
+    "whyItMatters": "Tại sao điều này quan trọng",
+    "whatToDo": "Việc cần làm",
+    "guides": {
+      "analytics": {
+        "what": "Lượt đăng ký, hoạt động hàng ngày, check-in, lộ trình và vòng kết nối trong khoảng thời gian đã chọn.",
+        "why": "Cho biết liệu người dùng có đăng ký và quay lại hay không.",
+        "todo": "So sánh với khoảng thời gian trước. Sự sụt giảm check-in thường có nghĩa là nhắc nhở hoặc tuần đầu tiên cần được chú ý."
+      },
+      "funnel": {
+        "what": "Mỗi bước từ trang đích đến đăng ký cho đến khi hoàn thành onboarding, và số người rời đi ở mỗi bước.",
+        "why": "Mức giảm lớn nhất cho thấy người dùng mới bị kẹt ở đâu.",
+        "todo": "Sửa bước có mức giảm lớn nhất trước."
+      },
+      "insights": {
+        "what": "Các nhóm ẩn danh: quốc gia, nhóm tuổi, lý do mọi người đến.",
+        "why": "Cho thấy Theralink thực sự đang phục vụ ai.",
+        "todo": "Sử dụng điều này để quyết định nội dung, ngôn ngữ và số khủng hoảng nào quan trọng nhất."
+      },
+      "users": {
+        "what": "Mỗi tài khoản với vai trò, ngày đăng ký và các hành động (đổi vai trò, thêm cảnh báo, xóa).",
+        "why": "Đây là nơi bạn quản lý từng cá nhân.",
+        "todo": "Tìm kiếm theo tên hoặc email. Xóa sẽ loại bỏ toàn bộ dữ liệu không thể hoàn tác."
+      },
+      "flags": {
+        "what": "Các tín hiệu an toàn được nêu ra từ check-in hoặc Thera (ví dụ: từ ngữ khủng hoảng hoặc sụt giảm tâm trạng nghiêm trọng).",
+        "why": "Đây là những mục cấp bách nhất trên nền tảng.",
+        "todo": "Xem xét mỗi cờ chưa giải quyết hàng ngày. Chỉ giải quyết sau khi người đó được cung cấp tài nguyên khủng hoảng hoặc nhà trị liệu của họ đã được thông báo."
+      },
+      "moderators": {
+        "what": "Ai điều hành vòng kết nối đồng đẳng và lộ trình nào.",
+        "why": "Mỗi vòng kết nối cần một người điều hành có trách nhiệm.",
+        "todo": "Đảm bảo không có vòng kết nối đang hoạt động nào thiếu người điều hành."
+      },
+      "agendas": {
+        "what": "Các kế hoạch buổi họp mà vòng kết nối tuân theo.",
+        "why": "Giữ cho các buổi họp của vòng kết nối có cấu trúc và an toàn.",
+        "todo": "Chỉ chỉnh sửa khi chủ đề của vòng kết nối thay đổi."
+      },
+      "circles": {
+        "what": "Tất cả các vòng kết nối đồng đẳng với chương trình và người điều hành của họ.",
+        "why": "Cho thấy nhóm nào đang hoạt động.",
+        "todo": "Chỉ định một chương trình và người điều hành cho mỗi vòng kết nối mới."
+      },
+      "tracks": {
+        "what": "Các chương trình có hướng dẫn và ai phụ trách chúng.",
+        "why": "Lộ trình là hình thức học tập có cấu trúc chính của Theralink.",
+        "todo": "Chỉ định một người điều hành để xem xét nội dung và câu hỏi."
+      },
+      "applications": {
+        "what": "Mỗi đơn đăng ký của nhà trị liệu, với tất cả các câu trả lời từ các mốc 1 đến 9 và danh sách kiểm tra \"Trước khi phê duyệt\".",
+        "why": "Chỉ những nhà trị liệu đã được xác minh mới có thể xem khách hàng.",
+        "todo": "Kiểm tra giấy phép trong cơ quan đăng ký chính thức, đối chiếu giấy tờ tùy thân, sau đó phê duyệt. Việc phê duyệt vẫn bị khóa cho đến khi các trường bắt buộc được điền."
+      },
+      "marketplace": {
+        "what": "Các nhà trị liệu được hiển thị trong \"Tìm nhà trị liệu\".",
+        "why": "Những gì khách hàng thấy khi tìm kiếm.",
+        "todo": "Xóa một danh sách (kèm lý do mà nhà trị liệu có thể thấy) nếu vi phạm quy tắc; niêm yết lại khi đã được khắc phục."
+      },
+      "verification": {
+        "what": "Các nhà trị liệu yêu cầu xác minh thông tin của họ sau khi được phê duyệt.",
+        "why": "Huy hiệu xác minh xây dựng niềm tin với khách hàng.",
+        "todo": "Mở từng tài liệu và xác nhận nó khớp với hồ sơ."
+      },
+      "profilechanges": {
+        "what": "Các thay đổi mà nhà trị liệu đã thực hiện trên hồ sơ công khai của họ cần được xem xét.",
+        "why": "Ngăn chặn các tuyên bố gây hiểu lầm được công khai.",
+        "todo": "Phê duyệt hoặc từ chối mỗi thay đổi."
+      },
+      "waitlist": {
+        "what": "Những người đang chờ một vị trí trong một vòng kết nối đã đầy.",
+        "why": "Cho thấy nhu cầu đối với các vòng kết nối mới.",
+        "todo": "Mở một phiên bản mới (A, B, C) khi danh sách chờ tăng lên."
+      },
+      "earlyaccess": {
+        "what": "Đăng ký cho các tính năng chưa được phát hành.",
+        "why": "Đo lường sự quan tâm trước khi xây dựng.",
+        "todo": "Mời những người này đầu tiên khi một tính năng được ra mắt."
+      },
+      "feedback": {
+        "what": "Các tin nhắn được gửi từ thẻ phản hồi, cùng với trang mà họ đang ở.",
+        "why": "Lời nói trực tiếp từ người dùng về những gì gây nhầm lẫn hoặc bị lỗi.",
+        "todo": "Đọc hàng tuần và khắc phục các khiếu nại lặp lại trước."
+      },
+      "errors": {
+        "what": "Các lỗi và sự cố mà người dùng gặp phải trong ứng dụng, cùng với trang và thời gian.",
+        "why": "Mỗi lỗi đại diện cho một người đã thấy màn hình lỗi.",
+        "todo": "Khắc phục các lỗi lặp lại hoặc ảnh hưởng đến nhiều người."
+      },
+      "featureFlags": {
+        "what": "Các công tắc để bật hoặc tắt tính năng mà không cần phát hành mới.",
+        "why": "Cho phép bạn ẩn nhanh thứ gì đó bị lỗi.",
+        "todo": "Tắt một tính năng nếu nó gây ra lỗi, sau đó khắc phục nó."
+      },
+      "supportTickets": {
+        "what": "Các yêu cầu hỗ trợ từ người dùng và nhà trị liệu.",
+        "why": "Các yêu cầu không được trả lời sẽ làm mất niềm tin.",
+        "todo": "Trả lời mỗi yêu cầu đang mở trong vòng một ngày làm việc."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "Đường dây sức khỏe, bản tóm tắt AI, lượt đăng ký tuần này so với tuần trước, các tài khoản đã kích hoạt, các cặp nhà trị liệu-khách hàng đang hoạt động, và nguồn gốc của các lượt đăng ký.",
+        "why": "Trả lời ngay câu hỏi \"Theralink có đang phát triển và được sử dụng không?\".",
+        "todo": "Hãy theo dõi trên hết các cặp đang hoạt động và người dùng đang hoạt động: chúng cho thấy việc sử dụng thực tế, không chỉ là đăng ký."
+      },
+      "people": {
+        "what": "Mỗi nhà trị liệu và khách hàng với ngày đăng ký, hoạt động gần nhất, mức độ thường xuyên họ sử dụng Theralink, và những gì họ đã làm.",
+        "why": "Cho phép bạn tìm những người để cảm ơn, giúp đỡ hoặc theo dõi.",
+        "todo": "Nhấp vào một hàng để xem chi tiết. Liên hệ với các nhà trị liệu được đánh dấu \"Chưa\" kích hoạt. Xuất sang CSV nếu cần."
+      },
+      "engagement": {
+        "what": "Check-in, Moments, trò chuyện với Thera, bản tóm tắt đã mở, cặp nhà trị liệu-khách hàng, tỷ lệ trở lại vào ngày thứ 7 và 30, những người có nguy cơ rời bỏ, và các lĩnh vực trọng tâm hàng đầu.",
+        "why": "Cho thấy liệu mọi người có tiếp tục quay lại giữa các buổi hay không.",
+        "todo": "Liên hệ với những người dùng có nguy cơ và các cặp đang trì trệ. Tỷ lệ trở lại ngày thứ 7 thấp có nghĩa là tuần đầu tiên cần được cải thiện."
+      },
+      "live": {
+        "what": "Ai đang trực tuyến ngay bây giờ, phân tích toàn diện về nền tảng (tăng trưởng, sức khỏe tinh thần, AI, nhà trị liệu, doanh thu, thông báo, việc sử dụng tính năng), và hành trình đăng ký của mỗi người.",
+        "why": "Bức tranh toàn cảnh về mọi thứ đang diễn ra trong Theralink.",
+        "todo": "Sử dụng hành trình đăng ký để xem chính xác nơi mỗi cá nhân đã dừng lại."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Trước khi bạn phê duyệt",
+    "allRequiredPresent": "Tất cả các mục bắt buộc đều có sẵn. Tuy nhiên vẫn nên kiểm tra giấy phép trong cơ quan đăng ký chính thức.",
+    "missingRequired_one": "Thiếu {{count}} mục bắt buộc. Việc phê duyệt vẫn bị tắt cho đến khi được thêm vào.",
+    "missingRequired_other": "Thiếu {{count}} mục bắt buộc. Việc phê duyệt vẫn bị tắt cho đến khi được thêm vào.",
+    "milestoneLabel": "Mốc {{number}} · {{title}}",
+    "required": "Bắt buộc",
+    "advised": "Được khuyến nghị",
+    "reviewAssistant": "Trợ lý xem xét",
+    "checkAgain": "Kiểm tra lại",
+    "checkThisApplication": "Kiểm tra đơn này",
+    "couldNotReview": "Trợ lý không thể xem xét đơn này.",
+    "recommendation": {
+      "approve": "Gợi ý phê duyệt",
+      "request_changes": "Gợi ý yêu cầu thay đổi",
+      "decline": "Gợi ý từ chối"
+    },
+    "concerns": "Những lo ngại",
+    "looksGood": "Trông ổn",
+    "askTheApplicant": "Hỏi người nộp đơn",
+    "suggestionOnly": "Đây chỉ là một gợi ý. Quyết định cuối cùng là của bạn.",
+    "stillMissing_one": "Vẫn còn thiếu {{count}} mục bắt buộc, vì vậy trợ lý sẽ gợi ý thay đổi thay vì phê duyệt.",
+    "stillMissing_other": "Vẫn còn thiếu {{count}} mục bắt buộc, vì vậy trợ lý sẽ gợi ý thay đổi thay vì phê duyệt."
+  },
+  "intakePipelineCard": {
+    "title": "Quy trình tiếp nhận khách hàng",
+    "subtitle": "Từ lời mời của nhà trị liệu, qua biểu mẫu tiếp nhận, đến yêu cầu mà nhà trị liệu xem xét.",
+    "loadError": "Không thể tải các số liệu này. Làm mới để thử lại.",
+    "clientsInvited": "Khách hàng đã được mời",
+    "clientsInvitedNote": "{{pending}} đang chờ · {{accepted}} đã tham gia",
+    "intakeStarted": "Đã bắt đầu tiếp nhận",
+    "intakeStartedNote": "{{count}} đã gửi",
+    "requestsPending": "Yêu cầu đang chờ",
+    "oldestWaiting_one": "Yêu cầu cũ nhất đã chờ {{count}} ngày",
+    "oldestWaiting_other": "Yêu cầu cũ nhất đã chờ {{count}} ngày",
+    "acceptedSoFar": "{{count}} đã được chấp nhận cho đến nay"
+  },
+  "marketplaceTab": {
+    "title": "Danh sách trong \"Tìm nhà trị liệu\"",
+    "subtitle": "Xóa một nhà trị liệu khỏi danh mục công khai. Tài khoản, khách hàng và dữ liệu của họ vẫn giữ nguyên; họ chỉ không còn xuất hiện với khách hàng mới.",
+    "searchPlaceholder": "Tìm kiếm theo tên hoặc email",
+    "loadErrorTitle": "Không thể tải nhà trị liệu",
+    "updateErrorTitle": "Không thể cập nhật danh sách",
+    "backOnListing": "Đã được niêm yết lại trong \"Tìm nhà trị liệu\"",
+    "removedFromListing": "Đã bị xóa khỏi \"Tìm nhà trị liệu\"",
+    "noListedTherapists": "Không có nhà trị liệu nào được niêm yết.",
+    "unnamedTherapist": "Nhà trị liệu không có tên",
+    "listed": "Đã niêm yết",
+    "removed": "Đã xóa",
+    "removeButton": "Xóa",
+    "relistButton": "Niêm yết lại",
+    "removeDialogTitle": "Xóa khỏi \"Tìm nhà trị liệu\"?",
+    "removeDialogDescription": "Họ sẽ không còn xuất hiện với khách hàng mới. Các kết nối hiện có sẽ tiếp tục hoạt động. Lý do sẽ được hiển thị cho nhà trị liệu trong phần cài đặt của họ.",
+    "reasonPlaceholder": "Lý do (không bắt buộc)",
+    "cancel": "Hủy",
+    "removeConfirm": "Xóa"
   }
 }

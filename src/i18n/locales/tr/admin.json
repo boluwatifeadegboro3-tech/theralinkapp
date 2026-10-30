@@ -896,5 +896,187 @@
       "in_progress": "İşleniyor",
       "resolved": "Çözüldü"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Bu bölüm hakkında",
+    "whatThisShows": "Bunun gösterdiği",
+    "whyItMatters": "Neden önemli",
+    "whatToDo": "Ne yapmalı",
+    "guides": {
+      "analytics": {
+        "what": "Seçtiğiniz dönemde kayıtlar, günlük etkinlik, check-in'ler, rotalar ve çemberler.",
+        "why": "İnsanların katılıp katılmadığını ve geri gelip gelmediğini gösterir.",
+        "todo": "Önceki dönemle karşılaştırın. Check-in'lerdeki düşüş genellikle hatırlatıcıların veya ilk haftanın dikkat gerektirdiği anlamına gelir."
+      },
+      "funnel": {
+        "what": "Açılış sayfasından kayda ve onboarding'in tamamlanmasına kadar her adım, ve her adımda kaç kişinin ayrıldığı.",
+        "why": "En büyük düşüş, yeni kişilerin nerede takıldığını gösterir.",
+        "todo": "Önce en büyük düşüşün olduğu adımı düzeltin."
+      },
+      "insights": {
+        "what": "Anonim gruplamalar: ülkeler, yaş grupları, insanların neden geldiği.",
+        "why": "Theralink'in aslında kime hizmet ettiğini gösterir.",
+        "todo": "Hangi içeriklerin, dillerin ve kriz numaralarının en önemli olduğuna karar vermek için kullanın."
+      },
+      "users": {
+        "what": "Rolü, katılım tarihi ve eylemleri (rol değiştirme, ihtar ekleme, silme) olan her hesap.",
+        "why": "Bireysel kişileri burada yönetirsiniz.",
+        "todo": "İsim veya e-posta ile arayın. Silme işlemi tüm verilerini geri alınamaz şekilde kaldırır."
+      },
+      "flags": {
+        "what": "Check-in'ler veya Thera tarafından yükseltilen güvenlik sinyalleri (örneğin kriz kelimeleri veya ani ruh hali düşüşleri).",
+        "why": "Bunlar platformdaki en acil öğelerdir.",
+        "todo": "Her gün çözülmemiş her bayrağı inceleyin. Yalnızca kişiye kriz kaynakları gösterildikten veya terapisti haberdar olduktan sonra çözün."
+      },
+      "moderators": {
+        "what": "Hangi akran çemberlerini ve rotalarını kimin modere ettiği.",
+        "why": "Her çemberin sorumlu bir moderatöre ihtiyacı vardır.",
+        "todo": "Hiçbir aktif çemberin moderatörsüz kalmadığından emin olun."
+      },
+      "agendas": {
+        "what": "Çemberlerin izlediği oturum planları.",
+        "why": "Çember oturumlarını yapılandırılmış ve güvenli tutar.",
+        "todo": "Yalnızca bir çember konusu değiştiğinde düzenleyin."
+      },
+      "circles": {
+        "what": "Gündem ve moderatörleriyle birlikte tüm akran çemberleri.",
+        "why": "Hangi grupların çalıştığını gösterir.",
+        "todo": "Her yeni çembere bir gündem ve moderatör atayın."
+      },
+      "tracks": {
+        "what": "Rehberli programlar ve bunlarla kimin ilgilendiği.",
+        "why": "Rotalar, Theralink'teki ana yapılandırılmış öğrenmedir.",
+        "todo": "İçeriği ve soruları incelemesi için bir moderatör atayın."
+      },
+      "applications": {
+        "what": "1'den 9'a kadar olan kilometre taşlarından tüm yanıtlar ve \"Onaylamadan önce\" kontrol listesiyle birlikte her terapist başvurusu.",
+        "why": "Yalnızca doğrulanmış terapistler danışanları görebilir.",
+        "todo": "Resmi sicilde lisansı kontrol edin, kimliği eşleştirin, ardından onaylayın. Gerekli öğeler doldurulana kadar onay kilitli kalır."
+      },
+      "marketplace": {
+        "what": "\"Terapist bul\"da gösterilen terapistler.",
+        "why": "Danışanların arama yaparken gördüğü şey.",
+        "todo": "Kurallara aykırıysa bir ilanı (terapistin göreceği bir nedenle) kaldırın; düzeltildiğinde yeniden listeleyin."
+      },
+      "verification": {
+        "what": "Onaydan sonra kimlik bilgilerinin doğrulanmasını isteyen terapistler.",
+        "why": "Doğrulanmış rozetler danışanlarda güven oluşturur.",
+        "todo": "Her belgeyi açın ve profille eşleştiğini onaylayın."
+      },
+      "profilechanges": {
+        "what": "Terapistlerin kontrol gerektiren genel profillerinde yaptıkları düzenlemeler.",
+        "why": "Yanıltıcı iddiaların yayınlanmasını engeller.",
+        "todo": "Her değişikliği onaylayın veya reddedin."
+      },
+      "waitlist": {
+        "what": "Dolu bir çemberde yer bekleyen kişiler.",
+        "why": "Yeni çemberlere olan talebi gösterir.",
+        "todo": "Bir bekleme listesi büyüdüğünde yeni bir örnek (A, B, C) açın."
+      },
+      "earlyaccess": {
+        "what": "Henüz yayınlanmamış özellikler için kayıtlar.",
+        "why": "Geliştirmeden önce ilgiyi ölçer.",
+        "todo": "Bir özellik yayınlandığında bu kişileri önce davet edin."
+      },
+      "feedback": {
+        "what": "Geri Bildirim kartından gönderilen mesajlar, bulundukları sayfayla birlikte.",
+        "why": "Kullanıcıların neyin kafa karıştırıcı veya bozuk olduğuna dair doğrudan sözleri.",
+        "todo": "Haftalık olarak okuyun ve önce tekrarlanan şikayetleri düzeltin."
+      },
+      "errors": {
+        "what": "Kullanıcıların uygulamada karşılaştığı çökmeler ve hatalar, sayfa ve zamanla birlikte.",
+        "why": "Her biri bir hata ekranı gören birini temsil eder.",
+        "todo": "Tekrarlanan veya çok kişiyi etkileyen hataları düzeltin."
+      },
+      "featureFlags": {
+        "what": "Bir sürüm olmadan özellikleri açıp kapatmak için anahtarlar.",
+        "why": "Bozuk bir şeyi hızlıca gizlemenizi sağlar.",
+        "todo": "Hatalara neden oluyorsa bir özelliği kapatın, sonra düzeltin."
+      },
+      "supportTickets": {
+        "what": "Kullanıcılardan ve terapistlerden gelen destek talepleri.",
+        "why": "Yanıtsız biletler güveni kaybettirir.",
+        "todo": "Açık her bileti bir iş günü içinde yanıtlayın."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "Sağlık çizgisi, bir yapay zeka brifingi, bu hafta ile geçen hafta kayıtları, etkinleştirilmiş hesaplar, aktif terapist-danışan çiftleri ve kayıtların nereden geldiği.",
+        "why": "Tek bakışta \"Theralink büyüyor mu ve kullanılıyor mu?\" sorusunu yanıtlar.",
+        "todo": "En çok aktif çiftleri ve aktif kullanıcıları izleyin: bunlar yalnızca kayıtları değil, gerçek kullanımı gösterir."
+      },
+      "people": {
+        "what": "Katılım tarihi, son etkinlik, Theralink'i ne sıklıkla kullandıkları ve ne yaptıklarıyla birlikte her terapist ve danışan.",
+        "why": "Teşekkür edilecek, yardım edilecek veya takip edilecek kişileri tespit etmenizi sağlar.",
+        "todo": "Ayrıntılar için bir satıra tıklayın. \"Henüz değil\" olarak işaretlenmiş terapistlerle iletişime geçin. Gerekirse CSV olarak dışa aktarın."
+      },
+      "engagement": {
+        "what": "Check-in'ler, Moments, Thera sohbetleri, açılan özetler, terapist-danışan çiftleri, 7. ve 30. gün geri dönüş oranları, ayrılma riski taşıyan kişiler ve en önemli odak alanları.",
+        "why": "İnsanların oturumlar arasında geri gelip gelmediğini gösterir.",
+        "todo": "Risk altındaki kullanıcılara ve durgunlaşmış çiftlere ulaşın. Düşük bir 7. gün geri dönüşü, ilk haftanın çalışma gerektirdiği anlamına gelir."
+      },
+      "live": {
+        "what": "Şu anda kimlerin çevrimiçi olduğu, tam platform analitiği (büyüme, refah, yapay zeka, terapistler, gelir, bildirimler, özellik kullanımı) ve her kişinin kayıt yolculuğu.",
+        "why": "Theralink'te olup biten her şeyin eksiksiz görünümü.",
+        "todo": "Bireylerin tam olarak nerede durduğunu görmek için kayıt yolculuklarını kullanın."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Onaylamadan önce",
+    "allRequiredPresent": "Gerekli tüm öğeler mevcut. Yine de resmi sicilde lisansı kontrol edin.",
+    "missingRequired_one": "{{count}} gerekli öğe eksik. Eklenene kadar onay kapalı kalır.",
+    "missingRequired_other": "{{count}} gerekli öğe eksik. Eklenene kadar onay kapalı kalır.",
+    "milestoneLabel": "Kilometre Taşı {{number}} · {{title}}",
+    "required": "Gerekli",
+    "advised": "Önerilir",
+    "reviewAssistant": "İnceleme asistanı",
+    "checkAgain": "Tekrar kontrol et",
+    "checkThisApplication": "Bu başvuruyu kontrol et",
+    "couldNotReview": "Asistan bu başvuruyu inceleyemedi.",
+    "recommendation": {
+      "approve": "Onaylamayı öneriyor",
+      "request_changes": "Değişiklik istemeyi öneriyor",
+      "decline": "Reddetmeyi öneriyor"
+    },
+    "concerns": "Endişeler",
+    "looksGood": "İyi görünüyor",
+    "askTheApplicant": "Başvurana sor",
+    "suggestionOnly": "Bu sadece bir öneridir. Son kararı siz verirsiniz.",
+    "stillMissing_one": "{{count}} gerekli öğe hâlâ eksik, bu yüzden asistan onay yerine değişiklik önerecek.",
+    "stillMissing_other": "{{count}} gerekli öğe hâlâ eksik, bu yüzden asistan onay yerine değişiklik önerecek."
+  },
+  "intakePipelineCard": {
+    "title": "Danışan kabul süreci",
+    "subtitle": "Terapist davetinden, kabul formuna, terapistin incelediği bir talebe kadar.",
+    "loadError": "Bu rakamlar yüklenemedi. Tekrar denemek için yenileyin.",
+    "clientsInvited": "Davet edilen danışanlar",
+    "clientsInvitedNote": "{{pending}} bekliyor · {{accepted}} katıldı",
+    "intakeStarted": "Kabul başladı",
+    "intakeStartedNote": "{{count}} gönderildi",
+    "requestsPending": "Bekleyen talepler",
+    "oldestWaiting_one": "En eski {{count}} gündür bekliyor",
+    "oldestWaiting_other": "En eski {{count}} gündür bekliyor",
+    "acceptedSoFar": "Şimdiye kadar {{count}} kabul edildi"
+  },
+  "marketplaceTab": {
+    "title": "\"Terapist bul\" ilanları",
+    "subtitle": "Bir terapisti genel dizinden kaldırın. Hesabı, danışanları ve verileri değişmeden kalır; yalnızca yeni danışanlara görünmemeye başlar.",
+    "searchPlaceholder": "İsim veya e-postaya göre ara",
+    "loadErrorTitle": "Terapistler yüklenemedi",
+    "updateErrorTitle": "İlan güncellenemedi",
+    "backOnListing": "\"Terapist bul\"da tekrar listelendi",
+    "removedFromListing": "\"Terapist bul\"dan kaldırıldı",
+    "noListedTherapists": "Listelenen terapist yok.",
+    "unnamedTherapist": "İsimsiz terapist",
+    "listed": "Listelendi",
+    "removed": "Kaldırıldı",
+    "removeButton": "Kaldır",
+    "relistButton": "Yeniden listele",
+    "removeDialogTitle": "\"Terapist bul\"dan kaldırılsın mı?",
+    "removeDialogDescription": "Artık yeni danışanlara görünmeyecek. Mevcut bağlantılar çalışmaya devam edecek. Neden, terapistin ayarlarında gösterilir.",
+    "reasonPlaceholder": "Neden (isteğe bağlı)",
+    "cancel": "İptal",
+    "removeConfirm": "Kaldır"
   }
 }

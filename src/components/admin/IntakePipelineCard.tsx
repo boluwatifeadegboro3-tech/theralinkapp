@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 
 interface PipelineStats {
@@ -14,6 +15,7 @@ interface PipelineStats {
 
 /** Admin-only overview of the client journey: invited → intake → request. Counts only. */
 export function IntakePipelineCard() {
+  const { t } = useTranslation('admin');
   const [stats, setStats] = useState<PipelineStats | null>(null);
   const [error, setError] = useState(false);
 
@@ -30,22 +32,32 @@ export function IntakePipelineCard() {
 
   const items = stats
     ? [
-        { label: 'Clients invited', value: stats.invited_total, note: `${stats.invited_pending} waiting · ${stats.invited_accepted} joined` },
-        { label: 'Intake started', value: stats.intake_started, note: `${stats.intake_submitted} submitted` },
         {
-          label: 'Requests pending',
+          label: t('intakePipelineCard.clientsInvited'),
+          value: stats.invited_total,
+          note: t('intakePipelineCard.clientsInvitedNote', { pending: stats.invited_pending, accepted: stats.invited_accepted }),
+        },
+        {
+          label: t('intakePipelineCard.intakeStarted'),
+          value: stats.intake_started,
+          note: t('intakePipelineCard.intakeStartedNote', { count: stats.intake_submitted }),
+        },
+        {
+          label: t('intakePipelineCard.requestsPending'),
           value: stats.requests_pending,
-          note: oldestDays !== null ? `Oldest waiting ${oldestDays} day${oldestDays === 1 ? '' : 's'}` : `${stats.requests_accepted} accepted so far`,
+          note: oldestDays !== null
+            ? t('intakePipelineCard.oldestWaiting', { count: oldestDays })
+            : t('intakePipelineCard.acceptedSoFar', { count: stats.requests_accepted }),
         },
       ]
     : [];
 
   return (
     <section className="rounded-xl border border-border bg-card p-5 mb-8">
-      <h2 className="text-base font-semibold text-foreground">Client intake pipeline</h2>
-      <p className="text-sm text-muted-foreground mb-4">From therapist invitation, to intake form, to a request the therapist reviews.</p>
+      <h2 className="text-base font-semibold text-foreground">{t('intakePipelineCard.title')}</h2>
+      <p className="text-sm text-muted-foreground mb-4">{t('intakePipelineCard.subtitle')}</p>
       {error ? (
-        <p className="text-sm text-muted-foreground">Couldn't load these numbers. Refresh to try again.</p>
+        <p className="text-sm text-muted-foreground">{t('intakePipelineCard.loadError')}</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {(stats ? items : [0, 1, 2]).map((item, i) =>
