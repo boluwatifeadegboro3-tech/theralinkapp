@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 type AuthorizationDetails = {
-  redirect_url?: string | null;
-  redirect_to?: string | null;
-  client?: { name?: string | null; redirect_uris?: string[] | null } | null;
-  scope?: string | null;
+  authorization_id: string;
+  redirect_uri: string;
+  client: { id?: string; name?: string | null } | null;
+  user?: { id: string; email: string } | null;
+  scope: string;
 };
 
 const IDENTITY_SCOPE_LABELS: Record<string, string> = {
@@ -50,9 +51,9 @@ export default function OAuthConsent() {
         setError(detailsError.message);
         return;
       }
-      const immediate = data?.redirect_url ?? data?.redirect_to;
-      if (immediate && !data?.client) {
-        window.location.href = immediate;
+      if (data && "redirect_url" in data) {
+        // Already consented — the server wants us straight back at the client.
+        window.location.href = data.redirect_url;
         return;
       }
       setDetails(data as AuthorizationDetails);
@@ -70,7 +71,7 @@ export default function OAuthConsent() {
       setError(decisionError.message);
       return;
     }
-    const target = data?.redirect_url ?? data?.redirect_to;
+    const target = data?.redirect_url;
     if (!target) {
       setBusy(false);
       setError("The authorization server did not return a way back. You can close this page.");
@@ -104,7 +105,7 @@ export default function OAuthConsent() {
   }
 
   const clientName = details.client?.name ?? "an app";
-  const redirectUri = details.client?.redirect_uris?.[0] ?? null;
+  const redirectUri = details.redirect_uri ?? null;
   const scopes = (details.scope ?? "").split(" ").map((s) => s.trim()).filter(Boolean);
 
   return (
