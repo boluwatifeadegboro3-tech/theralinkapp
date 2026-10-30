@@ -352,8 +352,8 @@ export default function Auth() {
               // Best-effort compliance record — never block a successful signup on this.
             }
           }
-          const redirectParam = searchParams.get('redirect');
-          if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
+          const redirectParam = safeAuthDestination(searchParams.get('redirect'));
+          if (redirectParam) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
           toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
