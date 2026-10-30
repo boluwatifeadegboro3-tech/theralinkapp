@@ -98,28 +98,30 @@ function dedupe(rows: Row[]): Row[] {
 // clickable into the real entry when we have one. Modeled on
 // WellbeingGoal.tsx's checkpoint bar (equal-width segments, a date label
 // underneath each).
-function OccurrenceTimeline({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
-  const shown = occurrences.slice(0, 4);
+// Every time it came up, with a direct link to the entry where they said it.
+function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
+  const shown = occurrences.slice(0, 6);
   return (
-    <div className="space-y-1">
-      {count ? <p className="text-xs text-muted-foreground">{count}×</p> : null}
-      <div className="flex items-stretch gap-1.5">
+    <div className="mt-2">
+      <p className="text-xs font-medium text-foreground/80">
+        {count && count > 1 ? `You mentioned this ${count} times:` : 'Where you mentioned this:'}
+      </p>
+      <ul className="mt-1 space-y-1">
         {shown.map((o, i) => {
-          const dot = (
-            <div className="flex flex-1 flex-col items-center gap-1" title={o.note}>
-              <div className={`h-1.5 w-full rounded-full ${o.href ? 'bg-primary/60' : 'bg-muted-foreground/30'}`} />
-              <span className="text-[10px] leading-tight text-muted-foreground">{format(new Date(`${o.date}T00:00:00`), 'd MMM')}</span>
-            </div>
-          );
-          return o.href ? (
-            <Link key={`${o.date}-${i}`} to={o.href} className="flex flex-1 flex-col items-center gap-1 hover:opacity-80">
-              {dot}
-            </Link>
-          ) : (
-            <div key={`${o.date}-${i}`} className="flex flex-1">{dot}</div>
+          const day = format(new Date(`${o.date}T00:00:00`), 'd MMM');
+          const note = o.note ? (o.note.length > 90 ? `${o.note.slice(0, 87).trimEnd()}…` : o.note) : '';
+          return (
+            <li key={`${o.date}-${i}`} className="text-xs leading-5 text-muted-foreground">
+              {o.href ? (
+                <Link to={o.href} className="font-medium text-primary hover:underline">{day} · see what you wrote</Link>
+              ) : (
+                <span className="font-medium">{day} · in a moment or chat with Thera</span>
+              )}
+              {note && <span className="block italic">&ldquo;{note}&rdquo;</span>}
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -127,12 +129,12 @@ function OccurrenceTimeline({ occurrences, count }: { occurrences: Occurrence[];
 function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => void }) {
   const { t } = useTranslation('dashboard');
   const [open, setOpen] = useState(false);
-  const hasDetail = Boolean(row.noticed || (row.occurrences && row.occurrences.length));
+  const hasDetail = Boolean(row.noticed);
   return (
     <li className="group py-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-medium text-foreground first-letter:uppercase">{row.label}</p>
+          <p className="text-[15px] font-medium leading-6 text-foreground first-letter:uppercase">{row.label}</p>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{row.sentence}</p>
           {/* The person's own words, when we have them — shown up front
               rather than hidden behind a tap, since this is the clearest
@@ -159,9 +161,9 @@ function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => vo
       {open && hasDetail && (
         <div className="mt-3 space-y-2 border-l-2 border-primary/25 pl-3 text-sm leading-6">
           {row.noticed && <p className="text-foreground/85">{row.noticed}</p>}
-          {row.occurrences && row.occurrences.length > 0 && <OccurrenceTimeline occurrences={row.occurrences} count={row.count} />}
         </div>
       )}
+      {row.occurrences && row.occurrences.length > 0 && <WhereYouSaidIt occurrences={row.occurrences} count={row.count} />}
       {row.href && (
         <Link to={row.href} className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">
           {row.actionLabel}

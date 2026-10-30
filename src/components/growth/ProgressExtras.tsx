@@ -127,10 +127,19 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export function PrintSummaryButton({ summary, score }: { summary: string; score: number | null }) {
   const { data } = useExtras();
   const print = () => {
-    const w = window.open('', '_blank');
+    // A hidden frame instead of window.open: popups are blocked on phones and
+    // installed apps, which made this button silently do nothing.
+    document.getElementById('tl-print-frame')?.remove();
+    const frame = document.createElement('iframe');
+    frame.id = 'tl-print-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+    document.body.appendChild(frame);
+    const w = frame.contentWindow;
     if (!w) return;
     const rows = (data?.assessments ?? []).map((t) => `<tr><td>${NAMES[t.type].what} (${NAMES[t.type].name})</td><td>${t.count > 1 ? `${t.first} → ${t.latest}` : t.latest}</td><td>${esc(sev(t.latestSeverity))}</td><td>${format(new Date(t.latestDate), 'd MMM yyyy')}</td></tr>`).join('');
     const helps = (data?.actions ?? []).map((a) => `<li>${esc(a.title)} — helped ${a.helpful} of ${a.rated} times</li>`).join('');
+    w.document.open();
     w.document.write(`<!doctype html><html><head><title>Theralink summary</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#1a1a1a;line-height:1.5}h1{font-size:20px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}small{color:#666}</style></head><body>
 <h1>Theralink wellbeing summary</h1><small>Created ${format(new Date(), 'd MMM yyyy')}. Self-reported by the client. Not a diagnosis.</small>
 <h2>Overall</h2><p>${score != null ? `Wellbeing score: ${score}/100. ` : ''}${esc(summary || '')}</p>
@@ -139,8 +148,7 @@ ${data?.sleep ? `<h2>Sleep and mood</h2><p>Mood averaged ${data.sleep.lowSleepMo
 ${helps ? `<h2>What helped</h2><ul>${helps}</ul>` : ''}
 </body></html>`);
     w.document.close();
-    w.focus();
-    w.print();
+    setTimeout(() => { w.focus(); w.print(); }, 250);
   };
   return (
     <button type="button" onClick={print} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm hover:bg-muted/40">
