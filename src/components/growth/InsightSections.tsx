@@ -98,6 +98,34 @@ function dedupe(rows: Row[]): Row[] {
 // clickable into the real entry when we have one. Modeled on
 // WellbeingGoal.tsx's checkpoint bar (equal-width segments, a date label
 // underneath each).
+// Every time it came up, with a direct link to the entry where they said it.
+function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
+  const shown = occurrences.slice(0, 6);
+  return (
+    <div className="mt-2">
+      <p className="text-xs font-medium text-foreground/80">
+        {count && count > 1 ? `You mentioned this ${count} times:` : 'Where you mentioned this:'}
+      </p>
+      <ul className="mt-1 space-y-1">
+        {shown.map((o, i) => {
+          const day = format(new Date(`${o.date}T00:00:00`), 'd MMM');
+          const note = o.note ? (o.note.length > 90 ? `${o.note.slice(0, 87).trimEnd()}…` : o.note) : '';
+          return (
+            <li key={`${o.date}-${i}`} className="text-xs leading-5 text-muted-foreground">
+              {o.href ? (
+                <Link to={o.href} className="font-medium text-primary hover:underline">{day} · see what you wrote</Link>
+              ) : (
+                <span className="font-medium">{day} · in a moment or chat with Thera</span>
+              )}
+              {note && <span className="block italic">&ldquo;{note}&rdquo;</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function OccurrenceTimeline({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
   const shown = occurrences.slice(0, 4);
   return (
