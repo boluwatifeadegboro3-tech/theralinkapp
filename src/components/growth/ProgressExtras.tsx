@@ -85,11 +85,11 @@ export function AssessmentProgressCard() {
 export function HowYouCopeCard() {
   const { data } = useExtras();
   if (!data) return null;
-  const { sleep, bounce, actions, homework } = data;
-  if (!sleep && !bounce && !actions.length && !homework) return null;
+  const { sleep, bounce, homework } = data;
+  if (!sleep && !bounce && !homework) return null;
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader icon={Activity} title="How you cope" subtitle="From your own check-ins and the steps you rated." />
+      <CardHeader icon={Activity} title="Recovery and steadiness" subtitle="How sleep, hard days and practice show up in your check-ins." />
       <div className="mt-4 space-y-5">
         {sleep && (
           <div>
@@ -105,19 +105,6 @@ export function HowYouCopeCard() {
               After a hard day, getting back to a steadier day took about <b>{bounce.earlierDays} days</b> earlier on and <b>{bounce.recentDays} days</b> recently.
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">Based on {bounce.episodes} hard days</p>
-          </div>
-        )}
-        {actions.length > 0 && (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Steps you said helped</p>
-            <ul className="mt-2 space-y-2">
-              {actions.map((a) => (
-                <li key={a.title} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="min-w-0 truncate text-foreground">{a.title}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">helped {a.helpful} of {a.rated}{a.avgLift !== null && a.avgLift > 0 ? ` · +${a.avgLift} after` : ''}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
         {homework && (
