@@ -255,7 +255,7 @@ export function HomeView({
     },
     {
       label: t('homeView.stats.avgClientMood'),
-      value: moodAvg.current != null ? moodAvg.current : '.',
+      value: moodAvg.current != null ? moodAvg.current : '—',
       sub: moodDelta == null
         ? t('homeView.stats.last7Days')
         : moodTrendUp

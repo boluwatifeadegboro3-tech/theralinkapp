@@ -19,6 +19,18 @@ import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
+// Same palette/hash as the marketplace card's avatar (TherapistMarketplace.tsx)
+// so a therapist's initials circle is the same color on both surfaces.
+const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
+function avatarColorFor(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+function initialsOfName(name: string) {
+  return name.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0]?.toUpperCase()).join('') || '?';
+}
+
 function ResponseTimeText({ hours }: { hours?: number | null }) {
   const { t: tr } = useTranslation('therapist');
   if (!hours) return null;
@@ -419,11 +431,14 @@ export default function TherapistProfilePage() {
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 ring-1 ring-border"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shrink-0 ring-1 ring-border"
                     />
                   ) : (
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
-                      <span className="text-4xl font-bold text-primary">{displayName[0].toUpperCase()}</span>
+                    <div
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center shrink-0 text-cream font-semibold text-4xl"
+                      style={{ background: avatarColorFor(t.id), fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      {initialsOfName(displayName)}
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
