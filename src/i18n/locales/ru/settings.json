@@ -202,6 +202,13 @@
       "sent": "Спасибо — ваше сообщение отправлено команде."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Помощь и поддержка",
+    "emailSupport": "Поддержка по email",
+    "emailSupportDesc": "info@theralinkapp.me — мы отвечаем в течение одного рабочего дня",
+    "contactForm": "Форма обратной связи",
+    "contactFormDesc": "Отправьте нам сообщение с вложениями."
+  },
   "circleMemberships": {
     "title": "Мои круги",
     "description": "Круги поддержки, к которым вы присоединились.",

@@ -202,6 +202,13 @@
     },
     "placeholder": "Ne oldu? Hangi ekranda? Ne bekliyordunuz?"
   },
+  "clientHelpSupportCard": {
+    "title": "Yardım ve destek",
+    "emailSupport": "E-posta desteği",
+    "emailSupportDesc": "info@theralinkapp.me. bir iş günü içinde yanıt veriyoruz",
+    "contactForm": "İletişim formu",
+    "contactFormDesc": "Bize ek dosyalarla birlikte bir mesaj gönderin."
+  },
   "circleMemberships": {
     "title": "Çevrelerim",
     "description": "Katıldığınız akran destek çevreleri.",

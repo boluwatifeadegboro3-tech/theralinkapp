@@ -202,6 +202,13 @@
       "sent": "ありがとうございます — ご報告はチームに送信されました。"
     }
   },
+  "clientHelpSupportCard": {
+    "title": "ヘルプとサポート",
+    "emailSupport": "メールサポート",
+    "emailSupportDesc": "info@theralinkapp.me。1営業日以内に返信します",
+    "contactForm": "お問い合わせフォーム",
+    "contactFormDesc": "添付ファイル付きでメッセージを送信できます。"
+  },
   "circleMemberships": {
     "title": "マイサークル",
     "description": "参加中のピアサポートサークルです。",

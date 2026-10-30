@@ -202,6 +202,13 @@
       "sent": "Gracias — tu reporte fue enviado al equipo."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Ayuda y soporte",
+    "emailSupport": "Soporte por correo",
+    "emailSupportDesc": "info@theralinkapp.me. respondemos dentro de un día hábil",
+    "contactForm": "Formulario de contacto",
+    "contactFormDesc": "Envíanos un mensaje con archivos adjuntos."
+  },
   "circleMemberships": {
     "title": "Mis Círculos",
     "description": "Círculos de apoyo entre pares a los que te has unido.",
