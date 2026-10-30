@@ -9,7 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
-import { AdminSectionGuide, ADMIN_GUIDES } from '@/components/admin/AdminSectionGuide';
+import { AdminSectionGuide } from '@/components/admin/AdminSectionGuide';
 import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { 
   AnalyticsDashboard, 
@@ -436,7 +436,7 @@ export default function Admin() {
               </TabsList>
             </div>
 
-            <AdminSectionGuide guide={ADMIN_GUIDES[activeTab]} />
+            <AdminSectionGuide guideKey={activeTab} />
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>

@@ -896,5 +896,187 @@
       "in_progress": "In Bearbeitung",
       "resolved": "Gelöst"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Über diesen Bereich",
+    "whatThisShows": "Was hier angezeigt wird",
+    "whyItMatters": "Warum das wichtig ist",
+    "whatToDo": "Was zu tun ist",
+    "guides": {
+      "analytics": {
+        "what": "Anmeldungen, tägliche Aktivität, Check-ins, Kurse und Kreise über den gewählten Zeitraum.",
+        "why": "Zeigt, ob Menschen sich anmelden und wiederkommen.",
+        "todo": "Vergleichen Sie mit dem letzten Zeitraum. Ein Rückgang der Check-ins bedeutet meist, dass Erinnerungen oder die erste Woche Aufmerksamkeit brauchen."
+      },
+      "funnel": {
+        "what": "Jeder Schritt von der Landingpage über die Anmeldung bis zum Abschluss des Onboardings und wie viele Menschen bei jedem Schritt abspringen.",
+        "why": "Der größte Abfall zeigt, wo neue Menschen stecken bleiben.",
+        "todo": "Beheben Sie zuerst den Schritt mit dem größten Abfall."
+      },
+      "insights": {
+        "what": "Anonyme Gruppierungen: Länder, Altersgruppen, warum Menschen kommen.",
+        "why": "Zeigt, wem Theralink tatsächlich dient.",
+        "todo": "Nutzen Sie dies, um zu entscheiden, welche Inhalte, Sprachen und Notfallnummern am wichtigsten sind."
+      },
+      "users": {
+        "what": "Jedes Konto mit Rolle, Anmeldedatum und Aktionen (Rolle ändern, Verwarnung hinzufügen, löschen).",
+        "why": "Hier verwalten Sie einzelne Personen.",
+        "todo": "Suchen Sie nach Name oder E-Mail. Das Löschen entfernt alle Daten unwiderruflich."
+      },
+      "flags": {
+        "what": "Sicherheitssignale aus Check-ins oder Thera (z. B. Krisenwörter oder starke Stimmungseinbrüche).",
+        "why": "Dies sind die dringendsten Punkte auf der Plattform.",
+        "todo": "Prüfen Sie täglich jede ungelöste Meldung. Lösen Sie sie erst, nachdem der Person Krisenressourcen gezeigt wurden oder ihr Therapeut informiert ist."
+      },
+      "moderators": {
+        "what": "Wer welche Peer-Kreise und Kurse moderiert.",
+        "why": "Jeder Kreis braucht eine verantwortliche Moderation.",
+        "todo": "Stellen Sie sicher, dass kein aktiver Kreis ohne Moderation ist."
+      },
+      "agendas": {
+        "what": "Die Sitzungspläne, denen Kreise folgen.",
+        "why": "Hält Kreissitzungen strukturiert und sicher.",
+        "todo": "Nur bearbeiten, wenn sich ein Kreisthema ändert."
+      },
+      "circles": {
+        "what": "Alle Peer-Kreise mit Agenda und Moderation.",
+        "why": "Zeigt, welche Gruppen laufen.",
+        "todo": "Weisen Sie jedem neuen Kreis eine Agenda und eine Moderation zu."
+      },
+      "tracks": {
+        "what": "Geführte Programme und wer sich um sie kümmert.",
+        "why": "Kurse sind das wichtigste strukturierte Lernangebot in Theralink.",
+        "todo": "Weisen Sie eine Moderation zu, die Inhalte und Fragen prüft."
+      },
+      "applications": {
+        "what": "Jede Therapeutenbewerbung mit allen Antworten der Meilensteine 1 bis 9 und der Checkliste „Vor der Genehmigung“.",
+        "why": "Nur verifizierte Therapeuten dürfen Klienten sehen.",
+        "todo": "Prüfen Sie die Zulassung im offiziellen Register, gleichen Sie den Ausweis ab und genehmigen Sie dann. Die Genehmigung bleibt gesperrt, bis Pflichtfelder ausgefüllt sind."
+      },
+      "marketplace": {
+        "what": "Therapeuten, die unter „Therapeut finden“ angezeigt werden.",
+        "why": "Was Klienten bei der Suche sehen.",
+        "todo": "Entfernen Sie einen Eintrag (mit einem für den Therapeuten sichtbaren Grund), wenn er gegen die Regeln verstößt; listen Sie ihn neu, wenn das Problem behoben ist."
+      },
+      "verification": {
+        "what": "Therapeuten, die nach der Genehmigung die Verifizierung ihrer Qualifikationen beantragen.",
+        "why": "Verifizierungs-Badges schaffen Vertrauen bei Klienten.",
+        "todo": "Öffnen Sie jedes Dokument und prüfen Sie, ob es zum Profil passt."
+      },
+      "profilechanges": {
+        "what": "Änderungen, die Therapeuten an ihrem öffentlichen Profil vorgenommen haben und die geprüft werden müssen.",
+        "why": "Verhindert irreführende Angaben.",
+        "todo": "Jede Änderung genehmigen oder ablehnen."
+      },
+      "waitlist": {
+        "what": "Personen, die auf einen Platz in einem vollen Kreis warten.",
+        "why": "Zeigt die Nachfrage nach neuen Kreisen.",
+        "todo": "Eröffnen Sie eine neue Instanz (A, B, C), wenn eine Warteliste wächst."
+      },
+      "earlyaccess": {
+        "what": "Anmeldungen für noch nicht veröffentlichte Funktionen.",
+        "why": "Misst das Interesse vor der Entwicklung.",
+        "todo": "Laden Sie diese Personen bei der Veröffentlichung einer Funktion zuerst ein."
+      },
+      "feedback": {
+        "what": "Nachrichten, die Menschen über die Feedback-Karte gesendet haben, mit der Seite, auf der sie waren.",
+        "why": "Direkte Worte von Nutzern darüber, was verwirrend oder defekt ist.",
+        "todo": "Wöchentlich lesen und wiederkehrende Beschwerden zuerst beheben."
+      },
+      "errors": {
+        "what": "Abstürze und Fehler, auf die Menschen in der App stoßen, mit Seite und Zeitpunkt.",
+        "why": "Jeder einzelne ist jemand, der einen Fehlerbildschirm gesehen hat.",
+        "todo": "Beheben Sie Fehler, die sich wiederholen oder viele Menschen betreffen."
+      },
+      "featureFlags": {
+        "what": "Schalter, um Funktionen ohne Release ein- oder auszuschalten.",
+        "why": "Ermöglicht es, etwas Defektes schnell zu verbergen.",
+        "todo": "Schalten Sie eine Funktion aus, wenn sie Fehler verursacht, und beheben Sie sie dann."
+      },
+      "supportTickets": {
+        "what": "Support-Anfragen von Nutzern und Therapeuten.",
+        "why": "Unbeantwortete Tickets kosten Vertrauen.",
+        "todo": "Antworten Sie auf jedes offene Ticket innerhalb eines Arbeitstags."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "Die Gesundheitslinie, ein KI-Briefing, Anmeldungen diese vs. letzte Woche, aktivierte Konten, aktive Therapeuten-Klienten-Paare und Herkunft der Anmeldungen.",
+        "why": "Beantwortet auf einen Blick: „Wächst Theralink und wird es genutzt?“",
+        "todo": "Beobachten Sie vor allem aktive Paare und aktive Nutzer: Sie zeigen echte Nutzung, nicht nur Anmeldungen."
+      },
+      "people": {
+        "what": "Jeder Therapeut und Klient mit Anmeldedatum, letzter Aktivität, Nutzungshäufigkeit und bisherigen Aktionen.",
+        "why": "Ermöglicht es, Einzelpersonen zum Danken, Helfen oder Nachfassen zu erkennen.",
+        "todo": "Klicken Sie auf eine Zeile für Details. Kontaktieren Sie Therapeuten, die als „Noch nicht“ aktiviert markiert sind. Bei Bedarf als CSV exportieren."
+      },
+      "engagement": {
+        "what": "Check-ins, Moments, Thera-Chats, geöffnete Digests, Therapeuten-Klienten-Paare, Rückkehrraten an Tag 7 und 30, abwanderungsgefährdete Personen und wichtigste Fokusbereiche.",
+        "why": "Zeigt, ob Menschen zwischen den Sitzungen wiederkommen.",
+        "todo": "Sprechen Sie gefährdete Nutzer und ins Stocken geratene Paare an. Eine niedrige Tag-7-Rückkehrrate bedeutet, dass die erste Woche Arbeit braucht."
+      },
+      "live": {
+        "what": "Wer gerade online ist, vollständige Plattformanalysen (Wachstum, Wohlbefinden, KI, Therapeuten, Umsatz, Benachrichtigungen, Funktionsnutzung) und die Anmeldereise jeder Person.",
+        "why": "Das vollständige Bild von allem, was in Theralink passiert.",
+        "todo": "Nutzen Sie Anmeldereisen, um genau zu sehen, wo Einzelne abgebrochen haben."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Vor der Genehmigung",
+    "allRequiredPresent": "Alle Pflichtangaben sind vorhanden. Prüfen Sie dennoch die Zulassung im offiziellen Register.",
+    "missingRequired_one": "{{count}} Pflichtangabe fehlt. Die Genehmigung bleibt gesperrt, bis sie hinzugefügt wurde.",
+    "missingRequired_other": "{{count}} Pflichtangaben fehlen. Die Genehmigung bleibt gesperrt, bis sie hinzugefügt wurden.",
+    "milestoneLabel": "Meilenstein {{number}} · {{title}}",
+    "required": "Pflicht",
+    "advised": "Empfohlen",
+    "reviewAssistant": "Prüfassistent",
+    "checkAgain": "Erneut prüfen",
+    "checkThisApplication": "Diese Bewerbung prüfen",
+    "couldNotReview": "Der Assistent konnte diese Bewerbung nicht prüfen.",
+    "recommendation": {
+      "approve": "Empfiehlt Genehmigung",
+      "request_changes": "Empfiehlt, Änderungen anzufordern",
+      "decline": "Empfiehlt Ablehnung"
+    },
+    "concerns": "Bedenken",
+    "looksGood": "Sieht gut aus",
+    "askTheApplicant": "Den Bewerber fragen",
+    "suggestionOnly": "Dies ist nur ein Vorschlag. Die endgültige Entscheidung treffen Sie.",
+    "stillMissing_one": "{{count}} Pflichtangabe fehlt noch, daher wird der Assistent Änderungen statt einer Genehmigung vorschlagen.",
+    "stillMissing_other": "{{count}} Pflichtangaben fehlen noch, daher wird der Assistent Änderungen statt einer Genehmigung vorschlagen."
+  },
+  "intakePipelineCard": {
+    "title": "Klienten-Intake-Pipeline",
+    "subtitle": "Von der Therapeuteneinladung über das Intake-Formular bis zur Anfrage, die der Therapeut prüft.",
+    "loadError": "Diese Zahlen konnten nicht geladen werden. Aktualisieren Sie, um es erneut zu versuchen.",
+    "clientsInvited": "Eingeladene Klienten",
+    "clientsInvitedNote": "{{pending}} wartend · {{accepted}} beigetreten",
+    "intakeStarted": "Intake begonnen",
+    "intakeStartedNote": "{{count}} eingereicht",
+    "requestsPending": "Ausstehende Anfragen",
+    "oldestWaiting_one": "Älteste wartet seit {{count}} Tag",
+    "oldestWaiting_other": "Älteste wartet seit {{count}} Tagen",
+    "acceptedSoFar": "{{count}} bisher akzeptiert"
+  },
+  "marketplaceTab": {
+    "title": "Einträge bei „Therapeut finden“",
+    "subtitle": "Entfernen Sie einen Therapeuten aus dem öffentlichen Verzeichnis. Konto, Klienten und Daten bleiben unberührt; er erscheint nur nicht mehr für neue Klienten.",
+    "searchPlaceholder": "Nach Name oder E-Mail suchen",
+    "loadErrorTitle": "Therapeuten konnten nicht geladen werden",
+    "updateErrorTitle": "Eintrag konnte nicht aktualisiert werden",
+    "backOnListing": "Wieder bei „Therapeut finden“ gelistet",
+    "removedFromListing": "Von „Therapeut finden“ entfernt",
+    "noListedTherapists": "Keine gelisteten Therapeuten.",
+    "unnamedTherapist": "Unbenannter Therapeut",
+    "listed": "Gelistet",
+    "removed": "Entfernt",
+    "removeButton": "Entfernen",
+    "relistButton": "Neu listen",
+    "removeDialogTitle": "Von „Therapeut finden“ entfernen?",
+    "removeDialogDescription": "Der Therapeut erscheint nicht mehr für neue Klienten. Bestehende Verbindungen funktionieren weiter. Der Grund wird dem Therapeuten in seinen Einstellungen angezeigt.",
+    "reasonPlaceholder": "Grund (optional)",
+    "cancel": "Abbrechen",
+    "removeConfirm": "Entfernen"
   }
 }
