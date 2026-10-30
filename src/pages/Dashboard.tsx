@@ -14,6 +14,8 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { markDashboardPainted } from '@/lib/tourEvents';
+import { useWebMCP } from 'use-webmcp-tool';
+import { runWebMCPTool } from '@/lib/webmcp-telemetry';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -170,6 +172,35 @@ export default function Dashboard() {
   }, [currentStreak]);
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
+
+  // Browser-local agent tools: read-only status plus a navigation into the
+  // check-in. They only expose what this screen already shows the signed-in
+  // person, and the normal UI works unchanged without WebMCP support.
+  useWebMCP({
+    name: 'read_today_status',
+    description: 'Read the dashboard status for today: whether a check-in was done, the current streak, and days since the last check-in.',
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool('read_today_status', () => {
+      if (dashboardLoading) return 'Dashboard is still loading; try again in a moment.';
+      const lines = [
+        todayCheckedIn ? 'Checked in today: yes' : 'Checked in today: not yet',
+        `Current streak: ${currentStreak} day${currentStreak === 1 ? '' : 's'}`,
+      ];
+      if (!todayCheckedIn && lastCheckInDaysAgo !== null) {
+        lines.push(`Days since last check-in: ${lastCheckInDaysAgo}`);
+      }
+      return lines.join('\n');
+    }),
+  });
+
+  useWebMCP({
+    name: 'open_check_in',
+    description: 'Open the check-in screen so the user can start their check-in.',
+    execute: () => runWebMCPTool('open_check_in', () => {
+      navigate('/check-in');
+      return 'Opened the check-in screen.';
+    }),
+  });
 
   // Daily reflection — personalised to what the user is facing right now
   const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
