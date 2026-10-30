@@ -125,6 +125,7 @@ const NotificationSettingsPage = lazyWithRetry(() => import("./pages/Notificatio
 const Reflect = lazyWithRetry(() => import("./pages/Reflect"));
 const InsightReflection = lazyWithRetry(() => import("./pages/InsightReflection"));
 const OAuthCallback = lazyWithRetry(() => import("./pages/OAuthCallback"));
+const OAuthConsent = lazyWithRetry(() => import("./pages/OAuthConsent"));
 const Connections = lazyWithRetry(() => import("./pages/Connections"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
@@ -398,6 +399,10 @@ const router = createBrowserRouter(
         { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },
         { path: "/connections", element: <Connections /> },
         { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
+        // MCP consent: must stay outside every auth guard — it does its own
+        // session check and sends signed-out visitors to /auth with the full
+        // consent URL preserved in the redirect parameter.
+        { path: "/.lovable/oauth/consent", element: <OAuthConsent /> },
         { path: "*", element: <NotFound /> },
       ],
     },
