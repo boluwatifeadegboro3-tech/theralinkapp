@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -38,6 +38,7 @@ import { FOUNDER_EMAIL } from '@/config/founder';
 
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
+import { ClientHelpSupportCard } from '@/components/settings/ClientHelpSupportCard';
 import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
 import { useTextSize, type TextSize } from '@/hooks/useTextSize';
@@ -647,6 +648,16 @@ export default function Profile() {
           {isSettingsPage && (
             <CollapsibleSection title={t('tourReplayCard.title')} icon={<Compass className="h-5 w-5 text-primary" />}>
               <TourReplayCard audience={userRole === 'therapist' || userRole === 'admin' ? 'therapist' : 'client'} />
+            </CollapsibleSection>
+          )}
+
+          {/* Help & Support Section. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection
+              title={t('settings:clientHelpSupportCard.title')}
+              icon={<LifeBuoy className="h-5 w-5 text-primary" />}
+            >
+              <ClientHelpSupportCard />
             </CollapsibleSection>
           )}
 

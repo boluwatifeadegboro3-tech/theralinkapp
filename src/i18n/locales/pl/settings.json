@@ -202,6 +202,13 @@
       "sent": "Dziękujemy — Twoje zgłoszenie zostało wysłane do zespołu."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Pomoc i wsparcie",
+    "emailSupport": "Wsparcie e-mail",
+    "emailSupportDesc": "info@theralinkapp.me. odpowiadamy w ciągu jednego dnia roboczego",
+    "contactForm": "Formularz kontaktowy",
+    "contactFormDesc": "Wyślij nam wiadomość z załącznikami."
+  },
   "circleMemberships": {
     "title": "Moje kręgi",
     "description": "Kręgi wsparcia rówieśniczego, do których dołączyłeś/aś.",

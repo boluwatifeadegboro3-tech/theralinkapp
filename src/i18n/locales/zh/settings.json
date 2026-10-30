@@ -202,6 +202,13 @@
       "sent": "谢谢——您的反馈已发送给团队。"
     }
   },
+  "clientHelpSupportCard": {
+    "title": "帮助与支持",
+    "emailSupport": "邮件支持",
+    "emailSupportDesc": "info@theralinkapp.me——我们会在一个工作日内回复",
+    "contactForm": "联系表单",
+    "contactFormDesc": "向我们发送带附件的留言。"
+  },
   "circleMemberships": {
     "title": "我的圈子",
     "description": "您已加入的同伴支持圈子。",

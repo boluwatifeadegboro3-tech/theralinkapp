@@ -202,6 +202,13 @@
       "sent": "Дякуємо — ваш звіт надіслано команді."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Допомога та підтримка",
+    "emailSupport": "Підтримка електронною поштою",
+    "emailSupportDesc": "info@theralinkapp.me. ми відповідаємо протягом одного робочого дня",
+    "contactForm": "Форма звернення",
+    "contactFormDesc": "Надішліть нам повідомлення з вкладеннями."
+  },
   "circleMemberships": {
     "title": "Мої кола",
     "description": "Кола підтримки, до яких ви приєдналися.",

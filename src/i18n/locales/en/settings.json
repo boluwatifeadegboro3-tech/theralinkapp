@@ -281,6 +281,13 @@
       "sent": "Thanks — your report was sent to the team."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Help & support",
+    "emailSupport": "Email support",
+    "emailSupportDesc": "info@theralinkapp.me. we reply within one business day",
+    "contactForm": "Contact form",
+    "contactFormDesc": "Send us a message with attachments."
+  },
   "circleMemberships": {
     "title": "My Circles",
     "description": "Peer support circles you've joined.",
