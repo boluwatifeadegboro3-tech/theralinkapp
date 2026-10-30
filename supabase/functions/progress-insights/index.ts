@@ -53,7 +53,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v6";
+const PROMPT_VERSION = "v8";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -226,7 +226,7 @@ Rules:
 - goingWell — answers "What has gone well in my actual life?": COMPLETED TASKS, DIFFICULT CONVERSATIONS they had, ACHIEVEMENTS and POSITIVE DEVELOPMENTS they described (e.g. "Finished the job application", "Talked to Mum about money"). Not moods, not app usage. Max 5.
 - changing — answers "What is different now compared with before?": changes in real SITUATIONS, RELATIONSHIPS, CONCERNS, DECISIONS and RESPONSES, comparing earlier mentions with recent ones in their words. A line with "how this changed over time" or "this situation so far" gives you their own earlier and current words for the same situation, possibly across several different mentions spanning weeks — prefer these for a genuine arc ("scared to tell Dad" -> "tried to bring it up but chickened out" -> "finally told Dad"), never invent a stage neither of those lines shows. Max 4.
 - helps — answers "What have I found helpful?": actual ACTIONS, CONVERSATIONS, DECISIONS and EXPERIENCES they reported as helpful (kind "life": "Calling your sister", "Deciding to say no to overtime"), mixed with Theralink tools they marked helpful or described as helping (kind "theralink"). Prefer real-life items. Max 6.
-- label: 2-6 words naming the real thing. sentence: one sentence under 35 words describing it from their notes. quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
+- label: ONE complete, plain sentence (8-22 words) addressed to them as "you" that says what actually happened in their life, so it reads clearly on its own. Never a headline fragment like "School coming up again" — instead e.g. "School has come up again and again, especially the night before classes start." sentence: one more sentence under 35 words adding detail from their notes (when, who, what came alongside it). quote: a short verbatim phrase they wrote ("" if none). noticed: one sentence under 35 words on a link they may not have spotted, only if the notes show it ("" otherwise).
 - month: a review of the last 30 days. story: 2-4 sentences on how the month went in their real life. themes: up to 5 real-life things that defined it. steadierDays: what was present on lighter days. harderDays: what was present on heavier days. helpedMost: up to 4 things that helped most (life or Theralink). toCarryForward: one gentle, evidence-based thing worth keeping. Use "" or [] when the notes don't support it.
 - If the notes are gibberish or too thin for a section, return an empty array for it.
 - kind is "theralink" only for Theralink actions/tools; everything else is "life".`;
@@ -299,7 +299,7 @@ Rules:
           .flatMap((d) => (sourcesByDate.get(d) ?? []).map((r) => ({ date: d, type: r.type, id: r.id })))
           .slice(0, 12);
         return {
-          label: clip(i.label, 60), sentence: clip(i.sentence, 260), quote: clip(i.quote, 180), noticed: clip(i.noticed, 220),
+          label: clip(i.label, 160), sentence: clip(i.sentence, 260), quote: clip(i.quote, 180), noticed: clip(i.noticed, 220),
           mentions: dates.length, dates, kind: i.kind === "theralink" ? "theralink" : "life", sources,
         };
       })
