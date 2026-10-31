@@ -447,7 +447,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Also clear sessionStorage sensitive data
     try {
-      sessionStorage.removeItem('theralink_session_only');
+      localStorage.removeItem('theralink_session_only');
       sessionStorage.removeItem(MFA_PENDING_KEY);
       Object.keys(sessionStorage)
         .filter(key => key.startsWith('theralink_moment:') || key === 'theralink:moment-lonely-steps' || key === 'theralink_right_now_sequence')
