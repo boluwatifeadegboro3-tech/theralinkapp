@@ -226,11 +226,11 @@
     },
     "dashboard": {
       "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "description": "Your home for therapeutic tools, guided programmes, professional support and personalised next steps."
     },
     "checkIn": {
       "title": "Daily Check in",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "description": "A short pause to notice how you are, so Theralink can suggest the right tool, programme or support for you."
     },
     "tracks": {
       "title": "Guided Tracks",
@@ -270,7 +270,7 @@
     },
     "journal": {
       "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "description": "A private space for personal notes and reflections that support your wider wellbeing work."
     },
     "reflections": {
       "title": "My Reflections",
@@ -426,7 +426,7 @@
     },
     "meta": {
       "title": "App Guide",
-      "description": "A complete walkthrough of everything Theralink offers — daily check-ins, Thera AI chat, Toolkit exercises, progress tracking, and more."
+      "description": "A complete walkthrough of everything Theralink offers — therapeutic tools, guided programmes, Thera AI, professional support, progress and more."
     }
   },
   "becomeTherapistPage": {
