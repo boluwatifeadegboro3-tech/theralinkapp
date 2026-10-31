@@ -178,11 +178,11 @@
     },
     "dashboard": {
       "title": "Jouw Dashboard",
-      "description": "Volg je voortgang, krijg toegang tot begeleide trajecten en beheer je emotionele welzijnsreis met gepersonaliseerde aanbevelingen."
+      "description": "Jouw plek voor therapeutische hulpmiddelen, begeleide programma's, professionele ondersteuning en persoonlijke volgende stappen."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Neem 60 seconden de tijd om na te denken over hoe je je voelt. Volg je stemming, stressniveaus en bouw zelfbewustzijn op over tijd."
+      "description": "Een korte pauze om te merken hoe het met je gaat, zodat Theralink het juiste hulpmiddel, programma of de juiste steun kan voorstellen."
     },
     "tracks": {
       "title": "Begeleide Trajecten",
@@ -222,7 +222,7 @@
     },
     "journal": {
       "title": "Jouw Dagboek",
-      "description": "Blik terug op je reis met persoonlijke notities, stemmingsgeschiedenis en inzichten over tijd."
+      "description": "Een privéruimte voor persoonlijke notities en reflecties die je welzijn ondersteunen."
     },
     "reflections": {
       "title": "Mijn Reflecties",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "App-gids",
-      "description": "Een volledig overzicht van alles wat Theralink biedt — dagelijkse check-ins, chat met Thera AI, Toolkit-oefeningen, voortgangsregistratie en meer."
+      "description": "Een volledig overzicht van alles wat Theralink biedt: therapeutische hulpmiddelen, begeleide programma's, Thera AI, professionele steun, voortgang en meer."
     }
   },
   "becomeTherapistPage": {

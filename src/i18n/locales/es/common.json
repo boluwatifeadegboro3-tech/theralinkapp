@@ -178,11 +178,11 @@
     },
     "dashboard": {
       "title": "Tu panel",
-      "description": "Sigue tu progreso, accede a programas guiados y gestiona tu camino de bienestar emocional con recomendaciones personalizadas."
+      "description": "Tu espacio para herramientas terapéuticas, programas guiados, apoyo profesional y próximos pasos personalizados."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Tómate 60 segundos para reflexionar sobre cómo te sientes. Sigue tu ánimo y niveles de estrés, y desarrolla tu autoconciencia con el tiempo."
+      "description": "Una breve pausa para notar cómo estás, para que Theralink sugiera la herramienta, el programa o el apoyo adecuado."
     },
     "tracks": {
       "title": "Programas guiados",
@@ -222,7 +222,7 @@
     },
     "journal": {
       "title": "Tu diario",
-      "description": "Reflexiona sobre tu camino con notas personales, historial de seguimiento del ánimo y perspectivas a lo largo del tiempo."
+      "description": "Un espacio privado para notas y reflexiones personales que apoyan tu bienestar."
     },
     "reflections": {
       "title": "Mis reflexiones",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "Guía de la app",
-      "description": "Un recorrido completo por todo lo que ofrece Theralink — check-ins diarios, chat con Thera IA, ejercicios del kit de herramientas, seguimiento del progreso y más."
+      "description": "Un recorrido completo por todo lo que ofrece Theralink: herramientas terapéuticas, programas guiados, Thera AI, apoyo profesional, progreso y más."
     }
   },
   "becomeTherapistPage": {

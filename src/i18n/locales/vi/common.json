@@ -204,11 +204,11 @@
     },
     "dashboard": {
       "title": "Bảng điều khiển của bạn",
-      "description": "Theo dõi tiến trình, truy cập các lộ trình hướng dẫn và quản lý hành trình sức khỏe tinh thần của bạn với các gợi ý cá nhân hóa."
+      "description": "Nơi dành cho công cụ trị liệu, chương trình có hướng dẫn, hỗ trợ chuyên môn và các bước tiếp theo phù hợp với bạn."
     },
     "checkIn": {
       "title": "Điểm danh hằng ngày",
-      "description": "Dành 60 giây để nhìn lại cảm giác của bạn. Theo dõi tâm trạng, mức độ căng thẳng và xây dựng sự tự nhận thức theo thời gian."
+      "description": "Một khoảng dừng ngắn để nhận ra bạn đang thế nào, để Theralink gợi ý công cụ, chương trình hoặc hỗ trợ phù hợp."
     },
     "tracks": {
       "title": "Lộ trình hướng dẫn",
@@ -248,7 +248,7 @@
     },
     "journal": {
       "title": "Nhật ký của bạn",
-      "description": "Nhìn lại hành trình của bạn qua các ghi chú cá nhân, lịch sử theo dõi tâm trạng và những nhận thức theo thời gian."
+      "description": "Không gian riêng cho ghi chú và suy ngẫm cá nhân hỗ trợ sức khỏe tinh thần của bạn."
     },
     "reflections": {
       "title": "Chiêm nghiệm của tôi",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "Hướng dẫn ứng dụng",
-      "description": "Hướng dẫn đầy đủ về mọi thứ Theralink cung cấp — check-in hàng ngày, trò chuyện với AI Thera, bài tập trong Bộ công cụ, theo dõi tiến trình và hơn thế nữa."
+      "description": "Hướng dẫn đầy đủ mọi thứ Theralink cung cấp: công cụ trị liệu, chương trình có hướng dẫn, Thera AI, hỗ trợ chuyên môn, tiến trình và hơn thế."
     }
   },
   "becomeTherapistPage": {
