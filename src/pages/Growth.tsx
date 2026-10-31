@@ -277,21 +277,33 @@ export default function Growth() {
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} />
+        <nav aria-label="Progress sections" className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+          {[['summary', 'Summary'], ['life', 'Your life'], ['checks', 'Check-ups & focus'], ['steady', 'Steadiness'], ['more', 'Review & share']].map(([href, label]) => (
+            <a key={href} href={`#progress-${href}`} className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors">{label}</a>
+          ))}
+        </nav>
 
-        <GoalProgressSection />
+        <section id="progress-summary" className="scroll-mt-20">
+          <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
+        </section>
 
-        <AssessmentProgressCard />
+        <section id="progress-life" className="scroll-mt-20 space-y-3">
+          <SectionLabel title="Your life" hint="What keeps showing up, what's going well, what's changing and what helps — from what you've written." />
+          <ProgressInsights data={data} />
+        </section>
 
-        <ProgressInsights data={data} />
+        <section id="progress-checks" className="scroll-mt-20 space-y-4">
+          <SectionLabel title="Check-ups & focus" hint="Your questionnaire scores over time and the areas you're working on." />
+          <AssessmentProgressCard />
+          <GoalProgressSection />
+        </section>
 
-        <HowYouCopeCard />
+        <section id="progress-steady" className="scroll-mt-20 space-y-3">
+          <SectionLabel title="Steadiness" hint="How sleep, recovery and practice link to how you feel." />
+          <HowYouCopeCard />
+        </section>
 
-        {/* A tighter, lower-priority cluster for occasional/reference
-            content — recap, sharing, privacy — set apart from the insight
-            cards above by spacing alone, so the page reads "main content,
-            then extras" rather than seven equally-weighted sections in a row. */}
-        <div className="space-y-4 pt-2">
+        <div id="progress-more" className="scroll-mt-20 space-y-4 pt-2">
           {/* Collapsed by default — its full shareable-image card and download/
               share mechanics are unchanged underneath, just not competing with
               the rest of the page on first load. */}
