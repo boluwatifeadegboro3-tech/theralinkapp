@@ -106,11 +106,11 @@
     },
     "dashboard": {
       "title": "你的仪表盘",
-      "description": "追踪你的进展，访问引导式学习路径，并通过个性化推荐管理你的情绪健康之旅。"
+      "description": "你的治疗工具、引导式课程、专业支持和个性化下一步的空间。"
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "花60秒反思一下你的感受。追踪你的情绪和压力水平，逐步建立自我觉察。"
+      "description": "短暂停下来留意自己的状态，让 Theralink 推荐合适的工具、课程或支持。"
     },
     "tracks": {
       "title": "引导式学习路径",
@@ -150,7 +150,7 @@
     },
     "journal": {
       "title": "你的日志",
-      "description": "通过个人笔记、情绪追踪历史和长期洞察，回顾你的旅程。"
+      "description": "一个私密空间，用于记录支持你身心健康的个人笔记和反思。"
     },
     "reflections": {
       "title": "我的反思",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "应用指南",
-      "description": "全面了解 Theralink 提供的一切——每日签到、与 Thera AI 聊天、工具包练习、进度跟踪等。"
+      "description": "Theralink 全部功能的完整指南：治疗工具、引导式课程、Thera AI、专业支持、进展等。"
     }
   },
   "becomeTherapistPage": {

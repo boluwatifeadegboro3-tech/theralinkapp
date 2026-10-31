@@ -178,11 +178,11 @@
     },
     "dashboard": {
       "title": "Panonuz",
-      "description": "İlerlemenizi takip edin, rehberli programlara erişin ve kişiselleştirilmiş önerilerle duygusal iyilik yolculuğunuzu yönetin."
+      "description": "Terapötik araçlar, rehberli programlar, profesyonel destek ve kişisel sonraki adımlar için alanın."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Nasıl hissettiğiniz üzerine düşünmek için 60 saniye ayırın. Ruh halinizi ve stres seviyenizi takip edin, zamanla öz farkındalık geliştirin."
+      "description": "Nasıl olduğunu fark etmek için kısa bir mola; böylece Theralink doğru aracı, programı veya desteği önerebilir."
     },
     "tracks": {
       "title": "Rehberli Programlar",
@@ -222,7 +222,7 @@
     },
     "journal": {
       "title": "Günlüğünüz",
-      "description": "Kişisel notlar, ruh hali takip geçmişi ve zaman içindeki içgörülerle yolculuğunuz üzerine düşünün."
+      "description": "İyi oluşunu destekleyen kişisel notlar ve düşünceler için özel bir alan."
     },
     "reflections": {
       "title": "Yansımalarım",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "Uygulama Kılavuzu",
-      "description": "Theralink'in sunduğu her şeyin eksiksiz bir anlatımı — günlük check-in'ler, Thera yapay zeka sohbeti, Araç Seti alıştırmaları, ilerleme takibi ve daha fazlası."
+      "description": "Theralink'in sunduğu her şeyin tam rehberi: terapötik araçlar, rehberli programlar, Thera AI, profesyonel destek, ilerleme ve daha fazlası."
     }
   },
   "becomeTherapistPage": {

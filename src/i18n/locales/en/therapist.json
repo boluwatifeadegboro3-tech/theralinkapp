@@ -244,7 +244,7 @@
       "modulesDone": "Modules Done",
       "pendingTasks": "Pending Tasks"
     },
-    "externalBanner": "This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. Check-in data, mood tracking, and in-app messaging require a Theralink account.",
+    "externalBanner": "This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. Check-in data, wellbeing activity and in-app messaging require a Theralink account.",
     "tabs": {
       "overview": "Overview",
       "assessments": "Assessments",
