@@ -312,23 +312,23 @@ export default function Dashboard() {
                         <YourPathTodayCard />
                       </div>
                     </PageErrorBoundary>
-                    <PageErrorBoundary>
-                      <div data-tour="checkin-quick">
-                        <QuickCheckInCard />
-                      </div>
-                    </PageErrorBoundary>
                   </div>
                 </div>
               </FadeInSection>
 
-              {/* RIGHT NOW — one unified "what's going on right now" picker.
-                  The crisis entry used to be a separate button floating
-                  above this whole page; it's now the first, larger tile
-                  inside this same grid instead of a fourth competing system. */}
+              {/* RIGHT NOW — practical therapeutic support leads; the quick
+                  check-in follows as a supporting signal, not the centrepiece. */}
               <FadeInSection index={1}>
-                <PageErrorBoundary>
-                  <RightNowSection />
-                </PageErrorBoundary>
+                <div className="space-y-3">
+                  <PageErrorBoundary>
+                    <RightNowSection />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <div data-tour="checkin-quick">
+                      <QuickCheckInCard />
+                    </div>
+                  </PageErrorBoundary>
+                </div>
               </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
