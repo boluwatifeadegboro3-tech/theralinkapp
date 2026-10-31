@@ -2498,13 +2498,13 @@
     "seeMorePatterns_other": "{{count}} more things came up at least twice: {{labels}}",
     "sections": {
       "changesTitle": "What's changing",
-      "changesSubtitle": "What is different now compared with before — real situations, relationships, concerns, decisions and how you respond.",
+      "changesSubtitle": "What is different now compared with before: real situations, relationships, concerns, decisions and how you respond.",
       "patternsTitle": "Patterns",
       "patternsSubtitle": "What keeps happening? The people, situations, events, concerns and habits that keep coming up in what you write.",
       "goingWellTitle": "What's going well",
-      "goingWellSubtitle": "What has gone well in your actual life — tasks you finished, hard conversations, achievements and good developments.",
+      "goingWellSubtitle": "What has gone well in your actual life: tasks you finished, hard conversations, achievements and good developments.",
       "helpsTitle": "What helps",
-      "helpsSubtitle": "What you have found helpful — real actions, conversations, decisions and experiences, plus Theralink tools you said helped.",
+      "helpsSubtitle": "What you have found helpful: real actions, conversations, decisions and experiences, plus Theralink tools you said helped.",
       "combinedPatternsTitle": "What keeps showing up",
       "comparedTitle": "Compared to last period",
       "focusTitle": "Your focus"
