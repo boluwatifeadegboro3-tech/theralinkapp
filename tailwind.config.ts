@@ -138,7 +138,8 @@ export default {
   			pill: '100px'
   		},
   		boxShadow: {
-  			'soft': '0 1px 2px rgba(26,23,20,0.04), 0 8px 24px -12px rgba(26,23,20,0.08)',
+  			'soft': 'var(--shadow-soft)',
+  			'lift': 'var(--shadow-lift)',
   			'medium': 'var(--shadow-md)',
   			'large': 'var(--shadow-lg)',
   			'glow': 'var(--shadow-glow)',
