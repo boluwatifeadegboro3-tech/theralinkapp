@@ -526,12 +526,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     <div>
       {/* Header: theme + compassionate opener */}
       <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'hsl(var(--sage) / 0.10)' }}
-        >
-          <TheralinkLogo size="sm" />
-        </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
@@ -691,7 +685,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       })()}
 
       {/* Action slots */}
-      <ul className="space-y-3">
+      <ul className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card">
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
@@ -700,7 +694,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             return (
               <Fragment key={r.id}>
               {groupLabel && (
-                <li className="pt-2 first:pt-0">
+                <li className="px-4 pt-3 pb-1">
                   {r.is_goal ? (
                     <button
                       type="button"
@@ -731,11 +725,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="rounded-2xl px-4 py-4"
-                style={{
-                  background: done ? 'hsl(var(--sage) / 0.04)' : 'hsl(var(--surface-warm))',
-                  border: '1px solid hsl(var(--card-border))',
-                }}
+                className="px-4 py-4"
+                style={{ background: done ? 'hsl(var(--sage) / 0.04)' : undefined }}
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -780,12 +771,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.title}
                     </p>
                     {r.body && !done && (
-                      <p className="text-body-xs mt-1 text-foreground/75 leading-relaxed">{r.body}</p>
+                      <p className="text-body-xs mt-1 text-foreground/75 leading-relaxed line-clamp-2">{r.body}</p>
                     )}
 
 
                     {r.reason && !done && (
-                      <p className="text-caption mt-2 leading-relaxed text-muted-foreground">{r.reason}</p>
+                      <p className="text-caption mt-1.5 leading-relaxed text-muted-foreground line-clamp-1">{r.reason}</p>
                     )}
                   </div>
                 </div>
