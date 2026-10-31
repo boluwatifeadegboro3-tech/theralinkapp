@@ -35,14 +35,14 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
 
   return (
     <SidebarProvider defaultOpen>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="theme-clinical min-h-screen flex w-full bg-background">
         {/* Sidebar is rendered but visually hidden below lg via its own responsive class */}
         <div className="hidden lg:block">
           <TherapistSidebar activeView={activeView} onViewChange={onViewChange} />
         </div>
 
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-12 flex items-center justify-between border-b border-border px-4 bg-card shrink-0">
+          <header className="h-14 flex items-center justify-between border-b border-border px-5 bg-card/90 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2">
               <div className="hidden lg:block">
                 <SidebarTrigger className="-ml-1" />
